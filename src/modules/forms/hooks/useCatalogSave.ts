@@ -32,14 +32,13 @@ export interface CatalogSaveExtra {
 export function useCatalogSave(id: string | undefined, data: CatalogData, draft: CatalogDraft) {
   const queryClient = useQueryClient();
   const { saved, itemsQuery } = data;
-  const [version, setVersion] = useState<number | undefined>(undefined);
+  // La versión con la que se guarda es la de la lectura con la que arrancó el editor, que se arma con la ficha ya leída
+  // (`SavedCatalogEditor`); una relectura no la cambia (concurrencia). Después de guardar o de «Ver lo nuevo», la nueva.
+  const [version, setVersion] = useState<number | undefined>(saved?.version);
   const [saveError, setSaveError] = useState<unknown>(undefined);
   // La revisión de un 409: abierta o no, y su vuelta, que sube con cada 409 así cada uno lee de nuevo lo guardado ahora.
   const [conflictRound, setConflictRound] = useState(0);
   const [conflictOpen, setConflictOpen] = useState(false);
-
-  // La versión con la que se guarda es la de la lectura con la que arrancó el editor; una relectura no la cambia (concurrencia).
-  if (saved && version === undefined) setVersion(saved.version);
 
   const conflictQuery = useQuery({
     queryKey: catalogConflictQueryKey(id ?? "", conflictRound, itemsQuery),
