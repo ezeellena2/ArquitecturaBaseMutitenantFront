@@ -1,5 +1,6 @@
 import { NumberAmbiguousError } from "@/shared/format/parsers";
 import type { FormatState } from "@/shared/format/useFormat";
+import { stripDiacritics } from "@/shared/lib/text";
 import type { FormCatalogFieldType, FormCatalogValueType } from "../api/types";
 
 /**
@@ -95,7 +96,7 @@ export const sameText = (a: string, b: string) => a.trim().toLocaleLowerCase() =
 
 /** «Seguimiento» → SEG; «Gran Buenos Aires» → GBA: las iniciales con tres palabras o más, y si no, las tres primeras letras. */
 export function codeFromText(text: string): string {
-  const words = text.normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().match(/[A-Z0-9]+/g) ?? [];
+  const words = stripDiacritics(text).toUpperCase().match(/[A-Z0-9]+/g) ?? [];
   if (words.length >= 3) return words.slice(0, 3).map((word) => word[0]).join("");
   return (words[0] ?? "").slice(0, 3);
 }

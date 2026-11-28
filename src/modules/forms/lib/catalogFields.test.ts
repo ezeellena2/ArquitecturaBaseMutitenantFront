@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { createFormatters } from "@/shared/format/formatters";
 import type { FormatState } from "@/shared/format/useFormat";
 import { referenceDataFixture } from "@/test/mocks/handlers";
@@ -17,6 +17,22 @@ describe("catalogFields", () => {
     expect(keyFromName("2024 · Ventas")).toBe("campo_2024_ventas");
     expect(keyFromName("¿?")).toBe("campo");
     expect(keyFromName("a".repeat(50))).toHaveLength(40);
+  });
+
+  it("la clave saca las mismas marcas que el servidor y no depende del idioma del navegador", () => {
+    // `FormCatalogField.KeyFromName` saca solo las marcas sin espacio: el selector de emoji (U+FE0F) se va y el círculo
+    // del número (U+20E3) separa, como cualquier otro carácter que no es una letra ni un número.
+    expect(keyFromName("Nivel 1️⃣2️⃣3️⃣")).toBe("nivel_1_2_3");
+    expect(keyFromName("a️b")).toBe("ab");
+    // El servidor pasa a minúsculas con la cultura invariante: en un navegador en turco, «IVA» sigue siendo «iva» y no «ıva».
+    const turkish = vi.spyOn(String.prototype, "toLocaleLowerCase").mockImplementation(function (this: string) {
+      return this.replaceAll("I", "ı").toLowerCase();
+    });
+    try {
+      expect(keyFromName("IVA incluido")).toBe("iva_incluido");
+    } finally {
+      turkish.mockRestore();
+    }
   });
 
   it("una clave que choca con un lugar de la presentación o con una quitada suma un número", () => {

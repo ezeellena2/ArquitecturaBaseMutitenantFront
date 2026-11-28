@@ -1,4 +1,5 @@
 import type { FormatState } from "@/shared/format/useFormat";
+import { stripDiacritics } from "@/shared/lib/text";
 import type { FormCatalogFieldDetail, FormCatalogValueType } from "../api/types";
 
 /** Las columnas fijas de un catálogo a mano que se pegan o se importan. */
@@ -34,9 +35,10 @@ const headerNames: Readonly<Record<CatalogImportColumn, readonly string[]>> = {
 // La plantilla y la exportación dicen el tipo del valor: «Valor (entero)», «Value (date)».
 const typedValue = /^(valor|value) \(/;
 
-/** Como se compara un encabezado: sin tildes, en minúsculas y con un espacio entre palabras. */
+/** Como compara un encabezado el servidor al leer la planilla: sin tildes, en minúsculas sin mirar el idioma del navegador y con
+ *  un espacio entre palabras. */
 export const normalizeHeader = (text: string) =>
-  text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().split(/\s+/).filter(Boolean).join(" ");
+  stripDiacritics(text).toLowerCase().split(/\s+/).filter(Boolean).join(" ");
 
 const namesFixed = (normalized: string, column: CatalogImportColumn) =>
   headerNames[column].includes(normalized) || (column === "value" && typedValue.test(normalized));

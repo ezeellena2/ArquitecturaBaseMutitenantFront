@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { createFormatters } from "@/shared/format/formatters";
 import type { FormatState } from "@/shared/format/useFormat";
 import { referenceDataFixture } from "@/test/mocks/handlers";
@@ -17,6 +17,17 @@ describe("los valores y los códigos de un catálogo", () => {
     expect(codeFromText("Reparación")).toBe("REP");
     expect(uniqueCode("SEG", new Set(["SEG", "SEG2"]))).toBe("SEG3");
     expect(uniqueCode("VEN", new Set(["SEG"]))).toBe("VEN");
+  });
+
+  it("el código sale igual en un navegador en turco: «iva» da IVA y no İVA", () => {
+    const turkish = vi.spyOn(String.prototype, "toLocaleUpperCase").mockImplementation(function (this: string) {
+      return this.replaceAll("i", "İ").toUpperCase();
+    });
+    try {
+      expect(codeFromText("iva incluido")).toBe("IVA");
+    } finally {
+      turkish.mockRestore();
+    }
   });
 
   it("el canónico se ve con la región del idioma, sin perder dígitos, y se escribe sin miles", () => {

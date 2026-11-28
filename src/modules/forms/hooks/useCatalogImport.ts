@@ -1,12 +1,12 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import { ApiError } from "@/shared/api/ApiError";
 import { actionErrorMessage, apiErrorMessage, isGenericApiError, toastActionError } from "@/shared/api/errorMessage";
 import { pageSizes } from "@/shared/api/pageSizes";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { saveResponseAs } from "@/shared/lib/saveFile";
+import { toastSuccess } from "@/shared/ui/sonner";
 import { catalogQueryKey, catalogsQueryRoot, fetchCatalogTemplate, importCatalog, previewCatalogImport, type CatalogImportInput } from "../api/catalogs";
 import type { FormCatalogImportMode, FormCatalogImportPreviewResponse, FormCatalogResponse } from "../api/types";
 import { catalogErrorField, catalogFieldErrors, isCatalogConflict } from "../errors";
@@ -157,7 +157,7 @@ export function useCatalogImport(catalog: FormCatalogResponse, { onClose, onCata
       confirmedDeactivations: review.confirmDeactivations && confirmDeactivations ? review.deactivated.totalCount : 0,
     }, {
       onSuccess: (result) => {
-        toast.success(t("forms:catalog.import.imported"));
+        toastSuccess(t("forms:catalog.import.imported"));
         // La versión que respondió pasa ya a la ficha: si se vuelve a importar antes de que el editor termine de releer, la
         // revisión va con ella y no con la de antes, que daría 409 (como `keepSavedInView` al guardar).
         queryClient.setQueryData<FormCatalogResponse>(catalogQueryKey(catalog.id), (current) => current && { ...current, version: result.version });

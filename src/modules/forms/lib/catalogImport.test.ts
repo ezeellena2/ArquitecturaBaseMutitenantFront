@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { FormatState } from "@/shared/format/useFormat";
 import type { FormCatalogFieldDetail } from "../api/types";
 import { ambiguousReadings, catalogImportColumns, gridColumnKey, importColumnOf, pastedCsv, readPaste, type PastedSheet } from "./catalogImport";
@@ -80,6 +80,23 @@ describe("lo pegado en la grilla de importar (FRM-Catalogo-Importar)", () => {
 
   it("la columna de una fila de la revisión se lee por su clave o por su encabezado", () => {
     expect(["code", "Texto", "detail", "Value", "Rubro", null].map(importColumnOf)).toEqual(["code", "text", "detail", "value", null, null]);
+  });
+
+  it("un encabezado se compara como lo compara el servidor: sin las marcas que saca y en minúsculas, sin mirar el idioma del navegador", () => {
+    // El servidor, al leer los encabezados, saca todas las marcas sin espacio: también los puntos del hebreo, fuera de U+0300–U+036F.
+    const hebrew = catalogImportColumns("Text", [{ id: "f-he", key: "nombre", name: "שלום", type: "Text", required: false, unique: false, isActive: true, valuesCount: 0 }]);
+    const sheet = readPaste("Código\tTexto\tשָׁלוֹם\nPRV-1\tBulones\tx", hebrew)!;
+    expect(sheet.columns.map((column) => [column.column === null ? null : gridColumnKey(column.column), column.source]))
+      .toEqual([["code", 0], ["text", 1], ["field-f-he", 2], ["detail", -1]]);
+    // En un navegador en turco, «DETAIL» sigue siendo el detalle.
+    const turkish = vi.spyOn(String.prototype, "toLocaleLowerCase").mockImplementation(function (this: string) {
+      return this.replaceAll("I", "ı").toLowerCase();
+    });
+    try {
+      expect(importColumnOf("DETAIL")).toBe("detail");
+    } finally {
+      turkish.mockRestore();
+    }
   });
 
   it("lo que se lee de dos formas dice las dos maneras de escribirlo sin dudas (C9)", () => {

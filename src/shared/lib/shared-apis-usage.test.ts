@@ -4,21 +4,9 @@ import { describe, expect, it } from "vitest";
 
 const srcRoot = path.resolve(import.meta.dirname, "../..");
 
-// Excepciones explícitas de URL.createObjectURL fuera de shared/lib/:
-// - AttachmentComposer.tsx: vista previa en memoria de una imagen local antes de subirla (no es descarga).
-// - privateDownload.ts: pendiente de unificar en shared/lib/saveFile.ts cuando cierre Tanda 2 (KAN-131).
-const objectUrlAllowed = new Set([
-  "modules/assistant/components/AttachmentComposer.tsx",
-  "modules/assistant/lib/privateDownload.ts",
-]);
-
-// Excepciones temporales de import directo de "sonner" en modules/forms/ (en edición paralela por Tanda 2;
-// retirar cuando cierre Tanda 2 y se complete la migración de KAN-131 en modules/forms/).
-const sonnerAllowedPendingTanda2 = new Set([
-  "modules/forms/pages/CatalogEditorPage.tsx",
-  "modules/forms/hooks/useCatalogFieldsDialog.ts",
-  "modules/forms/hooks/useCatalogImport.ts",
-]);
+// La única URL de un Blob fuera de shared/lib/: la vista previa en memoria de una imagen local antes de subirla, que no es
+// una descarga (AttachmentComposer.tsx).
+const objectUrlAllowed = new Set(["modules/assistant/components/AttachmentComposer.tsx"]);
 
 function sourceFiles(directory: string): string[] {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -40,7 +28,7 @@ function violations(relative: string, source: string): string[] {
   if (!inSharedLib && /\bnavigator\s*\.\s*clipboard\s*\.\s*writeText\s*\(/.test(source)) {
     found.push("navigator.clipboard.writeText fuera de shared/lib/: usar copyToClipboard de shared/lib/clipboard");
   }
-  if (!inSharedUi && !sonnerAllowedPendingTanda2.has(normalized) && /(?:from\s*|import\s*\(?\s*)["']sonner["']/.test(source)) {
+  if (!inSharedUi && /(?:from\s*|import\s*\(?\s*)["']sonner["']/.test(source)) {
     found.push('import directo de "sonner" fuera de shared/ui/: usar la fachada de shared/ui/sonner');
   }
   return found;
@@ -51,9 +39,13 @@ describe("uso exclusivo de utilidades compartidas de navegador y avisos", () => 
     expect(violations("modules/whatsapp/contacts/lib/saveFile.ts", "const url = URL.createObjectURL(blob);")).not.toEqual([]);
     expect(violations("shared/lib/saveFile.ts", "const url = URL.createObjectURL(blob);")).toEqual([]);
     expect(violations("modules/assistant/components/AttachmentComposer.tsx", "const url = URL.createObjectURL(file);")).toEqual([]);
+    expect(violations("modules/assistant/lib/privateDownload.ts", "const url = URL.createObjectURL(blob);")).not.toEqual([]);
+    expect(violations("modules/forms/hooks/useCatalogImport.ts", "const url = URL.createObjectURL(blob);")).not.toEqual([]);
     expect(violations("areas/business/settings/pages/SettingsPage.tsx", "navigator.clipboard.writeText(value);")).not.toEqual([]);
     expect(violations("shared/lib/clipboard.ts", "navigator.clipboard.writeText(text);")).toEqual([]);
     expect(violations("areas/business/roles/pages/RolesPage.tsx", 'import { toast } from "sonner";')).not.toEqual([]);
+    for (const file of ["modules/forms/pages/CatalogEditorPage.tsx", "modules/forms/hooks/useCatalogFieldsDialog.ts", "modules/forms/hooks/useCatalogImport.ts"])
+      expect(violations(file, 'import { toast } from "sonner";')).not.toEqual([]);
     expect(violations("shared/ui/sonner.tsx", 'import { toast } from "sonner";')).toEqual([]);
   });
 
