@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, expectTypeOf, it } from "vitest";
-import type { WhatsAppBotScheduleDay, WhatsAppBotScheduleDayInput } from "@/modules/whatsapp/api/types";
+import type { WhatsAppBotScheduleDay, WhatsAppBotScheduleDayInput } from "./types";
 
-const front = path.resolve(import.meta.dirname, "../..");
-const generated = readFileSync(path.join(front, "src/shared/api/generated/schema.d.ts"), "utf8");
+// Lee el schema generado del propio front, así corre también en el CI, que baja un solo repo.
+const generated = readFileSync(path.resolve(import.meta.dirname, "../../../shared/api/generated/schema.d.ts"), "utf8");
 
 function schemaBody(name: string): string {
   const match = new RegExp(String.raw`\n\s*${name}: \{(?<body>[\s\S]*?)\n\s*\};`, "u").exec(generated);
