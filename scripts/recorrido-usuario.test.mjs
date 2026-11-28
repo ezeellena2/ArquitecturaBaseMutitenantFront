@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { EventEmitter } from "node:events";
 import { chromium } from "playwright";
-import { journeyDate, journeyFailure, parseJourneyArguments, platformAssistantLimitation, renderIndex, recordedStep, safeDiagnostic, signOutMobile, waitCodeMessage, waitForPlatformHome, waitForTransientNotices, withCleanup } from "./recorrido-usuario.mjs";
+import { journeyDate, journeyFailure, parseJourneyArguments, platformAssistantLimitation, renderIndex, recordedStep, safeDiagnostic, signOutMobile, stageJourneyOf, waitCodeMessage, waitForPlatformHome, waitForTransientNotices, withCleanup } from "./recorrido-usuario.mjs";
 import { baseUrl } from "./recorrido-usuario-entorno.mjs";
 import { execFileSync } from "node:child_process";
 import { e8Definitions, e8ManualChecks, e8SourceRevision, requireE8Control } from "./recorrido-usuario-whatsapp.mjs";
@@ -23,6 +23,16 @@ test("la selección de ancho conserva el recorrido completo por defecto y permit
   assert.deepEqual(parseJourneyArguments(["--no-build", "--width=390"]), { build: false, widths: [390] });
   assert.deepEqual(parseJourneyArguments(["--width=1440"]), { build: true, widths: [1440] });
   for (const args of [["--width=800"], ["--width=390", "--width=1440"], ["--width=390", "--width=390"], ["--skip=all"]]) assert.throws(() => parseJourneyArguments(args));
+});
+
+test("el recorrido de una etapa corre solo sus pasos, con la clave de sus commits", async () => {
+  assert.deepEqual(parseJourneyArguments(["--no-build", "--width=390", "--etapa=13-campos"]), { build: false, widths: [390], stage: "13-campos" });
+  assert.deepEqual(parseJourneyArguments(["--etapa=12-catalogos"]), { build: true, widths: [1440, 390], stage: "12-catalogos" });
+  for (const args of [["--etapa=99-inexistente"], ["--etapa=12-catalogos", "--etapa=13-campos"], ["--etapa="]]) assert.throws(() => parseJourneyArguments(args));
+  const { formsDefinitions } = await import("./recorrido-usuario-forms.mjs");
+  assert.equal(stageJourneyOf("13-campos").definitions, formsDefinitions);
+  assert.equal(stageJourneyOf("12-catalogos"), stageJourneyOf("13-campos"));
+  assert.equal(stageJourneyOf("99-inexistente"), null);
 });
 
 test("el índice de una corrida móvil cuenta sólo sus 55 pasos y no inventa desktop pendiente", () => {

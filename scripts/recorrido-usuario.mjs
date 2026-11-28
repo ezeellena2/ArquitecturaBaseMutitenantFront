@@ -1,4 +1,4 @@
-// node scripts/recorrido-usuario.mjs [--no-build] [--width=1440|--width=390]
+// node scripts/recorrido-usuario.mjs [--no-build] [--width=1440|--width=390] [--etapa=<clave>]
 // Requiere Docker/Aspire y npm install. Base propia, correos pickup y un solo perfil Chromium temporal.
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -24,10 +24,14 @@ import { completeOperatorFactor } from "./platform-factor-real.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const widths = [1440, 390];
 export function parseJourneyArguments(args) {
-  assert.ok(args.every((argument) => ["--no-build", "--width=1440", "--width=390"].includes(argument)), "Argumentos del recorrido no admitidos.");
+  assert.ok(args.every((argument) => ["--no-build", "--width=1440", "--width=390"].includes(argument) || argument.startsWith("--etapa=")), "Argumentos del recorrido no admitidos.");
   const selected = args.filter((argument) => argument.startsWith("--width="));
   assert.ok(selected.length <= 1, "El recorrido admite un solo ancho por argumento.");
-  return { build: !args.includes("--no-build"), widths: selected.length ? [Number(selected[0].slice(8))] : [...widths] };
+  const stages = args.filter((argument) => argument.startsWith("--etapa=")).map((argument) => argument.slice("--etapa=".length));
+  assert.ok(stages.length <= 1, "El recorrido admite una sola etapa.");
+  assert.ok(stages.every((stage) => stageJourneyOf(stage)), `La etapa ${stages[0]} no tiene su recorrido propio: sumala a stageJourneys o corré el recorrido entero, sin --etapa.`);
+  const parsed = { build: !args.includes("--no-build"), widths: selected.length ? [Number(selected[0].slice(8))] : [...widths] };
+  return stages.length ? { ...parsed, stage: stages[0] } : parsed;
 }
 const viewport = (width) => ({ width, height: width === 390 ? 844 : 900 });
 const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
@@ -151,7 +155,20 @@ const definitions = [
   ["30", "E7 · Página sin publicar", "Al despublicar por UI, ese mismo subdominio dice Esta página no está disponible."],
 ];
 
-async function runWidth({ width, context, env, record, output, signal }) {
+// El recorrido de una sola etapa (--etapa=<clave>), el de su verificación: prepara lo mínimo que sus pasos necesitan (la Dueña
+// con su organización y el operador en Plataforma), sin contarlo como pasos, y corre solo los de esa etapa. El recorrido entero,
+// sin --etapa, corre una vez, en la prueba integral del cierre del bloque (pedido del usuario del 2026-11-28: el entero, a 1440
+// y a 390 y repetido después de los arreglos, se llevaba más de dos horas de cada verificación). Una etapa con su recorrido
+// suma acá su clave, y lo que sus pasos necesiten antes, si es más que la Dueña y el operador.
+export const stageJourneys = Object.freeze([
+  Object.freeze({ claves: Object.freeze(["12-catalogos", "13-campos"]), title: "12 · Catálogos y 13 · Campos de los catálogos",
+    definitions: formsDefinitions, manual: formsManualChecks, run: runFormsJourney }),
+]);
+export function stageJourneyOf(clave) {
+  return stageJourneys.find((journey) => journey.claves.includes(clave)) ?? null;
+}
+
+async function runWidth({ width, context, env, record, output, signal, journey = null }) {
   const page = await context.newPage();
   await page.setViewportSize(viewport(width));
   page.setDefaultTimeout(30_000);
@@ -293,6 +310,42 @@ async function runWidth({ width, context, env, record, output, signal }) {
     for (const destinationEmail of [email, added]) assert.equal((await env.messages(destinationEmail, before)).filter((item) => pickupCode(item.body)).length, 0);
   };
 
+  const registerBusiness = async () => {
+    await page.goto(new URL("/registro/empresa", baseUrl).href);
+    await page.getByRole("textbox", { name: "Tu correo electrónico" }).fill(businessEmail);
+    await page.getByRole("checkbox", { name: /Acepto los Términos/ }).check();
+    const before = new Set(await env.files());
+    await send(page, "/api/auth/business-signup/code", "Continuar");
+    assert.equal((await verify(page, await env.code(businessEmail, before), "/api/auth/business-signup/verify")).status(), 204);
+    await heading("Tu organización");
+    await page.getByRole("textbox", { name: "Nombre de la organización" }).fill(organization);
+    await page.getByRole("textbox", { name: /Dirección de tu página/ }).fill(slug);
+    await page.getByRole("textbox", { name: "Primera empresa" }).fill(`${organization} Centro`);
+    await visibleText("Disponible");
+    assert.equal((await clickResponse(page, page.getByRole("button", { name: "Crear organización", exact: true }), "/api/auth/business-signup")).status(), 200);
+    await heading(`${organization} está lista`);
+    await page.getByRole("button", { name: `Entrar a ${organization}`, exact: true }).click();
+    await awaitApp(page, organization, "/org");
+  };
+  const openPlatform = async () => {
+    platformPage = await context.newPage(); await platformPage.setViewportSize(viewport(width)); observe(platformPage);
+    await login(operator, "platform", platformPage);
+    await waitForPlatformHome(platformPage);
+  };
+
+  if (journey) {
+    // Solo los pasos de una etapa: antes, sin contarlo como pasos, la Dueña con su organización (como el paso 08) y el
+    // operador en Plataforma (como el 11). Los pasos de la etapa arrancan y terminan con la Dueña afuera.
+    await registerBusiness();
+    await signOut(page, organization);
+    await openPlatform();
+    await journey.run({ page, platformPage, width, env, base: baseUrl, record, signOut, awaitApp, login, requestCode, verify,
+      owner: businessEmail, organization, operator, signal });
+    await platformPage.setViewportSize(viewport(1440)); await signOut(platformPage, "Plataforma");
+    await platformPage.close(); await page.close();
+    return;
+  }
+
   await step("01", async () => {
     await page.goto(baseUrl.href);
     await page.getByRole("link", { name: "Ingresá", exact: true }).filter({ visible: true }).first().click();
@@ -350,21 +403,7 @@ async function runWidth({ width, context, env, record, output, signal }) {
     });
   }
   await step("08", async () => {
-    await page.goto(new URL("/registro/empresa", baseUrl).href);
-    await page.getByRole("textbox", { name: "Tu correo electrónico" }).fill(businessEmail);
-    await page.getByRole("checkbox", { name: /Acepto los Términos/ }).check();
-    const before = new Set(await env.files());
-    await send(page, "/api/auth/business-signup/code", "Continuar");
-    assert.equal((await verify(page, await env.code(businessEmail, before), "/api/auth/business-signup/verify")).status(), 204);
-    await heading("Tu organización");
-    await page.getByRole("textbox", { name: "Nombre de la organización" }).fill(organization);
-    await page.getByRole("textbox", { name: /Dirección de tu página/ }).fill(slug);
-    await page.getByRole("textbox", { name: "Primera empresa" }).fill(`${organization} Centro`);
-    await visibleText("Disponible");
-    assert.equal((await clickResponse(page, page.getByRole("button", { name: "Crear organización", exact: true }), "/api/auth/business-signup")).status(), 200);
-    await heading(`${organization} está lista`);
-    await page.getByRole("button", { name: `Entrar a ${organization}`, exact: true }).click();
-    await awaitApp(page, organization, "/org");
+    await registerBusiness();
     return "Creó organización y primera empresa desde la pantalla y entró como Dueño a /org.";
   });
   await step("09", async () => {
@@ -383,9 +422,7 @@ async function runWidth({ width, context, env, record, output, signal }) {
   });
   await signOut(page, organization);
   await step("11", async () => {
-    platformPage = await context.newPage(); await platformPage.setViewportSize(viewport(width)); observe(platformPage);
-    await login(operator, "platform", platformPage);
-    await waitForPlatformHome(platformPage);
+    await openPlatform();
     if (width === 390) return "El operador ingresó a Organizaciones en /plataforma/organizaciones con su barra privada; el inicio móvil no abre el asistente de E8b.";
     const assistantState = platformAssistantResponse ?? await responseFor(platformPage, "/api/platform/assistant", "GET");
     const limitation = await platformAssistantLimitation(assistantState);
@@ -625,17 +662,21 @@ async function runWidth({ width, context, env, record, output, signal }) {
   await platformPage.close(); await page.close();
 }
 
-export async function main({ build = true, widths: selectedWidths = widths } = {}) {
+export async function main({ build = true, widths: selectedWidths = widths, stage = null } = {}) {
+  const journey = stage === null ? null : stageJourneyOf(stage);
+  assert.ok(stage === null || journey, `La etapa ${stage} no tiene su recorrido propio.`);
   assert.ok(Array.isArray(selectedWidths) && selectedWidths.length > 0 && selectedWidths.every((width) => widths.includes(width)) && new Set(selectedWidths).size === selectedWidths.length, "Anchos del recorrido no admitidos.");
   const started = Date.now();
   const date = journeyDate();
-  const output = path.join(root, "docs/design/capturas/recorrido", date);
+  const output = path.join(root, "docs/design/capturas/recorrido", journey ? `${date}-${stage}` : date);
   await mkdir(output, { recursive: true });
-  const steps = definitions.map(([id, title, expected]) => ({ id, title, expected }));
-  steps.splice(29, 0, ...e8Definitions);
-  steps.push(...await loadAssistantJourneyDefinitions(), ...e11Definitions, ...e9Definitions, ...base12Definitions, ...base12bDefinitions, ...accionesDefinitions, ...formsDefinitions);
-  const report = { date, stage: "Etapas 7, 8, 8b, 11, 9 y base de la 12, con su segunda parte, acciones del asistente, 12 · Catálogos y 13 · Campos de los catálogos", widths: selectedWidths, sourceRevision: e8SourceRevision,
-    manual: [...e8ManualChecks, "Anthropic real: cargar la clave y probar el proveedor externo.", ...e11ManualChecks, ...e9ManualChecks, ...base12ManualChecks, ...base12bManualChecks, ...accionesManualChecks, ...formsManualChecks], startedAtUtc: new Date(started).toISOString(), finished: false, cleanup: "pendiente", steps: steps.map((step) => ({ ...step, results: selectedWidths.map((width) => ({ width, status: "pending", actual: "Pendiente" })) })) };
+  const steps = journey ? journey.definitions.map(({ id, title, expected }) => ({ id, title, expected })) : definitions.map(([id, title, expected]) => ({ id, title, expected }));
+  if (!journey) {
+    steps.splice(29, 0, ...e8Definitions);
+    steps.push(...await loadAssistantJourneyDefinitions(), ...e11Definitions, ...e9Definitions, ...base12Definitions, ...base12bDefinitions, ...accionesDefinitions, ...formsDefinitions);
+  }
+  const report = { date, stage: journey ? journey.title : "Etapas 7, 8, 8b, 11, 9 y base de la 12, con su segunda parte, acciones del asistente, 12 · Catálogos y 13 · Campos de los catálogos", widths: selectedWidths, sourceRevision: e8SourceRevision,
+    manual: journey ? [...journey.manual] : [...e8ManualChecks, "Anthropic real: cargar la clave y probar el proveedor externo.", ...e11ManualChecks, ...e9ManualChecks, ...base12ManualChecks, ...base12bManualChecks, ...accionesManualChecks, ...formsManualChecks], startedAtUtc: new Date(started).toISOString(), finished: false, cleanup: "pendiente", steps: steps.map((step) => ({ ...step, results: selectedWidths.map((width) => ({ width, status: "pending", actual: "Pendiente" })) })) };
   const persist = async () => {
     await writeFile(path.join(output, "resultados.json"), `${JSON.stringify(report, null, 2)}\n`);
     await writeFile(path.join(output, "index.html"), renderIndex(report));
@@ -684,7 +725,7 @@ export async function main({ build = true, widths: selectedWidths = widths } = {
         } });
         console.info(`PASÓ ${activeStep}`);
       };
-      for (const width of selectedWidths) await runWidth({ width, context, env, record, output, signal: cancellation.signal });
+      for (const width of selectedWidths) await runWidth({ width, context, env, record, output, signal: cancellation.signal, journey });
       report.finished = true;
     }, [
       async () => { await context?.close(); },
