@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from "react";
-import { type BlockerFunction, useBeforeUnload, useBlocker } from "react-router";
+import { type BlockerFunction, type Location, useBeforeUnload, useBlocker } from "react-router";
 
 export interface UnsavedChangesGuard {
   /// Hay una salida frenada esperando respuesta: es cuando la pantalla muestra "¿Salir sin guardar?".
@@ -14,6 +14,13 @@ export interface UnsavedChangesGuard {
   readonly allowNextNavigation: () => void;
 }
 
+/// Si ir de `current` a `next` sale del editor: otra ruta, u otro valor en alguno de sus grupos `searchKeys` de la URL.
+/// Es lo que avisa `onNavigationAttempt`; un editor lo usa también para saber si la navegación en curso es esa salida.
+export function leavesEditor(current: Pick<Location, "pathname" | "search">, next: Pick<Location, "pathname" | "search">, searchKeys?: readonly string[]) {
+  return current.pathname !== next.pathname || (searchKeys?.some((key) =>
+    new URLSearchParams(current.search).get(key) !== new URLSearchParams(next.search).get(key)) ?? false);
+}
+
 /// Frena la salida de una pantalla con cambios sin guardar. Las del router (un enlace, las migas, el menú, el
 /// Atrás del navegador) las frena `useBlocker` y la pantalla pregunta con su `ConfirmDialog`; recargar o
 /// cerrar la pestaña no pasan por el router, así que ahí pregunta el navegador (`useBeforeUnload`).
@@ -25,8 +32,7 @@ export function useUnsavedChangesGuard(isDirty: boolean, searchKeys?: readonly s
 
   const shouldBlock = useCallback<BlockerFunction>(
     ({ currentLocation, nextLocation }) => {
-      const leaving = currentLocation.pathname !== nextLocation.pathname || (searchKeys?.some((key) =>
-        new URLSearchParams(currentLocation.search).get(key) !== new URLSearchParams(nextLocation.search).get(key)) ?? false);
+      const leaving = leavesEditor(currentLocation, nextLocation, searchKeys);
       // Retira operaciones privadas antes de que la navegación continúe o quede bloqueada.
       if (leaving) onNavigationAttempt?.();
       if (allowNextRef.current) {

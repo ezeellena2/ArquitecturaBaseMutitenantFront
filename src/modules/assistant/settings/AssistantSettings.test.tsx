@@ -3,7 +3,7 @@ import { http, HttpResponse } from "msw";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
-import type { UpdateOrganizationAssistantSettingsRequest } from "@/modules/assistant/api/types";
+import type { UpdateAssistantModelRequest, UpdateOrganizationAssistantSettingsRequest, UpdatePlatformAssistantSettingsRequest } from "@/modules/assistant/api/types";
 import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
 import { assistantStateQueryKey } from "../api/assistant";
@@ -260,7 +260,7 @@ describe("configuración real de gestión", () => {
     await act(async () => { release?.(); });
     expect(daily).toHaveValue("77"); expect(invalidate).not.toHaveBeenCalled(); expect(publicCaches(app)).not.toContain(secret);
   });
-  it.each(["edit", "discard", "unmount", "cacheclear", "mutationclear", "revoke", "blocked"] as const)("%s revoca Retry y borra la clave", async (action) => {
+  it.each(["edit", "discard", "unmount", "cacheclear", "mutationclear", "revoke", "blocked", "leave"] as const)("%s revoca Retry y borra la clave", async (action) => {
     let requests = 0;
     server.use(http.put("/api/organization/assistant/settings", () => { requests++; return HttpResponse.error(); }));
     const app = mountSettings(); await ownKey(app); await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
@@ -272,6 +272,13 @@ describe("configuración real de gestión", () => {
     if (action === "mutationclear") act(() => app.client.getMutationCache().clear());
     if (action === "revoke") act(() => app.client.setQueryData(currentUserQueryKey, { ...businessManager, features: [] }));
     if (action === "blocked") { await act(() => app.router.navigate("/cuenta")); expect(await screen.findByRole("dialog", { name: "¿Salir sin guardar?" })).toBeVisible(); }
+    // «Salir sin guardar» completa la salida y desmonta el editor; el `onOpenChange(false)` que le sigue no la deshace.
+    if (action === "leave") {
+      await act(() => app.router.navigate("/cuenta"));
+      await app.user.click(within(await screen.findByRole("dialog", { name: "¿Salir sin guardar?" })).getByRole("button", { name: "Salir sin guardar" }));
+      await waitFor(() => expect(screen.queryByRole("form", { name: "Configuración" })).not.toBeInTheDocument());
+      expect(app.router.state.location.pathname).toBe("/cuenta");
+    }
     await act(async () => { await expect(mutation.execute(mutation.state.variables)).rejects.toMatchObject({ name: "AbortError" }); });
     expect(requests).toBe(1); expect(publicCaches(app)).not.toContain(secret);
   });
@@ -372,5 +379,73 @@ describe("configuración real de gestión", () => {
     const me = kind === "off" ? { ...businessManager, features: [] } : kind === "forbidden" ? { ...businessManager, effectivePermissions: { organization: [], platform: [], companies: {} } } : businessManager;
     mountSettings(me, undefined, kind === "unregistered" ? [] : undefined);
     expect(await screen.findByRole("heading", { name: kind === "forbidden" ? "No tenés permiso para ver esta página" : "No encontramos esta página" })).toBeVisible(); expect(calls).toBe(0);
+  });
+});
+
+// KAN-134: cada intento de salir (otra ruta o `?tab`) cancela las operaciones del editor, aunque la guarda lo frene. El dueño
+// nuevo rige recién al quedarse o al terminar el cambio; mientras tanto no se envía nada.
+describe("el editor al intentar salir", () => {
+  const platformPath = "/plataforma/asistente/configuracion";
+  function platformSaves() {
+    const bodies: UpdatePlatformAssistantSettingsRequest[] = [];
+    server.use(http.put("/api/platform/assistant/settings", async ({ request }) => { bodies.push(await request.json() as UpdatePlatformAssistantSettingsRequest); return HttpResponse.json({ version: 21 }); }));
+    return bodies;
+  }
+  async function mountPlatform(path = platformPath) {
+    const app = mountSettings(platformManager, path);
+    await waitFor(() => expect(screen.getByRole("button", { name: pickerName("Modelo por defecto") })).toHaveTextContent(firstModel.name));
+    return app;
+  }
+
+  // Volver de «Catálogo» a «General», o el enlace del menú a la misma pantalla: cambia `?tab`, pero no la pestaña que se ve.
+  it.each([
+    { from: `${platformPath}?tab=general`, to: platformPath },
+    { from: platformPath, to: `${platformPath}?tab=general` },
+  ])("de $from a $to, sin cambiar la pestaña que se ve, sigue guardando", async ({ from, to }) => {
+    const bodies = platformSaves();
+    const app = await mountPlatform(from);
+    await act(() => app.router.navigate(to));
+    expect(app.router.state.location.pathname + app.router.state.location.search).toBe(to);
+    fireEvent.change(screen.getByRole("textbox", { name: "Consultas por persona por día" }), { target: { value: "75" } });
+    await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(bodies).toHaveLength(1));
+    expect(bodies[0]).toMatchObject({ dailyMessageLimit: 75, version: 20 });
+  });
+  it("con «¿Salir sin guardar?» abierto no envía nada, y al seguir editando guarda", async () => {
+    const bodies = platformSaves();
+    const app = await mountPlatform();
+    fireEvent.change(screen.getByRole("textbox", { name: "Consultas por persona por día" }), { target: { value: "75" } });
+    await act(() => app.router.navigate("/plataforma/mas"));
+    const dialog = await screen.findByRole("dialog", { name: "¿Salir sin guardar?" });
+    fireEvent.submit(screen.getByRole("form", { name: "Configuración", hidden: true }));
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 20)); });
+    expect(app.client.getMutationCache().getAll()).toHaveLength(0); expect(bodies).toHaveLength(0);
+    await app.user.click(within(dialog).getByRole("button", { name: "Seguir editando" }));
+    await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(bodies).toHaveLength(1));
+    expect(bodies[0]).toMatchObject({ dailyMessageLimit: 75, version: 20 });
+  });
+  it("«Salir sin guardar» hacia el catálogo deja guardar un modelo y, de vuelta en General, la configuración", async () => {
+    const bodies = platformSaves(); const models: UpdateAssistantModelRequest[] = [];
+    server.use(http.put(`/api/platform/assistant/models/${firstModel.id}`, async ({ request }) => { models.push(await request.json() as UpdateAssistantModelRequest); return HttpResponse.json({ version: 4 }); }));
+    const app = await mountPlatform();
+    fireEvent.change(screen.getByRole("textbox", { name: "Consultas por persona por día" }), { target: { value: "77" } });
+    await app.user.click(screen.getByRole("tab", { name: /^Catálogo de modelos/ }));
+    await app.user.click(within(await screen.findByRole("dialog", { name: "¿Salir sin guardar?" })).getByRole("button", { name: "Salir sin guardar" }));
+    await waitFor(() => expect(app.router.state.location.search).toBe("?tab=catalog"));
+    (await screen.findByRole("button", { name: `Acciones de ${firstModel.name}` })).focus(); await app.user.keyboard("{Enter}");
+    await app.user.click(await screen.findByRole("menuitem", { name: `Editar ${firstModel.name}` }));
+    const editor = await screen.findByRole("dialog", { name: "Editar modelo" });
+    fireEvent.change(within(editor).getByRole("textbox", { name: "Nombre" }), { target: { value: "Nombre nuevo" } });
+    await app.user.click(within(editor).getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(models).toHaveLength(1));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    await app.user.click(screen.getByRole("tab", { name: "General" }));
+    const daily = await screen.findByRole("textbox", { name: "Consultas por persona por día" });
+    expect(daily).toHaveValue("50");
+    fireEvent.change(daily, { target: { value: "80" } });
+    await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(bodies).toHaveLength(1));
+    expect(bodies[0]).toMatchObject({ dailyMessageLimit: 80, version: 20 });
   });
 });
