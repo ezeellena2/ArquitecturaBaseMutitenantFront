@@ -65,9 +65,6 @@ export function removeMenuOption(menu: readonly WhatsAppBotMenuOption[], target:
   return menu.filter((item, position) => !matchesOption(item, position, target));
 }
 
-/** Una hora del contrato (`TimeOnly`, «09:00:00») tal como llega, o nada si no es texto. */
-export const timeOf = (value: unknown): string | null => typeof value === "string" ? value : null;
-
 function scheduleInput(schedule: WhatsAppBotSchedule): WhatsAppBotScheduleInput {
   return { timeZoneId: schedule.timeZoneId, days: schedule.days.map((day) => ({ day: day.day, from: day.from, to: day.to })) };
 }
@@ -114,9 +111,7 @@ export function optionDetail(option: WhatsAppBotMenuOption, teams: readonly What
 export function scheduleSummary(schedule: WhatsAppBotSchedule, t: TFunction, format: FormatState): string {
   const days = weekDays.flatMap((day) => {
     const found = schedule.days.find((item) => item.day === day);
-    const from = timeOf(found?.from);
-    const to = timeOf(found?.to);
-    return found && from && to ? [{ day, index: weekDays.indexOf(day), from, to }] : [];
+    return found ? [{ day, index: weekDays.indexOf(day), from: found.from, to: found.to }] : [];
   });
   if (days.length === 0) return t("whatsapp:bot.schedule.alwaysClosed");
   const groups: (typeof days)[] = [];

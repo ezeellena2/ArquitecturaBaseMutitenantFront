@@ -34955,16 +34955,16 @@ export interface components {
         WhatsAppBotScheduleDay: {
             day: components["schemas"]["DayOfWeek"];
             /** Format: time */
-            from: unknown;
+            from: string;
             /** Format: time */
-            to: unknown;
+            to: string;
         };
         WhatsAppBotScheduleDayInput: {
             day?: null | components["schemas"]["DayOfWeek"];
             /** Format: time */
-            from?: unknown;
+            from?: null | string;
             /** Format: time */
-            to?: unknown;
+            to?: null | string;
         };
         WhatsAppBotScheduleInput: {
             timeZoneId?: null | string;
