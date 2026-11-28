@@ -56,7 +56,9 @@ export function useCatalogProposal(editor: CatalogEditor, { forThisCatalog, targ
   const savedFields = saved?.fields;
   const fields = useMemo(() => catalogProposalFields(valueType, savedFields ?? []), [valueType, savedFields]);
   const toRows = useMemo(() => catalogProposalRowsOf(savedFields ?? []), [savedFields]);
-  const proposal = useAssistantProposal(catalogProposalAction, toRows, base, fields);
+  // `useCatalogProposalTargets` (en `SavedCatalogEditor`) ya la pidió al abrir y la sigue mirando: el editor, que se monta
+  // con la ficha leída, no la vuelve a pedir.
+  const proposal = useAssistantProposal(catalogProposalAction, toRows, base, fields, { readOnMount: false });
   const draft = useMemo(() => proposal.status === "ready" && touched ? catalogProposalDraft(proposal.formValues, touched, valueType) : undefined,
     [proposal, touched, valueType]);
   const proposing = forThisCatalog && proposal.status === "ready" && draft ? { ...proposal, draft } : undefined;
