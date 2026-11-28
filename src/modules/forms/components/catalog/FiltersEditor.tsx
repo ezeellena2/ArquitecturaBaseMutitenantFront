@@ -269,7 +269,7 @@ function EditConditionDialog({ filters, initial, returnFocusTo, onClose, onDone 
       </DialogFooter>
     </DialogContent> : <DialogContent aria-describedby={undefined} onCloseAutoFocus={restoreFocus}>
       <DialogHeader><DialogTitle>{t("forms:catalog.filters.editTitle")}</DialogTitle></DialogHeader>
-      <DialogBody className="grid gap-3.5">
+      <DialogBody>
         <ConditionFields filters={filters} condition={condition} editable labeled invalid={false} onChange={change} onColumnChange={question.ask} />
       </DialogBody>
       <DialogFooter>

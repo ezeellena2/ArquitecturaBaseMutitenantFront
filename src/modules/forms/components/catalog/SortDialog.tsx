@@ -49,7 +49,7 @@ function SortDialogContent({ initial, fields, returnFocusTo, title, onCancel, on
   const restoreFocus = useRestoreFocusOnClose(true, returnFocusTo);
   return <DialogContent size="sm" aria-describedby={undefined} onCloseAutoFocus={restoreFocus}>
     <DialogHeader><DialogTitle>{title}</DialogTitle></DialogHeader>
-    <DialogBody className="grid gap-3.5">
+    <DialogBody>
       <FormField label={t("forms:catalog.sort.column")}>
         <Picker value={column} onChange={setColumn} options={options} />
       </FormField>
