@@ -1,11 +1,11 @@
 import { useQueryUpdate } from "@/shared/hooks/useQueryUpdate";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
+import { hashKey, useQuery, useQueryClient } from "@tanstack/react-query";
+import { startTransition, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { Plus } from "lucide-react";
 import { Controller, useWatch } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
-import { useNavigation, useSearchParams } from "react-router";
+import { useLocation, useNavigation, useSearchParams } from "react-router";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { ApiError } from "@/shared/api/ApiError";
 import { AddLoginMethodDialog } from "@/shared/account/AddLoginMethodDialog";
@@ -16,6 +16,7 @@ import type { AssistantModelPriceResponse, UpdateOrganizationAssistantSettingsRe
 import { useFormat } from "@/shared/format/useFormat";
 import { useEditForm } from "@/shared/hooks/useEditForm";
 import { useEditPage } from "@/shared/hooks/useEditPage";
+import { leavesEditor } from "@/shared/hooks/useUnsavedChangesGuard";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Button } from "@/shared/ui/button";
 import { CheckboxField } from "@/shared/ui/CheckboxField";
@@ -53,6 +54,8 @@ const fieldMap: Record<string, keyof SettingsValues> = { mode: "mode", modelId: 
 const bandIssues: Readonly<Record<string, string>> = { "Assistant.Provider.Limited": "limited", "Assistant.Provider.Unavailable": "unavailable", "Assistant.Provider.PlatformUnavailable": "platformUnavailable" };
 const keyIssues: Readonly<Record<string, string>> = { "Assistant.Provider.CredentialRejected": "credentialRejected", "Assistant.Provider.KeyUnreadable": "keyUnreadable" };
 type SettingsOperation = { request: UpdateOrganizationAssistantSettingsRequest | UpdatePlatformAssistantSettingsRequest; values: SettingsValues; read: SettingsRead };
+/// La señal del editor mientras su salida está frenada o en curso: ya cancelada, así nada nuevo se envía ni se adopta.
+const cancelledOwner = AbortSignal.abort();
 
 export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
   me: MeResponse; settings: SettingsRead; loadError: unknown; reload: () => Promise<SettingsRead | undefined>;
@@ -61,7 +64,7 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
   const platform = "defaultModelId" in settings;
   const scope = { access: me.access, tenantId: me.activeTenantId ?? null, userId: me.id };
   const settingsKey = assistantSettingsKey(scope);
-  const navigation = useNavigation();
+  const navigation = useNavigation(); const location = useLocation();
   const [navigationOwner, setNavigationOwner] = useState(() => new AbortController());
   const [params] = useSearchParams();
   const updateQuery = useQueryUpdate(); const tab = platform && params.get("tab") === "catalog" ? "catalog" : "general";
@@ -81,17 +84,23 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
   const [info, setInfo] = useState<"ownKey" | "limits" | "budget" | null>(null);
   // Version es xmin: token opaco. Sólo guardamos tokens sustituidos, no lecturas históricas.
   const [ownRead, setOwnRead] = useState<{ replacedVersions: ReadonlySet<SettingsRead["version"]>; saved: SettingsRead } | null>(null);
-  if (ownRead && settings.version === ownRead.saved.version && settings !== ownRead.saved) {
-    setOwnRead({ ...ownRead, saved: settings });
-  }
+  // La relectura con la versión propia es lo guardado, con los valores efectivos del servidor: se deriva en el render y se
+  // guarda al llegar a la caché, no en el render. Así una lectura tardía con una versión reemplazada vuelve a ella, no a lo enviado.
+  const ownSaved = ownRead && settings.version === ownRead.saved.version ? settings : ownRead?.saved;
+  const settingsHash = hashKey(settingsKey);
+  useEffect(() => client.getQueryCache().subscribe(({ type, query }) => {
+    const read = query.state.data as SettingsRead | undefined;
+    if (type !== "updated" || query.queryHash !== settingsHash || !read) return;
+    setOwnRead((previous) => previous && previous.saved.version === read.version && previous.saved !== read ? { ...previous, saved: read } : previous);
+  }), [client, settingsHash]);
   const confirmOwnRead = useEffectEvent(() => {
-    if (ownRead?.saved !== settings) return;
+    if (ownSaved !== settings) return;
     // El mismo token confirma valores efectivos del servidor, conservando cualquier edición nueva.
     wrote(settings.version, settings.version, settings);
   });
   useEffect(() => { confirmOwnRead(); }, [settings, ownRead?.saved.version]);
   const revision = useRef(0);
-  const keyRead = ownRead?.saved ?? settings;
+  const keyRead = ownSaved ?? settings;
   const savedHasKey = keyRead.hasKey;
   const modeChanged = !platform && "mode" in keyRead && values.mode !== keyRead.mode;
   // Un proveedor guardado que esta versión no conoce deja la conexión en pausa: se elige otro, con su clave y su modelo.
@@ -110,7 +119,16 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
     if ("defaultModelId" in live) return true;
     return (sent?.values.mode ?? form.getValues("mode")) !== "OwnKey" || (live.allowOwnKey && live.hasAlertRecipient);
   }
-  const { password, pending, submit: sendSettings, abandon, eligible } = usePrivateSettingsOperation<SettingsOperation>({ scope, cancellationSignal: navigationOwner.signal, queryRoot: settingsKey, allowed: policyAllows,
+  const edit = useEditPage({ isDirty: form.formState.isDirty, error: failure, searchKeys: tabKeys, onSeeNew: () => { void seeNew(); }, onContinueEditing: () => { changed(); },
+    // Cancela al dueño antes de que la guarda decida la salida y, en el mismo aviso, arma el que sigue dentro de la transición
+    // del router: se pinta junto con el bloqueo o el cambio, nunca antes con la salida todavía sin frenar y la señal viva.
+    onNavigationAttempt: () => { revision.current++; navigationOwner.abort(); startTransition(() => setNavigationOwner(new AbortController())); },
+  });
+  // El dueño nuevo rige recién al quedarse o al terminar el cambio de pestaña: mientras la salida está frenada o en curso,
+  // el editor y su diálogo de modelos siguen cancelados (formularios.md).
+  const leaving = edit.isBlocked || (navigation.state !== "idle" && leavesEditor(location, navigation.location, tabKeys));
+  const cancellationSignal = leaving ? cancelledOwner : navigationOwner.signal;
+  const { password, pending, submit: sendSettings, abandon, eligible } = usePrivateSettingsOperation<SettingsOperation>({ scope, cancellationSignal, queryRoot: settingsKey, allowed: policyAllows,
     execute: (sent, key, signal) => updateAssistantSettings(scope, sent.request, key, signal),
     success: (sent, response) => {
       // La respuesta propia fija la base ANTES del refetch. No se adopta una versión ajena.
@@ -145,7 +163,7 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
   function adoptRead(read: SettingsRead) {
     // Un GET intercalado puede traer cualquiera de las versiones que ya reemplazamos.
     if (ownRead && ownRead.saved.version === read.version) { setOwnRead({ ...ownRead, saved: read }); resetTo(read); }
-    else if (ownRead?.replacedVersions.has(read.version)) resetTo(ownRead.saved);
+    else if (ownRead?.replacedVersions.has(read.version)) resetTo(ownSaved ?? ownRead.saved);
     else { setOwnRead(null); resetTo(read); }
   }
   function discard() {
@@ -162,12 +180,6 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
     const fresh = await reload();
     if (!eligible() || at !== revision.current || !fresh) return;
     adoptRead(fresh); setChangingKey(false); resetFields();
-  }
-  const edit = useEditPage({ isDirty: form.formState.isDirty, error: failure, searchKeys: tabKeys, onSeeNew: () => { void seeNew(); }, onContinueEditing: () => { changed(); },
-    onNavigationAttempt: () => { revision.current++; navigationOwner.abort(); },
-  });
-  if (!edit.isBlocked && navigation.state === "idle" && navigationOwner.signal.aborted) {
-    setNavigationOwner(new AbortController());
   }
   function submit(event: React.FormEvent<HTMLFormElement>) {
     const at = revision.current;
@@ -192,7 +204,7 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
         ? { defaultModelId: sent.modelId, allowedModelIds: [...sent.allowedModelIds], effort: sent.effort, dailyMessageLimit: sent.dailyMessageLimit, monthlyOrganizationBudget: sent.monthlyBudget, personalEnabled: sent.personalEnabled, retentionDays: sent.retentionDays, keyAction, apiKey, version }
         : { mode: sent.mode, modelId: sent.modelId, effort: sent.effort, ...(sent.mode === "OwnKey" ? { dailyMessageLimit: sent.dailyMessageLimit, monthlyBudget: sent.monthlyBudget } : {}), keyAction, apiKey, version };
       // Congela también la metadata confirmada (hasKey/suffix) de la versión editada.
-      sendSettings({ request, values: sent, read: ownRead && ownRead.saved.version === version ? ownRead.saved : settings });
+      sendSettings({ request, values: sent, read: ownSaved && ownSaved.version === version ? ownSaved : settings });
     })(event);
   }
   const errors = form.formState.errors;
@@ -276,7 +288,7 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
     {addEmailOpen ? <AddLoginMethodDialog open onOpenChange={setAddEmailOpen} onComplete={() => { void client.invalidateQueries({ queryKey: settingsKey }); }} /> : null}
     {info ? <SettingsInfo title={t(info === "ownKey" ? "assistant:settings.mode" : info === "budget" ? "assistant:settings.monthlyBudget" : "assistant:settings.limits")}
       description={t(info === "ownKey" ? "assistant:settings.ownKeyUnavailable" : info === "budget" ? "assistant:settings.platformBudget" : "assistant:settings.platformLimits", { organization: activeOrganization(me)?.name })} onClose={() => setInfo(null)} /> : null}
-    {modelDialog && platform ? <ModelEditorDialog scope={scope} cancellationSignal={navigationOwner.signal} model={modelDialog.model} currency={settings.monthlyOrganizationBudget.currency} trigger={modelDialog.trigger} onClose={() => setModelDialog(null)} /> : null}
+    {modelDialog && platform ? <ModelEditorDialog scope={scope} cancellationSignal={cancellationSignal} model={modelDialog.model} currency={settings.monthlyOrganizationBudget.currency} trigger={modelDialog.trigger} onClose={() => setModelDialog(null)} /> : null}
   </>;
 }
 

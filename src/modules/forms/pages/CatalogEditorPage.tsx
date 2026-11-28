@@ -1,9 +1,8 @@
-import { useQueryClient, type QueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { Ban, RotateCcw } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router";
-import { toast } from "sonner";
 import { actionErrorMessage, isNotFoundError } from "@/shared/api/errorMessage";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { AssistantProposalChangesSection, AssistantProposalMark } from "@/shared/assistant-actions";
@@ -27,6 +26,7 @@ import { NotFoundPage } from "@/shared/ui/NotFoundPage";
 import { Page } from "@/shared/ui/Page";
 import { ReadOnlyField } from "@/shared/ui/ReadOnlyField";
 import { Section, SectionFields } from "@/shared/ui/Section";
+import { toastSuccess } from "@/shared/ui/sonner";
 import { Spinner } from "@/shared/ui/Spinner";
 import { Textarea } from "@/shared/ui/textarea";
 import { homeOf } from "@/tenancy/access";
@@ -42,10 +42,11 @@ import { ImportDialog } from "../components/catalog/ImportDialog";
 import { OptionsSection } from "../components/catalog/OptionsSection";
 import { PresentationEditor } from "../components/catalog/PresentationEditor";
 import { catalogFieldErrors, isCatalogConflict } from "../errors";
+import { catalogQueryOptions } from "../hooks/useCatalogData";
 import { useCatalogEditor, type CatalogEditor, type CatalogSaveExtra } from "../hooks/useCatalogEditor";
 import { useCatalogFieldSources } from "../hooks/useCatalogFieldSources";
 import { useCatalogFilters, type CatalogFilters } from "../hooks/useCatalogFilters";
-import { useCatalogProposal, useCatalogProposalTargets } from "../hooks/useCatalogProposal";
+import { useCatalogProposal, useCatalogProposalTargets, type CatalogProposalTargets } from "../hooks/useCatalogProposal";
 import { useOptionsActions } from "../hooks/useOptionsActions";
 import { catalogLimits } from "../lib/catalogLimits";
 import { draftPlaceText, presentedOption, type PresentationSource } from "../lib/catalogPresentation";
@@ -153,12 +154,29 @@ function CatalogColumns({ phone, options, filters, editable, below, children }: 
   </div>;
 }
 
+/**
+ * Uno guardado: primero su ficha, y el editor se arma con ella ya leída, así guarda con la versión de esa lectura aunque la
+ * ficha se relea en el fondo (concurrencia, como el formulario de `useEditForm`). Solo sin nada que mostrar, su 404 o su error:
+ * si falla una relectura, la ficha sigue a la vista (errores).
+ */
 function SavedCatalogEditor({ id }: { id: string }) {
+  const { t } = useTranslation("forms");
+  const catalog = useQuery(catalogQueryOptions(id));
+  // La propuesta del asistente va antes del editor: las opciones guardadas que toca llegan al borrador por su consulta.
+  const targets = useCatalogProposalTargets(id);
+  if (catalog.isPending) return <CatalogLoading id={id} />;
+  if (!catalog.data) {
+    return isNotFoundError(catalog.error)
+      ? <NotFoundPage homePath={homeOf("business")} screen={t("forms:catalog.screen")} back={back(t)} />
+      : <LoadErrorPage onRetry={() => { void catalog.refetch(); }} screen={t("forms:catalog.screen")} back={back(t)} />;
+  }
+  return <LoadedCatalogEditor id={id} targets={targets} />;
+}
+
+function LoadedCatalogEditor({ id, targets }: { id: string; targets: CatalogProposalTargets }) {
   const { t } = useTranslation(["forms", "common", "errors"]);
   const format = useFormat();
   const { phone } = useAppChrome();
-  // La propuesta del asistente va antes del editor: las opciones guardadas que toca llegan al borrador por su consulta.
-  const targets = useCatalogProposalTargets(id);
   const editor = useCatalogEditor(id, { extraRows: targets.rows });
   // Las migas terminan en el nombre del catálogo, como en Rol y Usuario.
   useBreadcrumbLeaf(editor.saved?.name);
@@ -187,13 +205,8 @@ function SavedCatalogEditor({ id }: { id: string }) {
     errorMessage: (error) => shownInPlace(error) ? null : actionErrorMessage(error, t),
   });
 
-  if (editor.catalog.isPending) return <CatalogLoading id={id} />;
-  // Solo sin nada que mostrar: si falla una relectura, la ficha sigue a la vista (errores).
-  if (!saved) {
-    return isNotFoundError(editor.catalog.error)
-      ? <NotFoundPage homePath={homeOf("business")} screen={t("forms:catalog.screen")} back={back(t)} />
-      : <LoadErrorPage onRetry={() => { void editor.catalog.refetch(); }} screen={t("forms:catalog.screen")} back={back(t)} />;
-  }
+  // La ficha ya está leída: sin ella, `SavedCatalogEditor` muestra la carga o su error.
+  if (!saved) return null;
 
   const editable = saved.canManage && saved.isActive;
   const manual = saved.source === "Manual";
@@ -207,7 +220,7 @@ function SavedCatalogEditor({ id }: { id: string }) {
   const savedWith = (message: string) => {
     const markApplied = proposal.markApplied;
     return (version: number) => {
-      toast.success(message);
+      toastSuccess(message);
       if (markApplied) void markApplied(version);
     };
   };
@@ -346,7 +359,7 @@ function NewCatalogEditor() {
     create.mutate({ name: editor.name, description: editor.description.trim() || null, source: origin.source, valueType: origin.valueType, items,
       ...(manual ? editor.fieldsRequest() : filters.request()) }, {
       onSuccess: (result) => {
-        toast.success(t("forms:catalog.saved"));
+        toastSuccess(t("forms:catalog.saved"));
         void queryClient.invalidateQueries({ queryKey: catalogsQueryRoot });
         edit.allowNextNavigation();
         void navigate(`${catalogsPath}/${result.catalog.id}`, { replace: true });

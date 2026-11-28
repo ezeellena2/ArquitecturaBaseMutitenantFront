@@ -1050,3 +1050,47 @@ describe("CatalogEditorPage, quick wins Tanda 2 (KAN-137, KAN-153, KAN-154, KAN-
     }
   });
 });
+
+describe("CatalogEditorPage, la versión con la que se guarda (concurrencia, KAN-134)", () => {
+  const conflict = () => HttpResponse.json({ code: "General.ConcurrencyConflict", status: 409, title: "Conflict" }, { status: 409 });
+
+  it("una relectura de fondo con otra versión no cambia la versión del guardado: va la de la lectura con la que arrancó y el servidor da 409", async () => {
+    let currentVersion = 7;
+    serve({ put: () => puts.length === 1 ? conflict() : HttpResponse.json({ version: 9, itemIdentityMap: [] }) });
+    server.use(http.get(`${base}/c-motivos`, () => HttpResponse.json(catalog({ version: currentVersion, ...(currentVersion === 8 ? { modifiedBy: "Laura Ríos" } : {}) }))));
+    const { user, client } = await openEditor();
+
+    // Otra persona guarda y la ficha se relee en el fondo (al volver a la pestaña, por ejemplo).
+    currentVersion = 8;
+    await client.refetchQueries({ queryKey: catalogQueryKey("c-motivos") });
+    await user.clear(textbox("Texto de Seguimiento"));
+    await user.paste("Seguimiento programado");
+    await user.click(saveButton());
+    const review = await screen.findByRole("dialog", { name: "Otra persona guardó el catálogo" });
+    expect(puts.map((put) => put.version)).toEqual([7]);
+
+    // «Ver lo nuevo» suelta lo escrito y el siguiente guardado va con la versión nueva.
+    await user.click(within(review).getByRole("button", { name: "Ver lo nuevo" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    await user.clear(textbox("Texto de Seguimiento"));
+    await user.paste("Seguimiento mensual");
+    await user.click(saveButton());
+    expect(await screen.findByText("Guardamos el catálogo.")).toBeVisible();
+    expect(puts.map((put) => put.version)).toEqual([7, 8]);
+  });
+
+  it("si la ficha no se pudo leer, «Reintentar» arma el editor con lo leído y guarda con su versión", async () => {
+    let reads = 0;
+    server.use(http.get(`${base}/c-motivos`, () => reads++ === 0
+      ? HttpResponse.json({ status: 500, title: "Server Error" }, { status: 500 }) : HttpResponse.json(catalog())));
+    const { user } = mountForms(formsOwner, path);
+    expect(await screen.findByText("No pudimos abrir esta pantalla")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Reintentar" }));
+    const field = await screen.findByRole("textbox", { name: "Texto de Seguimiento" });
+    await user.clear(field);
+    await user.paste("Seguimiento programado");
+    await user.click(saveButton());
+    await waitFor(() => expect(puts).toHaveLength(1));
+    expect(puts[0].version).toBe(7);
+  });
+});

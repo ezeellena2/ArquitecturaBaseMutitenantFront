@@ -19,7 +19,9 @@ export const catalogQueryOptions = (id: string | undefined) => queryOptions({
  * su error en su lugar, con «Reintentar».
  */
 export function useCatalogData(id: string | undefined) {
-  const catalog = useQuery(catalogQueryOptions(id));
+  // El editor de uno guardado se arma con la ficha ya leída por `SavedCatalogEditor`, que la sigue mirando y la relee como
+  // siempre: al montarse no la vuelve a pedir, así arranca con la lectura que se vio (concurrencia).
+  const catalog = useQuery({ ...catalogQueryOptions(id), refetchOnMount: false });
   const saved = catalog.data;
 
   const [page, setPage] = useState(1);

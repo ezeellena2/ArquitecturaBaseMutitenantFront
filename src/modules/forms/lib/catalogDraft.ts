@@ -8,7 +8,7 @@ import type {
   FormCatalogValueType,
 } from "../api/types";
 import { catalogLimits } from "./catalogLimits";
-import { displayValue, fieldDraftValue, readFieldValue, readValue, sameText, type FieldValue } from "./catalogValues";
+import { displayValue, fieldDraftValue, readFieldValue, readValue, textKey, type FieldValue } from "./catalogValues";
 
 // El borrador de un catálogo a mano como dato (C3): lo que se cambió de cada opción guardada, las nuevas, las que se borran
 // al guardar, los movimientos y el orden pendientes. De acá salen las filas de la tabla, con sus errores, y lo que viaja en
@@ -125,6 +125,21 @@ export function savedRowOf(input: Pick<RowsInput, "pageRows" | "extraRows">, key
 }
 
 /**
+ * De cada texto o código (`textKey`), las dos primeras filas que lo tienen, en el orden de la tabla: alcanza para encontrar, de
+ * una fila, la primera otra que lo repite.
+ */
+function firstTwoBy<T>(items: readonly T[], valueOf: (item: T) => string): Map<string, T[]> {
+  const index = new Map<string, T[]>();
+  for (const item of items) {
+    const key = textKey(valueOf(item));
+    const found = index.get(key);
+    if (!found) index.set(key, [item]);
+    else if (found.length < 2) found.push(item);
+  }
+  return index;
+}
+
+/**
  * Las filas de la tabla: la página en el orden pendiente, las de otras páginas que el borrador toca y las nuevas. Cada una con
  * todos sus errores (`problems`, lo que frena el guardado) y los que se ven (`errors`).
  */
@@ -134,14 +149,21 @@ export function catalogRows(input: RowsInput): (CatalogRowView & { readonly prob
   const writable = input.writableFields ?? fields;
   const ordered = [...pageRows].sort((a, b) => positionOf(state, a) - positionOf(state, b));
   const byPosition = new Map(ordered.map((row) => [positionOf(state, row), row]));
+  const onPage = new Set(pageRows.map((row) => row.id));
   const draftOf = (row: FormCatalogItemRow): ItemDraft => withEdits(savedDraft(row, valueType, format, fields), state.edits[row.id]);
-  const elsewhere = extraRows.filter((row) => !pageRows.some((item) => item.id === row.id) && (state.edits[row.id] || state.deletes.has(row.id)));
+  const elsewhere = extraRows.filter((row) => !onPage.has(row.id) && (state.edits[row.id] || state.deletes.has(row.id)));
   const visible = [
     ...ordered.map((row) => ({ key: row.id, row, draft: draftOf(row) })),
     ...elsewhere.map((row) => ({ key: row.id, row, draft: draftOf(row) })),
     ...state.added.map((item) => ({ key: item.localId, row: undefined, draft: item as ItemDraft })),
   ];
-  const others = (key: string) => visible.filter((item) => item.key !== key && !state.deletes.has(item.key));
+  // Las que quedan (sin las que se borran al guardar), por código y por texto, en una sola pasada: cada fila busca su repetida
+  // en el mapa y no en todas las demás, que con cada tecla crecía con el cuadrado de las filas (KAN-106).
+  const remaining = visible.filter((item) => !state.deletes.has(item.key));
+  const byCode = firstTwoBy(remaining, (item) => item.draft.code);
+  const byText = firstTwoBy(remaining, (item) => item.draft.text);
+  /** La primera otra que queda, en el orden de la tabla, con el mismo código o texto (`sameText`). */
+  const otherWith = (index: Map<string, typeof visible>, value: string, key: string) => index.get(textKey(value))?.find((item) => item.key !== key);
 
   function problemsOf(key: string, row: FormCatalogItemRow | undefined, draft: ItemDraft): RowError {
     const errors: RowError = {};
@@ -151,7 +173,7 @@ export function catalogRows(input: RowsInput): (CatalogRowView & { readonly prob
     // El código repetido se marca en la opción que lo escribió (una nueva o con el código cambiado), no en la guardada que ya
     // lo tenía, como lo marca el servidor: el modal se abre en ella (117).
     if (draft.code.trim() && (!row || state.edits[key]?.code !== undefined)) {
-      const other = others(key).find((item) => sameText(item.draft.code, draft.code));
+      const other = otherWith(byCode, draft.code, key);
       if (other?.row) errors.code ??= t("forms:catalog.errors.duplicateCode", { n: positionOf(state, other.row) });
     }
     // En un catálogo tipado, toda opción lleva su valor; uno guardado que no se tocó ya es canónico.
@@ -172,10 +194,10 @@ export function catalogRows(input: RowsInput): (CatalogRowView & { readonly prob
   return visible.map(({ key, row, draft }) => {
     const pendingDelete = state.deletes.has(key);
     const touched = !row || state.edits[key]?.text !== undefined;
-    const textRepeated = touched ? draft.text.trim() !== "" && others(key).some((item) => sameText(item.draft.text, draft.text)) : row.textRepeated;
+    const textRepeated = touched ? draft.text.trim() !== "" && otherWith(byText, draft.text, key) !== undefined : row.textRepeated;
     const neighbor = (offset: number) => row ? byPosition.get(positionOf(state, row) + offset) : undefined;
     // Una de otra página se mueve en la suya.
-    const movable = row !== undefined && pageRows.includes(row) && !pendingDelete && state.deletes.size === 0;
+    const movable = row !== undefined && onPage.has(row.id) && !pendingDelete && state.deletes.size === 0;
     const server = { ...input.invalidValues?.[key], ...state.serverErrors[key] };
     const problems = { ...problemsOf(key, row, draft), ...server };
     return {

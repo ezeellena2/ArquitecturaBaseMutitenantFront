@@ -1,5 +1,6 @@
 import { NumberAmbiguousError } from "@/shared/format/parsers";
 import type { FormatState } from "@/shared/format/useFormat";
+import { stripDiacritics } from "@/shared/lib/text";
 import type { FormCatalogFieldType, FormCatalogValueType } from "../api/types";
 
 /**
@@ -90,12 +91,14 @@ export function fieldDraftText(value: FieldValue, type: FormCatalogFieldType, fo
   return fieldValueText(read.canonical, type, format, sourceText);
 }
 
+/** Lo que se compara de un texto o un código (`sameText`): con esto se cuentan los repetidos de una sola pasada. */
+export const textKey = (value: string) => value.trim().toLocaleLowerCase();
 /** Dos textos o dos códigos iguales, sin mirar mayúsculas ni espacios de los costados. */
-export const sameText = (a: string, b: string) => a.trim().toLocaleLowerCase() === b.trim().toLocaleLowerCase();
+export const sameText = (a: string, b: string) => textKey(a) === textKey(b);
 
 /** «Seguimiento» → SEG; «Gran Buenos Aires» → GBA: las iniciales con tres palabras o más, y si no, las tres primeras letras. */
 export function codeFromText(text: string): string {
-  const words = text.normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().match(/[A-Z0-9]+/g) ?? [];
+  const words = stripDiacritics(text).toUpperCase().match(/[A-Z0-9]+/g) ?? [];
   if (words.length >= 3) return words.slice(0, 3).map((word) => word[0]).join("");
   return (words[0] ?? "").slice(0, 3);
 }

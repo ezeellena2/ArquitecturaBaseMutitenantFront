@@ -1,5 +1,6 @@
 import { validationConstraints } from "@/shared/api/generated/validation";
 import type { FormatState } from "@/shared/format/useFormat";
+import { stripDiacritics } from "@/shared/lib/text";
 import type {
   FormCatalogFieldDetail, FormCatalogFieldIdentity, FormCatalogFieldInput, FormCatalogFieldType, FormCatalogItemSortInput, FormCatalogPresentationDetail,
   FormCatalogValueType,
@@ -142,10 +143,11 @@ const fit = (key: string, suffix: string) => key.slice(0, catalogFieldLimits.key
 /**
  * La clave que nace del nombre, como la arma el servidor (`FormCatalogField.KeyFromName`): en minúsculas, sin acentos y con
  * `_` en lugar de lo demás, hasta 40. Sin letras ni números da «campo», y la que empieza con un número lleva «campo_» delante.
+ * Las minúsculas no dependen del idioma del navegador, como `ToLowerInvariant` del servidor.
  */
 export function keyFromName(name: string): string {
   let key = "";
-  for (const character of name.trim().normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()) {
+  for (const character of stripDiacritics(name.trim()).toLowerCase()) {
     if (/[a-z0-9]/.test(character)) key += character;
     else if (key.length > 0 && !key.endsWith("_")) key += "_";
   }

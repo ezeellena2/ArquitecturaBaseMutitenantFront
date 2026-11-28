@@ -6,6 +6,7 @@ import {
   assistantActionKey, assistantProposalParam, useAssistantProposal, useAssistantProposalFieldReview, useAssistantProposalQuery,
   useDropAssistantProposal, useLoadAssistantProposalOnce, type AssistantProposalChangeItem, type AssistantProposalChangeRow,
 } from "@/shared/assistant-actions";
+import { capitalize } from "@/shared/lib/text";
 import { catalogProposalTargetsQueryKey, fetchCatalogItems } from "../api/catalogs";
 import {
   catalogProposalAction, catalogProposalBase, catalogProposalDraft, catalogProposalFields, catalogProposalRowsOf, catalogProposalTargets,
@@ -55,7 +56,9 @@ export function useCatalogProposal(editor: CatalogEditor, { forThisCatalog, targ
   const savedFields = saved?.fields;
   const fields = useMemo(() => catalogProposalFields(valueType, savedFields ?? []), [valueType, savedFields]);
   const toRows = useMemo(() => catalogProposalRowsOf(savedFields ?? []), [savedFields]);
-  const proposal = useAssistantProposal(catalogProposalAction, toRows, base, fields);
+  // `useCatalogProposalTargets` (en `SavedCatalogEditor`) ya la pidió al abrir y la sigue mirando: el editor, que se monta
+  // con la ficha leída, no la vuelve a pedir.
+  const proposal = useAssistantProposal(catalogProposalAction, toRows, base, fields, { readOnMount: false });
   const draft = useMemo(() => proposal.status === "ready" && touched ? catalogProposalDraft(proposal.formValues, touched, valueType) : undefined,
     [proposal, touched, valueType]);
   const proposing = forThisCatalog && proposal.status === "ready" && draft ? { ...proposal, draft } : undefined;
@@ -80,7 +83,7 @@ export function useCatalogProposal(editor: CatalogEditor, { forThisCatalog, targ
   ];
   const changedLabel = (row: CatalogRowView) => {
     const sentence = t("forms:catalog.proposal.changed", { fields: changedNames(row), option: savedText(row) });
-    return sentence.charAt(0).toLocaleUpperCase() + sentence.slice(1);
+    return capitalize(sentence);
   };
   const item = (row: CatalogRowView, label: string): AssistantProposalChangeItem => ({ key: row.key, label, review: Boolean(doubtOf(row)) });
   // «Lo que cambia», sobre lo guardado y con lo que se va a mandar: lo propuesto y lo que la persona cambie después.

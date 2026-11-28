@@ -1,6 +1,12 @@
-function sanitizeFileName(name: string, fallback: string): string {
+/// Lo que el navegador no acepta en el nombre de un archivo (los caracteres de control y las barras) pasa a `_`.
+function sanitizeFileName(name: string, fallback = ""): string {
   const cleaned = Array.from(name.trim(), (char) => (char.charCodeAt(0) < 32 || char === "/" || char === "\\" ? "_" : char)).join("");
   return cleaned || fallback;
+}
+
+export interface SaveFileOptions {
+  /// Con la señal abortada no se descarga nada; si se aborta después, la URL del Blob se libera enseguida, sin esperar el plazo.
+  readonly signal?: AbortSignal;
 }
 
 function decodeRfc5987(value: string): string | null {
@@ -28,25 +34,40 @@ export function contentDispositionFileName(disposition: string | null | undefine
   return fallback;
 }
 
-/// Guarda en el equipo un archivo armado en el navegador, con el nombre que se le da y sin abrirlo en otra pestaña (como
-/// `saveResponseAs` de WhatsApp). El enlace temporal desaparece enseguida; la URL del Blob se libera después de un plazo
-/// acotado, porque Firefox y Safari la leen después del clic.
-export function saveBlobAs(blob: Blob, name: string): void {
+/// Guarda en el equipo un archivo armado en el navegador, con el nombre que se le da (limpio) y sin abrirlo en otra pestaña.
+/// El enlace temporal desaparece enseguida; la URL del Blob se libera después de un plazo acotado, porque Firefox y Safari la
+/// leen después del clic, o antes si la señal se aborta o el clic falla.
+export function saveBlobAs(blob: Blob, name: string, { signal }: SaveFileOptions = {}): void {
+  signal?.throwIfAborted();
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let released = false;
+  let handedOff = false;
+  const release = () => {
+    if (released) return;
+    released = true;
+    clearTimeout(timer);
+    signal?.removeEventListener("abort", release);
+    URL.revokeObjectURL(url);
+  };
   try {
     anchor.href = url;
-    anchor.download = name;
+    anchor.download = sanitizeFileName(name);
     document.body.append(anchor);
+    signal?.addEventListener("abort", release, { once: true });
     anchor.click();
+    signal?.throwIfAborted();
+    timer = setTimeout(release, 60_000);
+    handedOff = true;
   } finally {
     anchor.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    if (!handedOff) release();
   }
 }
 
 /// Guarda un binario devuelto por la API con el nombre de `Content-Disposition` (o `fallback` si no viene).
-export async function saveResponseAs(response: Response, fallback: string): Promise<void> {
+export async function saveResponseAs(response: Response, fallback: string, options?: SaveFileOptions): Promise<void> {
   const name = contentDispositionFileName(response.headers.get("content-disposition"), fallback);
-  saveBlobAs(await response.blob(), name);
+  saveBlobAs(await response.blob(), name, options);
 }
