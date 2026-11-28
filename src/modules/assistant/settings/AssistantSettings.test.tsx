@@ -154,6 +154,28 @@ describe("configuración real de gestión", () => {
       expect(sent[1]).toMatchObject({ version: 11, monthlyBudget: { amount: 125, currency: "USD" }, keyAction: "keep" });
     }
   });
+  // KAN-134: la relectura confirmada se guarda al llegar a la caché, sin setState en el render; una lectura tardía con la
+  // versión que se reemplazó no la borra.
+  it("una lectura tardía con la versión reemplazada no olvida lo que confirmó el servidor: descartar vuelve a eso", async () => {
+    const initial = { ...organizationSettings(), mode: "OwnKey" as const };
+    settingsHandlers(initial);
+    const sent: UpdateOrganizationAssistantSettingsRequest[] = [];
+    server.use(http.get("/api/organization/assistant/settings", () => HttpResponse.json({ ...initial, version: sent.length ? 11 : 10 })),
+      http.put("/api/organization/assistant/settings", async ({ request }) => { sent.push(await request.json() as UpdateOrganizationAssistantSettingsRequest); return HttpResponse.json({ version: 11 }); }));
+    const app = mountSettings();
+    await waitFor(() => expect(screen.getByRole("textbox", { name: "Tope del mes" })).toHaveValue("100,00"));
+    fireEvent.change(screen.getByRole("textbox", { name: "Tope del mes" }), { target: { value: "" } });
+    await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    // El servidor confirma la v11 con el tope de 100,00, y la pantalla lo muestra.
+    await waitFor(() => expect(app.client.getQueryData<{ version: number }>(assistantSettingsKey(scope))?.version).toBe(11));
+    await waitFor(() => expect(screen.getByRole("textbox", { name: "Tope del mes" })).toHaveValue("100,00"));
+    expect(sent[0]).toMatchObject({ monthlyBudget: null, version: 10 });
+    fireEvent.change(screen.getByRole("textbox", { name: "Consultas por persona por día" }), { target: { value: "77" } });
+    act(() => app.client.setQueryData(assistantSettingsKey(scope), { ...initial, version: 10 }));
+    await app.user.click(screen.getByRole("button", { name: "Descartar cambios" }));
+    expect(screen.getByRole("textbox", { name: "Consultas por persona por día" })).toHaveValue("50");
+    expect(screen.getByRole("textbox", { name: "Tope del mes" })).toHaveValue("100,00");
+  });
   it("guardada, el Inicio vuelve a leer su estado con el modelo nuevo", async () => {
     const settings = organizationSettings(); settings.platformKeyModels.push(secondModel); settingsHandlers(settings);
     server.use(http.put("/api/organization/assistant/settings", () => HttpResponse.json({ version: 11 })));
@@ -424,6 +446,39 @@ describe("el editor al intentar salir", () => {
     await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
     await waitFor(() => expect(bodies).toHaveLength(1));
     expect(bodies[0]).toMatchObject({ dailyMessageLimit: 75, version: 20 });
+  });
+  // El router pinta el bloqueo en una transición, después de lo urgente. Fuera de `act`, como en el navegador, entre el clic y
+  // «¿Salir sin guardar?» hay un momento en que se puede enviar: el dueño nuevo va en esa misma transición, así sigue cancelado.
+  it("un envío entre el clic en un enlace y «¿Salir sin guardar?» no sale", async () => {
+    const bodies = platformSaves();
+    const app = await mountPlatform();
+    fireEvent.change(screen.getByRole("textbox", { name: "Consultas por persona por día" }), { target: { value: "75" } });
+    const link = screen.getByRole("link", { name: "Plataforma" });
+    const environment = globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean };
+    environment.IS_REACT_ACT_ENVIRONMENT = false;
+    try {
+      link.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, button: 0 }));
+      // Las microtareas pintan lo urgente; la transición del router queda para la próxima tarea.
+      for (let step = 0; step < 5; step++) await Promise.resolve();
+      expect(screen.queryByRole("dialog", { name: "¿Salir sin guardar?" })).not.toBeInTheDocument();
+      screen.getByRole("form", { name: "Configuración" }).dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+      for (let step = 0; step < 100; step++) await Promise.resolve();
+    } finally { environment.IS_REACT_ACT_ENVIRONMENT = true; }
+    expect(await screen.findByRole("dialog", { name: "¿Salir sin guardar?" })).toBeVisible();
+    expect(app.client.getMutationCache().getAll()).toHaveLength(0); expect(bodies).toHaveLength(0);
+  });
+  // «Salir sin guardar» sigue la navegación, y mientras se resuelve la ruta que sigue el formulario sigue en pantalla: la
+  // salida en curso también cancela. El clic va con `fireEvent`, que no espera a que esa ruta termine de cargar.
+  it("después de «Salir sin guardar», mientras carga la ruta siguiente, enviar no manda nada", async () => {
+    const bodies = platformSaves();
+    const app = await mountPlatform();
+    fireEvent.change(screen.getByRole("textbox", { name: "Consultas por persona por día" }), { target: { value: "75" } });
+    await act(() => app.router.navigate("/plataforma/organizaciones"));
+    fireEvent.click(within(await screen.findByRole("dialog", { name: "¿Salir sin guardar?" })).getByRole("button", { name: "Salir sin guardar" }));
+    expect(app.router.state.navigation.state).toBe("loading");
+    fireEvent.submit(screen.getByRole("form", { name: "Configuración", hidden: true }));
+    await waitFor(() => expect(app.router.state.location.pathname).toBe("/plataforma/organizaciones"));
+    expect(app.client.getMutationCache().getAll()).toHaveLength(0); expect(bodies).toHaveLength(0);
   });
   it("«Salir sin guardar» hacia el catálogo deja guardar un modelo y, de vuelta en General, la configuración", async () => {
     const bodies = platformSaves(); const models: UpdateAssistantModelRequest[] = [];

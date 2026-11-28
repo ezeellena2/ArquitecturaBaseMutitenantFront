@@ -25,7 +25,8 @@ export function leavesEditor(current: Pick<Location, "pathname" | "search">, nex
 /// Atrás del navegador) las frena `useBlocker` y la pantalla pregunta con su `ConfirmDialog`; recargar o
 /// cerrar la pestaña no pasan por el router, así que ahí pregunta el navegador (`useBeforeUnload`).
 ///
-/// Solo frena el cambio de `pathname`: en la misma ruta, un cambio de la query string no se lleva lo escrito.
+/// Frena lo que sale del editor según `leavesEditor`: otra ruta, u otro valor en sus `searchKeys`. En la misma ruta, otro
+/// cambio de la query string no se lleva lo escrito.
 export function useUnsavedChangesGuard(isDirty: boolean, searchKeys?: readonly string[], onNavigationAttempt?: () => void): UnsavedChangesGuard {
   const allowNextRef = useRef(false);
   const leavingRef = useRef(false);

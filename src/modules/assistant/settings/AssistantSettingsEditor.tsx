@@ -1,7 +1,7 @@
 import { useQueryUpdate } from "@/shared/hooks/useQueryUpdate";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
+import { hashKey, useQuery, useQueryClient } from "@tanstack/react-query";
+import { startTransition, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { Plus } from "lucide-react";
 import { Controller, useWatch } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
@@ -84,8 +84,15 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
   const [info, setInfo] = useState<"ownKey" | "limits" | "budget" | null>(null);
   // Version es xmin: token opaco. Sólo guardamos tokens sustituidos, no lecturas históricas.
   const [ownRead, setOwnRead] = useState<{ replacedVersions: ReadonlySet<SettingsRead["version"]>; saved: SettingsRead } | null>(null);
-  // La relectura con la versión propia es lo guardado, con los valores efectivos del servidor: se deriva en el render.
+  // La relectura con la versión propia es lo guardado, con los valores efectivos del servidor: se deriva en el render y se
+  // guarda al llegar a la caché, no en el render. Así una lectura tardía con una versión reemplazada vuelve a ella, no a lo enviado.
   const ownSaved = ownRead && settings.version === ownRead.saved.version ? settings : ownRead?.saved;
+  const settingsHash = hashKey(settingsKey);
+  useEffect(() => client.getQueryCache().subscribe(({ type, query }) => {
+    const read = query.state.data as SettingsRead | undefined;
+    if (type !== "updated" || query.queryHash !== settingsHash || !read) return;
+    setOwnRead((previous) => previous && previous.saved.version === read.version && previous.saved !== read ? { ...previous, saved: read } : previous);
+  }), [client, settingsHash]);
   const confirmOwnRead = useEffectEvent(() => {
     if (ownSaved !== settings) return;
     // El mismo token confirma valores efectivos del servidor, conservando cualquier edición nueva.
@@ -113,8 +120,9 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
     return (sent?.values.mode ?? form.getValues("mode")) !== "OwnKey" || (live.allowOwnKey && live.hasAlertRecipient);
   }
   const edit = useEditPage({ isDirty: form.formState.isDirty, error: failure, searchKeys: tabKeys, onSeeNew: () => { void seeNew(); }, onContinueEditing: () => { changed(); },
-    // Cancela al dueño antes de que la guarda decida la salida y, en el mismo aviso, arma el que sigue.
-    onNavigationAttempt: () => { revision.current++; navigationOwner.abort(); setNavigationOwner(new AbortController()); },
+    // Cancela al dueño antes de que la guarda decida la salida y, en el mismo aviso, arma el que sigue dentro de la transición
+    // del router: se pinta junto con el bloqueo o el cambio, nunca antes con la salida todavía sin frenar y la señal viva.
+    onNavigationAttempt: () => { revision.current++; navigationOwner.abort(); startTransition(() => setNavigationOwner(new AbortController())); },
   });
   // El dueño nuevo rige recién al quedarse o al terminar el cambio de pestaña: mientras la salida está frenada o en curso,
   // el editor y su diálogo de modelos siguen cancelados (formularios.md).
