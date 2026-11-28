@@ -90,8 +90,10 @@ export function fieldDraftText(value: FieldValue, type: FormCatalogFieldType, fo
   return fieldValueText(read.canonical, type, format, sourceText);
 }
 
+/** Lo que se compara de un texto o un código (`sameText`): con esto se cuentan los repetidos de una sola pasada. */
+export const textKey = (value: string) => value.trim().toLocaleLowerCase();
 /** Dos textos o dos códigos iguales, sin mirar mayúsculas ni espacios de los costados. */
-export const sameText = (a: string, b: string) => a.trim().toLocaleLowerCase() === b.trim().toLocaleLowerCase();
+export const sameText = (a: string, b: string) => textKey(a) === textKey(b);
 
 /** «Seguimiento» → SEG; «Gran Buenos Aires» → GBA: las iniciales con tres palabras o más, y si no, las tres primeras letras. */
 export function codeFromText(text: string): string {
