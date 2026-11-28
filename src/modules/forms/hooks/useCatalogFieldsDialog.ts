@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toastWarning } from "@/shared/ui/sonner";
 import type { FormCatalogFieldType } from "../api/types";
 import {
   catalogFieldLimits, freeKey, keyFromName, newFieldDraft, rangeValueType, typedKey, type CatalogFieldDraft, type CatalogFieldErrors, type CatalogFieldsDraft,
@@ -135,7 +135,7 @@ export function useCatalogFieldsDialog({ value, removedKeys, readOnly, initialKe
   function done() {
     const fields = draft.fields.filter((field) => field.id !== null || field.name.trim() !== "" || field.key !== "");
     onDone({ ...draft, fields });
-    if (fields.some((field) => field.id === null)) toast.warning(t("forms:catalog.fieldsDialog.saveToLoadValues"));
+    if (fields.some((field) => field.id === null)) toastWarning(t("forms:catalog.fieldsDialog.saveToLoadValues"));
     onClose();
   }
 

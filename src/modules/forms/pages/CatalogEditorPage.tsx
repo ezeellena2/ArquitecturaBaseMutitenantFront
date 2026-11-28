@@ -3,7 +3,6 @@ import { Ban, RotateCcw } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router";
-import { toast } from "sonner";
 import { actionErrorMessage, isNotFoundError } from "@/shared/api/errorMessage";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { AssistantProposalChangesSection, AssistantProposalMark } from "@/shared/assistant-actions";
@@ -27,6 +26,7 @@ import { NotFoundPage } from "@/shared/ui/NotFoundPage";
 import { Page } from "@/shared/ui/Page";
 import { ReadOnlyField } from "@/shared/ui/ReadOnlyField";
 import { Section, SectionFields } from "@/shared/ui/Section";
+import { toastSuccess } from "@/shared/ui/sonner";
 import { Spinner } from "@/shared/ui/Spinner";
 import { Textarea } from "@/shared/ui/textarea";
 import { homeOf } from "@/tenancy/access";
@@ -207,7 +207,7 @@ function SavedCatalogEditor({ id }: { id: string }) {
   const savedWith = (message: string) => {
     const markApplied = proposal.markApplied;
     return (version: number) => {
-      toast.success(message);
+      toastSuccess(message);
       if (markApplied) void markApplied(version);
     };
   };
@@ -346,7 +346,7 @@ function NewCatalogEditor() {
     create.mutate({ name: editor.name, description: editor.description.trim() || null, source: origin.source, valueType: origin.valueType, items,
       ...(manual ? editor.fieldsRequest() : filters.request()) }, {
       onSuccess: (result) => {
-        toast.success(t("forms:catalog.saved"));
+        toastSuccess(t("forms:catalog.saved"));
         void queryClient.invalidateQueries({ queryKey: catalogsQueryRoot });
         edit.allowNextNavigation();
         void navigate(`${catalogsPath}/${result.catalog.id}`, { replace: true });

@@ -15,14 +15,6 @@ const cutsText = new Set([
   "shared/ui/fields/MonthField.tsx",
 ]);
 
-// Excepciones temporales de normalize("NFD") en modules/forms/ (en edición paralela por Tanda 2;
-// retirar cuando cierre Tanda 2 y se complete la migración de KAN-131 en modules/forms/).
-const nfdAllowedPendingTanda2 = new Set([
-  "modules/forms/lib/catalogFields.ts",
-  "modules/forms/lib/catalogImport.ts",
-  "modules/forms/lib/catalogValues.ts",
-]);
-
 function sourceFiles(directory: string): string[] {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const full = path.join(directory, entry.name);
@@ -63,7 +55,7 @@ function violations(relative: string, source: string): string[] {
   if (!cutsText.has(normalized) && /\b(?:truncate|text-ellipsis|line-clamp(?:-\w+)?)\b/.test(source)) {
     found.push("texto cortado con «…»");
   }
-  if (!inLib && !nfdAllowedPendingTanda2.has(normalized) && /\.normalize\s*\(\s*["']NFD["']\s*\)/.test(source)) {
+  if (!inLib && /\.normalize\s*\(\s*["']NFD["']\s*\)/.test(source)) {
     found.push('plegado Unicode NFD fuera de shared/lib/: usar stripDiacritics o foldText de shared/lib/text');
   }
   return found;
@@ -93,6 +85,8 @@ describe("uso exclusivo de formatos y catálogos", () => {
     expect(violations("modules/whatsapp/chats/components/ConversationItem.tsx", '<span data-slot="chat-preview" className="truncate">')).toEqual([]);
     expect(violations("shared/phone/countries.ts", 'value.normalize("NFD").replace(/\\p{M}/gu, "")')).not.toEqual([]);
     expect(violations("shared/lib/text.ts", 'value.normalize("NFD").replace(/\\p{M}/gu, "")')).toEqual([]);
+    for (const file of ["modules/forms/lib/catalogFields.ts", "modules/forms/lib/catalogImport.ts", "modules/forms/lib/catalogValues.ts"])
+      expect(violations(file, 'text.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")')).not.toEqual([]);
   });
 
   it("mantiene las reglas en el código de producción", () => {
