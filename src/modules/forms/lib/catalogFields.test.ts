@@ -23,6 +23,7 @@ describe("catalogFields", () => {
     // `FormCatalogField.KeyFromName` saca solo las marcas sin espacio: el selector de emoji (U+FE0F) se va y el círculo
     // del número (U+20E3) separa, como cualquier otro carácter que no es una letra ni un número.
     expect(keyFromName("Nivel 1️⃣2️⃣3️⃣")).toBe("nivel_1_2_3");
+    expect(keyFromName("a️b")).toBe("ab");
     // El servidor pasa a minúsculas con la cultura invariante: en un navegador en turco, «IVA» sigue siendo «iva» y no «ıva».
     const turkish = vi.spyOn(String.prototype, "toLocaleLowerCase").mockImplementation(function (this: string) {
       return this.replaceAll("I", "ı").toLowerCase();

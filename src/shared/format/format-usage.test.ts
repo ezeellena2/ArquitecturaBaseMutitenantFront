@@ -55,7 +55,7 @@ function violations(relative: string, source: string): string[] {
   if (!cutsText.has(normalized) && /\b(?:truncate|text-ellipsis|line-clamp(?:-\w+)?)\b/.test(source)) {
     found.push("texto cortado con «…»");
   }
-  if (!inLib && /\.normalize\s*\(\s*["']NFD["']\s*\)/.test(source)) {
+  if (!inLib && /\.normalize\s*\(\s*["'`]NFK?D["'`]\s*\)/.test(source)) {
     found.push('plegado Unicode NFD fuera de shared/lib/: usar stripDiacritics o foldText de shared/lib/text');
   }
   return found;
@@ -87,6 +87,7 @@ describe("uso exclusivo de formatos y catálogos", () => {
     expect(violations("shared/lib/text.ts", 'value.normalize("NFD").replace(/\\p{M}/gu, "")')).toEqual([]);
     for (const file of ["modules/forms/lib/catalogFields.ts", "modules/forms/lib/catalogImport.ts", "modules/forms/lib/catalogValues.ts"])
       expect(violations(file, 'text.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")')).not.toEqual([]);
+    expect(violations("modules/forms/lib/catalogFields.ts", "name.normalize(`NFKD`)")).not.toEqual([]);
   });
 
   it("mantiene las reglas en el código de producción", () => {
