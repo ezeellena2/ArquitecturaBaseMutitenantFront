@@ -1,4 +1,4 @@
-import { useId, useState, type ReactNode } from "react";
+import { useId, useState, type ComponentProps, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type { ResourceOptions } from "@/shared/api/resourceOptions";
 import type { StatusTones } from "@/shared/format/statusTones";
@@ -99,6 +99,32 @@ function SourceOptionPicker({ field, value, onChange, sourceItem, label, id, inv
     onChange={(next) => { if (next !== (chosenId ?? "")) onChange(next === "" ? null : next); }} />;
 }
 
+/** Contador de tope `N/M` (269 y O13, como en `OptionsSection`): visible al llegar al `maxLength`. */
+export function MaxLengthCounter({ length, max }: { length: number; max: number }) {
+  const format = useFormat();
+  if (format.isLoading || length < max) return null;
+  return <small className={cn("shrink-0 text-[0.71875rem] tabular-nums", length > max ? "text-[var(--peligro)]" : "text-[var(--t3)]")}>
+    {`${format.formatInteger(length)}/${format.formatInteger(max)}`}
+  </small>;
+}
+
+/** Campo de texto con `maxLength` que muestra el contador `N/M` adentro al llegar al tope (269). */
+export function MaxLengthInput({ value, maxLength, adornment, className, ...props }: Omit<ComponentProps<typeof Input>, "value" | "maxLength"> & {
+  value: string;
+  maxLength?: number;
+  adornment?: ReactNode;
+}) {
+  const atLimit = maxLength !== undefined && value.length >= maxLength;
+  const shown = adornment ?? (atLimit ? <MaxLengthCounter length={value.length} max={maxLength} /> : null);
+  const padding = adornment ? "pr-14" : atLimit ? (maxLength >= 100 ? "pr-16" : "pr-14") : undefined;
+  return <div className="relative w-full">
+    <Input {...props} value={value} maxLength={maxLength} className={cn(padding, className)} />
+    {shown
+      ? <span className="pointer-events-none absolute inset-y-0 right-2.5 flex items-center">{shown}</span>
+      : null}
+  </div>;
+}
+
 /// El control del valor de un campo en su celda o en su renglón del modal (F3): un texto con su tope (269), un número o una
 /// fecha como se escriben en la región del idioma, Sí/No y una opción de otro catálogo en la pieza (262). Vacío es «sin valor».
 export function FieldValueControl(props: FieldControlProps) {
@@ -114,12 +140,11 @@ export function FieldValueControl(props: FieldControlProps) {
       onChange={(next) => onChange(next === "yes" ? true : next === "no" ? false : null)} />;
   }
   const numeric = field.type === "WholeNumber" || field.type === "DecimalNumber";
-  const input = <Input id={id} aria-label={label} value={typeof value === "string" ? value : ""} disabled={disabled} autoComplete="off"
+  return <MaxLengthInput id={id} aria-label={label} value={typeof value === "string" ? value : ""} disabled={disabled} autoComplete="off"
     aria-invalid={invalid || undefined} aria-describedby={describedBy} inputMode={numeric ? "decimal" : undefined}
     maxLength={field.type === "Text" ? field.maxLength ?? catalogFieldLimits.maxLength : undefined}
-    className={cn(numeric && "text-right tabular-nums", adornment && "pr-14")}
+    adornment={adornment} className={cn(numeric && "text-right tabular-nums")}
     onChange={(event) => onChange(event.target.value === "" ? null : event.target.value)} />;
-  return adornment ? <div className="relative">{input}<span className="pointer-events-none absolute inset-y-0 right-2.5 flex items-center">{adornment}</span></div> : input;
 }
 
 /// La celda o el renglón de un campo nuevo, o de uno al que el borrador le cambió el tipo: grisado hasta guardar el catálogo,

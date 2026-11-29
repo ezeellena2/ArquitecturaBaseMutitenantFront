@@ -1,4 +1,4 @@
-import { createContext, createElement, Fragment, useContext, useMemo, type ReactNode } from "react";
+import { createContext, createElement, Fragment, useContext, useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useEffectiveCulture } from "@/shared/i18n";
 import type { ReferenceData } from "@/shared/referenceData/referenceData";
@@ -8,6 +8,7 @@ import type { MeResponse } from "@/shared/api/types";
 import { getDefaultCultureProfile } from "./cultureProfiles";
 import { createFormatters } from "./formatters";
 import { parseDate, parseDateTime, parseDecimal, parseDecimalText, parseMoney, parseMonth, parsePercent, parseTime } from "./parsers";
+import { getPhoneParser, isPhoneParserLoaded, subscribePhoneParser } from "./phoneParser";
 import type { MoneyValue } from "./formatters";
 
 export type { DateRangeValue, MoneyValue } from "./formatters";
@@ -113,6 +114,7 @@ export function FormatProvider({ children }: { children: ReactNode }) {
     lng: preferences?.culture,
     useSuspense: false,
   });
+  const phoneReady = useSyncExternalStore(subscribePhoneParser, isPhoneParserLoaded, isPhoneParserLoaded);
 
   const value = useMemo<FormatState>(() => {
     if (!data || !preferences || !ready) return loadingState;
@@ -129,6 +131,7 @@ export function FormatProvider({ children }: { children: ReactNode }) {
         referenceData: data,
         culture,
         timeZone,
+        parsePhone: phoneReady ? getPhoneParser() ?? undefined : undefined,
         translate: (key, options) => t(key, options),
       }),
       parseDecimal: (input) => parseDecimal(input, profile),
@@ -140,7 +143,7 @@ export function FormatProvider({ children }: { children: ReactNode }) {
       parseDateTime: (input) => parseDateTime(input, profile, timeZone),
       parseTime: (input) => parseTime(input, profile),
     };
-  }, [data, preferences, ready, t]);
+  }, [data, preferences, ready, phoneReady, t]);
 
   const loading = value.isLoading
     ? createElement("div", {

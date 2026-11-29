@@ -81,11 +81,38 @@ function missingKeys(source: string): string[] {
   return [...missing];
 }
 
+// Las traducciones se cargan bajo demanda (KAN-91): `useTranslation` trae solo los namespaces que declara, y un
+// `t("ns:…")` de otro sale como clave cruda si nadie lo cargó antes, como el aviso de la vuelta de Google en «Cuenta».
+// Quedan afuera los que ya están antes de cualquier pantalla: `common` y `errors`, empaquetados, y `format` y `enums`,
+// que carga FormatProvider en la raíz. Un archivo sin `useTranslation` recibe `t` de quien sí lo declara.
+const loadedBeforeScreens: ReadonlySet<string> = new Set(["common", "errors", "format", "enums"]);
+
+function undeclaredNamespaces(source: string): string[] {
+  const calls = [...source.matchAll(/useTranslation\(([^)]*)\)/g)];
+  if (calls.length === 0) return [];
+  const declared = new Set(calls.flatMap((call) => [...call[1].matchAll(/["'](\w+)["']/g)].map((match) => match[1])));
+  const used = [...source.matchAll(/\bt\(\s*["'`](\w+):/g)].map((match) => match[1]);
+  return [...new Set(used.filter((namespace) => namespaces.has(namespace) && !declared.has(namespace) && !loadedBeforeScreens.has(namespace)))];
+}
+
+function problemsIn(check: (source: string) => string[]): string[] {
+  return sourceFiles(sourceRoot).flatMap((file) =>
+    check(readFileSync(file, "utf8")).map((item) => `${path.relative(sourceRoot, file).replaceAll("\\", "/")}: ${item}`));
+}
+
 describe("claves de traducción usadas en el código", () => {
   it("existen en los textos", () => {
-    const problems = sourceFiles(sourceRoot).flatMap((file) =>
-      missingKeys(readFileSync(file, "utf8")).map((key) => `${path.relative(sourceRoot, file).replaceAll("\\", "/")}: ${key}`));
-    expect(problems).toEqual([]);
+    expect(problemsIn(missingKeys)).toEqual([]);
+  });
+
+  it("su namespace se carga: cada componente declara en useTranslation el que usa con prefijo (KAN-91)", () => {
+    expect(problemsIn(undeclaredNamespaces)).toEqual([]);
+  });
+
+  it("detecta el namespace usado con prefijo que el componente no declara", () => {
+    expect(undeclaredNamespaces('const { t } = useTranslation(); t("account:methods"); t(`account:${key}`);')).toEqual(["account"]);
+    expect(undeclaredNamespaces('const { t } = useTranslation(["common", "account"]); t("account:methods"); t("format:emptyLabel");')).toEqual([]);
+    expect(undeclaredNamespaces('export const columns = (t: TFunction) => [t("users:title")];')).toEqual([]);
   });
 
   it("detecta claves inexistentes con namespace, sin namespace, plurales y grupos dinámicos", () => {

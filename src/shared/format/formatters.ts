@@ -1,4 +1,4 @@
-import { parsePhoneNumberFromString } from "libphonenumber-js";
+import { getPhoneParser, loadPhoneParser, type PhoneParser } from "./phoneParser";
 import type { CultureReference, ReferenceData } from "@/shared/referenceData/referenceData";
 import { getCultureProfile } from "./cultureProfiles";
 import { shiftDecimal } from "./decimalScale";
@@ -13,6 +13,7 @@ export type FormatContext = {
   timeZone: string;
   now?: string | Date;
   translate: Translate;
+  parsePhone?: PhoneParser;
 };
 
 export type MoneyValue = { amount: number; currency: string };
@@ -128,7 +129,7 @@ function findRow<T>(rows: readonly T[], key: string, select: (row: T) => string)
 }
 
 /** Formateadores puros sobre el catálogo efectivo; useFormat les entrega preferencias y recursos. */
-export function createFormatters({ referenceData, culture, timeZone, now, translate }: FormatContext) {
+export function createFormatters({ referenceData, culture, timeZone, now, translate, parsePhone }: FormatContext) {
   const profile = getCultureProfile(referenceData, culture);
   const fixedClock = now === undefined ? null : new Date(now);
   if (fixedClock && Number.isNaN(fixedClock.getTime())) throw new Error("El instante actual no es válido.");
@@ -275,7 +276,12 @@ export function createFormatters({ referenceData, culture, timeZone, now, transl
   }
 
   function formatPhone(value: string): string {
-    const phone = parsePhoneNumberFromString(value);
+    const parser = parsePhone ?? getPhoneParser();
+    if (!parser) {
+      void loadPhoneParser().catch(() => undefined);
+      return "";
+    }
+    const phone = parser(value);
     if (!phone) throw new Error("El teléfono E.164 no es válido.");
     return phone.country === profile.countryCode ? phone.formatNational() : phone.formatInternational();
   }

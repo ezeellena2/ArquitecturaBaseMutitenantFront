@@ -208,7 +208,7 @@ describe("CatalogEditorPage (FRM-Catalogo)", () => {
     expect(within(dialog).getByText("Ya hay otra opción con ese código.")).toBeInTheDocument();
   });
 
-  it("lo cambiado en dos páginas y antes de buscar viaja junto al guardar, y después cada opción se ve en su página con su valor nuevo (T09-01)", async () => {
+  function serveSearchablePages() {
     let many = Array.from({ length: 12 }, (_, index) => item(`i-${index + 1}`, index + 1, `Opción ${index + 1}`, `O${index + 1}`));
     serve({
       items: (url) => {
@@ -227,6 +227,10 @@ describe("CatalogEditorPage (FRM-Catalogo)", () => {
         return HttpResponse.json({ version: 8, itemIdentityMap: [] });
       },
     });
+  }
+
+  it("lo cambiado en dos páginas y antes de buscar sigue a la vista y viaja junto al guardar (T09-01)", async () => {
+    serveSearchablePages();
     const { user } = mountForms(formsOwner, path);
     const first = await screen.findByRole("textbox", { name: "Código de Opción 1" });
     await user.clear(first);
@@ -236,7 +240,8 @@ describe("CatalogEditorPage (FRM-Catalogo)", () => {
     await user.clear(field);
     await user.paste("Opción once");
     const search = screen.getByRole("searchbox", { name: "Buscar opción" });
-    await user.type(search, "Opción 5");
+    await user.click(search);
+    await user.paste("Opción 5");
     await screen.findByRole("textbox", { name: "Texto de Opción 5" });
     // La búsqueda no las trae, pero las dos cambiadas siguen a la vista.
     expect(textbox("Código de Opción 1")).toHaveValue("O99");
@@ -248,13 +253,40 @@ describe("CatalogEditorPage (FRM-Catalogo)", () => {
       { itemId: "i-11", code: "O11", text: "Opción once", detail: null, value: null, isActive: true },
     ]);
     expect(await screen.findByText("Guardamos el catálogo.")).toBeInTheDocument();
-    // Sin la búsqueda, cada una se ve en su página con lo guardado, sin pasar antes por lo que tenía.
-    await user.clear(search);
-    expect(await screen.findByRole("textbox", { name: "Código de Opción 1" })).toHaveValue("O99");
+  });
+
+  it("después de guardar cambios en dos páginas, cada opción se ve enseguida en su página con su valor nuevo (T09-01)", async () => {
+    serveSearchablePages();
+    const { user } = mountForms(formsOwner, path);
+    const first = await screen.findByRole("textbox", { name: "Código de Opción 1" });
+    await user.clear(first);
+    await user.paste("O99");
     await user.click(screen.getByRole("button", { name: /Página siguiente|Siguiente/ }));
-    await screen.findByRole("textbox", { name: "Texto de Opción 12" });
+    const field = await screen.findByRole("textbox", { name: "Texto de Opción 11" });
+    await user.clear(field);
+    await user.paste("Opción once");
+    await user.click(saveButton());
+    expect(await screen.findByText("Guardamos el catálogo.")).toBeInTheDocument();
     expect(textbox("Texto de Opción once")).toHaveValue("Opción once");
     expect(screen.queryByRole("textbox", { name: "Texto de Opción 11" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Página anterior|Anterior/ }));
+    expect(await screen.findByRole("textbox", { name: "Código de Opción 1" })).toHaveValue("O99");
+  });
+
+  it("después de guardar durante una búsqueda, al limpiarla la página conserva el valor nuevo sin pasar por el viejo (T09-01)", async () => {
+    serveSearchablePages();
+    const { user } = mountForms(formsOwner, path);
+    const first = await screen.findByRole("textbox", { name: "Código de Opción 1" });
+    await user.clear(first);
+    await user.paste("O99");
+    const search = screen.getByRole("searchbox", { name: "Buscar opción" });
+    await user.click(search);
+    await user.paste("Opción 5");
+    await screen.findByRole("textbox", { name: "Texto de Opción 5" });
+    await user.click(saveButton());
+    expect(await screen.findByText("Guardamos el catálogo.")).toBeInTheDocument();
+    await user.clear(search);
+    expect(await screen.findByRole("textbox", { name: "Código de Opción 1" })).toHaveValue("O99");
   });
 
   it("si algo usa la opción que se borra, se dice qué: con dos motivos de `uses`, se ve el primero", async () => {

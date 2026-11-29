@@ -1,6 +1,10 @@
+import { lazy } from "react";
 import type { AssistantActionAdapter } from "@/shared/assistant-actions";
 import { homeOf } from "@/tenancy/access";
-import { InviteUserProposalDialog } from "./components/InviteUserDialog";
+
+const InviteUserProposalDialog = lazy(() =>
+  import("./components/InviteUserDialog").then((module) => ({ default: module.InviteUserProposalDialog })),
+);
 
 const usersPath = "/org/usuarios";
 const memberPath = (target: { readonly id: string } | null | undefined) => (target ? `${usersPath}/${encodeURIComponent(target.id)}` : usersPath);
