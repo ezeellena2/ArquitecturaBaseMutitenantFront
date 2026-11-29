@@ -10,11 +10,63 @@ export type UpdateMeRequest = ApiSchemas["UpdateMeHttpRequest"];
 /** Lo que responde un guardado con versión: la versión que quedó, la base del próximo guardado (concurrencia.md). */
 export type VersionResponse = ApiSchemas["VersionResponse"];
 export type LoginMethodsResponse = ApiSchemas["LoginMethodsResponse"];
+/**
+ * Contrato neutral de la propuesta de una acción del asistente (ADR 0068): mientras el módulo `Assistant` esté
+ * instalado usa el tipo exacto generado en `schema.d.ts` (`proposalTypes.test.ts` comprueba la paridad); al retirarlo
+ * y regenerar contratos, conserva el puerto neutral sin romper las pantallas del núcleo.
+ */
+type AssistantProposalSchemaOr<Name extends string, Neutral> = Name extends keyof ApiSchemas ? ApiSchemas[Name] : Neutral;
+
+export interface NeutralAssistantProposalContracts {
+  readonly AssistantProposalValueResponse: {
+    field: string;
+    value: unknown;
+    label?: null | string;
+    doubt?: null | string;
+  };
+  readonly AssistantProposalResponse: {
+    id: string;
+    conversationId: string;
+    kind: "action";
+    action: string;
+    version: number;
+    state: "new" | "replaced" | "applied" | "unconfirmed" | "unavailable";
+    unavailableReason?: null | "permission" | "module" | "version" | "target" | "subject";
+    values: NeutralAssistantProposalContracts["AssistantProposalValueResponse"][];
+    target?: null | {
+      id: string;
+      label: string;
+      version: number;
+      detail?: null | string;
+    };
+    baseVersion?: null | number;
+    appliedLocation?: null | string;
+  };
+  readonly AssistantProposalAttemptResponse: {
+    idempotencyKey: string;
+  };
+  readonly AssistantProposalAppliedHttpRequest: {
+    version?: null | number;
+  };
+}
+
 /** La propuesta de una acción del asistente (ADR 0068): la leen las pantallas de las áreas por `shared/assistant-actions`. */
-export type AssistantProposalResponse = ApiSchemas["AssistantProposalResponse"];
-export type AssistantProposalValueResponse = ApiSchemas["AssistantProposalValueResponse"];
-export type AssistantProposalAttemptResponse = ApiSchemas["AssistantProposalAttemptResponse"];
-export type AssistantProposalAppliedRequest = ApiSchemas["AssistantProposalAppliedHttpRequest"];
+export type AssistantProposalResponse = AssistantProposalSchemaOr<
+  "AssistantProposalResponse",
+  NeutralAssistantProposalContracts["AssistantProposalResponse"]
+>;
+export type AssistantProposalValueResponse = AssistantProposalSchemaOr<
+  "AssistantProposalValueResponse",
+  NeutralAssistantProposalContracts["AssistantProposalValueResponse"]
+>;
+export type AssistantProposalAttemptResponse = AssistantProposalSchemaOr<
+  "AssistantProposalAttemptResponse",
+  NeutralAssistantProposalContracts["AssistantProposalAttemptResponse"]
+>;
+export type AssistantProposalAppliedRequest = AssistantProposalSchemaOr<
+  "AssistantProposalAppliedHttpRequest",
+  NeutralAssistantProposalContracts["AssistantProposalAppliedHttpRequest"]
+>;
 export type LoginChannelAvailability = ApiSchemas["LoginChannelAvailability"];
 export type PhoneInputRequest = ApiSchemas["PhoneInputHttpRequest"];
 export type PhoneDraft = Required<{ [Key in keyof PhoneInputRequest]: NonNullable<PhoneInputRequest[Key]> }>;
