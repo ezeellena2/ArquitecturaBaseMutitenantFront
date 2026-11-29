@@ -36,7 +36,7 @@
 ## Prohibido
 - `fetch` o `axios` directo.
 - `useEffect` con fetch.
-- Interfaces escritas a mano para lo que existe en `generated/`.
+- Interfaces escritas a mano para lo que existe en `generated/`. Única excepción: `NeutralAssistantProposalContracts` en `shared/api/types.ts`, el respaldo del puerto neutral de [ADR 0068](../../../ArquitecturaBaseMutitenant/docs/decisions/0068-acciones-del-asistente.md) que el núcleo conserva al quitar el Asistente; mientras el módulo está instalado, un test de paridad del módulo exige que sea igual al schema generado (KAN-58).
 - Arrays de monedas, países, zonas, culturas o tipos fiscales en el front; solo se consumen del catálogo.
 - Guardar datos del servidor en `useState` o en localStorage.
 - Tokens fuera de memoria.
