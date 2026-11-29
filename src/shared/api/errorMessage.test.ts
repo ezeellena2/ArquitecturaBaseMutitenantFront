@@ -2,7 +2,7 @@ import { toast } from "sonner";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import i18n, { configureI18n } from "@/shared/i18n";
 import { ApiError } from "./ApiError";
-import { actionErrorMessage, apiErrorMessage, isGenericApiError, toastActionError } from "./errorMessage";
+import { actionErrorMessage, apiErrorMessage, isConcurrencyConflict, isGenericApiError, isStateConflict, toastActionError } from "./errorMessage";
 
 beforeAll(async () => {
   await configureI18n([
@@ -60,5 +60,24 @@ describe("toastActionError", () => {
     expect(toastError).toHaveBeenCalledTimes(1);
     // 210: sin una acción, el aviso de error se va a los 10 s.
     expect(toastError).toHaveBeenCalledWith("Es el último Administrador.", expect.objectContaining({ duration: 10_000, closeButton: true }));
+  });
+});
+
+describe("isConcurrencyConflict e isStateConflict", () => {
+  it("reconoce General.ConcurrencyConflict y los 409 de estado declarados", () => {
+    const concurrency = new ApiError(409, { code: "General.ConcurrencyConflict" });
+    const state = new ApiError(409, { code: "Tenancy.Tenant.InvalidTransition" });
+    const other409 = new ApiError(409, { code: "Other.Conflict" });
+    const wrongStatus = new ApiError(422, { code: "Tenancy.Tenant.InvalidTransition" });
+
+    expect(isConcurrencyConflict(concurrency)).toBe(true);
+    expect(isConcurrencyConflict(state)).toBe(false);
+    expect(isConcurrencyConflict(ApiError.network())).toBe(false);
+
+    expect(isStateConflict(concurrency, [])).toBe(true);
+    expect(isStateConflict(state, ["Tenancy.Tenant.InvalidTransition"])).toBe(true);
+    expect(isStateConflict(other409, ["Tenancy.Tenant.InvalidTransition"])).toBe(false);
+    expect(isStateConflict(wrongStatus, ["Tenancy.Tenant.InvalidTransition"])).toBe(false);
+    expect(isStateConflict(new Error("bug"), ["Tenancy.Tenant.InvalidTransition"])).toBe(false);
   });
 });

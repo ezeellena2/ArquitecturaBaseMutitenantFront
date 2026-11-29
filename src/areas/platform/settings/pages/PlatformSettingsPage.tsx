@@ -10,7 +10,7 @@ import { z } from "zod";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
 import { usePermissions } from "@/auth/usePermissions";
 import { ApiError } from "@/shared/api/ApiError";
-import { apiErrorMessage } from "@/shared/api/errorMessage";
+import { apiErrorMessage, isConcurrencyConflict } from "@/shared/api/errorMessage";
 import { applyApiErrorToForm } from "@/shared/api/formErrors";
 import type { MeResponse, PlatformSettingsResponse, VersionResponse } from "@/shared/api/types";
 import { useEditForm } from "@/shared/hooks/useEditForm";
@@ -180,7 +180,7 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
     } catch (error) {
       if (!valid()) throw new DOMException("", "AbortError");
       setBusy(false);
-      if (error instanceof ApiError && error.code === "General.ConcurrencyConflict") { abandon(); setFailure(error); }
+      if (isConcurrencyConflict(error)) { abandon(); setFailure(error); }
       else if (error instanceof ApiError && applyApiErrorToForm(error, form.setError, serverFields)) abandon();
       throw error;
     }

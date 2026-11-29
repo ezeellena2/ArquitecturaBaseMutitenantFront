@@ -1,9 +1,8 @@
 import { useQueryClient, type UseQueryResult } from "@tanstack/react-query";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { usePermissions } from "@/auth/usePermissions";
-import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
 import type { PlatformPublicSiteResponse, PlatformTenantDetailResponse, VersionResponse } from "@/shared/api/types";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
@@ -19,7 +18,7 @@ import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { StatusBadge } from "@/shared/ui/format/StatusBadge";
 import { publicSiteHost } from "@/tenancy/publicSite";
 import { changeTenantPublicPage, tenantPublicPageQueryKey, tenantsQueryRoot, type PublicPageAction } from "../api/tenants";
-import { tenantReasonFormError } from "../errors";
+import { tenantReasonCodeFields } from "../errors";
 
 type PageState = "Published" | "Draft" | "Blocked";
 export interface OwnPublicPageWrite { version: number; state: PageState }
@@ -76,15 +75,13 @@ export function OrganizationPublicPageTab({ organization, query, write, onWrite,
 function PublicPageReasonDialog({ organization, confirmation, onClose, onSuccess }: {
   organization: PlatformTenantDetailResponse; confirmation: Confirmation; onClose: (conflicted: boolean) => void; onSuccess: (response: VersionResponse) => void;
 }) {
-  const { t } = useTranslation("platformTenants"); const conflict = useRef(false);
+  const { t } = useTranslation("platformTenants");
   const action = useIdempotentMutation((operation: Operation, key) => changeTenantPublicPage(operation.id, operation.action, { version: operation.version, reason: operation.reason }, key), {
     meta: { handlesError: true }, sameOperation: (previous, next) => previous.id === next.id && previous.action === next.action && previous.version === next.version && previous.reason === next.reason,
   });
   return <ReasonDialog title={t(`publicPage.confirm.${confirmation.action}.title`, { address: confirmation.page.slug ? publicSiteHost(confirmation.page.slug) : confirmation.page.name })}
     description={t(`publicPage.confirm.${confirmation.action}.description`, { name: organization.name })} confirmLabel={t(`publicPage.actions.${confirmation.action}`)} pendingLabel={t(`publicPage.confirm.${confirmation.action}.pending`)}
-    destructive={confirmation.action === "unpublish"} returnFocusTo={confirmation.trigger} queryRoot={tenantsQueryRoot} onClose={() => onClose(conflict.current)}
-    mutationFn={async (values) => {
-      try { const response = await action.mutateAsync({ id: organization.id, action: confirmation.action, version: confirmation.page.version, reason: values.reason }); conflict.current = false; return response; }
-      catch (error) { if (error instanceof ApiError && error.code === "General.ConcurrencyConflict") conflict.current = true; throw tenantReasonFormError(error); }
-    }} onSuccess={onSuccess} />;
+    destructive={confirmation.action === "unpublish"} returnFocusTo={confirmation.trigger} queryRoot={tenantsQueryRoot} codeFieldMap={tenantReasonCodeFields} onClose={onClose}
+    mutationFn={(values) => action.mutateAsync({ id: organization.id, action: confirmation.action, version: confirmation.page.version, reason: values.reason })}
+    onSuccess={onSuccess} />;
 }

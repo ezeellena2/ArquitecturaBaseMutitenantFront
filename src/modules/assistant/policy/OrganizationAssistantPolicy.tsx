@@ -4,7 +4,6 @@ import { KeyRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
-import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
 import type { MeResponse } from "@/shared/api/types";
 import type { AssistantPolicyResponse, UpdateAssistantPolicyRequest } from "@/modules/assistant/api/types";
@@ -23,7 +22,6 @@ function ownPolicy(value: unknown): AssistantPolicyResponse | undefined {
 
 export function OrganizationAssistantPolicy(props: ModuleOrganizationUiProps) {
   const { t } = useTranslation("assistant");
-  const client = useQueryClient();
   const queryKey = assistantPolicyQueryKey(props.me, props.organization.id);
   const query = useQuery({ queryKey, queryFn: ({ signal }) => fetchAssistantPolicy(props.organization.id, signal), meta: { silent: true } });
   const policy = ownPolicy(props.ownWrite) ?? query.data;
@@ -36,14 +34,13 @@ export function OrganizationAssistantPolicy(props: ModuleOrganizationUiProps) {
     actions: policy && !query.error && editable ? [{ label: t(`policy.actions.${action}`), accessibleName: t(`policy.actions.${action}`), icon: KeyRound,
       onSelect: (trigger) => { setConfirmation({ policy: { ...policy }, trigger }); props.onOpenDialog(); } }] : [],
     dialog: props.dialogOpen && confirmation && editable ? <PolicyReasonDialog {...props} confirmation={confirmation}
-      onClose={(conflicted) => { if (conflicted) { props.onConflict(); void client.invalidateQueries({ queryKey }); } setConfirmation(null); props.onCloseDialog(); }} /> : null,
+      onClose={(conflicted) => { if (conflicted) props.onConflict(); setConfirmation(null); props.onCloseDialog(); }} /> : null,
   });
 }
 
 function PolicyReasonDialog(props: ModuleOrganizationUiProps & { confirmation: Confirmation; onClose: (conflicted: boolean) => void }) {
   const { t } = useTranslation("assistant");
   const client = useQueryClient();
-  const conflict = useRef(false);
   const live = useRef(props);
   useLayoutEffect(() => { live.current = props; });
   const scope = props.me;
@@ -74,9 +71,9 @@ function PolicyReasonDialog(props: ModuleOrganizationUiProps & { confirmation: C
   return <ReasonDialog title={t(`policy.confirm.${action}.title`, { organization: props.organization.name })}
     description={t(`policy.confirm.${action}.description`, { organization: props.organization.name })}
     confirmLabel={t(`policy.confirm.${action}.button`)} pendingLabel={t(`policy.confirm.${action}.pending`)}
-    queryRoot={assistantPolicyQueryKey(scope, organizationId)} returnFocusTo={props.confirmation.trigger} onClose={() => {
+    queryRoot={assistantPolicyQueryKey(scope, organizationId)} returnFocusTo={props.confirmation.trigger} onClose={(conflicted) => {
       const closeOwner = acceptedOwner.current ?? controller.current;
-      if (closeOwner && controller.current === closeOwner && !closeOwner.signal.aborted) props.onClose(conflict.current);
+      if (closeOwner && controller.current === closeOwner && !closeOwner.signal.aborted) props.onClose(conflicted);
     }}
     mutationFn={async (values) => {
       const operationOwner = operationOwners.current.get(values) ?? controller.current;
@@ -86,10 +83,9 @@ function PolicyReasonDialog(props: ModuleOrganizationUiProps & { confirmation: C
       try {
         const response = await updateAssistantPolicy(organizationId, request, operationOwner.signal);
         if (!eligible(operationOwner)) throw new DOMException("", "AbortError");
-        conflict.current = false; return { allowOwnKey, version: response.version };
+        return { allowOwnKey, version: response.version };
       } catch (error) {
         if (!eligible(operationOwner)) throw new DOMException("", "AbortError");
-        if (error instanceof ApiError && error.code === "General.ConcurrencyConflict") conflict.current = true;
         throw error;
       }
     }} onSuccess={(write, values) => {

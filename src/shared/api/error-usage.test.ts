@@ -20,12 +20,21 @@ function sourceFiles(directory: string): string[] {
   });
 }
 
+// Excepción temporal mientras Tanda 12 trabaja dentro de `modules/forms/` (se retira al migrar `modules/forms/errors.ts` a `isConcurrencyConflict`).
+const concurrencyLiteralAllowed = new Set(["modules/forms/errors.ts"]);
+
+// Quita comentarios conservando los literales entre comillas para inspeccionar código real sin falsos positivos en JSDoc.
+const withoutComments = (source: string) =>
+  source.replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`|\/\/[^\n]*|\/\*[\s\S]*?\*\//g,
+    (match) => (match.startsWith("//") || match.startsWith("/*") ? "" : match));
+
 // Los textos entre comillas no son código: `t("broadcasts.failure.title")` no lee nada. Quedan las comillas, para ver
 // una comparación (`error.detail === ""`).
 const withoutTexts = (source: string) => source.replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\$])*`/g, (text) => `${text[0]}${text[0]}`);
 
 function violations(relative: string, rawSource: string): string[] {
-  const source = withoutTexts(rawSource);
+  const codeOnly = withoutComments(rawSource);
+  const source = withoutTexts(codeOnly);
   const normalized = relative.replaceAll("\\", "/");
   const inSharedApi = normalized.startsWith("shared/api/");
   const found: string[] = [];
@@ -47,6 +56,12 @@ function violations(relative: string, rawSource: string): string[] {
   if (/\.traceId\b/.test(source)) {
     found.push("lee el `traceId`: va solo en el aviso de un 5xx, que arma `queryClient`");
   }
+  if (/\bnew\s+ApiError\s*\(/.test(source)) {
+    found.push("instancia `new ApiError(` fuera de `shared/api/`: usar `applyApiErrorToForm(..., codeFieldMap)`, `errorMessage` o `ApiError.client`");
+  }
+  if (!concurrencyLiteralAllowed.has(normalized) && /["'`]General\.ConcurrencyConflict["'`]/.test(codeOnly)) {
+    found.push('compara `"General.ConcurrencyConflict"` literal fuera de `shared/api/`: usar `isConcurrencyConflict` o `isStateConflict`');
+  }
   return found;
 }
 
@@ -62,6 +77,13 @@ describe("los errores se deciden por su código", () => {
     expect(violations("areas/business/users/Users.tsx", "<FormError message={query.error?.message} />")).not.toEqual([]);
     expect(violations("areas/business/users/Users.tsx", "setFailure(error.problem.detail);")).not.toEqual([]);
     expect(violations("areas/business/users/Users.tsx", "copy(error.traceId);")).not.toEqual([]);
+    expect(violations("areas/platform/tenants/errors.ts", "return new ApiError(400, { ...error.problem, errors: { reason: [error.detail] } });")).not.toEqual([]);
+    expect(violations("areas/platform/accounts/components/RemoveOperatorDialog.tsx", 'if (error.code === "General.ConcurrencyConflict") conflict.current = true;')).not.toEqual([]);
+    expect(violations("shared/ui/ConcurrencyBanner.tsx", 'if (error.code !== "General.ConcurrencyConflict") return null;')).not.toEqual([]);
+    expect(violations("shared/api/httpClient.ts", "throw new ApiError(response.status, problem);")).toEqual([]);
+    expect(violations("shared/api/errorMessage.ts", 'const concurrencyConflictCode = "General.ConcurrencyConflict";')).toEqual([]);
+    expect(violations("shared/hooks/useEditPage.tsx", '/** El cartel del 409 `General.ConcurrencyConflict`. */\nconst conflict = isConcurrencyConflict(error);')).toEqual([]);
+    expect(violations("modules/assistant/lib/privateDownload.ts", 'throw ApiError.client(422, "Assistant.Attachment.UnsupportedType");')).toEqual([]);
     expect(violations("shared/api/queryClient.ts", "const traceId = error.traceId; new Error(problem.detail ?? problem.title);")).toEqual([]);
     expect(violations("areas/business/roles/errors.ts", 'return error instanceof ApiError && error.code === "Roles.Role.AlreadyExists" ? "name" : null;')).toEqual([]);
     expect(violations("areas/business/roles/pages/RoleEditorPage.tsx", 'form.setError(field, { type: "server", message: error.detail ?? "" });')).toEqual([]);

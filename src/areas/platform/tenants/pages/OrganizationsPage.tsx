@@ -1,7 +1,7 @@
 import type { PagedResultOfPlatformTenantResponse } from "@/shared/api/types";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus, Power, RotateCw, Trash2 } from "lucide-react";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { toastSuccess } from "@/shared/ui/sonner";
@@ -25,7 +25,7 @@ import { Surface } from "@/shared/ui/Surface";
 import { changeTenantState, fetchTenantCounts, fetchTenants, retryTenantProvisioning, tenantCountsQueryKey, tenantsQueryKey, tenantsQueryRoot, type TenantAction, type TenantsQuery } from "../api/tenants";
 import { createOrganizationColumns, organizationPath, organizationPhoneRow } from "../columns";
 import { CreateOrganizationDialog } from "../components/CreateOrganizationDialog";
-import { isTenantStateConflict, tenantStateConflictCodes } from "../errors";
+import { tenantStateConflictCodes } from "../errors";
 
 const filterKeys = ["status", "source"] as const;
 const statuses: readonly (TenantStatus | undefined)[] = [undefined, "PendingApproval", "Active", "Suspended", "Provisioning", "Closed"];
@@ -42,7 +42,6 @@ function OrganizationStatusDialog({ confirmation, onClose, onSuccess }: {
   onSuccess: (response: VersionResponse) => void;
 }) {
   const { t } = useTranslation("platformTenants");
-  const conflict = useRef(false);
   // ReasonDialog es dueño del error y del reintento global; el adaptador conserva sólo su clave idempotente.
   const action = useIdempotentMutation((operation: StateOperation, key) => changeTenantState(operation.id, operation.action, { version: operation.version, reason: operation.reason }, key), {
     meta: { handlesError: true },
@@ -53,11 +52,8 @@ function OrganizationStatusDialog({ confirmation, onClose, onSuccess }: {
     description={t(`confirm.${confirmation.action}.description`, { owner: confirmation.organization.ownerName || confirmation.organization.ownerEmail || "", email: maskEmail(confirmation.organization.ownerEmail ?? "") })}
     confirmLabel={t(`actions.${confirmation.action}`)} pendingLabel={t(`confirm.${confirmation.action}.pending`)} destructive={["reject", "suspend", "close"].includes(confirmation.action)}
     queryRoot={tenantsQueryRoot} stateConflictCodes={tenantStateConflictCodes} returnFocusTo={confirmation.trigger}
-    onClose={() => onClose(conflict.current)}
-    mutationFn={async (values) => {
-      try { return await action.mutateAsync({ id: confirmation.organization.id, action: confirmation.action, version: confirmation.organization.version, reason: values.reason }); }
-      catch (error) { if (isTenantStateConflict(error)) conflict.current = true; throw error; }
-    }}
+    onClose={onClose}
+    mutationFn={(values) => action.mutateAsync({ id: confirmation.organization.id, action: confirmation.action, version: confirmation.organization.version, reason: values.reason })}
     onSuccess={onSuccess}
   />;
 }

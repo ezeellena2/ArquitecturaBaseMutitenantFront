@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ApiError } from "@/shared/api/ApiError";
+import { isConcurrencyConflict } from "@/shared/api/errorMessage";
 import { Banner } from "./Banner";
 import { Button } from "./button";
 import { useAppChrome } from "./app/AppChrome";
@@ -29,7 +29,7 @@ export function ConcurrencyBanner({ error, isDirty, onSeeNew, onContinueEditing,
   const [confirmOpen, setConfirmOpen] = useState(false);
   const { phone } = useAppChrome();
 
-  if (!(error instanceof ApiError) || error.code !== "General.ConcurrencyConflict") return null;
+  if (!isConcurrencyConflict(error)) return null;
 
   const message = texts?.message ?? t("concurrency.banner");
   const seeNewLabel = texts?.seeNew ?? t("concurrency.seeNew");

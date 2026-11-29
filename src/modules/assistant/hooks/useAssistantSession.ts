@@ -5,7 +5,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { MessageNotSentError } from "@assistant-ui/react";
 import type { AssistantAttachmentSummaryResponse, AssistantConversationSummaryResponse, AssistantMessageResponse, SendAssistantMessageRequest } from "@/modules/assistant/api/types";
 import { ApiError } from "@/shared/api/ApiError";
-import { apiErrorMessage } from "@/shared/api/errorMessage";
+import { apiErrorMessage, isConcurrencyConflict } from "@/shared/api/errorMessage";
 import { toastError } from "@/shared/ui/sonner";
 import type { RowAction } from "@/shared/ui/RowActions";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
@@ -244,7 +244,7 @@ export function useAssistantSession(props: AssistantHomeProps) {
         const response = await downloadAssistantAttachment(scope, id, copy.attachment.id, context.signal);
         context.assertActive();
         const mediaType = response.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase();
-        if (mediaType !== copy.attachment.mediaType || !(assistantAttachmentTypes as readonly string[]).includes(mediaType)) throw new ApiError(422, { code: "Assistant.Attachment.UnsupportedType" });
+        if (mediaType !== copy.attachment.mediaType || !(assistantAttachmentTypes as readonly string[]).includes(mediaType)) throw ApiError.client(422, "Assistant.Attachment.UnsupportedType");
         const bytes = await response.arrayBuffer();
         context.assertActive();
         const file = new File([bytes], copy.attachment.fileName, { type: mediaType });
@@ -350,7 +350,7 @@ export function useAssistantSession(props: AssistantHomeProps) {
   function closeDialog() {
     dialogRef.current = null;
     setDialog(null);
-    if (operations.error instanceof ApiError && operations.error.code === "General.ConcurrencyConflict") {
+    if (isConcurrencyConflict(operations.error)) {
       fire(async (context) => { await invalidateHistory(context); if (selectedId) { await latest.current.detail.refetch(); context.assertActive(); } });
     }
   }

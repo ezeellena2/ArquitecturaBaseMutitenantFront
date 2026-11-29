@@ -21,7 +21,7 @@ import { FormError } from "@/shared/ui/FormError";
 import { FormField } from "@/shared/ui/FormField";
 import { PermissionPicker } from "@/shared/ui/PermissionPicker";
 import { inviteOperator } from "../api/operators";
-import { operatorInvitationError } from "../errors";
+import { operatorInvitationCodeFields } from "../errors";
 
 function inviteSchema(t: TFunction) {
   // El backend resuelve duplicados antes que permisos. No tapar esos409 con una validación cliente nueva.
@@ -53,9 +53,8 @@ export function InviteOperatorDialog({ onClose, onInvited }: { onClose: () => vo
     isCurrent: matchesDraft,
     onError: (error) => {
     limit.startFromError(error);
-    if (applyApiErrorToForm(error, setError, serverFields)) return;
-    const rejected = operatorInvitationError(error, t);
-    if (rejected) setError(rejected.field, { type: "server", message: rejected.message }); else setFailure(error);
+    if (applyApiErrorToForm(error, setError, serverFields, operatorInvitationCodeFields(t))) return;
+    setFailure(error);
     },
   });
   const invite = useIdempotentMutation(action.guarded((request, key: string) => inviteOperator(request, key),

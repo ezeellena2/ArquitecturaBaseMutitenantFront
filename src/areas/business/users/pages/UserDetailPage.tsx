@@ -12,8 +12,7 @@ import { toastSuccess } from "@/shared/ui/sonner";
 import { z } from "zod";
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import { usePermissions } from "@/auth/usePermissions";
-import { ApiError } from "@/shared/api/ApiError";
-import { actionErrorMessage, isNotFoundError, toastActionError } from "@/shared/api/errorMessage";
+import { actionErrorMessage, isConcurrencyConflict, isNotFoundError, toastActionError } from "@/shared/api/errorMessage";
 import type { OrganizationUserResponse, UpdateOrganizationUserRequest } from "@/shared/api/types";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
@@ -211,7 +210,7 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
     },
     onError: (error, { origin }) => {
       if (origin !== "dialog") { setFailure({ error, action: "save" }); return; }
-      if (error instanceof ApiError && error.code === "General.ConcurrencyConflict") staleAfterDialog.current = true;
+      if (isConcurrencyConflict(error)) staleAfterDialog.current = true;
       setDialogFailure(error);
     },
   });

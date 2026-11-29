@@ -5,7 +5,7 @@ import { useNavigate, useParams } from "react-router";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import { usePermissions } from "@/auth/usePermissions";
-import { isNotFoundError, toastActionError } from "@/shared/api/errorMessage";
+import { isNotFoundError, isStateConflict, toastActionError } from "@/shared/api/errorMessage";
 import type { PlatformAccountDetailResponse, VersionResponse } from "@/shared/api/types";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { useFormat } from "@/shared/format/useFormat";
@@ -94,7 +94,7 @@ function AccountView({ data, self, canManage, canOperators, canAudit, onOperator
     isCurrent: () => canResend,
     onError: (error) => {
     toastActionError(error, t);
-    if (accountStateConflictCodes.some((code) => code === error.code)) void client.invalidateQueries({ queryKey: accountsQueryRoot });
+    if (isStateConflict(error, accountStateConflictCodes)) void client.invalidateQueries({ queryKey: accountsQueryRoot });
     },
   });
   const resend = useIdempotentMutation(action.guarded((operation, key: string) => resendOperatorInvitation(operation.id, key),
@@ -179,11 +179,11 @@ function AccountView({ data, self, canManage, canOperators, canAudit, onOperator
           : <AccountPermissionsTab permissions={data.operatorPermissions ?? []} /> },
         { value: "history", label: t("platformAccounts:detail.history"), hidden: !canAudit || invitation, content: canAudit && !invitation ? <AccountHistoryTab id={data.id} /> : null },
       ] }} />
-    {confirmation ? confirmation.action === "permissions" ? <OperatorPermissionsDialog account={confirmation.account} returnFocusTo={confirmation.trigger} onClose={(conflicted) => { if (conflicted) { onConflict(); invalidate(); } close(); }} onSaved={(response, permissions) => {
+    {confirmation ? confirmation.action === "permissions" ? <OperatorPermissionsDialog account={confirmation.account} returnFocusTo={confirmation.trigger} onClose={(conflicted) => { if (conflicted) onConflict(); close(); }} onSaved={(response, permissions) => {
       if (!active.current) return; onOperatorWrite(response, permissions); toastSuccess(t("platformAccounts:operator.saved", { name })); invalidate();
     }} /> : confirmation.action === "removeOperator" ? <RemoveOperatorDialog account={confirmation.account} returnFocusTo={confirmation.trigger} onClose={(conflicted) => { if (conflicted) onConflict(); close(); }} onRemoved={() => {
       if (!active.current) return; toastSuccess(t("platformAccounts:operator.removed", { name })); invalidate(); void navigate("/plataforma/cuentas");
-    }} /> : confirmation.action === "resetAuthenticator" ? <ResetAuthenticatorDialog account={confirmation.account} returnFocusTo={confirmation.trigger} onClose={(conflicted) => { if (conflicted) { onConflict(); invalidate(); } close(); }} onReset={(response) => {
+    }} /> : confirmation.action === "resetAuthenticator" ? <ResetAuthenticatorDialog account={confirmation.account} returnFocusTo={confirmation.trigger} onClose={(conflicted) => { if (conflicted) onConflict(); close(); }} onReset={(response) => {
       if (!active.current) return;
       onOperatorWrite(response, data.operatorPermissions ?? []); toastSuccess(t("platformAccounts:operator.resetDone", { name })); invalidate();
       void client.invalidateQueries({ queryKey: platformAuditQueryRoot });

@@ -1,15 +1,16 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { ChevronRight } from "lucide-react";
-import { useMemo, useRef, useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { Controller, useWatch, type FieldErrors, type FieldPath } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { ApiError } from "@/shared/api/ApiError";
-import { actionErrorMessage } from "@/shared/api/errorMessage";
+import { actionErrorMessage, isConcurrencyConflict } from "@/shared/api/errorMessage";
 import { applyApiErrorToForm } from "@/shared/api/formErrors";
 import type { AssistantModelPriceResponse, CreateAssistantModelRequest, UpdateAssistantModelRequest } from "@/modules/assistant/api/types";
 import { useFormat } from "@/shared/format/useFormat";
+import { useDialogFailure } from "@/shared/hooks/useDialogFailure";
 import { useEditForm } from "@/shared/hooks/useEditForm";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
@@ -67,7 +68,8 @@ export function ModelEditorDialog({ scope, cancellationSignal, model, currency, 
   scope: AssistantScope; cancellationSignal: AbortSignal; model?: AssistantModelPriceResponse; currency: string; trigger: HTMLElement | null; onClose: () => void;
 }) {
   const { t } = useTranslation(["assistant", "common", "enums"]); const client = useQueryClient(); const format = useFormat(); const { phone } = useAppChrome();
-  const restoreFocus = useRestoreFocusOnClose(true, trigger); const [failure, setFailure] = useState<unknown>(); const conflict = useRef(false);
+  const restoreFocus = useRestoreFocusOnClose(true, trigger);
+  const { failure, clear: clearFailure, fail, close: closeDialog, closeSucceeded } = useDialogFailure(onClose, assistantModelsRoot(scope));
   const steps = stepsFor(phone, Boolean(model));
   const [requested, setStep] = useState<Step>("data");
   const step = steps.includes(requested) ? requested : "data";
@@ -85,19 +87,19 @@ export function ModelEditorDialog({ scope, cancellationSignal, model, currency, 
     execute: (body, key, signal) => model ? updateAssistantModel(model.id, body, signal) : createAssistantModel(body, key, signal),
     success: (body, response) => {
       if (model) wrote((body as UpdateAssistantModelRequest).version!, response.version, undefined);
-      toastSuccess(t("assistant:settings.modelSaved")); onClose(); void client.invalidateQueries({ queryKey: assistantModelsRoot(scope) });
+      toastSuccess(t("assistant:settings.modelSaved")); closeSucceeded(); void client.invalidateQueries({ queryKey: assistantModelsRoot(scope) });
       // El Inicio nombra los modelos que se pueden elegir: un nombre nuevo se ve al volver.
       void client.invalidateQueries({ queryKey: assistantStateQueryKey(scope) });
     },
     failure: (error) => {
-      if (error instanceof ApiError && error.code === "General.ConcurrencyConflict") { conflict.current = true; setStep("data"); }
+      if (isConcurrencyConflict(error)) setStep("data");
       if (error instanceof ApiError) goToFirst(Object.keys(error.errors ?? {}));
       if (error instanceof ApiError && applyApiErrorToForm<FieldPath<ModelFormValues>>(error, form.setError, modelErrorFields())) return;
-      setFailure(error);
+      fail(error);
     },
   });
-  function close() { operation.abandon(); if (conflict.current) void client.invalidateQueries({ queryKey: assistantModelsRoot(scope) }); onClose(); }
-  function changed() { operation.abandon(); setFailure(undefined); form.clearErrors(); }
+  function close() { operation.abandon(); closeDialog(); }
+  function changed() { operation.abandon(); clearFailure(); form.clearErrors(); }
   function validity(name: FieldPath<ModelFormValues>, valid: boolean) {
     setInvalidFields((previous) => {
       const next = new Set(previous);

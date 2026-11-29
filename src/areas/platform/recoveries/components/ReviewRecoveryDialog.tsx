@@ -6,8 +6,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { RecoveryMethodText } from "./RecoveryMethodText";
 import { z } from "zod";
 import { invalidateNotifications } from "@/layouts/notifications/api";
-import { ApiError } from "@/shared/api/ApiError";
-import { actionErrorMessage } from "@/shared/api/errorMessage";
+import { isStateConflict } from "@/shared/api/errorMessage";
 import { applyApiErrorToForm } from "@/shared/api/formErrors";
 import type { PlatformRecoveryResponse, VersionResponse } from "@/shared/api/types";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
@@ -28,7 +27,7 @@ import { FormField } from "@/shared/ui/FormField";
 import { Textarea } from "@/shared/ui/textarea";
 import { changeRecovery, recoveriesQueryRoot, type RecoveryAction } from "../api/recoveries";
 import { recoveryStatusTones } from "../columns";
-import { recoveryActionError, recoveryStateConflictCodes } from "../errors";
+import { recoveryErrorMessage, recoveryStateConflictCodes } from "../errors";
 
 export interface RecoveryOperation { id: string; action: RecoveryAction; version: number; reason: string; draft: number }
 function sameOperation(previous: RecoveryOperation, next: RecoveryOperation) { return previous.id === next.id && previous.action === next.action && previous.version === next.version && previous.reason === next.reason && previous.draft === next.draft; }
@@ -61,7 +60,7 @@ export function ReviewRecoveryDialog({ recovery, returnFocusTo, onClose, onResol
   const cancel = useRef<HTMLButtonElement>(null);
   const schema = useMemo(() => z.object({ reason: z.string().trim().min(1, t("common:reasonDialog.reasonRequired")) }), [t]);
   const form = useForm<z.infer<typeof schema>>({ resolver: zodResolver(schema), defaultValues: { reason: "" }, reValidateMode: "onSubmit" });
-  const { getValues, setError } = form; const { failure, fail, clear, close } = useDialogFailure(onClose, recoveriesQueryRoot, recoveryStateConflictCodes);
+  const { getValues, setError } = form; const { failure, fail, clear, close, closeSucceeded } = useDialogFailure(onClose, recoveriesQueryRoot, recoveryStateConflictCodes);
   const current = useCallback((operation: RecoveryOperation) => pending && operation.id === recovery.id && operation.version === base.current && operation.draft === draft.current && operation.action === choice.current && operation.reason === getValues().reason.trim() && (operation.action === "reject" || hasAccount), [pending, recovery.id, getValues, hasAccount]);
   const client = useQueryClient();
   const action = useResourceAction<RecoveryOperation>({
@@ -69,14 +68,14 @@ export function ReviewRecoveryDialog({ recovery, returnFocusTo, onClose, onResol
     onError: (error) => {
     if (applyApiErrorToForm(error, setError, { reason: "reason" })) return;
     // Otro ya lo resolvió: la campana lo sigue contando hasta volver a leerse.
-    if (error instanceof ApiError && error.status === 409 && (error.code === "General.ConcurrencyConflict" || recoveryStateConflictCodes.some((code) => code === error.code))) void invalidateNotifications(client);
-    fail(recoveryActionError(error, t));
+    if (isStateConflict(error, recoveryStateConflictCodes)) void invalidateNotifications(client);
+    fail(error);
     },
   });
   const execute = (operation: RecoveryOperation, key: string) => action.guarded(async (operation: RecoveryOperation, key: string) => {
     setSubmittedAction(operation.action);
     return changeRecovery(operation.id, operation.action, { version: operation.version, reason: operation.reason }, key);
-  }, (response, sent) => { base.current = response.version; onResolved(response, sent); onClose(); })(operation, key);
+  }, (response, sent) => { base.current = response.version; onResolved(response, sent); closeSucceeded(); })(operation, key);
   const busy = action.isPending;
   const submit = (action: RecoveryAction) => form.handleSubmit((values) => {
     if (!pending || (action === "approve" && !hasAccount)) return;
@@ -107,7 +106,7 @@ export function ReviewRecoveryDialog({ recovery, returnFocusTo, onClose, onResol
         {pending ? <><Banner tone={hasAccount ? "info" : "warning"}>{t(hasAccount ? "platformRecoveries:review.withAccount" : "platformRecoveries:review.withoutAccount")}</Banner>
           <FormField label={t("common:reasonDialog.reason")} required error={form.formState.errors.reason?.message}>
             <Textarea {...form.register("reason")} onChange={(event) => { void form.register("reason").onChange(event); draft.current++; setOperation(null); form.clearErrors("reason"); clear(); }} disabled={busy} />
-          </FormField><FormError message={actionErrorMessage(failure, t)} /></> : null}
+          </FormField><FormError message={recoveryErrorMessage(failure, t)} /></> : null}
       </DialogBody><DialogFooter>{pending ? <>
         <Button ref={cancel} type="button" variant="outline" onClick={close}>{t("common:actions.cancel")}</Button>
         <Button type="button" variant="outline" disabled={busy} pending={busy && submittedAction === "reject"} pendingLabel={t("platformRecoveries:actions.rejecting")} onClick={() => { void submit("reject")(); }}>{t("platformRecoveries:actions.reject")}</Button>

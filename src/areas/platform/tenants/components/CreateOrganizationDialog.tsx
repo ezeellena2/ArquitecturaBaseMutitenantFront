@@ -24,7 +24,7 @@ import { FormError } from "@/shared/ui/FormError";
 import { FormField } from "@/shared/ui/FormField";
 import { Input } from "@/shared/ui/input";
 import { createTenant } from "../api/tenants";
-import { tenantCreateErrorField } from "../errors";
+import { tenantCreateCodeFields } from "../errors";
 
 function createFormSchema(t: TFunction) {
   return z.object({
@@ -60,11 +60,7 @@ export function CreateOrganizationDialog({ onClose, onCreated }: { onClose: () =
   });
   function rejected(error: unknown) {
     limit.startFromError(error);
-    if (error instanceof ApiError) {
-      if (applyApiErrorToForm(error, form.setError, serverFields)) return;
-      const field = tenantCreateErrorField(error);
-      if (field && error.detail) { form.setError(field, { type: "server", message: error.detail }); return; }
-    }
+    if (error instanceof ApiError && applyApiErrorToForm(error, form.setError, serverFields, tenantCreateCodeFields)) return;
     setFailure(error);
   }
   const clearFailure = () => setFailure(undefined);

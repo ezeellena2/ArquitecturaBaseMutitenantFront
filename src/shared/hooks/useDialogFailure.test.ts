@@ -28,7 +28,7 @@ describe("useDialogFailure (E5)", () => {
     expect(result.current.failure).toBeUndefined();
     act(() => result.current.close());
     expect(invalidate).toHaveBeenCalledWith({ queryKey: queryRoot });
-    expect(onClose).toHaveBeenCalledOnce();
+    expect(onClose).toHaveBeenCalledWith(true);
   });
 
   it.each([new ApiError(409, { code: "Other.Conflict" }), new ApiError(422, { code: stateCodes[0] }), ApiError.network(), new Error("bug")])("no relee por un error que no declara un cambio de estado (%s)", (error) => {
@@ -37,6 +37,14 @@ describe("useDialogFailure (E5)", () => {
     expect(result.current.failure).toBe(error);
     act(() => result.current.close());
     expect(invalidate).not.toHaveBeenCalled();
-    expect(onClose).toHaveBeenCalledOnce();
+    expect(onClose).toHaveBeenCalledWith(false);
+  });
+
+  it("closeSucceeded cierra sin marcar conflicto ni invalidar aunque antes haya fallado con 409", () => {
+    const { result, invalidate, onClose } = setup();
+    act(() => result.current.fail(new ApiError(409, { code: "General.ConcurrencyConflict" })));
+    act(() => result.current.closeSucceeded());
+    expect(invalidate).not.toHaveBeenCalled();
+    expect(onClose).toHaveBeenCalledWith(false);
   });
 });
