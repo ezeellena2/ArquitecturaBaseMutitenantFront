@@ -86,6 +86,15 @@ function throwTransportError(error: unknown, signal?: AbortSignal | null): never
   throw ApiError.network();
 }
 
+/** El código del 401 de autenticación (token vencido o revocado); un 401 de negocio trae su propio código. */
+const sessionRejectedCode = "Http.Unauthorized";
+
+// Lee una copia para que el error que se arma después conserve el código y el traceId del cuerpo original.
+async function isSessionRejection(response: Response): Promise<boolean> {
+  const { code } = await readProblem(response.clone());
+  return code === undefined || code === sessionRejectedCode;
+}
+
 async function notifySessionExpired(expiredToken: string): Promise<void> {
   if (!options.onSessionExpired || notifiedExpiredToken === expiredToken) return;
   notifiedExpiredToken = expiredToken;
@@ -193,7 +202,9 @@ async function receive(
           throwTransportError(error, init.signal);
         }
         init.signal?.throwIfAborted();
-        if (response.status === 401) {
+        // Con un token recién renovado, solo un 401 de autenticación es la sesión revocada en el medio; uno de negocio
+        // (por ejemplo, la invitación que pide entrar con el código) llega a la pantalla sin sacar a la persona.
+        if (response.status === 401 && await isSessionRejection(response)) {
           await notifySessionExpired(renewedToken);
         }
       }

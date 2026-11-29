@@ -144,6 +144,14 @@ describe("usePagedAccumulation", () => {
     await act(async () => { await result.current.refetchFirst(); });
     await waitFor(() => expect(result.current.items[0]?.label).toBe("Mensaje 61 (leído)"));
     expect(fetchPage.mock.calls.filter(([page]) => page === 2)).toHaveLength(2);
+
+    // En la bandeja, una conversación de la página 1 que recibe un mensaje sube al primer lugar: cambia el orden pero no
+    // el borde con la página 2, así que tampoco la relee (cada sondeo de una bandeja activa la releería entera).
+    all = [all[20]!, ...all.slice(0, 20), ...all.slice(21)];
+    await act(async () => { await result.current.refetchFirst(); });
+    await waitFor(() => expect(result.current.items[0]?.id).toBe("m41"));
+    expect(result.current.items.map((item) => item.id)).toEqual(all.map((item) => item.id));
+    expect(fetchPage.mock.calls.filter(([page]) => page === 2)).toHaveLength(2);
     client.clear();
   });
 

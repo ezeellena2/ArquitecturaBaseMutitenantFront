@@ -82,10 +82,13 @@ export function usePagedAccumulation<TData, TItem extends { readonly id: string 
   const isLoadingMore = pageCount > 1 && ((last?.data === undefined && (last?.isFetching ?? false)) || (failedExtra?.isFetching ?? false));
   const hasMore = !(first?.isPlaceholderData ?? false) && lastWithData !== undefined && hasNext(lastWithData);
 
-  // KAN-124: el sondeo solo relee la página 1. Si cambian sus ítems (llegó un mensaje nuevo o se movió una conversación)
-  // con más páginas cargadas, releemos las páginas posteriores para que no quede un hueco en el borde entre páginas.
+  // KAN-124: el sondeo solo relee la página 1. Si entra o sale un ítem de ella (llegó un mensaje nuevo o subió una
+  // conversación de otra página) con más páginas cargadas, releemos las posteriores para que no quede un hueco en el
+  // borde. Un cambio de orden dentro de la página 1 no corre el borde: la firma ordena los ids para no releerlas.
   const firstReadyData = first && !first.isPlaceholderData ? first.data : undefined;
-  const firstSignature = firstReadyData ? JSON.stringify(selectItems(firstReadyData).map((item) => item.id)) : undefined;
+  const firstSignature = firstReadyData
+    ? JSON.stringify(selectItems(firstReadyData).map((item) => item.id).sort())
+    : undefined;
   const extraQueriesRef = useRef(queries.slice(1));
   const seenFirstRef = useRef<{ readonly key: string; readonly signature: string } | null>(null);
 
