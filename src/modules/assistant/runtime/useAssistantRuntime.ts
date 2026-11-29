@@ -188,7 +188,7 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
           const tailPages: Array<{ cursor: string; page: AssistantConversationResponse }> = [{ cursor: cached.tailCursor, page }];
           while (page.messages.hasMore && page.messages.nextCursor) {
             const cursor = page.messages.nextCursor;
-            if (cursors.has(cursor)) throw new ApiError(502, { code: "Assistant.Runtime.InvalidCursor" });
+            if (cursors.has(cursor)) throw ApiError.client(502, "Assistant.Runtime.InvalidCursor");
             cursors.add(cursor);
             page = await fetchCursorPage(cursor);
             tailPages.push({ cursor, page });
@@ -236,7 +236,7 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
       let page = firstPage;
       while (page.messages.hasMore && page.messages.nextCursor) {
         const cursor = page.messages.nextCursor;
-        if (cursors.has(cursor)) throw new ApiError(502, { code: "Assistant.Runtime.InvalidCursor" });
+        if (cursors.has(cursor)) throw ApiError.client(502, "Assistant.Runtime.InvalidCursor");
         cursors.add(cursor);
         page = await fetchCursorPage(cursor);
         pages.push(page);
@@ -392,9 +392,9 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
   const performSend = async (operation: SendOperation, key: string) => {
     operation.idempotencyKey ??= key;
     operation.lifetime.assertActive();
-    if (lastOperation.current !== operation) throw new ApiError(409, { code: "Assistant.Runtime.OperationExpired" });
+    if (lastOperation.current !== operation) throw ApiError.client(409, "Assistant.Runtime.OperationExpired");
     if (flightRef.current && flightRef.current.operationId !== operation.operationId && flightRef.current.lifetime === operation.lifetime) {
-      throw new ApiError(409, { code: "Assistant.Runtime.SendDisabled" });
+      throw ApiError.client(409, "Assistant.Runtime.SendDisabled");
     }
     flightRef.current = operation;
     if (operation.admitted) {
@@ -461,7 +461,7 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
       if (flightRef.current === operation) flightRef.current = null;
       const waiting = stopBeforeStart.current;
       stopBeforeStart.current = null;
-      waiting?.reject(new ApiError(409, { code: "Assistant.Turn.NotGenerating" }));
+      waiting?.reject(ApiError.client(409, "Assistant.Turn.NotGenerating"));
     }
   };
   const sendMutation = useIdempotentMutation((operation: SendOperation, key) => sendAction.guarded(performSend)(operation, key), { meta: { ...sendAction.meta, handlesError: true }, sameOperation: (a, b) => a.operationId === b.operationId });
@@ -484,7 +484,7 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
     && !durablePending && !blockedCode;
 
   const send = (request: SendAssistantMessageRequest, onAdmitted?: () => void) => {
-    if (!lifetime.getSnapshot() || !canSend || !conversationId || flightRef.current?.lifetime === lifetime) return Promise.reject(new ApiError(409, { code: "Assistant.Runtime.SendDisabled" }));
+    if (!lifetime.getSnapshot() || !canSend || !conversationId || flightRef.current?.lifetime === lifetime) return Promise.reject(ApiError.client(409, "Assistant.Runtime.SendDisabled"));
     const operation: SendOperation = {
       operationId: globalThis.crypto.randomUUID(), scope: identity, conversationId, lifetime,
       request: { ...request, attachmentIds: request.attachmentIds ? [...request.attachmentIds] : request.attachmentIds },
@@ -501,7 +501,7 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
   const retryNetwork = () => {
     const operation = lastOperation.current;
     if (!operation || operation.lifetime !== lifetime || !(sendMutation.error instanceof ApiError) || !sendMutation.error.isNetworkError) {
-      return Promise.reject(new ApiError(409, { code: "Assistant.Runtime.NoNetworkRetry" }));
+      return Promise.reject(ApiError.client(409, "Assistant.Runtime.NoNetworkRetry"));
     }
     return sendMutation.mutateAsync(operation);
   };
@@ -519,12 +519,12 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
     if (current?.phase === "sending" && !stopBeforeStart.current) {
       return new Promise<void>((resolve, reject) => { stopBeforeStart.current = { resolve, reject }; });
     }
-    return Promise.reject(new ApiError(409, { code: "Assistant.Turn.NotGenerating" }));
+    return Promise.reject(ApiError.client(409, "Assistant.Turn.NotGenerating"));
   };
   const retryFailed = (request: SendAssistantMessageRequest) => {
     const durableFailed = durableMessages.findLast((message) => message.role === "assistant")?.status === "Failed";
     if ((turn && turn.phase !== "Failed") || (!turn?.error && !durableFailed)) {
-      return Promise.reject(new ApiError(409, { code: "Assistant.Runtime.NoFailedRetry" }));
+      return Promise.reject(ApiError.client(409, "Assistant.Runtime.NoFailedRetry"));
     }
     return send(request);
   };

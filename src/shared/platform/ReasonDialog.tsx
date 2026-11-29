@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { ApiError } from "@/shared/api/ApiError";
 import { actionErrorMessage } from "@/shared/api/errorMessage";
-import { applyApiErrorToForm } from "@/shared/api/formErrors";
+import { applyApiErrorToForm, type CodeFieldMapping } from "@/shared/api/formErrors";
 import { useDialogFailure } from "@/shared/hooks/useDialogFailure";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import { Button } from "@/shared/ui/button";
@@ -18,6 +18,7 @@ import { FormField } from "@/shared/ui/FormField";
 import { Textarea } from "@/shared/ui/textarea";
 
 export interface ReasonDialogValues { reason: string; expiresOn?: string }
+export type ReasonDialogField = keyof ReasonDialogValues;
 
 export interface ReasonDialogProps<TData> {
   title: string;
@@ -25,10 +26,14 @@ export interface ReasonDialogProps<TData> {
   confirmLabel: string;
   pendingLabel: string;
   destructive?: boolean;
-  onClose: () => void;
+  onClose: (conflicted: boolean) => void;
   returnFocusTo?: HTMLElement | null;
   queryRoot: QueryKey;
   stateConflictCodes?: readonly string[];
+  /** Códigos de negocio sin `errors` por campo que pertenecen a `reason` o `expiresOn` (con el `detail` del back). */
+  codeFieldMap?: Readonly<Record<string, CodeFieldMapping<ReasonDialogField>>>;
+  /** Redacción propia de un error para la franja (por ejemplo voz de Plataforma); por defecto, `actionErrorMessage`. */
+  errorMessage?: (error: unknown) => string | null;
   blockedReason?: ReactNode;
   meta?: MutationMeta;
   date?: { initialValue?: string | null };
@@ -51,10 +56,10 @@ const serverFields: Record<string, keyof ReasonForm> = { reason: "reason", expir
 /** Confirmación con motivo de Plataforma (§11). Se monta sólo abierta. El caller recibe la respuesta original antes
  * del cierre: la versión de esa respuesta es la base siguiente, aunque la relectura de fondo tenga otra. */
 export function ReasonDialog<TData>({ title, description, confirmLabel, pendingLabel, destructive, onClose, returnFocusTo,
-  queryRoot, stateConflictCodes, blockedReason, meta, date, phoneCloseButton = false, mutationFn, onSuccess }: ReasonDialogProps<TData>) {
+  queryRoot, stateConflictCodes, codeFieldMap, errorMessage, blockedReason, meta, date, phoneCloseButton = false, mutationFn, onSuccess }: ReasonDialogProps<TData>) {
   const { t } = useTranslation("common");
   const restoreFocus = useRestoreFocusOnClose(true, returnFocusTo);
-  const { failure, clear, fail, close } = useDialogFailure(onClose, queryRoot, stateConflictCodes);
+  const { failure, clear, fail, close, closeSucceeded } = useDialogFailure(onClose, queryRoot, stateConflictCodes);
   const form = useForm<ReasonForm>({
     resolver: zodResolver(reasonFormSchema(t, date !== undefined)),
     defaultValues: { reason: "", expiresOn: date?.initialValue ?? null },
@@ -65,7 +70,7 @@ export function ReasonDialog<TData>({ title, description, confirmLabel, pendingL
   const cancel = useRef<HTMLButtonElement>(null);
 
   function rejected(error: unknown) {
-    if (error instanceof ApiError && applyApiErrorToForm(error, form.setError, serverFields)) return;
+    if (error instanceof ApiError && applyApiErrorToForm(error, form.setError, serverFields, codeFieldMap)) return;
     fail(error);
   }
 
@@ -73,7 +78,7 @@ export function ReasonDialog<TData>({ title, description, confirmLabel, pendingL
     meta,
     mutationFn: (values: ReasonDialogValues) => mutationFn(values),
     // El reintento del aviso global ejecuta este mismo éxito, también para acciones de cuenta que responden void.
-    onSuccess: async (data, values) => { await onSuccess(data, values); close(); },
+    onSuccess: async (data, values) => { await onSuccess(data, values); closeSucceeded(); },
     onError: rejected,
   });
   const submit = form.handleSubmit((values) => {
@@ -101,7 +106,7 @@ export function ReasonDialog<TData>({ title, description, confirmLabel, pendingL
               <Textarea {...form.register("reason", { onChange: clear })} disabled={action.isPending} />
             </FormField>
           </> : null}
-          <FormError message={actionErrorMessage(failure, t)} />
+          <FormError message={errorMessage ? errorMessage(failure) : actionErrorMessage(failure, t)} />
         </DialogBody>
         <DialogFooter>
           <Button ref={cancel} type="button" variant="outline" onClick={close}>{t("actions.cancel")}</Button>

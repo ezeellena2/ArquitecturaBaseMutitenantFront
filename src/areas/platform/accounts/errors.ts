@@ -1,21 +1,31 @@
 import type { TFunction } from "i18next";
 import { ApiError } from "@/shared/api/ApiError";
+import { actionErrorMessage } from "@/shared/api/errorMessage";
+import type { CodeFieldMapping } from "@/shared/api/formErrors";
 
-const inviteFields = {
-  "Platform.Operator.InvitationExists": { field: "email", key: "invite.invitationExists" },
-  "Platform.Operator.AccountExists": { field: "email", key: "invite.accountExists" },
-  "Platform.Operator.PermissionsRequired": { field: "permissions", key: "invite.permissionsRequired" },
-} as const;
-export function operatorInvitationError(error: unknown, t: TFunction): { field: "email" | "permissions"; message: string } | null {
-  if (!(error instanceof ApiError)) return null;
-  const rejected = Object.entries(inviteFields).find(([code]) => code === error.code)?.[1];
-  return rejected ? { field: rejected.field, message: t(`platformAccounts:${rejected.key}`) } : null;
+export function operatorInvitationCodeFields(t: TFunction): Readonly<Record<string, CodeFieldMapping<"email" | "permissions">>> {
+  return {
+    "Platform.Operator.InvitationExists": { field: "email", message: t("platformAccounts:invite.invitationExists") },
+    "Platform.Operator.AccountExists": { field: "email", message: t("platformAccounts:invite.accountExists") },
+    "Platform.Operator.PermissionsRequired": { field: "permissions", message: t("platformAccounts:invite.permissionsRequired") },
+  };
 }
-/** La baja personal tiene otra voz; Plataforma conserva el código y traduce sólo estos dos textos. */
-export function accountActionError(error: unknown, t: TFunction, soleOwners: readonly string[] = []): unknown {
-  if (!(error instanceof ApiError)) return error;
-  const detail = error.code === "Legal.AccountDeletion.AlreadyPending" ? t("platformAccounts:errors.alreadyPending")
-    : error.code === "Legal.AccountDeletion.LastAdmin" && soleOwners.length ? t("platformAccounts:confirm.deletion.soleOwner", { organization: soleOwners.join(", ") }) : null;
-  return detail ? new ApiError(error.status, { ...error.problem, detail }, error.isNetworkError) : error;
+
+export function operatorPermissionsCodeFields(t: TFunction): Readonly<Record<string, CodeFieldMapping<"permissions">>> {
+  return {
+    "Platform.Operator.PermissionsRequired": { field: "permissions", message: t("platformAccounts:invite.permissionsRequired") },
+  };
 }
+
+/** La baja personal tiene otra voz; Plataforma conserva el código y traduce sólo estos dos textos en 3ª persona. */
+export function accountActionErrorMessage(error: unknown, t: TFunction, soleOwners: readonly string[] = []): string | null {
+  if (error instanceof ApiError) {
+    if (error.code === "Legal.AccountDeletion.AlreadyPending") return t("platformAccounts:errors.alreadyPending");
+    if (error.code === "Legal.AccountDeletion.LastAdmin" && soleOwners.length) {
+      return t("platformAccounts:confirm.deletion.soleOwner", { organization: soleOwners.join(", ") });
+    }
+  }
+  return actionErrorMessage(error, t);
+}
+
 export const accountStateConflictCodes = ["Users.User.InvalidTransition", "Legal.AccountDeletion.AlreadyPending", "Legal.AccountDeletion.LastAdmin", "Platform.Operator.NoPendingInvitation"] as const;

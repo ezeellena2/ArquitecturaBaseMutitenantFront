@@ -40,4 +40,9 @@ export class ApiError extends Error {
   static network(): ApiError {
     return new ApiError(0, { code: "Network.Unavailable" }, true);
   }
+
+  /// Error detectado en el cliente con código propio, sin fabricar `detail` ni `errors` del backend.
+  static client(status: number, code: string): ApiError {
+    return new ApiError(status, { code });
+  }
 }

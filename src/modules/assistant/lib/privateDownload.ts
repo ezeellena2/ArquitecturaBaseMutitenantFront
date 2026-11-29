@@ -9,7 +9,7 @@ import { saveBlobAs } from "@/shared/lib/saveFile";
 export async function saveAssistantDownload(response: Response, name: string, allowed: readonly string[], context: AssistantOperationContext): Promise<void> {
   context.assertActive();
   const mediaType = response.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase();
-  if (!mediaType || !allowed.includes(mediaType)) throw new ApiError(422, { code: "Assistant.Attachment.UnsupportedType" });
+  if (!mediaType || !allowed.includes(mediaType)) throw ApiError.client(422, "Assistant.Attachment.UnsupportedType");
   const blob = await response.blob();
   context.assertActive();
   saveBlobAs(blob, name, { signal: context.signal });

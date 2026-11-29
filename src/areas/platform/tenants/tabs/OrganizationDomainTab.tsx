@@ -1,11 +1,10 @@
 import { useMountedRef } from "@/shared/hooks/useMountedRef";
 import { useQueryClient, type UseQueryResult } from "@tanstack/react-query";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { usePermissions } from "@/auth/usePermissions";
-import { ApiError } from "@/shared/api/ApiError";
-import { apiErrorMessage, toastActionError } from "@/shared/api/errorMessage";
+import { apiErrorMessage, isStateConflict, toastActionError } from "@/shared/api/errorMessage";
 import type { OrganizationDomainResponse, OrganizationDomainPageResponse, PlatformTenantDetailResponse } from "@/shared/api/types";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { useResourceAction } from "@/shared/hooks/useResourceAction";
@@ -25,7 +24,6 @@ export type OwnDomainWrite = Pick<OrganizationDomainResponse, "version" | "statu
 interface Confirmation { domain: OrganizationDomainResponse; trigger: HTMLElement | null }
 interface VerifyOperation { id: string; domain: string; version: number; reason: string }
 const conflicts = ["Settings.TenantDomain.AlreadyVerified", "Settings.TenantDomain.NotFound"] as const;
-function conflicted(error: unknown) { return error instanceof ApiError && (error.code === "General.ConcurrencyConflict" || error.status === 409 && conflicts.some((code) => error.code === code)); }
 
 export function OrganizationDomainTab({ organization, query, paginationProps, sort, onSortChange, writes, onWrite, onConflict }: {
   organization: PlatformTenantDetailResponse; query: UseQueryResult<OrganizationDomainPageResponse>; paginationProps?: PaginationProps; writes: ReadonlyMap<string, OwnDomainWrite>;
@@ -67,7 +65,7 @@ function DomainActions({ organizationId, domain, editable, onWrite, onConflict, 
   const { t } = useTranslation("platformTenants"); const client = useQueryClient();
   const action = useResourceAction<VerifyOperation>({
     onError: (error) => {
-    toastActionError(error, t); if (conflicted(error)) { onConflict(domain.domain); void client.invalidateQueries({ queryKey: tenantsQueryRoot }); }
+    toastActionError(error, t); if (isStateConflict(error, conflicts)) { onConflict(domain.domain); void client.invalidateQueries({ queryKey: tenantsQueryRoot }); }
     },
   });
   const verify = useIdempotentMutation(action.guarded((operation, key: string) => verifyTenantDomain(operation.id, operation.domain, { version: operation.version, reason: operation.reason }, key),
@@ -91,13 +89,13 @@ function DomainActions({ organizationId, domain, editable, onWrite, onConflict, 
 function DomainReasonDialog({ organization, confirmation, onClose, onSuccess }: {
   organization: PlatformTenantDetailResponse; confirmation: Confirmation; onClose: (conflicted: boolean) => void; onSuccess: () => void;
 }) {
-  const { t } = useTranslation("platformTenants"); const conflict = useRef(false);
+  const { t } = useTranslation("platformTenants");
   const active = useMountedRef();
   return <ReasonDialog title={t("domains.confirm.title", { domain: confirmation.domain.domain })} description={t("domains.confirm.description", { name: organization.name })}
     confirmLabel={t("domains.remove")} pendingLabel={t("domains.confirm.pending")} destructive returnFocusTo={confirmation.trigger} queryRoot={tenantsQueryRoot}
-    stateConflictCodes={conflicts} onClose={() => onClose(conflict.current)} mutationFn={async (values) => {
+    stateConflictCodes={conflicts} onClose={onClose} mutationFn={async (values) => {
       if (!active.current) throw new DOMException("", "AbortError");
-      try { const response = await removeTenantDomain(organization.id, confirmation.domain.domain, { version: confirmation.domain.version, reason: values.reason }); if (!active.current) throw new DOMException("", "AbortError"); conflict.current = false; return response; }
-      catch (error) { if (!active.current) throw new DOMException("", "AbortError"); if (conflicted(error)) conflict.current = true; throw error; }
+      try { const response = await removeTenantDomain(organization.id, confirmation.domain.domain, { version: confirmation.domain.version, reason: values.reason }); if (!active.current) throw new DOMException("", "AbortError"); return response; }
+      catch (error) { if (!active.current) throw new DOMException("", "AbortError"); throw error; }
     }} onSuccess={onSuccess} />;
 }

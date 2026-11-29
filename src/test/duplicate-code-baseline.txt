@@ -2,7 +2,7 @@
 # Una línea por par de archivos: archivo | archivo | tokens copiados entre los dos. Solo baja (docs/rules/duplicacion.md).
 src/areas/business/audit/pages/AuditPage.tsx | src/areas/platform/audit/pages/SecurityAuditPage.tsx | 106
 src/areas/business/companies/components/AddMemberDialog.tsx | src/areas/business/companies/components/MemberRolesDialog.tsx | 113
-src/areas/platform/tenants/pages/OrganizationPage.tsx | src/areas/platform/tenants/pages/OrganizationsPage.tsx | 337
+src/areas/platform/tenants/pages/OrganizationPage.tsx | src/areas/platform/tenants/pages/OrganizationsPage.tsx | 290
 src/areas/public/site/pages/DirectoryPage.tsx | src/areas/public/site/pages/LandingPage.tsx | 110
 src/shared/format/parsers.ts | src/shared/format/parsers.ts | 109
 src/shared/ui/fields/DateField.tsx | src/shared/ui/fields/DateTimeField.tsx | 146

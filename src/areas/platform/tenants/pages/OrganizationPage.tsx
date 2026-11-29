@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useRef, useState, type ComponentType } from "react";
+import { useState, type ComponentType } from "react";
 import { useTranslation } from "react-i18next";
 import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
 import { useParams } from "react-router";
@@ -28,7 +28,7 @@ import { homeOf } from "@/tenancy/access";
 import { useModuleHome } from "@/shared/modules/useModules";
 import { changeTenantState, fetchTenant, fetchTenantDomainsPage, tenantDomainsPageKey, fetchTenantFeatures, fetchTenantPublicPage, retryTenantProvisioning, tenantFeaturesQueryKey, tenantPublicPageQueryKey, tenantQueryKey, tenantsQueryRoot, type TenantAction } from "../api/tenants";
 import { organizationOwners, tenantStatusTones } from "../columns";
-import { isTenantStateConflict, tenantStateConflictCodes } from "../errors";
+import { tenantStateConflictCodes } from "../errors";
 import { OrganizationHistoryTab } from "../tabs/OrganizationHistoryTab";
 import { OrganizationOwnersTab } from "../tabs/OrganizationOwnersTab";
 import { OrganizationModulesTab, type OwnFeatureWrite } from "../tabs/OrganizationModulesTab";
@@ -43,7 +43,6 @@ interface StateOperation { id: string; action: TenantAction; version: number; re
 // Copia el recorrido T21b: cada formulario montado es dueño de su clave y se aborta al cancelar/desmontar.
 function OrganizationStateDialog({ confirmation, onClose, onSuccess }: { confirmation: Confirmation; onClose: (conflicted: boolean) => void; onSuccess: (response: VersionResponse) => void }) {
   const { t } = useTranslation("platformTenants");
-  const conflict = useRef(false);
   const action = useIdempotentMutation((operation: StateOperation, key) => changeTenantState(operation.id, operation.action, { version: operation.version, reason: operation.reason }, key), {
     meta: { handlesError: true },
     sameOperation: (previous, next) => previous.id === next.id && previous.action === next.action && previous.version === next.version && previous.reason === next.reason,
@@ -51,11 +50,9 @@ function OrganizationStateDialog({ confirmation, onClose, onSuccess }: { confirm
   return <ReasonDialog title={t(`confirm.${confirmation.action}.title`, { name: confirmation.organization.name })}
     description={t(`confirm.${confirmation.action}.description`, { owner: confirmation.organization.ownerName || confirmation.organization.ownerEmail || "", email: maskEmail(confirmation.organization.ownerEmail ?? "") })}
     confirmLabel={t(`actions.${confirmation.action}`)} pendingLabel={t(`confirm.${confirmation.action}.pending`)} destructive={["reject", "suspend", "close"].includes(confirmation.action)}
-    queryRoot={tenantsQueryRoot} stateConflictCodes={tenantStateConflictCodes} returnFocusTo={confirmation.trigger} onClose={() => onClose(conflict.current)}
-    mutationFn={async (values) => {
-      try { return await action.mutateAsync({ id: confirmation.organization.id, action: confirmation.action, version: confirmation.organization.version, reason: values.reason }); }
-      catch (error) { if (isTenantStateConflict(error)) conflict.current = true; throw error; }
-    }} onSuccess={onSuccess} />;
+    queryRoot={tenantsQueryRoot} stateConflictCodes={tenantStateConflictCodes} returnFocusTo={confirmation.trigger} onClose={onClose}
+    mutationFn={(values) => action.mutateAsync({ id: confirmation.organization.id, action: confirmation.action, version: confirmation.organization.version, reason: values.reason })}
+    onSuccess={onSuccess} />;
 }
 
 export function OrganizationPage() {

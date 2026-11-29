@@ -146,7 +146,7 @@ describe("ReasonDialog (E5)", () => {
     expect(invalidate).not.toHaveBeenCalled();
     await userEvent.click(screen.getByRole("button", { name: "Cancelar" }));
     expect(invalidate).toHaveBeenCalledWith({ queryKey: queryRoot });
-    expect(onClose).toHaveBeenCalledOnce();
+    expect(onClose).toHaveBeenCalledWith(true);
   });
 
   it("entrega la versión respondida antes de cerrar aunque la lectura tenga otra", async () => {
@@ -228,5 +228,27 @@ describe("ReasonDialog (E5)", () => {
       expect(content.querySelector('[data-slot="dialog-handle"]')).toHaveAttribute("aria-hidden", "true");
       expect(await axe(content)).toHaveNoViolations();
     } finally { restore(); }
+  });
+
+  it("ubica un código de dominio en su campo vía codeFieldMap y permite errorMessage propio sin clonar ApiError", async () => {
+    const byCode = new ApiError(400, { code: "PublicSite.PublicPage.BlockReasonRequired", detail: "Escribí el motivo del bloqueo." });
+    const alreadyPending = new ApiError(409, { code: "Legal.AccountDeletion.AlreadyPending", detail: "Ya pediste borrar tu cuenta." });
+    const mutationFn = vi.fn().mockRejectedValueOnce(byCode).mockRejectedValueOnce(alreadyPending).mockResolvedValueOnce({ version: 8 });
+    const { onClose } = dialog({
+      mutationFn,
+      codeFieldMap: { "PublicSite.PublicPage.BlockReasonRequired": "reason" },
+      errorMessage: (error) => (error instanceof ApiError && error.code === "Legal.AccountDeletion.AlreadyPending" ? "Esa cuenta ya está por borrarse." : null),
+    });
+    const input = await screen.findByRole("textbox", { name: "Motivo" });
+    await writeReason();
+    await userEvent.click(screen.getByRole("button", { name: "Suspender" }));
+    await waitFor(() => expect(input).toHaveAccessibleDescription("Escribí el motivo del bloqueo."));
+
+    await userEvent.type(input, " v2");
+    await userEvent.click(screen.getByRole("button", { name: "Suspender" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Esa cuenta ya está por borrarse.");
+
+    await userEvent.click(screen.getByRole("button", { name: "Suspender" }));
+    await waitFor(() => expect(onClose).toHaveBeenCalledWith(false));
   });
 });

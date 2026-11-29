@@ -35,6 +35,20 @@ export function isNotFoundError(error: unknown): error is ApiError {
   return error instanceof ApiError && error.status === 404;
 }
 
+const concurrencyConflictCode = "General.ConcurrencyConflict";
+
+/// Conflicto de versión optimista (409 `General.ConcurrencyConflict`): otra persona cambió el mismo recurso.
+export function isConcurrencyConflict(error: unknown): error is ApiError {
+  return error instanceof ApiError && error.code === concurrencyConflictCode;
+}
+
+/// Conflicto de estado (409) que exige releer la lista o ficha: `General.ConcurrencyConflict` o alguno de los códigos
+/// de transición declarados por el caller.
+export function isStateConflict(error: unknown, stateConflictCodes: readonly string[] = []): error is ApiError {
+  return isConcurrencyConflict(error)
+    || (error instanceof ApiError && error.status === 409 && error.code !== undefined && stateConflictCodes.includes(error.code));
+}
+
 /// El texto de un error donde pasó, en el idioma de la persona («Criterio · Avisos y errores»): sin conexión y 5xx con
 /// el texto común; lo demás, también un 429, con el `detail` que ya tradujo el back («Esperá un minuto antes de volver a
 /// invitar…»). Nunca el `message` crudo ni un código técnico.

@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { ApiError } from "@/shared/api/ApiError";
-import { actionErrorMessage } from "@/shared/api/errorMessage";
+import { actionErrorMessage, isConcurrencyConflict } from "@/shared/api/errorMessage";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { PhoneBand } from "@/shared/ui/app/PhoneBand";
 import { Banner } from "@/shared/ui/Banner";
@@ -53,7 +52,7 @@ export function useEditPage({ isDirty, error, onSeeNew, onContinueEditing, error
   const { t } = useTranslation("errors");
   const { phone } = useAppChrome();
   const guard = useAbandonOnLeave(isDirty, searchKeys, onNavigationAttempt);
-  const conflict = error instanceof ApiError && error.code === "General.ConcurrencyConflict";
+  const conflict = isConcurrencyConflict(error);
   const message = conflict ? null : errorMessage ? errorMessage(error) : actionErrorMessage(error, t);
 
   return {

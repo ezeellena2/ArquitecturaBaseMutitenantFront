@@ -1,11 +1,10 @@
 import { useMountedRef } from "@/shared/hooks/useMountedRef";
 import { useQueryClient, type UseQueryResult } from "@tanstack/react-query";
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { usePermissions } from "@/auth/usePermissions";
 import { useCurrentUser } from "@/auth/useCurrentUser";
-import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
 import type { PlatformFeatureResponse, PlatformTenantDetailResponse } from "@/shared/api/types";
 import { useFormat } from "@/shared/format/useFormat";
@@ -24,7 +23,7 @@ import { Surface } from "@/shared/ui/Surface";
 import { sortRows } from "@/shared/ui/tableSort";
 import { ListCard } from "@/shared/ui/app/ListRow";
 import { tenantFeaturesQueryKey, tenantQueryKey, tenantsQueryRoot, updateTenantFeature } from "../api/tenants";
-import { tenantReasonFormError } from "../errors";
+import { tenantReasonCodeFields } from "../errors";
 
 export type OwnFeatureWrite = Pick<PlatformFeatureResponse, "version" | "enabled" | "source" | "expiresOn">;
 type ModuleAction = "enable" | "extend" | "disable";
@@ -120,16 +119,17 @@ function ModuleUiContribution({ moduleId, ui, onChange }: { moduleId: string; ui
 function ModuleReasonDialog({ organization, moduleLabel, confirmation, onClose, onSuccess }: {
   organization: PlatformTenantDetailResponse; moduleLabel: string; confirmation: Confirmation; onClose: (conflicted: boolean) => void; onSuccess: (write: OwnFeatureWrite) => void;
 }) {
-  const { t } = useTranslation("platformTenants"); const conflict = useRef(false);
+  const { t } = useTranslation("platformTenants");
   const active = useMountedRef();
   const { feature, action } = confirmation;
   return <ReasonDialog title={t(`modules.confirm.${action}.title`, { module: moduleLabel })} description={t(`modules.confirm.${action}.description`, { name: organization.name })}
     confirmLabel={t(`modules.actions.${action}`)} pendingLabel={t(`modules.confirm.${action}.pending`)} destructive={action === "disable"}
-    date={action === "extend" ? { initialValue: feature.expiresOn } : undefined} returnFocusTo={confirmation.trigger} queryRoot={tenantsQueryRoot} onClose={() => onClose(conflict.current)}
+    date={action === "extend" ? { initialValue: feature.expiresOn } : undefined} returnFocusTo={confirmation.trigger} queryRoot={tenantsQueryRoot}
+    codeFieldMap={tenantReasonCodeFields} onClose={onClose}
     mutationFn={async (values) => {
       if (!active.current) throw new DOMException("", "AbortError");
       const change: OwnFeatureWrite = { version: feature.version, enabled: action !== "disable", source: action === "extend" ? "Trial" : "Manual", expiresOn: action === "extend" ? values.expiresOn : null };
-      try { const response = await updateTenantFeature(organization.id, feature.key, { ...change, reason: values.reason }); if (!active.current) throw new DOMException("", "AbortError"); conflict.current = false; return { ...change, version: response.version }; }
-      catch (error) { if (!active.current) throw new DOMException("", "AbortError"); if (error instanceof ApiError && error.code === "General.ConcurrencyConflict") conflict.current = true; throw tenantReasonFormError(error); }
+      try { const response = await updateTenantFeature(organization.id, feature.key, { ...change, reason: values.reason }); if (!active.current) throw new DOMException("", "AbortError"); return { ...change, version: response.version }; }
+      catch (error) { if (!active.current) throw new DOMException("", "AbortError"); throw error; }
     }} onSuccess={onSuccess} />;
 }

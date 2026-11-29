@@ -15,7 +15,7 @@ import { FormError } from "@/shared/ui/FormError";
 import { accountQueryKey, accountsQueryRoot, changeAccount, fetchAccount, type AccountAction } from "../api/accounts";
 import { revokeOperatorInvitation } from "../api/operators";
 import { accountLabel } from "../columns";
-import { accountActionError, accountStateConflictCodes } from "../errors";
+import { accountActionErrorMessage, accountStateConflictCodes } from "../errors";
 
 export interface AccountConfirmation { account: Pick<PlatformAccountResponse, "id" | "displayName" | "primaryEmail">; action: AccountAction | "revoke"; trigger: HTMLElement | null; route: string }
 interface AccountOperation { id: string; action: AccountAction; reason: string }
@@ -23,6 +23,7 @@ type Confirmation = AccountConfirmation;
 /** El POST y la relectura conservan un recorrido. La baja muestra la fecha del servidor. */
 export function AccountReasonDialog({ confirmation, blockedReason, onLastAdmin, onClose, onSuccess }: { confirmation: Confirmation; blockedReason?: string; onLastAdmin?: () => Promise<PlatformAccountDetailResponse | undefined>; onClose: () => void; onSuccess: (detail: PlatformAccountDetailResponse | undefined) => void }) {
   const { t } = useTranslation("platformAccounts"); const active = useMountedRef();
+  const [soleOwners, setSoleOwners] = useState<readonly string[]>([]);
   const action = useIdempotentMutation(async (operation: AccountOperation, key) => {
     if (!active.current) throw new DOMException("", "AbortError");
     try {
@@ -32,7 +33,8 @@ export function AccountReasonDialog({ confirmation, blockedReason, onLastAdmin, 
         if (!active.current) throw new DOMException("", "AbortError");
         const current = error instanceof ApiError && error.code === "Legal.AccountDeletion.LastAdmin" ? await onLastAdmin?.() : undefined;
         if (!active.current) throw new DOMException("", "AbortError");
-        throw accountActionError(error, t, current?.soleOwnerOrganizations);
+        setSoleOwners(current?.soleOwnerOrganizations ?? []);
+        throw error;
       }
       if (!active.current) throw new DOMException("", "AbortError");
       const detail = operation.action === "deletion" ? await fetchAccount(operation.id) : undefined;
@@ -44,7 +46,8 @@ export function AccountReasonDialog({ confirmation, blockedReason, onLastAdmin, 
   }, { meta: { handlesError: true }, sameOperation: (previous, next) => previous.id === next.id && previous.action === next.action && previous.reason === next.reason });
   return <ReasonDialog key={blockedReason ?? "enabled"} title={t(`confirm.${confirmation.action}.title`, { name: accountLabel(confirmation.account, t) })} description={t(`confirm.${confirmation.action}.description`)}
     confirmLabel={t(`confirm.${confirmation.action}.button`)} pendingLabel={t(`confirm.${confirmation.action}.pending`)} destructive={confirmation.action !== "reactivate"}
-    blockedReason={blockedReason} returnFocusTo={confirmation.trigger} queryRoot={accountsQueryRoot} stateConflictCodes={accountStateConflictCodes} onClose={onClose}
+    blockedReason={blockedReason} returnFocusTo={confirmation.trigger} queryRoot={accountsQueryRoot} stateConflictCodes={accountStateConflictCodes}
+    errorMessage={(error) => accountActionErrorMessage(error, t, soleOwners)} onClose={onClose}
     mutationFn={(values) => action.mutateAsync({ id: confirmation.account.id, action: confirmation.action === "revoke" ? "revoke-sessions" : confirmation.action, reason: values.reason })}
     onSuccess={(response) => { if (active.current) onSuccess(response); }} />;
 }
@@ -67,7 +70,7 @@ export function AccountDeletionDialog({ confirmation, onClose, onSuccess }: { co
 
 export function RevokeInvitationDialog({ confirmation, onClose, onSuccess }: { confirmation: Confirmation; onClose: () => void; onSuccess: () => void }) {
   const { t } = useTranslation(["platformAccounts", "common"]); const active = useMountedRef(); const restoreFocus = useRestoreFocusOnClose(true, confirmation.trigger);
-  const { failure, fail, clear, close } = useDialogFailure(onClose, accountsQueryRoot, accountStateConflictCodes);
+  const { failure, fail, clear, close, closeSucceeded } = useDialogFailure(onClose, accountsQueryRoot, accountStateConflictCodes);
   const revoke = useMutation({ mutationFn: async () => {
     if (!active.current) throw new DOMException("", "AbortError");
     try {
@@ -76,7 +79,7 @@ export function RevokeInvitationDialog({ confirmation, onClose, onSuccess }: { c
       if (!active.current) throw new DOMException("", "AbortError");
       throw error;
     }
-  }, onSuccess: () => { if (active.current) { onSuccess(); close(); } }, onError: (error) => { if (active.current) fail(error); } });
+  }, onSuccess: () => { if (active.current) { onSuccess(); closeSucceeded(); } }, onError: (error) => { if (active.current) fail(error); } });
   return <Dialog open onOpenChange={(open) => { if (!open) close(); }}><DialogContent size="sm" showCloseButton={false} onCloseAutoFocus={restoreFocus}>
     <DialogHeader><DialogTitle>{t("platformAccounts:confirm.revoke.title", { name: accountLabel(confirmation.account, t) })}</DialogTitle></DialogHeader>
     <DialogBody><DialogDescription>{t("platformAccounts:confirm.revoke.description")}</DialogDescription><FormError message={actionErrorMessage(failure, t)} /></DialogBody>

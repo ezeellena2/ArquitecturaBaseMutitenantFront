@@ -6,7 +6,7 @@ import { useLocation } from "react-router";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import { usePermissions } from "@/auth/usePermissions";
-import { apiErrorMessage, toastActionError } from "@/shared/api/errorMessage";
+import { apiErrorMessage, isStateConflict, toastActionError } from "@/shared/api/errorMessage";
 import type { PlatformAccountDetailResponse, PlatformAccountKind, PlatformAccountResponse, PlatformAccountState } from "@/shared/api/types";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { useFormat } from "@/shared/format/useFormat";
@@ -42,7 +42,7 @@ function AccountActions({ account, self, canManage, canInvite, route, onConfirm 
     isCurrent: () => allowed,
     onError: (error) => {
     toastActionError(error, t);
-    if (error.code === "General.ConcurrencyConflict" || accountStateConflictCodes.some((code) => code === error.code)) void client.invalidateQueries({ queryKey: accountsQueryRoot });
+    if (isStateConflict(error, accountStateConflictCodes)) void client.invalidateQueries({ queryKey: accountsQueryRoot });
     },
   });
   const resend = useIdempotentMutation(action.guarded((operation, key: string) => resendOperatorInvitation(operation.id, key),
