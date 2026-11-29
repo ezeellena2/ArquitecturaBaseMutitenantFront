@@ -81,3 +81,18 @@ it("vincular Google inicia su desafío con antiforgery directamente", async () =
   await waitFor(() => expect(challenge).toHaveBeenCalledOnce());
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 });
+
+// KAN-97: un rechazo de negocio (4xx) al vincular Google muestra su aviso en lugar de fallar mudo.
+it("vincular Google muestra el aviso cuando el servidor rechaza con 4xx", async () => {
+  const user = userEvent.setup();
+  server.use(
+    http.get("/api/auth/external/google/antiforgery", () => HttpResponse.json({ requestToken: "csrf" })),
+    http.post("/api/me/external/google", () => HttpResponse.json(
+      { code: "Identity.ExternalLogin.AlreadyLinked", detail: "Ya tenés una cuenta de Google vinculada." },
+      { status: 409 },
+    )),
+  );
+  renderWithProviders(<AccountGoogleButton />);
+  await user.click(screen.getByRole("button", { name: "Vincular Google" }));
+  expect(await screen.findByText("Ya tenés una cuenta de Google vinculada.")).toBeVisible();
+});

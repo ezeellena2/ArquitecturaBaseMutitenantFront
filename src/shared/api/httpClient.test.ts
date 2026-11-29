@@ -257,4 +257,65 @@ describe("httpClient", () => {
     expect(renewAccessToken).toHaveBeenCalledOnce();
     expect(onSessionExpired).toHaveBeenCalledTimes(renewedToken ? 0 : 1);
   });
+
+  // KAN-97: un pedido JSON colgado corta por tiempo máximo y devuelve error de red reintentable, no AbortError mudo.
+  it("corta un pedido colgado por tiempo máximo con ApiError de red y aborta el fetch", async () => {
+    let seenSignal: AbortSignal | undefined;
+    let release = (): void => {};
+    const pending = new Promise<void>((resolve) => { release = resolve; });
+    server.use(http.get("/api/hung", async ({ request }) => {
+      seenSignal = request.signal;
+      await pending;
+      return HttpResponse.json({ ok: true });
+    }));
+    configureHttpClient({ requestTimeoutMs: 40 });
+
+    const caught = await api.get("/api/hung").catch((error: unknown) => error);
+    release();
+    expect(caught).toBeInstanceOf(ApiError);
+    expect(caught).toMatchObject({ status: 0, isNetworkError: true, code: "Network.Unavailable" });
+    expect(seenSignal?.aborted).toBe(true);
+  });
+
+  it("si el caller aborta antes del tiempo máximo conserva AbortError", async () => {
+    const controller = new AbortController();
+    let release = (): void => {};
+    const pending = new Promise<void>((resolve) => { release = resolve; });
+    const handler = vi.fn(async () => { await pending; return HttpResponse.json({ ok: true }); });
+    server.use(http.get("/api/hung-caller-abort", handler));
+    configureHttpClient({ requestTimeoutMs: 500 });
+
+    const pendingResult = api.get("/api/hung-caller-abort", { signal: controller.signal }).catch((error: unknown) => error);
+    await waitFor(() => expect(handler).toHaveBeenCalledOnce());
+    controller.abort();
+    expect(await pendingResult).toMatchObject({ name: "AbortError" });
+    release();
+  });
+
+  it("excluye del tiempo máximo los streams/binarios (api.response) y subidas multipart (api.postForm)", async () => {
+    server.use(
+      http.get("/api/slow-stream", async () => {
+        await new Promise((resolve) => setTimeout(resolve, 70));
+        return new HttpResponse("event: done\ndata: {}\n\n", { headers: { "content-type": "text/event-stream" } });
+      }),
+      http.post("/api/slow-upload", async () => {
+        await new Promise((resolve) => setTimeout(resolve, 70));
+        return HttpResponse.json({ uploaded: true });
+      }),
+    );
+    configureHttpClient({ requestTimeoutMs: 25 });
+
+    const streamResponse = await api.response("/api/slow-stream", { headers: { Accept: "text/event-stream" } });
+    expect(await streamResponse.text()).toContain("event: done");
+
+    vi.stubGlobal("File", FetchFile);
+    const form = await new Request("http://localhost/form", {
+      method: "POST",
+      headers: { "content-type": "multipart/form-data; boundary=fixture" },
+      body: '--fixture\r\nContent-Disposition: form-data; name="file"; filename="doc.txt"\r\nContent-Type: text/plain\r\n\r\nhola\r\n--fixture--\r\n',
+    }).formData();
+    vi.stubGlobal("FormData", form.constructor);
+
+    await expect(api.postForm("/api/slow-upload", form)).resolves.toEqual({ uploaded: true });
+  });
 });

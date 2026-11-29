@@ -8,7 +8,17 @@ interface HttpClientOptions {
   getAccessToken?: () => string | undefined;
   renewAccessToken?: () => Promise<string | undefined>;
   onSessionExpired?: () => Promise<void> | void;
+  requestTimeoutMs?: number;
 }
+
+interface ReceiveOptions {
+  allowNotModified?: boolean;
+  cookieOnly?: boolean;
+  withTimeout?: boolean;
+}
+
+/** Tiempo máximo predeterminado para pedidos JSON comunes; se excluye en SSE (`api.response`) y subidas (`api.postForm`). */
+export const defaultRequestTimeoutMs = 30_000;
 
 const defaults: HttpClientOptions = {};
 let options: HttpClientOptions = defaults;
@@ -76,7 +86,32 @@ function throwTransportError(error: unknown, signal?: AbortSignal | null): never
   throw ApiError.network();
 }
 
-async function send(path: string, init: RequestInit, token: string | undefined, cookieOnly = false): Promise<Response> {
+/** El código del 401 de autenticación (token vencido o revocado); un 401 de negocio trae su propio código. */
+const sessionRejectedCode = "Http.Unauthorized";
+
+// Lee una copia para que el error que se arma después conserve el código y el traceId del cuerpo original.
+async function isSessionRejection(response: Response): Promise<boolean> {
+  const { code } = await readProblem(response.clone());
+  return code === undefined || code === sessionRejectedCode;
+}
+
+async function notifySessionExpired(expiredToken: string): Promise<void> {
+  if (!options.onSessionExpired || notifiedExpiredToken === expiredToken) return;
+  notifiedExpiredToken = expiredToken;
+  try {
+    await options.onSessionExpired();
+  } catch {
+    // Conserva el ProblemDetails original aunque falle la salida de la sesión.
+  }
+}
+
+async function send(
+  path: string,
+  init: RequestInit,
+  token: string | undefined,
+  cookieOnly = false,
+  timeoutMs?: number,
+): Promise<Response> {
   init.signal?.throwIfAborted();
   const headers = new Headers(init.headers);
   if (!headers.has("accept")) headers.set("accept", "application/json");
@@ -101,19 +136,48 @@ async function send(path: string, init: RequestInit, token: string | undefined, 
     headers.set("content-type", "application/json");
   }
 
-  const response = await fetch(path, { ...init, headers });
-  synchronizeServerClock(response.headers.get("date"));
-  return response;
+  if (timeoutMs === undefined || !Number.isFinite(timeoutMs) || timeoutMs <= 0) {
+    const response = await fetch(path, { ...init, headers });
+    synchronizeServerClock(response.headers.get("date"));
+    return response;
+  }
+
+  const controller = new AbortController();
+  let timedOut = false;
+  const callerSignal = init.signal;
+  const onCallerAbort = () => controller.abort(callerSignal?.reason);
+  callerSignal?.addEventListener("abort", onCallerAbort, { once: true });
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, timeoutMs);
+
+  try {
+    const response = await fetch(path, { ...init, headers, signal: controller.signal });
+    synchronizeServerClock(response.headers.get("date"));
+    return response;
+  } catch (error) {
+    callerSignal?.throwIfAborted();
+    if (timedOut) throw ApiError.network();
+    throw error;
+  } finally {
+    clearTimeout(timer);
+    callerSignal?.removeEventListener("abort", onCallerAbort);
+  }
 }
 
-async function receive(path: string, init: RequestInit, allowNotModified = false,
-  cookieOnly = false): Promise<Response> {
+async function receive(
+  path: string,
+  init: RequestInit,
+  { allowNotModified = false, cookieOnly = false, withTimeout = true }: ReceiveOptions = {},
+): Promise<Response> {
   init.signal?.throwIfAborted();
   let response: Response;
   const token = cookieOnly ? undefined : options.getAccessToken?.();
+  const timeoutMs = withTimeout ? (options.requestTimeoutMs ?? defaultRequestTimeoutMs) : undefined;
 
   try {
-    response = await send(path, init, token, cookieOnly);
+    response = await send(path, init, token, cookieOnly, timeoutMs);
   } catch (error) {
     throwTransportError(error, init.signal);
   }
@@ -131,18 +195,21 @@ async function receive(path: string, init: RequestInit, allowNotModified = false
     }
     init.signal?.throwIfAborted();
     if (renewedToken) {
-      try {
-        response = await send(path, init, renewedToken, cookieOnly);
-      } catch (error) {
-        throwTransportError(error, init.signal);
+      if (notifiedExpiredToken !== renewedToken) {
+        try {
+          response = await send(path, init, renewedToken, cookieOnly, timeoutMs);
+        } catch (error) {
+          throwTransportError(error, init.signal);
+        }
+        init.signal?.throwIfAborted();
+        // Con un token recién renovado, solo un 401 de autenticación es la sesión revocada en el medio; uno de negocio
+        // (por ejemplo, la invitación que pide entrar con el código) llega a la pantalla sin sacar a la persona.
+        if (response.status === 401 && await isSessionRejection(response)) {
+          await notifySessionExpired(renewedToken);
+        }
       }
-    } else if (options.onSessionExpired && notifiedExpiredToken !== token) {
-      notifiedExpiredToken = token;
-      try {
-        await options.onSessionExpired();
-      } catch {
-        // Conserva el ProblemDetails original aunque falle la salida de la sesión.
-      }
+    } else {
+      await notifySessionExpired(token);
     }
   }
 
@@ -176,9 +243,9 @@ async function readBody<T>(response: Response): Promise<T> {
 /** El pedido que confirma no espera a una confirmación: si fallara así, esperaría a sí mismo. */
 export const recentAuthenticationPath = "/api/platform/reauthentication";
 
-async function request<T>(path: string, init: RequestInit = {}, cookieOnly = false): Promise<T> {
+async function request<T>(path: string, init: RequestInit = {}, receiveOptions: ReceiveOptions = {}): Promise<T> {
   try {
-    return readBody<T>(await receive(path, init, false, cookieOnly));
+    return readBody<T>(await receive(path, init, receiveOptions));
   } catch (error) {
     // E9: sin una confirmación reciente, el back responde antes de registrar la clave. Confirmado, se repite una sola vez
     // el mismo pedido (cuerpo, versión y clave); un segundo 403 llega al formulario.
@@ -186,12 +253,12 @@ async function request<T>(path: string, init: RequestInit = {}, cookieOnly = fal
     const confirmation = requestRecentAuthentication(init.signal);
     if (!confirmation) throw error;
     await confirmation;
-    return readBody<T>(await receive(path, init, false, cookieOnly));
+    return readBody<T>(await receive(path, init, receiveOptions));
   }
 }
 
 async function getWithMetadata<T>(path: string, init: RequestInit = {}) {
-  const response = await receive(path, { ...init, method: "GET" }, true);
+  const response = await receive(path, { ...init, method: "GET" }, { allowNotModified: true });
   return {
     data: response.status === 304 ? undefined : await readBody<T>(response),
     etag: response.headers.get("etag"),
@@ -200,19 +267,20 @@ async function getWithMetadata<T>(path: string, init: RequestInit = {}) {
 }
 
 export const api = {
-  // SSE y binarios reciben la misma autenticación/errores sin consumir el cuerpo.
-  response: (path: string, init: RequestInit = {}) => receive(path, init),
+  // SSE y binarios reciben la misma autenticación/errores sin consumir el cuerpo ni cortar por tiempo.
+  response: (path: string, init: RequestInit = {}) => receive(path, init, { withTimeout: false }),
   get: <T>(path: string, init?: RequestInit) => request<T>(path, { ...init, method: "GET" }),
   getWithMetadata,
   post: <T>(path: string, body?: unknown, init?: RequestInit) =>
     request<T>(path, { ...init, method: "POST", body: body === undefined ? undefined : JSON.stringify(body) }),
   postForm: <T>(path: string, body: FormData, init?: RequestInit) =>
-    request<T>(path, { ...init, method: "POST", body }),
+    request<T>(path, { ...init, method: "POST", body }, { withTimeout: false }),
   // Solo con la cookie, sin token: un 401 de una cookie propia (el desafío del segundo factor) no renueva ni cierra la
   // sesión que tenga abierta el navegador.
-  getCookie: <T>(path: string, init?: RequestInit) => request<T>(path, { ...init, method: "GET", credentials: "same-origin" }, true),
+  getCookie: <T>(path: string, init?: RequestInit) =>
+    request<T>(path, { ...init, method: "GET", credentials: "same-origin" }, { cookieOnly: true }),
   postCookie: <T>(path: string, body?: unknown, init?: RequestInit) =>
-    request<T>(path, { ...init, method: "POST", body: body === undefined ? undefined : JSON.stringify(body), credentials: "same-origin" }, true),
+    request<T>(path, { ...init, method: "POST", body: body === undefined ? undefined : JSON.stringify(body), credentials: "same-origin" }, { cookieOnly: true }),
   put: <T>(path: string, body?: unknown, init?: RequestInit) =>
     request<T>(path, { ...init, method: "PUT", body: body === undefined ? undefined : JSON.stringify(body) }),
   delete: <T>(path: string, init?: RequestInit) => request<T>(path, { ...init, method: "DELETE" }),
