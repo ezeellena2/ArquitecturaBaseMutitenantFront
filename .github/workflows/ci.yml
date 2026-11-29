@@ -7,16 +7,50 @@ on:
 permissions:
   contents: read
 
+env:
+  BACKEND_REPOSITORY: ezeellena2/ArquitecturaBaseMutitenant
+
+# El front lee el contrato y archivos del back en el repo hermano (`../ArquitecturaBaseMutitenant`), igual que en local:
+# los dos repos se bajan uno al lado del otro (ADR 0016).
+defaults:
+  run:
+    working-directory: ArquitecturaBaseMutitenantFront
+
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          path: ArquitecturaBaseMutitenantFront
+          persist-credentials: false
+
+      # Un cambio que toca los dos repos lleva la misma rama en cada uno: si el back la tiene, se prueba contra ella.
+      - name: Elegir la rama del back
+        id: backend
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          if git ls-remote --exit-code --heads "https://github.com/$BACKEND_REPOSITORY.git" "refs/heads/$BRANCH" > /dev/null; then
+            ref="$BRANCH"
+          else
+            ref=main
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+          echo "Back: $BACKEND_REPOSITORY@$ref" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: ${{ env.BACKEND_REPOSITORY }}
+          ref: ${{ steps.backend.outputs.ref }}
+          path: ArquitecturaBaseMutitenant
+          persist-credentials: false
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '24'
           cache: npm
+          cache-dependency-path: ArquitecturaBaseMutitenantFront/package-lock.json
 
       - name: Instalar dependencias
         run: npm ci
