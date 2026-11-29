@@ -101,14 +101,25 @@ function ThreadItem({ message, perspective, phone, review }: {
     ? t("chats.thread.failed")
     : [message.status === "Pending" ? t("chats.thread.pending") : sender, time].filter(Boolean).join(" · ");
   const MediaIcon = message.kind === "Media" ? mediaIcons[message.mediaKind ?? "Other"] : null;
+  const mediaText = MediaIcon ? t(`chats.thread.media.${message.mediaKind ?? "Other"}`) : null;
 
   return <div className={cn("flex flex-col gap-0.75", phone ? "max-w-[80%] gap-0.5" : "max-w-[62%]", own ? "items-end self-end" : "self-start")}>
     <span className={cn("px-3 py-2 whitespace-pre-wrap [overflow-wrap:anywhere]",
       phone ? "rounded-[0.875rem] text-[0.9375rem] leading-[1.4]" : "rounded-[0.75rem] text-[0.84375rem] leading-[1.45]",
       own ? "rounded-tr-[0.25rem] bg-[var(--marca-t)] text-[var(--sugerencia-tx)]"
         : cn("rounded-tl-[0.25rem] bg-[var(--superficie)]", phone ? "" : "border border-[var(--borde)]"),
-      MediaIcon ? "inline-flex items-center gap-2 text-[var(--t2)] italic" : null)}>
-      {MediaIcon ? <><MediaIcon aria-hidden="true" className="size-4 shrink-0 text-[var(--t3)]" />{t(`chats.thread.media.${message.mediaKind ?? "Other"}`)}</> : message.text}
+      MediaIcon ? (message.text ? "flex flex-col gap-1" : "inline-flex items-center gap-2 text-[var(--t2)] italic") : null)}>
+      {MediaIcon
+        ? message.text
+          ? <>
+            <span className="inline-flex items-center gap-2 text-[var(--t2)] italic">
+              <MediaIcon aria-hidden="true" className="size-4 shrink-0 text-[var(--t3)]" />
+              {mediaText}
+            </span>
+            <span>{message.text}</span>
+          </>
+          : <><MediaIcon aria-hidden="true" className="size-4 shrink-0 text-[var(--t3)]" />{mediaText}</>
+        : message.text}
     </span>
     {uncertain ? <UncertainFooter message={message} review={review} /> : <>
       <span className={cn("px-1 text-[0.71875rem]", failed ? "text-[var(--peligro)]" : "text-[var(--t3)]")}>{footer}</span>
