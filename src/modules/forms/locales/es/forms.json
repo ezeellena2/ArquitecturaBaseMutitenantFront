@@ -186,6 +186,8 @@
     },
     "proposal": {
       "changedSince": "El catálogo {{name}} cambió desde la propuesta.",
+      "unavailable": "Esta propuesta ya no está disponible: alguna de las opciones que cambia ya no está en el catálogo.",
+      "loadError": "No pudimos cargar las opciones de la propuesta del asistente.",
       "changed": "{{fields, list}} de {{option}}",
       "fields": {
         "text": "texto",

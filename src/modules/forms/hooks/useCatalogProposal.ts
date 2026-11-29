@@ -31,11 +31,19 @@ export function useCatalogProposalTargets(id: string) {
   const targets = useMemo(() => forThisCatalog && proposal ? catalogProposalTargets(proposal.values) : [], [forThisCatalog, proposal]);
   const touched = useQuery({
     queryKey: catalogProposalTargetsQueryKey(id, proposalId ?? ""),
-    queryFn: ({ signal }) => findProposalTargets(targets, saved?.itemCounts.total ?? 0, (query) => fetchCatalogItems(id, query, signal)),
+    queryFn: ({ signal }) => findProposalTargets(targets, (query) => fetchCatalogItems(id, query, signal)),
     enabled: forThisCatalog,
     staleTime: Infinity,
+    meta: { silent: true },
   });
-  return { forThisCatalog, targets, rows: forThisCatalog ? touched.data : undefined };
+  return {
+    forThisCatalog,
+    targets,
+    rows: forThisCatalog ? touched.data : undefined,
+    failed: forThisCatalog && touched.isError,
+    retrying: forThisCatalog && touched.isFetching,
+    retry: () => { void touched.refetch(); },
+  };
 }
 
 export type CatalogProposalTargets = ReturnType<typeof useCatalogProposalTargets>;
@@ -43,14 +51,21 @@ export type CatalogProposalTargets = ReturnType<typeof useCatalogProposalTargets
 /**
  * La propuesta del asistente en el editor de un catálogo a mano (catalogoptions.edit@1, FRM-Catalogo-Opciones-Propuesta y
  * su M-): lo propuesto entra una vez en el borrador, sin guardar, sobre las opciones guardadas que toca. Da «Lo que
- * cambia», con lo que se va a mandar; «Revisá» en cada opción dudosa, y si el catálogo cambió desde la propuesta. Si una
- * opción propuesta no se puede dibujar, el editor sigue como siempre.
+ * cambia», con lo que se va a mandar; «Revisá» en cada opción dudosa, y si el catálogo cambió desde la propuesta. Si falta
+ * alguna opción guardada o falla su lectura, avisa con un cartel en lugar de quedarse esperando (KAN-149).
  */
-export function useCatalogProposal(editor: CatalogEditor, { forThisCatalog, targets, rows: touched }: CatalogProposalTargets) {
+export function useCatalogProposal(editor: CatalogEditor, { forThisCatalog, targets, rows: touched, failed, retrying, retry }: CatalogProposalTargets) {
   const { t } = useTranslation(["forms", "common"]);
   const { saved, valueType } = editor;
-  // Cada opción que cambia o se quita tiene que estar a la vista; si no se encontró, la propuesta no se abre.
-  const found = touched !== undefined && targets.every((target) => touched.some((row) => row.id === target.itemId));
+  // Cada opción que cambia o se quita tiene que estar a la vista; si no se encontró o falló la lectura, se avisa y no se abre.
+  const found = useMemo(() => {
+    if (touched === undefined) return false;
+    const foundIds = new Set(touched.map((row) => row.id));
+    return targets.every((target) => foundIds.has(target.itemId));
+  }, [touched, targets]);
+  const unavailable: "failed" | "missing" | null = !forThisCatalog ? null
+    : failed ? "failed"
+      : touched !== undefined && !found ? "missing" : null;
   const base = useMemo(() => found && touched ? catalogProposalBase(touched) : undefined, [found, touched]);
   // Los campos activos del catálogo son columnas de la fila (E13): el contrato y la lectura se arman una vez por catálogo.
   const savedFields = saved?.fields;
@@ -97,6 +112,9 @@ export function useCatalogProposal(editor: CatalogEditor, { forThisCatalog, targ
 
   return {
     proposing: Boolean(proposing),
+    unavailable,
+    retrying,
+    retry,
     changeRows,
     changedSince,
     rowReview,

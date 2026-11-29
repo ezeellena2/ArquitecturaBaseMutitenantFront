@@ -7,6 +7,7 @@ import type {
   FormCatalogFieldIdentity, FormCatalogItemRow, FormCatalogResponse, PagedResultOfFormCatalogItemRow, UpdateFormCatalogRequest,
 } from "../api/types";
 import { isCatalogConflict } from "../errors";
+import { savedItemAfter, type CatalogSentSnapshot } from "../lib/catalogDraft";
 import { savedFieldsAfter } from "../lib/catalogFields";
 import type { CatalogData } from "./useCatalogData";
 import type { CatalogDraft } from "./useCatalogDraft";
@@ -61,28 +62,24 @@ export function useCatalogSave(id: string | undefined, data: CatalogData, draft:
   // cambiado en otra página o antes de buscar se ve con su valor nuevo al volver, sin pasar por el viejo mientras se relee.
   // Desde la E13, también los campos (con el id que respondió el servidor para cada nuevo) y «En WhatsApp», hasta que la
   // relectura traiga lo demás (los valores contados y lo que no entra).
-  function keepSavedInView(request: UpdateFormCatalogRequest, nextVersion: number, view: Partial<FormCatalogResponse>, rows = draft.rows,
-    edits = draft.edits, deletes = draft.deletes, identities: readonly FormCatalogFieldIdentity[] = [], fields = draft.fields) {
+  function keepSavedInView(request: UpdateFormCatalogRequest, nextVersion: number, view: Partial<FormCatalogResponse>,
+    sent: CatalogSentSnapshot, identities: readonly FormCatalogFieldIdentity[] = [], fields = draft.fields) {
     if (!saved) return;
-    const sourceName = (id: string | null) => fields.fields.find((field) => field.sourceCatalogId === id)?.sourceCatalogName ?? null;
-    queryClient.setQueryData<FormCatalogResponse>(catalogQueryKey(saved.id), {
-      ...saved, name: request.name ?? saved.name, description: request.description ?? null, isActive: request.isActive ?? saved.isActive,
-      version: nextVersion,
-      ...(request.fields ? { fields: savedFieldsAfter(request.fields, identities, saved.fields, sourceName) } : {}),
-      ...(request.presentation ? { presentation: { title: [...(request.presentation.title ?? [])], description: [...(request.presentation.description ?? [])] } } : {}),
-      ...view,
+    const sourceName = (sourceId: string | null) => fields.fields.find((field) => field.sourceCatalogId === sourceId)?.sourceCatalogName ?? null;
+    queryClient.setQueryData<FormCatalogResponse>(catalogQueryKey(saved.id), (previous) => {
+      const base = previous ?? saved;
+      return {
+        ...base, name: request.name ?? base.name, description: request.description ?? null, isActive: request.isActive ?? base.isActive,
+        version: nextVersion,
+        ...(request.fields ? { fields: savedFieldsAfter(request.fields, identities, base.fields, sourceName) } : {}),
+        ...(request.presentation ? { presentation: { title: [...(request.presentation.title ?? [])], description: [...(request.presentation.description ?? [])] } } : {}),
+        ...view,
+      };
     });
     queryClient.setQueriesData<PagedResultOfFormCatalogItemRow>({ queryKey: catalogItemsQueryRoot(saved.id) }, (current) => current && {
       ...current,
-      items: current.items.filter((row) => !deletes.has(row.id)).map((row) => {
-        const shown = rows.find((item) => item.key === row.id);
-        if (!shown || !edits[row.id]) return { ...row, position: draft.positionOf(row) };
-        const input = draft.itemInput(shown);
-        // El delta de los campos: `null` limpia y lo ausente se conserva.
-        const values = Object.fromEntries(Object.entries({ ...row.fields, ...input.fields }).filter((entry): entry is [string, string | boolean] => entry[1] != null));
-        return { ...row, position: draft.positionOf(row), code: input.code ?? row.code, text: input.text ?? row.text, detail: input.detail ?? null, value: input.value ?? null,
-          isActive: input.isActive ?? row.isActive, fields: values };
-      }),
+      items: current.items.filter((row) => !sent.deletes.has(row.id))
+        .map((row) => savedItemAfter(row, sent.inputsByKey.get(row.id), sent.positions[row.id] ?? row.position)),
     });
   }
 
@@ -97,13 +94,14 @@ export function useCatalogSave(id: string | undefined, data: CatalogData, draft:
     if (!draft.attempt()) return false;
     const request = draft.buildRequest(version, isActive, extra?.request);
     if (!request) return false;
-    // Lo que se ve al mandar: lo guardado se arma con esto aunque entre más tarde.
-    const { rows, edits, deletes, fields } = draft;
+    // Lo que se ve al mandar: al responder 2xx se saca solo esto y se conserva lo escrito mientras se guardaba (KAN-152).
+    const sent = draft.captureSent(request);
+    const sentFields = draft.fields;
     mutation.mutate(request, {
       onSuccess: (result) => {
-        keepSavedInView(request, result.version, extra?.view ?? {}, rows, edits, deletes, result.fieldIdentityMap ?? [], fields);
+        keepSavedInView(request, result.version, extra?.view ?? {}, sent, result.fieldIdentityMap ?? [], sentFields);
         setVersion(result.version);
-        draft.reset();
+        draft.commitSaved(sent, result);
         void queryClient.invalidateQueries({ queryKey: catalogsQueryRoot });
         onSaved?.(result.version);
       },

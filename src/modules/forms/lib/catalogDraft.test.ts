@@ -3,7 +3,10 @@ import { createFormatters } from "@/shared/format/formatters";
 import type { FormatState } from "@/shared/format/useFormat";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 import type { FormCatalogItemRow } from "../api/types";
-import { catalogRows, cleanEdits, type CatalogDraftState, type ItemEdits, type NewItem } from "./catalogDraft";
+import {
+  catalogRows, cleanEdits, reconcileSavedDraft, savedItemAfter,
+  type CatalogDraftData, type CatalogDraftState, type CatalogSentSnapshot, type ItemEdits, type NewItem,
+} from "./catalogDraft";
 
 // Cuántas veces se compara un texto o un código (KAN-106): con cada fila contra todas las demás, crece con el cuadrado.
 const compared = vi.hoisted(() => ({ count: 0 }));
@@ -113,5 +116,78 @@ describe("los repetidos del borrador de un catálogo (KAN-106)", () => {
     const rows = catalogRows({ pageRows: many, extraRows: [], state: { ...empty, edits }, valueType: "Text", showErrors: true, format, t });
     expect(rows).toHaveLength(500);
     expect(compared.count).toBeLessThanOrEqual(5 * 500);
+  });
+});
+
+describe("reconcileSavedDraft (KAN-152)", () => {
+  const emptyData: CatalogDraftData = {
+    name: undefined, description: undefined, edits: {}, added: [], deletes: new Set(), moves: [], positions: {},
+    sort: null, fieldsDraft: null, presentationDraft: null, selected: new Set(), touched: {},
+  };
+  const baseSent = (extra: Partial<CatalogSentSnapshot> = {}): CatalogSentSnapshot => ({
+    name: "Sucursales", description: "", savedDescription: "", edits: {}, baseDrafts: {}, added: [], deletes: new Set(),
+    movesCount: 0, positions: {}, sort: null, fieldsDraft: null, presentationDraft: null, selected: new Set(),
+    inputsByKey: new Map(), baseTotal: 2, ...extra,
+  });
+
+  it("quita lo que viajó y conserva lo editado en otra opción, en la misma, en el nombre y un rollback al valor previo", () => {
+    const ros = saved("i-ros", 1, "Rosario", "ROS");
+    const cor = saved("i-cor", 2, "Córdoba", "COR");
+    const men = saved("i-men", 3, "Mendoza", "MEN");
+    const sent = baseSent({
+      name: "Sucursales",
+      edits: { "i-ros": { text: "Rosario Centro" }, "i-men": { text: "Mendoza Sur" } },
+      baseDrafts: {
+        "i-ros": { code: "ROS", text: "Rosario", detail: "", value: "1", isActive: true, fields: {} },
+        "i-men": { code: "MEN", text: "Mendoza", detail: "", value: "1", isActive: true, fields: {} },
+      },
+      inputsByKey: new Map([
+        ["i-ros", { itemId: "i-ros", code: "ROS", text: "Rosario Centro", detail: null, value: "1", isActive: true }],
+        ["i-men", { itemId: "i-men", code: "MEN", text: "Mendoza Sur", detail: null, value: "1", isActive: true }],
+      ]),
+    });
+    // Mientras vuela el PUT: i-ros suma detalle, i-cor cambia texto, i-men vuelve a su texto original ("Mendoza") y cambia el nombre.
+    const current: CatalogDraftData = {
+      ...emptyData,
+      name: "Sucursales 2027",
+      edits: { "i-ros": { text: "Rosario Centro", detail: "Av. Pellegrini" }, "i-cor": { text: "Córdoba Capital" } },
+      touched: { "i-ros": ros, "i-cor": cor, "i-men": men },
+    };
+
+    const next = reconcileSavedDraft(current, sent, { itemIdentityMap: [] });
+    expect(next.name).toBe("Sucursales 2027");
+    expect(next.edits).toEqual({
+      "i-ros": { detail: "Av. Pellegrini" },
+      "i-cor": { text: "Córdoba Capital" },
+      "i-men": { text: "Mendoza" },
+    });
+    // Las filas tocadas que siguen pendientes reflejan lo ya guardado en el servidor.
+    expect(next.touched["i-ros"]?.text).toBe("Rosario Centro");
+    expect(next.touched["i-men"]?.text).toBe("Mendoza Sur");
+    expect(next.touched["i-cor"]?.text).toBe("Córdoba");
+  });
+
+  it("una opción nueva editada mientras se guarda pasa a edits con su itemId del servidor, sin duplicarse", () => {
+    const first: NewItem = { localId: "local-1", code: "N1", text: "Nueva", detail: "", value: "", isActive: true, fields: {} };
+    const second: NewItem = { localId: "local-2", code: "N2", text: "Otra", detail: "", value: "", isActive: true, fields: {} };
+    const sent = baseSent({
+      added: [first],
+      inputsByKey: new Map([["local-1", { localId: "local-1", code: "N1", text: "Nueva", detail: null, value: null, isActive: true }]]),
+    });
+    const current: CatalogDraftData = {
+      ...emptyData,
+      added: [{ ...first, detail: "Editada en vuelo" }, second],
+    };
+
+    const next = reconcileSavedDraft(current, sent, { itemIdentityMap: [{ localId: "local-1", itemId: "i-nueva" }] });
+    expect(next.added).toEqual([second]);
+    expect(next.edits).toEqual({ "i-nueva": { detail: "Editada en vuelo" } });
+    expect(next.touched["i-nueva"]).toMatchObject({ id: "i-nueva", code: "N1", text: "Nueva", detail: null });
+  });
+
+  it("savedItemAfter aplica los valores guardados y conserva campos no tocados", () => {
+    const row = { ...saved("i-1", 1, "Uno", "UNO"), fields: { "f-a": "10", "f-b": "20" } };
+    const updated = savedItemAfter(row, { itemId: "i-1", code: "U1", text: "Uno nuevo", detail: "Det", value: "2", isActive: false, fields: { "f-a": null, "f-c": true } }, 3);
+    expect(updated).toMatchObject({ position: 3, code: "U1", text: "Uno nuevo", detail: "Det", value: "2", isActive: false, fields: { "f-b": "20", "f-c": true } });
   });
 });

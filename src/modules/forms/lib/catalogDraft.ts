@@ -1,12 +1,16 @@
 import type { FormatState } from "@/shared/format/useFormat";
 import type {
   FormCatalogFieldDetail,
+  FormCatalogFieldIdentity,
+  FormCatalogItemIdentity,
   FormCatalogItemInput,
   FormCatalogItemRow,
   FormCatalogItemSortInput,
   FormCatalogMoveDirection,
+  FormCatalogPresentationDetail,
   FormCatalogValueType,
 } from "../api/types";
+import { sameFieldsDraft, type CatalogFieldsDraft } from "./catalogFields";
 import { catalogLimits } from "./catalogLimits";
 import { displayValue, fieldDraftValue, readFieldValue, readValue, textKey, type FieldValue } from "./catalogValues";
 
@@ -241,4 +245,223 @@ export function itemInputOf(row: CatalogRowView, original: FormCatalogItemRow | 
     isActive: row.draft.isActive,
     ...(written.length ? { fields: Object.fromEntries(written) } : {}),
   };
+}
+
+/** Todo el estado editable del borrador: se actualiza junto al reconciliar un guardado en vuelo (KAN-152). */
+export interface CatalogDraftData {
+  readonly name: string | undefined;
+  readonly description: string | undefined;
+  readonly edits: Readonly<Record<string, ItemEdits>>;
+  readonly added: readonly NewItem[];
+  readonly deletes: ReadonlySet<string>;
+  readonly moves: readonly CatalogMove[];
+  readonly positions: Readonly<Record<string, number>>;
+  readonly sort: FormCatalogItemSortInput | null;
+  readonly fieldsDraft: CatalogFieldsDraft | null;
+  readonly presentationDraft: FormCatalogPresentationDetail | null;
+  readonly selected: ReadonlySet<string>;
+  readonly touched: Readonly<Record<string, FormCatalogItemRow>>;
+}
+
+/** Lo que viajó en el `PUT`, para quitar solo eso al responder 2xx y conservar lo editado mientras se guardaba (KAN-152). */
+export interface CatalogSentSnapshot {
+  readonly name: string;
+  readonly description: string;
+  readonly savedDescription: string;
+  readonly edits: Readonly<Record<string, ItemEdits>>;
+  readonly baseDrafts: Readonly<Record<string, ItemDraft>>;
+  readonly added: readonly NewItem[];
+  readonly deletes: ReadonlySet<string>;
+  readonly movesCount: number;
+  readonly positions: Readonly<Record<string, number>>;
+  readonly sort: FormCatalogItemSortInput | null;
+  readonly fieldsDraft: CatalogFieldsDraft | null;
+  readonly presentationDraft: FormCatalogPresentationDetail | null;
+  readonly selected: ReadonlySet<string>;
+  readonly inputsByKey: ReadonlyMap<string, FormCatalogItemInput>;
+  readonly baseTotal: number;
+}
+
+/** Los mapas de identidades que devuelve un `PUT` para opciones y campos nuevos. */
+export interface CatalogSavedIdentities {
+  readonly itemIdentityMap?: readonly FormCatalogItemIdentity[] | null;
+  readonly fieldIdentityMap?: readonly FormCatalogFieldIdentity[] | null;
+}
+
+/** Una fila guardada tal como queda después del `PUT`: conserva lo no cambiado y aplica lo enviado (campos con delta). */
+export function savedItemAfter(row: FormCatalogItemRow, input: FormCatalogItemInput | undefined, position: number): FormCatalogItemRow {
+  if (!input) return { ...row, position };
+  const fields = Object.fromEntries(
+    Object.entries({ ...row.fields, ...input.fields }).filter((entry): entry is [string, string | boolean] => entry[1] != null),
+  );
+  return {
+    ...row,
+    position,
+    code: input.code ?? row.code,
+    text: input.text ?? row.text,
+    detail: input.detail ?? null,
+    value: input.value ?? null,
+    isActive: input.isActive ?? row.isActive,
+    fields,
+  };
+}
+
+/** Una opción nueva ya guardada en el servidor, con el `itemId` que devolvió `itemIdentityMap`. */
+function createdItemRow(itemId: string, input: FormCatalogItemInput | undefined, fallback: NewItem, position: number): FormCatalogItemRow {
+  const fields = Object.fromEntries(
+    Object.entries(input?.fields ?? {}).filter((entry): entry is [string, string | boolean] => entry[1] != null),
+  );
+  return {
+    id: itemId,
+    position,
+    code: input?.code ?? fallback.code,
+    text: input?.text ?? fallback.text,
+    detail: input ? input.detail ?? null : fallback.detail.trim() === "" ? null : fallback.detail,
+    value: input ? input.value ?? null : fallback.value.trim() === "" ? null : fallback.value,
+    isActive: input?.isActive ?? fallback.isActive,
+    textRepeated: false,
+    fields,
+  };
+}
+
+const editableItemFields: readonly (Exclude<keyof ItemDraft, "fields">)[] = ["code", "text", "detail", "value", "isActive"];
+
+/**
+ * Lo que siguió cambiando en una opción guardada después de mandar el `PUT`: quita los campos que viajaron con el mismo valor
+ * y conserva tanto cambios nuevos como un valor devuelto a su estado previo (`baseDraft`) mientras el pedido esperaba.
+ */
+export function reconcileItemEdits(current: ItemEdits | undefined, sent: ItemEdits | undefined, baseDraft?: ItemDraft): ItemEdits {
+  if (!sent) return current ?? {};
+  const next: Record<string, unknown> = {};
+  for (const field of editableItemFields) {
+    const cur = current?.[field];
+    const snt = sent[field];
+    if (snt === undefined) {
+      if (cur !== undefined) next[field] = cur;
+    } else if (cur !== undefined) {
+      if (cur !== snt) next[field] = cur;
+    } else if (baseDraft !== undefined && baseDraft[field] !== snt) {
+      next[field] = baseDraft[field];
+    }
+  }
+  const currentFields = current?.fields ?? {};
+  const sentFields = sent.fields ?? {};
+  const fieldIds = new Set([...Object.keys(currentFields), ...Object.keys(sentFields)]);
+  const nextFields: Record<string, FieldValue> = {};
+  for (const id of fieldIds) {
+    const hasCurrent = Object.hasOwn(currentFields, id);
+    const hasSent = Object.hasOwn(sentFields, id);
+    if (!hasSent) {
+      if (hasCurrent) nextFields[id] = currentFields[id];
+    } else if (hasCurrent) {
+      if (currentFields[id] !== sentFields[id]) nextFields[id] = currentFields[id];
+    } else if (baseDraft !== undefined) {
+      const baseValue = baseDraft.fields?.[id] ?? null;
+      if (baseValue !== sentFields[id]) nextFields[id] = baseValue;
+    }
+  }
+  return Object.keys(nextFields).length ? { ...(next as ItemEdits), fields: nextFields } : (next as ItemEdits);
+}
+
+/** Diferencia entre una opción nueva editada durante el guardado y la versión que viajó en el `PUT`. */
+function diffNewItem(current: NewItem, sent: NewItem): ItemEdits {
+  const fieldIds = new Set([...Object.keys(sent.fields ?? {}), ...Object.keys(current.fields ?? {})]);
+  const currentFields = Object.fromEntries([...fieldIds].map((id) => [id, current.fields?.[id] ?? null]));
+  return cleanEdits({
+    code: current.code, text: current.text, detail: current.detail, value: current.value, isActive: current.isActive,
+    ...(fieldIds.size ? { fields: currentFields } : {}),
+  }, sent);
+}
+
+function sameSort(a: FormCatalogItemSortInput | null, b: FormCatalogItemSortInput | null): boolean {
+  return a === b || (a !== null && b !== null && a.column === b.column && a.descending === b.descending);
+}
+
+function reconcileFieldsDraft(current: CatalogFieldsDraft | null, sent: CatalogFieldsDraft | null,
+  identities: readonly FormCatalogFieldIdentity[]): CatalogFieldsDraft | null {
+  if (!current) return null;
+  if (sent && sameFieldsDraft(current, sent)) return null;
+  if (!sent) return current;
+  const byLocalId = new Map(identities.map((entry) => [entry.localId, entry.fieldId]));
+  const confirmedAlready = new Set(sent.confirmedRemovals);
+  return {
+    fields: current.fields.map((field) => {
+      const assigned = !field.id ? byLocalId.get(field.localKey) : undefined;
+      return assigned ? { ...field, id: assigned, localKey: assigned, keyEdited: true } : field;
+    }),
+    confirmedRemovals: current.confirmedRemovals.filter((id) => !confirmedAlready.has(id)),
+  };
+}
+
+/**
+ * Al responder 2xx el `PUT`, saca del borrador solo lo que viajó en `sent` y conserva intacto todo lo que la persona siguió
+ * escribiendo mientras el guardado estaba en curso (KAN-152). Una opción nueva enviada y editada en vuelo pasa a `edits` con el
+ * `itemId` de `itemIdentityMap` para no duplicarse en el próximo guardado.
+ */
+export function reconcileSavedDraft(current: CatalogDraftData, sent: CatalogSentSnapshot, result: CatalogSavedIdentities): CatalogDraftData {
+  const name = current.name === undefined || current.name === sent.name ? undefined : current.name;
+  const description = current.description === undefined || current.description === sent.description || current.description === sent.savedDescription
+    ? undefined : current.description;
+  const deletes = new Set([...current.deletes].filter((id) => !sent.deletes.has(id)));
+
+  const edits: Record<string, ItemEdits> = {};
+  const editKeys = new Set([...Object.keys(current.edits), ...Object.keys(sent.edits)]);
+  for (const key of editKeys) {
+    if (sent.deletes.has(key)) continue;
+    const remaining = reconcileItemEdits(current.edits[key], sent.edits[key], sent.baseDrafts[key]);
+    if (Object.keys(remaining).length) edits[key] = remaining;
+  }
+
+  const sentAdded = new Map(sent.added.map((item, index) => [item.localId, { item, index }]));
+  const itemIds = new Map((result.itemIdentityMap ?? []).map((entry) => [entry.localId, entry.itemId]));
+  const added: NewItem[] = [];
+  const promotedRows: Record<string, FormCatalogItemRow> = {};
+  const remappedSelection = new Map<string, string>();
+  for (const item of current.added) {
+    const previous = sentAdded.get(item.localId);
+    if (!previous) {
+      added.push(item);
+      continue;
+    }
+    const diff = diffNewItem(item, previous.item);
+    if (!Object.keys(diff).length) continue;
+    const assigned = itemIds.get(item.localId);
+    if (assigned) {
+      edits[assigned] = diff;
+      promotedRows[assigned] = createdItemRow(assigned, sent.inputsByKey.get(item.localId), previous.item, sent.baseTotal + previous.index + 1);
+      remappedSelection.set(item.localId, assigned);
+    } else {
+      added.push(item);
+    }
+  }
+
+  const moves = current.moves.slice(sent.movesCount);
+  const positions = moves.length
+    ? Object.fromEntries(Object.entries(current.positions).filter(([id]) => !sent.deletes.has(id)))
+    : {};
+  const sort = sameSort(current.sort, sent.sort) ? null : current.sort;
+  const fieldsDraft = reconcileFieldsDraft(current.fieldsDraft, sent.fieldsDraft, result.fieldIdentityMap ?? []);
+  const presentationDraft = current.presentationDraft === null
+    || (sent.presentationDraft !== null && JSON.stringify(current.presentationDraft) === JSON.stringify(sent.presentationDraft))
+    ? null : current.presentationDraft;
+
+  const selected = new Set<string>();
+  for (const key of current.selected) {
+    if (sent.deletes.has(key) || sent.selected.has(key)) continue;
+    const mapped = remappedSelection.get(key);
+    if (mapped) {
+      selected.add(mapped);
+    } else if (!sentAdded.has(key) || added.some((item) => item.localId === key)) {
+      selected.add(key);
+    }
+  }
+
+  const touched: Record<string, FormCatalogItemRow> = { ...promotedRows };
+  for (const [id, row] of Object.entries(current.touched)) {
+    if (sent.deletes.has(id)) continue;
+    if (!edits[id] && !deletes.has(id) && !selected.has(id)) continue;
+    touched[id] = savedItemAfter(row, sent.inputsByKey.get(id), sent.positions[id] ?? row.position);
+  }
+
+  return { name, description, edits, added, deletes, moves, positions, sort, fieldsDraft, presentationDraft, selected, touched };
 }
