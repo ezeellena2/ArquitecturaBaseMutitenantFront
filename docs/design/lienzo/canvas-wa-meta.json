@@ -1,0 +1,181 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-29T20:00:00Z"
+  },
+  "title": "Propuesta · Estados de WhatsApp que manda Meta",
+  "launch": {
+    "view": "canvas",
+    "page": "propuesta-wa-meta"
+  },
+  "pages": [
+    {
+      "id": "propuesta-wa-meta",
+      "name": "Propuesta · Estados de WhatsApp que manda Meta"
+    }
+  ],
+  "boards": {
+    "WA-Admin-Meta.dc.html": {
+      "x": 700,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Administración › WhatsApp › Números · para aprobar",
+      "page": "propuesta-wa-meta",
+      "is_interactive": true
+    },
+    "M-WA-Admin-Meta.dc.html": {
+      "x": 2220,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Números · teléfono · para aprobar",
+      "page": "propuesta-wa-meta",
+      "is_interactive": true
+    },
+    "WA-Alta-Elegir-Meta.dc.html": {
+      "x": 2770,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Administración › WhatsApp › Números · conectar · para aprobar",
+      "page": "propuesta-wa-meta",
+      "is_interactive": true
+    },
+    "M-WA-Alta-Elegir-Meta.dc.html": {
+      "x": 4290,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Números · conectar · teléfono · para aprobar",
+      "page": "propuesta-wa-meta",
+      "is_interactive": true
+    },
+    "Plat-WA-Numero-Meta.dc.html": {
+      "x": 4840,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Plataforma › Administración › WhatsApp › Número · para aprobar",
+      "page": "propuesta-wa-meta",
+      "is_interactive": true
+    },
+    "M-Plat-WA-Numero-Meta.dc.html": {
+      "x": 6360,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Número · teléfono · para aprobar",
+      "page": "propuesta-wa-meta",
+      "is_interactive": true
+    },
+    "Inicio-Org-Meta.dc.html": {
+      "x": 700,
+      "y": 1060,
+      "w": 1440,
+      "h": 900,
+      "title": "Inicio de la organización · para aprobar",
+      "page": "propuesta-wa-meta",
+      "is_interactive": true
+    },
+    "M-Inicio-Org-Meta.dc.html": {
+      "x": 2220,
+      "y": 1060,
+      "w": 390,
+      "h": 844,
+      "title": "Inicio · teléfono · para aprobar",
+      "page": "propuesta-wa-meta",
+      "is_interactive": true
+    },
+    "WA-Chats-Meta.dc.html": {
+      "x": 2770,
+      "y": 1060,
+      "w": 1440,
+      "h": 900,
+      "title": "WhatsApp › Chats · para aprobar",
+      "page": "propuesta-wa-meta",
+      "is_interactive": true
+    },
+    "M-WA-Conversacion-Meta.dc.html": {
+      "x": 4290,
+      "y": 1060,
+      "w": 390,
+      "h": 844,
+      "title": "Conversación · teléfono · para aprobar",
+      "page": "propuesta-wa-meta",
+      "is_interactive": true
+    },
+    "WA-Difusiones-Meta.dc.html": {
+      "x": 4840,
+      "y": 1060,
+      "w": 1440,
+      "h": 900,
+      "title": "WhatsApp › Difusiones · para aprobar",
+      "page": "propuesta-wa-meta",
+      "is_interactive": true
+    },
+    "M-WA-Difusiones-Meta.dc.html": {
+      "x": 6360,
+      "y": 1060,
+      "w": 390,
+      "h": 844,
+      "title": "Difusiones · teléfono · para aprobar",
+      "page": "propuesta-wa-meta",
+      "is_interactive": true
+    },
+    "WA-Contactos-Importar-Meta.dc.html": {
+      "x": 6910,
+      "y": 1060,
+      "w": 1440,
+      "h": 900,
+      "title": "WhatsApp › Contactos · importar · para aprobar",
+      "page": "propuesta-wa-meta",
+      "is_interactive": true
+    },
+    "M-WA-Contactos-Importar-Meta.dc.html": {
+      "x": 8430,
+      "y": 1060,
+      "w": 390,
+      "h": 844,
+      "title": "Importar contactos · teléfono · para aprobar",
+      "page": "propuesta-wa-meta",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "WA-Admin-Meta.dc.html",
+    "M-WA-Admin-Meta.dc.html",
+    "WA-Alta-Elegir-Meta.dc.html",
+    "M-WA-Alta-Elegir-Meta.dc.html",
+    "Plat-WA-Numero-Meta.dc.html",
+    "M-Plat-WA-Numero-Meta.dc.html",
+    "Inicio-Org-Meta.dc.html",
+    "M-Inicio-Org-Meta.dc.html",
+    "WA-Chats-Meta.dc.html",
+    "M-WA-Conversacion-Meta.dc.html",
+    "WA-Difusiones-Meta.dc.html",
+    "M-WA-Difusiones-Meta.dc.html",
+    "WA-Contactos-Importar-Meta.dc.html",
+    "M-WA-Contactos-Importar-Meta.dc.html"
+  ],
+  "notes": {
+    "propuesta-wa-meta": {
+      "color": "blue",
+      "page": "propuesta-wa-meta",
+      "text": "Propuesta · Estados de WhatsApp que manda Meta, para aprobar (KAN-42, KAN-88, KAN-52 y KAN-109). Cada tablero es una copia del de siempre con los estados nuevos primero en «estado»; los de siempre siguen detrás, para comparar. Está aparte porque el lienzo principal no admite más archivos: al aprobarse, los estados nuevos pasan a los tableros de siempre.\n\n1. Reconectar (KAN-42 y KAN-88). Si Meta deja de aceptar el permiso de un número, el número queda «Para reconectar»: en Números y en Plataforma con su (i) y «Reconectar» en el ⋮, en Chats donde se escribe y en «Para resolver». Reconectar abre la ventana de Meta y actualiza el permiso del mismo número: sigue con su bot y sus chats.\n\n2. Difusión pausada (KAN-88). Si el número no puede mandar (para reconectar, sin medio de pago o restringido por Meta), la difusión queda «Pausada» con su motivo en la (i), en lugar de quedar «Programada» o «Enviando».\n\n3. Calidad y restricciones (KAN-52). Números suma la columna «Calidad» (Alta, Media o Baja, como la informa Meta) y el estado «Restringido por Meta», que pausa las difusiones y va a «Para resolver». La calidad baja sola no va.\n\n4. Elegí qué número conectar (KAN-109). En el alta de Coexistencia, si la cuenta de Meta tiene más de un número, se elige cuál; el que ya está conectado va apagado. Si Meta rechaza el registro por la verificación en dos pasos (133005), el error lo dice y da los pasos.\n\nPreguntas, dibujadas con la recomendada:\nA. Al resolverse el número, una difusión pausada: queda pausada hasta que alguien toca «Reanudar» (recomendada: una promo puede quedar vieja) o sigue sola.\nB. Importar contactos con «Sí» en «Acepta promociones»: una casilla sin marcar que confirma el consentimiento; sin marcarla, entran como «Sin respuesta» (recomendada), o casilla obligatoria para importar, o sin casilla, como hoy.",
+      "w": 620,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "designSystems": [
+    {
+      "artifact": "https://claude.ai/artifact/Ew763kqorVHSYeUqE8CZ7h",
+      "copiedAt": "2026-09-27T13:30:00Z",
+      "namespace": "ab",
+      "title": "ArquitecturaBase UI",
+      "version": "1790467290-9622"
+    }
+  ]
+}
