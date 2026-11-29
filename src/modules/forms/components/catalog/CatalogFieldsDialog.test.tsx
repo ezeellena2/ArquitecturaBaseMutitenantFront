@@ -362,6 +362,23 @@ describe("CatalogFieldsDialog (FRM-Catalogo-Campos)", () => {
     expect(within(dialog()).getAllByRole("alert").map((alert) => alert.textContent)).toEqual(["Escribí el nombre del campo."]);
   });
 
+  it("muestra el contador al llegar al tope en nombre y en clave, y lo oculta antes del límite (KAN-167)", async () => {
+    const { user } = mount();
+    await within(dialog()).findByText("2 de 20");
+    await user.click(within(dialog()).getByRole("button", { name: "Agregar campo" }));
+    expect(within(dialog()).queryByText(`${catalogFieldLimits.name}/${catalogFieldLimits.name}`)).not.toBeInTheDocument();
+    await user.paste("A".repeat(catalogFieldLimits.name + 15));
+    expect(textbox("Nombre")).toHaveValue("A".repeat(catalogFieldLimits.name));
+    expect(within(dialog()).getByText(`${catalogFieldLimits.name}/${catalogFieldLimits.name}`)).toBeInTheDocument();
+
+    expect(within(dialog()).queryByText(`${catalogFieldLimits.key}/${catalogFieldLimits.key}`)).not.toBeInTheDocument();
+    await user.click(textbox("Clave"));
+    await user.clear(textbox("Clave"));
+    await user.paste("a".repeat(catalogFieldLimits.key + 20));
+    expect(textbox("Clave")).toHaveValue("a".repeat(catalogFieldLimits.key));
+    expect(within(dialog()).getByText(`${catalogFieldLimits.key}/${catalogFieldLimits.key}`)).toBeInTheDocument();
+  });
+
   it("quien solo lee ve los mismos datos, sin editar, y lo cierra", async () => {
     const { user, result } = mount({ readOnly: true });
     expect(within(dialog()).queryByRole("button", { name: "Agregar campo" })).not.toBeInTheDocument();

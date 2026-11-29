@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useSearchParams } from "react-router";
 import { assistantProposalParam, findAssistantActionAdapter, useAssistantActionAdapters } from "./registry";
 import { useAssistantProposalQuery } from "./useAssistantProposal";
@@ -25,5 +25,5 @@ export function AssistantProposalDialog({ onSaved }: { readonly onSaved?: () => 
   if (proposalId === null && opened !== null) setOpened(null);
   else if (proposalId !== null && opened !== proposalId && Dialog && data?.state === "new" && !isFetching) setOpened(proposalId);
   if (!proposalId || opened !== proposalId || !Dialog) return null;
-  return <Dialog key={proposalId} onClose={close} onSaved={onSaved} />;
+  return <Suspense fallback={null}><Dialog key={proposalId} onClose={close} onSaved={onSaved} /></Suspense>;
 }
