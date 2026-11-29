@@ -6,6 +6,7 @@ import { configure } from "@testing-library/react";
 import { afterAll, afterEach, beforeAll, beforeEach, expect } from "vitest";
 import { loadPhoneParser } from "@/shared/format/phoneParser";
 import i18n from "@/shared/i18n";
+import { referenceDataFixture } from "./mocks/handlers";
 import { server } from "./mocks/server";
 import { resetBetweenTests } from "./utils/isolation";
 
@@ -42,8 +43,17 @@ const localeModules = {
   ...import.meta.glob("../modules/*/locales/*/*.json"),
 };
 const namespaces = [...new Set(Object.keys(localeModules).map((path) => path.split("/").at(-1)?.replace(".json", "") ?? ""))];
+// La app carga cada namespace al usarlo (KAN-91). Los tests arrancan con todos en memoria en cada cultura del catálogo de
+// prueba, como la app ya cargada: así cambiar de cultura no espera un import() ni muestra un instante la anterior.
+const fixtureCultures = referenceDataFixture().cultures.filter((culture) => culture.isEnabled);
 beforeEach(async () => {
-  if (i18n.isInitialized) await i18n.loadNamespaces(namespaces);
+  if (!i18n.isInitialized) return;
+  await i18n.loadNamespaces(namespaces);
+  await i18n.loadLanguages([...new Set(fixtureCultures.map((culture) => culture.languageCode))]);
+  for (const culture of fixtureCultures) for (const namespace of namespaces) {
+    const bundle = i18n.getResourceBundle(culture.languageCode, namespace);
+    if (bundle && !i18n.hasResourceBundle(culture.code, namespace)) i18n.addResourceBundle(culture.code, namespace, bundle, true, true);
+  }
 });
 
 if (!globalThis.matchMedia) {

@@ -30,7 +30,7 @@ import { ImportantNotice } from "@/shared/ui/ImportantNotice";
 import { InfoButton } from "@/shared/ui/InfoButton";
 
 export function AccountPage() {
-  const { t } = useTranslation();
+  const { t } = useTranslation(["common", "account"]);
   const { data, isPending, refetch } = useCurrentUser();
   // Los métodos muestran su error en la caja, con «Reintentar»: sin aviso abajo que lo repita.
   const methods = useQuery({ queryKey: accountMethodsQueryKey, queryFn: fetchLoginMethods, meta: { silent: true } });
