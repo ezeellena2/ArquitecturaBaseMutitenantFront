@@ -5,6 +5,7 @@ Mismo formato que las del back: **Regla · Cómo se hace · Prohibido · Copiá 
 | Ficha | Tema |
 |---|---|
 | [estructura-y-features](estructura-y-features.md) | áreas, features, qué va en cada carpeta |
+| [duplicacion](duplicacion.md) | la lógica una vez: piezas de `shared/`, `duplicate-code.test.ts` y su línea base, que solo baja |
 | [datos-y-api](datos-y-api.md) | httpClient, TanStack Query, tipos generados |
 | [errores](errores.md) | `ApiError`, decidir por `code`, errores de formulario |
 | [formatos](formatos.md) | fechas, números, moneda, %, vacíos |
