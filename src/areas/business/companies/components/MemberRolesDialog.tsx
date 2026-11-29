@@ -1,5 +1,3 @@
-import { companyRoleOptions } from "@/shared/api/resourceOptions";
-import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useController, useForm } from "react-hook-form";
@@ -16,9 +14,9 @@ import { Button } from "@/shared/ui/button";
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
 import { FormError } from "@/shared/ui/FormError";
 import { FormField } from "@/shared/ui/FormField";
-import { Picker } from "@/shared/ui/Picker";
 import { companiesQueryRoot, updateCompanyMemberRoles } from "../api/companies";
 import { memberErrorField } from "../errors";
+import { CompanyRolesPicker } from "./CompanyRolesPicker";
 import { useDialogFailure } from "@/shared/hooks/useDialogFailure";
 
 /// Sin reglas propias: los roles son opcionales («Sin roles»), pero va con React Hook Form y zod como todo formulario.
@@ -50,7 +48,6 @@ export function MemberRolesDialog({ companyId, companyName, member, roles, onClo
   const queryClient = useQueryClient();
   const restoreFocus = useRestoreFocusOnClose(true, returnFocusTo);
   const form = useForm<MemberRolesForm>({ resolver: zodResolver(memberRolesFormSchema), defaultValues: { roleIds: member.roles.map((role) => role.id) } });
-  const roleQuery = useResourceOptions(companyRoleOptions(companyId, true));
   const roleIds = useController({ control: form.control, name: "roleIds" });
   const { failure, clear, fail, close } = useDialogFailure(onClose, companiesQueryRoot);
   const save = useMutation({ mutationFn: (request: UpdateCompanyMemberRolesRequest) => updateCompanyMemberRoles(companyId, member.memberId, request) });
@@ -81,8 +78,8 @@ export function MemberRolesDialog({ companyId, companyName, member, roles, onClo
       <form noValidate onSubmit={(event) => { void submit(event); }} className="flex min-h-0 flex-col">
         <DialogBody>
           <FormField label={t("companies:editMemberRoles.roles")} error={form.formState.errors.roleIds?.message}>
-            <Picker multiple remote={roleQuery.remote} selectedOptions={[...roles, ...member.roles, ...roleQuery.knownItems].map((role) => ({ value: role.id, label: role.name }))} options={roleQuery.items.map((role) => ({ value: role.id, label: role.name, description: role.description ?? undefined, disabledReason: role.grantable === false ? t("common:roleChoice.notGrantableIn", { company: companyName }) : undefined }))} value={roleIds.field.value}
-              onChange={(next) => { roleIds.field.onChange(orderLike(form.formState.defaultValues?.roleIds, next)); clear(); }} placeholder={t("companies:addMember.noRoles")} />
+            <CompanyRolesPicker companyId={companyId} companyName={companyName} known={[...roles, ...member.roles]} value={roleIds.field.value}
+              onChange={(next) => { roleIds.field.onChange(orderLike(form.formState.defaultValues?.roleIds, next)); clear(); }} />
           </FormField>
           {/* Tablero Empresa (v97): el error, una sola vez, en la franja con su ícono arriba de los botones. */}
           <FormError message={actionErrorMessage(failure, t)} />

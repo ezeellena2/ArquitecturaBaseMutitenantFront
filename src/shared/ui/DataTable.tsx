@@ -68,7 +68,7 @@ export type Column<TRow> =
   | (ColumnBase & { type: "custom"; cell: (row: TRow) => ReactNode; sortValue?: (row: TRow) => string | number | boolean | null | undefined })
   | (ColumnBase & { type: "actions"; cell: (row: TRow) => ReactNode });
 
-interface DataTableProps<TRow> {
+export interface DataTableProps<TRow> {
   columns: readonly Column<TRow>[];
   rows: readonly TRow[];
   rowKey: (row: TRow) => string;

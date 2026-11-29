@@ -8,12 +8,11 @@ import { toastSuccess } from "@/shared/ui/sonner";
 import { usePermissions } from "@/auth/usePermissions";
 import { invalidateNotifications } from "@/layouts/notifications/api";
 import { isNotFoundError, toastActionError } from "@/shared/api/errorMessage";
-import type { PlatformTenantDetailResponse, TenantStatus, VersionResponse } from "@/shared/api/types";
+import type { PlatformTenantDetailResponse, TenantStatus } from "@/shared/api/types";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { maskEmail } from "@/shared/format/personalData";
 import { useFormat } from "@/shared/format/useFormat";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
-import { ReasonDialog } from "@/shared/platform/ReasonDialog";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { InfoTip } from "@/shared/ui/InfoTip";
 import { endWithPeriod } from "@/shared/format/phrase";
@@ -26,34 +25,17 @@ import { NotFoundPage } from "@/shared/ui/NotFoundPage";
 import { Page, SublineSeparator } from "@/shared/ui/Page";
 import { homeOf } from "@/tenancy/access";
 import { useModuleHome } from "@/shared/modules/useModules";
-import { changeTenantState, fetchTenant, fetchTenantDomainsPage, tenantDomainsPageKey, fetchTenantFeatures, fetchTenantPublicPage, retryTenantProvisioning, tenantFeaturesQueryKey, tenantPublicPageQueryKey, tenantQueryKey, tenantsQueryRoot, type TenantAction } from "../api/tenants";
+import { fetchTenant, fetchTenantDomainsPage, tenantDomainsPageKey, fetchTenantFeatures, fetchTenantPublicPage, retryTenantProvisioning, tenantFeaturesQueryKey, tenantPublicPageQueryKey, tenantQueryKey, tenantsQueryRoot, type TenantAction } from "../api/tenants";
 import { organizationOwners, tenantStatusTones } from "../columns";
-import { tenantStateConflictCodes } from "../errors";
+import { OrganizationStateDialog, type OrganizationStateConfirmation } from "../components/OrganizationStateDialog";
 import { OrganizationHistoryTab } from "../tabs/OrganizationHistoryTab";
 import { OrganizationOwnersTab } from "../tabs/OrganizationOwnersTab";
 import { OrganizationModulesTab, type OwnFeatureWrite } from "../tabs/OrganizationModulesTab";
 import { OrganizationDomainTab, type OwnDomainWrite } from "../tabs/OrganizationDomainTab";
 import { OrganizationPublicPageTab, type OwnPublicPageWrite } from "../tabs/OrganizationPublicPageTab";
 
-const nextStatus: Record<TenantAction, TenantStatus> = { approve: "Active", reject: "Closed", suspend: "Suspended", reactivate: "Active", close: "Closed" };
 interface OwnWrite { version: number; status: TenantStatus }
-interface Confirmation { organization: PlatformTenantDetailResponse; action: TenantAction; trigger: HTMLElement | null }
-interface StateOperation { id: string; action: TenantAction; version: number; reason: string }
-
-// Copia el recorrido T21b: cada formulario montado es dueño de su clave y se aborta al cancelar/desmontar.
-function OrganizationStateDialog({ confirmation, onClose, onSuccess }: { confirmation: Confirmation; onClose: (conflicted: boolean) => void; onSuccess: (response: VersionResponse) => void }) {
-  const { t } = useTranslation("platformTenants");
-  const action = useIdempotentMutation((operation: StateOperation, key) => changeTenantState(operation.id, operation.action, { version: operation.version, reason: operation.reason }, key), {
-    meta: { handlesError: true },
-    sameOperation: (previous, next) => previous.id === next.id && previous.action === next.action && previous.version === next.version && previous.reason === next.reason,
-  });
-  return <ReasonDialog title={t(`confirm.${confirmation.action}.title`, { name: confirmation.organization.name })}
-    description={t(`confirm.${confirmation.action}.description`, { owner: confirmation.organization.ownerName || confirmation.organization.ownerEmail || "", email: maskEmail(confirmation.organization.ownerEmail ?? "") })}
-    confirmLabel={t(`actions.${confirmation.action}`)} pendingLabel={t(`confirm.${confirmation.action}.pending`)} destructive={["reject", "suspend", "close"].includes(confirmation.action)}
-    queryRoot={tenantsQueryRoot} stateConflictCodes={tenantStateConflictCodes} returnFocusTo={confirmation.trigger} onClose={onClose}
-    mutationFn={(values) => action.mutateAsync({ id: confirmation.organization.id, action: confirmation.action, version: confirmation.organization.version, reason: values.reason })}
-    onSuccess={onSuccess} />;
-}
+type Confirmation = OrganizationStateConfirmation<PlatformTenantDetailResponse>;
 
 export function OrganizationPage() {
   const { id = "" } = useParams();
@@ -137,8 +119,8 @@ function OrganizationDetail({ id }: { id: string }) {
     {confirmation ? <OrganizationStateDialog confirmation={confirmation} onClose={(conflicted) => {
       if (conflicted) { setOwnWrites((previous) => { const next = new Map(previous); next.delete(confirmation.organization.id); return next; }); void invalidateNotifications(client); }
       setConfirmation((current) => current === confirmation ? null : current);
-    }} onSuccess={(response) => {
-      wrote(response.version, nextStatus[confirmation.action]);
+    }} onSuccess={(response, status) => {
+      wrote(response.version, status);
       toastSuccess(t(confirmation.action === "approve" && confirmation.organization.owners.length > 1 ? "platformTenants:messages.approveOwners" : `platformTenants:messages.${confirmation.action}`, { name: confirmation.organization.name, email: maskEmail(confirmation.organization.ownerEmail ?? "") }));
       void invalidate();
     }} /> : null}

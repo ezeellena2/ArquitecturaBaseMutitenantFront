@@ -2,19 +2,17 @@ import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { PlatformAuditEventResponse } from "@/shared/api/types";
-import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { useCursorList } from "@/shared/hooks/useCursorList";
 import { useDebouncedValue } from "@/shared/hooks/useDebouncedValue";
 import { useFilters } from "@/shared/hooks/useFilters";
 import { usePagination } from "@/shared/hooks/usePagination";
 import { Button } from "@/shared/ui/button";
-import { DataTable, type Column } from "@/shared/ui/DataTable";
+import { CursorTable } from "@/shared/ui/CursorTable";
+import type { Column } from "@/shared/ui/DataTable";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
 import { FilterBar } from "@/shared/ui/FilterBar";
-import { LoadMore } from "@/shared/ui/LoadMore";
 import { Page } from "@/shared/ui/Page";
-import { Surface } from "@/shared/ui/Surface";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { ListCard } from "@/shared/ui/app/ListRow";
 import { DateText } from "@/shared/ui/format/DateText";
@@ -84,22 +82,17 @@ export function SecurityAuditPage() {
               onChange: (value) => filters.setFilter("tenantId", value === "all" ? undefined : value),
               options: [{ value: "all", label: t("filters.allOrganizations") }, ...organizations.items.map((organization) => ({ value: organization.id, label: organization.name }))] },
           ]} clearLabel={t("common:actions.clear")} onClear={filters.clear} />
-        <Surface className="overflow-hidden" phoneFlush>
-          <DataTable columns={columns} rows={audit.items} rowKey={(row) => row.id} openRowKey={selected?.id ?? null}
-            // Tablero M-Filas-Base2 (M-Auditoria-Plat, 263): qué pasó y, cada uno con su nombre, la fecha y hora, sobre qué, quién
-            // y, si lo hay, el motivo.
-            mobileRow={(row) => <ListCard key={row.id} title={row.summary} onClick={() => select(row)} fields={[
-              { label: t("columns.when"), value: <DateText value={row.occurredAtUtc} kind="dateTime" />, wide: true },
-              { label: t("columns.target"), value: row.target || <EmptyValue /> },
-              { label: t("columns.actor"), value: row.actor || <EmptyValue /> },
-              ...(row.reason ? [{ label: t("columns.reason"), value: row.reason, wide: true }] : []),
-            ]} />}
-            isLoading={audit.isPending} isFetching={audit.isFetching}
-            error={audit.error ? apiErrorMessage(audit.error, t) : undefined} onRetry={() => { void audit.refetch(); }}
-            emptyTitle={filtered ? t("emptyFiltered") : t("empty")}
-            emptyAction={filtered ? <Button type="button" variant="outline" onClick={filters.clear}>{t("common:actions.clearFilters")}</Button> : undefined} />
-          <LoadMore hasMore={audit.hasNextPage} isLoading={audit.isFetchingNextPage} onLoadMore={() => { void audit.fetchNextPage(); }} />
-        </Surface>
+        <CursorTable columns={columns} list={audit} rowKey={(row) => row.id} openRowKey={selected?.id ?? null}
+          // Tablero M-Filas-Base2 (M-Auditoria-Plat, 263): qué pasó y, cada uno con su nombre, la fecha y hora, sobre qué, quién
+          // y, si lo hay, el motivo.
+          mobileRow={(row) => <ListCard key={row.id} title={row.summary} onClick={() => select(row)} fields={[
+            { label: t("columns.when"), value: <DateText value={row.occurredAtUtc} kind="dateTime" />, wide: true },
+            { label: t("columns.target"), value: row.target || <EmptyValue /> },
+            { label: t("columns.actor"), value: row.actor || <EmptyValue /> },
+            ...(row.reason ? [{ label: t("columns.reason"), value: row.reason, wide: true }] : []),
+          ]} />}
+          emptyTitle={filtered ? t("emptyFiltered") : t("empty")}
+          emptyAction={filtered ? <Button type="button" variant="outline" onClick={filters.clear}>{t("common:actions.clearFilters")}</Button> : undefined} />
       </div>
     </Page>
     <Dialog open={selected !== null} onOpenChange={(open) => { if (!open) setSelection(null); }}>

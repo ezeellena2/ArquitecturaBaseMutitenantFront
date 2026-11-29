@@ -8,12 +8,11 @@ import { toastSuccess } from "@/shared/ui/sonner";
 import { usePermissions } from "@/auth/usePermissions";
 import { invalidateNotifications } from "@/layouts/notifications/api";
 import { apiErrorMessage, toastActionError } from "@/shared/api/errorMessage";
-import type { PlatformTenantResponse, TenantRegistrationSource, TenantStatus, VersionResponse } from "@/shared/api/types";
+import type { PlatformTenantResponse, TenantRegistrationSource, TenantStatus } from "@/shared/api/types";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { maskEmail } from "@/shared/format/personalData";
 import { useFormat } from "@/shared/format/useFormat";
 import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
-import { ReasonDialog } from "@/shared/platform/ReasonDialog";
 import { Button } from "@/shared/ui/button";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
 import { FilterBar } from "@/shared/ui/FilterBar";
@@ -22,41 +21,16 @@ import { Page } from "@/shared/ui/Page";
 import { Pagination } from "@/shared/ui/Pagination";
 import { RowActions } from "@/shared/ui/RowActions";
 import { Surface } from "@/shared/ui/Surface";
-import { changeTenantState, fetchTenantCounts, fetchTenants, retryTenantProvisioning, tenantCountsQueryKey, tenantsQueryKey, tenantsQueryRoot, type TenantAction, type TenantsQuery } from "../api/tenants";
+import { fetchTenantCounts, fetchTenants, retryTenantProvisioning, tenantCountsQueryKey, tenantsQueryKey, tenantsQueryRoot, type TenantAction, type TenantsQuery } from "../api/tenants";
 import { createOrganizationColumns, organizationPath, organizationPhoneRow } from "../columns";
 import { CreateOrganizationDialog } from "../components/CreateOrganizationDialog";
-import { tenantStateConflictCodes } from "../errors";
+import { OrganizationStateDialog, type OrganizationStateConfirmation } from "../components/OrganizationStateDialog";
 
 const filterKeys = ["status", "source"] as const;
 const statuses: readonly (TenantStatus | undefined)[] = [undefined, "PendingApproval", "Active", "Suspended", "Provisioning", "Closed"];
 const sources: readonly (TenantRegistrationSource | undefined)[] = [undefined, "SelfService", "Platform"];
-const nextStatus: Record<TenantAction, TenantStatus> = { approve: "Active", reject: "Closed", suspend: "Suspended", reactivate: "Active", close: "Closed" };
-interface StateOperation { id: string; action: TenantAction; version: number; reason: string }
 interface OwnWrite { version: number; status: TenantStatus }
-interface Confirmation { organization: PlatformTenantResponse; action: TenantAction; trigger: HTMLElement | null }
-
-/** El adaptador vive lo mismo que el formulario: cancelar termina su recorrido y sus reintentos. */
-function OrganizationStatusDialog({ confirmation, onClose, onSuccess }: {
-  confirmation: Confirmation;
-  onClose: (conflicted: boolean) => void;
-  onSuccess: (response: VersionResponse) => void;
-}) {
-  const { t } = useTranslation("platformTenants");
-  // ReasonDialog es dueño del error y del reintento global; el adaptador conserva sólo su clave idempotente.
-  const action = useIdempotentMutation((operation: StateOperation, key) => changeTenantState(operation.id, operation.action, { version: operation.version, reason: operation.reason }, key), {
-    meta: { handlesError: true },
-    sameOperation: (previous, next) => previous.id === next.id && previous.action === next.action && previous.version === next.version && previous.reason === next.reason,
-  });
-  return <ReasonDialog
-    title={t(`confirm.${confirmation.action}.title`, { name: confirmation.organization.name })}
-    description={t(`confirm.${confirmation.action}.description`, { owner: confirmation.organization.ownerName || confirmation.organization.ownerEmail || "", email: maskEmail(confirmation.organization.ownerEmail ?? "") })}
-    confirmLabel={t(`actions.${confirmation.action}`)} pendingLabel={t(`confirm.${confirmation.action}.pending`)} destructive={["reject", "suspend", "close"].includes(confirmation.action)}
-    queryRoot={tenantsQueryRoot} stateConflictCodes={tenantStateConflictCodes} returnFocusTo={confirmation.trigger}
-    onClose={onClose}
-    mutationFn={(values) => action.mutateAsync({ id: confirmation.organization.id, action: confirmation.action, version: confirmation.organization.version, reason: values.reason })}
-    onSuccess={onSuccess}
-  />;
-}
+type Confirmation = OrganizationStateConfirmation<PlatformTenantResponse>;
 
 export function OrganizationsPage() {
   const { t } = useTranslation(["platformTenants", "common"]);
@@ -127,8 +101,8 @@ export function OrganizationsPage() {
       </div>
     </Page>
     {createOpen ? <CreateOrganizationDialog onClose={() => setCreateOpen(false)} onCreated={invalidate} /> : null}
-    {confirmation ? <OrganizationStatusDialog confirmation={confirmation}
+    {confirmation ? <OrganizationStateDialog confirmation={confirmation}
       onClose={(conflicted) => { if (conflicted) { setOwnWrites((previous) => { const next = new Map(previous); next.delete(confirmation.organization.id); return next; }); void invalidateNotifications(client); } setConfirmation((current) => current === confirmation ? null : current); }}
-      onSuccess={(response) => { wrote(confirmation.organization.id, response.version, nextStatus[confirmation.action]); toastSuccess(t(`platformTenants:messages.${confirmation.action}`, { name: confirmation.organization.name, email: maskEmail(confirmation.organization.ownerEmail ?? "") })); void invalidate(); }} /> : null}
+      onSuccess={(response, status) => { wrote(confirmation.organization.id, response.version, status); toastSuccess(t(`platformTenants:messages.${confirmation.action}`, { name: confirmation.organization.name, email: maskEmail(confirmation.organization.ownerEmail ?? "") })); void invalidate(); }} /> : null}
   </>;
 }

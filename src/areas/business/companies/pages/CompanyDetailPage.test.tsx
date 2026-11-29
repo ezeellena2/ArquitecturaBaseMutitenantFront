@@ -180,6 +180,44 @@ describe("CompanyDetailPage", () => {
     expect(await screen.findByRole("dialog", { name: "Editar empresa" })).toHaveClass("md:max-w-140");
   });
 
+  // «Roles de …» y «Agregar miembro» eligen los roles de la empresa con el mismo selector: cada rol con su descripción, el
+  // que tiene permisos que quien edita no tiene en la empresa, apagado y con el motivo, y los que la persona ya tiene,
+  // aunque no vengan en la página de opciones.
+  it("«Roles de …» y «Agregar miembro» ofrecen los roles de la empresa con su descripción y el motivo del que no se puede dar", async () => {
+    const user = userEvent.setup();
+    rolesApi(() => HttpResponse.json({ version: 9 }));
+    const notGrantable = { ...ownRole, id: "role-books", name: "Contaduría", description: null, grantable: false };
+    const sales = { id: "role-sales", name: "Ventas", isSystemRole: false, scope: "SpecificCompany" as const, companyId: "company-1" };
+    server.use(
+      http.get("/api/companies/company-1/members/paged", () => HttpResponse.json({ items: [{ ...member, roles: [sales] }], page: 1, pageSize: 10, totalCount: 1, totalPages: 1, hasPrevious: false, hasNext: false })),
+      http.get("/api/companies/company-1/roles/paged", () => HttpResponse.json({ items: [companyAdmin, notGrantable], page: 1, pageSize: 10, totalCount: 2, totalPages: 1, hasPrevious: false, hasNext: false })),
+      http.get("/api/companies/company-1/candidates/paged", () => HttpResponse.json({ items: [], page: 1, pageSize: 100, totalCount: 0, totalPages: 0, hasPrevious: false, hasNext: false })),
+    );
+    renderRouteWithProviders("/org/empresas/company-1", { as: "business-e6-admin" });
+
+    async function expectRoleChoices(dialog: HTMLElement, chosen: string) {
+      const field = within(dialog).getByRole("button", { name: /^Roles en la empresa( |$)/ });
+      expect(field).toHaveTextContent(chosen);
+      await user.click(field);
+      expect(await screen.findByRole("option", { name: "Administrador" })).toHaveAccessibleDescription("Administra la empresa: sus miembros y sus roles.");
+      const blocked = screen.getByRole("option", { name: "Contaduría" });
+      expect(blocked).toHaveAttribute("aria-disabled", "true");
+      expect(blocked).toHaveAccessibleDescription(/^Tiene permisos que no tenés en Delta S\.A\./);
+      await user.keyboard("{Escape}");
+      await user.click(within(dialog).getByRole("button", { name: "Cancelar" }));
+      await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    }
+
+    expect(await screen.findByText("Lucía Fernández")).toBeVisible();
+    (await screen.findByRole("button", { name: "Acciones para Lucía Fernández" })).focus();
+    await user.keyboard("{Enter}");
+    await user.click(await screen.findByRole("menuitem", { name: "Cambiar roles" }));
+    await expectRoleChoices(await screen.findByRole("dialog", { name: "Roles de Lucía Fernández" }), "Ventas");
+
+    await user.click(screen.getByRole("button", { name: "Agregar miembro" }));
+    await expectRoleChoices(await screen.findByRole("dialog", { name: "Agregar miembro" }), "Sin roles");
+  });
+
   // Tablero M-Empresa (v106): en el teléfono, «Roles de …», «Agregar miembro» y «Editar empresa» son hojas que suben
   // desde abajo con su alto, no a pantalla completa, con el cuerpo común de los diálogos.
   it("los diálogos de la ficha usan el cuerpo de los diálogos y en el teléfono suben desde abajo con su alto", async () => {

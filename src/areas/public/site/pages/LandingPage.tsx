@@ -3,14 +3,12 @@ import { ArrowRight, Building2, Check, Search, UserRound } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router";
-import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { Avatar } from "@/shared/ui/Avatar";
-import { Button } from "@/shared/ui/button";
-import { FormError } from "@/shared/ui/FormError";
 import { Input } from "@/shared/ui/input";
 import { loginPathOf } from "@/tenancy/access";
 import { directoryQueryKey, fetchDirectory, type DirectoryQuery } from "../api/directory";
 import { CompanyCard } from "../components/CompanyCard";
+import { DirectoryLoadState } from "../components/DirectoryLoadState";
 
 const wrap = "mx-auto max-w-320 px-4 md:px-10";
 const primary = "relative inline-flex min-h-10 items-center justify-center rounded-[0.625rem] bg-[var(--marca)] px-6 text-[0.9375rem] font-semibold text-[var(--superficie)] after:absolute after:-inset-y-0.5 after:inset-x-0 after:content-['']";
@@ -47,16 +45,13 @@ function PublishedCompanies() {
       </div>
       <button type="submit" tabIndex={-1} className="sr-only">{t("common:actions.search")}</button>
     </form>
-    {directory.isPending ? <p role="status" className="py-12 text-center text-[var(--t2)]">{t("common:states.loading")}</p>
-      : directory.isError ? <div className="flex flex-col items-center gap-3 px-6 py-12">
-        <FormError message={apiErrorMessage(directory.error, t)} />
-        <Button variant="outline" className="max-md:h-11" onClick={() => { void directory.refetch(); }} disabled={directory.isFetching}>{t("common:actions.retry")}</Button>
-      </div>
-        : companies.length === 0 ? <div className="flex flex-col items-center gap-3 px-6 py-12 text-center"><strong className="text-[1rem] font-semibold text-[var(--t1)]">{t("landing.companies.empty")}</strong></div>
-          : <>
-            <div className="mt-4 grid gap-3 md:mt-9 md:grid-cols-3 md:gap-5">{companies.map((company) => <CompanyCard key={company.slug} company={company} />)}</div>
-            <div className="mt-5 flex justify-center md:mt-7"><Link to="/empresas" className="relative inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-[var(--marca-tx)] no-underline after:absolute after:-inset-y-2.5 after:inset-x-0 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foco)]">{t("landing.companies.viewAll")}<ArrowRight className="size-4" aria-hidden="true" /></Link></div>
-          </>}
+    <DirectoryLoadState directory={directory}>
+      {companies.length === 0 ? <div className="flex flex-col items-center gap-3 px-6 py-12 text-center"><strong className="text-[1rem] font-semibold text-[var(--t1)]">{t("landing.companies.empty")}</strong></div>
+        : <>
+          <div className="mt-4 grid gap-3 md:mt-9 md:grid-cols-3 md:gap-5">{companies.map((company) => <CompanyCard key={company.slug} company={company} />)}</div>
+          <div className="mt-5 flex justify-center md:mt-7"><Link to="/empresas" className="relative inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-[var(--marca-tx)] no-underline after:absolute after:-inset-y-2.5 after:inset-x-0 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foco)]">{t("landing.companies.viewAll")}<ArrowRight className="size-4" aria-hidden="true" /></Link></div>
+        </>}
+    </DirectoryLoadState>
   </div></section>;
 }
 

@@ -7,19 +7,16 @@ import { useDebouncedValue } from "@/shared/hooks/useDebouncedValue";
 import { useFilters } from "@/shared/hooks/useFilters";
 import { useQueryUpdate } from "@/shared/hooks/useQueryUpdate";
 import { usePagination } from "@/shared/hooks/usePagination";
-import { apiErrorMessage } from "@/shared/api/errorMessage";
+import { CursorTable } from "@/shared/ui/CursorTable";
 import type { Column } from "@/shared/ui/DataTable";
-import { DataTable } from "@/shared/ui/DataTable";
 import { Button } from "@/shared/ui/button";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { FilterBar } from "@/shared/ui/FilterBar";
-import { LoadMore } from "@/shared/ui/LoadMore";
 import { Page } from "@/shared/ui/Page";
 import { ListCard } from "@/shared/ui/app/ListRow";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
-import { Surface } from "@/shared/ui/Surface";
 import { DateText } from "@/shared/ui/format/DateText";
 import type { OrganizationAuditEntryResponse } from "@/shared/api/types";
 import { auditActorKinds, auditQueryRoot, fetchAudit, auditActorOptions } from "../api/audit";
@@ -112,27 +109,20 @@ export function AuditPage() {
           clearLabel={t("common:actions.clear")}
           onClear={filters.clear}
         />
-        <Surface className="overflow-hidden" phoneFlush>
-          <DataTable
-            columns={columns}
-            // Tablero M-Filas-Base2 (M-Auditoria-Org, 263): qué pasó y, cada uno con su nombre, la fecha y hora, dónde y quién.
-            mobileRow={(row) => <ListCard key={row.id} title={row.actionText} onClick={() => setSelected(row)} fields={[
-              { label: t("audit:columns.when"), value: <DateText value={row.occurredAtUtc} kind="dateTime" />, wide: true },
-              { label: t("audit:columns.where"), value: row.whereText || <EmptyValue /> },
-              { label: t("audit:columns.who"), value: row.actorDisplayName ?? row.actorText },
-            ]} />}
-            rows={audit.items}
-            openRowKey={selected?.id ?? null}
-            rowKey={(row) => row.id}
-            isLoading={audit.isPending}
-            isFetching={audit.isFetching}
-            error={audit.error ? apiErrorMessage(audit.error, t) : undefined}
-            onRetry={() => { void audit.refetch(); }}
-            emptyTitle={filtered ? t("audit:emptyFiltered") : t("audit:empty")}
-            emptyAction={filtered ? <Button type="button" variant="outline" onClick={filters.clear}>{t("common:actions.clearFilters")}</Button> : undefined}
-          />
-          <LoadMore hasMore={audit.hasNextPage} isLoading={audit.isFetchingNextPage} onLoadMore={() => { void audit.fetchNextPage(); }} />
-        </Surface>
+        <CursorTable
+          columns={columns}
+          // Tablero M-Filas-Base2 (M-Auditoria-Org, 263): qué pasó y, cada uno con su nombre, la fecha y hora, dónde y quién.
+          mobileRow={(row) => <ListCard key={row.id} title={row.actionText} onClick={() => setSelected(row)} fields={[
+            { label: t("audit:columns.when"), value: <DateText value={row.occurredAtUtc} kind="dateTime" />, wide: true },
+            { label: t("audit:columns.where"), value: row.whereText || <EmptyValue /> },
+            { label: t("audit:columns.who"), value: row.actorDisplayName ?? row.actorText },
+          ]} />}
+          list={audit}
+          openRowKey={selected?.id ?? null}
+          rowKey={(row) => row.id}
+          emptyTitle={filtered ? t("audit:emptyFiltered") : t("audit:empty")}
+          emptyAction={filtered ? <Button type="button" variant="outline" onClick={filters.clear}>{t("common:actions.clearFilters")}</Button> : undefined}
+        />
       </div>
     </Page>
     <Dialog open={selected !== null} onOpenChange={(open) => { if (!open) setSelected(null); }}>

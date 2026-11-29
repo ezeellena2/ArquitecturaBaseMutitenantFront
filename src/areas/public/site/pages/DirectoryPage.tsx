@@ -1,15 +1,14 @@
 import { useTranslation } from "react-i18next";
 import { SiteLayout } from "@/layouts/SiteLayout";
-import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
 import { Button } from "@/shared/ui/button";
-import { FormError } from "@/shared/ui/FormError";
 import { Input } from "@/shared/ui/input";
 import { SearchIcon } from "@/shared/ui/icons";
 import { Pagination } from "@/shared/ui/Pagination";
 import { directoryQueryKey, fetchDirectory, type DirectoryQuery } from "../api/directory";
 import { CompanyCard } from "../components/CompanyCard";
+import { DirectoryLoadState } from "../components/DirectoryLoadState";
 
 const filterKeys = [] as const;
 
@@ -35,19 +34,16 @@ export function DirectoryPage() {
             className="h-8 rounded-[0.5rem] border-[var(--borde)] bg-[var(--s2)] pl-8 text-[0.8125rem] max-md:h-11 max-md:rounded-xl max-md:bg-[var(--superficie)] max-md:pl-9.5 max-md:text-[0.9375rem]" />
         </div>
       </div>
-      {directory.isPending ? <p role="status" className="py-12 text-center text-[var(--t2)]">{t("common:states.loading")}</p>
-        : directory.isError ? <div className="flex flex-col items-center gap-3 px-6 py-12">
-          <FormError message={apiErrorMessage(directory.error, t)} />
-          <Button variant="outline" className="max-md:h-11" onClick={() => { void directory.refetch(); }} disabled={directory.isFetching}>{t("common:actions.retry")}</Button>
+      <DirectoryLoadState directory={directory}>
+        {companies.length === 0 ? <div className="flex flex-col items-center gap-3 px-6 py-12 text-center" aria-busy={directory.isFetching}>
+          <strong className="text-[1rem] font-semibold text-[var(--t1)]">{t(hasSearch ? "directory.noResults" : "landing.companies.empty")}</strong>
+          {hasSearch ? <Button variant="outline" className="max-md:h-11" onClick={() => pagination.setSearch("")}>{t("directory.clearSearch")}</Button> : null}
         </div>
-          : companies.length === 0 ? <div className="flex flex-col items-center gap-3 px-6 py-12 text-center" aria-busy={directory.isFetching}>
-            <strong className="text-[1rem] font-semibold text-[var(--t1)]">{t(hasSearch ? "directory.noResults" : "landing.companies.empty")}</strong>
-            {hasSearch ? <Button variant="outline" className="max-md:h-11" onClick={() => pagination.setSearch("")}>{t("directory.clearSearch")}</Button> : null}
-          </div>
-            : <>
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-5" aria-busy={directory.isFetching}>{companies.map((company) => <CompanyCard key={company.slug} company={company} />)}</div>
-              {paginationProps ? <Pagination {...paginationProps} variant="web" mobile={phone} /> : null}
-            </>}
+          : <>
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-5" aria-busy={directory.isFetching}>{companies.map((company) => <CompanyCard key={company.slug} company={company} />)}</div>
+            {paginationProps ? <Pagination {...paginationProps} variant="web" mobile={phone} /> : null}
+          </>}
+      </DirectoryLoadState>
     </div>
   </div></SiteLayout>;
 }

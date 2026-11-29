@@ -20,10 +20,11 @@ import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTi
 import { FormError } from "@/shared/ui/FormError";
 import { FormField } from "@/shared/ui/FormField";
 import { Picker } from "@/shared/ui/Picker";
-import { companyCandidateOptions, companyRoleOptions } from "@/shared/api/resourceOptions";
+import { companyCandidateOptions } from "@/shared/api/resourceOptions";
 import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
 import { addCompanyMember, companiesQueryRoot } from "../api/companies";
 import { memberErrorField } from "../errors";
+import { CompanyRolesPicker } from "./CompanyRolesPicker";
 import { useDialogFailure } from "@/shared/hooks/useDialogFailure";
 
 /// Lo que se valida antes de mandar: la persona es obligatoria; sus roles en la empresa, no.
@@ -64,7 +65,6 @@ export function AddMemberDialog({ companyId, companyName, roles, onClose }: {
   const roleIds = useController({ control: form.control, name: "roleIds" });
   const { failure, clear, fail, close } = useDialogFailure(onClose, companiesQueryRoot);
   const candidateQuery = useResourceOptions(companyCandidateOptions(companyId));
-  const roleQuery = useResourceOptions(companyRoleOptions(companyId, true));
   const candidates = candidateQuery.data?.items ?? [];
   // Un 429 (el tope del correo, 0063 §7) dice su texto en la franja y cuenta la espera en el botón, como Mi cuenta.
   const limit = useRetryAfterCountdown();
@@ -107,7 +107,7 @@ export function AddMemberDialog({ companyId, companyName, roles, onClose }: {
                 description: candidate.maskedEmailAddress === candidate.displayName ? undefined : candidate.maskedEmailAddress ?? t("companies:addMember.withoutEmail") }))} />
           </FormField>
           <FormField label={t("companies:addMember.roles")} error={form.formState.errors.roleIds?.message}>
-            <Picker multiple remote={roleQuery.remote} selectedOptions={[...roles, ...roleQuery.knownItems].map((role) => ({ value: role.id, label: role.name }))} options={roleQuery.items.map((role) => ({ value: role.id, label: role.name, description: role.description ?? undefined, disabledReason: role.grantable === false ? t("common:roleChoice.notGrantableIn", { company: companyName }) : undefined }))} value={roleIds.field.value} onChange={(next) => { roleIds.field.onChange(next); clear(); }} placeholder={t("companies:addMember.noRoles")} />
+            <CompanyRolesPicker companyId={companyId} companyName={companyName} known={roles} value={roleIds.field.value} onChange={(next) => { roleIds.field.onChange(next); clear(); }} />
           </FormField>
           {/* «Criterio · Diálogos»: el error general, también el 409, en la franja arriba de los botones. */}
           <FormError message={rateLimitedActionMessage(failure, t)} />

@@ -6,7 +6,7 @@
 - **Antes de escribir,** buscá en `src/shared/`. Las piezas que más se repiten a mano:
   - cargar y mostrar un dato: `shared/ui/fields/` y `shared/ui/format/`, con `useFormat` ([formatos](formatos.md));
   - leer una fecha o un número escritos: `shared/format/parsers.ts`;
-  - listados: `usePagedQuery`, `useCursorList`, `DataTable` y `LoadMore` ([paginado-y-listados](paginado-y-listados.md));
+  - listados: `usePagedQuery`, `useCursorList`, `DataTable`, `LoadMore` y, por cursor con tabla, `CursorTable` ([paginado-y-listados](paginado-y-listados.md));
   - ediciones y altas: `useEditForm`, `useEditPage`, `useIdempotentMutation` y `useResourceAction` ([datos-y-api](datos-y-api.md), [formularios](formularios.md));
   - elegir de una lista: `Picker`; confirmar con un motivo en Plataforma: `ReasonDialog`;
   - utilidades: `shared/lib/` (portapapeles, descargas, `orderLike`, `sameList`).
