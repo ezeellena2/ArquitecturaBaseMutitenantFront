@@ -186,6 +186,8 @@
     },
     "proposal": {
       "changedSince": "The catalog {{name}} changed since the proposal.",
+      "unavailable": "This proposal is no longer available: one of the options it changes is no longer in the catalog.",
+      "loadError": "We couldn't load the options for the assistant proposal.",
       "changed": "{{fields, list}} of {{option}}",
       "fields": {
         "text": "text",

@@ -49,7 +49,13 @@ function serve(response: AssistantProposalResponse = proposal(), detail = catalo
   server.use(
     http.get(`${base}/c-motivos`, () => HttpResponse.json(detail)),
     http.get(`${base}/c-motivos/items`, ({ request }) => {
-      const search = new URL(request.url).searchParams.get("search")?.toLowerCase();
+      const params = new URL(request.url).searchParams;
+      const ids = params.getAll("ids");
+      if (ids.length) {
+        const items = [...motivos, lejana].filter((row) => ids.includes(row.id));
+        return HttpResponse.json({ items, page: 1, pageSize: 100, totalCount: items.length, totalPages: 1, hasPrevious: false, hasNext: false });
+      }
+      const search = params.get("search")?.toLowerCase();
       const items = search ? [...motivos, lejana].filter((row) => row.text.toLowerCase().includes(search) || row.code.toLowerCase().includes(search)) : motivos;
       return HttpResponse.json({ items, page: 1, pageSize: search ? 100 : 10, totalCount: search ? items.length : 11, totalPages: search ? 1 : 2, hasPrevious: false, hasNext: !search });
     }),
@@ -194,6 +200,45 @@ describe("la propuesta del asistente en el editor de un catálogo (FRM-Catalogo-
     await screen.findByRole("textbox", { name: "Texto de Seguimiento" });
     expect(screen.queryByText("Propuesta del asistente")).not.toBeInTheDocument();
     expect(screen.queryByRole("textbox", { name: "Texto de Garantía" })).not.toBeInTheDocument();
+    expect(screen.queryByText(/ya no está disponible/)).not.toBeInTheDocument();
+  });
+
+  it("si falta una opción que la propuesta cambia, avisa que ya no está disponible y no la aplica (KAN-149)", async () => {
+    serve(proposal({ values: [
+      { field: "options", value: { op: "add", key: "GAR", row: { code: "GAR", text: "Garantía" } } },
+      { field: "options", value: { op: "change", key: "i-borrada", row: { detail: "Nuevo" } }, label: "Borrada" },
+    ] }));
+    const { container } = mountForms(formsOwner, path);
+    expect(await screen.findByText(/Esta propuesta ya no está disponible/)).toBeVisible();
+    expect(screen.queryByText("Propuesta del asistente")).not.toBeInTheDocument();
+    expect(screen.queryByRole("textbox", { name: "Texto de Garantía" })).not.toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("si falla la lectura de las opciones de la propuesta, avisa con «Reintentar» y al reintentar se abre (KAN-149)", async () => {
+    serve();
+    let failedOnce = false;
+    server.use(http.get(`${base}/c-motivos/items`, ({ request }) => {
+      const ids = new URL(request.url).searchParams.getAll("ids");
+      if (ids.length) {
+        if (!failedOnce) {
+          failedOnce = true;
+          return HttpResponse.json({ status: 500, title: "Server Error" }, { status: 500 });
+        }
+        const items = [...motivos, lejana].filter((row) => ids.includes(row.id));
+        return HttpResponse.json({ items, page: 1, pageSize: 100, totalCount: items.length, totalPages: 1, hasPrevious: false, hasNext: false });
+      }
+      return HttpResponse.json({ items: motivos, page: 1, pageSize: 10, totalCount: 11, totalPages: 2, hasPrevious: false, hasNext: true });
+    }));
+    const { user, container } = mountForms(formsOwner, path);
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("No pudimos cargar las opciones de la propuesta del asistente.");
+    expect(screen.queryByText("Propuesta del asistente")).not.toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
+    await user.click(within(alert).getByRole("button", { name: "Reintentar" }));
+    expect(await screen.findByRole("textbox", { name: "Texto de Garantía" })).toBeInTheDocument();
+    expect(screen.getByText("Propuesta del asistente")).toBeInTheDocument();
+    expect(screen.queryByText("No pudimos cargar las opciones de la propuesta del asistente.")).not.toBeInTheDocument();
   });
 });
 

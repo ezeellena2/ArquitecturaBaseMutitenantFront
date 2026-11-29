@@ -16,8 +16,9 @@ import { catalogFieldErrors, catalogInvalidRows } from "../errors";
 import { fieldColumnsOf, fieldDraftsOf, fieldInputsOf, sameFieldsDraft, sortAfterFields, type CatalogFieldErrors, type CatalogFieldsDraft } from "../lib/catalogFields";
 import { defaultPresentation, normalizePresentation, placeKeys } from "../lib/catalogPresentation";
 import {
-  catalogRows, changedFieldsOf, cleanEdits, fieldErrorKey, itemInputOf, positionOf, savedDraft, savedRowOf,
-  type CatalogDraftState, type CatalogMove, type CatalogRowView, type ItemDraft, type ItemEdits, type NewItem, type RowError,
+  catalogRows, changedFieldsOf, cleanEdits, fieldErrorKey, itemInputOf, positionOf, reconcileSavedDraft, savedDraft, savedRowOf,
+  type CatalogDraftData, type CatalogDraftState, type CatalogRowView, type CatalogSavedIdentities, type CatalogSentSnapshot,
+  type ItemDraft, type ItemEdits, type NewItem, type RowError,
 } from "../lib/catalogDraft";
 import { catalogLimits } from "../lib/catalogLimits";
 import { codeFromText, editableValue, fieldDraftValue, uniqueCode, type FieldValue } from "../lib/catalogValues";
@@ -33,8 +34,37 @@ export interface CatalogDraftSnapshot {
 }
 
 const emptyEdits: Readonly<Record<string, ItemEdits>> = {};
+const emptyDraftData: CatalogDraftData = {
+  name: undefined,
+  description: undefined,
+  edits: emptyEdits,
+  added: [],
+  deletes: new Set(),
+  moves: [],
+  positions: {},
+  sort: null,
+  fieldsDraft: null,
+  presentationDraft: null,
+  selected: new Set(),
+  touched: {},
+};
 const itemFields = { code: 1, text: 1, detail: 1, value: 1 } as const;
 const fieldParts: readonly (keyof CatalogFieldErrors)[] = ["name", "key", "type", "required"];
+
+function otherRowsOf(extraRows: readonly FormCatalogItemRow[], touched: Readonly<Record<string, FormCatalogItemRow>>): FormCatalogItemRow[] {
+  if (!extraRows.length) return Object.values(touched);
+  const extraIds = new Set(extraRows.map((item) => item.id));
+  return [...extraRows, ...Object.values(touched).filter((row) => !extraIds.has(row.id))];
+}
+
+function rowIndexOf(pageRows: readonly FormCatalogItemRow[], extraRows: readonly FormCatalogItemRow[],
+  touched: Readonly<Record<string, FormCatalogItemRow>>): Map<string, FormCatalogItemRow> {
+  const index = new Map<string, FormCatalogItemRow>();
+  for (const row of Object.values(touched)) index.set(row.id, row);
+  for (const row of extraRows) index.set(row.id, row);
+  for (const row of pageRows) index.set(row.id, row);
+  return index;
+}
 
 /**
  * Lo que el servidor rechazó de un campo al guardar (E13): el campo del modal, la parte (`type`, `required`…) y su texto, y, si
@@ -66,25 +96,11 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
   const { t, i18n } = useTranslation(["forms", "common"]);
   const format = useFormat();
 
-  const [name, setName] = useState<string | undefined>(undefined);
-  const [description, setDescription] = useState<string | undefined>(undefined);
-  const [edits, setEdits] = useState<Readonly<Record<string, ItemEdits>>>(emptyEdits);
-  const [added, setAdded] = useState<readonly NewItem[]>([]);
-  const [deletes, setDeletes] = useState<ReadonlySet<string>>(new Set());
-  const [moves, setMoves] = useState<readonly CatalogMove[]>([]);
-  const [positions, setPositions] = useState<Readonly<Record<string, number>>>({});
-  const [sort, setSort] = useState<FormCatalogItemSortInput | null>(null);
-  // Los campos (E13), cuando «Listo» del modal «Campos de …» los cambió; si no, los guardados.
-  const [fieldsDraft, setFieldsDraft] = useState<CatalogFieldsDraft | null>(null);
+  const [data, setData] = useState<CatalogDraftData>(emptyDraftData);
+  const { name, description, edits, added, deletes, moves, positions, sort, fieldsDraft, presentationDraft, selected, touched } = data;
   const [fieldIssue, setFieldIssue] = useState<CatalogFieldIssue | null>(null);
-  // «En WhatsApp» (E13), cuando se cambió; si no, el guardado. Y lo que rechazó el servidor de ella (`PresentationInvalid`).
-  const [presentationDraft, setPresentationDraft] = useState<FormCatalogPresentationDetail | null>(null);
   const [presentationError, setPresentationError] = useState<string | undefined>(undefined);
-  const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
   const [serverErrors, setServerErrors] = useState<Readonly<Record<string, RowError>>>({});
-  // Las guardadas que el borrador cambió o borra, como se leyeron: desde otra página o con otra búsqueda siguen a la vista,
-  // viajan al guardar y muestran su rechazo, como las de una propuesta.
-  const [touched, setTouched] = useState<Readonly<Record<string, FormCatalogItemRow>>>({});
   const [nameError, setNameError] = useState<string | undefined>(undefined);
   // Antes de intentar guardar, nada va en rojo, tampoco una fila recién agregada (formularios, 2026-10-24).
   const [attempted, setAttempted] = useState(false);
@@ -109,12 +125,11 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
   const savedPresentation = normalizePresentation(saved?.presentation ?? defaultPresentation, presentationKeys);
   const presentation = presentationDraft ? normalizePresentation(presentationDraft, presentationKeys) : savedPresentation;
   const state: CatalogDraftState = { edits, added, deletes, moves, positions, sort, serverErrors };
-  const otherRows = [...extraRows, ...Object.values(touched).filter((row) => !extraRows.some((item) => item.id === row.id))];
+  const otherRows = otherRowsOf(extraRows, touched);
   const invalidValues = invalidValuesOf(fieldIssue);
   const rows = catalogRows({ pageRows, extraRows: otherRows, state, valueType, showErrors: attempted, format, t, fields: savedFieldDetails, writableFields, invalidValues });
   const byPosition = new Map(pageRows.map((row) => [positionOf(state, row), row]));
   const savedRow = (key: string | undefined) => savedRowOf({ pageRows, extraRows: otherRows }, key);
-  const remember = (row: FormCatalogItemRow) => setTouched((current) => current[row.id] === row ? current : { ...current, [row.id]: row });
 
   const fieldsDirty = fieldsDraft !== null;
   const presentationDirty = presentationDraft !== null;
@@ -132,6 +147,22 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
       .map((row) => [row.itemId, { [fieldErrorKey(fieldId)]: format.formatEnum("FormCatalogInvalidRowReason", row.reason) }]));
   }
 
+  function applyEdit(current: CatalogDraftData, key: string, patch: ItemEdits): CatalogDraftData {
+    const merged = (base: ItemEdits | undefined): ItemEdits =>
+      ({ ...base, ...patch, ...(patch.fields ? { fields: { ...base?.fields, ...patch.fields } } : {}) });
+    if (current.added.some((item) => item.localId === key)) {
+      return { ...current, added: current.added.map((item) => item.localId === key ? { ...item, ...merged(item) } : item) };
+    }
+    const row = savedRowOf({ pageRows, extraRows: otherRowsOf(extraRows, current.touched) }, key);
+    if (!row) return current;
+    const nextTouched = current.touched[row.id] === row ? current.touched : { ...current.touched, [row.id]: row };
+    const clean = cleanEdits(merged(current.edits[key]), savedDraft(row, valueType, format, savedFieldDetails));
+    const rest = { ...current.edits };
+    delete rest[key];
+    const nextEdits = Object.keys(clean).length ? { ...rest, [key]: clean } : rest;
+    return { ...current, touched: nextTouched, edits: nextEdits };
+  }
+
   function edit(key: string, patch: ItemEdits) {
     // Cambiar un dato borra lo que el servidor dijo de él: vuelve a mandarse y el servidor decide.
     const cleared: string[] = [...Object.keys(patch).filter((field) => field !== "fields"), ...Object.keys(patch.fields ?? {}).map(fieldErrorKey)];
@@ -146,43 +177,36 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
       if (!current?.invalid || !fieldId || !editedFieldIds.includes(fieldId)) return current;
       return { ...current, invalid: { ...current.invalid, rows: current.invalid.rows.filter((row) => row.itemId !== key) } };
     });
-    const merged = (base: ItemEdits | undefined): ItemEdits =>
-      ({ ...base, ...patch, ...(patch.fields ? { fields: { ...base?.fields, ...patch.fields } } : {}) });
-    if (added.some((item) => item.localId === key)) {
-      setAdded((current) => current.map((item) => item.localId === key ? { ...item, ...merged(item) } : item));
-      return;
-    }
-    const row = savedRow(key);
-    if (!row) return;
-    remember(row);
-    setEdits((current) => {
-      const clean = cleanEdits(merged(current[key]), savedDraft(row, valueType, format, savedFieldDetails));
-      const rest = { ...current };
-      delete rest[key];
-      return Object.keys(clean).length ? { ...rest, [key]: clean } : rest;
-    });
+    setData((current) => applyEdit(current, key, patch));
   }
 
   function add(): string {
     const localId = `local-${crypto.randomUUID()}`;
-    setAdded((current) => [...current, { localId, code: "", text: "", detail: "", value: "", isActive: true, fields: {} }]);
+    setData((current) => ({ ...current, added: [...current.added, { localId, code: "", text: "", detail: "", value: "", isActive: true, fields: {} }] }));
     return localId;
   }
 
   /** 🗑: una nueva se quita sin preguntar; una guardada queda por borrar hasta guardar, y se puede restaurar (129). */
   function remove(key: string) {
-    setSelected((current) => { const next = new Set(current); next.delete(key); return next; });
-    if (added.some((item) => item.localId === key)) {
-      setAdded((current) => current.filter((item) => item.localId !== key));
-      return;
-    }
-    const row = savedRow(key);
-    if (row) remember(row);
-    setDeletes((current) => new Set(current).add(key));
+    setData((current) => {
+      const nextSelected = new Set(current.selected);
+      nextSelected.delete(key);
+      if (current.added.some((item) => item.localId === key)) {
+        return { ...current, selected: nextSelected, added: current.added.filter((item) => item.localId !== key) };
+      }
+      const row = savedRowOf({ pageRows, extraRows: otherRowsOf(extraRows, current.touched) }, key);
+      const nextTouched = row && current.touched[row.id] !== row ? { ...current.touched, [row.id]: row } : current.touched;
+      const nextDeletes = new Set(current.deletes).add(key);
+      return { ...current, selected: nextSelected, touched: nextTouched, deletes: nextDeletes };
+    });
   }
 
   function restore(key: string) {
-    setDeletes((current) => { const next = new Set(current); next.delete(key); return next; });
+    setData((current) => {
+      const nextDeletes = new Set(current.deletes);
+      nextDeletes.delete(key);
+      return { ...current, deletes: nextDeletes };
+    });
     setServerErrors((current) => { const next = { ...current }; delete next[key]; return next; });
   }
 
@@ -192,14 +216,22 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
     if (!row) return;
     const neighbor = byPosition.get(positionOf(state, row) + (direction === "Up" ? -1 : 1));
     if (!neighbor) return;
-    setPositions((current) => ({ ...current, [row.id]: positionOf(state, neighbor), [neighbor.id]: positionOf(state, row) }));
-    setMoves((current) => [...current, { itemId: row.id, direction }]);
+    const rowPos = positionOf(state, row);
+    const neighborPos = positionOf(state, neighbor);
+    setData((current) => ({
+      ...current,
+      positions: { ...current.positions, [row.id]: neighborPos, [neighbor.id]: rowPos },
+      moves: [...current.moves, { itemId: row.id, direction }],
+    }));
   }
 
   /** «Listo» del modal de los campos: quedan en el borrador, y si se quitó el campo del orden pendiente, el orden se cancela (224). */
   function setFields(next: CatalogFieldsDraft) {
-    setFieldsDraft(sameFieldsDraft(next, savedFields) ? null : next);
-    setSort((current) => sortAfterFields(current, next.fields));
+    setData((current) => ({
+      ...current,
+      fieldsDraft: sameFieldsDraft(next, savedFields) ? null : next,
+      sort: sortAfterFields(current.sort, next.fields),
+    }));
     // Lo que el servidor dijo de los campos vale para los que se mandaron: cambiarlos vuelve a dejarlo en sus manos.
     setFieldIssue(null);
   }
@@ -207,25 +239,103 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
   /** «En WhatsApp»: lo elegido queda en el borrador; volver a lo guardado lo deja sin cambios. */
   function setPresentation(next: FormCatalogPresentationDetail) {
     const normalized = normalizePresentation(next, presentationKeys);
-    setPresentationDraft(JSON.stringify(normalized) === JSON.stringify(savedPresentation) ? null : normalized);
+    setData((current) => ({
+      ...current,
+      presentationDraft: JSON.stringify(normalized) === JSON.stringify(savedPresentation) ? null : normalized,
+    }));
     setPresentationError(undefined);
   }
 
   function discardMoves() {
-    setMoves([]);
-    setPositions({});
+    setData((current) => ({ ...current, moves: [], positions: {} }));
   }
 
   function setActive(keys: Iterable<string>, isActive: boolean) {
-    for (const key of keys) edit(key, { isActive });
+    const list = [...keys];
+    if (!list.length) return;
+    const keySet = new Set(list);
+    setServerErrors((current) => {
+      let changed = false;
+      const next: Record<string, RowError> = { ...current };
+      for (const key of keySet) {
+        if (!next[key]) continue;
+        changed = true;
+        next[key] = Object.fromEntries(Object.entries(next[key]).filter(([field]) => field !== "isActive"));
+      }
+      return changed ? next : current;
+    });
+    setData((current) => {
+      const byId = rowIndexOf(pageRows, extraRows, current.touched);
+      let addedChanged = false;
+      const nextAdded = current.added.map((item) => {
+        if (!keySet.has(item.localId)) return item;
+        addedChanged = true;
+        return { ...item, isActive };
+      });
+      const addedKeys = new Set(current.added.map((item) => item.localId));
+      let nextTouched: Record<string, FormCatalogItemRow> | null = null;
+      const nextEdits: Record<string, ItemEdits> = { ...current.edits };
+      let editsChanged = false;
+      for (const key of keySet) {
+        if (addedKeys.has(key)) continue;
+        const row = byId.get(key);
+        if (!row) continue;
+        if (current.touched[row.id] !== row) {
+          nextTouched ??= { ...current.touched };
+          nextTouched[row.id] = row;
+        }
+        const clean = cleanEdits({ ...nextEdits[key], isActive }, savedDraft(row, valueType, format, savedFieldDetails));
+        if (Object.keys(clean).length) nextEdits[key] = clean;
+        else delete nextEdits[key];
+        editsChanged = true;
+      }
+      if (!addedChanged && !editsChanged && !nextTouched) return current;
+      return {
+        ...current,
+        added: addedChanged ? nextAdded : current.added,
+        edits: editsChanged ? nextEdits : current.edits,
+        touched: nextTouched ?? current.touched,
+      };
+    });
   }
 
+  /** Selecciona o quita una opción; si es guardada, recuerda su fila para que «Dar de baja»/«Reactivar» la alcancen desde otra página (KAN-156). */
   function toggleSelected(key: string) {
-    setSelected((current) => { const next = new Set(current); if (next.has(key)) next.delete(key); else next.add(key); return next; });
+    setData((current) => {
+      const nextSelected = new Set(current.selected);
+      let nextTouched = current.touched;
+      if (nextSelected.has(key)) {
+        nextSelected.delete(key);
+      } else {
+        nextSelected.add(key);
+        const row = savedRowOf({ pageRows, extraRows: otherRowsOf(extraRows, nextTouched) }, key);
+        if (row && nextTouched[row.id] !== row) nextTouched = { ...nextTouched, [row.id]: row };
+      }
+      return { ...current, selected: nextSelected, touched: nextTouched };
+    });
   }
 
+  /** Suma o quita solo las opciones visibles de esta página, sin pisar las elegidas en otras páginas (KAN-156). */
   function selectPage(all: boolean) {
-    setSelected(all ? new Set(rows.filter((row) => !row.pendingDelete).map((row) => row.key)) : new Set());
+    const visibleKeys = rows.filter((row) => !row.pendingDelete).map((row) => row.key);
+    setData((current) => {
+      const nextSelected = new Set(current.selected);
+      let nextTouched: Record<string, FormCatalogItemRow> | null = null;
+      const byId = all ? rowIndexOf(pageRows, extraRows, current.touched) : null;
+      for (const key of visibleKeys) {
+        if (all) {
+          nextSelected.add(key);
+          const row = byId?.get(key);
+          if (row && current.touched[row.id] !== row) {
+            nextTouched ??= { ...current.touched };
+            nextTouched[row.id] = row;
+          }
+        } else {
+          nextSelected.delete(key);
+        }
+      }
+      return { ...current, selected: nextSelected, touched: nextTouched ?? current.touched };
+    });
   }
 
   /** Generar los códigos que faltan: en las opciones a la vista sin código, desde su texto, sin repetir los que ya están. */
@@ -253,10 +363,7 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
   }
 
   function restoreSnapshot(snapshot: CatalogDraftSnapshot) {
-    setEdits(snapshot.edits);
-    setAdded(snapshot.added);
-    setDeletes(snapshot.deletes);
-    setSelected(snapshot.selected);
+    setData((current) => ({ ...current, edits: snapshot.edits, added: snapshot.added, deletes: snapshot.deletes, selected: snapshot.selected }));
     setServerErrors(snapshot.serverErrors);
   }
 
@@ -265,17 +372,20 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
    * se borran al guardar. Las guardadas de otras páginas que toca llegan por `extraRows`. Desde ahí se editan como siempre.
    */
   function propose(draft: CatalogProposalDraft) {
-    setEdits((current) => {
-      const next = { ...current };
+    setData((current) => {
+      const nextEdits = { ...current.edits };
       for (const [key, patch] of Object.entries(draft.changes)) {
         const { value, fields: values, ...rest } = patch;
-        next[key] = { ...next[key], ...rest, ...(value !== undefined ? { value: editableValue(value, valueType, format) } : {}),
-          ...(values ? { fields: { ...next[key]?.fields, ...editableFields(values) } } : {}) };
+        nextEdits[key] = { ...nextEdits[key], ...rest, ...(value !== undefined ? { value: editableValue(value, valueType, format) } : {}),
+          ...(values ? { fields: { ...nextEdits[key]?.fields, ...editableFields(values) } } : {}) };
       }
-      return next;
+      return {
+        ...current,
+        edits: nextEdits,
+        added: [...current.added, ...draft.added.map((item) => ({ ...item, value: editableValue(item.value, valueType, format), fields: editableFields(item.fields) }))],
+        deletes: new Set([...current.deletes, ...draft.deletes]),
+      };
     });
-    setAdded((current) => [...current, ...draft.added.map((item) => ({ ...item, value: editableValue(item.value, valueType, format), fields: editableFields(item.fields) }))]);
-    setDeletes((current) => new Set([...current, ...draft.deletes]));
   }
 
   /** Los valores de los campos de la propuesta, canónicos, como se escriben en su celda (el número con la región del idioma). */
@@ -285,33 +395,59 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
 
   /** Quita las opciones del borrador (otro origen o tipo en un catálogo nuevo, después de preguntar), sin tocar el nombre. */
   function clearItems() {
-    setTouched({});
-    setEdits(emptyEdits);
-    setAdded([]);
-    setDeletes(new Set());
-    setSelected(new Set());
+    setData((current) => ({ ...current, touched: {}, edits: emptyEdits, added: [], deletes: new Set(), selected: new Set() }));
     setServerErrors({});
+  }
+
+  /** Foto exacta de lo que salió en el `PUT`, para reconciliarlo en `commitSaved` (KAN-152). */
+  function captureSent(request: UpdateFormCatalogRequest): CatalogSentSnapshot {
+    const inputsByKey = new Map<string, FormCatalogItemInput>();
+    for (const input of request.items ?? []) {
+      const key = input.itemId ?? input.localId;
+      if (key) inputsByKey.set(key, input);
+    }
+    const baseDrafts: Record<string, ItemDraft> = {};
+    for (const key of Object.keys(data.edits)) {
+      const row = savedRow(key);
+      if (row) baseDrafts[key] = savedDraft(row, valueType, format, savedFieldDetails);
+    }
+    return {
+      name: currentName,
+      description: currentDescription,
+      savedDescription: request.description ?? "",
+      edits: data.edits,
+      baseDrafts,
+      added: data.added,
+      deletes: new Set(data.deletes),
+      movesCount: data.moves.length,
+      positions: { ...data.positions },
+      sort: data.sort,
+      fieldsDraft: data.fieldsDraft,
+      presentationDraft: data.presentationDraft,
+      selected: new Set(data.selected),
+      inputsByKey,
+      baseTotal: saved?.itemCounts.total ?? 0,
+    };
+  }
+
+  /** Saca del borrador solo lo que viajó en el `PUT` y conserva lo escrito mientras se guardaba (KAN-152). */
+  function commitSaved(snapshot: CatalogSentSnapshot, result: CatalogSavedIdentities) {
+    setData((current) => reconcileSavedDraft(current, snapshot, result));
+    setServerErrors({});
+    setFieldIssue(null);
+    setPresentationError(undefined);
+    setNameError(undefined);
+    setAttempted(false);
   }
 
   /** Vuelve a lo guardado: las opciones, el nombre, la descripción y los errores. */
   function reset() {
-    setTouched({});
-    setEdits(emptyEdits);
-    setAdded([]);
-    setDeletes(new Set());
-    setMoves([]);
-    setPositions({});
-    setSort(null);
-    setFieldsDraft(null);
+    setData(emptyDraftData);
     setFieldIssue(null);
-    setPresentationDraft(null);
     setPresentationError(undefined);
-    setSelected(new Set());
     setServerErrors({});
     setNameError(undefined);
     setAttempted(false);
-    setName(undefined);
-    setDescription(undefined);
   }
 
   const itemInput = (row: CatalogRowView): FormCatalogItemInput =>
@@ -426,7 +562,10 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
     setServerErrors(next);
     setFieldIssue(issue);
     setPresentationError(rejectedPresentation);
-    setFieldsDraft((current) => current && { ...current, fields: current.fields.map((field) => ({ ...field, errors: fieldErrors[field.localKey] })) });
+    setData((current) => ({
+      ...current,
+      fieldsDraft: current.fieldsDraft && { ...current.fieldsDraft, fields: current.fieldsDraft.fields.map((field) => ({ ...field, errors: fieldErrors[field.localKey] })) },
+    }));
     if (Object.keys(next).length) setErrorRound((round) => round + 1);
   }
 
@@ -434,9 +573,9 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
     rows: rows as readonly CatalogRowView[],
     savedRow,
     name: currentName,
-    setName: (value: string) => { setName(value); setNameError(undefined); },
+    setName: (value: string) => { setData((current) => ({ ...current, name: value })); setNameError(undefined); },
     description: currentDescription,
-    setDescription,
+    setDescription: (value: string) => { setData((current) => ({ ...current, description: value })); },
     nameError,
     setNameError,
     isDirty,
@@ -447,8 +586,8 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
     deletes,
     moves,
     sort,
-    setSort,
-    cancelSort: () => setSort(null),
+    setSort: (value: FormCatalogItemSortInput | null) => { setData((current) => ({ ...current, sort: value })); },
+    cancelSort: () => { setData((current) => ({ ...current, sort: null })); },
     fields,
     fieldsDirty,
     setFields,
@@ -464,12 +603,12 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
     selected,
     toggleSelected,
     selectPage,
-    clearSelection: () => setSelected(new Set()),
+    clearSelection: () => { setData((current) => ({ ...current, selected: new Set() })); },
     edit, add, remove, restore, move, discardMoves, setActive, propose,
     changedFields: (key: string): (keyof ItemDraft)[] => changedFieldsOf(state, key),
     generateMissingCodes, generateCode,
     takeSnapshot, restoreSnapshot, errorRound,
-    attempt, buildRequest, createItems, applyServerErrors, itemInput, reset, clearItems,
+    attempt, buildRequest, captureSent, commitSaved, createItems, applyServerErrors, itemInput, reset, clearItems,
     positionOf: (row: FormCatalogItemRow) => positionOf(state, row),
   };
 }

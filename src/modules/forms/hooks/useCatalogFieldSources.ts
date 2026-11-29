@@ -2,9 +2,7 @@ import { keepPreviousData, useQueries } from "@tanstack/react-query";
 import { catalogItemsQueryRoot, fetchCatalogItems } from "../api/catalogs";
 import type { FormCatalogFieldDetail, FormCatalogItemRow } from "../api/types";
 import type { ItemDraft } from "../lib/catalogDraft";
-
-/** Las opciones que se nombran de una vez: `ids` del listado de opciones admite hasta 100 (`maxItems` del contrato, E13). */
-const maxIds = 100;
+import { catalogItemIdsBatchSize, chunkIds } from "../lib/catalogItemBatches";
 
 /**
  * Las opciones de otro catálogo que son valor de un campo «De un catálogo» en las filas a la vista (111): se piden por su
@@ -23,14 +21,12 @@ export function useCatalogFieldSources(fields: readonly FormCatalogFieldDetail[]
     }
     named.set(field.sourceCatalogId, ids);
   }
-  const batches = [...named].flatMap(([sourceId, ids]) => {
-    const sorted = [...ids].sort();
-    return Array.from({ length: Math.ceil(sorted.length / maxIds) }, (_, index) => ({ sourceId, ids: sorted.slice(index * maxIds, (index + 1) * maxIds) }));
-  });
+  const batches = [...named].flatMap(([sourceId, ids]) =>
+    chunkIds([...ids].sort()).map((batch) => ({ sourceId, ids: batch })));
   const queries = useQueries({
     queries: batches.map(({ sourceId, ids }) => ({
       queryKey: [...catalogItemsQueryRoot(sourceId), "named", ids] as const,
-      queryFn: ({ signal }: { signal: AbortSignal }) => fetchCatalogItems(sourceId, { page: 1, pageSize: maxIds, status: "All", ids }, signal),
+      queryFn: ({ signal }: { signal: AbortSignal }) => fetchCatalogItems(sourceId, { page: 1, pageSize: catalogItemIdsBatchSize, status: "All", ids }, signal),
       staleTime: 30_000,
       placeholderData: keepPreviousData,
       meta: { silent: true },

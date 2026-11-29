@@ -263,8 +263,13 @@ function LoadedCatalogEditor({ id, targets }: { id: string; targets: CatalogProp
     >
       {phone ? <PreviewBarButton onOpen={() => setPreviewOpen(true)} /> : null}
       {edit.formError}
-      {/* FRM-Catalogo-Opciones-Propuesta: si el catálogo cambió desde la propuesta, lo dice arriba; «Lo que cambia», arriba de
-          todo, ya va sobre lo de ahora. */}
+      {/* FRM-Catalogo-Opciones-Propuesta: si falta alguna opción o falla su lectura, se avisa; si cambió desde la propuesta,
+          lo dice arriba; «Lo que cambia», arriba de todo, ya va sobre lo de ahora. */}
+      {proposal.unavailable === "missing" ? <Banner tone="warning">{t("forms:catalog.proposal.unavailable")}</Banner> : null}
+      {proposal.unavailable === "failed" ? <Banner tone="danger"
+        action={<Button type="button" size="sm" variant="outline" pending={proposal.retrying} onClick={proposal.retry}>{t("common:actions.retry")}</Button>}>
+        {t("forms:catalog.proposal.loadError")}
+      </Banner> : null}
       {proposal.changedSince ? <Banner tone="warning">{t("forms:catalog.proposal.changedSince", { name: saved.name })}</Banner> : null}
       {proposal.changeRows.length ? <AssistantProposalChangesSection rows={proposal.changeRows} /> : null}
       <CatalogColumns phone={phone} options={presentationView.options} filters={filters} editable={editable}

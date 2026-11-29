@@ -1094,3 +1094,179 @@ describe("CatalogEditorPage, la versión con la que se guarda (concurrencia, KAN
     expect(puts[0].version).toBe(7);
   });
 });
+
+describe("CatalogEditorPage, editar mientras se guarda (KAN-152)", () => {
+  it("lo que se cambia en otra opción y en el nombre mientras el PUT espera sobrevive al 200 y viaja en el siguiente guardado", async () => {
+    let releaseFirst!: () => void;
+    const firstDone = new Promise<void>((resolve) => { releaseFirst = resolve; });
+    let savedCatalog = catalog();
+    let savedItems = motivos.map((row) => ({ ...row }));
+    puts = [];
+    server.use(
+      http.get(`${base}/c-motivos`, () => HttpResponse.json(savedCatalog)),
+      http.get(`${base}/c-motivos/items`, () => HttpResponse.json(paged(savedItems))),
+      http.put(`${base}/c-motivos`, async ({ request }) => {
+        const body = await request.json() as UpdateFormCatalogRequest;
+        puts.push(body);
+        if (puts.length === 1) await firstDone;
+        const nextVersion = (savedCatalog.version ?? 7) + 1;
+        savedCatalog = { ...savedCatalog, name: body.name ?? savedCatalog.name, description: body.description ?? null, version: nextVersion };
+        savedItems = savedItems.map((row) => {
+          const sent = body.items?.find((candidate) => candidate.itemId === row.id);
+          return sent ? { ...row, text: sent.text ?? row.text, detail: sent.detail ?? null } : row;
+        });
+        return HttpResponse.json({ version: nextVersion, itemIdentityMap: [] });
+      }),
+    );
+
+    const { user } = await openEditor();
+    const first = textbox("Texto de Seguimiento");
+    await user.clear(first);
+    await user.paste("Seguimiento centro");
+    await user.click(saveButton());
+    await waitFor(() => expect(puts).toHaveLength(1));
+
+    // Mientras el primer PUT está en vuelo, la persona edita otra opción y el nombre del catálogo.
+    const second = textbox("Texto de Venta nueva");
+    await user.clear(second);
+    await user.paste("Venta capital");
+    const nameInput = screen.getByRole("textbox", { name: /^Nombre/ });
+    await user.clear(nameInput);
+    await user.paste("Motivos 2027");
+
+    releaseFirst();
+    expect(await screen.findByText("Guardamos el catálogo.")).toBeVisible();
+
+    // Lo guardado quedó; lo escrito durante el guardado sigue pendiente con «Guardar cambios» habilitado.
+    await waitFor(() => expect(textbox("Texto de Seguimiento centro")).toHaveValue("Seguimiento centro"));
+    expect(textbox("Texto de Venta capital")).toHaveValue("Venta capital");
+    expect(screen.getByRole("textbox", { name: /^Nombre/ })).toHaveValue("Motivos 2027");
+    expect(saveButton()).toBeEnabled();
+
+    // Al volver a guardar, viaja la versión nueva y solo lo cambiado después del primer envío.
+    await user.click(saveButton());
+    await waitFor(() => expect(puts).toHaveLength(2));
+    expect(puts[1]).toMatchObject({ version: 8, name: "Motivos 2027" });
+    expect(puts[1].items).toEqual([
+      { itemId: "i-ven", code: "VEN", text: "Venta capital", detail: "Primera visita a un cliente", value: null, isActive: true },
+    ]);
+  });
+
+  it("una opción nueva editada mientras el PUT espera se reconcilia con su itemId del servidor y no se duplica al volver a guardar", async () => {
+    let releaseFirst!: () => void;
+    const firstDone = new Promise<void>((resolve) => { releaseFirst = resolve; });
+    let savedCatalog = catalog();
+    let savedItems = motivos.map((row) => ({ ...row }));
+    puts = [];
+    server.use(
+      http.get(`${base}/c-motivos`, () => HttpResponse.json(savedCatalog)),
+      http.get(`${base}/c-motivos/items`, () => HttpResponse.json(paged(savedItems))),
+      http.put(`${base}/c-motivos`, async ({ request }) => {
+        const body = await request.json() as UpdateFormCatalogRequest;
+        puts.push(body);
+        if (puts.length === 1) await firstDone;
+        const nextVersion = (savedCatalog.version ?? 7) + 1;
+        savedCatalog = { ...savedCatalog, version: nextVersion };
+        const created = (body.items ?? []).filter((entry) => entry.localId).map((entry) => ({ localId: entry.localId!, itemId: "i-gar" }));
+        for (const entry of body.items ?? []) {
+          if (entry.localId) savedItems = [...savedItems, item("i-gar", savedItems.length + 1, entry.text ?? "", entry.code ?? "", { detail: entry.detail ?? null })];
+          else if (entry.itemId) savedItems = savedItems.map((row) => row.id === entry.itemId ? { ...row, text: entry.text ?? row.text, detail: entry.detail ?? null } : row);
+        }
+        return HttpResponse.json({ version: nextVersion, itemIdentityMap: created });
+      }),
+    );
+
+    const { user } = await openEditor();
+    await user.click(screen.getByRole("button", { name: "Agregar opción" }));
+    const dialog = await screen.findByRole("dialog", { name: "Opciones nuevas de «Motivos de visita»" });
+    await user.type(within(dialog).getByRole("textbox", { name: "Texto" }), "Garantía");
+    await user.click(within(dialog).getByRole("button", { name: "Listo" }));
+    await user.click(saveButton());
+    await waitFor(() => expect(puts).toHaveLength(1));
+
+    const detail = textbox("Detalle de Garantía");
+    await user.type(detail, "Equipo en garantía");
+
+    releaseFirst();
+    expect(await screen.findByText("Guardamos el catálogo.")).toBeVisible();
+    await waitFor(() => expect(textbox("Detalle de Garantía")).toHaveValue("Equipo en garantía"));
+    expect(saveButton()).toBeEnabled();
+
+    await user.click(saveButton());
+    await waitFor(() => expect(puts).toHaveLength(2));
+    expect(puts[1].version).toBe(8);
+    expect(puts[1].items).toEqual([
+      { itemId: "i-gar", code: "", text: "Garantía", detail: "Equipo en garantía", value: null, isActive: true },
+    ]);
+  });
+});
+
+describe("CatalogEditorPage, selección entre páginas (KAN-156)", () => {
+  const manyItems = (isActive: boolean) => Array.from({ length: 15 }, (_, index) =>
+    item(`i-${index + 1}`, index + 1, `Opción ${index + 1}`, `O${index + 1}`, { isActive }));
+
+  function serveMany(rows: FormCatalogItemRow[]) {
+    serve({
+      detail: catalog({ itemCounts: { total: rows.length, active: rows.filter((row) => row.isActive).length } }),
+      items: (url) => { const page = Number(url.searchParams.get("page") ?? "1"); return paged(rows.slice((page - 1) * 10, page * 10), page, rows.length); },
+    });
+  }
+
+  it("«Dar de baja» alcanza a todas las elegidas entre página 1 y página 2", async () => {
+    serveMany(manyItems(true));
+    const { user } = mountForms(formsOwner, path);
+    await screen.findByRole("textbox", { name: "Texto de Opción 1" });
+    await user.click(screen.getByRole("checkbox", { name: "Elegir Opción 1" }));
+    await user.click(screen.getByRole("checkbox", { name: "Elegir Opción 2" }));
+    await user.click(screen.getByRole("checkbox", { name: "Elegir Opción 3" }));
+    await user.click(screen.getByRole("button", { name: /Página siguiente|Siguiente/ }));
+    await screen.findByRole("textbox", { name: "Texto de Opción 11" });
+    await user.click(screen.getByRole("checkbox", { name: "Elegir Opción 11" }));
+    await user.click(screen.getByRole("checkbox", { name: "Elegir Opción 12" }));
+    const bar = screen.getByText("5 elegidas").parentElement as HTMLElement;
+    await user.click(within(bar).getByRole("button", { name: "Dar de baja" }));
+    await user.click(saveButton());
+    await waitFor(() => expect(puts).toHaveLength(1));
+    expect(puts[0].items?.map((entry) => [entry.itemId, entry.isActive]).sort()).toEqual([
+      ["i-1", false], ["i-11", false], ["i-12", false], ["i-2", false], ["i-3", false],
+    ]);
+  });
+
+  it("«Reactivar» alcanza a todas las elegidas entre página 1 y página 2", async () => {
+    serveMany(manyItems(false));
+    const { user } = mountForms(formsOwner, path);
+    await screen.findByRole("textbox", { name: "Texto de Opción 1" });
+    await user.click(screen.getByRole("checkbox", { name: "Elegir Opción 1" }));
+    await user.click(screen.getByRole("checkbox", { name: "Elegir Opción 2" }));
+    await user.click(screen.getByRole("button", { name: /Página siguiente|Siguiente/ }));
+    await screen.findByRole("textbox", { name: "Texto de Opción 11" });
+    await user.click(screen.getByRole("checkbox", { name: "Elegir Opción 11" }));
+    const bar = screen.getByText("3 elegidas").parentElement as HTMLElement;
+    await user.click(within(bar).getByRole("button", { name: "Reactivar" }));
+    await user.click(saveButton());
+    await waitFor(() => expect(puts).toHaveLength(1));
+    expect(puts[0].items?.map((entry) => [entry.itemId, entry.isActive]).sort()).toEqual([
+      ["i-1", true], ["i-11", true], ["i-2", true],
+    ]);
+  });
+
+  it("«Elegir las de esta página» suma la página actual sin pisar la anterior, y al destildarla conserva la otra página", async () => {
+    serveMany(manyItems(true));
+    const { user } = mountForms(formsOwner, path);
+    await screen.findByRole("textbox", { name: "Texto de Opción 1" });
+    await user.click(screen.getByRole("checkbox", { name: "Elegir las de esta página" }));
+    expect(screen.getByText("10 elegidas")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Página siguiente|Siguiente/ }));
+    await screen.findByRole("textbox", { name: "Texto de Opción 11" });
+    await user.click(screen.getByRole("checkbox", { name: "Elegir las de esta página" }));
+    expect(screen.getByText("15 elegidas")).toBeInTheDocument();
+    await user.click(screen.getByRole("checkbox", { name: "Elegir las de esta página" }));
+    expect(screen.getByText("10 elegidas")).toBeInTheDocument();
+    const bar = screen.getByText("10 elegidas").parentElement as HTMLElement;
+    await user.click(within(bar).getByRole("button", { name: "Dar de baja" }));
+    await user.click(saveButton());
+    await waitFor(() => expect(puts).toHaveLength(1));
+    expect(puts[0].items).toHaveLength(10);
+    expect(puts[0].items?.every((entry) => entry.isActive === false && Number(entry.itemId?.slice(2)) <= 10)).toBe(true);
+  });
+});
