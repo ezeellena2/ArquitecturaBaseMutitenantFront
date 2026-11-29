@@ -124,8 +124,14 @@ describe("arnés de reglas", () => {
     const folders = mappedDirectories();
     expect(folders.length).toBeGreaterThan(0);
     const relativeFolders = folders.map((folder) => path.relative(root, folder).replaceAll("\\", "/"));
-    for (const stageZeroFolder of ["src/shared", "src/areas/business", "src/modules/assistant"]) {
-      expect(relativeFolders, `${stageZeroFolder} debe figurar en el mapa`).toContain(stageZeroFolder);
+    const modulesDirectory = path.join(src, "modules");
+    const installedModules = existsSync(modulesDirectory)
+      ? readdirSync(modulesDirectory, { withFileTypes: true })
+          .filter((entry) => entry.isDirectory() && allFiles(path.join(modulesDirectory, entry.name)).length > 0)
+          .map((entry) => `src/modules/${entry.name}`)
+      : [];
+    for (const requiredFolder of ["src/shared", "src/areas/business", ...installedModules]) {
+      expect(relativeFolders, `${requiredFolder} debe figurar en el mapa`).toContain(requiredFolder);
     }
     for (const folder of folders) {
       const agent = path.join(folder, "AGENTS.md");
