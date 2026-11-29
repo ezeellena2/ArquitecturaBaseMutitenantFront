@@ -40,7 +40,9 @@ ARO = '<button type="button" class="cb cb-pri k-trabaja" aria-disabled="true" ar
 
 
 def leer(nombre):
-    return (PROJ / f"{nombre}.dc.html").read_text(encoding="utf-8")
+    # Los tableros de siempre antes de recibir estos estados (v190 los pasó a esos mismos tableros).
+    from estados_util import leer_de_commit
+    return leer_de_commit(nombre, "1ae92c36")
 
 
 def bloques(t, var):

@@ -39,7 +39,9 @@ HASTA = "05/12/2026"
 
 # ---------------------------------------------------------------------------------------------------------------- ayudas
 def leer(nombre):
-    return (LIENZO / f"{nombre}.dc.html").read_text(encoding="utf-8")
+    # Los tableros de siempre antes de recibir estos estados (v190 los pasó a esos mismos tableros).
+    from estados_util import leer_de_commit
+    return leer_de_commit(nombre, "1ae92c36")
 
 
 def cuerpo(t):

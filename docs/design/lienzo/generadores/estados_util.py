@@ -2,6 +2,8 @@
 `<sc-if value="{{eN}}">`) y se le cambian algunos textos o clases. Las usan los generadores `estados_*_1004.py`."""
 import json
 import re
+import subprocess
+from pathlib import Path
 
 
 def rep(t, a, b, n=1):
@@ -130,3 +132,12 @@ CSS_TEL = """.f-banda { flex-shrink: 0; display: flex; align-items: flex-start; 
 .w-est.amb::before { background: oklch(0.72 0.15 70); }
 .ap-it .acc-t { color: var(--marca-tx); font-weight: 600; font-size: 15px; text-decoration: none; }
 """
+
+
+def leer_de_commit(nombre, commit):
+    """El tablero `nombre` tal como estaba en `commit`, para que un generador parta siempre de la misma base aunque después
+    otro generador cambie el tablero en su lugar."""
+    lienzo = Path(__file__).resolve().parent.parent
+    salida = subprocess.run(["git", "show", f"{commit}:docs/design/lienzo/{nombre}.dc.html"], cwd=lienzo,
+                            capture_output=True, check=True).stdout
+    return salida.decode("utf-8").replace("\r\n", "\n")
