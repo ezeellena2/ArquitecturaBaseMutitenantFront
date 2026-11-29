@@ -13,7 +13,7 @@ import { OfflineBanner } from "./components/OfflineBanner";
 import { NewVersionProvider, type NewVersion } from "./notifications/newVersion";
 import { AppNoticesProvider } from "@/shared/ui/app/AppNotices";
 import { nowUtc } from "@/shared/time/serverClock";
-import { BusinessLayout } from "./BusinessLayout";
+import { LazyBusinessLayout } from "./lazyLayouts";
 import { useDeletionRequestedDate } from "@/auth/deletionRequestStatus";
 import { DeletionRequestedPage } from "@/areas/personal/account/components/DeletionRequestedPage";
 import { homeOf, isUnavailableCode, parseAccess } from "@/tenancy/access";
@@ -94,7 +94,7 @@ export function AppShell({ children, onReload = reloadPage }: AppShellProps) {
       ? <OrganizationUnavailablePage code={code} organizationName={organizationName} organizationId={tenantId} />
       : accessError && code !== "Legal.AcceptanceRequired"
         ? access === "business"
-          ? <BusinessLayout><ForbiddenPage organizationName={typeof organizationName === "string" ? organizationName : undefined} homePath={homeOf(access)} /></BusinessLayout>
+          ? <LazyBusinessLayout><ForbiddenPage organizationName={typeof organizationName === "string" ? organizationName : undefined} homePath={homeOf(access)} /></LazyBusinessLayout>
           : <main className="min-h-dvh bg-[var(--fondo)]"><ForbiddenPage organizationName={typeof organizationName === "string" ? organizationName : undefined} homePath={homeOf(access)} /></main>
         : children ?? <Outlet />;
 

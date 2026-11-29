@@ -3,8 +3,7 @@ import { useAuth } from "react-oidc-context";
 import { Navigate, Outlet, useLocation } from "react-router";
 import { NotFoundPage } from "@/areas/public/errors/pages/NotFoundPage";
 import { OtherAccessPage } from "@/areas/public/errors/pages/OtherAccessPage";
-import { BusinessLayout } from "@/layouts/BusinessLayout";
-import { PersonalLayout } from "@/layouts/PersonalLayout";
+import { LazyBusinessLayout, LazyPersonalLayout } from "@/layouts/lazyLayouts";
 import { homeOf, isSelectable, parseAccess, type Access } from "@/tenancy/access";
 import { useCurrentUser } from "./useCurrentUser";
 
@@ -30,7 +29,7 @@ function OtherAccessRoute({ access, currentAccess }: { access: Access; currentAc
   const { data: me } = useCurrentUser();
 
   if (!isPerson(currentAccess) || location.pathname === homeOf("consumer")) return <Navigate to={homeOf(currentAccess)} replace />;
-  const frame = (content: ReactNode) => currentAccess === "consumer" ? <PersonalLayout>{content}</PersonalLayout> : <BusinessLayout>{content}</BusinessLayout>;
+  const frame = (content: ReactNode) => currentAccess === "consumer" ? <LazyPersonalLayout>{content}</LazyPersonalLayout> : <LazyBusinessLayout>{content}</LazyBusinessLayout>;
   const organizations = (me?.organizations ?? []).filter(isSelectable);
   if (!isPerson(access) || (access === "business" && organizations.length === 0)) return frame(<NotFoundPage homePath={homeOf(currentAccess)} />);
   return frame(<OtherAccessPage target={access} returnTo={`${location.pathname}${location.search}${location.hash}`} organizations={organizations} />);

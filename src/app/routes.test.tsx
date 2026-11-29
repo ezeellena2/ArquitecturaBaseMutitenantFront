@@ -42,14 +42,14 @@ describe("rutas de ingreso 3a", () => {
     const personal = renderRouteWithProviders("/", { as: "consumer-empty" });
     expect(await screen.findByRole("link", { name: "Inicio" })).toHaveAttribute("aria-current", "page");
     // Tablero Inicio-Personal: solo la banda «Inicio».
-    expect(screen.getByRole("main")).toHaveTextContent(/^Inicio$/);
+    await waitFor(() => expect(screen.getByRole("main")).toHaveTextContent(/^Inicio$/));
     personal.unmount();
 
     renderRouteWithProviders("/org", { as: "business-admin" });
     expect(await screen.findByRole("link", { name: "Inicio" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("button", { name: "Administración" })).toBeVisible();
     // Tablero Inicio-Org: la banda «Inicio» con la organización (ADR 0040).
-    expect(within(screen.getByRole("main")).getByRole("heading", { level: 1, name: "Inicio" })).toBeVisible();
+    expect(await within(screen.getByRole("main")).findByRole("heading", { level: 1, name: "Inicio" })).toBeVisible();
   });
 
   it.each([

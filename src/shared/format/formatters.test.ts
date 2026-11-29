@@ -1,9 +1,12 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { parseReferenceData } from "@/shared/referenceData/referenceData";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 import { createFormatters } from "./formatters";
+import { loadPhoneParser } from "./phoneParser";
+
+beforeAll(async () => { await loadPhoneParser(); });
 
 type FormatCase = {
   id: string;

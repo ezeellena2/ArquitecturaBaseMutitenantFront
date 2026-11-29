@@ -12,6 +12,7 @@ import {
   catalogFieldLimits, catalogFieldTypes, fieldLiveErrors, rangeValueType, type CatalogFieldDraft, type CatalogFieldErrors,
 } from "../../lib/catalogFields";
 import { CatalogCombo } from "./CatalogCombo";
+import { MaxLengthInput } from "./CatalogCells";
 import { OptionField } from "./OptionsDialog";
 
 const noRemovedKeys: readonly string[] = [];
@@ -74,12 +75,12 @@ export function CatalogFieldForm({ field, list, removedKeys = noRemovedKeys, cat
   return <>
     {field.errors?.row ? <div className="md:px-5 md:pt-2.5"><p role="alert" className="text-[0.78125rem] text-[var(--peligro)]">{field.errors.row}</p></div> : null}
     <OptionField label={t("forms:catalog.fieldsDialog.labels.name")} required error={field.errors?.name}>
-      {(control) => <Input {...control} data-field-name="" value={field.name} autoComplete="off" maxLength={catalogFieldLimits.name}
+      {(control) => <MaxLengthInput {...control} data-field-name="" value={field.name} autoComplete="off" maxLength={catalogFieldLimits.name}
         placeholder={t("forms:catalog.fieldsDialog.namePlaceholder")} onChange={(event) => editing.editName(field, event.target.value)} />}
     </OptionField>
     <OptionField label={t("forms:catalog.fieldsDialog.labels.key")} required help={t("forms:catalog.fieldsDialog.keyHelp")} error={keyError}>
       {(control) => field.id === null
-        ? <Input {...control} value={field.key} autoComplete="off" spellCheck={false} maxLength={catalogFieldLimits.key} className="font-mono"
+        ? <MaxLengthInput {...control} value={field.key} autoComplete="off" spellCheck={false} maxLength={catalogFieldLimits.key} className="font-mono"
           placeholder={t("forms:catalog.fieldsDialog.keyPlaceholder")} onChange={(event) => editing.editKey(field, event.target.value)} />
         // El campo del teléfono lleva 14 de relleno (Input): el candado va a 14 y la clave, después de él, como la lupa de «Buscar opción».
         : <span className="relative flex">
