@@ -147,6 +147,40 @@ describe("httpClient con sesión", () => {
     expect(renewAccessToken).toHaveBeenCalledOnce();
   });
 
+  // KAN-97: si la sesión muere justo entre la renovación y el reintento (2do 401), avisa expiración una sola vez.
+  it("avisa sesión vencida una sola vez si el reintento tras renovar vuelve a dar 401", async () => {
+    const seen: string[] = [];
+    let currentToken = "old-token";
+    server.use(http.get("/api/protected", ({ request }) => {
+      seen.push(request.headers.get("authorization") ?? "");
+      return HttpResponse.json({ code: "Http.Unauthorized", traceId: "trace-revoked" }, { status: 401 });
+    }));
+    let releaseRenewal = (_token: string): void => {};
+    const renewal = new Promise<string>((resolve) => { releaseRenewal = resolve; });
+    const renewAccessToken = vi.fn(() => renewal);
+    const onSessionExpired = vi.fn(async () => {});
+    configureHttpClient({ getAccessToken: () => currentToken, renewAccessToken, onSessionExpired });
+
+    const first = api.get("/api/protected").catch((caught: unknown) => caught);
+    const second = api.get("/api/protected").catch((caught: unknown) => caught);
+    await waitFor(() => expect(seen).toEqual(["Bearer old-token", "Bearer old-token"]));
+    currentToken = "new-token";
+    releaseRenewal("new-token");
+
+    const errors = await Promise.all([first, second]);
+    expect(errors).toEqual([
+      expect.objectContaining({ status: 401, traceId: "trace-revoked" }),
+      expect.objectContaining({ status: 401, traceId: "trace-revoked" }),
+    ]);
+    expect(renewAccessToken).toHaveBeenCalledOnce();
+    expect(onSessionExpired).toHaveBeenCalledOnce();
+
+    // Un pedido posterior con el token recién revocado no vuelve a renovar ni avisa de nuevo.
+    await expect(api.get("/api/protected")).rejects.toMatchObject({ status: 401, traceId: "trace-revoked" });
+    expect(renewAccessToken).toHaveBeenCalledOnce();
+    expect(onSessionExpired).toHaveBeenCalledOnce();
+  });
+
   it("si falla la renovación conserva el 401 original y no reintenta", async () => {
     let calls = 0;
     server.use(http.get("/api/protected", () => {

@@ -1,5 +1,6 @@
 import { useQueries, type QueryKey, type QueryMeta, type UseQueryOptions } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { isRateLimitError } from "@/shared/api/errorMessage";
 import type { PageSize } from "@/shared/api/pageSizes";
 
 /** Tamaño fijo por página para acumular chats y mensajes sin tope en 100 (KAN-28). */
@@ -80,6 +81,29 @@ export function usePagedAccumulation<TData, TItem extends { readonly id: string 
   const items = mergeUniqueById(queries.map((query) => (query.data ? selectItems(query.data) : [])));
   const isLoadingMore = pageCount > 1 && ((last?.data === undefined && (last?.isFetching ?? false)) || (failedExtra?.isFetching ?? false));
   const hasMore = !(first?.isPlaceholderData ?? false) && lastWithData !== undefined && hasNext(lastWithData);
+
+  // KAN-124: el sondeo solo relee la página 1. Si cambian sus ítems (llegó un mensaje nuevo o se movió una conversación)
+  // con más páginas cargadas, releemos las páginas posteriores para que no quede un hueco en el borde entre páginas.
+  const firstReadyData = first && !first.isPlaceholderData ? first.data : undefined;
+  const firstSignature = firstReadyData ? JSON.stringify(selectItems(firstReadyData).map((item) => item.id)) : undefined;
+  const extraQueriesRef = useRef(queries.slice(1));
+  const seenFirstRef = useRef<{ readonly key: string; readonly signature: string } | null>(null);
+
+  useEffect(() => {
+    extraQueriesRef.current = queries.slice(1);
+  });
+
+  useEffect(() => {
+    if (!enabled || firstSignature === undefined) return;
+    const previous = seenFirstRef.current;
+    seenFirstRef.current = { key: resetKey, signature: firstSignature };
+    if (!previous || previous.key !== resetKey || previous.signature === firstSignature) return;
+    for (const query of extraQueriesRef.current) {
+      // Un 429 nunca se reintenta solo; lo reintenta la persona con «Cargar más».
+      if (isRateLimitError(query.error)) continue;
+      void query.refetch();
+    }
+  }, [enabled, resetKey, firstSignature]);
 
   function loadMore() {
     if (isLoadingMore) return;
