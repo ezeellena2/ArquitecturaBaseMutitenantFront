@@ -3,6 +3,7 @@ import { http, HttpResponse } from "msw";
 import { beforeAll, describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import type { AssistantProposalResponse } from "@/shared/api/types";
+import { assistantProposalQueryKey } from "@/shared/assistant-actions";
 import { server } from "@/test/mocks/server";
 import type { FormCatalogItemRow, FormCatalogResponse, UpdateFormCatalogRequest } from "../api/types";
 import { formsOwner, mountForms, withoutFields } from "../test/support";
@@ -162,6 +163,29 @@ describe("la propuesta del asistente en el editor de un catálogo (FRM-Catalogo-
       { itemId: "i-ven", code: "VEN", text: "Venta nueva", detail: "Primera visita a un cliente", value: null, isActive: true, fields: { "f-plazo": "1500" } },
       { localId: "proposal-GAR", code: "GAR", text: "Garantía", detail: null, value: null, isActive: true, fields: { "f-plazo": "30" } },
     ]);
+  });
+
+  const notFound = () => HttpResponse.json({ status: 404, code: "Assistant.Proposal.NotFound", title: "No encontrado", detail: "No encontramos la propuesta." }, { status: 404 });
+  it.each([
+    { name: "lista", answer: () => HttpResponse.json(proposal()), status: "success", shown: "Texto de Garantía" },
+    { name: "que no se pudo leer", answer: notFound, status: "error", shown: "Texto de Seguimiento" },
+  ] as const)("con la ficha más lenta que la propuesta $name, abrir el editor la pide una sola vez", async ({ answer, status, shown }) => {
+    serve();
+    let proposalReads = 0;
+    let release = () => {};
+    const slowDetail = new Promise<void>((resolve) => { release = resolve; });
+    server.use(
+      http.get(proposalUrl, () => { proposalReads += 1; return answer(); }),
+      http.get(`${base}/c-motivos`, async () => { await slowDetail; return HttpResponse.json(catalog()); }),
+    );
+    const { client } = mountForms(formsOwner, path);
+    const proposalKey = assistantProposalQueryKey("p-1");
+    // La propuesta ya respondió y la ficha todavía no: el editor se arma después, con las dos leídas.
+    await waitFor(() => expect(client.getQueryState(proposalKey)?.status).toBe(status));
+    release();
+    await screen.findByRole("textbox", { name: shown });
+    await waitFor(() => expect(client.isFetching({ queryKey: proposalKey })).toBe(0));
+    expect(proposalReads).toBe(1);
   });
 
   it("una propuesta de otro catálogo no se abre: el editor sigue como siempre", async () => {

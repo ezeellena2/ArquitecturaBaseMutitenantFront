@@ -1,3 +1,5 @@
+// Lo lee también Node, desde scripts/: por eso la ruta relativa con su extensión, como en la galería de WhatsApp.
+import { stripDiacritics } from "../shared/lib/text.ts";
 import type { CurrentUserFixture } from "./mocks/currentUsers";
 
 // Las piezas de una galería de etapa (scripts/capturas/etapa-N.json): cada caso es un estado de un tablero y la app que se
@@ -57,7 +59,8 @@ export function galleryApp(userFixture: GalleryApp["userFixture"], route: string
   };
 }
 
-const slug = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+// El slug de un caso no depende del idioma de la máquina: minúsculas sin cultura, como una clave.
+const slug = (text: string) => stripDiacritics(text).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const viewportOf = (board: string): GalleryCase["viewport"] => board.startsWith("M-") ? { width: 390, height: 844 } : { width: 1440, height: 900 };
 
 /** Un caso: el tablero en su estado (`stateKey` del control Tweak) y la app que se le compara. */

@@ -156,7 +156,9 @@ export function openApiToZod(openapi) {
   function stringOf(definition) {
     let schema = definition.format === "uuid" ? z.guid()
       : definition.format === "date-time" ? z.iso.datetime({ offset: true })
-        : definition.format === "date" ? z.iso.date() : z.string();
+        : definition.format === "date" ? z.iso.date()
+          // Una hora civil (`TimeOnly`): «HH:mm:ss», como la escribe TimeOnlyConverter, sin fracciones ni zona.
+          : definition.format === "time" ? z.iso.time({ precision: 0 }) : z.string();
     if (definition.minLength !== undefined) schema = schema.min(definition.minLength);
     if (definition.maxLength !== undefined) schema = schema.max(definition.maxLength);
     if (definition.pattern !== undefined) schema = schema.regex(new RegExp(definition.pattern));

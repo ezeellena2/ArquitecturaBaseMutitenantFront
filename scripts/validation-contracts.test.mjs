@@ -86,6 +86,30 @@ test("contracts:check rejects an exported example with an undeclared field or a 
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });
 
+// KAN-104: una hora civil (`TimeOnly`) viaja como «HH:mm:ss» (TimeOnlyConverter del back), sin fracciones ni zona.
+test("contracts:check validates a civil time against the HH:mm:ss the backend writes", async () => {
+  const directory = mkdtempSync(path.join(tmpdir(), "contract-examples-"));
+  try {
+    const source = path.join(directory, "openapi.json");
+    const target = path.join(directory, "schema.d.ts");
+    const schema = { openapi: "3.1.0", info: { title: "Fixture", version: "1" },
+      paths: { "/api/hours": { get: { responses: { 200: { description: "OK", content: { "application/json": { schema: { $ref: "#/components/schemas/Day" } } } } } } } },
+      components: { schemas: {
+        Day: { required: ["from"], type: "object", properties: { from: { type: "string", format: "time" }, to: { type: ["null", "string"], format: "time" } } } } } };
+    writeFileSync(source, JSON.stringify(schema));
+    await generateContracts({ source, target });
+    mkdirSync(path.join(directory, "examples"));
+    const write = (body) => writeFileSync(path.join(directory, "examples", "hours.json"), JSON.stringify({ examples: [{ name: "día", method: "GET", path: "/api/hours", status: 200, body }] }));
+    write({ from: "09:00:00", to: null });
+    await checkContracts({ source, target }, false);
+
+    for (const from of ["9:00:00", "09:00", "09:00:00.5", "09:00:00Z", "24:00:00"]) {
+      write({ from, to: "18:00:00" });
+      await assert.rejects(checkContracts({ source, target }, false), /hours\.json.*from/s, from);
+    }
+  } finally { rmSync(directory, { recursive: true, force: true }); }
+});
+
 // E13: el valor de un campo de una opción es texto o sí/no (`type: ["boolean", "string"]`), y en el delta del `PUT`, también
 // `null`, que lo limpia. Un valor de varios tipos acepta cada uno de ellos y nada más.
 test("contracts:check validates a value of several types against each of them", async () => {

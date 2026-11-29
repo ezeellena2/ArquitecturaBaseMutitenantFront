@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { ChevronDownIcon, ChevronLeftIcon, SearchIcon } from "./icons";
 import { FilterChip } from "./FilterChip";
+import { capitalize } from "@/shared/lib/text";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
@@ -287,8 +288,6 @@ function MoreFilters({ filters, applied }: { filters: readonly FilterBarFilter[]
   );
 }
 
-const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
-
 /// Las dos piezas de «Ordenar por» (264): «Columna» elige por cuál, en el sentido útil, y «Orden» elige el sentido, el
 /// útil primero. Elegir lo ya elegido no vuelve a ordenar ni lleva a la primera página.
 function SortFields({ sort, phone }: { sort: FilterBarSort; phone: boolean }) {
@@ -314,7 +313,7 @@ function SortFields({ sort, phone }: { sort: FilterBarSort; phone: boolean }) {
     <div className={fieldClass}>
       <span id={`${orderId}-label`} className={labelClass}>{t("sort.order")}</span>
       <Picker id={orderId} value={column && current ? current.direction : null} disabled={!column}
-        options={column ? directions.map((direction) => ({ value: direction, label: capitalized(directionLabel(t, column, direction)) })) : []}
+        options={column ? directions.map((direction) => ({ value: direction, label: capitalize(directionLabel(t, column, direction)) })) : []}
         onChange={(direction) => {
           if (column && current && direction !== current.direction) sort.onChange(sortValue(column.id, direction as SortDirection));
         }} />

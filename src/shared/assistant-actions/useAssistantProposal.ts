@@ -24,14 +24,24 @@ export function assistantProposalAlreadySaved(error: unknown): { readonly locati
   return { location: typeof location === "string" && location !== "" ? location : null };
 }
 
+interface AssistantProposalQueryOptions {
+  /**
+   * `false`: otra pieza de la misma pantalla ya la pidió al abrir y la sigue mirando (el editor de un catálogo, que se monta
+   * con la ficha leída). Al montarse no la vuelve a pedir, tampoco si esa lectura falló: usa la de la pantalla. Una
+   * invalidación, el foco o una lectura que todavía no se hizo la piden como siempre.
+   */
+  readonly readOnMount?: boolean;
+}
+
 /** La propuesta leída del servidor, con el estado y los nombres de ese momento. La tarjeta del hilo usa la misma. */
-export function useAssistantProposalQuery(proposalId: string | null | undefined) {
+export function useAssistantProposalQuery(proposalId: string | null | undefined, { readOnMount = true }: AssistantProposalQueryOptions = {}) {
   return useQuery({
     queryKey: assistantProposalQueryKey(proposalId ?? ""),
     queryFn: ({ signal }) => readAssistantProposal(proposalId!, signal),
     enabled: Boolean(proposalId),
     // El estado se calcula en cada lectura (los permisos de ahora): abrir la pantalla vuelve a preguntar.
     staleTime: 0,
+    ...(readOnMount ? {} : { refetchOnMount: false, retryOnMount: false }),
   });
 }
 
@@ -77,17 +87,19 @@ export type AssistantProposal<TForm> =
  * componente) pasa lo propuesto al formulario y devuelve `undefined` si algo no entra: entonces la pantalla no abre la
  * propuesta. Al editar, `current` es lo que la pantalla leyó al abrir, memorizado, con los nombres que muestra. Lo armado
  * como dato (`fieldsFromTarget`, como las opciones de un catálogo) no publica sus campos en el contrato: `targetFields` son
- * los del destino que la pantalla leyó, memorizados, y sin ellos la propuesta espera.
+ * los del destino que la pantalla leyó, memorizados, y sin ellos la propuesta espera. `read` es para la lectura de la
+ * propuesta (`useAssistantProposalQuery`).
  */
 export function useAssistantProposal<TForm>(
   action: AssistantActionKey,
   toFormValues: (values: AssistantProposalValues) => TForm | undefined,
   current?: AssistantProposalValues,
   targetFields?: readonly AssistantActionContractField[],
+  read?: AssistantProposalQueryOptions,
 ): AssistantProposal<TForm> {
   const [params] = useSearchParams();
   const proposalId = params.get(assistantProposalParam);
-  const query = useAssistantProposalQuery(proposalId);
+  const query = useAssistantProposalQuery(proposalId, read);
   const client = useQueryClient();
   const published = assistantActions.find((candidate) => assistantActionKey(candidate.id, candidate.version) === action);
   const contract = useMemo(() => !published?.fieldsFromTarget ? published : targetFields && { ...published, fields: targetFields },

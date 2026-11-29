@@ -19,7 +19,7 @@ import { PencilIcon } from "@/shared/ui/icons";
 import { Picker } from "@/shared/ui/Picker";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
 import { Textarea } from "@/shared/ui/textarea";
-import { timeOf, weekDays, type BotData, type BotSave } from "../lib/botModel";
+import { weekDays, type BotData, type BotSave } from "../lib/botModel";
 import { useBotDialogSave } from "./useBotDialogSave";
 
 const textLimit = validationConstraints.UpdateWhatsAppBotHttpRequest.outOfHours.maxLength;
@@ -51,7 +51,7 @@ export function OutOfHoursDialog<TBot extends BotData>({ bot, onSave, onClose, r
     text: bot.outOfHours, timeZoneId: bot.schedule.timeZoneId,
     days: weekDays.map((weekDay): DayValue => {
       const found = bot.schedule.days.find((item) => item.day === weekDay);
-      return { open: found !== undefined, from: timeOf(found?.from), to: timeOf(found?.to) };
+      return { open: found !== undefined, from: found?.from ?? null, to: found?.to ?? null };
     }),
   } });
   const zone = useController({ control: form.control, name: "timeZoneId" });
