@@ -5,7 +5,7 @@ import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
-import type { FormCatalogItemRow, FormCatalogPresentationDetail, FormCatalogValueType } from "../../api/types";
+import type { FormCatalogFieldDetail, FormCatalogItemRow, FormCatalogPresentationDetail, FormCatalogValueType } from "../../api/types";
 import type { CatalogConflict, CatalogRowView } from "../../hooks/useCatalogEditor";
 import { useCatalogFieldSources } from "../../hooks/useCatalogFieldSources";
 import { conflictChanges, fieldSummary, type ConflictChange, type ConflictField, type ConflictValue } from "../../lib/catalogConflict";
@@ -20,7 +20,9 @@ import { fieldValueText, readFieldValue, type FieldValue } from "../../lib/catal
  * uno), «En WhatsApp», cada opción de la página que cambió de un lado o del otro y las cantidades. En el teléfono, el dato ocupa su renglón y las dos versiones van debajo. Tus cambios se
  * conservan hasta que elijas: «Seguir editando» o «Ver lo nuevo».
  */
-export function CatalogConflictDialog({ conflict, name, rows, total, active, valueType, savedRow, fields = [], presentation, onContinue, onSeeNew }: {
+export function CatalogConflictDialog({
+  conflict, name, rows, total, active, valueType, savedRow, fields = [], savedFields, presentation, onContinue, onSeeNew,
+}: {
   conflict: CatalogConflict | null;
   name: string;
   rows: readonly CatalogRowView[];
@@ -30,6 +32,8 @@ export function CatalogConflictDialog({ conflict, name, rows, total, active, val
   savedRow: (key: string | undefined) => FormCatalogItemRow | undefined;
   /** Tus campos activos (E13): la revisión dice si la lista cambió, qué cambió de cada uno y el valor de cada campo en cada opción. */
   fields?: readonly CatalogFieldDraft[];
+  /** Los campos guardados con los que se escribieron los valores de `rows` (`KAN-175`); si falta, se arma desde `fields`. */
+  savedFields?: readonly FormCatalogFieldDetail[];
   /** Tu «En WhatsApp» (E13), en un catálogo a mano. */
   presentation?: FormCatalogPresentationDetail;
   onContinue: () => void;
@@ -39,16 +43,23 @@ export function CatalogConflictDialog({ conflict, name, rows, total, active, val
   const format = useFormat();
   // Se abre al guardar, desde la banda o desde el ⋮: al cerrar, el foco vuelve a donde estaba (formularios).
   const restoreFocus = useRestoreFocusOnClose(conflict !== null);
-  // El texto de la opción fuente de un campo «De un catálogo», de los dos lados.
-  const sourceItem = useCatalogFieldSources(conflict?.fresh.fields ?? [], [...rows, ...(conflict?.freshItems ?? []).map((item) => ({ draft: { fields: item.fields } }))]);
+  // Cada lado pide las opciones fuente con su propio campo (`KAN-175`): así «Lo tuyo» conserva «Capital» aunque el servidor haya
+  // pasado el campo a Texto, y no se mandan textos nuevos como `ids` a la fuente anterior.
+  const yourValueFields: readonly Pick<FormCatalogFieldDetail, "id" | "type" | "sourceCatalogId" | "isActive">[] = !conflict ? [] : savedFields
+    ?? fields.flatMap((field) => field.id ? [{ id: field.id, type: field.type, sourceCatalogId: field.sourceCatalogId, isActive: true }] : []);
+  const yoursSourceItem = useCatalogFieldSources(yourValueFields, conflict ? rows : []);
+  const theirsSourceItem = useCatalogFieldSources(
+    conflict?.fresh.fields ?? [],
+    conflict ? conflict.freshItems.map((item) => ({ draft: { fields: item.fields } })) : [],
+  );
   if (!conflict) return null;
   const { fresh, freshItems } = conflict;
-  const fieldText = (fieldId: string, value: FieldValue) => {
+  const fieldText = (fieldId: string, value: FieldValue, side: "yours" | "theirs") => {
     if (value === null) return "";
     if (typeof value === "boolean") return format.formatBoolean(value);
-    const field = fresh.fields.find((item) => item.id === fieldId);
+    const field = (side === "yours" ? yourValueFields : fresh.fields).find((item) => item.id === fieldId);
     if (!field) return value;
-    if (field.type === "Catalog") return sourceItem(value)?.text ?? "";
+    if (field.type === "Catalog") return (side === "yours" ? yoursSourceItem : theirsSourceItem)(value)?.text ?? "";
     // Lo escrito, como se lee: el número y la fecha con la región del idioma («1.500»); lo que no se lee, como está.
     const read = readFieldValue(value, field.type, format, t);
     return read.error ? value : fieldValueText(read.canonical, field.type, format);
@@ -68,8 +79,14 @@ export function CatalogConflictDialog({ conflict, name, rows, total, active, val
     yours: presentation,
     theirs: normalizePresentation(fresh.presentation ?? defaultPresentation, placeKeys({ valueType, fields: freshActive })),
   } : undefined;
-  const changes = conflictChanges({ name, rows, total, active, fresh, freshItems, savedRow, freshDraft: (row) => savedDraft(row, valueType, format, fresh.fields),
-    fields: yourFields, freshFields, presentation: comparedPresentation, placeName, fieldText });
+  // Un campo con el mismo tipo y la misma fuente de los dos lados se lee igual: un valor igual no es un cambio (`KAN-175`).
+  const readsAlike = (fieldId: string) => {
+    const yours = yourValueFields.find((field) => field.id === fieldId), theirs = fresh.fields?.find((field) => field.id === fieldId);
+    return Boolean(yours && theirs && yours.type === theirs.type && (yours.sourceCatalogId ?? null) === (theirs.sourceCatalogId ?? null));
+  };
+  const changes = conflictChanges({ name, rows, total, active, fresh, freshItems, savedRow,
+    freshDraft: (row, side) => savedDraft(row, valueType, format, side === "theirs" ? fresh.fields : yourValueFields),
+    fields: yourFields, freshFields, presentation: comparedPresentation, placeName, fieldText, readsAlike });
   const description = fresh.modifiedBy ? t("forms:catalog.conflict.byPerson", { name: fresh.modifiedBy }) : t("forms:catalog.conflict.bySomeone");
   const yoursTitle = t("forms:catalog.conflict.yours"), savedTitle = t("forms:catalog.conflict.saved");
 

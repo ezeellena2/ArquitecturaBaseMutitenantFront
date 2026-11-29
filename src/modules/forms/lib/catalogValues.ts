@@ -1,6 +1,6 @@
 import { NumberAmbiguousError } from "@/shared/format/parsers";
 import type { FormatState } from "@/shared/format/useFormat";
-import { stripDiacritics } from "@/shared/lib/text";
+import { normalizeKey, stripDiacritics } from "@/shared/lib/text";
 import type { FormCatalogFieldType, FormCatalogValueType } from "../api/types";
 
 /**
@@ -91,8 +91,8 @@ export function fieldDraftText(value: FieldValue, type: FormCatalogFieldType, fo
   return fieldValueText(read.canonical, type, format, sourceText);
 }
 
-/** Lo que se compara de un texto o un código (`sameText`): con esto se cuentan los repetidos de una sola pasada. */
-export const textKey = (value: string) => value.trim().toLocaleLowerCase();
+/** Lo que se compara de un texto o un código (`sameText`): en NFC y mayúscula invariante, igual que el back (`KAN-183`). */
+export const textKey = (value: string) => normalizeKey(value);
 /** Dos textos o dos códigos iguales, sin mirar mayúsculas ni espacios de los costados. */
 export const sameText = (a: string, b: string) => textKey(a) === textKey(b);
 
@@ -105,6 +105,35 @@ export function codeFromText(text: string): string {
 
 /** El código, o con un número al final si ya está tomado: SEG, SEG2, SEG3… */
 export function uniqueCode(code: string, taken: ReadonlySet<string>): string {
-  if (!taken.has(code)) return code;
-  for (let n = 2; ; n += 1) if (!taken.has(`${code}${n}`)) return `${code}${n}`;
+  if (!taken.has(textKey(code))) return code;
+  for (let n = 2; ; n += 1) if (!taken.has(textKey(`${code}${n}`))) return `${code}${n}`;
+}
+
+function splitCanonicalDecimal(raw: string): { negative: boolean; integer: string; fraction: string } {
+  const trimmed = raw.trim();
+  const negative = trimmed.startsWith("-");
+  const unsigned = trimmed.replace(/^[+-]/, "");
+  const [intRaw = "0", fracRaw = ""] = unsigned.split(".");
+  const integer = intRaw.replace(/^0+/, "") || "0";
+  const fraction = fracRaw.replace(/0+$/, "");
+  return { negative: negative && (integer !== "0" || fraction !== ""), integer, fraction };
+}
+
+/** Compara dos decimales canónicos (`parseDecimalText`) sin pasar por `Number`, conservando más de 15 dígitos (C6 y KAN-181). */
+export function compareCanonicalDecimals(a: string, b: string): -1 | 0 | 1 {
+  const left = splitCanonicalDecimal(a);
+  const right = splitCanonicalDecimal(b);
+  if (left.negative !== right.negative) return left.negative ? -1 : 1;
+  let magnitude: -1 | 0 | 1 = 0;
+  if (left.integer.length !== right.integer.length) {
+    magnitude = left.integer.length < right.integer.length ? -1 : 1;
+  } else if (left.integer !== right.integer) {
+    magnitude = left.integer < right.integer ? -1 : 1;
+  } else {
+    const scale = Math.max(left.fraction.length, right.fraction.length);
+    const leftFraction = left.fraction.padEnd(scale, "0");
+    const rightFraction = right.fraction.padEnd(scale, "0");
+    if (leftFraction !== rightFraction) magnitude = leftFraction < rightFraction ? -1 : 1;
+  }
+  return magnitude === 0 ? 0 : left.negative ? (magnitude === 1 ? -1 : 1) : magnitude;
 }

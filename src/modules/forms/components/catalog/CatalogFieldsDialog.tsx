@@ -73,12 +73,15 @@ export function CatalogFieldsDialog({ catalogId, catalogName, value, removedKeys
   const { phone } = useAppChrome();
   const restoreFocus = useRestoreFocusOnClose();
   const listId = useId(), questionId = useId();
-  const dialog = useCatalogFieldsDialog({ value, removedKeys, readOnly, initialKey, onDone, onClose });
+  const dialog = useCatalogFieldsDialog({ catalogId, value, removedKeys, readOnly, initialKey, onDone, onClose });
   const { list, selected, removing } = dialog;
   const content = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (dialog.focusRequest) content.current?.querySelector<HTMLInputElement>("[data-field-name]")?.focus();
   }, [dialog.focusRequest]);
+  useEffect(() => {
+    if (dialog.invalidFocusRequest) content.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [dialog.invalidFocusRequest]);
 
   const name = catalogName.trim();
   const max = format.formatInteger(catalogFieldLimits.active);
@@ -98,7 +101,7 @@ export function CatalogFieldsDialog({ catalogId, catalogName, value, removedKeys
   };
 
   const view = (field: CatalogFieldDraft) => readOnly ? <CatalogFieldRead field={field} />
-    : <CatalogFieldForm field={field} list={list} catalogId={catalogId} editing={dialog.editing} />;
+    : <CatalogFieldForm field={field} list={list} removedKeys={dialog.takenRemovedKeys} catalogId={catalogId} editing={dialog.editing} />;
   const footer = readOnly
     ? <Button type="button" variant="outline" onClick={onClose}>{t("common:actions.close")}</Button>
     : <><Button type="button" variant="outline" onClick={onClose}>{t("common:actions.cancel")}</Button><Button type="button" onClick={dialog.done}>{t("common:actions.done")}</Button></>;

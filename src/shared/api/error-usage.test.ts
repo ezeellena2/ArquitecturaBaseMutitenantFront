@@ -20,9 +20,6 @@ function sourceFiles(directory: string): string[] {
   });
 }
 
-// Excepción temporal mientras Tanda 12 trabaja dentro de `modules/forms/` (se retira al migrar `modules/forms/errors.ts` a `isConcurrencyConflict`).
-const concurrencyLiteralAllowed = new Set(["modules/forms/errors.ts"]);
-
 // Quita comentarios conservando los literales entre comillas para inspeccionar código real sin falsos positivos en JSDoc.
 const withoutComments = (source: string) =>
   source.replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`|\/\/[^\n]*|\/\*[\s\S]*?\*\//g,
@@ -59,7 +56,7 @@ function violations(relative: string, rawSource: string): string[] {
   if (/\bnew\s+ApiError\s*\(/.test(source)) {
     found.push("instancia `new ApiError(` fuera de `shared/api/`: usar `applyApiErrorToForm(..., codeFieldMap)`, `errorMessage` o `ApiError.client`");
   }
-  if (!concurrencyLiteralAllowed.has(normalized) && /["'`]General\.ConcurrencyConflict["'`]/.test(codeOnly)) {
+  if (/["'`]General\.ConcurrencyConflict["'`]/.test(codeOnly)) {
     found.push('compara `"General.ConcurrencyConflict"` literal fuera de `shared/api/`: usar `isConcurrencyConflict` o `isStateConflict`');
   }
   return found;
@@ -80,6 +77,7 @@ describe("los errores se deciden por su código", () => {
     expect(violations("areas/platform/tenants/errors.ts", "return new ApiError(400, { ...error.problem, errors: { reason: [error.detail] } });")).not.toEqual([]);
     expect(violations("areas/platform/accounts/components/RemoveOperatorDialog.tsx", 'if (error.code === "General.ConcurrencyConflict") conflict.current = true;')).not.toEqual([]);
     expect(violations("shared/ui/ConcurrencyBanner.tsx", 'if (error.code !== "General.ConcurrencyConflict") return null;')).not.toEqual([]);
+    expect(violations("modules/forms/errors.ts", 'return error instanceof ApiError && error.code === "General.ConcurrencyConflict";')).not.toEqual([]);
     expect(violations("shared/api/httpClient.ts", "throw new ApiError(response.status, problem);")).toEqual([]);
     expect(violations("shared/api/errorMessage.ts", 'const concurrencyConflictCode = "General.ConcurrencyConflict";')).toEqual([]);
     expect(violations("shared/hooks/useEditPage.tsx", '/** El cartel del 409 `General.ConcurrencyConflict`. */\nconst conflict = isConcurrencyConflict(error);')).toEqual([]);

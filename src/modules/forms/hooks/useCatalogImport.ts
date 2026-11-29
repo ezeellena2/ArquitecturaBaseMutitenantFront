@@ -2,16 +2,16 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiError } from "@/shared/api/ApiError";
-import { actionErrorMessage, apiErrorMessage, isGenericApiError, toastActionError } from "@/shared/api/errorMessage";
+import { actionErrorMessage, apiErrorMessage, isGenericApiError } from "@/shared/api/errorMessage";
 import { pageSizes } from "@/shared/api/pageSizes";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
-import { saveResponseAs } from "@/shared/lib/saveFile";
 import { toastSuccess } from "@/shared/ui/sonner";
-import { catalogQueryKey, catalogsQueryRoot, fetchCatalogTemplate, importCatalog, previewCatalogImport, type CatalogImportInput } from "../api/catalogs";
+import { catalogQueryKey, catalogsQueryRoot, importCatalog, previewCatalogImport, type CatalogImportInput } from "../api/catalogs";
 import type { FormCatalogImportMode, FormCatalogImportPreviewResponse, FormCatalogResponse } from "../api/types";
 import { catalogErrorField, catalogFieldErrors, isCatalogConflict } from "../errors";
 import { catalogImportColumns, pastedCsv, readPaste, type PastedSheet } from "../lib/catalogImport";
 import { catalogQueryOptions } from "./useCatalogData";
+import { useCatalogTemplateDownload } from "./useCatalogTemplate";
 
 export type ImportSource = "file" | "paste";
 export type ImportListTab = "errors" | "added" | "changed" | "deactivated";
@@ -65,12 +65,8 @@ export function useCatalogImport(catalog: FormCatalogResponse, { onClose, onCata
   const [busy, setBusy] = useState(false);
   const stale = useRef(false);
 
-  // La plantilla de este catálogo, con las columnas de sus campos activos (E13). Red, 5xx y 429 los avisa el MutationCache; un
-  // rechazo de negocio (sin permiso, el módulo apagado), un aviso (errores).
-  const downloadTemplate = useMutation({
-    mutationFn: async () => saveResponseAs(await fetchCatalogTemplate(catalog.valueType, catalog.id), `${t("forms:catalog.templateFile")}.xlsx`),
-    onError: (error) => toastActionError(error, t),
-  });
+  // La plantilla de este catálogo, con las columnas de sus campos activos (E13), con la misma pieza que el ⋮ de «Opciones».
+  const downloadTemplate = useCatalogTemplateDownload(catalog.valueType, catalog.id);
   const preview = useMutation({ mutationFn: (input: Parameters<typeof previewCatalogImport>[1]) => previewCatalogImport(catalog.id, input) });
   const apply = useIdempotentMutation((input: CatalogImportInput, key) => importCatalog(catalog.id, input, key), { sameOperation: sameApply });
   const conflict = isCatalogConflict(failure?.error) || (failure?.error instanceof ApiError && failure.error.code === "Forms.CatalogImport.FileChanged");

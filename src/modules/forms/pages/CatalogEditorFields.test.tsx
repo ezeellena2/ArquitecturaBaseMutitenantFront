@@ -44,6 +44,29 @@ describe("los valores de los campos fuera de su celda (E13)", () => {
       expect(cardData(venta!).slice(1).map(([name, value]) => [name, value.trim()])).toEqual([["Alta", "—"], ["Tasa", "—"]]);
       expect(screen.queryByText("No pudimos abrir esta pantalla")).not.toBeInTheDocument();
     });
+
+    it("la tarjeta muestra el Detalle después de los campos cuando no está vacío (KAN-180)", async () => {
+      server.use(http.get(`${base}/c-motivos/items`, () => HttpResponse.json({
+        items: [{ ...items[0]!, detail: "Abrasivos" }, items[1]!],
+        page: 1, pageSize: 10, totalCount: 2, totalPages: 1, hasPrevious: false, hasNext: false,
+      })));
+      mountForms(formsOwner, path);
+      const [seguimiento, venta] = (await screen.findAllByRole("listitem")).filter((card) => card.querySelector("dl"));
+      expect(cardData(seguimiento!)).toEqual([["Código", "SEG"], ["Alta", "12/03/2021"], ["Tasa", "2.500,5"], ["Detalle", "Abrasivos"]]);
+      expect(cardData(venta!).some(([name]) => name === "Detalle")).toBe(false);
+    });
+  });
+
+  it("un campo de texto sin largo lleva el tope de 300 en la tabla y en el modal de la opción (KAN-166)", async () => {
+    const obs: FormCatalogFieldDetail = { id: "f-obs", key: "obs", name: "Observaciones", type: "Text", maxLength: null,
+      required: false, unique: false, isActive: true, valuesCount: 0 };
+    server.use(http.get(`${base}/c-motivos`, () => HttpResponse.json({ ...catalog, fields: [obs] })));
+    const { user } = mountForms(formsOwner, path);
+    const cell = await screen.findByRole("textbox", { name: "Observaciones de Seguimiento" });
+    expect(cell).toHaveAttribute("maxLength", "300");
+    await user.click(screen.getByRole("button", { name: "Editar Seguimiento" }));
+    const dialog = await screen.findByRole("dialog", { name: "Opciones de «Motivos de visita»" });
+    expect(within(dialog).getByRole("textbox", { name: "Observaciones" })).toHaveAttribute("maxLength", "300");
   });
 
   it("«Por ejemplo» lee el valor con el tipo guardado: con «Zona» cambiada a Número entero dice «Capital», nunca la identidad de su opción", async () => {

@@ -1,6 +1,6 @@
 import type { FormatState } from "@/shared/format/useFormat";
 import type { FormCatalogFieldType, FormCatalogItemRow, FormCatalogPresentationDetail, FormCatalogPresentationIssue, FormCatalogValueType } from "../api/types";
-import type { ItemDraft } from "./catalogDraft";
+import type { CatalogRowView, ItemDraft } from "./catalogDraft";
 import { catalogLimits } from "./catalogLimits";
 import { displayValue, fieldDraftText, fieldValueText, readValue } from "./catalogValues";
 
@@ -57,6 +57,14 @@ export function normalizePresentation(presentation: FormCatalogPresentationDetai
   return { title: title.length ? title : ["text"], description: keep(presentation.description) };
 }
 
+/** Si «En WhatsApp» puede dejar una opción sin entrar, igual que `FormCatalogPresentationLayout.CanFail` del back (`KAN-173`). */
+export function canPresentationFail(presentation: FormCatalogPresentationDetail): boolean {
+  const defaultTitle = presentation.title.length === 1 && presentation.title[0] === "text";
+  const defaultDescription = presentation.description.length === 0
+    || (presentation.description.length === 1 && presentation.description[0] === "detail");
+  return !defaultTitle || !defaultDescription;
+}
+
 /** Une los lugares con contenido con « · » y dice si el título o la descripción no entran. */
 export function buildPresentation(presentation: FormCatalogPresentationDetail, text: PlaceText): BuiltPresentation {
   const join = (places: readonly string[]) => places.map((place) => text(place).trim()).filter(Boolean).join(presentationSeparator);
@@ -109,4 +117,65 @@ export function draftPlaceText(draft: ItemDraft, source: PresentationSource, for
     const value = draft.fields?.[field.id] ?? null;
     return fieldDraftText(value, field.type, format, typeof value === "string" ? source.sourceItem?.(value)?.text : undefined);
   };
+}
+
+/** Lo que se marca de «En WhatsApp» en una opción de la tabla y en su tarjeta del teléfono (`KAN-173`). */
+export interface PresentationMark {
+  readonly issue: FormCatalogPresentationIssue;
+  /** El lugar donde va el aviso: el primero del título (o de la descripción, si es ella la que no entra) con su columna a la vista. */
+  readonly target: string;
+  /** El largo del título armado, para el contador «N/30». */
+  readonly titleLength: number;
+}
+
+export interface PresentationMarkInput {
+  readonly presentation: FormCatalogPresentationDetail;
+  readonly source: PresentationSource;
+  readonly format: FormatState;
+  /** Si ya se intentó guardar: antes, una opción nueva no va en rojo (formularios, decisión del usuario del 2026-10-24). */
+  readonly attempted: boolean;
+  /** Los campos con su columna a la vista (`Columnas` oculta las demás). */
+  readonly shownFieldIds: readonly string[];
+}
+
+/** Una nueva en la que todavía no se escribió nada: no es una opción, y no se marca ni después de intentar guardar. */
+function isUntouched(draft: ItemDraft): boolean {
+  return !draft.text.trim() && !draft.code.trim() && !draft.detail.trim() && !draft.value.trim()
+    && !Object.values(draft.fields ?? {}).some((value) => value != null && String(value).trim() !== "");
+}
+
+/** Un lugar «De un catálogo» con una opción que todavía no se leyó: el título no está vacío, falta el texto de la fuente. */
+function waitsForSource(places: readonly string[], draft: ItemDraft, source: PresentationSource): boolean {
+  return places.some((place) => {
+    const id = fieldIdOfPlace(place);
+    const value = id ? draft.fields?.[id] : undefined;
+    return source.fields.find((field) => field.id === id)?.type === "Catalog" && typeof value === "string" && value !== "" && !source.sourceItem?.(value);
+  });
+}
+
+function visibleTarget(places: readonly string[], { source, shownFieldIds }: PresentationMarkInput): string {
+  for (const place of places) {
+    if (place === "text" || place === "code" || place === "detail") return place;
+    if (place === "value" && source.valueType !== "Text") return place;
+    const id = fieldIdOfPlace(place);
+    if (id && shownFieldIds.includes(id)) return place;
+  }
+  return "text";
+}
+
+/**
+ * Si una opción de la tabla no entra en WhatsApp, como lo dice el servidor (`FormCatalogPresentationBuilder`), y dónde se marca.
+ * No se marcan las que no van a WhatsApp (por borrar o dadas de baja) ni una nueva antes de intentar guardar. `savedIssue` es lo
+ * que marcó el servidor, si la opción y lo que la arma siguen como se leyeron; si no (`undefined`), se calcula con el borrador.
+ */
+export function presentationMarkOf(row: Pick<CatalogRowView, "isNew" | "pendingDelete" | "draft">,
+  savedIssue: FormCatalogPresentationIssue | null | undefined, input: PresentationMarkInput): PresentationMark | null {
+  if (row.pendingDelete || !row.draft.isActive || (row.isNew && (!input.attempted || isUntouched(row.draft)))) return null;
+  if (!canPresentationFail(input.presentation)) return null;
+  const built = buildPresentation(input.presentation, draftPlaceText(row.draft, input.source, input.format));
+  const issue = savedIssue !== undefined ? savedIssue
+    : built.issue === "TitleEmpty" && waitsForSource(input.presentation.title, row.draft, input.source) ? null : built.issue;
+  if (!issue) return null;
+  const places = issue === "DescriptionTooLong" ? input.presentation.description : input.presentation.title;
+  return { issue, target: visibleTarget(places, input), titleLength: built.title.length };
 }

@@ -6,9 +6,11 @@ import { toastActionError } from "@/shared/api/errorMessage";
 import { saveResponseAs } from "@/shared/lib/saveFile";
 import type { PageOverflowAction } from "@/shared/ui/Page";
 import type { RowAction } from "@/shared/ui/RowActions";
-import { exportCatalog, fetchCatalogTemplate } from "../api/catalogs";
+import { exportCatalog } from "../api/catalogs";
 import { SortDialog } from "../components/catalog/SortDialog";
+import { sortableFieldsOf } from "../lib/catalogFields";
 import type { CatalogEditor } from "./useCatalogEditor";
+import { useCatalogTemplateDownload } from "./useCatalogTemplate";
 
 /**
  * «Exportar», la plantilla, «Ordenar por…» y los códigos que faltan, con el diálogo de ordenar. En la compu van en el
@@ -25,20 +27,18 @@ export function useOptionsActions(editor: CatalogEditor, { editable, isNew }: { 
     : editor.moves.length ? t("forms:catalog.reasons.discardMovesFirst") : undefined;
   const exportReason = isNew ? t("forms:catalog.reasons.saveFirst") : undefined;
 
-  // Exportar y la plantilla: red, 5xx y 429 los avisa el MutationCache; un rechazo de negocio (sin permiso, el módulo
-  // apagado), un aviso (errores).
+  // Exportar: red, 5xx y 429 los avisa el MutationCache; un rechazo de negocio (sin permiso, el módulo apagado), un aviso
+  // (errores). La plantilla, con la misma pieza que el diálogo de importar.
   const download = useMutation({
-    mutationFn: async (kind: "export" | "template") => {
-      if (kind === "export" && saved) await saveResponseAs(await exportCatalog(saved.id), `${saved.name}.xlsx`);
-      else await saveResponseAs(await fetchCatalogTemplate(valueType), `${t("forms:catalog.templateFile")}.xlsx`);
-    },
+    mutationFn: async () => { if (saved) await saveResponseAs(await exportCatalog(saved.id), `${saved.name}.xlsx`); },
     onError: (error) => toastActionError(error, t),
   });
+  const template = useCatalogTemplateDownload(valueType, saved?.id);
 
   const exportAction: RowAction = { label: t("forms:catalog.actions.export"), accessibleName: t("forms:catalog.actions.export"), icon: Download,
-    disabledReason: exportReason, onSelect: () => download.mutate("export") };
+    disabledReason: exportReason, onSelect: () => download.mutate() };
   const more: RowAction[] = [
-    { label: t("forms:catalog.actions.template"), accessibleName: t("forms:catalog.actions.template"), icon: FileText, onSelect: () => download.mutate("template") },
+    { label: t("forms:catalog.actions.template"), accessibleName: t("forms:catalog.actions.template"), icon: FileText, onSelect: () => template.mutate() },
     { label: t("forms:catalog.actions.sort"), accessibleName: t("forms:catalog.actions.sort"), icon: ArrowUpDown, hidden: !editable, disabledReason: sortReason, onSelect: (trigger) => { setSortTrigger(trigger); setSortOpen(true); } },
     { label: t("forms:catalog.actions.generateCodes"), accessibleName: t("forms:catalog.actions.generateCodes"), icon: Code, hidden: !editable, onSelect: editor.generateMissingCodes },
   ];
@@ -50,8 +50,8 @@ export function useOptionsActions(editor: CatalogEditor, { editable, isNew }: { 
     more,
     /** En el teléfono: «Exportar», la plantilla, «Ordenar por…» y los códigos que faltan, en el ⋮ de la banda. */
     bandItems,
-    exportCatalog: () => download.mutate("export"),
-    sortDialog: <SortDialog open={sortOpen} initial={editor.sort} fields={saved?.fields ?? []} returnFocusTo={sortTrigger} onOpenChange={setSortOpen} onSort={editor.setSort} />,
+    exportCatalog: () => download.mutate(),
+    sortDialog: <SortDialog open={sortOpen} initial={editor.sort} fields={sortableFieldsOf(editor.fields, saved?.fields ?? [])} returnFocusTo={sortTrigger} onOpenChange={setSortOpen} onSort={editor.setSort} />,
   };
 }
 

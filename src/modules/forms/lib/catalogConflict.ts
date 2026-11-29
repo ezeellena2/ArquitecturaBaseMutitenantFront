@@ -32,6 +32,11 @@ function valueOf(field: (typeof fields)[number], draft: ItemDraft): ConflictValu
 
 const names = (list: readonly string[]): ConflictValue => list.length ? { kind: "text", text: list.join(" · ") } : { kind: "none" };
 
+function sameConflictValue(a: ConflictValue, b: ConflictValue): boolean {
+  if (a.kind !== b.kind) return false;
+  return a.kind !== "text" || (b.kind === "text" && a.text === b.text && Boolean(a.mono) === Boolean(b.mono));
+}
+
 /** Un campo activo en la revisión (E13): su identidad (`null` en uno nuevo), su nombre y lo que dice, ya leído (`fieldSummary`). */
 export interface ConflictField {
   readonly id: string | null;
@@ -70,9 +75,11 @@ export function fieldSummary(field: FieldSummaryInput, format: FormatState, t: (
  * que está de los dos lados, su tipo, su largo o su rango, su catálogo y sus reglas), «En WhatsApp», cada opción de la página
  * que se ve con lo que tiene distinto (una nueva tuya, una que quitás y una que cambió de un lado o del otro, también el valor
  * de un campo) y las cantidades. Solo lo distinto; lo que una versión no tiene va como «—». Una opción que no está en la
- * página leída ahora se compara con lo que leíste al abrir.
+ * página leída ahora se compara con lo que leíste al abrir, leída con tus campos de entonces (`KAN-175`).
  */
-export function conflictChanges({ name, rows, total, active, fresh, freshItems, savedRow, freshDraft, fields: yourFields = [], freshFields, presentation, placeName, fieldText }: {
+export function conflictChanges({
+  name, rows, total, active, fresh, freshItems, savedRow, freshDraft, fields: yourFields = [], freshFields, presentation, placeName, fieldText, readsAlike,
+}: {
   name: string;
   rows: readonly CatalogRowView[];
   total: number;
@@ -80,8 +87,11 @@ export function conflictChanges({ name, rows, total, active, fresh, freshItems, 
   fresh: FormCatalogResponse;
   freshItems: readonly FormCatalogItemRow[];
   savedRow: (key: string | undefined) => FormCatalogItemRow | undefined;
-  /** Una guardada como se ve en la pantalla (con el valor en la región del idioma). */
-  freshDraft: (row: FormCatalogItemRow) => ItemDraft;
+  /**
+   * Una guardada como se ve en la pantalla (con el valor en la región del idioma), leída con los campos de su lado: «theirs», la de
+   * la página leída ahora; «yours», la que leíste al abrir, de una opción que no está en esa página.
+   */
+  freshDraft: (row: FormCatalogItemRow, side: "yours" | "theirs") => ItemDraft;
   /** Tus campos activos, en su orden (E13). */
   fields?: readonly ConflictField[];
   /** Los activos guardados ahora, en su orden; si faltan, los del detalle, sin lo que dicen. */
@@ -90,8 +100,13 @@ export function conflictChanges({ name, rows, total, active, fresh, freshItems, 
   presentation?: { readonly yours: FormCatalogPresentationDetail; readonly theirs: FormCatalogPresentationDetail };
   /** Cómo se llama un lugar de «En WhatsApp» de cada lado: un campo, por su nombre en esa versión. */
   placeName?: (place: string, side: "yours" | "theirs") => string;
-  /** Cómo se lee el valor de un campo en una opción: «Sí», el número, la fecha o el texto de la opción fuente. */
-  fieldText?: (fieldId: string, value: FieldValue) => string;
+  /** Cómo se lee el valor de un campo en una opción de cada lado (`KAN-175`): «Sí», el número, la fecha o el texto de la fuente. */
+  fieldText?: (fieldId: string, value: FieldValue, side: "yours" | "theirs") => string;
+  /**
+   * Si un campo se lee igual de los dos lados (el mismo tipo y la misma fuente): entonces un valor igual no es un cambio, aunque
+   * todavía cargue la búsqueda de las opciones fuente de uno de los lados.
+   */
+  readsAlike?: (fieldId: string) => boolean;
 }): ConflictChange[] {
   const changes: ConflictChange[] = [];
   if (name.trim() !== fresh.name.trim()) changes.push({ key: "name", what: { kind: "name" }, yours: { kind: "text", text: name }, theirs: { kind: "text", text: fresh.name } });
@@ -115,8 +130,8 @@ export function conflictChanges({ name, rows, total, active, fresh, freshItems, 
       changes.push({ key: `presentation:${part}`, what: { kind: "presentation", part }, yours: placesOf(yours, "yours"), theirs: placesOf(theirs, "theirs") });
     }
   }
-  const fieldValue = (fieldId: string, value: FieldValue): ConflictValue => {
-    const text = value === null ? "" : fieldText ? fieldText(fieldId, value) : String(value);
+  const fieldValue = (fieldId: string, value: FieldValue, side: "yours" | "theirs"): ConflictValue => {
+    const text = value === null ? "" : fieldText ? fieldText(fieldId, value, side) : String(value);
     return text.trim() === "" ? { kind: "none" } : { kind: "text", text };
   };
   for (const row of rows) {
@@ -124,9 +139,12 @@ export function conflictChanges({ name, rows, total, active, fresh, freshItems, 
       changes.push({ key: row.key, what: { kind: "option", number: null }, yours: valueOf("text", row.draft), theirs: { kind: "none" } });
       continue;
     }
-    const theirsRow = freshItems.find((item) => item.id === row.itemId) ?? savedRow(row.itemId);
+    // Fuera de la página leída ahora, lo guardado es lo que leíste al abrir: se lee con tus campos, no con los nuevos.
+    const freshRow = freshItems.find((item) => item.id === row.itemId);
+    const theirsRow = freshRow ?? savedRow(row.itemId);
     if (!theirsRow) continue;
-    const theirs = freshDraft(theirsRow);
+    const theirsSide = freshRow ? "theirs" : "yours";
+    const theirs = freshDraft(theirsRow, theirsSide);
     if (row.pendingDelete) {
       changes.push({ key: row.key, what: { kind: "option", number: theirsRow.position }, yours: { kind: "removed" }, theirs: valueOf("text", theirs) });
       continue;
@@ -137,9 +155,12 @@ export function conflictChanges({ name, rows, total, active, fresh, freshItems, 
     }
     for (const field of activeFresh) {
       const yours = row.draft.fields?.[field.id] ?? null, theirsValue = theirs.fields?.[field.id] ?? null;
-      if (yours === theirsValue) continue;
+      if (yours === theirsValue && (!fieldText || theirsSide === "yours" || readsAlike?.(field.id))) continue;
+      const yoursShown = fieldValue(field.id, yours, "yours");
+      const theirsShown = fieldValue(field.id, theirsValue, theirsSide);
+      if (sameConflictValue(yoursShown, theirsShown)) continue;
       changes.push({ key: `${row.key}:field:${field.id}`, what: { kind: "option", number: row.number, fieldName: field.name },
-        yours: fieldValue(field.id, yours), theirs: fieldValue(field.id, theirsValue) });
+        yours: yoursShown, theirs: theirsShown });
     }
   }
   if (total !== fresh.itemCounts.total || active !== fresh.itemCounts.active) {
