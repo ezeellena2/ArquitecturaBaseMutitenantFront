@@ -136,11 +136,8 @@ function dateParts(input: string, pattern: string): { year: number; month: numbe
   return values as { year: number; month: number; day: number };
 }
 
-/** DateOnly es civil: su día no se convierte por la zona horaria. */
-export function parseDate(input: string, culture: CultureReference): string | null {
-  const trimmed = input.trim();
-  if (trimmed === "") return null;
-  const { year, month, day } = dateParts(trimmed, culture.datePattern);
+/** Día, mes y año de una fecha del calendario, del año 1 al 9999: la comparten DateOnly y la fecha de un instante. */
+function assertCivilDate(year: number, month: number, day: number): void {
   if (year < 1 || year > 9999 || month < 1 || month > 12 || day < 1 || day > 31) {
     throw new Error("La fecha civil no es válida.");
   }
@@ -150,6 +147,14 @@ export function parseDate(input: string, culture: CultureReference): string | nu
   if (date.getUTCFullYear() !== year || date.getUTCMonth() + 1 !== month || date.getUTCDate() !== day) {
     throw new Error("La fecha civil no es válida.");
   }
+}
+
+/** DateOnly es civil: su día no se convierte por la zona horaria. */
+export function parseDate(input: string, culture: CultureReference): string | null {
+  const trimmed = input.trim();
+  if (trimmed === "") return null;
+  const { year, month, day } = dateParts(trimmed, culture.datePattern);
+  assertCivilDate(year, month, day);
   return `${String(year).padStart(4, "0")}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 }
 
@@ -201,15 +206,7 @@ function parsePattern(input: string, pattern: string, culture: CultureReference,
   const year = dateRequired ? Number(values.year) : 2000;
   const month = dateRequired ? Number(values.month) : 1;
   const day = dateRequired ? Number(values.day) : 1;
-  if (year < 1 || year > 9999 || month < 1 || month > 12 || day < 1 || day > 31) {
-    throw new Error("La fecha civil no es válida.");
-  }
-  const date = new Date(0);
-  date.setUTCHours(0, 0, 0, 0);
-  date.setUTCFullYear(year, month - 1, day);
-  if (date.getUTCFullYear() !== year || date.getUTCMonth() + 1 !== month || date.getUTCDate() !== day) {
-    throw new Error("La fecha civil no es válida.");
-  }
+  assertCivilDate(year, month, day);
   return { year, month, day, hour, minute };
 }
 

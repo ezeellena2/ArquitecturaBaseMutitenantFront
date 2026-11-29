@@ -11,7 +11,7 @@ import { describe, expect, it } from "vitest";
 const minimumTokens = 100;
 
 /** Lo que sumaba la línea base el día que nació el detector (2026-11-29): 7 pares. Solo baja. */
-const baselineCeiling = 1117;
+const baselineCeiling = 619;
 
 const baselineName = "duplicate-code-baseline.txt";
 const root = path.resolve(import.meta.dirname, "../..");

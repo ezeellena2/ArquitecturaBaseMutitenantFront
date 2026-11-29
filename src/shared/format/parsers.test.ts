@@ -139,6 +139,20 @@ describe("entrada según Cultures", () => {
   });
 });
 
+describe("la fecha civil de parseDate y parseDateTime", () => {
+  it("rechazan con el mismo error el día que no existe o se sale de rango, y aceptan los bordes del calendario", () => {
+    const zone = "America/Argentina/Buenos_Aires";
+    for (const input of ["31/02/2026", "29/02/2025", "00/01/2026", "32/01/2026", "15/00/2026", "15/13/2026", "01/01/0000"]) {
+      expect(() => parseDate(input, spanish), input).toThrow("La fecha civil no es válida.");
+      expect(() => parseDateTime(`${input}, 14:35`, spanish, zone), input).toThrow("La fecha civil no es válida.");
+    }
+    expect(parseDate("29/02/2024", spanish)).toBe("2024-02-29");
+    expect(parseDate("01/01/0001", spanish)).toBe("0001-01-01");
+    expect(parseDate("31/12/9999", spanish)).toBe("9999-12-31");
+    expect(parseDateTime("29/02/2024, 14:35", spanish, zone)).toBe("2024-02-29T17:35:00Z");
+  });
+});
+
 describe("parseDecimalText (C6 de la E12)", () => {
   it("lee como parseDecimal y devuelve el texto canónico con punto", () => {
     expect(parseDecimalText("", spanish)).toBeNull();
