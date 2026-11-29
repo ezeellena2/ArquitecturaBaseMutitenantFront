@@ -30,10 +30,10 @@ La tabla vive solo en el [`AGENTS.md` raíz](../../AGENTS.md#antes-de-escribir-c
 - un "Lo verifica" nombra un test cuya etapa `(E#)` ya cerró y que no existe. Los tests de etapas futuras pueden no existir todavía;
 - un `pages/*Page.test.tsx` no corre axe ([accesibilidad](../rules/accesibilidad.md)).
 
-Hasta la Etapa 10, cada CI usa solo su propio checkout. Los enlaces al repo hermano se verifican cuando ese checkout está presente; el checkout cruzado y su verificación obligatoria llegan con la Etapa 10 (ADR 0016).
+El CI del front baja el back al lado, en `../ArquitecturaBaseMutitenant` (la rama del mismo nombre si el back la tiene, si no `main`), así que los enlaces al repo hermano también se verifican en CI (ADR 0016).
 
 ## 5. Cadencia de verificación
 
-Cada cambio coherente se cierra con un test focal rojo/verde cuando hay lógica y con las comprobaciones de build y lint del alcance afectado en verde antes del commit. La puerta de etapa ejecuta `npm run build`, `npm run lint`, `npm test` y `npm run contracts:check` completos; el CI corre los mismos, pero salta `contracts:check` porque descarga un solo repo: el chequeo cruzado llega con la Etapa 10 (ADR 0016). La puerta de etapa conserva además el E2E real desde E3a y la comparación visual con el tablero aprobado. Para una pantalla nueva, los tests cubren solo los estados y recorridos que realmente existen, además de los controles críticos aplicables de [tests](../rules/tests.md).
+Cada cambio coherente se cierra con un test focal rojo/verde cuando hay lógica y con las comprobaciones de build y lint del alcance afectado en verde antes del commit. La puerta de etapa ejecuta `npm run build`, `npm run lint`, `npm test` y `npm run contracts:check` completos; el CI corre los mismos, con el back bajado al lado (ADR 0016). La puerta de etapa conserva además el E2E real desde E3a y la comparación visual con el tablero aprobado. Para una pantalla nueva, los tests cubren solo los estados y recorridos que realmente existen, además de los controles críticos aplicables de [tests](../rules/tests.md).
 
 Mantenimiento: igual que en el back ([arnes.md §6](../../../ArquitecturaBaseMutitenant/docs/architecture/arnes.md#6-mantenimiento)), salvo la puerta de documentación a ciegas, que no forma parte de la puerta de etapa: la documentación se verifica con `realinear-docs --detectar` en 0.
