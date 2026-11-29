@@ -5,11 +5,11 @@ import { Button } from "@/shared/ui/button";
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
 import { FormField } from "@/shared/ui/FormField";
 import { Picker } from "@/shared/ui/Picker";
-import type { FormCatalogFieldDetail, FormCatalogItemSortColumn, FormCatalogItemSortInput } from "../../api/types";
-import { sortKindOf, sortOrderKey } from "../../lib/catalogFields";
+import type { FormCatalogItemSortColumn, FormCatalogItemSortInput } from "../../api/types";
+import { sortKindOf, sortOrderKey, type SortableCatalogField } from "../../lib/catalogFields";
 
 const columns: readonly FormCatalogItemSortColumn[] = ["Text", "Code"];
-const noFields: readonly FormCatalogFieldDetail[] = [];
+const noFields: readonly SortableCatalogField[] = [];
 
 /**
  * «Ordenar las opciones» (FRM-Catalogo-Ordenar y FRM-Catalogo-Ordenar-13, 224): la columna y el orden, los dos en la pieza
@@ -23,20 +23,20 @@ export function SortDialog({ open, initial, fields = noFields, returnFocusTo, on
   /** El ⋮ de «Opciones»: la opción del menú que lo abrió se va con el menú, así que el foco vuelve a ese botón. */
   returnFocusTo?: HTMLElement | null;
   initial: FormCatalogItemSortInput | null;
-  /** Los campos guardados del catálogo: se ordena por los activos (uno nuevo, recién después de guardar). */
-  fields?: readonly FormCatalogFieldDetail[];
+  /** Los campos guardados activos en el borrador: uno quitado ya no aparece, y uno cambiado de tipo dice su nuevo sentido (`KAN-171`). */
+  fields?: readonly SortableCatalogField[];
   onOpenChange: (open: boolean) => void;
   onSort: (sort: FormCatalogItemSortInput) => void;
 }) {
   const { t } = useTranslation("forms");
   return <Dialog open={open} onOpenChange={onOpenChange}>
-    {open ? <SortDialogContent initial={initial} fields={fields.filter((field) => field.isActive)} returnFocusTo={returnFocusTo}
+    {open ? <SortDialogContent initial={initial} fields={fields.filter((field) => field.isActive !== false)} returnFocusTo={returnFocusTo}
       onCancel={() => onOpenChange(false)} onSort={(sort) => { onSort(sort); onOpenChange(false); }} title={t("forms:catalog.sort.title")} /> : null}
   </Dialog>;
 }
 
 function SortDialogContent({ initial, fields, returnFocusTo, title, onCancel, onSort }: {
-  initial: FormCatalogItemSortInput | null; fields: readonly FormCatalogFieldDetail[]; returnFocusTo?: HTMLElement | null; title: string;
+  initial: FormCatalogItemSortInput | null; fields: readonly SortableCatalogField[]; returnFocusTo?: HTMLElement | null; title: string;
   onCancel: () => void; onSort: (sort: FormCatalogItemSortInput) => void;
 }) {
   const { t } = useTranslation("forms");

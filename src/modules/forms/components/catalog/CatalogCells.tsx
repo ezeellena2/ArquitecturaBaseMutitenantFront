@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type { ResourceOptions } from "@/shared/api/resourceOptions";
 import type { StatusTones } from "@/shared/format/statusTones";
@@ -14,6 +14,7 @@ import { Picker } from "@/shared/ui/Picker";
 import { catalogItemsQueryRoot, fetchCatalogItems } from "../../api/catalogs";
 import type { FormCatalogFieldDetail, FormCatalogItemRow, FormCatalogRow } from "../../api/types";
 import type { CatalogSourceItem } from "../../hooks/useCatalogFieldSources";
+import { catalogFieldLimits } from "../../lib/catalogFields";
 import { catalogStatus, type CatalogStatus } from "../../lib/catalogStatus";
 import { fieldDraftText, type FieldValue } from "../../lib/catalogValues";
 
@@ -78,6 +79,7 @@ interface FieldControlProps {
   invalid?: boolean;
   describedBy?: string;
   disabled?: boolean;
+  adornment?: ReactNode;
 }
 
 /// «De un catálogo»: la pieza (262) con las opciones activas de la fuente. La guardada que está dada de baja va primera, con
@@ -102,7 +104,7 @@ function SourceOptionPicker({ field, value, onChange, sourceItem, label, id, inv
 export function FieldValueControl(props: FieldControlProps) {
   const { t } = useTranslation("forms");
   const format = useFormat();
-  const { field, value, onChange, label, id, invalid, describedBy, disabled } = props;
+  const { field, value, onChange, label, id, invalid, describedBy, disabled, adornment } = props;
   if (field.type === "Catalog") return <SourceOptionPicker {...props} />;
   if (field.type === "YesNo") {
     const current = value === true ? "yes" : value === false ? "no" : null;
@@ -112,10 +114,12 @@ export function FieldValueControl(props: FieldControlProps) {
       onChange={(next) => onChange(next === "yes" ? true : next === "no" ? false : null)} />;
   }
   const numeric = field.type === "WholeNumber" || field.type === "DecimalNumber";
-  return <Input id={id} aria-label={label} value={typeof value === "string" ? value : ""} disabled={disabled} autoComplete="off"
+  const input = <Input id={id} aria-label={label} value={typeof value === "string" ? value : ""} disabled={disabled} autoComplete="off"
     aria-invalid={invalid || undefined} aria-describedby={describedBy} inputMode={numeric ? "decimal" : undefined}
-    maxLength={field.type === "Text" ? field.maxLength ?? undefined : undefined} className={cn(numeric && "text-right tabular-nums")}
+    maxLength={field.type === "Text" ? field.maxLength ?? catalogFieldLimits.maxLength : undefined}
+    className={cn(numeric && "text-right tabular-nums", adornment && "pr-14")}
     onChange={(event) => onChange(event.target.value === "" ? null : event.target.value)} />;
+  return adornment ? <div className="relative">{input}<span className="pointer-events-none absolute inset-y-0 right-2.5 flex items-center">{adornment}</span></div> : input;
 }
 
 /// La celda o el renglón de un campo nuevo, o de uno al que el borrador le cambió el tipo: grisado hasta guardar el catálogo,

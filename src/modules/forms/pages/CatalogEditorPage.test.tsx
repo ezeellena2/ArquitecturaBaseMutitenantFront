@@ -1270,3 +1270,212 @@ describe("CatalogEditorPage, selección entre páginas (KAN-156)", () => {
     expect(puts[0].items?.every((entry) => entry.isActive === false && Number(entry.itemId?.slice(2)) <= 10)).toBe(true);
   });
 });
+
+describe("CatalogEditorPage, Tanda 12 (KAN-171, KAN-172, KAN-173, KAN-175, KAN-183)", () => {
+  it("«Descargar la plantilla» desde el menú de Opciones manda catalogId en un catálogo guardado (KAN-172)", async () => {
+    const templateUrls: URL[] = [];
+    const originalCreate = URL.createObjectURL;
+    const originalRevoke = URL.revokeObjectURL;
+    URL.createObjectURL = vi.fn(() => "blob:tpl");
+    URL.revokeObjectURL = vi.fn();
+    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    try {
+      server.use(http.get(`${base}/template`, ({ request }) => {
+        templateUrls.push(new URL(request.url));
+        return new HttpResponse(new Blob(["xlsx"]));
+      }));
+      const { user } = await openEditor();
+      await openMenu(user, "Más acciones de las opciones");
+      await user.click(await screen.findByRole("menuitem", { name: /Descargar la plantilla/ }));
+      await waitFor(() => expect(templateUrls).toHaveLength(1));
+      expect(templateUrls[0]!.searchParams.get("catalogId")).toBe("c-motivos");
+      expect(templateUrls[0]!.searchParams.get("valueType")).toBe("Text");
+    } finally {
+      clickSpy.mockRestore();
+      URL.createObjectURL = originalCreate;
+      URL.revokeObjectURL = originalRevoke;
+    }
+  });
+
+  it("marca en la fila y en la tarjeta del teléfono qué opción no entra en el título de WhatsApp, con 44/30 y role=alert (KAN-173)", async () => {
+    const longDetail = "Aceros y perfiles laminados para estructuras";
+    const rows = [
+      item("i-abr", 1, "Abrasivos del Sur", "PRV-0001", { detail: "Abrasivos", presentationIssue: null }),
+      item("i-ace", 2, "Aceros Rosario", "PRV-0002", { detail: longDetail, presentationIssue: "TitleTooLong" }),
+    ];
+    serve({ detail: catalog({ presentation: { title: ["detail"], description: [] } }), items: rows });
+    const { container, unmount } = mountForms(formsOwner, path);
+    expect(await screen.findByRole("textbox", { name: "Detalle de Aceros Rosario" })).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByText("44/30", { selector: "small" })).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent("No entra en el título de WhatsApp.");
+    expect(await axe(container)).toHaveNoViolations();
+    unmount();
+
+    const restore = asPhone();
+    try {
+      const mobile = mountForms(formsOwner, path);
+      await screen.findByText("Aceros Rosario");
+      const cards = screen.getAllByRole("listitem").filter((card) => card.querySelector("dl"));
+      expect(cards[0]).not.toHaveClass("bg-[var(--peligro-t)]");
+      expect(cards[1]).toHaveClass("bg-[var(--peligro-t)]");
+      expect(within(cards[1]!).getByRole("alert")).toHaveTextContent("No entra en el título de WhatsApp.");
+      expect(await axe(mobile.container)).toHaveNoViolations();
+    } finally {
+      restore();
+    }
+  });
+
+  it("un 400 en sort.column se muestra en la franja del orden pendiente, y cambiar el tipo en el borrador actualiza el sentido (KAN-171)", async () => {
+    const plazo: FormCatalogFieldDetail = { id: "f-plazo", key: "plazo", name: "Plazo de pago", type: "Text",
+      required: false, unique: false, isActive: true, valuesCount: 0 };
+    serve({
+      detail: catalog({ fields: [plazo] }),
+      put: () => HttpResponse.json({
+        code: "Validation.Failed", status: 400, traceId: "t",
+        errors: { "sort.column": ["Ese campo ya no está activo."] },
+      }, { status: 400 }),
+    });
+    const { user } = await openEditor();
+    await user.click(screen.getByRole("button", { name: /^Agregar campos/ }));
+    const fieldsDialog = await screen.findByRole("dialog", { name: "Campos de «Motivos de visita»" });
+    await user.click(within(fieldsDialog).getByRole("button", { name: pickerName("Tipo") }));
+    await user.click(await screen.findByRole("option", { name: "Número entero" }));
+    await user.click(within(fieldsDialog).getByRole("button", { name: "Listo" }));
+
+    await openMenu(user, "Más acciones de las opciones");
+    await user.click(await screen.findByRole("menuitem", { name: /Ordenar por…/ }));
+    const sortDialog = await screen.findByRole("dialog", { name: "Ordenar las opciones" });
+    await choose(user, "Columna", "Plazo de pago");
+    expect(within(sortDialog).getByRole("button", { name: pickerName("Orden") })).toHaveAccessibleName("Orden De menor a mayor");
+    await user.click(within(sortDialog).getByRole("button", { name: "Ordenar" }));
+    expect(screen.getByText(/Plazo de pago.*de menor a mayor/i)).toBeInTheDocument();
+
+    await user.click(saveButton());
+    await waitFor(() => expect(puts).toHaveLength(1));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Ese campo ya no está activo.");
+    await user.click(screen.getByRole("button", { name: "Cancelar orden" }));
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("en un 409 donde otra persona pasó un campo «De un catálogo» a Texto, no manda textos como ids ni muestra GUIDs (KAN-175)", async () => {
+    const zonaCatalog: FormCatalogFieldDetail = { id: "f-zona", key: "zona", name: "Zona", type: "Catalog",
+      sourceCatalogId: "c-zonas", sourceCatalogName: "Zonas", required: false, unique: false, isActive: true, valuesCount: 1 };
+    const zonaText: FormCatalogFieldDetail = { id: "f-zona", key: "zona", name: "Zona", type: "Text",
+      required: false, unique: false, isActive: true, valuesCount: 1 };
+    const requestedIds: string[] = [];
+    let reads = 0;
+    serve({
+      items: () => paged([item("i-seg", 1, "Seguimiento", "SEG", { fields: { "f-zona": reads > 1 ? "Capital" : "z-cap" } })]),
+      put: () => HttpResponse.json({ code: "General.ConcurrencyConflict", status: 409, title: "Conflict" }, { status: 409 }),
+    });
+    server.use(
+      http.get(`${base}/c-motivos`, () => HttpResponse.json(reads++ === 0 ? catalog({ fields: [zonaCatalog] }) : catalog({ version: 8, fields: [zonaText] }))),
+      http.get(`${base}/c-zonas/items`, ({ request }) => {
+        requestedIds.push(new URL(request.url).searchParams.get("ids") ?? "");
+        return HttpResponse.json(paged([item("z-cap", 1, "Capital", "CAP")]));
+      }),
+    );
+    const { user } = await openEditor();
+    await user.clear(textbox("Texto de Seguimiento"));
+    await user.paste("Seguimiento programado");
+    await user.click(saveButton());
+    const dialog = await screen.findByRole("dialog", { name: "Otra persona guardó el catálogo" });
+    await waitFor(() => expect(within(dialog).getAllByRole("listitem").map((row) => row.textContent)).toEqual([
+      "Campo «Zona»Tus cambios: De un catálogo · ZonasLo guardado ahora: Texto",
+      "Opción 1 · TextoTus cambios: Seguimiento programadoLo guardado ahora: Seguimiento",
+    ]));
+    expect(dialog).not.toHaveTextContent("z-cap");
+    expect(requestedIds.every((ids) => !ids.includes("Capital"))).toBe(true);
+  });
+
+  // El cálculo en la pantalla (KAN-173): lo que cambia el borrador se mide acá, sin esperar al servidor.
+  it("acortar el Detalle de una opción que no entra le saca el aviso, y alargar el de otra lo pone, con N/30 y role=alert (KAN-173)", async () => {
+    serve({ detail: catalog({ presentation: { title: ["detail"], description: [] } }), items: [
+      item("i-abr", 1, "Abrasivos del Sur", "PRV-0001", { detail: "Abrasivos", presentationIssue: null }),
+      item("i-ace", 2, "Aceros Rosario", "PRV-0002", { detail: "Aceros y perfiles laminados para estructuras", presentationIssue: "TitleTooLong" }),
+    ] });
+    const { user } = mountForms(formsOwner, path);
+    const aceros = await screen.findByRole("textbox", { name: "Detalle de Aceros Rosario" });
+    expect(aceros).toHaveAttribute("aria-invalid", "true");
+    await user.clear(aceros);
+    await user.paste("Aceros");
+    expect(aceros).not.toHaveAttribute("aria-invalid");
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    const abrasivos = textbox("Detalle de Abrasivos del Sur");
+    await user.clear(abrasivos);
+    await user.paste("Abrasivos, lijas y discos de corte.");
+    expect(abrasivos).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByText("35/30", { selector: "small" })).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent("No entra en el título de WhatsApp.");
+    expect(abrasivos).toHaveAccessibleDescription("No entra en el título de WhatsApp.");
+  });
+
+  it("una opción dada de baja no va a WhatsApp: darla de baja le saca el aviso (KAN-173)", async () => {
+    serve({ detail: catalog({ presentation: { title: ["detail"], description: [] } }), items: [
+      item("i-ace", 1, "Aceros Rosario", "PRV-0002", { detail: "Aceros y perfiles laminados para estructuras", presentationIssue: "TitleTooLong" }),
+      item("i-cob", 2, "Cobranza", "COB", { detail: "Cobrar un pago pendiente de una factura vencida", isActive: false }),
+    ] });
+    const { user } = mountForms(formsOwner, path);
+    expect(await screen.findByRole("alert")).toHaveTextContent("No entra en el título de WhatsApp.");
+    expect(textbox("Detalle de Cobranza")).not.toHaveAttribute("aria-invalid");
+    await user.click(screen.getByRole("checkbox", { name: "Activa: Aceros Rosario" }));
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(textbox("Detalle de Aceros Rosario")).not.toHaveAttribute("aria-invalid");
+  });
+
+  it("una opción nueva no va en rojo antes de intentar guardar; después del intento, sí (formularios, KAN-173)", async () => {
+    serve({ detail: catalog({ presentation: { title: ["code"], description: [] } }), items: [item("i-seg", 1, "Seguimiento", "SEG")],
+      put: () => HttpResponse.json({ code: "Forms.Catalog.PresentationInvalid", status: 400, traceId: "t",
+        errors: { presentation: ["Revisá qué va en el título y en la descripción."] } }, { status: 400 }) });
+    const { user } = await openEditor();
+    await user.click(screen.getByRole("button", { name: "Agregar opción" }));
+    const dialog = await screen.findByRole("dialog", { name: "Opciones nuevas de «Motivos de visita»" });
+    await user.type(within(dialog).getByRole("textbox", { name: "Texto" }), "Garantía");
+    await user.click(within(dialog).getByRole("button", { name: "Listo" }));
+    expect(textbox("Código de Garantía")).not.toHaveAttribute("aria-invalid");
+    expect(screen.queryByText("El título queda vacío.")).not.toBeInTheDocument();
+    await user.click(saveButton());
+    await waitFor(() => expect(puts).toHaveLength(1));
+    expect(await screen.findByText("El título queda vacío.")).toBeInTheDocument();
+    expect(textbox("Código de Garantía")).toHaveAttribute("aria-invalid", "true");
+  });
+
+  it("quitar «Zona» en «Campos de …» lo saca de «Ordenar por…» (KAN-171)", async () => {
+    const zona: FormCatalogFieldDetail = { id: "f-zona", key: "zona", name: "Zona", type: "Text", required: false, unique: false, isActive: true, valuesCount: 0 };
+    const plazo: FormCatalogFieldDetail = { id: "f-plazo", key: "plazo", name: "Plazo de pago", type: "WholeNumber", required: false, unique: false, isActive: true, valuesCount: 0 };
+    serve({ detail: catalog({ fields: [zona, plazo] }) });
+    const { user } = await openEditor();
+    await user.click(screen.getByRole("button", { name: /^Agregar campos/ }));
+    const fieldsDialog = await screen.findByRole("dialog", { name: "Campos de «Motivos de visita»" });
+    await user.click(within(fieldsDialog).getByRole("button", { name: "Quitar campo" }));
+    await user.click(within(screen.getByRole("alertdialog", { name: "Quitar «Zona»" })).getByRole("button", { name: "Quitar el campo" }));
+    await user.click(within(fieldsDialog).getByRole("button", { name: "Listo" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    await openMenu(user, "Más acciones de las opciones");
+    await user.click(await screen.findByRole("menuitem", { name: /Ordenar por…/ }));
+    const sortDialog = await screen.findByRole("dialog", { name: "Ordenar las opciones" });
+    await user.click(within(sortDialog).getByRole("button", { name: pickerName("Columna") }));
+    expect(screen.getAllByRole("option").map((option) => option.textContent)).toEqual(["Texto", "Código", "Plazo de pago"]);
+  });
+
+  it("marca código repetido escrito con acento descompuesto o en navegador en turco antes de guardar (KAN-183)", async () => {
+    serve({ items: [item("i-1", 1, "Ámbito", "ÁREA"), item("i-2", 2, "Otro", "CODIGO"), item("i-3", 3, "Tercero", "TER"), item("i-4", 4, "Cuarto", "CUA")] });
+    const turkish = vi.spyOn(String.prototype, "toLocaleLowerCase").mockImplementation(function (this: string) {
+      return this.replaceAll("I", "ı").toLowerCase();
+    });
+    try {
+      const { user } = mountForms(formsOwner, path);
+      await screen.findByRole("textbox", { name: "Texto de Ámbito" });
+      await user.clear(textbox("Código de Tercero"));
+      await user.paste("A\u0301REA");
+      await user.clear(textbox("Código de Cuarto"));
+      await user.paste("codigo");
+      await user.click(saveButton());
+      expect(puts).toHaveLength(0);
+      expect((await screen.findAllByText("Ya está en la opción 1.")).length).toBeGreaterThan(0);
+      expect(screen.getAllByText("Ya está en la opción 2.").length).toBeGreaterThan(0);
+    } finally {
+      turkish.mockRestore();
+    }
+  });
+});

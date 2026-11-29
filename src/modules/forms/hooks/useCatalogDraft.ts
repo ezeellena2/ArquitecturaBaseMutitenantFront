@@ -13,7 +13,10 @@ import type {
   UpdateFormCatalogRequest,
 } from "../api/types";
 import { catalogFieldErrors, catalogInvalidRows } from "../errors";
-import { fieldColumnsOf, fieldDraftsOf, fieldInputsOf, sameFieldsDraft, sortAfterFields, type CatalogFieldErrors, type CatalogFieldsDraft } from "../lib/catalogFields";
+import {
+  checkCatalogFields, fieldColumnsOf, fieldDraftsOf, fieldInputsOf, removedFieldKeysOf, sameFieldsDraft, sortAfterFields,
+  type CatalogFieldErrors, type CatalogFieldsDraft,
+} from "../lib/catalogFields";
 import { defaultPresentation, normalizePresentation, placeKeys } from "../lib/catalogPresentation";
 import {
   catalogRows, changedFieldsOf, cleanEdits, fieldErrorKey, itemInputOf, positionOf, reconcileSavedDraft, savedDraft, savedRowOf,
@@ -21,7 +24,7 @@ import {
   type ItemDraft, type ItemEdits, type NewItem, type RowError,
 } from "../lib/catalogDraft";
 import { catalogLimits } from "../lib/catalogLimits";
-import { codeFromText, editableValue, fieldDraftValue, uniqueCode, type FieldValue } from "../lib/catalogValues";
+import { codeFromText, editableValue, fieldDraftValue, textKey, uniqueCode, type FieldValue } from "../lib/catalogValues";
 import type { CatalogProposalDraft } from "../lib/proposal";
 
 /** Las opciones del borrador como estaban al abrir el modal de opciones: «Cancelar» o Esc las devuelven así (117). */
@@ -49,7 +52,10 @@ const emptyDraftData: CatalogDraftData = {
   touched: {},
 };
 const itemFields = { code: 1, text: 1, detail: 1, value: 1 } as const;
-const fieldParts: readonly (keyof CatalogFieldErrors)[] = ["name", "key", "type", "required"];
+const serverFieldPart: Readonly<Record<string, keyof CatalogFieldErrors>> = {
+  name: "name", key: "key", type: "type", required: "required",
+  length: "length", maxLength: "length", range: "range", min: "range", max: "range", catalog: "catalog", sourceCatalogId: "catalog",
+};
 
 function otherRowsOf(extraRows: readonly FormCatalogItemRow[], touched: Readonly<Record<string, FormCatalogItemRow>>): FormCatalogItemRow[] {
   if (!extraRows.length) return Object.values(touched);
@@ -100,6 +106,7 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
   const { name, description, edits, added, deletes, moves, positions, sort, fieldsDraft, presentationDraft, selected, touched } = data;
   const [fieldIssue, setFieldIssue] = useState<CatalogFieldIssue | null>(null);
   const [presentationError, setPresentationError] = useState<string | undefined>(undefined);
+  const [sortError, setSortError] = useState<string | undefined>(undefined);
   const [serverErrors, setServerErrors] = useState<Readonly<Record<string, RowError>>>({});
   const [nameError, setNameError] = useState<string | undefined>(undefined);
   // Antes de intentar guardar, nada va en rojo, tampoco una fila recién agregada (formularios, 2026-10-24).
@@ -227,6 +234,8 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
 
   /** «Listo» del modal de los campos: quedan en el borrador, y si se quitó el campo del orden pendiente, el orden se cancela (224). */
   function setFields(next: CatalogFieldsDraft) {
+    const nextSort = sortAfterFields(sort, next.fields);
+    if (nextSort !== sort) setSortError(undefined);
     setData((current) => ({
       ...current,
       fieldsDraft: sameFieldsDraft(next, savedFields) ? null : next,
@@ -340,11 +349,13 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
 
   /** Generar los códigos que faltan: en las opciones a la vista sin código, desde su texto, sin repetir los que ya están. */
   function generateMissingCodes() {
-    const taken = new Set(rows.map((row) => row.draft.code.trim().toLocaleUpperCase()).filter(Boolean));
+    const taken = new Set(rows.filter((row) => !row.pendingDelete).map((row) => textKey(row.draft.code)).filter(Boolean));
     for (const row of rows) {
       if (row.draft.code.trim() || !row.draft.text.trim() || row.pendingDelete) continue;
-      const code = uniqueCode(codeFromText(row.draft.text), taken);
-      taken.add(code);
+      const base = codeFromText(row.draft.text);
+      if (!base) continue;
+      const code = uniqueCode(base, taken);
+      taken.add(textKey(code));
       edit(row.key, { code });
     }
   }
@@ -353,9 +364,11 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
   function generateCode(key: string) {
     const row = rows.find((item) => item.key === key);
     if (!row || !row.draft.text.trim()) return;
+    const base = codeFromText(row.draft.text);
+    if (!base) return;
     const taken = new Set(rows.filter((item) => item.key !== key && !item.pendingDelete)
-      .map((item) => item.draft.code.trim().toLocaleUpperCase()).filter(Boolean));
-    edit(key, { code: uniqueCode(codeFromText(row.draft.text), taken) });
+      .map((item) => textKey(item.draft.code)).filter(Boolean));
+    edit(key, { code: uniqueCode(base, taken) });
   }
 
   function takeSnapshot(): CatalogDraftSnapshot {
@@ -436,6 +449,7 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
     setServerErrors({});
     setFieldIssue(null);
     setPresentationError(undefined);
+    setSortError(undefined);
     setNameError(undefined);
     setAttempted(false);
   }
@@ -445,6 +459,7 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
     setData(emptyDraftData);
     setFieldIssue(null);
     setPresentationError(undefined);
+    setSortError(undefined);
     setServerErrors({});
     setNameError(undefined);
     setAttempted(false);
@@ -473,16 +488,30 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
     .some((field) => isScreenCheck(field) && row.problems[field] && !serverErrors[row.key]?.[field] && !invalidValues?.[row.key]?.[field]));
 
   /**
+   * Respaldo local de los campos del borrador (`KAN-181`): si alguno quedó incompleto o con rango/largo inválido, no viaja, se dice
+   * arriba de la tabla y en el campo queda lo que falta, como al tocar «Listo» (`checkCatalogFields`).
+   */
+  function checkFieldsDraft(): boolean {
+    if (!fieldsDraft) return true;
+    const { fields: nextFields, first } = checkCatalogFields(fieldsDraft.fields, {
+      removedKeys: removedFieldKeysOf(savedFieldDetails, fieldsDraft.fields), catalogId: saved?.id ?? null, format, t,
+    });
+    if (!first) return true;
+    setData((current) => current.fieldsDraft ? { ...current, fieldsDraft: { ...current.fieldsDraft, fields: nextFields } } : current);
+    setFieldIssue({ ...first, invalid: null });
+    return false;
+  }
+
+  /**
    * El `PUT` con solo lo que cambió (C3), siempre con el nombre, la versión e `isActive`, que el contrato exige: «Guardar
    * cambios» manda el estado de ahora; «Dar de baja» y «Reactivar», el nuevo, con lo pendiente. `null` si algo lo frena y queda
    * marcado en su campo.
    */
   function buildRequest(version: number | undefined, isActive: boolean, extra: Partial<UpdateFormCatalogRequest> = {}): UpdateFormCatalogRequest | null {
     const changed = rows.filter((row) => !row.pendingDelete && (row.isNew || edits[row.key]));
-    if (blocked(changed)) {
-      setErrorRound((round) => round + 1);
-      return null;
-    }
+    const itemsBlocked = blocked(changed);
+    if (itemsBlocked) setErrorRound((round) => round + 1);
+    if (!checkFieldsDraft() || itemsBlocked) return null;
     sent.current = { items: changed.map((row) => row.key), deleteItems: [...deletes], fields: fields.fields.map((field) => field.localKey) };
     return {
       version,
@@ -513,10 +542,9 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
   /** Las opciones de un catálogo nuevo, para el `POST` de «Crear catálogo»; `null` si algo las frena y queda marcado en su campo. */
   function createItems(): FormCatalogItemInput[] | null {
     setAttempted(true);
-    if (blocked(rows)) {
-      setErrorRound((round) => round + 1);
-      return null;
-    }
+    const itemsBlocked = blocked(rows);
+    if (itemsBlocked) setErrorRound((round) => round + 1);
+    if (!checkFieldsDraft() || itemsBlocked) return null;
     sent.current = { items: rows.map((row) => row.key), deleteItems: [], fields: fields.fields.map((field) => field.localKey) };
     return rows.map(itemInput);
   }
@@ -535,17 +563,19 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
     let issue: CatalogFieldIssue | null = null;
     const uses = error instanceof ApiError && Array.isArray(error.problem.uses) ? (error.problem.uses as unknown[]).filter((use): use is string => typeof use === "string") : [];
     let rejectedPresentation: string | undefined;
+    let rejectedSort: string | undefined;
     for (const fieldError of catalogFieldErrors(error)) {
       if (fieldError.list === null && fieldError.field === "name") setNameError(fieldError.message);
       if (fieldError.field === "presentation") rejectedPresentation ??= fieldError.message;
+      if (fieldError.field === "sort") rejectedSort ??= fieldError.message;
       if (fieldError.index === null) continue;
       // Un campo del modal «Campos de …» (E13): su error va en su parte, y el primero se dice arriba de la tabla.
       if (fieldError.list === "fields") {
         const localKey = sent.current.fields[fieldError.index];
         if (!localKey) continue;
-        const part = fieldParts.find((item) => item === fieldError.part) ?? "row";
+        const part = (fieldError.part ? serverFieldPart[fieldError.part] : undefined) ?? "row";
         fieldErrors[localKey] = { ...fieldErrors[localKey], [part]: fieldError.message };
-        issue ??= { localKey, part: fieldError.part ?? null, message: fieldError.message, invalid: catalogInvalidRows(error) };
+        issue ??= { localKey, part, message: fieldError.message, invalid: catalogInvalidRows(error) };
         continue;
       }
       const key = fieldError.list === "items" ? sent.current.items[fieldError.index]
@@ -562,6 +592,7 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
     setServerErrors(next);
     setFieldIssue(issue);
     setPresentationError(rejectedPresentation);
+    setSortError(rejectedSort);
     setData((current) => ({
       ...current,
       fieldsDraft: current.fieldsDraft && { ...current.fieldsDraft, fields: current.fieldsDraft.fields.map((field) => ({ ...field, errors: fieldErrors[field.localKey] })) },
@@ -586,8 +617,9 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
     deletes,
     moves,
     sort,
-    setSort: (value: FormCatalogItemSortInput | null) => { setData((current) => ({ ...current, sort: value })); },
-    cancelSort: () => { setData((current) => ({ ...current, sort: null })); },
+    sortError,
+    setSort: (value: FormCatalogItemSortInput | null) => { setData((current) => ({ ...current, sort: value })); setSortError(undefined); },
+    cancelSort: () => { setData((current) => ({ ...current, sort: null })); setSortError(undefined); },
     fields,
     fieldsDirty,
     setFields,
@@ -598,8 +630,8 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
     setPresentation,
     presentationError,
     fieldsRequest,
-    /** Las claves de los campos quitados: una nueva que choca con ellas suma un número. */
-    removedFieldKeys: (saved?.fields ?? []).filter((field) => !field.isActive).map((field) => field.key),
+    /** Las claves de los campos quitados (ya inactivos o quitados en el borrador, `KAN-174`): una nueva que choca suma un número. */
+    removedFieldKeys: removedFieldKeysOf(savedFieldDetails, fields.fields),
     selected,
     toggleSelected,
     selectPage,
@@ -608,6 +640,8 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
     changedFields: (key: string): (keyof ItemDraft)[] => changedFieldsOf(state, key),
     generateMissingCodes, generateCode,
     takeSnapshot, restoreSnapshot, errorRound,
+    /** Si ya se intentó guardar: desde ahí van en rojo los errores de la pantalla, también los de una opción nueva. */
+    attempted,
     attempt, buildRequest, captureSent, commitSaved, createItems, applyServerErrors, itemInput, reset, clearItems,
     positionOf: (row: FormCatalogItemRow) => positionOf(state, row),
   };

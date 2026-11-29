@@ -5,7 +5,7 @@ import type {
   FormCatalogFieldDetail, FormCatalogFieldIdentity, FormCatalogFieldInput, FormCatalogFieldType, FormCatalogItemSortInput, FormCatalogPresentationDetail,
   FormCatalogValueType,
 } from "../api/types";
-import { editableValue, readValue } from "./catalogValues";
+import { compareCanonicalDecimals, editableValue, readValue } from "./catalogValues";
 
 const field = validationConstraints.FormCatalogFieldHttpInput;
 
@@ -24,8 +24,8 @@ export const catalogFieldLimits = {
 /** Los tipos de un campo, en el orden de la pieza (FRM-Catalogo-Campos). */
 export const catalogFieldTypes: readonly FormCatalogFieldType[] = ["Text", "WholeNumber", "DecimalNumber", "Date", "YesNo", "Catalog"];
 
-/** Lo que rechazó el servidor de un campo, en su lugar del modal. */
-export type CatalogFieldErrors = Partial<Record<"row" | "name" | "key" | "type" | "required", string>>;
+/** Lo que rechazó el servidor o frenó la pantalla de un campo, en su lugar del modal. */
+export type CatalogFieldErrors = Partial<Record<"row" | "name" | "key" | "type" | "length" | "range" | "catalog" | "required", string>>;
 
 /**
  * Un campo en el borrador del editor: uno guardado (`id`) o uno nuevo, todavía sin `id`. El nombre, el largo y el rango van
@@ -180,6 +180,117 @@ export function fieldUsingKey(fields: readonly CatalogFieldDraft[], draft: Catal
   return fields.find((other) => other.localKey !== draft.localKey && other.key.trim().toLowerCase() === key);
 }
 
+export const isReservedFieldKey = (key: string) => reservedKeys.includes(key.trim().toLowerCase());
+
+export function isRemovedFieldKey(key: string, removedKeys: readonly string[]): boolean {
+  const normalized = key.trim().toLowerCase();
+  return Boolean(normalized) && removedKeys.some((item) => item.trim().toLowerCase() === normalized);
+}
+
+/** Las claves de los campos guardados que ya estaban dados de baja o que se quitaron en el borrador (`KAN-174`). */
+export function removedFieldKeysOf(saved: readonly FormCatalogFieldDetail[], current: readonly Pick<CatalogFieldDraft, "id">[]): string[] {
+  const activeIds = new Set(current.flatMap((field) => field.id ? [field.id] : []));
+  return [...new Set(saved.filter((field) => !field.isActive || !activeIds.has(field.id)).map((field) => field.key.trim().toLowerCase()).filter(Boolean))];
+}
+
+/** Un campo nuevo en el que todavía no se escribió ni eligió nada: «Listo» lo descarta sin marcar error. */
+export function isBlankNewField(field: CatalogFieldDraft): boolean {
+  return field.id === null && field.name.trim() === "" && field.key === ""
+    && field.type === "Text" && field.maxLength === "" && field.min === "" && field.max === ""
+    && field.sourceCatalogId === null && !field.unique;
+}
+
+export interface FieldValidationContext {
+  readonly list: readonly CatalogFieldDraft[];
+  readonly removedKeys: readonly string[];
+  readonly catalogId: string | null;
+  readonly format: FormatState;
+  readonly t: (key: string, options?: Record<string, unknown>) => string;
+}
+
+/** Los errores que se ven mientras se escribe un campo (clave inválida/repetida/reservada/quitada, largo y rango, KAN-174 y KAN-181). */
+export function fieldLiveErrors(field: CatalogFieldDraft, { list, removedKeys, format, t }: FieldValidationContext): CatalogFieldErrors {
+  const errors: CatalogFieldErrors = {};
+  if (field.id === null && field.key) {
+    const duplicate = fieldUsingKey(list, field);
+    if (duplicate) errors.key = t("forms:catalog.fieldsDialog.keyDuplicate", { name: duplicate.name.trim() || t("forms:catalog.fieldsDialog.noName") });
+    else if (!keyStartsWell(field.key)) errors.key = t("forms:catalog.fieldsDialog.keyStart");
+    else if (isReservedFieldKey(field.key)) errors.key = t("forms:catalog.fieldsDialog.keyReserved");
+    else if (isRemovedFieldKey(field.key, removedKeys)) errors.key = t("forms:catalog.fieldsDialog.keyRemoved");
+  }
+  if (field.type === "Text" && field.maxLength !== "") {
+    const length = Number(field.maxLength);
+    if (!Number.isInteger(length) || length < catalogFieldLimits.minLength || length > catalogFieldLimits.maxLength) {
+      errors.length = t("forms:catalog.fieldsDialog.lengthRange", {
+        min: format.formatInteger(catalogFieldLimits.minLength), max: format.formatInteger(catalogFieldLimits.maxLength),
+      });
+    }
+  }
+  const valueType = rangeValueType(field.type);
+  if (valueType) {
+    const minRead = field.min.trim() ? readValue(field.min, valueType, format, t) : null;
+    const maxRead = field.max.trim() ? readValue(field.max, valueType, format, t) : null;
+    if (minRead?.error) errors.range = minRead.error;
+    else if (maxRead?.error) errors.range = maxRead.error;
+    else if (minRead?.canonical != null && maxRead?.canonical != null) {
+      const inverted = valueType === "Date"
+        ? minRead.canonical > maxRead.canonical
+        : compareCanonicalDecimals(minRead.canonical, maxRead.canonical) > 0;
+      if (inverted) errors.range = t("forms:catalog.fieldsDialog.rangeOrder");
+    }
+  }
+  return errors;
+}
+
+/**
+ * Lo que se ve recién al tocar «Listo» o «Guardar cambios», porque depende solo del campo: lo que falta (el nombre, la clave, el
+ * catálogo), el nombre largo y el catálogo que es este mismo. Un campo nuevo sin nombre dice solo eso: su clave nace del nombre
+ * (KAN-181). Un catálogo nuevo todavía no tiene id: ahí ningún catálogo elegido es este.
+ */
+export function fieldSubmitErrors(field: CatalogFieldDraft, { catalogId, t }: Pick<FieldValidationContext, "catalogId" | "t">): CatalogFieldErrors {
+  const errors: CatalogFieldErrors = {};
+  if (!field.name.trim()) errors.name = t("forms:catalog.fieldsDialog.nameRequired");
+  else if (field.name.length > catalogFieldLimits.name) errors.name = t("forms:catalog.errors.textTooLong", { n: catalogFieldLimits.name });
+  if (field.id === null && !field.key.trim() && (field.keyEdited || field.name.trim())) errors.key = t("forms:catalog.fieldsDialog.keyRequired");
+  if (field.type === "Catalog" && !field.sourceCatalogId) errors.catalog = t("forms:catalog.fieldsDialog.catalogRequired");
+  else if (field.type === "Catalog" && catalogId && field.sourceCatalogId === catalogId) errors.catalog = t("forms:catalog.fieldsDialog.sameCatalog");
+  return errors;
+}
+
+/** Todos los errores locales que frenan «Listo» y «Guardar cambios» en un campo (KAN-174 y KAN-181). */
+export function validateCatalogField(field: CatalogFieldDraft, context: FieldValidationContext): CatalogFieldErrors {
+  // La clave en vivo (repetida, reservada…) y la que falta no van juntas: una pide una clave escrita y la otra, una vacía.
+  return { ...fieldLiveErrors(field, context), ...fieldSubmitErrors(field, context) };
+}
+
+/** El primer error que frena un campo: «Listo» abre ese campo y el respaldo de «Guardar cambios» lo dice arriba de la tabla. */
+export interface CatalogFieldsCheckIssue {
+  readonly localKey: string;
+  readonly part: keyof CatalogFieldErrors;
+  readonly message: string;
+}
+
+/**
+ * «Listo» del modal y el respaldo de «Guardar cambios» (KAN-174 y KAN-181): los campos sin los nuevos en blanco, y el primero que
+ * frena. Cada campo guarda solo lo que se ve al tocar el botón (`fieldSubmitErrors`); lo que depende de los demás, como la clave
+ * repetida, lo recalcula `fieldLiveErrors` al dibujarlo, así no queda fijo cuando se corrige en otro campo. Lo que dijo el servidor
+ * queda en su lugar.
+ */
+export function checkCatalogFields(fields: readonly CatalogFieldDraft[], context: Omit<FieldValidationContext, "list">):
+  { fields: CatalogFieldDraft[]; first: CatalogFieldsCheckIssue | null } {
+  const kept = fields.filter((field) => !isBlankNewField(field));
+  let first: CatalogFieldsCheckIssue | null = null;
+  const checked = kept.map((field) => {
+    const entry = Object.entries(validateCatalogField(field, { ...context, list: kept }))
+      .find((candidate): candidate is [keyof CatalogFieldErrors, string] => Boolean(candidate[1]));
+    if (!entry) return field;
+    first ??= { localKey: field.localKey, part: entry[0], message: entry[1] };
+    const submit = fieldSubmitErrors(field, context);
+    return Object.keys(submit).length ? { ...field, errors: { ...field.errors, ...submit } } : field;
+  });
+  return { fields: checked, first };
+}
+
 /** Si el campo es uno de los lugares del título o de la descripción de «En WhatsApp». */
 export function fieldInPresentation(presentation: FormCatalogPresentationDetail | null | undefined, fieldId: string | null): boolean {
   if (!presentation || !fieldId) return false;
@@ -198,6 +309,23 @@ export function sortAfterFields(sort: FormCatalogItemSortInput | null, fields: r
 
 /** Cómo se dice el sentido de un orden: un texto o un campo de otro catálogo, de la A a la Z; un número, de menor a mayor… (224). */
 export type SortKind = "text" | "number" | "date" | "yesNo";
+
+/** Un campo guardado que sigue activo en el borrador, con el nombre y el tipo del borrador (`KAN-171`). */
+export interface SortableCatalogField {
+  readonly id: string;
+  readonly name: string;
+  readonly type: FormCatalogFieldType;
+  readonly isActive?: boolean;
+}
+
+/** Los campos por los que se puede ordenar: guardados y todavía activos en el borrador, con el nombre y el tipo del borrador (`KAN-171`). */
+export function sortableFieldsOf(draft: CatalogFieldsDraft, saved: readonly FormCatalogFieldDetail[]): SortableCatalogField[] {
+  const savedById = new Map(saved.filter((field) => field.isActive).map((field) => [field.id, field]));
+  return draft.fields.flatMap((field) => {
+    const origin = field.id ? savedById.get(field.id) : undefined;
+    return origin ? [{ id: origin.id, name: field.name.trim() || origin.name, type: field.type, isActive: true }] : [];
+  });
+}
 
 /** La columna de «Ordenar por…» con su sentido: «Texto», «Código» o un campo activo guardado. */
 export function sortKindOf(column: string, fields: readonly Pick<FormCatalogFieldDetail, "id" | "type">[]): SortKind {

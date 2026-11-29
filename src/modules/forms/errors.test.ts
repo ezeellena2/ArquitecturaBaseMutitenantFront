@@ -105,6 +105,8 @@ describe("catalogFieldErrors", () => {
       "fields.0.type": ["1.097 opciones tienen un valor que no es un número entero."], "fields.3.required": ["2 opciones activas no tienen valor."],
       [`items.4.fields.${field}`]: ["Ya lo tiene la opción 2."], [`items[5].fields.${field}`]: ["Completá este dato."], presentation: ["Revisá qué va en el título y en la descripción."],
       "presentation.title": ["Revisá qué va en el título y en la descripción."],
+      "sort.column": ["Ese campo ya no está activo."],
+      sort: ["No se puede combinar el orden con borrados."],
     });
     expect(catalogFieldErrors(error)).toEqual([
       { list: null, index: null, field: "fields", message: "Llegó a 20 campos, el máximo de un catálogo." },
@@ -116,10 +118,21 @@ describe("catalogFieldErrors", () => {
       { list: "items", index: 5, field: "fieldValue", fieldId: field, message: "Completá este dato." },
       { list: null, index: null, field: "presentation", message: "Revisá qué va en el título y en la descripción." },
       { list: null, index: null, field: "presentation", message: "Revisá qué va en el título y en la descripción." },
+      { list: null, index: null, field: "sort", message: "Ese campo ya no está activo." },
+      { list: null, index: null, field: "sort", message: "No se puede combinar el orden con borrados." },
     ]);
     // Sin la parte, no hay `part`; sin el campo, no hay `fieldId`.
     expect(catalogFieldErrors(error)[2]).not.toHaveProperty("part");
     expect(catalogFieldErrors(error)[0]).not.toHaveProperty("fieldId");
+  });
+
+  // `FiltersInvalid` con la clave `sort` es el orden de los filtros de un catálogo de Miembros o Clientes: no hay franja del orden
+  // pendiente donde mostrarlo, así que va en la franja de la página, como `detail` y `sourceVersion` (KAN-171).
+  it("el orden de los filtros (FiltersInvalid en sort) no va a la franja del orden de las opciones", () => {
+    const filters = rejected("Forms.Catalog.FiltersInvalid", 400, { sort: ["Revisá esta condición."], detail: ["Revisá esta condición."] });
+    expect(catalogFieldErrors(filters)).toEqual([]);
+    const manual = rejected("Validation.Failed", 400, { sort: ["No se puede combinar el orden con borrados."], "sort.descending": ["Completá este dato."] });
+    expect(catalogFieldErrors(manual).map((item) => item.field)).toEqual(["sort", "sort"]);
   });
 
   it("sin errores por campo, o con una clave que el editor no tiene, no devuelve nada de eso", () => {

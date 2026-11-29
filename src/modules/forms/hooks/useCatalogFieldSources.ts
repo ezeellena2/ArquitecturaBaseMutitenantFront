@@ -10,7 +10,10 @@ import { catalogItemIdsBatchSize, chunkIds } from "../lib/catalogItemBatches";
  * hasta 500 filas), para decir su texto y si está de baja. Un valor guardado que apunta a una opción dada de baja se conserva y
  * se ve así (lección 1).
  */
-export function useCatalogFieldSources(fields: readonly FormCatalogFieldDetail[], rows: readonly { readonly draft: Pick<ItemDraft, "fields"> }[]) {
+export function useCatalogFieldSources(
+  fields: readonly Pick<FormCatalogFieldDetail, "id" | "type" | "sourceCatalogId" | "isActive">[],
+  rows: readonly { readonly draft: Pick<ItemDraft, "fields"> }[],
+) {
   const named = new Map<string, Set<string>>();
   for (const field of fields) {
     if (!field.isActive || field.type !== "Catalog" || !field.sourceCatalogId) continue;

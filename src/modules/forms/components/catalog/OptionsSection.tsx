@@ -27,8 +27,9 @@ import { useCatalogFieldSources } from "../../hooks/useCatalogFieldSources";
 import { rowHasErrors, type CatalogEditor, type CatalogRowView, type ItemField, type RowError } from "../../hooks/useCatalogEditor";
 import type { OptionsActions } from "../../hooks/useOptionsActions";
 import { fieldErrorKey } from "../../lib/catalogDraft";
-import { fieldColumnsOf, isFixedSortColumn, sortKindOf, sortOrderKey, type CatalogFieldColumn } from "../../lib/catalogFields";
+import { fieldColumnsOf, isFixedSortColumn, sortableFieldsOf, sortKindOf, sortOrderKey, type CatalogFieldColumn } from "../../lib/catalogFields";
 import { catalogLimits } from "../../lib/catalogLimits";
+import { presentationMarkOf, type PresentationMark, type PresentationMarkInput } from "../../lib/catalogPresentation";
 import { CatalogFieldsDialog } from "./CatalogFieldsDialog";
 import { FieldValueControl, FieldValueText, LockedFieldValue } from "./CatalogCells";
 import { OptionsDialog, type OptionsDialogOpening } from "./OptionsDialog";
@@ -92,10 +93,12 @@ export function OptionsSection({ editor, editable, isNew, actions, onImport, row
     : editor.full ? t("forms:catalog.reasons.full")
       : editor.isDirty ? t("forms:catalog.reasons.saveBeforeImport") : undefined;
   const deleteReason = editor.moves.length || editor.sort ? t("forms:catalog.reasons.orderPending") : undefined;
-  // «Ordenar por…» un campo (224): «Texto», «Código» o el nombre de un campo guardado, con el sentido de su tipo.
+  // «Ordenar por…» un campo (224 y KAN-171): «Texto», «Código» o el nombre del campo en el borrador, con el sentido de su tipo.
   const savedFields = editor.saved?.fields ?? [];
+  const sortableFields = sortableFieldsOf(editor.fields, savedFields);
   const sortColumnLabel = (column: string | null | undefined) => !column ? "" : isFixedSortColumn(column)
-    ? t(`forms:catalog.sort.columns.${column.toLowerCase() === "code" ? "Code" : "Text"}`) : savedFields.find((field) => field.id === column)?.name ?? column;
+    ? t(`forms:catalog.sort.columns.${column.toLowerCase() === "code" ? "Code" : "Text"}`)
+    : sortableFields.find((field) => field.id === column)?.name ?? savedFields.find((field) => field.id === column)?.name ?? column;
   // Con un borrado o un orden pendiente, ↑ ↓ quedan apagados en todas las filas (FRM-Catalogo-Ordenar, «Orden pendiente»).
   const moveReason = editor.deletes.size ? t("forms:catalog.reasons.deletePending") : editor.sort ? t("forms:catalog.reasons.sortPending") : undefined;
   const fullReason = editor.full ? t("forms:catalog.reasons.full") : undefined;
@@ -103,7 +106,8 @@ export function OptionsSection({ editor, editable, isNew, actions, onImport, row
   // «+ Agregar campos · N» (FRM-Catalogo-13, .k-cont) cuenta los activos, y si el servidor rechazó uno, el número va en rojo;
   // quien solo lee ve «Campos», si hay. En el teléfono, sin el «+», como «Agregar opción» a su lado (M-FRM-Catalogo-13).
   const fieldCount = editor.fields.fields.length;
-  const fieldsRejected = editor.fields.fields.some((field) => Object.values(field.errors ?? {}).some(Boolean));
+  // También lo que frenó el respaldo de «Guardar cambios», que se dice arriba de la tabla aunque no quede en el campo (KAN-181).
+  const fieldsRejected = editor.fieldIssue !== null || editor.fields.fields.some((field) => Object.values(field.errors ?? {}).some(Boolean));
   const phoneButton = "h-11 px-3.5 text-[0.875rem] font-semibold";
   const fieldsButton = editable || fieldCount > 0
     ? <Button type="button" size="sm" variant="outline" onClick={() => setFieldsDialog({ initialKey: null })} className={cn(phone && phoneButton)}
@@ -143,7 +147,7 @@ export function OptionsSection({ editor, editable, isNew, actions, onImport, row
   // «Revisar» abre «Campos de …» en ese campo (FRM-Catalogo-13, «Cambiar el tipo con errores»).
   const issue = editor.fieldIssue;
   const issueField = issue ? editor.fields.fields.find((field) => field.localKey === issue.localKey) : undefined;
-  const issuePart = issue?.part && ["name", "key", "type"].includes(issue.part) ? t(`forms:catalog.fieldsDialog.labels.${issue.part}`)
+  const issuePart = issue?.part && ["name", "key", "type", "length", "range", "catalog"].includes(issue.part) ? t(`forms:catalog.fieldsDialog.labels.${issue.part}`)
     : issue?.part === "required" ? t("forms:catalog.fieldsDialog.labels.rules") : null;
   const fieldIssue = issue && issueField
     ? <Banner tone="danger" className="mx-4 mt-3" action={<Button type="button" size="sm" variant="outline" onClick={() => setFieldsDialog({ initialKey: issue.localKey })}>{t("forms:catalog.fieldIssue.review")}</Button>}>
@@ -152,17 +156,21 @@ export function OptionsSection({ editor, editable, isNew, actions, onImport, row
     </Banner> : null;
 
   // Un movimiento o un orden pendiente (FRM-Catalogo y FRM-Catalogo-Ordenar, .k-aviso-f): una franja suelta, blanca y sin
-  // ícono, entre «El catálogo» y «Opciones», con su acción a la derecha.
-  const strip = (text: string, action: ReactNode) => <div role="status"
-    className="flex items-center justify-between gap-3 rounded-[0.75rem] border border-[var(--borde)] bg-[var(--superficie)] px-4 py-3 text-[0.875rem] text-[var(--t1)] max-md:rounded-[0.875rem] max-md:px-3.5 max-md:text-[0.9375rem]">
-    <span className="min-w-0">{text}</span>
+  // ícono, entre «El catálogo» y «Opciones», con su acción a la derecha; si el servidor rechazó el orden, lo dice ahí (KAN-171).
+  const strip = (text: string, action: ReactNode, error?: string) => <div role={error ? undefined : "status"}
+    className={cn("flex items-center justify-between gap-3 rounded-[0.75rem] border bg-[var(--superficie)] px-4 py-3 text-[0.875rem] text-[var(--t1)] max-md:rounded-[0.875rem] max-md:px-3.5 max-md:text-[0.9375rem]",
+      error ? "border-[var(--peligro)] bg-[var(--peligro-t)]" : "border-[var(--borde)]")}>
+    <span className="flex min-w-0 flex-col gap-0.5">
+      <span>{text}</span>
+      {error ? <span role="alert" className="text-[0.78125rem] text-[var(--peligro-tx)]">{error}</span> : null}
+    </span>
     <span className="shrink-0">{action}</span>
   </div>;
   const pending = <>
     {editor.moves.length ? strip(t("forms:catalog.pending.moves", { count: editor.moves.length, n: format.formatInteger(editor.moves.length) }),
       <Button type="button" size="sm" variant="outline" onClick={editor.discardMoves}>{t("forms:catalog.pending.discardMoves")}</Button>) : null}
-    {editor.sort ? strip(t("forms:catalog.pending.sort", { column: sortColumnLabel(editor.sort.column), order: t(sortOrderKey(sortKindOf(editor.sort.column ?? "", savedFields), editor.sort.descending === true, true)) }),
-      <Button type="button" size="sm" variant="outline" onClick={editor.cancelSort}>{t("forms:catalog.pending.cancelSort")}</Button>) : null}
+    {editor.sort ? strip(t("forms:catalog.pending.sort", { column: sortColumnLabel(editor.sort.column), order: t(sortOrderKey(sortKindOf(editor.sort.column ?? "", sortableFields), editor.sort.descending === true, true)) }),
+      <Button type="button" size="sm" variant="outline" onClick={editor.cancelSort}>{t("forms:catalog.pending.cancelSort")}</Button>, editor.sortError) : null}
   </>;
 
   // FRM-Catalogo, «Varias elegidas» (.k-sel): debajo del buscador, pegada a la tabla, con el tinte de la marca a lo ancho.
@@ -193,24 +201,53 @@ export function OptionsSection({ editor, editable, isNew, actions, onImport, row
   const label = (row: CatalogRowView) => row.draft.text.trim() || t("forms:catalog.newOption");
   // El error de una celda describe su campo (aria-describedby), como en FormField (accesibilidad).
   const errorId = (row: CatalogRowView, field: keyof RowError) => `${titleId}-${row.key}-${field}-error`;
+  const presentationErrorId = (row: CatalogRowView, place: string) => `${titleId}-${row.key}-${place}-presentation`;
   const fieldError = (row: CatalogRowView, field: keyof RowError) => row.errors[field]
     ? <span id={errorId(row, field)} role="alert" className="mt-1 block text-[0.75rem] text-[var(--peligro)]">{row.errors[field]}</span> : null;
   // Una opción de baja o por borrar se ve atenuada (FRM-Catalogo, tr.baja .k-in).
   const muted = (row: CatalogRowView) => row.pendingDelete || !row.draft.isActive;
 
+  // «En WhatsApp» en cada opción (FRM-Catalogo-13 «Un título que no entra» y M-FRM-Catalogo-13, KAN-173): si el título o la
+  // descripción elegidos dejan la opción sin entrar, se marca en la columna del lugar y en la tarjeta del teléfono. Lo que marcó
+  // el servidor vale mientras la opción y lo que la arma siguen como se leyeron; si no, se mide con el borrador.
+  const markInput: PresentationMarkInput = { presentation: editor.presentation, source: { valueType, fields: editor.presentationFields, sourceItem },
+    format, attempted: editor.attempted, shownFieldIds: shownColumns.flatMap((column) => column.field.id ? [column.field.id] : []) };
+  const asRead = !editor.presentationDirty && !editor.fieldsDirty;
+  const presentationByRow = new Map<string, PresentationMark & { message: string }>();
+  for (const row of rows) {
+    const savedIssue = asRead && !row.isNew && !editor.edits[row.key] ? editor.savedRow(row.itemId)?.presentationIssue : undefined;
+    const mark = presentationMarkOf(row, savedIssue, markInput);
+    if (mark) presentationByRow.set(row.key, { ...mark, message: format.formatEnum("FormCatalogPresentationIssue", mark.issue) });
+  }
+  const titleCounterNode = (length: number) => <small className={cn("shrink-0 text-[0.71875rem] tabular-nums", length > catalogLimits.itemText ? "text-[var(--peligro)]" : "text-[var(--t3)]")}>
+    {`${format.formatInteger(length)}/${format.formatInteger(catalogLimits.itemText)}`}
+  </small>;
+
   // El código y el detalle llevan el tope del contrato: al llegar, no se escribe más (269 y O13); el texto lo dice su contador.
   const maxLengths: Partial<Record<ItemField, number>> = { code: catalogLimits.itemCode, detail: catalogLimits.itemDetail };
   // `inside`: lo que va adentro del campo, a la derecha (el contador y «Revisá»), como .k-in del lienzo; `room`, lo que mide.
-  const cellInput = (row: CatalogRowView, field: ItemField, inside?: ReactNode, inputClassName?: string, room?: string) => <div className="min-w-0 py-1.5">
-    <div className="relative">
-      <Input value={row.draft[field]} aria-label={t(`forms:catalog.cells.${field}`, { option: label(row) })} aria-invalid={Boolean(row.errors[field]) || undefined}
-        aria-describedby={row.errors[field] ? errorId(row, field) : undefined} disabled={row.pendingDelete} maxLength={maxLengths[field]}
-        className={cn(field === "code" && "font-mono", field === "value" && "text-right tabular-nums", muted(row) && "text-[var(--t3)]", room, inputClassName)}
-        onChange={(event) => editor.edit(row.key, { [field]: event.target.value })} />
-      {inside ? <span className="absolute inset-y-0 right-2.5 flex items-center gap-1.5">{inside}</span> : null}
-    </div>
-    {fieldError(row, field)}
-  </div>;
+  const cellInput = (row: CatalogRowView, field: ItemField, inside?: ReactNode, inputClassName?: string, room?: string) => {
+    const pres = presentationByRow.get(row.key);
+    const presHere = pres?.target === field ? pres : undefined;
+    const presId = presentationErrorId(row, field);
+    const extraInside = field !== "text" && presHere?.issue === "TitleTooLong" ? titleCounterNode(presHere.titleLength) : null;
+    const shownInside = inside ?? extraInside;
+    const shownRoom = room ?? (extraInside ? "pr-14" : undefined);
+    const hasFieldError = Boolean(row.errors[field]);
+    const describedBy = hasFieldError ? errorId(row, field) : presHere ? presId : undefined;
+    return <div className="min-w-0 py-1.5">
+      <div className="relative">
+        <Input value={row.draft[field]} aria-label={t(`forms:catalog.cells.${field}`, { option: label(row) })}
+          aria-invalid={Boolean(hasFieldError || presHere) || undefined}
+          aria-describedby={describedBy} disabled={row.pendingDelete} maxLength={maxLengths[field]}
+          className={cn(field === "code" && "font-mono", field === "value" && "text-right tabular-nums", muted(row) && "text-[var(--t3)]", shownRoom, inputClassName)}
+          onChange={(event) => editor.edit(row.key, { [field]: event.target.value })} />
+        {shownInside ? <span className="absolute inset-y-0 right-2.5 flex items-center gap-1.5">{shownInside}</span> : null}
+      </div>
+      {fieldError(row, field)}
+      {!hasFieldError && presHere ? <span id={presId} role="alert" className="mt-1 block text-[0.75rem] text-[var(--peligro)]">{presHere.message}</span> : null}
+    </div>;
+  };
 
   const rowMenu = (row: CatalogRowView): RowAction[] => [
     { label: t("forms:catalog.actions.restore"), accessibleName: t("forms:catalog.actions.restoreOption", { option: label(row) }), icon: RotateCcw, hidden: !row.pendingDelete, onSelect: () => editor.restore(row.key) },
@@ -270,15 +307,27 @@ export function OptionsSection({ editor, editable, isNew, actions, onImport, row
     const cellLabel = t("forms:catalog.cells.field", { field: fieldName(column), option: label(row) });
     const errorKey = column.field.id ? fieldErrorKey(column.field.id) : null;
     const error = errorKey ? row.errors[errorKey] : undefined;
-    const describedBy = errorKey && error ? errorId(row, errorKey) : undefined;
+    const place = column.field.id ? `field:${column.field.id}` : null;
+    const pres = place ? presentationByRow.get(row.key) : undefined;
+    const presHere = pres && pres.target === place ? pres : undefined;
+    const presId = presentationErrorId(row, column.field.localKey);
+    const describedBy = errorKey && error ? errorId(row, errorKey) : presHere ? presId : undefined;
     const detail = column.detail;
+    const counterAdornment = column.editable && detail?.type === "Text" && presHere?.issue === "TitleTooLong"
+      ? titleCounterNode(presHere.titleLength) : undefined;
     return <div className="min-w-0 py-1.5">
       {column.editable && detail
-        ? <FieldValueControl field={detail} value={row.draft.fields?.[detail.id] ?? null} sourceItem={sourceItem} label={cellLabel} invalid={Boolean(error)}
-          describedBy={describedBy} disabled={row.pendingDelete} onChange={(value) => editor.edit(row.key, { fields: { [detail.id]: value } })} />
+        ? <FieldValueControl field={detail} value={row.draft.fields?.[detail.id] ?? null} sourceItem={sourceItem} label={cellLabel} invalid={Boolean(error || presHere)}
+          describedBy={describedBy} disabled={row.pendingDelete} adornment={counterAdornment} onChange={(value) => editor.edit(row.key, { fields: { [detail.id]: value } })} />
         : <LockedFieldValue reason={lockedReason} label={cellLabel} describedBy={describedBy} />}
       {errorKey ? fieldError(row, errorKey) : null}
+      {!error && presHere ? <span id={presId} role="alert" className="mt-1 block text-[0.75rem] text-[var(--peligro)]">{presHere.message}</span> : null}
     </div>;
+  };
+  const withReadPresentation = (row: CatalogRowView, place: string, content: ReactNode) => {
+    const pres = presentationByRow.get(row.key);
+    if (!pres || pres.target !== place) return content;
+    return <div>{content}<span role="alert" className="mt-0.5 block text-[0.75rem] text-[var(--peligro)]">{pres.message}</span></div>;
   };
   const fieldText = (row: CatalogRowView, column: CatalogFieldColumn) => column.detail
     ? <FieldValueText field={column.detail} value={row.draft.fields?.[column.detail.id] ?? null} sourceItem={sourceItem} /> : <EmptyValue />;
@@ -288,7 +337,7 @@ export function OptionsSection({ editor, editable, isNew, actions, onImport, row
   }));
   const readFieldColumns: EditableColumn<CatalogRowView>[] = shownColumns.map((column) => ({
     id: `field-${column.field.localKey}`, minWidth: "9rem", header: fieldName(column), type: numericColumn(column) ? "number" as const : undefined,
-    cell: (row: CatalogRowView) => fieldText(row, column),
+    cell: (row: CatalogRowView) => withReadPresentation(row, column.field.id ? `field:${column.field.id}` : "", fieldText(row, column)),
   }));
 
   const pageKeys = rows.filter((row) => !row.pendingDelete).map((row) => row.key);
@@ -296,9 +345,11 @@ export function OptionsSection({ editor, editable, isNew, actions, onImport, row
   const someChosen = pageKeys.some((key) => editor.selected.has(key));
   // Una nueva todavía no tiene número: «—» con EmptyValue, tenue y «Sin dato» para el lector (formatos).
   const number = (row: CatalogRowView) => row.number == null ? <EmptyValue /> : format.formatInteger(row.number);
-  const counter = (row: CatalogRowView) => <small className={cn("shrink-0 text-[0.71875rem] tabular-nums text-[var(--t3)]", row.draft.text.length > catalogLimits.itemText && "text-[var(--peligro)]")}>
-    {`${format.formatInteger(row.draft.text.length)}/${format.formatInteger(catalogLimits.itemText)}`}
-  </small>;
+  const counter = (row: CatalogRowView) => {
+    const pres = presentationByRow.get(row.key);
+    const length = pres?.target === "text" && pres.issue === "TitleTooLong" ? pres.titleLength : row.draft.text.length;
+    return titleCounterNode(length);
+  };
 
   const editableColumns: EditableColumn<CatalogRowView>[] = [
     { id: "select", width: "2.75rem", pinned: "left",
@@ -326,36 +377,42 @@ export function OptionsSection({ editor, editable, isNew, actions, onImport, row
   const readText = (row: CatalogRowView, content: ReactNode) => <span className={cn("break-words", muted(row) && "text-[var(--t3)]")}>{content}</span>;
   const readColumns: EditableColumn<CatalogRowView>[] = [
     { id: "number", width: "3.25rem", type: "number", header: "#", cell: number },
-    { id: "text", minWidth: "12rem", header: t("forms:catalog.columns.text"), cell: (row) => readText(row, row.draft.text) },
-    { id: "code", minWidth: "6rem", header: t("forms:catalog.columns.code"), cell: (row) => <span className={cn("font-mono", muted(row) && "text-[var(--t3)]")}>{row.draft.code}</span> },
-    ...(typed ? [{ id: "value", minWidth: "8rem", header: t("forms:catalog.columns.value"), type: valueType === "Date" ? undefined : "number" as const, cell: (row: CatalogRowView) => readText(row, row.draft.value) }] : []),
+    { id: "text", minWidth: "12rem", header: t("forms:catalog.columns.text"), cell: (row) => withReadPresentation(row, "text", readText(row, row.draft.text)) },
+    { id: "code", minWidth: "6rem", header: t("forms:catalog.columns.code"), cell: (row) => withReadPresentation(row, "code", <span className={cn("font-mono", muted(row) && "text-[var(--t3)]")}>{row.draft.code}</span>) },
+    ...(typed ? [{ id: "value", minWidth: "8rem", header: t("forms:catalog.columns.value"), type: valueType === "Date" ? undefined : "number" as const, cell: (row: CatalogRowView) => withReadPresentation(row, "value", readText(row, row.draft.value)) }] : []),
     ...readFieldColumns,
-    { id: "detail", minWidth: "12rem", header: t("forms:catalog.columns.detail"), cell: (row) => row.draft.detail.trim() ? readText(row, row.draft.detail) : <EmptyValue /> },
+    { id: "detail", minWidth: "12rem", header: t("forms:catalog.columns.detail"), cell: (row) => withReadPresentation(row, "detail", row.draft.detail.trim() ? readText(row, row.draft.detail) : <EmptyValue />) },
     // FRM-Catalogo, «De baja»: el Estado con su punto, verde o gris.
     { id: "status", width: "6.5rem", header: t("forms:catalog.columns.status"), cell: statusDot },
   ];
 
-  // M-FRM-Catalogo: cada opción con su número en un círculo y, debajo, «Código» y su valor (y el Estado de una de baja o por
-  // borrar) en columnas, el rótulo arriba del valor; todas en una tarjeta. Una por borrar lleva solo el ⋮.
+  // M-FRM-Catalogo: cada opción con su número en un círculo y, debajo, «Código», los campos, «Detalle» (KAN-180) y el Estado de
+  // una de baja o por borrar, en columnas, el rótulo arriba del valor; si no entra en WhatsApp, en rojo con su aviso (KAN-173).
   const datum = (key: string, name: ReactNode, value: ReactNode) => <div key={key} className="min-w-0">
     <dt className="text-[var(--t3)]">{name}</dt><dd className="break-words">{value}</dd>
   </div>;
   const phoneList = <ul className="overflow-hidden rounded-[0.875rem] bg-[var(--superficie)] shadow-[0_0_0_1px_var(--borde)]">
-    {rows.map((row) => { const doubt = rowReview?.(row); return <li key={row.key} className="flex flex-col gap-1.5 border-t border-[var(--borde)] py-3 pr-2 pl-3.5 first:border-t-0">
-      <div className="flex items-center gap-3">
-        <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--s3)] text-[0.75rem] font-semibold text-[var(--t2)] tabular-nums">{number(row)}</span>
-        <span className={cn("min-w-0 flex-1 text-[0.9375rem] font-medium", muted(row) && "text-[var(--t3)]")}>{row.draft.text || t("forms:catalog.newOption")}{doubt ? <span className="ml-2 align-[1px]">{doubt.adornment}</span> : null}</span>
-        {editable ? actionsOf(row, true) : null}
-      </div>
-      {doubt?.warning ? <span role="status" className="ml-9 text-[0.8125rem] text-[var(--alerta)]">{doubt.warning}</span> : null}
-      <dl className="ml-9 grid grid-cols-2 gap-x-3 gap-y-1.5 text-[0.8125rem] leading-snug">
-        {datum("code", t("forms:catalog.columns.code"), row.draft.code || t("forms:catalog.noCode"))}
-        {typed ? datum("value", t("forms:catalog.columns.value"), row.draft.value) : null}
-        {shownColumns.map((column) => <Fragment key={column.field.localKey}>{datum(column.field.localKey, fieldName(column), fieldText(row, column))}</Fragment>)}
-        {muted(row) ? datum("status", t("forms:catalog.columns.status"), statusDot(row)) : null}
-      </dl>
-      {fieldError(row, "row")}
-    </li>; })}
+    {rows.map((row) => {
+      const doubt = rowReview?.(row);
+      const pres = presentationByRow.get(row.key);
+      return <li key={row.key} className={cn("flex flex-col gap-1.5 border-t border-[var(--borde)] py-3 pr-2 pl-3.5 first:border-t-0", pres && "bg-[var(--peligro-t)]")}>
+        <div className="flex items-center gap-3">
+          <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--s3)] text-[0.75rem] font-semibold text-[var(--t2)] tabular-nums">{number(row)}</span>
+          <span className={cn("min-w-0 flex-1 text-[0.9375rem] font-medium", muted(row) && "text-[var(--t3)]")}>{row.draft.text || t("forms:catalog.newOption")}{doubt ? <span className="ml-2 align-[1px]">{doubt.adornment}</span> : null}</span>
+          {editable ? actionsOf(row, true) : null}
+        </div>
+        {doubt?.warning ? <span role="status" className="ml-9 text-[0.8125rem] text-[var(--alerta)]">{doubt.warning}</span> : null}
+        <dl className="ml-9 grid grid-cols-2 gap-x-3 gap-y-1.5 text-[0.8125rem] leading-snug">
+          {datum("code", t("forms:catalog.columns.code"), row.draft.code || t("forms:catalog.noCode"))}
+          {typed ? datum("value", t("forms:catalog.columns.value"), row.draft.value) : null}
+          {shownColumns.map((column) => <Fragment key={column.field.localKey}>{datum(column.field.localKey, fieldName(column), fieldText(row, column))}</Fragment>)}
+          {row.draft.detail.trim() ? datum("detail", t("forms:catalog.columns.detail"), row.draft.detail) : null}
+          {muted(row) ? datum("status", t("forms:catalog.columns.status"), statusDot(row)) : null}
+        </dl>
+        {pres ? <span role="alert" className="ml-9 text-[0.8125rem] leading-snug text-[var(--peligro-tx)]">{pres.message}</span> : null}
+        {fieldError(row, "row")}
+      </li>;
+    })}
   </ul>;
 
   const empty = rows.length === 0;

@@ -7,22 +7,23 @@ import { LockIcon } from "@/shared/ui/icons";
 import { Input } from "@/shared/ui/input";
 import { Picker } from "@/shared/ui/Picker";
 import type { FormCatalogFieldType } from "../../api/types";
-import { useFieldName, type CatalogFieldEditing } from "../../hooks/useCatalogFieldsDialog";
-import { catalogFieldLimits, catalogFieldTypes, fieldUsingKey, keyStartsWell, rangeValueType, type CatalogFieldDraft } from "../../lib/catalogFields";
-import { readValue } from "../../lib/catalogValues";
+import type { CatalogFieldEditing } from "../../hooks/useCatalogFieldsDialog";
+import {
+  catalogFieldLimits, catalogFieldTypes, fieldLiveErrors, rangeValueType, type CatalogFieldDraft, type CatalogFieldErrors,
+} from "../../lib/catalogFields";
 import { CatalogCombo } from "./CatalogCombo";
 import { OptionField } from "./OptionsDialog";
 
+const noRemovedKeys: readonly string[] = [];
+
 /** Debajo del tipo: el largo de un texto, el rango de un número o una fecha, o el catálogo de «De un catálogo». */
-function FieldTypeDetail({ field, catalogId, edit }: { field: CatalogFieldDraft; catalogId: string | null; edit: CatalogFieldEditing["edit"] }) {
+function FieldTypeDetail({ field, catalogId, edit, liveErrors }: {
+  field: CatalogFieldDraft; catalogId: string | null; edit: CatalogFieldEditing["edit"]; liveErrors: CatalogFieldErrors;
+}) {
   const { t } = useTranslation("forms");
-  const format = useFormat();
   const valueType = rangeValueType(field.type);
   if (field.type === "Text") {
-    const length = Number(field.maxLength);
-    const lengthError = field.maxLength && (length < catalogFieldLimits.minLength || length > catalogFieldLimits.maxLength)
-      ? t("forms:catalog.fieldsDialog.lengthRange", { min: format.formatInteger(catalogFieldLimits.minLength), max: format.formatInteger(catalogFieldLimits.maxLength) }) : undefined;
-    return <OptionField label={t("forms:catalog.fieldsDialog.labels.length")} error={lengthError} below>
+    return <OptionField label={t("forms:catalog.fieldsDialog.labels.length")} error={field.errors?.length ?? liveErrors.length} below>
       {(control) => <span className="flex min-h-9 items-center gap-2 text-[0.8125rem] text-[var(--t2)]">
         <span aria-hidden="true">{t("forms:catalog.fieldsDialog.upTo")}</span>
         <Input {...control} value={field.maxLength} inputMode="numeric" autoComplete="off" maxLength={String(catalogFieldLimits.maxLength).length}
@@ -33,9 +34,8 @@ function FieldTypeDetail({ field, catalogId, edit }: { field: CatalogFieldDraft;
     </OptionField>;
   }
   if (valueType) {
-    const error = [field.min, field.max].map((input) => input.trim() ? readValue(input, valueType, format, t).error : undefined).find(Boolean);
     const date = valueType === "Date";
-    return <OptionField label={t("forms:catalog.fieldsDialog.labels.range")} error={error} below>
+    return <OptionField label={t("forms:catalog.fieldsDialog.labels.range")} error={field.errors?.range ?? liveErrors.range} below>
       {(control) => <span className="flex min-h-9 flex-wrap items-center gap-2 text-[0.8125rem] text-[var(--t2)]">
         <span aria-hidden="true">{t("forms:catalog.fieldsDialog.from")}</span>
         <Input {...control} aria-label={t("forms:catalog.fieldsDialog.min")} value={field.min} autoComplete="off" inputMode={date ? undefined : "decimal"}
@@ -47,8 +47,8 @@ function FieldTypeDetail({ field, catalogId, edit }: { field: CatalogFieldDraft;
       </span>}
     </OptionField>;
   }
-  if (field.type === "Catalog") return <OptionField label={t("forms:catalog.fieldsDialog.labels.catalog")} required below>
-    {(control) => <CatalogCombo id={control.id} describedBy={control["aria-describedby"]} value={field.sourceCatalogId} valueName={field.sourceCatalogName}
+  if (field.type === "Catalog") return <OptionField label={t("forms:catalog.fieldsDialog.labels.catalog")} required error={field.errors?.catalog} below>
+    {(control) => <CatalogCombo id={control.id} invalid={control["aria-invalid"]} describedBy={control["aria-describedby"]} value={field.sourceCatalogId} valueName={field.sourceCatalogName}
       except={catalogId ? { id: catalogId, reason: t("forms:catalog.fieldsDialog.sameCatalog") } : undefined}
       onChange={(catalog) => edit(field, { sourceCatalogId: catalog.id, sourceCatalogName: catalog.name })} />}
   </OptionField>;
@@ -57,21 +57,20 @@ function FieldTypeDetail({ field, catalogId, edit }: { field: CatalogFieldDraft;
 
 /**
  * Un campo en el modal, para editar: su nombre, su clave (que nace del nombre y, guardada, queda con su candado, 130), su tipo con
- * el largo, el rango o el catálogo debajo, y sus reglas. Lo que rechazó el servidor va en su parte.
+ * el largo, el rango o el catálogo debajo, y sus reglas. Lo que rechazó el servidor o frenó la pantalla va en su parte.
  */
-export function CatalogFieldForm({ field, list, catalogId, editing }: {
+export function CatalogFieldForm({ field, list, removedKeys = noRemovedKeys, catalogId, editing }: {
   field: CatalogFieldDraft;
   /** Los campos del modal: la clave no puede repetir la de otro. */
   list: readonly CatalogFieldDraft[];
+  removedKeys?: readonly string[];
   catalogId: string | null;
   editing: CatalogFieldEditing;
 }) {
   const { t } = useTranslation("forms");
   const format = useFormat();
-  const fieldName = useFieldName();
-  const duplicate = fieldUsingKey(list, field);
-  const keyError = field.errors?.key ?? (duplicate ? t("forms:catalog.fieldsDialog.keyDuplicate", { name: fieldName(duplicate) })
-    : field.id === null && field.key && !keyStartsWell(field.key) ? t("forms:catalog.fieldsDialog.keyStart") : undefined);
+  const live = fieldLiveErrors(field, { list, removedKeys, catalogId, format, t });
+  const keyError = field.errors?.key ?? live.key;
   return <>
     {field.errors?.row ? <div className="md:px-5 md:pt-2.5"><p role="alert" className="text-[0.78125rem] text-[var(--peligro)]">{field.errors.row}</p></div> : null}
     <OptionField label={t("forms:catalog.fieldsDialog.labels.name")} required error={field.errors?.name}>
@@ -95,7 +94,7 @@ export function CatalogFieldForm({ field, list, catalogId, editing }: {
         value={field.type} onChange={(type) => editing.editType(field, type as FormCatalogFieldType)}
         options={catalogFieldTypes.map((type) => ({ value: type, label: format.formatEnum("FormCatalogFieldType", type) }))} />}
     </OptionField>
-    <FieldTypeDetail field={field} catalogId={catalogId} edit={editing.edit} />
+    <FieldTypeDetail field={field} catalogId={catalogId} edit={editing.edit} liveErrors={live} />
     <OptionField label={t("forms:catalog.fieldsDialog.labels.rules")} error={field.errors?.required}>
       {(control) => <span role="group" aria-labelledby={`${control.id}-label`} className="flex flex-wrap items-center gap-x-3">
         <CheckboxField label={t("forms:catalog.fieldsDialog.required")} checked={field.required} onCheckedChange={(required) => editing.edit(field, { required })}

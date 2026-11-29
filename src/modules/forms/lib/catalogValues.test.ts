@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { createFormatters } from "@/shared/format/formatters";
 import type { FormatState } from "@/shared/format/useFormat";
 import { referenceDataFixture } from "@/test/mocks/handlers";
-import { codeFromText, displayValue, editableValue, sameText, uniqueCode } from "./catalogValues";
+import { codeFromText, compareCanonicalDecimals, displayValue, editableValue, sameText, uniqueCode } from "./catalogValues";
 
 // Los números los formatea shared/format, el de verdad; la fecha, una marca para ver que pasa por formatDate.
 const esAR = {
@@ -38,8 +38,26 @@ describe("los valores y los códigos de un catálogo", () => {
     expect(editableValue("2500.5", "DecimalNumber", esAR)).toBe("2500,5");
   });
 
-  it("dos textos son el mismo sin mirar mayúsculas ni espacios de los costados", () => {
+  it("dos textos son el mismo sin mirar mayúsculas, espacios, acentos descompuestos ni navegador en turco (KAN-183)", () => {
     expect(sameText(" Venta ", "venta")).toBe(true);
     expect(sameText("Venta", "Ventas")).toBe(false);
+    expect(sameText("ÁREA", "A\u0301REA")).toBe(true);
+    expect(sameText("Ámbito", "a\u0301mbito")).toBe(true);
+    const turkish = vi.spyOn(String.prototype, "toLocaleLowerCase").mockImplementation(function (this: string) {
+      return this.replaceAll("I", "ı").toLowerCase();
+    });
+    try {
+      expect(sameText("CODIGO", "codigo")).toBe(true);
+    } finally {
+      turkish.mockRestore();
+    }
+  });
+
+  it("compara decimales canónicos con signos, ceros y más de 15 dígitos sin pasar por Number (KAN-181)", () => {
+    expect(compareCanonicalDecimals("10", "5")).toBe(1);
+    expect(compareCanonicalDecimals("-10", "-5")).toBe(-1);
+    expect(compareCanonicalDecimals("1.50", "1.5")).toBe(0);
+    expect(compareCanonicalDecimals("-0.0", "0")).toBe(0);
+    expect(compareCanonicalDecimals("9007199254740993", "9007199254740992")).toBe(1);
   });
 });

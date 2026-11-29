@@ -1,4 +1,5 @@
 import { ApiError } from "@/shared/api/ApiError";
+import { isConcurrencyConflict } from "@/shared/api/errorMessage";
 import type { FormCatalogInvalidRow } from "./api/types";
 
 /// Dónde va un rechazo del back en el editor de un catálogo: un dato de la ficha, una columna de una opción, la fila
@@ -8,7 +9,7 @@ import type { FormCatalogInvalidRow } from "./api/types";
 /// el origen equivocado, el tope de opciones, una importación en curso, una fuente en uso) va en la franja de la página o
 /// del diálogo.
 export type CatalogErrorField = "name" | "description" | "code" | "text" | "detail" | "value" | "row" | "condition" | "sample" | "file"
-  | "fields" | "field" | "fieldValue" | "presentation";
+  | "fields" | "field" | "fieldValue" | "presentation" | "sort";
 
 /// «Errores y sus textos» de las specs de la E12 y la E13: cada código con su campo.
 const fields: Readonly<Record<string, CatalogErrorField>> = {
@@ -44,7 +45,7 @@ export function catalogErrorField(error: unknown): CatalogErrorField | null {
 /// Solo `General.ConcurrencyConflict` pone el editor en conflicto (lado a lado, 138); los demás 409 dicen lo suyo, también
 /// `SourceInUse`, que se corrige quitando los campos que lo usan (E13).
 export function isCatalogConflict(error: unknown): boolean {
-  return error instanceof ApiError && error.code === "General.ConcurrencyConflict";
+  return isConcurrencyConflict(error);
 }
 
 /// La lista del pedido a la que apunta un error: el índice es el de lo que se mandó, no el de la fila en la tabla.
@@ -71,10 +72,14 @@ const itemFieldKey = /^items(?:\[(\d+)\]|\.(\d+))\.fields\.([^.[\]]+)$/;
 // Un campo del modal (E13): `fields.2` o `fields.2.key`, con el índice de la lista de campos que se mandó.
 const fieldKey = /^fields(?:\[(\d+)\]|\.(\d+))(?:\.(\w+))?$/;
 const presentationKey = /^presentation(?:\..+)?$/;
+const sortKey = /^sort(?:\..+)?$/;
+// El orden de los filtros de un catálogo de Miembros o Clientes (`FormCatalogFiltersPolicy`) también se llama `sort`, pero con
+// este código: no tiene franja del orden pendiente y va en la franja de la página, como `detail` y `sourceVersion` (KAN-171).
+const filtersInvalidCode = "Forms.Catalog.FiltersInvalid";
 const rowKey = /^(deleteItems|moves)(?:\[(\d+)\]|\.(\d+))$/;
 const conditionKey = /^(?:filters\.)?conditions(?:\[(\d+)\]|\.(\d+))(?:\..+)?$/;
 
-function fieldOf(key: string): Omit<CatalogFieldError, "message"> | null {
+function fieldOf(key: string, code: string | undefined): Omit<CatalogFieldError, "message"> | null {
   const item = itemKey.exec(key);
   if (item) return { list: "items", index: Number(item[1] ?? item[2]), field: (item[3] as CatalogErrorField | undefined) ?? "row" };
   const itemField = itemFieldKey.exec(key);
@@ -82,6 +87,7 @@ function fieldOf(key: string): Omit<CatalogFieldError, "message"> | null {
   const field = fieldKey.exec(key);
   if (field) return { list: "fields", index: Number(field[1] ?? field[2]), field: "field", ...(field[3] ? { part: field[3] } : {}) };
   if (presentationKey.test(key)) return { list: null, index: null, field: "presentation" };
+  if (sortKey.test(key)) return code === filtersInvalidCode ? null : { list: null, index: null, field: "sort" };
   const row = rowKey.exec(key);
   if (row) return { list: row[1] as CatalogErrorList, index: Number(row[2] ?? row[3]), field: "row" };
   const condition = conditionKey.exec(key);
@@ -96,7 +102,7 @@ function fieldOf(key: string): Omit<CatalogFieldError, "message"> | null {
 export function catalogFieldErrors(error: unknown): CatalogFieldError[] {
   if (!(error instanceof ApiError) || !error.errors) return [];
   return Object.entries(error.errors).flatMap(([key, messages]) => {
-    const target = fieldOf(key);
+    const target = fieldOf(key, error.code);
     const message = messages[0];
     return target && message ? [{ ...target, message }] : [];
   });

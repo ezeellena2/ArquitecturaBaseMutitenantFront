@@ -1,11 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
 import { createFormatters } from "@/shared/format/formatters";
+import { parseDecimalText } from "@/shared/format/parsers";
 import type { FormatState } from "@/shared/format/useFormat";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 import type { FormCatalogFieldDetail } from "../api/types";
 import {
-  fieldInPresentation, fieldInputsOf, fieldUsingKey, freeKey, keyFromName, newFieldDraft, sameFieldsDraft, savedFieldsAfter, sortAfterFields, sortKindOf,
-  sortOrderKey, typedKey, type CatalogFieldDraft,
+  checkCatalogFields, fieldInPresentation, fieldInputsOf, fieldUsingKey, freeKey, isReservedFieldKey, keyFromName, newFieldDraft, removedFieldKeysOf,
+  sameFieldsDraft, savedFieldsAfter, sortAfterFields, sortableFieldsOf, sortKindOf, sortOrderKey, typedKey, validateCatalogField,
+  type CatalogFieldDraft,
 } from "./catalogFields";
 
 const field = (id: string | null, key: string, name = key): CatalogFieldDraft => ({ ...newFieldDraft(), localKey: id ?? `local-${key}`, id, key, name });
@@ -84,8 +86,13 @@ describe("catalogFields", () => {
   });
 
   // E13 · F5: lo que viaja en el PUT o el POST, y cómo queda la ficha guardada mientras se relee.
-  const esAR = { ...createFormatters({ referenceData: referenceDataFixture("es-AR"), culture: "es-AR", timeZone: "UTC", translate: (key: string) => key }),
-    isLoading: false } as unknown as FormatState;
+  const referenceData = referenceDataFixture("es-AR");
+  const profile = referenceData.cultures.find((culture) => culture.code === "es-AR")!;
+  const esAR = {
+    ...createFormatters({ referenceData, culture: "es-AR", timeZone: "UTC", translate: (key: string) => key }),
+    isLoading: false,
+    parseDecimalText: (input: string) => parseDecimalText(input, profile),
+  } as unknown as FormatState;
   const t = (key: string) => key;
 
   it("la lista entera viaja en su orden: el guardado por su id, el nuevo por su id local; el largo, el rango y la fuente, solo en su tipo", () => {
@@ -109,5 +116,79 @@ describe("catalogFields", () => {
       [{ localId: "l-1", fieldId: "f-cuit" }], saved, () => null);
     expect(after.map((item) => [item.id, item.name, item.isActive, item.valuesCount])).toEqual([
       ["f-plazo", "Plazo de pago", true, 7], ["f-cuit", "CUIT", true, 0], ["f-viejo", "Viejo", false, 2]]);
+  });
+
+  it("suma en las claves quitadas los inactivos y los guardados sacados del borrador, sin reservar «active» todavía (KAN-174)", () => {
+    const saved: FormCatalogFieldDetail[] = [
+      { id: "f-cuit", key: "cuit", name: "CUIT", type: "Text", required: false, unique: false, isActive: true, valuesCount: 0 },
+      { id: "f-zona", key: "zona", name: "Zona", type: "Text", required: false, unique: false, isActive: true, valuesCount: 0 },
+      { id: "f-rubro", key: "rubro", name: "Rubro", type: "Text", required: false, unique: false, isActive: false, valuesCount: 0 },
+    ];
+    const removed = removedFieldKeysOf(saved, [field("f-cuit", "cuit", "CUIT")]);
+    expect(removed).toEqual(["zona", "rubro"]);
+    expect(freeKey("zona", removed)).toBe("zona_2");
+    expect(isReservedFieldKey("code")).toBe(true);
+    expect(isReservedFieldKey("active")).toBe(false);
+  });
+
+  it("arma los campos ordenables con los guardados que siguen en el borrador y su tipo nuevo (KAN-171)", () => {
+    const saved: FormCatalogFieldDetail[] = [
+      { id: "f-cuit", key: "cuit", name: "CUIT", type: "Text", required: false, unique: false, isActive: true, valuesCount: 0 },
+      { id: "f-zona", key: "zona", name: "Zona", type: "Catalog", required: false, unique: false, isActive: true, valuesCount: 0 },
+      { id: "f-plazo", key: "plazo", name: "Plazo", type: "Text", required: false, unique: false, isActive: true, valuesCount: 0 },
+    ];
+    const draft = {
+      fields: [
+        field("f-cuit", "cuit", "CUIT"),
+        { ...field("f-plazo", "plazo", "Plazo de pago"), type: "WholeNumber" as const },
+        field(null, "nuevo", "Nuevo"),
+      ],
+      confirmedRemovals: [],
+    };
+    expect(sortableFieldsOf(draft, saved)).toEqual([
+      { id: "f-cuit", name: "CUIT", type: "Text", isActive: true },
+      { id: "f-plazo", name: "Plazo de pago", type: "WholeNumber", isActive: true },
+    ]);
+  });
+
+  it("valida fuente obligatoria, largo 1–300, mínimo mayor que máximo y claves reservadas o quitadas (KAN-181 y KAN-174)", () => {
+    const ctx = { list: [] as CatalogFieldDraft[], removedKeys: ["zona"], catalogId: "c-propio", format: esAR, t };
+    expect(validateCatalogField({ ...field(null, "zona_2", "Zona"), type: "Catalog" }, ctx).catalog)
+      .toBe("forms:catalog.fieldsDialog.catalogRequired");
+    expect(validateCatalogField({ ...field(null, "obs", "Obs"), maxLength: "400" }, ctx).length)
+      .toBe("forms:catalog.fieldsDialog.lengthRange");
+    expect(validateCatalogField({ ...field(null, "plazo", "Plazo"), type: "WholeNumber", min: "10", max: "5" }, ctx).range)
+      .toBe("forms:catalog.fieldsDialog.rangeOrder");
+    expect(validateCatalogField({ ...field(null, "code", "Código") }, ctx).key)
+      .toBe("forms:catalog.fieldsDialog.keyReserved");
+    expect(validateCatalogField({ ...field(null, "zona", "Zona") }, ctx).key)
+      .toBe("forms:catalog.fieldsDialog.keyRemoved");
+  });
+
+  it("en un catálogo nuevo, sin id, un campo «De un catálogo» sin elegir dice que falta, no que es este catálogo (KAN-181)", () => {
+    const ctx = { list: [] as CatalogFieldDraft[], removedKeys: [], catalogId: null, format: esAR, t };
+    const region = { ...field(null, "region", "Región"), type: "Catalog" as const };
+    expect(validateCatalogField(region, ctx).catalog).toBe("forms:catalog.fieldsDialog.catalogRequired");
+    expect(validateCatalogField({ ...region, sourceCatalogId: "c-zonas" }, ctx).catalog).toBeUndefined();
+    expect(validateCatalogField({ ...region, sourceCatalogId: "c-propio" }, { ...ctx, catalogId: "c-propio" }).catalog)
+      .toBe("forms:catalog.fieldsDialog.sameCatalog");
+  });
+
+  it("un campo nuevo sin nombre dice solo que falta el nombre: la clave nace de él; escrita a mano y borrada, pide la clave", () => {
+    const ctx = { list: [] as CatalogFieldDraft[], removedKeys: [], catalogId: "c-propio", format: esAR, t };
+    expect(validateCatalogField({ ...newFieldDraft(), unique: true }, ctx)).toEqual({ name: "forms:catalog.fieldsDialog.nameRequired" });
+    expect(validateCatalogField({ ...newFieldDraft(), name: "Rubro", keyEdited: true }, ctx).key).toBe("forms:catalog.fieldsDialog.keyRequired");
+  });
+
+  // «Listo» y el respaldo de «Guardar cambios» guardan en el campo solo lo que se ve al tocar el botón; lo que depende de otro
+  // campo (la clave repetida) se recalcula al dibujarlo, así no queda fijo cuando se corrige del otro lado (KAN-181).
+  it("checkCatalogFields descarta los nuevos en blanco, dice el primero que frena y guarda solo lo que falta, sin pisar al servidor", () => {
+    const ctx = { removedKeys: [], catalogId: "c-propio", format: esAR, t };
+    const rubro = field(null, "rubro", "Rubro"), otro = field(null, "rubro", "Rubro");
+    const sinNombre = { ...field(null, "", ""), localKey: "local-sin", unique: true, errors: { type: "Del servidor." } };
+    const checked = checkCatalogFields([rubro, { ...otro, localKey: "local-otro" }, sinNombre, newFieldDraft()], ctx);
+    expect(checked.first).toEqual({ localKey: "local-rubro", part: "key", message: "forms:catalog.fieldsDialog.keyDuplicate" });
+    expect(checked.fields.map((item) => item.errors)).toEqual([undefined, undefined, { type: "Del servidor.", name: "forms:catalog.fieldsDialog.nameRequired" }]);
+    expect(checkCatalogFields([rubro], ctx)).toEqual({ fields: [rubro], first: null });
   });
 });

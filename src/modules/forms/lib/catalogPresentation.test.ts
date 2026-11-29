@@ -4,7 +4,9 @@ import { parseDecimalText } from "@/shared/format/parsers";
 import type { FormatState } from "@/shared/format/useFormat";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 import type { FormCatalogItemRow } from "../api/types";
-import { buildPresentation, draftPlaceText, normalizePresentation, orderedPlaces, placeKeys, savedPlaceText, type PresentationSource } from "./catalogPresentation";
+import {
+  buildPresentation, draftPlaceText, normalizePresentation, orderedPlaces, placeKeys, presentationMarkOf, savedPlaceText, type PresentationSource,
+} from "./catalogPresentation";
 
 // Los números y el «Sí» los formatea y los lee shared/format, el de verdad; la fecha, una marca para ver que pasa por formatDate.
 const referenceData = referenceDataFixture("es-AR");
@@ -70,6 +72,36 @@ describe("la presentación de un catálogo en WhatsApp (E13)", () => {
       .toBe("15.000 · Capital · Sí");
     expect(buildPresentation({ title: ["text"], description: ["field:f-plazo"] },
       draftPlaceText({ ...draft, fields: { "f-plazo": "1.500" } }, source, esAR)).description).toBe("1.500");
+  });
+
+  // KAN-173: qué opción de la tabla se marca y dónde. Lo que no va a WhatsApp no se marca, ni una nueva antes de intentar guardar.
+  it("presentationMarkOf marca la opción que no entra en el primer lugar a la vista, con el largo del título", () => {
+    const long = "Aceros y perfiles laminados para estructuras";
+    const draft = { code: "ACE", text: "Aceros Rosario", detail: long, value: "", isActive: true, fields: { "f-cuit": "30-71234567-1" } };
+    const input = { presentation: { title: ["field:f-cuit", "detail"], description: [] }, source, format: esAR, attempted: false, shownFieldIds: ["f-cuit"] };
+    const saved = { isNew: false, pendingDelete: false, draft };
+    expect(presentationMarkOf(saved, undefined, input)).toEqual({ issue: "TitleTooLong", target: "field:f-cuit", titleLength: 13 + 3 + long.length });
+    // Con «CUIT» oculta en «Columnas», el aviso va al detalle.
+    expect(presentationMarkOf(saved, undefined, { ...input, shownFieldIds: [] })?.target).toBe("detail");
+    // Lo que marcó el servidor manda mientras la opción sigue como se leyó.
+    expect(presentationMarkOf(saved, null, input)).toBeNull();
+    expect(presentationMarkOf({ ...saved, pendingDelete: true }, undefined, input)).toBeNull();
+    expect(presentationMarkOf({ ...saved, draft: { ...draft, isActive: false } }, "TitleTooLong", input)).toBeNull();
+    // Una nueva, recién después de intentar guardar; una sin nada escrito, nunca.
+    expect(presentationMarkOf({ ...saved, isNew: true }, undefined, input)).toBeNull();
+    expect(presentationMarkOf({ ...saved, isNew: true }, undefined, { ...input, attempted: true })?.issue).toBe("TitleTooLong");
+    const blank = { code: "", text: "", detail: "", value: "", isActive: true, fields: {} };
+    expect(presentationMarkOf({ isNew: true, pendingDelete: false, draft: blank }, undefined, { ...input, attempted: true })).toBeNull();
+    // Con el título por defecto no se mide: siempre entra.
+    expect(presentationMarkOf(saved, undefined, { ...input, presentation: { title: ["text"], description: ["detail"] } })).toBeNull();
+  });
+
+  it("presentationMarkOf no dice «El título queda vacío.» mientras se lee la opción de la fuente de un campo «De un catálogo»", () => {
+    const draft = { code: "", text: "", detail: "", value: "", isActive: true, fields: { "f-zona": "z-norte" } };
+    const input = { presentation: { title: ["field:f-zona"], description: [] }, source, format: esAR, attempted: true, shownFieldIds: ["f-zona"] };
+    expect(presentationMarkOf({ isNew: false, pendingDelete: false, draft }, undefined, input)).toBeNull();
+    expect(presentationMarkOf({ isNew: false, pendingDelete: false, draft: { ...draft, fields: {} } }, undefined, input))
+      .toEqual({ issue: "TitleEmpty", target: "field:f-zona", titleLength: 0 });
   });
 
   it("sin los campos que ya no están, y el título nunca vacío: vuelve al texto, como el servidor", () => {

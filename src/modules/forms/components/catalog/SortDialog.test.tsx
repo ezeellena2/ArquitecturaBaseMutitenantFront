@@ -8,6 +8,7 @@ import { choose, pickerName } from "@/test/picker";
 import { renderWithProviders } from "@/test/utils/renderWithProviders";
 import type { FormCatalogFieldDetail, FormCatalogItemSortInput, FormCatalogResponse } from "../../api/types";
 import { useCatalogDraft } from "../../hooks/useCatalogDraft";
+import { sortableFieldsOf } from "../../lib/catalogFields";
 import { withoutFields } from "../../test/support";
 import { SortDialog } from "./SortDialog";
 
@@ -64,5 +65,28 @@ describe("SortDialog con campos (FRM-Catalogo-Ordenar-13, 224)", () => {
     expect(result.current.fieldsDirty).toBe(true);
     act(() => result.current.setFields({ ...result.current.fields, fields: result.current.fields.fields.filter((field) => field.id !== "f-plazo") }));
     expect(result.current.sort).toBeNull();
+  });
+
+  it("no ofrece un campo quitado en el borrador y usa el tipo cambiado sin guardar (KAN-171)", async () => {
+    const saved = [detail("f-cuit", "CUIT", "Text"), detail("f-zona", "Zona", "Catalog"), detail("f-plazo", "Plazo de pago", "Text")];
+    const catalog: FormCatalogResponse = {
+      id: "c-proveedores", name: "Proveedores", source: "Manual", valueType: "Text", isActive: true, usable: true, canManage: true,
+      itemCounts: { total: 0, active: 0 }, modifiedAtUtc: "2026-11-20T13:00:00Z", version: 3, ...withoutFields(), fields: saved,
+    };
+    const client = createQueryClient({ queries: { retry: false } });
+    const wrapper = ({ children }: { children: ReactNode }) => <AppProviders client={client}>{children}</AppProviders>;
+    const { result } = renderHook(() => useCatalogDraft({ pageRows: [], extraRows: [], saved: catalog, valueType: "Text" }), { wrapper });
+    act(() => result.current.setFields({
+      fields: result.current.fields.fields
+        .filter((field) => field.id !== "f-zona")
+        .map((field) => field.id === "f-plazo" ? { ...field, type: "WholeNumber" } : field),
+      confirmedRemovals: [],
+    }));
+    const user = userEvent.setup();
+    renderWithProviders(<SortDialog open initial={null} fields={sortableFieldsOf(result.current.fields, saved)} onOpenChange={() => {}} onSort={() => {}} />);
+    await user.click(screen.getByRole("button", { name: pickerName("Columna") }));
+    expect(screen.getAllByRole("option").map((option) => option.textContent)).toEqual(["Texto", "Código", "CUIT", "Plazo de pago"]);
+    await user.click(screen.getByRole("option", { name: "Plazo de pago" }));
+    expect(orderOf()).toHaveAccessibleName("Orden De menor a mayor");
   });
 });

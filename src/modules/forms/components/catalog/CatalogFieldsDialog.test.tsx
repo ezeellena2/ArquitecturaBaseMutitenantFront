@@ -257,6 +257,111 @@ describe("CatalogFieldsDialog (FRM-Catalogo-Campos)", () => {
     expect(result.done[0]!.fields[0]).toMatchObject({ type: "WholeNumber", maxLength: "", min: "0", max: "365" });
   });
 
+  it("quitar un campo guardado y agregar otro con su nombre usa «_2», y escribir una clave reservada o quitada frena «Listo» (KAN-174)", async () => {
+    const { user, result } = mount();
+    await user.click(within(items()[1]!).getAllByRole("button")[0]!);
+    await user.click(within(dialog()).getByRole("button", { name: "Quitar campo" }));
+    await user.click(within(screen.getByRole("alertdialog", { name: "Quitar «Zona»" })).getByRole("button", { name: "Quitar el campo" }));
+    await user.click(within(dialog()).getByRole("button", { name: "Agregar campo" }));
+    await user.paste("Zona");
+    expect(textbox("Clave")).toHaveValue("zona_2");
+
+    await user.tripleClick(textbox("Clave"));
+    await user.paste("code");
+    expect(within(dialog()).getByRole("alert")).toHaveTextContent("Esa clave está reservada.");
+    await user.click(within(dialog()).getByRole("button", { name: "Listo" }));
+    expect(result.closed).toBe(0);
+
+    await user.tripleClick(textbox("Clave"));
+    await user.paste("zona");
+    expect(within(dialog()).getByRole("alert")).toHaveTextContent("Ya la usó un campo quitado.");
+    await user.click(within(dialog()).getByRole("button", { name: "Listo" }));
+    expect(result.closed).toBe(0);
+
+    await user.clear(textbox("Clave"));
+    expect(textbox("Clave")).toHaveValue("zona_2");
+    await user.click(within(dialog()).getByRole("button", { name: "Listo" }));
+    expect(result.done[0]!.fields.map((field) => field.key)).toEqual(["cuit", "zona_2"]);
+  });
+
+  it("frena «Listo» y enfoca el campo si falta el catálogo, el largo sale de 1–300 o el mínimo supera al máximo (KAN-181)", async () => {
+    const { user, result } = mount();
+    await user.click(within(dialog()).getByRole("button", { name: "Agregar campo" }));
+    await user.paste("Región");
+    await user.click(within(dialog()).getByRole("button", { name: pickerName("Tipo") }));
+    await user.click(await screen.findByRole("option", { name: "De un catálogo" }));
+    await user.click(within(dialog()).getByRole("button", { name: "Listo" }));
+    expect(result.closed).toBe(0);
+    const combo = within(dialog()).getByRole("button", { name: pickerName("Catálogo") });
+    expect(combo).toHaveAttribute("aria-invalid", "true");
+    expect(combo).toHaveFocus();
+    expect(within(dialog()).getByRole("alert")).toHaveTextContent("Elegí un catálogo.");
+
+    await user.click(within(dialog()).getByRole("button", { name: pickerName("Tipo") }));
+    await user.click(await screen.findByRole("option", { name: "Número entero" }));
+    await user.click(textbox("Desde"));
+    await user.paste("10");
+    await user.click(textbox("Hasta"));
+    await user.paste("5");
+    expect(within(dialog()).getByRole("alert")).toHaveTextContent("El mínimo no puede ser mayor que el máximo.");
+    await user.click(within(dialog()).getByRole("button", { name: "Listo" }));
+    expect(result.closed).toBe(0);
+
+    await user.click(within(dialog()).getByRole("button", { name: pickerName("Tipo") }));
+    await user.click(await screen.findByRole("option", { name: "Texto" }));
+    await user.click(textbox("Largo"));
+    await user.paste("400");
+    expect(within(dialog()).getByRole("alert")).toHaveTextContent("Puede ir de 1 a 300.");
+    await user.click(within(dialog()).getByRole("button", { name: "Listo" }));
+    expect(result.closed).toBe(0);
+  });
+
+  it("la clave repetida que frenó «Listo» se va del primero al cambiar el nombre del segundo: no queda fija (KAN-181)", async () => {
+    const { user, result } = mount();
+    for (let index = 0; index < 2; index++) {
+      await user.click(within(dialog()).getByRole("button", { name: "Agregar campo" }));
+      await user.paste("Rubro");
+    }
+    await user.click(within(dialog()).getByRole("button", { name: "Listo" }));
+    expect(result.closed).toBe(0);
+    expect(within(dialog()).getByRole("alert")).toHaveTextContent("Ya la usa «Rubro».");
+    await user.click(within(items()[3]!).getAllByRole("button")[0]!);
+    await user.clear(textbox("Nombre"));
+    await user.paste("Rubro 2");
+    await user.click(within(items()[2]!).getAllByRole("button")[0]!);
+    expect(textbox("Nombre")).toHaveValue("Rubro");
+    expect(within(dialog()).queryByRole("alert")).not.toBeInTheDocument();
+    await user.click(within(dialog()).getByRole("button", { name: "Listo" }));
+    expect(result.done[0]!.fields.map((field) => field.key)).toEqual(["cuit", "zona", "rubro", "rubro_2"]);
+  });
+
+  it("agregar «Zona» y después quitar el guardado le da «zona_2» al nuevo, como el servidor; una clave escrita a mano queda (KAN-174)", async () => {
+    const { user, result } = mount();
+    await user.click(within(dialog()).getByRole("button", { name: "Agregar campo" }));
+    await user.paste("Zona");
+    await user.click(within(dialog()).getByRole("button", { name: "Agregar campo" }));
+    await user.paste("Otra zona");
+    await user.tripleClick(textbox("Clave"));
+    await user.paste("zona_vieja");
+    await user.click(within(items()[1]!).getAllByRole("button")[0]!);
+    await user.click(within(dialog()).getByRole("button", { name: "Quitar campo" }));
+    await user.click(within(screen.getByRole("alertdialog", { name: "Quitar «Zona»" })).getByRole("button", { name: "Quitar el campo" }));
+    await user.click(within(items()[1]!).getAllByRole("button")[0]!);
+    expect(textbox("Clave")).toHaveValue("zona_2");
+    expect(within(dialog()).queryByRole("alert")).not.toBeInTheDocument();
+    await user.click(within(dialog()).getByRole("button", { name: "Listo" }));
+    expect(result.done[0]!.fields.map((field) => field.key)).toEqual(["cuit", "zona_2", "zona_vieja"]);
+  });
+
+  it("un campo nuevo sin nombre dice solo «Escribí el nombre del campo.»: la clave nace de él (KAN-181)", async () => {
+    const { user, result } = mount();
+    await user.click(within(dialog()).getByRole("button", { name: "Agregar campo" }));
+    await user.click(within(dialog()).getByRole("checkbox", { name: "Único" }));
+    await user.click(within(dialog()).getByRole("button", { name: "Listo" }));
+    expect(result.closed).toBe(0);
+    expect(within(dialog()).getAllByRole("alert").map((alert) => alert.textContent)).toEqual(["Escribí el nombre del campo."]);
+  });
+
   it("quien solo lee ve los mismos datos, sin editar, y lo cierra", async () => {
     const { user, result } = mount({ readOnly: true });
     expect(within(dialog()).queryByRole("button", { name: "Agregar campo" })).not.toBeInTheDocument();
@@ -315,6 +420,16 @@ describe("CatalogFieldsDialog (FRM-Catalogo-Campos)", () => {
       expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
       expect(screen.queryByDisplayValue("Zona")).not.toBeInTheDocument();
       expect(result.closed).toBe(0);
+    });
+
+    it("«Listo» desde la lista del teléfono abre el campo inválido y marca su error (KAN-181)", async () => {
+      const incomplete = { ...newFieldDraft(), localKey: "local-reg", name: "Región", key: "region", type: "Catalog" as const };
+      const { user, result } = mount({ phone: true, value: { fields: [cuit, incomplete], confirmedRemovals: [] } });
+      const listDialog = screen.getByRole("dialog", { name: "Campos" });
+      await user.click(within(listDialog).getByRole("button", { name: "Listo" }));
+      expect(result.closed).toBe(0);
+      expect(screen.getByRole("dialog", { name: "Nuevo campo" })).toBeInTheDocument();
+      expect(screen.getByRole("alert")).toHaveTextContent("Elegí un catálogo.");
     });
   });
 });
