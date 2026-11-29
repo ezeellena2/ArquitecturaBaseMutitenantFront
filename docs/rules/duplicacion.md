@@ -18,11 +18,11 @@
   - copias exactas de **100 tokens seguidos** (de cinco a diez líneas de TSX), entre dos archivos o dentro de uno.
 - **Por qué 100** (medido el 2026-11-29): las 7 copias que salen son reales (el diálogo de cambio de estado de una organización, copiado entero; los campos de fecha y hora; el selector de roles de un miembro…). Con 75 salen 24 pares, con envoltorios de presentación que se repiten a propósito, como `CultureText` y `TimeZoneText`; con 50 salen 86, con el pie de cada diálogo («Criterio · Diálogos») y las props de cada tabla. Con 100 no llega ningún JSX repetido por diseño, así que el JSX cuenta entero.
 - **Cuando falla:** el mensaje nombra los dos tramos (`archivo:desde-hasta`). Se saca lo común a una pieza y los dos lugares la llaman.
-- **La línea base:** `src/test/duplicate-code-baseline.txt` lista las 7 copias que había el 2026-11-29, una línea por par de archivos (`archivo | archivo | tokens`), y **solo baja**:
+- **La línea base:** `src/test/duplicate-code-baseline.txt` listaba las 7 copias que había cuando nació el detector, una línea por par de archivos (`archivo | archivo | tokens`). Se sacaron todas el mismo día (2026-11-29): **hoy está vacía y el techo es 0**, así que toda copia nueva falla. La base **solo baja**:
   - si arreglás una copia, el test te dice en qué número dejar su línea, o que la borres, en el mismo commit;
   - si una copia de la lista crece, falla;
   - si movés o renombrás un archivo de la lista, se cambia su ruta en la misma línea: no es una copia nueva;
-  - «la línea base solo baja» frena que la suma pase del techo del día que nació (1117 tokens).
+  - «la línea base solo baja» frena que la suma pase del techo (`baselineCeiling`), que baja a la suma nueva en el mismo commit que saca una copia.
 
 ## Prohibido
 - Copiar un bloque de otro archivo o de otro componente en lugar de sacar la pieza común.
