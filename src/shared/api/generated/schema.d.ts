@@ -35048,7 +35048,7 @@ export interface components {
             text?: null | string;
             mediaKind?: null | components["schemas"]["WhatsAppMediaKind"];
             status: components["schemas"]["WhatsAppChatMessageStatus"];
-            /** @description El texto del motivo de «No se pudo enviar», en la cultura pedida. El código guardado es uno de: WhatsApp.Send.NotAllowed, WhatsApp.Send.WindowClosed, WhatsApp.Send.Undeliverable, WhatsApp.Send.RateLimited, WhatsApp.Send.TokenInvalid, WhatsApp.Send.PermissionMissing, WhatsApp.Send.Unavailable, WhatsApp.Send.Rejected, WhatsApp.Send.ReadOnly, WhatsApp.Send.PaymentRequired. */
+            /** @description El texto del motivo de «No se pudo enviar», en la cultura pedida. El código guardado es uno de: WhatsApp.Send.NotAllowed, WhatsApp.Send.WindowClosed, WhatsApp.Send.Undeliverable, WhatsApp.Send.RateLimited, WhatsApp.Send.MarketingLimit, WhatsApp.Send.TokenInvalid, WhatsApp.Send.PermissionMissing, WhatsApp.Send.Unavailable, WhatsApp.Send.Rejected, WhatsApp.Send.ReadOnly, WhatsApp.Send.PaymentRequired. */
             failureReason?: null | string;
             /** Format: date-time */
             createdAtUtc: string;

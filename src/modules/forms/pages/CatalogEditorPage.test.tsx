@@ -1211,13 +1211,16 @@ describe("CatalogEditorPage, editar mientras se guarda (KAN-152)", () => {
     const { user } = await openEditor();
     await user.click(screen.getByRole("button", { name: "Agregar opción" }));
     const dialog = await screen.findByRole("dialog", { name: "Opciones nuevas de «Motivos de visita»" });
-    await user.type(within(dialog).getByRole("textbox", { name: "Texto" }), "Garantía");
+    // Los textos se pegan en vez de tipearse, para que el test entre en 5 s con la suite entera (KAN-276).
+    await user.click(within(dialog).getByRole("textbox", { name: "Texto" }));
+    await user.paste("Garantía");
     await user.click(within(dialog).getByRole("button", { name: "Listo" }));
     await user.click(saveButton());
     await waitFor(() => expect(puts).toHaveLength(1));
 
-    const detail = textbox("Detalle de Garantía");
-    await user.type(detail, "Equipo en garantía");
+    // Mientras el primer PUT está en vuelo, la persona completa el detalle de la opción nueva.
+    await user.click(textbox("Detalle de Garantía"));
+    await user.paste("Equipo en garantía");
 
     releaseFirst();
     expect(await screen.findByText("Guardamos el catálogo.")).toBeVisible();
