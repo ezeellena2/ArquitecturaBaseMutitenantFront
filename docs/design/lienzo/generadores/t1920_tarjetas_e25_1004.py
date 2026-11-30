@@ -112,7 +112,9 @@ IMPORTACION = dict(descripcion="A quiénes se les compra.", tipo="Texto",
 
 # ------------------------------------------------------------------------------------------------------------------ ayudas
 def leer(nombre):
-    return (LIENZO / f"{nombre}.dc.html").read_text(encoding="utf-8")
+    """El tablero de siempre como estaba antes de la v191, que ya tiene lo aprobado."""
+    from estados_util import leer_de_commit
+    return leer_de_commit(nombre, "ec8b305c")
 
 
 def fin_div(t, i):
