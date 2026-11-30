@@ -278,6 +278,65 @@ describe("Catálogo con filtros (FRM-Catalogo-Filtros y FRM-Catalogo-Contactos)"
     await choose(user, "Etiquetas", "Minorista");
     await waitFor(() => expect(previews.at(-1)?.filters?.conditions?.[0]?.values).toEqual(["Mayorista", "Minorista"]));
   });
+
+  it("el valor de texto de una condición respeta el tope del contrato (`maxLength=100`) y muestra `100/100` al llegar (KAN-138)", async () => {
+    serve({
+      detail: supervisores({
+        filters: {
+          sourceVersion: 1, excludeRecipient: true, detail: "company", sort: { column: "name", descending: false },
+          conditions: [{ column: "name", operator: "contains", values: ["a".repeat(100)] }],
+        },
+      }),
+    });
+    mountForms(formsOwner, "/org/formularios/catalogos/c-sup");
+    const input = await screen.findByRole("textbox", { name: "Valor" });
+    expect(input).toHaveAttribute("maxLength", "100");
+    expect(screen.getByText("100/100")).toBeVisible();
+  });
+
+  it("en Contactos sin `whatsapp.customers`, «Cliente» y la vista previa dicen el motivo sin 403, también al buscar (KAN-158)", async () => {
+    const restricted = "Para ver los clientes necesitás el permiso «Atender clientes».";
+    serve({
+      detail: supervisores({
+        id: "c-cli", name: "Clientes", source: "Contacts", roles: null, companies: null, sample: null,
+        filters: { sourceVersion: 1, excludeRecipient: false, detail: "tags", sort: { column: "name", descending: false }, conditions: [] },
+      }),
+      preview: () => ({ options: [], total: 0, exceedsLimit: false, restrictedReason: "Forms.Catalog.CustomersPermissionRequired" }),
+    });
+    server.use(http.get(`${base}/sample-contacts`, () => HttpResponse.json({
+      ...paged([]), restrictedReason: "Forms.Catalog.CustomersPermissionRequired",
+    })));
+    const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-cli");
+    const preview = await screen.findByRole("group", { name: "Así lo ve quien lo recibe" });
+    expect(await within(preview).findByText(restricted)).toBeVisible();
+    expect(within(preview).queryByText("Ninguna opción")).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: pickerName("Cliente") }));
+    const list = await screen.findByRole("listbox", { name: "Cliente" });
+    expect(within(list).getByRole("option", { name: /Sin cliente/ })).toBeVisible();
+    expect(await screen.findByText(restricted, { selector: "[role=status]" })).toBeVisible();
+    await user.type(screen.getByRole("combobox", { name: "Buscar en Cliente" }), "a");
+    await waitFor(() => expect(screen.getByText(restricted, { selector: "[role=status]" })).toBeVisible());
+  });
+
+  it("en Miembros sin `users.read` ni `formcatalogs.manage`, «Persona» muestra solo nombres y la vista previa dice el motivo sin 403 (KAN-159)", async () => {
+    const restricted = "Para ver la vista previa necesitás «Ver usuarios» o «Administrar catálogos».";
+    serve({
+      preview: () => ({ options: [], total: 0, exceedsLimit: false, restrictedReason: "Forms.Catalog.MembersPreviewPermissionRequired" }),
+    });
+    server.use(http.get(`${base}/sample-members`, () => HttpResponse.json(paged([
+      { memberId: "m-tomas", name: "Tomás Acosta", roles: [], companies: [] },
+      { memberId: "m-martin", name: "Martín Paz", roles: [], companies: [] },
+    ]))));
+    const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-sup");
+    const preview = await screen.findByRole("group", { name: "Así lo ve quien lo recibe" });
+    expect(await within(preview).findByText(restricted)).toBeVisible();
+    expect(within(preview).queryByText("Ninguna opción")).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: pickerName("Persona") }));
+    const option = await screen.findByRole("option", { name: "Martín Paz" });
+    expect(option).not.toHaveAccessibleDescription();
+  });
 });
 
 describe("Catálogo con filtros, la vista previa (FRM-Catalogo-Filtros y M-FRM-Catalogo-Filtros, verificación de la E12)", () => {

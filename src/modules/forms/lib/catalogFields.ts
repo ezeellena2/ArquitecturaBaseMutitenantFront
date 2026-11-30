@@ -134,8 +134,8 @@ export function newFieldDraft(): CatalogFieldDraft {
   };
 }
 
-/** Los lugares de la presentación: una clave así suma un número, como en el servidor. */
-const reservedKeys: readonly string[] = ["text", "code", "value", "detail"];
+/** Los lugares de la presentación y la columna fija «active» del asistente (KAN-176): una clave así suma un número, como en el servidor. */
+const reservedKeys: readonly string[] = ["text", "code", "value", "detail", "active"];
 const keyFallback = "campo";
 
 const fit = (key: string, suffix: string) => key.slice(0, catalogFieldLimits.key - suffix.length).replace(/_+$/, "") + suffix;

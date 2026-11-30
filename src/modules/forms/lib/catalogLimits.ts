@@ -21,4 +21,6 @@ export const catalogLimits = {
   deleteItems: update.deleteItems.maxItems,
   /** Las que muestra la vista previa, como la lista de WhatsApp; con más, «y N opciones más». */
   previewOptions: validationConstraints.FormCatalogPreviewResponse.options.maxItems,
+  /** Largo máximo de un valor en una condición de los filtros (KAN-138). */
+  conditionValue: validationConstraints.FormCatalogConditionHttpInput.values.items.maxLength,
 } as const;

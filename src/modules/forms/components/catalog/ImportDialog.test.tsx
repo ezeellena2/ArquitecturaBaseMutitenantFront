@@ -46,7 +46,7 @@ const errorsPage2: FormCatalogImportErrorRow[] = [{ row: 415, column: "code", co
 // Tablero FRM-Catalogo-Importar, «Revisión»: proveedores.xlsx, 1.106 filas leídas y 1.084 sin cambios.
 function previewOf(page: number, overrides: Partial<FormCatalogImportPreviewResponse> = {}): FormCatalogImportPreviewResponse {
   return {
-    version: 7, sha256: "a1b2c3", sheetName: "Hoja 1", rowsRead: 1106, unchanged: 1084, deactivationShare: 0.003, errorShare: 0.011,
+    version: 7, sha256: "a1b2c3", sheetName: "Hoja 1", rowsRead: 1106, unchanged: 1084, errorRows: 12, deactivationShare: 0.003, errorShare: 0.011,
     confirmDeactivations: false, confirmErrors: false,
     errors: paged(page === 1 ? errorsPage1 : errorsPage2, page, 12),
     added: paged([{ row: 1098, code: "PRV-1098", text: "Bulones Mar del Plata" }], page, 1),
@@ -222,7 +222,7 @@ describe("ImportDialog (FRM-Catalogo-Importar)", () => {
   });
 
   it("con muchas filas con error, aplicar espera «Aplicar sin las 140 filas con errores» y no da de baja sin confirmar", async () => {
-    serve({ preview: (page) => HttpResponse.json(previewOf(page, { confirmErrors: true, errorShare: 0.13, errors: paged(errorsPage1, page, 140) })) });
+    serve({ preview: (page) => HttpResponse.json(previewOf(page, { confirmErrors: true, errorRows: 140, errorShare: 0.13, errors: paged(errorsPage1, page, 140) })) });
     const mounted = await openImport();
     const { user, dialog } = mounted;
     await reviewFile(mounted);
@@ -233,6 +233,100 @@ describe("ImportDialog (FRM-Catalogo-Importar)", () => {
     await user.click(within(dialog).getByRole("button", { name: "Aplicar sin las 140 filas con errores" }));
     await waitFor(() => expect(applies).toHaveLength(1));
     expect(applies[0]).toEqual(expect.objectContaining({ skipErrorRows: "true", confirmedDeactivations: "0" }));
+  });
+
+  it("si cada fila con error tiene varios errores, la confirmación y el botón cuentan filas con error (`errorRows`) y no errores individuales (KAN-148)", async () => {
+    serve({ preview: (page) => HttpResponse.json(previewOf(page, { confirmErrors: true, errorRows: 10, errorShare: 0.1, errors: paged(errorsPage1, page, 20) })) });
+    const mounted = await openImport();
+    const { user, dialog } = mounted;
+    await reviewFile(mounted);
+    expect(within(dialog).getByRole("tab", { name: "Errores 20" })).toHaveAttribute("aria-selected", "true");
+    expect(within(dialog).getByRole("checkbox", { name: /^Aplicar sin las 10 filas con errores \(el 10\s?%\)\.$/ })).toBeVisible();
+    await user.click(within(dialog).getByRole("checkbox", { name: /^Aplicar sin las 10 filas con errores \(el 10\s?%\)\.$/ }));
+    await user.click(within(dialog).getByRole("button", { name: "Aplicar sin las 10 filas con errores" }));
+    await waitFor(() => expect(applies).toHaveLength(1));
+    expect(applies[0]).toEqual(expect.objectContaining({ skipErrorRows: "true" }));
+  });
+
+  it("un archivo de más de 10 MiB se frena antes de subir y deja el origen destrabado para elegir otro (KAN-146)", async () => {
+    const mounted = await openImport();
+    const { user, dialog } = mounted;
+    const huge = new FetchFile(["x"], "enorme.xlsx");
+    Object.defineProperty(huge, "size", { value: 10 * 1024 * 1024 + 1 });
+    fireEvent.change(within(dialog).getByLabelText("Archivo"), { target: { files: [huge] } });
+    await user.click(within(dialog).getByRole("button", { name: "Revisar" }));
+    expect(within(dialog).getByRole("alert")).toHaveTextContent("El archivo pasa los topes.");
+    expect(previews).toHaveLength(0);
+    // El origen no quedó trabado: se puede cambiar el archivo y revisar de nuevo.
+    expect(within(dialog).getByRole("button", { name: "Cambiar" })).not.toHaveAttribute("aria-disabled", "true");
+    expect(within(dialog).getByRole("button", { name: pickerName("Desde") })).not.toHaveAttribute("aria-disabled", "true");
+    await reviewFile(mounted);
+    expect(previews).toHaveLength(1);
+  });
+
+  it("si el servidor responde 413 FileInvalid en file, muestra el error en el campo y destraba el origen (KAN-146)", async () => {
+    let first = true;
+    serve({
+      preview: (page) => {
+        if (first) {
+          first = false;
+          return HttpResponse.json({
+            status: 413, code: "Forms.CatalogImport.FileInvalid", title: "Datos inválidos", detail: "El archivo no es un XLSX ni un CSV en UTF-8.",
+            errors: { file: ["El archivo pasa los topes."] },
+          }, { status: 413, headers: { "Content-Type": "application/problem+json" } });
+        }
+        return HttpResponse.json(previewOf(page));
+      },
+    });
+    const mounted = await openImport();
+    const { user, dialog } = mounted;
+    fireEvent.change(within(dialog).getByLabelText("Archivo"), { target: { files: [new FetchFile(["xlsx"], "grande.xlsx")] } });
+    await user.click(within(dialog).getByRole("button", { name: "Revisar" }));
+    expect(await within(dialog).findByRole("alert")).toHaveTextContent("El archivo pasa los topes.");
+    expect(within(dialog).getByRole("button", { name: "Cambiar" })).not.toHaveAttribute("aria-disabled", "true");
+    expect(within(dialog).getByRole("button", { name: pickerName("Desde") })).not.toHaveAttribute("aria-disabled", "true");
+    await reviewFile(mounted);
+    expect(previews).toHaveLength(2);
+  });
+
+  // Un 413 sin `errors`, como el de un back anterior o un proxy, y un 408 de una subida que tardó demasiado (KAN-147).
+  it.each([
+    { status: 413, detail: "La solicitud es demasiado grande.", text: "El archivo pasa los topes." },
+    { status: 408, detail: "La solicitud tardó demasiado.", text: "La subida tardó demasiado. Probá con una conexión más rápida o con menos filas." },
+  ])("un $status sin `errors` dice en el campo «$text» y destraba el origen (KAN-146)", async ({ status, detail, text }) => {
+    let first = true;
+    serve({
+      preview: (page) => {
+        if (!first) return HttpResponse.json(previewOf(page));
+        first = false;
+        return problem(status, "Request.Invalid", detail);
+      },
+    });
+    const mounted = await openImport();
+    const { user, dialog } = mounted;
+    fireEvent.change(within(dialog).getByLabelText("Archivo"), { target: { files: [new FetchFile(["xlsx"], "grande.xlsx")] } });
+    await user.click(within(dialog).getByRole("button", { name: "Revisar" }));
+    expect(await within(dialog).findByRole("alert")).toHaveTextContent(text);
+    expect(within(dialog).getByRole("button", { name: "Cambiar" })).not.toHaveAttribute("aria-disabled", "true");
+    await reviewFile(mounted);
+    expect(previews).toHaveLength(2);
+  });
+
+  it("con un back anterior, que no manda `errorRows`, la confirmación y el botón cuentan los errores y se puede aplicar (ADR 0060)", async () => {
+    serve({
+      preview: (page) => {
+        const old: Record<string, unknown> = { ...previewOf(page, { confirmErrors: true, errorShare: 0.1, errors: paged(errorsPage1, page, 20) }) };
+        delete old.errorRows;
+        return HttpResponse.json(old);
+      },
+    });
+    const mounted = await openImport();
+    const { user, dialog } = mounted;
+    await reviewFile(mounted);
+    await user.click(within(dialog).getByRole("checkbox", { name: /^Aplicar sin las 20 filas con errores \(el 10\s?%\)\.$/ }));
+    await user.click(within(dialog).getByRole("button", { name: "Aplicar sin las 20 filas con errores" }));
+    await waitFor(() => expect(applies).toHaveLength(1));
+    expect(applies[0]).toEqual(expect.objectContaining({ skipErrorRows: "true" }));
   });
 
   it("el 409: «Otra persona guardó el catálogo. Revisá de nuevo.», y «Revisar de nuevo» revisa el mismo archivo con la versión de ahora", async () => {
@@ -280,7 +374,7 @@ describe("ImportDialog (FRM-Catalogo-Importar)", () => {
   it("un valor ambiguo de un catálogo decimal dice las dos formas de escribirlo", async () => {
     serve({
       current: () => ({ ...catalog, valueType: "DecimalNumber" }),
-      preview: (page) => HttpResponse.json(previewOf(page, { errors: paged([{ row: 3, column: "value", code: "Forms.CatalogImport.ValueAmbiguous", value: "1.500" }], page, 1) })),
+      preview: (page) => HttpResponse.json(previewOf(page, { errorRows: 1, errors: paged([{ row: 3, column: "value", code: "Forms.CatalogImport.ValueAmbiguous", value: "1.500" }], page, 1) })),
     });
     const mounted = await openImport();
     await reviewFile(mounted);

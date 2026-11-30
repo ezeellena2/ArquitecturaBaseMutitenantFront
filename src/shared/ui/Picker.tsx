@@ -44,6 +44,8 @@ interface PickerBase {
   countLabel?: (count: number) => string;
   /** Lo que dice una búsqueda sin coincidencias, con el nombre de lo que son («Ningún catálogo coincide con «zo».»). */
   noMatchesLabel?: (search: string) => string;
+  /** Motivo por el que la lista está vacía (p. ej. falta de permiso sobre la fuente): reemplaza el texto vacío y sin coincidencias. */
+  emptyReason?: string;
   id?: string;
   className?: string;
   disabled?: boolean;
@@ -164,7 +166,7 @@ export function Picker(props: PickerProps) {
     loading: remote?.loading, show });
   const content = <PickerList uid={uid} listboxId={listboxId} nameId={nameId} title={title} list={list} multiple={multiple} searchable={searchable}
     search={search} open={open} current={current} phone={phone} optionCount={props.options.length} chosenCount={chosen.size} max={props.max}
-    total={props.total ?? remote?.total} pageSize={props.pageSize} countLabel={props.countLabel} noMatchesLabel={props.noMatchesLabel} remote={remote}
+    total={props.total ?? remote?.total} pageSize={props.pageSize} countLabel={props.countLabel} noMatchesLabel={props.noMatchesLabel} emptyReason={props.emptyReason} remote={remote}
     listRef={focus.listRef} searchRef={focus.searchRef} onListKeyDown={onListKeyDown}
     onSearch={(text) => { setActive(0); if (remote) remote.onSearch(text); else setLocalSearch(text); }}
     onHover={(index) => { if (index !== current) setActive(index); }} onChoose={choose} />;

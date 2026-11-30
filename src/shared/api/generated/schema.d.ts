@@ -10077,8 +10077,17 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Conflict; Request.InProgress; Forms.Catalog.WrongSource; Forms.Catalog.TooManyItems */
+                /** @description Conflict; Request.InProgress; Forms.Catalog.WrongSource */
                 409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Payload Too Large; Request.Invalid */
+                413: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -10346,8 +10355,17 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Conflict; General.ConcurrencyConflict; Forms.Catalog.WrongSource; Forms.Catalog.TooManyItems; Forms.Catalog.ItemInUse; Forms.Catalog.MoveOutOfRange; Forms.Catalog.Inactive; Forms.Catalog.SourceInUse */
+                /** @description Conflict; General.ConcurrencyConflict; Forms.Catalog.WrongSource; Forms.Catalog.ItemInUse; Forms.Catalog.MoveOutOfRange; Forms.Catalog.Inactive; Forms.Catalog.TooManyItems; Forms.Catalog.SourceInUse */
                 409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Payload Too Large; Request.Invalid */
+                413: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -10563,6 +10581,15 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
+                /** @description Request Timeout; Request.Invalid */
+                408: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
                 /** @description Conflict; General.ConcurrencyConflict; Forms.CatalogImport.Busy; Forms.Catalog.Inactive; Forms.Catalog.WrongSource */
                 409: {
                     headers: {
@@ -10572,7 +10599,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Payload Too Large */
+                /** @description Payload Too Large; Forms.CatalogImport.FileInvalid */
                 413: {
                     headers: {
                         [name: string]: unknown;
@@ -10691,6 +10718,15 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
+                /** @description Request Timeout; Request.Invalid */
+                408: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
                 /** @description Conflict; Request.InProgress; General.ConcurrencyConflict; Forms.CatalogImport.Busy; Forms.Catalog.Inactive; Forms.Catalog.WrongSource; Forms.CatalogImport.FileChanged; Forms.Catalog.TooManyItems */
                 409: {
                     headers: {
@@ -10700,7 +10736,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Payload Too Large */
+                /** @description Payload Too Large; Forms.CatalogImport.FileInvalid */
                 413: {
                     headers: {
                         [name: string]: unknown;
@@ -10794,6 +10830,15 @@ export interface paths {
                 };
                 /** @description Not Found; Http.NotFound; Forms.Catalog.NotFound */
                 404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Request Timeout; Request.Invalid */
+                408: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -11316,7 +11361,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Catálogos de Formularios (E12). La organización sale del token; un catálogo ajeno o con forms apagada es 404. Personas de ejemplo de la organización, sin correo, con los nombres de sus empresas y sus roles. */
+        /** @description Catálogos de Formularios (E12). La organización sale del token; un catálogo ajeno o con forms apagada es 404. Personas de ejemplo de la organización, sin correo, con los nombres de sus empresas y sus roles (vacíos sin users.read, KAN-159). */
         get: {
             parameters: {
                 query?: {
@@ -11413,7 +11458,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Catálogos de Formularios (E12). La organización sale del token; un catálogo ajeno o con forms apagada es 404. Clientes de ejemplo de Clientes, sin teléfono (C12). */
+        /** @description Catálogos de Formularios (E12). La organización sale del token; un catálogo ajeno o con forms apagada es 404. Clientes de ejemplo de Clientes, sin teléfono (C12). Sin whatsapp.customers, devuelve página vacía y restrictedReason en lugar de 403 (KAN-158). */
         get: {
             parameters: {
                 query?: {
@@ -11434,7 +11479,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["PagedResultOfFormCatalogSampleContactRow"];
+                        "application/json": components["schemas"]["FormCatalogSampleContactsResponse"];
                     };
                 };
                 /** @description Bad Request; Validation.Failed */
@@ -11512,7 +11557,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Catálogos de Formularios (E12). La organización sale del token; un catálogo ajeno o con forms apagada es 404. Vista previa de unos filtros sin guardar con la persona o el cliente de ejemplo como destinatario; no escribe. Hasta 200 opciones, total exacto y exceedsLimit. */
+        /** @description Catálogos de Formularios (E12). La organización sale del token; un catálogo ajeno o con forms apagada es 404. Vista previa de unos filtros sin guardar con la persona o el cliente de ejemplo como destinatario; no escribe. Hasta 200 opciones, total exacto y exceedsLimit; sin permiso sobre la fuente (whatsapp.customers para Contacts; users.read o formcatalogs.manage para Members), devuelve lista vacía y restrictedReason en lugar de 403 (KAN-158, KAN-159). */
         post: {
             parameters: {
                 query?: never;
@@ -32338,8 +32383,9 @@ export interface components {
         /** @enum {null|string} */
         FormCatalogImportMode: "Append" | "Replace" | null;
         /**
-         * @description La revisión de pegar o importar (C7), sin escribir: la versión leída, el SHA-256 de lo revisado y las cuatro listas paginadas
-         *     con el page y el pageSize del pedido. Las proporciones son fracciones.
+         * @description La revisión de pegar o importar (C7), sin escribir: la versión leída, el SHA-256 de lo revisado, cuántas filas tuvieron algún
+         *     error (int FormCatalogImportPreviewResponse.ErrorRows) y las cuatro listas paginadas con el page y el pageSize del pedido. Las proporciones son
+         *     fracciones.
          */
         FormCatalogImportPreviewResponse: {
             /** Format: uint32 */
@@ -32350,6 +32396,8 @@ export interface components {
             rowsRead: number;
             /** Format: int32 */
             unchanged: number;
+            /** Format: int32 */
+            errorRows: number;
             /** Format: double */
             deactivationShare: number;
             /** Format: double */
@@ -32471,13 +32519,16 @@ export interface components {
         };
         /**
          * @description La vista previa de unos filtros sin guardar, con la persona o el cliente de ejemplo como destinatario. Trae hasta 200 opciones;
-         *     int FormCatalogPreviewResponse.Total es la cantidad exacta y bool FormCatalogPreviewResponse.ExceedsLimit avisa que pasan el tope.
+         *     int FormCatalogPreviewResponse.Total es la cantidad exacta y bool FormCatalogPreviewResponse.ExceedsLimit avisa que pasan el tope. Sin el permiso necesario sobre
+         *     la fuente (KAN-158, KAN-159), llega vacía con string? FormCatalogPreviewResponse.RestrictedReason en lugar de 403.
          */
         FormCatalogPreviewResponse: {
             options: components["schemas"]["FormCatalogPreviewOption"][];
             /** Format: int32 */
             total: number;
             exceedsLimit: boolean;
+            /** @enum {null|string} */
+            restrictedReason?: "Forms.Catalog.CustomersPermissionRequired" | "Forms.Catalog.MembersPreviewPermissionRequired" | null;
         };
         /** @description Un id con su nombre: un rol o una empresa del filtro, o una fila de esas listas. */
         FormCatalogReference: {
@@ -32546,7 +32597,26 @@ export interface components {
             contactId: string;
             name: string;
         };
-        /** @description Una persona de ejemplo, sin correo, con los nombres de sus empresas y sus roles. */
+        /**
+         * @description Página de clientes de ejemplo de Clientes, sin teléfono (C12). Sin `whatsapp.customers`, llega vacía con
+         *     string? FormCatalogSampleContactsResponse.RestrictedReason (KAN-158), sin 403, para que la pantalla siga andando y diga por qué.
+         */
+        FormCatalogSampleContactsResponse: {
+            items: components["schemas"]["FormCatalogSampleContactRow"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            totalCount: number;
+            /** Format: int32 */
+            totalPages: number;
+            hasPrevious: boolean;
+            hasNext: boolean;
+            /** @enum {null|string} */
+            restrictedReason?: "Forms.Catalog.CustomersPermissionRequired" | null;
+        };
+        /** @description Una persona de ejemplo, sin correo, con los nombres de sus empresas y sus roles (vacíos sin `users.read`, KAN-159). */
         FormCatalogSampleMemberRow: {
             /** Format: uuid */
             memberId: string;
@@ -33215,20 +33285,6 @@ export interface components {
         /** @description Representa una página y el total de resultados para que el consumidor pueda mostrar navegación anterior y siguiente. */
         PagedResultOfFormCatalogRow: {
             items: components["schemas"]["FormCatalogRow"][];
-            /** Format: int32 */
-            page: number;
-            /** Format: int32 */
-            pageSize: number;
-            /** Format: int32 */
-            totalCount: number;
-            /** Format: int32 */
-            totalPages?: number;
-            hasPrevious?: boolean;
-            hasNext?: boolean;
-        };
-        /** @description Representa una página y el total de resultados para que el consumidor pueda mostrar navegación anterior y siguiente. */
-        PagedResultOfFormCatalogSampleContactRow: {
-            items: components["schemas"]["FormCatalogSampleContactRow"][];
             /** Format: int32 */
             page: number;
             /** Format: int32 */

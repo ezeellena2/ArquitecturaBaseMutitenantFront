@@ -1,5 +1,5 @@
 import { api } from "@/shared/api/httpClient";
-import type { ResourceOptions } from "@/shared/api/resourceOptions";
+import type { PagedResource, ResourceOptions } from "@/shared/api/resourceOptions";
 import { toSearch } from "@/shared/api/toSearch";
 import type { PagedRequest, VersionResponse } from "@/shared/api/types";
 import type {
@@ -13,6 +13,7 @@ import type {
   FormCatalogReference,
   FormCatalogResponse,
   FormCatalogSampleContactRow,
+  FormCatalogSampleContactsResponse,
   FormCatalogSampleMemberRow,
   FormCatalogSourceFilter,
   FormCatalogSourceResponse,
@@ -140,7 +141,7 @@ export function previewCatalog(request: FormCatalogPreviewRequest, signal?: Abor
   return api.post(`${base}/previews`, request, { signal });
 }
 
-function lookup<T>(path: string, key: string, id: (item: T) => string): ResourceOptions<T> {
+function lookup<T, TPage extends PagedResource<T> = PagedResource<T>>(path: string, key: string, id: (item: T) => string): ResourceOptions<T, TPage> {
   return { queryKeyRoot: [...catalogsQueryRoot, key], id, queryFn: (query, signal) => api.get(`${base}/${path}?${toSearch(paged(query))}`, { signal }) };
 }
 
@@ -151,4 +152,4 @@ export const memberCompanyOptions = lookup<FormCatalogReference>("sources/member
 export const contactTagOptions = lookup<FormCatalogTagRow>("sources/contacts/tags", "tags", (tag) => tag.name);
 /** La persona y el cliente de ejemplo de la vista previa. */
 export const sampleMemberOptions = lookup<FormCatalogSampleMemberRow>("sample-members", "sample-members", (member) => member.memberId);
-export const sampleContactOptions = lookup<FormCatalogSampleContactRow>("sample-contacts", "sample-contacts", (contact) => contact.contactId);
+export const sampleContactOptions = lookup<FormCatalogSampleContactRow, FormCatalogSampleContactsResponse>("sample-contacts", "sample-contacts", (contact) => contact.contactId);
