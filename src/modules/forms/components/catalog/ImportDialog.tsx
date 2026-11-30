@@ -43,7 +43,7 @@ export function ImportDialog({ catalog, onClose, onCatalogChanged }: {
       {imp.conflict ? <Button type="button" pending={imp.previewPending} pendingLabel={t("forms:catalog.import.reviewing")} onClick={() => { void imp.reviewAgain(); }}>{t("forms:catalog.import.reviewAgain")}</Button>
         : review ? <Button type="button" pending={applying} pendingLabel={t("forms:catalog.import.applying")} disabledReason={imp.refreshing ? undefined : applyReason}
           disabled={imp.refreshing} onClick={imp.submitApply}>
-          {review.errorRows > 0 ? t("forms:catalog.import.applySkipping", countOf(format, review.errorRows)) : t("forms:catalog.import.apply")}
+          {imp.errorRows > 0 ? t("forms:catalog.import.applySkipping", countOf(format, imp.errorRows)) : t("forms:catalog.import.apply")}
         </Button>
           : <Button type="button" pending={imp.previewPending} pendingLabel={t("forms:catalog.import.reviewing")} onClick={imp.submitReview}>{t("forms:catalog.import.review")}</Button>}
     </>;

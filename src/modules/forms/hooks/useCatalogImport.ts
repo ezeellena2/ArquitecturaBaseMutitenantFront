@@ -29,6 +29,14 @@ export function importListOf(preview: FormCatalogImportPreviewResponse, tab: Imp
   return tab === "errors" ? preview.errors : tab === "added" ? preview.added : tab === "changed" ? preview.changed : preview.deactivated;
 }
 
+/**
+ * Las filas con error de la revisión (KAN-148). Un back anterior, mientras conviven las dos versiones (ADR 0060 del back),
+ * no manda `errorRows`: ahí se cuentan los errores, como antes, y la confirmación y «Aplicar sin…» siguen andando.
+ */
+export function importErrorRows(preview: FormCatalogImportPreviewResponse): number {
+  return preview.errorRows ?? preview.errors.totalCount;
+}
+
 // Con más del 25 % de bajas, la revisión abre en «Bajas»; si no, en la primera lista que tiene algo.
 function firstTab(preview: FormCatalogImportPreviewResponse): ImportListTab {
   if (preview.confirmDeactivations) return "deactivated";
@@ -74,9 +82,12 @@ export function useCatalogImport(catalog: FormCatalogResponse, { onClose, onCata
   function rejected(error: unknown, lockOnBusy = true) {
     const fileFieldError = catalogFieldErrors(error).find((item) => item.field === "file");
     const payloadTooLarge = error instanceof ApiError && error.status === 413;
-    if (catalogErrorField(error) === "file" || fileFieldError !== undefined || payloadTooLarge) {
-      // El archivo no se pudo leer o pasó el tope (KAN-146): se destraba el origen para elegir otro.
-      setOriginError(fileFieldError?.message ?? (payloadTooLarge ? t("forms:catalog.import.fileTooLarge") : actionErrorMessage(error, t)) ?? "");
+    // Una subida que no termina en el plazo del back o va demasiado lenta vuelve como 408 (KAN-147).
+    const timedOut = error instanceof ApiError && error.status === 408;
+    if (catalogErrorField(error) === "file" || fileFieldError !== undefined || payloadTooLarge || timedOut) {
+      // El archivo no se pudo leer, pasó el tope (KAN-146) o tardó demasiado: se destraba el origen para elegir otro.
+      const fallback = payloadTooLarge ? t("forms:catalog.import.fileTooLarge") : timedOut ? t("forms:catalog.import.uploadTimedOut") : actionErrorMessage(error, t);
+      setOriginError(fileFieldError?.message ?? fallback ?? "");
       setSubject(null);
       setReview(null);
       return;
@@ -114,7 +125,7 @@ export function useCatalogImport(catalog: FormCatalogResponse, { onClose, onCata
     }
     if (!sheet?.rows.length) { setOriginError(t("forms:catalog.import.pasteRequired")); return; }
     const csv = new File([pastedCsv(sheet)], t("forms:catalog.import.pastedFileName"), { type: "text/csv" });
-    if (csv.size > maxImportFileBytes) { setOriginError(t("forms:catalog.import.fileTooLarge")); return; }
+    if (csv.size > maxImportFileBytes) { setOriginError(t("forms:catalog.import.pasteTooLarge")); return; }
     const next: ImportSubject = { file: csv, fileName: null, mode: "Append" };
     setSubject(next);
     run(next, version, 1, pageSizes[0], true);
@@ -153,7 +164,7 @@ export function useCatalogImport(catalog: FormCatalogResponse, { onClose, onCata
     setFailure(undefined);
     apply.mutate({
       file: subject.file, mode: subject.mode, version: review.version, sha256: review.sha256,
-      skipErrorRows: review.errorRows > 0,
+      skipErrorRows: importErrorRows(review) > 0,
       confirmedDeactivations: review.confirmDeactivations && confirmDeactivations ? review.deactivated.totalCount : 0,
     }, {
       onSuccess: (result) => {
@@ -189,6 +200,7 @@ export function useCatalogImport(catalog: FormCatalogResponse, { onClose, onCata
     locked: subject !== null,
     subject,
     review,
+    errorRows: review ? importErrorRows(review) : 0,
     tab,
     chooseTab,
     changePage,

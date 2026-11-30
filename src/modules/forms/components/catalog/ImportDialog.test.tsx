@@ -289,6 +289,46 @@ describe("ImportDialog (FRM-Catalogo-Importar)", () => {
     expect(previews).toHaveLength(2);
   });
 
+  // Un 413 sin `errors`, como el de un back anterior o un proxy, y un 408 de una subida que tardó demasiado (KAN-147).
+  it.each([
+    { status: 413, detail: "La solicitud es demasiado grande.", text: "El archivo pasa los topes." },
+    { status: 408, detail: "La solicitud tardó demasiado.", text: "La subida tardó demasiado. Probá con una conexión más rápida o con menos filas." },
+  ])("un $status sin `errors` dice en el campo «$text» y destraba el origen (KAN-146)", async ({ status, detail, text }) => {
+    let first = true;
+    serve({
+      preview: (page) => {
+        if (!first) return HttpResponse.json(previewOf(page));
+        first = false;
+        return problem(status, "Request.Invalid", detail);
+      },
+    });
+    const mounted = await openImport();
+    const { user, dialog } = mounted;
+    fireEvent.change(within(dialog).getByLabelText("Archivo"), { target: { files: [new FetchFile(["xlsx"], "grande.xlsx")] } });
+    await user.click(within(dialog).getByRole("button", { name: "Revisar" }));
+    expect(await within(dialog).findByRole("alert")).toHaveTextContent(text);
+    expect(within(dialog).getByRole("button", { name: "Cambiar" })).not.toHaveAttribute("aria-disabled", "true");
+    await reviewFile(mounted);
+    expect(previews).toHaveLength(2);
+  });
+
+  it("con un back anterior, que no manda `errorRows`, la confirmación y el botón cuentan los errores y se puede aplicar (ADR 0060)", async () => {
+    serve({
+      preview: (page) => {
+        const old: Record<string, unknown> = { ...previewOf(page, { confirmErrors: true, errorShare: 0.1, errors: paged(errorsPage1, page, 20) }) };
+        delete old.errorRows;
+        return HttpResponse.json(old);
+      },
+    });
+    const mounted = await openImport();
+    const { user, dialog } = mounted;
+    await reviewFile(mounted);
+    await user.click(within(dialog).getByRole("checkbox", { name: /^Aplicar sin las 20 filas con errores \(el 10\s?%\)\.$/ }));
+    await user.click(within(dialog).getByRole("button", { name: "Aplicar sin las 20 filas con errores" }));
+    await waitFor(() => expect(applies).toHaveLength(1));
+    expect(applies[0]).toEqual(expect.objectContaining({ skipErrorRows: "true" }));
+  });
+
   it("el 409: «Otra persona guardó el catálogo. Revisá de nuevo.», y «Revisar de nuevo» revisa el mismo archivo con la versión de ahora", async () => {
     let version = 7;
     serve({ apply: () => problem(409, "General.ConcurrencyConflict", "Otra persona cambió el catálogo."), current: () => ({ ...catalog, version }) });

@@ -31,7 +31,7 @@ export function ImportConfirmations({ imp }: { imp: CatalogImport }) {
     <ImportBand>{t("forms:catalog.import.beforeApplying")}</ImportBand>
     <ImportZone dimmed={imp.applying}>
       {review.confirmDeactivations ? confirmation("deactivations", imp.confirmDeactivations, imp.setConfirmDeactivations, review.deactivated.totalCount, review.deactivationShare) : null}
-      {review.confirmErrors ? confirmation("errors", imp.confirmErrors, imp.setConfirmErrors, review.errorRows, review.errorShare) : null}
+      {review.confirmErrors ? confirmation("errors", imp.confirmErrors, imp.setConfirmErrors, imp.errorRows, review.errorShare) : null}
     </ImportZone>
   </>;
 }
