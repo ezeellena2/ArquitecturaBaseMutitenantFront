@@ -1026,6 +1026,13 @@
 :root .ap-sw::after { box-shadow: none !important; }
 :root .cb-pri { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.15) !important; }
 </style>
+<style data-v191="chevrones">
+/* v191 · chevrones del menú (v191_chevrones_1004.py). */
+/* La 292 (decisión 306): «⋘» en el renglón de Inicio, contra el borde derecho del menú; reemplaza a la flecha redonda del borde. */
+.t19-mc { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); z-index: 1; width: 20.7px/*28px*/; height: 20.7px/*28px*/; padding: 0; border: 0; border-radius: 3px/*8px*/; background: transparent; color: var(--lado-t2, var(--t2)); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-weight: 400; }
+.t19-mc:hover { background: color-mix(in oklab, var(--lado-borde, oklch(0.865 0.04 95)) 60%, transparent); color: var(--lado-t1, var(--t1)); }
+.app .sb > .ln.v191-ini { position: relative; }
+</style>
 </helmet>
 
 <div class="crit">
@@ -1040,7 +1047,7 @@
       <div class="sb">
         <div class="mk"><span class="br"></span>ArquitecturaBase</div>
         <div class="cx"><b>Grupo Delta</b><span>Organización</span></div>
-        <span class="ln on">Inicio</span>
+        <span class="ln on v191-ini">Inicio<button type="button" class="t19-mc" aria-label="Contraer el menú" title="Contraer el menú"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M15 6l-6 6 6 6M22 6l-6 6 6 6"/></svg></button></span>
         <div class="esp"></div>
         <div class="ab"><span class="ln">Administración</span></div>
         <div class="us"><span class="av">L</span><span>Lucía Fernández</span></div>

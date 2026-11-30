@@ -1119,6 +1119,13 @@ dl.ev{margin:0;gap:0}
 .tc-tab th + th,.tc-tab td + td{border-left:1px solid var(--borde)}
 .tc-tab tbody tr:nth-child(even) td{background:var(--s2)}
 </style>
+<style data-v191="chevrones">
+/* v191 · chevrones del menú (v191_chevrones_1004.py). */
+/* La 292 (decisión 306): «⋘» en el renglón de Inicio, contra el borde derecho del menú; reemplaza a la flecha redonda del borde. */
+.t19-mc { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); z-index: 1; width: 20.7px/*28px*/; height: 20.7px/*28px*/; padding: 0; border: 0; border-radius: 3px/*8px*/; background: transparent; color: var(--lado-t2, var(--t2)); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-weight: 400; }
+.t19-mc:hover { background: color-mix(in oklab, var(--lado-borde, oklch(0.865 0.04 95)) 60%, transparent); color: var(--lado-t1, var(--t1)); }
+.ab-sidebar__list > li.v191-ini { position: relative; }
+</style>
 </helmet>
 <style data-menu="wa-ab">
 .wa-btn { cursor: pointer; user-select: none; width: 100%; border: 0; background: transparent; font-family: inherit; text-align: left; }
@@ -1135,14 +1142,13 @@ dl.ev{margin:0;gap:0}
 <sc-if value="{{e0}}" hint-placeholder-val="{{si}}"><div class="ab-root ab-app-shell  " style="width: 1440px; height: 900px; position: relative; overflow: hidden;">
   <aside class="ab-sidebar" aria-label="Navegación principal">
     <div class="ab-sidebar__head"><span class="brand" aria-hidden="true"></span></div>
-    <button type="button" class="ab-btn ab-btn--ghost ab-btn--size-icon ab-sidebar__toggle" aria-label="Contraer navegación"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
     <div class="scope">
       <p class="scope-name">Grupo Delta</p>
       <p class="scope-detail">Organización</p>
     </div>
     <nav class="ab-sidebar__nav" aria-label="Secciones">
       <ul class="ab-sidebar__list">
-        <li><a class="ab-sidebar__link ab-sidebar__link--active" href="Inicio-Org.dc.html" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg><span class="ab-sidebar__link-label">Inicio</span></a></li>
+        <li class="v191-ini"><a class="ab-sidebar__link ab-sidebar__link--active" href="Inicio-Org.dc.html" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg><span class="ab-sidebar__link-label">Inicio</span></a><button type="button" class="t19-mc" aria-label="Contraer el menú" title="Contraer el menú"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M15 6l-6 6 6 6M22 6l-6 6 6 6"/></svg></button></li>
       <li><button type="button" class="ab-sidebar__link wa-btn" aria-controls="wa-panel" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z"></path><path d="M9.5 9.5c.3 1.8 2.2 3.8 4 4.2l1.2-1.2 1.8.8c0 1-.8 1.8-1.8 1.8-3.3 0-6.5-3.2-6.5-6.5 0-1 .8-1.8 1.8-1.8l.8 1.8z"></path></svg><span class="ab-sidebar__link-label">WhatsApp</span><span class="wa-cnt">2</span><svg class="adm-flecha" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button></li>
       <li><a class="ab-sidebar__link" href="FRM-Formularios.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ab-sidebar__icon"><path d="M14.5 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V7.5z"></path><path d="M14 3.5V8h4.5"></path><path d="M9 12.5h6"></path><path d="M9 16h4"></path></svg><span class="ab-sidebar__link-label">Gestión de formularios</span><svg class="adm-flecha" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a></li></ul>
       <div class="admin-grupo">
@@ -1194,14 +1200,13 @@ dl.ev{margin:0;gap:0}
   </div></sc-if><sc-if value="{{e1}}" hint-placeholder-val="{{no}}"><div class="ab-root ab-app-shell  " style="width: 1440px; height: 900px; position: relative; overflow: hidden;">
   <aside class="ab-sidebar" aria-label="Navegación principal">
     <div class="ab-sidebar__head"><span class="brand" aria-hidden="true"></span></div>
-    <button type="button" class="ab-btn ab-btn--ghost ab-btn--size-icon ab-sidebar__toggle" aria-label="Contraer navegación"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
     <div class="scope">
       <p class="scope-name">Grupo Delta</p>
       <p class="scope-detail">Organización</p>
     </div>
     <nav class="ab-sidebar__nav" aria-label="Secciones">
       <ul class="ab-sidebar__list">
-        <li><a class="ab-sidebar__link ab-sidebar__link--active" href="Inicio-Org.dc.html" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg><span class="ab-sidebar__link-label">Inicio</span></a></li>
+        <li class="v191-ini"><a class="ab-sidebar__link ab-sidebar__link--active" href="Inicio-Org.dc.html" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg><span class="ab-sidebar__link-label">Inicio</span></a><button type="button" class="t19-mc" aria-label="Contraer el menú" title="Contraer el menú"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M15 6l-6 6 6 6M22 6l-6 6 6 6"/></svg></button></li>
       <li><button type="button" class="ab-sidebar__link wa-btn" aria-controls="wa-panel" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z"></path><path d="M9.5 9.5c.3 1.8 2.2 3.8 4 4.2l1.2-1.2 1.8.8c0 1-.8 1.8-1.8 1.8-3.3 0-6.5-3.2-6.5-6.5 0-1 .8-1.8 1.8-1.8l.8 1.8z"></path></svg><span class="ab-sidebar__link-label">WhatsApp</span><span class="wa-cnt">2</span><svg class="adm-flecha" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button></li>
       <li><a class="ab-sidebar__link" href="FRM-Formularios.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ab-sidebar__icon"><path d="M14.5 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V7.5z"></path><path d="M14 3.5V8h4.5"></path><path d="M9 12.5h6"></path><path d="M9 16h4"></path></svg><span class="ab-sidebar__link-label">Gestión de formularios</span><svg class="adm-flecha" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a></li></ul>
       <div class="admin-grupo">
