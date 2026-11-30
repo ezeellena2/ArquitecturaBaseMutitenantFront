@@ -1,6 +1,6 @@
 import { matchQuery, useQueries, useQueryClient } from "@tanstack/react-query";
 import { useState, useSyncExternalStore } from "react";
-import { optionPage, type ResourceOptions } from "@/shared/api/resourceOptions";
+import { optionPage, type PagedResource, type ResourceOptions } from "@/shared/api/resourceOptions";
 import { useDebouncedValue } from "./useDebouncedValue";
 
 export interface RemoteOptions {
@@ -18,7 +18,7 @@ export interface RemoteOptions {
 }
 
 /** Páginas de opciones en QueryCache: buscar y cargar más nunca descarga ni filtra todo el recurso. */
-export function useResourceOptions<T>(resource: ResourceOptions<T>, enabled = true) {
+export function useResourceOptions<T, TPage extends PagedResource<T> = PagedResource<T>>(resource: ResourceOptions<T, TPage>, enabled = true) {
   const client = useQueryClient();
   const cache = client.getQueryCache();
   const lookupKey = resource.lookupKeyRoot ?? resource.queryKeyRoot;
@@ -41,7 +41,7 @@ export function useResourceOptions<T>(resource: ResourceOptions<T>, enabled = tr
   const pages = useQueries({ queries: Array.from({ length: pageCount }, (_, index) => forPage(index + 1)) });
   const items = pages.flatMap((page) => page.data?.items ?? []);
   const known = new Map<string, T>();
-  for (const [, page] of client.getQueriesData<Awaited<ReturnType<ResourceOptions<T>["queryFn"]>>>({ queryKey: lookupKey })) {
+  for (const [, page] of client.getQueriesData<TPage>({ queryKey: lookupKey })) {
     for (const item of page?.items ?? []) known.set(resource.id(item), item);
   }
   for (const item of items) known.set(resource.id(item), item);
@@ -66,7 +66,7 @@ export function useResourceOptions<T>(resource: ResourceOptions<T>, enabled = tr
     }
   }
 
-  const allCount = client.getQueryData<Awaited<ReturnType<ResourceOptions<T>["queryFn"]>>>(forPage(1, "").queryKey)?.totalCount;
+  const allCount = client.getQueryData<TPage>(forPage(1, "").queryKey)?.totalCount;
   return { data: pages[0]?.data ? { ...pages[0].data, items } : undefined, items, knownItems: [...known.values()], remote, allItems, allCount,
     isPending: pages[0]?.isPending ?? false, isFetching, isError: Boolean(error), error,
     refetch: () => Promise.all(pages.map((page) => page.refetch())) };

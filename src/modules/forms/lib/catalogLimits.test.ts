@@ -15,13 +15,14 @@ vi.mock("@/shared/api/generated/validation", async (importOriginal) => {
         name: { maxLength: 61 }, description: { maxLength: 302 }, items: { maxItems: 10_001 }, moves: { maxItems: 500 }, deleteItems: { maxItems: 501 },
       },
       FormCatalogPreviewResponse: { ...validationConstraints.FormCatalogPreviewResponse, options: { maxItems: 201 } },
+      FormCatalogConditionHttpInput: { ...validationConstraints.FormCatalogConditionHttpInput, values: { maxItems: 50, items: { maxLength: 101 } } },
     },
   };
 });
 
 describe("los topes de un catálogo salen del contrato", () => {
-  it("el nombre, la descripción, cada campo de una opción, las opciones y la vista previa", () => {
-    expect(catalogLimits).toEqual({ name: 61, description: 302, itemText: 31, itemCode: 41, itemDetail: 301, items: 10_001, deleteItems: 501, previewOptions: 201 });
+  it("el nombre, la descripción, cada campo de una opción, las opciones, la vista previa y el valor de una condición", () => {
+    expect(catalogLimits).toEqual({ name: 61, description: 302, itemText: 31, itemCode: 41, itemDetail: 301, items: 10_001, deleteItems: 501, previewOptions: 201, conditionValue: 101 });
   });
 
   it("la propuesta del asistente valida con los mismos topes que el PUT", () => {

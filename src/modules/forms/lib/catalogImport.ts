@@ -2,6 +2,9 @@ import type { FormatState } from "@/shared/format/useFormat";
 import { stripDiacritics } from "@/shared/lib/text";
 import type { FormCatalogFieldDetail, FormCatalogValueType } from "../api/types";
 
+/** El tope de un archivo o CSV pegado antes de subirlo (C8 y KAN-146: 10 MiB, el mismo tope que valida el servidor). */
+export const maxImportFileBytes = 10 * 1024 * 1024;
+
 /** Las columnas fijas de un catálogo a mano que se pegan o se importan. */
 export type CatalogImportColumn = "code" | "text" | "detail" | "value";
 

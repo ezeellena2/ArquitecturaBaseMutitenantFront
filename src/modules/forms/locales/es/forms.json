@@ -323,8 +323,11 @@
       "choose": "Elegir archivo",
       "change": "Cambiar",
       "fileRequired": "Elegí un archivo.",
+      "fileTooLarge": "El archivo pasa los topes.",
+      "uploadTimedOut": "La subida tardó demasiado. Probá con una conexión más rápida o con menos filas.",
       "pasted": "Filas pegadas",
       "pasteRequired": "Pegá las filas.",
+      "pasteTooLarge": "Lo pegado pasa los topes.",
       "pastedRows_one": "{{n}} fila",
       "pastedRows_other": "{{n}} filas",
       "pastedFileName": "filas-pegadas.csv",
@@ -463,6 +466,10 @@
       "memberPlaceholder": "Elegí a quién",
       "contact": "Cliente",
       "noContact": "Sin cliente"
+    },
+    "restricted": {
+      "customersPermission": "Para ver los clientes necesitás el permiso «Atender clientes».",
+      "membersPreviewPermission": "Para ver la vista previa necesitás «Ver usuarios» o «Administrar catálogos»."
     },
     "fieldsDialog": {
       "title": "Campos de «{{name}}»",

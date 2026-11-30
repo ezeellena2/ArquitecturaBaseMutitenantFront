@@ -323,8 +323,11 @@
       "choose": "Choose file",
       "change": "Change",
       "fileRequired": "Choose a file.",
+      "fileTooLarge": "The file is over the limits.",
+      "uploadTimedOut": "The upload took too long. Try a faster connection or fewer rows.",
       "pasted": "Pasted rows",
       "pasteRequired": "Paste the rows.",
+      "pasteTooLarge": "The pasted rows are over the limits.",
       "pastedRows_one": "{{n}} row",
       "pastedRows_other": "{{n}} rows",
       "pastedFileName": "pasted-rows.csv",
@@ -463,6 +466,10 @@
       "memberPlaceholder": "Choose who",
       "contact": "Customer",
       "noContact": "No customer"
+    },
+    "restricted": {
+      "customersPermission": "You need the “Serve customers” permission to see customers.",
+      "membersPreviewPermission": "You need “View users” or “Manage catalogs” to see the preview."
     },
     "fieldsDialog": {
       "title": "Fields of “{{name}}”",

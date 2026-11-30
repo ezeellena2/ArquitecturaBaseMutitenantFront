@@ -6,6 +6,7 @@ import { Picker } from "@/shared/ui/Picker";
 import { sampleContactOptions, sampleMemberOptions } from "../../api/catalogs";
 import type { FormCatalogSampleMemberRow } from "../../api/types";
 import type { CatalogFilters } from "../../hooks/useCatalogFilters";
+import { catalogRestrictedMessage } from "../../lib/catalogStatus";
 
 /**
  * La persona o el cliente de ejemplo de la vista previa (FRM-Catalogo-Filtros y FRM-Catalogo-Contactos): en la pieza (262),
@@ -45,8 +46,9 @@ export function SampleContactPicker({ filters }: { filters: CatalogFilters }) {
   const [open, setOpen] = useState(false);
   const contacts = useResourceOptions(sampleContactOptions, open);
   const chosen = filters.sample;
+  const emptyReason = catalogRestrictedMessage(contacts.data?.restrictedReason, t);
   return <FormField label={t("forms:catalog.sample.contact")} error={filters.sampleError}>
-    <Picker value={chosen?.id ?? noContact} remote={contacts.remote} onOpenChange={setOpen}
+    <Picker value={chosen?.id ?? noContact} remote={contacts.remote} onOpenChange={setOpen} emptyReason={emptyReason}
       first={{ value: noContact, label: t("forms:catalog.sample.noContact") }}
       options={contacts.items.map((contact) => ({ value: contact.contactId, label: contact.name }))}
       selectedOptions={chosen ? [{ value: chosen.id, label: chosen.name }] : []}

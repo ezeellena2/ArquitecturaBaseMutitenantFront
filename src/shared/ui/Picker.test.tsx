@@ -426,4 +426,20 @@ describe("Picker en el teléfono", () => {
     expect(title).not.toHaveClass("truncate");
     expect(title).toHaveClass("wrap-break-word");
   });
+
+  it("con `emptyReason`, muestra el motivo en lugar de «Sin opciones» y lo conserva al buscar (KAN-158)", async () => {
+    const user = userEvent.setup();
+    const remote: RemoteOptions = { search: "", onSearch: vi.fn(), hasMore: false, loading: false, error: undefined, onLoadMore: vi.fn(), onRetry: vi.fn(), total: 0, pageSize: 10 };
+    function Wrapper() {
+      const [search, setSearch] = useState("");
+      return <Picker label="Cliente" value="none" onChange={() => {}} first={{ value: "none", label: "Sin cliente" }} options={[]}
+        emptyReason="Para ver los clientes necesitás el permiso «Atender clientes»."
+        remote={{ ...remote, search, onSearch: setSearch }} />;
+    }
+    renderWithProviders(<Wrapper />);
+    await user.click(screen.getByRole("button", { name: "Cliente Sin cliente" }));
+    expect(screen.getByRole("status")).toHaveTextContent("Para ver los clientes necesitás el permiso «Atender clientes».");
+    await user.type(screen.getByRole("combobox", { name: "Buscar en Cliente" }), "a");
+    expect(screen.getByRole("status")).toHaveTextContent("Para ver los clientes necesitás el permiso «Atender clientes».");
+  });
 });

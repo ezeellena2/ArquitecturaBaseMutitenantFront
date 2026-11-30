@@ -118,7 +118,7 @@ describe("catalogFields", () => {
       ["f-plazo", "Plazo de pago", true, 7], ["f-cuit", "CUIT", true, 0], ["f-viejo", "Viejo", false, 2]]);
   });
 
-  it("suma en las claves quitadas los inactivos y los guardados sacados del borrador, sin reservar «active» todavía (KAN-174)", () => {
+  it("suma en las claves quitadas los inactivos y los guardados sacados del borrador, y reserva «active» para campos nuevos (KAN-174 y KAN-176)", () => {
     const saved: FormCatalogFieldDetail[] = [
       { id: "f-cuit", key: "cuit", name: "CUIT", type: "Text", required: false, unique: false, isActive: true, valuesCount: 0 },
       { id: "f-zona", key: "zona", name: "Zona", type: "Text", required: false, unique: false, isActive: true, valuesCount: 0 },
@@ -128,7 +128,8 @@ describe("catalogFields", () => {
     expect(removed).toEqual(["zona", "rubro"]);
     expect(freeKey("zona", removed)).toBe("zona_2");
     expect(isReservedFieldKey("code")).toBe(true);
-    expect(isReservedFieldKey("active")).toBe(false);
+    expect(isReservedFieldKey("active")).toBe(true);
+    expect(freeKey(keyFromName("Active"), [])).toBe("active_2");
   });
 
   it("arma los campos ordenables con los guardados que siguen en el borrador y su tipo nuevo (KAN-171)", () => {
@@ -161,6 +162,10 @@ describe("catalogFields", () => {
       .toBe("forms:catalog.fieldsDialog.rangeOrder");
     expect(validateCatalogField({ ...field(null, "code", "Código") }, ctx).key)
       .toBe("forms:catalog.fieldsDialog.keyReserved");
+    expect(validateCatalogField({ ...field(null, "active", "Active") }, ctx).key)
+      .toBe("forms:catalog.fieldsDialog.keyReserved");
+    // Un campo ya guardado con clave «active» se sigue pudiendo editar sin error de clave (KAN-176).
+    expect(validateCatalogField({ ...field("f-active", "active", "Active") }, ctx).key).toBeUndefined();
     expect(validateCatalogField({ ...field(null, "zona", "Zona") }, ctx).key)
       .toBe("forms:catalog.fieldsDialog.keyRemoved");
   });

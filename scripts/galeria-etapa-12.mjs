@@ -148,7 +148,7 @@ const errorsPage = [
 ];
 function importReview(overrides = {}) {
   return {
-    version: 7, sha256: "a1b2c3d4", sheetName: "Hoja 1", rowsRead: 1106, unchanged: 1084, deactivationShare: 0.003, errorShare: 0.011,
+    version: 7, sha256: "a1b2c3d4", sheetName: "Hoja 1", rowsRead: 1106, unchanged: 1084, errorRows: 12, deactivationShare: 0.003, errorShare: 0.011,
     confirmDeactivations: false, confirmErrors: false,
     errors: paged(errorsPage, 12),
     added: paged([{ row: 1098, code: "PRV-1098", text: "Bulones Mar del Plata" }]),
@@ -431,9 +431,9 @@ function importStates() {
     base("Revisión: bajas", [...review, clickIn(box, "Bajas 1", "tab")], ready.dialog, { readyText: "PRV-0005", responses: reviewed() }),
     base("Muchas bajas", review, ready.dialog, { readyText: "Antes de aplicar", responses: reviewed({ confirmDeactivations: true, deactivationShare: 0.38,
       deactivated: paged([{ code: "PRV-0005", text: "Aluminios Cuyo" }, { code: "PRV-0012", text: "Hormigonera Sur" }], 412) }) }),
-    base("Muchas filas con error", review, ready.dialog, { readyText: "Antes de aplicar", responses: reviewed({ confirmErrors: true, errorShare: 0.13, errors: paged(errorsPage, 140) }) }),
+    base("Muchas filas con error", review, ready.dialog, { readyText: "Antes de aplicar", responses: reviewed({ confirmErrors: true, errorRows: 140, errorShare: 0.13, errors: paged(errorsPage, 140) }) }),
     state("Un valor ambiguo", editorPath("c-recargo"), recargoEditor([api("POST", `${catalogs}/c-recargo/imports/previews`, importReview({
-      rowsRead: 7, unchanged: 5, errorShare: 0.1429, errors: paged([{ row: 3, column: "value", code: "Forms.CatalogImport.ValueAmbiguous", value: "1.500", otherRow: null }]),
+      rowsRead: 7, unchanged: 5, errorRows: 1, errorShare: 0.1429, errors: paged([{ row: 3, column: "value", code: "Forms.CatalogImport.ValueAmbiguous", value: "1.500", otherRow: null }]),
       added: paged([]), changed: paged([]), deactivated: paged([]) }))]),
     [click("Importar"), upload, clickIn(importDialog("Recargo por zona"), "Revisar")], ready.dialog, { readyText: "se lee de dos formas" }),
     base("Aplicando", [...review, clickIn(box, applyButton)], ready.dialog, { readyText: "Aplicando…", responses: reviewed(), hang: { path: applyPath, method: "POST" } }),

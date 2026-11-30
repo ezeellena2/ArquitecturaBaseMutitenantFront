@@ -16,13 +16,14 @@ import { FormField } from "@/shared/ui/FormField";
 import { IconButton } from "@/shared/ui/IconButton";
 import { CloseIcon, TrashIcon } from "@/shared/ui/icons";
 import { InfoTip } from "@/shared/ui/InfoTip";
-import { Input } from "@/shared/ui/input";
 import { Picker, type PickerOption } from "@/shared/ui/Picker";
 import { RowActions } from "@/shared/ui/RowActions";
 import { Section, SectionFields } from "@/shared/ui/Section";
 import { contactTagOptions, memberCompanyOptions, memberRoleOptions } from "../../api/catalogs";
 import type { FormCatalogSourceColumn } from "../../api/types";
 import type { CatalogFilters, ConditionDraft } from "../../hooks/useCatalogFilters";
+import { catalogLimits } from "../../lib/catalogLimits";
+import { MaxLengthInput } from "./CatalogCells";
 
 type T = TFunction;
 
@@ -335,7 +336,8 @@ function ConditionValues(props: ValuesProps) {
       options={[{ value: "true", label: t("forms:catalog.filters.yes") }, { value: "false", label: t("forms:catalog.filters.no") }]}
       onChange={(value) => onChange([value])} />;
   }
-  return <Input id={id} aria-label={label} disabled={!editable} aria-invalid={invalid || undefined} value={condition.values[0] ?? ""} autoComplete="off"
+  return <MaxLengthInput id={id} aria-label={label} disabled={!editable} aria-invalid={invalid || undefined} value={condition.values[0] ?? ""}
+    maxLength={catalogLimits.conditionValue} autoComplete="off"
     onChange={(event) => onChange(event.target.value ? [event.target.value] : [])} />;
 }
 

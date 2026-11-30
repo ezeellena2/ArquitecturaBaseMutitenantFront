@@ -18,26 +18,55 @@ const typedValues: Readonly<Record<Exclude<FormCatalogValueType, "Text">, Assist
 };
 
 const fixedNames: readonly string[] = ["code", "text", "detail", "active", "value"];
+const collisionPrefix = "field_";
 
 /** Cada tipo de campo en la lista cerrada de la ADR 0068 §4; «De un catálogo» es un registro, que resuelve el servidor. */
 const fieldTypes: Readonly<Record<FormCatalogFieldType, AssistantActionFieldType>> = {
   Text: "text", WholeNumber: "integer", DecimalNumber: "decimal", Date: "date", YesNo: "boolean", Catalog: "record",
 };
 
-/** Los campos activos del catálogo que son columna de la propuesta: los que su clave no confunde con una columna fija. */
-export function proposalCatalogFields(fields: readonly FormCatalogFieldDetail[]): readonly FormCatalogFieldDetail[] {
-  return fields.filter((field) => field.isActive && !fixedNames.includes(field.key));
+/** Un campo activo del catálogo y su nombre de columna en la propuesta (su clave, o `field_<clave>` si choca con una fija, KAN-176). */
+export interface ProposalCatalogField {
+  readonly field: FormCatalogFieldDetail;
+  readonly column: string;
+}
+
+function freeColumn(base: string, taken: ReadonlySet<string>): string {
+  if (!taken.has(base)) return base;
+  for (let number = 2; ; number++) {
+    const candidate = `${base}_${number}`;
+    if (!taken.has(candidate)) return candidate;
+  }
+}
+
+/**
+ * Los campos activos del catálogo como columnas de la propuesta, en el mismo orden que el servidor (`FormCatalogActionSource`):
+ * uno normal usa su clave; uno ya guardado cuya clave choca con una columna fija (como «active») usa `field_<clave>` (o
+ * `field_<clave>_2` si ya está tomada) para que no pise la fija y llegue al asistente y a la propuesta (KAN-176).
+ */
+export function proposalCatalogFields(fields: readonly FormCatalogFieldDetail[]): readonly ProposalCatalogField[] {
+  const active = fields.filter((field) => field.isActive);
+  const taken = new Set<string>(fixedNames);
+  for (const field of active) {
+    if (!fixedNames.includes(field.key)) taken.add(field.key);
+  }
+  return active.map((field) => {
+    if (!fixedNames.includes(field.key)) return { field, column: field.key };
+    const column = freeColumn(`${collisionPrefix}${field.key}`, taken);
+    taken.add(column);
+    return { field, column };
+  });
 }
 
 const bound = (value: string | null | undefined) => value == null || value.trim() === "" || !Number.isFinite(Number(value)) ? {} : { value: Number(value) };
 
 /** Un campo como columna de la fila: su tipo y sus reglas son los límites (el largo de un texto y el rango de un número). */
-function proposalField(field: FormCatalogFieldDetail): AssistantActionContractField {
+function proposalField({ field, column }: ProposalCatalogField): AssistantActionContractField {
   const numeric = field.type === "WholeNumber" || field.type === "DecimalNumber";
   const minimum = numeric ? bound(field.min).value : undefined;
   const maximum = numeric ? bound(field.max).value : undefined;
   return {
-    name: field.key, type: fieldTypes[field.type], required: false,
+    name: column, type: fieldTypes[field.type], required: false,
     ...(field.type === "Text" ? { maxLength: field.maxLength ?? catalogFieldLimits.maxLength } : {}),
     ...(minimum !== undefined ? { minimum } : {}),
     ...(maximum !== undefined ? { maximum } : {}),
@@ -99,16 +128,16 @@ export function catalogProposalRowsOf(fields: readonly FormCatalogFieldDetail[])
   return (values: AssistantProposalValues): readonly CatalogProposalRow[] | undefined => toCatalogProposalRows(values, columns);
 }
 
-export function toCatalogProposalRows(values: AssistantProposalValues, columns: readonly FormCatalogFieldDetail[] = []): readonly CatalogProposalRow[] | undefined {
+export function toCatalogProposalRows(values: AssistantProposalValues, columns: readonly ProposalCatalogField[] = []): readonly CatalogProposalRow[] | undefined {
   const rows: CatalogProposalRow[] = [];
   for (const row of values.rows[optionsField] ?? []) {
     const { code, text, detail, value, active } = row.values;
     const canonical = typeof value === "number" ? canonicalNumber(value) : typeof value === "string" ? value : undefined;
     if (value !== undefined && canonical === undefined) return undefined;
     const fieldValues: Record<string, FieldValue> = {};
-    for (const field of columns) {
-      if (!Object.hasOwn(row.values, field.key)) continue;
-      const proposed = fieldValueOf(field, row.values[field.key]);
+    for (const { field, column } of columns) {
+      if (!Object.hasOwn(row.values, column)) continue;
+      const proposed = fieldValueOf(field, row.values[column]);
       if (proposed === undefined) return undefined;
       fieldValues[field.id] = proposed;
     }
