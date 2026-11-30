@@ -2550,12 +2550,14 @@ export const schemaEnumValues = {
   "FormCatalogPreviewResponse": {
     "restrictedReason": [
       "Forms.Catalog.CustomersPermissionRequired",
-      "Forms.Catalog.MembersPreviewPermissionRequired"
+      "Forms.Catalog.MembersPreviewPermissionRequired",
+      null
     ]
   },
   "FormCatalogSampleContactsResponse": {
     "restrictedReason": [
-      "Forms.Catalog.CustomersPermissionRequired"
+      "Forms.Catalog.CustomersPermissionRequired",
+      null
     ]
   },
   "PagedRequest": {
