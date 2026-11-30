@@ -1,0 +1,281 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-29T23:00:00Z"
+  },
+  "title": "Propuesta · Sin permiso, etiqueta y valor, tarjetas del chat y menú",
+  "launch": {
+    "view": "canvas",
+    "page": "propuesta-t1920"
+  },
+  "pages": [
+    {
+      "id": "propuesta-t1920",
+      "name": "Propuesta · Sin permiso, etiqueta y valor, tarjetas del chat y menú"
+    }
+  ],
+  "boards": {
+    "Error-Org-T1920.dc.html": {
+      "x": 700,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Sin permiso o no encontrada · para aprobar",
+      "page": "propuesta-t1920",
+      "is_interactive": true
+    },
+    "M-Error-Org-T1920.dc.html": {
+      "x": 2220,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Sin permiso o no encontrada · teléfono · para aprobar",
+      "page": "propuesta-t1920",
+      "is_interactive": true
+    },
+    "Asistente-Org-25-T1920.dc.html": {
+      "x": 2770,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Asistente · inicio de la organización · armar con la IA · etapa 25 · para aprobar",
+      "page": "propuesta-t1920",
+      "is_interactive": true
+    },
+    "M-Asistente-Org-25-T1920.dc.html": {
+      "x": 4290,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Asistente · organización · armar con la IA · teléfono · etapa 25 · para aprobar",
+      "page": "propuesta-t1920",
+      "is_interactive": true
+    },
+    "Asistente-Org-Acciones-T1920.dc.html": {
+      "x": 4840,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Inicio · las acciones del asistente, en el hilo · para aprobar",
+      "page": "propuesta-t1920",
+      "is_interactive": true
+    },
+    "M-Asistente-Org-Acciones-T1920.dc.html": {
+      "x": 6360,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Inicio · las acciones del asistente · teléfono · para aprobar",
+      "page": "propuesta-t1920",
+      "is_interactive": true
+    },
+    "Asistente-Org-T1920.dc.html": {
+      "x": 6910,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Asistente · inicio de la organización · para aprobar",
+      "page": "propuesta-t1920",
+      "is_interactive": true
+    },
+    "M-Asistente-Org-T1920.dc.html": {
+      "x": 8430,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Asistente · Grupo Delta · teléfono · para aprobar",
+      "page": "propuesta-t1920",
+      "is_interactive": true
+    },
+    "WA-Asistente-Probar-T1920.dc.html": {
+      "x": 8980,
+      "y": 0,
+      "w": 1440,
+      "h": 1300,
+      "title": "Asistente · Probar · /org/whatsapp/asistente · para aprobar",
+      "page": "propuesta-t1920",
+      "is_interactive": true
+    },
+    "M-WA-Asistente-T1920.dc.html": {
+      "x": 10500,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Asistente · teléfono · para aprobar",
+      "page": "propuesta-t1920",
+      "is_interactive": true
+    },
+    "Config-Plat-Base2-T1920.dc.html": {
+      "x": 700,
+      "y": 1460,
+      "w": 1440,
+      "h": 1820,
+      "title": "Configuración de la plataforma · nombre y correos, privacidad y retención, y WhatsApp · para aprobar",
+      "page": "propuesta-t1920",
+      "is_interactive": true
+    },
+    "M-Config-Plat-Base2-T1920.dc.html": {
+      "x": 2220,
+      "y": 1460,
+      "w": 390,
+      "h": 844,
+      "title": "Configuración de la plataforma · teléfono · para aprobar",
+      "page": "propuesta-t1920",
+      "is_interactive": true
+    },
+    "Invitacion-T1920.dc.html": {
+      "x": 2770,
+      "y": 1460,
+      "w": 1440,
+      "h": 900,
+      "title": "Aceptar una invitación · para aprobar",
+      "page": "propuesta-t1920",
+      "is_interactive": true
+    },
+    "M-Invitacion-T1920.dc.html": {
+      "x": 4290,
+      "y": 1460,
+      "w": 390,
+      "h": 844,
+      "title": "Aceptar una invitación · teléfono · para aprobar",
+      "page": "propuesta-t1920",
+      "is_interactive": true
+    },
+    "FRM-Catalogo-T1920.dc.html": {
+      "x": 4840,
+      "y": 1460,
+      "w": 1440,
+      "h": 1200,
+      "title": "Catálogo escrito a mano · /org/formularios/catalogos/:id · para aprobar",
+      "page": "propuesta-t1920",
+      "is_interactive": true
+    },
+    "M-FRM-Catalogo-T1920.dc.html": {
+      "x": 6360,
+      "y": 1460,
+      "w": 390,
+      "h": 844,
+      "title": "Catálogo escrito a mano · teléfono · para aprobar",
+      "page": "propuesta-t1920",
+      "is_interactive": true
+    },
+    "M-FRM-Catalogo-Campos-T1920.dc.html": {
+      "x": 6830,
+      "y": 1460,
+      "w": 390,
+      "h": 844,
+      "title": "Los campos de un catálogo · teléfono · para aprobar",
+      "page": "propuesta-t1920",
+      "is_interactive": true
+    },
+    "WA-Difusion-Resultados-Base2-T1920.dc.html": {
+      "x": 7380,
+      "y": 1460,
+      "w": 1440,
+      "h": 900,
+      "title": "WhatsApp · Resultados de una difusión · un destinatario sin confirmar · para aprobar",
+      "page": "propuesta-t1920",
+      "is_interactive": true
+    },
+    "M-WA-Difusion-Resultados-Base2-T1920.dc.html": {
+      "x": 8900,
+      "y": 1460,
+      "w": 390,
+      "h": 844,
+      "title": "Resultados de una difusión · un destinatario sin confirmar · teléfono · para aprobar",
+      "page": "propuesta-t1920",
+      "is_interactive": true
+    },
+    "M-Filas-Base2-T1920.dc.html": {
+      "x": 9450,
+      "y": 1460,
+      "w": 390,
+      "h": 844,
+      "title": "Las listas del núcleo en el teléfono · cada fila, una tarjeta con sus datos nombrados · para aprobar",
+      "page": "propuesta-t1920",
+      "is_interactive": true
+    },
+    "FRM-Respuesta-19-T1920.dc.html": {
+      "x": 10000,
+      "y": 1460,
+      "w": 1440,
+      "h": 1000,
+      "title": "Respuesta · etapa 19 · para aprobar",
+      "page": "propuesta-t1920",
+      "is_interactive": true
+    },
+    "M-FRM-Respuesta-19-T1920.dc.html": {
+      "x": 11520,
+      "y": 1460,
+      "w": 390,
+      "h": 844,
+      "title": "Respuesta · teléfono · etapa 19 · para aprobar",
+      "page": "propuesta-t1920",
+      "is_interactive": true
+    },
+    "Criterio-Menus-T1920.dc.html": {
+      "x": 700,
+      "y": 3440,
+      "w": 1440,
+      "h": 3491,
+      "title": "Criterio · Menús y desplegables · para aprobar",
+      "page": "propuesta-t1920",
+      "is_interactive": true
+    },
+    "Criterio-Tablas-T1920.dc.html": {
+      "x": 2300,
+      "y": 3440,
+      "w": 1440,
+      "h": 5180,
+      "title": "Criterio · Tablas y listas · para aprobar",
+      "page": "propuesta-t1920",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "Error-Org-T1920.dc.html",
+    "M-Error-Org-T1920.dc.html",
+    "Asistente-Org-25-T1920.dc.html",
+    "M-Asistente-Org-25-T1920.dc.html",
+    "Asistente-Org-Acciones-T1920.dc.html",
+    "M-Asistente-Org-Acciones-T1920.dc.html",
+    "Asistente-Org-T1920.dc.html",
+    "M-Asistente-Org-T1920.dc.html",
+    "WA-Asistente-Probar-T1920.dc.html",
+    "M-WA-Asistente-T1920.dc.html",
+    "Config-Plat-Base2-T1920.dc.html",
+    "M-Config-Plat-Base2-T1920.dc.html",
+    "Invitacion-T1920.dc.html",
+    "M-Invitacion-T1920.dc.html",
+    "FRM-Catalogo-T1920.dc.html",
+    "M-FRM-Catalogo-T1920.dc.html",
+    "M-FRM-Catalogo-Campos-T1920.dc.html",
+    "WA-Difusion-Resultados-Base2-T1920.dc.html",
+    "M-WA-Difusion-Resultados-Base2-T1920.dc.html",
+    "M-Filas-Base2-T1920.dc.html",
+    "FRM-Respuesta-19-T1920.dc.html",
+    "M-FRM-Respuesta-19-T1920.dc.html",
+    "Criterio-Menus-T1920.dc.html",
+    "Criterio-Tablas-T1920.dc.html"
+  ],
+  "notes": {
+    "propuesta-t1920": {
+      "color": "blue",
+      "page": "propuesta-t1920",
+      "text": "Propuesta · Sin permiso, etiqueta y valor, tarjetas del chat y menú, para aprobar (decisiones 290, 291 y 292 del 2026-11-29, tanda 1 de los traspasos 19 y 20, con lo que eligió ArquitecturaBase: SP1-B, TC1-B a TC5-A y MC3-D). Las decisiones ya están tomadas: esto es cómo quedan en nuestras pantallas. Cada tablero es una copia del de siempre con lo que cambia primero en su Tweak; lo que no cambia sigue detrás, para comparar. Está aparte porque el lienzo principal no admite más archivos: al aprobarse, pasa a los tableros de siempre.\n\n1. Sin permiso, dentro de la app (290). La pantalla conserva su dirección, el marco y su título (el de su entrada del menú, con «volver» si es hija) y muestra el vacío con «Volver al inicio»; en Inicio, sin botón. La 404 también va adentro. Un 403 al guardar vuelve a leer la pantalla: queda en solo lectura, o sin permiso. Un panel o un diálogo contesta en su lugar. Se va /sin-permiso.\n\n2. Una sola pieza de etiqueta y valor (291, TC5-A). Una tabla de dos columnas con el dato en la columna teñida; dentro de una tarjeta, de una zona con banda o de una celda, de borde a borde. Reemplaza a los renglones sueltos y a los resúmenes grises. Está en «Criterio · Tablas y listas» y en las pantallas que la usan.\n\n3. Las tarjetas del chat del asistente (291, TC1-B a TC4-A). La propuesta pierde el resumen gris y cierra con un pie del tono de la banda; la muestra de un catálogo o de una importación nombra cada columna («A · CUIT») y dice «Primeras 3 de 86 filas»; las preguntas de un formulario van en una tabla; las fuentes de una respuesta, en la misma tarjeta.\n\n4. Contraer el menú con un panel abierto (292, MC3-D). «⋘» en el renglón de Inicio, contra el borde derecho; contraído, «⋙» debajo del ícono de Inicio. Se ven también con un panel abierto y reemplazan a la flecha redonda del borde. En el teléfono no cambia nada. Está en «Criterio · Menús y desplegables».",
+      "w": 620,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "designSystems": [
+    {
+      "artifact": "https://claude.ai/artifact/Ew763kqorVHSYeUqE8CZ7h",
+      "copiedAt": "2026-09-27T13:30:00Z",
+      "namespace": "ab",
+      "title": "ArquitecturaBase UI",
+      "version": "1790467290-9622"
+    }
+  ]
+}
