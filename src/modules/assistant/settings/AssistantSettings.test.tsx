@@ -503,4 +503,27 @@ describe("el editor al intentar salir", () => {
     await waitFor(() => expect(bodies).toHaveLength(1));
     expect(bodies[0]).toMatchObject({ dailyMessageLimit: 80, version: 20 });
   });
+
+  it("Plataforma muestra Tope del mes de todas las personas junto al de organización, lo valida y lo guarda", async () => {
+    const sent: UpdatePlatformAssistantSettingsRequest[] = [];
+    server.use(http.put("/api/platform/assistant/settings", async ({ request }) => {
+      sent.push(await request.json() as UpdatePlatformAssistantSettingsRequest);
+      return HttpResponse.json({ version: 21 });
+    }));
+    const app = mountSettings(platformManager);
+    const personalBudget = await screen.findByRole("textbox", { name: "Tope del mes de todas las personas" });
+    expect(personalBudget).toHaveValue("50,00");
+    // Same "Topes" grid section as organization budget
+    const orgBudget = screen.getByRole("textbox", { name: "Tope del mes por organización" });
+    expect(orgBudget.closest("section")).toBe(personalBudget.closest("section"));
+    fireEvent.change(personalBudget, { target: { value: "0,123" } }); fireEvent.blur(personalBudget);
+    await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    expect(await screen.findByText("Ingresá un monto válido en la moneda del servicio.")).toBeVisible();
+    expect(sent).toHaveLength(0);
+    fireEvent.change(personalBudget, { target: { value: "75" } }); fireEvent.blur(personalBudget);
+    await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(sent).toHaveLength(1));
+    expect(sent[0]).toMatchObject({ monthlyOrganizationBudget: { amount: 100, currency: "USD" }, monthlyPersonalBudget: { amount: 75, currency: "USD" }, version: 20 });
+    expect(await axe(app.container)).toHaveNoViolations();
+  });
 });

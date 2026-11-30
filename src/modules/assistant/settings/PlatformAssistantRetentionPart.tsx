@@ -55,9 +55,10 @@ function PartEditor({ scope, settings, reload, register, onChange }: PlatformSet
     // El Inicio dice el plazo en la (i) del historial y en el diálogo de retención: lo relee al volver.
     shownIn: [assistantStateQueryKey(scope)],
     send: (values, version) => {
-      const { defaultModelId, allowedModelIds, effort, dailyMessageLimit, monthlyOrganizationBudget, personalEnabled } = settings;
+      const { defaultModelId, allowedModelIds, effort, dailyMessageLimit, monthlyOrganizationBudget, monthlyPersonalBudget, personalEnabled } = settings;
       return updateAssistantSettings(scope, { defaultModelId, allowedModelIds, effort, dailyMessageLimit, personalEnabled,
         monthlyOrganizationBudget: { amount: monthlyOrganizationBudget.amount, currency: monthlyOrganizationBudget.currency },
+        monthlyPersonalBudget: { amount: monthlyPersonalBudget.amount, currency: monthlyPersonalBudget.currency },
         retentionDays: values.retentionDays, keyAction: "keep", version }, crypto.randomUUID(), new AbortController().signal);
     } });
 

@@ -477,11 +477,12 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
     && !(stopMutation.error instanceof DOMException && stopMutation.error.name === "AbortError") ? stopMutation.error : null;
   const sendErrorCode = active ? sendError?.code ?? turn?.error?.code : undefined;
   const blockedCode = sendErrorCode && ["Assistant.Limit.DailyReached", "Assistant.Limit.MonthlyReached",
-    "Assistant.Settings.NotConfigured", "Assistant.Notice.AcceptanceRequired", "Legal.AcceptanceRequired"].includes(sendErrorCode)
+    "Assistant.Limit.PersonalMonthlyReached", "Assistant.Settings.NotConfigured", "Assistant.Notice.AcceptanceRequired",
+    "Legal.AcceptanceRequired"].includes(sendErrorCode)
     ? sendErrorCode : null;
-  const canSend = active && !!conversationId && !!detail.data && state.data?.configured === true && state.data.noticeAccepted
-    && state.data.remainingMessages !== 0 && state.data.monthlyBudgetProgress?.status !== "LimitReached" && !pendingMutations && !isAssistantTurnPending(turn)
-    && !durablePending && !blockedCode;
+  const canSend = active && !!conversationId && !!detail.data && !detail.data.conversation.hasDeletedAccount && state.data?.configured === true && state.data.noticeAccepted
+    && state.data.remainingMessages !== 0 && state.data.monthlyBudgetProgress?.status !== "LimitReached" && !state.data.monthlyLimitReached
+    && !pendingMutations && !isAssistantTurnPending(turn) && !durablePending && !blockedCode;
 
   const send = (request: SendAssistantMessageRequest, onAdmitted?: () => void) => {
     if (!lifetime.getSnapshot() || !canSend || !conversationId || flightRef.current?.lifetime === lifetime) return Promise.reject(ApiError.client(409, "Assistant.Runtime.SendDisabled"));
@@ -535,7 +536,8 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
     if (result.isSuccess) {
       const recovered = (code: string | undefined) => code === "Assistant.Notice.AcceptanceRequired" && result.data.noticeAccepted
         || code === "Assistant.Settings.NotConfigured" && result.data.configured
-        || code === "Assistant.Limit.DailyReached" && result.data.remainingMessages != null && result.data.remainingMessages > 0;
+        || code === "Assistant.Limit.DailyReached" && result.data.remainingMessages != null && result.data.remainingMessages > 0
+        || code === "Assistant.Limit.PersonalMonthlyReached" && !result.data.monthlyLimitReached;
       if (recovered(sendError?.code)) sendMutation.reset();
       client.setQueryData<AssistantTurnState>(turnKey, (current) => {
         return current && recovered(current.error?.code) ? { ...current, error: undefined } : current;

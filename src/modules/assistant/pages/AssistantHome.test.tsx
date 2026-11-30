@@ -16,11 +16,11 @@ import { changeCulture, configureI18n } from "@/shared/i18n";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 
 const state: AssistantStateResponse = { configured: true, canConfigure: true, models: [], quickQueries: [{ key: "active_users", labelKey: "unknown" }], dailyLimit: 50,
-  dailyResetAtUtc: "2026-10-10T21:00:00Z", dailyResetTimeZoneId: "America/Argentina/Buenos_Aires", remainingMessages: 40, noticeVersion: "v1", noticeAccepted: true, retentionDays: 30, maxAttachmentBytes: 10 * 1024 * 1024, maxAttachments: 5, monthlyBudgetProgress: null };
+  dailyResetAtUtc: "2026-10-10T21:00:00Z", dailyResetTimeZoneId: "America/Argentina/Buenos_Aires", remainingMessages: 40, noticeVersion: "v1", noticeAccepted: true, retentionDays: 30, maxAttachmentBytes: 10 * 1024 * 1024, maxAttachments: 5, monthlyBudgetProgress: null, monthlyLimitReached: false, monthlyResetAtUtc: null };
 const message = (id: string, role: AssistantMessageResponse["role"], text: string, status: AssistantMessageResponse["status"] = "Complete"): AssistantMessageResponse => ({
   id, role, text, status, version: 1, createdAtUtc: "2026-10-10T12:00:00Z", attachments: [], links: [],
 });
-const detail = (): AssistantConversationResponse => ({ conversation: { id: "chat", title: "Mi consulta", version: 1, isSaved: false, createdAtUtc: "2026-10-10T12:00:00Z", lastActivityAtUtc: "2026-10-10T12:00:00Z", available: true }, messages: { items: [], hasMore: false }, activeTurnId: null });
+const detail = (): AssistantConversationResponse => ({ conversation: { id: "chat", title: "Mi consulta", version: 1, isSaved: false, createdAtUtc: "2026-10-10T12:00:00Z", lastActivityAtUtc: "2026-10-10T12:00:00Z", available: true, hasDeletedAccount: false }, messages: { items: [], hasMore: false }, activeTurnId: null });
 const props: AssistantHomeProps = { scope: { access: "business", userId: "user", tenantId: "org" }, enabled: true, hasPermission: () => true, onPrivacy: () => {} };
 function setup(initial = state, phone = false) {
   let currentState = initial;
@@ -959,3 +959,83 @@ it("DELETE confirmado cierra el runtime seleccionado antes de releer el historia
   } finally { act(() => releaseHistory()); }
 });
 
+describe("KAN-49 y KAN-51 en el workspace del asistente", () => {
+  it.each([false, true])("Personal al llegar al tope mensual (teléfono %s) muestra fecha UTC sin montos ni Ver uso y bloquea nuevos envíos", async (phone) => {
+    const personalProps: AssistantHomeProps = { scope: { access: "consumer", userId: "user", tenantId: null }, enabled: true, hasPermission: () => false, onPrivacy: () => {}, onUsage: () => {} };
+    const personalLimit: AssistantStateResponse = {
+      ...state, canConfigure: false, monthlyBudget: null, usedCost: null, monthlyBudgetProgress: null,
+      monthlyLimitReached: true, monthlyResetAtUtc: "2027-03-01T00:00:00Z",
+    };
+    server.use(
+      http.get("/api/me/assistant", () => HttpResponse.json(personalLimit)),
+      http.get("/api/me/assistant/conversations", () => HttpResponse.json({ items: [], hasMore: false })),
+    );
+    const view = <MemoryRouter><AppChromeProvider value={{ phone, parent: null, subtitle: null, hideBottomNav: () => {} }}>{phone ? <AssistantPhonePage {...personalProps} /> : <AssistantHome {...personalProps} />}</AppChromeProvider></MemoryRouter>;
+    const { container } = renderWithProviders(view);
+    const status = await screen.findByRole("status");
+    expect(status).toHaveTextContent("El asistente llegó al cupo de uso de este mes. Vuelve a estar disponible el 01/03/2027.");
+    expect(status.textContent).not.toMatch(/USD|organización/i);
+    expect(screen.queryByRole("button", { name: "Ver uso" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("textbox", { name: "Tu consulta" })).not.toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("429 Assistant.Limit.PersonalMonthlyReached usa la fecha del problema sobre state y muestra el banner Personal", async () => {
+    const personalProps: AssistantHomeProps = { scope: { access: "consumer", userId: "user", tenantId: null }, enabled: true, hasPermission: () => false, onPrivacy: () => {} };
+    server.use(
+      http.get("/api/me/assistant", () => HttpResponse.json({ ...state, canConfigure: false })),
+      http.get("/api/me/assistant/conversations", () => HttpResponse.json({ items: [], hasMore: false })),
+      http.post("/api/me/assistant/conversations", () => HttpResponse.json(detail().conversation)),
+      http.get("/api/me/assistant/conversations/chat", () => HttpResponse.json(detail())),
+      http.post("/api/me/assistant/conversations/chat/messages", () => HttpResponse.json({
+        code: "Assistant.Limit.PersonalMonthlyReached", detail: "Cupo del mes alcanzado.", monthlyResetAtUtc: "2027-04-01T00:00:00Z",
+      }, { status: 429 })),
+    );
+    const user = userEvent.setup();
+    renderWithProviders(<MemoryRouter><AppChromeProvider value={{ phone: false, parent: null, subtitle: null, hideBottomNav: () => {} }}><AssistantHome {...personalProps} /></AppChromeProvider></MemoryRouter>);
+    await user.type(await screen.findByRole("textbox", { name: "Tu consulta" }), "Hola");
+    await user.click(screen.getByRole("button", { name: "Enviar" }));
+    expect(await screen.findByRole("status")).toHaveTextContent("El asistente llegó al cupo de uso de este mes. Vuelve a estar disponible el 01/04/2027.");
+    expect(screen.queryByRole("textbox", { name: "Tu consulta" })).not.toBeInTheDocument();
+  });
+
+  it.each(["business", "consumer", "platform"] as const)("guardada con cuenta borrada (%s) muestra aviso fijo, oculta caja, conserva lectura/export y oculta Dejar de guardar", async (access) => {
+    const prefix = access === "consumer" ? "/api/me/assistant" : access === "platform" ? "/api/platform/assistant" : "/api/organization/assistant";
+    const deletedConv: AssistantConversationResponse = {
+      conversation: { id: "deleted-conv", title: "Guardada con baja", version: 2, isSaved: true, createdAtUtc: "2026-10-10T12:00:00Z", lastActivityAtUtc: "2026-10-10T12:00:00Z", available: true, hasDeletedAccount: true },
+      messages: { items: [message("u1", "user", "¿Quién aceptó?"), message("a1", "assistant", "Lo aceptó Lucía Gómez.")], hasMore: false },
+      activeTurnId: null,
+    };
+    let exportedFormat: string | null = null;
+    server.use(
+      http.get(prefix, () => HttpResponse.json({ ...state, canConfigure: access !== "consumer" })),
+      http.get(`${prefix}/conversations`, ({ request }) => HttpResponse.json({
+        items: new URL(request.url).searchParams.get("saved") === "true" ? [deletedConv.conversation] : [], hasMore: false,
+      })),
+      http.get(`${prefix}/conversations/deleted-conv`, () => HttpResponse.json(deletedConv)),
+      http.get(`${prefix}/conversations/deleted-conv/export`, ({ request }) => {
+        exportedFormat = new URL(request.url).searchParams.get("format");
+        return new HttpResponse("# Markdown", { headers: { "Content-Type": "text/markdown; charset=utf-8" } });
+      }),
+    );
+    const scopeProps: AssistantHomeProps = {
+      scope: { access, userId: "user", tenantId: access === "business" ? "org" : null },
+      enabled: true, hasPermission: () => true, onPrivacy: () => {},
+    };
+    const user = userEvent.setup();
+    const { container } = renderWithProviders(<MemoryRouter><AppChromeProvider value={{ phone: false, parent: null, subtitle: null, hideBottomNav: () => {} }}><AssistantHome {...scopeProps} /></AppChromeProvider></MemoryRouter>);
+    await user.click(await screen.findByRole("button", { name: "Guardada con baja" }));
+    expect(await screen.findByText("Lo aceptó Lucía Gómez.")).toBeVisible();
+    const infoBanner = screen.getByRole("status");
+    expect(infoBanner).toHaveTextContent("Contiene datos de una cuenta borrada. Podés leerla y exportarla, pero no seguir escribiendo en esta conversación.");
+    expect(screen.queryByRole("textbox", { name: "Tu consulta" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Enviar" })).not.toBeInTheDocument();
+    screen.getByRole("button", { name: "Acciones de Guardada con baja" }).focus();
+    await user.keyboard("{Enter}");
+    expect(screen.queryByRole("menuitem", { name: /Dejar de guardar/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("menuitem", { name: "Renombrar: Guardada con baja" })).toBeVisible();
+    await user.click(screen.getByRole("menuitem", { name: "Exportar en Markdown: Guardada con baja" }));
+    await waitFor(() => expect(exportedFormat).toBe("markdown"));
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});

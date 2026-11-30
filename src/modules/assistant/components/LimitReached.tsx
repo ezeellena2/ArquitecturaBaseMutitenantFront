@@ -13,25 +13,35 @@ import { Button } from "@/shared/ui/button";
  * una, la del perfil. Es el cartel de atención de «Criterio · Avisos» (210): blanco, con el filo y el triángulo en ámbar, y
  * la (i) al final de su misma frase.
  */
-export function LimitReached({ monthly, state, organizationName, inOrganization = false, onUsage }: LimitReachedTextProps & { state: AssistantStateResponse; onUsage?: () => void }) {
+export function LimitReached({ monthly, state, organizationName, inOrganization = false, personal = false, onUsage }: LimitReachedTextProps & { state: AssistantStateResponse; onUsage?: () => void }) {
   const { t } = useTranslation("assistant");
-  const sentence = <LimitReachedText monthly={monthly} state={state} organizationName={organizationName} inOrganization={inOrganization} />;
-  return <Banner tone="warning" action={monthly && onUsage ? <Button variant="link" onClick={onUsage}>{t("limit.usage")}</Button> : undefined}>
+  const sentence = <LimitReachedText monthly={monthly} state={state} organizationName={organizationName} inOrganization={inOrganization} personal={personal} />;
+  return <Banner tone="warning" action={monthly && !personal && onUsage ? <Button variant="link" onClick={onUsage}>{t("limit.usage")}</Button> : undefined}>
     {sentence}
     {!monthly && inOrganization ? <InfoTip className="ml-1 align-middle" text={t("limit.dailyOrganizationHelp")} title={t("limit.dailyTitle")} /> : null}
   </Banner>;
 }
 
-type LimitReachedTextProps = { monthly: boolean; state: Pick<AssistantStateResponse, "dailyLimit" | "dailyResetAtUtc" | "dailyResetTimeZoneId">; organizationName?: string; inOrganization?: boolean };
+type LimitReachedTextProps = {
+  monthly: boolean;
+  state: Pick<AssistantStateResponse, "dailyLimit" | "dailyResetAtUtc" | "dailyResetTimeZoneId" | "monthlyResetAtUtc">;
+  organizationName?: string;
+  inOrganization?: boolean;
+  personal?: boolean;
+};
 
 /**
  * La frase del tope, la misma en el aviso que reemplaza la caja y en la subida que el back frena sin cupo (283): un solo
  * texto para el mismo cupo. El `detail` del 429 no lleva números ni la zona; esta frase los arma.
  */
-export function LimitReachedText({ monthly, state, organizationName, inOrganization = false }: LimitReachedTextProps) {
+export function LimitReachedText({ monthly, state, organizationName, inOrganization = false, personal = false }: LimitReachedTextProps) {
   const { t } = useTranslation("assistant");
   const zone = state.dailyResetTimeZoneId;
   const organization = organizationName ?? t("limit.organization");
+  if (monthly && personal) {
+    if (!state.monthlyResetAtUtc) return t("limit.personalMonthlyNoDate");
+    return <Trans ns="assistant" i18nKey="limit.personalMonthly" components={{ date: <DateInTimeZoneText value={state.monthlyResetAtUtc} timeZone="UTC" /> }} />;
+  }
   if (monthly) return t("limit.monthly", { organization });
   const components = { count: <NumberText value={state.dailyLimit} />, date: <DateInTimeZoneText value={state.dailyResetAtUtc} timeZone={zone} />,
     time: <DateInTimeZoneText value={state.dailyResetAtUtc} timeZone={zone} kind="time" /> };

@@ -59,7 +59,7 @@ export function useAssistantSession(props: AssistantHomeProps) {
   const runtime = useAssistantRuntime({ scope, conversationId: selectedId, enabled: true, ui: {
     onNew: async (message) => {
       const current = latest.current;
-      if (!operations.lifetime.getSnapshot() || !current.state.data?.configured || !current.state.data.noticeAccepted || current.state.data.remainingMessages === 0 || current.state.data.monthlyBudgetProgress?.status === "LimitReached" || current.isPending || operations.pending) throw new MessageNotSentError();
+      if (!operations.lifetime.getSnapshot() || !current.state.data?.configured || !current.state.data.noticeAccepted || current.state.data.remainingMessages === 0 || current.state.data.monthlyBudgetProgress?.status === "LimitReached" || current.state.data.monthlyLimitReached || current.detail.data?.conversation.hasDeletedAccount || current.isPending || operations.pending) throw new MessageNotSentError();
       const text = message.content.filter((part) => part.type === "text").map((part) => part.text).join("\n").trim();
       if (!text || !await send(text, (message.attachments ?? []).map((item) => item.id))) throw new MessageNotSentError();
     },
@@ -304,11 +304,11 @@ export function useAssistantSession(props: AssistantHomeProps) {
     // Lo único que se puede hacer con una conversación no disponible es borrarla (Asistente-Org, «Conversación no disponible»).
     if (!conversation.available) return [{ ...remove, accessibleName: `${remove.accessibleName}: ${title}` }];
     return [
-      { label: t(conversation.isSaved ? "history.unsave" : "history.save"), accessibleName: t(conversation.isSaved ? "history.unsave" : "history.save"), icon: CopyIcon, onSelect: () => fire(async (context) => {
+      ...(conversation.hasDeletedAccount ? [] : [{ label: t(conversation.isSaved ? "history.unsave" : "history.save"), accessibleName: t(conversation.isSaved ? "history.unsave" : "history.save"), icon: CopyIcon, onSelect: () => fire(async (context) => {
         await updateAssistantConversation(scope, conversation.id, { isSaved: !conversation.isSaved, version: conversation.version }, context.signal);
         context.assertActive(); await invalidateHistory(context);
         if (selectedId === conversation.id) { await latest.current.detail.refetch(); context.assertActive(); }
-      }, conversation.id) },
+      }, conversation.id) }]),
       { label: t("history.rename"), accessibleName: t("history.rename"), icon: PencilIcon, onSelect: (trigger: HTMLButtonElement | null) => edit("rename", trigger) },
       ...(["markdown", "pdf"] as const).map((format) => ({ label: t(`history.export.${format}`), accessibleName: t(`history.export.${format}`), icon: CopyIcon, onSelect: () => exportConversation(conversation, format) })),
       remove,
