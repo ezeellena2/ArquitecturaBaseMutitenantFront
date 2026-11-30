@@ -5,10 +5,12 @@ import type { CompanyCandidateResponse, CompanyResponse, PagedRequest, RoleRespo
 
 export const optionPage: PagedRequest = { page: 1, pageSize: 10, sort: "name" };
 
-export interface ResourceOptions<T> {
+export type PagedResource<T> = Omit<PagedResultOfRoleResponse, "items"> & { items: readonly T[] };
+
+export interface ResourceOptions<T, TPage extends PagedResource<T> = PagedResource<T>> {
   readonly queryKeyRoot: readonly unknown[];
   readonly lookupKeyRoot?: readonly unknown[];
-  readonly queryFn: (query: PagedRequest, signal?: AbortSignal) => Promise<Omit<PagedResultOfRoleResponse, "items"> & { items: readonly T[] }>;
+  readonly queryFn: (query: PagedRequest, signal?: AbortSignal) => Promise<TPage>;
   readonly id: (item: T) => string;
 }
 

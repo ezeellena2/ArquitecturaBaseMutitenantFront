@@ -9,7 +9,7 @@ import { toastSuccess } from "@/shared/ui/sonner";
 import { catalogQueryKey, catalogsQueryRoot, importCatalog, previewCatalogImport, type CatalogImportInput } from "../api/catalogs";
 import type { FormCatalogImportMode, FormCatalogImportPreviewResponse, FormCatalogResponse } from "../api/types";
 import { catalogErrorField, catalogFieldErrors, isCatalogConflict } from "../errors";
-import { catalogImportColumns, pastedCsv, readPaste, type PastedSheet } from "../lib/catalogImport";
+import { catalogImportColumns, maxImportFileBytes, pastedCsv, readPaste, type PastedSheet } from "../lib/catalogImport";
 import { catalogQueryOptions } from "./useCatalogData";
 import { useCatalogTemplateDownload } from "./useCatalogTemplate";
 
@@ -72,9 +72,11 @@ export function useCatalogImport(catalog: FormCatalogResponse, { onClose, onCata
   const conflict = isCatalogConflict(failure?.error) || (failure?.error instanceof ApiError && failure.error.code === "Forms.CatalogImport.FileChanged");
 
   function rejected(error: unknown, lockOnBusy = true) {
-    if (catalogErrorField(error) === "file") {
-      // El archivo no se pudo leer: se puede elegir otro.
-      setOriginError(catalogFieldErrors(error).find((item) => item.field === "file")?.message ?? actionErrorMessage(error, t) ?? "");
+    const fileFieldError = catalogFieldErrors(error).find((item) => item.field === "file");
+    const payloadTooLarge = error instanceof ApiError && error.status === 413;
+    if (catalogErrorField(error) === "file" || fileFieldError !== undefined || payloadTooLarge) {
+      // El archivo no se pudo leer o pasó el tope (KAN-146): se destraba el origen para elegir otro.
+      setOriginError(fileFieldError?.message ?? (payloadTooLarge ? t("forms:catalog.import.fileTooLarge") : actionErrorMessage(error, t)) ?? "");
       setSubject(null);
       setReview(null);
       return;
@@ -104,6 +106,7 @@ export function useCatalogImport(catalog: FormCatalogResponse, { onClose, onCata
     setOriginError(undefined);
     if (source === "file") {
       if (!file) { setOriginError(t("forms:catalog.import.fileRequired")); return; }
+      if (file.size > maxImportFileBytes) { setOriginError(t("forms:catalog.import.fileTooLarge")); return; }
       const next: ImportSubject = { file, fileName: file.name, mode: "Replace" };
       setSubject(next);
       run(next, version, 1, pageSizes[0], true);
@@ -111,6 +114,7 @@ export function useCatalogImport(catalog: FormCatalogResponse, { onClose, onCata
     }
     if (!sheet?.rows.length) { setOriginError(t("forms:catalog.import.pasteRequired")); return; }
     const csv = new File([pastedCsv(sheet)], t("forms:catalog.import.pastedFileName"), { type: "text/csv" });
+    if (csv.size > maxImportFileBytes) { setOriginError(t("forms:catalog.import.fileTooLarge")); return; }
     const next: ImportSubject = { file: csv, fileName: null, mode: "Append" };
     setSubject(next);
     run(next, version, 1, pageSizes[0], true);
@@ -149,7 +153,7 @@ export function useCatalogImport(catalog: FormCatalogResponse, { onClose, onCata
     setFailure(undefined);
     apply.mutate({
       file: subject.file, mode: subject.mode, version: review.version, sha256: review.sha256,
-      skipErrorRows: review.errors.totalCount > 0,
+      skipErrorRows: review.errorRows > 0,
       confirmedDeactivations: review.confirmDeactivations && confirmDeactivations ? review.deactivated.totalCount : 0,
     }, {
       onSuccess: (result) => {

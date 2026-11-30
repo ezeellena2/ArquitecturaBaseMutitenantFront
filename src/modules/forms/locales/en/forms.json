@@ -323,6 +323,7 @@
       "choose": "Choose file",
       "change": "Change",
       "fileRequired": "Choose a file.",
+      "fileTooLarge": "The file is over the limits.",
       "pasted": "Pasted rows",
       "pasteRequired": "Paste the rows.",
       "pastedRows_one": "{{n}} row",
@@ -463,6 +464,10 @@
       "memberPlaceholder": "Choose who",
       "contact": "Customer",
       "noContact": "No customer"
+    },
+    "restricted": {
+      "customersPermission": "You need the “Serve customers” permission to see customers.",
+      "membersPreviewPermission": "You need “View users” or “Manage catalogs” to see the preview."
     },
     "fieldsDialog": {
       "title": "Fields of “{{name}}”",

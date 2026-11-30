@@ -479,7 +479,10 @@ export const validationConstraints = {
   },
   "FormCatalogConditionHttpInput": {
     "values": {
-      "maxItems": 50
+      "maxItems": 50,
+      "items": {
+        "maxLength": 100
+      }
     }
   },
   "FormCatalogCreatedResponse": {
@@ -567,6 +570,10 @@ export const validationConstraints = {
     "unchanged": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    },
+    "errorRows": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "FormCatalogItemCounts": {
@@ -643,6 +650,27 @@ export const validationConstraints = {
   },
   "FormCatalogRow": {
     "optionsCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormCatalogSampleContactsResponse": {
+    "items": {
+      "maxItems": 100
+    },
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }
@@ -1061,24 +1089,6 @@ export const validationConstraints = {
     }
   },
   "PagedResultOfFormCatalogRow": {
-    "page": {
-      "minimum": -2147483648,
-      "maximum": 2147483647
-    },
-    "pageSize": {
-      "minimum": -2147483648,
-      "maximum": 2147483647
-    },
-    "totalCount": {
-      "minimum": -2147483648,
-      "maximum": 2147483647
-    },
-    "totalPages": {
-      "minimum": -2147483648,
-      "maximum": 2147483647
-    }
-  },
-  "PagedResultOfFormCatalogSampleContactRow": {
     "page": {
       "minimum": -2147483648,
       "maximum": 2147483647
@@ -2535,6 +2545,17 @@ export const schemaEnumValues = {
   "CompletePlatformFactorHttpRequest": {
     "savedRecoveryCodes": [
       true
+    ]
+  },
+  "FormCatalogPreviewResponse": {
+    "restrictedReason": [
+      "Forms.Catalog.CustomersPermissionRequired",
+      "Forms.Catalog.MembersPreviewPermissionRequired"
+    ]
+  },
+  "FormCatalogSampleContactsResponse": {
+    "restrictedReason": [
+      "Forms.Catalog.CustomersPermissionRequired"
     ]
   },
   "PagedRequest": {

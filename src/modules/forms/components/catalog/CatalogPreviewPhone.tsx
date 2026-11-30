@@ -10,6 +10,7 @@ import { loadingBlock } from "@/shared/ui/PageLoading";
 import { SegmentedControl } from "@/shared/ui/SegmentedControl";
 import type { FormCatalogPresentationIssue, FormCatalogPreviewResponse } from "../../api/types";
 import { catalogLimits } from "../../lib/catalogLimits";
+import { catalogRestrictedMessage } from "../../lib/catalogStatus";
 
 /**
  * Una opción como la ve WhatsApp: en un catálogo a mano, el título y la descripción que arma «En WhatsApp» (E13), y lo que no
@@ -152,9 +153,9 @@ function OptionCards({ options }: { options: readonly { key?: string; text: stri
   </ul>;
 }
 
-function NoneBox() {
+function NoneBox({ text }: { text?: string } = {}) {
   const { t } = useTranslation("forms");
-  return <p className="rounded-[0.75rem] px-3.5 py-3 text-center text-[0.875rem] text-[var(--t3)] shadow-[0_0_0_1px_var(--borde)]">{t("forms:catalog.preview.none")}</p>;
+  return <p className="rounded-[0.75rem] px-3.5 py-3 text-center text-[0.875rem] text-[var(--t3)] shadow-[0_0_0_1px_var(--borde)]">{text ?? t("forms:catalog.preview.none")}</p>;
 }
 
 /**
@@ -183,12 +184,13 @@ function PreviewListState({ preview, updating, error, onRetry, variant }: Previe
     </div>;
   }
   if (!preview) return null;
+  const emptyText = catalogRestrictedMessage(preview.restrictedReason, t) ?? t("forms:catalog.preview.none");
   const moreLine = more > 0 ? <p className={cn("flex items-center gap-1 text-[var(--t2)]", card ? "px-1 text-[0.8125rem]" : "px-3.5 py-2.5")}>{moreText}
     <InfoTip text={t("forms:catalog.preview.moreHelp", { total: format.formatInteger(preview.total), max: format.formatInteger(catalogLimits.previewOptions) })} title={moreText} />
   </p> : null;
-  if (card) return <>{preview.options.length ? <OptionCards options={preview.options} /> : <NoneBox />}{moreLine}</>;
+  if (card) return <>{preview.options.length ? <OptionCards options={preview.options} /> : <NoneBox text={emptyText} />}{moreLine}</>;
   return <div className="min-h-0 flex-1 overflow-hidden">
-    {preview.options.length === 0 ? <p className="px-3 py-6 text-center text-[var(--t3)]">{t("forms:catalog.preview.none")}</p> : <ul className="flex flex-col">
+    {preview.options.length === 0 ? <p className="px-3 py-6 text-center text-[var(--t3)]">{emptyText}</p> : <ul className="flex flex-col">
       {preview.options.map((option, index) => <li key={index} className="flex items-center gap-2.5 border-b border-[var(--borde)] px-3.5 py-2">
         <span className="min-w-0 flex-1 leading-[1.3]">
           <span className="block break-words">{option.text}</span>

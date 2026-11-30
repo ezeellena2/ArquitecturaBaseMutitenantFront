@@ -323,6 +323,7 @@
       "choose": "Elegir archivo",
       "change": "Cambiar",
       "fileRequired": "Elegí un archivo.",
+      "fileTooLarge": "El archivo pasa los topes.",
       "pasted": "Filas pegadas",
       "pasteRequired": "Pegá las filas.",
       "pastedRows_one": "{{n}} fila",
@@ -463,6 +464,10 @@
       "memberPlaceholder": "Elegí a quién",
       "contact": "Cliente",
       "noContact": "Sin cliente"
+    },
+    "restricted": {
+      "customersPermission": "Para ver los clientes necesitás el permiso «Atender clientes».",
+      "membersPreviewPermission": "Para ver la vista previa necesitás «Ver usuarios» o «Administrar catálogos»."
     },
     "fieldsDialog": {
       "title": "Campos de «{{name}}»",
