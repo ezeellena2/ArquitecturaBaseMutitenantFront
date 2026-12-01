@@ -534,10 +534,12 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
     const result = await state.refetch();
     lifetime.assertActive();
     if (result.isSuccess) {
+      // Destraba solo lo que Estado confirma con lo mismo que mira la admisión (el cupo del día cuenta las reservas). Los topes
+      // del mes, el de la organización y el personal, no se destraban acá: Estado mira solo lo gastado, sin los turnos en curso
+      // ni la reserva del turno nuevo, y monthlyLimitReached=false no garantiza que el próximo envío entre.
       const recovered = (code: string | undefined) => code === "Assistant.Notice.AcceptanceRequired" && result.data.noticeAccepted
         || code === "Assistant.Settings.NotConfigured" && result.data.configured
-        || code === "Assistant.Limit.DailyReached" && result.data.remainingMessages != null && result.data.remainingMessages > 0
-        || code === "Assistant.Limit.PersonalMonthlyReached" && !result.data.monthlyLimitReached;
+        || code === "Assistant.Limit.DailyReached" && result.data.remainingMessages != null && result.data.remainingMessages > 0;
       if (recovered(sendError?.code)) sendMutation.reset();
       client.setQueryData<AssistantTurnState>(turnKey, (current) => {
         return current && recovered(current.error?.code) ? { ...current, error: undefined } : current;
