@@ -8,6 +8,7 @@ import { useIsSigningOut } from "@/auth/signOutStatus";
 import { SessionStatusPage } from "@/auth/SessionStatusPage";
 import { useLocalStorage } from "@/shared/hooks/useLocalStorage";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
+import { useModuleTexts } from "@/shared/modules/useModules";
 import { AppBarBellProvider } from "@/shared/ui/app/AppBar";
 import { AppChromeProvider, type AppChrome } from "@/shared/ui/app/AppChrome";
 import { BottomNav, BottomNavBadge } from "@/shared/ui/app/BottomNav";
@@ -58,6 +59,8 @@ function useScrollKeysToContent(shell: RefObject<HTMLElement | null>, content: R
 }
 
 export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayoutFrameProps) {
+  // Antes que nada: todo lo privado se pinta acá adentro, y varias piezas traducen claves de los módulos.
+  useModuleTexts();
   const { t } = useTranslation();
   const isMobile = useMediaQuery("(max-width: 767px)");
   const isSigningOut = useIsSigningOut();

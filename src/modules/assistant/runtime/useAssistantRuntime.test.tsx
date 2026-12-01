@@ -187,6 +187,27 @@ describe("páginas cronológicas del runtime", () => {
     expect(hook.client.getQueryCache().getAll().some((query) => query.queryKey.includes("page-2"))).toBe(false);
   });
 
+  // Los mensajes, el turno y las páginas cerradas se escriben a mano y nadie los observa: con el gcTime de siempre, Query
+  // los borraba a los 5 minutos de abrir la conversación y el hilo volvía a los 50 mensajes más viejos.
+  it("con la conversación abierta más de 5 minutos sigue mostrando los últimos mensajes", async () => {
+    vi.useFakeTimers();
+    const oldest = Array.from({ length: 50 }, (_, i) => message(`old-${i}`, i % 2 ? "assistant" : "user"));
+    const first = { ...conversation(oldest), messages: { items: oldest, hasMore: true, nextCursor: "page-2" } };
+    const hook = setup(state, false, first);
+    server.use(http.get("/api/organization/assistant/conversations/chat", ({ request }) => HttpResponse.json(new URL(request.url).searchParams.has("cursor")
+      ? conversation([message("last-user", "user"), message("last-assistant", "assistant", "Complete", "Última")]) : first)));
+    for (let tick = 0; tick < 5 && hook.result.current.messages.length < 52; tick++) await act(async () => { await vi.advanceTimersByTimeAsync(10); });
+    expect(hook.result.current.messages).toHaveLength(52);
+
+    await act(async () => { await vi.advanceTimersByTimeAsync(5 * 60_000 + 1); });
+
+    expect(hook.result.current.messages).toHaveLength(52);
+    expect(hook.result.current.messages.at(-1)?.id).toBe("last-assistant");
+    expect(hook.result.current.runtime.thread.getState().messages.at(-1)?.id).toBe("last-assistant");
+    hook.unmount();
+    expect(hook.client.getQueryCache().getAll().filter((query) => ["turn", "messages", "closedPages"].some((part) => query.queryKey.includes(part)))).toEqual([]);
+  });
+
   it("clear durante otra página no repuebla la proyección privada", async () => {
     const response = deferred<AssistantConversationResponse>();
     const first = { ...conversation([message("old", "user")]), messages: { items: [message("old", "user")], hasMore: true, nextCursor: "next" } };

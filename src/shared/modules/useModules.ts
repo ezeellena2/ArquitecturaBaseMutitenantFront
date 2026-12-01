@@ -1,10 +1,21 @@
-import { createContext, useContext } from "react";
+import { createContext, useContext, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import type { Access } from "@/tenancy/access";
 import type { ModuleRegistration } from "./types";
 
 export const ModuleRegistryContext = createContext<readonly ModuleRegistration[]>([]);
 export const useModuleRegistry = () => useContext(ModuleRegistryContext);
+
+/** Los textos de los módulos instalados, cuyo namespace es su id (`whatsapp`, `forms`, `assistant`). El marco privado los
+ *  pide antes de pintar: el menú, Más, las migas, el Inicio, Usuarios y Plataforma traducen claves de los módulos con la
+ *  clave en una variable (`labelKey`, `titleKey`, `nameKey`), sin declarar su namespace. Con Suspense espera a que
+ *  lleguen, también si cada módulo los carga bajo demanda, y desde ahí i18n los vuelve a cargar en cada cambio de idioma. */
+export function useModuleTexts(): void {
+  const registry = useModuleRegistry();
+  const namespaces = useMemo(() => registry.map((module) => module.id), [registry]);
+  useTranslation(namespaces);
+}
 
 export function useModuleHome(access: Access) {
   const registry = useModuleRegistry();
