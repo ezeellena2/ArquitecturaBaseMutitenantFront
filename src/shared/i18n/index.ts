@@ -53,15 +53,14 @@ function hasLanguage(languageCode: string): boolean {
   return Boolean(localeFiles[`../../locales/${languageCode}/common.json`]);
 }
 
+// Lo de los módulos también llega al pedirlo (KAN-91): su registration.ts da un cargador por idioma y namespace.
 async function loadResource(language: string, namespace: string): Promise<Record<string, unknown>> {
   const code = languageCodeOf(language);
   const loader = localeFiles[`../../locales/${code}/${namespace}.json`];
-  const base = loader ? await loader() : {};
+  const [base, ...extras] = await Promise.all([loader ? loader() : {},
+    ...moduleComposition.map((module) => module.resources?.[code]?.[namespace]?.() ?? {})]);
   let merged: Record<string, unknown> = base;
-  for (const module of moduleComposition) {
-    const extra = module.resources?.[code]?.[namespace];
-    if (extra && typeof extra === "object") merged = { ...merged, ...extra };
-  }
+  for (const extra of extras) merged = { ...merged, ...extra };
   return merged;
 }
 

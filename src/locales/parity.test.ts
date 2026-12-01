@@ -4,10 +4,11 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const resources = import.meta.glob<Record<string, unknown>>("./*/*.json", { eager: true, import: "default" });
+// Los de los módulos se cargan al pedirlos (KAN-91): el test los pide todos antes de comparar.
 for (const module of moduleComposition) for (const [language, namespaces] of Object.entries(module.resources ?? {})) {
-  for (const [namespace, content] of Object.entries(namespaces)) {
+  for (const [namespace, load] of Object.entries(namespaces)) {
     const file = './' + language + '/' + namespace + '.json';
-    resources[file] = { ...resources[file], ...content };
+    resources[file] = { ...resources[file], ...await load() };
   }
 }
 const cultureSource = path.resolve(import.meta.dirname,

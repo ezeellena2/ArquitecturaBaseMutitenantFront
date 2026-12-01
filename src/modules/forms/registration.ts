@@ -1,7 +1,3 @@
-import es from "./locales/es/forms.json";
-import en from "./locales/en/forms.json";
-import esEnums from "./locales/es/enums.json";
-import enEnums from "./locales/en/enums.json";
 import { lazy } from "react";
 import type { AssistantActionAdapter } from "@/shared/assistant-actions";
 import type { ModuleGuard, ModuleNavigationPanel, ModuleRegistration } from "@/shared/modules/types";
@@ -46,7 +42,11 @@ export const formsAssistantActions: readonly AssistantActionAdapter[] = [
 export const formsRegistration: ModuleRegistration = {
   id: "forms",
   nameKey: "forms:title",
-  resources: { es: { forms: es, enums: esEnums }, en: { forms: en, enums: enEnums } },
+  // Los textos llegan al pedirlos (KAN-91): con import() quedan fuera de la carga pública.
+  resources: {
+    es: { forms: () => import("./locales/es/forms.json").then((texts) => texts.default), enums: () => import("./locales/es/enums.json").then((texts) => texts.default) },
+    en: { forms: () => import("./locales/en/forms.json").then((texts) => texts.default), enums: () => import("./locales/en/enums.json").then((texts) => texts.default) },
+  },
   permissions: { organization: formsPermissions, platform: [] },
   routes: [
     { access: "business", path: catalogsPath, guard: read, Page: CatalogsPage,

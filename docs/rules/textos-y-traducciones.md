@@ -1,6 +1,6 @@
 # Textos y traducciones
 
-**Regla:** todo texto de la interfaz sale de `src/locales/<idioma>/<namespace>.json`, con las mismas claves en todos los idiomas habilitados. Un módulo opcional conserva sus textos en `src/modules/<nombre>/locales/` y aporta esos recursos desde `registration.ts`, también sus entradas del namespace `enums`; i18n y la paridad componen las contribuciones neutrales. Los nombres de monedas, países, zonas y tipos fiscales son datos traducidos de `GET /api/reference-data`. Español rioplatense con voseo. "Tenant" nunca aparece.
+**Regla:** todo texto de la interfaz sale de `src/locales/<idioma>/<namespace>.json`, con las mismas claves en todos los idiomas habilitados. Un módulo opcional conserva sus textos en `src/modules/<nombre>/locales/` y aporta esos recursos desde `registration.ts`, también sus entradas del namespace `enums`, como un cargador por idioma y namespace (`() => import("./locales/es/forms.json")…`, o un `import.meta.glob` sin `eager`), nunca con un import estático: `registration.ts` entra en la carga pública por la composición, y sus JSON no (KAN-91); i18n y la paridad componen las contribuciones neutrales. Los nombres de monedas, países, zonas y tipos fiscales son datos traducidos de `GET /api/reference-data`. Español rioplatense con voseo. "Tenant" nunca aparece.
 
 ## Cómo se hace
 - Un namespace por módulo (`useTranslation("roles")`). Lo compartido va en `common:` y los enums en `enums:<Enum>.<Valor>`.
@@ -30,7 +30,7 @@
 
 ## Lo verifica
 - `parity.test.ts` (E1)
-- `src/locales/keys.test.ts`: cada clave escrita a mano existe, y su namespace va en el `useTranslation` del componente (KAN-91). `src/test/public-entry.test.ts`: los textos no vuelven a cargarse todos al arrancar (`eager: true`).
+- `src/locales/keys.test.ts`: cada clave escrita a mano existe, y su namespace va en el `useTranslation` del componente (KAN-91). `src/test/public-entry.test.ts`: los textos no vuelven a cargarse todos al arrancar (`eager: true`), y los JSON de los módulos no entran estáticos en lo que carga `main.tsx`.
 - `src/locales/vocabulary.test.ts` (base de la 12, E12): ninguna palabra vieja en los textos en español del núcleo y de los módulos; ningún tuteo en español («puedes», «tú», «para ti», «Revisa tu correo», «Intenta de nuevo»: va «podés», «vos», «Revisá», «Intentá»), y ningún «tenant» en español ni en inglés
 - `text-props.test.ts` (E12): ningún texto fijo en `placeholder`, `aria-label`, `title`, `alt`, `label` y los demás props que se leen, también dentro de una expresión: van con `t()` (`react/jsx-no-literals` mira solo el texto entre etiquetas)
 
