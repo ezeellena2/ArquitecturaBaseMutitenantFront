@@ -43,7 +43,8 @@ function useFittedTitle(title: string, back: boolean) {
 // de 24; en una pantalla interna, ‹ y el título de 20. Debajo, en gris, la organización o el camino. A la derecha, las
 // acciones de la pantalla y, sin ‹, la campana. Debajo de la barra, lo que sigue pasando en toda la app (M-Avisos: sin
 // conexión; la versión nueva va en la campana). Queda fija arriba y, con `viewport-fit=cover`, deja libre la barra de
-// estado (.ap-est) con el margen seguro, como la de abajo la raya de inicio.
+// estado (.ap-est) con el margen seguro, como la de abajo la raya de inicio. En papel va solo el título, con su bajada: sin
+// ‹, herramientas, acciones, campana ni la (i) (KAN-106).
 export function AppBar({ title, titleHelp, subtitle, back, actions, leading }: {
   title: string;
   /** La (i) de la ayuda de la pantalla, junto al título (116). */
@@ -56,15 +57,15 @@ export function AppBar({ title, titleHelp, subtitle, back, actions, leading }: {
   const notices = useHostedNotices();
   const bell = useContext(AppBarBellContext);
   const titleRef = useFittedTitle(title, Boolean(back));
-  return <><header data-slot="app-bar" className={cn("sticky top-0 z-20 box-content flex h-15 shrink-0 items-center gap-1 bg-[var(--superficie)] pt-[env(safe-area-inset-top)] pr-1.5", back ? "pl-1" : "pl-4")}>
+  return <><header data-slot="app-bar" className={cn("sticky top-0 z-20 box-content flex h-15 shrink-0 items-center gap-1 bg-[var(--superficie)] pt-[env(safe-area-inset-top)] pr-1.5 print:[&>*:not([data-slot=app-bar-title])]:hidden", back ? "pl-1" : "pl-4")}>
     {back ? <Link to={back.to} aria-label={back.label} title={back.label} className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-[var(--t1)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]">
       <ChevronLeft className="size-6.5" strokeWidth={1.9} aria-hidden="true" />
     </Link> : null}
     {leading}
-    <div className="min-w-0 flex-1">
+    <div data-slot="app-bar-title" className="min-w-0 flex-1">
       {/* .ap-bar h1 y .sub: el interlineado va después del tamaño, o tailwind-merge lo borra (y el título tomaba el 1.5 de
           la página: la bajada quedaba 4 a 6 px más abajo). La bajada, con el interlineado normal. */}
-      {titleHelp ? <span className="flex min-w-0 items-center gap-1.5">
+      {titleHelp ? <span className="flex min-w-0 items-center gap-1.5 print:[&>:not(h1)]:hidden">
         <h1 ref={titleRef} className={cn("truncate font-bold tracking-[-0.02em] text-[var(--t1)]", back ? "text-[1.25rem]" : "text-[1.5rem]", "leading-[1.15]")}>{title}</h1>
         {titleHelp}
       </span> : <h1 ref={titleRef} className={cn("truncate font-bold tracking-[-0.02em] text-[var(--t1)]", back ? "text-[1.25rem]" : "text-[1.5rem]", "leading-[1.15]")}>{title}</h1>}

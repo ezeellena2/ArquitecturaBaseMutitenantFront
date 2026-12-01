@@ -164,6 +164,31 @@ describe("marco de app del teléfono", () => {
     expect(screen.queryByRole("link", { name: "Avisos" })).not.toBeInTheDocument();
   });
 
+  // KAN-106: en papel la barra lleva solo el título y su bajada; la regla de impresión esconde todo lo demás que cuelga de
+  // ella (‹, herramientas, acciones y campana) y la (i) junto al título.
+  it("al imprimir, la barra deja solo el título y su bajada", () => {
+    const bell = <a href="/avisos">{"Avisos"}</a>;
+    const { rerender } = render(<MemoryRouter><AppBarBellProvider value={bell}>
+      <AppBar title="Cuentas" subtitle="Plataforma" leading={<span data-testid="herramientas" />} titleHelp={<button type="button">{"Ayuda"}</button>}
+        actions={<AppIconButton label="Buscar"><House /></AppIconButton>} />
+    </AppBarBellProvider></MemoryRouter>);
+    const bar = screen.getByRole("heading", { level: 1, name: "Cuentas" }).closest("header")!;
+    expect(bar).toHaveClass("print:[&>*:not([data-slot=app-bar-title])]:hidden");
+    const title = bar.querySelector(":scope > [data-slot='app-bar-title']");
+    expect(title).toContainElement(screen.getByRole("heading", { level: 1, name: "Cuentas" }));
+    expect(title).toHaveTextContent("Plataforma");
+    const printed = [...bar.children].filter((child) => child.matches("[data-slot='app-bar-title']"));
+    expect(printed).toEqual([title]);
+    for (const control of [screen.getByTestId("herramientas"), screen.getByRole("button", { name: "Buscar" }), screen.getByRole("link", { name: "Avisos" })]) {
+      expect(title).not.toContainElement(control);
+    }
+    expect(screen.getByRole("button", { name: "Ayuda" }).parentElement).toHaveClass("print:[&>:not(h1)]:hidden");
+
+    rerender(<MemoryRouter><AppBar title="Usuarios" back={{ to: "/mas", label: "Volver a Más" }} /></MemoryRouter>);
+    expect(screen.getByRole("link", { name: "Volver a Más" }).parentElement).toHaveClass("print:[&>*:not([data-slot=app-bar-title])]:hidden");
+    expect(screen.getByRole("link", { name: "Volver a Más" }).closest("[data-slot='app-bar-title']")).toBeNull();
+  });
+
   // Tablero M-Avisos: lo que sigue pasando (sin conexión) va debajo de la barra de la pantalla.
   it("la barra aloja debajo los avisos que siguen pasando", () => {
     const release = vi.fn();

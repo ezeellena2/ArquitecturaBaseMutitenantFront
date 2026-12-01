@@ -110,6 +110,10 @@ describe("PrivateLayoutFrame", () => {
     expect(within(sections).getByRole("link", { name: "Inicio" }).querySelector('path[d="M4 11.5 12 5l8 6.5"]')).not.toBeNull();
     expect(within(sections).getByRole("link", { name: "Más" })).toHaveAttribute("href", "/mas");
     expect(within(sections).getByText("A")).toBeInTheDocument();
+    // KAN-106: impreso desde el teléfono, sale el contenido entero, sin la barra de abajo (como en la compu).
+    expect(sections).toHaveClass("print:hidden");
+    expect(screen.getByRole("main")).toHaveClass("overflow-y-auto", "print:overflow-visible");
+    expect(screen.getByRole("main").parentElement).toHaveClass("h-svh", "print:h-auto");
   });
 
   it("en el teléfono, una pantalla de Administración vuelve a «Más» y la marca abajo", () => {
