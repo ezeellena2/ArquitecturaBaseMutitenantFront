@@ -417,6 +417,12 @@ export function reconcileSavedDraft(current: CatalogDraftData, sent: CatalogSent
   const added: NewItem[] = [];
   const promotedRows: Record<string, FormCatalogItemRow> = {};
   const remappedSelection = new Map<string, string>();
+  // La fila guardada de una nueva que viajó, como la deja el servidor: al final, después de las que quedaron, y con la
+  // posición desde 0, como la suya (sin las que se borraron en el mismo `PUT`).
+  const promote = (assigned: string, localId: string, previous: { item: NewItem; index: number }) => {
+    promotedRows[assigned] = createdItemRow(assigned, sent.inputsByKey.get(localId), previous.item,
+      sent.baseTotal - sent.deletes.size + previous.index);
+  };
   for (const item of current.added) {
     const previous = sentAdded.get(item.localId);
     if (!previous) {
@@ -424,15 +430,24 @@ export function reconcileSavedDraft(current: CatalogDraftData, sent: CatalogSent
       continue;
     }
     const diff = diffNewItem(item, previous.item);
-    if (!Object.keys(diff).length) continue;
+    const changed = Object.keys(diff).length > 0;
     const assigned = itemIds.get(item.localId);
     if (assigned) {
-      edits[assigned] = diff;
-      promotedRows[assigned] = createdItemRow(assigned, sent.inputsByKey.get(item.localId), previous.item, sent.baseTotal + previous.index + 1);
+      // Ya es una guardada: lo editado y la selección de mientras volaba siguen con su `itemId`.
+      if (changed) edits[assigned] = diff;
+      if (changed || current.selected.has(item.localId)) promote(assigned, item.localId, previous);
       remappedSelection.set(item.localId, assigned);
-    } else {
+    } else if (changed) {
       added.push(item);
     }
+  }
+  // Una nueva que se quitó mientras volaba el `PUT` que la creaba ya quedó guardada: queda por borrar, como una guardada (129).
+  const currentAdded = new Set(current.added.map((item) => item.localId));
+  for (const [localId, previous] of sentAdded) {
+    const assigned = itemIds.get(localId);
+    if (currentAdded.has(localId) || !assigned) continue;
+    deletes.add(assigned);
+    promote(assigned, localId, previous);
   }
 
   const moves = current.moves.slice(sent.movesCount);
