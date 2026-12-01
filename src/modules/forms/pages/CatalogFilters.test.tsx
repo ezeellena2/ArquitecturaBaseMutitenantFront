@@ -145,6 +145,21 @@ describe("Catálogo con filtros (FRM-Catalogo-Filtros y FRM-Catalogo-Contactos)"
     } finally { restore(); }
   });
 
+  it("en el teléfono, «Agregar condición» queda apagado hasta que llegan las columnas de la fuente, como en la compu (KAN-261)", async () => {
+    let release!: () => void;
+    const columnsReady = new Promise<void>((resolve) => { release = resolve; });
+    server.use(http.get(`${base}/sources/members`, async () => { await columnsReady; return HttpResponse.json(membersSource); }));
+    const restore = asPhone();
+    try {
+      const { user } = mountForms(formsOwner, "/org/formularios/catalogos/c-sup");
+      expect(await screen.findByRole("button", { name: "Agregar condición" })).toBeDisabled();
+      release();
+      await waitFor(() => expect(screen.getByRole("button", { name: "Agregar condición" })).toBeEnabled());
+      await user.click(screen.getByRole("button", { name: "Agregar condición" }));
+      expect(await screen.findByRole("dialog", { name: "Editar condición" })).toBeInTheDocument();
+    } finally { restore(); }
+  });
+
   it("en el teléfono, «Editar condición» nombra cada pieza con su rótulo, también la del valor: «Valor» y lo elegido", async () => {
     const restore = asPhone();
     try {
