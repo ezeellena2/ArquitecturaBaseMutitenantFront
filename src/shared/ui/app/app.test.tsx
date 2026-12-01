@@ -82,6 +82,8 @@ describe("marco de app del teléfono", () => {
     // Tableros M-Usuarios y M-Empresa (.ap-fab): a 25 de la línea de arriba de la barra de abajo (que mide 68 sin la raya
     // de inicio), no a 16.
     expect(fab).toHaveClass("bottom-[calc(5.8125rem+env(safe-area-inset-bottom))]");
+    // Es `fixed`: Chrome lo repetiría en cada hoja impresa (KAN-106).
+    expect(fab).toHaveClass("print:hidden");
     await userEvent.click(fab);
     expect(onClick).toHaveBeenCalledOnce();
   });

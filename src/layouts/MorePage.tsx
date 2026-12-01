@@ -22,7 +22,7 @@ import { activeOrganization, homeOf } from "@/tenancy/access";
 /// Salir. En la compu no existe: el menú lateral y el de la cuenta hacen lo mismo, así que vuelve al Inicio.
 export function MorePage() {
   const { t } = useTranslation();
-  const phone = useMediaQuery("(max-width: 767px)");
+  const phone = useMediaQuery("(max-width: 767px)", { ignorePrint: true });
   const { data: user } = useCurrentUser();
   const { nameLabel, detail, avatarInitials, avatarMuted, access, profiles, signOut, status } = useProfiles();
   const composedNavigation = useNavigation(access ?? "consumer");
