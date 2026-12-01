@@ -653,6 +653,39 @@ describe("Chats de la organización", () => {
     expect(within(ul).getByText("Contacto 150")).toBeVisible();
     expect(screen.queryByRole("button", { name: "Cargar más" })).not.toBeInTheDocument();
   });
+
+  // «Lo que carga no mueve lo que ya se ve» (datos-y-api): mientras llega la búsqueda, la bandeja, el resumen y el chat
+  // abierto (con lo que se estaba escribiendo) siguen ahí.
+  it("buscar no vacía la bandeja ni cierra el chat abierto mientras llega la respuesta", async () => {
+    const martina = row();
+    const perez = row({ id: "c-perez", contactName: "Juan Pérez", contactId: "contact-perez" });
+    inbox(martina);
+    let release!: () => void;
+    const searched = new Promise<void>((resolve) => { release = resolve; });
+    const searches: string[] = [];
+    server.use(http.get(`${org}/:inbox/conversations`, async ({ request }) => {
+      const search = new URL(request.url).searchParams.get("search");
+      if (!search) return HttpResponse.json(list([martina]));
+      searches.push(search);
+      await searched;
+      return HttpResponse.json(list([perez]));
+    }));
+    const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/chats");
+    const composer = await screen.findByRole("textbox", { name: "Mensaje" });
+    await user.type(composer, "Te paso el precio");
+
+    await user.type(screen.getByRole("searchbox", { name: "Buscar por nombre o número" }), "pere");
+    await waitFor(() => expect(searches).toEqual(["pere"]));
+    const ul = screen.getByRole("list", { name: "Conversaciones" });
+    expect(within(ul).getByText("Martina López")).toBeVisible();
+    expect(screen.getByText(/5 conversaciones/)).toBeVisible();
+    expect(screen.getByRole("heading", { level: 2, name: "Martina López" })).toBeVisible();
+    expect(screen.getByRole("textbox", { name: "Mensaje" })).toHaveValue("Te paso el precio");
+    expect(screen.queryByText("Cargando…")).not.toBeInTheDocument();
+
+    release();
+    expect(await within(ul).findByText("Juan Pérez")).toBeVisible();
+  });
 });
 
 describe("Consultas de Plataforma", () => {

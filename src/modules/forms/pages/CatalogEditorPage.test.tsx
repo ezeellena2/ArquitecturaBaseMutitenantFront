@@ -1234,6 +1234,70 @@ describe("CatalogEditorPage, editar mientras se guarda (KAN-152)", () => {
       { itemId: "i-gar", code: "", text: "Garantía", detail: "Equipo en garantía", value: null, isActive: true },
     ]);
   });
+
+  // El modal de opciones guarda una foto del borrador al abrirse; si el guardado entra con el modal abierto, «Cancelar» vuelve
+  // a la foto sin lo que ya viajó: el borrado hecho no revive invisible ni traba los guardados siguientes.
+  it("«Cancelar» en el modal abierto mientras se guarda no revive el borrado ya guardado", async () => {
+    let releaseFirst!: () => void;
+    const firstDone = new Promise<void>((resolve) => { releaseFirst = resolve; });
+    let savedCatalog = catalog();
+    let savedItems = motivos.map((row) => ({ ...row }));
+    puts = [];
+    server.use(
+      http.get(`${base}/c-motivos`, () => HttpResponse.json(savedCatalog)),
+      http.get(`${base}/c-motivos/items`, () => HttpResponse.json(paged(savedItems))),
+      http.put(`${base}/c-motivos`, async ({ request }) => {
+        const body = await request.json() as UpdateFormCatalogRequest;
+        puts.push(body);
+        if (puts.length === 1) await firstDone;
+        const missing = (body.deleteItems ?? []).findIndex((id) => !savedItems.some((row) => row.id === id));
+        if (missing >= 0) {
+          return HttpResponse.json({ code: "Forms.Catalog.ItemNotFound", detail: "La opción ya no está en el catálogo.",
+            errors: { [`deleteItems.${missing}`]: ["La opción ya no está en el catálogo."] } }, { status: 404 });
+        }
+        const nextVersion = (savedCatalog.version ?? 7) + 1;
+        savedItems = savedItems.filter((row) => !body.deleteItems?.includes(row.id)).map((row) => {
+          const sent = body.items?.find((candidate) => candidate.itemId === row.id);
+          return sent ? { ...row, text: sent.text ?? row.text, detail: sent.detail ?? null } : row;
+        });
+        savedCatalog = { ...savedCatalog, version: nextVersion, itemCounts: { total: savedItems.length, active: savedItems.filter((row) => row.isActive).length } };
+        return HttpResponse.json({ version: nextVersion, itemIdentityMap: [] });
+      }),
+    );
+
+    const { user } = await openEditor();
+    await user.click(screen.getByRole("button", { name: "Borrar Reclamo" }));
+    await user.click(within(await screen.findByRole("dialog", { name: "¿Borrar «Reclamo»?" })).getByRole("button", { name: "Borrar opción" }));
+    await user.click(saveButton());
+    await waitFor(() => expect(puts).toHaveLength(1));
+    expect(puts[0].deleteItems).toEqual(["i-rec"]);
+
+    // Mientras guarda, abre ✎ en otra opción y toca el detalle; entra el guardado y se arrepiente con «Cancelar».
+    await user.click(screen.getByRole("button", { name: "Editar Venta nueva" }));
+    const dialog = await screen.findByRole("dialog", { name: "Opciones de «Motivos de visita»" });
+    await user.click(within(dialog).getByRole("textbox", { name: "Detalle" }));
+    await user.paste(" urgente");
+    releaseFirst();
+    expect(await screen.findByText("Guardamos el catálogo.")).toBeVisible();
+    await user.click(within(dialog).getByRole("button", { name: "Cancelar" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+
+    // Queda lo guardado, sin nada pendiente: ni el borrado ni el detalle.
+    await waitFor(() => expect(screen.queryByRole("textbox", { name: "Texto de Reclamo" })).not.toBeInTheDocument());
+    expect(screen.queryByText("Se borra al guardar")).not.toBeInTheDocument();
+    expect(textbox("Detalle de Venta nueva")).toHaveValue("Primera visita a un cliente");
+    expect(saveButton()).toBeDisabled();
+
+    // El guardado siguiente lleva solo lo nuevo, sin el borrado ya hecho.
+    await user.click(textbox("Detalle de Venta nueva"));
+    await user.paste(" urgente");
+    await user.click(saveButton());
+    await waitFor(() => expect(puts).toHaveLength(2));
+    expect(puts[1].deleteItems).toBeUndefined();
+    expect(puts[1].items).toEqual([
+      { itemId: "i-ven", code: "VEN", text: "Venta nueva", detail: "Primera visita a un cliente urgente", value: null, isActive: true },
+    ]);
+  });
 });
 
 describe("CatalogEditorPage, selección entre páginas (KAN-156)", () => {
