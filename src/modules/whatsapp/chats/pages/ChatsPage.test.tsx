@@ -80,6 +80,23 @@ describe("Chats de la organización", () => {
     expect(router.state.location.search).toBe("?inbox=internal");
   });
 
+  // KAN-30: la lista trae solo los sin tomar de la bandeja abierta y los copia al menú. Al recargar en Clientes (2) con 3
+  // en Internos, el menú no se queda con los de Clientes: pide `/untaken` y dice 5.
+  it("al recargar en Clientes, el contador del menú suma también los sin tomar de Internos", async () => {
+    const conversation = row();
+    server.use(
+      http.get(`${org}/untaken`, () => HttpResponse.json({ customers: 2, internal: 3 })),
+      http.get(`${org}/:inbox/inbox-teams`, () => HttpResponse.json(paged([{ id: "team-ventas", name: "Ventas" }]))),
+      http.get(`${org}/:inbox/conversations`, () => HttpResponse.json(list([conversation], { customers: 5, internal: 4, untaken: 2 }))),
+      http.get(`${org}/:inbox/conversations/:id`, () => HttpResponse.json(detail(conversation))),
+    );
+    mountWhatsApp(whatsappOwner, "/org/whatsapp/chats");
+
+    expect(await screen.findByText(/2 sin tomar/)).toBeVisible();
+    expect(await screen.findByRole("button", { name: /WhatsApp\s*5/ })).toBeVisible();
+    expect(await screen.findByRole("link", { name: /Chats\s*5/ })).toBeVisible();
+  });
+
   // WA-Chats (base de la 12): los filtros en una fila, y la vista previa del último mensaje en un renglón, cortada con «…»
   // (188): es la única excepción al texto entero; el nombre y quién la atiende bajan de renglón.
   it("los filtros van en una fila y la vista previa del último mensaje, en un renglón con «…»", async () => {

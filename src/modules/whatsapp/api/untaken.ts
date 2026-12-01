@@ -8,7 +8,7 @@ export const whatsappQueryRoot = ["whatsapp"] as const;
 /** Decisión técnica 12: las bandejas se releen cada 10 s; la conversación abierta, cada 5 s. */
 export const inboxRefetchInterval = 10_000;
 export const conversationRefetchInterval = 5_000;
-/** Fuera de la bandeja, el contador del menú se espacia a 30 s (KAN-30); dentro de Chats no sondea. */
+/** El contador del menú se sondea cada 30 s (KAN-30); dentro de Chats, solo si la persona ve las dos bandejas (`UntakenBadge`). */
 export const untakenRefetchInterval = 30_000;
 
 /** CC09: los sin tomar de cada bandeja que la persona puede ver; `null` en la que no puede. */
