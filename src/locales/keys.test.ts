@@ -8,8 +8,9 @@ import { describe, expect, it } from "vitest";
 const resources = import.meta.glob<Record<string, unknown>>("./es/*.json", { eager: true, import: "default" });
 const sourceRoot = path.resolve(import.meta.dirname, "..");
 const namespaces = new Map(Object.entries(resources).map(([file, content]) => [file.slice("./es/".length, -".json".length), content]));
-for (const module of moduleComposition) for (const [namespace, content] of Object.entries(module.resources?.es ?? {})) {
-  namespaces.set(namespace, { ...namespaces.get(namespace), ...content });
+// Los de los módulos se cargan al pedirlos (KAN-91): el test los pide todos antes de recorrer el código.
+for (const module of moduleComposition) for (const [namespace, load] of Object.entries(module.resources?.es ?? {})) {
+  namespaces.set(namespace, { ...namespaces.get(namespace), ...await load() });
 }
 const pluralSuffixes = ["_zero", "_one", "_two", "_few", "_many", "_other"];
 

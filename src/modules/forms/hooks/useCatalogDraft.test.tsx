@@ -2,6 +2,7 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it } from "vitest";
 import { AppProviders } from "@/app/providers";
+import { ApiError } from "@/shared/api/ApiError";
 import { createQueryClient } from "@/shared/api/queryClient";
 import type { FormCatalogFieldDetail, FormCatalogResponse } from "../api/types";
 import { newFieldDraft, type CatalogFieldDraft } from "../lib/catalogFields";
@@ -55,5 +56,67 @@ describe("useCatalogDraft, el respaldo de los campos al guardar (KAN-181)", () =
     act(() => { request = result.current.buildRequest(3, true); });
     expect(request?.fields?.map((field) => field.key)).toEqual(["rubro", "zona"]);
     expect(result.current.fieldIssue).toBeNull();
+  });
+});
+
+// La foto del modal de opciones se toma mientras vuela el PUT; si el 2xx entra con el modal abierto, «Cancelar» vuelve a la
+// foto sin lo que viajó (KAN-152): ni el borrado hecho, ni la opción ya creada como nueva, ni la edición ya guardada.
+describe("useCatalogDraft, «Cancelar» del modal después de un guardado (KAN-152)", () => {
+  it("la foto pierde lo que viajó y conserva lo escrito después del envío", () => {
+    const row = (id: string, position: number, text: string) =>
+      ({ id, position, text, code: id.toUpperCase(), detail: null, value: null, isActive: true, textRepeated: false, fields: {} });
+    const pageRows = [row("i-sur", 1, "Zona Sur"), row("i-norte", 2, "Zona Norte"), row("i-este", 3, "Zona Este")];
+    const client = createQueryClient({ queries: { retry: false } });
+    const wrapper = ({ children }: { children: ReactNode }) => <AppProviders client={client}>{children}</AppProviders>;
+    const { result } = renderHook(() => useCatalogDraft({ pageRows, extraRows: [], saved: proveedores, valueType: "Text" }), { wrapper });
+
+    let localId = "";
+    act(() => { localId = result.current.add(); });
+    act(() => result.current.edit(localId, { text: "Zona Oeste" }));
+    act(() => result.current.edit("i-norte", { text: "Zona Norte 2" }));
+    act(() => result.current.remove("i-sur"));
+    let request: ReturnType<typeof result.current.buildRequest> = null;
+    act(() => { result.current.attempt(); request = result.current.buildRequest(3, true); });
+    const sent = result.current.captureSent(request!);
+    // Mientras vuela: un detalle en Zona Este, y después se abre el modal (la foto).
+    act(() => result.current.edit("i-este", { detail: "Ruta 9" }));
+    const photo = result.current.takeSnapshot();
+    // En el modal: otro texto para Zona Norte; entra el 2xx y se cancela.
+    act(() => result.current.edit("i-norte", { text: "Zona Norte 3" }));
+    act(() => result.current.commitSaved(sent, { itemIdentityMap: [{ localId, itemId: "i-oeste" }] }));
+    act(() => result.current.restoreSnapshot(photo));
+
+    expect([...result.current.deletes]).toEqual([]);
+    expect(result.current.rows.some((item) => item.isNew)).toBe(false);
+    expect(result.current.edits).toEqual({ "i-este": { detail: "Ruta 9" } });
+    act(() => { request = result.current.buildRequest(4, true); });
+    expect(request!.deleteItems).toBeUndefined();
+    expect(request!.items?.map((item) => item.itemId ?? item.localId)).toEqual(["i-este"]);
+  });
+});
+
+// Un rechazo de `deleteItems.{i}` de una opción que no se dibuja no tiene fila donde verse: la página lo dice en la franja.
+describe("useCatalogDraft, un rechazo sin fila a la vista", () => {
+  it("un borrado rechazado de una opción que no está en la tabla queda marcado para la franja; uno a la vista, no", () => {
+    const reclamo = { id: "i-rec", position: 1, text: "Reclamo", code: "REC", detail: null, value: null, isActive: true, textRepeated: false, fields: {} };
+    const client = createQueryClient({ queries: { retry: false } });
+    const wrapper = ({ children }: { children: ReactNode }) => <AppProviders client={client}>{children}</AppProviders>;
+    const { result } = renderHook(() => useCatalogDraft({ pageRows: [reclamo], extraRows: [], saved: proveedores, valueType: "Text" }), { wrapper });
+    const notFound = new ApiError(404, { code: "Forms.Catalog.ItemNotFound", detail: "La opción ya no está en el catálogo.",
+      errors: { "deleteItems.0": ["La opción ya no está en el catálogo."] } });
+
+    act(() => result.current.remove("i-rec"));
+    act(() => { result.current.buildRequest(3, true); });
+    act(() => result.current.applyServerErrors(notFound));
+    expect(result.current.rows.find((row) => row.key === "i-rec")?.errors.row).toBe("La opción ya no está en el catálogo.");
+    expect(result.current.hiddenRowErrors).toBe(false);
+
+    // El borrado de una opción que no está en la página ni en el borrador (no se dibuja): su rechazo no tiene fila.
+    act(() => result.current.restore("i-rec"));
+    act(() => result.current.remove("i-sur"));
+    act(() => { result.current.buildRequest(3, true); });
+    act(() => result.current.applyServerErrors(notFound));
+    expect(result.current.rows.some((row) => row.key === "i-sur")).toBe(false);
+    expect(result.current.hiddenRowErrors).toBe(true);
   });
 });

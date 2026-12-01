@@ -34,6 +34,29 @@ export interface CatalogDraftSnapshot {
   readonly deletes: ReadonlySet<string>;
   readonly selected: ReadonlySet<string>;
   readonly serverErrors: Readonly<Record<string, RowError>>;
+  /** Cuántos guardados habían entrado al tomarla: si entra otro con el modal abierto, «Cancelar» le saca lo que viajó (KAN-152). */
+  readonly savedRound: number;
+}
+
+/** El último guardado que entró, con lo que viajó, para reconciliar la foto de un modal abierto mientras volaba (KAN-152). */
+interface CatalogSavedRound {
+  readonly round: number;
+  readonly sent: CatalogSentSnapshot;
+  readonly result: CatalogSavedIdentities;
+}
+
+/**
+ * La foto del modal de opciones cuando el guardado que volaba al abrirlo entró con el modal abierto: le saca lo que viajó, con
+ * el mismo `reconcileSavedDraft` del borrador (KAN-152). Así «Cancelar» no devuelve lo ya guardado: ni un borrado hecho, que
+ * quedaría invisible y trabaría los guardados siguientes, ni una opción ya creada como nueva, ni una edición ya guardada.
+ * `touched` suma las filas que la foto necesita para dibujarse.
+ */
+function reconcileSavedPhoto(current: CatalogDraftData, photo: CatalogDraftSnapshot, { sent, result }: CatalogSavedRound): CatalogDraftData {
+  const next = reconcileSavedDraft({
+    name: undefined, description: undefined, moves: [], positions: {}, sort: null, fieldsDraft: null, presentationDraft: null,
+    edits: photo.edits, added: photo.added, deletes: photo.deletes, selected: photo.selected, touched: current.touched,
+  }, sent, result);
+  return { ...current, edits: next.edits, added: next.added, deletes: next.deletes, selected: next.selected, touched: { ...current.touched, ...next.touched } };
 }
 
 const emptyEdits: Readonly<Record<string, ItemEdits>> = {};
@@ -113,6 +136,7 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
   const [attempted, setAttempted] = useState(false);
   // Sube cada vez que guardar encuentra un error en las opciones: el modal se abre en la primera con problemas (117).
   const [errorRound, setErrorRound] = useState(0);
+  const [lastSaved, setLastSaved] = useState<CatalogSavedRound | null>(null);
   // Lo que se mandó: el índice de un error de `items[i]` o `deleteItems[i]` es el del pedido, no el de la tabla.
   // Desde la E13, también el orden de los campos que se mandaron: `fields.{i}` es el índice de esa lista.
   const sent = useRef<{ items: string[]; deleteItems: string[]; fields: string[] }>({ items: [], deleteItems: [], fields: [] });
@@ -136,6 +160,10 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
   const invalidValues = invalidValuesOf(fieldIssue);
   const rows = catalogRows({ pageRows, extraRows: otherRows, state, valueType, showErrors: attempted, format, t, fields: savedFieldDetails, writableFields, invalidValues });
   const byPosition = new Map(pageRows.map((row) => [positionOf(state, row), row]));
+  // Un rechazo de una opción que no se dibuja (un borrado de una que ya no está en la página ni en el borrador) no tiene dónde
+  // verse en la tabla: la página lo dice en la franja, para que no se pierda.
+  const drawnKeys = new Set(rows.map((row) => row.key));
+  const hiddenRowErrors = Object.entries(serverErrors).some(([key, errors]) => !drawnKeys.has(key) && Object.values(errors).some(Boolean));
   const savedRow = (key: string | undefined) => savedRowOf({ pageRows, extraRows: otherRows }, key);
 
   const fieldsDirty = fieldsDraft !== null;
@@ -372,12 +400,22 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
   }
 
   function takeSnapshot(): CatalogDraftSnapshot {
-    return { edits, added, deletes, selected, serverErrors };
+    return { edits, added, deletes, selected, serverErrors, savedRound: lastSaved?.round ?? 0 };
   }
 
+  /**
+   * «Cancelar» y Esc del modal de opciones. Si entró un guardado con el modal abierto, la foto pierde lo que viajó, como el
+   * borrador (KAN-152): con el modal abierto la página queda detrás y no se puede guardar, así que es el que volaba al abrirlo.
+   */
   function restoreSnapshot(snapshot: CatalogDraftSnapshot) {
-    setData((current) => ({ ...current, edits: snapshot.edits, added: snapshot.added, deletes: snapshot.deletes, selected: snapshot.selected }));
-    setServerErrors(snapshot.serverErrors);
+    const entered = lastSaved && lastSaved.round > snapshot.savedRound ? lastSaved : null;
+    if (!entered) {
+      setData((current) => ({ ...current, edits: snapshot.edits, added: snapshot.added, deletes: snapshot.deletes, selected: snapshot.selected }));
+      setServerErrors(snapshot.serverErrors);
+      return;
+    }
+    setData((current) => reconcileSavedPhoto(current, snapshot, entered));
+    setServerErrors({});
   }
 
   /**
@@ -446,6 +484,7 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
   /** Saca del borrador solo lo que viajó en el `PUT` y conserva lo escrito mientras se guardaba (KAN-152). */
   function commitSaved(snapshot: CatalogSentSnapshot, result: CatalogSavedIdentities) {
     setData((current) => reconcileSavedDraft(current, snapshot, result));
+    setLastSaved((previous) => ({ round: (previous?.round ?? 0) + 1, sent: snapshot, result }));
     setServerErrors({});
     setFieldIssue(null);
     setPresentationError(undefined);
@@ -640,6 +679,8 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
     changedFields: (key: string): (keyof ItemDraft)[] => changedFieldsOf(state, key),
     generateMissingCodes, generateCode,
     takeSnapshot, restoreSnapshot, errorRound,
+    /** Lo que rechazó el servidor de una opción que no está en la tabla: va en la franja, no debajo de la fila. */
+    hiddenRowErrors,
     /** Si ya se intentó guardar: desde ahí van en rojo los errores de la pantalla, también los de una opción nueva. */
     attempted,
     attempt, buildRequest, captureSent, commitSaved, createItems, applyServerErrors, itemInput, reset, clearItems,

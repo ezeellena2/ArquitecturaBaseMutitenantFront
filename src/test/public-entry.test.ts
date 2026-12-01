@@ -122,6 +122,17 @@ describe("arranque público liviano (KAN-91)", () => {
     expect(graph.packages.get("libphonenumber-js") ?? [], "libphonenumber-js importado estáticamente desde main.tsx").toEqual([]);
   });
 
+  // Los módulos dan sus textos como cargadores (`() => import(...)`) en `registration.ts`, que sí carga main.tsx por la
+  // composición: un import estático o un glob con eager de sus JSON los metería en la carga pública.
+  it("no importa estáticamente los textos de los módulos desde main.tsx", () => {
+    const graph = collectStaticEntryGraph(path.join(srcRoot, "main.tsx"));
+    const relative = (file: string) => path.relative(srcRoot, file).replaceAll("\\", "/");
+    const texts = [...graph.files].filter((file) => /^modules\/[^/]+\/locales\//.test(relative(file)));
+    expect(texts.map((file) => traceChain(file, graph.parents)), "Textos de módulos alcanzados estáticamente desde main.tsx").toEqual([]);
+    const eager = [...graph.files].filter((file) => /\.(?:ts|tsx)$/.test(file) && /import\.meta\.glob[^)]*eager\s*:\s*true/s.test(readFileSync(file, "utf8")));
+    expect(eager.map(relative), "import.meta.glob con eager en lo que carga main.tsx").toEqual([]);
+  });
+
   it("no carga todas las traducciones con eager: true en shared/i18n", () => {
     const i18nSource = readFileSync(path.join(srcRoot, "shared/i18n/index.ts"), "utf8");
     expect(i18nSource).not.toMatch(/import\.meta\.glob[^)]*eager\s*:\s*true/s);

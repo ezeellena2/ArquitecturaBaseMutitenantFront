@@ -6,6 +6,9 @@ import type { RowAction } from "@/shared/ui/RowActions";
 import type { IconComponent } from "@/shared/ui/icons";
 import type { Access } from "@/tenancy/access";
 
+/** Los textos de un namespace en un idioma, y quien los trae al pedirlos (KAN-91). */
+export type ModuleTexts = Readonly<Record<string, unknown>>;
+export type ModuleTextsLoader = () => Promise<ModuleTexts>;
 export type ModuleAccess = "allowed" | "forbidden" | "unavailable";
 export type ModuleGuard = (me: MeResponse) => ModuleAccess;
 export interface ModuleContentProps {
@@ -115,8 +118,10 @@ export interface ModuleNotificationKind {
 }
 export interface ModuleRegistration {
   id: string;
-  /** Textos propios, también enums aportados al namespace compartido. */
-  resources?: Readonly<Record<string, Readonly<Record<string, Readonly<Record<string, unknown>>>>>>;
+  /** Textos propios, también enums aportados al namespace compartido: por idioma y namespace, un cargador con `import()`
+   *  que i18n llama al pedir ese namespace. Nunca un import estático ni un glob con `eager`: `registration.ts` entra en la
+   *  carga pública por la composición, y sus JSON no (KAN-91, lo frena `src/test/public-entry.test.ts`). */
+  resources?: Readonly<Record<string, Readonly<Record<string, ModuleTextsLoader>>>>;
   /** Datos exclusivos del arnés, cargados sólo por sus consumidores de prueba. */
   fixtures?: () => Promise<{ scenario: (board: string, state: string) => unknown }>;
   /** Códigos propios para la paridad del catálogo completo, sin ampliar las uniones del núcleo. */

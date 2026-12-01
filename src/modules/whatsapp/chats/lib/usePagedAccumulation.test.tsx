@@ -221,6 +221,47 @@ describe("usePagedAccumulation", () => {
     client.clear();
   });
 
+  // «Lo que carga no mueve lo que ya se ve»: al buscar, la página 1 anterior se ve hasta que llega la nueva, y su
+  // `placeholderData` recibe la consulta anterior para decidir (la bandeja no muestra las filas de la otra).
+  it("muestra la página 1 anterior mientras carga la de otra búsqueda, si placeholderData la acepta", async () => {
+    const gates = new Map<string, () => void>();
+    const fetchPage = vi.fn((scope: string, search: string): Promise<TestPage> => new Promise((resolve) => {
+      const respond = () => resolve({ items: [{ id: `${scope}-${search}`, label: `${scope}-${search}` }], hasNext: true });
+      if (search === "") respond(); else gates.set(`${scope}-${search}`, respond);
+    }));
+    const { client, Wrapper } = wrapperWithClient();
+    const hook = renderHook(({ scope, search }) => usePagedAccumulation({
+      resetKey: `${scope}|${search}`,
+      pageSize: 10,
+      queryKey: (page) => ["test-placeholder", scope, search, page],
+      queryFn: () => fetchPage(scope, search),
+      selectItems: (data) => data.items,
+      hasNext: (data) => data.hasNext,
+      placeholderData: (previous, previousQuery) => previousQuery?.queryKey[1] === scope ? previous : undefined,
+    }), { wrapper: Wrapper, initialProps: { scope: "customers", search: "" } });
+
+    await waitFor(() => expect(hook.result.current.items.map((item) => item.id)).toEqual(["customers-"]));
+    hook.rerender({ scope: "customers", search: "pere" });
+    await waitFor(() => expect(fetchPage).toHaveBeenCalledWith("customers", "pere"));
+    expect(hook.result.current.items.map((item) => item.id)).toEqual(["customers-"]);
+    expect(hook.result.current.firstPage).toBeDefined();
+    expect(hook.result.current.isPlaceholderData).toBe(true);
+    expect(hook.result.current.hasMore).toBe(false);
+
+    act(() => { gates.get("customers-pere")?.(); });
+    await waitFor(() => expect(hook.result.current.items.map((item) => item.id)).toEqual(["customers-pere"]));
+    expect(hook.result.current.isPlaceholderData).toBe(false);
+
+    // Otra bandeja: el comparador no acepta las filas de la anterior, así que no se ven mientras llegan las nuevas.
+    hook.rerender({ scope: "internal", search: "pere" });
+    await waitFor(() => expect(fetchPage).toHaveBeenCalledWith("internal", "pere"));
+    expect(hook.result.current.items).toEqual([]);
+    expect(hook.result.current.firstPage).toBeUndefined();
+    act(() => { gates.get("internal-pere")?.(); });
+    await waitFor(() => expect(hook.result.current.items.map((item) => item.id)).toEqual(["internal-pere"]));
+    client.clear();
+  });
+
   it("no relee páginas posteriores mientras enabled es false y sincroniza al volver a habilitarse", async () => {
     let all: TestItem[] = Array.from({ length: 15 }, (_, index) => ({ id: `m${15 - index}`, label: `M${15 - index}` }));
     const fetchPage = vi.fn(async (page: number, pageSize: number): Promise<TestPage> => {

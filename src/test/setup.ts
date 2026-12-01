@@ -9,6 +9,7 @@ import i18n from "@/shared/i18n";
 import { referenceDataFixture } from "./mocks/handlers";
 import { server } from "./mocks/server";
 import { resetBetweenTests } from "./utils/isolation";
+import { namespacePreload } from "./utils/namespacePreload";
 
 declare module "vitest" {
   interface Matchers<R extends void | Promise<void> = void | Promise<void>, T = unknown> extends AxeMatchers {
@@ -44,10 +45,11 @@ const localeModules = {
 };
 const namespaces = [...new Set(Object.keys(localeModules).map((path) => path.split("/").at(-1)?.replace(".json", "") ?? ""))];
 // La app carga cada namespace al usarlo (KAN-91). Los tests arrancan con todos en memoria en cada cultura del catálogo de
-// prueba, como la app ya cargada: así cambiar de cultura no espera un import() ni muestra un instante la anterior.
+// prueba, como la app ya cargada: así cambiar de cultura no espera un import() ni muestra un instante la anterior. Un test
+// del arranque real de los textos la apaga (namespacePreload.ts).
 const fixtureCultures = referenceDataFixture().cultures.filter((culture) => culture.isEnabled);
 beforeEach(async () => {
-  if (!i18n.isInitialized) return;
+  if (!i18n.isInitialized || !namespacePreload.enabled) return;
   await i18n.loadNamespaces(namespaces);
   await i18n.loadLanguages([...new Set(fixtureCultures.map((culture) => culture.languageCode))]);
   for (const culture of fixtureCultures) for (const namespace of namespaces) {

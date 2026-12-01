@@ -1,7 +1,3 @@
-import es from "./locales/es/assistant.json";
-import en from "./locales/en/assistant.json";
-import esEnums from "./locales/es/enums.json";
-import enEnums from "./locales/en/enums.json";
 import { lazy } from "react";
 import { Sparkles } from "lucide-react";
 import type { MeResponse } from "@/shared/api/types";
@@ -51,7 +47,11 @@ const loadFixtures = async () => {
 
 export const assistantRegistration: ModuleRegistration = {
   id: "assistant",
-  resources: { es: { assistant: es, enums: esEnums }, en: { assistant: en, enums: enEnums } },
+  // Los textos llegan al pedirlos (KAN-91): con import() quedan fuera de la carga pública.
+  resources: {
+    es: { assistant: () => import("./locales/es/assistant.json").then((texts) => texts.default), enums: () => import("./locales/es/enums.json").then((texts) => texts.default) },
+    en: { assistant: () => import("./locales/en/assistant.json").then((texts) => texts.default), enums: () => import("./locales/en/enums.json").then((texts) => texts.default) },
+  },
   fixtures: import.meta.env.DEV ? loadFixtures : undefined,
   permissions: {
     organization: ["assistant.use", "assistant.configure"],

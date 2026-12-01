@@ -1,4 +1,4 @@
-import { useQueries, type QueryKey, type QueryMeta, type UseQueryOptions } from "@tanstack/react-query";
+import { useQueries, useQuery, type QueryKey, type QueryMeta, type UseQueryOptions } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { isRateLimitError } from "@/shared/api/errorMessage";
 import type { PageSize } from "@/shared/api/pageSizes";
@@ -40,7 +40,7 @@ interface PagedAccumulationOptions<TData, TItem extends { readonly id: string }>
 }
 
 /**
- * Acumula páginas numeradas (`1, 2, 3…`) sobre `useQueries` para bandejas e hilos de WhatsApp:
+ * Acumula páginas numeradas (`1, 2, 3…`) sobre `useQuery` (la 1) y `useQueries` (las siguientes) para bandejas e hilos de WhatsApp:
  * cada «Cargar más» / «Ver mensajes anteriores» suma la página siguiente sin reemplazar las anteriores ni cortar en 100.
  */
 export function usePagedAccumulation<TData, TItem extends { readonly id: string }>({
@@ -59,41 +59,52 @@ export function usePagedAccumulation<TData, TItem extends { readonly id: string 
   const [loaded, setLoaded] = useState({ key: resetKey, pages: 1 });
   const pageCount = loaded.key === resetKey ? loaded.pages : 1;
 
-  const queries = useQueries({
-    queries: Array.from({ length: pageCount }, (_, index): UseQueryOptions<TData, Error, TData, QueryKey> => {
-      const page = index + 1;
+  // La página 1 va con su propio `useQuery`, que conserva su observador cuando cambian la búsqueda o los filtros: así
+  // `placeholderData` recibe la página anterior y la lista no se vacía mientras carga («lo que carga no mueve lo que ya
+  // se ve»). En `useQueries`, cada clave nueva arma un observador sin datos previos y el placeholder no hacía nada.
+  const first = useQuery<TData, Error, TData, QueryKey>({
+    queryKey: queryKey(1, pageSize),
+    queryFn: ({ signal }) => queryFn(1, pageSize, signal),
+    enabled,
+    refetchInterval,
+    refetchIntervalInBackground,
+    placeholderData,
+    meta,
+  });
+  const extras = useQueries({
+    queries: Array.from({ length: pageCount - 1 }, (_, index): UseQueryOptions<TData, Error, TData, QueryKey> => {
+      const page = index + 2;
       return {
         queryKey: queryKey(page, pageSize),
         queryFn: ({ signal }) => queryFn(page, pageSize, signal),
         enabled,
-        refetchInterval: page === 1 ? refetchInterval : false,
+        refetchInterval: false,
         refetchIntervalInBackground,
-        placeholderData: page === 1 ? placeholderData : undefined,
         meta,
       };
     }),
   });
+  const queries = [first, ...extras];
 
-  const first = queries[0];
   const last = queries[pageCount - 1];
   const lastWithData = [...queries].reverse().find((query) => query.data !== undefined)?.data;
-  const failedExtra = queries.slice(1).find((query) => query.isError);
+  const failedExtra = extras.find((query) => query.isError);
   const items = mergeUniqueById(queries.map((query) => (query.data ? selectItems(query.data) : [])));
   const isLoadingMore = pageCount > 1 && ((last?.data === undefined && (last?.isFetching ?? false)) || (failedExtra?.isFetching ?? false));
-  const hasMore = !(first?.isPlaceholderData ?? false) && lastWithData !== undefined && hasNext(lastWithData);
+  const hasMore = !first.isPlaceholderData && lastWithData !== undefined && hasNext(lastWithData);
 
   // KAN-124: el sondeo solo relee la página 1. Si entra o sale un ítem de ella (llegó un mensaje nuevo o subió una
   // conversación de otra página) con más páginas cargadas, releemos las posteriores para que no quede un hueco en el
   // borde. Un cambio de orden dentro de la página 1 no corre el borde: la firma ordena los ids para no releerlas.
-  const firstReadyData = first && !first.isPlaceholderData ? first.data : undefined;
+  const firstReadyData = first.isPlaceholderData ? undefined : first.data;
   const firstSignature = firstReadyData
     ? JSON.stringify(selectItems(firstReadyData).map((item) => item.id).sort())
     : undefined;
-  const extraQueriesRef = useRef(queries.slice(1));
+  const extraQueriesRef = useRef(extras);
   const seenFirstRef = useRef<{ readonly key: string; readonly signature: string } | null>(null);
 
   useEffect(() => {
-    extraQueriesRef.current = queries.slice(1);
+    extraQueriesRef.current = extras;
   });
 
   useEffect(() => {
@@ -118,16 +129,16 @@ export function usePagedAccumulation<TData, TItem extends { readonly id: string 
   }
 
   return {
-    firstPage: first?.data,
-    firstPageUpdateCount: first?.dataUpdatedAt ?? 0,
+    firstPage: first.data,
+    firstPageUpdateCount: first.dataUpdatedAt,
     items,
     hasMore,
     isLoadingMore,
     isFetching: queries.some((query) => query.isFetching),
-    isPlaceholderData: first?.isPlaceholderData ?? false,
-    isError: first?.isError ?? false,
-    error: first?.error,
-    refetchFirst: () => first?.refetch(),
+    isPlaceholderData: first.isPlaceholderData,
+    isError: first.isError,
+    error: first.error,
+    refetchFirst: () => first.refetch(),
     loadMore,
   };
 }

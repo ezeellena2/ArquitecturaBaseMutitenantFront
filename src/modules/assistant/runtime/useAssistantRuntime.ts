@@ -1,6 +1,6 @@
 import { useResourceAction } from "@/shared/hooks/useResourceAction";
 import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
-import { matchQuery, useQuery, useQueryClient } from "@tanstack/react-query";
+import { matchQuery, useQuery, useQueryClient, type QueryClient, type QueryKey } from "@tanstack/react-query";
 import { ExportedMessageRepository, MessageNotSentError, useExternalStoreRuntime, type ExternalStoreAdapter, type ThreadMessageLike } from "@assistant-ui/react";
 import type { AssistantConversationResponse, AssistantMessageResponse, SendAssistantMessageRequest } from "@/modules/assistant/api/types";
 import { ApiError } from "@/shared/api/ApiError";
@@ -19,6 +19,16 @@ interface ClosedAssistantPages {
 }
 
 const emptyMessages: AssistantMessageResponse[] = [];
+
+/** El turno, los mensajes y las páginas cerradas se escriben a mano y ninguna consulta los observa: con el `gcTime` de
+ *  siempre, Query los borraría a los 5 minutos de crearlos aunque se sigan escribiendo, y el hilo volvería a la primera
+ *  página. Como el centinela de `AssistantLifetime`, viven sin plazo: los borra la limpieza del efecto al cerrar o cambiar
+ *  la conversación, y `queryClient.clear()` al cambiar de acceso o salir. Las escrituras con función solo cambian una
+ *  entrada que ya existe (sin ella devuelven `undefined` y Query no crea nada), así que pueden seguir con `setQueryData`. */
+function setRuntimeData<T>(client: QueryClient, queryKey: QueryKey, data: T): void {
+  client.getQueryCache().build(client, client.defaultQueryOptions({ queryKey, gcTime: Infinity }));
+  client.setQueryData<T>(queryKey, data);
+}
 
 function closedPageNextCursor(page: AssistantConversationResponse): string | null {
   if (!page.messages.hasMore || !page.messages.nextCursor) return null;
@@ -205,7 +215,7 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
             tailCursor = next;
           }
           if (tailCursor !== cached.tailCursor) {
-            client.setQueryData<ClosedAssistantPages>(operationClosedPagesKey, {
+            setRuntimeData<ClosedAssistantPages>(client, operationClosedPagesKey, {
               firstPage: cached.firstPage,
               closedItems,
               tailCursor,
@@ -216,7 +226,7 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
             ...cached.closedItems,
             ...tailPages.flatMap((entry) => entry.page.messages.items),
           ].map((message) => [message.id, message]));
-          client.setQueryData(operationMessagesKey, [...unique.values()]);
+          setRuntimeData(client, operationMessagesKey, [...unique.values()]);
           const latestPage = tailPages.at(-1)!.page;
           return { ...cached.firstPage, conversation: latestPage.conversation, activeTurnId: latestPage.activeTurnId };
         } catch (error) {
@@ -252,7 +262,7 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
         tailCursor = next;
       }
       if (tailCursor !== null) {
-        client.setQueryData<ClosedAssistantPages>(operationClosedPagesKey, {
+        setRuntimeData<ClosedAssistantPages>(client, operationClosedPagesKey, {
           firstPage,
           closedItems,
           tailCursor,
@@ -262,7 +272,7 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
         client.removeQueries({ queryKey: operationClosedPagesKey, exact: true });
       }
       const unique = new Map(pages.flatMap((item) => item.messages.items).map((message) => [message.id, message]));
-      client.setQueryData(operationMessagesKey, [...unique.values()]);
+      setRuntimeData(client, operationMessagesKey, [...unique.values()]);
       const latestPage = pages.at(-1)!;
       return { ...firstPage, conversation: latestPage.conversation, activeTurnId: latestPage.activeTurnId };
     } finally { ownerLifetime.release(controller); }
@@ -338,7 +348,7 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
       const operationTurnKey = [...operationRoot, "turn", operation.conversationId];
       const operationMessagesKey = [...operationRoot, "messages", operation.conversationId];
       const current = client.getQueryData<AssistantTurnState>(operationTurnKey);
-      if (current && isAssistantTurnPending(current)) client.setQueryData(operationTurnKey, { ...current, phase: "reconciling" });
+      if (current && isAssistantTurnPending(current)) setRuntimeData(client, operationTurnKey, { ...current, phase: "reconciling" });
       // Una señal nueva permite la relectura después de abortar el lector por Detener.
       const result = await waitForAssistantTerminal(client, assistantConversationQueryKey(operation.scope, operation.conversationId), async (querySignal) => {
         assertOwner();
@@ -350,7 +360,7 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
       const allMessages = client.getQueryData<AssistantMessageResponse[]>(operationMessagesKey) ?? result.messages.items;
       const message = allMessages.find((item) => item.id === current?.start?.assistantMessageId)
         ?? allMessages.findLast((item) => item.role === "assistant");
-      if (current && message) client.setQueryData(operationTurnKey, { ...current, text: message.text, phase: message.status === "Generating" ? "reconciling" : message.status });
+      if (current && message) setRuntimeData(client, operationTurnKey, { ...current, text: message.text, phase: message.status === "Generating" ? "reconciling" : message.status });
       await client.invalidateQueries({ queryKey: assistantStateQueryKey(operation.scope) });
       assertOwner();
       return result;
@@ -414,7 +424,7 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
     const reconciliation = operation.lifetime.controller();
     readerRef.current = { controller, operation };
     const previous = client.getQueryData<AssistantTurnState>(turnKey);
-    client.setQueryData(turnKey, previous?.request === operation.request && previous.start
+    setRuntimeData(client, turnKey, previous?.request === operation.request && previous.start
       ? { ...previous, phase: "reconciling" } : beginAssistantTurn(operation.conversationId, operation.request));
     let admitted = false;
     try {
@@ -443,7 +453,7 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
       if (!admitted) {
         if (!(error instanceof ApiError) || !error.isNetworkError) admissions.current.delete(operation.operationId);
         const current = client.getQueryData<AssistantTurnState>(turnKey);
-        if (current) client.setQueryData(turnKey, { ...current, phase: "Failed" });
+        if (current) setRuntimeData(client, turnKey, { ...current, phase: "Failed" });
         operation.lifetime.release(reconciliation);
         if (flightRef.current === operation) flightRef.current = null;
         stopBeforeStart.current?.reject(error);

@@ -66,8 +66,12 @@ export function CatalogEditorPage() {
 
 const back = (t: (key: string) => string) => ({ to: catalogsPath, label: t("forms:catalog.backToList") });
 
-/** Un rechazo que se ve debajo de lo que lo causó (un dato, una opción, un campo o «En WhatsApp»); el tope de campos, en la franja. */
-const shownInPlace = (error: unknown) => catalogFieldErrors(error).some((item) => item.field !== "fields");
+/**
+ * Un rechazo que se ve debajo de lo que lo causó (un dato, una opción, un campo o «En WhatsApp»); el tope de campos, en la franja.
+ * También va en la franja si una opción rechazada no está en la tabla (un borrado de una que ya no está), para no perderlo.
+ */
+const shownInPlace = (error: unknown, editor: CatalogEditor) =>
+  !editor.hiddenRowErrors && catalogFieldErrors(error).some((item) => item.field !== "fields");
 
 const noIssues: FormCatalogPresentationIssues = { count: 0, examples: [] };
 
@@ -202,7 +206,7 @@ function LoadedCatalogEditor({ id, targets }: { id: string; targets: CatalogProp
     onSeeNew: () => { void seeNew(); },
     onContinueEditing: editor.continueEditing,
     // Un error de un campo va debajo de lo que lo causó; el resto, en la franja.
-    errorMessage: (error) => shownInPlace(error) ? null : actionErrorMessage(error, t),
+    errorMessage: (error) => shownInPlace(error, editor) ? null : actionErrorMessage(error, t),
   });
 
   // La ficha ya está leída: sin ella, `SavedCatalogEditor` muestra la carga o su error.
@@ -348,7 +352,7 @@ function NewCatalogEditor() {
     error: editor.saveError,
     onSeeNew: () => undefined,
     onContinueEditing: () => undefined,
-    errorMessage: (error) => shownInPlace(error) ? null : actionErrorMessage(error, t),
+    errorMessage: (error) => shownInPlace(error, editor) ? null : actionErrorMessage(error, t),
   });
   const manual = origin.source === "Manual";
 
