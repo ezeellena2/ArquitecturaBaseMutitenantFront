@@ -64,7 +64,7 @@ export function usageScenario(board: string, state: string): GalleryApp | undefi
     { ...base, kind: "organization", organizationId: "gallery-delta", displayName: "Grupo Delta", peopleCount: null, queries: 1284, fundingMode: "PlatformKey", cost: { amount: 37.4, currency: "USD" }, monthlyBudget: { amount: 100, currency: "USD" }, budgetProgress: { fraction: 0.374, status: "WithinLimit" } },
     { ...base, kind: "organization", organizationId: "gallery-sigma", displayName: "Sigma S.A.", peopleCount: null, queries: 720, fundingMode: "PlatformKey", cost: { amount: 21.1, currency: "USD" }, monthlyBudget: { amount: 100, currency: "USD" }, budgetProgress: { fraction: 0.211, status: "WithinLimit" } },
     { ...base, kind: "organization", organizationId: "gallery-kappa", displayName: "Kappa S.A.", peopleCount: null, queries: 2140, fundingMode: "OwnKey", cost: { amount: 44.2, currency: "USD" }, monthlyBudget: { amount: 300, currency: "USD" }, budgetProgress: { fraction: 0.147333, status: "WithinLimit" } },
-    { ...base, kind: "personal", displayName: "Personas", peopleCount: null, queries: 566, fundingMode: "PlatformKey", cost: { amount: 8.3, currency: "USD" } },
+    { ...base, kind: "personal", displayName: "Personas", peopleCount: null, queries: 566, fundingMode: "PlatformKey", cost: { amount: 8.3, currency: "USD" }, monthlyBudget: { amount: 50, currency: "USD" }, budgetProgress: { fraction: 0.166, status: "WithinLimit" } },
     { ...base, kind: "operator", displayName: "Operadores", peopleCount: null, queries: 210, fundingMode: "PlatformKey", cost: { amount: 1.4, currency: "USD" } },
   ];
   const empty = state === "Sin uso este mes";
@@ -97,16 +97,16 @@ export const galleryOrganizationSettings: OrganizationAssistantSettingsResponse 
 };
 export const galleryPlatformSettings: PlatformAssistantSettingsResponse = {
   unsupportedProvider: false, defaultModelId: galleryModels[0].id, allowedModelIds: [galleryModels[0].id], effort: "medium", dailyMessageLimit: 50,
-  monthlyOrganizationBudget: { amount: 100, currency: "USD" }, personalEnabled: true, retentionDays: 30, hasKey: true, maskedKeySuffix: "test", version: 20,
+  monthlyOrganizationBudget: { amount: 100, currency: "USD" }, monthlyPersonalBudget: { amount: 50, currency: "USD" }, personalEnabled: true, retentionDays: 30, hasKey: true, maskedKeySuffix: "test", version: 20,
 };
 export function galleryState(scope: Scope): AssistantStateResponse {
   const keys = scope === "business" ? ["active_users", "expired_invitations", "owners", "recent_changes"] : scope === "consumer" ? ["my_organizations", "my_signin", "my_messages"] : ["pending_organizations", "pending_recoveries", "today_security", "assistant_usage"];
   return { configured: true, canConfigure: scope !== "consumer", models: [], quickQueries: keys.map((key) => ({ key, labelKey: `quick.${key}` })),
     dailyLimit: 50, dailyResetAtUtc: "2026-10-11T00:00:00Z", dailyResetTimeZoneId: "America/Argentina/Buenos_Aires", remainingMessages: 40, noticeVersion: "v1", noticeAccepted: true,
-    retentionDays: 30, maxAttachmentBytes: 10 * 1024 * 1024, maxAttachments: 5, monthlyBudgetProgress: null };
+    retentionDays: 30, maxAttachmentBytes: 10 * 1024 * 1024, maxAttachments: 5, monthlyBudgetProgress: null, monthlyLimitReached: false, monthlyResetAtUtc: null };
 }
 export const galleryConversation: AssistantConversationResponse = {
-  conversation: { id: "gallery-chat", title: "Mi consulta", version: 2, isSaved: false, createdAtUtc: "2026-10-10T12:00:00Z", lastActivityAtUtc: "2026-10-10T12:00:00Z", available: true },
+  conversation: { id: "gallery-chat", title: "Mi consulta", version: 2, isSaved: false, createdAtUtc: "2026-10-10T12:00:00Z", lastActivityAtUtc: "2026-10-10T12:00:00Z", available: true, hasDeletedAccount: false },
   messages: { items: [
     { id: "gallery-user", role: "user", text: "Cuántos usuarios hay", status: "Complete", version: 1, createdAtUtc: "2026-10-10T12:00:00Z", attachments: [], links: [] },
     { id: "gallery-assistant", role: "assistant", text: "Respuesta **de prueba** del arnés.", status: "Complete", version: 1, createdAtUtc: "2026-10-10T12:00:00Z", attachments: [], links: [] },
@@ -409,7 +409,7 @@ export function galleryOpenStreamProbe(board: string, state: "Consultando" | "Es
   const history = (saved: boolean): AssistantConversationSummaryCursorResponse => ({
     items: (saved ? historyTitles.saved : historyTitles.recent).map((title, index): AssistantConversationSummaryResponse => ({
       ...initial.conversation, id: !saved && index === 0 ? initial.conversation.id : `gallery-${scope}-${saved ? "saved" : "recent"}-${index}`,
-      title, isSaved: saved,
+      title, isSaved: saved, hasDeletedAccount: false,
     })), hasMore: false,
   });
   const attachment: AssistantAttachmentSummaryResponse = { id: "gallery-pdf", fileName: galleryPdf.name, mediaType: galleryPdf.mimeType, byteLength: galleryPdf.byteLength, version: 1 };

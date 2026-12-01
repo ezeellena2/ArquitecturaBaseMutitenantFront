@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { server } from "@/test/mocks/server";
 import { resetHttpClient } from "@/shared/api/httpClient";
 import type { AssistantConversationResponse, AssistantMessageResponse, AssistantStateResponse, AssistantTurnResultResponse } from "@/modules/assistant/api/types";
-import { assistantConversationQueryKey, type AssistantScope } from "../api/assistant";
+import { assistantConversationQueryKey, assistantPath, type AssistantScope } from "../api/assistant";
 import { assistantPollBackoffMs, waitForAssistantTerminal } from "./assistantLifetime";
 import { useAssistantRuntime } from "./useAssistantRuntime";
 
@@ -14,13 +14,13 @@ const scope: AssistantScope = { access: "business", tenantId: "org", userId: "us
 const state: AssistantStateResponse = {
   configured: true, canConfigure: false, models: [], quickQueries: [], dailyLimit: 100,
   dailyResetAtUtc: "2026-10-10T03:00:00Z", dailyResetTimeZoneId: "America/Argentina/Buenos_Aires", remainingMessages: 80, noticeVersion: "v1", noticeAccepted: true,
-  retentionDays: 30, maxAttachmentBytes: 1024, maxAttachments: 2, monthlyBudgetProgress: null,
+  retentionDays: 30, maxAttachmentBytes: 1024, maxAttachments: 2, monthlyBudgetProgress: null, monthlyLimitReached: false, monthlyResetAtUtc: null,
 };
 const message = (id: string, role: AssistantMessageResponse["role"], status: AssistantMessageResponse["status"] = "Complete", text = "Respuesta"): AssistantMessageResponse => ({
   id, role, status, text, version: 2, createdAtUtc: "2026-10-09T12:00:00Z", attachments: [], links: [],
 });
 const conversation = (messages: AssistantMessageResponse[] = []): AssistantConversationResponse => ({
-  conversation: { id: "chat", title: null, version: 3, isSaved: false, createdAtUtc: "2026-10-09T12:00:00Z", lastActivityAtUtc: "2026-10-09T12:00:00Z", available: true },
+  conversation: { id: "chat", title: null, version: 3, isSaved: false, createdAtUtc: "2026-10-09T12:00:00Z", lastActivityAtUtc: "2026-10-09T12:00:00Z", available: true, hasDeletedAccount: false },
   messages: { items: messages, hasMore: false },
   activeTurnId: null,
 });
@@ -35,14 +35,14 @@ function deferred<T>() {
   return { promise, resolve };
 }
 
-function setup(initialState = state, strict = false, initialDurable = conversation()) {
+function setup(initialState = state, strict = false, initialDurable = conversation(), currentScope = scope) {
   let durable = initialDurable;
   let detailReads = 0;
   const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
-  server.use(http.get("/api/organization/assistant", () => HttpResponse.json(initialState)),
-    http.get("/api/organization/assistant/conversations/chat", () => { detailReads++; return HttpResponse.json(durable); }));
+  server.use(http.get(assistantPath(currentScope), () => HttpResponse.json(initialState)),
+    http.get(`${assistantPath(currentScope)}/conversations/chat`, () => { detailReads++; return HttpResponse.json(durable); }));
   const wrapper = ({ children }: PropsWithChildren) => <QueryClientProvider client={client}>{strict ? <StrictMode>{children}</StrictMode> : children}</QueryClientProvider>;
-  const initialProps: { currentScope?: AssistantScope; currentConversationId?: string; enabled?: boolean } = { currentScope: scope, enabled: true };
+  const initialProps: { currentScope?: AssistantScope; currentConversationId?: string; enabled?: boolean } = { currentScope, enabled: true };
   const hook = renderHook(({ currentScope = scope, currentConversationId = "chat", enabled = true }) => useAssistantRuntime({ scope: currentScope, conversationId: currentConversationId, enabled }), {
     wrapper, initialProps,
   });
@@ -106,6 +106,28 @@ describe("páginas cronológicas del runtime", () => {
     expect(hook.result.current.state.data?.retentionDays).toBe(60);
     expect(hook.result.current.blockedCode).toBe("Assistant.Limit.MonthlyReached");
     expect(hook.result.current.canSend).toBe(false);
+  });
+
+  it("KAN-49: refrescar Estado conserva el 429 del tope personal aunque Estado diga que no llegó, porque no cuenta las reservas", async () => {
+    const personal: AssistantScope = { access: "consumer", tenantId: null, userId: "user" };
+    const hook = setup(state, false, conversation(), personal);
+    let sends = 0;
+    // La admisión suma lo gastado, lo reservado por los turnos en curso y la reserva del turno nuevo; Estado, solo lo gastado.
+    server.use(http.post(`${assistantPath(personal)}/conversations/chat/messages`, () => {
+      sends++;
+      return HttpResponse.json({ code: "Assistant.Limit.PersonalMonthlyReached", monthlyResetAtUtc: "2027-04-01T00:00:00Z" }, { status: 429 });
+    }));
+    await waitFor(() => expect(hook.result.current.canSend).toBe(true));
+    await act(async () => { await hook.result.current.send({ text: "Consulta", conversationVersion: 3 }).catch(() => {}); });
+    await waitFor(() => expect(hook.result.current.blockedCode).toBe("Assistant.Limit.PersonalMonthlyReached"));
+    const updatedAt = hook.result.current.state.dataUpdatedAt;
+    await act(async () => { await hook.result.current.refreshState(); });
+    await waitFor(() => expect(hook.result.current.state.dataUpdatedAt).not.toBe(updatedAt));
+    expect(hook.result.current.state.data?.monthlyLimitReached).toBe(false);
+    expect(hook.result.current.blockedCode).toBe("Assistant.Limit.PersonalMonthlyReached");
+    expect(hook.result.current.canSend).toBe(false);
+    await expect(hook.result.current.send({ text: "Otra", conversationVersion: 3 })).rejects.toMatchObject({ code: "Assistant.Runtime.SendDisabled" });
+    expect(sends).toBe(1);
   });
 
   it("refrescar Estado libera el bloqueo HTTP del aviso sólo tras confirmar su aceptación", async () => {

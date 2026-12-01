@@ -4,6 +4,7 @@ import { ApiError } from "@/shared/api/ApiError";
 import { actionErrorMessage, apiErrorMessage, isRateLimitError } from "@/shared/api/errorMessage";
 import { useRetryAfterOf } from "@/shared/api/useRetryAfterCountdown";
 import { formatWait } from "@/shared/format/countdown";
+import { Banner } from "@/shared/ui/Banner";
 import { FormError } from "@/shared/ui/FormError";
 import { Button } from "@/shared/ui/button";
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
@@ -33,8 +34,15 @@ export function AssistantWorkspace({ props, session, state }: { props: Assistant
   const { scope, format, phone, selectedId, generation, collapsed, setCollapsed, historyOpen, setHistoryOpen, retentionOpen, setRetentionOpen, phoneActions, setPhoneActions, historyTrigger, restoreHistory, restoreRetention, restoreActions, dialog, dialogPending, files, fileError, fileErrorId, invalidFiles, hasAttachmentError, uploadingId, operations, runtime, select, quick, actions, download, retryFailed, acceptNotice, confirmDialog, closeDialog, setFileError } = session;
   const code = runtime.blockedCode ?? (operations.error instanceof ApiError ? operations.error.code : null);
   const configured = state.configured && code !== "Assistant.Settings.NotConfigured";
-  const monthly = state.monthlyBudgetProgress?.status === "LimitReached" || code === "Assistant.Limit.MonthlyReached";
+  const personal = scope.access === "consumer";
+  const monthlyResetFromError = [operations.error, runtime.error]
+    .find((item): item is ApiError => item instanceof ApiError && item.code === "Assistant.Limit.PersonalMonthlyReached")
+    ?.problem.monthlyResetAtUtc;
+  const limitState = typeof monthlyResetFromError === "string" ? { ...state, monthlyResetAtUtc: monthlyResetFromError } : state;
+  const monthly = state.monthlyBudgetProgress?.status === "LimitReached" || state.monthlyLimitReached
+    || code === "Assistant.Limit.MonthlyReached" || code === "Assistant.Limit.PersonalMonthlyReached";
   const limited = state.remainingMessages === 0 || code === "Assistant.Limit.DailyReached" || monthly;
+  const readOnlyDeleted = !!selectedId && runtime.detail.data?.conversation.hasDeletedAccount === true;
   const notice = configured && (!state.noticeAccepted || code === "Assistant.Notice.AcceptanceRequired");
   const busy = operations.pending || runtime.isPending;
   const actionError = actionErrorMessage(operations.error, t);
@@ -66,8 +74,9 @@ export function AssistantWorkspace({ props, session, state }: { props: Assistant
     onStop={() => { void runtime.stop().catch(() => undefined); }} />
       {state.remainingMessages != null && state.remainingMessages > 0 && state.remainingMessages <= 10 ? <p className="pb-3 text-center text-sm text-[var(--t2)]"><Trans ns="assistant" i18nKey="limit.remaining" count={state.remainingMessages} components={{ remaining: <NumberText value={state.remainingMessages} /> }} /></p> : null}
       {hasAttachmentError ? <p id={fileErrorId} role="alert" className="px-5 pb-3 text-[var(--peligro)]">{fileError ? <span className="block">{typeof fileError === "string" ? fileError
-        : <LimitReachedText monthly={fileError.limit === "monthly"} organizationName={props.organizationName} inOrganization={scope.access === "business"}
-          state={fileError.limit === "daily" ? { ...state, dailyLimit: fileError.dailyLimit ?? state.dailyLimit, dailyResetAtUtc: fileError.dailyResetAtUtc ?? state.dailyResetAtUtc } : state} />}</span> : null}{invalidFiles.map(({ id, file }) =>
+        : <LimitReachedText monthly={fileError.limit === "monthly"} organizationName={props.organizationName} inOrganization={scope.access === "business"} personal={personal}
+          state={fileError.limit === "daily" ? { ...state, dailyLimit: fileError.dailyLimit ?? state.dailyLimit, dailyResetAtUtc: fileError.dailyResetAtUtc ?? state.dailyResetAtUtc }
+            : fileError.monthlyResetAtUtc !== undefined ? { ...state, monthlyResetAtUtc: fileError.monthlyResetAtUtc } : state} />}</span> : null}{invalidFiles.map(({ id, file }) =>
         <span key={id} id={`${fileErrorId}-${id}`} className="block">{t("attachments.tooLargeNamed", { name: file.name, size: format.formatFileSize(state.maxAttachmentBytes) })}</span>)}</p> : null}
     </>;
   // «Conversación no disponible» (0064 §6): esta versión no la puede leer; se dice en el hilo, sin la caja, y se borra desde su ⋮.
@@ -85,9 +94,12 @@ export function AssistantWorkspace({ props, session, state }: { props: Assistant
         {unreadable ? <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto px-5 py-7 md:px-8"><Surface role="alert" className="flex max-w-120 flex-col items-center gap-3 p-7 text-center">
           <span className="flex size-9 items-center justify-center rounded-full bg-[var(--s2)] text-[var(--t3)]"><Sparkles className="size-5" aria-hidden="true" /></span>
           <strong className="text-[1.0625rem] font-semibold text-balance">{t("history.unavailableBody")}</strong>
-        </Surface></div> : selectedId ? <AssistantThread turn={runtime.turn} turnPending={runtime.isPending} messages={runtime.messages} links={{ scope, hasPermission: props.hasPermission, organizationIds: props.organizationIds, organizationNames: props.organizationNames, onOpenOrganization: props.onOpenOrganization }} canOpenLink={props.canOpenLink} pending={busy} canConfigure={state.canConfigure}
-          onDownload={download} retry={runtime.messages.at(-1)?.status === "Failed" && runtime.canSend && canRetryAssistantFailure(runtime.turn?.error) ? { messageId: runtime.messages.at(-1)!.id, retryAfter: runtime.turn?.error?.retryAfter, onRetry: retryFailed } : undefined} /> : <div className="min-h-0 flex-1 overflow-auto px-5 py-7 md:px-8"><div className="mx-auto flex max-w-190 flex-col gap-3.5 max-md:min-h-full max-md:justify-center"><div className="mb-1 flex items-center justify-center gap-3 max-md:flex-col"><span className="flex size-9 items-center justify-center rounded-full bg-[var(--marca-t)] text-[var(--marca-tx)]"><Sparkles className="size-5" aria-hidden="true" /></span><h2 className="text-center text-[1.625rem] font-semibold">{t("welcome")}</h2></div>{props.welcome}{!phone ? limited ? <LimitReached organizationName={props.organizationName} inOrganization={scope.access === "business"} monthly={monthly} state={state} onUsage={canViewUsage ? props.onUsage : undefined} /> : <>{limitNotice}{composer}</> : null}{queries}{props.children}</div></div>}
-        {(selectedId || phone) && !unreadable ? <div className="mx-auto flex w-full max-w-206 shrink-0 flex-col gap-3 px-5 pb-4 md:px-8">{limited ? <LimitReached organizationName={props.organizationName} inOrganization={scope.access === "business"} monthly={monthly} state={state} onUsage={canViewUsage ? props.onUsage : undefined} /> : <>{limitNotice}{composer}</>}</div> : null}
+        </Surface></div> : selectedId ? <>
+          {readOnlyDeleted ? <div className="mx-auto w-full max-w-206 shrink-0 px-5 pt-4 md:px-8"><Banner tone="info">{t("history.deletedAccountNotice")}</Banner></div> : null}
+          <AssistantThread turn={runtime.turn} turnPending={runtime.isPending} messages={runtime.messages} links={{ scope, hasPermission: props.hasPermission, organizationIds: props.organizationIds, organizationNames: props.organizationNames, onOpenOrganization: props.onOpenOrganization }} canOpenLink={props.canOpenLink} pending={busy} canConfigure={state.canConfigure}
+            onDownload={download} retry={runtime.messages.at(-1)?.status === "Failed" && runtime.canSend && canRetryAssistantFailure(runtime.turn?.error) ? { messageId: runtime.messages.at(-1)!.id, retryAfter: runtime.turn?.error?.retryAfter, onRetry: retryFailed } : undefined} />
+        </> : <div className="min-h-0 flex-1 overflow-auto px-5 py-7 md:px-8"><div className="mx-auto flex max-w-190 flex-col gap-3.5 max-md:min-h-full max-md:justify-center"><div className="mb-1 flex items-center justify-center gap-3 max-md:flex-col"><span className="flex size-9 items-center justify-center rounded-full bg-[var(--marca-t)] text-[var(--marca-tx)]"><Sparkles className="size-5" aria-hidden="true" /></span><h2 className="text-center text-[1.625rem] font-semibold">{t("welcome")}</h2></div>{props.welcome}{!phone ? limited ? <LimitReached organizationName={props.organizationName} inOrganization={scope.access === "business"} personal={personal} monthly={monthly} state={limitState} onUsage={canViewUsage ? props.onUsage : undefined} /> : <>{limitNotice}{composer}</> : null}{queries}{props.children}</div></div>}
+        {(selectedId || phone) && !unreadable && !readOnlyDeleted ? <div className="mx-auto flex w-full max-w-206 shrink-0 flex-col gap-3 px-5 pb-4 md:px-8">{limited ? <LimitReached organizationName={props.organizationName} inOrganization={scope.access === "business"} personal={personal} monthly={monthly} state={limitState} onUsage={canViewUsage ? props.onUsage : undefined} /> : <>{limitNotice}{composer}</>}</div> : null}
       </>}
       {actionError && !dialog && !notice ? <p role="alert" className="px-5 pb-3 text-[var(--peligro)]">{actionError}</p> : null}
       {runtimeError ? <p role="alert" className="px-5 pb-3 text-[var(--peligro)]">{runtimeError}</p> : null}

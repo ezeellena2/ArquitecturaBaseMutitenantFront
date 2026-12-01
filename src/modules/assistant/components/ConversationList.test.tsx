@@ -16,7 +16,7 @@ import { ConversationList } from "./ConversationList";
 
 const scope: AssistantScope = { access: "business", userId: "person", tenantId: "organization" };
 const row = (id: string, title: string): AssistantConversationSummaryResponse => ({ id, title, isSaved: false, version: 1,
-  createdAtUtc: "2026-10-10T12:00:00Z", lastActivityAtUtc: "2026-10-10T12:00:00Z", available: true });
+  createdAtUtc: "2026-10-10T12:00:00Z", lastActivityAtUtc: "2026-10-10T12:00:00Z", available: true, hasDeletedAccount: false });
 function OwnedList({ enabled, onSelect, onOwner }: { enabled: boolean; onSelect: (id: string) => void; onOwner?: (lifetime: AssistantLifetime) => void }) {
   const client = useQueryClient();
   const lifetime = useMemo(() => new AssistantLifetime(client, ["test-history-owner"]), [client]);
@@ -77,4 +77,14 @@ it("cerrar el dueño cancela la lectura y una respuesta tardía no publica metad
   await waitFor(() => expect(app.queryClient.isFetching()).toBe(0));
   expect(screen.queryByRole("button", { name: "Título privado tardío" })).not.toBeInTheDocument();
   expect(JSON.stringify(app.queryClient.getQueryCache().getAll().map((query) => query.state.data))).not.toContain("Título privado tardío");
+});
+it("renderiza conversaciones guardadas con hasDeletedAccount bajo Guardadas sin romper cursor ni acciones", async () => {
+  const deletedSaved: AssistantConversationSummaryResponse = { ...row("saved-del", "Guardada con baja"), isSaved: true, hasDeletedAccount: true };
+  server.use(http.get("/api/organization/assistant/conversations", ({ request }) => HttpResponse.json({
+    items: new URL(request.url).searchParams.get("saved") === "true" ? [deletedSaved] : [], hasMore: false,
+  })));
+  const onSelect = vi.fn();
+  renderWithProviders(<MemoryRouter><OwnedList enabled onSelect={onSelect} /></MemoryRouter>);
+  await userEvent.click(await screen.findByRole("button", { name: "Guardada con baja" }));
+  expect(onSelect).toHaveBeenCalledWith("saved-del");
 });

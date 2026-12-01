@@ -185,7 +185,8 @@ describe("Uso Platform y teléfono", () => {
     const organization = row({ kind: "organization", day: null, organizationId: "organization-a", displayName: "Grupo Prueba", fundingMode: "PlatformKey", peopleCount: null,
       monthlyBudget: { amount: 100, currency: "USD" }, budgetProgress: { fraction: 0.06, status: "WithinLimit" } });
     return page([organization, { ...organization, fundingMode: "OwnKey", cost: { amount: 44.2, currency: "USD" }, monthlyBudget: { amount: 300, currency: "USD" }, budgetProgress: { fraction: 0.2, status: "NearLimit" } },
-      row({ kind: "personal", day: null, displayName: "Personas", fundingMode: "PlatformKey", peopleCount: null }),
+      row({ kind: "personal", day: null, displayName: "Personas", fundingMode: "PlatformKey", peopleCount: null,
+        monthlyBudget: { amount: 50, currency: "USD" }, budgetProgress: { fraction: 0.17, status: "WithinLimit" } }),
       row({ kind: "operator", day: null, displayName: "Operadores", fundingMode: "PlatformKey", peopleCount: null })],
     { platformKeyCost: { amount: 68.2, currency: "USD" }, organizationCount: 1, budgetProgress: null });
   }
@@ -193,7 +194,11 @@ describe("Uso Platform y teléfono", () => {
     server.use(http.get("/api/platform/assistant/usage", () => HttpResponse.json(platformData())));
     mountSettings(reader, platPath);
     expect(await screen.findByText("USD 68,20")).toBeVisible(); expect(screen.getAllByText("Grupo Prueba")).toHaveLength(2);
-    expect(screen.getByText("Personas")).toBeVisible(); expect(screen.getByText("Operadores")).toBeVisible();
+    const personalRow = screen.getByText("Personas").closest("tr")!;
+    expect(personalRow).toBeVisible();
+    expect(personalRow).toHaveTextContent(/de\s+USD 50,00/);
+    expect(within(personalRow).getByRole("progressbar")).toBeVisible();
+    expect(screen.getByText("Operadores")).toBeVisible();
     expect(await axe(screen.getByRole("main"))).toHaveNoViolations();
   });
   it("390px conserva lista sin links a conversaciones ni tabla", async () => {

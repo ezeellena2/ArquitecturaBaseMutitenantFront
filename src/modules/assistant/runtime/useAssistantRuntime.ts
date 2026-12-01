@@ -477,11 +477,12 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
     && !(stopMutation.error instanceof DOMException && stopMutation.error.name === "AbortError") ? stopMutation.error : null;
   const sendErrorCode = active ? sendError?.code ?? turn?.error?.code : undefined;
   const blockedCode = sendErrorCode && ["Assistant.Limit.DailyReached", "Assistant.Limit.MonthlyReached",
-    "Assistant.Settings.NotConfigured", "Assistant.Notice.AcceptanceRequired", "Legal.AcceptanceRequired"].includes(sendErrorCode)
+    "Assistant.Limit.PersonalMonthlyReached", "Assistant.Settings.NotConfigured", "Assistant.Notice.AcceptanceRequired",
+    "Legal.AcceptanceRequired"].includes(sendErrorCode)
     ? sendErrorCode : null;
-  const canSend = active && !!conversationId && !!detail.data && state.data?.configured === true && state.data.noticeAccepted
-    && state.data.remainingMessages !== 0 && state.data.monthlyBudgetProgress?.status !== "LimitReached" && !pendingMutations && !isAssistantTurnPending(turn)
-    && !durablePending && !blockedCode;
+  const canSend = active && !!conversationId && !!detail.data && !detail.data.conversation.hasDeletedAccount && state.data?.configured === true && state.data.noticeAccepted
+    && state.data.remainingMessages !== 0 && state.data.monthlyBudgetProgress?.status !== "LimitReached" && !state.data.monthlyLimitReached
+    && !pendingMutations && !isAssistantTurnPending(turn) && !durablePending && !blockedCode;
 
   const send = (request: SendAssistantMessageRequest, onAdmitted?: () => void) => {
     if (!lifetime.getSnapshot() || !canSend || !conversationId || flightRef.current?.lifetime === lifetime) return Promise.reject(ApiError.client(409, "Assistant.Runtime.SendDisabled"));
@@ -533,6 +534,9 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
     const result = await state.refetch();
     lifetime.assertActive();
     if (result.isSuccess) {
+      // Destraba solo lo que Estado confirma con lo mismo que mira la admisión (el cupo del día cuenta las reservas). Los topes
+      // del mes, el de la organización y el personal, no se destraban acá: Estado mira solo lo gastado, sin los turnos en curso
+      // ni la reserva del turno nuevo, y monthlyLimitReached=false no garantiza que el próximo envío entre.
       const recovered = (code: string | undefined) => code === "Assistant.Notice.AcceptanceRequired" && result.data.noticeAccepted
         || code === "Assistant.Settings.NotConfigured" && result.data.configured
         || code === "Assistant.Limit.DailyReached" && result.data.remainingMessages != null && result.data.remainingMessages > 0;

@@ -54,11 +54,17 @@ export function assistantUploadRefusal(error: unknown, t: TFunction): string | n
 /// La subida que el back frena sin cupo, del día o del mes: también va debajo de la caja, pero con la frase de
 /// `LimitReachedText` y no con el `detail` del 429, que no lleva números ni la zona (283). El del día trae su tope y su
 /// hora en el 429, más nuevos que los del estado si el cupo se gastó en otra pestaña.
-export type AssistantLimitRefusal = { limit: "daily"; dailyLimit: number | undefined; dailyResetAtUtc: string | undefined } | { limit: "monthly" };
+export type AssistantLimitRefusal =
+  | { limit: "daily"; dailyLimit: number | undefined; dailyResetAtUtc: string | undefined }
+  | { limit: "monthly"; monthlyResetAtUtc?: string | undefined };
 
 export function assistantLimitRefusal(error: unknown): AssistantLimitRefusal | null {
   if (!(error instanceof ApiError) || error.isNetworkError) return null;
   if (error.code === "Assistant.Limit.MonthlyReached") return { limit: "monthly" };
+  if (error.code === "Assistant.Limit.PersonalMonthlyReached") {
+    const { monthlyResetAtUtc } = error.problem;
+    return { limit: "monthly", monthlyResetAtUtc: typeof monthlyResetAtUtc === "string" ? monthlyResetAtUtc : undefined };
+  }
   if (error.code !== "Assistant.Limit.DailyReached") return null;
   const { dailyLimit, dailyResetAtUtc } = error.problem;
   return { limit: "daily", dailyLimit: typeof dailyLimit === "number" ? dailyLimit : undefined, dailyResetAtUtc: typeof dailyResetAtUtc === "string" ? dailyResetAtUtc : undefined };

@@ -37,7 +37,7 @@ describe("Configuración de Plataforma: las conversaciones del Inicio", { timeou
     await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
     const read = platformSettings();
     await waitFor(() => expect(sent).toEqual([{ defaultModelId: read.defaultModelId, allowedModelIds: read.allowedModelIds, effort: read.effort, dailyMessageLimit: read.dailyMessageLimit,
-      personalEnabled: read.personalEnabled, monthlyOrganizationBudget: read.monthlyOrganizationBudget, retentionDays: 15, keyAction: "keep", version: read.version }]));
+      personalEnabled: read.personalEnabled, monthlyOrganizationBudget: read.monthlyOrganizationBudget, monthlyPersonalBudget: read.monthlyPersonalBudget, retentionDays: 15, keyAction: "keep", version: read.version }]));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
@@ -65,5 +65,16 @@ describe("Configuración de Plataforma: las conversaciones del Inicio", { timeou
     mountSettings({ ...operator, moduleCapabilities: [{ key: "assistant", available: true, canConfigure: false, canReadUsage: false }] }, "/plataforma/configuracion");
     expect(await screen.findByRole("region", { name: "Privacidad y retención" })).toBeInTheDocument();
     expect(screen.queryByRole("textbox", { name: "Conversaciones del Inicio" })).not.toBeInTheDocument();
+  });
+
+  it("reenvía sin cambios un monthlyPersonalBudget distinto al por defecto al guardar retención (KAN-49)", async () => {
+    const customSettings = { ...platformSettings(), monthlyPersonalBudget: { amount: 120, currency: "USD" } };
+    settingsHandlers(undefined, customSettings);
+    const { user } = mountSettings(operator, "/plataforma/configuracion");
+    await waitFor(() => expect(field()).toHaveValue("30"));
+    fireEvent.change(field(), { target: { value: "21" } }); fireEvent.blur(field());
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(sent).toHaveLength(1));
+    expect(sent[0]).toMatchObject({ monthlyPersonalBudget: { amount: 120, currency: "USD" }, retentionDays: 21, keyAction: "keep", version: customSettings.version });
   });
 });

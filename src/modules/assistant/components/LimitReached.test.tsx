@@ -11,6 +11,7 @@ import { LimitReached } from "./LimitReached";
 // Tableros Asistente-Org-Base2, -Personal-Base2 y -Plat-Base2 (271): el cupo del día dice que fue el cupo y cuándo vuelve.
 const state = { configured: true, canConfigure: true, models: [], quickQueries: [], dailyLimit: 50, dailyResetAtUtc: "2026-11-24T03:00:00Z", remainingMessages: 0,
   noticeVersion: "v1", noticeAccepted: true, retentionDays: 30, maxAttachmentBytes: 1, maxAttachments: 5, monthlyBudgetProgress: null,
+  monthlyLimitReached: false, monthlyResetAtUtc: null,
   dailyResetTimeZoneId: "America/Argentina/Buenos_Aires" } as AssistantStateResponse;
 // La organización corta en su zona (271): medianoche de Madrid, que en el perfil de Buenos Aires son las 20:00 del día anterior.
 const inMadrid = { ...state, dailyResetAtUtc: "2026-11-23T23:00:00Z", dailyResetTimeZoneId: "Europe/Madrid" } as AssistantStateResponse;
@@ -43,5 +44,14 @@ describe("LimitReached", () => {
   it("el tope del mes sigue nombrando la organización", async () => {
     renderWithProviders(<LimitReached monthly state={state} organizationName="Grupo Delta" inOrganization />);
     expect(await screen.findByRole("status")).toHaveTextContent("Grupo Delta llegó al tope del mes del asistente.");
+  });
+  it("tope del mes en Personal (KAN-49, v192): muestra fecha en UTC sin montos, sin Ver uso y sin organización; axe", async () => {
+    const personalMonthly: AssistantStateResponse = { ...state, monthlyLimitReached: true, monthlyResetAtUtc: "2026-12-01T00:00:00Z" };
+    const { container } = renderWithProviders(<LimitReached monthly personal state={personalMonthly} organizationName="Grupo Delta" onUsage={() => {}} />);
+    const banner = await screen.findByRole("status");
+    expect(banner).toHaveTextContent("El asistente llegó al cupo de uso de este mes. Vuelve a estar disponible el 01/12/2026.");
+    expect(banner.textContent).not.toMatch(/USD|organización/i);
+    expect(screen.queryByRole("button", { name: "Ver uso" })).not.toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

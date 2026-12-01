@@ -47,7 +47,7 @@ import { usePrivateSettingsOperation } from "./usePrivateSettingsOperation";
 
 const tabKeys = ["tab"] as const;
 const fieldMap: Record<string, keyof SettingsValues> = { mode: "mode", modelId: "modelId", defaultModelId: "modelId", effort: "effort", dailyMessageLimit: "dailyMessageLimit",
-  monthlyBudget: "monthlyBudget", monthlyOrganizationBudget: "monthlyBudget", allowedModelIds: "allowedModelIds", personalEnabled: "personalEnabled", retentionDays: "retentionDays", keyAction: "keyAction", apiKey: "keyAction" };
+  monthlyBudget: "monthlyBudget", monthlyOrganizationBudget: "monthlyBudget", monthlyPersonalBudget: "monthlyPersonalBudget", allowedModelIds: "allowedModelIds", personalEnabled: "personalEnabled", retentionDays: "retentionDays", keyAction: "keyAction", apiKey: "keyAction" };
 /// Cada falla del proveedor en su lugar (0064 §6 y §7, Asistente-Config-Org y Plat-Asistente-Config): la clave rechazada
 /// o ilegible, en la clave; el modelo no aceptado, en el modelo; lo demás, en la banda. El back manda solo la que arregla
 /// quien mira, según quién paga; un código que esta versión no conoce no se muestra.
@@ -79,6 +79,7 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
   const [changingKey, setChangingKey] = useState(false);
   const [formEpoch, setFormEpoch] = useState(0);
   const budgetValid = useRef(true);
+  const personalBudgetValid = useRef(true);
   const [modelDialog, setModelDialog] = useState<{ model?: AssistantModelPriceResponse; trigger: HTMLElement | null } | null>(null);
   const [addEmailOpen, setAddEmailOpen] = useState(false);
   const [info, setInfo] = useState<"ownKey" | "limits" | "budget" | null>(null);
@@ -135,7 +136,7 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
       wrote(sent.request.version!, response.version, undefined);
       const clean = { ...sent.values, keyAction: "keep" as const }; form.reset(clean); resetFields();
       const saved: SettingsRead = "defaultModelId" in sent.read
-        ? { ...sent.read, defaultModelId: clean.modelId, allowedModelIds: clean.allowedModelIds, effort: clean.effort, dailyMessageLimit: clean.dailyMessageLimit!, monthlyOrganizationBudget: clean.monthlyBudget!, personalEnabled: clean.personalEnabled, retentionDays: clean.retentionDays!, version: response.version }
+        ? { ...sent.read, defaultModelId: clean.modelId, allowedModelIds: clean.allowedModelIds, effort: clean.effort, dailyMessageLimit: clean.dailyMessageLimit!, monthlyOrganizationBudget: clean.monthlyBudget!, monthlyPersonalBudget: clean.monthlyPersonalBudget!, personalEnabled: clean.personalEnabled, retentionDays: clean.retentionDays!, version: response.version }
         : { ...sent.read, mode: clean.mode, modelId: clean.modelId, effort: clean.effort, ...(clean.mode === "OwnKey" ? { dailyMessageLimit: clean.dailyMessageLimit!, monthlyBudget: clean.monthlyBudget } : {}), version: response.version };
       if (sent.request.keyAction !== "keep") { saved.hasKey = sent.request.keyAction === "replace"; saved.maskedKeySuffix = null; }
       setOwnRead((previous) => ({ replacedVersions: new Set([...(previous?.replacedVersions ?? []), sent.request.version!]), saved }));
@@ -159,7 +160,7 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
     revision.current++; abandon(clearPassword); setFailure(undefined);
     if (field) form.clearErrors(field);
   }
-  function resetFields() { budgetValid.current = true; setFormEpoch((epoch) => epoch + 1); }
+  function resetFields() { budgetValid.current = true; personalBudgetValid.current = true; setFormEpoch((epoch) => epoch + 1); }
   function adoptRead(read: SettingsRead) {
     // Un GET intercalado puede traer cualquiera de las versiones que ya reemplazamos.
     if (ownRead && ownRead.saved.version === read.version) { setOwnRead({ ...ownRead, saved: read }); resetTo(read); }
@@ -181,19 +182,26 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
     if (!eligible() || at !== revision.current || !fresh) return;
     adoptRead(fresh); setChangingKey(false); resetFields();
   }
+  function isCurrencySupported(budgetValue: SettingsValues["monthlyBudget"]): boolean {
+    return !budgetValue || (budgetValue.currency === billingCurrency && !format.isLoading && format.referenceData.currencies.some((currency) => currency.isEnabled && currency.code === budgetValue.currency));
+  }
   function submit(event: React.FormEvent<HTMLFormElement>) {
     const at = revision.current;
     void form.handleSubmit((sent) => {
       if (at !== revision.current || !eligible()) return;
       setFailure(undefined);
       if ((platform || ownKey) && !budgetValid.current) { fieldError("monthlyBudget", t("assistant:settings.validation.money")); return; }
+      if (platform && !personalBudgetValid.current) { fieldError("monthlyPersonalBudget", t("assistant:settings.validation.money")); return; }
       if (sent.mode === "OwnKey" && !platform && (!settings.allowOwnKey || !settings.hasAlertRecipient)) {
         fieldError("mode", t(settings.allowOwnKey ? "assistant:settings.recipientRequired" : "assistant:settings.ownKeyUnavailable", { organization: activeOrganization(me)?.name })); return;
       }
       if (!models.some((model) => model.id === sent.modelId && model.isActive)) { fieldError("modelId", t("assistant:settings.validation.model")); return; }
       if (platform && sent.allowedModelIds.some((id) => !models.some((model) => model.id === id && model.isActive))) { fieldError("allowedModelIds", t("assistant:settings.validation.model")); return; }
-      if ((platform || ownKey) && sent.monthlyBudget && (sent.monthlyBudget.currency !== billingCurrency || format.isLoading || !format.referenceData.currencies.some((currency) => currency.isEnabled && currency.code === sent.monthlyBudget?.currency))) {
+      if ((platform || ownKey) && !isCurrencySupported(sent.monthlyBudget)) {
         fieldError("monthlyBudget", t("assistant:settings.validation.money")); return;
+      }
+      if (platform && !isCurrencySupported(sent.monthlyPersonalBudget)) {
+        fieldError("monthlyPersonalBudget", t("assistant:settings.validation.money")); return;
       }
       const keyAction = platform || ownKey ? sent.keyAction : "keep";
       const apiKey = keyAction === "replace" ? password.current?.value : undefined;
@@ -201,7 +209,7 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
         fieldError("keyAction", t("assistant:settings.validation.key")); return;
       }
       const request: SettingsOperation["request"] = platform
-        ? { defaultModelId: sent.modelId, allowedModelIds: [...sent.allowedModelIds], effort: sent.effort, dailyMessageLimit: sent.dailyMessageLimit, monthlyOrganizationBudget: sent.monthlyBudget, personalEnabled: sent.personalEnabled, retentionDays: sent.retentionDays, keyAction, apiKey, version }
+        ? { defaultModelId: sent.modelId, allowedModelIds: [...sent.allowedModelIds], effort: sent.effort, dailyMessageLimit: sent.dailyMessageLimit, monthlyOrganizationBudget: sent.monthlyBudget, monthlyPersonalBudget: sent.monthlyPersonalBudget, personalEnabled: sent.personalEnabled, retentionDays: sent.retentionDays, keyAction, apiKey, version }
         : { mode: sent.mode, modelId: sent.modelId, effort: sent.effort, ...(sent.mode === "OwnKey" ? { dailyMessageLimit: sent.dailyMessageLimit, monthlyBudget: sent.monthlyBudget } : {}), keyAction, apiKey, version };
       // Congela también la metadata confirmada (hasKey/suffix) de la versión editada.
       sendSettings({ request, values: sent, read: ownSaved && ownSaved.version === version ? ownSaved : settings });
@@ -260,7 +268,9 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
     <Section title={t("assistant:settings.limits")} phone="inset"><SectionFields className="grid gap-3.5 md:grid-cols-2 md:gap-x-5">
       {platform || ownKey ? <>
         <Controller control={form.control} name="dailyMessageLimit" render={({ field }) => <FormField label={t("assistant:settings.dailyLimit")} required error={errors.dailyMessageLimit?.message}><NumberField key={formEpoch} value={field.value} onChange={(value) => { changed("dailyMessageLimit"); field.onChange(value); }} /></FormField>} />
+        {platform ? <span aria-hidden="true" className="hidden md:block" /> : null}
         <Controller control={form.control} name="monthlyBudget" render={({ field }) => <FormField label={t(platform ? "assistant:settings.organizationBudget" : "assistant:settings.monthlyBudget")} error={errors.monthlyBudget?.message}><MoneyField fixedCurrency key={formEpoch} currencyCode={billingCurrency} value={field.value} onValidityChange={(valid) => { budgetValid.current = valid; }} onChange={(value) => { changed("monthlyBudget"); field.onChange(value); }} /></FormField>} />
+        {platform ? <Controller control={form.control} name="monthlyPersonalBudget" render={({ field }) => <FormField label={t("assistant:settings.personalBudget")} error={errors.monthlyPersonalBudget?.message}><MoneyField fixedCurrency key={formEpoch} currencyCode={billingCurrency} value={field.value} onValidityChange={(valid) => { personalBudgetValid.current = valid; }} onChange={(value) => { changed("monthlyPersonalBudget"); field.onChange(value); }} /></FormField>} /> : null}
       </> : <>
         {/* A11 (Asistente-Config-Org): los topes que fija la plataforma, apagados y con su ⓘ en el rótulo. */}
         <ReadOnlyField label={t("assistant:settings.dailyLimit")} info={<InfoButton tone="inherit" label={t("assistant:settings.platformLimits")} onClick={() => setInfo("limits")} />}><NumberText value={settings.dailyMessageLimit} /></ReadOnlyField>

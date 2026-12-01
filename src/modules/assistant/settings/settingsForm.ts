@@ -12,6 +12,7 @@ export function settingsSchema(t: TFunction, platform: boolean) {
   const positiveInteger = z.number().int(t("assistant:settings.validation.limit")).min(1, t("assistant:settings.validation.limit")).max(validationConstraints.UpdatePlatformAssistantSettingsHttpRequest.dailyMessageLimit.maximum, t("assistant:settings.validation.limit")).nullable();
   return z.object({ mode: z.enum(["PlatformKey", "OwnKey"]), modelId: z.string(), effort: z.enum(["low", "medium", "high"]),
     dailyMessageLimit: positiveInteger, monthlyBudget: moneySchema(t).nullable(),
+    monthlyPersonalBudget: moneySchema(t).nullable(),
     allowedModelIds: z.array(z.string()), personalEnabled: z.boolean(),
     // Las conversaciones del Inicio, de 1 a 30 días (Config-Plat-Base2): el tope que publica el contrato.
     retentionDays: positiveInteger.refine((value) => value === null || value <= validationConstraints.UpdatePlatformAssistantSettingsHttpRequest.retentionDays.maximum, t("assistant:settings.validation.limit")),
@@ -20,6 +21,7 @@ export function settingsSchema(t: TFunction, platform: boolean) {
     if (!value.modelId) ctx.addIssue({ code: "custom", path: ["modelId"], message: t("assistant:settings.validation.model") });
     if ((platform || value.mode === "OwnKey") && value.dailyMessageLimit === null) ctx.addIssue({ code: "custom", path: ["dailyMessageLimit"], message: t("assistant:settings.validation.limit") });
     if (platform && value.monthlyBudget === null) ctx.addIssue({ code: "custom", path: ["monthlyBudget"], message: t("assistant:settings.validation.money") });
+    if (platform && value.monthlyPersonalBudget === null) ctx.addIssue({ code: "custom", path: ["monthlyPersonalBudget"], message: t("assistant:settings.validation.money") });
     if (platform && value.retentionDays === null) ctx.addIssue({ code: "custom", path: ["retentionDays"], message: t("assistant:settings.validation.limit") });
   });
 }
@@ -32,6 +34,7 @@ export function settingsValues(settings: SettingsRead): SettingsValues {
   return { mode: platform ? "PlatformKey" : settings.mode, modelId: paused ? "" : platform ? settings.defaultModelId : settings.modelId,
     effort: settings.effort, dailyMessageLimit: settings.dailyMessageLimit,
     monthlyBudget: platform ? settings.monthlyOrganizationBudget : settings.monthlyBudget ?? null,
+    monthlyPersonalBudget: platform ? settings.monthlyPersonalBudget : null,
     allowedModelIds: platform ? settings.allowedModelIds : [], personalEnabled: platform ? settings.personalEnabled : false,
     retentionDays: settings.retentionDays, keyAction: "keep" };
 }
