@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { axe } from "vitest-axe";
 import { PhoneText } from "./PhoneText";
 
 const formatPhone = vi.hoisted(() => vi.fn(() => "011 15-2345-6789"));
@@ -24,5 +25,16 @@ describe("PhoneText", () => {
     expect(screen.getByRole("link", { name: "+598 94 123 456" })).toHaveAttribute("href", "https://wa.me/59894123456");
     rerender(<PhoneText value={null} />);
     expect(screen.getByLabelText("Sin dato")).toHaveTextContent("—");
+  });
+
+  // KAN-91: mientras llega el parser (libphonenumber-js va aparte) o si falló su descarga, `formatPhone` da vacío: en lugar
+  // de un enlace sin nombre, el estado de carga de los formatos, sin enlace.
+  it.each(["tel", "whatsapp", undefined] as const)("sin el parser no deja un enlace ni un texto vacíos (%s)", async (link) => {
+    formatPhone.mockReturnValueOnce("");
+    const { container } = render(<PhoneText value="+5491123456789" link={link} />);
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    expect(screen.getByRole("status", { name: "states.loading" })).toBeInTheDocument();
+    expect(screen.queryByText("+5491123456789")).not.toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
   });
 });
