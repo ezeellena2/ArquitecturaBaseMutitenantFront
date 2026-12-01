@@ -277,6 +277,35 @@ describe("httpClient", () => {
     expect(seenSignal?.aborted).toBe(true);
   });
 
+  // KAN-97: el plazo cubre también el cuerpo. Un servidor (o un balanceador) que manda los encabezados y deja colgado el
+  // cuerpo corta igual, con el mismo error de red, tanto en una respuesta buena como en un error.
+  it.each([200, 503])("corta por tiempo máximo un cuerpo colgado después de los encabezados (%i)", async (status) => {
+    let seenSignal: AbortSignal | undefined;
+    server.use(http.get("/api/hung-body", ({ request }) => {
+      seenSignal = request.signal;
+      const body = new ReadableStream<Uint8Array>({ start: (stream) => stream.enqueue(new TextEncoder().encode('{"ok":')) });
+      return new HttpResponse(body, { status, headers: { "content-type": "application/json" } });
+    }));
+    configureHttpClient({ requestTimeoutMs: 40 });
+
+    const caught = await api.get("/api/hung-body").catch((error: unknown) => error);
+    expect(caught).toBeInstanceOf(ApiError);
+    expect(caught).toMatchObject({ status: 0, isNetworkError: true, code: "Network.Unavailable" });
+    expect(seenSignal?.aborted).toBe(true);
+  });
+
+  it("si el caller aborta mientras llega el cuerpo conserva AbortError", async () => {
+    const controller = new AbortController();
+    const handler = vi.fn(() => new HttpResponse(new ReadableStream<Uint8Array>(), { headers: { "content-type": "application/json" } }));
+    server.use(http.get("/api/hung-body-caller-abort", handler));
+    configureHttpClient({ requestTimeoutMs: 500 });
+
+    const pendingResult = api.get("/api/hung-body-caller-abort", { signal: controller.signal }).catch((error: unknown) => error);
+    await waitFor(() => expect(handler).toHaveBeenCalledOnce());
+    controller.abort();
+    expect(await pendingResult).toMatchObject({ name: "AbortError" });
+  });
+
   it("si el caller aborta antes del tiempo máximo conserva AbortError", async () => {
     const controller = new AbortController();
     let release = (): void => {};
