@@ -1,10 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiError } from "@/shared/api/ApiError";
 import { actionErrorMessage, apiErrorMessage, isGenericApiError } from "@/shared/api/errorMessage";
 import { pageSizes } from "@/shared/api/pageSizes";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
+import { useDialogFailure } from "@/shared/hooks/useDialogFailure";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { catalogQueryKey, catalogsQueryRoot, importCatalog, previewCatalogImport, type CatalogImportInput } from "../api/catalogs";
 import type { FormCatalogImportMode, FormCatalogImportPreviewResponse, FormCatalogResponse } from "../api/types";
@@ -68,16 +69,20 @@ export function useCatalogImport(catalog: FormCatalogResponse, { onClose, onCata
   const [tab, setTab] = useState<ImportListTab>("errors");
   const [confirmDeactivations, setConfirmDeactivations] = useState(false);
   const [confirmErrors, setConfirmErrors] = useState(false);
-  // El error que dice la franja, ya en palabras: de un pedido, lo que no avisó el MutationCache; de releer el catálogo, todo.
-  const [failure, setFailure] = useState<{ error: unknown; text: string | null }>();
+  // El error que dice la franja: de un pedido, lo que no avisó el MutationCache; de releer el catálogo, todo. Un 409 de
+  // concurrencia deja el editor viejo: al cerrar, lo relee `onCatalogChanged` (KAN-129), así que no hay raíz que invalidar.
+  const failures = useDialogFailure((conflicted) => { if (conflicted) onCatalogChanged(); onClose(); }, null);
+  const failure = failures.failure;
   const [busy, setBusy] = useState(false);
-  const stale = useRef(false);
 
   // La plantilla de este catálogo, con las columnas de sus campos activos (E13), con la misma pieza que el ⋮ de «Opciones».
   const downloadTemplate = useCatalogTemplateDownload(catalog.valueType, catalog.id);
   const preview = useMutation({ mutationFn: (input: Parameters<typeof previewCatalogImport>[1]) => previewCatalogImport(catalog.id, input) });
   const apply = useIdempotentMutation((input: CatalogImportInput, key) => importCatalog(catalog.id, input, key), { sameOperation: sameApply });
-  const conflict = isCatalogConflict(failure?.error) || (failure?.error instanceof ApiError && failure.error.code === "Forms.CatalogImport.FileChanged");
+  const conflict = isCatalogConflict(failure) || (failure instanceof ApiError && failure.code === "Forms.CatalogImport.FileChanged");
+  // El error de un pedido que llega a la franja nunca es genérico (ese lo avisó el MutationCache): su texto es el de
+  // `apiErrorMessage`, igual que el de releer el catálogo.
+  const failureText = failure === undefined ? null : isCatalogConflict(failure) ? t("forms:catalog.import.conflict") : apiErrorMessage(failure, t);
 
   function rejected(error: unknown, lockOnBusy = true) {
     const fileFieldError = catalogFieldErrors(error).find((item) => item.field === "file");
@@ -92,14 +97,13 @@ export function useCatalogImport(catalog: FormCatalogResponse, { onClose, onCata
       setReview(null);
       return;
     }
-    if (isCatalogConflict(error)) stale.current = true;
     if (lockOnBusy && error instanceof ApiError && error.code === "Forms.CatalogImport.Busy") setBusy(true);
     // Sin conexión, 5xx y 429 ya los avisó el MutationCache.
-    if (!isGenericApiError(error)) setFailure({ error, text: isCatalogConflict(error) ? t("forms:catalog.import.conflict") : actionErrorMessage(error, t) });
+    if (!isGenericApiError(error)) failures.fail(error);
   }
 
   function run(next: ImportSubject, nextVersion: number, page: number, pageSize: number, first: boolean) {
-    setFailure(undefined);
+    failures.clear();
     preview.mutate({ file: next.file, mode: next.mode, version: nextVersion, page, pageSize }, {
       onSuccess: (response) => {
         setReview(response);
@@ -137,13 +141,13 @@ export function useCatalogImport(catalog: FormCatalogResponse, { onClose, onCata
    */
   async function reviewAgain() {
     if (!subject) return;
-    setFailure(undefined);
+    failures.clear();
     try {
       const fresh = await queryClient.fetchQuery({ ...catalogQueryOptions(catalog.id), staleTime: 0 });
       setVersion(fresh.version);
       run(subject, fresh.version, 1, review?.errors.pageSize ?? pageSizes[0], true);
     } catch (error) {
-      setFailure({ error, text: apiErrorMessage(error, t) });
+      failures.fail(error);
     }
   }
 
@@ -161,7 +165,7 @@ export function useCatalogImport(catalog: FormCatalogResponse, { onClose, onCata
 
   function submitApply() {
     if (!subject || !review) return;
-    setFailure(undefined);
+    failures.clear();
     apply.mutate({
       file: subject.file, mode: subject.mode, version: review.version, sha256: review.sha256,
       skipErrorRows: importErrorRows(review) > 0,
@@ -182,8 +186,7 @@ export function useCatalogImport(catalog: FormCatalogResponse, { onClose, onCata
 
   function close() {
     if (apply.isPending) return;
-    if (stale.current) onCatalogChanged();
-    onClose();
+    failures.close();
   }
 
   return {
@@ -206,7 +209,7 @@ export function useCatalogImport(catalog: FormCatalogResponse, { onClose, onCata
     changePage,
     confirmDeactivations, setConfirmDeactivations,
     confirmErrors, setConfirmErrors,
-    failureText: failure?.text ?? null,
+    failureText,
     hasFailure: failure !== undefined,
     conflict,
     busy,

@@ -40,7 +40,7 @@
 
 ## Lo verifica
 - `harness.test.ts` (E0): formato y referencias de la ficha.
-- `error-usage.test.ts` (E12): ninguna decisión por el texto de un error (`detail`, `title` o `message` comparados o buscados con `includes`, `===`, `switch` o una expresión regular), en todo `src`; y fuera de `shared/api`, ni el `message` crudo, ni el `title` o el `detail` del problema sin `ApiError`, ni el `traceId`, ni `new ApiError(`, ni el literal `"General.ConcurrencyConflict"` en el código (KAN-129).
+- `error-usage.test.ts` (E12): ninguna decisión por el texto de un error (`detail`, `title` o `message` comparados o buscados con `includes`, `===`, `switch` o una expresión regular), en todo `src`; y fuera de `shared/api`, ni el `message` crudo, ni el `title` o el `detail` del problema sin `ApiError`, ni el `traceId`, ni `new ApiError(`, ni el literal `"General.ConcurrencyConflict"` en el código, ni un conflicto guardado en un `useRef` propio en lugar de `useDialogFailure` (KAN-129; un diálogo cuya pantalla relee por su cuenta, como la ficha de un usuario, lo usa sin raíz: `useDialogFailure(onClose, null)`).
 
 ## Detalle
 [frontend.md §4, "Errores"](../architecture/frontend.md#errores)
