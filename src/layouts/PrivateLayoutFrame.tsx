@@ -62,7 +62,8 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
   // Antes que nada: todo lo privado se pinta acá adentro, y varias piezas traducen claves de los módulos.
   useModuleTexts();
   const { t } = useTranslation();
-  const isMobile = useMediaQuery("(max-width: 767px)");
+  // Imprimir no cambia de rama (KAN-106): cada una dice con sus clases `print:` qué sale en papel.
+  const isMobile = useMediaQuery("(max-width: 767px)", { ignorePrint: true });
   const isSigningOut = useIsSigningOut();
   const { data: user } = useCurrentUser();
   const permissions = usePermissions();
@@ -124,10 +125,10 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
   if (isSigningOut) return <SessionStatusPage status="closing" />;
 
   if (isMobile) return <AppChromeProvider value={chrome}><AppBarBellProvider value={phoneBell}>
-    <div ref={shellRef} className="flex h-svh flex-col bg-[var(--superficie)]">
+    <div ref={shellRef} className="flex h-svh flex-col bg-[var(--superficie)] print:h-auto">
       {/* `tabIndex={-1}`: toma el foco cuando le pasan las teclas que mueven la pantalla, sin sumarse al recorrido con Tab.
           Sin contorno: es la pantalla entera, y el foco visible lo muestran los controles de adentro. */}
-      <main ref={contentRef} tabIndex={-1} className="relative flex min-h-0 flex-1 flex-col overflow-y-auto outline-none">{children ?? <Outlet />}</main>
+      <main ref={contentRef} tabIndex={-1} className="relative flex min-h-0 flex-1 flex-col overflow-y-auto outline-none print:overflow-visible">{children ?? <Outlet />}</main>
       {navigation.moreTo && !bottomNavHidden ? <BottomNav label={t("navigation.sections")} items={[
         ...(bottomSections?.map(({ link, icon: Icon }) => ({
           key: link.path, label: t(link.phoneLabelKey ?? link.labelKey), to: link.path, icon: <Icon className="size-6" />, active: (link === bottomSection?.link || (link === home && onHome)) && !activeSectionHidden,

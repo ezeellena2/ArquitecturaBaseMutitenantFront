@@ -7,11 +7,11 @@ import { useDialogFailure } from "./useDialogFailure";
 
 const queryRoot = ["accounts"] as const;
 const stateCodes = ["Users.User.InvalidTransition", "Legal.AccountDeletion.AlreadyPending"];
-function setup() {
+function setup(root: readonly string[] | null = queryRoot) {
   const client = new QueryClient();
   const invalidate = vi.spyOn(client, "invalidateQueries");
   const onClose = vi.fn();
-  const view = renderHook(() => useDialogFailure(onClose, queryRoot, stateCodes), {
+  const view = renderHook(() => useDialogFailure(onClose, root, stateCodes), {
     wrapper: ({ children }: { children: ReactNode }) => createElement(QueryClientProvider, { client }, children),
   });
   return { ...view, invalidate, onClose };
@@ -46,5 +46,25 @@ describe("useDialogFailure (E5)", () => {
     act(() => result.current.closeSucceeded());
     expect(invalidate).not.toHaveBeenCalled();
     expect(onClose).toHaveBeenCalledWith(false);
+  });
+
+  // KAN-129: quien relee por su cuenta (solo sin cambios sin guardar) recibe el conflicto y la raíz no se toca.
+  it("sin raíz no invalida nada y avisa el conflicto a onClose", () => {
+    const { result, invalidate, onClose } = setup(null);
+    act(() => result.current.fail(new ApiError(409, { code: "General.ConcurrencyConflict" })));
+    act(() => result.current.close());
+    expect(invalidate).not.toHaveBeenCalled();
+    expect(onClose).toHaveBeenCalledWith(true);
+  });
+
+  it("cerrar se lleva el error y el conflicto: el diálogo de una pantalla montada vuelve a abrir limpio", () => {
+    const { result, invalidate, onClose } = setup();
+    act(() => result.current.fail(new ApiError(409, { code: "General.ConcurrencyConflict" })));
+    act(() => result.current.close());
+    expect(onClose).toHaveBeenLastCalledWith(true);
+    expect(result.current.failure).toBeUndefined();
+    act(() => result.current.close());
+    expect(onClose).toHaveBeenLastCalledWith(false);
+    expect(invalidate).toHaveBeenCalledOnce();
   });
 });

@@ -167,6 +167,50 @@ describe("reconcileSavedDraft (KAN-152)", () => {
     expect(next.touched["i-cor"]?.text).toBe("Córdoba");
   });
 
+  // Quitar una nueva mientras vuela el PUT que la crea no la saca del servidor: al volver, queda por borrar con su itemId (y se
+  // ve en la tabla para restaurarla), en vez de reaparecer guardada y activa.
+  it("una opción nueva quitada mientras se guarda queda por borrar con su itemId, en la posición que le dio el servidor", () => {
+    const first: NewItem = { localId: "local-1", code: "N1", text: "Nueva", detail: "", value: "", isActive: true, fields: {} };
+    const second: NewItem = { localId: "local-2", code: "N2", text: "Otra", detail: "", value: "", isActive: true, fields: {} };
+    const sent = baseSent({
+      baseTotal: 3,
+      deletes: new Set(["i-sur"]),
+      added: [first, second],
+      inputsByKey: new Map([
+        ["local-1", { localId: "local-1", code: "N1", text: "Nueva", detail: null, value: null, isActive: true }],
+        ["local-2", { localId: "local-2", code: "N2", text: "Otra", detail: null, value: null, isActive: true }],
+      ]),
+    });
+    // Mientras vuela el PUT, la persona quita «Nueva»; «Otra» sigue como viajó.
+    const current: CatalogDraftData = { ...emptyData, deletes: new Set(["i-sur"]), added: [second] };
+
+    const next = reconcileSavedDraft(current, sent, {
+      itemIdentityMap: [{ localId: "local-1", itemId: "i-n1" }, { localId: "local-2", itemId: "i-n2" }],
+    });
+    expect(next.added).toEqual([]);
+    expect([...next.deletes]).toEqual(["i-n1"]);
+    expect(next.edits).toEqual({});
+    // Quedaron 2 de las 3 guardadas: las nuevas van en la 2 y la 3, desde 0 como las del servidor.
+    expect(next.touched["i-n1"]).toMatchObject({ id: "i-n1", position: 2, text: "Nueva", isActive: true });
+    expect(next.touched["i-n2"]).toBeUndefined();
+  });
+
+  it("una nueva que viajó sin cambios y se eligió mientras se guardaba sigue elegida, con su itemId", () => {
+    const first: NewItem = { localId: "local-1", code: "N1", text: "Nueva", detail: "", value: "", isActive: true, fields: {} };
+    const second: NewItem = { localId: "local-2", code: "N2", text: "Otra", detail: "", value: "", isActive: true, fields: {} };
+    const sent = baseSent({ added: [first, second] });
+    const current: CatalogDraftData = { ...emptyData, added: [first, { ...second, detail: "Editada en vuelo" }], selected: new Set(["local-1"]) };
+
+    const next = reconcileSavedDraft(current, sent, {
+      itemIdentityMap: [{ localId: "local-1", itemId: "i-n1" }, { localId: "local-2", itemId: "i-n2" }],
+    });
+    expect(next.added).toEqual([]);
+    expect([...next.selected]).toEqual(["i-n1"]);
+    expect(next.edits).toEqual({ "i-n2": { detail: "Editada en vuelo" } });
+    expect(next.touched["i-n1"]).toMatchObject({ id: "i-n1", position: 2 });
+    expect(next.touched["i-n2"]).toMatchObject({ id: "i-n2", position: 3 });
+  });
+
   it("una opción nueva editada mientras se guarda pasa a edits con su itemId del servidor, sin duplicarse", () => {
     const first: NewItem = { localId: "local-1", code: "N1", text: "Nueva", detail: "", value: "", isActive: true, fields: {} };
     const second: NewItem = { localId: "local-2", code: "N2", text: "Otra", detail: "", value: "", isActive: true, fields: {} };

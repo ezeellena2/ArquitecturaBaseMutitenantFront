@@ -2,7 +2,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import { useFormat } from "@/shared/format/useFormat";
-import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
+import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Page } from "@/shared/ui/Page";
 import { ModuleHome } from "@/shared/modules/ModuleRegistry";
 import { useModuleBusinessHome } from "@/shared/modules/useModules";
@@ -24,7 +24,7 @@ export function BusinessHomePage() {
   const { t } = useTranslation(["home", "common"]);
   const format = useFormat();
   const { data: currentUser } = useCurrentUser();
-  const phone = useMediaQuery("(max-width: 767px)");
+  const { phone } = useAppChrome();
   const home = useQuery({ queryKey: homeQueryKey, queryFn: ({ signal }) => fetchHome(signal), meta: { blocksView: true } });
   const client = useQueryClient();
   const proposalDialog = <AssistantProposalDialog onSaved={() => client.invalidateQueries({ queryKey: homeQueryKey })} />;

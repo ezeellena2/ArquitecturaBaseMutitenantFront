@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueries, useQueryClient } from "@tanstack/react-query";
 import { Building2 } from "lucide-react";
 import { CloseIcon, ShieldIcon, UserMinusIcon } from "@/shared/ui/icons";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { useController } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
 import { useNavigate, useParams, useSearchParams } from "react-router";
@@ -12,10 +12,11 @@ import { toastSuccess } from "@/shared/ui/sonner";
 import { z } from "zod";
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import { usePermissions } from "@/auth/usePermissions";
-import { actionErrorMessage, isConcurrencyConflict, isNotFoundError, toastActionError } from "@/shared/api/errorMessage";
+import { actionErrorMessage, isNotFoundError, toastActionError } from "@/shared/api/errorMessage";
 import type { OrganizationUserResponse, UpdateOrganizationUserRequest } from "@/shared/api/types";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
+import { useDialogFailure } from "@/shared/hooks/useDialogFailure";
 import { useEditForm } from "@/shared/hooks/useEditForm";
 import { useEditPage } from "@/shared/hooks/useEditPage";
 import { orderLike } from "@/shared/lib/orderLike";
@@ -136,10 +137,6 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
   const [companyDialog, setCompanyDialog] = useState<CompanyDialogState | null>(null);
   // Lo que el back rechazó en la ficha, al guardar el acceso o al quitar de la organización: va en su franja (tablero Usuario).
   const [failure, setFailure] = useState<{ error: unknown; action: UserAction }>();
-  const [dialogFailure, setDialogFailure] = useState<unknown>();
-  // Un 409 de concurrencia en el diálogo deja la ficha vieja: al cerrarlo se vuelve a leer si no hay cambios sin guardar.
-  // Va aparte del error del diálogo, que se borra al cambiar algo en él.
-  const staleAfterDialog = useRef(false);
   const [confirmAction, setConfirmAction] = useState<"disable" | "remove" | "revoke" | null>(null);
   // «Quitar» manda la versión de cuando se abrió la confirmación, no la de una relectura con la confirmación abierta (R01).
   const [removeVersion, setRemoveVersion] = useState(member.version);
@@ -194,6 +191,18 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
     errorMessage: (error) => userErrorMessage(error, t, { self, action: failure?.action ?? "save" }),
   });
   const refresh = () => Promise.all([client.invalidateQueries({ queryKey: userQueryKey(memberId) }), client.invalidateQueries({ queryKey: usersQueryRoot })]);
+  // El error del diálogo de empresas va arriba de sus botones y se va con él (la X, Escape y «Cancelar» cierran igual).
+  // Un 409 de concurrencia deja la ficha vieja: al cerrarlo se vuelve a leer, salvo con cambios sin guardar, que una
+  // relectura podría llevarse (si cambió el estado, la ficha se arma de nuevo); el próximo «Guardar cambios» muestra el
+  // cartel del 409. Por eso `useDialogFailure` va sin raíz y la ficha se relee acá.
+  const companyFailure = useDialogFailure((conflicted) => {
+    setCompanyDialog(null);
+    if (!conflicted || isDirty) return;
+    void refresh().then(() => {
+      const fresh = client.getQueryData<OrganizationUserResponse>(userQueryKey(memberId));
+      if (fresh) resetTo(fresh);
+    });
+  }, null);
   const save = useMutation({
     mutationFn: ({ request }: SaveVariables) => updateUser(memberId, request),
     // Lo guardado (el acceso, o las empresas sin tocar lo que se está editando) pasa a ser la base, con la versión que
@@ -201,17 +210,15 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
     onSuccess: async (result, { request, message, access, markApplied }) => {
       if (markApplied) void markApplied(result.version);
       setFailure(undefined);
-      setDialogFailure(undefined);
       if (access) form.reset(access);
-      setCompanyDialog(null);
+      companyFailure.closeSucceeded();
       toastSuccess(sentence(message));
       await refresh();
       if (request.version != null) wrote(request.version, result.version, client.getQueryData<OrganizationUserResponse>(userQueryKey(memberId)));
     },
     onError: (error, { origin }) => {
       if (origin !== "dialog") { setFailure({ error, action: "save" }); return; }
-      if (isConcurrencyConflict(error)) staleAfterDialog.current = true;
-      setDialogFailure(error);
+      companyFailure.fail(error);
     },
   });
   const remove = useMutation({
@@ -235,7 +242,7 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
   const displayName = member.displayName || userContactText(member, format);
   const channel = userInvitationChannel(member);
   const shownState: UserState = isMember ? (current.isActive ? "Active" : "Inactive") : member.state;
-  const dialogError = actionErrorMessage(dialogFailure, t);
+  const dialogError = actionErrorMessage(companyFailure.failure, t);
   const assignedCompanyIds = new Set(member.companies.map((company) => company.companyId));
   const activeAssignedCount = new Set(registry.filter((company) => company.status === "Active" && assignedCompanyIds.has(company.id)).map((company) => company.id)).size;
   const companyName = (companyId: string) => activeCompanies.find((company) => company.id === companyId)?.name
@@ -268,7 +275,7 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
   // Las empresas se guardan al momento, desde el diálogo o el ⋮: no esperan a «Guardar cambios». El ⋮ actúa sobre la
   // última lectura; el diálogo, sobre la de cuando se abrió.
   function saveCompanies(assignments: CompanyAssignment[], message: string, origin: SaveOrigin, sentVersion = member.version) {
-    if (origin === "dialog") setDialogFailure(undefined); else setFailure(undefined);
+    if (origin === "dialog") companyFailure.clear(); else setFailure(undefined);
     save.mutate({ request: { roleIds: organizationRoleIds(member), companies: assignments, version: sentVersion }, message, origin });
   }
 
@@ -284,21 +291,7 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
 
   function openCompanyDialog(next: CompanyDialogState) {
     setCompanyDialog(next);
-    setDialogFailure(undefined);
-  }
-
-  // La X, Escape y «Cancelar» cierran igual: el error del diálogo se va con él. Después de un 409, la ficha se vuelve a
-  // leer; con cambios sin guardar no, para conservarlos: el próximo «Guardar cambios» muestra el cartel del 409.
-  function closeCompanyDialog() {
-    setCompanyDialog(null);
-    setDialogFailure(undefined);
-    if (!staleAfterDialog.current) return;
-    staleAfterDialog.current = false;
-    if (isDirty) return;
-    void refresh().then(() => {
-      const fresh = client.getQueryData<OrganizationUserResponse>(userQueryKey(memberId));
-      if (fresh) resetTo(fresh);
-    });
+    companyFailure.clear();
   }
 
   // «Descartar cambios» vuelve a la última lectura de lo guardado, con su versión; también descarta la propuesta.
@@ -468,7 +461,7 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
     {companyDialog ? <UserCompanyDialog mode={companyDialog.mode} assignment={companyDialog.assignment} companyName={companyName(companyDialog.assignment.companyId)}
       assignedRoles={member.companies.find((company) => company.companyId === companyDialog.assignment.companyId)?.roles}
       excludedCompanyIds={[...assignedCompanyIds]} companies={activeCompanies.filter((company) => !assignedCompanyIds.has(company.id))} roles={companyRoles} pending={save.isPending} error={dialogError}
-      returnFocusTo={companyDialog.returnFocusTo} onEdit={() => setDialogFailure(undefined)} onClose={closeCompanyDialog}
+      returnFocusTo={companyDialog.returnFocusTo} onEdit={companyFailure.clear} onClose={companyFailure.close}
       onSave={(assignment) => saveCompanyDialog(companyDialog, assignment)} /> : null}
     <ConfirmDialog open={confirmation !== null} onOpenChange={(open) => {
       if (open) return;

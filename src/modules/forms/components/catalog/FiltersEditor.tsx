@@ -101,7 +101,7 @@ export function FiltersEditor({ filters, editable }: { filters: CatalogFilters; 
     return <>
       {/* M-FRM-Catalogo-Filtros: los títulos y las tarjetas van alineados con Nombre y Descripción, dentro del margen de la página. */}
       <Section title={title} phone="inset" action={editable ? {
-        label: t("forms:catalog.filters.addCondition"), disabledReason: maxReason,
+        label: t("forms:catalog.filters.addCondition"), disabled: !filters.canAddCondition, disabledReason: maxReason,
         onClick: () => { const condition = filters.newCondition(); if (condition) setEditing({ condition, isNew: true }); },
       } : undefined}>
         {columnsFailure ? <div className="px-4 py-3">{columnsFailure}</div> : null}

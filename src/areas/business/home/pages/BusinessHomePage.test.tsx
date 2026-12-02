@@ -7,6 +7,7 @@ import type { AssistantProposalResponse, HomeResponse } from "@/shared/api/types
 import { changeCulture, configureI18n } from "@/shared/i18n";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
+import { emulatedScreen } from "@/test/utils/printMedia";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
 
 // Datos del tablero Inicio-Org (lienzo v77), con «hoy» el 03/10/2026.
@@ -233,6 +234,19 @@ describe("BusinessHomePage", () => {
     expect(screen.queryByRole("region", { name: "Para resolver" })).not.toBeInTheDocument();
     expect(screen.queryByRole("navigation", { name: "Áreas de la organización" })).not.toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("en la compu, imprimir en una hoja A4 vertical no la vuelve la billetera del teléfono (KAN-106)", async () => {
+    const screenMedia = emulatedScreen(1440);
+    serveHome({ organization, companies: [], pending });
+    renderRouteWithProviders("/org", { as: "visual-owner" });
+    expect(await screen.findByRole("navigation", { name: "Áreas de la organización" })).toBeVisible();
+
+    screenMedia.print(718);
+    expect(screen.queryByText("Hola, Lucía")).not.toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: "Áreas de la organización" })).toBeInTheDocument();
+    screenMedia.endPrint();
+    expect(screen.getByRole("navigation", { name: "Áreas de la organización" })).toBeInTheDocument();
   });
 
   it("tablero M-Inicio-Org: en el teléfono, saludo, atajos con sus pendientes y filas con botón", async () => {

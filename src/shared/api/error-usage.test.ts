@@ -59,6 +59,13 @@ function violations(relative: string, rawSource: string): string[] {
   if (/["'`]General\.ConcurrencyConflict["'`]/.test(codeOnly)) {
     found.push('compara `"General.ConcurrencyConflict"` literal fuera de `shared/api/`: usar `isConcurrencyConflict` o `isStateConflict`');
   }
+  // KAN-129: un conflicto que obliga a releer al cerrar (`stale.current = true`) lo recuerda `useDialogFailure`, no un
+  // `useRef` propio de cada pantalla. Mira el código con sus textos: sin ellos, una plantilla con `${…}` se empareja mal y
+  // se lleva el código de en medio.
+  if (normalized !== "shared/hooks/useDialogFailure.ts"
+    && (/\bis\w*Conflict\b[^;\n]*\.current\s*=/.test(codeOnly) || /\b(?:const|let)\s+\w*(?:[Ss]tale|[Cc]onflict)\w*\s*=\s*useRef\b/.test(codeOnly))) {
+    found.push("guarda un conflicto en un `useRef` propio: va `useDialogFailure` (errores.md)");
+  }
   return found;
 }
 
@@ -78,6 +85,12 @@ describe("los errores se deciden por su código", () => {
     expect(violations("areas/platform/accounts/components/RemoveOperatorDialog.tsx", 'if (error.code === "General.ConcurrencyConflict") conflict.current = true;')).not.toEqual([]);
     expect(violations("shared/ui/ConcurrencyBanner.tsx", 'if (error.code !== "General.ConcurrencyConflict") return null;')).not.toEqual([]);
     expect(violations("modules/forms/errors.ts", 'return error instanceof ApiError && error.code === "General.ConcurrencyConflict";')).not.toEqual([]);
+    expect(violations("areas/business/users/pages/UserDetailPage.tsx", "if (isConcurrencyConflict(error)) staleAfterDialog.current = true;")).not.toEqual([]);
+    expect(violations("modules/forms/hooks/useCatalogImport.ts", "if (isCatalogConflict(error)) stale.current = true;")).not.toEqual([]);
+    expect(violations("areas/business/users/pages/UserDetailPage.tsx", "const staleAfterDialog = useRef(false);")).not.toEqual([]);
+    expect(violations("modules/x/Dialog.tsx", "const conflicted = useRef<boolean>(false);")).not.toEqual([]);
+    expect(violations("shared/hooks/useDialogFailure.ts", "const stale = useRef(false); if (isStateConflict(error, codes)) stale.current = true;")).toEqual([]);
+    expect(violations("areas/business/roles/pages/RoleEditorPage.tsx", "const leftToSaved = useRef(false); const conflict = isConcurrencyConflict(error);")).toEqual([]);
     expect(violations("shared/api/httpClient.ts", "throw new ApiError(response.status, problem);")).toEqual([]);
     expect(violations("shared/api/errorMessage.ts", 'const concurrencyConflictCode = "General.ConcurrencyConflict";')).toEqual([]);
     expect(violations("shared/hooks/useEditPage.tsx", '/** El cartel del 409 `General.ConcurrencyConflict`. */\nconst conflict = isConcurrencyConflict(error);')).toEqual([]);
