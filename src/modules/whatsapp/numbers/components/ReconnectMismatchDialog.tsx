@@ -1,11 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useFormat } from "@/shared/format/useFormat";
 import { ImportantNotice } from "@/shared/ui/ImportantNotice";
-
-function formatNumber(format: ReturnType<typeof useFormat>, value: string): string {
-  if (format.isLoading) return value;
-  try { return format.formatPhone(value); } catch { return value; }
-}
+import { formatPhoneOrRaw } from "../../lib/values";
 
 /// WA-Admin / M-WA-Admin («Reconectar · otro número»): cuando al reconectar se eligió otro número en Meta en lugar del
 /// esperado (`WhatsApp.Number.ReconnectMismatch`), indica cuál se eligió y cuál hay que elegir al reintentar.
@@ -17,8 +13,8 @@ export function ReconnectMismatchDialog({ selectedNumber, expectedNumber, fallba
 }) {
   const { t } = useTranslation("whatsapp");
   const format = useFormat();
-  const selected = selectedNumber ? formatNumber(format, selectedNumber) : null;
-  const expected = expectedNumber ? formatNumber(format, expectedNumber) : null;
+  const selected = selectedNumber ? formatPhoneOrRaw(format, selectedNumber) : null;
+  const expected = expectedNumber ? formatPhoneOrRaw(format, expectedNumber) : null;
   const detail = selected && expected
     ? t("numbers.reconnect.mismatch.detail", { selected, expected })
     : fallbackDetail;

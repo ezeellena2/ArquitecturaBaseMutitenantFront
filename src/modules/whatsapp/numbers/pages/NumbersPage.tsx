@@ -61,16 +61,25 @@ export function NumbersPage() {
     meta: { silent: true } });
   const refresh = () => queryClient.invalidateQueries({ queryKey: numbersQueryRoot });
 
-  function closeDialog() {
-    setOpen(null);
+  function clearFocus() {
     if (focusId !== null) setSearchParams((params) => { params.delete(focusKey); return params; }, { replace: true });
   }
 
+  function closeDialog() {
+    setOpen(null);
+    clearFocus();
+  }
+
+  // Cancelada la ventana de Meta, o con el selector o un aviso de error en camino, el aviso «… necesita reconectarse» se
+  // cierra: con el estado de ahora, no con el del clic que abrió la ventana (nunca queda un diálogo debajo de otro).
   const connection = useConnectNumber({
     variant: "organization",
     connect: connectNumber,
     onConnected: async () => { closeDialog(); await refresh(); },
-    onAborted: () => { if (open?.kind === "reconnect" || focusId !== null) closeDialog(); },
+    onAborted: () => {
+      setOpen((current) => (current?.kind === "reconnect" ? null : current));
+      clearFocus();
+    },
   });
   const check = useMutation({
     mutationFn: (number: WhatsAppNumberResponse) => checkNumber(number.id, { version: number.version }),

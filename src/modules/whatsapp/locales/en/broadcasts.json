@@ -70,7 +70,7 @@
       "ChannelRestricted": "Meta restricted {{number}}",
       "ChannelRestrictedNoNumber": "Meta restricted the number",
       "ChannelUnavailable": "The number is no longer available",
-      "unknown": "Sending was temporarily paused"
+      "unknown": "Meta temporarily paused sending"
     },
     "steps": {
       "resolve": "Ask whoever manages WhatsApp to resolve the number",

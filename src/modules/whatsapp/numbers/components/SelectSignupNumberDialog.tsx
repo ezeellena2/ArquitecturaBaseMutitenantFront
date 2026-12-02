@@ -5,21 +5,21 @@ import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Button } from "@/shared/ui/button";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
+import { FormError } from "@/shared/ui/FormError";
 import { FormField } from "@/shared/ui/FormField";
 import { Picker } from "@/shared/ui/Picker";
 import type { WhatsAppNumberSelectionResponse } from "../../api/types";
-
-function formatNumber(format: ReturnType<typeof useFormat>, value: string): string {
-  if (format.isLoading) return value;
-  try { return format.formatPhone(value); } catch { return value; }
-}
+import { formatPhoneOrRaw } from "../../lib/values";
 
 /// WA-Alta / M-WA-Alta («Elegí qué número conectar»): cuando Meta devuelve varios números en la misma cuenta en
 /// coexistencia (`202 Accepted`), permite elegir cuál conectar sin reabrir la ventana de Facebook. Los ya conectados se
-/// muestran deshabilitados con su motivo «Ya está conectado».
-export function SelectSignupNumberDialog({ selection, connecting, onConfirm, onCancel }: {
+/// muestran deshabilitados con su motivo «Ya está conectado». Lo que el back rechaza al confirmar va arriba de los botones,
+/// con el selector abierto para elegir otro o reintentar.
+export function SelectSignupNumberDialog({ selection, connecting, error, onChoose, onConfirm, onCancel }: {
   selection: WhatsAppNumberSelectionResponse;
   connecting: boolean;
+  error?: string | null;
+  onChoose?: () => void;
   onConfirm: (selectedPhoneNumberId: string) => void;
   onCancel: () => void;
 }) {
@@ -30,7 +30,7 @@ export function SelectSignupNumberDialog({ selection, connecting, onConfirm, onC
 
   const options = selection.candidates.map((candidate) => ({
     value: candidate.phoneNumberId,
-    label: formatNumber(format, candidate.displayNumber),
+    label: formatPhoneOrRaw(format, candidate.displayNumber),
     description: candidate.verifiedName ?? undefined,
     disabledReason: candidate.alreadyConnected ? t("whatsapp:numbers.select.alreadyConnected") : null,
   }));
@@ -44,8 +44,9 @@ export function SelectSignupNumberDialog({ selection, connecting, onConfirm, onC
         </div>
         <FormField label={t("whatsapp:numbers.select.number")} required>
           <Picker value={selectedPhoneNumberId || null} placeholder={t("whatsapp:numbers.select.placeholder")} describeChosen
-            onChange={setSelectedPhoneNumberId} options={options} />
+            onChange={(value) => { setSelectedPhoneNumberId(value); onChoose?.(); }} options={options} />
         </FormField>
+        <FormError message={error} />
       </DialogBody>
       <DialogFooter>
         <Button type="button" variant="outline" onClick={onCancel}>{t("common:actions.cancel")}</Button>

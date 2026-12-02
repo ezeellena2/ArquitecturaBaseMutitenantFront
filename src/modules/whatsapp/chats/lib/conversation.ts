@@ -2,6 +2,7 @@ import type { FormatState } from "@/shared/format/useFormat";
 import { parseUtcInstant } from "@/shared/time/parseUtcInstant";
 import { isPast } from "@/shared/time/serverClock";
 import type { WhatsAppChatMessageResponse, WhatsAppConversationRowResponse } from "../../api/types";
+import { formatPhoneOrRaw } from "../../lib/values";
 
 /** Las iniciales del círculo («Martina López» → «ML»). */
 export function initialsOf(name: string): string {
@@ -199,10 +200,7 @@ export function chatDay(format: DayFormat, value: string): string {
 }
 
 /** El número como lo muestra `PhoneText`; si el back mandara uno que no se puede leer, tal cual llegó. */
-export function phoneLabel(format: Pick<FormatState, "isLoading" | "formatPhone">, value: string): string {
-  if (format.isLoading) return value;
-  try { return format.formatPhone(value); } catch { return value; }
-}
+export const phoneLabel = formatPhoneOrRaw;
 
 /** El enlace para seguir la charla en WhatsApp (WA-Mensajes, «Seguir en WhatsApp»): wa.me con solo los dígitos. */
 export function whatsappLink(number: string): string {

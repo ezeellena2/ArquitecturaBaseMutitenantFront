@@ -60,7 +60,8 @@
     "placeholder": "No number",
     "alreadyConnected": "Already connected",
     "confirm": "Connect",
-    "chooseFirst": "Choose a number"
+    "chooseFirst": "Choose a number",
+    "metaRejected": "Meta reported an error (code {{code}}). Try again."
   },
   "twoStep": {
     "reason": "{{number}} has two-step verification enabled",
@@ -102,6 +103,7 @@
     "goToMeta": "Go to Meta"
   },
   "quality": {
+    "whatItMeans": "What the quality means",
     "low": {
       "title": "{{number}} has low quality",
       "reason": "Many people blocked or reported its messages in the last 7 days",

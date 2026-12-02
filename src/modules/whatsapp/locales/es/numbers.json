@@ -60,7 +60,8 @@
     "placeholder": "Sin número",
     "alreadyConnected": "Ya está conectado",
     "confirm": "Conectar",
-    "chooseFirst": "Elegí un número"
+    "chooseFirst": "Elegí un número",
+    "metaRejected": "Meta informó un error (código {{code}}). Probá de nuevo."
   },
   "twoStep": {
     "reason": "{{number}} tiene la verificación en dos pasos",
@@ -102,6 +103,7 @@
     "goToMeta": "Ir a Meta"
   },
   "quality": {
+    "whatItMeans": "Qué significa la calidad",
     "low": {
       "title": "La calidad de {{number}} es baja",
       "reason": "Muchas personas bloquearon o reportaron sus mensajes en los últimos 7 días",

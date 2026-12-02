@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
@@ -22,17 +22,28 @@ type Failure =
   | { kind: "twoStep"; displayNumber: string | null; metaCode: string; isReconnect: boolean }
   | { kind: "mismatch"; selectedNumber: string | null; expectedNumber: string | null; fallbackDetail?: string };
 
-interface SelectionState {
-  response: WhatsAppNumberSelectionResponse;
+interface SelectionContext {
   companyId?: string | null;
   expectedChannelId?: string | null;
   isReconnect: boolean;
+}
+
+interface SelectionState extends SelectionContext {
+  response: WhatsAppNumberSelectionResponse;
+  /** Lo que rechazó el back al confirmar el elegido: va dentro del selector, que sigue abierto para reintentar. */
+  failure: ApiError | null;
 }
 
 const metaCodeOf = (error: ApiError): string | null => {
   const value = error.problem.metaCode;
   return typeof value === "string" || typeof value === "number" ? String(value) : null;
 };
+
+const isTwoStep = (error: ApiError) => error.code === "WhatsApp.Number.TwoStepVerification" || metaCodeOf(error) === "133005";
+
+/** Con el selector abierto, estos rechazos tienen su propio aviso: el selector se cierra antes, nunca queda debajo. */
+const hasOwnNotice = (error: ApiError) => isTwoStep(error) || error.code === "WhatsApp.Number.ReconnectMismatch"
+  || (error.code === "WhatsApp.Number.SignupExpired" && Boolean(error.detail));
 
 const problemText = (error: ApiError, key: string): string | null => {
   const value = error.problem[key];
@@ -73,11 +84,16 @@ export function useConnectNumber<TResponse>({ variant, connect, onConnected, onA
     { meta: { handlesError: true }, sameOperation });
   const contact = useQuery({ queryKey: contactQueryKey, queryFn: ({ signal }) => fetchContact(signal), staleTime: Infinity,
     enabled: (failure?.kind === "meta" || failure?.kind === "reason") && variant === "organization", meta: { silent: true } });
+  // La respuesta de Meta y la del back llegan después de varios renders (la pantalla abre o cierra sus avisos en el medio):
+  // se avisa con los de ahora, no con los del clic que abrió la ventana.
+  const latest = useRef({ onConnected, onAborted });
+  useLayoutEffect(() => { latest.current = { onConnected, onAborted }; });
+  const aborted = () => latest.current.onAborted?.();
 
-  function handleResponse(result: TResponse | WhatsAppNumberSelectionResponse, context: Omit<SelectionState, "response">) {
+  function handleResponse(result: TResponse | WhatsAppNumberSelectionResponse, context: SelectionContext) {
     if (isNumberSelection(result)) {
-      onAborted?.();
-      setSelection({ response: result, ...context });
+      aborted();
+      setSelection({ response: result, ...context, failure: null });
       return;
     }
     setSelection(null);
@@ -87,14 +103,13 @@ export function useConnectNumber<TResponse>({ variant, connect, onConnected, onA
     } else {
       toastSuccess(t("whatsapp:numbers.connect.connected"));
     }
-    void onConnected();
+    void latest.current.onConnected();
   }
 
   function handleError(error: ApiError, isReconnect: boolean) {
-    if (!error.isNetworkError && error.status < 500) setSelection(null);
-    onAborted?.();
+    aborted();
     const metaCode = metaCodeOf(error);
-    if (error.code === "WhatsApp.Number.TwoStepVerification" || metaCode === "133005") {
+    if (isTwoStep(error)) {
       setFailure({ kind: "twoStep", displayNumber: problemText(error, "displayNumber"), metaCode: metaCode ?? "133005", isReconnect });
     } else if (error.code === "WhatsApp.Number.ReconnectMismatch") {
       setFailure({
@@ -112,17 +127,38 @@ export function useConnectNumber<TResponse>({ variant, connect, onConnected, onA
     }
   }
 
-  function startFlow(config: WhatsAppSignupConfigResponse, context: Omit<SelectionState, "response">) {
+  /// El rechazo de confirmar el elegido: una elección vencida cierra el selector con su aviso; los que tienen aviso propio
+  /// lo cierran antes de mostrarlo; lo demás (ya conectado, elección inválida, Meta, red o 5xx) queda dentro del selector.
+  function handleSelectionError(error: ApiError, context: SelectionContext) {
+    if (error.code === "WhatsApp.Number.SelectionExpired") {
+      setSelection(null);
+      toastError(apiErrorMessage(error, t));
+    } else if (hasOwnNotice(error)) {
+      setSelection(null);
+      handleError(error, context.isReconnect);
+    } else {
+      setSelection((current) => (current ? { ...current, failure: error } : current));
+    }
+  }
+
+  function selectionFailureMessage(error: ApiError | null): string | null {
+    if (!error) return null;
+    if (error.code !== "WhatsApp.Number.MetaRejected") return apiErrorMessage(error, t);
+    const metaCode = metaCodeOf(error);
+    return metaCode ? t("whatsapp:numbers.select.metaRejected", { code: metaCode }) : t("whatsapp:numbers.metaError.reason");
+  }
+
+  function startFlow(config: WhatsAppSignupConfigResponse, context: SelectionContext) {
     setFailure(null);
     setSelection(null);
     signup.start(config, (outcome) => {
       if (outcome.kind === "cancelled") {
-        onAborted?.();
+        aborted();
         toastInfo(t("whatsapp:numbers.connect.cancelled"));
         return;
       }
       if (outcome.kind === "error") {
-        onAborted?.();
+        aborted();
         setFailure({ kind: "meta", metaCode: outcome.errorCode });
         return;
       }
@@ -151,11 +187,12 @@ export function useConnectNumber<TResponse>({ variant, connect, onConnected, onA
 
   function confirmSelection(selectedPhoneNumberId: string) {
     if (!selection) return;
-    const context: Omit<SelectionState, "response"> = {
+    const context: SelectionContext = {
       companyId: selection.companyId,
       expectedChannelId: selection.expectedChannelId,
       isReconnect: selection.isReconnect,
     };
+    setSelection({ ...selection, failure: null });
     const request: ConnectWhatsAppNumberRequest = {
       wabaId: selection.response.wabaId,
       selectionToken: selection.response.selectionToken,
@@ -165,7 +202,7 @@ export function useConnectNumber<TResponse>({ variant, connect, onConnected, onA
     };
     mutation.mutate(request, {
       onSuccess: (result) => handleResponse(result, context),
-      onError: (error) => handleError(error, context.isReconnect),
+      onError: (error) => handleSelectionError(error, context),
     });
   }
 
@@ -174,8 +211,9 @@ export function useConnectNumber<TResponse>({ variant, connect, onConnected, onA
     ...(variant === "platform" ? [t("whatsapp:numbers.metaError.metaSupport")] : supportEmail ? [t("whatsapp:numbers.metaError.support", { email: supportEmail })] : [])];
 
   const ui = <>
-    {signup.waiting ? <MetaWindowNotice onBack={signup.focus} onCancel={() => { signup.cancel(); onAborted?.(); }} /> : null}
+    {signup.waiting ? <MetaWindowNotice onBack={signup.focus} onCancel={() => { signup.cancel(); aborted(); }} /> : null}
     {selection ? <SelectSignupNumberDialog selection={selection.response} connecting={mutation.isPending}
+      error={selectionFailureMessage(selection.failure)} onChoose={() => setSelection((current) => (current ? { ...current, failure: null } : current))}
       onConfirm={confirmSelection} onCancel={() => setSelection(null)} /> : null}
     {failure?.kind === "twoStep" ? <TwoStepVerificationDialog displayNumber={failure.displayNumber} metaCode={failure.metaCode}
       isReconnect={failure.isReconnect} onClose={() => setFailure(null)} /> : null}
