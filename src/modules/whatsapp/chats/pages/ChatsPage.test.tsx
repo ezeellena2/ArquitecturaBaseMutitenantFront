@@ -171,7 +171,7 @@ describe("Chats de la organización", () => {
   it("pasadas las 24 h solo deja mandar una plantilla, con la vista previa y el costo que manda el back", async () => {
     inbox(row({ windowOpenUntilUtc: closed }));
     const option: WhatsAppTemplateOptionResponse = { templateId: "t-pedido", name: "Pedido listo", category: "Utility",
-      body: "Hola {{1}}, tu pedido {{2}} está listo.", variables: ["Nombre", "Número de pedido"], estimatedCost: { amount: 0.0312, currency: "USD" } };
+      body: "Hola {{1}}, tu pedido {{2}} está listo.", variables: ["Nombre", "Número de pedido"], estimatedCost: { amount: 0.0312, currency: "USD" }, isApproximate: false };
     let body: unknown;
     const reference = referenceDataFixture();
     server.use(
@@ -206,9 +206,9 @@ describe("Chats de la organización", () => {
   it("cambiar de plantilla conserva lo escrito en cada una y manda solo lo de la elegida", async () => {
     inbox(row({ windowOpenUntilUtc: closed }));
     const pedido: WhatsAppTemplateOptionResponse = { templateId: "t-pedido", name: "Pedido listo", category: "Utility",
-      body: "Hola {{1}}, tu pedido {{2}} está listo.", variables: ["Nombre", "Número de pedido"], estimatedCost: { amount: 30, currency: "ARS" } };
+      body: "Hola {{1}}, tu pedido {{2}} está listo.", variables: ["Nombre", "Número de pedido"], estimatedCost: { amount: 30, currency: "ARS" }, isApproximate: false };
     const turno: WhatsAppTemplateOptionResponse = { templateId: "t-turno", name: "Turno confirmado", category: "Utility",
-      body: "{{1}}, tu turno es el {{2}}.", variables: ["Nombre", "Día"], estimatedCost: { amount: 30, currency: "ARS" } };
+      body: "{{1}}, tu turno es el {{2}}.", variables: ["Nombre", "Día"], estimatedCost: { amount: 30, currency: "ARS" }, isApproximate: false };
     let body: unknown;
     server.use(
       http.get(`${org}/customers/conversations/c-martina/template-options`, () => HttpResponse.json(paged([pedido, turno]))),
@@ -444,11 +444,32 @@ describe("Chats de la organización", () => {
     expect(sent[2].key).not.toBe(sent[0].key);
   });
 
+  it("indica costo aproximado y «Sin tarifa disponible» al elegir plantilla sin tarifa propia o sin tarifas", async () => {
+    inbox(row({ windowOpenUntilUtc: closed }));
+    const approx: WhatsAppTemplateOptionResponse = { templateId: "t-approx", name: "Aviso respaldo", category: "Utility",
+      body: "Hola {{1}}.", variables: ["Nombre"], estimatedCost: { amount: 30, currency: "ARS" }, isApproximate: true };
+    const missing: WhatsAppTemplateOptionResponse = { templateId: "t-none", name: "Sin tarifa", category: "Utility",
+      body: "Hola.", variables: [], estimatedCost: null, isApproximate: false };
+    server.use(
+      http.get(`${org}/customers/conversations/c-martina/template-options`, () => HttpResponse.json(paged([approx, missing]))),
+    );
+    const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/chats");
+    await user.click(await screen.findByRole("button", { name: "Elegir plantilla" }));
+    const dialog = await screen.findByRole("dialog", { name: "Mandar plantilla a Martina López" });
+    await user.click(within(dialog).getByRole("button", { name: pickerName("Plantilla") }));
+    await user.click(await screen.findByRole("option", { name: /Aviso respaldo/ }));
+    expect(within(dialog).getByText(/Costo aproximado \(tarifa de respaldo\):/)).toBeVisible();
+
+    await user.click(within(dialog).getByRole("button", { name: pickerName("Plantilla") }));
+    await user.click(await screen.findByRole("option", { name: /Sin tarifa/ }));
+    expect(within(dialog).getByText(/Sin tarifa disponible/)).toBeVisible();
+  });
+
   // R05: lo mismo con una plantilla: otra variable es otro envío con otra clave.
   it("plantilla: respuesta perdida, reintento idéntico con la misma clave y corrección con otra", async () => {
     inbox(row({ windowOpenUntilUtc: closed }));
     const option: WhatsAppTemplateOptionResponse = { templateId: "t-pedido", name: "Pedido listo", category: "Utility",
-      body: "Hola {{1}}.", variables: ["Nombre"], estimatedCost: { amount: 10, currency: "ARS" } };
+      body: "Hola {{1}}.", variables: ["Nombre"], estimatedCost: { amount: 10, currency: "ARS" }, isApproximate: false };
     const sent: { key: string | null; variables: unknown }[] = [];
     server.use(
       http.get(`${org}/customers/conversations/c-martina/template-options`, () => HttpResponse.json(paged([option]))),
@@ -735,7 +756,7 @@ describe("Chats de la organización", () => {
   it("TemplateDialog muestra restricción con fecha (y respaldo sin fecha) en 409 WhatsApp.Conversation.NumberRestricted", async () => {
     inbox(row({ windowOpenUntilUtc: closed }));
     const option: WhatsAppTemplateOptionResponse = { templateId: "t-pedido", name: "Pedido listo", category: "Utility",
-      body: "Hola {{1}}.", variables: ["Nombre"], estimatedCost: { amount: 10, currency: "ARS" } };
+      body: "Hola {{1}}.", variables: ["Nombre"], estimatedCost: { amount: 10, currency: "ARS" }, isApproximate: false };
     const responses = [
       HttpResponse.json({ code: "WhatsApp.Conversation.NumberRestricted", restrictedUntilUtc: "2026-12-05T12:00:00Z" }, { status: 409 }),
       HttpResponse.json({ code: "WhatsApp.Conversation.NumberRestricted", restrictedUntilUtc: null }, { status: 409 }),

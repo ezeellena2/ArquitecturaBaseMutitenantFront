@@ -1,6 +1,5 @@
 import { api } from "@/shared/api/httpClient";
-import { defaultPageSize } from "@/shared/api/pageSizes";
-import type { WhatsAppConversationListResponse, WhatsAppUntakenResponse } from "./types";
+import type { WhatsAppPlatformUntakenResponse, WhatsAppUntakenResponse } from "./types";
 
 /** La raíz de todas las consultas del módulo: cada área cuelga la suya (`[...whatsappQueryRoot, "chats", …]`). */
 export const whatsappQueryRoot = ["whatsapp"] as const;
@@ -15,7 +14,7 @@ export const untakenRefetchInterval = 30_000;
 export const untakenQueryKey = [...whatsappQueryRoot, "untaken"] as const;
 export const fetchUntaken = (signal?: AbortSignal) => api.get<WhatsAppUntakenResponse>("/api/organization/whatsapp/untaken", { signal });
 
-/** Plataforma no tiene ruta propia para el contador: los conteos llegan con la lista de Consultas usando el mínimo `pageSize` permitido por `PagedRequest` (10). */
+/** Ruta dedicada en Plataforma para el distintivo del menú sin arrastrar diez filas del listado (KAN-189). */
 export const platformUntakenQueryKey = [...whatsappQueryRoot, "platform", "untaken"] as const;
 export const fetchPlatformUntaken = (signal?: AbortSignal) =>
-  api.get<WhatsAppConversationListResponse>(`/api/platform/whatsapp/conversations?pageSize=${defaultPageSize}`, { signal }).then((list) => list.counts.untaken);
+  api.get<WhatsAppPlatformUntakenResponse>("/api/platform/whatsapp/untaken", { signal }).then((count) => count.untaken);

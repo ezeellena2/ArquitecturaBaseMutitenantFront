@@ -2451,6 +2451,12 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "WhatsAppPlatformUntakenResponse": {
+    "untaken": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "WhatsAppTeamDetailResponse": {
     "members": {
       "maxItems": 200

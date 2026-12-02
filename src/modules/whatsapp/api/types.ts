@@ -89,6 +89,7 @@ export type WhatsAppPhoneImportRequest = ApiSchemas["WhatsAppPhoneImportHttpRequ
 export type WhatsAppPhoneImportPreviewRequest = ApiSchemas["WhatsAppPhoneImportPreviewHttpRequest"];
 export type WhatsAppPhoneImportOutcome = ApiSchemas["WhatsAppPhoneImportOutcome"];
 export type WhatsAppPhoneImportPreviewResponse = ApiSchemas["WhatsAppPhoneImportPreviewResponse"];
+export type WhatsAppPlatformUntakenResponse = ApiSchemas["WhatsAppPlatformUntakenResponse"];
 export type WhatsAppPhoneImportResponse = ApiSchemas["WhatsAppPhoneImportResponse"];
 export type WhatsAppPhoneImportRowResponse = ApiSchemas["WhatsAppPhoneImportRowResponse"];
 export type WhatsAppRecipientResponse = ApiSchemas["WhatsAppRecipientResponse"];

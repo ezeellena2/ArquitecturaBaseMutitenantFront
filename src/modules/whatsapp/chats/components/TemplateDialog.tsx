@@ -121,7 +121,9 @@ export function TemplateDialog({ scope, row, name, onClose, onSent, onConflict }
               {templatePreview(selected.body, values).map((part, index) => part.kind === "variable" ? <b key={index} className="font-bold">{part.text}</b> : <span key={index}>{part.text}</span>)}
             </p>
             <p className="-mt-1.5 text-right text-[0.78125rem] text-[var(--t3)] max-md:text-[0.84375rem] md:col-span-2">
-              {t("chats.template.estimatedCost")}{" "}<MoneyText value={selected.estimatedCost} />
+              {selected.estimatedCost != null
+                ? <>{t(selected.isApproximate ? "chats.template.estimatedCostApprox" : "chats.template.estimatedCost")}{" "}<MoneyText value={selected.estimatedCost} /></>
+                : <>{t("chats.template.estimatedCost")}{" "}<span>{t("chats.template.noRate")}</span></>}
             </p>
           </> : null}
           <div className="md:col-span-2 empty:hidden">

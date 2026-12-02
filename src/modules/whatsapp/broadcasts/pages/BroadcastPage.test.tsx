@@ -144,13 +144,13 @@ describe("Resultados de una difusión", () => {
     asPhone();
     const bodies: CreateWhatsAppBroadcastRequest[] = [];
     const keys: (string | null)[] = [];
-    const promo = { templateId: "template-promo", name: "Promo semanal", category: "Marketing", body: "Esta semana, 20 % en empanadas.", variables: [], estimatedCost: { amount: 0.06, currency: "ARS" } };
+    const promo = { templateId: "template-promo", name: "Promo semanal", category: "Marketing", body: "Esta semana, 20 % en empanadas.", variables: [], estimatedCost: { amount: 0.06, currency: "ARS" }, isApproximate: false };
     server.use(
       http.get("/api/organization/whatsapp/broadcasts/broadcast-sent", () => HttpResponse.json({ broadcast: sent, recipients: paged(recipients) })),
       http.get("/api/organization/whatsapp/broadcasts/template-options", ({ request }) =>
         HttpResponse.json(paged(new URL(request.url).searchParams.get("search") === "Promo semanal" ? [promo] : []))),
       http.get("/api/organization/whatsapp/broadcasts/tags", () => HttpResponse.json(paged(["Minorista"]))),
-      http.get("/api/organization/whatsapp/broadcasts/estimate", () => HttpResponse.json({ recipients: 124, estimatedCost: { amount: 7.66, currency: "ARS" }, country: "AR" })),
+      http.get("/api/organization/whatsapp/broadcasts/estimate", () => HttpResponse.json({ recipients: 124, estimatedCost: { amount: 7.66, currency: "ARS" }, country: "AR", isApproximate: false })),
       http.post("/api/organization/whatsapp/broadcasts", async ({ request }) => {
         bodies.push(await request.json() as CreateWhatsAppBroadcastRequest);
         keys.push(request.headers.get("Idempotency-Key"));

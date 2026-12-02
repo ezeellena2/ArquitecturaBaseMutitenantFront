@@ -18,8 +18,7 @@ const platform = (patch: Partial<PlatformWhatsAppNumberResponse> = {}): Platform
 
 function handlers(response = platform()) {
   server.use(
-    http.get("/api/platform/whatsapp/conversations", () => HttpResponse.json({
-      conversations: { items: [], page: 1, pageSize: 10, totalCount: 0, totalPages: 0, hasPrevious: false, hasNext: false }, counts: { customers: 0, internal: 0, untaken: 0 } })),
+    http.get("/api/platform/whatsapp/untaken", () => HttpResponse.json({ untaken: 0 })),
     http.get("/api/platform/whatsapp/number", () => HttpResponse.json(response)),
   );
 }

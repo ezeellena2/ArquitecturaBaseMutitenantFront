@@ -170,12 +170,18 @@
     "allAccepting": "They accept promotions",
     "cost": "Estimated cost, based on Meta’s prices",
     "costShort": "Estimated cost",
-    "costIn": "Estimated cost, based on Meta’s prices for {{country}}"
+    "costIn": "Estimated cost, based on Meta’s prices for {{country}}",
+    "costApprox": "Approximate cost with fallback rate, based on Meta’s prices",
+    "costApproxShort": "Approximate cost (fallback)",
+    "costApproxIn": "Approximate cost with fallback rate, based on Meta’s prices for {{country}}",
+    "noRate": "No rate available",
+    "noRateDetail": "There are no active WhatsApp rates to calculate the cost."
   },
   "confirm": {
     "scheduleTitle": "Schedule “{{name}}”?",
     "sendTitle": "Send “{{name}}”?",
     "cost": "Estimated cost",
+    "costApprox": "Approximate cost (fallback)",
     "recipientsWithTag_one": "{{n}} contact with the “{{tag}}” tag who accepts promotions",
     "recipientsWithTag_other": "{{n}} contacts with the “{{tag}}” tag who accept promotions",
     "recipientsAll_one": "{{n}} contact who accepts promotions",

@@ -117,12 +117,9 @@ describe("PlatformUntakenBadge", () => {
   it.each(["/plataforma/whatsapp", "/plataforma/whatsapp/consultas/c-123"])("en Consultas (%s) no sondea ni duplica pedidos y muestra el valor en caché", async (path) => {
     vi.useFakeTimers();
     let requests = 0;
-    server.use(http.get("/api/platform/whatsapp/conversations", () => {
+    server.use(http.get("/api/platform/whatsapp/untaken", () => {
       requests++;
-      return HttpResponse.json({
-        conversations: { items: [], page: 1, pageSize: 10, totalCount: 0, totalPages: 0, hasPrevious: false, hasNext: false },
-        counts: { customers: 0, internal: 0, untaken: 5 },
-      });
+      return HttpResponse.json({ untaken: 5 });
     }));
 
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -134,32 +131,29 @@ describe("PlatformUntakenBadge", () => {
     expect(requests).toBe(0);
   });
 
-  it("fuera de Consultas pide pageSize=10, espacia el sondeo a 30 s y no sondea en segundo plano", async () => {
+  it("fuera de Consultas consulta /api/platform/whatsapp/untaken, espacia el sondeo a 30 s y no sondea en segundo plano", async () => {
     vi.useFakeTimers();
-    const pageSizesRequested: Array<string | null> = [];
-    server.use(http.get("/api/platform/whatsapp/conversations", ({ request }) => {
-      pageSizesRequested.push(new URL(request.url).searchParams.get("pageSize"));
-      return HttpResponse.json({
-        conversations: { items: [], page: 1, pageSize: 10, totalCount: 0, totalPages: 0, hasPrevious: false, hasNext: false },
-        counts: { customers: 0, internal: 0, untaken: pageSizesRequested.length + 1 },
-      });
+    let requests = 0;
+    server.use(http.get("/api/platform/whatsapp/untaken", () => {
+      requests++;
+      return HttpResponse.json({ untaken: requests + 1 });
     }));
 
     mountBadge("/plataforma/whatsapp/bot", "platform");
     await act(async () => { await vi.advanceTimersByTimeAsync(10); });
-    expect(pageSizesRequested).toEqual(["10"]);
+    expect(requests).toBe(1);
     expect(screen.getByRole("status")).toHaveTextContent("2");
 
     await act(async () => { await vi.advanceTimersByTimeAsync(10_000); });
-    expect(pageSizesRequested).toHaveLength(1);
+    expect(requests).toBe(1);
 
     await act(async () => { await vi.advanceTimersByTimeAsync(untakenRefetchInterval - 10_000); });
     await act(async () => { await vi.advanceTimersByTimeAsync(10); });
-    expect(pageSizesRequested).toEqual(["10", "10"]);
+    expect(requests).toBe(2);
     expect(screen.getByRole("status")).toHaveTextContent("3");
 
     focusManager.setFocused(false);
     await act(async () => { await vi.advanceTimersByTimeAsync(untakenRefetchInterval * 2); });
-    expect(pageSizesRequested).toHaveLength(2);
+    expect(requests).toBe(2);
   });
 });

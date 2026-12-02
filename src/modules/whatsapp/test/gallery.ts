@@ -53,13 +53,11 @@ export function galleryMe(scope: GalleryScope, permissions?: readonly string[]):
     effectivePermissions: { ...base.effectivePermissions, organization } };
 }
 
-/** El marco: /api/me y el contador del menú (CC09 en la organización; los conteos de Consultas en Plataforma). */
+/** El marco: /api/me y el contador del menú (CC09 en la organización; ruta dedicada de Consultas en Plataforma). */
 function frame(scope: GalleryScope, me: MeResponse, untaken: number): GalleryApiResponse[] {
   return [api("GET", "/api/me", me),
     ...(scope === "business" ? [api("GET", "/api/organization/whatsapp/untaken", { customers: untaken, internal: 0 })] : []),
-    ...(scope === "platform" ? [api("GET", "/api/platform/whatsapp/conversations", {
-      conversations: { items: [], page: 1, pageSize: 10, totalCount: 0, totalPages: 0, hasPrevious: false, hasNext: false },
-      counts: { customers: 0, internal: 0, untaken } }, 200, { pageSize: "10" })] : [])];
+    ...(scope === "platform" ? [api("GET", "/api/platform/whatsapp/untaken", { untaken })] : [])];
 }
 
 /**

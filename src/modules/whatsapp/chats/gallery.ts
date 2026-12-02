@@ -145,9 +145,9 @@ const carolina = { id: "carolina", name: "Carolina Vega", takenCount: 3 };
 // WA-Chats-Plantilla: las plantillas aprobadas, con la vista previa (CC03) y el costo que calcula el back.
 const templates: WhatsAppTemplateOptionResponse[] = [
   { templateId: "t-pedido-listo", name: "Pedido listo", category: "Utility", body: "Hola {{1}}, tu pedido {{2}} está listo. Podés retirarlo en el local de 9 a 18.",
-    variables: ["Nombre", "Número de pedido"], estimatedCost: { amount: 0.03, currency: "USD" } },
+    variables: ["Nombre", "Número de pedido"], estimatedCost: { amount: 0.03, currency: "USD" }, isApproximate: false },
   { templateId: "t-seguimos", name: "Seguimos tu pedido", category: "Utility", body: "Hola {{1}}, tu pedido {{2}} ya salió.",
-    variables: ["Nombre", "Número de pedido"], estimatedCost: { amount: 0.03, currency: "USD" } },
+    variables: ["Nombre", "Número de pedido"], estimatedCost: { amount: 0.03, currency: "USD" }, isApproximate: false },
 ];
 const reference = referenceDataFixture();
 const withDollars = api("GET", "/api/reference-data", { ...reference, currencies: [...reference.currencies,

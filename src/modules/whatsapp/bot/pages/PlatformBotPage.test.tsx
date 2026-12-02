@@ -21,8 +21,7 @@ const teams = { items: [{ id: "t-support", name: "Soporte", inbox: "Customers", 
 function handlers() {
   const sent: UpdatePlatformWhatsAppBotRequest[] = [];
   server.use(
-    http.get("/api/platform/whatsapp/conversations", () => HttpResponse.json({
-      conversations: { items: [], page: 1, pageSize: 10, totalCount: 0, totalPages: 0, hasPrevious: false, hasNext: false }, counts: { customers: 0, internal: 0, untaken: 0 } })),
+    http.get("/api/platform/whatsapp/untaken", () => HttpResponse.json({ untaken: 0 })),
     http.get("/api/platform/whatsapp/bot", () => HttpResponse.json(bot)),
     http.get("/api/platform/whatsapp/teams", () => HttpResponse.json(teams)),
     http.put("/api/platform/whatsapp/bot", async ({ request }) => { sent.push(await request.json() as UpdatePlatformWhatsAppBotRequest); return HttpResponse.json({ ...bot, version: 3 }); }),
@@ -101,8 +100,7 @@ describe("Bot de Plataforma", () => {
     const reads: number[] = [];
     const sent: UpdatePlatformWhatsAppBotRequest[] = [];
     server.use(
-      http.get("/api/platform/whatsapp/conversations", () => HttpResponse.json({
-        conversations: { items: [], page: 1, pageSize: 10, totalCount: 0, totalPages: 0, hasPrevious: false, hasNext: false }, counts: { customers: 0, internal: 0, untaken: 0 } })),
+      http.get("/api/platform/whatsapp/untaken", () => HttpResponse.json({ untaken: 0 })),
       http.get("/api/platform/whatsapp/bot", () => { reads.push(current.version); return HttpResponse.json(current); }),
       http.get("/api/platform/whatsapp/teams", () => HttpResponse.json(teams)),
       http.put("/api/platform/whatsapp/bot", async ({ request }) => {
@@ -152,8 +150,7 @@ describe("Bot de Plataforma", () => {
     const reads: number[] = [];
     const sent: UpdatePlatformWhatsAppBotRequest[] = [];
     server.use(
-      http.get("/api/platform/whatsapp/conversations", () => HttpResponse.json({
-        conversations: { items: [], page: 1, pageSize: 10, totalCount: 0, totalPages: 0, hasPrevious: false, hasNext: false }, counts: { customers: 0, internal: 0, untaken: 0 } })),
+      http.get("/api/platform/whatsapp/untaken", () => HttpResponse.json({ untaken: 0 })),
       http.get("/api/platform/whatsapp/bot", () => { reads.push(current.version); return HttpResponse.json(current); }),
       http.get("/api/platform/whatsapp/teams", () => HttpResponse.json(teams)),
       http.put("/api/platform/whatsapp/bot", async ({ request }) => {

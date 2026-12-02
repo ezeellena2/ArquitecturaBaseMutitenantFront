@@ -158,7 +158,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Conflict; WhatsApp.Template.NotApproved; WhatsApp.Broadcast.TemplateWithoutUnsubscribe; WhatsApp.Conversation.PaymentRequired; WhatsApp.Conversation.ReconnectRequired; WhatsApp.Conversation.NumberRestricted */
+                /** @description Conflict; WhatsApp.Template.NotApproved; WhatsApp.Broadcast.TemplateWithoutUnsubscribe; WhatsApp.Conversation.PaymentRequired; WhatsApp.Conversation.ReconnectRequired; WhatsApp.Conversation.NumberRestricted; WhatsApp.Rates.Unavailable */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -8430,6 +8430,91 @@ export interface paths {
                 };
             };
         };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/whatsapp/untaken": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Atención por WhatsApp (ADR 0038). La organización sale del token y el número de Meta; nunca del cuerpo. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["WhatsAppPlatformUntakenResponse"];
+                        "application/json": components["schemas"]["WhatsAppPlatformUntakenResponse"];
+                        "text/json": components["schemas"]["WhatsAppPlatformUntakenResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -35209,12 +35294,13 @@ export interface components {
             broadcast: components["schemas"]["WhatsAppBroadcastResponse"];
             recipients: components["schemas"]["PagedResultOfWhatsAppRecipientResponse"];
         };
-        /** @description Cuántos reciben y cuánto cuesta, con el país (ISO 3166) de las tarifas usadas. */
+        /** @description Cuántos reciben y cuánto cuesta, con el país (ISO 3166) de las tarifas usadas; null si no hay tarifas vigentes. */
         WhatsAppBroadcastEstimateResponse: {
             /** Format: int32 */
             recipients: number;
-            estimatedCost: components["schemas"]["Money"];
-            country: string;
+            estimatedCost?: null | components["schemas"]["Money"];
+            country?: null | string;
+            isApproximate: boolean;
         };
         WhatsAppBroadcastListResponse: {
             broadcasts: components["schemas"]["PagedResultOfWhatsAppBroadcastResponse"];
@@ -35584,6 +35670,11 @@ export interface components {
             memberName?: null | string;
             outcome: components["schemas"]["WhatsAppPhoneImportOutcome"];
         };
+        /** @description Cuántas consultas en Plataforma esperan ser tomadas. */
+        WhatsAppPlatformUntakenResponse: {
+            /** Format: int32 */
+            untaken: number;
+        };
         /**
          * @description Calidad del número informada por Meta.
          * @default Unknown
@@ -35674,7 +35765,8 @@ export interface components {
             category: components["schemas"]["WhatsAppTemplateCategory"];
             body: string;
             variables: string[];
-            estimatedCost: components["schemas"]["Money"];
+            estimatedCost?: null | components["schemas"]["Money"];
+            isApproximate: boolean;
         };
         /**
          * @description Una plantilla de Meta. languages son sus idiomas, el principal primero (hasta 10; las del sistema traen es y en), cada uno con
