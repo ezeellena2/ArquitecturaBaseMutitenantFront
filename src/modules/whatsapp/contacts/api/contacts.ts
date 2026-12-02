@@ -72,12 +72,14 @@ export function fetchImportSample(): Promise<Response> {
 export interface ImportContactsInput {
   file: File;
   tag: string | null;
+  consentConfirmed?: boolean;
 }
 
-function importForm({ file, tag }: ImportContactsInput): FormData {
+function importForm({ file, tag, consentConfirmed }: ImportContactsInput): FormData {
   const form = new FormData();
   form.append("file", file);
   if (tag) form.append("tag", tag);
+  if (consentConfirmed !== undefined) form.append("consentConfirmed", consentConfirmed ? "true" : "false");
   return form;
 }
 

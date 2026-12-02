@@ -70,6 +70,7 @@
     "takenBy": "{{name}} is handling it",
     "windowClosed": "24 hours have passed",
     "readOnly": "Number disconnected",
+    "reconnectRequired": "Number needs reconnecting",
     "paymentMissing": "No payment method",
     "whatItMeans": "What it means",
     "chooseTemplate": "Choose template"
@@ -88,6 +89,12 @@
       "reason": "<number></number> is disconnected",
       "detail": "Its chats stay readable, without replies",
       "step": "Ask whoever manages WhatsApp to connect it again"
+    },
+    "reconnectRequired": {
+      "title": "You can't reply to {{name}}",
+      "reason": "<number></number> needs to be reconnected",
+      "detail": "Meta stopped accepting its permission. Messages keep arriving",
+      "step": "Ask whoever manages WhatsApp to reconnect the number"
     },
     "payment": {
       "title": "You can't reply to {{name}}",
@@ -123,7 +130,9 @@
     "estimatedCost": "Estimated cost:",
     "required": "Fill in this field.",
     "send": "Send",
-    "sending": "Sending…"
+    "sending": "Sending…",
+    "restrictedUntil": "Meta restricted {{number}} until {{date}}. Templates cannot be sent.",
+    "restricted": "Meta restricted {{number}}. Templates cannot be sent."
   },
   "platform": {
     "title": "Inquiries",

@@ -7,7 +7,7 @@ const platformRoute = "/plataforma/whatsapp/bot";
 // Los números de WA-Respuestas: el de toda la organización (el elegido) y el de Delta Sur.
 const central: WhatsAppNumberResponse = { id: "0a6f1c1e-5b8e-4c62-9d10-000000000100", displayNumber: "+5491155550100", verifiedName: "Grupo Delta",
   company: null, status: "Connected", coexistence: true, serviceMessagesThisMonth: 640, freeServiceMessages: 1000, chargedServiceMessagesThisMonth: 0,
-  connectedAtUtc: "2026-01-12T13:00:00Z", version: 3 };
+  connectedAtUtc: "2026-01-12T13:00:00Z", version: 3, qualityRating: "Green", qualityFlagged: false, restrictedUntilUtc: null, isPermanentlyRestricted: false };
 const south: WhatsAppNumberResponse = { ...central, id: "0a6f1c1e-5b8e-4c62-9d10-000000000200", displayNumber: "+5493515550200", verifiedName: "Delta Sur",
   company: { id: "6d1a0c55-2f7e-4b2a-8c3d-0000000000c3", name: "Delta Sur S.R.L." }, status: "PaymentMissing", coexistence: false, serviceMessagesThisMonth: 310 };
 /** La píldora del número, con el teléfono como lo muestra `PhoneText` en es-AR. */
@@ -37,7 +37,7 @@ const bot = (patch: Partial<WhatsAppBotResponse> = {}): WhatsAppBotResponse => (
   askPromotions: true, offerAccountLink: true, employeesTeamId: orders.id, version: 5, ...patch });
 
 const botApi = (current = bot()): GalleryApiResponse[] => [
-  api("GET", "/api/organization/whatsapp/numbers", { numbers: page([central, south]), paymentMissing: 1, signup: null }),
+  api("GET", "/api/organization/whatsapp/numbers", { numbers: page([central, south]), paymentMissing: 1, reconnectRequired: 0, restricted: 0, signup: null }),
   api("GET", "/api/organization/whatsapp/teams", page([sales, support, general, orders])),
   api("GET", `/api/organization/whatsapp/numbers/${central.id}/bot`, current),
 ];

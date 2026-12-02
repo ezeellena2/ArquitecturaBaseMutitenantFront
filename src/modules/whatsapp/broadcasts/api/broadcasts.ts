@@ -19,8 +19,8 @@ import type {
 
 const base = "/api/organization/whatsapp/broadcasts";
 
-/** La página de difusiones con las programadas de la banda (CC07), de una sola respuesta. */
-export type BroadcastsPage = PagedResultOfWhatsAppBroadcastResponse & { scheduled: number };
+/** La página de difusiones con programadas y pausadas de la banda (CC07), de una sola respuesta. */
+export type BroadcastsPage = PagedResultOfWhatsAppBroadcastResponse & { scheduled: number; paused: number };
 
 export type BroadcastsQuery = PagedRequest & { status?: WhatsAppBroadcastStatus };
 export type RecipientsQuery = PagedRequest & { status?: WhatsAppRecipientStatus };
@@ -44,7 +44,7 @@ const paged = ({ page, pageSize, search }: PagedRequest) => ({ page, pageSize, s
 
 export async function fetchBroadcasts(query: BroadcastsQuery): Promise<BroadcastsPage> {
   const list = await api.get<WhatsAppBroadcastListResponse>(`${base}?${toSearch({ ...paged(query), sort: query.sort, status: query.status })}`);
-  return { ...list.broadcasts, scheduled: list.scheduled };
+  return { ...list.broadcasts, scheduled: list.scheduled, paused: list.paused };
 }
 
 // CC16: la búsqueda y el estado filtran los destinatarios.
@@ -63,6 +63,10 @@ export function createBroadcast(request: CreateWhatsAppBroadcastRequest, idempot
 
 export function cancelBroadcast(id: string, version: number): Promise<WhatsAppBroadcastResponse> {
   return api.post(`${base}/${encodeURIComponent(id)}/cancel`, { version });
+}
+
+export function resumeBroadcast(id: string, version: number, idempotencyKey: string): Promise<WhatsAppBroadcastResponse> {
+  return api.post(`${base}/${encodeURIComponent(id)}/resume`, { version }, { headers: { "Idempotency-Key": idempotencyKey } });
 }
 
 /** CC04: solo las plantillas de Marketing aprobadas, con su texto para la vista previa. */

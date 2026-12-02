@@ -13,6 +13,7 @@ import type {
   UpdateWhatsAppNumberRequest,
   WhatsAppNumberListResponse,
   WhatsAppNumberResponse,
+  WhatsAppNumberSelectionResponse,
   WhatsAppReferenceResponse,
 } from "../../api/types";
 
@@ -39,9 +40,14 @@ export const numberCompanyOptions: ResourceOptions<WhatsAppReferenceResponse> = 
     api.get<PagedResultOfWhatsAppReferenceResponse>(`${organizationPath}/company-options?${toSearch({ page, pageSize, search })}`, { signal }),
 };
 
-/** El alta embebida: el `code` de Meta vive 30 s, así que el pedido sale apenas llegan el code y los ids. */
+export function isNumberSelection(result: unknown): result is WhatsAppNumberSelectionResponse {
+  return typeof result === "object" && result !== null && "selectionToken" in result;
+}
+
+/** El alta embebida: el `code` de Meta vive 30 s, así que el pedido sale apenas llegan el code y los ids. Con varios
+ *  números en coexistencia devuelve 202 con los candidatos y su `selectionToken`. */
 export const connectNumber = (request: ConnectWhatsAppNumberRequest, key: string) =>
-  api.post<WhatsAppNumberResponse>(organizationPath, request, idempotent(key));
+  api.post<WhatsAppNumberResponse | WhatsAppNumberSelectionResponse>(organizationPath, request, idempotent(key));
 /** «Atiende a»: la empresa o, sin `companyId`, toda la organización. */
 export const updateNumber = (id: string, request: UpdateWhatsAppNumberRequest) => api.put<WhatsAppNumberResponse>(numberPath(id), request);
 /** «Comprobar medio de pago»: el back vuelve a preguntarle a Meta. */
@@ -53,7 +59,7 @@ export const disconnectNumber = (id: string, version: number) => api.delete<void
 export const platformNumberQueryKey = [...whatsappQueryRoot, "platform", "number"] as const;
 export const fetchPlatformNumber = (signal?: AbortSignal) => api.get<PlatformWhatsAppNumberResponse>(platformPath, { signal });
 export const connectPlatformNumber = (request: ConnectPlatformWhatsAppNumberRequest, key: string) =>
-  api.post<PlatformWhatsAppNumberResponse>(platformPath, request, idempotent(key));
+  api.post<PlatformWhatsAppNumberResponse | WhatsAppNumberSelectionResponse>(platformPath, request, idempotent(key));
 export const updatePlatformNumber = (request: UpdatePlatformWhatsAppNumberRequest) => api.put<PlatformWhatsAppNumberResponse>(platformPath, request);
 export const checkPlatformNumber = (request: CheckWhatsAppNumberRequest) => api.post<PlatformWhatsAppNumberResponse>(`${platformPath}/check`, request);
 

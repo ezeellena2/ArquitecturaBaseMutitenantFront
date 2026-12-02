@@ -8,7 +8,7 @@ const platformRoute = "/plataforma/whatsapp/numero";
 // Los números de los tableros WA-Admin: el de toda la organización (también en la app) y el de Delta Sur sin medio de pago.
 const central: WhatsAppNumberResponse = { id: "0a6f1c1e-5b8e-4c62-9d10-000000000100", displayNumber: "+5491155550100", verifiedName: "Grupo Delta",
   company: null, status: "Connected", coexistence: true, serviceMessagesThisMonth: 640, freeServiceMessages: 1000, chargedServiceMessagesThisMonth: 0,
-  connectedAtUtc: "2026-01-12T13:00:00Z", version: 3 };
+  connectedAtUtc: "2026-01-12T13:00:00Z", version: 3, qualityRating: "Green", qualityFlagged: false, restrictedUntilUtc: null, isPermanentlyRestricted: false };
 const south: WhatsAppNumberResponse = { ...central, id: "0a6f1c1e-5b8e-4c62-9d10-000000000200", displayNumber: "+5493515550200", verifiedName: "Delta Sur",
   company: { id: "6d1a0c55-2f7e-4b2a-8c3d-0000000000c3", name: "Delta Sur S.R.L." }, status: "PaymentMissing", coexistence: false, serviceMessagesThisMonth: 310,
   version: 7 };
@@ -16,7 +16,9 @@ const south: WhatsAppNumberResponse = { ...central, id: "0a6f1c1e-5b8e-4c62-9d10
 const southActions = "Acciones de 0351 15-555-0200";
 const companies = page([{ id: "6d1a0c55-2f7e-4b2a-8c3d-0000000000c1", name: "Delta S.A." }, { id: "6d1a0c55-2f7e-4b2a-8c3d-0000000000c2", name: "Delta Norte S.A." }, south.company!]);
 
-const list = (items: WhatsAppNumberResponse[], paymentMissing: number): WhatsAppNumberListResponse => ({ numbers: page(items), paymentMissing, signup });
+const list = (items: WhatsAppNumberResponse[], paymentMissing: number, reconnectRequired = 0, restricted = 0): WhatsAppNumberListResponse => ({
+  numbers: page(items), paymentMissing, reconnectRequired, restricted, signup,
+});
 const numbersApi = (items = [central, south], paymentMissing = 1): GalleryApiResponse[] => [
   api("GET", "/api/organization/whatsapp/numbers", list(items, paymentMissing)),
   api("GET", "/api/organization/whatsapp/numbers/company-options", companies),

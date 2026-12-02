@@ -354,6 +354,39 @@ describe("BusinessHomePage", () => {
     expect(within(invitation).getByRole("link", { name: "Reenviar" })).toHaveAttribute("href", "/org/empresas/company-dn");
     expect(await axe(container)).toHaveNoViolations();
   });
+
+  it.each([false, true])("tablero Inicio-Org con pendientes de WhatsApp (reconectar, restringido, sin medio de pago y difusiones pausadas), teléfono %s", async (onPhone) => {
+    phone(onPhone);
+    const whatsappPending: HomeResponse["pending"] = [
+      { area: "whatsapp", kind: "numberReconnectRequired", subject: "0351 15-555-0200", urgent: true,
+        sinceUtc: "2026-10-03T12:00:00Z", dueAtUtc: null, targetId: "num-reconn" },
+      { area: "whatsapp", kind: "numberRestricted", subject: "011 15-5555-0300", urgent: true,
+        sinceUtc: "2026-10-03T11:00:00Z", dueAtUtc: null, targetId: "num-restr" },
+      { area: "whatsapp", kind: "numberPaymentMissing", subject: "011 15-5555-0400", urgent: true,
+        sinceUtc: "2026-10-02T15:00:00Z", dueAtUtc: null, targetId: "num-pay" },
+      { area: "whatsapp", kind: "broadcastPaused", subject: "Promo de fin de año", urgent: false,
+        sinceUtc: "2026-10-03T10:00:00Z", dueAtUtc: null, targetId: "bc-paused" },
+    ];
+    serveHome({ organization, moduleCards: [{ key: "whatsapp", total: 3 }], companies: [], pending: whatsappPending });
+    const { container } = renderRouteWithProviders("/org", { as: "visual-owner" });
+
+    const block = await screen.findByRole("region", { name: "Para resolver" });
+    expect(within(block).getByText("Números para reconectar")).toBeVisible();
+    expect(within(block).getByText("Para reconectar")).toBeVisible();
+    expect(within(block).getByRole("link", { name: "Reconectar" })).toHaveAttribute("href", "/org/whatsapp/numeros?numero=num-reconn");
+
+    expect(within(block).getByText("Números restringidos por Meta")).toBeVisible();
+    expect(within(block).getByText("Restringido por Meta")).toBeVisible();
+
+    expect(within(block).getByText("Números sin medio de pago")).toBeVisible();
+    expect(within(block).getByRole("link", { name: "Cargar" })).toHaveAttribute("href", "/org/whatsapp/numeros?numero=num-pay");
+
+    expect(within(block).getByText("Difusiones pausadas")).toBeVisible();
+    expect(within(block).getByText("Pausada")).toBeVisible();
+    const verLinks = within(block).getAllByRole("link", { name: "Ver" }).map((link) => link.getAttribute("href"));
+    expect(verLinks).toEqual(["/org/whatsapp/numeros?numero=num-restr", "/org/whatsapp/difusiones?status=Paused"]);
+    expect(await axe(container)).toHaveNoViolations();
+  });
 });
 
 // La invitación vencida de una empresa que administra (B4, decisión 86): el back la manda con la empresa.

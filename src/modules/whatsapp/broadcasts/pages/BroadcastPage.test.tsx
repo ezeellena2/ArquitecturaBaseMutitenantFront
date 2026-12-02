@@ -178,4 +178,31 @@ describe("Resultados de una difusión", () => {
     expect(bodies).toEqual([{ name: "20 % en empanadas", templateId: "template-promo", variables: [], audience: { kind: "Tag", tag: "Minorista" }, scheduledAtUtc: null }]);
     expect(keys[0]).toBeTruthy();
   });
+
+  it("en la ficha de una difusión pausada permite explicar, reanudar y cancelar", async () => {
+    const paused = {
+      ...sent, id: "broadcast-paused", name: "Promo de fin de año", status: "Paused" as const, sent: 40,
+      pause: { reason: "ChannelReconnectRequired" as const, channelNumber: "+5493515550200", canResume: true, restrictedUntilUtc: null, pausedAtUtc: "2026-11-28T17:30:00Z" },
+    };
+    const resumedCalls: unknown[] = [];
+    server.use(
+      http.get("/api/organization/whatsapp/broadcasts/broadcast-paused", () => HttpResponse.json({ broadcast: paused, recipients: paged(recipients) })),
+      http.post("/api/organization/whatsapp/broadcasts/broadcast-paused/resume", async ({ request }) => {
+        resumedCalls.push(await request.json());
+        return HttpResponse.json({ ...paused, status: "Sending", pause: null, version: 4 });
+      }),
+    );
+    const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/difusiones/broadcast-paused");
+    await user.click(await screen.findByRole("button", { name: "Por qué está pausada" }));
+    expect(await screen.findByRole("dialog", { name: "«Promo de fin de año» está pausada" })).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Entendido" }));
+
+    screen.getByRole("button", { name: "Más acciones" }).focus();
+    await user.keyboard("{Enter}");
+    const menu = await screen.findByRole("menu");
+    expect(within(menu).getByRole("menuitem", { name: "Cancelar difusión" })).toBeVisible();
+    await user.click(within(menu).getByRole("menuitem", { name: "Reanudar" }));
+    expect(await screen.findByText("«Promo de fin de año» sigue enviándose.")).toBeVisible();
+    expect(resumedCalls).toEqual([{ version: 3 }]);
+  });
 });

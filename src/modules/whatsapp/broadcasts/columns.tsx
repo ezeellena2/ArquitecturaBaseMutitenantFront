@@ -7,12 +7,19 @@ import { NumberText } from "@/shared/ui/format/NumberText";
 import type { Column } from "@/shared/ui/DataTable";
 import { DateText } from "@/shared/ui/format/DateText";
 import { PhoneText } from "@/shared/ui/format/PhoneText";
-import { StatusBadge } from "@/shared/ui/format/StatusBadge";
 import type { WhatsAppBroadcastResponse, WhatsAppRecipientResponse } from "../api/types";
+import { BroadcastStatusBadge } from "./components/BroadcastStatusBadge";
 import { audienceLabel, broadcastDate, broadcastResults } from "./lib/broadcastText";
 
-/// Tableros WA-Difusiones y su M-* (.w-est): enviada en verde, programada en celeste y cancelada en gris.
-export const broadcastStatusTones = defineStatusTones("WhatsAppBroadcastStatus", { Scheduled: "pending", Sending: "pending", Sent: "success", Cancelled: "neutral" });
+/// Tableros WA-Difusiones-Base2 y su M-* (.w-est): enviada en verde, programada y enviando en celeste, pausada en ámbar
+/// y cancelada en gris.
+export const broadcastStatusTones = defineStatusTones("WhatsAppBroadcastStatus", {
+  Scheduled: "pending",
+  Sending: "pending",
+  Paused: "warning",
+  Sent: "success",
+  Cancelled: "neutral",
+});
 
 /// Tablero WA-Difusion-Resultados: leído y respondió en verde, entregado en gris, se dio de baja en ámbar y no llegó en rojo.
 export const recipientStatusTones = defineStatusTones("WhatsAppRecipientStatus", {
@@ -31,7 +38,7 @@ function dateCell(broadcast: WhatsAppBroadcastResponse): ReactNode {
   return <DateText value={broadcastDate(broadcast)} kind="dateTime" />;
 }
 
-export function createBroadcastColumns(t: TFunction): Column<WhatsAppBroadcastResponse>[] {
+export function createBroadcastColumns(t: TFunction, onPauseInfo?: (broadcast: WhatsAppBroadcastResponse) => void): Column<WhatsAppBroadcastResponse>[] {
   return [
     // Tablero WA-Difusiones (base de la 12): un dato por celda; la plantilla y cuántos contactos, en sus columnas.
     {
@@ -41,7 +48,8 @@ export function createBroadcastColumns(t: TFunction): Column<WhatsAppBroadcastRe
     { id: "template", sortable: true, header: t("whatsapp:broadcasts.columns.template"), type: "text", value: (broadcast) => broadcast.template.name },
     { id: "audience", header: t("whatsapp:broadcasts.columns.recipients"), type: "custom", cell: (broadcast) => <span>{audienceLabel(broadcast.audience, t)}</span> },
     { id: "recipients", sortable: true, header: t("whatsapp:broadcasts.columns.contacts"), type: "integer", className: "w-24", value: (broadcast) => broadcast.recipients },
-    { id: "status", sortable: true, header: t("whatsapp:broadcasts.columns.status"), type: "status", tones: broadcastStatusTones, mobile: "status", value: (broadcast) => broadcast.status },
+    { id: "status", sortable: true, header: t("whatsapp:broadcasts.columns.status"), type: "custom", mobile: "status",
+      cell: (broadcast) => <BroadcastStatusBadge broadcast={broadcast} tones={broadcastStatusTones} t={t} onPauseInfo={onPauseInfo} /> },
     // WA-Difusiones-Base2 (263): entregados y leídos, cada uno en su columna de números; antes de salir, una raya.
     { id: "delivered", sortable: true, header: t("whatsapp:broadcasts.columns.delivered"), type: "integer", className: "w-28", value: (broadcast) => broadcastResults(broadcast)?.delivered },
     { id: "read", sortable: true, header: t("whatsapp:broadcasts.columns.read"), type: "integer", className: "w-24", value: (broadcast) => broadcastResults(broadcast)?.read },
@@ -51,10 +59,11 @@ export function createBroadcastColumns(t: TFunction): Column<WhatsAppBroadcastRe
 
 /// M-Filas-Base2 (M-WA-Difusiones, 263): una tarjeta con su estado, la fecha y, si ya salió, entregados y leídos, cada dato
 /// con su nombre. La plantilla y a quiénes se leen en la difusión.
-export function broadcastPhoneRow(broadcast: WhatsAppBroadcastResponse, t: TFunction, trailing?: ReactNode): ReactNode {
+export function broadcastPhoneRow(broadcast: WhatsAppBroadcastResponse, t: TFunction, trailing?: ReactNode,
+  onPauseInfo?: (broadcast: WhatsAppBroadcastResponse) => void): ReactNode {
   const results = broadcastResults(broadcast);
   return <ListCard key={broadcast.id} to={broadcastPath(broadcast.id)} title={broadcast.name} fields={[
-    { label: t("whatsapp:broadcasts.columns.status"), value: <StatusBadge tones={broadcastStatusTones} value={broadcast.status} /> },
+    { label: t("whatsapp:broadcasts.columns.status"), value: <BroadcastStatusBadge broadcast={broadcast} tones={broadcastStatusTones} t={t} onPauseInfo={onPauseInfo} /> },
     { label: t("whatsapp:broadcasts.columns.date"), value: dateCell(broadcast) },
     { label: t("whatsapp:broadcasts.columns.delivered"), value: <NumberText value={results?.delivered} /> },
     { label: t("whatsapp:broadcasts.columns.read"), value: <NumberText value={results?.read} /> },

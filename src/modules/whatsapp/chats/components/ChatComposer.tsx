@@ -9,7 +9,7 @@ import { InfoButton } from "@/shared/ui/InfoButton";
 import { Textarea } from "@/shared/ui/textarea";
 import type { ComposerState } from "../lib/conversation";
 
-export type ComposerNotice = "window" | "readOnly" | "payment" | "paymentTemplate";
+export type ComposerNotice = "window" | "readOnly" | "reconnectRequired" | "payment" | "paymentTemplate";
 
 const maxLength = validationConstraints.SendWhatsAppMessageHttpRequest.text.maxLength;
 const textSchema = z.string().trim().min(1).max(maxLength);
@@ -53,10 +53,14 @@ export function ChatComposer({ state, phone, sendPending, notePending, onSend, o
 
   if (!noteMode && state.kind !== "open") {
     if (state.kind === "takenByOther") return bar(<>{noteButton}<span className="flex-1 text-[0.8125rem] text-[var(--t2)] max-md:text-[0.875rem]">{t("chats.composer.takenBy", { name: state.name })}</span></>);
-    if (state.kind === "paymentRequired") return bar(<>{noteButton}<span className="flex flex-1 items-center gap-2 text-[0.8125rem] text-[var(--peligro-tx)] max-md:text-[0.875rem]">
-      <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[var(--peligro)]" />{t("chats.composer.paymentMissing")}
-      <InfoButton label={t("chats.composer.whatItMeans")} onClick={() => onExplain(state.reason === "template" ? "paymentTemplate" : "payment")} />
-    </span></>);
+    if (state.kind === "reconnectRequired" || state.kind === "paymentRequired") {
+      const textKey = state.kind === "reconnectRequired" ? "chats.composer.reconnectRequired" : "chats.composer.paymentMissing";
+      const notice: ComposerNotice = state.kind === "reconnectRequired" ? "reconnectRequired" : state.reason === "template" ? "paymentTemplate" : "payment";
+      return bar(<>{noteButton}<span className="flex flex-1 items-center gap-2 text-[0.8125rem] text-[var(--peligro-tx)] max-md:text-[0.875rem]">
+        <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[var(--peligro)]" />{t(textKey)}
+        <InfoButton label={t("chats.composer.whatItMeans")} onClick={() => onExplain(notice)} />
+      </span></>);
+    }
     return bar(<>{noteButton}<span className={cn("flex min-w-0 flex-1 items-center gap-2 text-[var(--alerta-tx)]", phone ? "text-[0.875rem] font-medium whitespace-nowrap" : "text-[0.8125rem]")}>
       <Clock aria-hidden="true" className="size-4 shrink-0" />{t("chats.composer.windowClosed")}
       <InfoButton tone="warning" label={t("chats.composer.whatItMeans")} onClick={() => onExplain("window")} />

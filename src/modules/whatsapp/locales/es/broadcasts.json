@@ -6,6 +6,8 @@
   "summaryTotal_other": "{{n}} difusiones",
   "summaryScheduled_one": "{{n}} programada",
   "summaryScheduled_other": "{{n}} programadas",
+  "summaryPaused_one": "{{n}} pausada",
+  "summaryPaused_other": "{{n}} pausadas",
   "template": "Plantilla «{{name}}»",
   "contacts_one": "{{n}} contacto",
   "contacts_other": "{{n}} contactos",
@@ -25,6 +27,7 @@
     "contacts": "Contactos"
   },
   "actions": {
+    "resume": "Reanudar",
     "duplicate": "Duplicar",
     "cancel": "Cancelar difusión"
   },
@@ -43,10 +46,48 @@
     "title": "¿Cancelar «{{name}}»?",
     "description_one": "No se va a mandar al contacto. Podés duplicarla para programarla de nuevo.",
     "description_other": "No se va a mandar a los {{n}} contactos. Podés duplicarla para programarla de nuevo.",
+    "remaining_one": "No se va a mandar al contacto que falta. Podés duplicarla para programarla de nuevo.",
+    "remaining_other": "No se va a mandar a los {{n}} contactos que faltan. Podés duplicarla para programarla de nuevo.",
     "back": "Volver",
     "confirm": "Cancelar difusión",
     "done": "Cancelamos «{{name}}».",
     "cancelling": "Cancelando…"
+  },
+  "resume": {
+    "done": "«{{name}}» sigue enviándose."
+  },
+  "pause": {
+    "why": "Por qué está pausada",
+    "title": "«{{name}}» está pausada",
+    "detail": "Salieron {{sent}} de {{recipients}}. El resto espera a que la reanudes.",
+    "reason": {
+      "ChannelReconnectRequired": "{{number}} necesita reconectarse",
+      "ChannelReconnectRequiredNoNumber": "El número necesita reconectarse",
+      "ChannelPaymentMissing": "{{number}} no tiene medio de pago en Meta",
+      "ChannelPaymentMissingNoNumber": "El número no tiene medio de pago en Meta",
+      "ChannelRestrictedUntil": "Meta restringió {{number}} hasta el {{date}}",
+      "ChannelRestrictedUntilNoNumber": "Meta restringió el número hasta el {{date}}",
+      "ChannelRestricted": "Meta restringió {{number}}",
+      "ChannelRestrictedNoNumber": "Meta restringió el número",
+      "ChannelUnavailable": "El número dejó de estar disponible",
+      "unknown": "Meta detuvo el envío temporalmente"
+    },
+    "steps": {
+      "resolve": "Pedile a quien administra WhatsApp que resuelva el número",
+      "resume": "Después, en el ⋮ de la difusión, tocá «Reanudar»",
+      "resumePhone": "Después, tocá la difusión y elegí «Reanudar»"
+    },
+    "disabled": {
+      "ChannelReconnectRequired": "{{number}} todavía necesita reconectarse.",
+      "ChannelReconnectRequiredNoNumber": "El número todavía necesita reconectarse.",
+      "ChannelPaymentMissing": "{{number}} todavía no tiene medio de pago.",
+      "ChannelPaymentMissingNoNumber": "El número todavía no tiene medio de pago.",
+      "ChannelRestrictedUntil": "Meta restringió {{number}} hasta el {{date}}.",
+      "ChannelRestrictedUntilNoNumber": "Meta restringió el número hasta el {{date}}.",
+      "ChannelRestricted": "Meta restringió {{number}}.",
+      "ChannelRestrictedNoNumber": "Meta restringió el número.",
+      "ChannelUnavailable": "El número no está disponible."
+    }
   },
   "detail": {
     "title": "Difusión",

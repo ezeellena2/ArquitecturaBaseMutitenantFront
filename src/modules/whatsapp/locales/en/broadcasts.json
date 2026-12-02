@@ -6,6 +6,8 @@
   "summaryTotal_other": "{{n}} broadcasts",
   "summaryScheduled_one": "{{n}} scheduled",
   "summaryScheduled_other": "{{n}} scheduled",
+  "summaryPaused_one": "{{n}} paused",
+  "summaryPaused_other": "{{n}} paused",
   "template": "Template “{{name}}”",
   "contacts_one": "{{n}} contact",
   "contacts_other": "{{n}} contacts",
@@ -25,6 +27,7 @@
     "contacts": "Contacts"
   },
   "actions": {
+    "resume": "Resume",
     "duplicate": "Duplicate",
     "cancel": "Cancel broadcast"
   },
@@ -43,10 +46,48 @@
     "title": "Cancel “{{name}}”?",
     "description_one": "It won’t be sent to the contact. You can duplicate it to schedule it again.",
     "description_other": "It won’t be sent to the {{n}} contacts. You can duplicate it to schedule it again.",
+    "remaining_one": "It won’t be sent to the remaining contact. You can duplicate it to schedule it again.",
+    "remaining_other": "It won’t be sent to the remaining {{n}} contacts. You can duplicate it to schedule it again.",
     "back": "Go back",
     "confirm": "Cancel broadcast",
     "done": "We cancelled “{{name}}”.",
     "cancelling": "Cancelling…"
+  },
+  "resume": {
+    "done": "“{{name}}” is sending again."
+  },
+  "pause": {
+    "why": "Why it is paused",
+    "title": "“{{name}}” is paused",
+    "detail": "{{sent}} of {{recipients}} went out. The rest wait for you to resume it.",
+    "reason": {
+      "ChannelReconnectRequired": "{{number}} needs to be reconnected",
+      "ChannelReconnectRequiredNoNumber": "The number needs to be reconnected",
+      "ChannelPaymentMissing": "{{number}} has no payment method in Meta",
+      "ChannelPaymentMissingNoNumber": "The number has no payment method in Meta",
+      "ChannelRestrictedUntil": "Meta restricted {{number}} until {{date}}",
+      "ChannelRestrictedUntilNoNumber": "Meta restricted the number until {{date}}",
+      "ChannelRestricted": "Meta restricted {{number}}",
+      "ChannelRestrictedNoNumber": "Meta restricted the number",
+      "ChannelUnavailable": "The number is no longer available",
+      "unknown": "Meta temporarily paused sending"
+    },
+    "steps": {
+      "resolve": "Ask whoever manages WhatsApp to resolve the number",
+      "resume": "Then, in the broadcast ⋮ menu, tap “Resume”",
+      "resumePhone": "Then open the broadcast and choose “Resume”"
+    },
+    "disabled": {
+      "ChannelReconnectRequired": "{{number}} still needs to be reconnected.",
+      "ChannelReconnectRequiredNoNumber": "The number still needs to be reconnected.",
+      "ChannelPaymentMissing": "{{number}} still has no payment method.",
+      "ChannelPaymentMissingNoNumber": "The number still has no payment method.",
+      "ChannelRestrictedUntil": "Meta restricted {{number}} until {{date}}.",
+      "ChannelRestrictedUntilNoNumber": "Meta restricted the number until {{date}}.",
+      "ChannelRestricted": "Meta restricted {{number}}.",
+      "ChannelRestrictedNoNumber": "Meta restricted the number.",
+      "ChannelUnavailable": "The number is unavailable."
+    }
   },
   "detail": {
     "title": "Broadcast",

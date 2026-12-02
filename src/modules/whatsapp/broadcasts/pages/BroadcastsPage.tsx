@@ -1,4 +1,5 @@
-import { Copy, Plus } from "lucide-react";
+import { Copy, Play, Plus } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
@@ -16,21 +17,25 @@ import { Surface } from "@/shared/ui/Surface";
 import type { WhatsAppBroadcastResponse, WhatsAppBroadcastStatus } from "../../api/types";
 import { broadcastsQueryKey, fetchBroadcasts, type BroadcastsQuery } from "../api/broadcasts";
 import { broadcastPhoneRow, createBroadcastColumns, newBroadcastPath } from "../columns";
+import { PausedBroadcastDialog } from "../components/PausedBroadcastDialog";
+import { pauseDisabledReason } from "../lib/broadcastText";
 import { countOf } from "../../lib/values";
 import { useBroadcastActions } from "../lib/useBroadcastActions";
 
 const broadcastFilterKeys = ["status"] as const;
-// Orden del filtro «Estado» del tablero WA-Difusiones: todos y después cada estado.
-const statuses: readonly (WhatsAppBroadcastStatus | undefined)[] = [undefined, "Scheduled", "Sending", "Sent", "Cancelled"];
+// Orden del filtro «Estado» de WA-Difusiones-Base2: todos y después cada estado.
+const statuses: readonly (WhatsAppBroadcastStatus | undefined)[] = [undefined, "Scheduled", "Sending", "Paused", "Sent", "Cancelled"];
 const allValue = "all";
 
 /**
- * Difusiones (tableros WA-Difusiones y M-WA-Difusiones): la banda con cuántas hay y cuántas están programadas (CC07), el
- * buscador con el filtro «Estado» en la URL (CC16) y la tabla paginada por el back. Cada fila se duplica y, si está programada, se cancela.
+ * Difusiones (tableros WA-Difusiones-Base2 y M-WA-Difusiones): la banda con cuántas hay, programadas y pausadas (CC07),
+ * el buscador con el filtro «Estado» en la URL (CC16) y la tabla paginada por el back. Cada fila se duplica; una
+ * programada o pausada se cancela; una pausada explica el motivo en su ⓘ y ofrece «Reanudar».
  */
 export function BroadcastsPage(_props: ModuleContentProps) {
   const { t } = useTranslation(["whatsapp", "common"]);
   const format = useFormat();
+  const [pausedNotice, setPausedNotice] = useState<WhatsAppBroadcastResponse | null>(null);
   const { filters, pagination, query, result: broadcasts, paginationProps } = usePagedQuery({ defaultSort: "-date",
     filterKeys: broadcastFilterKeys,
     toQuery: (page, values): BroadcastsQuery => ({ ...page, status: statuses.find((status) => status !== undefined && status === values.status) }),
@@ -40,19 +45,25 @@ export function BroadcastsPage(_props: ModuleContentProps) {
   const data = broadcasts.data;
   const filtered = Boolean(query.status || pagination.search);
 
-  const rowActions = (broadcast: WhatsAppBroadcastResponse) => <RowActions label={t("whatsapp:broadcasts.rowActions", { name: broadcast.name })} title={broadcast.name} actions={[
-    { label: t("whatsapp:broadcasts.actions.duplicate"), accessibleName: t("whatsapp:broadcasts.actions.duplicate"), icon: Copy, onSelect: () => actions.duplicate(broadcast) },
-    { label: t("whatsapp:broadcasts.actions.cancel"), accessibleName: t("whatsapp:broadcasts.actions.cancel"), icon: BanIcon, destructive: true,
-      hidden: broadcast.status !== "Scheduled", onSelect: (trigger) => actions.askCancel(broadcast, trigger) },
-  ]} />;
+  const rowActions = (broadcast: WhatsAppBroadcastResponse) => <RowActions
+    label={t("whatsapp:broadcasts.rowActions", { name: broadcast.name })}
+    title={broadcast.name}
+    pending={actions.resumingId === broadcast.id}
+    actions={[
+      { label: t("whatsapp:broadcasts.actions.resume"), accessibleName: t("whatsapp:broadcasts.actions.resume"), icon: Play,
+        hidden: broadcast.status !== "Paused", disabledReason: pauseDisabledReason(broadcast, format, t), onSelect: () => actions.resume(broadcast) },
+      { label: t("whatsapp:broadcasts.actions.duplicate"), accessibleName: t("whatsapp:broadcasts.actions.duplicate"), icon: Copy, onSelect: () => actions.duplicate(broadcast) },
+      { label: t("whatsapp:broadcasts.actions.cancel"), accessibleName: t("whatsapp:broadcasts.actions.cancel"), icon: BanIcon, destructive: true,
+        hidden: broadcast.status !== "Scheduled" && broadcast.status !== "Paused", onSelect: (trigger) => actions.askCancel(broadcast, trigger) },
+    ]} />;
   const columns: Column<WhatsAppBroadcastResponse>[] = [
-    ...createBroadcastColumns(t),
+    ...createBroadcastColumns(t, setPausedNotice),
     { id: "actions", header: t("whatsapp:broadcasts.columns.actions"), type: "actions", cell: rowActions },
   ];
-  // «3 difusiones · 1 programada»: sin programadas, solo cuántas hay (tablero WA-Difusiones, «Cancelada»).
   const summary = data ? <>
     <span>{t("whatsapp:broadcasts.summaryTotal", countOf(format, data.totalCount))}</span>
     {data.scheduled > 0 ? <><SublineSeparator /><span>{t("whatsapp:broadcasts.summaryScheduled", countOf(format, data.scheduled))}</span></> : null}
+    {data.paused > 0 ? <><SublineSeparator /><span>{t("whatsapp:broadcasts.summaryPaused", countOf(format, data.paused))}</span></> : null}
   </> : undefined;
 
   return <>
@@ -68,7 +79,7 @@ export function BroadcastsPage(_props: ModuleContentProps) {
           clearLabel={t("common:actions.clearFilters")} onClear={filters.clear} />
         <Surface className="overflow-hidden" phoneFlush>
           <DataTable columns={columns} rows={data?.items ?? []} rowKey={(broadcast) => broadcast.id} sort={pagination.sort} onSortChange={pagination.setSort}
-            mobileRow={(broadcast) => broadcastPhoneRow(broadcast, t, rowActions(broadcast))}
+            mobileRow={(broadcast) => broadcastPhoneRow(broadcast, t, rowActions(broadcast), setPausedNotice)}
             isLoading={broadcasts.isPending} isFetching={broadcasts.isFetching}
             error={broadcasts.error ? apiErrorMessage(broadcasts.error, t) : undefined} onRetry={() => { void broadcasts.refetch(); }}
             emptyTitle={filtered ? t("whatsapp:broadcasts.empty.filtered") : t("whatsapp:broadcasts.empty.all")}
@@ -77,6 +88,7 @@ export function BroadcastsPage(_props: ModuleContentProps) {
         </Surface>
       </div>
     </Page>
+    {pausedNotice ? <PausedBroadcastDialog broadcast={pausedNotice} onClose={() => setPausedNotice(null)} /> : null}
     {actions.dialog}
   </>;
 }

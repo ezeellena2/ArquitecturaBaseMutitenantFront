@@ -67,10 +67,14 @@ export function ListCard({ leading, title, fields, trailing, to, onClick, classN
   onClick?: () => void;
   className?: string;
 }) {
+  const titleClass = "text-base leading-[1.3] font-semibold text-[var(--t1)] [overflow-wrap:anywhere]";
+  const heading = to
+    ? <Link to={to} className={cn(titleClass, "after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-[var(--foco)]")}>{title}</Link>
+    : <span className={titleClass}>{title}</span>;
   const body = <>
     {leading ? <span className="shrink-0">{leading}</span> : null}
     <span className="flex min-w-0 flex-1 flex-col">
-      <span className="text-base leading-[1.3] font-semibold text-[var(--t1)] [overflow-wrap:anywhere]">{title}</span>
+      {heading}
       {fields.length > 0 ? <dl className="m-0 mt-2 grid grid-cols-2 gap-x-3.5 gap-y-2 max-[22.5rem]:grid-cols-1">
         {fields.map((field) => <div key={field.label} className={cn("min-w-0", field.wide && "col-span-2 max-[22.5rem]:col-span-1")}>
           <dt className="text-[0.78125rem] leading-[1.3] text-[var(--t2)]">{field.label}</dt>
@@ -81,10 +85,9 @@ export function ListCard({ leading, title, fields, trailing, to, onClick, classN
   </>;
   const bodyClass = "flex min-w-0 gap-3.5 text-left";
   return <li className={cn("relative border-b border-[var(--borde)] bg-[var(--superficie)] py-3 pr-13 pl-4", className)}>
-    {to ? <Link to={to} className={bodyClass}>{body}</Link>
-      : onClick ? <button type="button" onClick={onClick} className={cn(bodyClass, "w-full")}>{body}</button>
-        : <span className={bodyClass}>{body}</span>}
-    {trailing ? <span className="absolute top-1 right-1 inline-flex [&>[data-slot=row-actions]]:text-[var(--t2)]">{trailing}</span> : null}
+    {onClick && !to ? <button type="button" onClick={onClick} className={cn(bodyClass, "w-full")}>{body}</button>
+      : <span className={bodyClass}>{body}</span>}
+    {trailing ? <span className="absolute top-1 right-1 z-10 inline-flex [&>[data-slot=row-actions]]:text-[var(--t2)]">{trailing}</span> : null}
   </li>;
 }
 

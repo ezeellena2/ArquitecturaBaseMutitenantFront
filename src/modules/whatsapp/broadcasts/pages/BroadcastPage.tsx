@@ -29,7 +29,8 @@ import type { WhatsAppBroadcastResponse, WhatsAppRecipientResponse, WhatsAppReci
 import { broadcastQueryKey, fetchBroadcast, type RecipientsQuery } from "../api/broadcasts";
 import { broadcastsPath, contactPath, createRecipientColumns, recipientStatusTones } from "../columns";
 import { BroadcastCounters } from "../components/BroadcastCounters";
-import { audienceLabel } from "../lib/broadcastText";
+import { audienceLabel, pauseDisabledReason } from "../lib/broadcastText";
+import { PausedBroadcastDialog } from "../components/PausedBroadcastDialog";
 import { useBroadcastActions } from "../lib/useBroadcastActions";
 
 const recipientFilterKeys = ["status"] as const;
@@ -57,6 +58,7 @@ export function BroadcastPage({ me }: ModuleContentProps) {
   });
   const actions = useBroadcastActions();
   const [failure, setFailure] = useState<WhatsAppRecipientResponse | null>(null);
+  const [pauseOpen, setPauseOpen] = useState(false);
   const broadcast = detail.data?.broadcast;
   useBreadcrumbLeaf(broadcast?.name);
   const back = { to: broadcastsPath, label: t("whatsapp:broadcasts.back") };
@@ -85,15 +87,19 @@ export function BroadcastPage({ me }: ModuleContentProps) {
     { id: "actions", header: t("whatsapp:broadcasts.columns.actions"), type: "actions", cell: recipientActions },
   ];
   const filtered = Boolean(query.status || pagination.search);
-  const scheduled = broadcast.status === "Scheduled";
+  const paused = broadcast.status === "Paused";
+  const cancellable = broadcast.status === "Scheduled" || paused;
+  const resumeReason = pauseDisabledReason(broadcast, format, t);
 
   return <>
     <Page title={broadcast.name} backTo={back} phoneBody="flush"
-      summary={<BroadcastSummary broadcast={broadcast} />} phoneSubtitle={<BroadcastSummary broadcast={broadcast} short />}
+      summary={<BroadcastSummary broadcast={broadcast} onPauseInfo={() => setPauseOpen(true)} />}
+      phoneSubtitle={<BroadcastSummary broadcast={broadcast} short onPauseInfo={() => setPauseOpen(true)} />}
       actions={phone ? undefined : <Button type="button" variant="outline" onClick={() => actions.duplicate(broadcast)}>{t("whatsapp:broadcasts.actions.duplicate")}</Button>}
       moreActions={{ label: t(phone ? "whatsapp:broadcasts.detail.actions" : "whatsapp:broadcasts.detail.more"), items: [
+        { label: t("whatsapp:broadcasts.actions.resume"), hidden: !paused, disabledReason: resumeReason, onSelect: () => actions.resume(broadcast) },
         { label: t("whatsapp:broadcasts.actions.duplicate"), hidden: !phone, onSelect: () => actions.duplicate(broadcast) },
-        { label: t("whatsapp:broadcasts.actions.cancel"), destructive: true, hidden: !scheduled, onSelect: (trigger) => actions.askCancel(broadcast, trigger) },
+        { label: t("whatsapp:broadcasts.actions.cancel"), destructive: true, hidden: !cancellable, onSelect: (trigger) => actions.askCancel(broadcast, trigger) },
       ] }}>
       <div className="flex flex-col gap-3 md:gap-3.5">
         <BroadcastCounters broadcast={broadcast} />
@@ -120,6 +126,7 @@ export function BroadcastPage({ me }: ModuleContentProps) {
       </div>
     </Page>
     {actions.dialog}
+    {pauseOpen ? <PausedBroadcastDialog broadcast={broadcast} onClose={() => setPauseOpen(false)} /> : null}
     {failure ? <ImportantNotice open onOpenChange={(open) => { if (!open) setFailure(null); }}
       title={t("whatsapp:broadcasts.failure.title", { name: name(failure) })}
       reason={failure.failureReason ?? t("whatsapp:broadcasts.failure.unknown")}
@@ -130,7 +137,11 @@ export function BroadcastPage({ me }: ModuleContentProps) {
 
 /// «Enviada el 25/09/2026, 09:30 · Plantilla «Promo semanal» · Minorista» (WA-Difusion-Resultados-Base2); en el teléfono,
 /// «25/09/2026 · Promo semanal · Minorista».
-function BroadcastSummary({ broadcast, short = false }: { broadcast: WhatsAppBroadcastResponse; short?: boolean }) {
+function BroadcastSummary({ broadcast, short = false, onPauseInfo }: {
+  broadcast: WhatsAppBroadcastResponse;
+  short?: boolean;
+  onPauseInfo?: () => void;
+}) {
   const { t } = useTranslation("whatsapp");
   const format = useFormat();
   const when = broadcast.sentAtUtc ?? broadcast.scheduledAtUtc;
@@ -139,5 +150,7 @@ function BroadcastSummary({ broadcast, short = false }: { broadcast: WhatsAppBro
   const status = broadcast.status === "Sent" && broadcast.sentAtUtc ? t("broadcasts.detail.sentOn", { date: format.formatDateTime(broadcast.sentAtUtc) })
     : broadcast.status === "Scheduled" && broadcast.scheduledAtUtc ? t("broadcasts.detail.scheduledFor", { date: format.formatDateTime(broadcast.scheduledAtUtc) })
       : format.formatEnum("WhatsAppBroadcastStatus", broadcast.status);
-  return <>{status}{" · "}{t("broadcasts.template", { name: broadcast.template.name })}{" · "}{audience}</>;
+  return <span className="inline-flex flex-wrap items-center gap-1">{status}
+    {broadcast.status === "Paused" && onPauseInfo ? <InfoButton tone="warning" label={t("broadcasts.pause.why")} onClick={onPauseInfo} /> : null}
+    {" · "}{t("broadcasts.template", { name: broadcast.template.name })}{" · "}{audience}</span>;
 }

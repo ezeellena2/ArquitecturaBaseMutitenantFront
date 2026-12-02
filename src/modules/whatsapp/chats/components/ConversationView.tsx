@@ -120,6 +120,9 @@ export function ConversationView({ scope, id, links, back, phone }: {
     } else if (error instanceof ApiError && error.code === "WhatsApp.Conversation.ReadOnly") {
       setFlags((current) => ({ ...current, readOnly: { rejectedAt: currentUpdateCount } }));
       void refresh();
+    } else if (error instanceof ApiError && error.code === "WhatsApp.Conversation.ReconnectRequired") {
+      setFlags((current) => ({ ...current, reconnectRequired: { rejectedAt: currentUpdateCount } }));
+      void refresh();
     } else toastActionError(error, t);
   }
 
@@ -261,6 +264,9 @@ function ConversationNotice({ notice, name, number, messages, onClose }: {
   if (notice === "readOnly") return <ImportantNotice open onOpenChange={close} title={t("chats.notices.readOnly.title", { name })}
     reason={<Trans t={t} i18nKey="chats.notices.readOnly.reason" components={{ number: <PhoneText value={number} /> }} />}
     detail={t("chats.notices.readOnly.detail")} steps={[t("chats.notices.readOnly.step")]} />;
+  if (notice === "reconnectRequired") return <ImportantNotice open onOpenChange={close} title={t("chats.notices.reconnectRequired.title", { name })}
+    reason={<Trans t={t} i18nKey="chats.notices.reconnectRequired.reason" components={{ number: <PhoneText value={number} /> }} />}
+    detail={t("chats.notices.reconnectRequired.detail")} steps={[t("chats.notices.reconnectRequired.step")]} />;
   // Pasadas 24 h solo queda una plantilla, y sin medio de pago no sale; pasado el tope gratis, tampoco una respuesta (D1).
   const template = notice === "paymentTemplate";
   return <ImportantNotice open onOpenChange={close} title={t("chats.notices.payment.title", { name })}

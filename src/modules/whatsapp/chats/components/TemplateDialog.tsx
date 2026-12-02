@@ -24,7 +24,7 @@ import { Input } from "@/shared/ui/input";
 import { Picker } from "@/shared/ui/Picker";
 import type { SendWhatsAppTemplateRequest, WhatsAppChatMessageResponse, WhatsAppConversationRowResponse } from "../../api/types";
 import { chatsScopeQueryRoot, sendTemplate, templateOptions, type ChatsScope } from "../api/chats";
-import { templatePreview } from "../lib/conversation";
+import { phoneLabel, templatePreview } from "../lib/conversation";
 
 const variableLimit = validationConstraints.SendWhatsAppTemplateHttpRequest.variables.items.maxLength;
 
@@ -32,7 +32,17 @@ interface TemplateForm { templateId: string; variables: string[] }
 
 /** Lo que el back rechaza de la plantilla va debajo de ella; lo demás, en la franja. */
 const serverFields = { templateId: "templateId" } as const;
-const takenOrClosed = ["WhatsApp.Conversation.TakenByOther", "WhatsApp.Conversation.ReadOnly"];
+const takenOrClosed = ["WhatsApp.Conversation.TakenByOther", "WhatsApp.Conversation.ReadOnly", "WhatsApp.Conversation.ReconnectRequired"];
+
+function numberRestrictedMessage(error: unknown, displayNumber: string, format: ReturnType<typeof useFormat>, t: ReturnType<typeof useTranslation<"whatsapp">>["t"]): string | null {
+  if (!(error instanceof ApiError) || error.code !== "WhatsApp.Conversation.NumberRestricted") return null;
+  const formattedNumber = phoneLabel(format, displayNumber);
+  const until = error.problem.restrictedUntilUtc;
+  if (typeof until === "string" && until && !format.isLoading) {
+    return t("chats.template.restrictedUntil", { number: formattedNumber, date: format.formatDate(until) });
+  }
+  return t("chats.template.restricted", { number: formattedNumber });
+}
 
 /// «Elegir plantilla» (WA-Chats-Plantilla y M-WA-Chats-Plantilla): la plantilla con su categoría, un campo por cada
 /// variable, la vista previa del cuerpo (CC03) con lo escrito en negrita y el costo estimado que calcula el back. El
@@ -114,7 +124,9 @@ export function TemplateDialog({ scope, row, name, onClose, onSent, onConflict }
               {t("chats.template.estimatedCost")}{" "}<MoneyText value={selected.estimatedCost} />
             </p>
           </> : null}
-          <div className="md:col-span-2 empty:hidden"><FormError message={actionErrorMessage(failure, t)} /></div>
+          <div className="md:col-span-2 empty:hidden">
+            <FormError message={numberRestrictedMessage(failure, row.channel.displayNumber, format, t) ?? actionErrorMessage(failure, t)} />
+          </div>
         </DialogBody>
         <DialogFooter>
           <Button type="button" variant="outline" onClick={close}>{t("common:actions.cancel")}</Button>

@@ -8,8 +8,8 @@ const broadcasts = "/api/organization/whatsapp/broadcasts";
 /// Tablero WA-Difusiones: dos enviadas y una programada para el 20/12 a las 09:00 de Buenos Aires. Cada una va a quienes
 /// aceptan promociones con esa etiqueta; el costo lo calcula el back con la tarifa de Marketing de Argentina (0,0618 USD).
 const broadcast = (values: Partial<WhatsAppBroadcastResponse> & Pick<WhatsAppBroadcastResponse, "id" | "name" | "template" | "audience" | "recipients">): WhatsAppBroadcastResponse => ({
-  variables: [], status: "Sent", scheduledAtUtc: null, sentAtUtc: null, delivered: 0, read: 0, replied: 0, unsubscribed: 0, failed: 0, uncertain: 0,
-  estimatedCost: { amount: 0, currency: "USD" }, version: 1, ...values,
+  variables: [], status: "Sent", scheduledAtUtc: null, sentAtUtc: null, sent: values.recipients, delivered: 0, read: 0, replied: 0, unsubscribed: 0, failed: 0, uncertain: 0,
+  estimatedCost: { amount: 0, currency: "USD" }, version: 1, pause: null, ...values,
 });
 const empanadas = broadcast({
   id: "broadcast-empanadas", name: "20 % en empanadas", template: { id: "template-promo", name: "Promo semanal" }, audience: { kind: "Tag", tag: "Minorista" },
@@ -18,7 +18,7 @@ const empanadas = broadcast({
 });
 const holidays = broadcast({
   id: "broadcast-fiestas", name: "Horario de fiestas", template: { id: "template-horario", name: "Aviso de horario" }, audience: { kind: "Tag", tag: "Mayorista" },
-  recipients: 48, status: "Scheduled", scheduledAtUtc: "2026-12-20T12:00:00Z", estimatedCost: { amount: 2.97, currency: "USD" }, version: 2,
+  recipients: 48, sent: 0, status: "Scheduled", scheduledAtUtc: "2026-12-20T12:00:00Z", estimatedCost: { amount: 2.97, currency: "USD" }, version: 2,
 });
 const products = broadcast({
   id: "broadcast-novedades", name: "Nuevos productos", template: { id: "template-novedades", name: "Novedades" }, audience: { kind: "Tag", tag: "Mayorista" },
@@ -26,7 +26,7 @@ const products = broadcast({
   estimatedCost: { amount: 2.97, currency: "USD" }, version: 4,
 });
 const list = (programmed: WhatsAppBroadcastResponse) => [api("GET", broadcasts, {
-  broadcasts: page([empanadas, programmed, products]), scheduled: programmed.status === "Scheduled" ? 1 : 0,
+  broadcasts: page([empanadas, programmed, products]), scheduled: programmed.status === "Scheduled" ? 1 : 0, paused: programmed.status === "Paused" ? 1 : 0,
 })];
 const cancelled = { ...holidays, status: "Cancelled" as const, version: 3 };
 

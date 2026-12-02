@@ -88,7 +88,7 @@ describe("Importar contactos", () => {
     let attempts = 0;
     server.use(
       http.get("/api/organization/whatsapp/contacts", () => HttpResponse.json(list())),
-      http.post("/api/organization/whatsapp/contacts/import/preview", () => HttpResponse.json({ rows: 48, new: 41, updated: 7,
+      http.post("/api/organization/whatsapp/contacts/import/preview", () => HttpResponse.json({ rows: 48, new: 41, updated: 7, acceptingPromotions: 0,
         rejected: paged([{ row: 12, reason: "«11 5555» no es un teléfono" }, { row: 27, reason: "Falta el teléfono" }, { row: 33, reason: "El teléfono está repetido en el archivo" }]) })),
       http.post("/api/organization/whatsapp/contacts/import", async ({ request }) => {
         keys.push(request.headers.get("Idempotency-Key"));
@@ -129,7 +129,7 @@ describe("Importar contactos", () => {
     const sentTags: (string | null)[] = [];
     server.use(
       http.get("/api/organization/whatsapp/contacts", () => HttpResponse.json(list())),
-      http.post("/api/organization/whatsapp/contacts/import/preview", () => HttpResponse.json({ rows: 2, new: 2, updated: 0, rejected: paged([]) })),
+      http.post("/api/organization/whatsapp/contacts/import/preview", () => HttpResponse.json({ rows: 2, new: 2, updated: 0, acceptingPromotions: 0, rejected: paged([]) })),
       http.post("/api/organization/whatsapp/contacts/import", async ({ request }) => {
         sentTags.push((await request.formData()).get("tag") as string | null);
         return HttpResponse.json({ imported: 2, updated: 0, rejected: paged([]) });
@@ -168,5 +168,58 @@ describe("Importar contactos", () => {
     expect(await within(dialog).findByText("El archivo tiene que ser un .xlsx o un .csv como el ejemplo.")).toBeVisible();
     expect(input).toHaveAttribute("aria-invalid", "true");
     expect(within(dialog).getByRole("button", { name: "Importar contactos" })).toBeEnabled();
+  });
+
+  it("con acceptingPromotions > 0 muestra casilla desmarcada, se reinicia al cambiar de archivo y manda consentConfirmed", async () => {
+    await useNativeForms();
+    const calls: { key: string | null; consent: FormDataEntryValue | null }[] = [];
+    let previewCall = 0;
+    server.use(
+      http.get("/api/organization/whatsapp/contacts", () => HttpResponse.json(list())),
+      http.post("/api/organization/whatsapp/contacts/import/preview", () => {
+        previewCall += 1;
+        return HttpResponse.json({
+          rows: 48, new: 41, updated: 7, acceptingPromotions: previewCall === 2 ? 0 : 31, rejected: paged([]),
+        });
+      }),
+      http.post("/api/organization/whatsapp/contacts/import", async ({ request }) => {
+        const form = await request.formData();
+        calls.push({ key: request.headers.get("Idempotency-Key"), consent: form.get("consentConfirmed") });
+        return calls.length === 1
+          ? HttpResponse.json({ code: "General.ConcurrencyConflict" }, { status: 409 })
+          : HttpResponse.json({ imported: 48, updated: 7, rejected: paged([]) });
+      }),
+    );
+    const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/contactos");
+    await user.click(await screen.findByRole("button", { name: "Importar contactos" }));
+    const dialog = await screen.findByRole("dialog", { name: "Importar contactos" });
+    await user.upload(within(dialog).getByLabelText(/Archivo/), file());
+
+    const checkbox = await within(dialog).findByRole("checkbox", { name: "Las 31 personas con «Sí» aceptaron recibir promociones de Empresa A" });
+    expect(checkbox).not.toBeChecked();
+    expect(await axe(dialog)).toHaveNoViolations();
+
+    await user.click(checkbox);
+    expect(checkbox).toBeChecked();
+
+    // Cambiar de archivo oculta si acceptingPromotions === 0 y vuelve desmarcada si el nuevo vuelve a tener.
+    await user.upload(within(dialog).getByLabelText(/Archivo/), new File(["Nombre,Teléfono"], "sin-si.xlsx"));
+    await waitFor(() => expect(within(dialog).queryByRole("checkbox")).not.toBeInTheDocument());
+
+    await user.upload(within(dialog).getByLabelText(/Archivo/), new File(["Nombre,Teléfono"], "con-si.xlsx"));
+    const resetCheckbox = await within(dialog).findByRole("checkbox", { name: "Las 31 personas con «Sí» aceptaron recibir promociones de Empresa A" });
+    expect(resetCheckbox).not.toBeChecked();
+
+    // Cambiar consentConfirmed genera otra clave de idempotencia (`sameImport`).
+    await user.click(within(dialog).getByRole("button", { name: "Importar 48 contactos" }));
+    await waitFor(() => expect(calls).toHaveLength(1));
+    expect(calls[0]?.consent).toBe("false");
+
+    await user.click(resetCheckbox);
+    await user.click(within(dialog).getByRole("button", { name: "Importar 48 contactos" }));
+    expect(await screen.findByText("Importamos 48 contactos.")).toBeVisible();
+    expect(calls).toHaveLength(2);
+    expect(calls[1]?.consent).toBe("true");
+    expect(calls[1]?.key).not.toBe(calls[0]?.key);
   });
 });

@@ -13,8 +13,23 @@ import { settingsRoutes } from "./settings/routes";
 import { teamsRoutes } from "./teams/routes";
 import { templatesRoutes } from "./templates/routes";
 
-/** Las pantallas de Números: la tarjeta del Inicio y el pendiente «Números sin medio de pago» llevan ahí. */
+/** Las pantallas de Números: la tarjeta del Inicio y los pendientes llevan ahí. */
 export const numbersPath = "/org/whatsapp/numeros";
+/** El listado de Difusiones filtrado por pausadas: el pendiente «Difusiones pausadas» lleva ahí (Inicio-Org). */
+const pausedBroadcastsPath = "/org/whatsapp/difusiones?status=Paused";
+
+const numberPending = (kind: "numberReconnectRequired" | "numberRestricted" | "numberPaymentMissing") => ({
+  kind,
+  card: "whatsapp",
+  groupKey: `whatsapp:home.pending.${kind}.group`,
+  stateKey: `whatsapp:home.pending.${kind}.state`,
+  actionKey: `whatsapp:home.pending.${kind}.action`,
+  to: numbersPath,
+  describe: (item: { subject?: string | null; targetId?: string | null }) => ({
+    title: item.subject ?? "",
+    to: item.targetId ? `${numbersPath}?numero=${encodeURIComponent(item.targetId)}` : numbersPath,
+  }),
+});
 
 /** La sección «WhatsApp» de Plataforma › Configuración (Config-Plat-Base2): la ruta del back pide `platform.settings.manage`. */
 const platformSettingsGuard: ModuleGuard = (me) => me.access === "platform" && me.effectivePermissions.platform.includes("platform.settings.manage") ? "allowed" : "forbidden";
@@ -54,10 +69,16 @@ export const whatsappRegistration: ModuleRegistration = {
   platformSettings: [{ placement: "section", guard: platformSettingsGuard, Part: PlatformSettingsPart }],
   businessHome: {
     cards: [{ key: "whatsapp", titleKey: "whatsapp:home.card.title", shortKey: "whatsapp:home.card.short", detailKey: "whatsapp:home.card.numbers", icon: WhatsAppIcon, to: numbersPath }],
-    pending: [{
-      kind: "numberPaymentMissing", card: "whatsapp", groupKey: "whatsapp:home.pending.numberPaymentMissing.group",
-      stateKey: "whatsapp:home.pending.numberPaymentMissing.state", actionKey: "whatsapp:home.pending.numberPaymentMissing.action", to: numbersPath,
-      describe: (item) => ({ title: item.subject ?? "", to: item.targetId ? `${numbersPath}?numero=${encodeURIComponent(item.targetId)}` : numbersPath }),
-    }],
+    pending: [
+      numberPending("numberReconnectRequired"),
+      numberPending("numberRestricted"),
+      numberPending("numberPaymentMissing"),
+      {
+        kind: "broadcastPaused", card: "whatsapp", groupKey: "whatsapp:home.pending.broadcastPaused.group",
+        stateKey: "whatsapp:home.pending.broadcastPaused.state", actionKey: "whatsapp:home.pending.broadcastPaused.action",
+        to: pausedBroadcastsPath,
+        describe: (item) => ({ title: item.subject ?? "", to: pausedBroadcastsPath }),
+      },
+    ],
   },
 };

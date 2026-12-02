@@ -22,18 +22,30 @@ import { createNumberColumns, numberPhoneRow } from "../columns";
 import { ConnectNumberDialog } from "../components/ConnectNumberDialog";
 import { NumberCompanyDialog } from "../components/NumberCompanyDialog";
 import { PaymentMissingDialog } from "../components/PaymentMissingDialog";
+import { QualityLowDialog } from "../components/QualityBadge";
+import { ReconnectNumberDialog } from "../components/ReconnectNumberDialog";
+import { RestrictedNumberDialog } from "../components/RestrictedNumberDialog";
 import { useConnectNumber } from "../signup/useConnectNumber";
+
+type InfoKind = "payment" | "reconnect" | "restricted" | "qualityLow";
 
 type Open =
   | { kind: "connect" }
-  | { kind: "company" | "disconnect" | "payment"; number: WhatsAppNumberResponse; trigger?: HTMLElement | null };
+  | { kind: "company" | "disconnect" | InfoKind; number: WhatsAppNumberResponse; trigger?: HTMLElement | null };
 
-/** «Para resolver» lleva acá el número sin medio de pago (`?numero=<id>`): se abre su aviso (WA-Admin-Pago). */
+/** «Para resolver» lleva acá el número que necesita atención (`?numero=<id>`): abre el aviso que le corresponde. */
 const focusKey = "numero";
 
+function infoKindForStatus(status: WhatsAppNumberResponse["status"]): "payment" | "reconnect" | "restricted" | null {
+  if (status === "PaymentMissing") return "payment";
+  if (status === "ReconnectRequired") return "reconnect";
+  if (status === "Restricted") return "restricted";
+  return null;
+}
+
 /// Administración › WhatsApp › Números (WA-Admin, WA-Admin-Pago, WA-Admin-Vacio, WA-Alta y sus M-*): los números de la
-/// organización, con a quién atiende cada uno, su estado y los mensajes de servicio del mes (D1), y el alta embebida de
-/// Meta. La lista es de a 10 desde el back, con el resumen de sin medio de pago (CC07).
+/// organización, su estado, calidad de envío en Meta y los mensajes de servicio del mes (D1), más el alta y reconexión
+/// embebida de Meta.
 export function NumbersPage() {
   const { t } = useTranslation(["whatsapp", "common"]);
   const format = useFormat();
@@ -48,13 +60,41 @@ export function NumbersPage() {
   const focused = useQuery({ queryKey: numberQueryKey(focusId ?? ""), queryFn: ({ signal }) => fetchNumber(focusId ?? "", signal), enabled: focusId !== null,
     meta: { silent: true } });
   const refresh = () => queryClient.invalidateQueries({ queryKey: numbersQueryRoot });
-  const connection = useConnectNumber({ variant: "organization", connect: connectNumber, onConnected: refresh });
+
+  function clearFocus() {
+    if (focusId !== null) setSearchParams((params) => { params.delete(focusKey); return params; }, { replace: true });
+  }
+
+  function closeDialog() {
+    setOpen(null);
+    clearFocus();
+  }
+
+  // Cancelada la ventana de Meta, o con el selector o un aviso de error en camino, el aviso «… necesita reconectarse» se
+  // cierra: con el estado de ahora, no con el del clic que abrió la ventana (nunca queda un diálogo debajo de otro).
+  const connection = useConnectNumber({
+    variant: "organization",
+    connect: connectNumber,
+    onConnected: async () => { closeDialog(); await refresh(); },
+    onAborted: () => {
+      setOpen((current) => (current?.kind === "reconnect" ? null : current));
+      clearFocus();
+    },
+  });
   const check = useMutation({
     mutationFn: (number: WhatsAppNumberResponse) => checkNumber(number.id, { version: number.version }),
     onSuccess: async (result) => {
-      if (result.status === "PaymentMissing") toastInfo(t("whatsapp:numbers.payment.stillMissing"));
-      else toastSuccess(t("whatsapp:numbers.payment.ok"));
-      closeDialog();
+      if (result.status === "PaymentMissing") {
+        toastInfo(t("whatsapp:numbers.payment.stillMissing"));
+        closeDialog();
+      } else if (result.status === "ReconnectRequired") {
+        setOpen({ kind: "reconnect", number: result });
+      } else if (result.status === "Restricted") {
+        setOpen({ kind: "restricted", number: result });
+      } else {
+        toastSuccess(t("whatsapp:numbers.payment.ok"));
+        closeDialog();
+      }
       await refresh();
     },
     onError: (error) => toastActionError(error, t),
@@ -68,28 +108,44 @@ export function NumbersPage() {
     onError: (error) => toastActionError(error, t),
   });
 
-  function closeDialog() {
-    setOpen(null);
-    if (focusId !== null) setSearchParams((params) => { params.delete(focusKey); return params; }, { replace: true });
-  }
-
   const data = list.data;
   if (!data && list.isError) return <LoadErrorPage screen={t("whatsapp:numbers.title")} onRetry={() => { void list.refetch(); }} />;
   const signup = data?.signup ?? null;
   const total = data?.numbers.totalCount ?? 0;
   const summary = data ? total === 0 ? t("whatsapp:numbers.summary.none") : <>
     {t("whatsapp:numbers.summary.count", { count: total, value: format.formatInteger(total) })}
+    {data.reconnectRequired > 0 ? <><SublineSeparator />{t("whatsapp:numbers.summary.reconnectRequired", { count: data.reconnectRequired, value: format.formatInteger(data.reconnectRequired) })}</> : null}
+    {data.restricted > 0 ? <><SublineSeparator />{t("whatsapp:numbers.summary.restricted", { count: data.restricted, value: format.formatInteger(data.restricted) })}</> : null}
     {data.paymentMissing > 0 ? <><SublineSeparator />{t("whatsapp:numbers.summary.paymentMissing", { count: data.paymentMissing, value: format.formatInteger(data.paymentMissing) })}</> : null}
   </> : undefined;
   const phoneLabel = (number: WhatsAppNumberResponse) => format.formatPhone(number.displayNumber);
-  const showPayment = (number: WhatsAppNumberResponse, trigger?: HTMLElement | null) => setOpen({ kind: "payment", number, trigger });
-  // El aviso del número que llegó por «Para resolver», mientras siga sin medio de pago.
-  const linked = focused.data?.status === "PaymentMissing" && open === null ? focused.data : null;
-  const payment = open?.kind === "payment" ? open.number : linked;
+  const showStatusInfo = (number: WhatsAppNumberResponse, trigger?: HTMLElement | null) => {
+    const kind = infoKindForStatus(number.status);
+    if (kind) setOpen({ kind, number, trigger });
+  };
+  const showLowQuality = (number: WhatsAppNumberResponse, trigger?: HTMLElement | null) =>
+    setOpen({ kind: "qualityLow", number, trigger });
+
+  const startConnect = () => {
+    if (!signup) return;
+    connection.prepare(signup);
+    setOpen({ kind: "connect" });
+  };
+  const startReconnect = (number: WhatsAppNumberResponse) => {
+    if (!signup) return;
+    setOpen({ kind: "reconnect", number });
+    connection.reconnect(signup, number.id, number.company?.id ?? null);
+  };
+
+  const linkedKind = focused.data ? infoKindForStatus(focused.data.status) : null;
+  const linked = focused.data && linkedKind && open === null ? { kind: linkedKind, number: focused.data, trigger: undefined } : null;
+  const active = open ?? linked;
 
   const rowActions = (number: WhatsAppNumberResponse) => <RowActions label={t("whatsapp:numbers.rowActions", { number: phoneLabel(number) })} title={phoneLabel(number)}
     pending={check.isPending && check.variables?.id === number.id}
     actions={[
+      { label: t("whatsapp:numbers.actions.reconnect"), accessibleName: t("whatsapp:numbers.actions.reconnect"), icon: RotateIcon,
+        onSelect: () => startReconnect(number), hidden: number.status !== "ReconnectRequired" || !signup },
       { label: t("whatsapp:numbers.actions.changeCompany"), accessibleName: t("whatsapp:numbers.actions.changeCompany"), icon: SwapIcon,
         onSelect: (trigger) => setOpen({ kind: "company", number, trigger }), hidden: number.status === "Disconnected" },
       { label: t("whatsapp:numbers.actions.check"), accessibleName: t("whatsapp:numbers.actions.check"), icon: RotateIcon,
@@ -97,12 +153,7 @@ export function NumbersPage() {
       { label: t("whatsapp:numbers.actions.disconnect"), accessibleName: t("whatsapp:numbers.actions.disconnect"), icon: UnlinkIcon, destructive: true,
         onSelect: (trigger) => setOpen({ kind: "disconnect", number, trigger }), hidden: number.status === "Disconnected" },
     ]} />;
-  const columns = createNumberColumns(t, (number) => showPayment(number), rowActions);
-  const startConnect = () => {
-    if (!signup) return;
-    connection.prepare(signup);
-    setOpen({ kind: "connect" });
-  };
+  const columns = createNumberColumns(t, showStatusInfo, showLowQuality, rowActions);
 
   return <>
     <Page title={t("whatsapp:numbers.title")} summary={summary} phoneBody="flush"
@@ -112,7 +163,7 @@ export function NumbersPage() {
       </Button> : undefined}>
       <Surface className="overflow-hidden" phoneFlush>
         <DataTable columns={columns} rows={data?.numbers.items ?? []} rowKey={(number) => number.id}
-          mobileRow={(number) => numberPhoneRow(number, t, (item) => showPayment(item), rowActions(number))}
+          mobileRow={(number) => numberPhoneRow(number, t, showStatusInfo, showLowQuality, rowActions(number))}
           isLoading={list.isPending} isFetching={list.isFetching} error={list.error ? apiErrorMessage(list.error, t) : undefined}
           onRetry={() => { void list.refetch(); }} emptyTitle={t("whatsapp:numbers.empty")} />
         {data && data.numbers.totalCount > data.numbers.pageSize && data.numbers.totalPages !== undefined && data.numbers.hasPrevious !== undefined && data.numbers.hasNext !== undefined
@@ -124,9 +175,20 @@ export function NumbersPage() {
       onContinue={(companyId) => { setOpen(null); connection.begin(signup, companyId); }} /> : null}
     {open?.kind === "company" ? <NumberCompanyDialog number={open.number} returnFocusTo={open.trigger} onClose={() => setOpen(null)}
       title={t("whatsapp:numbers.company.title", { number: phoneLabel(open.number) })} /> : null}
-    {payment ? <PaymentMissingDialog title={t("whatsapp:numbers.payment.title", { number: phoneLabel(payment) })}
-      detail={t("whatsapp:numbers.payment.detail", { free: format.formatInteger(payment.freeServiceMessages) })}
-      checking={check.isPending} onCheck={() => check.mutate(payment)} onClose={closeDialog} returnFocusTo={open?.kind === "payment" ? open.trigger : undefined} /> : null}
+    {active?.kind === "payment" ? <PaymentMissingDialog title={t("whatsapp:numbers.payment.title", { number: phoneLabel(active.number) })}
+      detail={t("whatsapp:numbers.payment.detail", { free: format.formatInteger(active.number.freeServiceMessages) })}
+      checking={check.isPending} onCheck={() => check.mutate(active.number)} onClose={closeDialog} returnFocusTo={active.trigger} /> : null}
+    {active?.kind === "reconnect" && !connection.waiting ? <ReconnectNumberDialog
+      title={t("whatsapp:numbers.reconnect.title", { number: phoneLabel(active.number) })}
+      reason={t("whatsapp:numbers.reconnect.reason")}
+      detail={t("whatsapp:numbers.reconnect.detail")}
+      reconnecting={connection.connecting}
+      canReconnect={Boolean(signup)}
+      onReconnect={() => startReconnect(active.number)}
+      onClose={closeDialog}
+      returnFocusTo={active.trigger} /> : null}
+    {active?.kind === "restricted" ? <RestrictedNumberDialog number={active.number} onClose={closeDialog} returnFocusTo={active.trigger} /> : null}
+    {open?.kind === "qualityLow" ? <QualityLowDialog number={open.number} onClose={() => setOpen(null)} /> : null}
     <ConfirmDialog open={open?.kind === "disconnect"} onOpenChange={(value) => { if (!value) setOpen(null); }} destructive
       returnFocusTo={open?.kind === "disconnect" ? open.trigger : undefined}
       title={open?.kind === "disconnect" ? t("whatsapp:numbers.disconnect.title", { number: phoneLabel(open.number) }) : ""}
