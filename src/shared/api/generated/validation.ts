@@ -354,6 +354,12 @@ export const validationConstraints = {
     },
     "wabaId": {
       "maxLength": 32
+    },
+    "selectionToken": {
+      "maxLength": 16384
+    },
+    "selectedPhoneNumberId": {
+      "maxLength": 32
     }
   },
   "ConnectWhatsAppNumberHttpRequest": {
@@ -364,6 +370,12 @@ export const validationConstraints = {
       "maxLength": 32
     },
     "wabaId": {
+      "maxLength": 32
+    },
+    "selectionToken": {
+      "maxLength": 16384
+    },
+    "selectedPhoneNumberId": {
       "maxLength": 32
     }
   },
@@ -2223,6 +2235,10 @@ export const validationConstraints = {
     "scheduled": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    },
+    "paused": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "WhatsAppBroadcastResponse": {
@@ -2257,6 +2273,10 @@ export const validationConstraints = {
       "maximum": 2147483647
     },
     "uncertain": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "sent": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }
@@ -2319,6 +2339,10 @@ export const validationConstraints = {
     "updated": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    },
+    "acceptingPromotions": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "WhatsAppImportRejectionResponse": {
@@ -2341,6 +2365,14 @@ export const validationConstraints = {
     "paymentMissing": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    },
+    "reconnectRequired": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "restricted": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "WhatsAppNumberResponse": {
@@ -2355,6 +2387,11 @@ export const validationConstraints = {
     "chargedServiceMessagesThisMonth": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    }
+  },
+  "WhatsAppNumberSelectionResponse": {
+    "candidates": {
+      "maxItems": 100
     }
   },
   "WhatsAppOrganizationSettingsResponse": {
@@ -2934,9 +2971,16 @@ export const schemaEnums = {
     "Team",
     "Reply"
   ],
+  "WhatsAppBroadcastPauseReason": [
+    "ChannelReconnectRequired",
+    "ChannelPaymentMissing",
+    "ChannelRestricted",
+    "ChannelUnavailable"
+  ],
   "WhatsAppBroadcastStatus": [
     "Scheduled",
     "Sending",
+    "Paused",
     "Sent",
     "Cancelled"
   ],
@@ -2997,12 +3041,20 @@ export const schemaEnums = {
   "WhatsAppNumberStatus": [
     "Connected",
     "PaymentMissing",
+    "ReconnectRequired",
+    "Restricted",
     "Disconnected"
   ],
   "WhatsAppPhoneImportOutcome": [
     "AlreadyMember",
     "Invite",
     "Invalid"
+  ],
+  "WhatsAppQualityRating": [
+    "Unknown",
+    "Green",
+    "Yellow",
+    "Red"
   ],
   "WhatsAppRecipientStatus": [
     "Pending",

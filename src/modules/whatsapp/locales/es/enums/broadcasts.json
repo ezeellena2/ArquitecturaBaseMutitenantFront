@@ -2,6 +2,7 @@
   "WhatsAppBroadcastStatus": {
     "Scheduled": "Programada",
     "Sending": "Enviando",
+    "Paused": "Pausada",
     "Sent": "Enviada",
     "Cancelled": "Cancelada"
   },

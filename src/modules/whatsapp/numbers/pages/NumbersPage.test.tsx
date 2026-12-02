@@ -5,20 +5,23 @@ import { axe } from "vitest-axe";
 import { changeCulture, configureI18n } from "@/shared/i18n";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
-import { asPhone } from "@/test/utils/phone";
-import type { ConnectWhatsAppNumberRequest, WhatsAppNumberListResponse, WhatsAppNumberResponse } from "../../api/types";
+import { asPhone, cardData } from "@/test/utils/phone";
+import { pickerName } from "@/test/picker";
+import type { ConnectWhatsAppNumberRequest, WhatsAppNumberListResponse, WhatsAppNumberResponse, WhatsAppNumberSelectionResponse } from "../../api/types";
 import type { FacebookSdk } from "../signup/embeddedSignup";
 import { mountWhatsApp, whatsappMember, whatsappOwner } from "../../test/support";
 
 const central: WhatsAppNumberResponse = { id: "11111111-1111-4111-8111-111111111111", displayNumber: "+5491155550100", verifiedName: "Grupo Delta",
   company: null, status: "Connected", coexistence: true, serviceMessagesThisMonth: 1240, freeServiceMessages: 1000, chargedServiceMessagesThisMonth: 240,
-  connectedAtUtc: "2026-01-12T13:00:00Z", version: 3 };
+  connectedAtUtc: "2026-01-12T13:00:00Z", version: 3, qualityRating: "Green", qualityFlagged: false, restrictedUntilUtc: null, isPermanentlyRestricted: false };
 const south: WhatsAppNumberResponse = { ...central, id: "22222222-2222-4222-8222-222222222222", displayNumber: "+5493515550200", verifiedName: "Delta Sur",
   company: { id: "company-2", name: "Delta Sur S.R.L." }, status: "PaymentMissing", coexistence: false, serviceMessagesThisMonth: 310,
   chargedServiceMessagesThisMonth: 0, version: 7 };
 const signup = { appId: "1105469744", configId: "cfg-42", sdkVersion: "v26.0" };
-const list = (items: WhatsAppNumberResponse[] = [central, south], paymentMissing = 1): WhatsAppNumberListResponse => ({
-  numbers: { items, page: 1, pageSize: 10, totalCount: items.length, totalPages: 1, hasPrevious: false, hasNext: false }, paymentMissing, signup });
+const list = (items: WhatsAppNumberResponse[] = [central, south], paymentMissing = 1, reconnectRequired = 0, restricted = 0): WhatsAppNumberListResponse => ({
+  numbers: { items, page: 1, pageSize: 10, totalCount: items.length, totalPages: 1, hasPrevious: false, hasNext: false },
+  paymentMissing, reconnectRequired, restricted, signup,
+});
 const companies = { items: [{ id: "company-2", name: "Delta Sur S.R.L." }], page: 1, pageSize: 10, totalCount: 1, totalPages: 1, hasPrevious: false, hasNext: false };
 
 function handlers(response = list()) {
@@ -208,5 +211,204 @@ describe("Números", () => {
     mountWhatsApp(whatsappOwner, "/org/whatsapp/numeros");
     expect(await screen.findByText("Todavía no hay números conectados.")).toBeVisible();
     expect(screen.getByText("Sin números")).toBeVisible();
+  });
+
+  it("muestra calidad Alta/Media/Baja o — y el diálogo de calidad baja con vitest-axe", async () => {
+    const medium: WhatsAppNumberResponse = { ...central, qualityRating: "Yellow" };
+    const low: WhatsAppNumberResponse = { ...south, status: "Connected", qualityRating: "Red", qualityFlagged: true };
+    const unknown: WhatsAppNumberResponse = { ...central, id: "33333333-3333-4333-8333-333333333333", displayNumber: "+5491155550300", qualityRating: "Unknown" };
+    const disconnected: WhatsAppNumberResponse = { ...central, id: "44444444-4444-4444-8444-444444444444", displayNumber: "+5491155550400", status: "Disconnected", qualityRating: "Red" };
+    handlers(list([medium, low, unknown, disconnected], 0));
+    const { container, user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/numeros");
+    expect(await screen.findByText("Media")).toBeVisible();
+    expect(screen.getByText("Baja")).toBeVisible();
+    const lowRow = screen.getByText("0351 15-555-0200").closest("tr")!;
+    await user.click(within(lowRow).getByRole("button", { name: "Qué significa" }));
+    const dialog = await screen.findByRole("dialog", { name: "La calidad de 0351 15-555-0200 es baja" });
+    expect(within(dialog).getByText("Muchas personas bloquearon o reportaron sus mensajes en los últimos 7 días")).toBeVisible();
+    expect(within(dialog).getByText("Mandá difusiones solo a quienes aceptan promociones")).toBeVisible();
+    expect(await axe(container)).toHaveNoViolations();
+
+    await user.click(within(dialog).getByRole("button", { name: "Entendido" }));
+    // Desconectado y Unknown muestran raya (Sin dato), no Baja.
+    const unknownRow = screen.getByText("011 15-5555-0300").closest("tr")!;
+    const disconnectedRow = screen.getByText("011 15-5555-0400").closest("tr")!;
+    expect(within(unknownRow).getByLabelText("Sin dato")).toBeVisible();
+    expect(within(disconnectedRow).getAllByLabelText("Sin dato").length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("para reconectar: muestra diálogo, menú sin Comprobar, reconecta con expectedChannelId y toast", async () => {
+    const reconnectNum: WhatsAppNumberResponse = { ...south, status: "ReconnectRequired", version: 9 };
+    handlers(list([central, reconnectNum], 0, 1, 0));
+    const sent: { body: ConnectWhatsAppNumberRequest; key: string | null }[] = [];
+    server.use(
+      http.get("/api/organization/whatsapp/numbers/:id", () => HttpResponse.json(reconnectNum)),
+      http.post("/api/organization/whatsapp/numbers", async ({ request }) => {
+        sent.push({ body: await request.json() as ConnectWhatsAppNumberRequest, key: request.headers.get("Idempotency-Key") });
+        return HttpResponse.json({ ...reconnectNum, status: "Connected", version: 10 }, { status: 201 });
+      }),
+    );
+    const meta = fakeFacebook();
+    const { container, router, user } = mountWhatsApp(whatsappOwner, `/org/whatsapp/numeros?numero=${reconnectNum.id}`);
+    const notice = await screen.findByRole("dialog", { name: "0351 15-555-0200 necesita reconectarse" });
+    expect(document.querySelector("[data-slot=page-subline]")).toHaveTextContent("2 números·1 para reconectar");
+    expect(within(notice).getByText("Meta dejó de aceptar el permiso de este número")).toBeVisible();
+    expect(await axe(container)).toHaveNoViolations();
+
+    // En ⋮ no aparece «Comprobar medio de pago» y sí «Reconectar» primero.
+    await user.click(within(notice).getByRole("button", { name: "Cerrar" }));
+    screen.getByRole("button", { name: /Acciones de .*555-0200/ }).focus();
+    await user.keyboard("{Enter}");
+    const menu = await screen.findByRole("menu");
+    expect(within(menu).getAllByRole("menuitem").map((item) => item.textContent)).toEqual(["Reconectar", "Cambiar a quién atiende", "Desconectar"]);
+    await user.click(within(menu).getByRole("menuitem", { name: "Reconectar" }));
+
+    expect(await screen.findByText("Ventana de Meta abierta")).toBeVisible();
+    meta.post({ event: "FINISH", data: { phone_number_id: "pn-2", waba_id: "waba-2" } });
+    meta.respond("reconnect-code");
+    expect(await screen.findByText("0351 15-555-0200 está conectado de nuevo")).toBeVisible();
+    expect(sent[0]?.body).toEqual({
+      code: "reconnect-code", phoneNumberId: "pn-2", wabaId: "waba-2", coexistence: false,
+      expectedChannelId: reconnectNum.id, companyId: "company-2",
+    });
+    expect(router.state.location.search).toBe("");
+  });
+
+  it("reconectar con otro número (ReconnectMismatch) abre aviso con ambos números y vitest-axe", async () => {
+    const reconnectNum: WhatsAppNumberResponse = { ...south, status: "ReconnectRequired" };
+    handlers(list([reconnectNum], 0, 1, 0));
+    server.use(http.post("/api/organization/whatsapp/numbers", () => HttpResponse.json({
+      code: "WhatsApp.Number.ReconnectMismatch",
+      selectedNumber: "+5491155550300",
+      expectedNumber: "+5493515550200",
+      detail: "Elegiste otro número.",
+    }, { status: 409 })));
+    const meta = fakeFacebook();
+    const { container, user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/numeros");
+    await user.click(await screen.findByRole("button", { name: "Qué significa" }));
+    await user.click(within(await screen.findByRole("dialog", { name: /necesita reconectarse/ })).getByRole("button", { name: "Reconectar" }));
+    meta.post({ event: "FINISH", data: { phone_number_id: "other-pn", waba_id: "waba-2" } });
+    meta.respond("mismatch-code");
+
+    const mismatch = await screen.findByRole("dialog", { name: "No se pudo reconectar" });
+    expect(within(mismatch).getByText("Elegiste otro número en la ventana de Meta")).toBeVisible();
+    expect(within(mismatch).getByText("Elegiste 011 15-5555-0300 y este es 0351 15-555-0200.")).toBeVisible();
+    expect(within(mismatch).getByText("En la ventana de Meta, elegí 0351 15-555-0200")).toBeVisible();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("comprobar medio de pago que devuelve ReconnectRequired abre diálogo de reconexión", async () => {
+    handlers();
+    server.use(http.post("/api/organization/whatsapp/numbers/:id/check", () =>
+      HttpResponse.json({ ...south, status: "ReconnectRequired", version: 8 })));
+    const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/numeros");
+    await user.click(await screen.findByRole("button", { name: "Qué significa" }));
+    await user.click(within(await screen.findByRole("dialog", { name: /no tiene medio de pago/ })).getByRole("button", { name: "Comprobar" }));
+    expect(await screen.findByRole("dialog", { name: "0351 15-555-0200 necesita reconectarse" })).toBeVisible();
+    expect(screen.queryByText("El número ya tiene medio de pago")).not.toBeInTheDocument();
+  });
+
+  it("restringido por Meta muestra fecha y link externo seguro, o respaldo permanente sin fecha", async () => {
+    const tempRestricted: WhatsAppNumberResponse = {
+      ...south, status: "Restricted", qualityRating: "Red", restrictedUntilUtc: "2026-12-05T12:00:00Z", isPermanentlyRestricted: false,
+    };
+    const permRestricted: WhatsAppNumberResponse = {
+      ...central, id: "55555555-5555-4555-8555-555555555555", status: "Restricted", restrictedUntilUtc: null, isPermanentlyRestricted: true,
+    };
+    handlers(list([tempRestricted, permRestricted], 0, 0, 2));
+    const { container, user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/numeros");
+    const rowTemp = (await screen.findByText("0351 15-555-0200")).closest("tr")!;
+    expect(document.querySelector("[data-slot=page-subline]")).toHaveTextContent("2 números·2 restringidos");
+    await user.click(within(rowTemp).getAllByRole("button", { name: "Qué significa" })[0]!);
+    const dialogTemp = await screen.findByRole("dialog", { name: "Meta restringió 0351 15-555-0200" });
+    expect(within(dialogTemp).getByText("No puede mandar plantillas ni difusiones hasta el 05/12/2026")).toBeVisible();
+    const goMeta = within(dialogTemp).getByRole("link", { name: "Ir a Meta" });
+    expect(goMeta).toHaveAttribute("href", "https://business.facebook.com/latest/whatsapp_manager/");
+    expect(goMeta).toHaveAttribute("target", "_blank");
+    expect(goMeta).toHaveAttribute("rel", "noopener noreferrer");
+    expect(await axe(container)).toHaveNoViolations();
+
+    await user.click(within(dialogTemp).getByRole("button", { name: "Cerrar" }));
+    const rowPerm = screen.getByText("011 15-5555-0100").closest("tr")!;
+    await user.click(within(rowPerm).getByRole("button", { name: "Qué significa" }));
+    const dialogPerm = await screen.findByRole("dialog", { name: "Meta restringió 011 15-5555-0100" });
+    expect(within(dialogPerm).getByText("No puede mandar plantillas ni difusiones")).toBeVisible();
+  });
+
+  it("coexistencia multi-número (202 Accepted) abre selector con opciones deshabilitadas y confirma el elegido", async () => {
+    handlers();
+    const selection: WhatsAppNumberSelectionResponse = {
+      selectionToken: "sel-tok-1",
+      wabaId: "waba-1",
+      wabaName: "Grupo Delta",
+      candidates: [
+        { phoneNumberId: "pn-3", displayNumber: "+5491155550300", verifiedName: "Delta Norte", alreadyConnected: false, qualityRating: "Green" },
+        { phoneNumberId: "pn-1", displayNumber: "+5491155550100", verifiedName: "Grupo Delta", alreadyConnected: true, qualityRating: "Green" },
+      ],
+    };
+    const requests: ConnectWhatsAppNumberRequest[] = [];
+    server.use(http.post("/api/organization/whatsapp/numbers", async ({ request }) => {
+      const body = await request.json() as ConnectWhatsAppNumberRequest;
+      requests.push(body);
+      return body.selectionToken ? HttpResponse.json(central, { status: 201 }) : HttpResponse.json(selection, { status: 202 });
+    }));
+    const meta = fakeFacebook();
+    const { container, user } = await openMeta(whatsappOwner, "Delta Sur S.R.L.");
+    meta.post({ event: "FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING", data: { waba_id: "waba-1" } });
+    meta.respond("coex-code");
+
+    const dialog = await screen.findByRole("dialog", { name: "Elegí qué número conectar" });
+    expect(within(dialog).getByText("Grupo Delta")).toBeVisible();
+    const connectBtn = within(dialog).getByRole("button", { name: "Conectar" });
+    expect(connectBtn).toHaveAttribute("aria-disabled", "true");
+    expect(connectBtn).toHaveAccessibleDescription("Elegí un número");
+    await user.click(within(dialog).getByRole("button", { name: pickerName("Número") }));
+    const alreadyOption = await screen.findByRole("option", { name: /011 15-5555-0100/ });
+    expect(alreadyOption).toHaveAttribute("aria-disabled", "true");
+    expect(alreadyOption).toHaveAccessibleDescription(/Ya está conectado/);
+    expect(await axe(container)).toHaveNoViolations();
+
+    await user.click(screen.getByRole("option", { name: /011 15-5555-0300/ }));
+    await user.click(within(dialog).getByRole("button", { name: "Conectar" }));
+    expect(await screen.findByText("Número conectado")).toBeVisible();
+    expect(requests[1]).toEqual({ wabaId: "waba-1", selectionToken: "sel-tok-1", selectedPhoneNumberId: "pn-3", companyId: "company-2" });
+  });
+
+  it("verificación en dos pasos (133005) y WABA ya conectada muestran sus errores propios", async () => {
+    handlers();
+    let meta = fakeFacebook();
+    const responses = [
+      HttpResponse.json({ code: "WhatsApp.Number.TwoStepVerification", metaCode: "133005", displayNumber: "+5491155550300" }, { status: 409 }),
+      HttpResponse.json({ code: "WhatsApp.Waba.AlreadyConnected", detail: "Esta cuenta de WhatsApp ya está conectada en otra organización." }, { status: 409 }),
+    ];
+    server.use(http.post("/api/organization/whatsapp/numbers", () => responses.shift()));
+    const page = await openMeta();
+    meta.post({ event: "FINISH", data: { phone_number_id: "3", waba_id: "w3" } });
+    meta.respond("code-2fa");
+
+    const twoStep = await screen.findByRole("dialog", { name: "No se pudo conectar el número" });
+    expect(within(twoStep).getByText("011 15-5555-0300 tiene la verificación en dos pasos")).toBeVisible();
+    expect(within(twoStep).getByText("Código 133005")).toBeVisible();
+    expect(within(twoStep).getByText("En tu WhatsApp Manager de Meta, desactivá la verificación en dos pasos de ese número")).toBeVisible();
+    expect(await axe(page.container)).toHaveNoViolations();
+    await page.user.click(within(twoStep).getByRole("button", { name: "Entendido" }));
+
+    meta = fakeFacebook();
+    await page.user.click(screen.getByRole("button", { name: "Conectar número" }));
+    await page.user.click(within(await screen.findByRole("dialog", { name: "Conectar número" })).getByRole("button", { name: "Seguir en Meta" }));
+    meta.post({ event: "FINISH", data: { phone_number_id: "4", waba_id: "w4" } });
+    meta.respond("code-waba");
+    expect(await screen.findByText("Esta cuenta de WhatsApp ya está conectada en otra organización.")).toBeVisible();
+  });
+
+  it("390 px: cada tarjeta muestra Estado, Calidad, Atiende a, Nombre verificado y Este mes en orden", async () => {
+    const restore = asPhone();
+    try {
+      handlers();
+      const { container } = mountWhatsApp(whatsappOwner, "/org/whatsapp/numeros");
+      const firstCard = (await screen.findByText("011 15-5555-0100")).closest("li")!;
+      expect(cardData(firstCard).map(([label]) => label)).toEqual(["Estado", "Calidad", "Atiende a", "Nombre verificado", "Este mes"]);
+      expect(await axe(container)).toHaveNoViolations();
+    } finally { restore(); }
   });
 });

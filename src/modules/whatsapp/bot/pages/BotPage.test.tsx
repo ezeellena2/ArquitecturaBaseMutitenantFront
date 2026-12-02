@@ -13,7 +13,7 @@ import { botQueryRoot } from "../api/bot";
 
 const central: WhatsAppNumberResponse = { id: "11111111-1111-4111-8111-111111111111", displayNumber: "+5491155550100", verifiedName: "Grupo Delta",
   company: null, status: "Connected", coexistence: false, serviceMessagesThisMonth: 640, freeServiceMessages: 1000, chargedServiceMessagesThisMonth: 0,
-  connectedAtUtc: "2026-01-12T13:00:00Z", version: 3 };
+  connectedAtUtc: "2026-01-12T13:00:00Z", version: 3, qualityRating: "Green", qualityFlagged: false, restrictedUntilUtc: null, isPermanentlyRestricted: false };
 const south: WhatsAppNumberResponse = { ...central, id: "22222222-2222-4222-8222-222222222222", displayNumber: "+5493515550200",
   company: { id: "company-2", name: "Delta Sur S.R.L." }, status: "PaymentMissing" };
 const gone: WhatsAppNumberResponse = { ...central, id: "33333333-3333-4333-8333-333333333333", displayNumber: "+5491155550999", status: "Disconnected" };
@@ -33,7 +33,7 @@ function handlers(numbers = [central], current: WhatsAppBotResponse | (() => Wha
   const reads: string[] = [];
   server.use(
     http.get("/api/organization/whatsapp/untaken", () => HttpResponse.json({ customers: 0, internal: 0 })),
-    http.get("/api/organization/whatsapp/numbers", () => HttpResponse.json({ numbers: paged(numbers), paymentMissing: 0, signup: null })),
+    http.get("/api/organization/whatsapp/numbers", () => HttpResponse.json({ numbers: paged(numbers), paymentMissing: 0, reconnectRequired: 0, restricted: 0, signup: null })),
     http.get("/api/organization/whatsapp/teams", () => HttpResponse.json(paged(teams))),
     http.get("/api/organization/whatsapp/numbers/:id/bot", ({ params }) => {
       reads.push(String(params.id));

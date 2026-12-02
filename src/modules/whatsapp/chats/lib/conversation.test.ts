@@ -86,6 +86,19 @@ describe("estado del compositor", () => {
     expect(composerState(row(), flag, 2)).toEqual({ kind: "open" });
     expect(pruneComposerFlags(row(), flag, 2)).toEqual({});
   });
+
+  it("reconnectRequired bloquea envíos salvo nota interna y se limpia cuando el canal vuelve a Connected; Restricted deja responder dentro de 24h", () => {
+    expect(composerState(row({ channel: { id: "n", displayNumber: "+5493515550200", status: "ReconnectRequired" } }), none))
+      .toEqual({ kind: "reconnectRequired" });
+    expect(composerState(row({ channel: { id: "n", displayNumber: "+5493515550200", status: "Restricted" } }), none))
+      .toEqual({ kind: "open" });
+    const flag = { reconnectRequired: { rejectedAt: 1 } };
+    expect(composerState(row(), flag, 1)).toEqual({ kind: "reconnectRequired" });
+    expect(composerState(row({ channel: { id: "n", displayNumber: "+5493515550200", status: "ReconnectRequired" } }), flag, 2))
+      .toEqual({ kind: "reconnectRequired" });
+    expect(composerState(row(), flag, 2)).toEqual({ kind: "open" });
+    expect(pruneComposerFlags(row(), flag, 2)).toEqual({});
+  });
 });
 
 describe("encabezado y fila", () => {

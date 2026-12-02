@@ -21,6 +21,7 @@ export function initialsOf(name: string): string {
 export type ComposerState =
   | { kind: "readOnly" }
   | { kind: "takenByOther"; name: string }
+  | { kind: "reconnectRequired" }
   | { kind: "paymentRequired"; reason: "freeLimit" | "template" }
   | { kind: "windowClosed" }
   | { kind: "open" };
@@ -48,6 +49,11 @@ export interface ComposerFlags {
    * Se despeja cuando una lectura posterior trae la conversación editable y el canal conectado.
    */
   readonly readOnly?: boolean | { readonly rejectedAt: number };
+  /**
+   * `true` o el contador de lectura en que el back devolvió `ReconnectRequired`.
+   * Se despeja cuando una lectura posterior trae el canal fuera de `ReconnectRequired` (por ejemplo, `Connected`).
+   */
+  readonly reconnectRequired?: boolean | { readonly rejectedAt: number };
 }
 
 function isReadOnlyFlagActive(
@@ -58,6 +64,17 @@ function isReadOnlyFlagActive(
   if (!flag) return false;
   if (flag === true) return true;
   if (row.readOnly || row.channel.status === "Disconnected") return true;
+  return updateCount === undefined || updateCount <= flag.rejectedAt;
+}
+
+function isReconnectRequiredFlagActive(
+  row: WhatsAppConversationRowResponse,
+  flag: ComposerFlags["reconnectRequired"],
+  updateCount?: number,
+): boolean {
+  if (!flag) return false;
+  if (flag === true) return true;
+  if (row.channel.status === "ReconnectRequired") return true;
   return updateCount === undefined || updateCount <= flag.rejectedAt;
 }
 
@@ -96,10 +113,12 @@ export function pruneComposerFlags(
     paymentRequired?: ComposerFlags["paymentRequired"];
     windowClosed?: ComposerFlags["windowClosed"];
     readOnly?: ComposerFlags["readOnly"];
+    reconnectRequired?: ComposerFlags["reconnectRequired"];
   } = {};
   if (isPaymentRequiredFlagActive(row, flags.paymentRequired, updateCount)) next.paymentRequired = flags.paymentRequired;
   if (isWindowClosedFlagActive(row, flags.windowClosed)) next.windowClosed = flags.windowClosed;
   if (isReadOnlyFlagActive(row, flags.readOnly, updateCount)) next.readOnly = flags.readOnly;
+  if (isReconnectRequiredFlagActive(row, flags.reconnectRequired, updateCount)) next.reconnectRequired = flags.reconnectRequired;
   return next;
 }
 
@@ -111,6 +130,8 @@ export function composerState(
   if (row.readOnly || row.channel.status === "Disconnected" || isReadOnlyFlagActive(row, flags.readOnly, updateCount))
     return { kind: "readOnly" };
   if (row.assignee && !row.assignedToMe) return { kind: "takenByOther", name: row.assignee.name };
+  if (row.channel.status === "ReconnectRequired" || isReconnectRequiredFlagActive(row, flags.reconnectRequired, updateCount))
+    return { kind: "reconnectRequired" };
   if (isPaymentRequiredFlagActive(row, flags.paymentRequired, updateCount))
     return { kind: "paymentRequired", reason: "freeLimit" };
   if (isWindowClosedFlagActive(row, flags.windowClosed) || !row.windowOpenUntilUtc || isPast(row.windowOpenUntilUtc))

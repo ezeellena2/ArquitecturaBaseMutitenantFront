@@ -2,6 +2,14 @@
   "WhatsAppNumberStatus": {
     "Connected": "Connected",
     "PaymentMissing": "Missing payment method",
+    "ReconnectRequired": "Reconnect required",
+    "Restricted": "Restricted by Meta",
     "Disconnected": "Disconnected"
+  },
+  "WhatsAppQualityRating": {
+    "Unknown": "Unknown",
+    "Green": "High",
+    "Yellow": "Medium",
+    "Red": "Low"
   }
 }

@@ -5,13 +5,36 @@ import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
 import { asPhone, cardData } from "@/test/utils/phone";
 import { mountWhatsApp, whatsappMember, whatsappOwner } from "../../test/support";
+import type { WhatsAppBroadcastPauseReason, WhatsAppBroadcastResponse } from "../../api/types";
 import { frameHandlers, paged, scheduled, sent } from "../test/fixtures";
 
 beforeAll(async () => { await import("./BroadcastsPage"); await import("./BroadcastPage"); });
 beforeEach(() => frameHandlers());
 afterEach(() => vi.unstubAllGlobals());
 
-const list = (items = [sent, scheduled], programmed = 1) => ({ broadcasts: paged(items), scheduled: programmed });
+const list = (items = [sent, scheduled], programmed = 1, pausedCount = 0) => ({ broadcasts: paged(items), scheduled: programmed, paused: pausedCount });
+const pausedBroadcast = (
+  reason: WhatsAppBroadcastPauseReason = "ChannelReconnectRequired",
+  canResume = false,
+  restrictedUntilUtc: string | null = null,
+): WhatsAppBroadcastResponse => ({
+  ...sent,
+  id: "broadcast-paused",
+  name: "Promo de fin de año",
+  status: "Paused",
+  recipients: 124,
+  sent: 40,
+  delivered: 40,
+  read: 12,
+  version: 9,
+  pause: {
+    reason,
+    channelNumber: "+5493515550200",
+    canResume,
+    restrictedUntilUtc,
+    pausedAtUtc: "2026-11-28T17:30:00Z",
+  },
+});
 
 describe("Difusiones", () => {
   it("muestra cuántas hay y cuántas están programadas, con la plantilla, a quiénes y sus resultados", async () => {
@@ -101,6 +124,108 @@ describe("Difusiones", () => {
     expect(row.closest("li")!.textContent).not.toContain("·");
     expect(screen.getByRole("link", { name: "Nueva difusión" })).toHaveAttribute("href", "/org/whatsapp/difusiones/nueva");
     await waitFor(() => expect(screen.queryByText(/programada/)).not.toBeInTheDocument());
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it.each([
+    ["ChannelReconnectRequired", null, "0351 15-555-0200 necesita reconectarse"],
+    ["ChannelPaymentMissing", null, "0351 15-555-0200 no tiene medio de pago en Meta"],
+    ["ChannelRestricted", "2026-12-05T12:00:00Z", "Meta restringió 0351 15-555-0200 hasta el 05/12/2026"],
+    ["ChannelRestricted", null, "Meta restringió 0351 15-555-0200"],
+    ["ChannelUnavailable", null, "El número dejó de estar disponible"],
+  ] as const)("difusión pausada: muestra entregados/leídos, resumen, filtro Paused y PausedBroadcastDialog (%s)", async (reason, until, expectedReason) => {
+    const item = pausedBroadcast(reason, false, until);
+    const requests: URL[] = [];
+    server.use(http.get("/api/organization/whatsapp/broadcasts", ({ request }) => {
+      requests.push(new URL(request.url));
+      return HttpResponse.json(list([item], 0, 1));
+    }));
+    const { container, router, user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/difusiones");
+    expect(await screen.findByText("1 pausada")).toBeVisible();
+    const row = screen.getByRole("link", { name: "Promo de fin de año" }).closest("tr")!;
+    const headers = screen.getAllByRole("columnheader").map((header) => header.textContent);
+    expect(within(row).getAllByRole("cell")[headers.indexOf("Entregados")]).toHaveTextContent("40");
+    expect(within(row).getAllByRole("cell")[headers.indexOf("Leídos")]).toHaveTextContent("12");
+
+    await user.click(within(row).getByRole("button", { name: "Por qué está pausada" }));
+    const dialog = await screen.findByRole("dialog", { name: "«Promo de fin de año» está pausada" });
+    expect(within(dialog).getByText(expectedReason)).toBeVisible();
+    expect(within(dialog).getByText("Salieron 40 de 124. El resto espera a que la reanudes.")).toBeVisible();
+    expect(await axe(container)).toHaveNoViolations();
+    await user.click(within(dialog).getByRole("button", { name: "Entendido" }));
+
+    screen.getByRole("button", { name: "Estado: todos" }).focus();
+    await user.keyboard("{Enter}");
+    await user.click(await screen.findByRole("option", { name: "Pausada" }));
+    await waitFor(() => expect(router.state.location.search).toContain("status=Paused"));
+    await waitFor(() => expect(requests.at(-1)?.searchParams.get("status")).toBe("Paused"));
+  });
+
+  it("en pausada: Reanudar apagado muestra disabledReason; habilitado reanuda idempotente; Cancelar informa faltantes", async () => {
+    const blocked = pausedBroadcast("ChannelReconnectRequired", false);
+    const ready = pausedBroadcast("ChannelReconnectRequired", true);
+    let current = blocked;
+    const resumed: { body: unknown; key: string | null }[] = [];
+    const cancelled: unknown[] = [];
+    server.use(
+      http.get("/api/organization/whatsapp/broadcasts", () => HttpResponse.json(list([current], 0, 1))),
+      http.post("/api/organization/whatsapp/broadcasts/broadcast-paused/resume", async ({ request }) => {
+        resumed.push({ body: await request.json(), key: request.headers.get("Idempotency-Key") });
+        current = { ...ready, status: "Sending", pause: null, version: 10 };
+        return HttpResponse.json(current);
+      }),
+      http.post("/api/organization/whatsapp/broadcasts/broadcast-paused/cancel", async ({ request }) => {
+        cancelled.push(await request.json());
+        return HttpResponse.json({ ...ready, status: "Cancelled", pause: null, version: 10 });
+      }),
+    );
+    const { container, user, client } = mountWhatsApp(whatsappOwner, "/org/whatsapp/difusiones");
+    (await screen.findByRole("button", { name: "Acciones de Promo de fin de año" })).focus();
+    await user.keyboard("{Enter}");
+    const menuBlocked = await screen.findByRole("menu");
+    const resumeDisabled = within(menuBlocked).getByRole("menuitem", { name: "Reanudar" });
+    expect(resumeDisabled).toHaveAttribute("aria-disabled", "true");
+    expect(resumeDisabled).toHaveAccessibleDescription("0351 15-555-0200 todavía necesita reconectarse.");
+    expect(within(menuBlocked).getByRole("menuitem", { name: "Cancelar difusión" })).toBeVisible();
+    await user.keyboard("{Escape}");
+    if (screen.queryByRole("menu")) await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("menu")).not.toBeInTheDocument());
+
+    current = ready;
+    await client.invalidateQueries();
+    (await screen.findByRole("button", { name: "Acciones de Promo de fin de año" })).focus();
+    await user.keyboard("{Enter}");
+    await waitFor(() => expect(screen.getByRole("menuitem", { name: "Reanudar" })).not.toHaveAttribute("aria-disabled", "true"));
+    await user.click(screen.getByRole("menuitem", { name: "Reanudar" }));
+    expect(await screen.findByText("«Promo de fin de año» sigue enviándose.")).toBeVisible();
+    expect(resumed).toHaveLength(1);
+    expect(resumed[0]?.body).toEqual({ version: 9 });
+    expect(resumed[0]?.key).toBeTruthy();
+
+    current = ready;
+    await client.invalidateQueries();
+    screen.getByRole("button", { name: "Acciones de Promo de fin de año" }).focus();
+    await user.keyboard("{Enter}");
+    await user.click(await screen.findByRole("menuitem", { name: "Cancelar difusión" }));
+    const cancelDialog = await screen.findByRole("dialog", { name: "¿Cancelar «Promo de fin de año»?" });
+    expect(within(cancelDialog).getByText("No se va a mandar a los 84 contactos que faltan. Podés duplicarla para programarla de nuevo.")).toBeVisible();
+    expect(await axe(container)).toHaveNoViolations();
+    await user.click(within(cancelDialog).getByRole("button", { name: "Cancelar difusión" }));
+    expect(await screen.findByText("Cancelamos «Promo de fin de año».")).toBeVisible();
+    expect(cancelled).toEqual([{ version: 9 }]);
+  });
+
+  it("a 390 px una difusión pausada muestra Pausada, ⓘ y acciones móviles con vitest-axe", async () => {
+    asPhone();
+    const item = pausedBroadcast("ChannelPaymentMissing", true);
+    server.use(http.get("/api/organization/whatsapp/broadcasts", () => HttpResponse.json(list([item], 0, 1))));
+    const { container, user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/difusiones");
+    const row = (await screen.findByRole("link", { name: /Promo de fin de año/ })).closest("li")!;
+    expect(within(row).getByText("Pausada")).toBeVisible();
+    expect(within(row).getByRole("button", { name: "Por qué está pausada" })).toBeVisible();
+    await user.click(within(row).getByRole("button", { name: "Por qué está pausada" }));
+    const dialog = await screen.findByRole("dialog", { name: "«Promo de fin de año» está pausada" });
+    expect(within(dialog).getByText("Después, tocá la difusión y elegí «Reanudar»")).toBeVisible();
     expect(await axe(container)).toHaveNoViolations();
   });
 });

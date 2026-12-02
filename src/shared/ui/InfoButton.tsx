@@ -14,7 +14,7 @@ const tones = {
 /// pinte del color de su aviso.
 export function InfoButton({ label, onClick, tone = "danger" }: { label: string; onClick: () => void; tone?: keyof typeof tones }) {
   return <button type="button" aria-label={label} title={label} onClick={onClick}
-    className={cn("inline-flex size-6 shrink-0 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-[var(--foco)]", tones[tone])}>
+    className={cn("relative z-10 inline-flex size-6 shrink-0 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-[var(--foco)]", tones[tone])}>
     <Info aria-hidden="true" className="size-4" />
   </button>;
 }

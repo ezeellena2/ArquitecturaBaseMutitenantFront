@@ -686,6 +686,61 @@ describe("Chats de la organización", () => {
     release();
     expect(await within(ul).findByText("Juan Pérez")).toBeVisible();
   });
+
+  it("con el canal en ReconnectRequired muestra «Número para reconectar», conserva notas internas, avisa en diálogo y recupera al reconectarse", async () => {
+    let current = row();
+    inbox(current);
+    server.use(
+      http.get(`${org}/:inbox/conversations`, () => HttpResponse.json(list([current]))),
+      http.get(`${org}/:inbox/conversations/:id`, () => HttpResponse.json(detail(current))),
+      http.post(`${org}/customers/conversations/c-martina/messages`, () => {
+        current = row({ channel: { id: "number-delta", displayNumber: "+5493515550200", status: "ReconnectRequired" } });
+        return HttpResponse.json({ code: "WhatsApp.Conversation.ReconnectRequired" }, { status: 409 });
+      }),
+    );
+    const { container, user, client } = mountWhatsApp(whatsappOwner, "/org/whatsapp/chats");
+    await user.type(await screen.findByRole("textbox", { name: "Mensaje" }), "Hola{Enter}");
+    expect(await screen.findByText("Número para reconectar")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Nota interna" })).toBeVisible();
+    expect(await axe(container)).toHaveNoViolations();
+
+    await user.click(screen.getByRole("button", { name: "Qué significa" }));
+    const notice = await screen.findByRole("dialog", { name: "No se puede responder a Martina López" });
+    expect(within(notice).getByText((_, node) => node?.tagName === "STRONG" && node.textContent === "0351 15-555-0200 necesita reconectarse")).toBeVisible();
+    expect(within(notice).getByText("Meta dejó de aceptar su permiso. Los mensajes siguen llegando")).toBeVisible();
+    await user.click(within(notice).getByRole("button", { name: "Entendido" }));
+
+    current = row({ channel: { id: "number-delta", displayNumber: "+5493515550200", status: "Connected" } });
+    await client.invalidateQueries();
+    expect(await screen.findByRole("textbox", { name: "Mensaje" })).toHaveValue("Hola");
+  });
+
+  it("TemplateDialog muestra restricción con fecha (y respaldo sin fecha) en 409 WhatsApp.Conversation.NumberRestricted", async () => {
+    inbox(row({ windowOpenUntilUtc: closed }));
+    const option: WhatsAppTemplateOptionResponse = { templateId: "t-pedido", name: "Pedido listo", category: "Utility",
+      body: "Hola {{1}}.", variables: ["Nombre"], estimatedCost: { amount: 10, currency: "ARS" } };
+    const responses = [
+      HttpResponse.json({ code: "WhatsApp.Conversation.NumberRestricted", restrictedUntilUtc: "2026-12-05T12:00:00Z" }, { status: 409 }),
+      HttpResponse.json({ code: "WhatsApp.Conversation.NumberRestricted", restrictedUntilUtc: null }, { status: 409 }),
+    ];
+    server.use(
+      http.get(`${org}/customers/conversations/c-martina/template-options`, () => HttpResponse.json(paged([option]))),
+      http.post(`${org}/customers/conversations/c-martina/templates`, () => responses.shift()),
+    );
+    const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/chats");
+    await user.click(await screen.findByRole("button", { name: "Elegir plantilla" }));
+    const dialog = await screen.findByRole("dialog", { name: "Mandar plantilla a Martina López" });
+    await user.click(within(dialog).getByRole("button", { name: pickerName("Plantilla") }));
+    await user.click(await screen.findByRole("option", { name: /Pedido listo/ }));
+    await user.type(within(dialog).getByRole("textbox", { name: "Nombre" }), "Martina");
+
+    await user.click(within(dialog).getByRole("button", { name: "Mandar" }));
+    expect(await within(dialog).findByText("Meta restringió 0351 15-555-0200 hasta el 05/12/2026. No se pueden mandar plantillas.")).toBeVisible();
+    expect(await axe(dialog)).toHaveNoViolations();
+
+    await user.click(within(dialog).getByRole("button", { name: "Mandar" }));
+    expect(await within(dialog).findByText("Meta restringió 0351 15-555-0200. No se pueden mandar plantillas.")).toBeVisible();
+  });
 });
 
 describe("Consultas de Plataforma", () => {

@@ -24,10 +24,25 @@
       "numbers_other": "{{count}} numbers"
     },
     "pending": {
+      "numberReconnectRequired": {
+        "group": "Numbers to reconnect",
+        "state": "Reconnect required",
+        "action": "Reconnect"
+      },
+      "numberRestricted": {
+        "group": "Numbers restricted by Meta",
+        "state": "Restricted by Meta",
+        "action": "View"
+      },
       "numberPaymentMissing": {
         "group": "Numbers without a payment method",
         "state": "Payment method missing",
         "action": "Add"
+      },
+      "broadcastPaused": {
+        "group": "Paused broadcasts",
+        "state": "Paused",
+        "action": "View"
       }
     }
   },

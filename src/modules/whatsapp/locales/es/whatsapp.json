@@ -24,10 +24,25 @@
       "numbers_other": "{{count}} números"
     },
     "pending": {
+      "numberReconnectRequired": {
+        "group": "Números para reconectar",
+        "state": "Para reconectar",
+        "action": "Reconectar"
+      },
+      "numberRestricted": {
+        "group": "Números restringidos por Meta",
+        "state": "Restringido por Meta",
+        "action": "Ver"
+      },
       "numberPaymentMissing": {
         "group": "Números sin medio de pago",
         "state": "Falta medio de pago",
         "action": "Cargar"
+      },
+      "broadcastPaused": {
+        "group": "Difusiones pausadas",
+        "state": "Pausada",
+        "action": "Ver"
       }
     }
   },

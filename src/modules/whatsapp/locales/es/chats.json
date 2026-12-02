@@ -70,6 +70,7 @@
     "takenBy": "Lo atiende {{name}}",
     "windowClosed": "Pasaron 24 horas",
     "readOnly": "Número desconectado",
+    "reconnectRequired": "Número para reconectar",
     "paymentMissing": "Sin medio de pago",
     "whatItMeans": "Qué significa",
     "chooseTemplate": "Elegir plantilla"
@@ -88,6 +89,12 @@
       "reason": "<number></number> está desconectado",
       "detail": "Sus chats quedan para leer, sin responder",
       "step": "Pedile a quien administra WhatsApp que lo conecte de nuevo"
+    },
+    "reconnectRequired": {
+      "title": "No se puede responder a {{name}}",
+      "reason": "<number></number> necesita reconectarse",
+      "detail": "Meta dejó de aceptar su permiso. Los mensajes siguen llegando",
+      "step": "Pedile a quien administra WhatsApp que reconecte el número"
     },
     "payment": {
       "title": "No se puede responder a {{name}}",
@@ -123,7 +130,9 @@
     "estimatedCost": "Costo estimado:",
     "required": "Completá este dato.",
     "send": "Mandar",
-    "sending": "Mandando…"
+    "sending": "Mandando…",
+    "restrictedUntil": "Meta restringió {{number}} hasta el {{date}}. No se pueden mandar plantillas.",
+    "restricted": "Meta restringió {{number}}. No se pueden mandar plantillas."
   },
   "platform": {
     "title": "Consultas",

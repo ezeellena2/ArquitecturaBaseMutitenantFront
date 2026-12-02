@@ -3,6 +3,10 @@
   "summary": {
     "count_one": "{{value}} number",
     "count_other": "{{value}} numbers",
+    "reconnectRequired_one": "{{value}} to reconnect",
+    "reconnectRequired_other": "{{value}} to reconnect",
+    "restricted_one": "{{value}} restricted",
+    "restricted_other": "{{value}} restricted",
     "paymentMissing_one": "{{value}} without a payment method",
     "paymentMissing_other": "{{value}} without a payment method",
     "none": "No numbers",
@@ -13,6 +17,7 @@
     "number": "Number",
     "company": "Serves",
     "status": "Status",
+    "quality": "Quality",
     "month": "This month",
     "actions": "Actions",
     "verifiedName": "Verified name"
@@ -29,6 +34,7 @@
   "actions": {
     "connect": "Connect number",
     "connecting": "Connecting…",
+    "reconnect": "Reconnect",
     "changeCompany": "Change who it serves",
     "check": "Check payment method",
     "disconnect": "Disconnect"
@@ -44,7 +50,67 @@
     "company": "Serves",
     "continue": "Continue in Meta",
     "connected": "Number connected",
+    "reconnected": "{{number}} is connected again",
     "cancelled": "The number was not connected"
+  },
+  "select": {
+    "title": "Choose which number to connect",
+    "metaAccount": "Meta account",
+    "number": "Number",
+    "placeholder": "No number",
+    "alreadyConnected": "Already connected",
+    "confirm": "Connect",
+    "chooseFirst": "Choose a number"
+  },
+  "twoStep": {
+    "reason": "{{number}} has two-step verification enabled",
+    "reasonUnknown": "This number has two-step verification enabled",
+    "disable": "In your Meta WhatsApp Manager, turn off two-step verification for that number",
+    "retryReconnect": "Tap «Reconnect» again"
+  },
+  "reconnect": {
+    "title": "{{number}} needs to be reconnected",
+    "reason": "Meta stopped accepting permission for this number",
+    "detail": "Messages keep arriving, but you cannot reply or send broadcasts.",
+    "platformReason": "Meta stopped accepting permission for the platform number",
+    "platformDetail": "Codes and notices go out only by email. Inquiries keep arriving, but you cannot reply",
+    "steps": {
+      "tap": "Tap «Reconnect»",
+      "signIn": "In the Meta window, sign in with the account that manages this number",
+      "accept": "Accept permissions: the number keeps its bot and chats"
+    },
+    "action": "Reconnect",
+    "reconnecting": "Reconnecting…",
+    "mismatch": {
+      "title": "Could not reconnect",
+      "reason": "You chose a different number in the Meta window",
+      "detail": "You chose {{selected}} and this one is {{expected}}.",
+      "again": "Tap «Reconnect» again",
+      "choose": "In the Meta window, choose {{expected}}"
+    }
+  },
+  "restricted": {
+    "title": "Meta restricted {{number}}",
+    "reasonUntil": "It cannot send templates or broadcasts until {{date}}",
+    "reasonPermanent": "It cannot send templates or broadcasts",
+    "detail": "Broadcasts from this number remain paused. Replies to incoming messages continue.",
+    "steps": {
+      "manager": "Go to your Meta WhatsApp Manager to see the reason",
+      "review": "If you disagree, request a review from there",
+      "resume": "When it ends, resume the paused broadcasts"
+    },
+    "goToMeta": "Go to Meta"
+  },
+  "quality": {
+    "low": {
+      "title": "{{number}} has low quality",
+      "reason": "Many people blocked or reported its messages in the last 7 days",
+      "detail": "If this continues, Meta may restrict the number.",
+      "steps": {
+        "accepting": "Send broadcasts only to people who accept promotions",
+        "fewer": "Send fewer broadcasts for a few days"
+      }
+    }
   },
   "metaWindow": {
     "open": "Meta window open",
@@ -97,6 +163,7 @@
     "consultationsOff": "Inquiries turned off",
     "empty": "No number is connected yet",
     "whyNoMessages": "Why it cannot send messages",
+    "whyReconnect": "Why it needs reconnecting",
     "paymentTitle": "{{number}} cannot send messages",
     "paymentDetail": "Codes and notices go out only by email",
     "paymentDetailConsultations": "Codes and notices go out only by email. Inquiries continue up to {{free}} a month",

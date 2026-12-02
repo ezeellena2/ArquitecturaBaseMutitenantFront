@@ -3,6 +3,10 @@
   "summary": {
     "count_one": "{{value}} número",
     "count_other": "{{value}} números",
+    "reconnectRequired_one": "{{value}} para reconectar",
+    "reconnectRequired_other": "{{value}} para reconectar",
+    "restricted_one": "{{value}} restringido",
+    "restricted_other": "{{value}} restringidos",
     "paymentMissing_one": "{{value}} sin medio de pago",
     "paymentMissing_other": "{{value}} sin medio de pago",
     "none": "Sin números",
@@ -13,6 +17,7 @@
     "number": "Número",
     "company": "Atiende a",
     "status": "Estado",
+    "quality": "Calidad",
     "month": "Este mes",
     "actions": "Acciones",
     "verifiedName": "Nombre verificado"
@@ -29,6 +34,7 @@
   "actions": {
     "connect": "Conectar número",
     "connecting": "Conectando…",
+    "reconnect": "Reconectar",
     "changeCompany": "Cambiar a quién atiende",
     "check": "Comprobar medio de pago",
     "disconnect": "Desconectar"
@@ -44,7 +50,67 @@
     "company": "Atiende a",
     "continue": "Seguir en Meta",
     "connected": "Número conectado",
+    "reconnected": "{{number}} está conectado de nuevo",
     "cancelled": "No se conectó el número"
+  },
+  "select": {
+    "title": "Elegí qué número conectar",
+    "metaAccount": "Cuenta de Meta",
+    "number": "Número",
+    "placeholder": "Sin número",
+    "alreadyConnected": "Ya está conectado",
+    "confirm": "Conectar",
+    "chooseFirst": "Elegí un número"
+  },
+  "twoStep": {
+    "reason": "{{number}} tiene la verificación en dos pasos",
+    "reasonUnknown": "Este número tiene la verificación en dos pasos",
+    "disable": "En tu WhatsApp Manager de Meta, desactivá la verificación en dos pasos de ese número",
+    "retryReconnect": "Volvé a tocar «Reconectar»"
+  },
+  "reconnect": {
+    "title": "{{number}} necesita reconectarse",
+    "reason": "Meta dejó de aceptar el permiso de este número",
+    "detail": "Los mensajes siguen llegando, pero no se puede responder ni mandar difusiones.",
+    "platformReason": "Meta dejó de aceptar el permiso del número de la plataforma",
+    "platformDetail": "Los códigos y los avisos salen solo por correo. Las consultas siguen llegando, pero no se pueden responder",
+    "steps": {
+      "tap": "Tocá «Reconectar»",
+      "signIn": "En la ventana de Meta, entrá con la cuenta que administra este número",
+      "accept": "Aceptá los permisos: el número sigue con su bot y sus chats"
+    },
+    "action": "Reconectar",
+    "reconnecting": "Reconectando…",
+    "mismatch": {
+      "title": "No se pudo reconectar",
+      "reason": "Elegiste otro número en la ventana de Meta",
+      "detail": "Elegiste {{selected}} y este es {{expected}}.",
+      "again": "Tocá «Reconectar» otra vez",
+      "choose": "En la ventana de Meta, elegí {{expected}}"
+    }
+  },
+  "restricted": {
+    "title": "Meta restringió {{number}}",
+    "reasonUntil": "No puede mandar plantillas ni difusiones hasta el {{date}}",
+    "reasonPermanent": "No puede mandar plantillas ni difusiones",
+    "detail": "Las difusiones de este número quedan pausadas. Se puede responder a quien escribe.",
+    "steps": {
+      "manager": "Entrá a tu WhatsApp Manager de Meta para ver el motivo",
+      "review": "Si no estás de acuerdo, pedí una revisión desde ahí",
+      "resume": "Cuando termine, reanudá las difusiones pausadas"
+    },
+    "goToMeta": "Ir a Meta"
+  },
+  "quality": {
+    "low": {
+      "title": "La calidad de {{number}} es baja",
+      "reason": "Muchas personas bloquearon o reportaron sus mensajes en los últimos 7 días",
+      "detail": "Si sigue así, Meta puede restringir el número.",
+      "steps": {
+        "accepting": "Mandá difusiones solo a quienes aceptan promociones",
+        "fewer": "Mandá menos difusiones por unos días"
+      }
+    }
   },
   "metaWindow": {
     "open": "Ventana de Meta abierta",
@@ -97,6 +163,7 @@
     "consultationsOff": "Consultas apagadas",
     "empty": "Todavía no hay un número conectado",
     "whyNoMessages": "Por qué no puede mandar mensajes",
+    "whyReconnect": "Por qué necesita reconectarse",
     "paymentTitle": "{{number}} no puede mandar mensajes",
     "paymentDetail": "Los códigos y los avisos salen solo por correo",
     "paymentDetailConsultations": "Los códigos y los avisos salen solo por correo. Las consultas siguen hasta {{free}} por mes",
