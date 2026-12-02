@@ -117,6 +117,23 @@ describe("Nueva difusión", () => {
     expect(screen.getByRole("button", { name: pickerName("Destinatarios") })).toHaveAttribute("aria-invalid", "true");
   });
 
+  it("una plantilla que Meta pasó a Marketing sin el botón de baja: el rechazo del back queda en «Plantilla» (KAN-45)", async () => {
+    const detail = "Esa plantilla no sirve para difusiones: Meta la pasó a Marketing y no tiene el botón «No recibir más». Creá una plantilla de Marketing.";
+    server.use(http.post("/api/organization/whatsapp/broadcasts", () => HttpResponse.json(
+      { status: 409, code: "WhatsApp.Broadcast.TemplateWithoutUnsubscribe", detail, errors: { templateId: [detail] } }, { status: 409 })));
+    const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/difusiones/nueva");
+    fireEvent.change(await screen.findByLabelText(/^Nombre/, { selector: "input[name=name]" }), { target: { value: "Horario de fiestas" } });
+    await user.click(screen.getByRole("button", { name: pickerName("Plantilla") }));
+    await user.click(await screen.findByRole("option", { name: "Aviso de horario · Marketing" }));
+    fireEvent.change(await screen.findByLabelText(/^Nombre/, { selector: "input[name='variables.0']" }), { target: { value: "Martina" } });
+    await user.click(screen.getByRole("button", { name: "Mandar" }));
+    const dialog = await screen.findByRole("dialog", { name: "¿Mandar «Horario de fiestas»?" });
+    await user.click(within(dialog).getByRole("button", { name: "Mandar" }));
+    expect(await screen.findByText(detail)).toBeVisible();
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(screen.getByRole("button", { name: pickerName("Plantilla") })).toHaveAttribute("aria-invalid", "true");
+  });
+
   // Ninguna elección se descarta en silencio (162): cambiar la plantilla conserva lo escrito en las variables de cada una, y
   // «Una etiqueta» y «Programar» conservan la etiqueta y la fecha aunque se cambie de opción. Se manda solo lo elegido.
   describe("lo escrito de cada opción", () => {

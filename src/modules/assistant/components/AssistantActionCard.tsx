@@ -127,7 +127,7 @@ function OpenButton({ adapter, contract, proposal, label, phone }: { adapter: As
  */
 export function AssistantActionCard({ proposal: summary }: { proposal: MessageProposal }) {
   const { t, i18n } = useTranslation("assistant");
-  const phone = useMediaQuery("(max-width: 767px)");
+  const phone = useMediaQuery("(max-width: 767px)", { ignorePrint: true });
   const client = useQueryClient();
   const query = useAssistantProposalQuery(summary.id);
   const adapter = useAssistantActionAdapter(summary.action, summary.version);

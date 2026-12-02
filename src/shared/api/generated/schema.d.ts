@@ -158,7 +158,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Conflict; WhatsApp.Template.NotApproved; WhatsApp.Conversation.PaymentRequired; WhatsApp.Conversation.ReconnectRequired; WhatsApp.Conversation.NumberRestricted */
+                /** @description Conflict; WhatsApp.Template.NotApproved; WhatsApp.Broadcast.TemplateWithoutUnsubscribe; WhatsApp.Conversation.PaymentRequired; WhatsApp.Conversation.ReconnectRequired; WhatsApp.Conversation.NumberRestricted */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -570,7 +570,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description WhatsApp.Template.NotApproved; WhatsApp.Conversation.PaymentRequired; WhatsApp.Conversation.ReconnectRequired; WhatsApp.Conversation.NumberRestricted */
+                /** @description WhatsApp.Template.NotApproved; WhatsApp.Broadcast.TemplateWithoutUnsubscribe; WhatsApp.Conversation.PaymentRequired; WhatsApp.Conversation.ReconnectRequired; WhatsApp.Conversation.NumberRestricted */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -797,7 +797,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Conflict; WhatsApp.Broadcast.NotPaused; WhatsApp.Template.NotApproved; WhatsApp.Conversation.PaymentRequired; WhatsApp.Conversation.ReconnectRequired; WhatsApp.Conversation.NumberRestricted */
+                /** @description Conflict; WhatsApp.Broadcast.NotPaused; WhatsApp.Template.NotApproved; WhatsApp.Broadcast.TemplateWithoutUnsubscribe; WhatsApp.Conversation.PaymentRequired; WhatsApp.Conversation.ReconnectRequired; WhatsApp.Conversation.NumberRestricted */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -32729,8 +32729,8 @@ export interface components {
             presentationIssues: components["schemas"]["FormCatalogPresentationIssues"];
         };
         /**
-         * @description Una fila del listado. int? FormCatalogRow.OptionsCount: en uno a mano, todas sus opciones; en uno de miembros, los que cumplen los
-         *     filtros; en uno de contactos o que no se puede usar, `null`.
+         * @description Una fila del listado. int? FormCatalogRow.OptionsCount: en uno a mano, todas sus opciones, también las dadas de baja, aunque no se
+         *     pueda usar; en uno de miembros o de contactos, `null`: el listado no los cuenta.
          */
         FormCatalogRow: {
             /** Format: uuid */
@@ -35298,7 +35298,7 @@ export interface components {
             text?: null | string;
             mediaKind?: null | components["schemas"]["WhatsAppMediaKind"];
             status: components["schemas"]["WhatsAppChatMessageStatus"];
-            /** @description El texto del motivo de «No se pudo enviar», en la cultura pedida. El código guardado es uno de: WhatsApp.Send.NotAllowed, WhatsApp.Send.WindowClosed, WhatsApp.Send.Undeliverable, WhatsApp.Send.RateLimited, WhatsApp.Send.MarketingLimit, WhatsApp.Send.TokenInvalid, WhatsApp.Send.PermissionMissing, WhatsApp.Send.Unavailable, WhatsApp.Send.Rejected, WhatsApp.Send.ReadOnly, WhatsApp.Send.PaymentRequired. */
+            /** @description El texto del motivo de «No se pudo enviar», en la cultura pedida. El código guardado es uno de: WhatsApp.Send.NotAllowed, WhatsApp.Send.WindowClosed, WhatsApp.Send.Undeliverable, WhatsApp.Send.RateLimited, WhatsApp.Send.MarketingLimit, WhatsApp.Send.TokenInvalid, WhatsApp.Send.PermissionMissing, WhatsApp.Send.Unavailable, WhatsApp.Send.Rejected, WhatsApp.Send.ReadOnly, WhatsApp.Send.PaymentRequired, WhatsApp.Send.FailedAfterAccepted. */
             failureReason?: null | string;
             /** Format: date-time */
             createdAtUtc: string;

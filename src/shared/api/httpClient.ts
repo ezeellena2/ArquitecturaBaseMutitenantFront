@@ -69,8 +69,9 @@ function isAbortError(error: unknown): boolean {
   return error instanceof Error && error.name === "AbortError";
 }
 
-// Cancela solo la espera de este caller; la renovación compartida sigue para los demás.
-function waitForRenewal(pending: Promise<string | undefined>, signal?: AbortSignal | null): Promise<string | undefined> {
+// Corta solo la espera de este caller: una renovación compartida sigue para los demás, y un cuerpo colgado deja de
+// esperarse aunque el stream no se entere del abort.
+function untilAborted<T>(pending: Promise<T>, signal?: AbortSignal | null): Promise<T> {
   signal?.throwIfAborted();
   if (!signal) return pending;
   return new Promise((resolve, reject) => {
@@ -155,7 +156,7 @@ async function send(
   try {
     const response = await fetch(path, { ...init, headers, signal: controller.signal });
     synchronizeServerClock(response.headers.get("date"));
-    return response;
+    return await readWithin(response, controller.signal);
   } catch (error) {
     callerSignal?.throwIfAborted();
     if (timedOut) throw ApiError.network();
@@ -164,6 +165,16 @@ async function send(
     clearTimeout(timer);
     callerSignal?.removeEventListener("abort", onCallerAbort);
   }
+}
+
+// KAN-97: el plazo cubre también el cuerpo. Si se cortara al llegar los encabezados, un servidor que deja colgado el
+// cuerpo dejaría el pedido esperando para siempre; por eso se lee entero acá, con el plazo corriendo, y sigue como una
+// respuesta ya leída (con el mismo estado y los mismos encabezados).
+async function readWithin(response: Response, signal: AbortSignal): Promise<Response> {
+  if (response.body === null) return response;
+  signal.throwIfAborted();
+  const body = await untilAborted(response.arrayBuffer(), signal);
+  return new Response(body, { status: response.status, statusText: response.statusText, headers: response.headers });
 }
 
 async function receive(
@@ -187,7 +198,7 @@ async function receive(
   if (response.status === 401 && token && options.renewAccessToken && notifiedExpiredToken !== token) {
     let renewedToken: string | undefined;
     try {
-      renewedToken = await waitForRenewal(currentOrRenewedToken(token, options.renewAccessToken), init.signal);
+      renewedToken = await untilAborted(currentOrRenewedToken(token, options.renewAccessToken), init.signal);
     } catch (error) {
       init.signal?.throwIfAborted();
       if (isAbortError(error)) throw error;

@@ -28,7 +28,7 @@ export function BottomNavBadge({ count }: { count: number }) {
 // Tableros M-* (.ap-nav): hasta cuatro secciones y «Más». La elegida, en verde sobre una píldora clara.
 export function BottomNav({ label, items }: { label: string; items: readonly BottomNavItem[] }) {
   return <nav aria-label={label} data-slot="bottom-nav" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(min-content, 1fr))` }}
-    className="grid shrink-0 border-t border-[var(--borde)] bg-[var(--superficie)] px-1 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]">
+    className="grid shrink-0 border-t border-[var(--borde)] bg-[var(--superficie)] px-1 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] print:hidden">
     {items.map((item) => {
       return <Link key={item.key} to={item.to} aria-current={item.active ? "page" : undefined}
         className={cn("flex flex-col items-center gap-1 text-[0.71875rem] font-medium text-[var(--t2)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]", item.active && "font-semibold text-[var(--marca-tx)]")}>
