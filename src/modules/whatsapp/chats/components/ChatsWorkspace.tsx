@@ -1,5 +1,5 @@
 import { keepPreviousData, useQueryClient } from "@tanstack/react-query";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate, useParams } from "react-router";
 import type { MeResponse } from "@/shared/api/types";
@@ -108,11 +108,29 @@ export function ChatsWorkspace({ me, variant }: { me: MeResponse; variant: Chats
 
   const title = t(platform ? "chats.platform.title" : "chats.title");
   const back = { to: `${basePath}${location.search}`, label: t(platform ? "chats.platform.back" : "chats.back") };
+  const [autoSelection, setAutoSelection] = useState<{ scopeKey: string; listKey: string; id: string } | null>(null);
+  const rows = list.items;
+  // Sin conversación en la URL (escritorio), se fija la elegida inicialmente mientras siga en la bandeja (KAN-282).
+  const currentAuto = phone || conversationId || !data
+    ? null
+    : list.isPlaceholderData
+      ? (autoSelection?.scopeKey === listScopeKey ? autoSelection : null)
+      : {
+          scopeKey: listScopeKey,
+          listKey,
+          id: autoSelection && autoSelection.listKey === listKey && rows.some((row) => row.id === autoSelection.id)
+            ? autoSelection.id
+            : rows[0]?.id ?? "",
+        };
+  const nextAutoSelection = currentAuto?.id ? currentAuto : null;
+  if (autoSelection?.scopeKey !== nextAutoSelection?.scopeKey || autoSelection?.listKey !== nextAutoSelection?.listKey || autoSelection?.id !== nextAutoSelection?.id) {
+    setAutoSelection(nextAutoSelection);
+  }
+
   if (phone && conversationId) return <ConversationView key={conversationId} scope={scope} id={conversationId} links={links} back={back} phone />;
 
   if (!data && list.isError) return <LoadErrorPage screen={title} onRetry={() => { void list.refetchFirst(); }} />;
-  const rows = list.items;
-  const selectedId = conversationId ?? (phone ? undefined : rows[0]?.id);
+  const selectedId = conversationId ?? nextAutoSelection?.id;
   // Los counts cuentan la bandeja entera, sin la búsqueda ni los filtros. Plataforma tiene una sola: todas las consultas
   // vienen en `customers` (`internal` llega en 0).
   const total = counts ? platform ? counts.customers : counts[inbox] : undefined;

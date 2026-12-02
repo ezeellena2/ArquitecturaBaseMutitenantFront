@@ -3,10 +3,12 @@ import { useTranslation } from "react-i18next";
 import { useFormat } from "@/shared/format/useFormat";
 import { toastWarning } from "@/shared/ui/sonner";
 import type { FormCatalogFieldType } from "../api/types";
+import { applySavedFieldIdentities } from "../lib/catalogDraft";
 import {
   catalogFieldLimits, checkCatalogFields, freeKey, keyFromName, newFieldDraft, rangeValueType, typedKey,
   type CatalogFieldDraft, type CatalogFieldErrors, type CatalogFieldsDraft,
 } from "../lib/catalogFields";
+import type { CatalogFieldsSync } from "./useCatalogDraft";
 
 /** Lo que se le cambia a un campo en el modal. */
 export type FieldPatch = Partial<Omit<CatalogFieldDraft, "localKey" | "id" | "valuesCount" | "errors">>;
@@ -35,10 +37,11 @@ export interface CatalogFieldEditing {
  * El estado del modal «Campos de …» (125): una copia de los campos que «Listo» deja en el catálogo, el campo elegido, la vista del
  * teléfono (la lista o el campo) y la pregunta de quitar uno guardado, con la confirmación de sus valores.
  */
-export function useCatalogFieldsDialog({ catalogId, value, removedKeys, readOnly, initialKey, onDone, onClose }: {
+export function useCatalogFieldsDialog({ catalogId, value, removedKeys, savedSync, readOnly, initialKey, onDone, onClose }: {
   catalogId: string | null;
   value: CatalogFieldsDraft;
   removedKeys: readonly string[];
+  savedSync?: CatalogFieldsSync | null;
   readOnly: boolean;
   initialKey?: string | null;
   onDone: (next: CatalogFieldsDraft) => void;
@@ -52,6 +55,52 @@ export function useCatalogFieldsDialog({ catalogId, value, removedKeys, readOnly
   const [phoneView, setPhoneView] = useState<"list" | "field">(initialKey || (!value.fields.length && !readOnly) ? "field" : "list");
   const [removing, setRemoving] = useState<CatalogFieldDraft | null>(null);
   const [confirmed, setConfirmed] = useState(false);
+  const [seenSyncRound, setSeenSyncRound] = useState(savedSync?.round ?? 0);
+  const [seenValue, setSeenValue] = useState(value);
+
+  // KAN-304: si entra un guardado mientras el modal está abierto, reconcilia los campos recién guardados con su `id` real.
+  if (savedSync && savedSync.round !== seenSyncRound) {
+    setSeenSyncRound(savedSync.round);
+    setSeenValue(value);
+    const byLocalId = new Map(savedSync.identities.map((entry) => [entry.localId, entry.fieldId]));
+    const nextDraft = applySavedFieldIdentities(draft, savedSync.sent, savedSync.identities, value.fields);
+    if (nextDraft !== draft) setDraft(nextDraft);
+    const mappedSelected = selectedKey ? byLocalId.get(selectedKey) : undefined;
+    if (mappedSelected) setSelectedKey(mappedSelected);
+    if (removing && !removing.id) {
+      const updated = nextDraft.fields.find((field) => field.id === byLocalId.get(removing.localKey));
+      if (updated) setRemoving(updated);
+    }
+  } else if (!savedSync && value !== seenValue) {
+    setSeenValue(value);
+    const knownSavedIds = new Set(seenValue.fields.flatMap((field) => field.id ? [field.id] : []));
+    const newlySavedByKey = new Map(value.fields
+      .filter((field): field is CatalogFieldDraft & { id: string } => field.id !== null && !knownSavedIds.has(field.id))
+      .map((field) => [field.key.trim().toLowerCase(), field]));
+    const savedById = new Map(value.fields.flatMap((field) => field.id ? [[field.id, field] as const] : []));
+    const remapped = new Map<string, string>();
+    const nextFields = draft.fields.map((field) => {
+      if (field.id) {
+        const latest = savedById.get(field.id);
+        return latest && latest.valuesCount !== field.valuesCount ? { ...field, valuesCount: latest.valuesCount } : field;
+      }
+      const match = newlySavedByKey.get(field.key.trim().toLowerCase());
+      if (!match) return field;
+      remapped.set(field.localKey, match.id);
+      return { ...field, id: match.id, localKey: match.id, key: match.key, keyEdited: true, valuesCount: match.valuesCount };
+    });
+    const activeConfirmed = new Set(value.confirmedRemovals);
+    const prunedConfirmed = draft.confirmedRemovals.filter((id) => activeConfirmed.has(id) || savedById.has(id));
+    if (remapped.size || prunedConfirmed.length !== draft.confirmedRemovals.length || nextFields.some((field, i) => field !== draft.fields[i])) {
+      setDraft({ fields: nextFields, confirmedRemovals: prunedConfirmed });
+      const mappedSelected = selectedKey ? remapped.get(selectedKey) : undefined;
+      if (mappedSelected) setSelectedKey(mappedSelected);
+      if (removing && !removing.id) {
+        const updated = nextFields.find((field) => field.id === remapped.get(removing.localKey));
+        if (updated) setRemoving(updated);
+      }
+    }
+  }
   // «Agregar campo» lleva el foco al nombre del nuevo, como al abrir.
   const [focusRequest, setFocusRequest] = useState(0);
   // «Listo» con un error lleva el foco al primer control inválido del campo elegido (`KAN-181`).

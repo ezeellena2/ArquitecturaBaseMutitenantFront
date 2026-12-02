@@ -367,6 +367,11 @@
         "ambiguous": "«{{value}}» se lee de dos formas. Escribí {{a}} o {{b}}.",
         "ambiguousPlain": "«{{value}}» se lee de dos formas.",
         "required": "Falta el dato.",
+        "fieldInvalid": {
+          "YesNo": "Escribí «Sí» o «No».",
+          "Catalog": "Elegí una opción activa del catálogo.",
+          "other": "El valor no corresponde al campo."
+        },
         "other": "No se puede importar."
       },
       "beforeApplying": "Antes de aplicar",

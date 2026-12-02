@@ -26,6 +26,36 @@ export interface RowAction {
   disabledReason?: string;
 }
 
+/**
+ * Una opción del menú ⋮ en la compu: apagada (`disabledReason`) sigue en el recorrido del teclado con `aria-disabled` y
+ * `aria-describedby`, en gris (aunque sea de peligro) y con su motivo en un tooltip que el clic, el toque, Enter o
+ * Espacio abren sin ejecutar ni cerrar el menú («Criterio · Menús», 116 y 211).
+ */
+export function ActionMenuItem({ id, label, accessibleName, icon: Icon, destructive = false, disabledReason, onSelect }: {
+  id: string;
+  label: string;
+  accessibleName?: string;
+  icon?: ComponentType<{ className?: string }>;
+  destructive?: boolean;
+  disabledReason?: string;
+  onSelect: () => void;
+}) {
+  const off = disabledReason !== undefined;
+  const content = Icon
+    ? <span className="inline-flex items-center gap-2"><Icon className={cn("size-4", destructive && !off ? "text-current" : "text-[var(--t3)]")} />{label}</span>
+    : label;
+  const item = (
+    <DropdownMenuItem aria-label={accessibleName} variant={destructive && !off ? "destructive" : "default"}
+      aria-disabled={off || undefined} aria-describedby={off ? id : undefined}
+      className={off ? "text-[var(--t3)] focus:bg-transparent focus:text-[var(--t3)] [&_svg:not([class*='text-'])]:text-[var(--t3)]" : undefined}
+      onSelect={(event) => { if (off) event.preventDefault(); else onSelect(); }}>
+      {content}
+      {off ? <span id={id} hidden>{disabledReason}</span> : null}
+    </DropdownMenuItem>
+  );
+  return off ? <InformativeTooltip side="left" text={disabledReason}>{item}</InformativeTooltip> : item;
+}
+
 /// El nombre del disparador incluye el dato de la fila: "Acciones de Tomás Acosta".
 /// Las opciones sin permiso se omiten y las destructivas quedan separadas al final. En el teléfono, el ⋮ abre una hoja
 /// desde abajo con el dato de la fila (`title`, por ejemplo «Sofía Herrera») de título. Mientras una opción que va directo a
@@ -58,24 +88,6 @@ export function RowActions({ label, title, actions, pending = false }: { label: 
     {pending ? <ButtonRing /> : <MoreVerticalIcon className="size-4.5 max-md:size-5" />}
   </button>;
 
-  // Apagada, la opción sigue en el recorrido del teclado para que se lea su motivo, pero no hace nada ni cierra el menú.
-  // «Criterio · Menús» (116 y 211): gris y sin texto debajo; el motivo va en su tooltip, que también abren el clic, Enter o
-  // Espacio, y es su descripción.
-  const menuItem = (action: RowAction, id: string, danger: boolean) => {
-    const Icon = action.icon;
-    const off = action.disabledReason !== undefined;
-    const item = (
-      <DropdownMenuItem key={id} aria-label={action.accessibleName} variant={danger && !off ? "destructive" : "default"}
-        aria-disabled={off || undefined} aria-describedby={off ? id : undefined}
-        className={off ? "text-[var(--t3)] focus:bg-transparent focus:text-[var(--t3)] [&_svg:not([class*='text-'])]:text-[var(--t3)]" : undefined}
-        onSelect={(event) => { if (off) event.preventDefault(); else action.onSelect(trigger.current); }}>
-        <span className="inline-flex items-center gap-2"><Icon className={cn("size-4", danger && !off ? "text-current" : "text-[var(--t3)]")} />{action.label}</span>
-        {off ? <span id={id} hidden>{action.disabledReason}</span> : null}
-      </DropdownMenuItem>
-    );
-    return off ? <InformativeTooltip key={id} side="left" text={action.disabledReason}>{item}</InformativeTooltip> : item;
-  };
-
   if (phone) return <>
     {button}
     <PhoneActionsSheet open={sheetOpen} onOpenChange={setSheetOpen} label={label} title={title ?? label} regular={regular} destructive={destructive} reasonId={reasonId}
@@ -86,9 +98,11 @@ export function RowActions({ label, title, actions, pending = false }: { label: 
     <DropdownMenu open={menuOpen && !pending} onOpenChange={(open) => setMenuOpen(open && !pending)}>
       <DropdownMenuTrigger asChild>{button}</DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        {regular.map((action, index) => menuItem(action, `${reasonId}-r${index}`, false))}
+        {regular.map((action, index) => <ActionMenuItem key={`${reasonId}-r${index}`} id={`${reasonId}-r${index}`} label={action.label}
+          accessibleName={action.accessibleName} icon={action.icon} disabledReason={action.disabledReason} onSelect={() => action.onSelect(trigger.current)} />)}
         {regular.length > 0 && destructive.length > 0 ? <DropdownMenuSeparator /> : null}
-        {destructive.map((action, index) => menuItem(action, `${reasonId}-d${index}`, true))}
+        {destructive.map((action, index) => <ActionMenuItem key={`${reasonId}-d${index}`} id={`${reasonId}-d${index}`} label={action.label}
+          accessibleName={action.accessibleName} icon={action.icon} destructive disabledReason={action.disabledReason} onSelect={() => action.onSelect(trigger.current)} />)}
       </DropdownMenuContent>
     </DropdownMenu>
   );

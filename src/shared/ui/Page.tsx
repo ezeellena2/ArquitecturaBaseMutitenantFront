@@ -13,12 +13,11 @@ import { Button, ButtonRing } from "./button";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "./dropdown-menu";
 import { ChevronLeftIcon, MoreVerticalIcon } from "./icons";
-import { PhoneActionsSheet } from "./RowActions";
+import { ActionMenuItem, PhoneActionsSheet } from "./RowActions";
 import { TabCount, Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
 
 export interface PageOverflowAction {
@@ -32,14 +31,6 @@ export interface PageOverflowAction {
   hidden?: boolean;
   /** Por qué no se puede usar ahora: la opción va apagada, con el motivo en un tooltip, como en RowActions (116 y 211). */
   disabledReason?: string;
-}
-
-/** Una opción del ⋮ de la banda, con su ícono a la izquierda si lo tiene (como RowActions). */
-function OverflowLabel({ action }: { action: PageOverflowAction }): ReactNode {
-  const Icon = action.icon;
-  return Icon
-    ? <span className="inline-flex items-center gap-2"><Icon className={cn("size-4", action.destructive ? "text-current" : "text-[var(--t3)]")} />{action.label}</span>
-    : action.label;
 }
 
 /** Una opción del ⋮ como la pide la hoja del teléfono. */
@@ -182,16 +173,14 @@ export function Page({
   const phoneMoreLabel = moreActions?.label ?? t("page.moreActions");
   const destructiveActions = visibleMoreActions.filter((action) => action.destructive);
   const moreMenuItems = <>
-    {regularActions.map((action) => (
-      <DropdownMenuItem key={action.label} disabled={action.disabledReason !== undefined} title={action.disabledReason} onSelect={() => action.onSelect(moreTrigger.current)}>
-        <OverflowLabel action={action} />
-      </DropdownMenuItem>
+    {regularActions.map((action, index) => (
+      <ActionMenuItem key={action.label} id={`${moreSheetId}-r${index}`} label={action.label} icon={action.icon}
+        disabledReason={action.disabledReason} onSelect={() => action.onSelect(moreTrigger.current)} />
     ))}
     {regularActions.length > 0 && destructiveActions.length > 0 ? <DropdownMenuSeparator /> : null}
-    {destructiveActions.map((action) => (
-      <DropdownMenuItem key={action.label} variant="destructive" onSelect={() => action.onSelect(moreTrigger.current)}>
-        <OverflowLabel action={action} />
-      </DropdownMenuItem>
+    {destructiveActions.map((action, index) => (
+      <ActionMenuItem key={action.label} id={`${moreSheetId}-d${index}`} label={action.label} icon={action.icon}
+        destructive disabledReason={action.disabledReason} onSelect={() => action.onSelect(moreTrigger.current)} />
     ))}
   </>;
 

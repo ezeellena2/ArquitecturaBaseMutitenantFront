@@ -120,3 +120,41 @@ describe("useCatalogDraft, un rechazo sin fila a la vista", () => {
     expect(result.current.hiddenRowErrors).toBe(true);
   });
 });
+
+// KAN-290: al rechazar con `Forms.Catalog.FieldRemovalNotConfirmed`, `fields.{i}` indexa los activos guardados (leídos).
+describe("useCatalogDraft, quitar un campo sin confirmar (KAN-290)", () => {
+  const zona: FormCatalogFieldDetail = { id: "f-zona", key: "zona", name: "Zona", type: "Text", required: false, unique: false, isActive: true, valuesCount: 0 };
+  const conDosCampos: FormCatalogResponse = { ...proveedores, fields: [rubro, zona] };
+
+  it("identifica por su nombre real tanto al quitar el último campo como al quitar el primero", async () => {
+    const result = mount(conDosCampos);
+    await waitFor(() => expect(result.current.fields.fields).toHaveLength(2));
+
+    // Quita el último (`Zona`, índice 1).
+    act(() => result.current.setFields({ fields: [result.current.fields.fields[0]!], confirmedRemovals: [] }));
+    act(() => { result.current.buildRequest(3, true); });
+    act(() => result.current.applyServerErrors(new ApiError(400, {
+      code: "Forms.Catalog.FieldRemovalNotConfirmed",
+      detail: "Confirmá que quitás sus valores.",
+      errors: { "fields.1": ["Confirmá que quitás sus valores."] },
+    })));
+    expect(result.current.fieldIssue).toEqual({
+      localKey: "f-zona", fieldName: "Zona", part: "row", message: "Confirmá que quitás sus valores.", invalid: null,
+    });
+
+    // Quita el primero (`Rubro`, índice 0) y deja `Zona`.
+    act(() => result.current.reset());
+    await waitFor(() => expect(result.current.fields.fields).toHaveLength(2));
+    act(() => result.current.setFields({ fields: [result.current.fields.fields[1]!], confirmedRemovals: [] }));
+    act(() => { result.current.buildRequest(3, true); });
+    act(() => result.current.applyServerErrors(new ApiError(400, {
+      code: "Forms.Catalog.FieldRemovalNotConfirmed",
+      detail: "Confirmá que quitás sus valores.",
+      errors: { "fields.0": ["Confirmá que quitás sus valores."] },
+    })));
+    expect(result.current.fieldIssue).toEqual({
+      localKey: "f-rubro", fieldName: "Rubro", part: "row", message: "Confirmá que quitás sus valores.", invalid: null,
+    });
+    expect(result.current.fields.fields[0]?.errors).toBeUndefined();
+  });
+});

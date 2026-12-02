@@ -367,6 +367,11 @@
         "ambiguous": "“{{value}}” can be read two ways. Write {{a}} or {{b}}.",
         "ambiguousPlain": "“{{value}}” can be read two ways.",
         "required": "The value is missing.",
+        "fieldInvalid": {
+          "YesNo": "Enter “Yes” or “No”.",
+          "Catalog": "Choose an active option from the catalog.",
+          "other": "The value doesn't match the field."
+        },
         "other": "It can't be imported."
       },
       "beforeApplying": "Before applying",

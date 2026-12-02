@@ -758,6 +758,42 @@ describe("Chats de la organización", () => {
     await user.click(within(dialog).getByRole("button", { name: "Mandar" }));
     expect(await within(dialog).findByText("Meta restringió 0351 15-555-0200. No se pueden mandar plantillas.")).toBeVisible();
   });
+
+  // KAN-282: sin conversación en la dirección, una relectura donde otro cliente pasa primero no cambia el chat abierto ni borra el borrador.
+  it("en escritorio sin conversación en la URL, mantiene el chat inicial y su borrador aunque otro pase primero", async () => {
+    const martina = row();
+    const perez = row({
+      id: "c-perez", contactName: "Juan Pérez", contactId: "contact-perez",
+      lastMessagePreview: "Recién te escribo", lastMessageAtUtc: "2026-10-12T13:50:00Z",
+    });
+    let reordered = false;
+    let sentTo: string | null = null;
+    inbox(martina);
+    server.use(
+      http.get(`${org}/:inbox/conversations`, () => HttpResponse.json(list(reordered ? [perez, martina] : [martina, perez]))),
+      http.get(`${org}/:inbox/conversations/:id`, ({ params }) => HttpResponse.json(detail(params.id === "c-perez" ? perez : martina))),
+      http.post(`${org}/:inbox/conversations/:id/messages`, ({ params }) => {
+        sentTo = String(params.id);
+        return HttpResponse.json(message({ id: "m-sent", direction: "Outbound", text: "Te paso el total" }), { status: 201 });
+      }),
+    );
+
+    const { client, user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/chats");
+    const composer = await screen.findByRole("textbox", { name: "Mensaje" });
+    await user.type(composer, "Te paso el total");
+
+    reordered = true;
+    await client.invalidateQueries({ queryKey: ["whatsapp", "chats"] });
+
+    const ul = screen.getByRole("list", { name: "Conversaciones" });
+    await waitFor(() => expect(within(ul).getAllByRole("listitem")[0]).toHaveTextContent("Juan Pérez"));
+    expect(screen.getByRole("heading", { level: 2, name: "Martina López" })).toBeVisible();
+    expect(within(ul).getByRole("link", { current: "page" })).toHaveTextContent("Martina López");
+    expect(screen.getByRole("textbox", { name: "Mensaje" })).toHaveValue("Te paso el total");
+
+    await user.click(screen.getByRole("button", { name: "Enviar" }));
+    await waitFor(() => expect(sentTo).toBe("c-martina"));
+  });
 });
 
 describe("Consultas de Plataforma", () => {

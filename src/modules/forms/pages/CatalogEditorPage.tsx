@@ -71,7 +71,7 @@ const back = (t: (key: string) => string) => ({ to: catalogsPath, label: t("form
  * También va en la franja si una opción rechazada no está en la tabla (un borrado de una que ya no está), para no perderlo.
  */
 const shownInPlace = (error: unknown, editor: CatalogEditor) =>
-  !editor.hiddenRowErrors && catalogFieldErrors(error).some((item) => item.field !== "fields");
+  !editor.hiddenRowErrors && catalogFieldErrors(error).some((item) => item.field === "field" ? editor.fieldIssue !== null : item.field !== "fields");
 
 const noIssues: FormCatalogPresentationIssues = { count: 0, examples: [] };
 

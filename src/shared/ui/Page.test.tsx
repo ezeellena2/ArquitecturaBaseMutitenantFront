@@ -356,6 +356,70 @@ describe("Page", () => {
       expect((await screen.findByRole("menuitem", { name: "Reenviar invitación" })).querySelector("svg")).toHaveClass("size-4");
     });
 
+    // KAN-293 («Criterio · Menús», 116 y 211): una opción apagada del ⋮ de la banda (incluidas las destructivas) queda
+    // en gris, recorrible con teclado con `aria-disabled`/`aria-describedby`, con su motivo en un tooltip y sin ejecutarse.
+    it("en la compu, las opciones apagadas del ⋮ (normales y de peligro) se recorren con el teclado, muestran su tooltip y no corren", async () => {
+      const user = userEvent.setup();
+      const onRegular = vi.fn();
+      const onDestructive = vi.fn();
+      const regularReason = "Guardá los cambios antes de exportar.";
+      const destructiveReason = "Tiene opciones en uso.";
+      const { container } = renderWithProviders(<MemoryRouter><Page title="Proveedores" moreActions={{
+        label: "Acciones de Proveedores",
+        items: [
+          { label: "Editar nombre", icon: RotateIcon, onSelect: () => {} },
+          { label: "Exportar a Excel", icon: RotateIcon, disabledReason: regularReason, onSelect: onRegular },
+          { label: "Dar de baja", icon: CloseIcon, destructive: true, disabledReason: destructiveReason, onSelect: onDestructive },
+        ],
+      }}><p>{"datos"}</p></Page></MemoryRouter>);
+
+      const trigger = screen.getByRole("button", { name: "Acciones de Proveedores" });
+      trigger.focus();
+      await user.keyboard("{Enter}");
+
+      const exportItem = await screen.findByRole("menuitem", { name: "Exportar a Excel" });
+      const deactivateItem = screen.getByRole("menuitem", { name: "Dar de baja" });
+
+      expect(exportItem).toHaveAttribute("aria-disabled", "true");
+      expect(exportItem).not.toBeDisabled();
+      expect(exportItem).toHaveAccessibleDescription(regularReason);
+      expect(exportItem).toHaveClass("text-[var(--t3)]");
+      expect(screen.queryByText(regularReason)).not.toBeVisible();
+
+      expect(deactivateItem).toHaveAttribute("aria-disabled", "true");
+      expect(deactivateItem).not.toBeDisabled();
+      expect(deactivateItem).toHaveAccessibleDescription(destructiveReason);
+      expect(deactivateItem).toHaveAttribute("data-variant", "default");
+      expect(deactivateItem).toHaveClass("text-[var(--t3)]");
+      expect(deactivateItem.querySelector("svg")).toHaveClass("text-[var(--t3)]");
+      expect(screen.queryByText(destructiveReason)).not.toBeVisible();
+
+      expect(await axe(container.ownerDocument.body, { rules: { region: { enabled: false } } })).toHaveNoViolations();
+
+      // Las flechas recorren las opciones apagadas (normal y destructiva) y Enter/Espacio/clic abren su tooltip sin cerrar ni correr.
+      await user.keyboard("{ArrowDown}");
+      expect(exportItem).toHaveFocus();
+      await user.keyboard("{ArrowDown}");
+      expect(deactivateItem).toHaveFocus();
+
+      await user.keyboard("{Enter}");
+      expect(await screen.findByRole("tooltip")).toHaveTextContent(destructiveReason);
+      await user.keyboard("{Escape}");
+      expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+      await user.keyboard(" ");
+      expect(await screen.findByRole("tooltip")).toHaveTextContent(destructiveReason);
+      await user.keyboard("{Escape}");
+
+      await user.click(exportItem);
+      expect(await screen.findByRole("tooltip")).toHaveTextContent(regularReason);
+      await user.click(deactivateItem);
+      expect(await screen.findByRole("tooltip")).toHaveTextContent(destructiveReason);
+
+      expect(onRegular).not.toHaveBeenCalled();
+      expect(onDestructive).not.toHaveBeenCalled();
+      expect(deactivateItem).toBeVisible();
+    });
+
     // M-Configuracion y M-Rol (.ap-cuerpo): el cuerpo con margen va con 4 arriba, 20 a los costados y 14 entre bloques.
     it("en el teléfono, el cuerpo con margen va como el del tablero", () => {
       renderWithProviders(<AppChromeProvider value={{ phone: true, parent: null, subtitle: null, hideBottomNav: () => {} }}>

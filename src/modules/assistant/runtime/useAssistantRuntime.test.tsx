@@ -1345,4 +1345,77 @@ describe("sondeo incremental y espera creciente del runtime (KAN-30)", () => {
     });
     expect(getQueryDataSpy).not.toHaveBeenCalled();
   });
+
+  // KAN-292: una página previa que contiene una propuesta en «new» no se cierra hasta que deje de estarlo.
+  it("en una conversación de 2 páginas, relee la primera página tras un turno cuando tenía una propuesta «new» que pasa a «replaced» (KAN-292)", async () => {
+    const buildPage = (items: AssistantMessageResponse[], hasMore: boolean, nextCursor: string | undefined, version: number): AssistantConversationResponse => ({
+      conversation: { ...conversation().conversation, version },
+      messages: { items, hasMore, ...(nextCursor ? { nextCursor } : {}) },
+      activeTurnId: null,
+    });
+    const page1Initial: AssistantMessageResponse[] = [
+      ...Array.from({ length: 49 }, (_, i) => message(`p0-${i}`, i % 2 ? "assistant" : "user")),
+      {
+        ...message("p0-49", "assistant", "Complete", "Propuesta A"),
+        proposal: { id: "prop-a", kind: "action", action: "forms.catalogoptions.edit", version: 1, state: "new" },
+      },
+    ];
+    const page2Initial = [message("p1-0", "user"), message("p1-1", "assistant")];
+    let replaced = false;
+    const requestedCursors: string[] = [];
+    const live = stream();
+    const doneTurnB: AssistantTurnResultResponse = {
+      ...terminal,
+      turnId: "turn-b",
+      conversationVersion: 4,
+      message: {
+        ...message("p1-3", "assistant", "Complete", "Propuesta B"),
+        proposal: { id: "prop-b", kind: "action", action: "forms.catalogoptions.edit", version: 1, state: "new" },
+      },
+    };
+    const hook = setup(state, false, buildPage(page1Initial, true, "page-2", 3));
+    server.use(
+      http.get("/api/organization/assistant/conversations/chat", ({ request }) => {
+        const cursor = new URL(request.url).searchParams.get("cursor") ?? "root";
+        requestedCursors.push(cursor);
+        if (cursor === "root") {
+          const items = replaced
+            ? page1Initial.map((item) => item.id === "p0-49"
+              ? { ...item, proposal: { ...item.proposal!, state: "replaced" as const } }
+              : item)
+            : page1Initial;
+          return HttpResponse.json(buildPage(items, true, "page-2", replaced ? 4 : 3));
+        }
+        return HttpResponse.json(buildPage(
+          replaced ? [...page2Initial, message("p1-2", "user"), doneTurnB.message] : page2Initial,
+          false,
+          undefined,
+          replaced ? 4 : 3,
+        ));
+      }),
+      http.post("/api/organization/assistant/conversations/chat/messages", () => {
+        replaced = true;
+        return new HttpResponse(live.body, { headers: { "Content-Type": "text/event-stream" } });
+      }),
+    );
+
+    await waitFor(() => expect(hook.result.current.canSend).toBe(true));
+    expect(hook.result.current.messages).toHaveLength(52);
+    expect(hook.result.current.messages.find((item) => item.id === "p0-49")?.proposal?.state).toBe("new");
+
+    let sending!: ReturnType<typeof hook.result.current.send>;
+    act(() => { sending = hook.result.current.send({ text: "Cambiala", conversationVersion: 3 }); });
+    await waitFor(() => expect(hook.result.current.isPending).toBe(true));
+
+    act(() => {
+      live.event("start", { turnId: "turn-b", userMessageId: "p1-2", assistantMessageId: "p1-3", conversationVersion: 4 });
+      live.event("done", doneTurnB);
+      live.close();
+    });
+
+    await act(async () => { await sending; });
+    await waitFor(() => expect(hook.result.current.messages.find((item) => item.id === "p0-49")?.proposal?.state).toBe("replaced"));
+    expect(hook.result.current.messages.find((item) => item.id === "p1-3")?.proposal?.state).toBe("new");
+    expect(requestedCursors.filter((cursor) => cursor === "root")).toHaveLength(2);
+  });
 });
