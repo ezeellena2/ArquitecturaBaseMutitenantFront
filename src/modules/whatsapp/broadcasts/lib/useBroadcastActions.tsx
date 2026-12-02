@@ -15,6 +15,9 @@ import { countOf } from "../../lib/values";
 const sameBroadcastVersion = (previous: WhatsAppBroadcastResponse, next: WhatsAppBroadcastResponse) =>
   previous.id === next.id && previous.version === next.version;
 
+const pendingOf = ({ recipients, sent, unsubscribed, failed, uncertain }: WhatsAppBroadcastResponse) =>
+  Math.max(0, recipients - sent - unsubscribed - failed - uncertain);
+
 /**
  * «Reanudar», «Duplicar» y «Cancelar difusión» (tableros WA-Difusiones-Base2, WA-Difusion-Resultados y sus M-*):
  * duplicar abre Nueva difusión con los datos de la original; reanudar (idempotente) continúa una difusión pausada con
@@ -47,7 +50,8 @@ export function useBroadcastActions() {
     });
   }
 
-  const remaining = cancelling ? Math.max(0, cancelling.broadcast.recipients - cancelling.broadcast.sent) : 0;
+  // Los que faltan: sent cuenta solo lo que salió; los salteados, los que no llegaron y los «Sin confirmar» tienen su contador.
+  const remaining = cancelling ? pendingOf(cancelling.broadcast) : 0;
   const description = cancelling
     ? cancelling.broadcast.status === "Paused"
       ? t("whatsapp:broadcasts.cancel.remaining", countOf(format, remaining))

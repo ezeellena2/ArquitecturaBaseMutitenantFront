@@ -23,9 +23,13 @@ const pausedBroadcast = (
   name: "Promo de fin de año",
   status: "Paused",
   recipients: 124,
+  // Salieron 40; 2 se saltearon por no aceptar, 6 no llegaron y 3 están «Sin confirmar»: faltan 73.
   sent: 40,
   delivered: 40,
   read: 12,
+  unsubscribed: 2,
+  failed: 6,
+  uncertain: 3,
   version: 9,
   pause: {
     reason,
@@ -161,7 +165,7 @@ describe("Difusiones", () => {
     await waitFor(() => expect(requests.at(-1)?.searchParams.get("status")).toBe("Paused"));
   });
 
-  it("en pausada: Reanudar apagado muestra disabledReason; habilitado reanuda idempotente; Cancelar informa faltantes", async () => {
+  it("en pausada: Reanudar apagado muestra disabledReason; habilitado reanuda idempotente; Cancelar informa faltantes sin salteados, fallidos ni «Sin confirmar»", async () => {
     const blocked = pausedBroadcast("ChannelReconnectRequired", false);
     const ready = pausedBroadcast("ChannelReconnectRequired", true);
     let current = blocked;
@@ -208,7 +212,7 @@ describe("Difusiones", () => {
     await user.keyboard("{Enter}");
     await user.click(await screen.findByRole("menuitem", { name: "Cancelar difusión" }));
     const cancelDialog = await screen.findByRole("dialog", { name: "¿Cancelar «Promo de fin de año»?" });
-    expect(within(cancelDialog).getByText("No se va a mandar a los 84 contactos que faltan. Podés duplicarla para programarla de nuevo.")).toBeVisible();
+    expect(within(cancelDialog).getByText("No se va a mandar a los 73 contactos que faltan. Podés duplicarla para programarla de nuevo.")).toBeVisible();
     expect(await axe(container)).toHaveNoViolations();
     await user.click(within(cancelDialog).getByRole("button", { name: "Cancelar difusión" }));
     expect(await screen.findByText("Cancelamos «Promo de fin de año».")).toBeVisible();
