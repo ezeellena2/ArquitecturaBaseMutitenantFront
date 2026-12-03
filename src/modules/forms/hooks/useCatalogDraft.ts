@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { ApiError } from "@/shared/api/ApiError";
 import { useFormat } from "@/shared/format/useFormat";
 import type {
+  FormCatalogFieldIdentity,
   FormCatalogItemInput,
   FormCatalogItemRow,
   FormCatalogItemSortInput,
@@ -36,6 +37,13 @@ export interface CatalogDraftSnapshot {
   readonly serverErrors: Readonly<Record<string, RowError>>;
   /** Cuántos guardados habían entrado al tomarla: si entra otro con el modal abierto, «Cancelar» le saca lo que viajó (KAN-152). */
   readonly savedRound: number;
+}
+
+/** El último guardado de campos que entró, para reconciliar el modal abierto mientras volaba (KAN-304). */
+export interface CatalogFieldsSync {
+  readonly round: number;
+  readonly sent: CatalogFieldsDraft | null;
+  readonly identities: readonly FormCatalogFieldIdentity[];
 }
 
 /** El último guardado que entró, con lo que viajó, para reconciliar la foto de un modal abierto mientras volaba (KAN-152). */
@@ -102,6 +110,7 @@ function rowIndexOf(pageRows: readonly FormCatalogItemRow[], extraRows: readonly
  */
 export interface CatalogFieldIssue {
   readonly localKey: string;
+  readonly fieldName?: string;
   readonly part: string | null;
   readonly message: string;
   readonly invalid: ReturnType<typeof catalogInvalidRows>;
@@ -138,8 +147,10 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
   const [errorRound, setErrorRound] = useState(0);
   const [lastSaved, setLastSaved] = useState<CatalogSavedRound | null>(null);
   // Lo que se mandó: el índice de un error de `items[i]` o `deleteItems[i]` es el del pedido, no el de la tabla.
-  // Desde la E13, también el orden de los campos que se mandaron: `fields.{i}` es el índice de esa lista.
-  const sent = useRef<{ items: string[]; deleteItems: string[]; fields: string[] }>({ items: [], deleteItems: [], fields: [] });
+  // Desde la E13, también el orden de los campos que se mandaron: `fields.{i}` es el índice de esa lista (salvo al quitar sin confirmar, que indexa los activos leídos).
+  const sent = useRef<{ items: string[]; deleteItems: string[]; fields: string[]; savedFields: { localKey: string; name: string }[] }>({
+    items: [], deleteItems: [], fields: [], savedFields: [],
+  });
 
   const savedFieldDetails = saved?.fields ?? [];
   const savedFields = fieldDraftsOf(savedFieldDetails, format);
@@ -551,7 +562,12 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
     const itemsBlocked = blocked(changed);
     if (itemsBlocked) setErrorRound((round) => round + 1);
     if (!checkFieldsDraft() || itemsBlocked) return null;
-    sent.current = { items: changed.map((row) => row.key), deleteItems: [...deletes], fields: fields.fields.map((field) => field.localKey) };
+    sent.current = {
+      items: changed.map((row) => row.key),
+      deleteItems: [...deletes],
+      fields: fields.fields.map((field) => field.localKey),
+      savedFields: savedFields.fields.map((field) => ({ localKey: field.localKey, name: field.name })),
+    };
     return {
       version,
       isActive,
@@ -584,7 +600,7 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
     const itemsBlocked = blocked(rows);
     if (itemsBlocked) setErrorRound((round) => round + 1);
     if (!checkFieldsDraft() || itemsBlocked) return null;
-    sent.current = { items: rows.map((row) => row.key), deleteItems: [], fields: fields.fields.map((field) => field.localKey) };
+    sent.current = { items: rows.map((row) => row.key), deleteItems: [], fields: fields.fields.map((field) => field.localKey), savedFields: [] };
     return rows.map(itemInput);
   }
 
@@ -609,12 +625,21 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
       if (fieldError.field === "sort") rejectedSort ??= fieldError.message;
       if (fieldError.index === null) continue;
       // Un campo del modal «Campos de …» (E13): su error va en su parte, y el primero se dice arriba de la tabla.
+      // Para `FieldRemovalNotConfirmed`, `fields.{i}` indexa los campos activos del detalle leído, no los que viajan (KAN-290).
       if (fieldError.list === "fields") {
-        const localKey = sent.current.fields[fieldError.index];
+        const removal = error instanceof ApiError && error.code === "Forms.Catalog.FieldRemovalNotConfirmed";
+        const savedField = removal ? sent.current.savedFields[fieldError.index] : undefined;
+        const localKey = removal ? savedField?.localKey : sent.current.fields[fieldError.index];
         if (!localKey) continue;
         const part = (fieldError.part ? serverFieldPart[fieldError.part] : undefined) ?? "row";
         fieldErrors[localKey] = { ...fieldErrors[localKey], [part]: fieldError.message };
-        issue ??= { localKey, part, message: fieldError.message, invalid: catalogInvalidRows(error) };
+        issue ??= {
+          localKey,
+          ...(savedField ? { fieldName: savedField.name } : {}),
+          part,
+          message: fieldError.message,
+          invalid: catalogInvalidRows(error),
+        };
         continue;
       }
       const key = fieldError.list === "items" ? sent.current.items[fieldError.index]
@@ -663,6 +688,9 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
     fieldsDirty,
     setFields,
     fieldIssue,
+    savedFieldsSync: lastSaved
+      ? ({ round: lastSaved.round, sent: lastSaved.sent.fieldsDraft, identities: lastSaved.result.fieldIdentityMap ?? [] } satisfies CatalogFieldsSync)
+      : null,
     presentation,
     presentationFields,
     presentationDirty,

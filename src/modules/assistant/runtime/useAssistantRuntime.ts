@@ -33,6 +33,8 @@ function setRuntimeData<T>(client: QueryClient, queryKey: QueryKey, data: T): vo
 function closedPageNextCursor(page: AssistantConversationResponse): string | null {
   if (!page.messages.hasMore || !page.messages.nextCursor) return null;
   if (page.messages.items.some((message) => message.status === "Generating")) return null;
+  // Si la página tiene alguna propuesta en «new», otro turno puede reemplazarla: queda abierta hasta resolverse (KAN-292).
+  if (page.messages.items.some((message) => message.proposal?.state === "new")) return null;
   return page.messages.nextCursor;
 }
 

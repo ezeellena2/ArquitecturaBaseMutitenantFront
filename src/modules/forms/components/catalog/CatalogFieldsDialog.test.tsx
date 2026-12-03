@@ -449,4 +449,38 @@ describe("CatalogFieldsDialog (FRM-Catalogo-Campos)", () => {
       expect(screen.getByRole("alert")).toHaveTextContent("Elegí un catálogo.");
     });
   });
+
+  // KAN-304: si entra un guardado mientras el modal está abierto, reconcilia el id recién guardado en la copia abierta.
+  it("si un campo nuevo se guarda con el modal abierto, «Listo» no falla con «Ya la usó un campo quitado» y conserva el id (KAN-304)", async () => {
+    const newZona: CatalogFieldDraft = { ...newFieldDraft(), localKey: "local-zona", name: "Zona", key: "zona" };
+    const savedZona = saved("f-zona", "Zona");
+    const unsavedDraft: CatalogFieldsDraft = { fields: [cuit, newZona], confirmedRemovals: [] };
+    const savedDraftValue: CatalogFieldsDraft = { fields: [cuit, savedZona], confirmedRemovals: [] };
+    const result: { done: CatalogFieldsDraft[]; closed: number } = { done: [], closed: 0 };
+
+    const { rerender } = renderWithProviders(
+      <AppChromeProvider value={{ phone: false, parent: null, subtitle: null, hideBottomNav: () => {} }}>
+        <CatalogFieldsDialog catalogId="c-proveedores" catalogName="Proveedores" value={unsavedDraft} removedKeys={[]}
+          savedSync={null} initialKey="local-zona" onDone={(next) => result.done.push(next)} onClose={() => { result.closed++; }} />
+      </AppChromeProvider>,
+    );
+    const user = userEvent.setup();
+    expect(within(dialog()).getByRole("textbox", { name: "Clave" })).toHaveValue("zona");
+    await user.clear(within(dialog()).getByRole("textbox", { name: "Nombre" }));
+    await user.type(within(dialog()).getByRole("textbox", { name: "Nombre" }), "Zona Sur");
+
+    rerender(
+      <AppChromeProvider value={{ phone: false, parent: null, subtitle: null, hideBottomNav: () => {} }}>
+        <CatalogFieldsDialog catalogId="c-proveedores" catalogName="Proveedores" value={savedDraftValue} removedKeys={[]}
+          savedSync={{ round: 1, sent: unsavedDraft, identities: [{ localId: "local-zona", fieldId: "f-zona" }] }}
+          initialKey="local-zona" onDone={(next) => result.done.push(next)} onClose={() => { result.closed++; }} />
+      </AppChromeProvider>,
+    );
+
+    expect(await within(dialog()).findByRole("img", { name: "No cambia: el campo ya está guardado" })).toBeVisible();
+    await user.click(within(dialog()).getByRole("button", { name: "Listo" }));
+    expect(within(dialog()).queryByText("Ya la usó un campo quitado.")).not.toBeInTheDocument();
+    expect(result.closed).toBe(1);
+    expect(result.done[0]?.fields[1]).toMatchObject({ id: "f-zona", localKey: "f-zona", key: "zona", name: "Zona Sur" });
+  });
 });

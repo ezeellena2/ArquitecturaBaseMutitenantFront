@@ -483,6 +483,55 @@ describe("ImportDialog con los campos del catálogo (E13, FRM-Catalogo-Importar 
     await waitFor(() => expect(saveBlobAs).toHaveBeenCalledWith(expect.anything(), "proveedores-plantilla.xlsx"));
     expect(asked.map((search) => Object.fromEntries(search))).toEqual([{ valueType: "Text", catalogId: "c-prov" }]);
   });
+
+  // KAN-289: los códigos de error de los campos (requerido, repetido e inválido por tipo) muestran mensajes específicos en «Errores».
+  it("traduce los errores de campos (requerido, repetido e inválido según el tipo del campo) sin caer en «No se puede importar.»", async () => {
+    const allFieldTypes: FormCatalogResponse = {
+      ...catalog,
+      fields: [
+        { ...field("f-cuit", "cuit", "CUIT", "Text"), maxLength: 13 },
+        field("f-plazo", "plazo_de_pago", "Plazo de pago", "WholeNumber"),
+        field("f-saldo", "saldo", "Saldo", "DecimalNumber"),
+        field("f-fecha", "fecha_alta", "Fecha", "Date"),
+        field("f-iva", "retiene_iva", "Retiene IVA", "YesNo"),
+        field("f-zona", "zona", "Zona", "Catalog"),
+      ],
+    };
+    const errors = [
+      { row: 2, column: "CUIT", code: "Forms.Catalog.FieldValueRequired", value: null, otherRow: null },
+      { row: 3, column: "CUIT", code: "Forms.Catalog.FieldValueDuplicate", value: null, otherRow: 1 },
+      { row: 4, column: "CUIT", code: "Forms.Catalog.FieldValueDuplicate", value: null, otherRow: null },
+      { row: 5, column: "CUIT", code: "Forms.Catalog.FieldValueInvalid", value: null, otherRow: null },
+      { row: 6, column: "Plazo de pago", code: "Forms.Catalog.FieldValueInvalid", value: null, otherRow: null },
+      { row: 7, column: "Saldo", code: "Forms.Catalog.FieldValueInvalid", value: null, otherRow: null },
+      { row: 8, column: "Fecha", code: "Forms.Catalog.FieldValueInvalid", value: null, otherRow: null },
+      { row: 9, column: "Retiene IVA", code: "Forms.Catalog.FieldValueInvalid", value: null, otherRow: null },
+      { row: 10, column: "Zona", code: "Forms.Catalog.FieldValueInvalid", value: null, otherRow: null },
+      { row: 11, column: "Otro", code: "Forms.Catalog.FieldValueInvalid", value: null, otherRow: null },
+    ];
+    serve({
+      current: () => allFieldTypes,
+      preview: () => HttpResponse.json({
+        ...previewOf(1),
+        errorRows: errors.length,
+        errors: paged(errors, 1, errors.length),
+      }),
+    });
+    const mounted = await openImport();
+    await reviewFile(mounted);
+    const { dialog } = mounted;
+    expect(within(dialog).getByRole("row", { name: "2 CUIT Falta el dato." })).toBeVisible();
+    expect(within(dialog).getByRole("row", { name: "3 CUIT Está repetido en la fila 1." })).toBeVisible();
+    expect(within(dialog).getByRole("row", { name: "4 CUIT Está repetido." })).toBeVisible();
+    expect(within(dialog).getByRole("row", { name: "5 CUIT Tiene más de 13 caracteres." })).toBeVisible();
+    expect(within(dialog).getByRole("row", { name: "6 Plazo de pago Escribí un número entero." })).toBeVisible();
+    expect(within(dialog).getByRole("row", { name: "7 Saldo Escribí un número." })).toBeVisible();
+    expect(within(dialog).getByRole("row", { name: "8 Fecha Escribí una fecha." })).toBeVisible();
+    expect(within(dialog).getByRole("row", { name: "9 Retiene IVA Escribí «Sí» o «No»." })).toBeVisible();
+    expect(within(dialog).getByRole("row", { name: "10 Zona Elegí una opción activa del catálogo." })).toBeVisible();
+    expect(within(dialog).getByRole("row", { name: "11 Otro El valor no corresponde al campo." })).toBeVisible();
+    expect(within(dialog).queryByText("No se puede importar.")).not.toBeInTheDocument();
+  });
 });
 
 describe("ImportDialog, lo que se ve (FRM-Catalogo-Importar, verificación de la E12)", () => {

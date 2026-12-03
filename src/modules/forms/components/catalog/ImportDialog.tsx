@@ -55,7 +55,7 @@ export function ImportDialog({ catalog, onClose, onCatalogChanged }: {
       {applying ? <IconButton label={t("common:actions.close")} disabledReason={waitReason} className="absolute top-2 right-2"><CloseIcon strokeWidth={2} className="size-4" /></IconButton> : null}
       <div className="max-h-[37.5rem] min-h-0 overflow-y-auto">
         <ImportOrigin imp={imp} valueType={catalog.valueType} columnLabel={columnLabel} />
-        <ImportReview imp={imp} valueType={catalog.valueType} />
+        <ImportReview imp={imp} valueType={catalog.valueType} fields={catalog.fields} />
         <ImportConfirmations imp={imp} />
       </div>
       <DialogFooter>{footer}</DialogFooter>

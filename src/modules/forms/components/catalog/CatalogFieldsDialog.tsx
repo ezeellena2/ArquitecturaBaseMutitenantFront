@@ -9,6 +9,7 @@ import { CheckboxField } from "@/shared/ui/CheckboxField";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
 import { ChevronLeftIcon, TrashIcon } from "@/shared/ui/icons";
 import type { FormCatalogPresentationDetail } from "../../api/types";
+import type { CatalogFieldsSync } from "../../hooks/useCatalogDraft";
 import { useCatalogFieldsDialog, useFieldName } from "../../hooks/useCatalogFieldsDialog";
 import { catalogFieldLimits, fieldInPresentation, type CatalogFieldDraft, type CatalogFieldsDraft } from "../../lib/catalogFields";
 import { CatalogFieldForm, CatalogFieldRead } from "./CatalogFieldForm";
@@ -53,13 +54,14 @@ function RemoveFieldQuestion({ field, presentation, confirmed, descriptionId, on
  * teléfono ocupa la pantalla: la lista y, al tocar un campo, el campo con «Volver a la lista». Quien solo lee ve los mismos
  * datos, sin editar.
  */
-export function CatalogFieldsDialog({ catalogId, catalogName, value, removedKeys, presentation, readOnly = false, initialKey, onDone, onClose }: {
+export function CatalogFieldsDialog({ catalogId, catalogName, value, removedKeys, savedSync, presentation, readOnly = false, initialKey, onDone, onClose }: {
   /** El catálogo que se edita: no se ofrece como fuente de sus propios campos. Uno nuevo, todavía sin id. */
   catalogId: string | null;
   catalogName: string;
   value: CatalogFieldsDraft;
   /** Las claves de los campos quitados: una nueva que choca con ellas suma un número, como en el servidor. */
   removedKeys: readonly string[];
+  savedSync?: CatalogFieldsSync | null;
   /** «En WhatsApp» del catálogo: quitar un campo que está ahí lo dice. */
   presentation?: FormCatalogPresentationDetail | null;
   readOnly?: boolean;
@@ -73,7 +75,7 @@ export function CatalogFieldsDialog({ catalogId, catalogName, value, removedKeys
   const { phone } = useAppChrome();
   const restoreFocus = useRestoreFocusOnClose();
   const listId = useId(), questionId = useId();
-  const dialog = useCatalogFieldsDialog({ catalogId, value, removedKeys, readOnly, initialKey, onDone, onClose });
+  const dialog = useCatalogFieldsDialog({ catalogId, value, removedKeys, savedSync, readOnly, initialKey, onDone, onClose });
   const { list, selected, removing } = dialog;
   const content = useRef<HTMLDivElement>(null);
   useEffect(() => {

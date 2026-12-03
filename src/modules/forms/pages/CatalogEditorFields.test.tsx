@@ -129,6 +129,95 @@ describe("el encabezado de Opciones con campos (FRM-Catalogo-13 y M-FRM-Catalogo
     expect(rejected.querySelector("[data-rejected]")).toHaveClass("text-[var(--peligro)]", "bg-[var(--peligro-t)]");
   });
 
+  // KAN-290: quitar un campo sin confirmar muestra el aviso con el nombre real del campo quitado, sea el último o el primero.
+  it("muestra el aviso de confirmar quitar valores sobre el campo real al quitar el último y al quitar el primero (KAN-290)", async () => {
+    server.use(
+      http.get(`${base}/c-motivos`, () => HttpResponse.json({ ...catalog, fields: [{ ...alta, valuesCount: 0 }, { ...tasa, valuesCount: 0 }] })),
+      http.put(`${base}/c-motivos`, async ({ request }) => {
+        const body = await request.json() as { fields?: { id?: string }[] };
+        const kept = body.fields?.[0]?.id;
+        const missingIndex = kept === "f-alta" ? "fields.1" : "fields.0";
+        return HttpResponse.json({
+          status: 400, code: "Forms.Catalog.FieldRemovalNotConfirmed", traceId: "t",
+          errors: { [missingIndex]: ["Confirmá que quitás sus valores."] },
+        }, { status: 400 });
+      }),
+    );
+
+    const { user } = mountForms(formsOwner, path);
+    await user.click(await screen.findByRole("button", { name: "Agregar campos · 2" }));
+    let dialog = await screen.findByRole("dialog", { name: "Campos de «Motivos de visita»" });
+    await user.click(within(dialog).getByRole("button", { name: /Tasa/ }));
+    await user.click(within(dialog).getByRole("button", { name: "Quitar campo" }));
+    await user.click(within(dialog).getByRole("button", { name: "Quitar el campo" }));
+    await user.click(within(dialog).getByRole("button", { name: "Listo" }));
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    expect(await screen.findByText("«Tasa»: Confirmá que quitás sus valores.")).toBeVisible();
+
+    await user.click(screen.getByRole("button", { name: "Descartar" }));
+    await user.click(await screen.findByRole("button", { name: "Agregar campos · 2" }));
+    dialog = await screen.findByRole("dialog", { name: "Campos de «Motivos de visita»" });
+    await user.click(within(dialog).getByRole("button", { name: "Quitar campo" }));
+    await user.click(within(dialog).getByRole("button", { name: "Quitar el campo" }));
+    await user.click(within(dialog).getByRole("button", { name: "Listo" }));
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    expect(await screen.findByText("«Alta»: Confirmá que quitás sus valores.")).toBeVisible();
+  });
+
+  // KAN-304: si el modal «Campos de …» queda abierto mientras vuela un guardado que crea un campo, al terminar el guardado
+  // la copia del modal recibe su id para que «Listo» y «Cancelar» no vuelvan a uno sin id ni disparen clave quitada.
+  it.each(["Listo", "Cancelar"] as const)("al tocar «%s» luego de terminar un guardado con «Campos de …» abierto, conserva el id del campo creado (KAN-304)", async (action) => {
+    let releaseSave!: () => void;
+    let currentCatalog: FormCatalogResponse = { ...catalog, fields: [alta], version: 7 };
+    const sentBodies: Array<{ fields?: Array<{ id?: string; localId?: string; key: string; name: string; type: FormCatalogFieldDetail["type"] }> }> = [];
+    server.use(
+      http.get(`${base}/c-motivos`, () => HttpResponse.json(currentCatalog)),
+      http.put(`${base}/c-motivos`, async ({ request }) => {
+        const body = await request.json() as { version: number; fields?: Array<{ id?: string; localId?: string; key: string; name: string; type: FormCatalogFieldDetail["type"] }> };
+        sentBodies.push(body);
+        await new Promise<void>((resolve) => { releaseSave = resolve; });
+        const created = body.fields?.find((field) => !field.id && field.localId);
+        const fieldIdentityMap = created ? [{ localId: created.localId!, fieldId: "f-zona" }] : [];
+        currentCatalog = {
+          ...currentCatalog,
+          version: body.version + 1,
+          fields: (body.fields ?? []).map((field) => ({
+            id: field.id ?? "f-zona", key: field.key, name: field.name, type: field.type, required: false, unique: false, isActive: true, valuesCount: 0,
+          })),
+        };
+        return HttpResponse.json({ version: currentCatalog.version, itemIdentityMap: [], fieldIdentityMap });
+      }),
+    );
+
+    const { user } = mountForms(formsOwner, path);
+    await user.click(await screen.findByRole("button", { name: "Agregar campos · 1" }));
+    let dialog = await screen.findByRole("dialog", { name: "Campos de «Motivos de visita»" });
+    await user.click(within(dialog).getByRole("button", { name: "Agregar campo" }));
+    await user.type(within(dialog).getByRole("textbox", { name: "Nombre" }), "Zona");
+    await user.click(within(dialog).getByRole("button", { name: "Listo" }));
+
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(sentBodies).toHaveLength(1));
+
+    await user.click(screen.getByRole("button", { name: "Agregar campos · 2" }));
+    dialog = await screen.findByRole("dialog", { name: "Campos de «Motivos de visita»" });
+    await user.click(within(dialog).getByRole("button", { name: /Zona/ }));
+    expect(within(dialog).getByRole("textbox", { name: "Clave" })).toHaveValue("zona");
+
+    releaseSave();
+    await waitFor(() => expect(within(dialog).getByRole("img", { name: "No cambia: el campo ya está guardado" })).toBeVisible());
+
+    await user.click(within(dialog).getByRole("button", { name: action }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(screen.queryByText("Ya la usó un campo quitado.")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeDisabled();
+
+    await user.click(screen.getByRole("button", { name: "Agregar campos · 2" }));
+    dialog = await screen.findByRole("dialog", { name: "Campos de «Motivos de visita»" });
+    await user.click(within(dialog).getByRole("button", { name: /Zona/ }));
+    expect(within(dialog).getByRole("img", { name: "No cambia: el campo ya está guardado" })).toBeVisible();
+  });
+
   describe("en el teléfono", () => {
     let restore: () => void = () => {};
     beforeEach(() => { restore = asPhone(); });

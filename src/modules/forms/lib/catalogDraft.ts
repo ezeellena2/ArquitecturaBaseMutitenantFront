@@ -10,7 +10,7 @@ import type {
   FormCatalogPresentationDetail,
   FormCatalogValueType,
 } from "../api/types";
-import { sameFieldsDraft, type CatalogFieldsDraft } from "./catalogFields";
+import { sameFieldsDraft, type CatalogFieldDraft, type CatalogFieldsDraft } from "./catalogFields";
 import { catalogLimits } from "./catalogLimits";
 import { displayValue, fieldDraftValue, readFieldValue, readValue, textKey, type FieldValue } from "./catalogValues";
 
@@ -377,20 +377,42 @@ function sameSort(a: FormCatalogItemSortInput | null, b: FormCatalogItemSortInpu
   return a === b || (a !== null && b !== null && a.column === b.column && a.descending === b.descending);
 }
 
+/**
+ * Al entrar un 2xx mientras un borrador sigue abierto (p. ej. la copia del modal «Campos de …», KAN-304), le pone a cada
+ * campo nuevo el `id` que devolvió `fieldIdentityMap`, fija la clave guardada y saca las bajas ya confirmadas en ese envío.
+ */
+export function applySavedFieldIdentities(
+  current: CatalogFieldsDraft,
+  sent: CatalogFieldsDraft | null,
+  identities: readonly FormCatalogFieldIdentity[],
+  savedFields?: readonly CatalogFieldDraft[],
+): CatalogFieldsDraft {
+  if (!sent) return current;
+  const byLocalId = new Map(identities.map((entry) => [entry.localId, entry.fieldId]));
+  const sentByLocalId = new Map(sent.fields.filter((field) => !field.id).map((field) => [field.localKey, field]));
+  const savedById = new Map((savedFields ?? []).filter((field) => field.id).map((field) => [field.id!, field]));
+  const confirmedAlready = new Set(sent.confirmedRemovals);
+  return {
+    fields: current.fields.map((field) => {
+      if (field.id) {
+        const latest = savedById.get(field.id);
+        return latest && latest.valuesCount !== field.valuesCount ? { ...field, valuesCount: latest.valuesCount } : field;
+      }
+      const assigned = byLocalId.get(field.localKey);
+      if (!assigned) return field;
+      const savedKey = savedById.get(assigned)?.key ?? sentByLocalId.get(field.localKey)?.key ?? field.key;
+      const valuesCount = savedById.get(assigned)?.valuesCount ?? field.valuesCount;
+      return { ...field, id: assigned, localKey: assigned, key: savedKey, keyEdited: true, valuesCount };
+    }),
+    confirmedRemovals: current.confirmedRemovals.filter((id) => !confirmedAlready.has(id)),
+  };
+}
+
 function reconcileFieldsDraft(current: CatalogFieldsDraft | null, sent: CatalogFieldsDraft | null,
   identities: readonly FormCatalogFieldIdentity[]): CatalogFieldsDraft | null {
   if (!current) return null;
   if (sent && sameFieldsDraft(current, sent)) return null;
-  if (!sent) return current;
-  const byLocalId = new Map(identities.map((entry) => [entry.localId, entry.fieldId]));
-  const confirmedAlready = new Set(sent.confirmedRemovals);
-  return {
-    fields: current.fields.map((field) => {
-      const assigned = !field.id ? byLocalId.get(field.localKey) : undefined;
-      return assigned ? { ...field, id: assigned, localKey: assigned, keyEdited: true } : field;
-    }),
-    confirmedRemovals: current.confirmedRemovals.filter((id) => !confirmedAlready.has(id)),
-  };
+  return applySavedFieldIdentities(current, sent, identities);
 }
 
 /**

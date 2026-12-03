@@ -147,12 +147,13 @@ export function OptionsSection({ editor, editable, isNew, actions, onImport, row
   // «Revisar» abre «Campos de …» en ese campo (FRM-Catalogo-13, «Cambiar el tipo con errores»).
   const issue = editor.fieldIssue;
   const issueField = issue ? editor.fields.fields.find((field) => field.localKey === issue.localKey) : undefined;
+  const issueName = issueField?.name ?? issue?.fieldName;
   const issuePart = issue?.part && ["name", "key", "type", "length", "range", "catalog"].includes(issue.part) ? t(`forms:catalog.fieldsDialog.labels.${issue.part}`)
     : issue?.part === "required" ? t("forms:catalog.fieldsDialog.labels.rules") : null;
-  const fieldIssue = issue && issueField
-    ? <Banner tone="danger" className="mx-4 mt-3" action={<Button type="button" size="sm" variant="outline" onClick={() => setFieldsDialog({ initialKey: issue.localKey })}>{t("forms:catalog.fieldIssue.review")}</Button>}>
-      {issuePart ? t("forms:catalog.fieldIssue.withPart", { field: issueField.name, part: issuePart, message: issue.message })
-        : t("forms:catalog.fieldIssue.plain", { field: issueField.name, message: issue.message })}
+  const fieldIssue = issue && issueName
+    ? <Banner tone="danger" className="mx-4 mt-3" action={issueField ? <Button type="button" size="sm" variant="outline" onClick={() => setFieldsDialog({ initialKey: issue.localKey })}>{t("forms:catalog.fieldIssue.review")}</Button> : undefined}>
+      {issuePart ? t("forms:catalog.fieldIssue.withPart", { field: issueName, part: issuePart, message: issue.message })
+        : t("forms:catalog.fieldIssue.plain", { field: issueName, message: issue.message })}
     </Banner> : null;
 
   // Un movimiento o un orden pendiente (FRM-Catalogo y FRM-Catalogo-Ordenar, .k-aviso-f): una franja suelta, blanca y sin
@@ -437,7 +438,7 @@ export function OptionsSection({ editor, editable, isNew, actions, onImport, row
   const dialogs = <>
     {dialog ? <OptionsDialog editor={editor} opening={dialog} sourceItem={sourceItem} onClose={() => setDialog(null)} /> : null}
     {fieldsDialog ? <CatalogFieldsDialog catalogId={saved?.id ?? null} catalogName={editor.name} value={editor.fields} removedKeys={editor.removedFieldKeys}
-      presentation={editor.presentation} readOnly={!editable} initialKey={fieldsDialog.initialKey} onDone={editor.setFields} onClose={() => setFieldsDialog(null)} /> : null}
+      savedSync={editor.savedFieldsSync} presentation={editor.presentation} readOnly={!editable} initialKey={fieldsDialog.initialKey} onDone={editor.setFields} onClose={() => setFieldsDialog(null)} /> : null}
     {actions.sortDialog}
     <ConfirmDialog open={deleting !== null} onOpenChange={(open) => { if (!open) setDeleting(null); }}
       title={t("forms:catalog.deleteDialog.title", { option: deleting ? label(deleting) : "" })} description={t("forms:catalog.deleteDialog.description")}

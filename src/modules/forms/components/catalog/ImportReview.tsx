@@ -9,9 +9,10 @@ import { loadingBlock } from "@/shared/ui/PageLoading";
 import { Pagination } from "@/shared/ui/Pagination";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
 import { TabCount, Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/ui/tabs";
-import type { FormCatalogImportErrorRow, FormCatalogValueType } from "../../api/types";
+import type { FormCatalogFieldDetail, FormCatalogImportErrorRow, FormCatalogValueType } from "../../api/types";
 import { importListOf, importListTabs, type CatalogImport, type ImportListTab } from "../../hooks/useCatalogImport";
-import { ambiguousReadings, importColumnOf } from "../../lib/catalogImport";
+import { catalogFieldLimits } from "../../lib/catalogFields";
+import { ambiguousReadings, importColumnOf, normalizeHeader } from "../../lib/catalogImport";
 import { catalogLimits } from "../../lib/catalogLimits";
 import { displayValue } from "../../lib/catalogValues";
 import { ImportBand, ImportZone } from "./ImportParts";
@@ -36,25 +37,54 @@ function ReviewTable({ label, refreshing, children }: { label: string; refreshin
  * que no cambian, y Errores, Altas, Cambios (lado a lado, 138) y Bajas por fila y columna, de a páginas. Las cuatro listas
  * son los grupos de datos de lo leído, en pestañas como dibuja el tablero (pantallas-y-ui, la excepción de la E12).
  */
-export function ImportReview({ imp, valueType }: { imp: CatalogImport; valueType: FormCatalogValueType }) {
+export function ImportReview({ imp, valueType, fields = [] }: { imp: CatalogImport; valueType: FormCatalogValueType; fields?: readonly FormCatalogFieldDetail[] }) {
   const { t } = useTranslation(["forms", "common"]);
   const format = useFormat();
   const id = useId();
   const { review, subject, refreshing, reviewing, failureText } = imp;
   if (!subject || !(reviewing || review || failureText)) return null;
 
+  const findField = (column: string | null | undefined): FormCatalogFieldDetail | undefined => {
+    if (!column) return undefined;
+    const target = normalizeHeader(column);
+    const active = fields.filter((field) => field.isActive);
+    return active.find((field) => field.name === column || field.key === column)
+      ?? active.find((field) => normalizeHeader(field.name) === target || normalizeHeader(field.key) === target)
+      ?? fields.find((field) => field.name === column || field.key === column)
+      ?? fields.find((field) => normalizeHeader(field.name) === target || normalizeHeader(field.key) === target);
+  };
+
   const issueText = (row: FormCatalogImportErrorRow): string => {
     switch (row.code) {
       case "Forms.Catalog.DuplicateCode":
+      case "Forms.Catalog.FieldValueDuplicate":
         return row.otherRow != null ? t("forms:catalog.import.issues.repeated", { row: format.formatInteger(row.otherRow) }) : t("forms:catalog.import.issues.repeatedPlain");
       // El servidor usa el mismo código para el código y el texto: el tope sale de la columna de la fila.
       case "Forms.Catalog.ItemTextTooLong":
         return t("forms:catalog.import.issues.tooLong", { n: format.formatInteger(importColumnOf(row.column) === "code" ? catalogLimits.itemCode : catalogLimits.itemText) });
       case "Forms.Catalog.ItemDetailTooLong": return t("forms:catalog.import.issues.tooLong", { n: format.formatInteger(catalogLimits.itemDetail) });
-      case "Forms.CatalogImport.CellRequired": return t("forms:catalog.import.issues.required");
+      case "Forms.CatalogImport.CellRequired":
+      case "Forms.Catalog.FieldValueRequired":
+        return t("forms:catalog.import.issues.required");
       case "Forms.Catalog.ValueRequired": return t("forms:catalog.errors.valueRequired");
       case "Forms.Catalog.ValueInvalid":
         return valueType === "Text" ? t("forms:catalog.import.issues.other") : t(`forms:catalog.errors.valueInvalid.${valueType}`);
+      case "Forms.Catalog.FieldValueInvalid": {
+        const field = findField(row.column);
+        switch (field?.type) {
+          case "Text":
+            return t("forms:catalog.import.issues.tooLong", { n: format.formatInteger(field.maxLength ?? catalogFieldLimits.maxLength) });
+          case "WholeNumber":
+          case "DecimalNumber":
+          case "Date":
+            return t(`forms:catalog.errors.valueInvalid.${field.type}`);
+          case "YesNo":
+          case "Catalog":
+            return t(`forms:catalog.import.issues.fieldInvalid.${field.type}`);
+          default:
+            return t("forms:catalog.import.issues.fieldInvalid.other");
+        }
+      }
       case "Forms.CatalogImport.ValueAmbiguous": {
         const value = row.value ?? "";
         const readings = ambiguousReadings(value, format);
