@@ -23,6 +23,8 @@ SPA del multitenant. La arquitectura canónica está en [`docs/architecture/fron
 | decidir en qué acceso va una pantalla, u ocultar algo por permiso | [accesos-y-permisos](docs/rules/accesos-y-permisos.md) |
 | armar una pantalla | [pantallas-y-ui](docs/rules/pantallas-y-ui.md), el [tema](docs/architecture/tema.md) y el [lienzo versionado](docs/design/lienzo/README.md): copiar el tablero aprobado |
 | crear una feature | [estructura-y-features](docs/rules/estructura-y-features.md) |
+| copiar un bloque o repetir lógica que ya existe | [duplicacion](docs/rules/duplicacion.md) (las piezas compartidas de `src/shared/` y la línea base en 0) |
+| conectar una pantalla con acciones, reportes o MCP de la IA (E14–E25) | [agregar-una-accion-al-asistente](../ArquitecturaBaseMutitenant/docs/guides/agregar-una-accion-al-asistente.md) ([ADR 0068](../ArquitecturaBaseMutitenant/docs/decisions/0068-acciones-del-asistente.md), [ADR 0074](../ArquitecturaBaseMutitenant/docs/decisions/0074-ia-integral-reportes-y-mcp.md)) y skill [`/arquitectura-ia`](../ArquitecturaBaseMutitenant/.agents/skills/arquitectura-ia/SKILL.md) |
 | sumar un módulo B2C o una interacción persona/empresa | [personal](docs/rules/personal.md) y la [receta funcional del back](../ArquitecturaBaseMutitenant/docs/features/personal.md) |
 | escribir tests | [tests](docs/rules/tests.md) |
 
