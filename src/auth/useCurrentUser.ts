@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useContext } from "react";
 import { AuthContext } from "react-oidc-context";
 import { api } from "@/shared/api/httpClient";
-import { currentUserQueryKey } from "@/shared/api/queryClient";
+import { currentUserQueryKey } from "@/shared/api/queryKeys";
 import type { MeResponse } from "@/shared/api/types";
 
 export { currentUserQueryKey };

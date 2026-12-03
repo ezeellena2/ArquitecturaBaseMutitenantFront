@@ -579,8 +579,12 @@ describe("SettingsPage", () => {
   // 290 (Error-Org e4 y e5): un 403 de pérdida de permiso al guardar vuelve a leer /api/me y la configuración, sin franja
   // de error en el formulario: pasa a solo lectura si conserva `settings.read`, o a «No tenés permiso.» si perdió ambos.
   it("si al guardar devuelve 403 por pérdida de permiso de edición, relee la pantalla y queda en solo lectura sin franja (Error-Org e4)", async () => {
+    let settingsReads = 0;
     server.use(
-      http.get("/api/organization/settings", () => HttpResponse.json(settings)),
+      http.get("/api/organization/settings", () => {
+        settingsReads += 1;
+        return HttpResponse.json(settings);
+      }),
       http.get("/api/organization/domains", () => HttpResponse.json(domainPage([verified]))),
       http.put("/api/organization/settings", () => {
         server.use(http.get("/api/me", () => HttpResponse.json({
@@ -596,17 +600,23 @@ describe("SettingsPage", () => {
     const name = await screen.findByRole("textbox", { name: /Nombre de la organización/ });
     await user.clear(name);
     await user.paste("Grupo Delta Editado");
+    const readsBeforeSave = settingsReads;
     await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
 
     await waitFor(() => expect(screen.queryByRole("button", { name: "Guardar cambios" })).not.toBeInTheDocument());
+    await waitFor(() => expect(settingsReads).toBeGreaterThan(readsBeforeSave));
     expect(screen.queryByRole("textbox", { name: /Nombre de la organización/ })).not.toBeInTheDocument();
     expect(screen.queryByText("No autorizado.")).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1, name: "Configuración" })).toBeVisible();
   });
 
   it("si al guardar devuelve 403 y ya tampoco tiene permiso de lectura, muestra «No tenés permiso.» en Configuración (Error-Org e5)", async () => {
+    let settingsReads = 0;
     server.use(
-      http.get("/api/organization/settings", () => HttpResponse.json(settings)),
+      http.get("/api/organization/settings", () => {
+        settingsReads += 1;
+        return HttpResponse.json(settings);
+      }),
       http.get("/api/organization/domains", () => HttpResponse.json(domainPage([verified]))),
       http.put("/api/organization/settings", () => {
         server.use(http.get("/api/me", () => HttpResponse.json({
@@ -622,9 +632,11 @@ describe("SettingsPage", () => {
     const name = await screen.findByRole("textbox", { name: /Nombre de la organización/ });
     await user.clear(name);
     await user.paste("Grupo Delta Editado");
+    const readsBeforeSave = settingsReads;
     await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
 
     expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(settingsReads).toBeGreaterThanOrEqual(readsBeforeSave);
     expect(screen.getByRole("heading", { level: 1, name: "Configuración" })).toBeVisible();
     expect(screen.getByRole("link", { name: "Volver al inicio" })).toHaveAttribute("href", "/org");
   });

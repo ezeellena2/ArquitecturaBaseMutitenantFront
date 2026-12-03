@@ -13,7 +13,7 @@ import { businessRoutes } from "@/layouts/navigation/business";
 import { notificationsPath, platformNotificationsPath } from "@/layouts/notifications/paths";
 import { platformNavigation, platformOrganizationsRoute, platformRoutes } from "@/layouts/navigation/platform";
 import type { AppRoute } from "@/layouts/navigation/types";
-import { BusinessHomeRoute, HomeRoute, NotFoundRoute, PersonalHomeRoute, PlatformHomeRoute } from "./RouteViews";
+import { BusinessHomeRoute, FramedNotFoundRoute, HomeRoute, NotFoundRoute, PersonalHomeRoute, PlatformHomeRoute } from "./RouteViews";
 import { RequirePermission } from "./RequirePermission";
 import { homeOf, loginPathOf } from "@/tenancy/access";
 import { siteOfHost } from "@/tenancy/publicSite";
@@ -161,8 +161,12 @@ export const routes: RouteObject[] = [
       ] },
       ] },
     ] },
+    { path: "*", element: <NotFoundRoute />, errorElement: <AppErrorPage />, children: [
+      { element: <LegalAcceptanceGate />, children: [
+        { path: "*", element: <FramedNotFoundRoute /> },
+      ] },
+    ] },
   ] },
-  { path: "*", element: <NotFoundRoute />, errorElement: <AppErrorPage /> },
   ] },
 ];
 

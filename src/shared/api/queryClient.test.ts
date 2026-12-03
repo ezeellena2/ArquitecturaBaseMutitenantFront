@@ -192,6 +192,35 @@ describe("bloqueo de la vista por un 403", () => {
       stopScreen();
     }
   });
+
+  it("limpia el bloqueo de organización no disponible cuando /api/me confirma que volvió a estar activa, y lo mantiene si sigue suspendida", async () => {
+    clearAccessError();
+    const client = createQueryClient({ queries: { retry: false } });
+    let status: "Suspended" | "Active" = "Suspended";
+    const meReads = vi.fn().mockImplementation(async () => ({
+      id: "u1",
+      activeTenantId: "beta",
+      organizations: [{ id: "beta", name: "Beta S.R.L.", roleName: null, status, memberStatus: "Active", isSelectable: status === "Active" }],
+    }));
+    const { QueryObserver } = await import("@tanstack/react-query");
+    const stopMe = new QueryObserver(client, { queryKey: ["current-user"], queryFn: meReads }).subscribe(() => {});
+    try {
+      await vi.waitFor(() => expect(meReads).toHaveBeenCalledTimes(1));
+
+      const suspendedError = new ApiError(403, { code: "Tenancy.Tenant.Suspended", organizationName: "Beta S.R.L.", tenantId: "beta" });
+      await new MutationObserver(client, { mutationFn: () => Promise.reject(suspendedError) }).mutate().catch(() => undefined);
+
+      await vi.waitFor(() => expect(meReads).toHaveBeenCalledTimes(2));
+      expect(getAccessError()).toBe(suspendedError);
+
+      status = "Active";
+      await client.invalidateQueries({ queryKey: ["current-user"] });
+      await vi.waitFor(() => expect(meReads).toHaveBeenCalledTimes(3));
+      expect(getAccessError()).toBeNull();
+    } finally {
+      stopMe();
+    }
+  });
 });
 
 // F2: las mutaciones avisan red, 5xx y 429 en un solo lugar, salvo las que lo muestran en su pantalla.
