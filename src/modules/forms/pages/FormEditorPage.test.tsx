@@ -1,0 +1,380 @@
+import { screen, waitFor, within } from "@testing-library/react";
+import { http, HttpResponse } from "msw";
+import { beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { axe } from "vitest-axe";
+import { server } from "@/test/mocks/server";
+import { choose } from "@/test/picker";
+import { asPhone } from "@/test/utils/phone";
+import type { CreateFormRequest, FormDetailResponse, UpdateFormDraftRequest } from "../api/types";
+import { formsMember, mountForms } from "../test/support";
+
+const formDesigner = formsMember(["forms.read", "forms.manage", "forms.publish"]);
+const formReader = formsMember(["forms.read"]);
+
+function makeForm(extra: Partial<FormDetailResponse> = {}): FormDetailResponse {
+  return {
+    id: "f-visita",
+    name: "Visita a cliente",
+    prefix: "VIS",
+    prefixLocked: false,
+    audience: "Employees",
+    submitLabel: "Enviar",
+    questions: [
+      {
+        fieldId: "q-cliente",
+        type: "ShortText",
+        label: "Cliente",
+        help: null,
+        required: true,
+        maxLength: null,
+        decimals: null,
+        minSelections: null,
+        maxSelections: null,
+        catalogId: null,
+        presentation: null,
+        options: [],
+      },
+      {
+        fieldId: "q-motivo",
+        type: "Choice",
+        label: "Motivo",
+        help: null,
+        required: false,
+        maxLength: null,
+        decimals: null,
+        minSelections: null,
+        maxSelections: null,
+        catalogId: null,
+        presentation: null,
+        options: [
+          { choiceId: "c-seg", label: "Seguimiento" },
+          { choiceId: "c-cob", label: "Cobranza" },
+        ],
+      },
+    ],
+    titles: [{ titleId: "t-res", text: "Resultado", start: 1 }],
+    activeVersion: null,
+    publication: null,
+    canManage: true,
+    canPublish: true,
+    hasConnectedNumber: true,
+    modifiedAtUtc: "2026-10-08T17:20:00Z",
+    modifiedBy: "Lucía Fernández",
+    version: 3,
+    ...extra,
+  };
+}
+
+beforeAll(async () => {
+  await import("./FormPage");
+  await import("./FormEditorPage");
+});
+
+beforeEach(() => {
+  server.use(http.get("/api/organization/whatsapp/untaken", () => HttpResponse.json({ customers: 0, internal: null })));
+});
+
+describe("FormEditorPage (E14 · F3)", () => {
+  it("crea un formulario en /org/formularios/nuevo mandando prefix null si va vacío, muestra el tope 80/80 al llegar (269) y pasa axe", async () => {
+    let createdBody: CreateFormRequest | null = null;
+    const detail = makeForm({ id: "f-nuevo", name: "Relevamiento comercial", prefix: "REL", questions: [], titles: [], version: 1 });
+    server.use(
+      http.post("/api/organization/forms", async ({ request }) => {
+        createdBody = (await request.json()) as CreateFormRequest;
+        return HttpResponse.json(detail, { status: 201 });
+      }),
+      http.get("/api/organization/forms/f-nuevo", () => HttpResponse.json(detail)),
+    );
+
+    const { user, container } = mountForms(formDesigner, "/org/formularios/nuevo");
+    const nameInput = await screen.findByRole("textbox", { name: /^Nombre/ });
+    expect(await axe(container)).toHaveNoViolations();
+
+    const eightyChars = "A".repeat(80);
+    await user.type(nameInput, eightyChars);
+    expect(screen.getByText("80/80")).toBeVisible();
+
+    await user.clear(nameInput);
+    await user.type(nameInput, "Relevamiento comercial");
+    await choose(user, "Para quién es", "Clientes");
+    await user.click(screen.getByRole("button", { name: "Guardar borrador" }));
+
+    await waitFor(() => expect(createdBody).not.toBeNull());
+    expect(createdBody).toMatchObject({
+      name: "Relevamiento comercial",
+      prefix: null,
+      audience: "Customers",
+      submitLabel: "Enviar",
+    });
+    expect(await screen.findByRole("heading", { level: 1, name: "Relevamiento comercial" })).toBeVisible();
+  });
+
+  it("edita el borrador, bloquea el prefijo cuando hay versión publicada, muestra PrefixTaken en el campo, descarta con confirmación y respeta solo lectura y teléfono", async () => {
+    const puts: UpdateFormDraftRequest[] = [];
+    server.use(
+      http.get("/api/organization/forms/f-visita", () => HttpResponse.json(makeForm())),
+      http.put("/api/organization/forms/f-visita/draft", async ({ request }) => {
+        const body = (await request.json()) as UpdateFormDraftRequest;
+        puts.push(body);
+        if (body.prefix === "USO") {
+          return HttpResponse.json(
+            { status: 409, code: "Forms.Definition.PrefixTaken", title: "Prefijo ocupado", detail: "Otro formulario ya usa ese prefijo." },
+            { status: 409 },
+          );
+        }
+        return HttpResponse.json({
+          version: 4,
+          questions: (body.questions ?? []).map((q, idx) => ({
+            fieldId: q.fieldId ?? `q-new-${idx}`,
+            type: q.type ?? "ShortText",
+            label: q.label ?? "",
+            help: q.help ?? null,
+            required: q.required ?? false,
+            maxLength: q.maxLength ?? null,
+            decimals: q.decimals ?? null,
+            minSelections: q.minSelections ?? null,
+            maxSelections: q.maxSelections ?? null,
+            catalogId: q.catalogId ?? null,
+            presentation: null,
+            options: (q.options ?? []).map((o, oIdx) => ({
+              choiceId: o.choiceId ?? `c-new-${oIdx}`,
+              label: o.label ?? "",
+            })),
+          })),
+          titles: (body.titles ?? []).map((t, idx) => ({
+            titleId: t.titleId ?? `t-new-${idx}`,
+            text: t.text ?? "",
+            start: t.start ?? 0,
+          })),
+        });
+      }),
+    );
+
+    const { user, container, unmount } = mountForms(formDesigner, "/org/formularios/f-visita");
+    const prefixInput = await screen.findByRole("textbox", { name: /^Prefijo de numeración/ });
+    expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeDisabled();
+    expect(await axe(container)).toHaveNoViolations();
+
+    await user.clear(prefixInput);
+    await user.type(prefixInput, "uso");
+    expect(prefixInput).toHaveValue("USO");
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    expect(await screen.findByText("Otro formulario ya usa ese prefijo.")).toBeVisible();
+
+    await user.click(screen.getByRole("button", { name: "Descartar" }));
+    const discardDialog = await screen.findByRole("dialog", { name: "¿Descartar los cambios?" });
+    await user.click(within(discardDialog).getByRole("button", { name: "Descartar cambios" }));
+    expect(prefixInput).toHaveValue("VIS");
+    unmount();
+
+    server.use(
+      http.get("/api/organization/forms/f-visita", () =>
+        HttpResponse.json(makeForm({ prefixLocked: true, activeVersion: { id: "v3", number: 3, publishedAtUtc: "2026-10-08T17:00:00Z" }, canManage: false })),
+      ),
+    );
+    const restore = asPhone();
+    try {
+      const readonlyPhone = mountForms(formReader, "/org/formularios/f-visita");
+      expect(await screen.findByRole("heading", { level: 1, name: "Visita a cliente" })).toBeVisible();
+      expect(screen.queryByRole("button", { name: "Guardar cambios" })).not.toBeInTheDocument();
+      expect(await axe(readonlyPhone.container)).toHaveNoViolations();
+      readonlyPhone.unmount();
+    } finally {
+      restore();
+    }
+  });
+
+  it("resuelve un 409 mostrando solo lo distinto y «Quitada» lado a lado, con «Usar lo guardado» y «Conservar mis cambios»", async () => {
+    let current = makeForm({ version: 3 });
+    const freshOnServer = makeForm({
+      name: "Visita técnica",
+      version: 5,
+      modifiedBy: "Martín Gómez",
+      modifiedAtUtc: "2026-10-09T14:30:00Z",
+      questions: [
+        {
+          fieldId: "q-cliente",
+          type: "ShortText",
+          label: "Cliente",
+          help: null,
+          required: true,
+          maxLength: null,
+          decimals: null,
+          minSelections: null,
+          maxSelections: null,
+          catalogId: null,
+          presentation: null,
+          options: [],
+        },
+        {
+          fieldId: "q-motivo",
+          type: "Choice",
+          label: "Motivo",
+          help: null,
+          required: false,
+          maxLength: null,
+          decimals: null,
+          minSelections: null,
+          maxSelections: null,
+          catalogId: null,
+          presentation: null,
+          options: [{ choiceId: "c-seg", label: "Seguimiento" }],
+        },
+      ],
+    });
+
+    let conflictTriggered = false;
+    let lastSavedBody: UpdateFormDraftRequest | null = null;
+    server.use(
+      http.get("/api/organization/forms/f-visita", () => HttpResponse.json(current)),
+      http.put("/api/organization/forms/f-visita/draft", async ({ request }) => {
+        const body = (await request.json()) as UpdateFormDraftRequest;
+        if (!conflictTriggered) {
+          conflictTriggered = true;
+          current = freshOnServer;
+          return HttpResponse.json({ status: 409, code: "General.ConcurrencyConflict", title: "Conflicto" }, { status: 409 });
+        }
+        lastSavedBody = body;
+        return HttpResponse.json({
+          version: 6,
+          questions: (body.questions ?? []).map((q, i) => ({
+            fieldId: q.fieldId ?? `q-${i}`,
+            type: q.type ?? "ShortText",
+            label: q.label ?? "",
+            help: q.help ?? null,
+            required: q.required ?? false,
+            maxLength: q.maxLength ?? null,
+            decimals: q.decimals ?? null,
+            minSelections: q.minSelections ?? null,
+            maxSelections: q.maxSelections ?? null,
+            catalogId: q.catalogId ?? null,
+            presentation: null,
+            options: (q.options ?? []).map((o, j) => ({
+              choiceId: o.choiceId ?? `c-${j}`,
+              label: o.label ?? "",
+            })),
+          })),
+          titles: (body.titles ?? []).map((t, i) => ({
+            titleId: t.titleId ?? `t-${i}`,
+            text: t.text ?? "",
+            start: t.start ?? 0,
+          })),
+        });
+      }),
+    );
+
+    const { user } = mountForms(formDesigner, "/org/formularios/f-visita");
+    const nameInput = await screen.findByRole("textbox", { name: /^Nombre/ });
+    await user.clear(nameInput);
+    await user.type(nameInput, "Visita comercial");
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+
+    const dialog = await screen.findByRole("dialog", { name: "Revisar los cambios" });
+    expect(within(dialog).getByText(/Martín Gómez/)).toBeVisible();
+    expect(within(dialog).getByText("Visita técnica")).toBeVisible();
+    expect(within(dialog).getByText("Visita comercial")).toBeVisible();
+    expect(within(dialog).getByText("Quitada")).toBeVisible();
+
+    await user.click(within(dialog).getByRole("button", { name: "Conservar mis cambios" }));
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(lastSavedBody).not.toBeNull());
+    expect(lastSavedBody!.version).toBe(5);
+    const motivoSent = lastSavedBody!.questions?.find((q) => q.fieldId === "q-motivo");
+    expect(motivoSent?.options?.map((o) => o.choiceId)).toEqual(["c-seg"]);
+  });
+
+  it("ante un corte de red al guardar relee y compara solo el contenido: si coincide adopta versión e identidades, y si no conserva lo escrito y la versión previa", async () => {
+    let serverForm = makeForm({ version: 3 });
+    let cutMode: "not-saved" | "already-saved" = "not-saved";
+
+    server.use(
+      http.get("/api/organization/forms/f-visita", () => HttpResponse.json(serverForm)),
+      http.put("/api/organization/forms/f-visita/draft", async ({ request }) => {
+        const body = (await request.json()) as UpdateFormDraftRequest;
+        if (cutMode === "already-saved") {
+          serverForm = {
+            ...serverForm,
+            name: body.name ?? serverForm.name,
+            version: 9,
+            questions: (body.questions ?? []).map((q, idx) => ({
+              fieldId: q.fieldId ?? `server-issued-q-${idx}`,
+              type: q.type ?? "ShortText",
+              label: q.label ?? "",
+              help: q.help ?? null,
+              required: q.required ?? false,
+              maxLength: q.maxLength ?? null,
+              decimals: q.type === "Number" ? (q.decimals ?? 0) : null,
+              minSelections: q.minSelections ?? null,
+              maxSelections: q.maxSelections ?? null,
+              catalogId: q.catalogId ?? null,
+              presentation: q.presentation ? { title: q.presentation.title ?? [], description: q.presentation.description ?? [] } : null,
+              options: (q.options ?? []).map((o, oIdx) => ({
+                choiceId: o.choiceId ?? `server-issued-c-${oIdx}`,
+                label: o.label ?? "",
+              })),
+            })),
+          };
+        }
+        return HttpResponse.error();
+      }),
+    );
+
+    const { user } = mountForms(formDesigner, "/org/formularios/f-visita");
+    const nameInput = await screen.findByRole("textbox", { name: /^Nombre/ });
+    await user.clear(nameInput);
+    await user.type(nameInput, "Visita con pregunta nueva");
+    await user.click(screen.getByRole("button", { name: "Agregar pregunta" }));
+    await user.type(screen.getByRole("textbox", { name: /^Pregunta/ }), "Comentarios");
+    await user.click(screen.getByRole("button", { name: "Listo" }));
+
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    expect(await screen.findByText("No pudimos guardar los cambios. Lo escrito se conserva.")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeEnabled();
+    expect(nameInput).toHaveValue("Visita con pregunta nueva");
+
+    cutMode = "already-saved";
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeDisabled());
+    expect(screen.getByRole("heading", { level: 1, name: "Visita con pregunta nueva" })).toBeVisible();
+  });
+
+  it("valida entradas hostiles (prefijo inválido y decimales fuera de rango), permite cerrar con «Listo» la pregunta autoabierta y bloquea al llegar a 40 preguntas", async () => {
+    const fortyQuestions = Array.from({ length: 40 }, (_, i) => ({
+      fieldId: `q-${i + 1}`,
+      type: (i === 0 ? "Number" : "ShortText") as FormDetailResponse["questions"][number]["type"],
+      label: `Pregunta ${i + 1}`,
+      help: null,
+      required: false,
+      maxLength: null,
+      decimals: i === 0 ? 0 : null,
+      minSelections: null,
+      maxSelections: null,
+      catalogId: null,
+      presentation: null,
+      options: [],
+    }));
+    server.use(http.get("/api/organization/forms/f-visita", () => HttpResponse.json(makeForm({ questions: fortyQuestions, titles: [] }))));
+
+    const { user } = mountForms(formDesigner, "/org/formularios/f-visita");
+    const addBtn = await screen.findByRole("button", { name: "Agregar pregunta" });
+    expect(addBtn).toHaveAttribute("aria-disabled", "true");
+
+    const prefixInput = screen.getByRole("textbox", { name: /^Prefijo de numeración/ });
+    await user.clear(prefixInput);
+    await user.type(prefixInput, "123");
+
+    await user.click(screen.getByRole("button", { name: "Editar Pregunta 1" }));
+    const decimalsInput = screen.getByRole("textbox", { name: /^Decimales/ });
+    await user.clear(decimalsInput);
+    await user.type(decimalsInput, "9");
+    await user.click(screen.getByRole("button", { name: "Listo" }));
+    expect(screen.queryByRole("textbox", { name: /^Decimales/ })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    expect(await screen.findByText(/Empezá con una letra mayúscula/)).toBeVisible();
+    expect(await screen.findByText("Escribí un entero de 0 a 6.")).toBeVisible();
+
+    await user.click(screen.getByRole("button", { name: "Listo" }));
+    expect(screen.queryByRole("textbox", { name: /^Decimales/ })).not.toBeInTheDocument();
+  });
+});

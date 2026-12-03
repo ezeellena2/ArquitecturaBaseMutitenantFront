@@ -18,7 +18,7 @@
 - La base es la lectura inicial/reiniciada y después la escritura propia; un GET de fondo no pisa borrador ni versión. version es opaca: igualdad, nunca mayor/menor.
 - Una lectura con token reemplazado por el recorrido no sustituye la última escritura; adoptar explícitamente lo nuevo reinicia la base. Un diálogo cerrado no conserva base.
 - Acciones inmediatas toman versión de lectura/apertura; si parten de la base, la respuesta actualiza base sin perder borrador.
-- 409 muestra ConcurrencyBanner: Ver lo nuevo confirma descarte y relee; Seguir editando conserva el borrador y conflicto hasta releer. Sin retry automático.
+- 409 muestra ConcurrencyBanner: Ver lo nuevo confirma descarte y relee; Seguir editando conserva el borrador y conflicto hasta releer. Sin retry automático. En el editor de un formulario (`FormEditorPage`, E14), el 409 abre la revisión lado a lado (138), y un corte de red al guardar el borrador relee una vez la ficha y compara solo el contenido (sin las identidades emitidas por el servidor): si coincide adopta `version` e identidades leídas, y si no conserva lo escrito con la `version` previa.
 - applyApiErrorToForm asigna campos; FormError queda sobre botones o bajo banda. En diálogo desaparece al cerrar; 409 relee raíz salvo borrador sin guardar.
 - Red/5xx/429 siguen [errores](errores.md), sin duplicar el aviso de MutationCache. ReasonDialog conserva respuesta original y motivo según [Plataforma](../../../ArquitecturaBaseMutitenant/docs/features/plataforma.md).
 - Un campo onSubmit (OTP/términos) limpia error al cambiar y revalida al enviar; AuthCodeStep es la excepción controlada por OtpInput, según [Identidad](../../../ArquitecturaBaseMutitenant/docs/features/identidad.md).

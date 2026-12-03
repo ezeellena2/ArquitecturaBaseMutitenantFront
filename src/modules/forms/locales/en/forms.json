@@ -50,6 +50,137 @@
       "design": "Design"
     }
   },
+  "formEditor": {
+    "section": "The form",
+    "defaultSubmitLabel": "Send",
+    "discard": "Discard",
+    "save": "Save changes",
+    "create": "Save draft",
+    "saved": "We saved the changes to {{name}}.",
+    "created": "We created the form.",
+    "notSaved": "We couldn't save the changes. What you wrote is kept.",
+    "fields": {
+      "name": "Name",
+      "submitLabel": "Final button text",
+      "prefix": "Numbering prefix",
+      "prefixHelpNew": "If you leave it blank, we'll suggest a free one from the name. It locks once the first version is published.",
+      "prefixHelpLocked": "It doesn't change after publishing the first version.",
+      "audience": "Who it's for"
+    },
+    "discardDialog": {
+      "title": "Discard changes?",
+      "description": "It goes back to what's currently saved.",
+      "confirm": "Discard changes"
+    },
+    "questions": {
+      "section": "Questions",
+      "addQuestion": "Add question",
+      "addTitle": "Add title",
+      "empty": "You haven't added any questions yet.",
+      "untitled": "Untitled question",
+      "untitledSection": "Untitled section",
+      "maxQuestions": "It reached {{max}} questions, the maximum for a form.",
+      "maxTitles": "It reached {{max}} titles, the maximum for a form.",
+      "columns": {
+        "question": "Question",
+        "type": "Type",
+        "required": "Required",
+        "actions": "Actions"
+      },
+      "types": {
+        "multiUpTo": "Choose several, up to {{n}}"
+      },
+      "actions": {
+        "up": "Move {{name}} up",
+        "down": "Move {{name}} down",
+        "edit": "Edit {{name}}",
+        "view": "View question {{name}}",
+        "remove": "Remove {{name}}",
+        "done": "Done"
+      },
+      "sheet": {
+        "editQuestion": "Edit question",
+        "viewQuestion": "Question",
+        "editTitle": "Edit title"
+      },
+      "fields": {
+        "label": "Question",
+        "type": "Response type",
+        "help": "Help for whoever receives it",
+        "helpPlaceholder": "Optional",
+        "required": "Required",
+        "maxLength": "Maximum length",
+        "maxLengthPlaceholder": "No limit",
+        "decimals": "Decimals",
+        "howMany": "How many can be chosen",
+        "howManyHelp": "With a minimum of 1 or more, it's required. WhatsApp shows up to 20 options.",
+        "min": "Minimum",
+        "max": "Maximum",
+        "options": "Options",
+        "optionLabel": "Option {{n}}",
+        "optionPlaceholder": "Option text",
+        "addOption": "Add option",
+        "maxOptions": "It reached {{max}} options, the maximum for this type.",
+        "optionUp": "Move option {{name}} up",
+        "optionDown": "Move option {{name}} down",
+        "optionRemove": "Remove option {{name}}",
+        "sectionTitle": "Title"
+      },
+      "removeDialog": {
+        "title": "Remove the question?",
+        "description": "It will no longer be asked in the draft. Previous responses are kept.",
+        "confirm": "Remove question"
+      },
+      "changeTypeDialog": {
+        "title": "Change the response type?",
+        "description": "This will be a new question. Previous responses keep the original type.",
+        "confirm": "Change type"
+      }
+    },
+    "catalogQuestion": {
+      "typeSingle": "Choose from a catalog",
+      "typeMultiUpTo": "Choose from a catalog, several, up to {{n}}"
+    },
+    "preview": {
+      "optional": "optional",
+      "chooseDate": "Choose a date",
+      "chooseOption": "Choose an option",
+      "chooseOptions": "Choose options",
+      "chooseUpTo": "Choose up to {{n}}",
+      "wholeNumber": "Whole number",
+      "decimalNumber_one": "Number, up to {{n}} decimal",
+      "decimalNumber_other": "Number, up to {{n}} decimals"
+    },
+    "conflict": {
+      "banner": "Someone else changed this while you were editing.",
+      "review": "Review",
+      "reviewPhone": "Review changes",
+      "title": "Review changes",
+      "byPerson": "{{name}} saved this form on {{date}}.",
+      "bySomeone": "Someone else saved this form on {{date}}.",
+      "what": "What changed",
+      "field": "Field",
+      "saved": "Currently saved",
+      "yours": "My changes",
+      "removed": "Removed",
+      "optionCannotKeep": "Can't be kept: the option is no longer in what's saved.",
+      "useSaved": "Use what's saved",
+      "keepMine": "Keep my changes",
+      "newQuestion": "New question",
+      "newTitle": "New title",
+      "sectionTitle": "Title “{{text}}”"
+    },
+    "errors": {
+      "nameRequired": "Enter the form name.",
+      "prefixRequired": "Enter the numbering prefix.",
+      "prefixInvalid": "Start with an uppercase letter and use only A-Z letters or numbers.",
+      "maxLengthRange": "Enter a whole number from 1 to {{max}}.",
+      "decimalsRange": "Enter a whole number from 0 to {{max}}.",
+      "minRange": "Enter a whole number from 0 to {{max}}.",
+      "maxRange": "Enter a whole number from 1 to {{max}}.",
+      "minGreaterThanMax": "The minimum can't be greater than the maximum."
+    }
+  },
   "catalogs": {
     "new": "New catalog",
     "summaryTotal_one": "{{n}} catalog",
