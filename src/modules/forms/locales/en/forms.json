@@ -139,7 +139,23 @@
     },
     "catalogQuestion": {
       "typeSingle": "Choose from a catalog",
-      "typeMultiUpTo": "Choose from a catalog, several, up to {{n}}"
+      "typeMultiUpTo": "Choose from a catalog, several, up to {{n}}",
+      "label": "Catalog",
+      "help": "Options are prepared when the form is sent.",
+      "permissionRequired": "You need the “View catalogs” permission.",
+      "savedCatalog": "Saved catalog",
+      "unusableWithReason": "Can't be used: {{reason}}",
+      "noCatalogs": "There are no catalogs available yet.",
+      "goToCatalogs": "Go to Catalogs",
+      "allowMultiple": "Allow choosing several",
+      "allowMultipleHelp": "WhatsApp shows up to 20 options in a multiple-choice question. With a minimum of 1 or more, it's required.",
+      "tooManyForMulti": "It has {{n}} options. With several, WhatsApp shows up to {{max}}.",
+      "whatsAppZone": "On WhatsApp",
+      "expandWhatsApp": "Expand “On WhatsApp”",
+      "collapseWhatsApp": "Collapse “On WhatsApp”",
+      "whatTravels": "What goes to WhatsApp",
+      "asInCatalog": "As in the catalog",
+      "customForQuestion": "Custom for this question"
     },
     "preview": {
       "optional": "optional",

@@ -19,7 +19,7 @@ export interface PresentationField { readonly id: string; readonly name: string 
  * arma la primera opción activa como el servidor (`buildPresentation`), con lo que no entra en rojo, y debajo va lo que avisó
  * el servidor al guardar (`presentationIssues`): cuántas opciones no entran y hasta tres de ejemplo. Solo lectura, apagado.
  */
-export function PresentationEditor({ value, onChange, valueType, fields, example, issues, editable, error }: {
+export function PresentationEditor({ value, onChange, valueType, fields, example, issues, editable, error, bare = false }: {
   value: FormCatalogPresentationDetail;
   onChange: (value: FormCatalogPresentationDetail) => void;
   valueType: FormCatalogValueType;
@@ -31,6 +31,8 @@ export function PresentationEditor({ value, onChange, valueType, fields, example
   editable: boolean;
   /** `Forms.Catalog.PresentationInvalid`, en el título. */
   error?: string;
+  /** Cuando va adentro de la zona plegable «En WhatsApp» de una pregunta (E14 F4), omite el `Section` exterior duplicado. */
+  bare?: boolean;
 }) {
   const { t } = useTranslation("forms");
   const format = useFormat();
@@ -52,31 +54,34 @@ export function PresentationEditor({ value, onChange, valueType, fields, example
     if (title.length) onChange({ ...current, title });
   }
 
+  const controls = <>
+    <FormField label={t("forms:catalog.presentation.title", { n: format.formatInteger(catalogLimits.itemText) })} error={error}>
+      <Picker multiple value={current.title} options={titleOptions} disabled={!editable} onChange={changeTitle} />
+    </FormField>
+    <FormField label={t("forms:catalog.presentation.description", { n: format.formatInteger(catalogLimits.itemDetail) })}>
+      <Picker multiple value={current.description} options={descriptionOptions} disabled={!editable}
+        placeholder={t("forms:catalog.presentation.noDescription")} onChange={(next) => onChange({ ...current, description: orderedPlaces(next, keys) })} />
+    </FormField>
+    {built ? <div className="flex flex-col gap-1.5">
+      <span id={exampleId} className="text-[0.75rem] font-semibold text-[var(--t3)] max-md:text-[0.84375rem] max-md:text-[var(--t2)]">{t("forms:catalog.presentation.example")}</span>
+      <div role="group" aria-labelledby={exampleId}
+        className="flex flex-col gap-0.5 rounded-[0.5rem] border border-[var(--borde)] px-3 py-2.5 text-[0.84375rem] text-[var(--t1)]">
+        <span className={cn("break-words", built.issue === "TitleTooLong" && "text-[var(--peligro)]")}>{built.title}</span>
+        {built.description ? <small className={cn("break-words text-[0.78125rem]", built.issue === "DescriptionTooLong" ? "text-[var(--peligro)]" : "text-[var(--t3)]")}>
+          {built.description}</small> : null}
+      </div>
+    </div> : null}
+    <PresentationIssuesNotice issues={issues} />
+  </>;
+
+  if (bare) return <div className="grid gap-3.5">{controls}</div>;
   return <Section title={t("forms:catalog.presentation.section")} phone="loose">
-    <SectionFields className="grid gap-3.5">
-      <FormField label={t("forms:catalog.presentation.title", { n: format.formatInteger(catalogLimits.itemText) })} error={error}>
-        <Picker multiple value={current.title} options={titleOptions} disabled={!editable} onChange={changeTitle} />
-      </FormField>
-      <FormField label={t("forms:catalog.presentation.description", { n: format.formatInteger(catalogLimits.itemDetail) })}>
-        <Picker multiple value={current.description} options={descriptionOptions} disabled={!editable}
-          placeholder={t("forms:catalog.presentation.noDescription")} onChange={(next) => onChange({ ...current, description: orderedPlaces(next, keys) })} />
-      </FormField>
-      {built ? <div className="flex flex-col gap-1.5">
-        <span id={exampleId} className="text-[0.75rem] font-semibold text-[var(--t3)] max-md:text-[0.84375rem] max-md:text-[var(--t2)]">{t("forms:catalog.presentation.example")}</span>
-        <div role="group" aria-labelledby={exampleId}
-          className="flex flex-col gap-0.5 rounded-[0.5rem] border border-[var(--borde)] px-3 py-2.5 text-[0.84375rem] text-[var(--t1)]">
-          <span className={cn("break-words", built.issue === "TitleTooLong" && "text-[var(--peligro)]")}>{built.title}</span>
-          {built.description ? <small className={cn("break-words text-[0.78125rem]", built.issue === "DescriptionTooLong" ? "text-[var(--peligro)]" : "text-[var(--t3)]")}>
-            {built.description}</small> : null}
-        </div>
-      </div> : null}
-      <PresentationIssuesNotice issues={issues} />
-    </SectionFields>
+    <SectionFields className="grid gap-3.5">{controls}</SectionFields>
   </Section>;
 }
 
 /** Lo que no entra en WhatsApp, como lo avisó el servidor: cuántas opciones y hasta tres de ejemplo, en orden de posición. */
-function PresentationIssuesNotice({ issues }: { issues: FormCatalogPresentationIssues }) {
+export function PresentationIssuesNotice({ issues }: { issues: FormCatalogPresentationIssues }) {
   const { t } = useTranslation("forms");
   const format = useFormat();
   if (issues.count <= 0) return null;
