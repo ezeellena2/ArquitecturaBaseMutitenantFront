@@ -5,6 +5,7 @@ import { businessNavigation } from "@/layouts/navigation/business";
 import { personalNavigation } from "@/layouts/navigation/personal";
 import { platformNavigationWithHome } from "@/layouts/navigation/platform";
 import { composeNavigation } from "@/layouts/navigation/useNavigation";
+import { visibleNavigation } from "@/layouts/navigation/visible";
 import type { MeResponse } from "@/shared/api/types";
 import type { ModuleRegistration } from "@/shared/modules/types";
 import { whatsappRegistration } from "./registration";
@@ -37,7 +38,10 @@ const compose = (
   base: Parameters<typeof composeNavigation>[0],
   me: MeResponse,
   modules: readonly ModuleRegistration[] = modulesWithCompanion,
-) => composeNavigation(base, me.access, me, permissionsOf(me), modules);
+) => {
+  const permissions = permissionsOf(me);
+  return visibleNavigation(composeNavigation(base, me.access, me, permissions, modules), permissions);
+};
 
 describe("navegación de WhatsApp con su registro real", () => {
   it("la Dueña ve el panel WhatsApp, Administración › WhatsApp y la barra de M-WA-Menu", () => {
