@@ -40,7 +40,7 @@ export function DetailGrid({
     {items.map((item, index) => {
       const top = index > 0 ? "border-t border-[var(--borde)]" : undefined;
       return <Fragment key={item.key}>
-        <dt className={cn("m-0 min-w-0 border-r border-[var(--borde)] bg-[var(--fila-alterna)] font-normal text-[var(--t2)]", padding, top)}>
+        <dt className={cn("m-0 min-w-0 border-r border-[var(--borde)] bg-[var(--fila-alterna)] font-normal text-[var(--t2)] [overflow-wrap:anywhere]", padding, top)}>
           {item.label}
         </dt>
         <dd className={cn("m-0 min-w-0 text-[var(--t1)] [overflow-wrap:anywhere]", padding, top, item.valueClassName)}>
