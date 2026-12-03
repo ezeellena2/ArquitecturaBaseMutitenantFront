@@ -45,6 +45,7 @@
     "backToList": "Volver a Formularios",
     "screen": "Formulario",
     "newTitle": "Nuevo formulario",
+    "tabsLabel": "Secciones del formulario",
     "tabs": {
       "design": "Diseño"
     }

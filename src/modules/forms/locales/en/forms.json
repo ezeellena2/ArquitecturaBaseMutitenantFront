@@ -45,6 +45,7 @@
     "backToList": "Back to Forms",
     "screen": "Form",
     "newTitle": "New form",
+    "tabsLabel": "Form sections",
     "tabs": {
       "design": "Design"
     }

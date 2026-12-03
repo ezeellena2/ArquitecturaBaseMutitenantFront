@@ -48,6 +48,8 @@ export interface ModuleRouteNavigation {
   placement: "phone" | "menu" | "panel" | "administration";
   section?: { labelKey: string; icon: IconComponent };
   panel?: ModuleNavigationPanel;
+  /** Grupo dentro del panel propio del módulo (275): una línea sin título separa dos grupos consecutivos visibles. */
+  panelGroup?: string;
   phone?: boolean;
   /** El rótulo de la barra del teléfono si el tablero la nombra distinto («Consultas» para «WhatsApp»). */
   phoneLabelKey?: string;
