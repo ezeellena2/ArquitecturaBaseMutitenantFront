@@ -19,6 +19,7 @@ const textField = (maxLength: number | null): FormCatalogFieldDetail => ({
   unique: false,
   isActive: true,
   valuesCount: 0,
+  inUse: false,
 });
 
 function mountControl(field: FormCatalogFieldDetail, initial: FieldValue = null, adornment?: string) {

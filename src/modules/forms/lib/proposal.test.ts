@@ -18,7 +18,7 @@ describe("la propuesta de las opciones de un catálogo (catalogoptions.edit@1)",
 
   // E13: cada campo activo es una columna de la fila, por su clave, con el tipo de la lista cerrada y sus límites.
   const field = (id: string, key: string, type: FormCatalogFieldDetail["type"], extra: Partial<FormCatalogFieldDetail> = {}): FormCatalogFieldDetail =>
-    ({ id, key, name: key, type, required: true, unique: false, isActive: true, valuesCount: 0, ...extra });
+    ({ id, key, name: key, type, required: true, unique: false, isActive: true, valuesCount: 0, inUse: false, ...extra });
   const campos = [
     field("f-cuit", "cuit", "Text", { maxLength: 13 }), field("f-plazo", "plazo", "WholeNumber", { min: "0", max: "120" }),
     field("f-alta", "alta", "Date"), field("f-iva", "iva", "YesNo"), field("f-zona", "zona", "Catalog", { sourceCatalogId: "c-zonas" }),

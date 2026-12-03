@@ -257,7 +257,7 @@ describe("OptionsDialog (FRM-Catalogo-Opciones)", () => {
 describe("Una columna por campo (E13)", () => {
   const provPath = "/org/formularios/catalogos/c-proveedores";
   const field = (id: string, name: string, type: FormCatalogFieldDetail["type"], extra: Partial<FormCatalogFieldDetail> = {}): FormCatalogFieldDetail =>
-    ({ id, key: name.toLowerCase().replace(/ /g, "_"), name, type, required: false, unique: false, isActive: true, valuesCount: 4, ...extra });
+    ({ id, key: name.toLowerCase().replace(/ /g, "_"), name, type, required: false, unique: false, isActive: true, valuesCount: 4, inUse: false, ...extra });
   const fields = [
     field("f-cuit", "CUIT", "Text", { required: true, maxLength: 13 }),
     field("f-zona", "Zona", "Catalog", { required: true, sourceCatalogId: "c-zonas", sourceCatalogName: "Zonas" }),

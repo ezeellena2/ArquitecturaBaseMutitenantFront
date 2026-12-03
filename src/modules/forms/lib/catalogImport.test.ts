@@ -28,7 +28,7 @@ describe("lo pegado en la grilla de importar (FRM-Catalogo-Importar)", () => {
 
   describe("con campos (E13)", () => {
     const field = (id: string, key: string, name: string, type: FormCatalogFieldDetail["type"], isActive = true): FormCatalogFieldDetail =>
-      ({ id, key, name, type, required: false, unique: false, isActive, valuesCount: 0 });
+      ({ id, key, name, type, required: false, unique: false, isActive, valuesCount: 0, inUse: false });
     const fields = [field("f-cuit", "cuit", "CUIT", "Text"), field("f-viejo", "viejo", "Viejo", "Text", false),
       field("f-zona", "zona", "Zona", "Catalog"), field("f-plazo", "plazo_de_pago", "Plazo de pago", "WholeNumber")];
     const withFields = catalogImportColumns("Text", fields);
@@ -84,7 +84,7 @@ describe("lo pegado en la grilla de importar (FRM-Catalogo-Importar)", () => {
 
   it("un encabezado se compara como lo compara el servidor: sin las marcas que saca y en minúsculas, sin mirar el idioma del navegador", () => {
     // El servidor, al leer los encabezados, saca todas las marcas sin espacio: también los puntos del hebreo, fuera de U+0300–U+036F.
-    const hebrew = catalogImportColumns("Text", [{ id: "f-he", key: "nombre", name: "שלום", type: "Text", required: false, unique: false, isActive: true, valuesCount: 0 }]);
+    const hebrew = catalogImportColumns("Text", [{ id: "f-he", key: "nombre", name: "שלום", type: "Text", required: false, unique: false, isActive: true, valuesCount: 0, inUse: false }]);
     const sheet = readPaste("Código\tTexto\tשָׁלוֹם\nPRV-1\tBulones\tx", hebrew)!;
     expect(sheet.columns.map((column) => [column.column === null ? null : gridColumnKey(column.column), column.source]))
       .toEqual([["code", 0], ["text", 1], ["field-f-he", 2], ["detail", -1]]);

@@ -151,7 +151,7 @@ describe("la propuesta del asistente en el editor de un catálogo (FRM-Catalogo-
 
   // E13: cada campo activo del catálogo es una columna de la fila, con su clave como nombre (spec 13, «Acciones del asistente»).
   it("una propuesta con un campo se ve entera: su columna en la nueva y en la que cambia, «Lo que cambia» con el campo, y viaja en el PUT", async () => {
-    const plazo = { id: "f-plazo", key: "plazo", name: "Plazo de pago", type: "WholeNumber" as const, required: false, unique: false, isActive: true, valuesCount: 0 };
+    const plazo = { id: "f-plazo", key: "plazo", name: "Plazo de pago", type: "WholeNumber" as const, required: false, unique: false, isActive: true, valuesCount: 0, inUse: false };
     serve(proposal({ values: [
       { field: "options", value: { op: "add", key: "GAR", row: { code: "GAR", text: "Garantía", plazo: 30 } } },
       { field: "options", value: { op: "change", key: "i-ven", row: { plazo: 1500 } }, label: "Venta nueva" },

@@ -1,6 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { ApiError } from "@/shared/api/ApiError";
-import { catalogErrorField, catalogFieldErrors, catalogInvalidRows, isCatalogConflict } from "./errors";
+import {
+  catalogErrorField,
+  catalogFieldErrors,
+  catalogFieldInUse,
+  catalogInvalidRows,
+  formErrorField,
+  formFieldErrors,
+  formPublicationInProgressId,
+  formPublicationIssues,
+  isCatalogConflict,
+  isFormConflict,
+} from "./errors";
 
 const rejected = (code: string, status = 409, errors?: Record<string, string[]>) => new ApiError(status, { status, code, detail: "Texto del back.", traceId: "t", errors });
 
@@ -160,5 +171,120 @@ describe("catalogInvalidRows", () => {
   it("sin la cantidad, cuenta las filas que llegaron", () => {
     const error = new ApiError(400, { status: 400, code: "Forms.Catalog.FieldValuesIncompatible", traceId: "t", invalidRows: [row, { ...row, position: 4, reason: "range" }] });
     expect(catalogInvalidRows(error)?.count).toBe(2);
+  });
+});
+
+describe("Errores de formularios y «Lo usan» (E14 · F1)", () => {
+  it("FieldInUse va al campo del modal, no es conflicto de concurrencia y expone uses y forms (o null sin forms.read)", () => {
+    const usage = {
+      formId: "00000000-0000-4000-8000-000000000010", formName: "Visita a cliente",
+      fieldId: "00000000-0000-4000-8000-000000000011", questionLabel: "Proveedor", version: "Active",
+    } as const;
+    const withRead = new ApiError(409, {
+      status: 409, code: "Forms.Catalog.FieldInUse", traceId: "t",
+      errors: { "fields.0": ["Un formulario usa este campo."] }, uses: ["presentation"], forms: [usage],
+    });
+    const withoutRead = new ApiError(409, {
+      status: 409, code: "Forms.Catalog.FieldInUse", traceId: "t",
+      errors: { "fields.0": ["Un formulario usa este campo."] }, uses: ["presentation"], forms: null,
+    });
+    expect(isCatalogConflict(withRead)).toBe(false);
+    expect(catalogErrorField(withRead)).toBe("field");
+    expect(catalogFieldInUse(withRead)).toEqual({ uses: ["presentation"], forms: [usage] });
+    expect(catalogFieldInUse(withoutRead)).toEqual({ uses: ["presentation"], forms: null });
+    expect(catalogFieldInUse(rejected("Forms.Catalog.FieldInvalid", 400))).toBeNull();
+    expect(catalogFieldInUse(new Error("bug"))).toBeNull();
+  });
+
+  it("isFormConflict marca conflicto solo con General.ConcurrencyConflict", () => {
+    expect(isFormConflict(rejected("General.ConcurrencyConflict"))).toBe(true);
+    for (const code of [
+      "Forms.Definition.PrefixTaken", "Forms.Definition.PrefixLocked", "Forms.Publication.InProgress",
+      "Forms.Publication.NothingToPublish", "Forms.Publication.DraftChanged", "Forms.Publication.NotResolvable",
+      "Forms.Publication.NotDiscardable", "Request.InProgress",
+    ]) {
+      expect(isFormConflict(rejected(code)), code).toBe(false);
+    }
+    expect(isFormConflict(new Error("bug"))).toBe(false);
+  });
+
+  it("formErrorField ubica cada código de rechazo en su lugar del editor y deja en null los de la franja o la banda", () => {
+    for (const [code, field, status] of [
+      ["Forms.Definition.PrefixTaken", "prefix", 409],
+      ["Forms.Definition.PrefixLocked", "prefix", 409],
+      ["Forms.Definition.PrefixInvalid", "prefix", 400],
+      ["Forms.Draft.TooManyQuestions", "questions", 400],
+      ["Forms.Draft.QuestionInvalid", "question", 400],
+      ["Forms.Draft.TooManyOptions", "options", 400],
+      ["Forms.Draft.CatalogUnavailable", "catalog", 400],
+      ["Forms.Draft.CatalogTooLarge", "catalog", 400],
+      ["Forms.Draft.CatalogPresentationInvalid", "presentation", 400],
+    ] as const) {
+      expect(formErrorField(rejected(code, status)), code).toBe(field);
+    }
+    for (const code of [
+      "General.ConcurrencyConflict", "Forms.Publication.InProgress", "Forms.Publication.NothingToPublish",
+      "Forms.Publication.DraftChanged", "Forms.Publication.ChannelUnavailable", "Forms.Publication.NotResolvable",
+      "Forms.Publication.NotDiscardable", "Forms.Meta.TooManyCalls", "Forms.Preview.NotAvailable",
+    ]) {
+      expect(formErrorField(rejected(code)), code).toBeNull();
+    }
+    expect(formErrorField(new Error("bug"))).toBeNull();
+  });
+
+  it("formFieldErrors lee claves planas y listas questions/titles con puntos o corchetes", () => {
+    const error = rejected("Forms.Publication.Incomplete", 400, {
+      name: ["Escribí el nombre."],
+      prefix: ["Otro formulario ya usa ese prefijo."],
+      audience: ["Elegí para quién es."],
+      submitLabel: ["Escribí el texto del botón."],
+      questions: ["Hasta 40 preguntas."],
+      "questions.0": ["Revisá esta pregunta."],
+      "questions.1.label": ["Escribí la pregunta."],
+      "questions[2].catalogId": ["Este catálogo no se puede usar."],
+      "questions.3.presentation.title": ["Una opción queda vacía o no entra."],
+      "questions.4.options": ["Hasta 50 opciones."],
+      "questions.5.options.1.label": ["Escribí la opción."],
+      "questions[6].options[0]": ["Escribí la opción."],
+      "titles.0.text": ["Escribí el título."],
+      "titles[1]": ["No tiene preguntas debajo."],
+      unknown: ["Ignorado"],
+      empty: [],
+    });
+
+    expect(formFieldErrors(error)).toEqual([
+      { list: null, index: null, field: "name", message: "Escribí el nombre." },
+      { list: null, index: null, field: "prefix", message: "Otro formulario ya usa ese prefijo." },
+      { list: null, index: null, field: "audience", message: "Elegí para quién es." },
+      { list: null, index: null, field: "submitLabel", message: "Escribí el texto del botón." },
+      { list: null, index: null, field: "questions", message: "Hasta 40 preguntas." },
+      { list: "questions", index: 0, field: "question", message: "Revisá esta pregunta." },
+      { list: "questions", index: 1, field: "question", part: "label", message: "Escribí la pregunta." },
+      { list: "questions", index: 2, field: "catalog", message: "Este catálogo no se puede usar." },
+      { list: "questions", index: 3, field: "presentation", part: "title", message: "Una opción queda vacía o no entra." },
+      { list: "questions", index: 4, field: "options", message: "Hasta 50 opciones." },
+      { list: "questions", index: 5, field: "option", optionIndex: 1, message: "Escribí la opción." },
+      { list: "questions", index: 6, field: "option", optionIndex: 0, message: "Escribí la opción." },
+      { list: "titles", index: 0, field: "title", part: "text", message: "Escribí el título." },
+      { list: "titles", index: 1, field: "title", message: "No tiene preguntas debajo." },
+    ]);
+    expect(formFieldErrors(new Error("bug"))).toEqual([]);
+  });
+
+  it("lee publicationId en InProgress e issues en ChannelIssues", () => {
+    const pubId = "00000000-0000-4000-8000-000000000099";
+    const inProgress = new ApiError(409, { status: 409, code: "Forms.Publication.InProgress", traceId: "t", publicationId: pubId });
+    expect(formPublicationInProgressId(inProgress)).toBe(pubId);
+    expect(formPublicationInProgressId(rejected("Forms.Publication.DraftChanged"))).toBeNull();
+    expect(formPublicationInProgressId(new Error("bug"))).toBeNull();
+
+    const issue = {
+      fieldId: "00000000-0000-4000-8000-000000000011", titleId: null, choiceId: null,
+      path: "questions.0.label", code: "WhatsApp.Flow.TextTooLong", limit: 20, length: 24,
+    };
+    const channelIssues = new ApiError(400, { status: 400, code: "Forms.Publication.ChannelIssues", traceId: "t", issues: [issue] });
+    expect(formPublicationIssues(channelIssues)).toEqual([issue]);
+    expect(formPublicationIssues(new ApiError(400, { status: 400, code: "Forms.Publication.ChannelIssues", traceId: "t", issues: [] }))).toBeNull();
+    expect(formPublicationIssues(new Error("bug"))).toBeNull();
   });
 });

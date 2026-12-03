@@ -10,6 +10,8 @@ import type {
   PagedResultOfWhatsAppTemplateOptionResponse,
   PagedResultOfWhatsAppTransferPersonResponse,
   PagedResultOfWhatsAppTransferTeamResponse,
+  SendWhatsAppFormRequest,
+  SendWhatsAppFormResponse,
   SendWhatsAppMessageRequest,
   SendWhatsAppTemplateRequest,
   TransferWhatsAppConversationRequest,
@@ -19,6 +21,8 @@ import type {
   WhatsAppConversationListResponse,
   WhatsAppConversationResponse,
   WhatsAppConversationRowResponse,
+  WhatsAppSendableFormResponse,
+  WhatsAppSendableFormsResponse,
   WhatsAppTemplateOptionResponse,
   WhatsAppTransferPersonResponse,
   WhatsAppTransferTeamResponse,
@@ -30,6 +34,11 @@ export type InboxKey = keyof typeof inboxPermission;
 
 /** Dónde se atiende: una bandeja de la organización o las Consultas de Plataforma, con las mismas acciones. */
 export type ChatsScope = { readonly kind: "organization"; readonly inbox: InboxKey } | { readonly kind: "platform" };
+
+/** Solo las bandejas de la organización (`customers` e `internal`): las Consultas de Plataforma no mandan formularios (E14). */
+export type OrganizationChatsScope = Extract<ChatsScope, { readonly kind: "organization" }>;
+
+export type SendableFormsQuery = Omit<PagedRequest, "sort">;
 
 export interface ConversationsQuery {
   readonly page: number;
@@ -88,8 +97,32 @@ export function sendTemplate(scope: ChatsScope, id: string, request: SendWhatsAp
   return api.post<WhatsAppChatMessageResponse>(`${conversationPath(scope, id)}/templates`, request, idempotent(key));
 }
 
+export const sendableFormsQueryRoot = (scope: OrganizationChatsScope, id: string) =>
+  [...chatsScopeQueryRoot(scope), "forms", id] as const;
+export const sendableFormsQueryKey = (scope: OrganizationChatsScope, id: string, query: SendableFormsQuery = {}) =>
+  [...sendableFormsQueryRoot(scope, id), query] as const;
+
+/** Los formularios publicados que se pueden mandar en la conversación, la disponibilidad del botón y el idioma del destinatario (E14). */
+export function fetchSendableForms(scope: OrganizationChatsScope, id: string, query: SendableFormsQuery = {}, signal?: AbortSignal) {
+  return api.get<WhatsAppSendableFormsResponse>(withQuery(`${conversationPath(scope, id)}/forms`, optionQuery(query)), { signal });
+}
+
+/** Envía un formulario publicado desde una conversación de la organización; 202 con `sessionId` y `messageId` (E14). */
+export function sendForm(scope: OrganizationChatsScope, id: string, request: SendWhatsAppFormRequest, key: string) {
+  return api.post<SendWhatsAppFormResponse>(`${conversationPath(scope, id)}/forms`, request, idempotent(key));
+}
+
 // Las opciones se piden de a páginas de 10 con búsqueda en el servidor (`useResourceOptions`); estas rutas no ordenan.
 const optionQuery = ({ page, pageSize, search }: PagedRequest) => ({ page, pageSize, search });
+
+/** Los formularios publicados para el `Picker` del diálogo «Enviar formulario» (E14, 262). */
+export function sendableFormOptions(scope: OrganizationChatsScope, id: string): ResourceOptions<WhatsAppSendableFormResponse> {
+  return {
+    queryKeyRoot: sendableFormsQueryRoot(scope, id),
+    id: (form) => form.definitionId,
+    queryFn: async (query, signal) => (await fetchSendableForms(scope, id, optionQuery(query), signal)).forms,
+  };
+}
 
 /** CC01: los equipos a los que se puede pasar el chat, con su cantidad de personas. */
 export function transferTeamOptions(scope: ChatsScope, id: string): ResourceOptions<WhatsAppTransferTeamResponse> {

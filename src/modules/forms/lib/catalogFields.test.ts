@@ -109,8 +109,8 @@ describe("catalogFields", () => {
 
   it("guardado, el nuevo toma el id que respondió el servidor y el que no sigue queda quitado", () => {
     const saved: FormCatalogFieldDetail[] = [
-      { id: "f-plazo", key: "plazo", name: "Plazo", type: "WholeNumber", required: false, unique: false, isActive: true, valuesCount: 7 },
-      { id: "f-viejo", key: "viejo", name: "Viejo", type: "Text", required: false, unique: false, isActive: true, valuesCount: 2 },
+      { id: "f-plazo", key: "plazo", name: "Plazo", type: "WholeNumber", required: false, unique: false, isActive: true, valuesCount: 7, inUse: false },
+      { id: "f-viejo", key: "viejo", name: "Viejo", type: "Text", required: false, unique: false, isActive: true, valuesCount: 2, inUse: false },
     ];
     const after = savedFieldsAfter([{ id: "f-plazo", key: "plazo", name: "Plazo de pago", type: "WholeNumber" }, { localId: "l-1", key: "cuit", name: "CUIT", type: "Text" }],
       [{ localId: "l-1", fieldId: "f-cuit" }], saved, () => null);
@@ -120,9 +120,9 @@ describe("catalogFields", () => {
 
   it("suma en las claves quitadas los inactivos y los guardados sacados del borrador, y reserva «active» para campos nuevos (KAN-174 y KAN-176)", () => {
     const saved: FormCatalogFieldDetail[] = [
-      { id: "f-cuit", key: "cuit", name: "CUIT", type: "Text", required: false, unique: false, isActive: true, valuesCount: 0 },
-      { id: "f-zona", key: "zona", name: "Zona", type: "Text", required: false, unique: false, isActive: true, valuesCount: 0 },
-      { id: "f-rubro", key: "rubro", name: "Rubro", type: "Text", required: false, unique: false, isActive: false, valuesCount: 0 },
+      { id: "f-cuit", key: "cuit", name: "CUIT", type: "Text", required: false, unique: false, isActive: true, valuesCount: 0, inUse: false },
+      { id: "f-zona", key: "zona", name: "Zona", type: "Text", required: false, unique: false, isActive: true, valuesCount: 0, inUse: false },
+      { id: "f-rubro", key: "rubro", name: "Rubro", type: "Text", required: false, unique: false, isActive: false, valuesCount: 0, inUse: false },
     ];
     const removed = removedFieldKeysOf(saved, [field("f-cuit", "cuit", "CUIT")]);
     expect(removed).toEqual(["zona", "rubro"]);
@@ -134,9 +134,9 @@ describe("catalogFields", () => {
 
   it("arma los campos ordenables con los guardados que siguen en el borrador y su tipo nuevo (KAN-171)", () => {
     const saved: FormCatalogFieldDetail[] = [
-      { id: "f-cuit", key: "cuit", name: "CUIT", type: "Text", required: false, unique: false, isActive: true, valuesCount: 0 },
-      { id: "f-zona", key: "zona", name: "Zona", type: "Catalog", required: false, unique: false, isActive: true, valuesCount: 0 },
-      { id: "f-plazo", key: "plazo", name: "Plazo", type: "Text", required: false, unique: false, isActive: true, valuesCount: 0 },
+      { id: "f-cuit", key: "cuit", name: "CUIT", type: "Text", required: false, unique: false, isActive: true, valuesCount: 0, inUse: false },
+      { id: "f-zona", key: "zona", name: "Zona", type: "Catalog", required: false, unique: false, isActive: true, valuesCount: 0, inUse: false },
+      { id: "f-plazo", key: "plazo", name: "Plazo", type: "Text", required: false, unique: false, isActive: true, valuesCount: 0, inUse: false },
     ];
     const draft = {
       fields: [
