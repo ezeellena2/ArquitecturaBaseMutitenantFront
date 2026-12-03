@@ -1,6 +1,6 @@
 import { lazy } from "react";
 import type { AssistantActionAdapter } from "@/shared/assistant-actions";
-import type { ModuleGuard, ModuleNavigationPanel, ModuleRegistration } from "@/shared/modules/types";
+import type { ModuleGuard, ModuleNavigationPanel, ModuleNotificationKind, ModuleRegistration } from "@/shared/modules/types";
 import { CatalogsIcon, FormsIcon } from "./components/icons";
 
 /** La llave del módulo por organización (`[FeatureGate("forms")]`): apagada, las rutas son un 404. */
@@ -60,15 +60,43 @@ export const formsAssistantActions: readonly AssistantActionAdapter[] = [
   },
 ];
 
+/** Campana-14 y M-Campana-14: el aviso cuando WhatsApp rechaza una publicación (a quien tiene `forms.publish`). */
+export const formsNotifications: readonly ModuleNotificationKind[] = [
+  {
+    kind: "formPublicationFailed",
+    describe: (item, t) => {
+      const name = typeof item.params.formName === "string" ? item.params.formName.trim() : "";
+      const version = typeof item.params.versionNumber === "string" ? item.params.versionNumber.trim() : "";
+      const text = version !== "" && name !== ""
+        ? t("notifications:forms.publicationFailed", { version, name })
+        : version !== ""
+          ? t("notifications:forms.publicationFailedUnnamed", { version })
+          : name !== ""
+            ? t("notifications:forms.publicationFailedNoVersion", { name })
+            : t("notifications:forms.publicationFailedGeneric");
+      return { text, tone: "failed" };
+    },
+  },
+];
+
 export const formsRegistration: ModuleRegistration = {
   id: "forms",
   nameKey: "forms:title",
   // Los textos llegan al pedirlos (KAN-91): con import() quedan fuera de la carga pública.
   resources: {
-    es: { forms: () => import("./locales/es/forms.json").then((texts) => texts.default), enums: () => import("./locales/es/enums.json").then((texts) => texts.default) },
-    en: { forms: () => import("./locales/en/forms.json").then((texts) => texts.default), enums: () => import("./locales/en/enums.json").then((texts) => texts.default) },
+    es: {
+      forms: () => import("./locales/es/forms.json").then((texts) => texts.default),
+      enums: () => import("./locales/es/enums.json").then((texts) => texts.default),
+      notifications: () => import("./locales/es/notifications.json").then((texts) => texts.default),
+    },
+    en: {
+      forms: () => import("./locales/en/forms.json").then((texts) => texts.default),
+      enums: () => import("./locales/en/enums.json").then((texts) => texts.default),
+      notifications: () => import("./locales/en/notifications.json").then((texts) => texts.default),
+    },
   },
   permissions: { organization: formsPermissions, platform: [] },
+  notifications: formsNotifications,
   routes: [
     {
       access: "business",

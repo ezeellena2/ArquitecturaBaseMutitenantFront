@@ -2,15 +2,20 @@
   "title": "Settings",
   "summary": "WhatsApp",
   "chatsTitle": "Chats",
+  "formsTitle": "Forms",
   "fields": {
-    "chatRetentionDays": "Keep chat messages for"
+    "chatRetentionDays": "Keep chat messages for",
+    "flowSessionHours": "Time to answer a form"
   },
   "help": {
-    "chatRetentionDays": "From {{min}} to {{max}} days, and up to the platform maximum ({{platformMax}}). After that, the text of the messages is deleted, including what the assistant received. The privacy policy has to promise this same period."
+    "chatRetentionDays": "From {{min}} to {{max}} days, and up to the platform maximum ({{platformMax}}). After that, the text of the messages is deleted, including what the assistant received. The privacy policy has to promise this same period.",
+    "flowSessionHours": "From {{min}} to {{max}} hours, and up to the platform maximum ({{platformMax}}). This is how long someone has to answer a form after it is sent. A form already sent keeps its time limit."
   },
   "units": {
     "days_one": "day",
-    "days_other": "days"
+    "days_other": "days",
+    "hours_one": "hour",
+    "hours_other": "hours"
   },
   "validation": {
     "between": "It has to be from {{min}} to {{max}}.",
@@ -31,12 +36,14 @@
     "fields": {
       "allowedCountries": "Countries that receive codes",
       "chatRetentionDays": "Keep chat messages",
-      "maxOrganizationChatRetentionDays": "Maximum for organizations"
+      "maxOrganizationChatRetentionDays": "Maximum for organizations",
+      "maxFlowSessionHours": "Maximum time to answer a form"
     },
     "fieldHelp": {
       "allowedCountries": "Sign-in codes are sent over WhatsApp only to numbers from these countries, and only their numbers are accepted to sign in or link. Each code is paid, at Meta's rate for the number's country.",
       "chatRetentionDays": "From {{min}} to {{max}} days. The chats of the Platform number.",
-      "maxOrganizationChatRetentionDays": "From {{min}} to {{max}} days. No organization keeps its chat messages longer than this."
+      "maxOrganizationChatRetentionDays": "From {{min}} to {{max}} days. No organization keeps its chat messages longer than this.",
+      "maxFlowSessionHours": "From {{min}} to {{max}} hours. No organization gives more time than this to answer a form. Lowering it shortens forms sent afterwards, not ones already sent."
     },
     "noCountries": "No countries",
     "callingCode": "Country code +{{code}}",

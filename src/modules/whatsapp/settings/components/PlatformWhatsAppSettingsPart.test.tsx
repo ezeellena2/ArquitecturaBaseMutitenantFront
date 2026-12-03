@@ -47,6 +47,11 @@ describe("Configuración de Plataforma: WhatsApp", { timeout: 15_000 }, () => {
     expect(within(section).getByRole("textbox", { name: "Guardar los mensajes de los chats" })).toHaveAccessibleDescription("De 1 a 3.650 días. Los chats del número de Plataforma.");
     expect(within(section).getByRole("textbox", { name: "Máximo para las organizaciones" })).toHaveValue("3.650");
     expect(within(section).getByRole("textbox", { name: "Máximo para las organizaciones" })).toHaveAccessibleDescription("De 1 a 3.650 días. Ninguna organización guarda los mensajes de sus chats más que esto.");
+    expect(within(section).getByRole("textbox", { name: "Máximo de tiempo para contestar un formulario" })).toHaveValue("168");
+    expect(within(section).getByRole("textbox", { name: "Máximo de tiempo para contestar un formulario" })).toHaveAccessibleDescription(
+      "De 1 a 168 horas. Ninguna organización da más tiempo que esto para contestar un formulario. Bajarlo acorta los que se manden después, no los ya mandados.",
+    );
+    expect(within(section).getByText("horas")).toBeVisible();
     const regions = screen.getAllByRole("region").map((region) => region.getAttribute("aria-label") ?? region.textContent?.slice(0, 20));
     expect(regions.findIndex((name) => name?.startsWith("WhatsApp"))).toBeGreaterThan(regions.findIndex((name) => name?.startsWith("Privacidad")));
     expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeDisabled();
@@ -109,5 +114,33 @@ describe("Configuración de Plataforma: WhatsApp", { timeout: 15_000 }, () => {
     await user.click(within(await screen.findByRole("dialog", { name: "¿Salir sin guardar?" })).getByRole("button", { name: "Salir sin guardar" }));
     await waitFor(() => expect(screen.getByRole("textbox", { name: "Guardar los mensajes de los chats" })).toHaveValue("60"));
     expect(screen.queryByText("Otra persona cambió esto mientras lo editabas.")).not.toBeInTheDocument();
+  });
+
+  it("valida de 1 a 168 horas en «Máximo de tiempo para contestar un formulario» y lo guarda (270, 285)", async () => {
+    const { section, user } = await open();
+    const maxHours = within(section).getByRole("textbox", { name: "Máximo de tiempo para contestar un formulario" });
+    fireEvent.change(maxHours, { target: { value: "0" } }); fireEvent.blur(maxHours);
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    expect(await within(section).findByText("Tiene que ser de 1 a 168.")).toBeInTheDocument();
+
+    fireEvent.change(maxHours, { target: { value: "200" } }); fireEvent.blur(maxHours);
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    expect(await within(section).findByText("Tiene que ser de 1 a 168.")).toBeInTheDocument();
+    expect(sent).toEqual([]);
+
+    fireEvent.change(maxHours, { target: { value: "72" } }); fireEvent.blur(maxHours);
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(sent).toEqual([{ ...platformWhatsAppSettingsFixture, maxFlowSessionHours: 72, version: 1 }]));
+  });
+
+  it("descartar cambios limpia un texto no numérico escrito en el máximo de horas", async () => {
+    const { section, user } = await open();
+    const maxHours = within(section).getByRole("textbox", { name: "Máximo de tiempo para contestar un formulario" });
+    fireEvent.change(maxHours, { target: { value: "abc" } }); fireEvent.blur(maxHours);
+    expect(maxHours).toHaveValue("abc");
+
+    await user.click(screen.getByRole("button", { name: "Descartar cambios" }));
+    expect(within(section).getByRole("textbox", { name: "Máximo de tiempo para contestar un formulario" })).toHaveValue("168");
+    expect(within(section).queryByRole("alert")).toBeNull();
   });
 });
