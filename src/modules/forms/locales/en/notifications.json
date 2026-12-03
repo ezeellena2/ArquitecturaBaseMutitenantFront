@@ -1,0 +1,8 @@
+{
+  "forms": {
+    "publicationFailed": "WhatsApp rejected version {{version}} of {{name}}",
+    "publicationFailedUnnamed": "WhatsApp rejected version {{version}} of a form",
+    "publicationFailedNoVersion": "WhatsApp rejected the publication of {{name}}",
+    "publicationFailedGeneric": "WhatsApp rejected a form publication"
+  }
+}

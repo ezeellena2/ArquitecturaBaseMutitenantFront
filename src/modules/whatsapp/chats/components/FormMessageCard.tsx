@@ -185,26 +185,40 @@ function SentFormBubble({
         )}
       >
         {message.text ? <span>{message.text}</span> : null}
-        <div
-          role="group"
-          aria-label={t("chats.formCard.formAria", { name: formTitle })}
-          className={cn(
-            "overflow-hidden rounded-[0.1875rem] border border-[var(--borde2)] bg-[var(--superficie)] text-[var(--t1)]",
-            phone ? "min-w-60 text-[0.875rem]" : "min-w-70 text-[0.8125rem]",
-          )}
-        >
+        {perspective.kind === "person" ? (
           <div
+            role="group"
+            aria-label={t("chats.formCard.formAria", { name: formTitle })}
+            className="flex items-start gap-2.5 rounded-[0.5rem] border border-[var(--borde)] bg-[var(--s2)] px-3 py-2 text-[var(--t1)]"
+          >
+            <FileText aria-hidden="true" className="mt-0.5 size-4.5 shrink-0 text-[var(--marca-tx)]" />
+            <span className="flex min-w-0 flex-1 flex-col leading-[1.3]">
+              <strong className="font-semibold [overflow-wrap:anywhere]">{formTitle}</strong>
+              <small className="text-[0.75rem] text-[var(--t2)]">{t("chats.formCard.form")}</small>
+            </span>
+          </div>
+        ) : (
+          <div
+            role="group"
+            aria-label={t("chats.formCard.formAria", { name: formTitle })}
             className={cn(
-              "flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 border-b border-[var(--borde)] bg-[var(--s2)]",
-              phone ? "px-3 py-2.5" : "px-2.5 py-1.5",
+              "overflow-hidden rounded-[0.1875rem] border border-[var(--borde2)] bg-[var(--superficie)] text-[var(--t1)]",
+              phone ? "min-w-60 text-[0.875rem]" : "min-w-70 text-[0.8125rem]",
             )}
           >
-            <strong className="font-semibold">{t("chats.formCard.form")}</strong>
-            <span className="[overflow-wrap:anywhere]">{formTitle}</span>
+            <div
+              className={cn(
+                "flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 border-b border-[var(--borde)] bg-[var(--s2)]",
+                phone ? "px-3 py-2.5" : "px-2.5 py-1.5",
+              )}
+            >
+              <strong className="font-semibold">{t("chats.formCard.form")}</strong>
+              <span className="[overflow-wrap:anywhere]">{formTitle}</span>
+            </div>
+            <DetailGrid flush phone={phone} items={gridItems} />
+            <div className="min-h-2 border-t border-[var(--borde)] bg-[var(--s2)]" />
           </div>
-          <DetailGrid flush phone={phone} items={gridItems} />
-          <div className="min-h-2 border-t border-[var(--borde)] bg-[var(--s2)]" />
-        </div>
+        )}
       </div>
 
       {uncertain ? (

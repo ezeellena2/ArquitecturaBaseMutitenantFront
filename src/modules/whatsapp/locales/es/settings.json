@@ -2,15 +2,20 @@
   "title": "Configuración",
   "summary": "WhatsApp",
   "chatsTitle": "Chats",
+  "formsTitle": "Formularios",
   "fields": {
-    "chatRetentionDays": "Guardar los mensajes de los chats"
+    "chatRetentionDays": "Guardar los mensajes de los chats",
+    "flowSessionHours": "Tiempo para contestar un formulario"
   },
   "help": {
-    "chatRetentionDays": "De {{min}} a {{max}} días, y hasta el máximo de la plataforma ({{platformMax}}). Pasado el plazo se borra el texto de los mensajes, también lo que recibió el asistente. La política de privacidad tiene que prometer este mismo plazo."
+    "chatRetentionDays": "De {{min}} a {{max}} días, y hasta el máximo de la plataforma ({{platformMax}}). Pasado el plazo se borra el texto de los mensajes, también lo que recibió el asistente. La política de privacidad tiene que prometer este mismo plazo.",
+    "flowSessionHours": "De {{min}} a {{max}} horas, y hasta el máximo de la plataforma ({{platformMax}}). Es el tiempo que tiene quien recibe un formulario para contestarlo, desde que se lo mandan. Un formulario ya mandado conserva su plazo."
   },
   "units": {
     "days_one": "día",
-    "days_other": "días"
+    "days_other": "días",
+    "hours_one": "hora",
+    "hours_other": "horas"
   },
   "validation": {
     "between": "Tiene que ser de {{min}} a {{max}}.",
@@ -31,12 +36,14 @@
     "fields": {
       "allowedCountries": "Países que reciben códigos",
       "chatRetentionDays": "Guardar los mensajes de los chats",
-      "maxOrganizationChatRetentionDays": "Máximo para las organizaciones"
+      "maxOrganizationChatRetentionDays": "Máximo para las organizaciones",
+      "maxFlowSessionHours": "Máximo de tiempo para contestar un formulario"
     },
     "fieldHelp": {
       "allowedCountries": "Solo a números de estos países se mandan códigos de ingreso por WhatsApp, y solo de ellos se aceptan números para ingresar o vincular. Cada código se paga, con la tarifa de Meta del país del número.",
       "chatRetentionDays": "De {{min}} a {{max}} días. Los chats del número de Plataforma.",
-      "maxOrganizationChatRetentionDays": "De {{min}} a {{max}} días. Ninguna organización guarda los mensajes de sus chats más que esto."
+      "maxOrganizationChatRetentionDays": "De {{min}} a {{max}} días. Ninguna organización guarda los mensajes de sus chats más que esto.",
+      "maxFlowSessionHours": "De {{min}} a {{max}} horas. Ninguna organización da más tiempo que esto para contestar un formulario. Bajarlo acorta los que se manden después, no los ya mandados."
     },
     "noCountries": "Sin países",
     "callingCode": "Código de país +{{code}}",

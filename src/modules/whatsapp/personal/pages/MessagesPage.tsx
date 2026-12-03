@@ -70,10 +70,14 @@ export function MessagesPage() {
       filters={[]} clearLabel={t("common:actions.clear")} onClear={() => pagination.setSearch("")}
       className="rounded-none border-0 border-b shadow-none! md:px-3 md:py-3 md:[&>div:first-child]:w-full" />
     {data && rows.length === 0 ? <EmptyState framed={false} title={t("personal.noMatches")} /> : <ul aria-label={t("personal.list")} className={phone ? undefined : "min-h-0 flex-1 overflow-y-auto"}>
-      {rows.map((row) => <ConversationItem key={row.id} to={`${basePath}/${encodeURIComponent(row.id)}${location.search}`} selected={row.id === selectedId} phone={phone}
-        avatar={<OrganizationAvatar name={row.organizationName} size={phone ? "row" : "default"} />} title={row.organizationName}
-        time={row.lastMessageAtUtc && !format.isLoading ? <time dateTime={row.lastMessageAtUtc}>{chatTime(format, row.lastMessageAtUtc)}</time> : null}
-        preview={row.lastMessagePreview} />)}
+      {rows.map((row) => {
+        const lastFormName = row.lastForm?.formName.trim();
+        const formPreview = row.lastForm ? (lastFormName ? t("personal.lastForm", { name: lastFormName }) : t("personal.lastFormUnnamed")) : null;
+        return <ConversationItem key={row.id} to={`${basePath}/${encodeURIComponent(row.id)}${location.search}`} selected={row.id === selectedId} phone={phone}
+          avatar={<OrganizationAvatar name={row.organizationName} size={phone ? "row" : "default"} />} title={row.organizationName}
+          time={row.lastMessageAtUtc && !format.isLoading ? <time dateTime={row.lastMessageAtUtc}>{chatTime(format, row.lastMessageAtUtc)}</time> : null}
+          preview={row.lastMessagePreview ?? formPreview} />;
+      })}
     </ul>}
     {!data ? <p role="status" className="px-4 py-3 text-[var(--t2)]">{t("common:states.loading")}</p> : null}
     {loadMore}
@@ -130,7 +134,7 @@ function PersonalConversation({ id, back, phone }: { id: string; back: { to: str
   const since = format.isLoading ? "" : t("personal.linkedSince", { date: format.formatDate(conversation.linkedAtUtc) });
   const thread = <MessageThread messages={chronological(threadQuery.items)} perspective={{ kind: "person", organizationName: name }} phone={phone}
     label={t("chats.thread.label", { name })} hasEarlier={threadQuery.hasMore}
-    loadingEarlier={threadQuery.isLoadingMore} onLoadEarlier={threadQuery.loadMore} />;
+    loadingEarlier={threadQuery.isLoadingMore} onLoadEarlier={threadQuery.loadMore} contactName={name} />;
   const follow = <Button asChild><a href={whatsappLink(conversation.displayNumber)} target="_blank" rel="noreferrer">
     <WhatsAppIcon aria-hidden="true" className="size-4" />{t("personal.continueOnWhatsApp")}
   </a></Button>;

@@ -25,7 +25,12 @@ function handlers(
     http.get("/api/organization/whatsapp/settings", () => HttpResponse.json(current)),
     http.put("/api/organization/whatsapp/settings", async ({ request }) => {
       const body = await request.json() as UpdateWhatsAppOrganizationSettingsRequest; sent.push(body);
-      current = { ...current, chatRetentionDays: body.chatRetentionDays ?? 0, version: current.version + 1 };
+      current = {
+        ...current,
+        chatRetentionDays: body.chatRetentionDays ?? 0,
+        flowSessionHours: body.flowSessionHours ?? current.flowSessionHours,
+        version: current.version + 1,
+      };
       return HttpResponse.json({ version: current.version });
     }),
   );
@@ -33,6 +38,7 @@ function handlers(
 }
 
 const field = () => screen.findByRole("textbox", { name: "Guardar los mensajes de los chats" });
+const flowHoursField = () => screen.findByRole("textbox", { name: "Tiempo para contestar un formulario" });
 
 beforeAll(async () => { await import("./WhatsAppSettingsPage"); });
 beforeEach(async () => {
@@ -55,8 +61,45 @@ describe("Configuración de WhatsApp de la organización (WA-Config-Base2)", () 
     await page.user.clear(await field());
     await page.user.type(await field(), "180");
     await page.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
-    await waitFor(() => expect(sent).toEqual([{ chatRetentionDays: 180, version: 4 }]));
+    await waitFor(() => expect(sent).toEqual([{ chatRetentionDays: 180, flowSessionHours: 24, version: 4 }]));
     expect(await screen.findByText("Se guardó la configuración de WhatsApp.")).toBeVisible();
+  });
+
+  // WA-Config-Base2 y M-WA-Config-Base2 (270 y 285): sección «Formularios» con «Tiempo para contestar un formulario».
+  it("muestra «Tiempo para contestar un formulario», valida 1..maxFlowSessionHours y si la plataforma bajó el máximo avisa recién al editar/guardar (270, 285)", async () => {
+    const { sent } = handlers({
+      chatRetentionDays: 90,
+      maxOrganizationChatRetentionDays: 3650,
+      flowSessionHours: 96,
+      maxFlowSessionHours: 72,
+      version: 5,
+    });
+    const page = mountWhatsApp(whatsappOwner, path);
+    expect(await flowHoursField()).toHaveValue("96");
+    expect(screen.getByRole("heading", { name: "Formularios" })).toBeVisible();
+    expect(screen.getByText("horas")).toBeVisible();
+    expect(await flowHoursField()).toHaveAccessibleDescription(
+      /De 1 a 168 horas, y hasta el máximo de la plataforma \(72\)\. Es el tiempo que tiene quien recibe un formulario para contestarlo, desde que se lo mandan\. Un formulario ya mandado conserva su plazo\./,
+    );
+    // Decisión 285: al abrir no muestra error aunque 96 supere el nuevo máximo 72; aparece al editar y guardar.
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(await axe(page.container)).toHaveNoViolations();
+
+    await page.user.clear(await flowHoursField());
+    await page.user.type(await flowHoursField(), "80");
+    await page.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    expect(await screen.findByText("Tiene que ser de 1 a 72: es el máximo de la plataforma.")).toBeVisible();
+
+    await page.user.clear(await flowHoursField());
+    await page.user.type(await flowHoursField(), "0");
+    await page.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    expect(await screen.findByText("Tiene que ser de 1 a 72.")).toBeVisible();
+    expect(sent).toEqual([]);
+
+    await page.user.clear(await flowHoursField());
+    await page.user.type(await flowHoursField(), "48");
+    await page.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(sent).toEqual([{ chatRetentionDays: 90, flowSessionHours: 48, version: 5 }]));
   });
 
   it("fuera de rango no manda nada: debajo de 1, y más que el máximo de la plataforma; el 400 del back va debajo del campo", async () => {
@@ -130,8 +173,25 @@ describe("Configuración de WhatsApp de la organización (WA-Config-Base2)", () 
     const page = mountWhatsApp(reader, path);
     expect(await field()).toBeDisabled();
     expect(await field()).toHaveAccessibleDescription(/No tenés permiso para cambiar la configuración\./);
+    expect(await flowHoursField()).toBeDisabled();
+    expect(await flowHoursField()).toHaveAccessibleDescription(/No tenés permiso para cambiar la configuración\./);
     expect(screen.queryByRole("button", { name: "Guardar cambios" })).toBeNull();
     expect(await axe(page.container)).toHaveNoViolations();
+  });
+
+  it("descartar cambios tras tipear un texto no numérico o decimal restaura el valor y quita el error", async () => {
+    handlers();
+    const page = mountWhatsApp(whatsappOwner, path);
+    await page.user.clear(await flowHoursField());
+    await page.user.type(await flowHoursField(), "abc");
+    await page.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    expect(await screen.findByText("Tiene que ser de 1 a 168.")).toBeVisible();
+    expect(screen.getAllByRole("alert")).toHaveLength(1);
+
+    await page.user.click(screen.getByRole("button", { name: "Descartar cambios" }));
+    expect(await flowHoursField()).toHaveValue("24");
+    expect(await flowHoursField()).not.toHaveAttribute("aria-invalid", "true");
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 
   it("en el teléfono: el título y la sección Chats con el campo (M-WA-Config-Base2)", async () => {

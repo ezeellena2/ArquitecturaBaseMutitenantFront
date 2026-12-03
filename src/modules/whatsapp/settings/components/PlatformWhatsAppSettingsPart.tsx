@@ -23,22 +23,39 @@ import type { PlatformWhatsAppSettingsResponse } from "../../api/types";
 import { fetchPlatformWhatsAppSettings, platformWhatsAppSettingsKey, updatePlatformWhatsAppSettings } from "../api/settings";
 
 const bounds = validationConstraints.UpdatePlatformWhatsAppSettingsHttpRequest;
-type DaysField = "chatRetentionDays" | "maxOrganizationChatRetentionDays";
-const daysFields: readonly DaysField[] = ["chatRetentionDays", "maxOrganizationChatRetentionDays"];
+type NumericField = "chatRetentionDays" | "maxOrganizationChatRetentionDays" | "maxFlowSessionHours";
+const numericFields: readonly { field: NumericField; unit: "days" | "hours" }[] = [
+  { field: "chatRetentionDays", unit: "days" },
+  { field: "maxOrganizationChatRetentionDays", unit: "days" },
+  { field: "maxFlowSessionHours", unit: "hours" },
+];
 
 function partSchema(t: TFunction, format: FormatState) {
-  const days = (field: DaysField) => {
+  const bounded = (field: NumericField) => {
     const { minimum: min, maximum: max } = bounds[field];
     return z.number().nullable().refine((value) => value !== null && Number.isInteger(value) && value >= min && value <= max,
       t("whatsapp:settings.validation.between", { min: format.formatInteger(min), max: format.formatInteger(max) }));
   };
-  return z.object({ allowedCountries: z.array(z.string()).min(1, t("whatsapp:settings.platform.validation.countries")),
-    chatRetentionDays: days("chatRetentionDays"), maxOrganizationChatRetentionDays: days("maxOrganizationChatRetentionDays") });
+  return z.object({
+    allowedCountries: z.array(z.string()).min(1, t("whatsapp:settings.platform.validation.countries")),
+    chatRetentionDays: bounded("chatRetentionDays"),
+    maxOrganizationChatRetentionDays: bounded("maxOrganizationChatRetentionDays"),
+    maxFlowSessionHours: bounded("maxFlowSessionHours"),
+  });
 }
 type PartForm = z.infer<ReturnType<typeof partSchema>>;
-const serverFields: Record<string, keyof PartForm> = { allowedCountries: "allowedCountries", chatRetentionDays: "chatRetentionDays", maxOrganizationChatRetentionDays: "maxOrganizationChatRetentionDays" };
-const valuesOf = (settings: PlatformWhatsAppSettingsResponse): PartForm => ({ allowedCountries: [...settings.allowedCountries],
-  chatRetentionDays: settings.chatRetentionDays, maxOrganizationChatRetentionDays: settings.maxOrganizationChatRetentionDays });
+const serverFields: Record<string, keyof PartForm> = {
+  allowedCountries: "allowedCountries",
+  chatRetentionDays: "chatRetentionDays",
+  maxOrganizationChatRetentionDays: "maxOrganizationChatRetentionDays",
+  maxFlowSessionHours: "maxFlowSessionHours",
+};
+const valuesOf = (settings: PlatformWhatsAppSettingsResponse): PartForm => ({
+  allowedCountries: [...settings.allowedCountries],
+  chatRetentionDays: settings.chatRetentionDays,
+  maxOrganizationChatRetentionDays: settings.maxOrganizationChatRetentionDays,
+  maxFlowSessionHours: settings.maxFlowSessionHours,
+});
 
 /** La sección «WhatsApp» de Plataforma › Configuración (Config-Plat-Base2, 270 y 272): los países que reciben códigos y los
  *  plazos de los chats. Se guarda con «Guardar cambios» de la página, con su propia versión y sin motivo. */
@@ -62,8 +79,10 @@ function PartEditor({ settings, reload, register, onChange }: PlatformSettingsPa
   const countries = useController({ control: form.control, name: "allowedCountries" });
   // El aviso de costo: el último país que se sumó, hasta que se guarda, se descarta o se lo saca.
   const [added, setAdded] = useState<string | null>(null);
+  const [resetEpoch, setResetEpoch] = useState(0);
   usePlatformSettingsPart({ register, edit, settings, reload, queryKey: platformWhatsAppSettingsKey, serverFields,
-    send: (values, version) => updatePlatformWhatsAppSettings({ ...values, version }), onReset: () => setAdded(null) });
+    send: (values, version) => updatePlatformWhatsAppSettings({ ...values, version }),
+    onReset: () => { setAdded(null); setResetEpoch((n) => n + 1); } });
 
   const enabled = enabledOptions(reference?.countries ?? [])
     .sort((left, right) => (left.sortOrder ?? Number.MAX_SAFE_INTEGER) - (right.sortOrder ?? Number.MAX_SAFE_INTEGER) || left.name.localeCompare(right.name, reference?.culture));
@@ -72,7 +91,7 @@ function PartEditor({ settings, reload, register, onChange }: PlatformSettingsPa
     keywords: country.callingCode ? `${country.code} +${country.callingCode}` : country.code }));
   const nameOf = (code: string) => reference?.countries.find((country) => country.code === code)?.name ?? code;
   const errors = form.formState.errors;
-  const help = (field: DaysField) => t(`whatsapp:settings.platform.fieldHelp.${field}`, { min: format.formatInteger(bounds[field].minimum), max: format.formatInteger(bounds[field].maximum) });
+  const help = (field: NumericField) => t(`whatsapp:settings.platform.fieldHelp.${field}`, { min: format.formatInteger(bounds[field].minimum), max: format.formatInteger(bounds[field].maximum) });
 
   return <Section title={t("whatsapp:settings.platform.title")} help={t("whatsapp:settings.platform.help")} phone="inset">
     <SectionFields className="grid gap-3.5 lg:grid-cols-2 lg:gap-x-5">
@@ -88,17 +107,19 @@ function PartEditor({ settings, reload, register, onChange }: PlatformSettingsPa
         </FormField>
         <FormError tone="warning" role="status" className="mt-2" message={added ? t("whatsapp:settings.platform.cost", { country: nameOf(added) }) : null} />
       </div>
-      {daysFields.map((field) => <DaysInput key={field} field={field} control={form.control} help={help(field)} error={errors[field]?.message}
+      {numericFields.map(({ field, unit }) => <SettingsNumberInput key={`${field}-${resetEpoch}`} field={field} unit={unit} control={form.control} help={help(field)} error={errors[field]?.message}
         onChange={() => { form.clearErrors(field); onChange(); }} />)}
     </SectionFields>
   </Section>;
 }
 
-function DaysInput({ field, control, help, error, onChange }: { field: DaysField; control: Control<PartForm>; help: string; error?: string; onChange: () => void }) {
+function SettingsNumberInput({ field, unit, control, help, error, onChange }: {
+  field: NumericField; unit: "days" | "hours"; control: Control<PartForm>; help: string; error?: string; onChange: () => void;
+}) {
   const { t } = useTranslation("whatsapp");
-  const days = useController({ control, name: field });
+  const entry = useController({ control, name: field });
   return <FormField label={t(`settings.platform.fields.${field}`)} help={help} error={error}>
-    <NumberField name={days.field.name} value={days.field.value} unit={t("settings.units.days", { count: days.field.value ?? 2 })}
-      onChange={(next) => { onChange(); days.field.onChange(next); }} />
+    <NumberField name={entry.field.name} value={entry.field.value} unit={t(`settings.units.${unit}`, { count: entry.field.value ?? 2 })}
+      onChange={(next) => { onChange(); entry.field.onChange(next); }} />
   </FormField>;
 }

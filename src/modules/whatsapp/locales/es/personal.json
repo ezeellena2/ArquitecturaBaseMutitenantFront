@@ -15,5 +15,7 @@
   "unlinkTitle": "¿Desvincular la conversación con {{name}}?",
   "unlinkDescription": "Deja de verse en Mensajes y {{name}} ya no la ve unida a tu cuenta. Podés seguir escribiéndole por WhatsApp.",
   "continueOnWhatsApp": "Seguir en WhatsApp",
-  "unlinking": "Desvinculando…"
+  "unlinking": "Desvinculando…",
+  "lastForm": "Vos: Respondiste {{name}}",
+  "lastFormUnnamed": "Vos: Respondiste un formulario"
 }

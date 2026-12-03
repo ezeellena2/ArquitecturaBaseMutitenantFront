@@ -133,4 +133,134 @@ describe("Mensajes de la persona", () => {
     expect(oldest.compareDocumentPosition(newest) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(within(log).queryByRole("button", { name: "Ver mensajes anteriores" })).not.toBeInTheDocument();
   });
+
+  // WA-Mensajes-14 y M-WA-Mensaje-14 (E14 · F9): «Vos: Respondiste …» en la lista y la tarjeta propia con «Tu respuesta» y «Guardada como …».
+  it.each([
+    ["escritorio (1440)", false, 1440],
+    ["teléfono (390)", true, 390],
+    ["teléfono angosto (320)", true, 320],
+  ] as const)("muestra «Vos: Respondiste …» en la lista y la tarjeta de respuesta propia en %s", async (_label, onPhone, width) => {
+    if (onPhone) {
+      asPhone();
+      Object.defineProperty(window, "innerWidth", { configurable: true, writable: true, value: width });
+    }
+    const clementinaWithForm: PersonalWhatsAppConversationResponse = {
+      ...clementina,
+      lastMessageAtUtc: "2026-09-27T20:12:00Z",
+      lastMessagePreview: null,
+      lastForm: { formName: "Retiro de pedido" },
+    };
+    const formThread: WhatsAppChatMessageResponse[] = [
+      {
+        id: "pm-sent",
+        kind: "Form",
+        direction: "Outbound",
+        author: "Carla",
+        text: "Completá el formulario «Retiro de pedido».",
+        mediaKind: null,
+        status: "Read",
+        failureReason: null,
+        createdAtUtc: "2026-09-27T20:10:00Z",
+        form: {
+          sessionId: "s-ret-1",
+          formName: "Retiro de pedido",
+          versionNumber: 2,
+          state: "Answered",
+          canReadValues: true,
+        },
+      },
+      {
+        id: "pm-reply",
+        kind: "Form",
+        direction: "Inbound",
+        author: null,
+        text: null,
+        mediaKind: null,
+        status: "Received",
+        failureReason: null,
+        createdAtUtc: "2026-09-27T20:12:00Z",
+        form: {
+          sessionId: "s-ret-1",
+          formName: "Retiro de pedido",
+          versionNumber: 2,
+          state: "Saved",
+          displayNumber: "RET-000018",
+          canReadValues: true,
+          values: [
+            { fieldId: "q-1", label: "¿Retiraste el pedido?", type: "YesNo", value: "true" },
+            { fieldId: "q-2", label: "Cantidad", type: "Number", value: "12" },
+            { fieldId: "q-3", label: "¿Cómo estuvo?", type: "Choice", value: "Muy bien" },
+          ],
+        },
+      },
+    ];
+    server.use(
+      http.get(base, () => HttpResponse.json(paged([clementinaWithForm]))),
+      http.get(`${base}/:id`, () =>
+        HttpResponse.json({ conversation: clementinaWithForm, messages: paged([...formThread].reverse()) })),
+    );
+
+    const { container, user } = mountWhatsApp(whatsappPerson, "/mensajes");
+    expect(await screen.findByText("Vos: Respondiste Retiro de pedido")).toBeVisible();
+    expect(await axe(container)).toHaveNoViolations();
+
+    if (onPhone) {
+      await user.click(screen.getByRole("link", { name: /La Clementina/ }));
+    }
+
+    const log = await screen.findByRole("log", { name: "Mensajes con La Clementina" });
+    expect(await within(log).findByText("Tu respuesta")).toBeVisible();
+    expect(within(log).queryByText("Versión")).not.toBeInTheDocument();
+    expect(within(log).getByText("¿Retiraste el pedido?").nextElementSibling).toHaveTextContent("Sí");
+    expect(within(log).getByText("Cantidad").nextElementSibling).toHaveTextContent("12");
+    expect(within(log).getByText("¿Cómo estuvo?").nextElementSibling).toHaveTextContent("Muy bien");
+    expect(within(log).getByText(/Guardada como/)).toHaveTextContent("Guardada como RET-000018");
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("si lastForm no trae nombre usa el genérico y con más de tres respuestas ofrece ver todas", async () => {
+    const unnamed: PersonalWhatsAppConversationResponse = {
+      ...clementina,
+      lastMessagePreview: null,
+      lastForm: { formName: "   " },
+    };
+    const manyAnswers: WhatsAppChatMessageResponse[] = [
+      {
+        id: "pm-reply-many",
+        kind: "Form",
+        direction: "Inbound",
+        author: null,
+        text: null,
+        mediaKind: null,
+        status: "Received",
+        failureReason: null,
+        createdAtUtc: "2026-09-27T20:12:00Z",
+        form: {
+          sessionId: "s-ret-2",
+          formName: null,
+          versionNumber: 1,
+          state: "Saved",
+          displayNumber: "RET-000019",
+          canReadValues: true,
+          values: [
+            { fieldId: "q-1", label: "Pregunta 1", type: "ShortText", value: "Uno" },
+            { fieldId: "q-2", label: "Pregunta 2", type: "ShortText", value: "Dos" },
+            { fieldId: "q-3", label: "Pregunta 3", type: "ShortText", value: "Tres" },
+            { fieldId: "q-4", label: "Pregunta 4", type: "ShortText", value: "Cuatro" },
+          ],
+        },
+      },
+    ];
+    server.use(
+      http.get(base, () => HttpResponse.json(paged([unnamed]))),
+      http.get(`${base}/:id`, () =>
+        HttpResponse.json({ conversation: unnamed, messages: paged(manyAnswers) })),
+    );
+    const { user } = mountWhatsApp(whatsappPerson, "/mensajes");
+    expect(await screen.findByText("Vos: Respondiste un formulario")).toBeVisible();
+    const log = await screen.findByRole("log", { name: "Mensajes con La Clementina" });
+    expect(within(log).queryByText("Pregunta 4")).not.toBeInTheDocument();
+    await user.click(within(log).getByRole("button", { name: "Ver las 4 respuestas" }));
+    expect(await within(log).findByText("Pregunta 4")).toBeVisible();
+  });
 });
