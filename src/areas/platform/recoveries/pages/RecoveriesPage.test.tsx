@@ -172,7 +172,7 @@ describe("Recuperaciones de Plataforma", () => {
   });
   it("403 principal bloquea; error de lista permite reintentar", async () => {
     server.use(http.get("/api/platform/recoveries/paged", () => HttpResponse.json({ code: "Authorization.Forbidden" }, { status: 403 })));
-    renderRouteWithProviders("/plataforma/recuperaciones", { as: "platform-operator" }); expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    renderRouteWithProviders("/plataforma/recuperaciones", { as: "platform-operator" }); expect(await screen.findByText("No tenés permiso.")).toBeVisible();
   });
   it("390 tiene sólo Filtros, fecha corta y filas sin avatar; revisión con axe", async () => {
     asPhone(); const user = userEvent.setup(); const { container } = renderRouteWithProviders("/plataforma/recuperaciones", { as: "platform-operator" });
@@ -199,7 +199,7 @@ describe("Recuperaciones de Plataforma", () => {
   });
   it("error de lista reintenta y 403 de conteo secundario no bloquea", async () => {
     let reads = 0; const user = userEvent.setup(); server.use(http.get("/api/platform/recoveries/paged", () => ++reads === 1 ? HttpResponse.json({ code: "Test.List", detail: "Lectura rechazada" }, { status: 400 }) : HttpResponse.json(list())), http.get("/api/platform/recoveries/filter-counts", () => HttpResponse.json({ code: "Authorization.Forbidden" }, { status: 403 })));
-    renderRouteWithProviders("/plataforma/recuperaciones", { as: "platform-operator" }); expect(await screen.findByText("Lectura rechazada")).toBeVisible(); await user.click(screen.getByRole("button", { name: "Reintentar" })); expect(await screen.findByRole("link", { name: "Pablo Ortiz" })).toBeVisible(); expect(screen.queryByRole("heading", { name: "No tenés permiso para ver esta página" })).not.toBeInTheDocument();
+    renderRouteWithProviders("/plataforma/recuperaciones", { as: "platform-operator" }); expect(await screen.findByText("Lectura rechazada")).toBeVisible(); await user.click(screen.getByRole("button", { name: "Reintentar" })); expect(await screen.findByRole("link", { name: "Pablo Ortiz" })).toBeVisible(); expect(screen.queryByText("No tenés permiso.")).not.toBeInTheDocument();
   });
   it.each(["success", "network", "server"] as const)("cancelar abandona respuesta tardía %s sin aviso ni cerrar un segundo diálogo", async (result) => {
     const user = userEvent.setup(); let release: (() => void) | undefined;

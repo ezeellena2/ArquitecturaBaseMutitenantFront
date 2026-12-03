@@ -90,7 +90,8 @@ describe("Inicio Empresa conserva el núcleo con el módulo opcional", () => {
   it("el rechazo de la consulta principal del núcleo sigue bloqueando el acceso", async () => {
     server.use(http.get("/api/organization/assistant", () => HttpResponse.json(state)));
     renderHome(403);
-    await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" });
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Inicio" })).toBeVisible();
     expect(screen.queryByRole("navigation", { name: "Áreas de la organización" })).not.toBeInTheDocument();
     expect(screen.queryByRole("region", { name: "Para resolver" })).not.toBeInTheDocument();
   });

@@ -94,26 +94,31 @@ describe("rutas de ingreso 3a", () => {
     legal.unmount();
   });
 
-  // F5: el permiso de cada ruta se declara una vez, en el manifiesto, y lo aplica la ruta; la pantalla no lo repite.
+  // F5 y 290: el permiso de cada ruta se declara una vez, en el manifiesto, y lo aplica la ruta: sin él, «No tenés permiso.»
+  // en su misma URL dentro de la organización, con el nombre de su opción en la banda.
   it.each(Object.entries<AppRoute>(businessRoutes).filter(([, route]) => route.permission !== undefined))(
-    "la ruta %s pide el permiso de su manifiesto: sin él, «No tenés permiso» dentro de la organización", async (_name, route) => {
-      renderRouteWithProviders(route.path.replaceAll(/:\w+/g, "x"), { as: "business-no-permissions" });
+    "la ruta %s pide el permiso de su manifiesto: sin él, «No tenés permiso.» dentro de la organización", async (_name, route) => {
+      const target = route.path.replaceAll(/:\w+/g, "x");
+      const view = renderRouteWithProviders(target, { as: "business-no-permissions" });
 
-      expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+      expect((await screen.findByText("No tenés permiso.")).closest("[role='status']")).not.toBeNull();
+      expect(view.router.state.location.pathname).toBe(target);
       expect(screen.getByRole("complementary", { name: "Navegación principal" })).toBeVisible();
+      expect(screen.getByRole("link", { name: "Volver al inicio" })).toHaveAttribute("href", "/org");
     });
 
-  it("monta 403 y 404 con retorno al inicio del acceso", async () => {
-    const denied = renderRouteWithProviders("/sin-permiso", { as: "business-admin" });
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+  it("retira /sin-permiso (responde 404) y monta la 404 dentro del marco con «Volver al inicio» (290)", async () => {
+    const legacy = renderRouteWithProviders("/sin-permiso", { as: "business-admin" });
+    expect(await screen.findByRole("heading", { level: 1, name: "No encontramos esta página" })).toBeVisible();
     expect(screen.getByRole("complementary", { name: "Navegación principal" })).toBeVisible();
     expect(within(screen.getByRole("complementary", { name: "Navegación principal" })).getByText("Empresa A")).toBeVisible();
-    denied.unmount();
+    expect(screen.getByRole("link", { name: "Volver al inicio" })).toHaveAttribute("href", "/org");
+    legacy.unmount();
 
     renderRouteWithProviders("/no-existe", { as: "business-admin" });
-    expect(await screen.findByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
+    expect(await screen.findByRole("heading", { level: 1, name: "No encontramos esta página" })).toBeVisible();
     expect(screen.getByRole("complementary", { name: "Navegación principal" })).toBeVisible();
-    expect(screen.getByRole("link", { name: "Ir al inicio" })).toHaveAttribute("href", "/org");
+    expect(screen.getByRole("link", { name: "Volver al inicio" })).toHaveAttribute("href", "/org");
   });
 });
 
@@ -179,8 +184,9 @@ describe("las rutas del marco de Plataforma", () => {
   });
   it("el inicio real sin permisos muestra Sin permiso dentro del marco", async () => {
     platformRouter("/plataforma", {}, { ...platformOperator, effectivePermissions: { platform: [], organization: [], companies: {} } }, true);
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
     expect(screen.getByRole("complementary", { name: "Navegación principal" })).toBeVisible();
+    expect(screen.queryByRole("link", { name: "Volver al inicio" })).not.toBeInTheDocument();
   });
   it("no monta pantallas que todavía no existen", () => {
     const pending = createPlatformPageRoutes({});
@@ -200,14 +206,16 @@ describe("las rutas del marco de Plataforma", () => {
 
   it.each(Object.entries<AppRoute>(platformRoutes))("la ruta %s exige el permiso de su manifiesto", async (_name, route) => {
     platformRouter(route.path.replaceAll(/:\w+/g, "x"), testPages, { ...platformOperator, permissions: [], effectivePermissions: { platform: [], organization: [], companies: {} } });
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
     expect(screen.getByRole("complementary", { name: "Navegación principal" })).toBeVisible();
   });
 
   it("Publicar versión nueva exige legal.manage, aunque se pueda leer cuentas", async () => {
     platformRouter("/plataforma/legales/nueva", testPages, currentUsers["platform-operator-reader"]);
     expect(platformRoutes.newLegal.platformPermission).toBe("platform.legal.manage");
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByRole("heading", { level: 1, name: "Documentos legales" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "Volver a Documentos legales" })).toHaveAttribute("href", "/plataforma/legales");
+    expect(screen.getByRole("status")).toHaveTextContent("No tenés permiso.");
   });
 
   it("sin tenants.read, Inicio lleva a la primera pantalla permitida disponible", async () => {
@@ -220,6 +228,6 @@ describe("las rutas del marco de Plataforma", () => {
 
   it("sin ninguna pantalla permitida, Inicio muestra Sin permiso", async () => {
     platformRouter("/plataforma", testPages, { ...platformOperator, effectivePermissions: { platform: ["platform.operators.manage"], organization: [], companies: {} } });
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
   });
 });

@@ -19,25 +19,38 @@ import { canOpen, visibleNavigation } from "./visible";
 export function composeNavigation(base: NavigationConfig, access: Access, me: MeResponse | undefined, permissions: Permissions, modules: readonly ModuleRegistration[]): NavigationConfig {
   const visible = visibleNavigation(base, permissions);
   const contributions = me?.access === access ? modules.flatMap((module) => module.routes)
-    .filter((route) => route.access === access && route.navigation && route.guard(me) === "allowed") : [];
+    .flatMap((route) => {
+      if (route.access !== access || !route.navigation) return [];
+      const state = route.guard(me);
+      return state === "unavailable" ? [] : [{ route, allowed: state === "allowed" }];
+    }) : [];
   const phoneOnly: BottomNavigationSection[] = [];
+  const phoneOnlyLinks: NavigationLink[] = [];
   const phoneTail: BottomNavigationSection[] = [];
   const menu: NavigationLink[] = [];
   const panels: NavigationModulePanel[] = [];
   const sections: NavigationSection[] = [];
   const administration: NavigationLink[] = [];
-  for (const route of contributions) {
+  for (const { route, allowed } of contributions) {
     const nav = route.navigation!;
-    const link: NavigationLink = { path: route.path, labelKey: nav.labelKey, icon: nav.icon, contributed: true,
+    const link: NavigationLink = { path: route.path, labelKey: nav.labelKey, icon: nav.icon, contributed: true, allowed,
       ...(nav.phoneLabelKey ? { phoneLabelKey: nav.phoneLabelKey } : {}), ...(nav.Badge ? { Badge: nav.Badge } : {}) };
     const phoneSection = { link, icon: nav.phoneIcon ?? nav.icon };
-    if (nav.placement === "phone") { phoneOnly.push(phoneSection); continue; }
-    if (nav.placement === "menu") { menu.push(link); phoneTail.push(phoneSection); continue; }
+    if (nav.placement === "phone") {
+      phoneOnlyLinks.push(link);
+      if (allowed) phoneOnly.push(phoneSection);
+      continue;
+    }
+    if (nav.placement === "menu") {
+      menu.push(link);
+      if (allowed) phoneTail.push(phoneSection);
+      continue;
+    }
     if (nav.placement === "panel" && nav.panel) {
       const panel = panels.find((entry) => entry.labelKey === nav.panel!.labelKey);
       if (panel) panel.links = [...panel.links, link];
       else panels.push({ labelKey: nav.panel.labelKey, icon: nav.panel.icon, links: [link], ...(nav.panel.Badge ? { Badge: nav.panel.Badge } : {}) });
-      if (nav.phone) phoneTail.push(phoneSection);
+      if (nav.phone && allowed) phoneTail.push(phoneSection);
       continue;
     }
     if (!nav.section) { administration.push(link); continue; }
@@ -55,6 +68,7 @@ export function composeNavigation(base: NavigationConfig, access: Access, me: Me
   return { ...base,
     // Las opciones de menú de los módulos van después del Inicio: «Inicio, Mensajes, Mi cuenta» (WA-Mensajes).
     ...(menu.length ? { links: [...base.links.slice(0, 1), ...menu, ...base.links.slice(1)] } : {}),
+    ...(phoneOnlyLinks.length ? { phoneOnlyLinks } : {}),
     ...(panels.length ? { panels } : {}),
     ...(phone ? { bottomSections: allSections.slice(0, 4) } : {}),
     moreLinks: [...new Map(more.map((link) => [link.path, link])).values()],

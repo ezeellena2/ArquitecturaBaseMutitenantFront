@@ -37,6 +37,36 @@ export function isNotFoundError(error: unknown): error is ApiError {
 
 const concurrencyConflictCode = "General.ConcurrencyConflict";
 
+/// Códigos de 403 por pérdida de permiso, membresía, acceso u organización disponible (no reglas de negocio como
+/// `Roles.Role.PermissionsNotHeld`). Al guardar o probar algo, la pantalla vuelve a leer `/api/me` y sus datos (290).
+const organizationUnavailableCodes: ReadonlySet<string> = new Set([
+  "Tenancy.Tenant.Suspended",
+  "Tenancy.Tenant.PendingApproval",
+  "Tenancy.Tenant.Provisioning",
+  "Tenancy.Tenant.Closed",
+]);
+
+const permissionLossCodes: ReadonlySet<string> = new Set([
+  "Http.Forbidden",
+  "Authorization.Forbidden",
+  "Auth.Forbidden",
+  "General.Forbidden",
+  "Tenancy.Access.NotMember",
+  "Tenancy.Member.Inactive",
+  "Tenancy.Access.Wrong",
+  "Identity.Account.Suspended",
+  "Identity.Account.PendingDeletion",
+]);
+
+export function isOrganizationUnavailableError(error: unknown): error is ApiError {
+  return error instanceof ApiError && error.status === 403 && error.code !== undefined && organizationUnavailableCodes.has(error.code);
+}
+
+export function isPermissionLossError(error: unknown): error is ApiError {
+  return error instanceof ApiError && error.status === 403
+    && (error.code === undefined || permissionLossCodes.has(error.code) || organizationUnavailableCodes.has(error.code));
+}
+
 /// Conflicto de versión optimista (409 `General.ConcurrencyConflict`): otra persona cambió el mismo recurso.
 export function isConcurrencyConflict(error: unknown): error is ApiError {
   return error instanceof ApiError && error.code === concurrencyConflictCode;
@@ -65,10 +95,11 @@ export function apiErrorMessage(error: unknown, t: TFunction): string {
   return t("errors:server");
 }
 
-/// Lo que la pantalla muestra de una acción que falló (un formulario, un ⋮): `null` si no hay error o si ya lo avisó
-/// el MutationCache, con «Reintentar» o «Copiar código». El mismo error nunca va en dos lugares.
+/// Lo que la pantalla muestra de una acción que falló (un formulario, un ⋮): `null` si no hay error o si ya lo resolvió
+/// el cliente (red, 5xx, 429 o un 403 de pérdida de permiso que vuelve a leer la pantalla, 290). El mismo error nunca va en dos lugares.
 export function actionErrorMessage(error: unknown, t: TFunction): string | null {
-  return error == null || isGenericApiError(error) || isReauthenticationCancelled(error) ? null : apiErrorMessage(error, t);
+  return error == null || isGenericApiError(error) || isPermissionLossError(error) || isReauthenticationCancelled(error)
+    ? null : apiErrorMessage(error, t);
 }
 
 /// La franja de un formulario que dice su límite de uso en el lugar de la acción (`meta.handlesRateLimit`, como Mi cuenta):

@@ -1,6 +1,6 @@
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { actionErrorMessage, isConcurrencyConflict } from "@/shared/api/errorMessage";
+import { actionErrorMessage, isConcurrencyConflict, isPermissionLossError } from "@/shared/api/errorMessage";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { PhoneBand } from "@/shared/ui/app/PhoneBand";
 import { Banner } from "@/shared/ui/Banner";
@@ -53,7 +53,17 @@ export function useEditPage({ isDirty, error, onSeeNew, onContinueEditing, error
   const { phone } = useAppChrome();
   const guard = useAbandonOnLeave(isDirty, searchKeys, onNavigationAttempt);
   const conflict = isConcurrencyConflict(error);
-  const message = conflict ? null : errorMessage ? errorMessage(error) : actionErrorMessage(error, t);
+  const permissionLost = isPermissionLossError(error);
+  const seenPermissionLoss = useRef<unknown>(undefined);
+
+  // 290 (Error-Org e4 y e5): un 403 de pérdida de permiso al guardar vuelve a leer la ficha y limpia el formulario.
+  useEffect(() => {
+    if (!permissionLost || seenPermissionLoss.current === error) return;
+    seenPermissionLoss.current = error;
+    onSeeNew();
+  }, [error, onSeeNew, permissionLost]);
+
+  const message = conflict || permissionLost ? null : errorMessage ? errorMessage(error) : actionErrorMessage(error, t);
 
   return {
     isBlocked: guard.isBlocked,

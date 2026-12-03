@@ -226,7 +226,7 @@ describe("UserDetailPage (tablero Usuario)", () => {
     renderRouteWithProviders("/org/usuarios/member-1", { as: "business-e6-admin" });
 
     expect(await screen.findByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
-    expect(screen.getByRole("link", { name: "Ir al inicio" })).toHaveAttribute("href", "/org");
+    expect(screen.getByRole("link", { name: "Volver al inicio" })).toHaveAttribute("href", "/org");
     expect(screen.queryByRole("button", { name: "Reintentar" })).not.toBeInTheDocument();
   });
 

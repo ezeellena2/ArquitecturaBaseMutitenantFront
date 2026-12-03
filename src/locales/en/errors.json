@@ -8,9 +8,10 @@
   "codeCopied": "Code copied",
   "codeCopyFailed": "The code could not be copied.",
   "errorPage": {
-    "home": "Go to home",
+    "home": "Back to home",
+    "backTo": "Back to {{name}}",
     "forbidden": {
-      "title": "You don't have permission to view this page",
+      "title": "You don't have permission.",
       "description": "If you need access, ask whoever manages users at {{organizationName}}."
     },
     "notFound": {

@@ -304,7 +304,7 @@ describe("OrganizationsPage", () => {
     const first = renderRouteWithProviders("/plataforma", { as: "platform-operator" });
     await user.click(await screen.findByRole("button", { name: "Reintentar" })); failing = false; await user.click(screen.getByRole("button", { name: "Reintentar" })); expect(await screen.findByRole("link", { name: "Grupo Delta" })).toBeVisible(); first.unmount();
     server.use(http.get("/api/platform/tenants/paged", () => HttpResponse.json({ code: "General.Forbidden" }, { status: 403 })));
-    renderRouteWithProviders("/plataforma", { as: "platform-operator" }); expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    renderRouteWithProviders("/plataforma", { as: "platform-operator" }); expect(await screen.findByText("No tenés permiso.")).toBeVisible();
   });
   it("en en-US traduce la pantalla y presenta la fecha con esa cultura", async () => {
     const { queryClient } = renderRouteWithProviders("/plataforma", { as: "platform-operator" }); await screen.findByRole("link", { name: "Grupo Delta" });

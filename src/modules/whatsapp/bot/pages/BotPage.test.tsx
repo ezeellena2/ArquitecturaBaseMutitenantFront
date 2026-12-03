@@ -236,7 +236,8 @@ describe("Bot de la organización", () => {
   it("sin el permiso de administrar no se ve", async () => {
     handlers();
     mountWhatsApp(whatsappMember("whatsapp.customers"), "/org/whatsapp/bot");
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Bot" })).toBeVisible();
   });
 
   it("en el teléfono la opción se quita desde su diálogo, con el menú sin ella; con 409 relee el bot", async () => {

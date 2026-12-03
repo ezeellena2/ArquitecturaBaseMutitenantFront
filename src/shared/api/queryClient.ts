@@ -4,7 +4,9 @@ import { copyToClipboard } from "@/shared/lib/clipboard";
 import { toastError, toastErrorWithCode, toastSuccess } from "@/shared/ui/sonner";
 import { ApiError } from "./ApiError";
 import { publishAccessError } from "./accessErrorStore";
-import { apiErrorMessage, isGenericApiError, rateLimitMessage } from "./errorMessage";
+import { apiErrorMessage, isGenericApiError, isOrganizationUnavailableError, isPermissionLossError, rateLimitMessage } from "./errorMessage";
+
+export const currentUserQueryKey = ["current-user"] as const;
 
 /// Lo que una consulta le dice al manejo global de errores.
 interface AppQueryMeta extends Record<string, unknown> {
@@ -12,6 +14,8 @@ interface AppQueryMeta extends Record<string, unknown> {
   silent?: boolean;
   /** Es la consulta principal de la pantalla: un 403 la reemplaza por «No tenés permiso» o la organización no disponible. */
   blocksView?: boolean;
+  /** Una consulta que prueba algo mientras se edita (vista previa): un 403 de permiso relee `/api/me` y la ficha sin repetirse en bucle (290). */
+  refreshesScreenOnForbidden?: boolean;
 }
 
 /// Lo que una mutación le dice al manejo global de errores.
@@ -68,11 +72,16 @@ const appDefaults: DefaultOptions = {
 
 /// La app usa el cliente de abajo; los tests crean uno por render con los mismos avisos y sus propias opciones.
 export function createQueryClient(defaultOptions: DefaultOptions = appDefaults): QueryClient {
-  return new QueryClient({
+  const client: QueryClient = new QueryClient({
     queryCache: new QueryCache({
       onError: (error, query) => {
         if (!(error instanceof ApiError)) return;
         if (publishesAccessError(error, query.meta?.blocksView === true)) publishAccessError(error);
+        if (query.meta?.refreshesScreenOnForbidden === true && isPermissionLossError(error)) {
+          void client.invalidateQueries({
+            predicate: (active) => active !== query && (active.queryKey[0] === currentUserQueryKey[0] || active.meta?.blocksView === true),
+          });
+        }
         if (query.meta?.silent === true) return;
 
         // La pantalla dueña del acceso resuelve estos estados.
@@ -86,8 +95,15 @@ export function createQueryClient(defaultOptions: DefaultOptions = appDefaults):
     mutationCache: new MutationCache({
       onError: (error, variables, _context, mutation) => {
         if (!(error instanceof ApiError)) return;
-        // Una mutación entrega su 403 al formulario; solo los términos nuevos bloquean la app.
+        // Los términos nuevos bloquean la app; un 403 de pérdida de permiso al guardar vuelve a leer permisos y pantalla (290).
         if (publishesAccessError(error, false)) publishAccessError(error);
+        if (mutation.meta?.handlesError !== true && isPermissionLossError(error)) {
+          if (isOrganizationUnavailableError(error) && typeof error.problem.organizationName === "string" && typeof error.problem.tenantId === "string") {
+            publishAccessError(error);
+          }
+          void client.invalidateQueries();
+          return;
+        }
         // Los errores de negocio los muestra la pantalla, en el formulario o en su aviso (actionErrorMessage).
         if (mutation.meta?.handlesError === true || !isGenericApiError(error)) return;
         // P2 (E9): la pantalla que dice el límite en el lugar de la acción, con su cuenta, no repite el aviso abajo.
@@ -99,6 +115,7 @@ export function createQueryClient(defaultOptions: DefaultOptions = appDefaults):
     }),
     defaultOptions,
   });
+  return client;
 }
 
 export const queryClient = createQueryClient();

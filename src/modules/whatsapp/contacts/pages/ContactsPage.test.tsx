@@ -54,7 +54,8 @@ describe("Contactos", () => {
     const contacts = vi.fn(() => HttpResponse.json(list()));
     server.use(http.get("/api/organization/whatsapp/contacts", contacts));
     const view = mountWhatsApp(whatsappMember("whatsapp.broadcasts"), "/org/whatsapp/contactos");
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Contactos" })).toBeVisible();
     view.unmount();
 
     mountWhatsApp({ ...whatsappOwner, features: [] }, "/org/whatsapp/contactos");

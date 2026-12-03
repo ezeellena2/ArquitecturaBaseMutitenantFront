@@ -143,7 +143,8 @@ describe("Plantillas de la organización", () => {
 
   it("sin «Administrar WhatsApp» no se abre", async () => {
     mountWhatsApp(whatsappMember("whatsapp.broadcasts"), "/org/whatsapp/plantillas");
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Plantillas" })).toBeVisible();
   });
 
   it("en el teléfono cada plantilla es una fila con su tipo, su idioma y su estado", async () => {

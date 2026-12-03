@@ -558,7 +558,8 @@ describe("CatalogEditorPage: los errores (errores.md)", () => {
   it("sin permiso, la ficha es la pantalla de permiso: su consulta bloquea la vista", async () => {
     server.use(http.get(`${base}/c-motivos`, () => HttpResponse.json({ code: "Auth.Forbidden", status: 403, title: "Forbidden" }, { status: 403 })));
     mountForms(formsOwner, path);
-    expect(await screen.findByText("No tenés permiso para ver esta página")).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Catálogos" })).toBeVisible();
   });
 
   it("un catálogo que no existe es la pantalla de no encontrado, sin otro aviso abajo", async () => {

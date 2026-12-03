@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useAuth } from "react-oidc-context";
 import { Navigate, Outlet, useLocation } from "react-router";
+import { ForbiddenPage } from "@/areas/public/errors/pages/ForbiddenPage";
 import { NotFoundPage } from "@/areas/public/errors/pages/NotFoundPage";
 import { OtherAccessPage } from "@/areas/public/errors/pages/OtherAccessPage";
 import { LazyBusinessLayout, LazyPersonalLayout } from "@/layouts/lazyLayouts";
@@ -15,7 +16,8 @@ export function AccessRoute({ access }: { access: Access }) {
 
   // ProtectedRoute conserva el árbol durante la recuperación tras F5.
   if (!auth.user) return <Outlet />;
-  if (!currentAccess) return <Navigate to="/sin-permiso" replace />;
+  // 290: sin un acceso válido en el token se muestra «No tenés permiso.» en su misma URL, sin redirigir a /sin-permiso.
+  if (!currentAccess) return <ForbiddenPage homePath={homeOf("consumer")} standalone />;
   if (currentAccess === access) return <Outlet />;
   return <OtherAccessRoute access={access} currentAccess={currentAccess} />;
 }

@@ -473,7 +473,9 @@ describe("RoleEditorPage", () => {
   it("oculta la creación si solo tiene permiso para leer roles", async () => {
     renderRouteWithProviders("/org/roles/nuevo", { as: "business-admin" });
 
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Roles y permisos" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "Volver a Roles y permisos" })).toHaveAttribute("href", "/org/roles");
   });
 
   // «Criterio · Avisos» (Pantalla de error): si el rol no carga, no se puede mostrar nada; «Reintentar» lo vuelve a pedir.
@@ -487,7 +489,7 @@ describe("RoleEditorPage", () => {
     renderRouteWithProviders("/org/roles/role-custom", { as: "business-role-manager" });
 
     expect(await screen.findByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
-    expect(screen.getByRole("link", { name: "Ir al inicio" })).toHaveAttribute("href", "/org");
+    expect(screen.getByRole("link", { name: "Volver al inicio" })).toHaveAttribute("href", "/org");
     expect(screen.queryByRole("button", { name: "Reintentar" })).not.toBeInTheDocument();
   });
 

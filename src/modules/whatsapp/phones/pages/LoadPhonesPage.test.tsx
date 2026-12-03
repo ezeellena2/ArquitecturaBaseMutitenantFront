@@ -220,7 +220,9 @@ describe("Cargar teléfonos", () => {
 
   it("pide «Invitar usuarios» y el módulo prendido", async () => {
     const first = mountWhatsApp(whatsappMember("whatsapp.manage"), path);
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Usuarios" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "Volver a Usuarios" })).toHaveAttribute("href", "/org/usuarios");
     first.unmount();
     mountWhatsApp({ ...whatsappOwner, features: [] }, path);
     expect(await screen.findByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
