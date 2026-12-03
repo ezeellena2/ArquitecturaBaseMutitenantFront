@@ -4,47 +4,115 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { configureI18n } from "@/shared/i18n";
 import { AppChromeProvider } from "@/shared/ui/app/AppChrome";
+import { PhoneHomeSheet } from "@/shared/ui/app/PhoneHomeSheet";
+import { ForbiddenState } from "@/shared/ui/ForbiddenPage";
+import { asPhone } from "@/test/utils/phone";
 import { ForbiddenPage } from "./ForbiddenPage";
 import { homeOf } from "@/tenancy/access";
 
 beforeAll(async () => { await configureI18n([{ code: "es-AR", languageCode: "es", fallbackCulture: null, isEnabled: true, isDefault: true }]); });
 
 describe("ForbiddenPage", () => {
-  it("reproduce el 403 de Error-Org y vuelve al inicio de la organización", async () => {
-    const { container } = render(<MemoryRouter><ForbiddenPage organizationName="Grupo Delta" homePath={homeOf("business")} /></MemoryRouter>);
-    expect(screen.getByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
-    expect(screen.queryByText(/pedíselo a quien administra/i)).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Ir al inicio" })).toHaveAttribute("href", "/org");
-    // En la compu es el botón principal de siempre (36 y letra de 14), como el tablero Error-Org.
-    expect(screen.getByRole("link", { name: "Ir al inicio" })).toHaveAttribute("data-variant", "default");
-    expect(screen.getByRole("link", { name: "Ir al inicio" })).toHaveClass("h-9", "text-[0.875rem]");
-    // El candado del tablero: el cuerpo y el arco, sin cerradura.
-    expect(container.querySelector('path[d="M8 10.5V8a4 4 0 0 1 8 0v2.5"]')).not.toBeNull();
-    expect(await axe(container)).toHaveNoViolations();
-  });
-
-  // Tablero M-Error-Org: en el teléfono la barra lleva ‹ y el nombre de la pantalla; debajo, el aviso al medio y
-  // «Ir al inicio» redondeado.
-  it("en el teléfono lleva la barra de la pantalla y el botón redondeado", () => {
-    render(<MemoryRouter><AppChromeProvider value={{ phone: true, parent: { to: "/mas", label: "Volver a Más" }, subtitle: "Administración", title: "Auditoría", hideBottomNav: () => {} }}>
+  it("reproduce el 403 de Error-Org con el nombre de la pantalla y vuelve al inicio", async () => {
+    const { container } = render(<MemoryRouter initialEntries={["/org/auditoria"]}><AppChromeProvider value={{
+      phone: false, parent: null, subtitle: null, title: "Auditoría", homePath: "/org", hideBottomNav: () => {},
+    }}>
       <ForbiddenPage organizationName="Grupo Delta" homePath={homeOf("business")} />
     </AppChromeProvider></MemoryRouter>);
 
     expect(screen.getByRole("heading", { level: 1, name: "Auditoría" })).toBeVisible();
-    expect(screen.getByRole("link", { name: "Volver a Más" })).toHaveAttribute("href", "/mas");
-    expect(screen.getByRole("heading", { level: 2, name: "No tenés permiso para ver esta página" })).toHaveClass("text-[1.375rem]");
-    expect(screen.getByRole("link", { name: "Ir al inicio" })).toHaveClass("h-12", "rounded-full");
+    expect(screen.getByRole("status")).toHaveTextContent("No tenés permiso.");
+    expect(screen.queryByText(/pedíselo a quien administra/i)).not.toBeInTheDocument();
+    const home = screen.getByRole("link", { name: "Volver al inicio" });
+    expect(home).toHaveAttribute("href", "/org");
+    expect(home).toHaveAttribute("data-variant", "outline");
+    expect(home).toHaveAttribute("data-size", "sm");
+    expect(await axe(container)).toHaveNoViolations();
   });
 
-  // Tablero M-Error-Org: la barra de abajo no marca ninguna sección.
-  it("en el teléfono la barra de abajo no marca ninguna sección", () => {
-    const hideActiveSection = vi.fn();
-    const { unmount } = render(<MemoryRouter><AppChromeProvider value={{ phone: true, parent: null, subtitle: null, title: "Auditoría", hideBottomNav: () => {}, hideActiveSection }}>
-      <ForbiddenPage organizationName="Grupo Delta" homePath={homeOf("business")} />
+  it("en una pantalla hija lleva «‹» a la pantalla madre y mantiene «Volver al inicio» (Error-Org e1)", async () => {
+    const { container } = render(<MemoryRouter initialEntries={["/org/roles/nuevo"]}><AppChromeProvider value={{
+      phone: false, parent: null, subtitle: null, title: "Roles y permisos",
+      childBack: { to: "/org/roles", label: "Volver a Roles y permisos" }, homePath: "/org", hideBottomNav: () => {},
+    }}>
+      <ForbiddenPage homePath={homeOf("business")} />
     </AppChromeProvider></MemoryRouter>);
 
-    expect(hideActiveSection).toHaveBeenLastCalledWith(true);
-    unmount();
-    expect(hideActiveSection).toHaveBeenLastCalledWith(false);
+    expect(screen.getByRole("heading", { level: 1, name: "Roles y permisos" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "Volver a Roles y permisos" })).toHaveAttribute("href", "/org/roles");
+    expect(screen.getByRole("status")).toHaveTextContent("No tenés permiso.");
+    expect(screen.getByRole("link", { name: "Volver al inicio" })).toHaveAttribute("href", "/org");
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("en Inicio dice solo «No tenés permiso.» sin repetir «Volver al inicio» (Error-Org e2)", async () => {
+    const { container } = render(<MemoryRouter initialEntries={["/org"]}><AppChromeProvider value={{
+      phone: false, parent: null, subtitle: null, title: "Inicio", homePath: "/org", hideBottomNav: () => {},
+    }}>
+      <ForbiddenPage homePath={homeOf("business")} />
+    </AppChromeProvider></MemoryRouter>);
+
+    expect(screen.getByRole("heading", { level: 1, name: "Inicio" })).toBeVisible();
+    expect(screen.getByRole("status")).toHaveTextContent("No tenés permiso.");
+    expect(screen.queryByRole("link", { name: "Volver al inicio" })).not.toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("en el teléfono lleva la barra con ‹ y el nombre de la pantalla, y apaga la marca de la barra inferior a 320 y 390 (M-Error-Org e0 y e3)", async () => {
+    vi.stubGlobal("innerWidth", 320);
+    const restore = asPhone();
+    const hideActiveSection = vi.fn();
+    try {
+      const { container, unmount } = render(<MemoryRouter initialEntries={["/org/auditoria"]}><AppChromeProvider value={{
+        phone: true, parent: { to: "/mas", label: "Volver a Más" }, subtitle: "Administración", title: "Auditoría",
+        homePath: "/org", hideBottomNav: () => {}, hideActiveSection,
+      }}>
+        <ForbiddenPage organizationName="Grupo Delta" homePath={homeOf("business")} />
+      </AppChromeProvider></MemoryRouter>);
+
+      expect(screen.getByRole("heading", { level: 1, name: "Auditoría" })).toBeVisible();
+      expect(screen.getByText("Administración")).toBeVisible();
+      expect(screen.getByRole("link", { name: "Volver a Más" })).toHaveAttribute("href", "/mas");
+      expect(screen.getByRole("status")).toHaveTextContent("No tenés permiso.");
+      const home = screen.getByRole("link", { name: "Volver al inicio" });
+      expect(home).toHaveAttribute("data-variant", "outline");
+      expect(home).toHaveClass("h-11");
+      expect(hideActiveSection).toHaveBeenLastCalledWith(true);
+      expect(await axe(container)).toHaveNoViolations();
+      unmount();
+      expect(hideActiveSection).toHaveBeenLastCalledWith(false);
+    } finally {
+      restore();
+    }
+  });
+
+  it("en el teléfono en Inicio de organización muestra la cabecera de billetera y deja Inicio activo (M-Error-Org e4)", async () => {
+    const restore = asPhone();
+    const hideActiveSection = vi.fn();
+    try {
+      const { container } = render(<MemoryRouter initialEntries={["/org"]}><AppChromeProvider value={{
+        phone: true, parent: null, subtitle: "Grupo Delta", title: "Inicio", homePath: "/org",
+        hideBottomNav: () => {}, hideActiveSection,
+        phoneHomeSheet: (content, fallbackName) => <PhoneHomeSheet greeting="Hola, Valentina" organizationName={fallbackName ?? "Grupo Delta"}>{content}</PhoneHomeSheet>,
+      }}>
+        <ForbiddenPage organizationName="Grupo Delta" homePath={homeOf("business")} />
+      </AppChromeProvider></MemoryRouter>);
+
+      expect(screen.getByText("Hola, Valentina")).toBeVisible();
+      expect(screen.getByRole("heading", { level: 1, name: "Grupo Delta" })).toBeVisible();
+      expect(screen.getByRole("status")).toHaveTextContent("No tenés permiso.");
+      expect(screen.queryByRole("link", { name: "Volver al inicio" })).not.toBeInTheDocument();
+      expect(hideActiveSection).not.toHaveBeenCalled();
+      expect(await axe(container)).toHaveNoViolations();
+    } finally {
+      restore();
+    }
+  });
+
+  it("el vacío embebido para paneles o diálogos dice «No tenés permiso.» (Error-Org e6 y M-Error-Org e7)", async () => {
+    const { container } = render(<ForbiddenState />);
+    expect(screen.getByRole("status")).toHaveTextContent("No tenés permiso.");
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

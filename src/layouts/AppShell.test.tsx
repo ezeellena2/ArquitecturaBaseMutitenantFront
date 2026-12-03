@@ -176,13 +176,13 @@ describe("AppShell", () => {
     expect(screen.queryByRole("button", { name: /Beta S.R.L./ })).not.toBeInTheDocument();
   });
 
-  it("muestra un 403 genérico y limpia el bloqueo al volver al inicio", async () => {
-    render(<I18nextProvider i18n={i18n}><MemoryRouter>
+  it("muestra un 403 genérico en la misma ruta y limpia el bloqueo al volver al inicio", async () => {
+    render(<I18nextProvider i18n={i18n}><MemoryRouter initialEntries={["/cuenta"]}>
       <AppShell><main>{"Contenido"}</main></AppShell>
     </MemoryRouter></I18nextProvider>);
     act(() => publishAccessError(new ApiError(403, { code: "Authorization.Forbidden" })));
-    expect(screen.getByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
-    await userEvent.click(screen.getByRole("link", { name: "Ir al inicio" }));
+    expect(screen.getByRole("status")).toHaveTextContent("No tenés permiso.");
+    await userEvent.click(screen.getByRole("link", { name: "Volver al inicio" }));
     expect(screen.getByText("Contenido")).toBeVisible();
   });
 
@@ -192,7 +192,7 @@ describe("AppShell", () => {
       <AppShell><main>{"Contenido nuevo"}</main></AppShell>
     </MemoryRouter></I18nextProvider>);
     act(() => publishAccessError(new ApiError(403, { code: "Authorization.Forbidden" })));
-    expect(screen.getByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(screen.getByRole("status")).toHaveTextContent("No tenés permiso.");
 
     await userEvent.click(screen.getByRole("link", { name: "Ir a otra ruta" }));
 
@@ -200,18 +200,19 @@ describe("AppShell", () => {
     expect(getAccessError()).toBeNull();
   });
 
-  it("conserva el layout de empresa cuando una petición devuelve 403", async () => {
+  it("conserva el layout de empresa y el nombre de la pantalla cuando una petición devuelve 403", async () => {
     server.use(http.get("/api/me", () => HttpResponse.json(visualBusiness)));
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     const auth = { isAuthenticated: true, user: { profile: { access: "business", tenant_id: "grupo-delta" } } } as unknown as AuthContextProps;
     // El marco con sesión lleva la campana, que cuenta con los formatos de la app.
     render(<I18nextProvider i18n={i18n}><AuthContext.Provider value={auth}><QueryClientProvider client={client}><FormatProvider>
-      <MemoryRouter initialEntries={["/org"]}><AppShell><main>{"Contenido"}</main></AppShell></MemoryRouter>
+      <MemoryRouter initialEntries={["/org/auditoria"]}><AppShell><main>{"Contenido"}</main></AppShell></MemoryRouter>
     </FormatProvider></QueryClientProvider></AuthContext.Provider></I18nextProvider>);
     act(() => publishAccessError(new ApiError(403, { code: "Authorization.Forbidden", organizationName: "Grupo Delta" })));
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByRole("heading", { level: 1, name: "Auditoría" })).toBeVisible();
+    expect(screen.getByRole("status")).toHaveTextContent("No tenés permiso.");
     expect(screen.getByRole("complementary", { name: "Navegación principal" })).toBeVisible();
-    expect(screen.getByRole("link", { name: "Ir al inicio" })).toHaveAttribute("href", "/org");
+    expect(screen.getByRole("link", { name: "Volver al inicio" })).toHaveAttribute("href", "/org");
   });
 
   // B12-07 (tableros Ingreso y M-Ingreso): «Cancelar el borrado y entrar» sigue por OIDC, con una carga de página entera.

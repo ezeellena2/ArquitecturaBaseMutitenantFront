@@ -12,6 +12,7 @@ import { useModuleTexts } from "@/shared/modules/useModules";
 import { AppBarBellProvider } from "@/shared/ui/app/AppBar";
 import { AppChromeProvider, type AppChrome } from "@/shared/ui/app/AppChrome";
 import { BottomNav, BottomNavBadge } from "@/shared/ui/app/BottomNav";
+import { PhoneHomeSheet } from "@/shared/ui/app/PhoneHomeSheet";
 import { AppHomeIcon } from "@/shared/ui/icons";
 import { AdminPanel } from "./components/AdminPanel";
 import { Breadcrumbs } from "./components/Breadcrumbs";
@@ -19,7 +20,7 @@ import { Sidebar } from "./components/Sidebar";
 import { Topbar } from "./components/Topbar";
 import { NotificationBell, PhoneNotificationBell } from "./notifications/NotificationBell";
 import { notificationsPath, platformNotificationsPath } from "./notifications/paths";
-import { findNavigationPanelEntry, navigationPanel, type NavigationPanelKey } from "./navigation/administration";
+import { findNavigationPanelEntry, isChildOfNavigationLink, navigationPanel, type NavigationPanelKey } from "./navigation/administration";
 import type { NavigationConfig } from "./navigation/types";
 import { visibleNavigation } from "./navigation/visible";
 import { activeOrganization } from "@/tenancy/access";
@@ -73,7 +74,8 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
   // la persona abre o cierra vale hasta que cambia de pantalla. Se mira la navegación completa y no la visible,
   // que espera a los permisos: si no, al recargar el panel quedaría cerrado.
   const { pathname } = useLocation();
-  const panelEntry = findNavigationPanelEntry(navigation, pathname);
+  const cleanPath = pathname.replace(/\/+$/, "") || "/";
+  const panelEntry = findNavigationPanelEntry(navigation, cleanPath);
   const [toggledPanel, setToggledPanel] = useState<{ pathname: string; panel: NavigationPanelKey | null } | null>(null);
   const selectedPanel = toggledPanel?.pathname === pathname ? toggledPanel.panel : panelEntry?.panel ?? null;
   const openPanel = selectedPanel && navigationPanel(shownNavigation, selectedPanel) ? selectedPanel : null;
@@ -96,26 +98,57 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
   // Una opción que aporta un módulo («WhatsApp» de Plataforma) nunca es el Inicio, aunque quede primera.
   const home = navigation.links.find((link) => !link.contributed);
   // Una pantalla que vuelve al Inicio con ‹ (la ficha de la empresa de quien la administra sola) también es del Inicio.
-  const onHome = home?.path === pathname || homeMarked;
-  const onMore = navigation.moreTo === pathname;
+  const onHome = home?.path === cleanPath || homeMarked;
+  const onMore = navigation.moreTo === cleanPath;
   const bottomSections = useMemo(() => shownNavigation.bottomSections?.slice(0, 4) ?? (scope === "personal"
     ? shownNavigation.links.filter((link) => link === home || link.feature).slice(0, 4)
       .map((link) => ({ link, icon: link === home ? AppHomeIcon : link.icon })) : undefined), [shownNavigation, scope, home]);
-  const bottomSection = !onMore ? bottomSections?.find((section) => section.link === panelEntry?.link || section.link.path === pathname
-    || ((scope === "personal" || (section.link.contributed && !panelEntry)) && pathname.startsWith(`${section.link.path}/`))) : undefined;
+  const bottomSection = !onMore ? bottomSections?.find((section) => section.link === panelEntry?.link || section.link.path === cleanPath
+    || ((scope === "personal" || (section.link.contributed && !panelEntry)) && cleanPath.startsWith(`${section.link.path}/`))) : undefined;
   const routePanel = panelEntry ? navigationPanel(navigation, panelEntry.panel) : null;
+  const menuEntry = !panelEntry && !onMore
+    ? navigation.links.find((entry) => entry !== home && (entry.path === cleanPath || (entry.contributed && cleanPath.startsWith(`${entry.path}/`))))
+    : undefined;
+  const phoneOnlyEntry = !panelEntry && !onMore && !menuEntry
+    ? navigation.phoneOnlyLinks?.find((entry) => entry.path === cleanPath)
+    : undefined;
+  const routeTitle = panelEntry && !onMore ? t(panelEntry.link.labelKey)
+    : onMore ? t("navigation.more")
+    : cleanPath === notificationsPath || cleanPath === platformNotificationsPath ? t("notifications:title")
+    : home?.path === cleanPath ? t(home.labelKey)
+    : menuEntry ? t(isMobile && menuEntry.phoneLabelKey ? menuEntry.phoneLabelKey : menuEntry.labelKey)
+    : phoneOnlyEntry ? t(phoneOnlyEntry.labelKey)
+    : cleanPath === "/cuenta" ? t("accessMenu.myAccount")
+    : null;
+  const childBackTo = panelEntry && !onMore && isChildOfNavigationLink(panelEntry.link, cleanPath)
+    ? panelEntry.link.path
+    : menuEntry && cleanPath !== menuEntry.path ? menuEntry.path : null;
+  const childBackLabel = panelEntry && !onMore && isChildOfNavigationLink(panelEntry.link, cleanPath)
+    ? t("errors:errorPage.backTo", { name: t(panelEntry.link.labelKey) })
+    : menuEntry && cleanPath !== menuEntry.path ? t("errors:errorPage.backTo", { name: t(menuEntry.labelKey) }) : null;
+  const firstName = user?.displayName?.trim().split(/\s+/)[0] ?? "";
+  const greeting = firstName ? t("home:greeting", { name: firstName }) : t("home:greetingUnnamed");
+  const coverBell = useMemo(() => <PhoneNotificationBell tone="cover" />, []);
   const chrome = useMemo<AppChrome>(() => ({
     phone: isMobile,
     parent: isMobile && navigation.moreTo && !onHome && !onMore && !bottomSection ? { to: navigation.moreTo, label: t("layout.app.backToMore") } : null,
     // La bajada nombra el panel; la pantalla de un módulo dentro de Administración suma el módulo: «Administración · WhatsApp».
     subtitle: routePanel && !bottomSection && !onMore ? panelEntry?.section?.moreGroup
       ? `${t(routePanel.labelKey)} · ${t(panelEntry.section.labelKey)}` : t(routePanel.labelKey) : context?.title ?? null,
-    title: panelEntry && !onMore ? t(panelEntry.link.labelKey) : null,
+    title: routeTitle,
+    childBack: childBackTo && childBackLabel ? { to: childBackTo, label: childBackLabel } : null,
+    phoneHomeSheet: isMobile && scope === "business"
+      ? (sheetContent, fallbackOrganizationName) => <PhoneHomeSheet
+          greeting={greeting}
+          organizationName={organization?.name ?? fallbackOrganizationName ?? ""}
+          bell={coverBell}
+        >{sheetContent}</PhoneHomeSheet>
+      : undefined,
     hideBottomNav,
     hideActiveSection,
     homePath: home?.path ?? navigation.breadcrumbRoot?.path ?? null,
     markHome,
-  }), [isMobile, navigation.moreTo, navigation.breadcrumbRoot?.path, routePanel, onHome, onMore, bottomSection, panelEntry, context?.title, hideBottomNav, hideActiveSection, home?.path, markHome, t]);
+  }), [isMobile, navigation.moreTo, navigation.breadcrumbRoot?.path, routePanel, onHome, onMore, bottomSection, panelEntry, context?.title, routeTitle, childBackTo, childBackLabel, scope, greeting, organization?.name, coverBell, hideBottomNav, hideActiveSection, home?.path, markHome, t]);
   // Tableros M-Campana*: en el teléfono, la campana va en la barra de cada pantalla de primer nivel y lleva a «Avisos».
   const phoneBell = useMemo(() => <PhoneNotificationBell to={scope === "platform" ? platformNotificationsPath : notificationsPath} />, [scope]);
   const shellRef = useRef<HTMLDivElement>(null);

@@ -65,7 +65,8 @@ describe("composición real de Formularios", () => {
     ["/org/formularios/catalogos", member()], ["/org/formularios/catalogos/c-1", member()], ["/org/formularios/catalogos/nuevo", reader],
   ] as const)("%s sin su permiso muestra el 403", async (path, me) => {
     mount(path, me);
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Catálogos" })).toBeVisible();
   });
 
   it.each([["/org/formularios/catalogos/nuevo", manager, "Nuevo catálogo"], ["/org/formularios/catalogos/c-1", reader, "Motivos de visita"]] as const)("%s abre el editor", async (path, me, title) => {

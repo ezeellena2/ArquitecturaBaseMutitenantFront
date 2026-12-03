@@ -56,8 +56,9 @@ describe("RequirePermission", () => {
       { path: "/plataforma/cuentas", element: <h1>{"Cuentas"}</h1> },
     ] }], { initialEntries: ["/plataforma/cuentas"] });
     render(<RouterProvider router={router} />);
-    expect(screen.getByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
-    expect(screen.getByRole("link", { name: "Ir al inicio" })).toHaveAttribute("href", "/plataforma");
+    expect(screen.getByRole("status")).toHaveTextContent("No tenés permiso.");
+    expect(screen.getByRole("link", { name: "Volver al inicio" })).toHaveAttribute("href", "/plataforma");
+    expect(router.state.location.pathname).toBe("/plataforma/cuentas");
     session.access = "business";
   });
   it("abre la pantalla con el módulo prendido y el permiso", async () => {
@@ -68,13 +69,13 @@ describe("RequirePermission", () => {
     expect(await screen.findByRole("heading", { name: "Reportes" })).toBeVisible();
   });
 
-  it("sin el permiso muestra «No tenés permiso» con el regreso al inicio del acceso", async () => {
+  it("sin el permiso muestra «No tenés permiso.» en su propia URL con el regreso al inicio del acceso", async () => {
     session.features = ["reportes"];
     session.organization = ["users.read"];
     open("/org/reportes");
 
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
-    expect(screen.getByRole("link", { name: "Ir al inicio" })).toHaveAttribute("href", "/org");
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(screen.getByRole("link", { name: "Volver al inicio" })).toHaveAttribute("href", "/org");
     expect(screen.queryByRole("heading", { name: "Reportes" })).not.toBeInTheDocument();
   });
 
@@ -97,7 +98,7 @@ describe("RequirePermission", () => {
     own.unmount();
 
     openCompany("/org/empresas/company-2");
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
     expect(screen.queryByRole("heading", { name: "Empresa" })).not.toBeInTheDocument();
   });
 

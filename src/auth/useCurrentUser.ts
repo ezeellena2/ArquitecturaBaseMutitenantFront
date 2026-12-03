@@ -2,9 +2,10 @@ import { useQuery } from "@tanstack/react-query";
 import { useContext } from "react";
 import { AuthContext } from "react-oidc-context";
 import { api } from "@/shared/api/httpClient";
+import { currentUserQueryKey } from "@/shared/api/queryClient";
 import type { MeResponse } from "@/shared/api/types";
 
-export const currentUserQueryKey = ["current-user"] as const;
+export { currentUserQueryKey };
 export const fetchCurrentUser = () => api.get<MeResponse>("/api/me");
 
 export function useCurrentUser() {

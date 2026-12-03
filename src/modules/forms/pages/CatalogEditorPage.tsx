@@ -195,7 +195,7 @@ function LoadedCatalogEditor({ id, targets }: { id: string; targets: CatalogProp
   const optionsActions = useOptionsActions(editor, { editable: editableNow, isNew: false });
   const proposal = useCatalogProposal(editor, targets);
   const presentationView = useCatalogPresentationView(editor);
-  const isDirty = editor.isDirty || (editableNow && filters.isDirty);
+  const isDirty = editableNow && (editor.isDirty || filters.isDirty);
   // El 409 se lee en la revisión lado a lado; si lo guardado ahora no se pudo leer, en el cartel de siempre.
   const conflictInDialog = isCatalogConflict(editor.saveError) && !editor.conflictUnreadable;
   const seeNew = async () => { const fresh = await editor.seeNew(); filters.reset(fresh); };

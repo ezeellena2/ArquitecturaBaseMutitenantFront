@@ -85,7 +85,8 @@ describe("Números", () => {
   it("sin el permiso de administrar no se ve, y con el módulo apagado no existe", async () => {
     handlers();
     mountWhatsApp(whatsappMember("whatsapp.customers"), "/org/whatsapp/numeros");
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Números" })).toBeVisible();
   });
 
   it("con el módulo apagado es un 404", async () => {

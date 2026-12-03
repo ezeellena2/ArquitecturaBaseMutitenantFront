@@ -206,7 +206,7 @@ describe("SecurityAuditPage", () => {
     view.unmount();
     server.use(http.get("/api/platform/audit", () => HttpResponse.json({ code: "Authorization.Forbidden", detail: "Sin permiso." }, { status: 403 })));
     mount();
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
   });
 
   it("sin audit.read la ruta no consulta auditoría ni sus organizaciones", async () => {
@@ -214,7 +214,7 @@ describe("SecurityAuditPage", () => {
     server.use(http.get("/api/platform/audit", () => { requests++; return HttpResponse.json(page()); }),
       http.get("/api/platform/audit/organizations/paged", () => { requests++; return HttpResponse.json(pagedOptions([])); }));
     mount("/plataforma/auditoria", { ...auditOnly, effectivePermissions: { ...auditOnly.effectivePermissions, platform: ["platform.accounts.read"] } });
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
     expect(requests).toBe(0);
   });
 
@@ -292,7 +292,7 @@ describe("SecurityAuditPage", () => {
     await user.click(await screen.findByRole("button", { name: "Ver el detalle: Suspendió la cuenta" }));
     expect(await screen.findByRole("dialog", { name: "Suspendió la cuenta" })).toBeVisible();
     await act(async () => { view.queryClient.setQueryData(currentUserQueryKey, { ...auditOnly, effectivePermissions: { ...auditOnly.effectivePermissions, platform: [] } }); });
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     await act(async () => { view.queryClient.setQueryData(currentUserQueryKey, auditOnly); });
     expect(await screen.findByText("Suspendió la cuenta")).toBeVisible();

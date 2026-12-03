@@ -21,7 +21,7 @@ describe("rutas reales de Documentos legales", () => {
     let reads = 0;
     server.use(http.get("/api/platform/legal-documents", () => { reads++; return HttpResponse.json(documents); }));
     renderRouteWithProviders(path, { as: "platform-operator-reader" });
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
     expect(reads).toBe(0); expect(screen.queryByRole("textbox", { name: "En español" })).not.toBeInTheDocument();
   });
   it.each(paths)("%s conserva carga/error local y Reintentar consulta de nuevo", async (path) => {
@@ -41,7 +41,7 @@ describe("rutas reales de Documentos legales", () => {
   it.each(paths)("%s trata 403 de lectura principal como Sin permiso", async (path) => {
     server.use(http.get("/api/platform/legal-documents", () => HttpResponse.json({ code: "Authorization.Forbidden", detail: "No autorizado." }, { status: 403 })));
     renderRouteWithProviders(path, { as: "platform-operator" });
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
     expect(screen.queryByRole("textbox", { name: "En español" })).not.toBeInTheDocument();
   });
   it("query documento inválida conserva default Terms y otro documento abandona formulario/confirmación", async () => {

@@ -143,11 +143,54 @@ describe("bloqueo de la vista por un 403", () => {
     expect(getAccessError()).toBe(fromMutation);
   });
 
-  it("deja el 403 de una mutación en su formulario", async () => {
-    const client = createQueryClient();
-    await new MutationObserver(client, { mutationFn: () => Promise.reject(new ApiError(403, { code: "Authorization.Forbidden" })) })
-      .mutate().catch(() => undefined);
-    expect(getAccessError()).toBeNull();
+  it("ante un 403 de pérdida de permiso en una mutación, vuelve a leer /api/me y la pantalla sin mostrar error en el formulario (290)", async () => {
+    clearAccessError();
+    const client = createQueryClient({ queries: { retry: false } });
+    const meReads = vi.fn().mockResolvedValue({ id: "u1" });
+    const screenReads = vi.fn().mockResolvedValue({ name: "Grupo Delta" });
+    const meObserver = new (await import("@tanstack/react-query")).QueryObserver(client, { queryKey: ["current-user"], queryFn: meReads });
+    const screenObserver = new (await import("@tanstack/react-query")).QueryObserver(client, { queryKey: ["settings"], queryFn: screenReads, meta: { silent: true, blocksView: true } });
+    const stopMe = meObserver.subscribe(() => {});
+    const stopScreen = screenObserver.subscribe(() => {});
+    try {
+      await vi.waitFor(() => expect(meReads).toHaveBeenCalledTimes(1));
+      await vi.waitFor(() => expect(screenReads).toHaveBeenCalledTimes(1));
+
+      const error = new ApiError(403, { code: "Http.Forbidden", detail: "No autorizado." });
+      await new MutationObserver(client, { mutationFn: () => Promise.reject(error) }).mutate().catch(() => undefined);
+
+      expect(getAccessError()).toBeNull();
+      expect(actionErrorMessage(error, i18n.t)).toBeNull();
+      await vi.waitFor(() => expect(meReads).toHaveBeenCalledTimes(2));
+      await vi.waitFor(() => expect(screenReads).toHaveBeenCalledTimes(2));
+    } finally {
+      stopMe();
+      stopScreen();
+    }
+  });
+
+  it("ante un 403 de pérdida de permiso al probar una vista previa, relee /api/me y la pantalla sin reintentar en bucle la vista previa (290)", async () => {
+    clearAccessError();
+    const client = createQueryClient({ queries: { retry: false } });
+    const meReads = vi.fn().mockResolvedValue({ id: "u1" });
+    const screenReads = vi.fn().mockResolvedValue({ id: "c-1" });
+    const previewReads = vi.fn().mockRejectedValue(new ApiError(403, { code: "Http.Forbidden" }));
+    const { QueryObserver } = await import("@tanstack/react-query");
+    const stopMe = new QueryObserver(client, { queryKey: ["current-user"], queryFn: meReads }).subscribe(() => {});
+    const stopScreen = new QueryObserver(client, { queryKey: ["catalog", "c-1"], queryFn: screenReads, meta: { silent: true, blocksView: true } }).subscribe(() => {});
+    try {
+      await vi.waitFor(() => expect(meReads).toHaveBeenCalledTimes(1));
+      await vi.waitFor(() => expect(screenReads).toHaveBeenCalledTimes(1));
+
+      await client.fetchQuery({ queryKey: ["preview"], queryFn: previewReads, meta: { silent: true, refreshesScreenOnForbidden: true } }).catch(() => undefined);
+
+      await vi.waitFor(() => expect(meReads).toHaveBeenCalledTimes(2));
+      await vi.waitFor(() => expect(screenReads).toHaveBeenCalledTimes(2));
+      expect(previewReads).toHaveBeenCalledTimes(1);
+    } finally {
+      stopMe();
+      stopScreen();
+    }
   });
 });
 

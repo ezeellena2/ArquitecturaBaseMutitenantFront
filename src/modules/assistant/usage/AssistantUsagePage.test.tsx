@@ -149,7 +149,7 @@ describe("Uso Business: contrato agregado sin permiso de chat", () => {
     let reads = 0; server.use(http.get("/api/organization/assistant/usage", () => { reads++; return HttpResponse.json(page()); }));
     const me = state === "off" ? { ...businessManager, features: [] } : { ...businessManager, effectivePermissions: { ...businessManager.effectivePermissions, organization: [] } };
     mountSettings(me, orgPath);
-    expect(await screen.findByText(state === "off" ? "No encontramos esta página" : "No tenés permiso para ver esta página")).toBeVisible(); expect(reads).toBe(0);
+    expect(await screen.findByText(state === "off" ? "No encontramos esta página" : "No tenés permiso.")).toBeVisible(); expect(reads).toBe(0);
   });
   it("390px Por persona conserva el mes anterior sin convertir cuota ausente en cero", async () => {
     asPhone(); orgHandler(page([row({ kind: "person", day: null, personId: "person-a", displayName: "Lucía Test", peopleCount: null, dailyUsage: null })], { month: "2026-09" }));
@@ -160,7 +160,7 @@ describe("Uso Business: contrato agregado sin permiso de chat", () => {
   it("rechazo HTTP403 de Uso conserva la pantalla de permiso, nunca mes vacío", async () => {
     server.use(http.get("/api/organization/assistant/usage", () => HttpResponse.json({ code: "Authorization.Forbidden" }, { status: 403 })));
     mountSettings(businessManager, orgPath);
-    expect(await screen.findByText("No tenés permiso para ver esta página")).toBeVisible(); expect(screen.queryByText("Sin uso este mes")).not.toBeInTheDocument();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible(); expect(screen.queryByText("Sin uso este mes")).not.toBeInTheDocument();
   });
   it("Sin uso este mes no revela conversaciones ni inventa datos", async () => {
     orgHandler(page([], { totalQueries: 0, peopleCount: 0, cost: { amount: 0, currency: "USD" }, budgetProgress: null }));

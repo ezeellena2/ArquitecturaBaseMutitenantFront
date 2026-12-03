@@ -161,7 +161,8 @@ describe("AuditPage", () => {
     );
     renderRouteWithProviders("/org/auditoria", { as: "business-e6-admin" });
 
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Auditoría" })).toBeVisible();
   });
 
   // Tablero Auditoria-Org: «Quién» ofrece las personas, «Sistema» y «Plataforma», en el orden del back (decisión 77).

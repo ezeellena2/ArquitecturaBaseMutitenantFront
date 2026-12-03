@@ -38,7 +38,7 @@ describe("registro neutral antes de lazy", () => {
     const view = renderWithProviders(ui("/config"));
     expect(await screen.findByText("Configuración permitida")).toBeVisible();
     view.rerender(ui("/usage"));
-    expect(screen.getByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(screen.getByRole("status")).toHaveTextContent("No tenés permiso.");
     expect(configure).toHaveBeenCalledOnce();
     expect(usage).not.toHaveBeenCalled();
   });
@@ -50,7 +50,8 @@ describe("registro neutral antes de lazy", () => {
       const view = renderWithProviders(<MemoryRouter><ModuleRegistryProvider value={status === "unregistered" ? [] : modules}>
         <ModuleRoutePage moduleId="optional" path="/optional" />
       </ModuleRegistryProvider></MemoryRouter>);
-      await screen.findByRole("heading", { name: status === "forbidden" ? "No tenés permiso para ver esta página" : "No encontramos esta página" });
+      if (status === "forbidden") expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+      else await screen.findByRole("heading", { name: "No encontramos esta página" });
       expect(load).not.toHaveBeenCalled();
       view.unmount();
     }

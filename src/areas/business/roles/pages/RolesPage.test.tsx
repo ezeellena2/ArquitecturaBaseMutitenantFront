@@ -260,7 +260,8 @@ describe("RolesPage", () => {
 
     renderRouteWithProviders("/org/roles", { as: "business-no-permissions" });
 
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Roles y permisos" })).toBeVisible();
     expect(screen.queryByRole("button", { name: "Administración" })).not.toBeInTheDocument();
     expect(roleRequests).toBe(0);
   });

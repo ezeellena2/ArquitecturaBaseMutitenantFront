@@ -440,7 +440,7 @@ describe("Ficha de Cuenta de Plataforma", () => {
     let requested = 0; server.use(http.get("/api/platform/accounts/:id", () => { requested++; return HttpResponse.json(data); }));
     const { queryClient } = open(); const denied = { ...platformOperator, effectivePermissions: { platform: [], organization: [], companies: {} } };
     server.use(meHandlerFor(denied)); await act(async () => { await queryClient.cancelQueries({ queryKey: currentUserQueryKey }); queryClient.setQueryData(currentUserQueryKey, denied); });
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible(); expect(requested).toBe(0);
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible(); expect(requested).toBe(0);
   });
   it.each([false, true])("reenvío InProgress nativo agota31pedidos/30esperas y muestra final una vez (observer retirado=%s)", async (detached) => {
     data = platformAccountDetailFixture({ kind: "Invitación de operador vencida" }); const keys: (string | null)[] = []; let requests = 0; let failed = detached ? 2 : 0;

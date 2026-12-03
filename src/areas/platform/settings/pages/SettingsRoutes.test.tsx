@@ -15,12 +15,12 @@ describe("Ruta real de Configuración", () => {
   it("sin settings.manage no consulta GET ni PUT", async () => {
     let calls = 0; server.use(http.get("/api/platform/settings", () => { calls++; return HttpResponse.json(platformSettingsFixture); }), http.put("/api/platform/settings", () => { calls++; return HttpResponse.json({ version: 2 }); }));
     renderRouteWithProviders("/plataforma/configuracion", { as: "platform-operator-reader" });
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible(); expect(calls).toBe(0);
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible(); expect(calls).toBe(0);
   });
   it("403 principal reemplaza pantalla por Sin permiso", async () => {
     server.use(http.get("/api/platform/settings", () => HttpResponse.json({ code: "Authorization.Forbidden", detail: "No autorizado" }, { status: 403 })));
     renderRouteWithProviders("/plataforma/configuracion", { as: "platform-operator" });
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible(); expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible(); expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
   });
   it("carga inicial y error local con Reintentar; permiso único basta", async () => {
     let reads = 0; let release: (() => void) | undefined;

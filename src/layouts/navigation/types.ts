@@ -15,6 +15,10 @@ export interface AppRoute {
   companyPermission?: CompanyPermission;
   /** El módulo (`features` de /api/me): apagado, el enlace no aparece y la ruta no existe. */
   feature?: string;
+  /** Cuando la guarda la resuelve un módulo con `/api/me`: `false` oculta el enlace del menú pero conserva el nombre de la ruta para su 403 (290). */
+  allowed?: boolean;
+  /** Prefijo de las rutas hijas cuando difiere de `path` (`/plataforma/organizaciones` para Organizaciones en `/plataforma`). */
+  childPrefix?: string;
   labelKey?: string;
   /** En «Más» del teléfono, si el tablero la nombra más corto (M-WA-Menu: «Roles»). */
   phoneLabelKey?: string;
@@ -64,6 +68,8 @@ export interface BottomNavigationSection {
 
 export interface NavigationConfig {
   links: readonly NavigationLink[];
+  /** Opciones solo del teléfono (el Asistente), también cuando falta el permiso, para que su 403 conozca el título. */
+  phoneOnlyLinks?: readonly NavigationLink[];
   /** Secciones móviles y desborde de la barra, desde la misma composición. */
   moreLinks?: readonly NavigationLink[];
   /** Un panel de uso diario, arriba: Gestión en Plataforma. Comparte el segundo panel con Administración. */
