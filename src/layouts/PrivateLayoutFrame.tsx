@@ -62,7 +62,7 @@ function useScrollKeysToContent(shell: RefObject<HTMLElement | null>, content: R
 export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayoutFrameProps) {
   // Antes que nada: todo lo privado se pinta acá adentro, y varias piezas traducen claves de los módulos.
   useModuleTexts();
-  const { t } = useTranslation();
+  const { t } = useTranslation(["common", "notifications", "home"]);
   // Imprimir no cambia de rama (KAN-106): cada una dice con sus clases `print:` qué sale en papel.
   const isMobile = useMediaQuery("(max-width: 767px)", { ignorePrint: true });
   const isSigningOut = useIsSigningOut();

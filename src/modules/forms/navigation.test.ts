@@ -5,6 +5,7 @@ import { businessNavigation } from "@/layouts/navigation/business";
 import { platformNavigationWithHome } from "@/layouts/navigation/platform";
 import { personalNavigation } from "@/layouts/navigation/personal";
 import { composeNavigation } from "@/layouts/navigation/useNavigation";
+import { visibleNavigation } from "@/layouts/navigation/visible";
 import type { MeResponse } from "@/shared/api/types";
 import { businessE6Admin, consumerWithoutOrganizations, platformOperator } from "@/test/mocks/currentUsers";
 
@@ -14,7 +15,10 @@ const whatsappOwner: MeResponse = { ...businessE6Admin, features: ["whatsapp"], 
 
 const withForms = (me: MeResponse, ...permissions: string[]): MeResponse => ({ ...me, features: [...me.features, "forms"],
   effectivePermissions: { ...me.effectivePermissions, organization: [...me.effectivePermissions.organization, ...permissions] } });
-const compose = (base: Parameters<typeof composeNavigation>[0], me: MeResponse) => composeNavigation(base, me.access, me, permissionsOf(me), moduleComposition);
+const compose = (base: Parameters<typeof composeNavigation>[0], me: MeResponse) => {
+  const permissions = permissionsOf(me);
+  return visibleNavigation(composeNavigation(base, me.access, me, permissions, moduleComposition), permissions);
+};
 const panels = (nav: ReturnType<typeof compose>) => nav.panels?.map((panel) => [panel.labelKey, panel.links.map((link) => link.path)]);
 
 describe("navegación de Formularios con el registro real", () => {
