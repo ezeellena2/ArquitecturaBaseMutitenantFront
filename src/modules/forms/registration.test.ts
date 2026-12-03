@@ -8,15 +8,45 @@ const business = (...organization: string[]): MeResponse => ({ ...businessWithou
 const route = (path: string) => formsRegistration.routes.find((entry) => entry.path === path)!;
 
 describe("registro de Formularios", () => {
-  it("instala el listado, el nuevo y el editor, solo en Empresa", () => {
-    expect(formsRegistration.routes.map((entry) => [entry.access, entry.path]))
-      .toEqual([["business", "/org/formularios/catalogos"], ["business", "/org/formularios/catalogos/nuevo"], ["business", "/org/formularios/catalogos/:id"]]);
-    expect(formsRegistration.permissions).toEqual({ organization: ["formcatalogs.read", "formcatalogs.manage"], platform: [] });
+  it("instala Formularios y Catálogos (listados, nuevos y editores) y los siete permisos en Empresa", () => {
+    expect(formsRegistration.routes.map((entry) => [entry.access, entry.path])).toEqual([
+      ["business", "/org/formularios"],
+      ["business", "/org/formularios/nuevo"],
+      ["business", "/org/formularios/:id"],
+      ["business", "/org/formularios/catalogos"],
+      ["business", "/org/formularios/catalogos/nuevo"],
+      ["business", "/org/formularios/catalogos/:id"],
+    ]);
+    expect(formsRegistration.permissions).toEqual({
+      organization: [
+        "forms.read",
+        "forms.manage",
+        "forms.publish",
+        "formrecords.create",
+        "formrecords.read",
+        "formcatalogs.read",
+        "formcatalogs.manage",
+      ],
+      platform: [],
+    });
     expect(Object.keys(formsRegistration.resources?.es ?? {})).toEqual(["forms", "enums"]);
     expect(Object.keys(formsRegistration.resources?.en ?? {})).toEqual(["forms", "enums"]);
   });
 
-  it("el listado y el editor piden el módulo y «Ver catálogos»; el nuevo, «Administrar catálogos»; nunca roles", () => {
+  it("los listados y fichas piden su permiso de lectura; los nuevos, diseñar/administrar; nunca roles", () => {
+    for (const path of ["/org/formularios", "/org/formularios/:id"]) {
+      expect(route(path).guard(business("forms.read"))).toBe("allowed");
+      expect(route(path).guard({ ...business("forms.read"), features: [] })).toBe("unavailable");
+      expect(route(path).guard(business())).toBe("forbidden");
+      expect(route(path).guard(business("formcatalogs.read"))).toBe("forbidden");
+      expect(route(path).guard({ ...business(), permissions: ["forms.read"] })).toBe("forbidden");
+    }
+    const createFormRoute = route("/org/formularios/nuevo");
+    expect(createFormRoute.guard(business("forms.read"))).toBe("forbidden");
+    expect(createFormRoute.guard(business("forms.read", "forms.publish"))).toBe("forbidden");
+    expect(createFormRoute.guard(business("forms.read", "forms.manage"))).toBe("allowed");
+    expect(createFormRoute.guard({ ...business("forms.manage"), features: [] })).toBe("unavailable");
+
     for (const path of ["/org/formularios/catalogos", "/org/formularios/catalogos/:id"]) {
       expect(route(path).guard(business("formcatalogs.read"))).toBe("allowed");
       expect(route(path).guard({ ...business("formcatalogs.read"), features: [] })).toBe("unavailable");

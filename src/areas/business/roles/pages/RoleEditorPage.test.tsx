@@ -872,4 +872,46 @@ describe("RoleEditorPage con una propuesta del asistente", () => {
     expect(screen.queryByRole("table", { name: "Lo que cambia" })).not.toBeInTheDocument();
     expect(screen.getByRole("textbox", { name: "Nombre" })).not.toHaveValue("Coordinación");
   });
+
+  it("muestra las áreas Formularios y Respuestas, y marcar Diseñar o Publicar incluye Ver formularios (260)", async () => {
+    const user = userEvent.setup();
+    server.use(
+      http.get("/api/permissions", () => HttpResponse.json([
+        ...permissionGroups,
+        {
+          area: "forms",
+          name: "Formularios",
+          permissions: [
+            { code: "forms.read", name: "Ver formularios", description: "Ver la lista y el diseño.", includes: [], grantable: true },
+            { code: "forms.manage", name: "Diseñar formularios", description: "Crear y editar borradores.", includes: ["forms.read"], grantable: true },
+            { code: "forms.publish", name: "Publicar formularios", description: "Publicar en WhatsApp.", includes: ["forms.read"], grantable: true },
+          ],
+        },
+        {
+          area: "formrecords",
+          name: "Respuestas",
+          permissions: [
+            { code: "formrecords.create", name: "Completar formularios", description: "Responder formularios de empleados.", includes: [], grantable: true },
+            { code: "formrecords.read", name: "Ver respuestas", description: "Ver respuestas recibidas.", includes: [], grantable: true },
+          ],
+        },
+      ])),
+    );
+
+    renderRouteWithProviders("/org/roles/nuevo", { as: "business-role-manager" });
+
+    await screen.findByRole("textbox", { name: "Nombre" });
+    await user.click(screen.getByRole("button", { name: /^Vale en / }));
+    await user.click(await screen.findByRole("option", { name: "Toda la organización" }));
+
+    await user.click(await screen.findByRole("button", { name: "Abrir o cerrar Formularios" }));
+    await user.click(await screen.findByRole("button", { name: "Abrir o cerrar Respuestas" }));
+    expect(screen.getByRole("checkbox", { name: "Completar formularios" })).toBeVisible();
+    expect(screen.getByRole("checkbox", { name: "Ver respuestas" })).toBeVisible();
+
+    await user.click(screen.getByRole("checkbox", { name: "Publicar formularios" }));
+    const readForms = screen.getByRole("checkbox", { name: "Ver formularios" });
+    expect(readForms).toBeChecked();
+    expect(readForms).toHaveAttribute("aria-disabled", "true");
+  });
 });
