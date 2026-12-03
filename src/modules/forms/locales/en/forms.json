@@ -45,6 +45,7 @@
     "backToList": "Back to Forms",
     "screen": "Form",
     "newTitle": "New form",
+    "moreActions": "{{name}} actions",
     "tabsLabel": "Form sections",
     "tabs": {
       "design": "Design"
@@ -316,6 +317,19 @@
       "step1WithoutFlow": "Look it up in Meta's WhatsApp Manager.",
       "step2": "If it appears published, tap “Published”; otherwise, “Not published”."
     }
+  },
+  "officialPreview": {
+    "open": "View official preview",
+    "title": "Official preview · version {{n}}",
+    "titlePhone": "Official preview",
+    "versionSubtitle": "Version {{n}}",
+    "frameTitle": "WhatsApp official preview · version {{n}}",
+    "loading": "Loading WhatsApp preview…",
+    "expired": "The official preview expired.",
+    "loadError": "We couldn't load the WhatsApp preview.",
+    "notAvailable": "This version has no official preview.",
+    "openInNewTab": "Open in new tab",
+    "reload": "Load it again"
   },
   "catalogs": {
     "new": "New catalog",

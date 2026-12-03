@@ -53,6 +53,7 @@ import { MaxLengthInput } from "../components/catalog/CatalogCells";
 import { CatalogQuestionFields } from "../components/CatalogQuestionFields";
 import { FormConflictDialog } from "../components/FormConflictDialog";
 import { FormPreviewDialog, FormPreviewPhone } from "../components/FormPreviewPhone";
+import { OfficialPreviewDialog } from "../components/OfficialPreviewDialog";
 import { PublicationBand, PublicationStatusHeader } from "../components/PublicationBand";
 import { PublishDialog } from "../components/PublishDialog";
 import { QuestionEditor, type CatalogQuestionSlotProps } from "../components/QuestionEditor";
@@ -488,12 +489,14 @@ function LoadedFormEditor({
   const [discardOpen, setDiscardOpen] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [publishOpen, setPublishOpen] = useState(false);
+  const [officialPreviewOpen, setOfficialPreviewOpen] = useState(false);
   const [recoveringCut, setRecoveringCut] = useState(false);
   const [openRequest, setOpenRequest] = useState<{ key: string; round: number } | null>(null);
   const [pollingCut, setPollingCut] = useState(false);
   const [unansweredAttempt, setUnansweredAttempt] = useState<UnansweredPublicationAttempt | null>(null);
   const [repeatingAttempt, setRepeatingAttempt] = useState(false);
 
+  const officialPreviewTriggerRef = useRef<HTMLElement | null>(null);
   const startedHerePubIdRef = useRef<string | null>(null);
   const lifetimeRef = useRef<AbortController | null>(null);
 
@@ -925,8 +928,10 @@ function LoadedFormEditor({
     )
   ) : null;
 
+  const hasActiveVersion = base.activeVersion !== null && base.activeVersion !== undefined;
+
   const actionsNode =
-    editable || base.canPublish ? (
+    editable || base.canPublish || (!phone && hasActiveVersion) ? (
       <PublicationBand
         form={base}
         phone={phone}
@@ -938,6 +943,10 @@ function LoadedFormEditor({
         onDiscardDraft={() => setDiscardOpen(true)}
         onSaveDraft={handleSave}
         onOpenPublish={() => setPublishOpen(true)}
+        onOpenOfficialPreview={() => {
+          officialPreviewTriggerRef.current = null;
+          setOfficialPreviewOpen(true);
+        }}
         onRepeatAttempt={() => {
           void handleRepeatAttempt();
         }}
@@ -945,6 +954,22 @@ function LoadedFormEditor({
         onReloadForm={reloadFormFromServer}
       />
     ) : undefined;
+
+  const phoneMoreActions =
+    phone && hasActiveVersion
+      ? {
+          label: t("forms:form.moreActions", { name: base.name }),
+          items: [
+            {
+              label: t("forms:officialPreview.open"),
+              onSelect: (trigger: HTMLButtonElement | null) => {
+                officialPreviewTriggerRef.current = trigger;
+                setOfficialPreviewOpen(true);
+              },
+            },
+          ],
+        }
+      : undefined;
 
   const designContent = (
     <>
@@ -1009,6 +1034,7 @@ function LoadedFormEditor({
           </>
         }
         actions={actionsNode}
+        moreActions={phoneMoreActions}
         tabs={createFormTabs(t, tab, setTab, { design: designContent })}
       />
       {edit.leaveDialog}
@@ -1050,6 +1076,16 @@ function LoadedFormEditor({
         }}
         onSyncPublication={applyServerStatePreservingDirtyDraft}
       />
+      {base.activeVersion ? (
+        <OfficialPreviewDialog
+          open={officialPreviewOpen}
+          onOpenChange={setOfficialPreviewOpen}
+          formId={base.id}
+          versionId={base.activeVersion.id}
+          versionNumber={base.activeVersion.number}
+          returnFocusTo={officialPreviewTriggerRef}
+        />
+      ) : null}
       {phone ? <FormPreviewDialog draft={draft} open={previewOpen} onOpenChange={setPreviewOpen} /> : null}
     </>
   );
