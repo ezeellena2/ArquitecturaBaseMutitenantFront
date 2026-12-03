@@ -197,6 +197,126 @@
       "minGreaterThanMax": "The minimum can't be greater than the maximum."
     }
   },
+  "publishDialog": {
+    "title": "Publish version {{n}} on WhatsApp",
+    "titlePhone": "Publish version {{n}}",
+    "confirm": "Publish version {{n}}",
+    "checking": "Checking…",
+    "publishing": "Publishing…",
+    "reviewChanges": "Review changes",
+    "nothingToPublish": "There are no changes compared to the published version.",
+    "resolveIssuesReason": "Fix the issues to publish.",
+    "whatZone": "What gets published",
+    "what": {
+      "draft": "Draft",
+      "savedAt": "Saved on {{date}}",
+      "questions": "Questions",
+      "prefix": "Prefix",
+      "prefixLocks": "Locked once published",
+      "prefixHelp": "Responses are numbered {{prefix}}-000001.",
+      "added": "Added",
+      "changed": "Changed",
+      "removed": "Removed",
+      "list": "{{items, list}}",
+      "why": "Why",
+      "accountWithoutFlow": "A connected WhatsApp account doesn't have this form."
+    },
+    "issues": {
+      "zone": "Issues",
+      "zoneHelp": "These need to be resolved before publishing.",
+      "whatsApp": "On WhatsApp",
+      "sectionTitle": "Title “{{text}}”",
+      "goToQuestion": "Go to question",
+      "goToTitle": "Go to title",
+      "textTooLong": "Up to {{limit}} characters; it has {{length}}.",
+      "helpTooLong": "Help: up to {{limit}} characters; it has {{length}}.",
+      "optionTooLong": "Option “{{option}}”: up to {{limit}} characters; it has {{length}}.",
+      "nameTooLong": "Name: up to {{limit}} characters; it has {{length}}.",
+      "submitLabelTooLong": "Final button text: up to {{limit}} characters; it has {{length}}.",
+      "textTooLongGeneric": "It's longer than WhatsApp allows.",
+      "helpTooLongGeneric": "The help text is longer than WhatsApp allows.",
+      "optionTooLongGeneric": "Option “{{option}}” is longer than WhatsApp allows.",
+      "unsupportedHelp": "A “{{type}}” question can't have help text on WhatsApp.",
+      "unsupportedGeneric": "It can't be shown this way on WhatsApp.",
+      "catalogTooLargeNamed": "“{{catalog}}” has {{length}} options, and WhatsApp shows up to {{limit}}.",
+      "catalogTooLargeCounts": "The catalog has {{length}} options, and WhatsApp shows up to {{limit}}.",
+      "catalogTooLargeGeneric": "The catalog exceeds WhatsApp's option limit.",
+      "catalogUnavailable": "This catalog can't be used.",
+      "catalogPresentationInvalid": "An option ends up empty or doesn't fit on WhatsApp.",
+      "titleNoQuestions": "It has no questions below it.",
+      "titleEmptyText": "Enter the title text.",
+      "noQuestions": "Add at least one question to publish.",
+      "questionIncomplete": "Complete this question.",
+      "tooManyComponentsLimit": "It exceeds the {{limit}} items WhatsApp allows.",
+      "tooManyComponents": "It exceeds the 50 items WhatsApp allows.",
+      "responseTooLarge": "The response may exceed the size WhatsApp allows.",
+      "generic": "WhatsApp didn't accept this part of the form."
+    },
+    "draftChanged": {
+      "byPerson": "{{name}} saved changes to this form on {{date}}.",
+      "bySomeone": "Someone else saved changes to this form on {{date}}.",
+      "generic": "Someone else saved changes to this form."
+    },
+    "inProgress": {
+      "byPerson": "{{name}} is publishing version {{n}}.",
+      "generic": "Version {{n}} is already being published."
+    }
+  },
+  "publication": {
+    "publish": "Publish on WhatsApp",
+    "check": "Check publication",
+    "checking": "Checking…",
+    "repeatAttempt": "Repeat the same attempt",
+    "repeating": "Publishing…",
+    "discard": "Discard this publication",
+    "discarding": "Discarding…",
+    "cameOut": "Published",
+    "didNotComeOut": "Not published",
+    "fixBadge": "Fix",
+    "toasts": {
+      "published": "We published version {{n}}.",
+      "failed": "We couldn't publish version {{n}}.",
+      "discarded": "We discarded the publication of version {{n}}.",
+      "pollingCut": "We couldn't update the publication status."
+    },
+    "reasons": {
+      "noPermission": "You need the “Publish forms” permission.",
+      "unanswered": "We don't know whether the request to publish version {{n}} arrived.",
+      "inProgress": "There is already a publication in progress for this form.",
+      "unconfirmed": "We still don't know whether WhatsApp received version {{n}}.",
+      "needsReview": "This publication needs review: let us know whether it went out.",
+      "unsavedChanges": "Save your changes first.",
+      "noConnectedNumber": "Connect a WhatsApp number to publish.",
+      "waitCheck": "Wait until the check finishes."
+    },
+    "discardDialog": {
+      "title": "Discard the publication of version {{n}}?",
+      "descriptionWithActive": "It stays unpublished and version {{active}} remains active on WhatsApp.",
+      "descriptionWithoutActive": "It stays unpublished on WhatsApp.",
+      "confirm": "Discard publication"
+    },
+    "resolveDialog": {
+      "cameOutTitle": "Was version {{n}} published on WhatsApp?",
+      "didNotComeOutTitle": "Was version {{n}} not published on WhatsApp?",
+      "fallbackDescription": "Confirm it based on how it appears in Meta's WhatsApp Manager."
+    },
+    "accountUnavailable": {
+      "whyButton": "Why it wasn't published",
+      "reason": "WhatsApp didn't accept version {{n}}: the account isn't available.",
+      "detail": "It isn't caused by a question in the form.",
+      "step1": "Check the number in WhatsApp › Numbers: a payment method is usually missing.",
+      "step2": "Once the account is available, publish again."
+    },
+    "needsReview": {
+      "whatToDoButton": "What to do",
+      "whatToDoPhoneLabel": "View details",
+      "reason": "We couldn't confirm whether WhatsApp published version {{n}}.",
+      "detailFlow": "On WhatsApp it's called “{{flowName}}”.",
+      "step1": "Look it up under that name in Meta's WhatsApp Manager.",
+      "step1WithoutFlow": "Look it up in Meta's WhatsApp Manager.",
+      "step2": "If it appears published, tap “Published”; otherwise, “Not published”."
+    }
+  },
   "catalogs": {
     "new": "New catalog",
     "summaryTotal_one": "{{n}} catalog",

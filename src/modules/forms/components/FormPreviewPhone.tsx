@@ -116,8 +116,8 @@ function PreviewSheet({ draft, framed }: { draft: FormDraftState; framed: boolea
         )}
       </div>
       <div className="border-t border-[var(--borde)] px-3.5 pt-2.5 pb-4">
-        <div className="flex h-[2.375rem] w-full items-center justify-center rounded-full bg-[var(--ok)] px-3 text-center text-[0.84375rem] font-semibold text-[var(--superficie)]">
-          <span className="truncate">{buttonText}</span>
+        <div className="flex min-h-[2.375rem] w-full items-center justify-center rounded-full bg-[var(--ok)] px-3 py-1.5 text-center text-[0.84375rem] font-semibold text-[var(--superficie)]">
+          <span className="min-w-0 wrap-break-word">{buttonText}</span>
         </div>
       </div>
     </div>
