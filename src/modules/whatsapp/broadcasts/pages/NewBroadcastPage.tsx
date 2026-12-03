@@ -153,7 +153,6 @@ function BroadcastEditor({ initial, initialTemplate }: { initial: BroadcastForm;
   });
   const estimateError = broadcastErrorField(estimate.error) && estimate.error instanceof ApiError ? { field: broadcastErrorField(estimate.error), message: estimate.error.detail ?? "" } : null;
   const estimateData = estimateQuery && !estimate.isError ? estimate.data : undefined;
-  const noRates = estimateData !== undefined && estimateData.estimatedCost == null;
 
   const [confirming, setConfirming] = useState<CreateWhatsAppBroadcastRequest | null>(null);
   const [failure, setFailure] = useState<unknown>();
@@ -246,10 +245,10 @@ function BroadcastEditor({ initial, initialTemplate }: { initial: BroadcastForm;
     <Page title={t("whatsapp:broadcasts.form.title")} backTo={{ to: broadcastsPath, label: t("whatsapp:broadcasts.back") }}
       summary={t("whatsapp:broadcasts.form.draft")} phoneSubtitle={t("whatsapp:broadcasts.form.draft")} banner={edit.banner}
       actions={phone
-        ? <><EstimateLine estimate={estimateData} /><Button type="submit" form="new-broadcast" disabled={noRates}>{submitLabel}</Button></>
+        ? <><EstimateLine estimate={estimateData} /><Button type="submit" form="new-broadcast">{submitLabel}</Button></>
         : <>
           <Button variant="outline" asChild><Link to={broadcastsPath}>{t("common:actions.cancel")}</Link></Button>
-          <Button type="submit" form="new-broadcast" disabled={noRates}>{submitLabel}</Button>
+          <Button type="submit" form="new-broadcast">{submitLabel}</Button>
         </>}>
       <form id="new-broadcast" noValidate aria-label={t("whatsapp:broadcasts.form.title")} onSubmit={(event) => { void review(event); }} className="flex flex-col gap-3.5">
         <Section title={t("whatsapp:broadcasts.form.section")} phone="untitled">{fields}</Section>

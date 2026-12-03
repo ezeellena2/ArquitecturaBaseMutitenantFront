@@ -60,7 +60,7 @@ export function ConfirmBroadcastDialog({ request, template, estimate, pending, f
       {failure ? <div className="px-5 pb-4"><FormError message={actionErrorMessage(failure, t)} /></div> : null}
       <DialogFooter>
         <Button type="button" variant="outline" onClick={onClose} disabled={pending}>{t("common:actions.cancel")}</Button>
-        <Button type="button" onClick={onConfirm} pending={pending} disabled={estimate != null && estimate.estimatedCost == null}
+        <Button type="button" onClick={onConfirm} pending={pending}
           pendingLabel={t(scheduled ? "whatsapp:broadcasts.form.scheduling" : "whatsapp:broadcasts.form.sending")}>
           {t(scheduled ? "whatsapp:broadcasts.form.schedule" : "whatsapp:broadcasts.form.send")}
         </Button>

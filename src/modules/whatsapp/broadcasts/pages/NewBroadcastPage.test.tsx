@@ -253,7 +253,7 @@ describe("Nueva difusión", () => {
     expect(within(dialog).getByText("Costo aproximado (respaldo)")).toBeVisible();
   });
 
-  it("muestra «Sin tarifa disponible» y deshabilita mandar cuando estimatedCost es null, y muestra el 409 si faltan tarifas al confirmar", async () => {
+  it("muestra «Sin tarifa disponible» sin apagar «Mandar» cuando estimatedCost es null (el 409 al confirmar lo explica)", async () => {
     server.use(
       http.get("/api/organization/whatsapp/broadcasts/template-options", () =>
         HttpResponse.json(paged([{ ...promoTemplate, estimatedCost: null }]))),
@@ -265,7 +265,7 @@ describe("Nueva difusión", () => {
     await user.click(await screen.findByRole("option", { name: "Aviso de horario · Marketing" }));
     expect(await screen.findByText("Sin tarifa disponible")).toBeVisible();
     expect(screen.getByText("No hay tarifas activas de WhatsApp para calcular el costo.")).toBeVisible();
-    await waitFor(() => expect(screen.getByRole("button", { name: "Mandar" })).toBeDisabled());
+    expect(screen.getByRole("button", { name: "Mandar" })).toBeEnabled();
   });
 
   it("si al confirmar faltaron tarifas en el back (409 WhatsApp.Rates.Unavailable) muestra el aviso en la confirmación", async () => {
