@@ -16,7 +16,6 @@ export const menuLineClass = (index: number) => index > 0
   ? "relative before:absolute before:inset-x-0 before:-top-0.5 before:h-px before:bg-[var(--lado-borde)]"
   : "";
 
-/// La flecha que achica el menú o cierra Administración (lienzo v107, «Criterio · Decisiones» y `.w-plegar` de los
-/// tableros): blanca, redonda, de 28, con borde arena y sin sombra (173), sobre el borde derecho del último panel, a 64 de arriba.
-/// La lleva un solo panel: el de Administración si está abierto y, si no, el menú. Su flecha mide 18.
+/// La flecha que cierra un panel abierto junto al menú («Criterio · Menús», decisión 292): blanca, redonda, de 28, con
+/// borde arena y sin sombra (173), sobre el borde derecho del panel, a 64 de arriba. Cierra solo el panel; el menú queda como estaba.
 export const panelEdgeButtonClass = "absolute -right-3.5 top-16 z-30 flex size-7 items-center justify-center rounded-full border border-[var(--borde2)] bg-[var(--superficie)] text-[var(--t1)] hover:text-[var(--marca)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]";

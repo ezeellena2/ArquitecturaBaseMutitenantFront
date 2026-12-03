@@ -2,11 +2,35 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router";
 import type { AccountIdentity } from "@/auth/accountIdentity";
+import { cn } from "@/shared/lib/utils";
 import { Avatar } from "@/shared/ui/Avatar";
 import { findNavigationPanelEntry, modulePanelKey, type NavigationPanelKey } from "../navigation/administration";
 import type { NavigationConfig, NavigationLink } from "../navigation/types";
 import { MenuBadge } from "./MenuBadge";
-import { menuLineClass, menuRowClass, panelEdgeButtonClass } from "./menuRow";
+import { menuLineClass, menuRowClass } from "./menuRow";
+
+const collapsePath = "m8 6-6 6 6 6M15 6l-6 6 6 6M22 6l-6 6 6 6";
+const expandPath = "m2 6 6 6-6 6M9 6l6 6-6 6M16 6l6 6-6 6";
+
+/** «⋘» en el renglón de Inicio y «⋙» contraído debajo del ícono de Inicio («Criterio · Menús», decisión 292). */
+function CollapseButton({ collapsed, onClick, className }: { collapsed: boolean; onClick: () => void; className?: string }) {
+  const { t } = useTranslation();
+  const label = t(collapsed ? "layout.sidebar.expand" : "layout.sidebar.collapse");
+  return <button
+    type="button"
+    aria-label={label}
+    title={label}
+    onClick={onClick}
+    className={cn(
+      "inline-flex size-7 items-center justify-center rounded-[0.5rem] text-[var(--lado-t2)] hover:bg-[var(--lado-borde)]/60 hover:text-[var(--t1)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]",
+      className,
+    )}
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-3.5">
+      <path d={collapsed ? expandPath : collapsePath} />
+    </svg>
+  </button>;
+}
 
 export interface SidebarProps {
   navigation: NavigationConfig;
@@ -34,8 +58,8 @@ export function Sidebar({ navigation, account, context, collapsed, managementOpe
   const others = navigation.links.filter((link) => link !== home);
   const inPanel = findNavigationPanelEntry(navigation, pathname) !== null;
   const isActive = (entry: NavigationLink) => entry.path === pathname || (!!entry.contributed && !inPanel && pathname.startsWith(`${entry.path}/`));
-  const anyPanelOpen = administrationOpen || managementOpen || openModulePanel !== null;
   const ManagementIcon = navigation.management?.icon;
+  const collapsedRow = collapsed ? "mx-auto w-8 justify-center px-0" : undefined;
 
   return <aside aria-label={t("layout.sidebar.navigation")} className={`relative flex h-full shrink-0 flex-col border-r border-[var(--lado-borde)] bg-[var(--lado)] print:hidden ${collapsed ? "w-16" : "w-58"}`}>
     <div className="flex h-13 shrink-0 items-center gap-2.5 border-b border-[var(--lado-borde)] px-3 text-sm font-bold text-[var(--t1)]">
@@ -47,38 +71,53 @@ export function Sidebar({ navigation, account, context, collapsed, managementOpe
       <span className="text-[0.875rem] font-bold text-[var(--t1)]">{context.title}</span>
       <span className="mt-px text-[0.78125rem] text-[var(--t3)]">{context.detail}</span>
     </div> : null}
-    {/* La flecha va en el borde del último panel: acá, solo si Administración está cerrada (lienzo v107). */}
-    {!anyPanelOpen ? <button type="button" aria-label={t(collapsed ? "layout.sidebar.expand" : "layout.sidebar.collapse")} onClick={onToggleCollapsed} className={panelEdgeButtonClass}>
-      {collapsed ? <ChevronRight className="size-4.5" strokeWidth={1.75} aria-hidden="true" /> : <ChevronLeft className="size-4.5" strokeWidth={1.75} aria-hidden="true" />}
-    </button> : null}
-    <nav aria-label={t("navigation.general")} className="flex min-h-0 flex-1 flex-col overflow-y-auto px-2 pt-1">
+    <nav aria-label={t("navigation.general")} className={cn("flex min-h-0 flex-1 flex-col overflow-y-auto px-2", collapsed ? "pt-2.5" : "pt-1")}>
+      {!home ? <div className={cn("mb-0.5 flex", collapsed ? "justify-center" : "justify-end")}>
+        <CollapseButton collapsed={collapsed} onClick={onToggleCollapsed} />
+      </div> : null}
       <ul className="flex flex-col gap-0.5">
         {/* «Criterio · Menús» (Plat-WA-Chats): Inicio, Gestión y después las opciones y los paneles de los módulos. */}
         {[...(home ? [home] : []), ...(navigation.management ? ["management" as const] : []), ...others, ...(navigation.panels ?? [])].map((entry, index) => {
-          if (entry === "management") return <li key="management" className={menuLineClass(index)}>
-            <button type="button" aria-expanded={managementOpen} aria-label={t(navigation.management!.labelKey)} onClick={onToggleManagement} className={`${menuRowClass(managementOpen)} w-full text-left`}>
-              {ManagementIcon ? <ManagementIcon className="size-4.5 shrink-0" /> : null}
-              <span className={showLabels ? "flex-1" : "sr-only"}>{t(navigation.management!.labelKey)}</span>
-              {showLabels ? <ChevronRight className="size-4" aria-hidden="true" /> : null}
-            </button>
-          </li>;
+          if (entry === "management") {
+            const label = t(navigation.management!.labelKey);
+            return <li key="management" className={menuLineClass(index)}>
+              <button type="button" aria-expanded={managementOpen} aria-label={label} title={collapsed ? label : undefined} onClick={onToggleManagement}
+                className={cn(menuRowClass(managementOpen), collapsedRow ?? "w-full text-left")}>
+                {ManagementIcon ? <ManagementIcon className="size-4.5 shrink-0" /> : null}
+                <span className={showLabels ? "flex-1" : "sr-only"}>{label}</span>
+                {showLabels ? <ChevronRight className="size-4" aria-hidden="true" /> : null}
+              </button>
+            </li>;
+          }
           const Icon = entry.icon;
+          const label = t(entry.labelKey);
           if (!("path" in entry)) {
             const key = modulePanelKey(entry);
             const open = openModulePanel === key;
             return <li key={key} className={menuLineClass(index)}>
-              <button type="button" aria-expanded={open} onClick={() => onToggleModulePanel?.(key)} className={`${menuRowClass(open)} w-full text-left`}>
+              <button type="button" aria-expanded={open} title={collapsed ? label : undefined} onClick={() => onToggleModulePanel?.(key)}
+                className={cn(menuRowClass(open), collapsedRow ?? "w-full text-left")}>
                 <Icon className="size-4.5 shrink-0" />
-                <span className={showLabels ? "flex-1" : "sr-only"}>{t(entry.labelKey)}</span>
+                <span className={showLabels ? "flex-1" : "sr-only"}>{label}</span>
                 <MenuBadge Badge={entry.Badge} hidden={!showLabels} />
                 {showLabels ? <ChevronRight className="size-4" aria-hidden="true" /> : null}
               </button>
             </li>;
           }
           const active = isActive(entry);
+          if (entry === home) {
+            return <li key={entry.labelKey} className={cn(collapsed ? "flex flex-col items-center gap-0.5" : "relative", menuLineClass(index))}>
+              <Link to={entry.path} aria-current={active ? "page" : undefined} title={collapsed ? label : undefined}
+                className={cn(menuRowClass(active), collapsed ? "w-8 justify-center px-0" : "pr-8")}>
+                <Icon className="size-4.5 shrink-0" /><span className={showLabels ? "" : "sr-only"}>{label}</span>
+                <MenuBadge Badge={entry.Badge} hidden={!showLabels} />
+              </Link>
+              <CollapseButton collapsed={collapsed} onClick={onToggleCollapsed} className={collapsed ? undefined : "absolute top-1/2 right-0.5 z-10 -translate-y-1/2"} />
+            </li>;
+          }
           return <li key={entry.labelKey} className={menuLineClass(index)}>
-            <Link to={entry.path} aria-current={active ? "page" : undefined} className={menuRowClass(active)}>
-              <Icon className="size-4.5 shrink-0" /><span className={showLabels ? "" : "sr-only"}>{t(entry.labelKey)}</span>
+            <Link to={entry.path} aria-current={active ? "page" : undefined} title={collapsed ? label : undefined} className={cn(menuRowClass(active), collapsedRow)}>
+              <Icon className="size-4.5 shrink-0" /><span className={showLabels ? "" : "sr-only"}>{label}</span>
               <MenuBadge Badge={entry.Badge} hidden={!showLabels} />
             </Link>
           </li>;
@@ -86,7 +125,9 @@ export function Sidebar({ navigation, account, context, collapsed, managementOpe
       </ul>
       {/* Abajo de todo, con una línea a todo el ancho del menú y 8 de aire arriba y abajo. */}
       {navigation.administration ? <div className="-mx-2 mt-auto border-t border-[var(--lado-borde)] p-2">
-        <button type="button" aria-expanded={administrationOpen} aria-label={t(navigation.administration.labelKey)} onClick={onToggleAdministration} className={`${menuRowClass(administrationOpen)} w-full text-left`}>
+        <button type="button" aria-expanded={administrationOpen} aria-label={t(navigation.administration.labelKey)}
+          title={collapsed ? t(navigation.administration.labelKey) : undefined} onClick={onToggleAdministration}
+          className={cn(menuRowClass(administrationOpen), collapsedRow ?? "w-full text-left")}>
           <navigation.administration.icon className="size-4.5 shrink-0" />
           <span className={showLabels ? "flex-1" : "sr-only"}>{t(navigation.administration.labelKey)}</span>
           {!showLabels ? null : administrationOpen && navigation.management === undefined ? <ChevronLeft className="size-4" aria-hidden="true" /> : <ChevronRight className="size-4" aria-hidden="true" />}
@@ -94,7 +135,7 @@ export function Sidebar({ navigation, account, context, collapsed, managementOpe
       </div> : null}
     </nav>
     {/* «Criterio · Menús»: identidad en 13 y negrita, contacto en gris de 12 y avatar de la cuenta global. */}
-    {account ? <div className="flex items-center gap-2.5 border-t border-[var(--lado-borde)] px-3.5 py-2.5">
+    {account ? <div className={cn("flex items-center gap-2.5 border-t border-[var(--lado-borde)] py-2.5", collapsed ? "justify-center px-0" : "px-3.5")}>
       <Avatar initials={account.avatarInitials} muted={account.avatarMuted} />
       {showLabels ? <span className="flex min-w-0 flex-col leading-[1.3]"><span className="wrap-break-word text-[0.8125rem] font-bold text-[var(--t1)]">{account.name || t("format:emptyLabel")}</span>{account.detail ? <span className="wrap-anywhere text-[0.75rem] text-[var(--t3)]">{account.detail}</span> : null}</span> : null}
     </div> : null}
