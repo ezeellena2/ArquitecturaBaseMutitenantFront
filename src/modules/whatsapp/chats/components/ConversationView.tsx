@@ -1,7 +1,8 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState, type ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router";
+import { useCurrentUser } from "@/auth/useCurrentUser";
 import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage, isNotFoundError, toastActionError } from "@/shared/api/errorMessage";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
@@ -22,12 +23,26 @@ import { Page } from "@/shared/ui/Page";
 import { toastError } from "@/shared/ui/sonner";
 import type { WhatsAppChatMessageResponse } from "../../api/types";
 import { conversationRefetchInterval, platformUntakenQueryKey, untakenQueryKey } from "../../api/untaken";
-import { addNote, chatsScopeQueryRoot, conversationQueryKey, fetchConversation, reviewMessage, sendMessage, takeConversation, transferConversation, type ChatsScope } from "../api/chats";
+import {
+  addNote,
+  chatsScopeQueryRoot,
+  conversationQueryKey,
+  fetchConversation,
+  fetchSendableForms,
+  reviewMessage,
+  sendMessage,
+  sendableFormsPageSize,
+  sendableFormsQueryKey,
+  takeConversation,
+  transferConversation,
+  type ChatsScope,
+} from "../api/chats";
 import { chronological, composerState, isUntaken, lastInbound, phoneLabel, pruneComposerFlags, rowDescriptors, type ComposerFlags } from "../lib/conversation";
 import { usePagedAccumulation } from "../lib/usePagedAccumulation";
 import { ChatAvatar } from "./ChatAvatar";
-import { ChatComposer, type ComposerNotice } from "./ChatComposer";
+import { ChatComposer, type ComposerNotice, type SendFormComposerAction } from "./ChatComposer";
 import { MessageThread } from "./MessageThread";
+import { SendFormDialog } from "./SendFormDialog";
 import { TemplateDialog } from "./TemplateDialog";
 import { TransferDropdown, TransferSheet, type TransferTarget } from "./TransferMenu";
 
@@ -55,6 +70,7 @@ export function ConversationView({ scope, id, links, back, phone }: {
 }) {
   const { t } = useTranslation("whatsapp");
   const format = useFormat();
+  const me = useCurrentUser();
   const client = useQueryClient();
   const navigate = useNavigate();
   const { hideBottomNav } = useAppChrome();
@@ -65,6 +81,7 @@ export function ConversationView({ scope, id, links, back, phone }: {
   const activeFlags = flagState.scopeId === scopeId ? flagState.flags : {};
   const [notice, setNotice] = useState<ComposerNotice | null>(null);
   const [templateOpen, setTemplateOpen] = useState(false);
+  const [sendFormOpen, setSendFormOpen] = useState<{ trigger: HTMLElement | null } | null>(null);
   const [transferOpen, setTransferOpen] = useState<{ trigger: HTMLButtonElement | null } | null>(null);
   const threadQuery = usePagedAccumulation({
     resetKey: scopeId,
@@ -148,6 +165,20 @@ export function ConversationView({ scope, id, links, back, phone }: {
     onError: (error) => { toastActionError(error, t); void refresh(); },
   });
 
+  const formsEnabled = scope.kind === "organization" && me.data?.features.includes("forms") === true;
+  const sendableFormsQuery = useQuery({
+    queryKey: scope.kind === "organization"
+      ? sendableFormsQueryKey(scope, id, { page: 1, pageSize: sendableFormsPageSize })
+      : ["whatsapp", "chats", "platform", "forms-disabled"],
+    queryFn: ({ signal }) => {
+      if (scope.kind !== "organization") throw new Error("Platform does not send forms.");
+      return fetchSendableForms(scope, id, { page: 1, pageSize: sendableFormsPageSize }, signal);
+    },
+    enabled: formsEnabled && Boolean(threadQuery.firstPage),
+    staleTime: 30_000,
+    meta: { silent: true },
+  });
+
   const data = threadQuery.firstPage;
   if (!data) {
     if (threadQuery.isError) {
@@ -178,14 +209,45 @@ export function ConversationView({ scope, id, links, back, phone }: {
   // La versión es la de cuando se abrió «Pasar» (R01): si una relectura la cambió, el back responde 409.
   const onTransfer = (target: TransferTarget, version: number) => transfer.mutate({ target, version });
 
+  const formsData = sendableFormsQuery.data;
+  const hideSendForm = !formsEnabled || (formsData !== undefined && !formsData.available && !formsData.reason);
+  const hasQueuedSend = send.isPending || messages.some((item) => item.direction === "Outbound" && item.status === "Pending");
+  const sendFormDisabledReason = state.kind === "readOnly"
+    ? t("chats.sendForm.disabled.readOnly")
+    : state.kind === "takenByOther"
+      ? t("chats.sendForm.disabled.takenBy", { name: state.name })
+      : state.kind === "reconnectRequired"
+        ? t("chats.sendForm.disabled.reconnectRequired")
+        : state.kind === "paymentRequired"
+          ? t("chats.sendForm.disabled.paymentMissing")
+          : state.kind === "windowClosed"
+            ? t("chats.sendForm.disabled.windowClosed")
+            : hasQueuedSend
+              ? t("chats.sendForm.disabled.sendPending")
+              : formsData && !formsData.available && formsData.reason
+                ? formsData.reason
+                : undefined;
+
+  const sendFormAction: SendFormComposerAction | undefined = hideSendForm
+    ? undefined
+    : {
+        onOpen: (trigger) => setSendFormOpen({ trigger }),
+        disabledReason: sendFormDisabledReason,
+      };
+
   const thread = <MessageThread messages={messages} perspective={{ kind: "team" }} phone={phone} label={t("chats.thread.label", { name })}
     hasEarlier={threadQuery.hasMore} loadingEarlier={threadQuery.isLoadingMore} onLoadEarlier={threadQuery.loadMore}
-    review={{ onReview: (message) => review.mutate(message.id), pendingId: review.isPending ? review.variables : null }} />;
+    review={{ onReview: (message) => review.mutate(message.id), pendingId: review.isPending ? review.variables : null }}
+    onResendForm={sendFormAction && !sendFormAction.disabledReason ? () => setSendFormOpen({ trigger: null }) : undefined}
+    contactName={name} />;
   const composer = <ChatComposer key={row.id} state={state} phone={phone} sendPending={send.isPending} notePending={note.isPending}
-    onSend={onSend} onNote={onNote} onChooseTemplate={() => setTemplateOpen(true)} onExplain={setNotice} />;
+    sendFormAction={sendFormAction} onSend={onSend} onNote={onNote} onChooseTemplate={() => setTemplateOpen(true)} onExplain={setNotice} />;
   const dialogs = <>
     {notice ? <ConversationNotice notice={notice} name={name} number={row.channel.displayNumber} messages={messages} onClose={() => setNotice(null)} /> : null}
     {templateOpen ? <TemplateDialog scope={scope} row={row} name={name} onClose={() => setTemplateOpen(false)}
+      onSent={() => { void refresh(); }} onConflict={(error) => rejected(error, "send")} /> : null}
+    {sendFormOpen && scope.kind === "organization" ? <SendFormDialog key={row.id} scope={scope} row={row} name={name} existingMessages={messages}
+      initialCulture={formsData?.culture} returnFocusTo={sendFormOpen.trigger} onClose={() => setSendFormOpen(null)}
       onSent={() => { void refresh(); }} onConflict={(error) => rejected(error, "send")} /> : null}
     {transferOpen ? <TransferSheet scope={scope} row={row} onTransfer={onTransfer} onClose={() => setTransferOpen(null)} returnFocusTo={transferOpen.trigger} /> : null}
   </>;
@@ -195,11 +257,12 @@ export function ConversationView({ scope, id, links, back, phone }: {
     return <Page title={name} backTo={back} phoneBody="flush"
       phoneSubtitle={untaken ? <span className="text-[var(--alerta)]">{subtitle}</span> : subtitle || undefined}
       moreActions={{ label: t("chats.header.actionsOf", { name }), pending: take.isPending, items: [
-        // M-Plat-WA-Conversacion: «Ver la cuenta» va primero; en la organización, «Ver ficha del contacto» va al final.
+        // M-Plat-WA-Conversacion: «Ver la cuenta» va primero; en la organización, «Ver ficha del contacto» y «Enviar formulario».
         { label: t("chats.header.viewAccount"), hidden: !accountPath, onSelect: () => { if (accountPath) void navigate(accountPath); } },
         { label: t("chats.header.take"), hidden: !untaken || readOnly, onSelect: () => take.mutate() },
         { label: t("chats.header.transfer"), hidden: readOnly, onSelect: (trigger) => setTransferOpen({ trigger }) },
         { label: t("chats.header.viewContact"), hidden: !contactPath, onSelect: () => { if (contactPath) void navigate(contactPath); } },
+        { label: t("chats.sendForm.button"), hidden: !sendFormAction, disabledReason: sendFormAction?.disabledReason, onSelect: (trigger) => setSendFormOpen({ trigger }) },
       ] }}>
       <AppBarTools placement="leading"><ChatAvatar name={row.contactName} size="bar" /></AppBarTools>
       {thread}

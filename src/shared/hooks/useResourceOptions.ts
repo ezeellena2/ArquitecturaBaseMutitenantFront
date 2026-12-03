@@ -32,9 +32,10 @@ export function useResourceOptions<T, TPage extends PagedResource<T> = PagedReso
   const [search, setSearch] = useState("");
   const term = useDebouncedValue(search.trim());
   const [loaded, setLoaded] = useState({ term: "", pages: 1 });
+  const pageSize = resource.pageSize ?? optionPage.pageSize;
   const pageCount = loaded.term === term ? loaded.pages : 1;
   const forPage = (page: number, searchTerm = term) => {
-    const query = { ...optionPage, page, search: searchTerm || undefined };
+    const query = { ...optionPage, pageSize, page, search: searchTerm || undefined };
     return { queryKey: [...resource.queryKeyRoot, query], queryFn: ({ signal }: { signal: AbortSignal }) => resource.queryFn(query, signal),
       enabled, staleTime: 30_000, meta: { silent: true } };
   };
@@ -53,7 +54,7 @@ export function useResourceOptions<T, TPage extends PagedResource<T> = PagedReso
     hasMore: !error && (last?.hasNext ?? false), loading: isFetching || search.trim() !== term, error,
     onLoadMore: () => { if (!error && !isFetching && last?.hasNext) setLoaded({ term, pages: pageCount + 1 }); },
     onRetry: () => { for (const page of pages) if (page.isError) void page.refetch(); },
-    total: pages[0]?.data?.totalCount, pageSize: optionPage.pageSize,
+    total: pages[0]?.data?.totalCount, pageSize,
   };
 
   /** «Todos» conserva su significado: se leen todas las páginas sólo cuando la persona lo solicita. */

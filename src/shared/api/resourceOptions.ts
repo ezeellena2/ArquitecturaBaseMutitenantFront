@@ -1,5 +1,6 @@
 import type { PagedResultOfRoleResponse, PagedResultOfCompanyResponse } from "@/shared/api/types";
 import { api } from "./httpClient";
+import type { PageSize } from "./pageSizes";
 import { toSearch } from "./toSearch";
 import type { CompanyCandidateResponse, CompanyResponse, PagedRequest, RoleResponse, RoleScopeFilter } from "./types";
 
@@ -12,6 +13,7 @@ export interface ResourceOptions<T, TPage extends PagedResource<T> = PagedResour
   readonly lookupKeyRoot?: readonly unknown[];
   readonly queryFn: (query: PagedRequest, signal?: AbortSignal) => Promise<TPage>;
   readonly id: (item: T) => string;
+  readonly pageSize?: PageSize;
 }
 
 export function fetchCompanyOptions(query: PagedRequest = optionPage, signal?: AbortSignal): Promise<PagedResultOfCompanyResponse> {

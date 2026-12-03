@@ -1,0 +1,410 @@
+import { Check, CircleAlert, Clock, FileText, Info, Lock } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
+import { useFormat, type FormatState } from "@/shared/format/useFormat";
+import { cn } from "@/shared/lib/utils";
+import { Button } from "@/shared/ui/button";
+import { DetailGrid, type DetailGridItem } from "@/shared/ui/DetailGrid";
+import { Dialog, DialogBody, DialogContent, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
+import type {
+  WhatsAppChatMessageFormResponse,
+  WhatsAppChatMessageResponse,
+  WhatsAppFormValueResponse,
+} from "../../api/types";
+import { countOf } from "../../lib/values";
+import { UncertainFooter, type MessageReview, type ThreadPerspective } from "./MessageThread";
+
+const collapsedAnswersLimit = 3;
+const isoCivilDate = /^\d{4}-\d{2}-\d{2}$/;
+
+function formatAnswerValue(
+  item: WhatsAppFormValueResponse,
+  format: FormatState,
+  noAnswerLabel: string,
+): { node: ReactNode; answered: boolean } {
+  const raw = item.value;
+  if (raw === null || raw === undefined || raw === "" || (Array.isArray(raw) && raw.length === 0)) {
+    return { node: <span className="text-[var(--t3)] italic">{noAnswerLabel}</span>, answered: false };
+  }
+  if (Array.isArray(raw)) {
+    const joined = raw.filter((entry) => entry !== "").join(", ");
+    if (!joined) {
+      return { node: <span className="text-[var(--t3)] italic">{noAnswerLabel}</span>, answered: false };
+    }
+    return { node: joined, answered: true };
+  }
+  if (item.type === "Date" && isoCivilDate.test(raw)) {
+    return { node: format.formatDate(raw), answered: true };
+  }
+  if (item.type === "YesNo" && (raw === "true" || raw === "false")) {
+    return { node: format.formatBoolean(raw === "true"), answered: true };
+  }
+  return { node: raw, answered: true };
+}
+
+function buildValueGridItems(
+  values: readonly WhatsAppFormValueResponse[],
+  format: FormatState,
+  labels: {
+    noAnswer: string;
+    codeField: (label: string) => string;
+    detailField: (label: string) => string;
+    catalogField: (label: string) => string;
+  },
+): DetailGridItem[] {
+  const rows: DetailGridItem[] = [];
+  for (const entry of values) {
+    const { node, answered } = formatAnswerValue(entry, format, labels.noAnswer);
+    rows.push({ key: entry.fieldId, label: entry.label, value: node });
+    if (!answered) continue;
+    // Decisión 263 y 285: Código, Detalle y Catálogo van cada uno en su propio renglón de lectura en DetailGrid.
+    if (entry.code) {
+      rows.push({
+        key: `${entry.fieldId}-code`,
+        label: labels.codeField(entry.label),
+        value: entry.code,
+      });
+    }
+    if (entry.detail) {
+      rows.push({
+        key: `${entry.fieldId}-detail`,
+        label: labels.detailField(entry.label),
+        value: entry.detail,
+      });
+    }
+    if (entry.catalogName) {
+      rows.push({
+        key: `${entry.fieldId}-catalog`,
+        label: labels.catalogField(entry.label),
+        value: entry.catalogName,
+      });
+    }
+  }
+  return rows;
+}
+
+const outboundFormStates = new Set(["Waiting", "Answered", "Unanswered"]);
+
+export function FormMessageCard({
+  message,
+  form,
+  perspective,
+  phone,
+  review,
+  onResendForm,
+  contactName,
+}: {
+  readonly message: WhatsAppChatMessageResponse;
+  readonly form: WhatsAppChatMessageFormResponse;
+  readonly perspective: ThreadPerspective;
+  readonly phone: boolean;
+  readonly review?: MessageReview;
+  readonly onResendForm?: () => void;
+  readonly contactName?: string;
+}) {
+  const isSentForm = message.direction === "Outbound" || outboundFormStates.has(form.state);
+  if (isSentForm) {
+    return (
+      <SentFormBubble
+        message={message}
+        form={form}
+        perspective={perspective}
+        phone={phone}
+        review={review}
+      />
+    );
+  }
+  return (
+    <FormResponseBubble
+      message={message}
+      form={form}
+      perspective={perspective}
+      phone={phone}
+      onResendForm={onResendForm}
+      contactName={contactName}
+    />
+  );
+}
+
+function SentFormBubble({
+  message,
+  form,
+  perspective,
+  phone,
+  review,
+}: {
+  readonly message: WhatsAppChatMessageResponse;
+  readonly form: WhatsAppChatMessageFormResponse;
+  readonly perspective: ThreadPerspective;
+  readonly phone: boolean;
+  readonly review?: MessageReview;
+}) {
+  const { t } = useTranslation("whatsapp");
+  const format = useFormat();
+  const time = format.formatTime(message.createdAtUtc);
+  const own = perspective.kind === "team" ? message.direction === "Outbound" : message.direction === "Inbound";
+  const sender = perspective.kind === "person"
+    ? own ? null : perspective.organizationName
+    : own ? message.author ?? t(message.sentFromPhone ? "chats.thread.sentFromPhone" : "chats.thread.automaticReply") : null;
+
+  const formTitle = form.formName ?? t("chats.formCard.form");
+  const failed = message.status === "Failed";
+  const uncertain = message.status === "Uncertain" && perspective.kind === "team";
+  const unanswered = form.state === "Unanswered" && perspective.kind === "team";
+  const pending = message.status === "Pending" && perspective.kind === "team";
+  const read = message.status === "Read" && perspective.kind === "team" && !unanswered;
+
+  const gridItems: DetailGridItem[] = [
+    ...(form.versionNumber != null
+      ? [{ key: "version", label: t("chats.formCard.version"), value: format.formatInteger(form.versionNumber) }]
+      : []),
+    { key: "button", label: t("chats.formCard.buttonLabel"), value: t("chats.formCard.openButton") },
+  ];
+
+  const footerParts = [
+    pending ? t("chats.thread.pending") : sender,
+    time,
+    unanswered ? t("chats.formCard.expiredUnanswered") : read ? t("chats.formCard.read") : null,
+  ].filter(Boolean);
+
+  return (
+    <div
+      className={cn(
+        "flex flex-col gap-0.75",
+        phone ? "max-w-[85%] gap-0.5" : "max-w-[66%]",
+        own ? "items-end self-end" : "self-start",
+      )}
+    >
+      <div
+        className={cn(
+          "flex flex-col gap-2 px-3 py-2 whitespace-pre-wrap [overflow-wrap:anywhere]",
+          phone ? "rounded-[0.875rem] text-[0.9375rem] leading-[1.4]" : "rounded-[0.75rem] text-[0.84375rem] leading-[1.45]",
+          own
+            ? "rounded-tr-[0.25rem] bg-[var(--marca-t)] text-[var(--sugerencia-tx)]"
+            : cn("rounded-tl-[0.25rem] bg-[var(--superficie)]", phone ? "" : "border border-[var(--borde)]"),
+        )}
+      >
+        {message.text ? <span>{message.text}</span> : null}
+        <div
+          role="group"
+          aria-label={t("chats.formCard.formAria", { name: formTitle })}
+          className={cn(
+            "overflow-hidden rounded-[0.1875rem] border border-[var(--borde2)] bg-[var(--superficie)] text-[var(--t1)]",
+            phone ? "min-w-60 text-[0.875rem]" : "min-w-70 text-[0.8125rem]",
+          )}
+        >
+          <div
+            className={cn(
+              "flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 border-b border-[var(--borde)] bg-[var(--s2)]",
+              phone ? "px-3 py-2.5" : "px-2.5 py-1.5",
+            )}
+          >
+            <strong className="font-semibold">{t("chats.formCard.form")}</strong>
+            <span className="[overflow-wrap:anywhere]">{formTitle}</span>
+          </div>
+          <DetailGrid flush phone={phone} items={gridItems} />
+          <div className="min-h-2 border-t border-[var(--borde)] bg-[var(--s2)]" />
+        </div>
+      </div>
+
+      {uncertain ? (
+        <UncertainFooter message={message} review={review} />
+      ) : (
+        <>
+          <span
+            className={cn(
+              "inline-flex items-center gap-1 px-1 text-[0.71875rem]",
+              failed ? "text-[var(--peligro)]" : unanswered ? "text-[var(--alerta-tx)]" : "text-[var(--t3)]",
+            )}
+          >
+            {pending ? <Clock aria-hidden="true" className="size-3.5 shrink-0" /> : null}
+            {failed ? t("chats.thread.failed") : footerParts.join(" · ")}
+          </span>
+          {failed && message.failureReason ? (
+            <span className="px-1 text-[0.71875rem] text-[var(--peligro)]">{message.failureReason}</span>
+          ) : null}
+        </>
+      )}
+    </div>
+  );
+}
+
+function FormResponseBubble({
+  message,
+  form,
+  perspective,
+  phone,
+  onResendForm,
+  contactName,
+}: {
+  readonly message: WhatsAppChatMessageResponse;
+  readonly form: WhatsAppChatMessageFormResponse;
+  readonly perspective: ThreadPerspective;
+  readonly phone: boolean;
+  readonly onResendForm?: () => void;
+  readonly contactName?: string;
+}) {
+  const { t } = useTranslation("whatsapp");
+  const format = useFormat();
+  const [expanded, setExpanded] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
+
+  const own = perspective.kind === "person";
+  const time = format.formatTime(message.createdAtUtc);
+  const headerTitle = form.state === "Unrecognized" || !form.formName
+    ? t("chats.formCard.form")
+    : form.formName;
+  const headerSubtitle = own
+    ? t("chats.formCard.ownResponseSubtitle")
+    : t("chats.formCard.responseSubtitle");
+
+  const values = form.values ?? [];
+  const hasMore = values.length > collapsedAnswersLimit;
+  const visibleValues = !phone && expanded ? values : values.slice(0, collapsedAnswersLimit);
+
+  const labelFactory = {
+    noAnswer: t("chats.formCard.noAnswer"),
+    codeField: (label: string) => t("chats.formCard.codeField", { label }),
+    detailField: (label: string) => t("chats.formCard.detailField", { label }),
+    catalogField: (label: string) => t("chats.formCard.catalogField", { label }),
+  };
+
+  const visibleItems = buildValueGridItems(visibleValues, format, labelFactory);
+  const allItems = phone && sheetOpen ? buildValueGridItems(values, format, labelFactory) : [];
+
+  const isOptionWithdrawn = form.errorCode === "Forms.Record.OptionWithdrawn";
+  const isLate = form.state === "Late" || form.errorCode === "WhatsApp.Flow.SessionExpired";
+  const messageUnavailable = form.state === "Saved" && Boolean(form.errorCode);
+
+  const sheetSubtitle = [
+    form.displayNumber,
+    contactName,
+    format.formatDateTime(message.createdAtUtc),
+  ].filter(Boolean).join(" · ");
+
+  return (
+    <div
+      className={cn(
+        "flex flex-col gap-0.75",
+        phone ? "w-[90%] max-w-[90%] gap-0.5" : "w-[86%] max-w-[86%]",
+        own ? "items-end self-end" : "self-start",
+      )}
+    >
+      <div
+        className={cn(
+          "w-full overflow-hidden border border-[var(--borde2)] bg-[var(--superficie)] text-[var(--t1)]",
+          phone ? "rounded-[0.875rem] text-[0.875rem]" : "rounded-[0.75rem] text-[0.8125rem]",
+          own ? "rounded-tr-[0.25rem]" : "rounded-tl-[0.25rem]",
+        )}
+      >
+        <div
+          className={cn(
+            "flex items-center gap-2 border-b border-[var(--borde)] bg-[var(--s2)]",
+            phone ? "px-3 py-2.5" : "px-3 py-2",
+          )}
+        >
+          <FileText aria-hidden="true" className="size-4.5 shrink-0 text-[var(--marca-tx)]" />
+          <strong className="min-w-0 flex-1 font-semibold [overflow-wrap:anywhere]">{headerTitle}</strong>
+          <small className="shrink-0 text-[0.75rem] text-[var(--t2)]">{headerSubtitle}</small>
+        </div>
+
+        {form.state === "Saved" ? (
+          <>
+            {form.canReadValues ? (
+              <>
+                {visibleItems.length > 0 ? <DetailGrid flush phone={phone} items={visibleItems} /> : null}
+                {hasMore ? (
+                  <div className="border-t border-[var(--borde)] px-3 py-2">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        if (phone) setSheetOpen(true);
+                        else setExpanded((current) => !current);
+                      }}
+                    >
+                      {!phone && expanded
+                        ? t("chats.formCard.showLess")
+                        : t("chats.formCard.viewAll", countOf(format, values.length))}
+                    </Button>
+                  </div>
+                ) : null}
+              </>
+            ) : (
+              <div className="flex items-start gap-2 px-3 py-2.5 text-[var(--t2)]">
+                <Lock aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[var(--t3)]" />
+                <span>{t("chats.formCard.noPermission")}</span>
+              </div>
+            )}
+
+            {form.displayNumber ? (
+              <div className="flex items-center gap-1.5 border-t border-[var(--borde)] bg-[var(--ok-t)] px-3 py-2 text-[var(--ok)]">
+                <Check aria-hidden="true" className="size-3.5 shrink-0" />
+                <span>
+                  {t("chats.formCard.savedAs")}{" "}
+                  <strong className="font-semibold">{form.displayNumber}</strong>
+                </span>
+              </div>
+            ) : null}
+
+            {messageUnavailable ? (
+              <div className="flex items-start gap-2 border-t border-[var(--borde)] px-3 py-2 text-[var(--t2)]">
+                <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[var(--t3)]" />
+                <span>{t("chats.formCard.messageUnavailable")}</span>
+              </div>
+            ) : null}
+          </>
+        ) : form.state === "Saving" ? (
+          <div className="flex items-start gap-2 px-3 py-2.5 text-[var(--t2)]">
+            <Clock aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[var(--t3)]" />
+            <span>{t("chats.formCard.saving")}</span>
+          </div>
+        ) : form.state === "Unrecognized" ? (
+          <div className="flex items-start gap-2 px-3 py-2.5 text-[var(--t2)]">
+            <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[var(--t3)]" />
+            <span>{t("chats.formCard.unrecognized")}</span>
+          </div>
+        ) : (
+          <div className="flex flex-wrap items-center gap-2.5 px-3 py-2.5 text-[var(--peligro)]">
+            <div className="flex min-w-0 flex-1 items-start gap-2">
+              <CircleAlert aria-hidden="true" className="mt-0.5 size-4.5 shrink-0" />
+              <span>
+                {isOptionWithdrawn
+                  ? form.errorFieldLabel
+                    ? t("chats.formCard.optionWithdrawnWithField", { field: form.errorFieldLabel })
+                    : t("chats.formCard.optionWithdrawn")
+                  : isLate
+                    ? t("chats.formCard.late")
+                    : t("chats.formCard.notSaved")}
+              </span>
+            </div>
+            {isOptionWithdrawn && onResendForm ? (
+              <Button type="button" variant="outline" size="sm" onClick={onResendForm}>
+                {t("chats.formCard.resend")}
+              </Button>
+            ) : null}
+          </div>
+        )}
+      </div>
+
+      <span className="px-1 text-[0.71875rem] text-[var(--t3)]">{time}</span>
+
+      {phone && sheetOpen ? (
+        <Dialog open onOpenChange={(open) => { if (!open) setSheetOpen(false); }}>
+          <DialogContent aria-describedby={undefined}>
+            <DialogHeader>
+              <DialogTitle>{headerTitle}</DialogTitle>
+              {sheetSubtitle ? (
+                <span className="text-[0.8125rem] text-[var(--t2)]">{sheetSubtitle}</span>
+              ) : null}
+            </DialogHeader>
+            <DialogBody>
+              <DetailGrid phone items={allItems} />
+            </DialogBody>
+          </DialogContent>
+        </Dialog>
+      ) : null}
+    </div>
+  );
+}

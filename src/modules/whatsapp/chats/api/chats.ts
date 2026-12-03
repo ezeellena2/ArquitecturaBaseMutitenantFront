@@ -97,6 +97,8 @@ export function sendTemplate(scope: ChatsScope, id: string, request: SendWhatsAp
   return api.post<WhatsAppChatMessageResponse>(`${conversationPath(scope, id)}/templates`, request, idempotent(key));
 }
 
+export const sendableFormsPageSize = 20 as const;
+
 export const sendableFormsQueryRoot = (scope: OrganizationChatsScope, id: string) =>
   [...chatsScopeQueryRoot(scope), "forms", id] as const;
 export const sendableFormsQueryKey = (scope: OrganizationChatsScope, id: string, query: SendableFormsQuery = {}) =>
@@ -112,13 +114,14 @@ export function sendForm(scope: OrganizationChatsScope, id: string, request: Sen
   return api.post<SendWhatsAppFormResponse>(`${conversationPath(scope, id)}/forms`, request, idempotent(key));
 }
 
-// Las opciones se piden de a páginas de 10 con búsqueda en el servidor (`useResourceOptions`); estas rutas no ordenan.
+// Las opciones se piden de a páginas con búsqueda en el servidor (`useResourceOptions`); estas rutas no ordenan.
 const optionQuery = ({ page, pageSize, search }: PagedRequest) => ({ page, pageSize, search });
 
-/** Los formularios publicados para el `Picker` del diálogo «Enviar formulario» (E14, 262). */
+/** Los formularios publicados para el `Picker` del diálogo «Enviar formulario» (E14, 262 y 285: de a 20). */
 export function sendableFormOptions(scope: OrganizationChatsScope, id: string): ResourceOptions<WhatsAppSendableFormResponse> {
   return {
     queryKeyRoot: sendableFormsQueryRoot(scope, id),
+    pageSize: sendableFormsPageSize,
     id: (form) => form.definitionId,
     queryFn: async (query, signal) => (await fetchSendableForms(scope, id, optionQuery(query), signal)).forms,
   };

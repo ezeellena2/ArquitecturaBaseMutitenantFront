@@ -8,6 +8,7 @@ import { InfoTip } from "@/shared/ui/InfoTip";
 import { StatusDot } from "@/shared/ui/StatusDot";
 import type { WhatsAppChatMessageResponse, WhatsAppMediaKind } from "../../api/types";
 import { chatDay } from "../lib/conversation";
+import { FormMessageCard } from "./FormMessageCard";
 
 const mediaIcons: Record<NonNullable<WhatsAppMediaKind>, LucideIcon> = {
   Image: ImageIcon, Audio: Mic, Video, Document: FileText, Sticker, Location: MapPin, Other: Paperclip,
@@ -22,7 +23,7 @@ export type ThreadPerspective = { kind: "team" } | { kind: "person"; organizatio
 /// El hilo de una conversación (WA-Chats .w-msjs y M-WA-Conversacion .ap-chat): los días separados, los globos de cada
 /// lado con la hora (y quién mandó lo del equipo), las notas internas en amarillo, los eventos al centro y los archivos
 /// como «Mandó una foto» (D7: sin descarga hasta la E14). Los mensajes llegan en orden y se baja al último.
-export function MessageThread({ messages, perspective, label, phone, hasEarlier, loadingEarlier, onLoadEarlier, review }: {
+export function MessageThread({ messages, perspective, label, phone, hasEarlier, loadingEarlier, onLoadEarlier, review, onResendForm, contactName }: {
   messages: readonly WhatsAppChatMessageResponse[];
   perspective: ThreadPerspective;
   label: string;
@@ -32,6 +33,9 @@ export function MessageThread({ messages, perspective, label, phone, hasEarlier,
   onLoadEarlier: () => void;
   /** «Marcar como revisado» de un mensaje «Sin confirmar» (0066): lo ofrece quien atiende el chat. */
   review?: MessageReview;
+  /** «Mandar de nuevo» en una respuesta rechazada por opción dada de baja (E14, §6b). */
+  onResendForm?: () => void;
+  contactName?: string;
 }) {
   const { t } = useTranslation("whatsapp");
   const format = useFormat();
@@ -51,7 +55,7 @@ export function MessageThread({ messages, perspective, label, phone, hasEarlier,
         ? <span className={cn("self-center rounded-full border border-[var(--borde)] bg-[var(--superficie)] px-2.5 py-0.5 text-[0.75rem]", phone ? "rounded-[0.5rem] border-0 text-[var(--t2)]" : "text-[var(--t3)]")}>
           {chatDay(format, message.createdAtUtc)}
         </span> : null;
-      return <Fragment key={message.id}>{separator}<ThreadItem message={message} perspective={perspective} phone={phone} review={review} /></Fragment>;
+      return <Fragment key={message.id}>{separator}<ThreadItem message={message} perspective={perspective} phone={phone} review={review} onResendForm={onResendForm} contactName={contactName} /></Fragment>;
     })}
     <div ref={end} />
   </div>;
@@ -67,15 +71,31 @@ export interface MessageReview {
   pendingId: string | null;
 }
 
-function ThreadItem({ message, perspective, phone, review }: {
+function ThreadItem({ message, perspective, phone, review, onResendForm, contactName }: {
   message: WhatsAppChatMessageResponse;
   perspective: ThreadPerspective;
   phone: boolean;
   review?: MessageReview;
+  onResendForm?: () => void;
+  contactName?: string;
 }) {
   const { t } = useTranslation("whatsapp");
   const format = useFormat();
   const time = format.formatTime(message.createdAtUtc);
+
+  if (message.kind === "Form" && message.form) {
+    return (
+      <FormMessageCard
+        message={message}
+        form={message.form}
+        perspective={perspective}
+        phone={phone}
+        review={review}
+        onResendForm={onResendForm}
+        contactName={contactName}
+      />
+    );
+  }
 
   if (message.kind === "Event") return <span className={cn("self-center text-center text-[var(--t3)]", phone ? "text-[0.78125rem]" : "text-[0.75rem]")}>{message.text}</span>;
 
@@ -130,7 +150,7 @@ function ThreadItem({ message, perspective, phone, review }: {
 
 /// Debajo de un mensaje «Sin confirmar»: el estado en ámbar con su (i) y, en su renglón, «Marcar como revisado»; revisado,
 /// sin la (i) y con «Lo revisó Ana Gómez · 19/11/2026, 14:35».
-function UncertainFooter({ message, review }: { message: WhatsAppChatMessageResponse; review?: MessageReview }) {
+export function UncertainFooter({ message, review }: { message: WhatsAppChatMessageResponse; review?: MessageReview }) {
   const { t } = useTranslation("whatsapp");
   const format = useFormat();
   const label = t("chats.thread.uncertain");

@@ -1,4 +1,4 @@
-import { Check, Clock, Send, StickyNote } from "lucide-react";
+import { Check, Clock, FileText, Send, StickyNote } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
@@ -18,11 +18,17 @@ const textSchema = z.string().trim().min(1).max(maxLength);
 /// «Lo atiende …» si es de otra persona; «Pasaron 24 horas» con su ⓘ y «Elegir plantilla»; «Sin medio de pago» o
 /// «Número desconectado» con su ⓘ. El botón de la nota interna (salvo con el número desconectado) cambia el campo a una
 /// nota para el equipo, que nunca le llega al contacto.
-export function ChatComposer({ state, phone, sendPending, notePending, onSend, onNote, onChooseTemplate, onExplain }: {
+export interface SendFormComposerAction {
+  readonly onOpen: (trigger: HTMLButtonElement | null) => void;
+  readonly disabledReason?: string;
+}
+
+export function ChatComposer({ state, phone, sendPending, notePending, sendFormAction, onSend, onNote, onChooseTemplate, onExplain }: {
   state: ComposerState;
   phone: boolean;
   sendPending: boolean;
   notePending: boolean;
+  sendFormAction?: SendFormComposerAction;
   onSend: (text: string, done: () => void) => void;
   onNote: (text: string, done: () => void) => void;
   onChooseTemplate: () => void;
@@ -36,13 +42,24 @@ export function ChatComposer({ state, phone, sendPending, notePending, onSend, o
   const [noteDraft, setNoteDraft] = useState("");
   const noteDraftRef = useRef("");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const sendFormButton = !phone && sendFormAction ? (
+    <Button
+      type="button"
+      variant="outline"
+      disabledReason={sendFormAction.disabledReason}
+      onClick={(event) => sendFormAction.onOpen(event.currentTarget)}
+    >
+      <FileText aria-hidden="true" className="size-4" />
+      {t("chats.sendForm.button")}
+    </Button>
+  ) : null;
   const bar = (children: ReactNode) => <div data-slot="chat-composer" className={cn("flex shrink-0 items-center gap-2 border-t border-[var(--borde)] bg-[var(--superficie)]",
     phone ? "sticky bottom-0 z-10 px-2.5 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]" : "px-4 py-3")}>{children}</div>;
 
-  if (state.kind === "readOnly") return bar(<span className="flex flex-1 items-center gap-2 text-[0.8125rem] text-[var(--t2)] max-md:text-[0.875rem]">
+  if (state.kind === "readOnly") return bar(<><span className="flex flex-1 items-center gap-2 text-[0.8125rem] text-[var(--t2)] max-md:text-[0.875rem]">
     <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[var(--punto-apagado)]" />{t("chats.composer.readOnly")}
     <InfoButton tone="inherit" label={t("chats.composer.whatItMeans")} onClick={() => onExplain("readOnly")} />
-  </span>);
+  </span>{sendFormButton}</>);
 
   const noteButton = <button type="button" aria-pressed={noteMode} aria-label={t("chats.composer.note")} title={t("chats.composer.note")} onClick={() => setNoteMode((value) => !value)}
     className={cn("inline-flex shrink-0 items-center justify-center focus-visible:outline-2 focus-visible:outline-[var(--foco)]",
@@ -52,19 +69,20 @@ export function ChatComposer({ state, phone, sendPending, notePending, onSend, o
   </button>;
 
   if (!noteMode && state.kind !== "open") {
-    if (state.kind === "takenByOther") return bar(<>{noteButton}<span className="flex-1 text-[0.8125rem] text-[var(--t2)] max-md:text-[0.875rem]">{t("chats.composer.takenBy", { name: state.name })}</span></>);
+    if (state.kind === "takenByOther") return bar(<>{noteButton}<span className="flex-1 text-[0.8125rem] text-[var(--t2)] max-md:text-[0.875rem]">{t("chats.composer.takenBy", { name: state.name })}</span>{sendFormButton}</>);
     if (state.kind === "reconnectRequired" || state.kind === "paymentRequired") {
       const textKey = state.kind === "reconnectRequired" ? "chats.composer.reconnectRequired" : "chats.composer.paymentMissing";
       const notice: ComposerNotice = state.kind === "reconnectRequired" ? "reconnectRequired" : state.reason === "template" ? "paymentTemplate" : "payment";
       return bar(<>{noteButton}<span className="flex flex-1 items-center gap-2 text-[0.8125rem] text-[var(--peligro-tx)] max-md:text-[0.875rem]">
         <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[var(--peligro)]" />{t(textKey)}
         <InfoButton label={t("chats.composer.whatItMeans")} onClick={() => onExplain(notice)} />
-      </span></>);
+      </span>{sendFormButton}</>);
     }
     return bar(<>{noteButton}<span className={cn("flex min-w-0 flex-1 items-center gap-2 text-[var(--alerta-tx)]", phone ? "text-[0.875rem] font-medium whitespace-nowrap" : "text-[0.8125rem]")}>
       <Clock aria-hidden="true" className="size-4 shrink-0" />{t("chats.composer.windowClosed")}
       <InfoButton tone="warning" label={t("chats.composer.whatItMeans")} onClick={() => onExplain("window")} />
     </span>
+    {sendFormButton}
     <Button type="button" onClick={onChooseTemplate} className={phone ? "h-11 rounded-full px-4.5 text-[0.90625rem]" : undefined}>{t("chats.composer.chooseTemplate")}</Button></>);
   }
 
@@ -114,6 +132,7 @@ export function ChatComposer({ state, phone, sendPending, notePending, onSend, o
       className={cn("max-h-32 min-h-10 flex-1 py-2.5 leading-[1.3]",
         phone ? "max-md:min-h-11 max-md:rounded-[1.375rem] max-md:px-4 max-md:py-2.75 max-md:text-[0.9375rem]" : "h-10",
         noteMode ? "border-[color-mix(in_oklch,var(--punto-alerta)_60%,transparent)] bg-[var(--alerta-t)]" : null)} />
+    {!noteMode ? sendFormButton : null}
     {phone
       ? <Button type="submit" size="icon" aria-label={label} title={label} pending={pending} pendingLabel={<span className="sr-only">{pendingLabel}</span>}
         className={cn("size-11 rounded-full", noteMode ? "bg-[var(--punto-alerta)] bg-none" : null)}>
