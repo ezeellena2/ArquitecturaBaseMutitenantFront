@@ -12,8 +12,8 @@ import { formsOwner, formsReader, mountForms, withoutFields } from "../test/supp
 // así antes de formatearlo.
 const base = "/api/organization/forms/catalogs";
 const path = "/org/formularios/catalogos/c-motivos";
-const alta: FormCatalogFieldDetail = { id: "f-alta", key: "alta", name: "Alta", type: "Date", required: false, unique: false, isActive: true, valuesCount: 1 };
-const tasa: FormCatalogFieldDetail = { id: "f-tasa", key: "tasa", name: "Tasa", type: "DecimalNumber", required: false, unique: false, isActive: true, valuesCount: 1 };
+const alta: FormCatalogFieldDetail = { id: "f-alta", key: "alta", name: "Alta", type: "Date", required: false, unique: false, isActive: true, valuesCount: 1, inUse: false };
+const tasa: FormCatalogFieldDetail = { id: "f-tasa", key: "tasa", name: "Tasa", type: "DecimalNumber", required: false, unique: false, isActive: true, valuesCount: 1, inUse: false };
 const catalog: FormCatalogResponse = {
   id: "c-motivos", name: "Motivos de visita", description: null, source: "Manual", valueType: "Text", isActive: true, usable: true, canManage: true,
   itemCounts: { total: 2, active: 2 }, modifiedAtUtc: "2026-11-20T13:00:00Z", version: 7, ...withoutFields(), fields: [alta, tasa],
@@ -59,7 +59,7 @@ describe("los valores de los campos fuera de su celda (E13)", () => {
 
   it("un campo de texto sin largo lleva el tope de 300 en la tabla y en el modal de la opción (KAN-166)", async () => {
     const obs: FormCatalogFieldDetail = { id: "f-obs", key: "obs", name: "Observaciones", type: "Text", maxLength: null,
-      required: false, unique: false, isActive: true, valuesCount: 0 };
+      required: false, unique: false, isActive: true, valuesCount: 0, inUse: false };
     server.use(http.get(`${base}/c-motivos`, () => HttpResponse.json({ ...catalog, fields: [obs] })));
     const { user } = mountForms(formsOwner, path);
     const cell = await screen.findByRole("textbox", { name: "Observaciones de Seguimiento" });
@@ -71,7 +71,7 @@ describe("los valores de los campos fuera de su celda (E13)", () => {
 
   it("«Por ejemplo» lee el valor con el tipo guardado: con «Zona» cambiada a Número entero dice «Capital», nunca la identidad de su opción", async () => {
     const zona: FormCatalogFieldDetail = { id: "f-zona", key: "zona", name: "Zona", type: "Catalog", sourceCatalogId: "c-zonas", sourceCatalogName: "Zonas",
-      required: false, unique: false, isActive: true, valuesCount: 1 };
+      required: false, unique: false, isActive: true, valuesCount: 1, inUse: false };
     const capital: FormCatalogItemRow = { ...item("z-cap", 1, "Capital", "CAP", {}) };
     server.use(
       http.get(`${base}/c-motivos`, () => HttpResponse.json({ ...catalog, fields: [zona], presentation: { title: ["text"], description: ["field:f-zona"] } })),
@@ -182,7 +182,7 @@ describe("el encabezado de Opciones con campos (FRM-Catalogo-13 y M-FRM-Catalogo
           ...currentCatalog,
           version: body.version + 1,
           fields: (body.fields ?? []).map((field) => ({
-            id: field.id ?? "f-zona", key: field.key, name: field.name, type: field.type, required: false, unique: false, isActive: true, valuesCount: 0,
+            id: field.id ?? "f-zona", key: field.key, name: field.name, type: field.type, required: false, unique: false, isActive: true, valuesCount: 0, inUse: false,
           })),
         };
         return HttpResponse.json({ version: currentCatalog.version, itemIdentityMap: [], fieldIdentityMap });

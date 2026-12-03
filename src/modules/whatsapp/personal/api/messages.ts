@@ -1,8 +1,23 @@
 import { api } from "@/shared/api/httpClient";
 import { toSearch } from "@/shared/api/toSearch";
 import type { PagedRequest } from "@/shared/api/types";
-import type { PagedResultOfPersonalWhatsAppConversationResponse, PersonalWhatsAppConversationDetailResponse } from "../../api/types";
+import type {
+  PagedResultOfPersonalWhatsAppConversationResponse,
+  PersonalWhatsAppConversationDetailResponse,
+  PersonalWhatsAppConversationResponse,
+  PersonalWhatsAppLastFormResponse,
+  WhatsAppChatMessageFormResponse,
+  WhatsAppFormValueResponse,
+} from "../../api/types";
 import { whatsappQueryRoot } from "../../api/untaken";
+
+export type {
+  PersonalWhatsAppConversationDetailResponse,
+  PersonalWhatsAppConversationResponse,
+  PersonalWhatsAppLastFormResponse,
+  WhatsAppChatMessageFormResponse,
+  WhatsAppFormValueResponse,
+};
 
 const base = "/api/me/whatsapp/conversations";
 const withQuery = (path: string, query: object) => { const search = toSearch(query); return search ? `${path}?${search}` : path; };

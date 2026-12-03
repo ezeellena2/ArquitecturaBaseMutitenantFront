@@ -2,7 +2,52 @@
   "title": "Formularios",
   "nav": {
     "management": "Gestión de formularios",
+    "forms": "Formularios",
     "catalogs": "Catálogos"
+  },
+  "forms": {
+    "new": "Nuevo formulario",
+    "summaryTotal_one": "{{n}} formulario",
+    "summaryTotal_other": "{{n}} formularios",
+    "summaryEmpty": "Sin formularios",
+    "columns": {
+      "name": "Formulario",
+      "questionCount": "Preguntas",
+      "status": "En WhatsApp",
+      "updatedAtUtc": "Último cambio"
+    },
+    "filters": {
+      "label": "Filtros de formularios",
+      "search": "Buscar formulario",
+      "status": "Estado: todos",
+      "statusMenu": "Filtrar por estado",
+      "allStatuses": "Todos los estados",
+      "published": "Publicados",
+      "drafts": "Borradores"
+    },
+    "status": {
+      "draft": "Borrador",
+      "publishedVersion": "Publicado · versión {{n}}",
+      "publishingVersion": "Publicando la versión {{n}}",
+      "unconfirmedVersion": "Sin confirmar · versión {{n}}",
+      "needsReviewVersion": "Necesita revisión · versión {{n}}",
+      "failed": "No se pudo publicar",
+      "failedVersion": "No se pudo publicar la versión {{n}}",
+      "activeVersionStillPublished": "La versión {{n}} publicada sigue activa."
+    },
+    "empty": {
+      "all": "Todavía no hay formularios.",
+      "filtered": "Ningún formulario coincide con los filtros."
+    },
+    "loadError": "No pudimos cargar los formularios."
+  },
+  "form": {
+    "backToList": "Volver a Formularios",
+    "screen": "Formulario",
+    "newTitle": "Nuevo formulario",
+    "tabs": {
+      "design": "Diseño"
+    }
   },
   "catalogs": {
     "new": "Nuevo catálogo",
@@ -214,7 +259,8 @@
       },
       "sampleRequired": "Elegí una persona.",
       "itemInUseBy": {
-        "options": "No se puede borrar: la usa otra opción. Podés darla de baja."
+        "options": "No se puede borrar: la usa otra opción. Podés darla de baja.",
+        "records": "No se puede borrar: la eligió una respuesta. Podés darla de baja."
       }
     },
     "preview": {

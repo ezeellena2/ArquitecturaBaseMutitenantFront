@@ -9,7 +9,7 @@ import { newFieldDraft, type CatalogFieldDraft } from "../lib/catalogFields";
 import { withoutFields } from "../test/support";
 import { useCatalogDraft } from "./useCatalogDraft";
 
-const rubro: FormCatalogFieldDetail = { id: "f-rubro", key: "rubro", name: "Rubro", type: "Text", required: false, unique: false, isActive: true, valuesCount: 0 };
+const rubro: FormCatalogFieldDetail = { id: "f-rubro", key: "rubro", name: "Rubro", type: "Text", required: false, unique: false, isActive: true, valuesCount: 0, inUse: false };
 const proveedores: FormCatalogResponse = {
   id: "c-proveedores", name: "Proveedores", source: "Manual", valueType: "Text", isActive: true, usable: true, canManage: true,
   itemCounts: { total: 0, active: 0 }, modifiedAtUtc: "2026-11-20T13:00:00Z", version: 3, ...withoutFields(), fields: [rubro],
@@ -123,7 +123,7 @@ describe("useCatalogDraft, un rechazo sin fila a la vista", () => {
 
 // KAN-290: al rechazar con `Forms.Catalog.FieldRemovalNotConfirmed`, `fields.{i}` indexa los activos guardados (leídos).
 describe("useCatalogDraft, quitar un campo sin confirmar (KAN-290)", () => {
-  const zona: FormCatalogFieldDetail = { id: "f-zona", key: "zona", name: "Zona", type: "Text", required: false, unique: false, isActive: true, valuesCount: 0 };
+  const zona: FormCatalogFieldDetail = { id: "f-zona", key: "zona", name: "Zona", type: "Text", required: false, unique: false, isActive: true, valuesCount: 0, inUse: false };
   const conDosCampos: FormCatalogResponse = { ...proveedores, fields: [rubro, zona] };
 
   it("identifica por su nombre real tanto al quitar el último campo como al quitar el primero", async () => {

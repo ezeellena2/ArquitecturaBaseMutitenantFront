@@ -2,7 +2,52 @@
   "title": "Forms",
   "nav": {
     "management": "Form management",
+    "forms": "Forms",
     "catalogs": "Catalogs"
+  },
+  "forms": {
+    "new": "New form",
+    "summaryTotal_one": "{{n}} form",
+    "summaryTotal_other": "{{n}} forms",
+    "summaryEmpty": "No forms",
+    "columns": {
+      "name": "Form",
+      "questionCount": "Questions",
+      "status": "On WhatsApp",
+      "updatedAtUtc": "Last change"
+    },
+    "filters": {
+      "label": "Form filters",
+      "search": "Search form",
+      "status": "Status: all",
+      "statusMenu": "Filter by status",
+      "allStatuses": "All statuses",
+      "published": "Published",
+      "drafts": "Drafts"
+    },
+    "status": {
+      "draft": "Draft",
+      "publishedVersion": "Published · version {{n}}",
+      "publishingVersion": "Publishing version {{n}}",
+      "unconfirmedVersion": "Unconfirmed · version {{n}}",
+      "needsReviewVersion": "Needs review · version {{n}}",
+      "failed": "Couldn't publish",
+      "failedVersion": "Couldn't publish version {{n}}",
+      "activeVersionStillPublished": "Published version {{n}} is still active."
+    },
+    "empty": {
+      "all": "There are no forms yet.",
+      "filtered": "No form matches the filters."
+    },
+    "loadError": "We couldn't load the forms."
+  },
+  "form": {
+    "backToList": "Back to Forms",
+    "screen": "Form",
+    "newTitle": "New form",
+    "tabs": {
+      "design": "Design"
+    }
   },
   "catalogs": {
     "new": "New catalog",
@@ -214,7 +259,8 @@
       },
       "sampleRequired": "Choose a person.",
       "itemInUseBy": {
-        "options": "It can't be deleted: another option uses it. You can deactivate it."
+        "options": "It can't be deleted: another option uses it. You can deactivate it.",
+        "records": "It can't be deleted: a response chose it. You can deactivate it."
       }
     },
     "preview": {

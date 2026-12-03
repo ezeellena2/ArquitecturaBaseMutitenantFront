@@ -40,5 +40,42 @@
     "Date": "Fecha",
     "YesNo": "Sí/No",
     "Catalog": "De un catálogo"
+  },
+  "FormAudience": {
+    "Employees": "Empleados",
+    "Customers": "Clientes",
+    "Both": "Empleados y clientes"
+  },
+  "FormQuestionType": {
+    "ShortText": "Texto corto",
+    "LongText": "Texto largo",
+    "Number": "Número",
+    "Date": "Fecha",
+    "YesNo": "Sí o no",
+    "Choice": "Elegir una",
+    "MultiChoice": "Elegir varias"
+  },
+  "FormStatus": {
+    "Published": "Publicado",
+    "Draft": "Borrador"
+  },
+  "FormPublicationState": {
+    "Accepted": "Publicando",
+    "Preparing": "Publicando",
+    "Publishing": "Publicando",
+    "ActivationPending": "Publicando",
+    "Unconfirmed": "Sin confirmar",
+    "NeedsReview": "Necesita revisión",
+    "Published": "Publicado",
+    "Failed": "No se pudo publicar"
+  },
+  "FormPublicationChangeKind": {
+    "Added": "Agregada",
+    "Changed": "Cambiada",
+    "Removed": "Quitada"
+  },
+  "FormCatalogFieldUsageVersion": {
+    "Draft": "en el borrador",
+    "Active": "en la versión activa"
   }
 }

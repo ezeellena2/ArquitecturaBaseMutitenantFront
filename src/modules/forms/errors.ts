@@ -1,6 +1,6 @@
 import { ApiError } from "@/shared/api/ApiError";
 import { isConcurrencyConflict } from "@/shared/api/errorMessage";
-import type { FormCatalogInvalidRow } from "./api/types";
+import type { FormCatalogFieldUsage, FormCatalogInvalidRow, FormPublicationIssueResponse } from "./api/types";
 
 /// Dónde va un rechazo del back en el editor de un catálogo: un dato de la ficha, una columna de una opción, la fila
 /// entera (borrar o mover una que ya no es del catálogo, o que se usa), una condición de los filtros, la persona o el
@@ -36,6 +36,7 @@ const fields: Readonly<Record<string, CatalogErrorField>> = {
   "Forms.Catalog.FieldValueRequired": "fieldValue",
   "Forms.Catalog.FieldValueDuplicate": "fieldValue",
   "Forms.Catalog.PresentationInvalid": "presentation",
+  "Forms.Catalog.FieldInUse": "field",
 };
 
 export function catalogErrorField(error: unknown): CatalogErrorField | null {
@@ -115,4 +116,122 @@ export function catalogInvalidRows(error: unknown): { count: number; rows: reado
   const rows = error.problem.invalidRows as FormCatalogInvalidRow[];
   const count = typeof error.problem.invalidCount === "number" ? error.problem.invalidCount : rows.length;
   return { count, rows };
+}
+
+/** `Forms.Catalog.FieldInUse` (E14, T22): dónde se usa el campo y hasta tres preguntas (`null` sin `forms.read`). */
+export function catalogFieldInUse(error: unknown): { uses: readonly string[]; forms: readonly FormCatalogFieldUsage[] | null } | null {
+  if (!(error instanceof ApiError) || error.code !== "Forms.Catalog.FieldInUse") return null;
+  const uses = Array.isArray(error.problem.uses)
+    ? (error.problem.uses as unknown[]).filter((use): use is string => typeof use === "string")
+    : [];
+  const forms = Array.isArray(error.problem.forms) ? (error.problem.forms as FormCatalogFieldUsage[]) : null;
+  return { uses, forms };
+}
+
+/** Dónde va un rechazo del back en el editor de un formulario (E14, §4 y §9). */
+export type FormErrorField =
+  | "name"
+  | "prefix"
+  | "audience"
+  | "submitLabel"
+  | "questions"
+  | "question"
+  | "options"
+  | "option"
+  | "catalog"
+  | "presentation"
+  | "title";
+
+const formFields: Readonly<Record<string, FormErrorField>> = {
+  "Forms.Definition.PrefixTaken": "prefix",
+  "Forms.Definition.PrefixLocked": "prefix",
+  "Forms.Definition.PrefixInvalid": "prefix",
+  "Forms.Draft.TooManyQuestions": "questions",
+  "Forms.Draft.QuestionInvalid": "question",
+  "Forms.Draft.TooManyOptions": "options",
+  "Forms.Draft.CatalogUnavailable": "catalog",
+  "Forms.Draft.CatalogTooLarge": "catalog",
+  "Forms.Draft.CatalogPresentationInvalid": "presentation",
+};
+
+export function formErrorField(error: unknown): FormErrorField | null {
+  return error instanceof ApiError && error.code ? formFields[error.code] ?? null : null;
+}
+
+/** Solo `General.ConcurrencyConflict` pone el editor de un formulario en conflicto lado a lado (138). */
+export function isFormConflict(error: unknown): boolean {
+  return isConcurrencyConflict(error);
+}
+
+export type FormErrorList = "questions" | "titles";
+
+export interface FormFieldError {
+  readonly list: FormErrorList | null;
+  readonly index: number | null;
+  readonly field: FormErrorField;
+  readonly message: string;
+  readonly optionIndex?: number;
+  readonly part?: string;
+}
+
+const formPlainFields: Readonly<Record<string, FormErrorField>> = {
+  name: "name",
+  prefix: "prefix",
+  audience: "audience",
+  submitLabel: "submitLabel",
+  questions: "questions",
+};
+
+const questionOptionKey = /^questions(?:\[(\d+)\]|\.(\d+))\.options(?:\[(\d+)\]|\.(\d+))(?:\.\w+)?$/;
+const questionKey = /^questions(?:\[(\d+)\]|\.(\d+))(?:\.(\w+)(?:\.(\w+))?)?$/;
+const sectionTitleKey = /^titles(?:\[(\d+)\]|\.(\d+))(?:\.(\w+))?$/;
+
+function formFieldOf(key: string): Omit<FormFieldError, "message"> | null {
+  const option = questionOptionKey.exec(key);
+  if (option) {
+    return {
+      list: "questions",
+      index: Number(option[1] ?? option[2]),
+      optionIndex: Number(option[3] ?? option[4]),
+      field: "option",
+    };
+  }
+  const question = questionKey.exec(key);
+  if (question) {
+    const index = Number(question[1] ?? question[2]);
+    const head = question[3];
+    const tail = question[4];
+    if (head === "catalogId") return { list: "questions", index, field: "catalog" };
+    if (head === "options") return { list: "questions", index, field: "options" };
+    if (head === "presentation") return { list: "questions", index, field: "presentation", ...(tail ? { part: tail } : {}) };
+    return { list: "questions", index, field: "question", ...(head ? { part: head } : {}) };
+  }
+  const title = sectionTitleKey.exec(key);
+  if (title) {
+    return { list: "titles", index: Number(title[1] ?? title[2]), field: "title", ...(title[3] ? { part: title[3] } : {}) };
+  }
+  const plain = Object.hasOwn(formPlainFields, key) ? formPlainFields[key] : undefined;
+  return plain ? { list: null, index: null, field: plain } : null;
+}
+
+/** Errores por campo del `ProblemDetails` en el alta, el borrador o `Forms.Publication.Incomplete`. */
+export function formFieldErrors(error: unknown): FormFieldError[] {
+  if (!(error instanceof ApiError) || !error.errors) return [];
+  return Object.entries(error.errors).flatMap(([key, messages]) => {
+    const target = formFieldOf(key);
+    const message = messages[0];
+    return target && message ? [{ ...target, message }] : [];
+  });
+}
+
+/** `Forms.Publication.InProgress` (225): el `publicationId` de la publicación que sigue abierta. */
+export function formPublicationInProgressId(error: unknown): string | null {
+  if (!(error instanceof ApiError) || error.code !== "Forms.Publication.InProgress") return null;
+  return typeof error.problem.publicationId === "string" && error.problem.publicationId ? error.problem.publicationId : null;
+}
+
+/** `Forms.Publication.ChannelIssues` (T26): los problemas que devolvió el canal al publicar. */
+export function formPublicationIssues(error: unknown): readonly FormPublicationIssueResponse[] | null {
+  if (!(error instanceof ApiError) || !Array.isArray(error.problem.issues) || !error.problem.issues.length) return null;
+  return error.problem.issues as FormPublicationIssueResponse[];
 }
