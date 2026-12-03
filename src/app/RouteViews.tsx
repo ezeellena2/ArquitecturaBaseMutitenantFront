@@ -69,6 +69,13 @@ export function PlatformHomeRoute({ availableRoutes, pendingPages }: { available
 export function NotFoundRoute() {
   const auth = useAuth();
   const access = auth.isAuthenticated ? parseAccess(auth.user?.profile.access) : null;
+  if (!access) return <NotFoundPage homePath={homeOf("consumer")} standalone />;
+  return <Outlet />;
+}
+
+export function FramedNotFoundRoute() {
+  const auth = useAuth();
+  const access = auth.isAuthenticated ? parseAccess(auth.user?.profile.access) : null;
   if (access === "business") return <LazyBusinessLayout><NotFoundPage homePath={homeOf("business")} /></LazyBusinessLayout>;
   if (access === "platform") return <LazyPlatformLayout><NotFoundPage homePath={homeOf("platform")} /></LazyPlatformLayout>;
   if (access === "consumer") return <LazyPersonalLayout><NotFoundPage homePath={homeOf("consumer")} /></LazyPersonalLayout>;

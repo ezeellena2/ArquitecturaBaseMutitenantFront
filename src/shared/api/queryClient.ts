@@ -3,10 +3,12 @@ import i18n from "@/shared/i18n";
 import { copyToClipboard } from "@/shared/lib/clipboard";
 import { toastError, toastErrorWithCode, toastSuccess } from "@/shared/ui/sonner";
 import { ApiError } from "./ApiError";
-import { publishAccessError } from "./accessErrorStore";
+import { clearAccessError, getAccessError, publishAccessError } from "./accessErrorStore";
 import { apiErrorMessage, isGenericApiError, isOrganizationUnavailableError, isPermissionLossError, rateLimitMessage } from "./errorMessage";
+import { currentUserQueryKey } from "./queryKeys";
+import type { MeResponse } from "./types";
 
-export const currentUserQueryKey = ["current-user"] as const;
+export { currentUserQueryKey };
 
 /// Lo que una consulta le dice al manejo global de errores.
 interface AppQueryMeta extends Record<string, unknown> {
@@ -74,6 +76,15 @@ const appDefaults: DefaultOptions = {
 export function createQueryClient(defaultOptions: DefaultOptions = appDefaults): QueryClient {
   const client: QueryClient = new QueryClient({
     queryCache: new QueryCache({
+      onSuccess: (data, query) => {
+        const current = getAccessError();
+        if (!current || query.queryKey[0] !== currentUserQueryKey[0] || !isOrganizationUnavailableError(current)) return;
+        const me = data as MeResponse | undefined;
+        const active = me?.organizations?.find((organization) => organization.id === me.activeTenantId);
+        if (active && active.id === current.problem.tenantId && active.status === "Active") {
+          clearAccessError();
+        }
+      },
       onError: (error, query) => {
         if (!(error instanceof ApiError)) return;
         if (publishesAccessError(error, query.meta?.blocksView === true)) publishAccessError(error);

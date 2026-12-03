@@ -120,6 +120,29 @@ describe("rutas de ingreso 3a", () => {
     expect(screen.getByRole("complementary", { name: "Navegación principal" })).toBeVisible();
     expect(screen.getByRole("link", { name: "Volver al inicio" })).toHaveAttribute("href", "/org");
   });
+
+  it("en una ruta inexistente con sesión y términos pendientes, redirige a /aceptar-terminos antes de montar el marco con la campana", async () => {
+    let notificationReads = 0;
+    server.use(
+      http.get("/api/me", () => HttpResponse.json({
+        ...currentUsers["consumer-empty"],
+        pendingLegalDocuments: [{ id: "privacy-v3", kind: "Privacy", version: 3 }],
+      } satisfies MeResponse)),
+      http.get("/api/notifications", () => {
+        notificationReads += 1;
+        return HttpResponse.json({ items: [], unreadCount: 0 });
+      }),
+      http.get("/api/legal/privacy", () => HttpResponse.json({
+        id: "privacy-v3", kind: "Privacy", version: 3, effectiveAtUtc: "2026-10-11T03:00:00Z", culture: "es-AR", text: "Política",
+      })),
+    );
+    const router = createMemoryRouter(routes, { initialEntries: ["/ruta-que-no-existe"] });
+    const client = createQueryClient({ queries: { retry: false }, mutations: { retry: false } });
+    render(<AppProviders client={client} authContext={fixtureAuth("consumer-empty")}><RouterProvider router={router} /></AppProviders>);
+
+    await waitFor(() => expect(router.state.location.pathname).toBe("/aceptar-terminos"));
+    expect(notificationReads).toBe(0);
+  });
 });
 
 // Las pantallas reales se agregan en T21–T23. Estas páginas sólo existen en el router de prueba para comprobar el marco.
