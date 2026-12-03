@@ -3,7 +3,9 @@ import { useTranslation } from "react-i18next";
 import { ApiError } from "@/shared/api/ApiError";
 import { useFormat } from "@/shared/format/useFormat";
 import type {
+  FormCatalogFieldDetail,
   FormCatalogFieldIdentity,
+  FormCatalogFieldUsage,
   FormCatalogItemInput,
   FormCatalogItemRow,
   FormCatalogItemSortInput,
@@ -13,10 +15,10 @@ import type {
   FormCatalogValueType,
   UpdateFormCatalogRequest,
 } from "../api/types";
-import { catalogFieldErrors, catalogInvalidRows } from "../errors";
+import { catalogFieldErrors, catalogFieldInUse, catalogInvalidRows } from "../errors";
 import {
   checkCatalogFields, fieldColumnsOf, fieldDraftsOf, fieldInputsOf, removedFieldKeysOf, sameFieldsDraft, sortAfterFields,
-  type CatalogFieldErrors, type CatalogFieldsDraft,
+  type CatalogFieldDraft, type CatalogFieldErrors, type CatalogFieldsDraft,
 } from "../lib/catalogFields";
 import { defaultPresentation, normalizePresentation, placeKeys } from "../lib/catalogPresentation";
 import {
@@ -116,6 +118,13 @@ export interface CatalogFieldIssue {
   readonly invalid: ReturnType<typeof catalogInvalidRows>;
 }
 
+/** Campo cuya quita fue rechazada con `409 Forms.Catalog.FieldInUse` (E14 F7): vuelve al borrador y abre «Quitar «…»». */
+export interface CatalogFieldInUseRejection {
+  readonly localKey: string;
+  readonly name: string;
+  readonly forms: readonly FormCatalogFieldUsage[] | null;
+}
+
 /** Lo que frena guardar sin preguntarle al servidor: una columna de la opción o el valor de un campo. */
 const isScreenCheck = (field: string) => field in itemFields || field.startsWith("field:");
 
@@ -137,6 +146,8 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
   const [data, setData] = useState<CatalogDraftData>(emptyDraftData);
   const { name, description, edits, added, deletes, moves, positions, sort, fieldsDraft, presentationDraft, selected, touched } = data;
   const [fieldIssue, setFieldIssue] = useState<CatalogFieldIssue | null>(null);
+  const [fieldInUse, setFieldInUse] = useState<CatalogFieldInUseRejection | null>(null);
+  const [inUseOverrides, setInUseOverrides] = useState<Readonly<Record<string, readonly FormCatalogFieldUsage[] | null>>>({});
   const [presentationError, setPresentationError] = useState<string | undefined>(undefined);
   const [sortError, setSortError] = useState<string | undefined>(undefined);
   const [serverErrors, setServerErrors] = useState<Readonly<Record<string, RowError>>>({});
@@ -152,7 +163,9 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
     items: [], deleteItems: [], fields: [], savedFields: [],
   });
 
-  const savedFieldDetails = saved?.fields ?? [];
+  const savedFieldDetails: FormCatalogFieldDetail[] = (saved?.fields ?? []).map((detail) => Object.hasOwn(inUseOverrides, detail.id)
+    ? { ...detail, inUse: true, usedIn: inUseOverrides[detail.id] ? [...inUseOverrides[detail.id]!] : null }
+    : detail);
   const savedFields = fieldDraftsOf(savedFieldDetails, format);
   const fields = fieldsDraft ?? savedFields;
   // Los campos cuyos valores se cargan, se validan y viajan: guardados, activos en el borrador y con el mismo tipo y catálogo.
@@ -498,6 +511,8 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
     setLastSaved((previous) => ({ round: (previous?.round ?? 0) + 1, sent: snapshot, result }));
     setServerErrors({});
     setFieldIssue(null);
+    setFieldInUse(null);
+    setInUseOverrides({});
     setPresentationError(undefined);
     setSortError(undefined);
     setNameError(undefined);
@@ -508,6 +523,8 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
   function reset() {
     setData(emptyDraftData);
     setFieldIssue(null);
+    setFieldInUse(null);
+    setInUseOverrides({});
     setPresentationError(undefined);
     setSortError(undefined);
     setServerErrors({});
@@ -616,6 +633,8 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
     const next: Record<string, RowError> = {};
     const fieldErrors: Record<string, CatalogFieldErrors> = {};
     let issue: CatalogFieldIssue | null = null;
+    let rejectedInUse: CatalogFieldInUseRejection | null = null;
+    const inUsePayload = catalogFieldInUse(error);
     const uses = error instanceof ApiError && Array.isArray(error.problem.uses) ? (error.problem.uses as unknown[]).filter((use): use is string => typeof use === "string") : [];
     let rejectedPresentation: string | undefined;
     let rejectedSort: string | undefined;
@@ -625,8 +644,15 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
       if (fieldError.field === "sort") rejectedSort ??= fieldError.message;
       if (fieldError.index === null) continue;
       // Un campo del modal «Campos de …» (E13): su error va en su parte, y el primero se dice arriba de la tabla.
-      // Para `FieldRemovalNotConfirmed`, `fields.{i}` indexa los campos activos del detalle leído, no los que viajan (KAN-290).
+      // Para `FieldRemovalNotConfirmed` y `FieldInUse`, `fields.{i}` indexa los campos activos del detalle leído, no los que viajan (KAN-290 y E14 F7).
       if (fieldError.list === "fields") {
+        if (inUsePayload) {
+          const savedField = sent.current.savedFields[fieldError.index];
+          if (savedField) {
+            rejectedInUse ??= { localKey: savedField.localKey, name: savedField.name, forms: inUsePayload.forms };
+          }
+          continue;
+        }
         const removal = error instanceof ApiError && error.code === "Forms.Catalog.FieldRemovalNotConfirmed";
         const savedField = removal ? sent.current.savedFields[fieldError.index] : undefined;
         const localKey = removal ? savedField?.localKey : sent.current.fields[fieldError.index];
@@ -655,12 +681,37 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
     }
     setServerErrors(next);
     setFieldIssue(issue);
+    setFieldInUse(rejectedInUse);
+    if (rejectedInUse) {
+      setInUseOverrides((prev) => ({ ...prev, [rejectedInUse.localKey]: rejectedInUse.forms }));
+    }
     setPresentationError(rejectedPresentation);
     setSortError(rejectedSort);
-    setData((current) => ({
-      ...current,
-      fieldsDraft: current.fieldsDraft && { ...current.fieldsDraft, fields: current.fieldsDraft.fields.map((field) => ({ ...field, errors: fieldErrors[field.localKey] })) },
-    }));
+    setData((current) => {
+      if (rejectedInUse && current.fieldsDraft) {
+        const baseField = savedFields.fields.find((field) => field.localKey === rejectedInUse.localKey);
+        const restoredField = baseField ? { ...baseField, inUse: true, usedIn: rejectedInUse.forms } : undefined;
+        const alreadyPresent = current.fieldsDraft.fields.some((field) => field.localKey === rejectedInUse.localKey);
+        let nextFields: CatalogFieldDraft[] = current.fieldsDraft.fields.map((field) => ({ ...field, errors: fieldErrors[field.localKey] }));
+        if (restoredField && !alreadyPresent) {
+          const savedIndex = savedFields.fields.findIndex((field) => field.localKey === rejectedInUse.localKey);
+          const insertAt = Math.min(Math.max(0, savedIndex), nextFields.length);
+          nextFields = [...nextFields.slice(0, insertAt), restoredField, ...nextFields.slice(insertAt)];
+        }
+        const nextDraft: CatalogFieldsDraft = {
+          fields: nextFields,
+          confirmedRemovals: current.fieldsDraft.confirmedRemovals.filter((id) => id !== rejectedInUse.localKey),
+        };
+        return {
+          ...current,
+          fieldsDraft: sameFieldsDraft(nextDraft, savedFields) ? null : nextDraft,
+        };
+      }
+      return {
+        ...current,
+        fieldsDraft: current.fieldsDraft && { ...current.fieldsDraft, fields: current.fieldsDraft.fields.map((field) => ({ ...field, errors: fieldErrors[field.localKey] })) },
+      };
+    });
     if (Object.keys(next).length) setErrorRound((round) => round + 1);
   }
 
@@ -688,6 +739,8 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
     fieldsDirty,
     setFields,
     fieldIssue,
+    fieldInUse,
+    clearFieldInUse: () => setFieldInUse(null),
     savedFieldsSync: lastSaved
       ? ({ round: lastSaved.round, sent: lastSaved.sent.fieldsDraft, identities: lastSaved.result.fieldIdentityMap ?? [] } satisfies CatalogFieldsSync)
       : null,

@@ -11,18 +11,21 @@ import { formsMember, formsOwner, formsReader, mountForms } from "../test/suppor
 const listPath = "/org/formularios/catalogos";
 /** Una opción de la pieza con su descripción debajo: su texto empieza por el nombre. */
 const startsWith = (label: string) => expect.stringMatching(new RegExp(`^${label}`));
+const ownerWithForms = formsMember(["formcatalogs.read", "formcatalogs.manage", "forms.read"]);
 const row = (id: string, name: string, extra: Partial<FormCatalogRow> = {}): FormCatalogRow =>
-  ({ id, name, source: "Manual", valueType: "Text", optionsCount: 4, isActive: true, usable: true, ...extra });
-// Tablero FRM-Catalogos: los siete catálogos de «Todos».
+  ({ id, name, source: "Manual", valueType: "Text", optionsCount: 4, isActive: true, usable: true, usedByCount: null, ...extra });
+// Tablero FRM-Catalogos-14: los catálogos con `usedByCount` cuando quien mira tiene `forms.read`, o `null` sin ese permiso.
 const catalogs: FormCatalogRow[] = [
-  row("c-clientes", "Clientes", { source: "Contacts", optionsCount: null }),
-  row("c-depositos", "Depósitos", { isActive: false }),
-  row("c-motivos", "Motivos de visita"),
-  row("c-proveedores", "Proveedores", { optionsCount: 1097 }),
-  row("c-recargo", "Recargo por zona", { valueType: "DecimalNumber", optionsCount: 6 }),
-  row("c-responsables", "Responsables de obra", { source: "Members", optionsCount: null, usable: false, unusableReason: "RoleMissing" }),
-  row("c-supervisores", "Supervisores", { source: "Members", optionsCount: 7 }),
+  row("c-clientes", "Clientes", { source: "Contacts", optionsCount: null, usedByCount: 1 }),
+  row("c-depositos", "Depósitos", { isActive: false, usedByCount: 0 }),
+  row("c-motivos", "Motivos de visita", { usedByCount: 1 }),
+  row("c-productos", "Productos", { optionsCount: 10, usedByCount: 2 }),
+  row("c-proveedores", "Proveedores", { optionsCount: 1097, usedByCount: 1 }),
+  row("c-recargo", "Recargo por zona", { valueType: "DecimalNumber", optionsCount: 6, usedByCount: 0 }),
+  row("c-responsables", "Responsables de obra", { source: "Members", optionsCount: null, usable: false, unusableReason: "RoleMissing", usedByCount: 0 }),
+  row("c-supervisores", "Supervisores", { source: "Members", optionsCount: 7, usedByCount: 1 }),
 ];
+const catalogsWithoutFormsRead: FormCatalogRow[] = catalogs.map((item) => ({ ...item, usedByCount: null }));
 const paged = (items: FormCatalogRow[], totalCount = items.length) =>
   ({ items, page: 1, pageSize: 10, totalCount, totalPages: Math.max(1, Math.ceil(totalCount / 10)), hasPrevious: false, hasNext: totalCount > 10 });
 
@@ -50,7 +53,7 @@ beforeEach(() => {
 describe("Catálogos", () => {
   it("muestra el resumen de filter-counts y lleva «Origen» y «Estado», en la pieza y sin cantidades, a la URL y a la consulta", async () => {
     serve();
-    const { container, router, user } = mountForms(formsOwner, listPath);
+    const { container, router, user } = mountForms(ownerWithForms, listPath);
 
     expect(await screen.findByRole("heading", { level: 1, name: "Catálogos" })).toBeVisible();
     // 262: el resumen sale de filter-counts, que se pide una vez, sin la búsqueda ni los filtros.
@@ -60,13 +63,19 @@ describe("Catálogos", () => {
     expect(screen.getByRole("cell", { name: "1.097" })).toBeVisible();
     // Uno con filtros no tiene tipo de valor, y uno de contactos o que no se puede usar no cuenta opciones: «—».
     const clientes = screen.getByRole("link", { name: "Clientes" }).closest("tr")!;
-    expect(within(clientes).getAllByRole("cell").map((cell) => cell.textContent)).toEqual(["Clientes", "De los contactos de WhatsApp", "—", "—", "Activo"]);
+    expect(within(clientes).getAllByRole("cell").map((cell) => cell.textContent)).toEqual([
+      "Clientes", "De los contactos de WhatsApp", "—", "—", "1 formulario", "Activo",
+    ]);
+    expect(within(clientes).getByRole("link", { name: "Ver los formularios que usan Clientes" })).toHaveAttribute("href", `${listPath}/c-clientes#lo-usan`);
+    const productos = screen.getByRole("link", { name: "Productos" }).closest("tr")!;
+    expect(within(productos).getByRole("link", { name: "Ver los formularios que usan Productos" })).toHaveTextContent("2 formularios");
     expect(within(screen.getByRole("link", { name: "Recargo por zona" }).closest("tr")!).getByText("Número decimal")).toBeVisible();
     expect(within(screen.getByRole("link", { name: "Depósitos" }).closest("tr")!).getByText("De baja")).toBeVisible();
     const responsables = screen.getByRole("link", { name: "Responsables de obra" }).closest("tr")!;
+    expect(within(responsables).getAllByRole("cell")[4]).toHaveTextContent("—");
     expect(within(responsables).getByText("No se puede usar")).toBeVisible();
     expect(within(responsables).getByRole("img", { name: "Un rol de los filtros ya no existe." })).toBeVisible();
-    expect(screen.queryByRole("columnheader", { name: /Lo usan/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("columnheader", { name: /Lo usan/ })).toBeVisible();
     expect(screen.getByRole("link", { name: "Nuevo catálogo" })).toHaveAttribute("href", `${listPath}/nuevo`);
     expect(await axe(container)).toHaveNoViolations();
 
@@ -89,30 +98,60 @@ describe("Catálogos", () => {
   });
 
   // 264: el orden de siempre es el nombre; el encabezado y «Ordenar por» mueven el mismo orden y vuelven a la página 1.
-  it("ordena desde el encabezado y desde «Ordenar por», y vuelve a la página 1", async () => {
+  it("ordena desde el encabezado (incluido «Lo usan») y desde «Ordenar por», y vuelve a la página 1", async () => {
     serve();
-    const { router, user } = mountForms(formsOwner, `${listPath}?page=2`);
+    const { router, user } = mountForms(ownerWithForms, `${listPath}?page=2`);
     await screen.findByRole("link", { name: "Proveedores" });
     expect(requests.at(-1)?.searchParams.get("sort")).toBe("name");
     expect(requests.at(-1)?.searchParams.get("page")).toBe("2");
     expect(screen.getByRole("button", { name: "Ordenar por: Catálogo, de la A a la Z" })).toBeInTheDocument();
 
+    // «Lo usan», numérico: de mayor a menor al primer toque y de menor a mayor al segundo (FRM-Catalogos-14).
+    await user.click(within(screen.getByRole("columnheader", { name: /Lo usan/ })).getByRole("button"));
+    await waitFor(() => expect(requests.at(-1)?.searchParams.get("sort")).toBe("-usedByCount"));
+    expect(requests.at(-1)?.searchParams.get("page")).toBe("1");
+    expect(router.state.location.search).toContain("sort=-usedByCount");
+    expect(router.state.location.search).not.toContain("page=2");
+    expect(screen.getByRole("button", { name: "Ordenar por: Lo usan, de mayor a menor" })).toBeInTheDocument();
+
+    await user.click(within(screen.getByRole("columnheader", { name: /Lo usan/ })).getByRole("button"));
+    await waitFor(() => expect(requests.at(-1)?.searchParams.get("sort")).toBe("usedByCount"));
+    expect(screen.getByRole("button", { name: "Ordenar por: Lo usan, de menor a mayor" })).toBeInTheDocument();
+
     // Las opciones, de mayor a menor al primer toque.
     await user.click(screen.getByRole("button", { name: "Opciones" }));
     await waitFor(() => expect(requests.at(-1)?.searchParams.get("sort")).toBe("-optionsCount"));
-    expect(requests.at(-1)?.searchParams.get("page")).toBe("1");
-    expect(router.state.location.search).toContain("sort=-optionsCount");
-    expect(router.state.location.search).not.toContain("page=2");
     expect(screen.getByRole("button", { name: "Ordenar por: Opciones, de mayor a menor" })).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Ordenar por: Opciones, de mayor a menor" }));
     const piece = await screen.findByRole("dialog", { name: "Ordenar por" });
     await user.click(within(piece).getByRole("button", { name: /^Columna/ }));
     const columns = await screen.findByRole("listbox", { name: "Columna" });
-    expect(within(columns).getAllByRole("option").map((option) => option.textContent)).toEqual(["Catálogo", "De dónde salen", "Tipo de valor", "Opciones", "Estado"]);
+    expect(within(columns).getAllByRole("option").map((option) => option.textContent)).toEqual([
+      "Catálogo", "De dónde salen", "Tipo de valor", "Opciones", "Lo usan", "Estado",
+    ]);
     await user.click(within(columns).getByRole("option", { name: "Estado" }));
     await waitFor(() => expect(requests.at(-1)?.searchParams.get("sort")).toBe("status"));
     expect(router.state.location.search).toContain("sort=status");
+  });
+
+  it("sin `forms.read` (`usedByCount: null`) muestra «—» en «Lo usan» y no ofrece ordenar por esa columna", async () => {
+    serve(() => catalogsWithoutFormsRead);
+    const { container, user } = mountForms(formsOwner, listPath);
+    const productos = (await screen.findByRole("link", { name: "Productos" })).closest("tr")!;
+    expect(within(productos).getAllByRole("cell")[4]).toHaveTextContent("—");
+    expect(within(productos).queryByRole("link", { name: /Ver los formularios/ })).not.toBeInTheDocument();
+    const usedByHeader = screen.getByRole("columnheader", { name: "Lo usan" });
+    expect(within(usedByHeader).queryByRole("button")).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Ordenar por: Catálogo, de la A a la Z" }));
+    const piece = await screen.findByRole("dialog", { name: "Ordenar por" });
+    await user.click(within(piece).getByRole("button", { name: /^Columna/ }));
+    const columns = await screen.findByRole("listbox", { name: "Columna" });
+    expect(within(columns).getAllByRole("option").map((option) => option.textContent)).toEqual([
+      "Catálogo", "De dónde salen", "Tipo de valor", "Opciones", "Estado",
+    ]);
+    expect(await axe(container)).toHaveNoViolations();
   });
 
   it("vacío, sin coincidencias y con error dicen cada uno lo suyo", async () => {
@@ -167,19 +206,41 @@ describe("Catálogos", () => {
     expect(screen.queryByRole("link", { name: "Nuevo catálogo" })).not.toBeInTheDocument();
   });
 
-  it("a 390 px cada catálogo es una tarjeta, con la lupa, «Filtros» y el «+» para uno nuevo", async () => {
+  it("a 390 px y 320 px cada catálogo es una tarjeta con de dónde salen, quién lo usa y el estado (285)", async () => {
     // El teléfono se deshace al terminar: los tests que siguen corren en la compu, en cualquier orden (tests).
     const restore = asPhone();
     try {
       serve();
-      const { container } = mountForms(formsOwner, listPath);
+      const { container, unmount } = mountForms(ownerWithForms, listPath);
       const card = await screen.findByRole("link", { name: /Responsables de obra/ });
       expect(card).toHaveAttribute("href", `${listPath}/c-responsables`);
-      expect(cardData(card.closest("li")!).map(([label]) => label)).toEqual(["De dónde salen", "Opciones", "Estado"]);
+      expect(cardData(card.closest("li")!)).toEqual([
+        ["De dónde salen", "De los miembros"],
+        ["Lo usan", "—"],
+        ["Estado", "No se puede usar"],
+      ]);
+      const prodCard = screen.getByRole("link", { name: /Productos/ });
+      expect(cardData(prodCard.closest("li")!)).toEqual([
+        ["De dónde salen", "Escritas a mano"],
+        ["Lo usan", "2 formularios"],
+        ["Estado", "Activo"],
+      ]);
       expect(screen.getByRole("button", { name: "Buscar por nombre" })).toBeVisible();
       expect(screen.getByRole("button", { name: "Filtros de catálogos" })).toBeVisible();
       expect(screen.getByRole("link", { name: "Nuevo catálogo" })).toHaveAttribute("href", `${listPath}/nuevo`);
       expect(await axe(container)).toHaveNoViolations();
+      unmount();
+
+      // 320 px sin `forms.read` (`usedByCount: null`): también accesible y con «—» en «Lo usan».
+      vi.stubGlobal("matchMedia", (query: string) => ({
+        matches: query === "(max-width: 767px)" || query === "(max-width: 359px)", media: query, onchange: null,
+        addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {}, dispatchEvent: () => false,
+      }));
+      serve(() => catalogsWithoutFormsRead);
+      const narrow = mountForms(formsOwner, listPath);
+      const narrowProd = await screen.findByRole("link", { name: /Productos/ });
+      expect(cardData(narrowProd.closest("li")!)[1]).toEqual(["Lo usan", "—"]);
+      expect(await axe(narrow.container)).toHaveNoViolations();
     } finally { restore(); }
   });
 

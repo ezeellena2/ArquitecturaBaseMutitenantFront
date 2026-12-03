@@ -338,11 +338,15 @@
     "summaryActive_one": "{{n}} active",
     "summaryActive_other": "{{n}} active",
     "summaryEmpty": "No catalogs",
+    "usedBy_one": "{{n}} form",
+    "usedBy_other": "{{n}} forms",
+    "usedByLink": "View forms using {{name}}",
     "columns": {
       "name": "Catalog",
       "source": "Where they come from",
       "valueType": "Value type",
       "options": "Options",
+      "usedBy": "Used by",
       "status": "Status"
     },
     "filters": {
@@ -421,7 +425,17 @@
     },
     "deactivateDialog": {
       "title": "Deactivate “{{name}}”?",
-      "description": "Its options can no longer be chosen. You can reactivate it here."
+      "description": "Its options can no longer be chosen. You can reactivate it here.",
+      "usedDescription": "Published forms that use it won't be able to be sent, and it won't be available in new questions. You can reactivate it here."
+    },
+    "usedBy": {
+      "band_one": "Used in {{n}} form",
+      "band_other": "Used in {{n}} forms",
+      "section": "Used by",
+      "formColumn": "Form",
+      "empty": "No form uses it.",
+      "loadError": "We couldn't load the forms that use it.",
+      "paginationLabel": "Pagination of forms using it"
     },
     "deleteDialog": {
       "title": "Delete “{{option}}”?",
@@ -862,6 +876,12 @@
         "confirmValues_other": "Yes, remove the field and its {{n}} values",
         "confirmReason": "Check the confirmation to remove it.",
         "confirm": "Remove the field"
+      },
+      "inUseDialog": {
+        "description": "This field is in use. Remove those uses before removing it.",
+        "usageActive": "“{{question}}” in {{form}}, in the active version",
+        "usageDraft": "“{{question}}” in {{form}}, in the draft",
+        "goToQuestion": "Go to question"
       }
     },
     "combo": {

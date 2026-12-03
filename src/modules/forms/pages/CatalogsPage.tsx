@@ -37,6 +37,7 @@ export function CatalogsPage({ me }: ModuleContentProps) {
   const format = useFormat();
   const { phone } = useAppChrome();
   const canManage = me.effectivePermissions.organization.includes("formcatalogs.manage");
+  const canReadForms = me.effectivePermissions.organization.includes("forms.read");
   const { filters, pagination, query, result: catalogs, paginationProps } = usePagedQuery({
     filterKeys: catalogFilterKeys, defaultSort: "name",
     toQuery: (page, values): CatalogsQuery => ({ ...page,
@@ -45,7 +46,7 @@ export function CatalogsPage({ me }: ModuleContentProps) {
     queryKey: catalogsQueryKey, queryFn: fetchCatalogs, meta: { silent: true, blocksView: true },
   });
   const counts = useQuery({ queryKey: catalogFilterCountsQueryKey, queryFn: ({ signal }) => fetchCatalogFilterCounts(signal), meta: { silent: true } });
-  const columns = createCatalogColumns(t);
+  const columns = createCatalogColumns(t, format, { canReadForms });
   const filtered = Boolean(query.source || query.status || pagination.search);
   const totals = counts.data;
   // Sin ningún catálogo no hay nada que buscar, filtrar ni ordenar: en la compu no va la barra (FRM-Catalogos «Vacío»); en el
@@ -82,7 +83,7 @@ export function CatalogsPage({ me }: ModuleContentProps) {
         clearLabel={t("common:actions.clearFilters")} onClear={filters.clear} />}
       <Surface className="overflow-hidden" phoneFlush>
         <DataTable columns={columns} rows={catalogs.data?.items ?? []} rowKey={(catalog) => catalog.id} sort={pagination.sort} onSortChange={pagination.setSort}
-          mobileRow={(catalog) => catalogPhoneRow(catalog, t)}
+          mobileRow={(catalog) => catalogPhoneRow(catalog, t, format)}
           isLoading={catalogs.isPending} isFetching={catalogs.isFetching}
           // El motivo va debajo (el detail del back, o sin conexión y 5xx con el texto común), y un 429 hace esperar a «Reintentar».
           error={catalogs.error ? t("forms:catalogs.loadError") : undefined} errorDescription={catalogs.error ? apiErrorMessage(catalogs.error, t) : undefined}

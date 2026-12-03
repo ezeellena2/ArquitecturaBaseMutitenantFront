@@ -21,11 +21,13 @@ export type PaginationProps = Required<Pick<
   mobile?: boolean;
   /** Apaga los controles mientras se carga otra página (por ejemplo, en la revisión de importar). */
   disabled?: boolean;
+  /** Nombre accesible propio cuando conviven dos paginados en la misma pantalla (`landmark-unique`). */
+  label?: string;
 };
 
 // El rango y la navegación quedan en la misma superficie que la tabla.
 export function Pagination({
-  page, pageSize, totalCount, totalPages, hasPrevious, hasNext, onPageChange, onPageSizeChange, variant = "app", mobile = false, disabled = false,
+  page, pageSize, totalCount, totalPages, hasPrevious, hasNext, onPageChange, onPageSizeChange, variant = "app", mobile = false, disabled = false, label,
 }: PaginationProps) {
   const { t } = useTranslation();
   const { formatInteger } = useFormat();
@@ -45,7 +47,7 @@ export function Pagination({
   // fila en la página, «1 de 1».
   return (
     <nav
-      aria-label={t("pagination.label")}
+      aria-label={label ?? t("pagination.label")}
       className={cn("flex min-h-12 flex-wrap items-center justify-between gap-3 border-t border-[var(--borde)] px-4 py-2 text-[0.75rem] text-[var(--t2)]", web ? "border-0" : "", webPhone ? "min-h-0 px-0 py-1" : "")}
     >
       <p>

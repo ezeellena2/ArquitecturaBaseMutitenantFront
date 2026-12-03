@@ -338,11 +338,15 @@
     "summaryActive_one": "{{n}} activo",
     "summaryActive_other": "{{n}} activos",
     "summaryEmpty": "Sin catálogos",
+    "usedBy_one": "{{n}} formulario",
+    "usedBy_other": "{{n}} formularios",
+    "usedByLink": "Ver los formularios que usan {{name}}",
     "columns": {
       "name": "Catálogo",
       "source": "De dónde salen",
       "valueType": "Tipo de valor",
       "options": "Opciones",
+      "usedBy": "Lo usan",
       "status": "Estado"
     },
     "filters": {
@@ -421,7 +425,17 @@
     },
     "deactivateDialog": {
       "title": "¿Dar de baja «{{name}}»?",
-      "description": "Sus opciones dejan de poder elegirse. Se puede reactivar desde acá."
+      "description": "Sus opciones dejan de poder elegirse. Se puede reactivar desde acá.",
+      "usedDescription": "Los formularios publicados que lo usan no se van a poder mandar, y no se va a poder elegir en preguntas nuevas. Se puede reactivar desde acá."
+    },
+    "usedBy": {
+      "band_one": "Usado en {{n}} formulario",
+      "band_other": "Usado en {{n}} formularios",
+      "section": "Lo usan",
+      "formColumn": "Formulario",
+      "empty": "Ningún formulario lo usa.",
+      "loadError": "No pudimos cargar los formularios que lo usan.",
+      "paginationLabel": "Paginado de formularios que lo usan"
     },
     "deleteDialog": {
       "title": "¿Borrar «{{option}}»?",
@@ -862,6 +876,12 @@
         "confirmValues_other": "Sí, quitar el campo y sus {{n}} valores",
         "confirmReason": "Marcá la confirmación para quitarlo.",
         "confirm": "Quitar el campo"
+      },
+      "inUseDialog": {
+        "description": "El campo está en uso. Sacá esos usos para poder quitarlo.",
+        "usageActive": "«{{question}}» en {{form}}, en la versión activa",
+        "usageDraft": "«{{question}}» en {{form}}, en el borrador",
+        "goToQuestion": "Ir a la pregunta"
       }
     },
     "combo": {

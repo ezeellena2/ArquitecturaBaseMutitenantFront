@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate, useParams } from "react-router";
+import { useNavigate, useParams, useSearchParams } from "react-router";
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import { ApiError } from "@/shared/api/ApiError";
 import { actionErrorMessage, apiErrorMessage, isNotFoundError, isPermissionLossError } from "@/shared/api/errorMessage";
@@ -472,14 +472,29 @@ function LoadedFormEditor({
   const queryClient = useQueryClient();
   const catalogConfig = useDefaultCatalogIntegration(catalogIntegration);
 
+  const [searchParams] = useSearchParams();
   const [loaded, setLoaded] = useState(() => initialDetail !== undefined);
   const [tab, setTab] = useState<FormTabKey>("design");
   const [base, setBase] = useState<FormDetailResponse>(() => initialDetail ?? emptyLoadedDetail(id));
   const [draft, setDraft] = useState<FormDraftState>(() => draftFromFormDetail(initialDetail ?? emptyLoadedDetail(id)));
+  const [openRequest, setOpenRequest] = useState<{ key: string; round: number } | null>(() => {
+    const questionId = searchParams.get("question");
+    if (!questionId || !initialDetail) return null;
+    const match = draft.items.find((it) => it.itemKind === "question" && it.question.fieldId === questionId);
+    return match && match.itemKind === "question" ? { key: match.question.localKey, round: 1 } : null;
+  });
   if (!loaded && initialDetail) {
+    const nextDraft = draftFromFormDetail(initialDetail);
+    const questionId = searchParams.get("question");
+    const match = questionId
+      ? nextDraft.items.find((it) => it.itemKind === "question" && it.question.fieldId === questionId)
+      : undefined;
     setLoaded(true);
     setBase(initialDetail);
-    setDraft(draftFromFormDetail(initialDetail));
+    setDraft(nextDraft);
+    if (match && match.itemKind === "question") {
+      setOpenRequest({ key: match.question.localKey, round: 1 });
+    }
   }
   const [submitted, setSubmitted] = useState(false);
   const [saveError, setSaveError] = useState<unknown>(null);
@@ -491,7 +506,6 @@ function LoadedFormEditor({
   const [publishOpen, setPublishOpen] = useState(false);
   const [officialPreviewOpen, setOfficialPreviewOpen] = useState(false);
   const [recoveringCut, setRecoveringCut] = useState(false);
-  const [openRequest, setOpenRequest] = useState<{ key: string; round: number } | null>(null);
   const [pollingCut, setPollingCut] = useState(false);
   const [unansweredAttempt, setUnansweredAttempt] = useState<UnansweredPublicationAttempt | null>(null);
   const [repeatingAttempt, setRepeatingAttempt] = useState(false);
