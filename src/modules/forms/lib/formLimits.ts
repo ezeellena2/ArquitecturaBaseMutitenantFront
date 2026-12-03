@@ -1,0 +1,25 @@
+import { validationConstraints } from "@/shared/api/generated/validation";
+
+const update = validationConstraints.UpdateFormDraftHttpRequest;
+const sectionTitle = validationConstraints.FormSectionTitleHttpInput;
+const question = validationConstraints.FormQuestionHttpInput;
+
+/**
+ * Topes del editor de formularios (E14, decisión 269 y `FormDraft` en el back): salen de `validationConstraints` y de las
+ * cotas del dominio para que la interfaz y el servidor validen lo mismo.
+ */
+export const formLimits = {
+  name: update.name.maxLength,
+  prefix: update.prefix.maxLength,
+  sectionTitle: sectionTitle.text.maxLength,
+  questions: update.questions.maxItems,
+  /** `FormDraft.MaxTitles` en el dominio del back. */
+  titles: 40,
+  choiceOptions: question.options.maxItems,
+  /** `FormDraft.MaxMultiChoiceOptions`: WhatsApp muestra hasta 20 casillas en una pregunta de varias. */
+  multiChoiceOptions: 20,
+  /** `FormsTextLimits.RecordTextValue`: largo máximo configurable en preguntas de texto. */
+  maxTextLength: 10000,
+  /** `FormDraft.MaxDecimals`: decimales admitidos en preguntas numéricas. */
+  maxDecimals: 6,
+} as const;

@@ -1,0 +1,170 @@
+import { useTranslation } from "react-i18next";
+import { useFormat } from "@/shared/format/useFormat";
+import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
+import { cn } from "@/shared/lib/utils";
+import { Dialog, DialogBody, DialogContent, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
+import { apiTypeOfQuestion, toQuestionInput, type FormDraftState, type FormQuestionDraft } from "../lib/formDraft";
+
+function PreviewQuestionItem({ question }: { question: FormQuestionDraft }) {
+  const { t } = useTranslation("forms");
+  const format = useFormat();
+  const input = toQuestionInput(question);
+  const type = apiTypeOfQuestion(question);
+  const baseLabel = question.label.trim() || t("forms:formEditor.questions.untitled");
+  const fullLabel = input.required ? baseLabel : `${baseLabel} (${t("forms:formEditor.preview.optional")})`;
+  const decimals = input.decimals ?? 0;
+  const maxSelections = input.maxSelections ?? 3;
+  const filledOptions = question.options.filter((opt) => opt.label.trim().length > 0);
+
+  return (
+    <div className="flex flex-col gap-1 text-[0.78125rem] text-[var(--t1)]">
+      <span className="wrap-break-word font-medium">{fullLabel}</span>
+      {type === "Date" ? (
+        <div className="flex h-[1.875rem] items-center justify-between rounded-[0.5rem] border border-[var(--borde2)] px-2.5 text-[var(--t3)]">
+          <span>{t("forms:formEditor.preview.chooseDate")}</span>
+          <span aria-hidden="true">{"⌄"}</span>
+        </div>
+      ) : null}
+      {type === "YesNo" ? (
+        <div className="flex items-center gap-3.5 py-0.5">
+          <span className="inline-flex items-center gap-1.5">
+            <span aria-hidden="true" className="size-3.5 rounded-full border-[1.5px] border-[var(--borde2)]" />
+            {format.formatBoolean(true)}
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span aria-hidden="true" className="size-3.5 rounded-full border-[1.5px] border-[var(--borde2)]" />
+            {format.formatBoolean(false)}
+          </span>
+        </div>
+      ) : null}
+      {type === "Choice" ? (
+        <div className="flex h-[1.875rem] items-center justify-between rounded-[0.5rem] border border-[var(--borde2)] px-2.5 text-[var(--t3)]">
+          <span>{t("forms:formEditor.preview.chooseOption")}</span>
+          <span aria-hidden="true">{"⌄"}</span>
+        </div>
+      ) : null}
+      {type === "MultiChoice" ? (
+        <>
+          <span className="text-[0.6875rem] text-[var(--t3)]">
+            {t("forms:formEditor.preview.chooseUpTo", { n: format.formatInteger(maxSelections) })}
+          </span>
+          {filledOptions.length > 0 ? (
+            <ul className="flex flex-col gap-1.5 py-0.5">
+              {filledOptions.map((opt) => (
+                <li key={opt.localKey} className="inline-flex items-center gap-2">
+                  <span aria-hidden="true" className="size-3.5 shrink-0 rounded-[0.1875rem] border-[1.5px] border-[var(--borde2)]" />
+                  <span className="min-w-0 wrap-break-word">{opt.label.trim()}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className="flex h-[1.875rem] items-center justify-between rounded-[0.5rem] border border-[var(--borde2)] px-2.5 text-[var(--t3)]">
+              <span>{t("forms:formEditor.preview.chooseOptions")}</span>
+              <span aria-hidden="true">{"⌄"}</span>
+            </div>
+          )}
+        </>
+      ) : null}
+      {type === "Number" ? (
+        <>
+          <div className="h-[1.875rem] rounded-[0.5rem] border border-[var(--borde2)]" />
+          <span className="text-[0.6875rem] text-[var(--t3)]">
+            {decimals > 0
+              ? t("forms:formEditor.preview.decimalNumber", { count: decimals, n: format.formatInteger(decimals) })
+              : t("forms:formEditor.preview.wholeNumber")}
+          </span>
+        </>
+      ) : null}
+      {type === "ShortText" ? <div className="h-[1.875rem] rounded-[0.5rem] border border-[var(--borde2)]" /> : null}
+      {type === "LongText" ? <div className="h-[3.25rem] rounded-[0.5rem] border border-[var(--borde2)]" /> : null}
+      {question.help.trim() ? <span className="wrap-break-word text-[0.6875rem] text-[var(--t3)]">{question.help.trim()}</span> : null}
+    </div>
+  );
+}
+
+function PreviewSheet({ draft, framed }: { draft: FormDraftState; framed: boolean }) {
+  const { t } = useTranslation("forms");
+  const titleText = draft.name.trim() || t("forms:form.newTitle");
+  const buttonText = draft.submitLabel.trim() || t("forms:formEditor.defaultSubmitLabel");
+
+  return (
+    <div
+      className={cn(
+        "flex min-h-0 flex-1 flex-col bg-[var(--superficie)]",
+        framed ? "rounded-t-[1rem]" : "overflow-hidden rounded-[0.75rem] border border-[var(--borde)]",
+      )}
+    >
+      <div className="flex items-center gap-2.5 border-b border-[var(--borde)] px-3.5 py-3 text-[0.9375rem] font-semibold text-[var(--t1)]">
+        <span aria-hidden="true" className="text-[1.125rem] leading-none font-normal text-[var(--t2)]">
+          {"×"}
+        </span>
+        <span className="min-w-0 wrap-break-word">{titleText}</span>
+      </div>
+      <div className="flex flex-1 flex-col gap-2.5 overflow-y-auto px-3.5 py-2.5">
+        {draft.items.length === 0 ? (
+          <p className="py-6 text-center text-[0.78125rem] text-[var(--t3)]">{t("forms:formEditor.questions.empty")}</p>
+        ) : (
+          draft.items.map((item) =>
+            item.itemKind === "title" ? (
+              <p key={item.title.localKey} className="mt-1 wrap-break-word text-[0.84375rem] font-bold text-[var(--t1)]">
+                {item.title.text.trim() || t("forms:formEditor.questions.untitledSection")}
+              </p>
+            ) : (
+              <PreviewQuestionItem key={item.question.localKey} question={item.question} />
+            ),
+          )
+        )}
+      </div>
+      <div className="border-t border-[var(--borde)] px-3.5 pt-2.5 pb-4">
+        <div className="flex h-[2.375rem] w-full items-center justify-center rounded-full bg-[var(--ok)] px-3 text-center text-[0.84375rem] font-semibold text-[var(--superficie)]">
+          <span className="truncate">{buttonText}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * «Así lo ve quien lo recibe» al costado del editor (`FRM-Editor`, `.pv .tel`): dibuja en vivo el nombre del formulario, los
+ * subtítulos de sección, cada pregunta con su tipo y ayuda, «(opcional)» y el texto del botón final.
+ */
+export function FormPreviewPhone({ draft }: { draft: FormDraftState }) {
+  const { t } = useTranslation("forms");
+  return (
+    <div
+      role="group"
+      aria-label={t("forms:catalog.preview.title")}
+      data-slot="form-preview-phone"
+      className="relative mx-auto flex h-[36.25rem] w-full max-w-[18.75rem] flex-col overflow-hidden rounded-[2.125rem] border-8 border-[var(--t1)] bg-[var(--telefono-fondo)] text-[0.78125rem]"
+    >
+      <div aria-hidden="true" className="h-[2.125rem] shrink-0" />
+      <PreviewSheet draft={draft} framed />
+    </div>
+  );
+}
+
+/** Diálogo móvil de vista previa abierto desde el ícono de ojo en `AppBar` (`M-FRM-Editor` s7). */
+export function FormPreviewDialog({
+  draft,
+  open,
+  onOpenChange,
+}: {
+  draft: FormDraftState;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
+  const { t } = useTranslation("forms");
+  const restoreFocus = useRestoreFocusOnClose(open);
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent aria-describedby={undefined} onCloseAutoFocus={restoreFocus}>
+        <DialogHeader>
+          <DialogTitle>{t("forms:catalog.preview.title")}</DialogTitle>
+        </DialogHeader>
+        <DialogBody>
+          <PreviewSheet draft={draft} framed={false} />
+        </DialogBody>
+      </DialogContent>
+    </Dialog>
+  );
+}

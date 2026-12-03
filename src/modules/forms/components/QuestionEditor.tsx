@@ -1,0 +1,1074 @@
+import { ArrowDown, ArrowUp, Plus } from "lucide-react";
+import { useId, useState, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
+import { useFormat } from "@/shared/format/useFormat";
+import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
+import { cn } from "@/shared/lib/utils";
+import { useAppChrome } from "@/shared/ui/app/AppChrome";
+import { Button } from "@/shared/ui/button";
+import { CheckboxField } from "@/shared/ui/CheckboxField";
+import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
+import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
+import { EmptyValue } from "@/shared/ui/format/EmptyValue";
+import { FormField } from "@/shared/ui/FormField";
+import { IconButton } from "@/shared/ui/IconButton";
+import { EyeIcon, PencilIcon, TrashIcon } from "@/shared/ui/icons";
+import { InfoTip } from "@/shared/ui/InfoTip";
+import { Input } from "@/shared/ui/input";
+import { Picker } from "@/shared/ui/Picker";
+import { ReadOnlyField } from "@/shared/ui/ReadOnlyField";
+import type { FormQuestionType } from "../api/types";
+import type { FormFieldError } from "../errors";
+import { MaxLengthInput } from "./catalog/CatalogCells";
+import {
+  applyQuestionKindChange,
+  createEmptyQuestion,
+  createEmptyTitle,
+  nextEditorKey,
+  questionTypeSummary,
+  toQuestionInput,
+  type FormChoiceDraft,
+  type FormEditorItem,
+  type FormQuestionDraft,
+  type FormQuestionKind,
+  type FormTitleDraft,
+  type QuestionLocalErrors,
+} from "../lib/formDraft";
+import { formLimits } from "../lib/formLimits";
+
+const ownQuestionKinds: readonly FormQuestionType[] = [
+  "ShortText",
+  "LongText",
+  "Number",
+  "Date",
+  "YesNo",
+  "Choice",
+  "MultiChoice",
+];
+
+export interface CatalogQuestionSlotProps {
+  readonly question: FormQuestionDraft;
+  readonly editable: boolean;
+  readonly localErrors?: QuestionLocalErrors;
+  readonly serverErrors: readonly FormFieldError[];
+  readonly onChange: (next: FormQuestionDraft) => void;
+}
+
+interface QuestionEditorProps {
+  readonly items: readonly FormEditorItem[];
+  readonly onChange: (next: readonly FormEditorItem[]) => void;
+  readonly editable: boolean;
+  readonly localErrors?: Readonly<Record<string, QuestionLocalErrors>>;
+  readonly serverErrors?: readonly FormFieldError[];
+  readonly includeCatalogKind?: boolean;
+  readonly renderCatalogFields?: (props: CatalogQuestionSlotProps) => ReactNode;
+  readonly openRequest?: { readonly key: string; readonly round: number } | null;
+}
+
+interface PendingTypeChange {
+  readonly itemKey: string;
+  readonly nextKind: FormQuestionKind;
+  readonly inSheet: boolean;
+}
+
+function itemKeyOf(item: FormEditorItem): string {
+  return item.itemKind === "question" ? item.question.localKey : item.title.localKey;
+}
+
+function itemDisplayName(item: FormEditorItem, t: (key: string) => string): string {
+  if (item.itemKind === "title") {
+    return item.title.text.trim() || t("forms:formEditor.questions.untitledSection");
+  }
+  return item.question.label.trim() || t("forms:formEditor.questions.untitled");
+}
+
+function indexEditorItems(items: readonly FormEditorItem[]) {
+  let qCount = 0;
+  let tCount = 0;
+  return items.map((item, listIndex) => {
+    if (item.itemKind === "question") {
+      const qIdx = qCount;
+      qCount += 1;
+      return { item, listIndex, questionNumber: qIdx + 1, qIdx, tIdx: -1 };
+    }
+    const tIdx = tCount;
+    tCount += 1;
+    return { item, listIndex, questionNumber: null, qIdx: -1, tIdx };
+  });
+}
+
+function ItemActionButtons({
+  name,
+  editable,
+  canViewReadOnly,
+  canMoveUp,
+  canMoveDown,
+  expanded,
+  onMoveUp,
+  onMoveDown,
+  onEditOrView,
+  onRemove,
+}: {
+  name: string;
+  editable: boolean;
+  canViewReadOnly: boolean;
+  canMoveUp: boolean;
+  canMoveDown: boolean;
+  expanded?: boolean;
+  onMoveUp: () => void;
+  onMoveDown: () => void;
+  onEditOrView: () => void;
+  onRemove: () => void;
+}) {
+  const { t } = useTranslation("forms");
+  if (!editable) {
+    if (!canViewReadOnly) return null;
+    return (
+      <IconButton
+        label={t("forms:formEditor.questions.actions.view", { name })}
+        aria-expanded={expanded}
+        onClick={onEditOrView}
+      >
+        <EyeIcon aria-hidden="true" className="size-4" />
+      </IconButton>
+    );
+  }
+  return (
+    <span className="inline-flex shrink-0 items-center gap-0.5">
+      <IconButton label={t("forms:formEditor.questions.actions.up", { name })} disabled={!canMoveUp} onClick={onMoveUp}>
+        <ArrowUp aria-hidden="true" className="size-4" />
+      </IconButton>
+      <IconButton label={t("forms:formEditor.questions.actions.down", { name })} disabled={!canMoveDown} onClick={onMoveDown}>
+        <ArrowDown aria-hidden="true" className="size-4" />
+      </IconButton>
+      <IconButton
+        label={t("forms:formEditor.questions.actions.edit", { name })}
+        aria-expanded={expanded}
+        onClick={onEditOrView}
+      >
+        <PencilIcon aria-hidden="true" className="size-4" />
+      </IconButton>
+      <IconButton label={t("forms:formEditor.questions.actions.remove", { name })} onClick={onRemove}>
+        <TrashIcon aria-hidden="true" className="size-4" />
+      </IconButton>
+    </span>
+  );
+}
+
+function needsTypeChangeConfirm(question: FormQuestionDraft, nextKind: FormQuestionKind): boolean {
+  if (question.kind === nextKind) return false;
+  if (question.fieldId !== null) return true;
+  const hadOwnOptions = (question.kind === "Choice" || question.kind === "MultiChoice")
+    && question.options.some((opt) => opt.label.trim().length > 0);
+  const keepsOwnOptions = nextKind === "Choice" || nextKind === "MultiChoice";
+  return hadOwnOptions && !keepsOwnOptions;
+}
+
+function OptionsFields({
+  question,
+  editable,
+  maxOptions,
+  serverErrors,
+  localError,
+  onChange,
+}: {
+  question: FormQuestionDraft;
+  editable: boolean;
+  maxOptions: number;
+  serverErrors: readonly FormFieldError[];
+  localError?: string;
+  onChange: (options: readonly FormChoiceDraft[]) => void;
+}) {
+  const { t } = useTranslation("forms");
+  const format = useFormat();
+  const optionsError = localError ?? serverErrors.find((err) => err.field === "options")?.message;
+  const fullReason = question.options.length >= maxOptions
+    ? t("forms:formEditor.questions.fields.maxOptions", { max: format.formatInteger(maxOptions) })
+    : undefined;
+
+  if (!editable) {
+    return (
+      <div className="flex flex-col gap-1.5">
+        <span className="text-[0.78125rem] font-semibold text-[var(--t2)]">{t("forms:formEditor.questions.fields.options")}</span>
+        {question.options.length === 0 ? (
+          <EmptyValue />
+        ) : (
+          <ul className="flex flex-col gap-1.5">
+            {question.options.map((opt, idx) => (
+              <li key={opt.localKey} className="rounded-[0.5rem] border border-[var(--borde)] bg-[var(--s2)] px-3 py-1.5 text-[0.8125rem] text-[var(--t2)]">
+                {opt.label.trim() || `${t("forms:formEditor.questions.fields.optionLabel", { n: format.formatInteger(idx + 1) })}`}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    );
+  }
+
+  const moveOption = (index: number, delta: -1 | 1) => {
+    const target = index + delta;
+    if (target < 0 || target >= question.options.length) return;
+    const copy = [...question.options];
+    const [moved] = copy.splice(index, 1);
+    if (moved) copy.splice(target, 0, moved);
+    onChange(copy);
+  };
+
+  return (
+    <div className="flex flex-col gap-2">
+      <span className="text-[0.78125rem] font-semibold text-[var(--t2)]">{t("forms:formEditor.questions.fields.options")}</span>
+      {question.options.length > 0 ? (
+        <ul className="flex flex-col gap-2">
+          {question.options.map((opt, idx) => {
+            const optName = opt.label.trim() || format.formatInteger(idx + 1);
+            const optErr = serverErrors.find((err) => err.field === "option" && err.optionIndex === idx)?.message;
+            return (
+              <li key={opt.localKey} className="flex flex-col gap-1">
+                <div className="flex items-center gap-1.5">
+                  <Input
+                    aria-label={t("forms:formEditor.questions.fields.optionLabel", { n: format.formatInteger(idx + 1) })}
+                    placeholder={t("forms:formEditor.questions.fields.optionPlaceholder")}
+                    value={opt.label}
+                    aria-invalid={optErr ? true : undefined}
+                    onChange={(event) => {
+                      const next = question.options.map((current, i) =>
+                        i === idx ? { ...current, label: event.target.value } : current,
+                      );
+                      onChange(next);
+                    }}
+                  />
+                  <IconButton
+                    label={t("forms:formEditor.questions.fields.optionUp", { name: optName })}
+                    disabled={idx === 0}
+                    onClick={() => moveOption(idx, -1)}
+                  >
+                    <ArrowUp aria-hidden="true" className="size-4" />
+                  </IconButton>
+                  <IconButton
+                    label={t("forms:formEditor.questions.fields.optionDown", { name: optName })}
+                    disabled={idx === question.options.length - 1}
+                    onClick={() => moveOption(idx, 1)}
+                  >
+                    <ArrowDown aria-hidden="true" className="size-4" />
+                  </IconButton>
+                  <IconButton
+                    label={t("forms:formEditor.questions.fields.optionRemove", { name: optName })}
+                    onClick={() => onChange(question.options.filter((_, i) => i !== idx))}
+                  >
+                    <TrashIcon aria-hidden="true" className="size-4" />
+                  </IconButton>
+                </div>
+                {optErr ? (
+                  <p role="alert" className="text-[0.78125rem] text-[var(--peligro)]">
+                    {optErr}
+                  </p>
+                ) : null}
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+      <div>
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          disabledReason={fullReason}
+          onClick={() => onChange([...question.options, { localKey: nextEditorKey("opt"), choiceId: null, label: "" }])}
+        >
+          <Plus aria-hidden="true" className="size-3.5" />
+          {t("forms:formEditor.questions.fields.addOption")}
+        </Button>
+      </div>
+      {optionsError ? (
+        <p role="alert" className="text-[0.78125rem] text-[var(--peligro)]">
+          {optionsError}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+function QuestionFieldsPanel({
+  question,
+  editable,
+  includeCatalogKind,
+  localErrors,
+  serverErrors,
+  renderCatalogFields,
+  onChange,
+  onRequestKindChange,
+}: {
+  question: FormQuestionDraft;
+  editable: boolean;
+  includeCatalogKind: boolean;
+  localErrors?: QuestionLocalErrors;
+  serverErrors: readonly FormFieldError[];
+  renderCatalogFields?: (props: CatalogQuestionSlotProps) => ReactNode;
+  onChange: (next: FormQuestionDraft) => void;
+  onRequestKindChange: (nextKind: FormQuestionKind) => void;
+}) {
+  const { t } = useTranslation("forms");
+  const format = useFormat();
+  const howManyGroupId = useId();
+  const howManyHelpId = `${howManyGroupId}-help`;
+
+  const kindOptions = [
+    ...ownQuestionKinds.map((kind) => ({
+      value: kind,
+      label: format.formatEnum("FormQuestionType", kind),
+    })),
+    ...(includeCatalogKind || question.kind === "Catalog"
+      ? [
+          {
+            value: "Catalog" as const,
+            label: t("forms:formEditor.catalogQuestion.typeSingle", { defaultValue: "Elegir de un catálogo" }),
+          },
+        ]
+      : []),
+  ];
+
+  const labelServerErr = serverErrors.find((err) => err.field === "question" && (!err.part || err.part === "label"))?.message;
+  const maxLenErr = localErrors?.maxLength ?? serverErrors.find((err) => err.part === "maxLength")?.message;
+  const decimalsErr = localErrors?.decimals ?? serverErrors.find((err) => err.part === "decimals")?.message;
+  const minErr = localErrors?.minSelections ?? serverErrors.find((err) => err.part === "minSelections")?.message;
+  const maxErr = localErrors?.maxSelections ?? serverErrors.find((err) => err.part === "maxSelections")?.message;
+
+  const isText = question.kind === "ShortText" || question.kind === "LongText";
+  const isOwnChoice = question.kind === "Choice" || question.kind === "MultiChoice";
+
+  return (
+    <div className="flex flex-col gap-3.5">
+      <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+        {editable ? (
+          <FormField label={t("forms:formEditor.questions.fields.label")} required error={labelServerErr}>
+            <Input
+              value={question.label}
+              autoComplete="off"
+              onChange={(event) => onChange({ ...question, label: event.target.value })}
+            />
+          </FormField>
+        ) : (
+          <ReadOnlyField label={t("forms:formEditor.questions.fields.label")} muted={!question.label.trim()}>
+            {question.label.trim() || <EmptyValue />}
+          </ReadOnlyField>
+        )}
+        <FormField label={t("forms:formEditor.questions.fields.type")} required={editable}>
+          <Picker
+            value={question.kind}
+            disabled={!editable}
+            options={kindOptions}
+            onChange={(next) => {
+              const nextKind = next as FormQuestionKind;
+              if (nextKind !== question.kind) onRequestKindChange(nextKind);
+            }}
+          />
+        </FormField>
+      </div>
+
+      {isText ? (
+        <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+          {editable ? (
+            <FormField label={t("forms:formEditor.questions.fields.maxLength")} error={maxLenErr}>
+              <Input
+                inputMode="numeric"
+                placeholder={t("forms:formEditor.questions.fields.maxLengthPlaceholder")}
+                value={question.maxLength}
+                className="tabular-nums"
+                onChange={(event) => onChange({ ...question, maxLength: event.target.value })}
+              />
+            </FormField>
+          ) : (
+            <ReadOnlyField label={t("forms:formEditor.questions.fields.maxLength")} muted={!question.maxLength.trim()}>
+              {question.maxLength.trim() || <EmptyValue />}
+            </ReadOnlyField>
+          )}
+        </div>
+      ) : null}
+
+      {question.kind === "Number" ? (
+        <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+          {editable ? (
+            <FormField label={t("forms:formEditor.questions.fields.decimals")} error={decimalsErr}>
+              <Input
+                inputMode="numeric"
+                value={question.decimals}
+                className="tabular-nums"
+                onChange={(event) => onChange({ ...question, decimals: event.target.value })}
+              />
+            </FormField>
+          ) : (
+            <ReadOnlyField label={t("forms:formEditor.questions.fields.decimals")}>
+              {question.decimals || "0"}
+            </ReadOnlyField>
+          )}
+        </div>
+      ) : null}
+
+      {isOwnChoice ? (
+        <OptionsFields
+          question={question}
+          editable={editable}
+          maxOptions={question.kind === "MultiChoice" ? formLimits.multiChoiceOptions : formLimits.choiceOptions}
+          serverErrors={serverErrors}
+          localError={localErrors?.options}
+          onChange={(options) => onChange({ ...question, options })}
+        />
+      ) : null}
+
+      {question.kind === "MultiChoice" ? (
+        <fieldset aria-describedby={howManyHelpId} className="flex flex-col gap-2">
+          <legend className="inline-flex items-center gap-1 text-[0.78125rem] font-semibold text-[var(--t2)]">
+            {t("forms:formEditor.questions.fields.howMany")}
+            <InfoTip
+              id={howManyHelpId}
+              text={t("forms:formEditor.questions.fields.howManyHelp")}
+              title={t("forms:formEditor.questions.fields.howMany")}
+            />
+          </legend>
+          <div className="grid grid-cols-2 gap-3.5 md:max-w-xs">
+            {editable ? (
+              <>
+                <FormField label={t("forms:formEditor.questions.fields.min")} error={minErr}>
+                  <Input
+                    inputMode="numeric"
+                    value={question.minSelections}
+                    className="tabular-nums"
+                    onChange={(event) => {
+                      const raw = event.target.value;
+                      const parsed = /^\d+$/.test(raw.trim()) ? Number(raw.trim()) : null;
+                      onChange({
+                        ...question,
+                        minSelections: raw,
+                        required: parsed !== null ? parsed > 0 : question.required,
+                      });
+                    }}
+                  />
+                </FormField>
+                <FormField label={t("forms:formEditor.questions.fields.max")} error={maxErr}>
+                  <Input
+                    inputMode="numeric"
+                    value={question.maxSelections}
+                    className="tabular-nums"
+                    onChange={(event) => onChange({ ...question, maxSelections: event.target.value })}
+                  />
+                </FormField>
+              </>
+            ) : (
+              <>
+                <ReadOnlyField label={t("forms:formEditor.questions.fields.min")}>{question.minSelections}</ReadOnlyField>
+                <ReadOnlyField label={t("forms:formEditor.questions.fields.max")}>{question.maxSelections}</ReadOnlyField>
+              </>
+            )}
+          </div>
+        </fieldset>
+      ) : null}
+
+      {question.kind === "Catalog" && renderCatalogFields
+        ? renderCatalogFields({ question, editable, localErrors, serverErrors, onChange })
+        : null}
+
+      <div className="grid grid-cols-1 items-start gap-3.5 md:grid-cols-2">
+        {editable ? (
+          <FormField label={t("forms:formEditor.questions.fields.help")}>
+            <Input
+              placeholder={t("forms:formEditor.questions.fields.helpPlaceholder")}
+              value={question.help}
+              onChange={(event) => onChange({ ...question, help: event.target.value })}
+            />
+          </FormField>
+        ) : (
+          <ReadOnlyField label={t("forms:formEditor.questions.fields.help")} muted={!question.help.trim()}>
+            {question.help.trim() || <EmptyValue />}
+          </ReadOnlyField>
+        )}
+        {question.kind !== "MultiChoice" ? (
+          <div className="md:pt-5">
+            <CheckboxField
+              label={t("forms:formEditor.questions.fields.required")}
+              checked={Boolean(toQuestionInput(question).required)}
+              disabled={!editable}
+              onCheckedChange={(checked) => {
+                if (question.kind === "Catalog" && question.catalogMultiple) {
+                  const currentMin = /^\d+$/.test(question.minSelections.trim()) ? Number(question.minSelections.trim()) : 1;
+                  onChange({
+                    ...question,
+                    required: checked,
+                    minSelections: checked ? String(Math.max(1, currentMin)) : "0",
+                  });
+                } else {
+                  onChange({ ...question, required: checked });
+                }
+              }}
+            />
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+function TitleFieldsPanel({
+  title,
+  editable,
+  error,
+  onChange,
+}: {
+  title: FormTitleDraft;
+  editable: boolean;
+  error?: string;
+  onChange: (next: FormTitleDraft) => void;
+}) {
+  const { t } = useTranslation("forms");
+  if (!editable) {
+    return (
+      <ReadOnlyField label={t("forms:formEditor.questions.fields.sectionTitle")} muted={!title.text.trim()}>
+        {title.text.trim() || <EmptyValue />}
+      </ReadOnlyField>
+    );
+  }
+  return (
+    <FormField label={t("forms:formEditor.questions.fields.sectionTitle")} required error={error}>
+      <MaxLengthInput
+        value={title.text}
+        maxLength={formLimits.sectionTitle}
+        autoComplete="off"
+        onChange={(event) => onChange({ ...title, text: event.target.value })}
+      />
+    </FormField>
+  );
+}
+
+/**
+ * Sección «Preguntas» del editor de formularios (`FRM-Editor` y `M-FRM-Editor`, decisiones 88, 127, 263 y 285):
+ * en escritorio muestra las columnas `#`, `Pregunta`, `Tipo`, `Obligatoria` y `Acciones` con apertura en el lugar y «Listo»;
+ * en teléfono muestra tarjetas con `DetailGrid` y edita en hoja inferior con botones fijos abajo.
+ */
+export function QuestionEditor({
+  items,
+  onChange,
+  editable,
+  localErrors = {},
+  serverErrors = [],
+  includeCatalogKind = false,
+  renderCatalogFields,
+  openRequest = null,
+}: QuestionEditorProps) {
+  const { t } = useTranslation(["forms", "common"]);
+  const format = useFormat();
+  const { phone } = useAppChrome();
+  const sectionHeadingId = useId();
+
+  const [openKey, setOpenKey] = useState<string | null>(null);
+  const [seenRound, setSeenRound] = useState(0);
+  const [sheetDraft, setSheetDraft] = useState<{ item: FormEditorItem; isNew: boolean } | null>(null);
+  const [removingQuestionKey, setRemovingQuestionKey] = useState<string | null>(null);
+  const [pendingTypeChange, setPendingTypeChange] = useState<PendingTypeChange | null>(null);
+  const restoreSheetFocus = useRestoreFocusOnClose(sheetDraft !== null);
+
+  if (openRequest && openRequest.round !== seenRound) {
+    setSeenRound(openRequest.round);
+    if (phone) {
+      const match = items.find((item) => itemKeyOf(item) === openRequest.key);
+      if (match) setSheetDraft({ item: match, isNew: false });
+    } else {
+      setOpenKey(openRequest.key);
+    }
+  }
+
+  const effectiveOpenKey = openKey;
+
+  const questionCount = items.filter((item) => item.itemKind === "question").length;
+  const titleCount = items.length - questionCount;
+  const maxQuestionsReason = questionCount >= formLimits.questions
+    ? t("forms:formEditor.questions.maxQuestions", { max: format.formatInteger(formLimits.questions) })
+    : undefined;
+  const maxTitlesReason = titleCount >= formLimits.titles
+    ? t("forms:formEditor.questions.maxTitles", { max: format.formatInteger(formLimits.titles) })
+    : undefined;
+
+  const indexed = indexEditorItems(items);
+
+  const updateItemByKey = (key: string, updater: (current: FormEditorItem) => FormEditorItem) => {
+    onChange(items.map((current) => (itemKeyOf(current) === key ? updater(current) : current)));
+  };
+
+  const moveItem = (listIndex: number, delta: -1 | 1) => {
+    const target = listIndex + delta;
+    if (target < 0 || target >= items.length) return;
+    const next = [...items];
+    const [moved] = next.splice(listIndex, 1);
+    if (moved) next.splice(target, 0, moved);
+    onChange(next);
+  };
+
+  const addQuestion = () => {
+    const created: FormEditorItem = { itemKind: "question", question: createEmptyQuestion("ShortText") };
+    if (phone) {
+      setSheetDraft({ item: created, isNew: true });
+      return;
+    }
+    onChange([...items, created]);
+    setOpenKey(created.question.localKey);
+  };
+
+  const addTitle = () => {
+    const created: FormEditorItem = { itemKind: "title", title: createEmptyTitle() };
+    if (phone) {
+      setSheetDraft({ item: created, isNew: true });
+      return;
+    }
+    onChange([...items, created]);
+    setOpenKey(created.title.localKey);
+  };
+
+  const handleRequestKindChange = (question: FormQuestionDraft, nextKind: FormQuestionKind, inSheet: boolean) => {
+    if (needsTypeChangeConfirm(question, nextKind)) {
+      setPendingTypeChange({ itemKey: question.localKey, nextKind, inSheet });
+      return;
+    }
+    const updated = applyQuestionKindChange(question, nextKind);
+    if (inSheet) {
+      setSheetDraft((current) =>
+        current && current.item.itemKind === "question"
+          ? { ...current, item: { itemKind: "question", question: updated } }
+          : current,
+      );
+    } else {
+      updateItemByKey(question.localKey, () => ({ itemKind: "question", question: updated }));
+    }
+  };
+
+  const confirmTypeChange = () => {
+    if (!pendingTypeChange) return;
+    const { itemKey, nextKind, inSheet } = pendingTypeChange;
+    if (inSheet) {
+      setSheetDraft((current) =>
+        current && current.item.itemKind === "question"
+          ? { ...current, item: { itemKind: "question", question: applyQuestionKindChange(current.item.question, nextKind) } }
+          : current,
+      );
+    } else {
+      updateItemByKey(itemKey, (current) =>
+        current.itemKind === "question"
+          ? { itemKind: "question", question: applyQuestionKindChange(current.question, nextKind) }
+          : current,
+      );
+    }
+    setPendingTypeChange(null);
+  };
+
+  const confirmRemoveQuestion = () => {
+    if (!removingQuestionKey) return;
+    onChange(items.filter((item) => itemKeyOf(item) !== removingQuestionKey));
+    if (openKey === removingQuestionKey) setOpenKey(null);
+    setRemovingQuestionKey(null);
+  };
+
+  const commitSheet = () => {
+    if (!sheetDraft) return;
+    if (sheetDraft.isNew) {
+      onChange([...items, sheetDraft.item]);
+    } else {
+      const targetKey = itemKeyOf(sheetDraft.item);
+      updateItemByKey(targetKey, () => sheetDraft.item);
+    }
+    setSheetDraft(null);
+  };
+
+  const listTopError = serverErrors.find((err) => err.list === null && err.field === "questions")?.message;
+
+  const dialogs = (
+    <>
+      <ConfirmDialog
+        open={removingQuestionKey !== null}
+        onOpenChange={(open) => {
+          if (!open) setRemovingQuestionKey(null);
+        }}
+        title={t("forms:formEditor.questions.removeDialog.title")}
+        description={t("forms:formEditor.questions.removeDialog.description")}
+        confirmLabel={t("forms:formEditor.questions.removeDialog.confirm")}
+        destructive
+        onConfirm={confirmRemoveQuestion}
+      />
+      <ConfirmDialog
+        open={pendingTypeChange !== null}
+        onOpenChange={(open) => {
+          if (!open) setPendingTypeChange(null);
+        }}
+        title={t("forms:formEditor.questions.changeTypeDialog.title")}
+        description={t("forms:formEditor.questions.changeTypeDialog.description")}
+        confirmLabel={t("forms:formEditor.questions.changeTypeDialog.confirm")}
+        onConfirm={confirmTypeChange}
+      />
+      {phone && sheetDraft ? (
+        <Dialog
+          open
+          onOpenChange={(open) => {
+            if (!open) setSheetDraft(null);
+          }}
+        >
+          <DialogContent aria-describedby={undefined} onCloseAutoFocus={restoreSheetFocus}>
+            <DialogHeader>
+              <DialogTitle>
+                {sheetDraft.item.itemKind === "title"
+                  ? t("forms:formEditor.questions.sheet.editTitle")
+                  : editable
+                    ? t("forms:formEditor.questions.sheet.editQuestion")
+                    : t("forms:formEditor.questions.sheet.viewQuestion")}
+              </DialogTitle>
+            </DialogHeader>
+            <DialogBody className="flex flex-col gap-3.5">
+              {sheetDraft.item.itemKind === "title" ? (
+                <TitleFieldsPanel
+                  title={sheetDraft.item.title}
+                  editable={editable}
+                  onChange={(nextTitle) => setSheetDraft({ ...sheetDraft, item: { itemKind: "title", title: nextTitle } })}
+                />
+              ) : (
+                <QuestionFieldsPanel
+                  question={sheetDraft.item.question}
+                  editable={editable}
+                  includeCatalogKind={includeCatalogKind}
+                  localErrors={localErrors[sheetDraft.item.question.localKey]}
+                  serverErrors={[]}
+                  renderCatalogFields={renderCatalogFields}
+                  onChange={(nextQuestion) => setSheetDraft({ ...sheetDraft, item: { itemKind: "question", question: nextQuestion } })}
+                  onRequestKindChange={(nextKind) => handleRequestKindChange(sheetDraft.item.itemKind === "question" ? sheetDraft.item.question : createEmptyQuestion(), nextKind, true)}
+                />
+              )}
+            </DialogBody>
+            <DialogFooter>
+              {editable ? (
+                <>
+                  <Button type="button" variant="outline" onClick={() => setSheetDraft(null)}>
+                    {t("common:actions.cancel")}
+                  </Button>
+                  <Button type="button" onClick={commitSheet}>
+                    {t("forms:formEditor.questions.actions.done")}
+                  </Button>
+                </>
+              ) : (
+                <Button type="button" variant="outline" onClick={() => setSheetDraft(null)}>
+                  {t("forms:formEditor.questions.actions.done")}
+                </Button>
+              )}
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      ) : null}
+    </>
+  );
+
+  if (phone) {
+    return (
+      <>
+        <section aria-labelledby={sectionHeadingId} className="flex flex-col">
+          <div className="mt-1.5 mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 leading-[normal]">
+            <h2 id={sectionHeadingId} className="mr-auto text-[0.84375rem] font-semibold text-[var(--t2)]">
+              {t("forms:formEditor.questions.section")}
+            </h2>
+            {editable ? (
+              <div className="flex flex-wrap items-center gap-3">
+                <Button
+                  type="button"
+                  variant="link"
+                  disabledReason={maxQuestionsReason}
+                  onClick={addQuestion}
+                  className="text-[0.90625rem] font-semibold text-[var(--marca-tx)]"
+                >
+                  {t("forms:formEditor.questions.addQuestion")}
+                </Button>
+                <Button
+                  type="button"
+                  variant="link"
+                  disabledReason={maxTitlesReason}
+                  onClick={addTitle}
+                  className="text-[0.90625rem] font-semibold text-[var(--marca-tx)]"
+                >
+                  {t("forms:formEditor.questions.addTitle")}
+                </Button>
+              </div>
+            ) : null}
+          </div>
+          {listTopError ? (
+            <p role="alert" className="mb-2 text-[0.8125rem] text-[var(--peligro)]">
+              {listTopError}
+            </p>
+          ) : null}
+          {items.length === 0 ? (
+            <p className="rounded-[0.875rem] bg-[var(--superficie)] px-4 py-6 text-center text-[0.9375rem] font-semibold text-[var(--t1)] shadow-[0_0_0_1px_var(--borde)]">
+              {t("forms:formEditor.questions.empty")}
+            </p>
+          ) : (
+            <ul className="overflow-hidden rounded-[0.875rem] bg-[var(--superficie)] shadow-[0_0_0_1px_var(--borde)]">
+              {indexed.map(({ item, listIndex, questionNumber, qIdx, tIdx }) => {
+                const key = itemKeyOf(item);
+                const name = itemDisplayName(item, t);
+                const itemLocalErr = item.itemKind === "question" ? localErrors[key] : undefined;
+                const itemServerErrs = item.itemKind === "question"
+                  ? serverErrors.filter((err) => err.list === "questions" && err.index === qIdx)
+                  : serverErrors.filter((err) => err.list === "titles" && err.index === tIdx);
+                const firstErrMsg = itemLocalErr
+                  ? Object.values(itemLocalErr).find(Boolean)
+                  : itemServerErrs[0]?.message;
+
+                if (item.itemKind === "title") {
+                  return (
+                    <li key={key} className="flex flex-col gap-1.5 border-t border-[var(--borde)] bg-[var(--s2)] py-2.5 pr-2 pl-3.5 first:border-t-0">
+                      <div className="flex items-center gap-2.5">
+                        <span className="min-w-0 flex-1 wrap-break-word text-[0.9375rem] font-semibold text-[var(--t1)]">
+                          {item.title.text.trim() || <span className="text-[var(--t3)]">{t("forms:formEditor.questions.untitledSection")}</span>}
+                        </span>
+                        <ItemActionButtons
+                          name={name}
+                          editable={editable}
+                          canViewReadOnly={false}
+                          canMoveUp={listIndex > 0}
+                          canMoveDown={listIndex < items.length - 1}
+                          onMoveUp={() => moveItem(listIndex, -1)}
+                          onMoveDown={() => moveItem(listIndex, 1)}
+                          onEditOrView={() => setSheetDraft({ item, isNew: false })}
+                          onRemove={() => onChange(items.filter((_, i) => i !== listIndex))}
+                        />
+                      </div>
+                      {firstErrMsg ? (
+                        <p role="alert" className="text-[0.8125rem] text-[var(--peligro)]">
+                          {firstErrMsg}
+                        </p>
+                      ) : null}
+                    </li>
+                  );
+                }
+
+                const q = item.question;
+                const req = Boolean(toQuestionInput(q).required);
+                return (
+                  <li key={key} className={cn("flex flex-col gap-1.5 border-t border-[var(--borde)] py-3 pr-2 pl-3.5 first:border-t-0", firstErrMsg && "bg-[var(--peligro-t)]")}>
+                    <div className="flex items-center gap-2.5">
+                      <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--s3)] text-[0.75rem] font-semibold text-[var(--t2)] tabular-nums">
+                        {questionNumber != null ? format.formatInteger(questionNumber) : ""}
+                      </span>
+                      <span className={cn("min-w-0 flex-1 wrap-break-word text-[0.9375rem] font-medium", !q.label.trim() && "text-[var(--t3)]")}>
+                        {name}
+                      </span>
+                      <ItemActionButtons
+                        name={name}
+                        editable={editable}
+                        canViewReadOnly
+                        canMoveUp={listIndex > 0}
+                        canMoveDown={listIndex < items.length - 1}
+                        onMoveUp={() => moveItem(listIndex, -1)}
+                        onMoveDown={() => moveItem(listIndex, 1)}
+                        onEditOrView={() => setSheetDraft({ item, isNew: false })}
+                        onRemove={() => setRemovingQuestionKey(key)}
+                      />
+                    </div>
+                    <DetailGrid
+                      flush
+                      phone
+                      className={cn("-mr-2 -ml-3.5 border-t border-[var(--borde)]", firstErrMsg ? "border-b border-[var(--borde)]" : "-mb-3")}
+                      items={[
+                        {
+                          key: "type",
+                          label: t("forms:formEditor.questions.columns.type"),
+                          value: questionTypeSummary(q, t, format.formatEnum, format.formatInteger),
+                        },
+                        {
+                          key: "required",
+                          label: t("forms:formEditor.questions.columns.required"),
+                          value: format.formatBoolean(req),
+                        },
+                      ]}
+                    />
+                    {firstErrMsg ? (
+                      <p role="alert" className="text-[0.8125rem] text-[var(--peligro)]">
+                        {firstErrMsg}
+                      </p>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+        {dialogs}
+      </>
+    );
+  }
+
+  const gridCols = editable
+    ? "grid-cols-[2.5rem_minmax(0,1fr)_11.5rem_6.5rem_9.25rem]"
+    : "grid-cols-[2.5rem_minmax(0,1fr)_11.5rem_6.5rem_3.25rem]";
+
+  return (
+    <>
+      <section aria-labelledby={sectionHeadingId} className="overflow-hidden rounded-[0.75rem] border border-[var(--borde)] bg-[var(--superficie)]">
+        <header className="flex min-h-10 flex-wrap items-center gap-2 border-b border-[var(--borde-cab)] bg-[var(--cab)] py-1 pr-1.5 pl-4">
+          <h2 id={sectionHeadingId} className="mr-auto text-[0.8125rem] font-semibold text-[var(--t1)]">
+            {t("forms:formEditor.questions.section")}
+          </h2>
+          {editable ? (
+            <>
+              <Button type="button" size="sm" variant="outline" disabledReason={maxTitlesReason} onClick={addTitle}>
+                <Plus aria-hidden="true" className="size-3.5" />
+                {t("forms:formEditor.questions.addTitle")}
+              </Button>
+              <Button type="button" size="sm" variant="outline" disabledReason={maxQuestionsReason} onClick={addQuestion}>
+                <Plus aria-hidden="true" className="size-3.5" />
+                {t("forms:formEditor.questions.addQuestion")}
+              </Button>
+            </>
+          ) : null}
+        </header>
+
+        {listTopError ? (
+          <p role="alert" className="border-b border-[var(--borde)] bg-[var(--peligro-t)] px-4 py-2 text-[0.8125rem] text-[var(--peligro)]">
+            {listTopError}
+          </p>
+        ) : null}
+
+        {items.length === 0 ? (
+          <p className="px-4 py-8 text-center text-[0.875rem] font-semibold text-[var(--t1)]">
+            {t("forms:formEditor.questions.empty")}
+          </p>
+        ) : (
+          <div className="overflow-x-auto">
+            <div className="min-w-[36rem]">
+              <div
+                aria-hidden="true"
+                className={cn("grid items-center border-b border-[var(--borde)] bg-[var(--cab)] text-[0.78125rem] font-semibold text-[var(--t2)]", gridCols)}
+              >
+                <span className="px-2.5 py-2 text-right">{"#"}</span>
+                <span className="border-l border-[var(--borde)] px-3 py-2">{t("forms:formEditor.questions.columns.question")}</span>
+                <span className="border-l border-[var(--borde)] px-3 py-2">{t("forms:formEditor.questions.columns.type")}</span>
+                <span className="border-l border-[var(--borde)] px-3 py-2">{t("forms:formEditor.questions.columns.required")}</span>
+                <span className="border-l border-[var(--borde)] px-2.5 py-2 text-right">{t("forms:formEditor.questions.columns.actions")}</span>
+              </div>
+              <ul>
+                {indexed.map(({ item, listIndex, questionNumber, qIdx, tIdx }) => {
+                  const key = itemKeyOf(item);
+                  const isOpen = effectiveOpenKey === key;
+                  const name = itemDisplayName(item, t);
+                  const itemLocalErr = item.itemKind === "question" ? localErrors[key] : undefined;
+                  const itemServerErrs = item.itemKind === "question"
+                    ? serverErrors.filter((err) => err.list === "questions" && err.index === qIdx)
+                    : serverErrors.filter((err) => err.list === "titles" && err.index === tIdx);
+                  const hasRowError = Boolean(
+                    (itemLocalErr && Object.values(itemLocalErr).some(Boolean)) || itemServerErrs.length > 0,
+                  );
+
+                  if (item.itemKind === "title") {
+                    const titleErr = itemServerErrs[0]?.message;
+                    return (
+                      <li key={key} className="border-b border-[var(--borde)] last:border-b-0">
+                        <div className={cn("grid min-h-10 items-center bg-[var(--s2)] text-[0.8125rem]", gridCols)}>
+                          <span className="px-2.5 py-2" aria-hidden="true" />
+                          <span className="col-span-3 border-l border-[var(--borde)] px-3 py-2 font-semibold text-[var(--t1)] wrap-break-word">
+                            {item.title.text.trim() || <span className="text-[var(--t3)]">{t("forms:formEditor.questions.untitledSection")}</span>}
+                          </span>
+                          <span className="flex items-center justify-end gap-0.5 border-l border-[var(--borde)] px-2 py-1">
+                            <ItemActionButtons
+                              name={name}
+                              editable={editable}
+                              canViewReadOnly={false}
+                              canMoveUp={listIndex > 0}
+                              canMoveDown={listIndex < items.length - 1}
+                              expanded={isOpen}
+                              onMoveUp={() => moveItem(listIndex, -1)}
+                              onMoveDown={() => moveItem(listIndex, 1)}
+                              onEditOrView={() => setOpenKey(isOpen ? null : key)}
+                              onRemove={() => onChange(items.filter((_, i) => i !== listIndex))}
+                            />
+                          </span>
+                        </div>
+                        {isOpen ? (
+                          <div className="flex flex-col gap-3 border-t border-[var(--borde)] bg-[var(--superficie)] px-5 py-4">
+                            <TitleFieldsPanel
+                              title={item.title}
+                              editable={editable}
+                              error={titleErr}
+                              onChange={(nextTitle) => updateItemByKey(key, () => ({ itemKind: "title", title: nextTitle }))}
+                            />
+                            <div className="flex justify-end">
+                              <Button type="button" size="sm" variant="outline" onClick={() => setOpenKey(null)}>
+                                {t("forms:formEditor.questions.actions.done")}
+                              </Button>
+                            </div>
+                          </div>
+                        ) : null}
+                      </li>
+                    );
+                  }
+
+                  const q = item.question;
+                  const req = Boolean(toQuestionInput(q).required);
+                  return (
+                    <li key={key} className="border-b border-[var(--borde)] last:border-b-0">
+                      <div
+                        className={cn(
+                          "grid min-h-10 items-center text-[0.8125rem] even:bg-[var(--fila-alterna)]",
+                          isOpen && "bg-[var(--s2)]",
+                          hasRowError && !isOpen && "bg-[var(--peligro-t)]",
+                          gridCols,
+                        )}
+                      >
+                        <span className="px-2.5 py-2 text-right text-[var(--t2)] tabular-nums">
+                          {questionNumber != null ? format.formatInteger(questionNumber) : ""}
+                        </span>
+                        <span className={cn("min-w-0 border-l border-[var(--borde)] px-3 py-2 font-medium wrap-break-word", !q.label.trim() && "text-[var(--t3)]")}>
+                          {name}
+                        </span>
+                        <span className="min-w-0 border-l border-[var(--borde)] px-3 py-2 text-[var(--t2)] wrap-break-word">
+                          {questionTypeSummary(q, t, format.formatEnum, format.formatInteger)}
+                        </span>
+                        <span className="border-l border-[var(--borde)] px-3 py-2 text-[var(--t2)]">
+                          {format.formatBoolean(req)}
+                        </span>
+                        <span className="flex items-center justify-end gap-0.5 border-l border-[var(--borde)] px-2 py-1">
+                          <ItemActionButtons
+                            name={name}
+                            editable={editable}
+                            canViewReadOnly
+                            canMoveUp={listIndex > 0}
+                            canMoveDown={listIndex < items.length - 1}
+                            expanded={isOpen}
+                            onMoveUp={() => moveItem(listIndex, -1)}
+                            onMoveDown={() => moveItem(listIndex, 1)}
+                            onEditOrView={() => setOpenKey(isOpen ? null : key)}
+                            onRemove={() => setRemovingQuestionKey(key)}
+                          />
+                        </span>
+                      </div>
+                      {isOpen ? (
+                        <div className="flex flex-col gap-3.5 border-t border-[var(--borde)] bg-[var(--s2)]/45 px-5 py-4">
+                          <QuestionFieldsPanel
+                            question={q}
+                            editable={editable}
+                            includeCatalogKind={includeCatalogKind}
+                            localErrors={itemLocalErr}
+                            serverErrors={itemServerErrs}
+                            renderCatalogFields={renderCatalogFields}
+                            onChange={(nextQ) => updateItemByKey(key, () => ({ itemKind: "question", question: nextQ }))}
+                            onRequestKindChange={(nextKind) => handleRequestKindChange(q, nextKind, false)}
+                          />
+                          <div className="flex justify-end">
+                            <Button type="button" size="sm" variant="outline" onClick={() => setOpenKey(null)}>
+                              {t("forms:formEditor.questions.actions.done")}
+                            </Button>
+                          </div>
+                        </div>
+                      ) : null}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
+        )}
+      </section>
+      {dialogs}
+    </>
+  );
+}

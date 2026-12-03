@@ -1,0 +1,143 @@
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { useState } from "react";
+import { describe, expect, it } from "vitest";
+import { moduleComposition } from "@/app/moduleComposition";
+import { AppProviders } from "@/app/providers";
+import { createQueryClient } from "@/shared/api/queryClient";
+import { AppChromeProvider } from "@/shared/ui/app/AppChrome";
+import { choose } from "@/test/picker";
+import { asPhone, cardData } from "@/test/utils/phone";
+import { QuestionEditor } from "./QuestionEditor";
+import { splitEditorItems, type FormEditorItem } from "../lib/formDraft";
+
+function Harness({ initial, editable = true }: { initial: readonly FormEditorItem[]; editable?: boolean }) {
+  const [items, setItems] = useState<readonly FormEditorItem[]>(initial);
+  const split = splitEditorItems(items);
+  return (
+    <>
+      <QuestionEditor items={items} onChange={setItems} editable={editable} />
+      <output data-testid="starts">{JSON.stringify(split.titles.map((title) => ({ text: title.text, start: title.start })))}</output>
+    </>
+  );
+}
+
+function mountEditor(initial: readonly FormEditorItem[], { editable = true, phone = false } = {}) {
+  const client = createQueryClient({ queries: { retry: false } });
+  const content = <Harness initial={initial} editable={editable} />;
+  return {
+    user: userEvent.setup(),
+    ...render(
+      <AppProviders client={client} modules={moduleComposition}>
+        {phone ? (
+          <AppChromeProvider value={{ phone: true, parent: null, subtitle: null, hideBottomNav: () => {} }}>
+            {content}
+          </AppChromeProvider>
+        ) : (
+          content
+        )}
+      </AppProviders>,
+    ),
+  };
+}
+
+const savedItems: readonly FormEditorItem[] = [
+  {
+    itemKind: "question",
+    question: {
+      localKey: "q1",
+      fieldId: "f1",
+      kind: "ShortText",
+      catalogMultiple: false,
+      label: "Cliente",
+      help: "",
+      required: true,
+      maxLength: "",
+      decimals: "0",
+      minSelections: "1",
+      maxSelections: "3",
+      options: [],
+      catalogId: null,
+      catalogName: null,
+      presentation: null,
+    },
+  },
+  {
+    itemKind: "question",
+    question: {
+      localKey: "q2",
+      fieldId: "f2",
+      kind: "MultiChoice",
+      catalogMultiple: false,
+      label: "Fallas",
+      help: "",
+      required: true,
+      maxLength: "",
+      decimals: "0",
+      minSelections: "1",
+      maxSelections: "3",
+      options: [
+        { localKey: "o1", choiceId: "c1", label: "Frío" },
+        { localKey: "o2", choiceId: "c2", label: "Ruido" },
+      ],
+      catalogId: null,
+      catalogName: null,
+      presentation: null,
+    },
+  },
+];
+
+describe("QuestionEditor (E14 · F3)", () => {
+  it("abre una pregunta en el lugar en escritorio con sus cuatro columnas de datos (263, 285), pide confirmación al cambiar el tipo de una guardada y al quitarla, y calcula start en los títulos (88)", async () => {
+    const { user } = mountEditor(savedItems);
+
+    expect(await screen.findByText("Elegir varias, hasta 3")).toBeVisible();
+
+    await user.click(screen.getByRole("button", { name: "Agregar título" }));
+    const titleInput = screen.getByRole("textbox", { name: /^Título/ });
+    await user.type(titleInput, "Cierre");
+    await user.click(screen.getByRole("button", { name: "Listo" }));
+    expect(screen.getByTestId("starts")).toHaveTextContent('[{"text":"Cierre","start":2}]');
+
+    await user.click(screen.getByRole("button", { name: "Subir Cierre" }));
+    expect(screen.getByTestId("starts")).toHaveTextContent('[{"text":"Cierre","start":1}]');
+
+    await user.click(screen.getByRole("button", { name: "Editar Cliente" }));
+    await choose(user, "Tipo de respuesta", "Fecha");
+    const changeDialog = await screen.findByRole("dialog", { name: "¿Cambiar el tipo de respuesta?" });
+    expect(within(changeDialog).getByText(/Esta será una pregunta nueva/)).toBeVisible();
+    await user.click(within(changeDialog).getByRole("button", { name: "Cambiar tipo" }));
+    await user.click(screen.getByRole("button", { name: "Listo" }));
+    expect(screen.getByText("Fecha")).toBeVisible();
+
+    await user.click(screen.getByRole("button", { name: "Quitar Fallas" }));
+    const removeDialog = await screen.findByRole("dialog", { name: "¿Quitar la pregunta?" });
+    await user.click(within(removeDialog).getByRole("button", { name: "Quitar pregunta" }));
+    expect(screen.queryByText("Fallas")).not.toBeInTheDocument();
+    expect(screen.getByTestId("starts")).toHaveTextContent('[{"text":"Cierre","start":1}]');
+  });
+
+  it("en el teléfono muestra tarjetas con DetailGrid y edita en hoja inferior con botones fijos abajo", async () => {
+    const restore = asPhone();
+    try {
+      const { user, container } = mountEditor(savedItems, { phone: true });
+      expect(await screen.findByText("Elegir varias, hasta 3")).toBeVisible();
+      const cards = [...container.querySelectorAll("li")];
+      expect(cards.length).toBe(2);
+      expect(cardData(cards[1]!)).toEqual([
+        ["Tipo", "Elegir varias, hasta 3"],
+        ["Obligatoria", "Sí"],
+      ]);
+
+      await user.click(screen.getByRole("button", { name: "Editar Cliente" }));
+      const sheet = await screen.findByRole("dialog", { name: "Editar pregunta" });
+      const labelInput = within(sheet).getByRole("textbox", { name: /^Pregunta/ });
+      await user.clear(labelInput);
+      await user.type(labelInput, "Razón social");
+      await user.click(within(sheet).getByRole("button", { name: "Listo" }));
+      expect(screen.getByText("Razón social")).toBeVisible();
+    } finally {
+      restore();
+    }
+  });
+});

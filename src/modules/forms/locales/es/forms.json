@@ -50,6 +50,137 @@
       "design": "Diseño"
     }
   },
+  "formEditor": {
+    "section": "El formulario",
+    "defaultSubmitLabel": "Enviar",
+    "discard": "Descartar",
+    "save": "Guardar cambios",
+    "create": "Guardar borrador",
+    "saved": "Guardamos los cambios de {{name}}.",
+    "created": "Creamos el formulario.",
+    "notSaved": "No pudimos guardar los cambios. Lo escrito se conserva.",
+    "fields": {
+      "name": "Nombre",
+      "submitLabel": "Texto del botón final",
+      "prefix": "Prefijo de numeración",
+      "prefixHelpNew": "Si lo dejás vacío, sugerimos uno libre con el nombre. Se bloquea al publicar la primera versión.",
+      "prefixHelpLocked": "No cambia después de publicar la primera versión.",
+      "audience": "Para quién es"
+    },
+    "discardDialog": {
+      "title": "¿Descartar los cambios?",
+      "description": "Se vuelve a lo guardado actualmente.",
+      "confirm": "Descartar cambios"
+    },
+    "questions": {
+      "section": "Preguntas",
+      "addQuestion": "Agregar pregunta",
+      "addTitle": "Agregar título",
+      "empty": "Todavía no agregaste preguntas.",
+      "untitled": "Pregunta sin texto",
+      "untitledSection": "Título sin texto",
+      "maxQuestions": "Llegó a {{max}} preguntas, el máximo de un formulario.",
+      "maxTitles": "Llegó a {{max}} títulos, el máximo de un formulario.",
+      "columns": {
+        "question": "Pregunta",
+        "type": "Tipo",
+        "required": "Obligatoria",
+        "actions": "Acciones"
+      },
+      "types": {
+        "multiUpTo": "Elegir varias, hasta {{n}}"
+      },
+      "actions": {
+        "up": "Subir {{name}}",
+        "down": "Bajar {{name}}",
+        "edit": "Editar {{name}}",
+        "view": "Ver pregunta {{name}}",
+        "remove": "Quitar {{name}}",
+        "done": "Listo"
+      },
+      "sheet": {
+        "editQuestion": "Editar pregunta",
+        "viewQuestion": "Pregunta",
+        "editTitle": "Editar título"
+      },
+      "fields": {
+        "label": "Pregunta",
+        "type": "Tipo de respuesta",
+        "help": "Ayuda para quien lo recibe",
+        "helpPlaceholder": "Opcional",
+        "required": "Obligatoria",
+        "maxLength": "Largo máximo",
+        "maxLengthPlaceholder": "Sin tope",
+        "decimals": "Decimales",
+        "howMany": "Cuántas puede elegir",
+        "howManyHelp": "Con un mínimo de 1 o más, es obligatoria. WhatsApp muestra hasta 20 opciones.",
+        "min": "Mínimo",
+        "max": "Máximo",
+        "options": "Opciones",
+        "optionLabel": "Opción {{n}}",
+        "optionPlaceholder": "Texto de la opción",
+        "addOption": "Agregar opción",
+        "maxOptions": "Llegó a {{max}} opciones, el máximo de este tipo.",
+        "optionUp": "Subir la opción {{name}}",
+        "optionDown": "Bajar la opción {{name}}",
+        "optionRemove": "Quitar la opción {{name}}",
+        "sectionTitle": "Título"
+      },
+      "removeDialog": {
+        "title": "¿Quitar la pregunta?",
+        "description": "Dejará de pedirse en el borrador. Las respuestas anteriores se conservan.",
+        "confirm": "Quitar pregunta"
+      },
+      "changeTypeDialog": {
+        "title": "¿Cambiar el tipo de respuesta?",
+        "description": "Esta será una pregunta nueva. Las respuestas anteriores conservan el tipo original.",
+        "confirm": "Cambiar tipo"
+      }
+    },
+    "catalogQuestion": {
+      "typeSingle": "Elegir de un catálogo",
+      "typeMultiUpTo": "Elegir de un catálogo, varias, hasta {{n}}"
+    },
+    "preview": {
+      "optional": "opcional",
+      "chooseDate": "Elegí una fecha",
+      "chooseOption": "Elegí una opción",
+      "chooseOptions": "Elegí opciones",
+      "chooseUpTo": "Elegí hasta {{n}}",
+      "wholeNumber": "Número entero",
+      "decimalNumber_one": "Número, hasta {{n}} decimal",
+      "decimalNumber_other": "Número, hasta {{n}} decimales"
+    },
+    "conflict": {
+      "banner": "Otra persona cambió esto mientras lo editabas.",
+      "review": "Revisar",
+      "reviewPhone": "Revisar los cambios",
+      "title": "Revisar los cambios",
+      "byPerson": "{{name}} guardó este formulario el {{date}}.",
+      "bySomeone": "Otra persona guardó este formulario el {{date}}.",
+      "what": "Qué cambió",
+      "field": "Dato",
+      "saved": "Guardado actualmente",
+      "yours": "Mis cambios",
+      "removed": "Quitada",
+      "optionCannotKeep": "No se puede conservar: la opción ya no está en lo guardado.",
+      "useSaved": "Usar lo guardado",
+      "keepMine": "Conservar mis cambios",
+      "newQuestion": "Pregunta nueva",
+      "newTitle": "Título nuevo",
+      "sectionTitle": "Título «{{text}}»"
+    },
+    "errors": {
+      "nameRequired": "Escribí el nombre del formulario.",
+      "prefixRequired": "Escribí el prefijo de numeración.",
+      "prefixInvalid": "Empezá con una letra mayúscula y usá solo letras A-Z o números.",
+      "maxLengthRange": "Escribí un entero de 1 a {{max}}.",
+      "decimalsRange": "Escribí un entero de 0 a {{max}}.",
+      "minRange": "Escribí un entero de 0 a {{max}}.",
+      "maxRange": "Escribí un entero de 1 a {{max}}.",
+      "minGreaterThanMax": "El mínimo no puede ser mayor que el máximo."
+    }
+  },
   "catalogs": {
     "new": "Nuevo catálogo",
     "summaryTotal_one": "{{n}} catálogo",
