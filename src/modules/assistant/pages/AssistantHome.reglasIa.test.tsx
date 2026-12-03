@@ -119,7 +119,7 @@ describe("las reglas de toda la IA en el Inicio", () => {
     await waitFor(() => expect(send).toBeEnabled());
     await app.user.click(send);
 
-    const card = await screen.findByRole("group", { name: "Invitación de usuario" });
+    const card = await screen.findByRole("group", { name: /^Invitación de usuario/ });
     await waitFor(() => expect(card).toHaveTextContent("ana@delta.ejemplo.com"));
     expect(screen.getByRole("textbox", { name: "Tu consulta" })).toHaveAttribute("placeholder", "Pedí un cambio o hacé otra consulta…");
     releaseReconcile();

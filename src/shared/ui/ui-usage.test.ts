@@ -49,9 +49,16 @@ function violations(relative: string, rawSource: string): string[] {
     found.push("createPortal fuera de shared/ui: lo que se abre encima es `Dialog`, `Sheet` o un menú de shared/ui");
   }
   if (!normalized.endsWith(".tsx")) return found;
-  for (const match of source.matchAll(/<(table|select|dialog)\b/g)) {
+  for (const match of source.matchAll(/<(table|select|dialog|dl)\b/g)) {
     if (rawElementAllowed.get(normalized) === match[1]) continue;
-    found.push(`<${match[1]}> a mano: va ${match[1] === "table" ? "`DataTable` o `List`" : match[1] === "select" ? "`Picker` o un campo de shared/ui/fields" : "`Dialog` o `ConfirmDialog`"}`);
+    const replacement = match[1] === "table"
+      ? "`DataTable` o `List`"
+      : match[1] === "select"
+        ? "`Picker` o un campo de shared/ui/fields"
+        : match[1] === "dl"
+          ? "`DetailGrid` de shared/ui (decisión 291)"
+          : "`Dialog` o `ConfirmDialog`";
+    found.push(`<${match[1]}> a mano: va ${replacement}`);
   }
   for (const match of source.matchAll(/\brole=\{?["'](?:alert)?dialog["']/g)) {
     // Solo un elemento del HTML (`<div role="dialog">`): una pieza de shared/ui (`<DialogContent role="alertdialog">`) puede
@@ -81,6 +88,7 @@ describe("pantallas armadas solo con piezas de shared/ui", () => {
     expect(violations("modules/assistant/lib/selectors.ts", "const dialog = '<div role=\"dialog\">';")).toEqual([]);
     expect(violations("modules/whatsapp/bot/Pick.tsx", "<select value={value}>")).not.toEqual([]);
     expect(violations("areas/platform/legal/Confirm.tsx", "<dialog open>")).not.toEqual([]);
+    expect(violations("areas/public/auth/pages/InvitationPage.tsx", "<dl><dt>Rol</dt><dd>Ventas</dd></dl>")).not.toEqual([]);
     expect(violations("modules/assistant/components/AssistantMarkdown.tsx", "table: ({ children }) => <table>{children}</table>")).toEqual([]);
     expect(violations("areas/business/users/Menu.tsx", '<div className="fixed" role="dialog" aria-modal="true">')).not.toEqual([]);
     expect(violations("areas/business/users/Menu.tsx", "<section role={\"alertdialog\"}>")).not.toEqual([]);

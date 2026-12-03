@@ -193,12 +193,12 @@ export function ImportReview({ imp, valueType, fields = [] }: { imp: CatalogImpo
         </div>
       </div> : null}
       {review && lists ? <>
-        <div className="-mx-5 -mt-4 -mb-5"><DetailGrid items={[
+        <DetailGrid flush className={cn("-mx-5 border-b border-[var(--borde)]", failureText ? "border-t border-[var(--borde)]" : "-mt-3")} items={[
           ...(subject.fileName ? [{ key: "file", label: t("forms:catalog.import.file"), value: subject.fileName }] : []),
           ...(review.sheetName ? [{ key: "sheet", label: t("forms:catalog.import.sheet"), value: review.sheetName }] : []),
           { key: "read", label: t("forms:catalog.import.rowsRead"), value: format.formatInteger(review.rowsRead) },
           { key: "unchanged", label: t("forms:catalog.import.unchanged"), value: format.formatInteger(review.unchanged) },
-        ]} /></div>
+        ]} />
         <Tabs value={imp.tab} onValueChange={(next) => imp.chooseTab(next as ImportListTab)} className="gap-2.5">
           <TabsList aria-label={t("forms:catalog.import.lists")} className="h-9 gap-1 border-b border-[var(--borde)]">
             {importListTabs.map((key) => <TabsTrigger key={key} value={key} disabled={refreshing} className="h-9 px-3 text-[0.8125rem]">

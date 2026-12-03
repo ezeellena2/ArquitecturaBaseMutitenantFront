@@ -118,9 +118,9 @@ async function mount(proposal: AssistantProposalResponse, options: { language?: 
   return { ...result, client, rerender: (message: MessageProposal) => result.rerender(view(message)) };
 }
 
-// La tarjeta ya leída: mientras carga ocupa su lugar con el mismo nombre y el aro.
+// La tarjeta ya leída: mientras carga ocupa su lugar con el nombre de la acción y el aro; leída, suma el sujeto («: …»).
 const card = (name: string) => waitFor(() => {
-  const found = screen.getByRole("group", { name });
+  const found = screen.getByRole("group", { name: new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(: |$)`) });
   expect(within(found).queryByRole("status")).toBeNull();
   return found;
 });
@@ -128,17 +128,19 @@ const card = (name: string) => waitFor(() => {
 afterEach(() => resetHttpClient());
 
 describe("AssistantActionCard", () => {
-  it("nueva: cada dato con su nombre leído del servidor y el botón de la acción, sin ids", async () => {
+  it("nueva: el sujeto en la banda, los demás datos en DetailGrid, el botón en la banda y el pie al cierre, sin ids", async () => {
     const app = await mount(invite());
     const found = await card("Invitación de usuario");
 
+    expect(found).toHaveAttribute("aria-label", "Invitación de usuario: ana.lopez@delta.ejemplo.com");
+    expect(within(found).getByText("ana.lopez@delta.ejemplo.com")).toBeVisible();
     expect(cardData(found)).toEqual([
-      ["Correo", "ana.lopez@delta.ejemplo.com"],
       ["Roles de la organización", "Ventas"],
       ["Empresa", "Delta S.A."],
       ["Roles en la empresa", "Solo lectura"],
     ]);
     expect(within(found).getByRole("link", { name: "Revisar e invitar" })).toBeVisible();
+    expect(found.querySelector("[data-slot=action-card-footer]")).not.toBeNull();
     expect(found.textContent).not.toMatch(/r-1|co-1|cr-1/);
     expect(await axe(app.container)).toHaveNoViolations();
   });
@@ -153,8 +155,8 @@ describe("AssistantActionCard", () => {
     }));
     const found = await card("Invitación de usuario");
 
+    expect(within(found).getByText("ana.lopez@delta.ejemplo.com")).toBeVisible();
     expect(cardData(found)).toEqual([
-      ["Correo", "ana.lopez@delta.ejemplo.com"],
       ["Roles de la organización", "VentasRevisá"],
       ["Motivo", "Hay más de una opción parecida."],
       ["Empresa", "Delta S.A.Revisá"],
@@ -163,7 +165,7 @@ describe("AssistantActionCard", () => {
     expect(await axe(app.container)).toHaveNoViolations();
   });
 
-  it("un correo se parte después de la @ y antes de un punto del dominio, nunca en cualquier letra, también plegado", async () => {
+  it("un correo se parte después de la @ y antes de un punto del dominio, nunca en cualquier letra, también reemplazada", async () => {
     const app = await mount(removeUser());
     const found = await card("Quitar de la organización");
     const mail = [...found.querySelectorAll("dd")].find((dd) => dd.textContent === "martin.paz@delta.ejemplo.com");
@@ -198,40 +200,41 @@ describe("AssistantActionCard", () => {
     expect(screen.queryByRole("alert")).toBeNull();
   });
 
-  it("editar: lo que se suma y lo que se quita, cada uno en su renglón, con la persona de ahora", async () => {
+  it("editar: lo que se suma y lo que se quita, cada uno en su renglón, con la persona en la banda", async () => {
     await mount(editUser());
     const found = await card("Cambio de roles");
 
+    expect(found).toHaveAttribute("aria-label", "Cambio de roles: Tomás Acosta");
     expect(cardData(found)).toEqual([
-      ["Persona", "Tomás Acosta"],
       ["Se suma en la organización", "Ventas"],
       ["Se quita en la organización", "Recursos humanos"],
     ]);
     expect(within(found).getByRole("link", { name: "Revisar cambios" })).toHaveAttribute("data-variant", "default");
   });
 
-  it("quitar: la persona con su correo, que la distingue de otra con su nombre; editar nombra solo a la persona", async () => {
+  it("quitar: la persona en la banda y su correo en DetailGrid; editar nombra solo a la persona", async () => {
     const app = await mount(removeUser());
     const found = await card("Quitar de la organización");
 
+    expect(found).toHaveAttribute("aria-label", "Quitar de la organización: Martín Paz");
     expect(cardData(found)).toEqual([
-      ["Persona", "Martín Paz"],
       ["Correo", "martin.paz@delta.ejemplo.com"],
     ]);
     expect(await axe(app.container)).toHaveNoViolations();
     app.unmount();
 
     await mount(editUser({ target: { id: "m-1", label: "Tomás Acosta", version: 3, detail: "tomas.acosta@delta.ejemplo.com" } }));
-    expect(cardData(await card("Cambio de roles"))[0]).toEqual(["Persona", "Tomás Acosta"]);
+    const edited = await card("Cambio de roles");
+    expect(edited).toHaveAttribute("aria-label", "Cambio de roles: Tomás Acosta");
     expect(screen.queryByText("tomas.acosta@delta.ejemplo.com")).toBeNull();
   });
 
-  it("crear un rol: varios permisos en un renglón, y el alcance con su nombre", async () => {
+  it("crear un rol: el nombre en la banda, varios permisos en un renglón y el alcance con su nombre", async () => {
     await mount(createRole());
     const found = await card("Rol nuevo");
 
+    expect(found).toHaveAttribute("aria-label", "Rol nuevo: Coordinación");
     expect(cardData(found)).toEqual([
-      ["Nombre", "Coordinación"],
       ["Descripción", "Coordina a las personas de cada equipo."],
       ["Vale en", "Toda la organización"],
       ["Permisos", "Administrar usuarios,Ver empresas"],
@@ -249,11 +252,17 @@ describe("AssistantActionCard", () => {
     expect(await axe(app.container)).toHaveNoViolations();
   });
 
-  it("reemplazada: plegada, con lo que nombra y sin botón", async () => {
+  it("reemplazada: conserva sus datos en DetailGrid, sin botón y con el estado en el pie", async () => {
     await mount(invite({ state: "replaced" }));
     const found = await card("Invitación de usuario");
 
-    expect(found).toHaveTextContent("Invitación de usuarioana.lopez@delta.ejemplo.comReemplazada");
+    expect(found).toHaveAttribute("aria-label", "Invitación de usuario: ana.lopez@delta.ejemplo.com");
+    expect(cardData(found)).toEqual([
+      ["Roles de la organización", "Ventas"],
+      ["Empresa", "Delta S.A."],
+      ["Roles en la empresa", "Solo lectura"],
+    ]);
+    expect(found.querySelector("[data-slot=action-card-footer]")).toHaveTextContent("Reemplazada");
     expect(within(found).queryByRole("link")).toBeNull();
   });
 
@@ -263,12 +272,17 @@ describe("AssistantActionCard", () => {
     [editUser({ state: "unavailable", unavailableReason: "subject", target: null }), "Cambio de roles", "La cuenta de esa persona se dio de baja."],
     [createRole({ state: "unavailable", unavailableReason: "version" }), "Rol nuevo", "Es de una versión anterior. Pedila de nuevo."],
     [removeRole({ state: "unavailable", unavailableReason: "module" }), "Baja de rol", "Esa función ya no está habilitada en tu organización."],
-  ])("ya no disponible, con su motivo: %#", async (proposal, name, reason) => {
+  ])("ya no disponible, con su motivo en el pie: %#", async (proposal, name, reason) => {
     const app = await mount(proposal);
     const found = await card(name);
 
-    expect(found).toHaveTextContent("Ya no disponible");
-    expect(found).toHaveTextContent(reason);
+    const footer = found.querySelector("[data-slot=action-card-footer]");
+    expect(footer).toHaveTextContent("Ya no disponible");
+    expect(footer).toHaveTextContent(reason);
+    if (proposal.unavailableReason === "version") {
+      expect(found).toHaveAttribute("aria-label", "Rol nuevo");
+      expect(cardData(found)).toEqual([]);
+    }
     expect(within(found).queryByRole("link")).toBeNull();
     expect(await axe(app.container)).toHaveNoViolations();
   });
@@ -277,28 +291,28 @@ describe("AssistantActionCard", () => {
     [invite({ state: "applied" }), "Invitación de usuario", "Invitación enviada", "Ver en Usuarios", "/org/usuarios"],
     [editUser({ state: "applied" }), "Cambio de roles", "Roles cambiados", "Ver la ficha", "/org/usuarios/m-1"],
     [createRole({ state: "applied", appliedLocation: "/org/roles/role-7" }), "Rol nuevo", "Rol creado", "Ver el rol", "/org/roles/role-7"],
-  ])("aplicada: se pliega con el enlace a lo hecho: %#", async (proposal, name, tag, link, to) => {
+  ])("aplicada: el estado en el pie y el botón secundario a lo hecho en la banda: %#", async (proposal, name, tag, link, to) => {
     const app = await mount(proposal);
     const found = await card(name);
 
-    expect(found).toHaveTextContent(tag);
+    expect(found.querySelector("[data-slot=action-card-footer]")).toHaveTextContent(tag);
     expect(within(found).getByRole("link", { name: link })).toHaveAttribute("href", to);
     expect(await axe(app.container)).toHaveNoViolations();
   });
 
-  it("aplicada sin nada que ver (quitar) se pliega sin enlace", async () => {
+  it("aplicada sin nada que ver (quitar) muestra el pie sin botón", async () => {
     await mount(removeUser({ state: "applied", target: null }));
     const found = await card("Quitar de la organización");
 
-    expect(found).toHaveTextContent("Quitado");
+    expect(found.querySelector("[data-slot=action-card-footer]")).toHaveTextContent("Quitado");
     expect(within(found).queryByRole("link")).toBeNull();
   });
 
-  it("sin confirmar: plegada, con el enlace al listado para revisarlo", async () => {
+  it("sin confirmar: el estado en el pie y el botón al listado en la banda", async () => {
     const app = await mount(invite({ state: "unconfirmed" }));
     const found = await card("Invitación de usuario");
 
-    expect(found).toHaveTextContent("Sin confirmar");
+    expect(found.querySelector("[data-slot=action-card-footer]")).toHaveTextContent("Sin confirmar");
     expect(within(found).getByRole("link", { name: "Revisar en Usuarios" })).toHaveAttribute("href", "/org/usuarios");
     expect(await axe(app.container)).toHaveNoViolations();
   });
@@ -312,7 +326,7 @@ describe("AssistantActionCard", () => {
     state = "replaced";
     app.rerender({ id: "p-1", kind: "action", action: "users.invite", version: 1, state: "replaced" });
 
-    await waitFor(() => expect(screen.getByRole("group", { name: "Invitación de usuario" })).toHaveTextContent("Reemplazada"));
+    await waitFor(() => expect(screen.getByRole("group", { name: "Invitación de usuario: ana.lopez@delta.ejemplo.com" })).toHaveTextContent("Reemplazada"));
   });
 
   it("con el teclado, el botón de una página lleva a la pantalla de la acción con ?proposal", async () => {
@@ -348,20 +362,21 @@ describe("AssistantActionCard", () => {
     await mount(invite(), { registry: [] });
     const found = await card("Invitación de usuario");
 
-    expect(cardData(found)).toHaveLength(4);
+    expect(cardData(found)).toHaveLength(3);
     expect(within(found).queryByRole("link")).toBeNull();
   });
 
-  it("en el teléfono, el botón va abajo, entero", async () => {
+  it("en el teléfono, el botón va en la banda con alto de 44, los datos en 2fr/3fr y el pie al cierre", async () => {
     const restore = asPhone();
     try {
       const app = await mount(invite());
       const found = await card("Invitación de usuario");
       const link = within(found).getByRole("link", { name: "Revisar e invitar" });
 
-      expect(found.lastElementChild).toContainElement(link);
+      expect(found.firstElementChild).toContainElement(link);
       expect(link).toHaveAttribute("data-size", "lg");
-      expect(link.className).toContain("w-full");
+      expect(found.querySelector("dl")).toHaveClass("grid-cols-[minmax(min-content,2fr)_3fr]");
+      expect(found.lastElementChild).toHaveAttribute("data-slot", "action-card-footer");
       expect(await axe(app.container)).toHaveNoViolations();
     } finally {
       restore();

@@ -16,6 +16,7 @@ import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Banner } from "@/shared/ui/Banner";
 import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { Dialog, DialogBody, DialogContent, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { FormField } from "@/shared/ui/FormField";
@@ -279,11 +280,16 @@ function LoadedCatalogEditor({ id, targets }: { id: string; targets: CatalogProp
       <CatalogColumns phone={phone} options={presentationView.options} filters={filters} editable={editable}
         below={manual ? <CatalogPresentation editor={editor} editable={editable} issues={saved.presentationIssues ?? noIssues} example={presentationView.example} /> : undefined}>
         <Section title={t("forms:catalog.section")} phone="loose">
+          {/* Uno con filtros es siempre de texto: dice solo de dónde salen en la compu (FRM-Catalogo-Filtros); en el teléfono no va (M-FRM-Catalogo-Filtros y M-FRM-Catalogo-Contactos). */}
+          {!phone ? <DetailGrid flush className="border-b border-[var(--borde)]" items={[
+            { key: "source", label: t("forms:catalogs.columns.source"), value: format.formatEnum("FormCatalogSource", saved.source) },
+            ...(manual ? [{ key: "valueType", label: t("forms:catalogs.columns.valueType"), value: format.formatEnum("FormCatalogValueType", saved.valueType) }] : []),
+          ]} /> : null}
           <SectionFields className="grid gap-3.5">
-            {/* Uno con filtros es siempre de texto: dice solo de dónde salen en la compu (FRM-Catalogo-Filtros); en el teléfono no va (M-FRM-Catalogo-Filtros y M-FRM-Catalogo-Contactos). */}
-            {manual || !phone
-              ? <p className="text-[0.8125rem] text-[var(--t2)]">{manual ? `${format.formatEnum("FormCatalogSource", saved.source)} · ${format.formatEnum("FormCatalogValueType", saved.valueType)}` : format.formatEnum("FormCatalogSource", saved.source)}</p>
-              : null}
+            {phone && manual ? <DetailGrid phone items={[
+              { key: "source", label: t("forms:catalogs.columns.source"), value: format.formatEnum("FormCatalogSource", saved.source) },
+              { key: "valueType", label: t("forms:catalogs.columns.valueType"), value: format.formatEnum("FormCatalogValueType", saved.valueType) },
+            ]} /> : null}
             {editable ? <>
               <FormField label={t("forms:catalog.fields.name")} required error={editor.nameError}>
                 <Input value={editor.name} maxLength={catalogLimits.name} onChange={(event) => editor.setName(event.target.value)} autoComplete="off" />

@@ -1,7 +1,7 @@
 import { CircleAlert } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
-import { SettingsItem } from "@/shared/ui/app/SettingsGroup";
+import { DetailGrid, type DetailGridItem } from "@/shared/ui/DetailGrid";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { SparkleIcon } from "@/shared/ui/icons";
 import { Section } from "@/shared/ui/Section";
@@ -67,17 +67,14 @@ export function AssistantProposalChangesSection({ rows }: { rows: readonly Assis
   const shown = rows.filter((row) => row.added.length > 0 || (row.changed?.length ?? 0) > 0 || row.removed.length > 0);
   if (shown.length === 0) return null;
   const title = t("assistantProposal.changes.title");
-  if (phone) return <Section title={title}>
-    <ul className="m-0 list-none p-0">
-      {shown.flatMap((row) => [
-        row.added.length ? <SettingsItem key={`${row.key}:added`} title={row.whereIn ? t("assistantProposal.changes.addedIn", { where: row.whereIn }) : t("assistantProposal.changes.added")}
-          detail={<Names items={row.added} />} /> : null,
-        row.changed?.length ? <SettingsItem key={`${row.key}:changed`} title={t("assistantProposal.changes.changed")} detail={<Names items={row.changed} />} /> : null,
-        row.removed.length ? <SettingsItem key={`${row.key}:removed`} title={row.whereIn ? t("assistantProposal.changes.removedIn", { where: row.whereIn }) : t("assistantProposal.changes.removed")}
-          detail={<Names items={row.removed} />} /> : null,
-      ])}
-    </ul>
-  </Section>;
+  if (phone) {
+    const items = shown.flatMap((row): DetailGridItem[] => [
+      ...(row.added.length ? [{ key: `${row.key}:added`, label: row.whereIn ? t("assistantProposal.changes.addedIn", { where: row.whereIn }) : t("assistantProposal.changes.added"), value: <Names items={row.added} /> }] : []),
+      ...(row.changed?.length ? [{ key: `${row.key}:changed`, label: t("assistantProposal.changes.changed"), value: <Names items={row.changed} /> }] : []),
+      ...(row.removed.length ? [{ key: `${row.key}:removed`, label: row.whereIn ? t("assistantProposal.changes.removedIn", { where: row.whereIn }) : t("assistantProposal.changes.removed"), value: <Names items={row.removed} /> }] : []),
+    ]);
+    return <Section title={title}><DetailGrid flush phone items={items} /></Section>;
+  }
   const where = shown.some((row) => row.where !== undefined);
   const changed = shown.some((row) => row.changed !== undefined);
   // .acc-tabla: 220 para «Dónde» y el resto en partes iguales; la cabecera arena, con las líneas de las tablas.

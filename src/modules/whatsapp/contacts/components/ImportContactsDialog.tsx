@@ -149,5 +149,5 @@ function ImportPreview({ preview, phone }: { preview: WhatsAppImportPreviewRespo
     { key: "rejected", label: t("contacts.import.rejected"), value: <span className="font-semibold text-[var(--peligro)]">{t("contacts.import.rejectedRows", countOf(format, preview.rejected.totalCount))}</span> },
     ...preview.rejected.items.map((rejection) => ({ key: `row-${rejection.row}`, label: t("contacts.import.row", { row: rejection.row }), value: rejection.reason })),
   ];
-  return <div className="-mx-5 -mb-4 md:-mb-5"><DetailGrid items={items} phone={phone} /></div>;
+  return <DetailGrid items={items} phone={phone} />;
 }

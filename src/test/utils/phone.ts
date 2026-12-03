@@ -9,7 +9,12 @@ export function asPhone(): () => void {
   return () => vi.unstubAllGlobals();
 }
 
-/// Los datos de una tarjeta del teléfono (`ListCard`, 263): cada nombre con su valor, en el orden en que se ven.
+/// Los datos de una tarjeta o ficha (`DetailGrid`, 263 y 291): cada nombre con su valor, en el orden en que se ven.
 export function cardData(card: HTMLElement): [string, string][] {
+  const terms = [...card.querySelectorAll("dl > dt")];
+  if (terms.length > 0) {
+    const values = [...card.querySelectorAll("dl > dd")];
+    return terms.map((term, index) => [term.textContent ?? "", values[index]?.textContent ?? ""]);
+  }
   return [...card.querySelectorAll("dl > div")].map((item) => [item.querySelector("dt")?.textContent ?? "", item.querySelector("dd")?.textContent ?? ""]);
 }

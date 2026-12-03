@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useFormat } from "@/shared/format/useFormat";
 import { cn } from "@/shared/lib/utils";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { IconButton } from "@/shared/ui/IconButton";
 import { AlertTriangleIcon } from "@/shared/ui/icons";
@@ -74,7 +75,7 @@ export function DesktopFieldsList({ list, selectedKey, readOnly, labelledBy, onS
   </ul>;
 }
 
-/** La lista del teléfono: cada campo con su número, su nombre y su tipo debajo; tocarlo abre el campo. */
+/** La lista del teléfono (M-FRM-Catalogo-Campos, 291): cada campo con su número, su nombre y su tipo en `DetailGrid`; tocarlo abre el campo. */
 export function PhoneFieldsList({ list, labelledBy, onSelect }: {
   list: readonly CatalogFieldDraft[];
   labelledBy: string;
@@ -83,16 +84,14 @@ export function PhoneFieldsList({ list, labelledBy, onSelect }: {
   const { t } = useTranslation("forms");
   const format = useFormat();
   return <ul aria-labelledby={labelledBy} className="border-t border-[var(--borde)]">
-    {list.map((field) => <li key={field.localKey} className="border-b border-[var(--borde)]">
-      <button type="button" onClick={() => onSelect(field.localKey)} className="flex w-full items-start gap-2 px-4 py-3 text-left text-[0.90625rem] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--foco)]">
+    {list.map((field) => <li key={field.localKey} className="relative flex flex-col gap-2 border-b border-[var(--borde)] px-4 py-3">
+      <button type="button" onClick={() => onSelect(field.localKey)} className="flex w-full items-center gap-2 text-left text-[0.90625rem] after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-[var(--foco)]">
         <span className="w-6 shrink-0 text-[var(--t3)] tabular-nums"><FieldNumber field={field} list={list} /></span>
-        <span className="flex min-w-0 flex-1 flex-col gap-1">
-          <span className="flex items-center gap-1.5"><FieldNameText field={field} /><NewBadge field={field} /><ErrorMark field={field} /></span>
-          <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-2 text-[0.8125rem]">
-            <div className="contents"><dt className="text-[var(--t3)]">{t("forms:catalog.fieldsDialog.labels.type")}</dt><dd>{format.formatEnum("FormCatalogFieldType", field.type)}</dd></div>
-          </dl>
-        </span>
+        <FieldNameText field={field} /><NewBadge field={field} /><ErrorMark field={field} />
       </button>
+      <DetailGrid flush phone className="-mx-4 -mb-3 border-t border-[var(--borde)]" items={[
+        { key: "type", label: t("forms:catalog.fieldsDialog.labels.type"), value: format.formatEnum("FormCatalogFieldType", field.type) },
+      ]} />
     </li>)}
   </ul>;
 }

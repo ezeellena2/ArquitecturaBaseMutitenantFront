@@ -59,7 +59,9 @@ beforeEach(() => serve());
 describe("CatalogEditorPage (FRM-Catalogo)", () => {
   it("abre con «El catálogo», la vista previa y la tabla editable, sin cambios para guardar y sin problemas de accesibilidad", async () => {
     const { container } = await openEditor();
-    expect(screen.getByText("Escritas a mano · Texto")).toBeInTheDocument();
+    const catalogSection = screen.getByRole("region", { name: "El catálogo" });
+    expect(within(catalogSection).getAllByRole("term").map((term) => term.textContent)).toEqual(["De dónde salen", "Tipo de valor"]);
+    expect(within(catalogSection).getAllByRole("definition").map((value) => value.textContent)).toEqual(["Escritas a mano", "Texto"]);
     expect(textbox("Texto de Seguimiento")).toHaveValue("Seguimiento");
     expect(screen.getByRole("group", { name: "Cómo se elige" })).toBeInTheDocument();
     expect(saveButton()).toBeDisabled();

@@ -15,6 +15,7 @@ import { AuthStatus } from "../components/AuthStatus";
 import { Avatar } from "@/shared/ui/Avatar";
 import { Banner } from "@/shared/ui/Banner";
 import { Button } from "@/shared/ui/button";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { DateText } from "@/shared/ui/format/DateText";
 import { FormError } from "@/shared/ui/FormError";
 import { ClockIcon } from "@/shared/ui/icons";
@@ -179,18 +180,15 @@ function InvitationFlow() {
             <Avatar size="large" initials={initials(inviter, "O").charAt(0)} />
             <span className="flex min-w-0 flex-col leading-[1.3]">
               <span className="wrap-break-word text-[0.9375rem] font-semibold text-[var(--t1)]">{t("join.invitedBy", { inviter })}</span>
-              <span className="text-[0.8125rem] text-[var(--t3)]">
-                {inviterRoles.join(", ")}{inviterRoles.length > 0 && invitation.issuedAtUtc ? " · " : null}
-                {invitation.issuedAtUtc ? <DateText value={invitation.issuedAtUtc} kind="dateTime" /> : null}
-              </span>
+              {inviterRoles.length > 0 ? <span className="text-[0.8125rem] text-[var(--t3)]">{inviterRoles.join(", ")}</span> : null}
             </span>
           </div>
-          <dl className="grid grid-cols-[6.875rem_minmax(0,1fr)] gap-x-4 gap-y-2.5 rounded-[0.625rem] border border-[var(--borde)] px-3.5 py-3 text-[0.8125rem]">
-            {companies.length > 0 ? <><dt className="text-[var(--t2)]">{t("join.company")}</dt><dd className="font-medium text-[var(--t1)]">{companies.join(", ")}</dd></> : null}
-            {roles.length > 0 ? <><dt className="text-[var(--t2)]">{t("join.roles")}</dt><dd className="font-medium text-[var(--t1)]">{roles.join(", ")}</dd></> : null}
-            <dt className="text-[var(--t2)]">{t("join.expires")}</dt>
-            <dd className="font-medium text-[var(--t1)]"><DateText value={invitation.expiresAtUtc} kind="dateTime" /></dd>
-          </dl>
+          <DetailGrid items={[
+            ...(companies.length > 0 ? [{ key: "company", label: t("join.company"), value: companies.join(", "), valueClassName: "font-medium" }] : []),
+            ...(roles.length > 0 ? [{ key: "roles", label: t("join.roles"), value: roles.join(", "), valueClassName: "font-medium" }] : []),
+            ...(invitation.issuedAtUtc ? [{ key: "sent", label: t("join.sent"), value: <DateText value={invitation.issuedAtUtc} kind="dateTime" />, valueClassName: "font-medium" }] : []),
+            { key: "expires", label: t("join.expires"), value: <DateText value={invitation.expiresAtUtc} kind="dateTime" />, valueClassName: "font-medium" },
+          ]} />
           {invitation.state === "WrongSession" ? <>
             <FormError tone="warning" message={t("wrongSession", { currentEmail: invitation.currentAccountEmail ?? t("accountFallback"), email })} />
             <div className="flex flex-col gap-2.5">
