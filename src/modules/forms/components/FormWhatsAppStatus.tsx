@@ -1,4 +1,5 @@
 import type { TFunction } from "i18next";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useFormat } from "@/shared/format/useFormat";
 import type { StatusTone } from "@/shared/format/statusTones";
@@ -14,6 +15,7 @@ interface WhatsAppStatusView {
 
 function describeFormWhatsAppStatus(
   form: Pick<FormSummaryResponse, "status" | "activeVersionNumber" | "publication">,
+  editor: boolean,
   t: TFunction,
   formatInteger: (value: number) => string,
 ): WhatsAppStatusView {
@@ -21,6 +23,12 @@ function describeFormWhatsAppStatus(
   if (pub && pub.state !== "Published") {
     const version = formatInteger(pub.versionNumber);
     if (pub.state === "Failed") {
+      if (editor) {
+        return {
+          tone: "danger",
+          label: t("forms:forms.status.failedVersion", { n: version }),
+        };
+      }
       return {
         tone: "danger",
         label: t("forms:forms.status.failed"),
@@ -33,7 +41,10 @@ function describeFormWhatsAppStatus(
       return { tone: "warning", label: t("forms:forms.status.unconfirmedVersion", { n: version }) };
     }
     if (pub.state === "NeedsReview") {
-      return { tone: "warning", label: t("forms:forms.status.needsReviewVersion", { n: version }) };
+      return {
+        tone: editor ? "danger" : "warning",
+        label: t("forms:forms.status.needsReviewVersion", { n: version }),
+      };
     }
     return { tone: "pending", label: t("forms:forms.status.publishingVersion", { n: version }) };
   }
@@ -48,20 +59,32 @@ function describeFormWhatsAppStatus(
 export function FormWhatsAppStatus({
   form,
   phone = false,
+  editor = false,
+  action,
 }: {
   form: Pick<FormSummaryResponse, "status" | "activeVersionNumber" | "publication">;
   phone?: boolean;
+  editor?: boolean;
+  action?: ReactNode;
 }) {
   const { t } = useTranslation("forms");
   const format = useFormat();
-  const status = describeFormWhatsAppStatus(form, t, format.formatInteger);
+  const status = describeFormWhatsAppStatus(form, editor, t, format.formatInteger);
   if (phone) {
-    return <span>{status.label}</span>;
+    return action ? (
+      <span className="inline-flex items-center gap-1">
+        <span>{status.label}</span>
+        {action}
+      </span>
+    ) : (
+      <span>{status.label}</span>
+    );
   }
   return (
     <span className="inline-flex items-center gap-1.5">
       <StatusDot tone={status.tone} label={status.label} />
       {status.help ? <InfoTip standalone text={status.help} title={status.help} /> : null}
+      {action}
     </span>
   );
 }

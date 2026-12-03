@@ -197,6 +197,126 @@
       "minGreaterThanMax": "El mínimo no puede ser mayor que el máximo."
     }
   },
+  "publishDialog": {
+    "title": "Publicar la versión {{n}} en WhatsApp",
+    "titlePhone": "Publicar la versión {{n}}",
+    "confirm": "Publicar versión {{n}}",
+    "checking": "Comprobando…",
+    "publishing": "Publicando…",
+    "reviewChanges": "Revisar cambios",
+    "nothingToPublish": "No hay cambios respecto de la versión publicada.",
+    "resolveIssuesReason": "Resolvé los problemas para publicar.",
+    "whatZone": "Qué se publica",
+    "what": {
+      "draft": "Borrador",
+      "savedAt": "Guardado el {{date}}",
+      "questions": "Preguntas",
+      "prefix": "Prefijo",
+      "prefixLocks": "Queda fijo al publicar",
+      "prefixHelp": "Las respuestas se numeran {{prefix}}-000001.",
+      "added": "Agregadas",
+      "changed": "Cambiadas",
+      "removed": "Quitadas",
+      "list": "{{items, list}}",
+      "why": "Por qué",
+      "accountWithoutFlow": "Una cuenta de WhatsApp conectada no tiene este formulario."
+    },
+    "issues": {
+      "zone": "Problemas",
+      "zoneHelp": "Hay que resolverlos para publicar.",
+      "whatsApp": "En WhatsApp",
+      "sectionTitle": "Título «{{text}}»",
+      "goToQuestion": "Ir a la pregunta",
+      "goToTitle": "Ir al título",
+      "textTooLong": "Hasta {{limit}} caracteres; tiene {{length}}.",
+      "helpTooLong": "La ayuda: hasta {{limit}} caracteres; tiene {{length}}.",
+      "optionTooLong": "La opción «{{option}}»: hasta {{limit}} caracteres; tiene {{length}}.",
+      "nameTooLong": "El nombre: hasta {{limit}} caracteres; tiene {{length}}.",
+      "submitLabelTooLong": "El texto del botón final: hasta {{limit}} caracteres; tiene {{length}}.",
+      "textTooLongGeneric": "Es más largo de lo que admite WhatsApp.",
+      "helpTooLongGeneric": "La ayuda es más larga de lo que admite WhatsApp.",
+      "optionTooLongGeneric": "La opción «{{option}}» es más larga de lo que admite WhatsApp.",
+      "unsupportedHelp": "Una pregunta «{{type}}» no puede llevar ayuda en WhatsApp.",
+      "unsupportedGeneric": "No se puede mostrar así en WhatsApp.",
+      "catalogTooLargeNamed": "«{{catalog}}» tiene {{length}} opciones, y WhatsApp muestra hasta {{limit}}.",
+      "catalogTooLargeCounts": "El catálogo tiene {{length}} opciones, y WhatsApp muestra hasta {{limit}}.",
+      "catalogTooLargeGeneric": "El catálogo pasa el tope de opciones de WhatsApp.",
+      "catalogUnavailable": "Este catálogo no se puede usar.",
+      "catalogPresentationInvalid": "Una opción queda vacía o no entra en WhatsApp.",
+      "titleNoQuestions": "No tiene preguntas debajo.",
+      "titleEmptyText": "Escribí el texto del título.",
+      "noQuestions": "Agregá al menos una pregunta para publicar.",
+      "questionIncomplete": "Falta completar esta pregunta.",
+      "tooManyComponentsLimit": "Supera los {{limit}} elementos que admite WhatsApp.",
+      "tooManyComponents": "Supera los 50 elementos que admite WhatsApp.",
+      "responseTooLarge": "La respuesta puede superar el tamaño que admite WhatsApp.",
+      "generic": "WhatsApp no aceptó esta parte del formulario."
+    },
+    "draftChanged": {
+      "byPerson": "{{name}} guardó cambios en este formulario el {{date}}.",
+      "bySomeone": "Otra persona guardó cambios en este formulario el {{date}}.",
+      "generic": "Otra persona guardó cambios en este formulario."
+    },
+    "inProgress": {
+      "byPerson": "{{name}} está publicando la versión {{n}}.",
+      "generic": "Ya se está publicando la versión {{n}}."
+    }
+  },
+  "publication": {
+    "publish": "Publicar en WhatsApp",
+    "check": "Consultar publicación",
+    "checking": "Consultando…",
+    "repeatAttempt": "Repetir el mismo intento",
+    "repeating": "Publicando…",
+    "discard": "Descartar esta publicación",
+    "discarding": "Descartando…",
+    "cameOut": "Salió",
+    "didNotComeOut": "No salió",
+    "fixBadge": "Corregir",
+    "toasts": {
+      "published": "Publicamos la versión {{n}}.",
+      "failed": "No pudimos publicar la versión {{n}}.",
+      "discarded": "Descartamos la publicación de la versión {{n}}.",
+      "pollingCut": "No pudimos actualizar el estado de la publicación."
+    },
+    "reasons": {
+      "noPermission": "Necesitás el permiso «Publicar formularios».",
+      "unanswered": "No sabemos si llegó el pedido de publicar la versión {{n}}.",
+      "inProgress": "Ya hay una publicación en curso para este formulario.",
+      "unconfirmed": "Todavía no sabemos si WhatsApp recibió la versión {{n}}.",
+      "needsReview": "Esta publicación necesita revisión: decinos si salió.",
+      "unsavedChanges": "Primero guardá los cambios.",
+      "noConnectedNumber": "Conectá un número de WhatsApp para publicar.",
+      "waitCheck": "Esperá a que termine la consulta."
+    },
+    "discardDialog": {
+      "title": "¿Descartar la publicación de la versión {{n}}?",
+      "descriptionWithActive": "Queda como no publicada y en WhatsApp sigue la versión {{active}}.",
+      "descriptionWithoutActive": "Queda como no publicada en WhatsApp.",
+      "confirm": "Descartar publicación"
+    },
+    "resolveDialog": {
+      "cameOutTitle": "¿La versión {{n}} salió en WhatsApp?",
+      "didNotComeOutTitle": "¿La versión {{n}} no salió en WhatsApp?",
+      "fallbackDescription": "Confirmalo según cómo figure en el administrador de WhatsApp de Meta."
+    },
+    "accountUnavailable": {
+      "whyButton": "Por qué no se publicó",
+      "reason": "WhatsApp no aceptó la versión {{n}}: la cuenta no está disponible.",
+      "detail": "No es por una pregunta del formulario.",
+      "step1": "Revisá el número en WhatsApp › Números: suele faltar el medio de pago.",
+      "step2": "Cuando la cuenta esté disponible, publicá de nuevo."
+    },
+    "needsReview": {
+      "whatToDoButton": "Qué hacer",
+      "whatToDoPhoneLabel": "Ver el detalle",
+      "reason": "No pudimos confirmar si WhatsApp publicó la versión {{n}}.",
+      "detailFlow": "En WhatsApp se llama «{{flowName}}».",
+      "step1": "Buscalo con ese nombre en el administrador de WhatsApp de Meta.",
+      "step1WithoutFlow": "Buscalo en el administrador de WhatsApp de Meta.",
+      "step2": "Si figura publicado, tocá «Salió»; si no, «No salió»."
+    }
+  },
   "catalogs": {
     "new": "Nuevo catálogo",
     "summaryTotal_one": "{{n}} catálogo",

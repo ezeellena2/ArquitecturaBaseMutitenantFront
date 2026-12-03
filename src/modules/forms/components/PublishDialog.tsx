@@ -1,0 +1,638 @@
+import { useQueries, useQuery } from "@tanstack/react-query";
+import { CircleAlert } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useCurrentUser } from "@/auth/useCurrentUser";
+import { ApiError } from "@/shared/api/ApiError";
+import { apiErrorMessage } from "@/shared/api/errorMessage";
+import { retryWhileInProgress } from "@/shared/api/useIdempotentMutation";
+import { useFormat } from "@/shared/format/useFormat";
+import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
+import { useAppChrome } from "@/shared/ui/app/AppChrome";
+import { Banner } from "@/shared/ui/Banner";
+import { Button } from "@/shared/ui/button";
+import { DetailGrid, type DetailGridItem } from "@/shared/ui/DetailGrid";
+import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
+import { InfoTip } from "@/shared/ui/InfoTip";
+import { Skeleton } from "@/shared/ui/skeleton";
+import { catalogQueryKey, fetchCatalog } from "../api/catalogs";
+import {
+  checkFormPublication,
+  createFormPublication,
+  fetchForm,
+  fetchFormPublication,
+  formsDefinitionsQueryRoot,
+} from "../api/forms";
+import type {
+  FormDetailResponse,
+  FormPublicationIssueResponse,
+  FormPublicationState,
+} from "../api/types";
+import { formPublicationInProgressId, formPublicationIssues } from "../errors";
+import {
+  formatPublicationIssue,
+  type UnansweredPublicationAttempt,
+} from "../lib/formPublication";
+
+export interface PublishDialogProps {
+  readonly open: boolean;
+  readonly onOpenChange: (open: boolean) => void;
+  readonly form: FormDetailResponse;
+  readonly onJumpToQuestion: (fieldId: string) => void;
+  readonly onJumpToTitle: (titleId: string) => void;
+  readonly onAccepted: (accepted: {
+    readonly publicationId: string;
+    readonly state: FormPublicationState;
+    readonly versionNumber: number;
+  }) => void;
+  readonly onNetworkCut: (attempt: UnansweredPublicationAttempt) => Promise<void>;
+  readonly onReloadSaved: (fresh: FormDetailResponse) => void;
+  readonly onSyncPublication: (fresh: FormDetailResponse) => void;
+}
+
+type PublishRaceView =
+  | {
+      readonly kind: "draftChanged";
+      readonly fresh: FormDetailResponse | null;
+    }
+  | {
+      readonly kind: "inProgress";
+      readonly requestedBy: string | null;
+      readonly versionNumber: number;
+    };
+
+function WhatZoneSkeleton() {
+  return (
+    <div data-slot="publish-check-skeleton" className="flex flex-col gap-2.5 px-3.5 py-3">
+      <Skeleton className="h-3.5 w-[85%]" />
+      <Skeleton className="h-3.5 w-[60%]" />
+      <Skeleton className="h-3.5 w-[75%]" />
+    </div>
+  );
+}
+
+function PublishDialogSession({
+  form,
+  onClose,
+  onSubmittingChange,
+  onJumpToQuestion,
+  onJumpToTitle,
+  onAccepted,
+  onNetworkCut,
+  onReloadSaved,
+  onSyncPublication,
+}: Omit<PublishDialogProps, "open" | "onOpenChange"> & {
+  readonly onClose: () => void;
+  readonly onSubmittingChange: (submitting: boolean) => void;
+}) {
+  const { t } = useTranslation(["forms", "common", "errors"]);
+  const format = useFormat();
+  const { phone } = useAppChrome();
+  const me = useCurrentUser();
+  const issuesHeadingId = useId();
+  const whatHeadingId = useId();
+
+  const lifetimeRef = useRef<AbortController | null>(null);
+  const keyByHashRef = useRef<{ hash: string; key: string } | null>(null);
+
+  const [submitting, setSubmittingState] = useState(false);
+  const setSubmitting = (next: boolean) => {
+    setSubmittingState(next);
+    onSubmittingChange(next);
+  };
+  const [submitFailure, setSubmitFailure] = useState<unknown>(null);
+  const [overrideIssues, setOverrideIssues] = useState<readonly FormPublicationIssueResponse[] | null>(null);
+  const [raceView, setRaceView] = useState<PublishRaceView | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    lifetimeRef.current = controller;
+    return () => controller.abort();
+  }, []);
+
+  const checkQuery = useQuery({
+    queryKey: [...formsDefinitionsQueryRoot, "detail", form.id, "publication-check"] as const,
+    queryFn: ({ signal }) => checkFormPublication(form.id, signal),
+    staleTime: 0,
+    gcTime: 0,
+    retry: false,
+    refetchOnWindowFocus: false,
+    meta: { silent: true },
+  });
+
+  const check = checkQuery.data;
+  const effectiveIssues = overrideIssues ?? check?.issues ?? [];
+
+  const canReadCatalogs = me.data?.effectivePermissions.organization.includes("formcatalogs.read") ?? false;
+  const catalogIdsToName = canReadCatalogs
+    ? [
+        ...new Set(
+          effectiveIssues
+            .filter((issue) => issue.code === "Forms.Draft.CatalogTooLarge" && issue.fieldId)
+            .map((issue) => form.questions.find((q) => q.fieldId === issue.fieldId)?.catalogId)
+            .filter((catalogId): catalogId is string => typeof catalogId === "string" && catalogId.length > 0),
+        ),
+      ]
+    : [];
+
+  const catalogQueries = useQueries({
+    queries: catalogIdsToName.map((catalogId) => ({
+      queryKey: catalogQueryKey(catalogId),
+      queryFn: ({ signal }: { signal: AbortSignal }) => fetchCatalog(catalogId, signal),
+      staleTime: 30_000,
+      meta: { silent: true },
+    })),
+  });
+
+  const catalogNames = new Map<string, string>();
+  for (const query of catalogQueries) {
+    if (query.data) catalogNames.set(query.data.id, query.data.name);
+  }
+
+  const versionNumber =
+    raceView?.kind === "inProgress"
+      ? raceView.versionNumber
+      : (check?.nextVersionNumber ?? (form.activeVersion?.number ?? 0) + 1);
+  const formattedVersion = format.formatInteger(versionNumber);
+  const dialogTitle = phone
+    ? t("forms:publishDialog.titlePhone", { n: formattedVersion })
+    : t("forms:publishDialog.title", { n: formattedVersion });
+
+  const formattedIssues = effectiveIssues.map((issue) =>
+    formatPublicationIssue(issue, {
+      form,
+      catalogNames,
+      t,
+      formatInteger: format.formatInteger,
+      formatEnum: format.formatEnum,
+    }),
+  );
+
+  const isFirstPublication = !form.prefixLocked && !form.activeVersion;
+  const changes = check?.changes ?? [];
+  const addedLabels = changes.filter((c) => c.kind === "Added").map((c) => c.label);
+  const changedLabels = changes.filter((c) => c.kind === "Changed").map((c) => c.label);
+  const removedLabels = changes.filter((c) => c.kind === "Removed").map((c) => c.label);
+
+  const whatItems: DetailGridItem[] = [
+    {
+      key: "draft",
+      label: t("forms:publishDialog.what.draft"),
+      value: t("forms:publishDialog.what.savedAt", { date: format.formatDateTime(form.modifiedAtUtc) }),
+    },
+    {
+      key: "questions",
+      label: t("forms:publishDialog.what.questions"),
+      value: format.formatInteger(form.questions.length),
+    },
+    ...(isFirstPublication
+      ? [
+          {
+            key: "prefix",
+            label: t("forms:publishDialog.what.prefix"),
+            value: (
+              <span className="inline-flex flex-wrap items-center gap-1.5">
+                <span className="font-mono">{form.prefix}</span>
+                <span className="text-[var(--t3)]">{t("forms:publishDialog.what.prefixLocks")}</span>
+                <InfoTip
+                  standalone
+                  text={t("forms:publishDialog.what.prefixHelp", { prefix: form.prefix })}
+                  title={t("forms:publishDialog.what.prefix")}
+                />
+              </span>
+            ),
+          },
+        ]
+      : []),
+    ...(addedLabels.length > 0
+      ? [
+          {
+            key: "added",
+            label: t("forms:publishDialog.what.added"),
+            value: t("forms:publishDialog.what.list", { items: addedLabels }),
+          },
+        ]
+      : []),
+    ...(changedLabels.length > 0
+      ? [
+          {
+            key: "changed",
+            label: t("forms:publishDialog.what.changed"),
+            value: t("forms:publishDialog.what.list", { items: changedLabels }),
+          },
+        ]
+      : []),
+    ...(removedLabels.length > 0
+      ? [
+          {
+            key: "removed",
+            label: t("forms:publishDialog.what.removed"),
+            value: t("forms:publishDialog.what.list", { items: removedLabels }),
+          },
+        ]
+      : []),
+    ...(check?.hasAccountWithoutFlow
+      ? [
+          {
+            key: "why",
+            label: t("forms:publishDialog.what.why"),
+            value: t("forms:publishDialog.what.accountWithoutFlow"),
+          },
+        ]
+      : []),
+  ];
+
+  const nothingToPublish = Boolean(
+    check
+      && !check.canPublish
+      && formattedIssues.length === 0
+      && check.hasConnectedNumber
+      && !check.hasAccountWithoutFlow
+      && changes.length === 0,
+  );
+
+  const primaryDisabledReason =
+    formattedIssues.length > 0
+      ? t("forms:publishDialog.resolveIssuesReason")
+      : check && !check.hasConnectedNumber
+        ? t("forms:publication.reasons.noConnectedNumber")
+        : nothingToPublish
+          ? t("forms:publishDialog.nothingToPublish")
+          : undefined;
+
+  const handlePublish = async () => {
+    if (!check || submitting || primaryDisabledReason) return;
+    const signal = lifetimeRef.current?.signal;
+    if (!signal || signal.aborted) return;
+
+    if (!keyByHashRef.current || keyByHashRef.current.hash !== check.contentHash) {
+      keyByHashRef.current = { hash: check.contentHash, key: globalThis.crypto.randomUUID() };
+    }
+    const idempotencyKey = keyByHashRef.current.key;
+    const attempt: UnansweredPublicationAttempt = {
+      idempotencyKey,
+      contentHash: check.contentHash,
+      versionNumber: check.nextVersionNumber,
+    };
+
+    setSubmitting(true);
+    setSubmitFailure(null);
+
+    try {
+      const accepted = await retryWhileInProgress(
+        () => createFormPublication(form.id, { contentHash: attempt.contentHash }, attempt.idempotencyKey),
+        signal,
+      );
+      if (signal.aborted) return;
+      onAccepted({
+        publicationId: accepted.publicationId,
+        state: accepted.state,
+        versionNumber: attempt.versionNumber,
+      });
+    } catch (caught) {
+      if (signal.aborted) return;
+
+      if (caught instanceof ApiError && caught.isNetworkError) {
+        setSubmitting(false);
+        await onNetworkCut(attempt);
+        return;
+      }
+
+      // Un 4xx definitivo renueva la clave por si se vuelve a intentar; red y 5xx conservan la misma.
+      if (caught instanceof ApiError && caught.status >= 400 && caught.status < 500 && caught.status !== 429) {
+        keyByHashRef.current = null;
+      }
+
+      if (caught instanceof ApiError && caught.code === "Forms.Publication.DraftChanged") {
+        let fresh: FormDetailResponse | null = null;
+        try {
+          fresh = await fetchForm(form.id, signal);
+        } catch {
+          // Si no se puede releer, mostramos el aviso sin autor/fecha.
+        }
+        if (signal.aborted) return;
+        setRaceView({ kind: "draftChanged", fresh });
+        setSubmitting(false);
+        return;
+      }
+
+      if (caught instanceof ApiError && caught.code === "Forms.Publication.InProgress") {
+        const pubId = formPublicationInProgressId(caught);
+        let requestedBy: string | null = null;
+        let openVersion = attempt.versionNumber;
+        try {
+          const fresh = await fetchForm(form.id, signal);
+          if (!signal.aborted) {
+            onSyncPublication(fresh);
+            if (fresh.publication) {
+              requestedBy = fresh.publication.requestedBy ?? null;
+              openVersion = fresh.publication.versionNumber;
+            } else if (pubId) {
+              const openPub = await fetchFormPublication(form.id, pubId, signal);
+              requestedBy = openPub.requestedBy ?? null;
+              openVersion = openPub.versionNumber;
+            }
+          }
+        } catch {
+          // Conservamos el número estimado si la lectura posterior falla.
+        }
+        if (signal.aborted) return;
+        setRaceView({ kind: "inProgress", requestedBy, versionNumber: openVersion });
+        setSubmitting(false);
+        return;
+      }
+
+      const returnedIssues = formPublicationIssues(caught);
+      if (returnedIssues && returnedIssues.length > 0) {
+        setOverrideIssues(returnedIssues);
+        setSubmitting(false);
+        return;
+      }
+
+      setSubmitFailure(caught);
+      setSubmitting(false);
+    }
+  };
+
+  if (raceView?.kind === "draftChanged") {
+    const fresh = raceView.fresh;
+    const message = fresh
+      ? fresh.modifiedBy
+        ? t("forms:publishDialog.draftChanged.byPerson", {
+            name: fresh.modifiedBy,
+            date: format.formatDateTime(fresh.modifiedAtUtc),
+          })
+        : t("forms:publishDialog.draftChanged.bySomeone", {
+            date: format.formatDateTime(fresh.modifiedAtUtc),
+          })
+      : t("forms:publishDialog.draftChanged.generic");
+
+    return (
+      <>
+        <DialogHeader>
+          <DialogTitle>{dialogTitle}</DialogTitle>
+        </DialogHeader>
+        <DialogBody className="flex flex-col gap-3.5 text-[0.8125rem]">
+          <Banner tone="warning" role="status">
+            {message}
+          </Banner>
+        </DialogBody>
+        <DialogFooter>
+          <Button type="button" variant="outline" onClick={onClose}>
+            {t("common:actions.close")}
+          </Button>
+          <Button
+            type="button"
+            onClick={() => {
+              if (fresh) onReloadSaved(fresh);
+              onClose();
+            }}
+          >
+            {t("forms:publishDialog.reviewChanges")}
+          </Button>
+        </DialogFooter>
+      </>
+    );
+  }
+
+  if (raceView?.kind === "inProgress") {
+    const n = format.formatInteger(raceView.versionNumber);
+    const message = raceView.requestedBy
+      ? t("forms:publishDialog.inProgress.byPerson", { name: raceView.requestedBy, n })
+      : t("forms:publishDialog.inProgress.generic", { n });
+
+    return (
+      <>
+        <DialogHeader>
+          <DialogTitle>{dialogTitle}</DialogTitle>
+        </DialogHeader>
+        <DialogBody className="flex flex-col gap-3.5 text-[0.8125rem]">
+          <Banner tone="warning" role="status">
+            {message}
+          </Banner>
+        </DialogBody>
+        <DialogFooter>
+          <Button type="button" variant="outline" onClick={onClose}>
+            {t("common:actions.close")}
+          </Button>
+        </DialogFooter>
+      </>
+    );
+  }
+
+  if (checkQuery.isError) {
+    return (
+      <>
+        <DialogHeader>
+          <DialogTitle>{dialogTitle}</DialogTitle>
+        </DialogHeader>
+        <DialogBody className="flex flex-col gap-3.5 text-[0.8125rem]">
+          <Banner tone="danger" role="alert">
+            {apiErrorMessage(checkQuery.error, t)}
+          </Banner>
+        </DialogBody>
+        <DialogFooter>
+          <Button type="button" variant="outline" onClick={onClose}>
+            {t("common:actions.cancel")}
+          </Button>
+          <Button
+            type="button"
+            onClick={() => {
+              void checkQuery.refetch();
+            }}
+          >
+            {t("common:actions.retry")}
+          </Button>
+        </DialogFooter>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <DialogHeader>
+        <DialogTitle>{dialogTitle}</DialogTitle>
+      </DialogHeader>
+      <DialogBody className="flex flex-col gap-3.5 text-[0.8125rem]">
+        {submitFailure !== null ? (
+          <Banner tone="danger" role="alert">
+            {apiErrorMessage(submitFailure, t)}
+          </Banner>
+        ) : null}
+
+        {nothingToPublish ? (
+          <Banner tone="info" role="status">
+            {t("forms:publishDialog.nothingToPublish")}
+          </Banner>
+        ) : null}
+
+        {formattedIssues.length > 0 ? (
+          <section
+            aria-labelledby={issuesHeadingId}
+            className="overflow-hidden rounded-[0.625rem] border border-[var(--borde)] bg-[var(--superficie)]"
+          >
+            <div className="flex min-h-9.5 items-center gap-1.5 border-b border-[var(--borde-cab)] bg-[var(--cab)] px-3.5 py-1.5 text-[0.8125rem] font-semibold text-[var(--t1)]">
+              <h3 id={issuesHeadingId}>{t("forms:publishDialog.issues.zone")}</h3>
+              <InfoTip
+                text={t("forms:publishDialog.issues.zoneHelp")}
+                title={t("forms:publishDialog.issues.zone")}
+              />
+            </div>
+            <ul>
+              {formattedIssues.map((item, idx) => (
+                <li
+                  key={idx}
+                  className="flex flex-wrap items-center gap-3 border-t border-[var(--borde)] px-3.5 py-2.5 first:border-t-0"
+                >
+                  <CircleAlert aria-hidden="true" className="size-4 shrink-0 text-[var(--peligro)]" />
+                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                    <strong className="font-semibold text-[var(--t1)] [overflow-wrap:anywhere]">{item.subject}</strong>
+                    <span className="text-[var(--t2)] [overflow-wrap:anywhere]">{item.detail}</span>
+                  </span>
+                  {item.target.kind === "question" ? (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={() => onJumpToQuestion(item.target.kind === "question" ? item.target.fieldId : "")}
+                    >
+                      {t("forms:publishDialog.issues.goToQuestion")}
+                    </Button>
+                  ) : item.target.kind === "title" ? (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={() => onJumpToTitle(item.target.kind === "title" ? item.target.titleId : "")}
+                    >
+                      {t("forms:publishDialog.issues.goToTitle")}
+                    </Button>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        {phone ? (
+          <section aria-labelledby={whatHeadingId} className="flex flex-col gap-2">
+            <h3 id={whatHeadingId} className="text-[0.84375rem] font-semibold text-[var(--t2)]">
+              {t("forms:publishDialog.whatZone")}
+            </h3>
+            <div className="overflow-hidden rounded-[0.75rem] border border-[var(--borde)] bg-[var(--superficie)]">
+              {checkQuery.isPending ? <WhatZoneSkeleton /> : <DetailGrid flush phone items={whatItems} />}
+            </div>
+          </section>
+        ) : (
+          <section
+            aria-labelledby={whatHeadingId}
+            className="overflow-hidden rounded-[0.625rem] border border-[var(--borde)] bg-[var(--superficie)]"
+          >
+            <div className="flex min-h-9.5 items-center border-b border-[var(--borde-cab)] bg-[var(--cab)] px-3.5 py-1.5 text-[0.8125rem] font-semibold text-[var(--t1)]">
+              <h3 id={whatHeadingId}>{t("forms:publishDialog.whatZone")}</h3>
+            </div>
+            {checkQuery.isPending ? <WhatZoneSkeleton /> : <DetailGrid flush items={whatItems} />}
+          </section>
+        )}
+      </DialogBody>
+      <DialogFooter>
+        <Button type="button" variant="outline" disabled={submitting} onClick={onClose}>
+          {t("common:actions.cancel")}
+        </Button>
+        {checkQuery.isPending ? (
+          <Button type="button" pending pendingLabel={t("forms:publishDialog.checking")}>
+            {t("forms:publishDialog.confirm", { n: formattedVersion })}
+          </Button>
+        ) : (
+          <Button
+            type="button"
+            pending={submitting}
+            pendingLabel={t("forms:publishDialog.publishing")}
+            disabledReason={primaryDisabledReason}
+            onClick={() => {
+              void handlePublish();
+            }}
+          >
+            {t("forms:publishDialog.confirm", { n: formattedVersion })}
+          </Button>
+        )}
+      </DialogFooter>
+    </>
+  );
+}
+
+/** Diálogo «Publicar la versión N en WhatsApp» (`FRM-Publicar` y `M-FRM-Editor` s8, decisiones 103, 112, 121, 225, 285 y T25). */
+export function PublishDialog({
+  open,
+  onOpenChange,
+  form,
+  onJumpToQuestion,
+  onJumpToTitle,
+  onAccepted,
+  onNetworkCut,
+  onReloadSaved,
+  onSyncPublication,
+}: PublishDialogProps) {
+  const restoreFocus = useRestoreFocusOnClose(open);
+  const jumpedRef = useRef(false);
+  const [submitting, setSubmitting] = useState(false);
+
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={(next) => {
+        if (!next && submitting) return;
+        if (!next) setSubmitting(false);
+        onOpenChange(next);
+      }}
+    >
+      <DialogContent
+        aria-describedby={undefined}
+        showCloseButton={!submitting}
+        onCloseAutoFocus={(event) => {
+          if (jumpedRef.current) {
+            jumpedRef.current = false;
+            event.preventDefault();
+            return;
+          }
+          restoreFocus(event);
+        }}
+      >
+        {open ? (
+          <PublishDialogSession
+            form={form}
+            onSubmittingChange={setSubmitting}
+            onClose={() => {
+              setSubmitting(false);
+              onOpenChange(false);
+            }}
+            onJumpToQuestion={(fieldId) => {
+              jumpedRef.current = true;
+              setSubmitting(false);
+              onOpenChange(false);
+              onJumpToQuestion(fieldId);
+            }}
+            onJumpToTitle={(titleId) => {
+              jumpedRef.current = true;
+              setSubmitting(false);
+              onOpenChange(false);
+              onJumpToTitle(titleId);
+            }}
+            onAccepted={(accepted) => {
+              setSubmitting(false);
+              onOpenChange(false);
+              onAccepted(accepted);
+            }}
+            onNetworkCut={async (attempt) => {
+              setSubmitting(false);
+              onOpenChange(false);
+              await onNetworkCut(attempt);
+            }}
+            onReloadSaved={onReloadSaved}
+            onSyncPublication={onSyncPublication}
+          />
+        ) : null}
+      </DialogContent>
+    </Dialog>
+  );
+}

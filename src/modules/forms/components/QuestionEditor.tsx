@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUp, Plus } from "lucide-react";
-import { useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useFormat } from "@/shared/format/useFormat";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
@@ -62,6 +62,7 @@ interface QuestionEditorProps {
   readonly editable: boolean;
   readonly localErrors?: Readonly<Record<string, QuestionLocalErrors>>;
   readonly serverErrors?: readonly FormFieldError[];
+  readonly channelIssuesByItemKey?: Readonly<Record<string, readonly string[]>>;
   readonly includeCatalogKind?: boolean;
   readonly catalogDisabledReason?: string;
   readonly renderCatalogFields?: (props: CatalogQuestionSlotProps) => ReactNode;
@@ -98,6 +99,38 @@ function indexEditorItems(items: readonly FormEditorItem[]) {
     tCount += 1;
     return { item, listIndex, questionNumber: null, qIdx: -1, tIdx };
   });
+}
+
+function resolveRowIssueView(
+  entry: ReturnType<typeof indexEditorItems>[number],
+  localErrors: Readonly<Record<string, QuestionLocalErrors>>,
+  serverErrors: readonly FormFieldError[],
+  channelIssuesByItemKey: Readonly<Record<string, readonly string[]>>,
+  t: (key: string) => string,
+) {
+  const { item, qIdx, tIdx } = entry;
+  const key = itemKeyOf(item);
+  const name = itemDisplayName(item, t);
+  const itemLocalErr = item.itemKind === "question" ? localErrors[key] : undefined;
+  const itemServerErrs =
+    item.itemKind === "question"
+      ? serverErrors.filter((err) => err.list === "questions" && err.index === qIdx)
+      : serverErrors.filter((err) => err.list === "titles" && err.index === tIdx);
+  const channelMsgs = channelIssuesByItemKey[key];
+  const hasChannelErr = Boolean(channelMsgs && channelMsgs.length > 0);
+  const localMsg = itemLocalErr ? Object.values(itemLocalErr).find(Boolean) : undefined;
+  const firstErrMsg = localMsg ?? itemServerErrs[0]?.message ?? channelMsgs?.[0];
+  const hasRowError = Boolean(hasChannelErr || localMsg || itemServerErrs.length > 0);
+  return {
+    key,
+    name,
+    itemLocalErr,
+    itemServerErrs,
+    channelMsgs,
+    hasChannelErr,
+    firstErrMsg,
+    hasRowError,
+  };
 }
 
 function ItemActionButtons({
@@ -517,6 +550,15 @@ function TitleFieldsPanel({
   );
 }
 
+function ChannelFixBadge() {
+  const { t } = useTranslation("forms");
+  return (
+    <span className="ml-2 inline-flex items-center rounded-[0.375rem] bg-[var(--peligro-t)] px-1.5 py-0.5 text-[0.75rem] font-semibold text-[var(--peligro-tx)] ring-1 ring-[var(--peligro-borde)] ring-inset">
+      {t("forms:publication.fixBadge")}
+    </span>
+  );
+}
+
 /**
  * Sección «Preguntas» del editor de formularios (`FRM-Editor` y `M-FRM-Editor`, decisiones 88, 127, 263 y 285):
  * en escritorio muestra las columnas `#`, `Pregunta`, `Tipo`, `Obligatoria` y `Acciones` con apertura en el lugar y «Listo»;
@@ -528,6 +570,7 @@ export function QuestionEditor({
   editable,
   localErrors = {},
   serverErrors = [],
+  channelIssuesByItemKey = {},
   includeCatalogKind = false,
   catalogDisabledReason,
   renderCatalogFields,
@@ -537,6 +580,7 @@ export function QuestionEditor({
   const format = useFormat();
   const { phone } = useAppChrome();
   const sectionHeadingId = useId();
+  const listRef = useRef<HTMLUListElement | null>(null);
 
   const [openKey, setOpenKey] = useState<string | null>(null);
   const [seenRound, setSeenRound] = useState(0);
@@ -554,6 +598,13 @@ export function QuestionEditor({
       setOpenKey(openRequest.key);
     }
   }
+
+  useEffect(() => {
+    if (!openRequest) return;
+    const escaped = globalThis.CSS?.escape ? globalThis.CSS.escape(openRequest.key) : openRequest.key;
+    const row = listRef.current?.querySelector<HTMLElement>(`[data-item-key="${escaped}"]`);
+    row?.scrollIntoView?.({ block: "nearest" });
+  }, [openRequest]);
 
   const effectiveOpenKey = openKey;
 
@@ -781,24 +832,31 @@ export function QuestionEditor({
               {t("forms:formEditor.questions.empty")}
             </p>
           ) : (
-            <ul className="overflow-hidden rounded-[0.875rem] bg-[var(--superficie)] shadow-[0_0_0_1px_var(--borde)]">
-              {indexed.map(({ item, listIndex, questionNumber, qIdx, tIdx }) => {
-                const key = itemKeyOf(item);
-                const name = itemDisplayName(item, t);
-                const itemLocalErr = item.itemKind === "question" ? localErrors[key] : undefined;
-                const itemServerErrs = item.itemKind === "question"
-                  ? serverErrors.filter((err) => err.list === "questions" && err.index === qIdx)
-                  : serverErrors.filter((err) => err.list === "titles" && err.index === tIdx);
-                const firstErrMsg = itemLocalErr
-                  ? Object.values(itemLocalErr).find(Boolean)
-                  : itemServerErrs[0]?.message;
+            <ul ref={listRef} className="overflow-hidden rounded-[0.875rem] bg-[var(--superficie)] shadow-[0_0_0_1px_var(--borde)]">
+              {indexed.map((entry) => {
+                const { item, listIndex, questionNumber } = entry;
+                const { key, name, hasChannelErr, firstErrMsg } = resolveRowIssueView(
+                  entry,
+                  localErrors,
+                  serverErrors,
+                  channelIssuesByItemKey,
+                  t,
+                );
 
                 if (item.itemKind === "title") {
                   return (
-                    <li key={key} className="flex flex-col gap-1.5 border-t border-[var(--borde)] bg-[var(--s2)] py-2.5 pr-2 pl-3.5 first:border-t-0">
+                    <li
+                      key={key}
+                      data-item-key={key}
+                      className={cn(
+                        "flex flex-col gap-1.5 border-t border-[var(--borde)] bg-[var(--s2)] py-2.5 pr-2 pl-3.5 first:border-t-0",
+                        hasChannelErr && "bg-[var(--peligro-t)]",
+                      )}
+                    >
                       <div className="flex items-center gap-2.5">
                         <span className="min-w-0 flex-1 wrap-break-word text-[0.9375rem] font-semibold text-[var(--t1)]">
                           {item.title.text.trim() || <span className="text-[var(--t3)]">{t("forms:formEditor.questions.untitledSection")}</span>}
+                          {hasChannelErr ? <ChannelFixBadge /> : null}
                         </span>
                         <ItemActionButtons
                           name={name}
@@ -813,7 +871,7 @@ export function QuestionEditor({
                         />
                       </div>
                       {firstErrMsg ? (
-                        <p role="alert" className="text-[0.8125rem] text-[var(--peligro)]">
+                        <p role="alert" className="text-[0.8125rem] text-[var(--peligro-tx)]">
                           {firstErrMsg}
                         </p>
                       ) : null}
@@ -824,13 +882,21 @@ export function QuestionEditor({
                 const q = item.question;
                 const req = Boolean(toQuestionInput(q).required);
                 return (
-                  <li key={key} className={cn("flex flex-col gap-1.5 border-t border-[var(--borde)] py-3 pr-2 pl-3.5 first:border-t-0", firstErrMsg && "bg-[var(--peligro-t)]")}>
+                  <li
+                    key={key}
+                    data-item-key={key}
+                    className={cn(
+                      "flex flex-col gap-1.5 border-t border-[var(--borde)] py-3 pr-2 pl-3.5 first:border-t-0",
+                      (firstErrMsg || hasChannelErr) && "bg-[var(--peligro-t)]",
+                    )}
+                  >
                     <div className="flex items-center gap-2.5">
                       <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--s3)] text-[0.75rem] font-semibold text-[var(--t2)] tabular-nums">
                         {questionNumber != null ? format.formatInteger(questionNumber) : ""}
                       </span>
                       <span className={cn("min-w-0 flex-1 wrap-break-word text-[0.9375rem] font-medium", !q.label.trim() && "text-[var(--t3)]")}>
                         {name}
+                        {hasChannelErr ? <ChannelFixBadge /> : null}
                       </span>
                       <ItemActionButtons
                         name={name}
@@ -862,7 +928,7 @@ export function QuestionEditor({
                       ]}
                     />
                     {firstErrMsg ? (
-                      <p role="alert" className="text-[0.8125rem] text-[var(--peligro)]">
+                      <p role="alert" className="text-[0.8125rem] text-[var(--peligro-tx)]">
                         {firstErrMsg}
                       </p>
                     ) : null}
@@ -925,27 +991,32 @@ export function QuestionEditor({
                 <span className="border-l border-[var(--borde)] px-3 py-2">{t("forms:formEditor.questions.columns.required")}</span>
                 <span className="border-l border-[var(--borde)] px-2.5 py-2 text-right">{t("forms:formEditor.questions.columns.actions")}</span>
               </div>
-              <ul>
-                {indexed.map(({ item, listIndex, questionNumber, qIdx, tIdx }) => {
-                  const key = itemKeyOf(item);
+              <ul ref={listRef}>
+                {indexed.map((entry) => {
+                  const { item, listIndex, questionNumber } = entry;
+                  const {
+                    key,
+                    name,
+                    itemLocalErr,
+                    itemServerErrs,
+                    channelMsgs,
+                    hasChannelErr,
+                    hasRowError,
+                  } = resolveRowIssueView(entry, localErrors, serverErrors, channelIssuesByItemKey, t);
                   const isOpen = effectiveOpenKey === key;
-                  const name = itemDisplayName(item, t);
-                  const itemLocalErr = item.itemKind === "question" ? localErrors[key] : undefined;
-                  const itemServerErrs = item.itemKind === "question"
-                    ? serverErrors.filter((err) => err.list === "questions" && err.index === qIdx)
-                    : serverErrors.filter((err) => err.list === "titles" && err.index === tIdx);
-                  const hasRowError = Boolean(
-                    (itemLocalErr && Object.values(itemLocalErr).some(Boolean)) || itemServerErrs.length > 0,
-                  );
 
                   if (item.itemKind === "title") {
-                    const titleErr = itemServerErrs[0]?.message;
+                    const titleErr = itemServerErrs[0]?.message ?? channelMsgs?.[0];
                     return (
-                      <li key={key} className="border-b border-[var(--borde)] last:border-b-0">
-                        <div className={cn("grid min-h-10 items-center bg-[var(--s2)] text-[0.8125rem]", gridCols)}>
+                      <li key={key} data-item-key={key} className="border-b border-[var(--borde)] last:border-b-0">
+                        <div className={cn("grid min-h-10 items-center bg-[var(--s2)] text-[0.8125rem]", hasChannelErr && "bg-[var(--peligro-t)]", gridCols)}>
                           <span className="px-2.5 py-2" aria-hidden="true" />
                           <span className="col-span-3 border-l border-[var(--borde)] px-3 py-2 font-semibold text-[var(--t1)] wrap-break-word">
                             {item.title.text.trim() || <span className="text-[var(--t3)]">{t("forms:formEditor.questions.untitledSection")}</span>}
+                            {hasChannelErr ? <ChannelFixBadge /> : null}
+                            {hasChannelErr && channelMsgs ? (
+                              <span className="mt-0.5 block font-normal text-[var(--peligro-tx)]">{channelMsgs.join(" ")}</span>
+                            ) : null}
                           </span>
                           <span className="flex items-center justify-end gap-0.5 border-l border-[var(--borde)] px-2 py-1">
                             <ItemActionButtons
@@ -984,7 +1055,7 @@ export function QuestionEditor({
                   const q = item.question;
                   const req = Boolean(toQuestionInput(q).required);
                   return (
-                    <li key={key} className="border-b border-[var(--borde)] last:border-b-0">
+                    <li key={key} data-item-key={key} className="border-b border-[var(--borde)] last:border-b-0">
                       <div
                         className={cn(
                           "grid min-h-10 items-center text-[0.8125rem] even:bg-[var(--fila-alterna)]",
@@ -997,7 +1068,15 @@ export function QuestionEditor({
                           {questionNumber != null ? format.formatInteger(questionNumber) : ""}
                         </span>
                         <span className={cn("min-w-0 border-l border-[var(--borde)] px-3 py-2 font-medium wrap-break-word", !q.label.trim() && "text-[var(--t3)]")}>
-                          {name}
+                          <span>
+                            {name}
+                            {hasChannelErr ? <ChannelFixBadge /> : null}
+                          </span>
+                          {hasChannelErr && channelMsgs ? (
+                            <span className="mt-0.5 block text-[0.78125rem] font-normal text-[var(--peligro-tx)]">
+                              {channelMsgs.join(" ")}
+                            </span>
+                          ) : null}
                         </span>
                         <span className="min-w-0 border-l border-[var(--borde)] px-3 py-2 text-[var(--t2)] wrap-break-word">
                           {questionTypeSummary(q, t, format.formatEnum, format.formatInteger)}
