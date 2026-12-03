@@ -16,7 +16,7 @@ export const scheduled: WhatsAppBroadcastResponse = {
 
 export const promoTemplate: WhatsAppTemplateOptionResponse = {
   templateId: "template-hours", name: "Aviso de horario", category: "Marketing", body: "Hola {{1}}, el 24 y el 31 atendemos de 9 a 13.",
-  variables: ["Nombre"], estimatedCost: { amount: 0.06, currency: "ARS" },
+  variables: ["Nombre"], estimatedCost: { amount: 0.06, currency: "ARS" }, isApproximate: false,
 };
 
 export const recipients: WhatsAppRecipientResponse[] = [

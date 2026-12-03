@@ -53,7 +53,7 @@ const resultsPath = `/org/whatsapp/difusiones/${empanadas.id}`;
 const hours: WhatsAppTemplateOptionResponse = {
   templateId: "template-horario", name: "Aviso de horario", category: "Marketing", variables: ["Nombre del cliente"],
   body: "Hola {{1}}, te contamos el horario de fiestas de Grupo Delta: el 24 y el 31 atendemos de 9 a 13. Te esperamos.",
-  estimatedCost: { amount: 0.0618, currency: "USD" },
+  estimatedCost: { amount: 0.0618, currency: "USD" }, isApproximate: false,
 };
 const reference = referenceDataFixture("es-AR");
 const withDollar = { ...reference, currencies: [...reference.currencies, { code: "USD", numericCode: "840", minorUnits: 2, symbol: "US$", displaySymbol: "US$",
@@ -61,9 +61,9 @@ const withDollar = { ...reference, currencies: [...reference.currencies, { code:
 const draft = [
   api("GET", `${broadcasts}/template-options`, page([hours])),
   api("GET", `${broadcasts}/tags`, page(["Mayorista", "Minorista"])),
-  api("GET", `${broadcasts}/estimate`, { recipients: 48, estimatedCost: { amount: 2.97, currency: "USD" }, country: "AR" }, 200, { kind: "Tag", tag: "Mayorista" }),
+  api("GET", `${broadcasts}/estimate`, { recipients: 48, estimatedCost: { amount: 2.97, currency: "USD" }, country: "AR", isApproximate: false }, 200, { kind: "Tag", tag: "Mayorista" }),
   // Antes de elegir la etiqueta, la estimación de todos los que aceptan.
-  api("GET", `${broadcasts}/estimate`, { recipients: 312, estimatedCost: { amount: 19.28, currency: "USD" }, country: "AR" }),
+  api("GET", `${broadcasts}/estimate`, { recipients: 312, estimatedCost: { amount: 19.28, currency: "USD" }, country: "AR", isApproximate: false }),
   api("GET", "/api/reference-data", withDollar),
 ];
 const fillDraft: GalleryAction[] = [

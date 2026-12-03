@@ -24,8 +24,8 @@ beforeEach(() => {
       const url = new URL(request.url);
       estimates.push(url);
       return HttpResponse.json(url.searchParams.get("kind") === "Tag"
-        ? { recipients: 48, estimatedCost: { amount: 2.97, currency: "ARS" }, country: "AR" }
-        : { recipients: 312, estimatedCost: { amount: 19.28, currency: "ARS" }, country: "AR" });
+        ? { recipients: 48, estimatedCost: { amount: 2.97, currency: "ARS" }, country: "AR", isApproximate: false }
+        : { recipients: 312, estimatedCost: { amount: 19.28, currency: "ARS" }, country: "AR", isApproximate: false });
     }),
   );
 });
@@ -138,7 +138,7 @@ describe("Nueva difusión", () => {
   // «Una etiqueta» y «Programar» conservan la etiqueta y la fecha aunque se cambie de opción. Se manda solo lo elegido.
   describe("lo escrito de cada opción", () => {
     const weekly: WhatsAppTemplateOptionResponse = { templateId: "template-weekly", name: "Promo semanal", category: "Marketing",
-      body: "Hola {{1}}, esta semana tenés {{2}} de descuento.", variables: ["Nombre", "Descuento"], estimatedCost: { amount: 0.06, currency: "ARS" } };
+      body: "Hola {{1}}, esta semana tenés {{2}} de descuento.", variables: ["Nombre", "Descuento"], estimatedCost: { amount: 0.06, currency: "ARS" }, isApproximate: false };
     const variable = (label: string, index: number) => screen.findByLabelText(new RegExp(`^${label}`), { selector: `input[name='variables.${index}']` });
 
     /** La pantalla con dos plantillas, con el nombre ya escrito; `send` la manda ahora y devuelve lo que llegó al back. */
@@ -234,6 +234,54 @@ describe("Nueva difusión", () => {
     expect(screen.getByRole("button", { name: pickerName("Destinatarios") })).toHaveAccessibleName("Destinatarios Los que aceptan");
     expect(screen.getByRole("button", { name: "Mandar" })).toBeVisible();
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("indica costo aproximado cuando usó tarifa de respaldo y distingue la leyenda en vista previa y confirmación", async () => {
+    server.use(
+      http.get("/api/organization/whatsapp/broadcasts/estimate", () =>
+        HttpResponse.json({ recipients: 312, estimatedCost: { amount: 19.28, currency: "ARS" }, country: "AR", isApproximate: true })),
+    );
+    const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/difusiones/nueva");
+    await user.type(await screen.findByLabelText(/^Nombre/, { selector: "input[name=name]" }), "Promo regional");
+    await user.click(screen.getByRole("button", { name: pickerName("Plantilla") }));
+    await user.click(await screen.findByRole("option", { name: "Aviso de horario · Marketing" }));
+    await user.type(await screen.findByLabelText(/^Nombre/, { selector: "input[name='variables.0']" }), "Martina");
+    expect(await screen.findByText("Costo aproximado con tarifa de respaldo, según los precios de Meta para Argentina")).toBeVisible();
+
+    await user.click(screen.getByRole("button", { name: "Mandar" }));
+    const dialog = await screen.findByRole("dialog", { name: "¿Mandar «Promo regional»?" });
+    expect(within(dialog).getByText("Costo aproximado (respaldo)")).toBeVisible();
+  });
+
+  it("muestra «Sin tarifa disponible» sin apagar «Mandar» cuando estimatedCost es null (el 409 al confirmar lo explica)", async () => {
+    server.use(
+      http.get("/api/organization/whatsapp/broadcasts/template-options", () =>
+        HttpResponse.json(paged([{ ...promoTemplate, estimatedCost: null }]))),
+      http.get("/api/organization/whatsapp/broadcasts/estimate", () =>
+        HttpResponse.json({ recipients: 312, estimatedCost: null, country: null, isApproximate: false })),
+    );
+    const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/difusiones/nueva");
+    await user.click(await screen.findByRole("button", { name: pickerName("Plantilla") }));
+    await user.click(await screen.findByRole("option", { name: "Aviso de horario · Marketing" }));
+    expect(await screen.findByText("Sin tarifa disponible")).toBeVisible();
+    expect(screen.getByText("No hay tarifas activas de WhatsApp para calcular el costo.")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Mandar" })).toBeEnabled();
+  });
+
+  it("si al confirmar faltaron tarifas en el back (409 WhatsApp.Rates.Unavailable) muestra el aviso en la confirmación", async () => {
+    server.use(
+      http.post("/api/organization/whatsapp/broadcasts", () =>
+        HttpResponse.json({ status: 409, code: "WhatsApp.Rates.Unavailable", detail: "No hay tarifas activas de WhatsApp para calcular el costo de la difusión." }, { status: 409 })),
+    );
+    const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/difusiones/nueva");
+    await user.type(await screen.findByLabelText(/^Nombre/, { selector: "input[name=name]" }), "Sin tarifa al confirmar");
+    await user.click(screen.getByRole("button", { name: pickerName("Plantilla") }));
+    await user.click(await screen.findByRole("option", { name: "Aviso de horario · Marketing" }));
+    await user.type(await screen.findByLabelText(/^Nombre/, { selector: "input[name='variables.0']" }), "Martina");
+    await user.click(screen.getByRole("button", { name: "Mandar" }));
+    const dialog = await screen.findByRole("dialog", { name: "¿Mandar «Sin tarifa al confirmar»?" });
+    await user.click(within(dialog).getByRole("button", { name: "Mandar" }));
+    expect(await within(dialog).findByText("No hay tarifas activas de WhatsApp para calcular el costo de la difusión.")).toBeVisible();
   });
 });
 

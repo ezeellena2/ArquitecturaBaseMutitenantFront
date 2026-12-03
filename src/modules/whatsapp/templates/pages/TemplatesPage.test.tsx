@@ -21,7 +21,7 @@ beforeAll(async () => { await import("./TemplatesPage"); });
 beforeEach(() => {
   server.use(
     http.get("/api/organization/whatsapp/untaken", () => HttpResponse.json({ customers: 0, internal: 0 })),
-    http.get("/api/platform/whatsapp/conversations", () => HttpResponse.json({ conversations: page([]), counts: { customers: 0, internal: 0, untaken: 0 } })),
+    http.get("/api/platform/whatsapp/untaken", () => HttpResponse.json({ untaken: 0 })),
     http.get("/api/organization/whatsapp/templates", () => HttpResponse.json({ templates: page([ready, news, promo]), approved: 1 })),
   );
 });

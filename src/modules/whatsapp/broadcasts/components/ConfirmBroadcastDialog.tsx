@@ -47,12 +47,21 @@ export function ConfirmBroadcastDialog({ request, template, estimate, pending, f
         { key: "template", label: t("whatsapp:broadcasts.form.template"), value: templateLabel },
         { key: "recipients", label: t("whatsapp:broadcasts.form.audience"), value: recipients },
         { key: "when", label: t("whatsapp:broadcasts.form.when"), value: when },
-        { key: "cost", label: t("whatsapp:broadcasts.confirm.cost"), value: estimate ? <MoneyText value={estimate.estimatedCost} className="text-left" /> : <EmptyValue /> },
+        {
+          key: "cost",
+          label: t(estimate?.isApproximate ? "whatsapp:broadcasts.confirm.costApprox" : "whatsapp:broadcasts.confirm.cost"),
+          value: estimate
+            ? (estimate.estimatedCost != null
+              ? <MoneyText value={estimate.estimatedCost} className="text-left" />
+              : <span>{t("whatsapp:broadcasts.preview.noRate")}</span>)
+            : <EmptyValue />,
+        },
       ]} />
       {failure ? <div className="px-5 pb-4"><FormError message={actionErrorMessage(failure, t)} /></div> : null}
       <DialogFooter>
         <Button type="button" variant="outline" onClick={onClose} disabled={pending}>{t("common:actions.cancel")}</Button>
-        <Button type="button" onClick={onConfirm} pending={pending} pendingLabel={t(scheduled ? "whatsapp:broadcasts.form.scheduling" : "whatsapp:broadcasts.form.sending")}>
+        <Button type="button" onClick={onConfirm} pending={pending}
+          pendingLabel={t(scheduled ? "whatsapp:broadcasts.form.scheduling" : "whatsapp:broadcasts.form.sending")}>
           {t(scheduled ? "whatsapp:broadcasts.form.schedule" : "whatsapp:broadcasts.form.send")}
         </Button>
       </DialogFooter>

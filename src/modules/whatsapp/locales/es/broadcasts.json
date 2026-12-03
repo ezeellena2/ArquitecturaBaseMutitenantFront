@@ -170,12 +170,18 @@
     "allAccepting": "Aceptan promociones",
     "cost": "Costo estimado, según los precios de Meta",
     "costShort": "Costo estimado",
-    "costIn": "Costo estimado, según los precios de Meta para {{country}}"
+    "costIn": "Costo estimado, según los precios de Meta para {{country}}",
+    "costApprox": "Costo aproximado con tarifa de respaldo, según los precios de Meta",
+    "costApproxShort": "Costo aproximado (respaldo)",
+    "costApproxIn": "Costo aproximado con tarifa de respaldo, según los precios de Meta para {{country}}",
+    "noRate": "Sin tarifa disponible",
+    "noRateDetail": "No hay tarifas activas de WhatsApp para calcular el costo."
   },
   "confirm": {
     "scheduleTitle": "¿Programar «{{name}}»?",
     "sendTitle": "¿Mandar «{{name}}»?",
     "cost": "Costo estimado",
+    "costApprox": "Costo aproximado (respaldo)",
     "recipientsWithTag_one": "{{n}} contacto con la etiqueta «{{tag}}» que acepta promociones",
     "recipientsWithTag_other": "{{n}} contactos con la etiqueta «{{tag}}» que aceptan promociones",
     "recipientsAll_one": "{{n}} contacto que acepta promociones",
