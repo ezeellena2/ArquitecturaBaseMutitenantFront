@@ -200,5 +200,5 @@ function InboxRow({ row, to, selected, phone }: { row: WhatsAppConversationRowRe
     avatar={<ChatAvatar name={row.contactName} size={phone ? "row" : "default"} />}
     title={row.contactName ?? phoneLabel(format, row.displayNumber)}
     time={format.isLoading ? null : <time dateTime={row.lastMessageAtUtc}>{chatTime(format, row.lastMessageAtUtc)}</time>}
-    preview={row.lastMessagePreview} assignment={rowAssignment(row, t("chats.list.untaken"))} assignmentTone={untaken ? "untaken" : undefined} />;
+    preview={row.lastMessagePreview} lastForm={row.lastForm} assignment={rowAssignment(row, t("chats.list.untaken"))} assignmentTone={untaken ? "untaken" : undefined} />;
 }

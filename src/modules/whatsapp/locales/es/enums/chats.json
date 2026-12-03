@@ -5,14 +5,35 @@
     "Sent": "Enviado",
     "Delivered": "Entregado",
     "Read": "Leído",
-    "Failed": "No se pudo mandar"
+    "Failed": "No se pudo mandar",
+    "Uncertain": "Sin confirmar"
   },
   "WhatsAppChatMessageKind": {
     "Text": "Texto",
     "Template": "Plantilla",
     "Note": "Nota interna",
     "Event": "Evento",
-    "Media": "Archivo"
+    "Media": "Archivo",
+    "Form": "Formulario"
+  },
+  "WhatsAppMessageFormState": {
+    "Waiting": "Esperando respuesta",
+    "Answered": "Respondido",
+    "Unanswered": "Venció sin respuesta",
+    "Saving": "Guardando",
+    "Saved": "Guardada",
+    "Rejected": "No se pudo guardar",
+    "Late": "Vencida",
+    "Unrecognized": "No reconocida"
+  },
+  "WhatsAppConversationLastFormState": {
+    "Sent": "Enviado",
+    "SendFailed": "No se pudo mandar",
+    "Unconfirmed": "Sin confirmar",
+    "Saving": "Guardando",
+    "Saved": "Respondido",
+    "NotSaved": "No se guardó",
+    "Unrecognized": "No reconocido"
   },
   "WhatsAppInbox": {
     "Customers": "Clientes",

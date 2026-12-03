@@ -27,17 +27,18 @@ describe("Contrato HTTP de formularios en conversaciones de WhatsApp (E14 · F1)
       }),
     );
 
-    const customers = await fetchSendableForms({ kind: "organization", inbox: "customers" }, "conv-1", { page: 1, pageSize: 10, search: "visita" });
+    const customers = await fetchSendableForms({ kind: "organization", inbox: "customers" }, "conv-1", { page: 1, pageSize: 20, search: "visita" });
     const options = sendableFormOptions({ kind: "organization", inbox: "internal" }, "conv-2");
-    const page = await options.queryFn({ page: 2, pageSize: 10 });
+    const page = await options.queryFn({ page: 2, pageSize: options.pageSize ?? 10 });
 
     expect(customers.available).toBe(true);
+    expect(options.pageSize).toBe(20);
     expect(options.id(payload.forms.items[0])).toBe("f-1");
     expect(page.items).toHaveLength(1);
     expect(urls[0].pathname).toBe("/api/organization/whatsapp/customers/conversations/conv-1/forms");
-    expect(Object.fromEntries(urls[0].searchParams)).toEqual({ page: "1", pageSize: "10", search: "visita" });
+    expect(Object.fromEntries(urls[0].searchParams)).toEqual({ page: "1", pageSize: "20", search: "visita" });
     expect(urls[1].pathname).toBe("/api/organization/whatsapp/internal/conversations/conv-2/forms");
-    expect(Object.fromEntries(urls[1].searchParams)).toEqual({ page: "2", pageSize: "10" });
+    expect(Object.fromEntries(urls[1].searchParams)).toEqual({ page: "2", pageSize: "20" });
   });
 
   it("sendForm envía POST a la bandeja de organización con Idempotency-Key y devuelve sessionId + messageId", async () => {

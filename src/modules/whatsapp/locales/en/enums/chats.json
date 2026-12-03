@@ -5,14 +5,35 @@
     "Sent": "Sent",
     "Delivered": "Delivered",
     "Read": "Read",
-    "Failed": "Couldn't send"
+    "Failed": "Couldn't send",
+    "Uncertain": "Unconfirmed"
   },
   "WhatsAppChatMessageKind": {
     "Text": "Text",
     "Template": "Template",
     "Note": "Internal note",
     "Event": "Event",
-    "Media": "File"
+    "Media": "File",
+    "Form": "Form"
+  },
+  "WhatsAppMessageFormState": {
+    "Waiting": "Waiting for response",
+    "Answered": "Answered",
+    "Unanswered": "Expired without response",
+    "Saving": "Saving",
+    "Saved": "Saved",
+    "Rejected": "Couldn't save",
+    "Late": "Expired",
+    "Unrecognized": "Unrecognized"
+  },
+  "WhatsAppConversationLastFormState": {
+    "Sent": "Sent",
+    "SendFailed": "Couldn't send",
+    "Unconfirmed": "Unconfirmed",
+    "Saving": "Saving",
+    "Saved": "Answered",
+    "NotSaved": "Not saved",
+    "Unrecognized": "Unrecognized"
   },
   "WhatsAppInbox": {
     "Customers": "Customers",
