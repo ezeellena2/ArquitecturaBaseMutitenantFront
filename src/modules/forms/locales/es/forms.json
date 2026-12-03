@@ -139,7 +139,23 @@
     },
     "catalogQuestion": {
       "typeSingle": "Elegir de un catálogo",
-      "typeMultiUpTo": "Elegir de un catálogo, varias, hasta {{n}}"
+      "typeMultiUpTo": "Elegir de un catálogo, varias, hasta {{n}}",
+      "label": "Catálogo",
+      "help": "Las opciones se preparan al mandar el formulario.",
+      "permissionRequired": "Necesitás el permiso «Ver catálogos».",
+      "savedCatalog": "Catálogo guardado",
+      "unusableWithReason": "No se puede usar: {{reason}}",
+      "noCatalogs": "Todavía no hay catálogos disponibles.",
+      "goToCatalogs": "Ir a Catálogos",
+      "allowMultiple": "Permitir elegir varias",
+      "allowMultipleHelp": "WhatsApp muestra hasta 20 opciones en una pregunta de varias. Con un mínimo de 1 o más, es obligatoria.",
+      "tooManyForMulti": "Tiene {{n}} opciones. Con varias, WhatsApp muestra hasta {{max}}.",
+      "whatsAppZone": "En WhatsApp",
+      "expandWhatsApp": "Expandir «En WhatsApp»",
+      "collapseWhatsApp": "Contraer «En WhatsApp»",
+      "whatTravels": "Qué viaja a WhatsApp",
+      "asInCatalog": "Como en el catálogo",
+      "customForQuestion": "Propio de esta pregunta"
     },
     "preview": {
       "optional": "opcional",

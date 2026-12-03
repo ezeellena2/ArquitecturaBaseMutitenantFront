@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tansta
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router";
+import { useCurrentUser } from "@/auth/useCurrentUser";
 import { ApiError } from "@/shared/api/ApiError";
 import { actionErrorMessage, apiErrorMessage, isNotFoundError } from "@/shared/api/errorMessage";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
@@ -38,6 +39,7 @@ import type {
   UpdateFormDraftRequest,
 } from "../api/types";
 import { MaxLengthInput } from "../components/catalog/CatalogCells";
+import { CatalogQuestionFields } from "../components/CatalogQuestionFields";
 import { FormConflictDialog } from "../components/FormConflictDialog";
 import { FormPreviewDialog, FormPreviewPhone } from "../components/FormPreviewPhone";
 import { FormWhatsAppStatus } from "../components/FormWhatsAppStatus";
@@ -230,7 +232,22 @@ function PreviewBarTool({ onOpen }: { onOpen: () => void }) {
 
 export interface CatalogEditorIntegration {
   readonly includeCatalogKind?: boolean;
+  readonly catalogDisabledReason?: string;
   readonly renderCatalogFields?: (props: CatalogQuestionSlotProps) => ReactNode;
+}
+
+function useDefaultCatalogIntegration(override?: CatalogEditorIntegration): Required<Pick<CatalogEditorIntegration, "includeCatalogKind">> & CatalogEditorIntegration {
+  const { t } = useTranslation("forms");
+  const me = useCurrentUser();
+  const canReadCatalogs = me.data?.effectivePermissions.organization.includes("formcatalogs.read") ?? false;
+  if (override) {
+    return { includeCatalogKind: override.includeCatalogKind ?? true, ...override };
+  }
+  return {
+    includeCatalogKind: true,
+    catalogDisabledReason: canReadCatalogs ? undefined : t("forms:formEditor.catalogQuestion.permissionRequired"),
+    renderCatalogFields: (slotProps) => <CatalogQuestionFields {...slotProps} canReadCatalogs={canReadCatalogs} />,
+  };
 }
 
 /** Alta de un formulario en `/org/formularios/nuevo` (`FRM-Editor` s7 y `M-FRM-Editor` s25). */
@@ -240,6 +257,7 @@ export function NewFormEditor({ catalogIntegration }: { catalogIntegration?: Cat
   const { phone } = useAppChrome();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const catalogConfig = useDefaultCatalogIntegration(catalogIntegration);
 
   const defaultSubmit = t("forms:formEditor.defaultSubmitLabel");
   const [draft, setDraft] = useState<FormDraftState>(() => emptyNewFormDraft(defaultSubmit));
@@ -349,8 +367,9 @@ export function NewFormEditor({ catalogIntegration }: { catalogIntegration?: Cat
             editable
             localErrors={validation.errors.byItemKey}
             serverErrors={serverErrs}
-            includeCatalogKind={catalogIntegration?.includeCatalogKind}
-            renderCatalogFields={catalogIntegration?.renderCatalogFields}
+            includeCatalogKind={catalogConfig.includeCatalogKind}
+            catalogDisabledReason={catalogConfig.catalogDisabledReason}
+            renderCatalogFields={catalogConfig.renderCatalogFields}
             openRequest={openRequest}
             onChange={(items) => {
               if (createMutation.error) createMutation.reset();
@@ -421,6 +440,7 @@ function LoadedFormEditor({
   const format = useFormat();
   const { phone } = useAppChrome();
   const queryClient = useQueryClient();
+  const catalogConfig = useDefaultCatalogIntegration(catalogIntegration);
 
   const [tab, setTab] = useState<FormTabKey>("design");
   const [base, setBase] = useState<FormDetailResponse>(initialDetail);
@@ -685,8 +705,9 @@ function LoadedFormEditor({
           editable={editable}
           localErrors={validation.errors.byItemKey}
           serverErrors={serverErrs}
-          includeCatalogKind={catalogIntegration?.includeCatalogKind}
-          renderCatalogFields={catalogIntegration?.renderCatalogFields}
+          includeCatalogKind={catalogConfig.includeCatalogKind}
+          catalogDisabledReason={catalogConfig.catalogDisabledReason}
+          renderCatalogFields={catalogConfig.renderCatalogFields}
           openRequest={openRequest}
           onChange={(items) => {
             if (saveError && !hasSideBySideConflict) setSaveError(null);

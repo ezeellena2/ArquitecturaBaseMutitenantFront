@@ -21,6 +21,7 @@ import { ReadOnlyField } from "@/shared/ui/ReadOnlyField";
 import type { FormQuestionType } from "../api/types";
 import type { FormFieldError } from "../errors";
 import { MaxLengthInput } from "./catalog/CatalogCells";
+import { MultiChoiceRangeFields } from "./MultiChoiceRangeFields";
 import {
   applyQuestionKindChange,
   createEmptyQuestion,
@@ -62,6 +63,7 @@ interface QuestionEditorProps {
   readonly localErrors?: Readonly<Record<string, QuestionLocalErrors>>;
   readonly serverErrors?: readonly FormFieldError[];
   readonly includeCatalogKind?: boolean;
+  readonly catalogDisabledReason?: string;
   readonly renderCatalogFields?: (props: CatalogQuestionSlotProps) => ReactNode;
   readonly openRequest?: { readonly key: string; readonly round: number } | null;
 }
@@ -294,6 +296,7 @@ function QuestionFieldsPanel({
   question,
   editable,
   includeCatalogKind,
+  catalogDisabledReason,
   localErrors,
   serverErrors,
   renderCatalogFields,
@@ -303,6 +306,7 @@ function QuestionFieldsPanel({
   question: FormQuestionDraft;
   editable: boolean;
   includeCatalogKind: boolean;
+  catalogDisabledReason?: string;
   localErrors?: QuestionLocalErrors;
   serverErrors: readonly FormFieldError[];
   renderCatalogFields?: (props: CatalogQuestionSlotProps) => ReactNode;
@@ -324,6 +328,7 @@ function QuestionFieldsPanel({
           {
             value: "Catalog" as const,
             label: t("forms:formEditor.catalogQuestion.typeSingle", { defaultValue: "Elegir de un catálogo" }),
+            disabledReason: question.kind !== "Catalog" ? catalogDisabledReason : undefined,
           },
         ]
       : []),
@@ -427,41 +432,13 @@ function QuestionFieldsPanel({
               title={t("forms:formEditor.questions.fields.howMany")}
             />
           </legend>
-          <div className="grid grid-cols-2 gap-3.5 md:max-w-xs">
-            {editable ? (
-              <>
-                <FormField label={t("forms:formEditor.questions.fields.min")} error={minErr}>
-                  <Input
-                    inputMode="numeric"
-                    value={question.minSelections}
-                    className="tabular-nums"
-                    onChange={(event) => {
-                      const raw = event.target.value;
-                      const parsed = /^\d+$/.test(raw.trim()) ? Number(raw.trim()) : null;
-                      onChange({
-                        ...question,
-                        minSelections: raw,
-                        required: parsed !== null ? parsed > 0 : question.required,
-                      });
-                    }}
-                  />
-                </FormField>
-                <FormField label={t("forms:formEditor.questions.fields.max")} error={maxErr}>
-                  <Input
-                    inputMode="numeric"
-                    value={question.maxSelections}
-                    className="tabular-nums"
-                    onChange={(event) => onChange({ ...question, maxSelections: event.target.value })}
-                  />
-                </FormField>
-              </>
-            ) : (
-              <>
-                <ReadOnlyField label={t("forms:formEditor.questions.fields.min")}>{question.minSelections}</ReadOnlyField>
-                <ReadOnlyField label={t("forms:formEditor.questions.fields.max")}>{question.maxSelections}</ReadOnlyField>
-              </>
-            )}
-          </div>
+          <MultiChoiceRangeFields
+            question={question}
+            editable={editable}
+            minError={minErr}
+            maxError={maxErr}
+            onChange={onChange}
+          />
         </fieldset>
       ) : null}
 
@@ -552,6 +529,7 @@ export function QuestionEditor({
   localErrors = {},
   serverErrors = [],
   includeCatalogKind = false,
+  catalogDisabledReason,
   renderCatalogFields,
   openRequest = null,
 }: QuestionEditorProps) {
@@ -731,6 +709,7 @@ export function QuestionEditor({
                   question={sheetDraft.item.question}
                   editable={editable}
                   includeCatalogKind={includeCatalogKind}
+                  catalogDisabledReason={catalogDisabledReason}
                   localErrors={localErrors[sheetDraft.item.question.localKey]}
                   serverErrors={[]}
                   renderCatalogFields={renderCatalogFields}
@@ -1047,6 +1026,7 @@ export function QuestionEditor({
                             question={q}
                             editable={editable}
                             includeCatalogKind={includeCatalogKind}
+                            catalogDisabledReason={catalogDisabledReason}
                             localErrors={itemLocalErr}
                             serverErrors={itemServerErrs}
                             renderCatalogFields={renderCatalogFields}

@@ -377,4 +377,94 @@ describe("FormEditorPage (E14 · F3)", () => {
     await user.click(screen.getByRole("button", { name: "Listo" }));
     expect(screen.queryByRole("textbox", { name: /^Decimales/ })).not.toBeInTheDocument();
   });
+
+  it("permite configurar una pregunta «Elegir de un catálogo» con varias opciones (columna Tipo «Elegir de un catálogo, varias, hasta N») y la apaga sin formcatalogs.read", async () => {
+    const designerWithCatalogs = formsMember(["forms.read", "forms.manage", "formcatalogs.read"]);
+    let savedBody: UpdateFormDraftRequest | null = null;
+
+    server.use(
+      http.get("/api/organization/forms/f-visita", () => HttpResponse.json(makeForm({ questions: [], titles: [] }))),
+      http.get("/api/organization/forms/catalogs/filter-counts", () => HttpResponse.json({ all: 2, active: 2 })),
+      http.get("/api/organization/forms/catalogs", () =>
+        HttpResponse.json({
+          items: [
+            { id: "cat-sup", name: "Supervisores", source: "Members", valueType: "Text", optionsCount: null, isActive: true, usable: true },
+          ],
+          page: 1,
+          pageSize: 10,
+          totalCount: 1,
+          totalPages: 1,
+          hasPrevious: false,
+          hasNext: false,
+        }),
+      ),
+      http.get("/api/organization/forms/catalogs/cat-sup", () =>
+        HttpResponse.json({
+          id: "cat-sup",
+          name: "Supervisores",
+          description: null,
+          source: "Members",
+          valueType: "Text",
+          isActive: true,
+          usable: true,
+          canManage: false,
+          itemCounts: { total: 0, active: 0 },
+          modifiedAtUtc: "2026-11-20T13:00:00Z",
+          version: 1,
+          fields: [],
+          presentation: { title: ["text"], description: ["detail"] },
+          presentationIssues: { count: 0, examples: [] },
+        }),
+      ),
+      http.put("/api/organization/forms/f-visita/draft", async ({ request }) => {
+        savedBody = (await request.json()) as UpdateFormDraftRequest;
+        return HttpResponse.json({
+          version: 4,
+          questions: (savedBody.questions ?? []).map((q) => ({
+            fieldId: "q-sup",
+            type: q.type ?? "MultiChoice",
+            label: q.label ?? "",
+            help: q.help ?? null,
+            required: q.required ?? true,
+            maxLength: null,
+            decimals: null,
+            minSelections: q.minSelections ?? 1,
+            maxSelections: q.maxSelections ?? 3,
+            catalogId: q.catalogId ?? null,
+            presentation: q.presentation ? { title: q.presentation.title ?? [], description: q.presentation.description ?? [] } : null,
+            options: [],
+          })),
+          titles: [],
+        });
+      }),
+    );
+
+    const { user, unmount } = mountForms(designerWithCatalogs, "/org/formularios/f-visita");
+    await user.click(await screen.findByRole("button", { name: "Agregar pregunta" }));
+    await user.type(screen.getByRole("textbox", { name: /^Pregunta/ }), "Supervisor");
+    await choose(user, "Tipo de respuesta", "Elegir de un catálogo");
+    await choose(user, "Catálogo", /Supervisores/);
+    await user.click(screen.getByRole("checkbox", { name: "Permitir elegir varias" }));
+    await user.click(screen.getByRole("button", { name: "Listo" }));
+
+    expect(screen.getByText("Elegir de un catálogo, varias, hasta 3")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(savedBody).not.toBeNull());
+    expect(savedBody!.questions?.[0]).toMatchObject({
+      type: "MultiChoice",
+      label: "Supervisor",
+      catalogId: "cat-sup",
+      minSelections: 1,
+      maxSelections: 3,
+      required: true,
+      options: [],
+    });
+    unmount();
+
+    const withoutCatalogPerm = mountForms(formDesigner, "/org/formularios/f-visita");
+    await withoutCatalogPerm.user.click(await screen.findByRole("button", { name: "Agregar pregunta" }));
+    await withoutCatalogPerm.user.click(screen.getByRole("button", { name: /^Tipo de respuesta/ }));
+    expect(screen.getByRole("option", { name: /Elegir de un catálogo/ })).toHaveAttribute("aria-disabled", "true");
+    withoutCatalogPerm.unmount();
+  });
 });
