@@ -41,7 +41,7 @@ describe("Sidebar", () => {
     expect(management.querySelector(".lucide-chevron-right")).not.toBeNull();
     expect(administration.parentElement).toHaveClass("mt-auto");
     expect(screen.queryByText("WhatsApp")).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Contraer menú" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Contraer el menú" })).toBeVisible();
     await userEvent.click(management);
     expect(toggle).toHaveBeenCalledOnce();
   });
@@ -62,15 +62,55 @@ describe("Sidebar", () => {
     // 173 («Criterio · Menús»): el activo lleva una barra de 2 en la marca y la letra en 600, sin la pastilla blanca.
     expect(screen.getByRole("link", { name: "Inicio" })).toHaveClass("bg-[var(--lado-hover)]", "font-semibold", "text-[var(--marca-tx)]", "shadow-[inset_2px_0_0_var(--marca)]");
     expect(screen.getByRole("link", { name: "Inicio" })).not.toHaveClass("bg-[var(--superficie)]", "ring-1", "shadow-sm");
-    expect(screen.getByRole("button", { name: "Contraer menú" })).toHaveClass("top-16", "bg-[var(--superficie)]");
+    const collapse = screen.getByRole("button", { name: "Contraer el menú" });
+    expect(collapse).toHaveAttribute("title", "Contraer el menú");
+    expect(collapse.closest("li")).toContainElement(screen.getByRole("link", { name: "Inicio" }));
+    expect(screen.getByRole("link", { name: "Inicio" })).not.toContainElement(collapse);
+    expect(collapse.querySelector('path[d="m8 6-6 6 6 6M15 6l-6 6 6 6M22 6l-6 6 6 6"]')).not.toBeNull();
     expect(screen.getByText("Ana")).toBeVisible();
     expect(screen.getByText("ana@example.com")).toBeVisible();
     expect(screen.getByText("Empresa A")).toBeVisible();
     expect(screen.getByRole("button", { name: "Administración" })).toBeVisible();
     await userEvent.click(screen.getByRole("button", { name: "Administración" }));
     expect(onToggleAdministration).toHaveBeenCalledOnce();
-    await userEvent.click(screen.getByRole("button", { name: "Contraer menú" }));
+    await userEvent.click(collapse);
     expect(onToggleCollapsed).toHaveBeenCalledOnce();
+    expect(await axe(container, { rules: { region: { enabled: false } } })).toHaveNoViolations();
+  });
+
+  // Decisión 292 («Criterio · Menús»): «⋘» en el renglón de Inicio y «⋙» debajo del ícono de Inicio cuando está contraído,
+  // visibles también con Administración u otro panel abierto, sin flecha redonda en el borde del menú.
+  it("mantiene «⋘» con un panel abierto y pasa a «⋙» debajo de Inicio al contraerse, con teclado y axe", async () => {
+    const user = userEvent.setup();
+    const onToggleCollapsed = vi.fn();
+    const { container, rerender } = render(<MemoryRouter initialEntries={["/org/usuarios"]}>
+      <Sidebar navigation={businessNavigation} account={accountIdentity({ displayName: "Ana", email: "ana@example.com" })}
+        context={{ title: "Empresa A", detail: "Organización" }} collapsed={false} administrationOpen
+        onToggleAdministration={vi.fn()} onToggleCollapsed={onToggleCollapsed} />
+    </MemoryRouter>);
+
+    const collapse = screen.getByRole("button", { name: "Contraer el menú" });
+    expect(collapse).not.toHaveClass("rounded-full", "-right-3.5");
+    collapse.focus();
+    await user.keyboard("{Enter}");
+    expect(onToggleCollapsed).toHaveBeenCalledTimes(1);
+    expect(await axe(container, { rules: { region: { enabled: false } } })).toHaveNoViolations();
+
+    rerender(<MemoryRouter initialEntries={["/org/usuarios"]}>
+      <Sidebar navigation={businessNavigation} account={accountIdentity({ displayName: "Ana", email: "ana@example.com" })}
+        context={{ title: "Empresa A", detail: "Organización" }} collapsed administrationOpen
+        onToggleAdministration={vi.fn()} onToggleCollapsed={onToggleCollapsed} />
+    </MemoryRouter>);
+
+    expect(screen.getByRole("complementary", { name: "Navegación principal" })).toHaveClass("w-16");
+    const home = screen.getByRole("link", { name: "Inicio" });
+    const expand = screen.getByRole("button", { name: "Expandir el menú" });
+    expect(expand).toHaveAttribute("title", "Expandir el menú");
+    expect(expand.querySelector('path[d="m2 6 6 6-6 6M9 6l6 6-6 6M16 6l6 6-6 6"]')).not.toBeNull();
+    expect(home.compareDocumentPosition(expand) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expand.focus();
+    await user.keyboard(" ");
+    expect(onToggleCollapsed).toHaveBeenCalledTimes(2);
     expect(await axe(container, { rules: { region: { enabled: false } } })).toHaveNoViolations();
   });
 

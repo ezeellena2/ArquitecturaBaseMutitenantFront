@@ -35,17 +35,17 @@ describe("PlatformLayout desktop", () => {
     expect(screen.queryByRole("navigation", { name: panelName === "Gestión" ? "Administración" : "Gestión" })).not.toBeInTheDocument();
     expect(within(screen.getByRole("navigation", { name: panelName })).getByRole("link", { name: option })).toHaveAttribute("aria-current", "page");
     expect(screen.queryByText("WhatsApp")).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Contraer menú" })).not.toBeInTheDocument();
+    expect(within(sidebar).getByRole("button", { name: "Contraer el menú" })).toBeVisible();
     expect(await axe(container)).toHaveNoViolations();
   });
 
-  it("al alternar los paneles cierra el anterior y conserva una sola flecha", async () => {
+  it("al alternar los paneles cierra el anterior y mantiene el botón para contraer el menú", async () => {
     render(<MemoryRouter initialEntries={["/plataforma"]}><PlatformLayout><h1>{"Vista de prueba"}</h1></PlatformLayout></MemoryRouter>);
     await userEvent.click(screen.getByRole("button", { name: "Administración" }));
     expect(screen.getByRole("navigation", { name: "Administración" })).toBeVisible();
     expect(screen.queryByRole("navigation", { name: "Gestión" })).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Cerrar Administración" }));
-    expect(screen.getByRole("button", { name: "Contraer menú" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Contraer el menú" })).toBeVisible();
     await userEvent.click(screen.getByRole("button", { name: "Gestión" }));
     expect(screen.getByRole("button", { name: "Cerrar Gestión" })).toBeVisible();
     await userEvent.click(screen.getByRole("button", { name: "Gestión" }));
