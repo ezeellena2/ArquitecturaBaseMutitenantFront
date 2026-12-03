@@ -45,6 +45,7 @@
     "backToList": "Volver a Formularios",
     "screen": "Formulario",
     "newTitle": "Nuevo formulario",
+    "moreActions": "Acciones de {{name}}",
     "tabsLabel": "Secciones del formulario",
     "tabs": {
       "design": "Diseño"
@@ -316,6 +317,19 @@
       "step1WithoutFlow": "Buscalo en el administrador de WhatsApp de Meta.",
       "step2": "Si figura publicado, tocá «Salió»; si no, «No salió»."
     }
+  },
+  "officialPreview": {
+    "open": "Ver vista oficial",
+    "title": "Vista oficial · versión {{n}}",
+    "titlePhone": "Vista oficial",
+    "versionSubtitle": "Versión {{n}}",
+    "frameTitle": "Vista oficial de WhatsApp · versión {{n}}",
+    "loading": "Cargando la vista de WhatsApp…",
+    "expired": "La vista oficial venció.",
+    "loadError": "No pudimos cargar la vista de WhatsApp.",
+    "notAvailable": "Esta versión no tiene vista oficial.",
+    "openInNewTab": "Abrir en otra pestaña",
+    "reload": "Cargarla de nuevo"
   },
   "catalogs": {
     "new": "Nuevo catálogo",

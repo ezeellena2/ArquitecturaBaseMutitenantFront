@@ -122,6 +122,7 @@ export interface PublicationBandProps {
   readonly onDiscardDraft: () => void;
   readonly onSaveDraft: () => void;
   readonly onOpenPublish: () => void;
+  readonly onOpenOfficialPreview: () => void;
   readonly onRepeatAttempt: () => void;
   readonly onPublicationChecked: (next: FormPublicationResponse) => Promise<void>;
   readonly onReloadForm: () => Promise<void>;
@@ -142,6 +143,7 @@ export function PublicationBand({
   onDiscardDraft,
   onSaveDraft,
   onOpenPublish,
+  onOpenOfficialPreview,
   onRepeatAttempt,
   onPublicationChecked,
   onReloadForm,
@@ -208,7 +210,17 @@ export function PublicationBand({
     },
   });
 
-  if (!editable && !canPublish) return undefined;
+  const hasActiveVersion = form.activeVersion !== null && form.activeVersion !== undefined;
+
+  const officialPreviewButton = hasActiveVersion ? (
+    <Button type="button" variant="outline" onClick={onOpenOfficialPreview}>
+      {t("forms:officialPreview.open")}
+    </Button>
+  ) : null;
+
+  if (!editable && !canPublish) {
+    return !phone && officialPreviewButton ? officialPreviewButton : undefined;
+  }
 
   const showCheck = Boolean(
     canPublish
@@ -472,6 +484,7 @@ export function PublicationBand({
         </>
       ) : null}
       {publishButton}
+      {officialPreviewButton}
       {confirmDialogs}
     </>
   );
