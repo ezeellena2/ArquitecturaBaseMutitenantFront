@@ -162,11 +162,10 @@ describe("listas en el teléfono", () => {
   });
 });
 
-// Tableros M-Filas-Base2, M-Usuarios-Base2 y Criterio-Tablas-Base2 (263): la fila del teléfono es una tarjeta con el nombre y
-// cada dato con su nombre, de a dos, sin datos unidos con «·» debajo del nombre; un dato largo ocupa las dos columnas y el ⋮
-// va arriba a la derecha, con 44 para tocar.
+// Tableros M-Filas-Base2, M-Usuarios-Base2 y Criterio-Tablas (263 y 291): la fila del teléfono es una tarjeta con el nombre y
+// sus datos en la pieza común `DetailGrid` (2fr/3fr), sin datos unidos con «·» debajo del nombre; el ⋮ va arriba a la derecha.
 describe("la tarjeta del teléfono", () => {
-  it("nombra cada dato, de a dos, y un dato largo ocupa las dos columnas", () => {
+  it("nombra cada dato en la pieza común DetailGrid (2fr/3fr)", () => {
     render(<MemoryRouter><ul><ListCard to="/org/roles/1" title="Recursos humanos" fields={[
       { label: "Tipo", value: "Personalizado" }, { label: "Vale en", value: "Toda la organización" },
       { label: "Fecha y hora", value: "27/09/2026, 10:42", wide: true },
@@ -177,8 +176,8 @@ describe("la tarjeta del teléfono", () => {
     expect(within(card).getByText("Recursos humanos")).toHaveClass("text-base", "font-semibold");
     const terms = within(card).getAllByRole("term").map((term) => term.textContent);
     expect(terms).toEqual(["Tipo", "Vale en", "Fecha y hora"]);
-    expect(card.querySelector("dl")).toHaveClass("grid-cols-2");
-    expect(within(card).getByText("27/09/2026, 10:42").closest("div")).toHaveClass("col-span-2");
+    expect(card.querySelector("dl")).toHaveClass("grid-cols-[minmax(min-content,2fr)_3fr]", "-mr-9");
+    expect(within(card).getByText("Tipo")).toHaveClass("bg-[var(--fila-alterna)]");
     expect(card.textContent).not.toContain("·");
     expect(within(card).getByRole("button", { name: "⋮" }).parentElement).toHaveClass("absolute", "top-1", "right-1");
   });

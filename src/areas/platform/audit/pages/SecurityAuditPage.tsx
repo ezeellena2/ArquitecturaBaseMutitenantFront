@@ -10,7 +10,7 @@ import { Button } from "@/shared/ui/button";
 import { CursorTable } from "@/shared/ui/CursorTable";
 import type { Column } from "@/shared/ui/DataTable";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
+import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
 import { FilterBar } from "@/shared/ui/FilterBar";
 import { Page } from "@/shared/ui/Page";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
@@ -98,13 +98,13 @@ export function SecurityAuditPage() {
     <Dialog open={selected !== null} onOpenChange={(open) => { if (!open) setSelection(null); }}>
       <DialogContent>
         <DialogHeader><DialogTitle>{selected?.summary ?? t("details")}</DialogTitle></DialogHeader>
-        {selected ? <DetailGrid phone={phone} items={[
+        {selected ? <DialogBody><DetailGrid phone={phone} items={[
           { key: "when", label: t("columns.when"), value: <DateText value={selected.occurredAtUtc} kind="dateTime" /> },
           { key: "target", label: t("columns.target"), value: selected.target },
           { key: "actor", label: t("columns.actor"), value: [selected.actor, selected.actorRole].filter(Boolean).join(" · ") },
           { key: "reason", label: t("columns.reason"), value: selected.reason ?? <EmptyValue /> },
           { key: "ip", label: t("columns.ip"), value: selected.ipAddress ?? <EmptyValue /> },
-        ]} /> : null}
+        ]} /></DialogBody> : null}
         <DialogFooter showCloseButton />
       </DialogContent>
     </Dialog>

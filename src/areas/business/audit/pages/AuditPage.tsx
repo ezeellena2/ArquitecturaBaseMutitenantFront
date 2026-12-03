@@ -10,7 +10,7 @@ import { usePagination } from "@/shared/hooks/usePagination";
 import { CursorTable } from "@/shared/ui/CursorTable";
 import type { Column } from "@/shared/ui/DataTable";
 import { Button } from "@/shared/ui/button";
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
+import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { FilterBar } from "@/shared/ui/FilterBar";
 import { Page } from "@/shared/ui/Page";
@@ -132,7 +132,7 @@ export function AuditPage() {
         <DialogHeader>
           <DialogTitle>{selected?.actionText ?? t("audit:details")}</DialogTitle>
         </DialogHeader>
-        {selected ? <DetailGrid phone={phone} items={[
+        {selected ? <DialogBody><DetailGrid phone={phone} items={[
           ...(phone ? [{ key: "when", label: t("audit:columns.when"), value: <DateText value={selected.occurredAtUtc} kind="dateTime" /> }] : []),
           { key: "who", label: t("audit:columns.who"), value: phone
             ? <>{selected.actorDisplayName ?? selected.actorText}{selected.actorEmail ? <span className="block break-words text-[0.875rem] font-normal text-[var(--t2)]">{selected.actorEmail}</span> : null}</>
@@ -140,7 +140,7 @@ export function AuditPage() {
           { key: "where", label: t("audit:columns.where"), value: selected.whereText },
           ...selected.changes.map((change) => ({ key: `change:${change.field}`, label: change.field,
             value: <>{change.oldValue ? <><span className="text-[var(--t3)] line-through">{change.oldValue}</span>{" → "}</> : null}{change.newValue ?? t("audit:noValue")}</> })),
-        ]} /> : null}
+        ]} /></DialogBody> : null}
         <DialogFooter showCloseButton />
       </DialogContent>
     </Dialog>

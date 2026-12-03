@@ -97,9 +97,11 @@ describe("Resultados de una difusión", () => {
     server.use(http.get("/api/organization/whatsapp/broadcasts/broadcast-sent", () =>
       HttpResponse.json({ broadcast: { ...sent, uncertain: 1 }, recipients: paged(recipients) })));
     mountWhatsApp(whatsappOwner, "/org/whatsapp/difusiones/broadcast-sent");
-    const counters = await screen.findByRole("list", { name: "Resultados" });
-    expect(within(counters).getAllByRole("listitem").map((item) => item.textContent))
-      .toEqual(["124Mandados", "118Entregados", "86Leídos", "12Respondieron", "2Se dieron de baja", "6No llegaron", "1Sin confirmar"]);
+    const counters = await screen.findByLabelText("Resultados");
+    expect(within(counters).getAllByRole("term").map((term) => term.textContent))
+      .toEqual(["Mandados", "Entregados", "Leídos", "Respondieron", "Se dieron de baja", "No llegaron", "Sin confirmar"]);
+    expect(within(counters).getAllByRole("definition").map((value) => value.textContent))
+      .toEqual(["124", "118", "86", "12", "2", "6", "1"]);
   });
 
   it("la búsqueda y el filtro de estado van a la URL y a la consulta de los destinatarios", async () => {
@@ -159,7 +161,7 @@ describe("Resultados de una difusión", () => {
       http.get("/api/organization/whatsapp/broadcasts/broadcast-copy", () => HttpResponse.json({ broadcast: { ...sent, id: "broadcast-copy" }, recipients: paged([]) })),
     );
     const { container, router, user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/difusiones/broadcast-sent");
-    expect(await screen.findByRole("list", { name: "Resultados" })).toBeVisible();
+    expect(await screen.findByLabelText("Resultados")).toBeVisible();
     expect(screen.getByText("No llegaron")).toBeVisible();
     expect(await axe(container)).toHaveNoViolations();
     screen.getByRole("button", { name: "Acciones de la difusión" }).focus();

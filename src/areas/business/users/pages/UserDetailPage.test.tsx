@@ -395,7 +395,7 @@ describe("UserDetailPage (tablero Usuario)", () => {
       renderRouteWithProviders("/org/usuarios/member-1", { as: "business-e6-admin" });
 
       const box = await screen.findByRole("region", { name: "Invitación" });
-      const rows = [...box.querySelectorAll("li")].map((row) => row.textContent);
+      const rows = [...box.querySelectorAll("dt")].map((dt, index) => `${dt.textContent ?? ""}${box.querySelectorAll("dd")[index]?.textContent ?? ""}`);
       expect(rows[0]).toBe("PorWhatsApp");
       expect(rows[1]).toMatch(/^Teléfono.*555-0200$/);
       expect(rows[2]).toBe("Vence20/10/2026, 18:00");

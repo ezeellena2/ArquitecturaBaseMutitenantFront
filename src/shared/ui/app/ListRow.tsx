@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { cn } from "@/shared/lib/utils";
 import { Avatar } from "../Avatar";
+import { DetailGrid } from "../DetailGrid";
 import { PhoneIcon } from "../icons";
 
 // Tableros M-* (.ap-fila): filas de borde a borde con hasta tres líneas, con la altura normal de la letra; la línea fina
@@ -53,11 +54,9 @@ export interface ListCardField {
   wide?: boolean;
 }
 
-// Tableros M-Filas-Base2, M-Usuarios-Base2 y Criterio-Tablas-Base2 (.b2-tj, 263): en el teléfono, la fila de una lista es una
-// tarjeta con el nombre en 16 y cada dato con su nombre, de a dos, sin datos unidos con «·» debajo del nombre. Si son muchos,
-// lleva menos: los que se leen en la lista. El ⋮ va arriba a la derecha, con 44 para tocar; tocar la tarjeta abre su ficha.
-// Debajo de 360 (a 320 no hay tablero propio) los datos van de a uno: de a dos, cada uno tenía unos 91 px y una palabra
-// larga («Administrador») se partía al medio.
+// Tableros M-Filas-Base2, M-Usuarios-Base2 y Criterio-Tablas (.b2-tj, 263 y 291): en el teléfono, la fila de una lista es una
+// tarjeta con el nombre en 16 y sus datos en la pieza común `DetailGrid` (2fr/3fr), sin datos unidos con «·» debajo del nombre.
+// El ⋮ va arriba a la derecha, con 44 para tocar; tocar la tarjeta abre su ficha.
 export function ListCard({ leading, title, fields, trailing, to, onClick, className }: {
   leading?: ReactNode;
   title: ReactNode;
@@ -75,16 +74,15 @@ export function ListCard({ leading, title, fields, trailing, to, onClick, classN
     {leading ? <span className="shrink-0">{leading}</span> : null}
     <span className="flex min-w-0 flex-1 flex-col">
       {heading}
-      {fields.length > 0 ? <dl className="m-0 mt-2 grid grid-cols-2 gap-x-3.5 gap-y-2 max-[22.5rem]:grid-cols-1">
-        {fields.map((field) => <div key={field.label} className={cn("min-w-0", field.wide && "col-span-2 max-[22.5rem]:col-span-1")}>
-          <dt className="text-[0.78125rem] leading-[1.3] text-[var(--t2)]">{field.label}</dt>
-          <dd className="m-0 text-[0.90625rem] leading-[1.35] text-[var(--t1)] [overflow-wrap:anywhere]">{field.value}</dd>
-        </div>)}
-      </dl> : null}
+      {fields.length > 0 ? <DetailGrid
+        phone
+        className={cn("mt-2", trailing ? "-mr-9" : undefined)}
+        items={fields.map((field) => ({ key: field.label, label: field.label, value: field.value }))}
+      /> : null}
     </span>
   </>;
   const bodyClass = "flex min-w-0 gap-3.5 text-left";
-  return <li className={cn("relative border-b border-[var(--borde)] bg-[var(--superficie)] py-3 pr-13 pl-4", className)}>
+  return <li className={cn("relative border-b border-[var(--borde)] bg-[var(--superficie)] py-3 pl-4", trailing ? "pr-13" : "pr-4", className)}>
     {onClick && !to ? <button type="button" onClick={onClick} className={cn(bodyClass, "w-full")}>{body}</button>
       : <span className={bodyClass}>{body}</span>}
     {trailing ? <span className="absolute top-1 right-1 z-10 inline-flex [&>[data-slot=row-actions]]:text-[var(--t2)]">{trailing}</span> : null}

@@ -118,11 +118,11 @@ describe("marco de app del teléfono", () => {
     expect(screen.getByText("Lucía Fernández").parentElement).toHaveClass("max-[22.5rem]:flex-col");
   });
 
-  // La galería a 320 (base de la 12, segunda parte): de a dos, cada dato tenía unos 91 px y «Administrador» se partía en
-  // «Administrad/or». Debajo de 360 los datos de una tarjeta van de a uno, enteros.
-  it("a 320, los datos de una tarjeta van de a uno para no partir una palabra", () => {
+  // Decisión 291 (Criterio-Tablas): los datos de una tarjeta van en la pieza común `DetailGrid` (2fr/3fr), un par por renglón,
+  // de modo que también a 320 cada etiqueta y su valor tienen su columna sin apilarse de a dos por fila.
+  it("los datos de una tarjeta usan la pieza común DetailGrid (2fr/3fr)", () => {
     render(<ul><ListCard title="Tomás Acosta" fields={[{ label: "Rol en la empresa", value: "Administrador" }, { label: "Estado", value: "Activo" }]} /></ul>);
-    expect(screen.getByText("Administrador").closest("dl")).toHaveClass("grid-cols-2", "max-[22.5rem]:grid-cols-1");
+    expect(screen.getByText("Administrador").closest("dl")).toHaveClass("grid-cols-[minmax(min-content,2fr)_3fr]");
   });
 
   it("el subtítulo de la barra de arriba va entero", () => {

@@ -489,7 +489,8 @@ describe("Ficha de Cuenta de Plataforma", () => {
     server.use(http.post("/api/platform/operators/:id/invitation/resend", () => { resends++; return HttpResponse.json({ id: data.id, expiresAtUtc: "2026-10-08T12:00:00Z" }); }));
     const user = userEvent.setup(); open();
     const box = await screen.findByRole("region", { name: "Invitación" });
-    expect([...box.querySelectorAll("li")].map((row) => row.textContent)[2]).toMatch(/^EntregaNo se pudo enviar/);
+    expect(cardData(box)[2]?.[0]).toBe("Entrega");
+    expect(cardData(box)[2]?.[1]).toMatch(/^No se pudo enviar/);
     expect(within(box).getByRole("button", { name: "Más información sobre No se pudo enviar" }))
       .toHaveAccessibleDescription("El servidor de correo no la aceptó. Revisá la dirección y reenviala.");
     await user.click(screen.getByRole("button", { name: `Acciones de ${data.primaryEmail}` }));
