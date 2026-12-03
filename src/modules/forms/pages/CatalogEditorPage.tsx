@@ -3,9 +3,11 @@ import { Ban, RotateCcw } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router";
+import { useCurrentUser } from "@/auth/useCurrentUser";
 import { actionErrorMessage, isNotFoundError } from "@/shared/api/errorMessage";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { AssistantProposalChangesSection, AssistantProposalMark } from "@/shared/assistant-actions";
+import { countOf } from "@/shared/format/countOf";
 import { useFormat } from "@/shared/format/useFormat";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
 import { useEditPage } from "@/shared/hooks/useEditPage";
@@ -24,7 +26,7 @@ import { EyeIcon } from "@/shared/ui/icons";
 import { Input } from "@/shared/ui/input";
 import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
 import { NotFoundPage } from "@/shared/ui/NotFoundPage";
-import { Page } from "@/shared/ui/Page";
+import { Page, SublineSeparator } from "@/shared/ui/Page";
 import { ReadOnlyField } from "@/shared/ui/ReadOnlyField";
 import { Section, SectionFields } from "@/shared/ui/Section";
 import { toastSuccess } from "@/shared/ui/sonner";
@@ -37,6 +39,7 @@ import { CatalogBandStatus } from "../components/catalog/CatalogCells";
 import { CatalogConflictDialog } from "../components/catalog/CatalogConflictDialog";
 import { CatalogOriginFields, type CatalogOrigin } from "../components/catalog/CatalogOriginFields";
 import { CatalogPreviewPhone, PreviewOptionsCard, type PreviewOption } from "../components/catalog/CatalogPreviewPhone";
+import { CatalogUsedBySection } from "../components/catalog/CatalogUsedBySection";
 import { FiltersEditor } from "../components/catalog/FiltersEditor";
 import { FiltersPreview } from "../components/catalog/FiltersPreview";
 import { ImportDialog } from "../components/catalog/ImportDialog";
@@ -72,7 +75,8 @@ const back = (t: (key: string) => string) => ({ to: catalogsPath, label: t("form
  * También va en la franja si una opción rechazada no está en la tabla (un borrado de una que ya no está), para no perderlo.
  */
 const shownInPlace = (error: unknown, editor: CatalogEditor) =>
-  !editor.hiddenRowErrors && catalogFieldErrors(error).some((item) => item.field === "field" ? editor.fieldIssue !== null : item.field !== "fields");
+  editor.fieldInUse !== null
+  || (!editor.hiddenRowErrors && catalogFieldErrors(error).some((item) => item.field === "field" ? editor.fieldIssue !== null : item.field !== "fields"));
 
 const noIssues: FormCatalogPresentationIssues = { count: 0, examples: [] };
 
@@ -182,6 +186,8 @@ function LoadedCatalogEditor({ id, targets }: { id: string; targets: CatalogProp
   const { t } = useTranslation(["forms", "common", "errors"]);
   const format = useFormat();
   const { phone } = useAppChrome();
+  const me = useCurrentUser();
+  const canReadForms = me.data?.effectivePermissions.organization.includes("forms.read") ?? false;
   const editor = useCatalogEditor(id, { extraRows: targets.rows });
   // Las migas terminan en el nombre del catálogo, como en Rol y Usuario.
   useBreadcrumbLeaf(editor.saved?.name);
@@ -259,7 +265,11 @@ function LoadedCatalogEditor({ id, targets }: { id: string; targets: CatalogProp
       title={saved.name}
       titleAside={proposal.proposing ? <AssistantProposalMark /> : undefined}
       backTo={back(t)}
-      status={<CatalogBandStatus catalog={saved} phone={phone} />}
+      status={(saved.usedByCount ?? 0) > 0 ? <>
+        <span>{t("forms:catalog.usedBy.band", countOf(format, saved.usedByCount!))}</span>
+        <SublineSeparator />
+        <CatalogBandStatus catalog={saved} phone={phone} />
+      </> : <CatalogBandStatus catalog={saved} phone={phone} />}
       actions={editable ? <>
         <Button type="button" variant="outline" disabled={savingAny} onClick={discard}>{t("forms:catalog.discard")}</Button>
         <Button type="button" disabled={!isDirty || editor.activating} pending={editor.saving} pendingLabel={t("common:states.saving")} onClick={save}>{t("forms:catalog.save")}</Button>
@@ -305,6 +315,7 @@ function LoadedCatalogEditor({ id, targets }: { id: string; targets: CatalogProp
         </Section>
       </CatalogColumns>
       {manual ? <OptionsSection editor={editor} editable={editable} isNew={false} actions={optionsActions} onImport={() => setImporting(true)} rowReview={proposal.rowReview} /> : null}
+      {canReadForms ? <CatalogUsedBySection catalogId={id} /> : null}
     </Page>
     {edit.leaveDialog}
     {phone ? <PhonePreviewDialog options={presentationView.options} filters={filters} open={previewOpen} onOpenChange={setPreviewOpen} /> : null}
@@ -313,7 +324,8 @@ function LoadedCatalogEditor({ id, targets }: { id: string; targets: CatalogProp
       valueType={editor.valueType} savedRow={editor.savedRow} fields={editor.fields.fields} savedFields={saved.fields}
       presentation={manual ? editor.presentation : undefined} onContinue={editor.continueEditing} onSeeNew={() => { void seeNew(); }} />
     <ConfirmDialog open={confirmDeactivate} onOpenChange={setConfirmDeactivate}
-      title={t("forms:catalog.deactivateDialog.title", { name: saved.name })} description={t("forms:catalog.deactivateDialog.description")}
+      title={t("forms:catalog.deactivateDialog.title", { name: saved.name })}
+      description={(saved.usedByCount ?? 0) > 0 ? t("forms:catalog.deactivateDialog.usedDescription") : t("forms:catalog.deactivateDialog.description")}
       confirmLabel={t("forms:catalog.actions.deactivate")} destructive pending={editor.activating} pendingLabel={t("forms:catalog.deactivating")}
       onConfirm={() => { if (editor.saving) return; if (!setActive(false, () => setConfirmDeactivate(false))) setConfirmDeactivate(false); }} />
   </>;

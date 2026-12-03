@@ -31,7 +31,7 @@ import { fieldErrorKey } from "../../lib/catalogDraft";
 import { fieldColumnsOf, isFixedSortColumn, sortableFieldsOf, sortKindOf, sortOrderKey, type CatalogFieldColumn } from "../../lib/catalogFields";
 import { catalogLimits } from "../../lib/catalogLimits";
 import { presentationMarkOf, type PresentationMark, type PresentationMarkInput } from "../../lib/catalogPresentation";
-import { CatalogFieldsDialog } from "./CatalogFieldsDialog";
+import { CatalogFieldsDialog, FieldInUseDialog } from "./CatalogFieldsDialog";
 import { FieldValueControl, FieldValueText, LockedFieldValue } from "./CatalogCells";
 import { OptionsDialog, type OptionsDialogOpening } from "./OptionsDialog";
 
@@ -439,6 +439,7 @@ export function OptionsSection({ editor, editable, isNew, actions, onImport, row
     {dialog ? <OptionsDialog editor={editor} opening={dialog} sourceItem={sourceItem} onClose={() => setDialog(null)} /> : null}
     {fieldsDialog ? <CatalogFieldsDialog catalogId={saved?.id ?? null} catalogName={editor.name} value={editor.fields} removedKeys={editor.removedFieldKeys}
       savedSync={editor.savedFieldsSync} presentation={editor.presentation} readOnly={!editable} initialKey={fieldsDialog.initialKey} onDone={editor.setFields} onClose={() => setFieldsDialog(null)} /> : null}
+    {editor.fieldInUse ? <FieldInUseDialog name={editor.fieldInUse.name} usedIn={editor.fieldInUse.forms} onClose={editor.clearFieldInUse} /> : null}
     {actions.sortDialog}
     <ConfirmDialog open={deleting !== null} onOpenChange={(open) => { if (!open) setDeleting(null); }}
       title={t("forms:catalog.deleteDialog.title", { option: deleting ? label(deleting) : "" })} description={t("forms:catalog.deleteDialog.description")}

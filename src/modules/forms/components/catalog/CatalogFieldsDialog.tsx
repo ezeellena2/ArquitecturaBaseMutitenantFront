@@ -1,6 +1,7 @@
 import { Plus } from "lucide-react";
 import { useEffect, useId, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
 import { useFormat } from "@/shared/format/useFormat";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
@@ -8,7 +9,8 @@ import { Button } from "@/shared/ui/button";
 import { CheckboxField } from "@/shared/ui/CheckboxField";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
 import { ChevronLeftIcon, TrashIcon } from "@/shared/ui/icons";
-import type { FormCatalogPresentationDetail } from "../../api/types";
+import type { FormCatalogFieldUsage, FormCatalogPresentationDetail } from "../../api/types";
+import { formQuestionPath } from "../../columns";
 import type { CatalogFieldsSync } from "../../hooks/useCatalogDraft";
 import { useCatalogFieldsDialog, useFieldName } from "../../hooks/useCatalogFieldsDialog";
 import { catalogFieldLimits, fieldInPresentation, type CatalogFieldDraft, type CatalogFieldsDraft } from "../../lib/catalogFields";
@@ -16,20 +18,94 @@ import { CatalogFieldForm, CatalogFieldRead } from "./CatalogFieldForm";
 import { DesktopFieldsList, PhoneFieldsList } from "./CatalogFieldsList";
 
 /**
- * Quitar un campo guardado: en la compu, en el mismo diálogo; en el teléfono, en su hoja sobre la pantalla del campo. Con valores,
- * pide marcar la confirmación.
+ * Contenido del diálogo «Quitar «…»» cuando un formulario usa el campo (FRM-Catalogo-14 `s2` y M-FRM-Catalogo-14 `s3`, E14 F7):
+ * explica por qué no se quita y, cuando `usedIn` viene informado (`forms.read`), nombra qué pregunta y qué formulario lo usan con
+ * «Ir a la pregunta». Sin `forms.read` (`usedIn === null`), no expone nombres ni enlaces.
  */
-function RemoveFieldQuestion({ field, presentation, confirmed, descriptionId, onConfirmedChange, onAnswer }: {
+function FieldInUseQuestion({ name, usedIn, descriptionId, phone, onClose }: {
+  name: string;
+  usedIn?: readonly FormCatalogFieldUsage[] | null;
+  descriptionId: string;
+  phone: boolean;
+  onClose: () => void;
+}) {
+  const { t } = useTranslation(["forms", "common"]);
+  const baseId = useId();
+  const usages = usedIn ?? [];
+  const usageLabel = (usage: FormCatalogFieldUsage) =>
+    t(usage.version === "Active" ? "forms:catalog.fieldsDialog.inUseDialog.usageActive" : "forms:catalog.fieldsDialog.inUseDialog.usageDraft", {
+      question: usage.questionLabel,
+      form: usage.formName,
+    });
+  const singlePhoneUsage = phone && usages.length === 1 ? usages[0] : null;
+  const description = singlePhoneUsage
+    ? `${t("forms:catalog.fieldsDialog.inUseDialog.description")} ${usageLabel(singlePhoneUsage)}.`
+    : t("forms:catalog.fieldsDialog.inUseDialog.description");
+
+  return <>
+    <DialogHeader><DialogTitle>{t("forms:catalog.fieldsDialog.removeDialog.title", { name })}</DialogTitle></DialogHeader>
+    <div className="flex flex-col gap-3 p-5 max-md:pt-2 max-md:pb-4">
+      <DialogDescription id={descriptionId}>{description}</DialogDescription>
+      {!singlePhoneUsage && usages.length > 0 ? <ul className="flex flex-col gap-2">
+        {usages.map((usage, index) => {
+          const itemId = `${baseId}-${index}`;
+          return <li key={`${usage.formId}-${usage.fieldId}-${usage.version}`}
+            className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 rounded-[0.5rem] border border-[var(--borde)] bg-[var(--s2)] px-3 py-2 text-[0.8125rem] text-[var(--t1)]">
+            <span id={itemId} className="min-w-0 flex-1 break-words">{usageLabel(usage)}</span>
+            <Link to={formQuestionPath(usage.formId, usage.fieldId)} aria-describedby={itemId}
+              className="shrink-0 font-semibold text-[var(--marca-tx)] hover:underline">
+              {t("forms:catalog.fieldsDialog.inUseDialog.goToQuestion")}
+            </Link>
+          </li>;
+        })}
+      </ul> : null}
+    </div>
+    <DialogFooter>
+      {singlePhoneUsage ? <Button asChild><Link to={formQuestionPath(singlePhoneUsage.formId, singlePhoneUsage.fieldId)}>
+        {t("forms:catalog.fieldsDialog.inUseDialog.goToQuestion")}
+      </Link></Button> : null}
+      <Button type="button" variant="outline" autoFocus={!singlePhoneUsage} onClick={onClose}>{t("common:actions.close")}</Button>
+    </DialogFooter>
+  </>;
+}
+
+/** Diálogo independiente «Quitar «…»» cuando guardar el catálogo recibe `409 Forms.Catalog.FieldInUse` (E14 F7). */
+export function FieldInUseDialog({ name, usedIn, onClose }: {
+  name: string;
+  usedIn?: readonly FormCatalogFieldUsage[] | null;
+  onClose: () => void;
+}) {
+  const { phone } = useAppChrome();
+  const restoreFocus = useRestoreFocusOnClose();
+  const descriptionId = useId();
+  const displayName = name.trim();
+  const { t } = useTranslation("forms");
+  return <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
+    <DialogContent size="sm" role="alertdialog" aria-describedby={descriptionId} onCloseAutoFocus={restoreFocus}>
+      <FieldInUseQuestion name={displayName || t("forms:catalog.fieldsDialog.noName")} usedIn={usedIn} descriptionId={descriptionId} phone={phone} onClose={onClose} />
+    </DialogContent>
+  </Dialog>;
+}
+
+/**
+ * Quitar un campo guardado: en la compu, en el mismo diálogo; en el teléfono, en su hoja sobre la pantalla del campo. Con valores,
+ * pide marcar la confirmación; si está en uso por formularios (E14 F7), explica dónde y no permite quitarlo.
+ */
+function RemoveFieldQuestion({ field, presentation, confirmed, descriptionId, phone, onConfirmedChange, onAnswer }: {
   field: CatalogFieldDraft;
   presentation?: FormCatalogPresentationDetail | null;
   confirmed: boolean;
   descriptionId: string;
+  phone: boolean;
   onConfirmedChange: (confirmed: boolean) => void;
   onAnswer: (remove: boolean) => void;
 }) {
   const { t } = useTranslation(["forms", "common"]);
   const format = useFormat();
   const fieldName = useFieldName();
+  if (field.inUse) {
+    return <FieldInUseQuestion name={fieldName(field)} usedIn={field.usedIn} descriptionId={descriptionId} phone={phone} onClose={() => onAnswer(false)} />;
+  }
   const inPresentation = fieldInPresentation(presentation, field.id) ? ` ${t("forms:catalog.fieldsDialog.removeDialog.inPresentation")}` : "";
   const confirmReason = field.valuesCount > 0 && !confirmed ? t("forms:catalog.fieldsDialog.removeDialog.confirmReason") : undefined;
   return <>
@@ -172,7 +248,7 @@ export function CatalogFieldsDialog({ catalogId, catalogName, value, removedKeys
 
   const asking = removing !== null;
   const question = removing ? <RemoveFieldQuestion field={removing} presentation={presentation} confirmed={dialog.confirmed} descriptionId={questionId}
-    onConfirmedChange={dialog.setConfirmed} onAnswer={dialog.answer} /> : null;
+    phone={phone} onConfirmedChange={dialog.setConfirmed} onAnswer={dialog.answer} /> : null;
   // La ✕ y Escape de la pregunta son «Cancelar»: vuelve al campo sin cerrar «Campos de …». Quitarlo se deshace sin guardar el
   // catálogo, así que la pregunta lleva su ✕ (FRM-Catalogo-Campos y M-FRM-Catalogo-Campos, «Quitar un campo»).
   const closeQuestion = (open: boolean) => { if (!open) dialog.answer(false); };

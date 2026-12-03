@@ -2,8 +2,8 @@ import { validationConstraints } from "@/shared/api/generated/validation";
 import type { FormatState } from "@/shared/format/useFormat";
 import { stripDiacritics } from "@/shared/lib/text";
 import type {
-  FormCatalogFieldDetail, FormCatalogFieldIdentity, FormCatalogFieldInput, FormCatalogFieldType, FormCatalogItemSortInput, FormCatalogPresentationDetail,
-  FormCatalogValueType,
+  FormCatalogFieldDetail, FormCatalogFieldIdentity, FormCatalogFieldInput, FormCatalogFieldType, FormCatalogFieldUsage, FormCatalogItemSortInput,
+  FormCatalogPresentationDetail, FormCatalogValueType,
 } from "../api/types";
 import { compareCanonicalDecimals, editableValue, readValue } from "./catalogValues";
 
@@ -50,6 +50,9 @@ export interface CatalogFieldDraft {
   readonly max: string;
   /** Las opciones con valor: quitar uno con valores pide marcar la confirmación. */
   readonly valuesCount: number;
+  /** Si algún formulario usa este campo (E14 F7), y hasta tres preguntas cuando quien mira tiene `forms.read` (`null` sin ese permiso). */
+  readonly inUse?: boolean;
+  readonly usedIn?: readonly FormCatalogFieldUsage[] | null;
   readonly errors?: CatalogFieldErrors;
 }
 
@@ -74,6 +77,8 @@ export function fieldDraftsOf(details: readonly FormCatalogFieldDetail[], format
       sourceCatalogId: detail.sourceCatalogId ?? null, sourceCatalogName: detail.sourceCatalogName ?? null,
       required: detail.required, unique: detail.unique, maxLength: detail.maxLength == null ? "" : String(detail.maxLength),
       min: range(detail.min), max: range(detail.max), valuesCount: detail.valuesCount,
+      ...(detail.inUse !== undefined ? { inUse: detail.inUse } : {}),
+      ...(detail.usedIn !== undefined ? { usedIn: detail.usedIn } : {}),
     };
   });
   return { fields, confirmedRemovals: [] };

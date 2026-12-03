@@ -2,6 +2,7 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { useState } from "react";
+import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import { AppChromeProvider } from "@/shared/ui/app/AppChrome";
@@ -47,7 +48,7 @@ function mount({ value = proveedores, readOnly = false, removedKeys = [], presen
       readOnly={readOnly} onDone={(next) => result.done.push(next)} onClose={() => { result.closed++; setOpen(false); }} /> : null;
   }
   const chrome = { phone, parent: null, subtitle: null, hideBottomNav: () => {} };
-  renderWithProviders(<AppChromeProvider value={chrome}><Harness /></AppChromeProvider>);
+  renderWithProviders(<MemoryRouter><AppChromeProvider value={chrome}><Harness /></AppChromeProvider></MemoryRouter>);
   return { result, user: userEvent.setup() };
 }
 
@@ -482,5 +483,78 @@ describe("CatalogFieldsDialog (FRM-Catalogo-Campos)", () => {
     expect(within(dialog()).queryByText("Ya la usó un campo quitado.")).not.toBeInTheDocument();
     expect(result.closed).toBe(1);
     expect(result.done[0]?.fields[1]).toMatchObject({ id: "f-zona", localKey: "f-zona", key: "zona", name: "Zona Sur" });
+  });
+
+  describe("un campo en uso por formularios (E14 F7)", () => {
+    const precioConFormsRead = saved("f-precio", "Precio", {
+      type: "DecimalNumber",
+      inUse: true,
+      usedIn: [
+        { formId: "f-entrega", formName: "Entrega de pedido", fieldId: "q-prod", questionLabel: "Producto", version: "Active" },
+        { formId: "f-visita", formName: "Visita a cliente", fieldId: "q-mat", questionLabel: "Material", version: "Draft" },
+      ],
+    });
+    const precioSinFormsRead = saved("f-precio", "Precio", {
+      type: "DecimalNumber",
+      inUse: true,
+      usedIn: null,
+    });
+
+    it("con `forms.read` muestra «Quitar «Precio»» con los formularios/preguntas e «Ir a la pregunta», sin quitar el campo", async () => {
+      const { user, result } = mount({ value: { fields: [precioConFormsRead, zona], confirmedRemovals: [] } });
+      await user.click(within(dialog()).getByRole("button", { name: "Quitar campo" }));
+
+      const inUseDialog = screen.getByRole("alertdialog", { name: "Quitar «Precio»" });
+      expect(within(inUseDialog).getByText("El campo está en uso. Sacá esos usos para poder quitarlo.")).toBeVisible();
+      expect(within(inUseDialog).getByText("«Producto» en Entrega de pedido, en la versión activa")).toBeVisible();
+      expect(within(inUseDialog).getByText("«Material» en Visita a cliente, en el borrador")).toBeVisible();
+      const links = within(inUseDialog).getAllByRole("link", { name: "Ir a la pregunta" });
+      expect(links[0]).toHaveAttribute("href", "/org/formularios/f-entrega?question=q-prod");
+      expect(links[1]).toHaveAttribute("href", "/org/formularios/f-visita?question=q-mat");
+      expect(within(inUseDialog).queryByRole("button", { name: "Quitar el campo" })).not.toBeInTheDocument();
+      expect(await axe(inUseDialog)).toHaveNoViolations();
+
+      await user.click(within(inUseDialog).getAllByRole("button", { name: "Cerrar" }).at(-1)!);
+      expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
+      expect(names()).toEqual(["Precio", "Zona"]);
+      expect(result.closed).toBe(0);
+    });
+
+    it("sin `forms.read` (`usedIn: null`) avisa que está en uso sin nombrar formularios ni mostrar «Ir a la pregunta»", async () => {
+      const { user } = mount({ value: { fields: [precioSinFormsRead, zona], confirmedRemovals: [] } });
+      await user.click(within(dialog()).getByRole("button", { name: "Quitar campo" }));
+
+      const inUseDialog = screen.getByRole("alertdialog", { name: "Quitar «Precio»" });
+      expect(within(inUseDialog).getByText("El campo está en uso. Sacá esos usos para poder quitarlo.")).toBeVisible();
+      expect(within(inUseDialog).queryByRole("link", { name: "Ir a la pregunta" })).not.toBeInTheDocument();
+      expect(within(inUseDialog).queryByRole("button", { name: "Quitar el campo" })).not.toBeInTheDocument();
+      expect(await axe(inUseDialog)).toHaveNoViolations();
+
+      await user.click(within(inUseDialog).getAllByRole("button", { name: "Cerrar" }).at(-1)!);
+      expect(names()).toEqual(["Precio", "Zona"]);
+    });
+
+    it("en el teléfono (390 px y 320 px) abre la hoja «Quitar «Precio»» con «Ir a la pregunta» y «Cerrar» sin violaciones axe", async () => {
+      const singleUse = saved("f-precio", "Precio", {
+        type: "DecimalNumber",
+        inUse: true,
+        usedIn: [{ formId: "f-entrega", formName: "Entrega de pedido", fieldId: "q-prod", questionLabel: "Producto", version: "Active" }],
+      });
+      const restore = asPhone();
+      try {
+        const { user } = mount({ phone: true, value: { fields: [singleUse, zona], confirmedRemovals: [] } });
+        const screenDialog = screen.getByRole("dialog", { name: "Campos" });
+        await user.click(within(within(screenDialog).getAllByRole("listitem")[0]!).getByRole("button"));
+        await user.click(screen.getByRole("button", { name: "Quitar campo" }));
+
+        const sheet = screen.getByRole("alertdialog", { name: "Quitar «Precio»" });
+        expect(within(sheet).getByText(/El campo está en uso\. Sacá esos usos para poder quitarlo\./)).toBeVisible();
+        expect(within(sheet).getByText(/«Producto» en Entrega de pedido, en la versión activa/)).toBeVisible();
+        expect(within(sheet).getByRole("link", { name: "Ir a la pregunta" })).toHaveAttribute("href", "/org/formularios/f-entrega?question=q-prod");
+        expect(await axe(sheet)).toHaveNoViolations();
+        await user.click(within(sheet).getAllByRole("button", { name: "Cerrar" }).at(-1)!);
+        expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
+      } finally { restore(); }
+    });
   });
 });
