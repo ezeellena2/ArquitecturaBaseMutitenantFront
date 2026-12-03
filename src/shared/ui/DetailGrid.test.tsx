@@ -26,11 +26,13 @@ describe("DetailGrid (Criterio-Tablas, 291)", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
-  it("en el teléfono usa 2fr/3fr con relleno compacto y sin problemas de accesibilidad", async () => {
-    const { container } = render(<DetailGrid items={items} phone />);
+  it("en el teléfono usa 2fr/3fr con relleno compacto, corta etiquetas largas sin espacios y sin problemas de accesibilidad", async () => {
+    const longLabel = "MaxOrganizationChatRetentionDaysConfigurationField";
+    const { container } = render(<DetailGrid items={[...items, { key: "long", label: longLabel, value: "365" }]} phone />);
     expect(container.querySelector("dl")).toHaveClass("grid", "grid-cols-[minmax(min-content,2fr)_3fr]");
-    expect(screen.getByText("Quién")).toHaveClass("px-2", "py-1.5", "bg-[var(--fila-alterna)]");
-    expect(screen.getByText("Martín · m***@correo.com")).toHaveClass("px-2", "py-1.5");
+    expect(screen.getByText("Quién")).toHaveClass("px-2", "py-1.5", "bg-[var(--fila-alterna)]", "[overflow-wrap:anywhere]");
+    expect(screen.getByText(longLabel)).toHaveClass("min-w-0", "[overflow-wrap:anywhere]");
+    expect(screen.getByText("Martín · m***@correo.com")).toHaveClass("px-2", "py-1.5", "[overflow-wrap:anywhere]");
     expect(await axe(container)).toHaveNoViolations();
   });
 
