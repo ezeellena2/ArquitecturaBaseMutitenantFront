@@ -1,5 +1,5 @@
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { ApiError } from "@/shared/api/ApiError";
@@ -9,13 +9,14 @@ import { validationConstraints } from "@/shared/api/generated/validation";
 import { useFormat } from "@/shared/format/useFormat";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
 import { isColumnVisible, type ColumnChoice } from "@/shared/hooks/useHiddenColumns";
+import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
 import type { ModuleContentProps } from "@/shared/modules/types";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { ListCard, type ListCardField } from "@/shared/ui/app/ListRow";
 import { Button } from "@/shared/ui/button";
 import { ColumnsMenu } from "@/shared/ui/ColumnsMenu";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
-import { FilterBar } from "@/shared/ui/FilterBar";
+import { FilterBar, type FilterBarFilter } from "@/shared/ui/FilterBar";
 import { DateText } from "@/shared/ui/format/DateText";
 import { FormSkeleton } from "@/shared/ui/FormSkeleton";
 import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
@@ -34,10 +35,22 @@ import {
   formRecordsSearchQueryKey,
   searchFormRecords,
 } from "../api/records";
-import type { FormRecordColumnResponse, FormRecordRowResponse, SearchFormRecordsRequest } from "../api/types";
+import type {
+  FormRecordColumnResponse,
+  FormRecordFacetsRequest,
+  FormRecordRowResponse,
+  SearchFormRecordsRequest,
+} from "../api/types";
+import { RecordFiltersMenu, RecordPhoneFilters } from "../components/records/RecordFiltersMenu";
 import { cachedFormSummary, createFormTabs, formTabPath, type FormTabKey } from "../lib/formTabs";
 import {
+  ALL_FILTER_OPTION,
+  buildRecordFilterChips,
+  buildRecordFilterDimensions,
   clearFormRecordState,
+  facetResourceOptions,
+  filterableQuestionColumns,
+  knownCompanyKey,
   quickViewHref,
   recordScopeKey,
   toApiRecordSort,
@@ -93,6 +106,7 @@ export function FormRecordsShell({
 
   const dynamicColumns = columnsQuery.data?.columns ?? emptyColumns;
   const activeVersionNumber = columnsQuery.data?.activeVersionNumber ?? null;
+  const [filtersMenuOpen, setFiltersMenuOpen] = useState(false);
 
   const facetsTotalQuery = useQuery({
     queryKey: formRecordFacetsQueryKey(id, { dimensions: [] }),
@@ -100,6 +114,46 @@ export function FormRecordsShell({
     enabled: Boolean(id) && activeVersionNumber != null,
     meta: { silent: true },
   });
+
+  const visibleFacetDimensions = useMemo(() => {
+    if (!filtersMenuOpen) return ["company"];
+    const choiceKeys = filterableQuestionColumns(dynamicColumns)
+      .filter((col) => col.type === "Choice" || col.type === "MultiChoice")
+      .map((col) => `field:${col.fieldId}`);
+    return ["company", "respondent", ...choiceKeys];
+  }, [filtersMenuOpen, dynamicColumns]);
+
+  const facetsRequest = useMemo<FormRecordFacetsRequest>(
+    () => ({
+      dimensions: visibleFacetDimensions,
+      ...(view.apiFilters ? { filters: view.apiFilters } : {}),
+    }),
+    [visibleFacetDimensions, view.apiFilters],
+  );
+
+  const facetsQuery = useQuery({
+    queryKey: formRecordFacetsQueryKey(id, facetsRequest),
+    queryFn: ({ signal }) => fetchFormRecordFacets(id, facetsRequest, signal),
+    enabled: Boolean(id) && activeVersionNumber != null && activeTab === "records",
+    placeholderData: keepPreviousData,
+    meta: { silent: true },
+  });
+
+  const facetsMap = useMemo(
+    () => new Map((facetsQuery.data?.dimensions ?? []).map((dim) => [dim.key, dim])),
+    [facetsQuery.data],
+  );
+
+  const companyFacet = facetsMap.get("company");
+  const useCompanyRemote = Boolean(companyFacet?.hasMore) || (facetsQuery.isError && !companyFacet);
+  const companyResource = useMemo(
+    () => facetResourceOptions(id, "company", view.apiFilters),
+    [id, view.apiFilters],
+  );
+  const companyResourceQuery = useResourceOptions(
+    companyResource,
+    Boolean(id) && activeVersionNumber != null && activeTab === "records" && useCompanyRemote,
+  );
 
   const apiSort = useMemo(
     () => toApiRecordSort(view.sort, dynamicColumns),
@@ -124,7 +178,7 @@ export function FormRecordsShell({
     meta: { silent: true, blocksView: true },
   });
 
-  const forbiddenError = [columnsQuery.error, searchQuery.error].find(
+  const forbiddenError = [columnsQuery.error, searchQuery.error, facetsQuery.error, facetsTotalQuery.error].find(
     (err): err is ApiError => err instanceof ApiError && err.status === 403,
   );
 
@@ -428,6 +482,50 @@ export function FormRecordsShell({
 
   const initialError = searchQuery.isError && !searchQuery.data ? searchQuery.error : null;
 
+  const rawCompanyOptions = useCompanyRemote ? companyResourceQuery.items : (companyFacet?.options ?? []);
+  const companyOptions = [
+    { value: ALL_FILTER_OPTION, label: t("forms:records.filters.allCompanies") },
+    ...rawCompanyOptions.map((opt) => ({
+      value: opt.value,
+      label: opt.value === "none" ? opt.label || t("forms:records.filters.noCompany") : opt.label,
+    })),
+  ];
+  const selectedCompany = view.companies[0] ?? "";
+  const selectedCompanyLabel = selectedCompany
+    ? view.knownItems[knownCompanyKey(selectedCompany)]
+      ?? companyResourceQuery.knownItems.find((item) => item.value === selectedCompany)?.label
+    : undefined;
+
+  const companyFilter: FilterBarFilter = {
+    key: "company",
+    label: t("forms:records.filters.company"),
+    menuLabel: t("forms:records.filters.companyMenu"),
+    value: selectedCompany,
+    active: selectedCompany !== "",
+    options: companyOptions,
+    remote: useCompanyRemote ? companyResourceQuery.remote : undefined,
+    selectedLabel: selectedCompanyLabel,
+    onChange: (next) => {
+      if (!next || next === ALL_FILTER_OPTION) {
+        view.setCompanies([]);
+        return;
+      }
+      const chosenLabel =
+        companyOptions.find((opt) => opt.value === next)?.label
+        ?? companyResourceQuery.knownItems.find((item) => item.value === next)?.label;
+      view.setCompanies([next], chosenLabel ? { [knownCompanyKey(next)]: chosenLabel } : undefined);
+    },
+  };
+
+  const filterDimensions = buildRecordFilterDimensions(dynamicColumns, view, t);
+  const extraChips = buildRecordFilterChips({
+    columns: dynamicColumns,
+    view,
+    facetsMap,
+    format,
+    t,
+  });
+
   const recordsContent = (
     <div className="flex flex-col gap-3 md:gap-3.5">
       {!isTrulyEmptyForm ? (
@@ -439,7 +537,31 @@ export function FormRecordsShell({
           searchMaxLength={maxSearchLength}
           phoneTools={hasLongTextSearch ? "search-and-filter" : "filter"}
           screen={columnsQuery.data.formName}
-          filters={[]}
+          filters={[companyFilter]}
+          extraFilters={!phone ? (
+            <RecordFiltersMenu
+              formId={id}
+              dimensions={filterDimensions}
+              versions={columnsQuery.data.versions}
+              facetsMap={facetsMap}
+              facetsError={facetsQuery.isError}
+              view={view}
+              onOpenChange={setFiltersMenuOpen}
+            />
+          ) : undefined}
+          phoneFiltersContent={(
+            <RecordPhoneFilters
+              formId={id}
+              dimensions={filterDimensions}
+              versions={columnsQuery.data.versions}
+              facetsMap={facetsMap}
+              facetsError={facetsQuery.isError}
+              view={view}
+              onOpenChange={setFiltersMenuOpen}
+            />
+          )}
+          extraChips={extraChips}
+          hasExtraFilters={extraChips.length > 0}
           clearLabel={t("common:actions.clear")}
           onClear={view.clearAllFilters}
           trailing={!phone ? (

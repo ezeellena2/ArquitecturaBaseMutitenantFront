@@ -1,13 +1,21 @@
+import type { TFunction } from "i18next";
 import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
 import { useSearchParams } from "react-router";
 import { validationConstraints } from "@/shared/api/generated/validation";
 import { defaultPageSize, isPageSize, type PageSize } from "@/shared/api/pageSizes";
+import type { ResourceOptions } from "@/shared/api/resourceOptions";
 import type { MeResponse } from "@/shared/api/types";
+import type { FormatState } from "@/shared/format/useFormat";
 import { useDebouncedValue } from "@/shared/hooks/useDebouncedValue";
 import { useQueryUpdate } from "@/shared/hooks/useQueryUpdate";
+import type { FilterBarChip } from "@/shared/ui/FilterBar";
+import { fetchFormRecordFacetOptions, formRecordsByFormQueryRoot } from "../api/records";
 import type {
+  FormQuestionType,
   FormRecordColumnResponse,
   FormRecordConditionInput,
+  FormRecordFacetDimensionResponse,
+  FormRecordFacetOptionResponse,
   FormRecordFiltersRequest,
   FormRecordReceivedFilterInput,
   FormRecordRespondentFilterInput,
@@ -19,11 +27,25 @@ import { formRecordsPath } from "../registration";
 /** Orden por omisión de la planilla («Recibida, más reciente primero», decisión 264). */
 export const defaultRecordSort = "-submittedAtUtc";
 
+/** Valor centinela para «Todas» / «Todas las fechas» / «Todas las empresas» en `Picker` (no `""`, que `Picker` trata como vacío). */
+export const ALL_FILTER_OPTION = "__all__";
+export const FACET_OPTIONS_PAGE_SIZE = 20;
+
 const maxSearchLength = validationConstraints.FormRecordFiltersHttpRequest.search.maxLength;
+const maxFacetSearchLength = validationConstraints.FormRecordFacetOptionsHttpRequest.search.maxLength;
 const maxVersionsCount = validationConstraints.FormRecordFiltersHttpRequest.versions.maxItems;
 const maxConditionsCount = validationConstraints.FormRecordFiltersHttpRequest.conditions.maxItems;
 
 const fixedSortableFields = new Set(["number", "submittedAtUtc", "respondentKind", "channel"]);
+const filterableQuestionTypes = new Set<FormQuestionType>([
+  "Choice",
+  "MultiChoice",
+  "YesNo",
+  "Number",
+  "Date",
+  "ShortText",
+  "LongText",
+]);
 
 export interface FormRecordMemoryEntry {
   readonly page: number;
@@ -35,6 +57,7 @@ export interface FormRecordMemoryEntry {
   readonly conditions: readonly FormRecordConditionInput[];
   readonly knownItems: Readonly<Record<string, string>>;
   readonly lastPublicSearch: string;
+  readonly resetSeq: number;
 }
 
 const emptyEntry: FormRecordMemoryEntry = {
@@ -47,6 +70,7 @@ const emptyEntry: FormRecordMemoryEntry = {
   conditions: [],
   knownItems: {},
   lastPublicSearch: "",
+  resetSeq: 0,
 };
 
 let activeScope: string | null = null;
@@ -410,6 +434,10 @@ export function useFormRecordViewState(scopeKey: string, formId: string) {
     [updateUrl],
   );
 
+  const bumpReset = useCallback(() => {
+    writeEntry(scopeKey, formId, (prev) => ({ ...prev, resetSeq: prev.resetSeq + 1 }));
+  }, [scopeKey, formId]);
+
   const clearAllFilters = useCallback(() => {
     writeEntry(scopeKey, formId, (prev) => ({
       ...prev,
@@ -419,6 +447,7 @@ export function useFormRecordViewState(scopeKey: string, formId: string) {
       respondents: [],
       received: null,
       conditions: [],
+      resetSeq: prev.resetSeq + 1,
     }));
     if (rawVersions) {
       updateUrl({ versions: undefined });
@@ -457,6 +486,7 @@ export function useFormRecordViewState(scopeKey: string, formId: string) {
     received: entry.received,
     conditions: entry.conditions,
     knownItems: entry.knownItems,
+    resetSeq: entry.resetSeq,
     sort,
     versions,
     columnDiff,
@@ -479,6 +509,238 @@ export function useFormRecordViewState(scopeKey: string, formId: string) {
     setVersions,
     setColumnDiff,
     setQuickViewRecordId,
+    bumpReset,
     clearAllFilters,
   };
+}
+
+export type FormRecordViewState = ReturnType<typeof useFormRecordViewState>;
+
+export const knownCompanyKey = (value: string) => `company/${value}`;
+export const knownRespondentKey = (encoded: string) => `respondent/${encoded}`;
+export const knownFieldOptionKey = (fieldId: string, value: string) => `field/${fieldId}/${value}`;
+
+/** Preguntas que se filtran en «Filtros», en el orden del formulario y sin subcolumnas selladas de catálogo. */
+export function filterableQuestionColumns(
+  columns: readonly FormRecordColumnResponse[],
+): FormRecordColumnResponse[] {
+  const seen = new Set<string>();
+  const result: FormRecordColumnResponse[] = [];
+  for (const col of columns) {
+    if (col.catalogField != null) continue;
+    if (!filterableQuestionTypes.has(col.type)) continue;
+    if (seen.has(col.fieldId)) continue;
+    seen.add(col.fieldId);
+    result.push(col);
+  }
+  return result;
+}
+
+/** Compara dos decimales canónicos sin pasar por `Number` (preserva precisión de hasta 18 dígitos). */
+export function compareCanonicalDecimals(left: string, right: string): number {
+  const parse = (raw: string) => {
+    const match = /^([+-])?(\d+)(?:\.(\d+))?$/.exec(raw.trim());
+    if (!match || !match[2]) return null;
+    return {
+      negative: match[1] === "-",
+      integer: match[2],
+      fraction: match[3] ?? "",
+    };
+  };
+  const a = parse(left);
+  const b = parse(right);
+  if (!a || !b) return 0;
+  const scale = Math.max(a.fraction.length, b.fraction.length);
+  const bigA = BigInt(`${a.negative ? "-" : ""}${a.integer}${a.fraction.padEnd(scale, "0")}`);
+  const bigB = BigInt(`${b.negative ? "-" : ""}${b.integer}${b.fraction.padEnd(scale, "0")}`);
+  return bigA < bigB ? -1 : bigA > bigB ? 1 : 0;
+}
+
+export type RecordFilterDimension =
+  | { readonly key: "received"; readonly kind: "received"; readonly label: string; readonly active: boolean }
+  | {
+      readonly key: string;
+      readonly kind: "question";
+      readonly column: FormRecordColumnResponse;
+      readonly label: string;
+      readonly active: boolean;
+    }
+  | { readonly key: "respondent"; readonly kind: "respondent"; readonly label: string; readonly active: boolean }
+  | { readonly key: "version"; readonly kind: "version"; readonly label: string; readonly active: boolean };
+
+/** Dimensiones de «Filtros» en el orden exacto de FRM-Respuestas-Filtros: Recibida, preguntas, Cargó, Versión. */
+export function buildRecordFilterDimensions(
+  columns: readonly FormRecordColumnResponse[],
+  view: Pick<FormRecordViewState, "received" | "conditions" | "respondents" | "versions">,
+  t: TFunction,
+): RecordFilterDimension[] {
+  const questions = filterableQuestionColumns(columns);
+  return [
+    {
+      key: "received",
+      kind: "received",
+      label: t("forms:records.columns.submittedAtUtc"),
+      active: Boolean(view.received?.preset || view.received?.fromUtc || view.received?.toUtc),
+    },
+    ...questions.map((column): RecordFilterDimension => ({
+      key: `field:${column.fieldId}`,
+      kind: "question",
+      column,
+      label: column.label,
+      active: view.conditions.some(
+        (cond) => cond.fieldId === column.fieldId && (cond.values?.length ?? 0) > 0,
+      ),
+    })),
+    {
+      key: "respondent",
+      kind: "respondent",
+      label: t("forms:records.columns.respondent"),
+      active: view.respondents.length > 0,
+    },
+    {
+      key: "version",
+      kind: "version",
+      label: t("forms:records.filters.versionTitle"),
+      active: view.versions.length > 0,
+    },
+  ];
+}
+
+/** Recurso paginado de opciones de una faceta en el servidor (`POST .../records/facet-options`, páginas de 20). */
+export function facetResourceOptions(
+  formId: string,
+  dimension: string,
+  apiFilters: FormRecordFiltersRequest | undefined,
+): ResourceOptions<FormRecordFacetOptionResponse> {
+  const lookupKeyRoot = [...formRecordsByFormQueryRoot(formId), "facet-options", dimension];
+  return {
+    queryKeyRoot: [...lookupKeyRoot, apiFilters ?? null],
+    lookupKeyRoot,
+    pageSize: FACET_OPTIONS_PAGE_SIZE,
+    id: (item) => item.value,
+    queryFn: (query, signal) =>
+      fetchFormRecordFacetOptions(
+        formId,
+        {
+          dimension,
+          ...(apiFilters ? { filters: apiFilters } : {}),
+          ...(query.search ? { search: query.search.slice(0, maxFacetSearchLength) } : {}),
+          page: query.page,
+          pageSize: FACET_OPTIONS_PAGE_SIZE,
+        },
+        signal,
+      ),
+  };
+}
+
+/** Chips de los filtros aplicados dentro de «Filtros» (con `knownItems` para lo elegido fuera de la página). */
+export function buildRecordFilterChips(input: {
+  readonly columns: readonly FormRecordColumnResponse[];
+  readonly view: FormRecordViewState;
+  readonly facetsMap: ReadonlyMap<string, FormRecordFacetDimensionResponse>;
+  readonly format: FormatState;
+  readonly t: TFunction;
+}): FilterBarChip[] {
+  const { columns, view, facetsMap, format, t } = input;
+  const chips: FilterBarChip[] = [];
+
+  if (view.received?.preset) {
+    const label =
+      view.received.preset === "Today"
+        ? t("forms:records.filters.receivedChipToday")
+        : view.received.preset === "Last7Days"
+          ? t("forms:records.filters.receivedChipLast7Days")
+          : t("forms:records.filters.receivedChipThisMonth");
+    chips.push({
+      key: "received",
+      label,
+      onRemove: () => {
+        view.setReceived(null);
+        view.bumpReset();
+      },
+    });
+  }
+
+  for (const col of filterableQuestionColumns(columns)) {
+    const fieldConds = view.conditions.filter(
+      (cond) => cond.fieldId === col.fieldId && (cond.values?.length ?? 0) > 0,
+    );
+    if (fieldConds.length === 0) continue;
+
+    if (col.type === "Number" || col.type === "Date") {
+      const gte = fieldConds.find((c) => c.operator === "gte")?.values?.[0];
+      const lte = fieldConds.find((c) => c.operator === "lte")?.values?.[0];
+      if (!gte && !lte) continue;
+      const fmt = (val: string) =>
+        format.isLoading
+          ? val
+          : col.type === "Number"
+            ? format.formatDecimalText(val)
+            : format.formatDate(val);
+      const label =
+        gte && lte
+          ? t("forms:records.filters.rangeChipBetween", { field: col.label, min: fmt(gte), max: fmt(lte) })
+          : gte
+            ? t("forms:records.filters.rangeChipFrom", { field: col.label, min: fmt(gte) })
+            : t("forms:records.filters.rangeChipTo", { field: col.label, max: fmt(lte!) });
+      chips.push({
+        key: `field:${col.fieldId}`,
+        label,
+        onRemove: () => {
+          view.setFieldConditions(col.fieldId, []);
+          view.bumpReset();
+        },
+      });
+      continue;
+    }
+
+    const val = fieldConds[0]?.values?.[0];
+    if (!val) continue;
+
+    let valueText = val;
+    if (col.type === "YesNo") {
+      valueText = val === "true" ? t("format:boolean.true") : t("format:boolean.false");
+    } else if (col.type === "Choice" || col.type === "MultiChoice") {
+      const fromFacet = facetsMap.get(`field:${col.fieldId}`)?.options.find((opt) => opt.value === val)?.label;
+      valueText = view.knownItems[knownFieldOptionKey(col.fieldId, val)] ?? fromFacet ?? val;
+    }
+
+    chips.push({
+      key: `field:${col.fieldId}`,
+      label: `${col.label}: ${valueText}`,
+      onRemove: () => {
+        view.setFieldConditions(col.fieldId, []);
+        view.bumpReset();
+      },
+    });
+  }
+
+  for (const respondent of view.respondents) {
+    const encoded = encodeRespondentOption(respondent);
+    const fromFacet = facetsMap.get("respondent")?.options.find((opt) => opt.value === encoded)?.label;
+    const personLabel = view.knownItems[knownRespondentKey(encoded)] ?? fromFacet ?? encoded;
+    chips.push({
+      key: `respondent:${encoded}`,
+      label: `${t("forms:records.columns.respondent")}: ${personLabel}`,
+      onRemove: () => {
+        view.setRespondents(view.respondents.filter((item) => encodeRespondentOption(item) !== encoded));
+        view.bumpReset();
+      },
+    });
+  }
+
+  for (const ver of view.versions) {
+    chips.push({
+      key: `version:${ver}`,
+      label: t("forms:records.filters.versionChip", {
+        n: format.isLoading ? String(ver) : format.formatInteger(ver),
+      }),
+      onRemove: () => {
+        view.setVersions(view.versions.filter((item) => item !== ver));
+        view.bumpReset();
+      },
+    });
+  }
+
+  return chips;
 }

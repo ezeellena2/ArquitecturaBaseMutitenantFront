@@ -88,7 +88,33 @@
     },
     "filters": {
       "label": "Filtros de respuestas",
-      "search": "Buscar en textos largos"
+      "search": "Buscar en textos largos",
+      "company": "Empresa",
+      "companyMenu": "Filtrar por empresa",
+      "allCompanies": "Todas las empresas",
+      "noCompany": "Sin empresa",
+      "allDates": "Todas las fechas",
+      "allOptions": "Todas",
+      "versionTitle": "Versión del formulario",
+      "versionOption": "Versión {{n}}",
+      "versionChip": "Versión: {{n}}",
+      "receivedPresets": {
+        "Today": "Hoy",
+        "Last7Days": "Últimos 7 días",
+        "ThisMonth": "Este mes"
+      },
+      "receivedChipToday": "Recibida: hoy",
+      "receivedChipLast7Days": "Recibida: últimos 7 días",
+      "receivedChipThisMonth": "Recibida: este mes",
+      "from": "Desde",
+      "to": "Hasta",
+      "contains": "Contiene",
+      "containsPlaceholder": "Texto que contiene",
+      "rangeChipFrom": "{{field}}: desde {{min}}",
+      "rangeChipTo": "{{field}}: hasta {{max}}",
+      "rangeChipBetween": "{{field}}: {{min}} – {{max}}",
+      "invalidNumberRange": "El mínimo no puede ser mayor que el máximo.",
+      "invalidDateRange": "La fecha inicial no puede ser posterior a la final."
     },
     "empty": {
       "all": "Todavía no llegaron respuestas.",

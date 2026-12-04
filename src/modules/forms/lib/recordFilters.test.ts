@@ -6,7 +6,9 @@ import type { FormRecordColumnResponse } from "../api/types";
 import {
   clearAllFormRecordStates,
   clearFormRecordState,
+  compareCanonicalDecimals,
   defaultRecordSort,
+  filterableQuestionColumns,
   recordScopeKey,
   toApiRecordSort,
   useFormRecordViewState,
@@ -175,5 +177,15 @@ describe("recordFilters (E15 · F3)", () => {
     const deltaAgain = renderHook(() => useFormRecordViewState(scopeDelta, "f-1"), { wrapper: WrapperDeltaAgain });
     expect(deltaAgain.result.current.search).toBe("");
     expect(deltaAgain.result.current.page).toBe(1);
+  });
+
+  it("compara decimales de hasta 18 dígitos sin pérdida de precisión y excluye subcolumnas selladas de los filtros", () => {
+    expect(compareCanonicalDecimals("900000", "100000")).toBe(1);
+    expect(compareCanonicalDecimals("-12.5", "-3.25")).toBe(-1);
+    expect(compareCanonicalDecimals("1234567890123456.78", "1234567890123456.79")).toBe(-1);
+    expect(compareCanonicalDecimals("42.50", "42.5")).toBe(0);
+
+    const filterable = filterableQuestionColumns(columns);
+    expect(filterable.map((col) => col.label)).toEqual(["Proveedor", "Fallas"]);
   });
 });

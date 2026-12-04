@@ -1,0 +1,592 @@
+import { useId, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { validationConstraints } from "@/shared/api/generated/validation";
+import { NumberAmbiguousError } from "@/shared/format/parsers";
+import { useFormat } from "@/shared/format/useFormat";
+import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
+import { cn } from "@/shared/lib/utils";
+import { DateField } from "@/shared/ui/fields/DateField";
+import { Input } from "@/shared/ui/input";
+import { Picker, type PickerOption } from "@/shared/ui/Picker";
+import type {
+  FormRecordColumnResponse,
+  FormRecordConditionInput,
+  FormRecordFacetDimensionResponse,
+  FormRecordReceivedPreset,
+} from "../../api/types";
+import {
+  ALL_FILTER_OPTION,
+  compareCanonicalDecimals,
+  decodeRespondentOption,
+  encodeRespondentOption,
+  FACET_OPTIONS_PAGE_SIZE,
+  facetResourceOptions,
+  knownFieldOptionKey,
+  knownRespondentKey,
+  type FormRecordViewState,
+  type RecordFilterDimension,
+} from "../../lib/recordFilters";
+
+const maxContainsLength = validationConstraints.FormRecordFiltersHttpRequest.search.maxLength;
+const receivedPresets: readonly NonNullable<FormRecordReceivedPreset>[] = ["Today", "Last7Days", "ThisMonth"];
+
+export interface RecordFacetControlProps {
+  readonly formId: string;
+  readonly dimension: RecordFilterDimension;
+  readonly versions: readonly number[];
+  readonly facetsMap: ReadonlyMap<string, FormRecordFacetDimensionResponse>;
+  readonly facetsError: boolean;
+  readonly view: FormRecordViewState;
+  readonly phone: boolean;
+}
+
+/**
+ * Control de una dimensión dentro de «Filtros» (FRM-Respuestas-Filtros y M-FRM-Respuestas, decisiones 143 y 262):
+ * cada cambio se aplica enseguida; las opciones nunca muestran cantidades y, cuando superan diez o vienen del servidor,
+ * buscan adentro con «Mostrar 20 más».
+ */
+export function RecordFacetControl({
+  formId,
+  dimension,
+  versions,
+  facetsMap,
+  facetsError,
+  view,
+  phone,
+}: RecordFacetControlProps) {
+  const { t } = useTranslation(["forms", "common"]);
+  const format = useFormat();
+  const pickerId = useId();
+
+  const wrapperClass = cn("flex flex-col", phone ? "gap-2 px-4 pt-5" : "gap-2");
+  const titleClass = phone
+    ? "text-[0.8125rem] font-semibold text-[var(--t3)]"
+    : "text-[0.8125rem] font-semibold text-[var(--t1)]";
+
+  if (dimension.kind === "received") {
+    const current = view.received?.preset ?? ALL_FILTER_OPTION;
+    const options: PickerOption[] = receivedPresets.map((preset) => ({
+      value: preset,
+      label:
+        preset === "Today"
+          ? t("forms:records.filters.receivedPresets.Today")
+          : preset === "Last7Days"
+            ? t("forms:records.filters.receivedPresets.Last7Days")
+            : t("forms:records.filters.receivedPresets.ThisMonth"),
+    }));
+    return (
+      <div className={wrapperClass}>
+        <span id={`${pickerId}-label`} className={titleClass}>{dimension.label}</span>
+        <Picker
+          id={pickerId}
+          first={{ value: ALL_FILTER_OPTION, label: t("forms:records.filters.allDates") }}
+          options={options}
+          value={current}
+          onChange={(next) => {
+            if (next === current) return;
+            if (next === ALL_FILTER_OPTION) {
+              view.setReceived(null);
+              return;
+            }
+            view.setReceived({ preset: next as FormRecordReceivedPreset });
+          }}
+        />
+      </div>
+    );
+  }
+
+  if (dimension.kind === "version") {
+    const current = view.versions[0] !== undefined ? String(view.versions[0]) : ALL_FILTER_OPTION;
+    const mergedVersions = [...new Set([...versions, ...view.versions])];
+    const options: PickerOption[] = mergedVersions.map((ver) => ({
+      value: String(ver),
+      label: t("forms:records.filters.versionOption", {
+        n: format.isLoading ? String(ver) : format.formatInteger(ver),
+      }),
+    }));
+    return (
+      <div className={wrapperClass}>
+        <span id={`${pickerId}-label`} className={titleClass}>{dimension.label}</span>
+        <Picker
+          id={pickerId}
+          first={{ value: ALL_FILTER_OPTION, label: t("forms:records.filters.allOptions") }}
+          options={options}
+          value={current}
+          onChange={(next) => {
+            if (next === current) return;
+            if (next === ALL_FILTER_OPTION) {
+              view.setVersions([]);
+              return;
+            }
+            const parsed = Number(next);
+            if (Number.isSafeInteger(parsed) && parsed >= 1) {
+              view.setVersions([parsed]);
+            }
+          }}
+        />
+      </div>
+    );
+  }
+
+  if (dimension.kind === "respondent") {
+    const current = view.respondents[0] ? encodeRespondentOption(view.respondents[0]) : ALL_FILTER_OPTION;
+    return (
+      <div className={wrapperClass}>
+        <span id={`${pickerId}-label`} className={titleClass}>{dimension.label}</span>
+        <ServerFacetPicker
+          pickerId={pickerId}
+          formId={formId}
+          dimensionKey="respondent"
+          currentValue={current}
+          knownLabel={current !== ALL_FILTER_OPTION ? view.knownItems[knownRespondentKey(current)] : undefined}
+          facetsMap={facetsMap}
+          facetsError={facetsError}
+          view={view}
+          onSelect={(next, chosenLabel) => {
+            if (next === ALL_FILTER_OPTION) {
+              view.setRespondents([]);
+              return;
+            }
+            const decoded = decodeRespondentOption(next);
+            if (decoded) {
+              view.setRespondents([decoded], chosenLabel ? { [knownRespondentKey(next)]: chosenLabel } : undefined);
+            }
+          }}
+        />
+      </div>
+    );
+  }
+
+  const { column } = dimension;
+
+  if (column.type === "YesNo") {
+    const activeCond = view.conditions.find((cond) => cond.fieldId === column.fieldId);
+    const current = activeCond?.values?.[0] ?? ALL_FILTER_OPTION;
+    const options: PickerOption[] = [
+      { value: "true", label: t("format:boolean.true") },
+      { value: "false", label: t("format:boolean.false") },
+    ];
+    return (
+      <div className={wrapperClass}>
+        <span id={`${pickerId}-label`} className={titleClass}>{dimension.label}</span>
+        <Picker
+          id={pickerId}
+          first={{ value: ALL_FILTER_OPTION, label: t("forms:records.filters.allOptions") }}
+          options={options}
+          value={current}
+          onChange={(next) => {
+            if (next === current) return;
+            if (next === ALL_FILTER_OPTION) {
+              view.setFieldConditions(column.fieldId, []);
+              return;
+            }
+            view.setCondition({ fieldId: column.fieldId, operator: "in", values: [next] });
+          }}
+        />
+      </div>
+    );
+  }
+
+  if (column.type === "Choice" || column.type === "MultiChoice") {
+    const activeCond = view.conditions.find((cond) => cond.fieldId === column.fieldId);
+    const current = activeCond?.values?.[0] ?? ALL_FILTER_OPTION;
+    const operator = column.type === "MultiChoice" ? "anyOf" : "in";
+    const dimensionKey = `field:${column.fieldId}`;
+    return (
+      <div className={wrapperClass}>
+        <span id={`${pickerId}-label`} className={titleClass}>{dimension.label}</span>
+        <ServerFacetPicker
+          pickerId={pickerId}
+          formId={formId}
+          dimensionKey={dimensionKey}
+          currentValue={current}
+          knownLabel={current !== ALL_FILTER_OPTION ? view.knownItems[knownFieldOptionKey(column.fieldId, current)] : undefined}
+          facetsMap={facetsMap}
+          facetsError={facetsError}
+          view={view}
+          onSelect={(next, chosenLabel) => {
+            if (next === ALL_FILTER_OPTION) {
+              view.setFieldConditions(column.fieldId, []);
+              return;
+            }
+            view.setCondition(
+              { fieldId: column.fieldId, operator, values: [next] },
+              chosenLabel ? { [knownFieldOptionKey(column.fieldId, next)]: chosenLabel } : undefined,
+            );
+          }}
+        />
+      </div>
+    );
+  }
+
+  if (column.type === "Number") {
+    return (
+      <DecimalRangeFilter
+        key={`num:${column.fieldId}:${view.resetSeq}`}
+        column={column}
+        label={dimension.label}
+        view={view}
+        phone={phone}
+      />
+    );
+  }
+
+  if (column.type === "Date") {
+    return (
+      <DateRangeFilter
+        key={`date:${column.fieldId}:${view.resetSeq}`}
+        column={column}
+        label={dimension.label}
+        view={view}
+        phone={phone}
+      />
+    );
+  }
+
+  return (
+    <TextContainsFilter
+      key={`txt:${column.fieldId}:${view.resetSeq}`}
+      column={column}
+      label={dimension.label}
+      view={view}
+      phone={phone}
+    />
+  );
+}
+
+function ServerFacetPicker({
+  pickerId,
+  formId,
+  dimensionKey,
+  currentValue,
+  knownLabel,
+  facetsMap,
+  facetsError,
+  view,
+  onSelect,
+}: {
+  readonly pickerId: string;
+  readonly formId: string;
+  readonly dimensionKey: string;
+  readonly currentValue: string;
+  readonly knownLabel: string | undefined;
+  readonly facetsMap: ReadonlyMap<string, FormRecordFacetDimensionResponse>;
+  readonly facetsError: boolean;
+  readonly view: FormRecordViewState;
+  readonly onSelect: (nextValue: string, chosenLabel: string | undefined) => void;
+}) {
+  const { t } = useTranslation("forms");
+  const [open, setOpen] = useState(false);
+
+  const facet = facetsMap.get(dimensionKey);
+  const useServer = Boolean(facet?.hasMore) || (facetsError && !facet);
+
+  const resource = useMemo(
+    () => facetResourceOptions(formId, dimensionKey, view.apiFilters),
+    [formId, dimensionKey, view.apiFilters],
+  );
+  const resourceQuery = useResourceOptions(resource, useServer && open);
+
+  const options: PickerOption[] = useServer
+    ? resourceQuery.items.map((item) => ({ value: item.value, label: item.label }))
+    : (facet?.options ?? []).map((item) => ({ value: item.value, label: item.label }));
+
+  const resolvedSelectedLabel =
+    currentValue !== ALL_FILTER_OPTION
+      ? knownLabel
+        ?? resourceQuery.knownItems.find((item) => item.value === currentValue)?.label
+        ?? facet?.options.find((item) => item.value === currentValue)?.label
+      : undefined;
+
+  const selectedOptions: PickerOption[] =
+    currentValue !== ALL_FILTER_OPTION && resolvedSelectedLabel && !options.some((opt) => opt.value === currentValue)
+      ? [{ value: currentValue, label: resolvedSelectedLabel }]
+      : [];
+
+  return (
+    <Picker
+      id={pickerId}
+      first={{ value: ALL_FILTER_OPTION, label: t("forms:records.filters.allOptions") }}
+      options={options}
+      selectedOptions={selectedOptions}
+      value={currentValue}
+      remote={useServer ? resourceQuery.remote : undefined}
+      pageSize={useServer ? FACET_OPTIONS_PAGE_SIZE : undefined}
+      onOpenChange={setOpen}
+      onChange={(next) => {
+        if (next === currentValue) return;
+        const chosen =
+          options.find((opt) => opt.value === next)?.label
+          ?? resourceQuery.knownItems.find((item) => item.value === next)?.label
+          ?? facet?.options.find((item) => item.value === next)?.label;
+        onSelect(next, chosen);
+      }}
+    />
+  );
+}
+
+function DecimalRangeFilter({
+  column,
+  label,
+  view,
+  phone,
+}: {
+  readonly column: FormRecordColumnResponse;
+  readonly label: string;
+  readonly view: FormRecordViewState;
+  readonly phone: boolean;
+}) {
+  const { t } = useTranslation(["forms", "common"]);
+  const format = useFormat();
+  const fromId = useId();
+  const toId = useId();
+  const alertId = useId();
+
+  const existingGte = view.conditions.find((c) => c.fieldId === column.fieldId && c.operator === "gte")?.values?.[0] ?? null;
+  const existingLte = view.conditions.find((c) => c.fieldId === column.fieldId && c.operator === "lte")?.values?.[0] ?? null;
+
+  const [fromDraft, setFromDraft] = useState<string | null>(null);
+  const [toDraft, setToDraft] = useState<string | null>(null);
+  const [fromValue, setFromValue] = useState<string | null>(existingGte);
+  const [toValue, setToValue] = useState<string | null>(existingLte);
+  const [fromProblem, setFromProblem] = useState<"invalidNumber" | "numberAmbiguous" | null>(null);
+  const [toProblem, setToProblem] = useState<"invalidNumber" | "numberAmbiguous" | null>(null);
+  const [fromTouched, setFromTouched] = useState(false);
+  const [toTouched, setToTouched] = useState(false);
+
+  const displayedFrom = !format.isLoading && fromValue !== null ? format.formatDecimalText(fromValue) : "";
+  const displayedTo = !format.isLoading && toValue !== null ? format.formatDecimalText(toValue) : "";
+
+  const inverted =
+    fromProblem === null
+    && toProblem === null
+    && fromValue !== null
+    && toValue !== null
+    && compareCanonicalDecimals(fromValue, toValue) > 0;
+
+  function applyRange(nextFrom: string | null, nextTo: string | null, hasParseProblem: boolean) {
+    if (hasParseProblem) return;
+    if (nextFrom !== null && nextTo !== null && compareCanonicalDecimals(nextFrom, nextTo) > 0) {
+      return;
+    }
+    const nextConditions: FormRecordConditionInput[] = [];
+    if (nextFrom !== null) nextConditions.push({ fieldId: column.fieldId, operator: "gte", values: [nextFrom] });
+    if (nextTo !== null) nextConditions.push({ fieldId: column.fieldId, operator: "lte", values: [nextTo] });
+    view.setFieldConditions(column.fieldId, nextConditions);
+  }
+
+  function handleFromChange(raw: string) {
+    setFromDraft(raw);
+    try {
+      const parsed = format.parseDecimalText(raw);
+      setFromProblem(null);
+      setFromValue(parsed);
+      applyRange(parsed, toValue, toProblem !== null);
+    } catch (err) {
+      const problem = err instanceof NumberAmbiguousError ? "numberAmbiguous" : "invalidNumber";
+      setFromProblem(problem);
+    }
+  }
+
+  function handleToChange(raw: string) {
+    setToDraft(raw);
+    try {
+      const parsed = format.parseDecimalText(raw);
+      setToProblem(null);
+      setToValue(parsed);
+      applyRange(fromValue, parsed, fromProblem !== null);
+    } catch (err) {
+      const problem = err instanceof NumberAmbiguousError ? "numberAmbiguous" : "invalidNumber";
+      setToProblem(problem);
+    }
+  }
+
+  const showFromProblem = fromProblem !== null && fromTouched;
+  const showToProblem = toProblem !== null && toTouched;
+  const problemText = (kind: "invalidNumber" | "numberAmbiguous") =>
+    kind === "numberAmbiguous" ? t("common:fields.numberAmbiguous") : t("common:fields.invalidNumber");
+  const errorMessage = inverted
+    ? t("forms:records.filters.invalidNumberRange")
+    : showFromProblem
+      ? problemText(fromProblem)
+      : showToProblem
+        ? problemText(toProblem)
+        : null;
+
+  return (
+    <div className={cn("flex flex-col", phone ? "gap-2 pt-5" : "gap-2")}>
+      <span className={cn("text-[0.8125rem] font-semibold", phone ? "px-4 text-[var(--t3)]" : "text-[var(--t1)]")}>
+        {label}
+      </span>
+      <div className={cn("grid grid-cols-2", phone ? "gap-3 px-4" : "gap-2")}>
+        <div className="flex flex-col gap-1">
+          <label htmlFor={fromId} className="text-[0.8125rem] text-[var(--t2)]">
+            {t("forms:records.filters.from")}
+          </label>
+          <Input
+            id={fromId}
+            type="text"
+            inputMode="decimal"
+            value={fromDraft ?? displayedFrom}
+            disabled={format.isLoading}
+            aria-invalid={inverted || showFromProblem || undefined}
+            aria-describedby={errorMessage ? alertId : undefined}
+            onBlur={() => {
+              if (fromProblem !== null) setFromTouched(true);
+              else setFromDraft(null);
+            }}
+            onChange={(event) => handleFromChange(event.target.value)}
+          />
+        </div>
+        <div className="flex flex-col gap-1">
+          <label htmlFor={toId} className="text-[0.8125rem] text-[var(--t2)]">
+            {t("forms:records.filters.to")}
+          </label>
+          <Input
+            id={toId}
+            type="text"
+            inputMode="decimal"
+            value={toDraft ?? displayedTo}
+            disabled={format.isLoading}
+            aria-invalid={inverted || showToProblem || undefined}
+            aria-describedby={errorMessage ? alertId : undefined}
+            onBlur={() => {
+              if (toProblem !== null) setToTouched(true);
+              else setToDraft(null);
+            }}
+            onChange={(event) => handleToChange(event.target.value)}
+          />
+        </div>
+      </div>
+      {errorMessage ? (
+        <p id={alertId} role="alert" className={cn("text-[0.8125rem] text-[var(--peligro)]", phone && "px-4")}>
+          {errorMessage}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+function DateRangeFilter({
+  column,
+  label,
+  view,
+  phone,
+}: {
+  readonly column: FormRecordColumnResponse;
+  readonly label: string;
+  readonly view: FormRecordViewState;
+  readonly phone: boolean;
+}) {
+  const { t } = useTranslation("forms");
+  const fromId = useId();
+  const toId = useId();
+  const alertId = useId();
+
+  const existingGte = view.conditions.find((c) => c.fieldId === column.fieldId && c.operator === "gte")?.values?.[0] ?? null;
+  const existingLte = view.conditions.find((c) => c.fieldId === column.fieldId && c.operator === "lte")?.values?.[0] ?? null;
+
+  const [fromDate, setFromDate] = useState<string | null>(existingGte);
+  const [toDate, setToDate] = useState<string | null>(existingLte);
+
+  const inverted = fromDate !== null && toDate !== null && fromDate > toDate;
+
+  function applyDates(nextFrom: string | null, nextTo: string | null) {
+    if (nextFrom !== null && nextTo !== null && nextFrom > nextTo) return;
+    const nextConditions: FormRecordConditionInput[] = [];
+    if (nextFrom !== null) nextConditions.push({ fieldId: column.fieldId, operator: "gte", values: [nextFrom] });
+    if (nextTo !== null) nextConditions.push({ fieldId: column.fieldId, operator: "lte", values: [nextTo] });
+    view.setFieldConditions(column.fieldId, nextConditions);
+  }
+
+  return (
+    <div className={cn("flex flex-col", phone ? "gap-2 pt-5" : "gap-2")}>
+      <span className={cn("text-[0.8125rem] font-semibold", phone ? "px-4 text-[var(--t3)]" : "text-[var(--t1)]")}>
+        {label}
+      </span>
+      <div className={cn("grid grid-cols-2", phone ? "gap-3 px-4" : "gap-2")}>
+        <div className="flex flex-col gap-1">
+          <label htmlFor={fromId} className="text-[0.8125rem] text-[var(--t2)]">
+            {t("forms:records.filters.from")}
+          </label>
+          <DateField
+            id={fromId}
+            value={fromDate}
+            aria-invalid={inverted || undefined}
+            aria-describedby={inverted ? alertId : undefined}
+            onChange={(next) => {
+              setFromDate(next);
+              applyDates(next, toDate);
+            }}
+          />
+        </div>
+        <div className="flex flex-col gap-1">
+          <label htmlFor={toId} className="text-[0.8125rem] text-[var(--t2)]">
+            {t("forms:records.filters.to")}
+          </label>
+          <DateField
+            id={toId}
+            value={toDate}
+            aria-invalid={inverted || undefined}
+            aria-describedby={inverted ? alertId : undefined}
+            onChange={(next) => {
+              setToDate(next);
+              applyDates(fromDate, next);
+            }}
+          />
+        </div>
+      </div>
+      {inverted ? (
+        <p id={alertId} role="alert" className={cn("text-[0.8125rem] text-[var(--peligro)]", phone && "px-4")}>
+          {t("forms:records.filters.invalidDateRange")}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+function TextContainsFilter({
+  column,
+  label,
+  view,
+  phone,
+}: {
+  readonly column: FormRecordColumnResponse;
+  readonly label: string;
+  readonly view: FormRecordViewState;
+  readonly phone: boolean;
+}) {
+  const { t } = useTranslation("forms");
+  const inputId = useId();
+  const existing = view.conditions.find((c) => c.fieldId === column.fieldId && c.operator === "contains")?.values?.[0] ?? "";
+  const [text, setText] = useState(existing);
+
+  return (
+    <div className={cn("flex flex-col", phone ? "gap-2 px-4 pt-5" : "gap-2")}>
+      <span className={cn("text-[0.8125rem] font-semibold", phone ? "text-[var(--t3)]" : "text-[var(--t1)]")}>
+        {label}
+      </span>
+      <div className="flex flex-col gap-1">
+        <label htmlFor={inputId} className="text-[0.8125rem] text-[var(--t2)]">
+          {t("forms:records.filters.contains")}
+        </label>
+        <Input
+          id={inputId}
+          type="text"
+          value={text}
+          maxLength={maxContainsLength}
+          placeholder={t("forms:records.filters.containsPlaceholder")}
+          onChange={(event) => {
+            const next = event.target.value.slice(0, maxContainsLength);
+            setText(next);
+            const trimmed = next.trim();
+            view.setFieldConditions(
+              column.fieldId,
+              trimmed ? [{ fieldId: column.fieldId, operator: "contains", values: [trimmed] }] : [],
+            );
+          }}
+        />
+      </div>
+    </div>
+  );
+}
