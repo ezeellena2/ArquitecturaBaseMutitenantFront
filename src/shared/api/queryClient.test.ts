@@ -221,6 +221,27 @@ describe("bloqueo de la vista por un 403", () => {
       stopMe();
     }
   });
+
+  it("no publica la organización no disponible de un guardado viejo después de cambiar de organización", async () => {
+    clearAccessError();
+    const client = createQueryClient({ queries: { retry: false } });
+    let rejectLateSave!: (reason?: unknown) => void;
+    const promise = new Promise<never>((_, reject) => { rejectLateSave = reject; });
+    const mutation = client.getMutationCache().build(client, { mutationFn: () => promise });
+    const lateSave = mutation.execute(undefined).catch(() => undefined);
+
+    client.clear();
+    client.setQueryData(["current-user"], {
+      id: "u1",
+      activeTenantId: "gamma",
+      organizations: [{ id: "gamma", name: "Gamma S.A.", roleName: "Dueño", status: "Active", memberStatus: "Active", isSelectable: true }],
+    });
+
+    rejectLateSave(new ApiError(403, { code: "Tenancy.Tenant.Suspended", organizationName: "Beta S.R.L.", tenantId: "beta" }));
+    await lateSave;
+
+    expect(getAccessError()).toBeNull();
+  });
 });
 
 // F2: las mutaciones avisan red, 5xx y 429 en un solo lugar, salvo las que lo muestran en su pantalla.
