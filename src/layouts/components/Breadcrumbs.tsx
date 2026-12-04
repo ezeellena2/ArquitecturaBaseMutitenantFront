@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router";
 import type { Permissions } from "@/auth/usePermissions";
 import { useCurrentBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
-import { findNavigationPanelEntry } from "../navigation/administration";
+import { findNavigationPanelEntry, isChildOfNavigationLink } from "../navigation/administration";
 import type { NavigationConfig } from "../navigation/types";
 import { canOpen } from "../navigation/visible";
 
@@ -21,18 +21,19 @@ export function Breadcrumbs({ navigation, permissions }: { navigation: Navigatio
   const administration = findNavigationPanelEntry(navigation, pathname);
   if (administration) {
     const { link, section } = administration;
-    const onLink = pathname === link.path;
+    const onLink = !isChildOfNavigationLink(link, pathname);
     if (section) crumbs.push({ label: t(section.labelKey) });
     // B4: en la ficha de su empresa, quien no abre Empresas (`companies.read`) ve la opción sin enlace, como «‹».
-    crumbs.push(onLink ? { label: t(link.labelKey), current: true }
+    // 290 (Error-Org e1): en una pantalla hija sin título cargado (`!leaf`), la miga termina en la opción como página actual.
+    crumbs.push(onLink || !leaf ? { label: t(link.labelKey), current: true }
       : canOpen(link, permissions) ? { label: t(link.labelKey), to: link.path } : { label: t(link.labelKey) });
     if (!onLink && leaf) crumbs.push({ label: leaf, current: true });
   } else {
     // Una opción de menú de un módulo y su detalle: «Plataforma / WhatsApp» y «Plataforma / WhatsApp / Carla Ruiz».
     const current = navigation.links.find((entry) => entry !== home && (entry.path === pathname || (entry.contributed && pathname.startsWith(`${entry.path}/`))));
-    if (current?.path === pathname) crumbs.push({ label: t(current.labelKey), current: true });
+    if (current?.path === pathname || (current && !leaf)) crumbs.push({ label: t(current.labelKey), current: true });
     else if (current) {
-      crumbs.push({ label: t(current.labelKey), to: current.path });
+      crumbs.push(canOpen(current, permissions) ? { label: t(current.labelKey), to: current.path } : { label: t(current.labelKey) });
       if (leaf) crumbs.push({ label: leaf, current: true });
     }
   }

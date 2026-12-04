@@ -4,7 +4,7 @@ import type { AppRoute, NavigationConfig } from "./types";
 
 /// Las rutas de Plataforma y su permiso individual: el menú y las guardas usan el mismo manifiesto.
 export const platformRoutes = {
-  organizations: { path: homeOf("platform"), platformPermission: "platform.tenants.read", labelKey: "navigation.organizations", icon: BuildingIcon },
+  organizations: { path: homeOf("platform"), childPrefix: "/plataforma/organizaciones", platformPermission: "platform.tenants.read", labelKey: "navigation.organizations", icon: BuildingIcon },
   organization: { path: "/plataforma/organizaciones/:id", platformPermission: "platform.tenants.read" },
   accounts: { path: "/plataforma/cuentas", platformPermission: "platform.accounts.read", labelKey: "navigation.accounts", icon: UsersIcon },
   account: { path: "/plataforma/cuentas/:id", platformPermission: "platform.accounts.read" },

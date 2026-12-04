@@ -7,7 +7,7 @@ import { AppBar } from "./app/AppBar";
 import { Button } from "./button";
 import { useAppChrome } from "./app/AppChrome";
 
-/// La salida de la pantalla de error: «Ir al inicio» (sin permiso, no encontrada) o «Reintentar» (no se pudo abrir).
+/// La salida de la pantalla de error: «Volver al inicio» o «Reintentar» (no se pudo abrir, M-Error-Org e2).
 type ErrorPageAction =
   | { homePath: string; onHomeClick?: () => void; onRetry?: never }
   | { onRetry: () => void; homePath?: never; onHomeClick?: never };

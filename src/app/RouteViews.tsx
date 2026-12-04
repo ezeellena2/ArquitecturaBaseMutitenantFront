@@ -7,13 +7,13 @@ import { SessionStatusPage } from "@/auth/SessionStatusPage";
 import { ForbiddenPage } from "@/areas/public/errors/pages/ForbiddenPage";
 import { NotFoundPage } from "@/areas/public/errors/pages/NotFoundPage";
 import { LandingPage } from "@/areas/public/site/pages/LandingPage";
-import { LazyBusinessLayout } from "@/layouts/lazyLayouts";
+import { LazyBusinessLayout, LazyPersonalLayout, LazyPlatformLayout } from "@/layouts/lazyLayouts";
 import { SiteLayout } from "@/layouts/SiteLayout";
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import { usePermissions } from "@/auth/usePermissions";
 import type { AppRoute } from "@/layouts/navigation/types";
 import { canOpen } from "@/layouts/navigation/visible";
-import { activeOrganization, homeOf, parseAccess } from "@/tenancy/access";
+import { homeOf, parseAccess } from "@/tenancy/access";
 import { useModuleHome } from "@/shared/modules/useModules";
 import { PageLoading } from "@/shared/ui/PageLoading";
 import { useNavigation } from "@/layouts/navigation/useNavigation";
@@ -66,21 +66,18 @@ export function PlatformHomeRoute({ availableRoutes, pendingPages }: { available
   return pendingPages || first.path === homeOf("platform") ? <Outlet /> : <Navigate to={first.path} replace />;
 }
 
-export function ForbiddenRoute() {
-  const auth = useAuth();
-  const { data: account } = useCurrentUser();
-  const access = parseAccess(auth.user?.profile.access) ?? "consumer";
-  const claimName = auth.user?.profile.organization_name;
-  const organizationName = typeof claimName === "string" ? claimName : activeOrganization(account)?.name;
-  const page = <ForbiddenPage organizationName={organizationName} homePath={homeOf(access)} />;
-  return access === "business" ? <LazyBusinessLayout>{page}</LazyBusinessLayout>
-    : <main className="min-h-dvh bg-[var(--fondo)]">{page}</main>;
-}
-
 export function NotFoundRoute() {
   const auth = useAuth();
-  const access = parseAccess(auth.user?.profile.access) ?? "consumer";
-  const page = <NotFoundPage homePath={homeOf(access)} />;
-  return access === "business" ? <LazyBusinessLayout>{page}</LazyBusinessLayout>
-    : <main className="min-h-dvh bg-[var(--fondo)]">{page}</main>;
+  const access = auth.isAuthenticated ? parseAccess(auth.user?.profile.access) : null;
+  if (!access) return <NotFoundPage homePath={homeOf("consumer")} standalone />;
+  return <Outlet />;
+}
+
+export function FramedNotFoundRoute() {
+  const auth = useAuth();
+  const access = auth.isAuthenticated ? parseAccess(auth.user?.profile.access) : null;
+  if (access === "business") return <LazyBusinessLayout><NotFoundPage homePath={homeOf("business")} /></LazyBusinessLayout>;
+  if (access === "platform") return <LazyPlatformLayout><NotFoundPage homePath={homeOf("platform")} /></LazyPlatformLayout>;
+  if (access === "consumer") return <LazyPersonalLayout><NotFoundPage homePath={homeOf("consumer")} /></LazyPersonalLayout>;
+  return <NotFoundPage homePath={homeOf("consumer")} standalone />;
 }

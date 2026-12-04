@@ -115,7 +115,8 @@ describe("composición real de accesos e inicios", () => {
   });
   it.each([["/org/asistente", business], ["/plataforma/asistente", platform]] as const)("%s sin permiso muestra 403 antes de pedir State", async (path, me) => {
     mount(path, { ...me, effectivePermissions: { organization: [], platform: [], companies: {} } });
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Asistente" })).toBeVisible();
     expect(assistantRequests).toHaveLength(0);
   });
   // Tablero Inicio-Personal (175): el aviso de método propio va en la campana; el Inicio con el asistente, sin cartel.
@@ -209,7 +210,8 @@ describe("composición real de accesos e inicios", () => {
   });
   it("el alias listado conserva tenants.read aunque el operador tenga chat", async () => {
     mount("/plataforma/organizaciones", { ...platform, effectivePermissions: { organization: [], companies: {}, platform: ["platform.assistant.use"] } });
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Organizaciones" })).toBeVisible();
     expect(assistantRequests).toHaveLength(0);
   });
   it("la ficha conserva migas y retorno al listado separado cuando hay inicio de módulo", async () => {

@@ -13,7 +13,7 @@ import { businessRoutes } from "@/layouts/navigation/business";
 import { notificationsPath, platformNotificationsPath } from "@/layouts/notifications/paths";
 import { platformNavigation, platformOrganizationsRoute, platformRoutes } from "@/layouts/navigation/platform";
 import type { AppRoute } from "@/layouts/navigation/types";
-import { BusinessHomeRoute, ForbiddenRoute, HomeRoute, NotFoundRoute, PersonalHomeRoute, PlatformHomeRoute } from "./RouteViews";
+import { BusinessHomeRoute, FramedNotFoundRoute, HomeRoute, NotFoundRoute, PersonalHomeRoute, PlatformHomeRoute } from "./RouteViews";
 import { RequirePermission } from "./RequirePermission";
 import { homeOf, loginPathOf } from "@/tenancy/access";
 import { siteOfHost } from "@/tenancy/publicSite";
@@ -124,7 +124,6 @@ export const routes: RouteObject[] = [
   { path: "/empresas", lazy: lazyPage(() => import("@/areas/public/site/pages/DirectoryPage"), (page) => page.DirectoryPage), errorElement: <AppErrorPage /> },
   { path: "/terminos", lazy: lazyPage(() => import("@/areas/public/legal/pages/LegalDocumentPage"), (page) => () => <SiteLayout variant="legal"><page.LegalDocumentPage kind="terms" /></SiteLayout>), errorElement: <AppErrorPage /> },
   { path: "/privacidad", lazy: lazyPage(() => import("@/areas/public/legal/pages/LegalDocumentPage"), (page) => () => <SiteLayout variant="legal"><page.LegalDocumentPage kind="privacy" /></SiteLayout>), errorElement: <AppErrorPage /> },
-  { path: "/sin-permiso", element: <ForbiddenRoute />, errorElement: <AppErrorPage /> },
   { element: <SessionRecovery />, children: [
     { path: "/", element: <HomeRoute />, errorElement: <AppErrorPage />, children: [
       { element: <ProtectedRoute />, children: [{ element: <LegalAcceptanceGate />, children: [
@@ -162,8 +161,12 @@ export const routes: RouteObject[] = [
       ] },
       ] },
     ] },
+    { path: "*", element: <NotFoundRoute />, errorElement: <AppErrorPage />, children: [
+      { element: <LegalAcceptanceGate />, children: [
+        { path: "*", element: <FramedNotFoundRoute /> },
+      ] },
+    ] },
   ] },
-  { path: "*", element: <NotFoundRoute />, errorElement: <AppErrorPage /> },
   ] },
 ];
 

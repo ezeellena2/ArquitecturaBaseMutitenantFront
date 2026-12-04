@@ -7,7 +7,7 @@ import { CatalogsIcon, FormsIcon } from "./components/icons";
 export const formsFeature = "forms";
 
 /** Los permisos de la organización del módulo: «Administrar catálogos» incluye «Ver catálogos» (260). */
-export const formsPermissions = ["formcatalogs.read", "formcatalogs.manage"] as const;
+export const formsPermissions = ["forms.read", "forms.manage", "forms.publish", "formrecords.create", "formrecords.read", "formcatalogs.read", "formcatalogs.manage"] as const;
 export type FormsPermission = (typeof formsPermissions)[number];
 
 /** Una pantalla de Catálogos: Empresa, el módulo prendido y el permiso efectivo, nunca roles. */

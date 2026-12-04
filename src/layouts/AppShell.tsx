@@ -13,7 +13,7 @@ import { OfflineBanner } from "./components/OfflineBanner";
 import { NewVersionProvider, type NewVersion } from "./notifications/newVersion";
 import { AppNoticesProvider } from "@/shared/ui/app/AppNotices";
 import { nowUtc } from "@/shared/time/serverClock";
-import { LazyBusinessLayout } from "./lazyLayouts";
+import { LazyBusinessLayout, LazyPersonalLayout, LazyPlatformLayout } from "./lazyLayouts";
 import { useDeletionRequestedDate } from "@/auth/deletionRequestStatus";
 import { DeletionRequestedPage } from "@/areas/personal/account/components/DeletionRequestedPage";
 import { homeOf, isUnavailableCode, parseAccess } from "@/tenancy/access";
@@ -85,17 +85,23 @@ export function AppShell({ children, onReload = reloadPage }: AppShellProps) {
   const newVersion = useMemo<NewVersion | null>(() => newVersionAt ? { detectedAtUtc: newVersionAt, reload: onReload } : null,
     [newVersionAt, onReload]);
 
-  const access = parseAccess(auth?.user?.profile.access) ?? "consumer";
+  const authenticatedAccess = auth?.isAuthenticated ? parseAccess(auth.user?.profile.access) : null;
+  const access = authenticatedAccess ?? "consumer";
   const code = accessError?.code;
   const organizationName = accessError?.problem.organizationName;
   const tenantId = accessError?.problem.tenantId;
+  const forbiddenOrganizationName = typeof organizationName === "string" ? organizationName : undefined;
   const content = deletionDate ? <DeletionRequestedPage date={deletionDate} />
     : isUnavailableCode(code) && typeof organizationName === "string" && typeof tenantId === "string"
       ? <OrganizationUnavailablePage code={code} organizationName={organizationName} organizationId={tenantId} />
       : accessError && code !== "Legal.AcceptanceRequired"
-        ? access === "business"
-          ? <LazyBusinessLayout><ForbiddenPage organizationName={typeof organizationName === "string" ? organizationName : undefined} homePath={homeOf(access)} /></LazyBusinessLayout>
-          : <main className="min-h-dvh bg-[var(--fondo)]"><ForbiddenPage organizationName={typeof organizationName === "string" ? organizationName : undefined} homePath={homeOf(access)} /></main>
+        ? authenticatedAccess === "business"
+          ? <LazyBusinessLayout><ForbiddenPage organizationName={forbiddenOrganizationName} homePath={homeOf("business")} /></LazyBusinessLayout>
+          : authenticatedAccess === "platform"
+            ? <LazyPlatformLayout><ForbiddenPage homePath={homeOf("platform")} /></LazyPlatformLayout>
+            : authenticatedAccess === "consumer"
+              ? <LazyPersonalLayout><ForbiddenPage homePath={homeOf("consumer")} /></LazyPersonalLayout>
+              : <ForbiddenPage organizationName={forbiddenOrganizationName} homePath={homeOf(access)} standalone />
         : children ?? <Outlet />;
 
   return (

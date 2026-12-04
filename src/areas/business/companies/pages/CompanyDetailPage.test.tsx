@@ -292,7 +292,7 @@ describe("CompanyDetailPage", () => {
 
     expect(await screen.findByRole("heading", { level: 1, name: "Delta S.A." })).toBeVisible();
     expect(await screen.findByText("Lucía Fernández")).toBeVisible();
-    await waitFor(() => expect(screen.queryByRole("heading", { name: "No tenés permiso para ver esta página" })).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByText("No tenés permiso.")).not.toBeInTheDocument());
   });
 
   it("un 403 en la ficha muestra la pantalla sin permiso", async () => {
@@ -301,7 +301,8 @@ describe("CompanyDetailPage", () => {
     server.use(http.get("/api/companies/company-1", () => HttpResponse.json({ code: "Authorization.Forbidden", detail: "No tenés permiso." }, { status: 403 })));
     renderRouteWithProviders("/org/empresas/company-1", { as: "business-e6-admin" });
 
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Empresas" })).toBeVisible();
   });
 
   // B4 (decisiones 13 y 87): quien administra una empresa sin roles de la organización entra a la ficha de su empresa
@@ -372,7 +373,8 @@ describe("CompanyDetailPage", () => {
   it("B4: con otra empresa, el Administrador de empresa ve «No tenés permiso»", async () => {
     renderRouteWithProviders("/org/empresas/company-2", { as: "business-company-admin" });
 
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Empresas" })).toBeVisible();
   });
 
   // «Criterio · Botones»: «Guardar cambios» de «Editar empresa» no se apaga con el CUIT mal; no manda nada y el campo dice
@@ -453,7 +455,7 @@ describe("CompanyDetailPage", () => {
     renderRouteWithProviders("/org/empresas/company-1", { as: "business-e6-admin" });
 
     expect(await screen.findByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
-    expect(screen.getByRole("link", { name: "Ir al inicio" })).toHaveAttribute("href", "/org");
+    expect(screen.getByRole("link", { name: "Volver al inicio" })).toHaveAttribute("href", "/org");
     expect(screen.queryByRole("button", { name: "Reintentar" })).not.toBeInTheDocument();
   });
 

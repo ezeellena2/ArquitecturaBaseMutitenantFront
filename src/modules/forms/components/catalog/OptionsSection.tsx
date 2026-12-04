@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUp, Plus, RotateCcw, Search } from "lucide-react";
-import { Fragment, useId, useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { useRetryAfterOf } from "@/shared/api/useRetryAfterCountdown";
@@ -13,6 +13,7 @@ import { Button } from "@/shared/ui/button";
 import { Checkbox } from "@/shared/ui/checkbox";
 import { ColumnsMenu } from "@/shared/ui/ColumnsMenu";
 import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { EditableTable, type EditableColumn } from "@/shared/ui/EditableTable";
 import { EmptyState } from "@/shared/ui/EmptyState";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
@@ -387,15 +388,14 @@ export function OptionsSection({ editor, editable, isNew, actions, onImport, row
     { id: "status", width: "6.5rem", header: t("forms:catalog.columns.status"), cell: statusDot },
   ];
 
-  // M-FRM-Catalogo: cada opción con su número en un círculo y, debajo, «Código», los campos, «Detalle» (KAN-180) y el Estado de
-  // una de baja o por borrar, en columnas, el rótulo arriba del valor; si no entra en WhatsApp, en rojo con su aviso (KAN-173).
-  const datum = (key: string, name: ReactNode, value: ReactNode) => <div key={key} className="min-w-0">
-    <dt className="text-[var(--t3)]">{name}</dt><dd className="break-words">{value}</dd>
-  </div>;
+  // M-FRM-Catalogo (291): cada opción con su número en un círculo y, debajo, «Código», los campos, «Detalle» (KAN-180) y el Estado
+  // de una de baja o por borrar en `DetailGrid` borde a borde; si no entra en WhatsApp, en rojo con su aviso (KAN-173).
   const phoneList = <ul className="overflow-hidden rounded-[0.875rem] bg-[var(--superficie)] shadow-[0_0_0_1px_var(--borde)]">
     {rows.map((row) => {
       const doubt = rowReview?.(row);
       const pres = presentationByRow.get(row.key);
+      const rowError = fieldError(row, "row");
+      const hasFooter = Boolean(pres || rowError);
       return <li key={row.key} className={cn("flex flex-col gap-1.5 border-t border-[var(--borde)] py-3 pr-2 pl-3.5 first:border-t-0", pres && "bg-[var(--peligro-t)]")}>
         <div className="flex items-center gap-3">
           <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--s3)] text-[0.75rem] font-semibold text-[var(--t2)] tabular-nums">{number(row)}</span>
@@ -403,15 +403,15 @@ export function OptionsSection({ editor, editable, isNew, actions, onImport, row
           {editable ? actionsOf(row, true) : null}
         </div>
         {doubt?.warning ? <span role="status" className="ml-9 text-[0.8125rem] text-[var(--alerta)]">{doubt.warning}</span> : null}
-        <dl className="ml-9 grid grid-cols-2 gap-x-3 gap-y-1.5 text-[0.8125rem] leading-snug">
-          {datum("code", t("forms:catalog.columns.code"), row.draft.code || t("forms:catalog.noCode"))}
-          {typed ? datum("value", t("forms:catalog.columns.value"), row.draft.value) : null}
-          {shownColumns.map((column) => <Fragment key={column.field.localKey}>{datum(column.field.localKey, fieldName(column), fieldText(row, column))}</Fragment>)}
-          {row.draft.detail.trim() ? datum("detail", t("forms:catalog.columns.detail"), row.draft.detail) : null}
-          {muted(row) ? datum("status", t("forms:catalog.columns.status"), statusDot(row)) : null}
-        </dl>
+        <DetailGrid flush phone className={cn("-mr-2 -ml-3.5 border-t border-[var(--borde)]", hasFooter ? "border-b border-[var(--borde)]" : "-mb-3")} items={[
+          { key: "code", label: t("forms:catalog.columns.code"), value: row.draft.code || t("forms:catalog.noCode"), valueClassName: cn("font-mono", muted(row) && "text-[var(--t3)]") },
+          ...(typed ? [{ key: "value", label: t("forms:catalog.columns.value"), value: row.draft.value, valueClassName: muted(row) ? "text-[var(--t3)]" : undefined }] : []),
+          ...shownColumns.map((column) => ({ key: column.field.localKey, label: fieldName(column), value: fieldText(row, column), valueClassName: muted(row) ? "text-[var(--t3)]" : undefined })),
+          ...(row.draft.detail.trim() ? [{ key: "detail", label: t("forms:catalog.columns.detail"), value: row.draft.detail, valueClassName: muted(row) ? "text-[var(--t3)]" : undefined }] : []),
+          ...(muted(row) ? [{ key: "status", label: t("forms:catalog.columns.status"), value: statusDot(row) }] : []),
+        ]} />
         {pres ? <span role="alert" className="ml-9 text-[0.8125rem] leading-snug text-[var(--peligro-tx)]">{pres.message}</span> : null}
-        {fieldError(row, "row")}
+        {rowError}
       </li>;
     })}
   </ul>;

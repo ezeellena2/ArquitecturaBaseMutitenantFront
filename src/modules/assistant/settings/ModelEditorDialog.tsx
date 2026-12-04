@@ -191,7 +191,7 @@ function ModelTechnicalReading({ technical, phone }: { technical: ModelFormValue
   const long = technical.longContext;
   const group = (title: string | null, items: DetailGridItem[]): ReactNode => <div className="flex flex-col gap-1">
     {title ? <span className="text-[0.8125rem] font-semibold text-[var(--t2)]">{title}</span> : null}
-    <div className="[&>*]:p-0!"><DetailGrid phone={phone} items={items} /></div>
+    <DetailGrid phone={phone} items={items} />
   </div>;
   return <div className="flex flex-col gap-3">
     {group(null, [

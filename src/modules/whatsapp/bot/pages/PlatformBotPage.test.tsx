@@ -67,7 +67,8 @@ describe("Bot de Plataforma", () => {
   it("sin el permiso de administrar no se ve", async () => {
     handlers();
     mountWhatsApp(whatsappOperator("platform.whatsapp.attend"), "/plataforma/whatsapp/bot");
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Bot" })).toBeVisible();
   });
 
   it("en el teléfono se quita una opción propia desde su diálogo; la del sistema no se abre", async () => {

@@ -164,7 +164,7 @@ describe("Ficha de Organización", () => {
     expect(screen.queryByRole("button", { name: "Acciones de Grupo Delta" })).not.toBeInTheDocument();
   });
   it("403 principal y falta de read bloquean la ficha", async () => {
-    server.use(http.get("/api/platform/tenants/delta", () => HttpResponse.json({ code: "Auth.Forbidden" }, { status: 403 }))); render(); expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    server.use(http.get("/api/platform/tenants/delta", () => HttpResponse.json({ code: "Auth.Forbidden" }, { status: 403 }))); render(); expect(await screen.findByText("No tenés permiso.")).toBeVisible();
   });
   // 263: cada evento del historial es una tarjeta con la fecha y hora, quién y el motivo, cada dato con su nombre.
   it("a 390 el ⋮ abre la hoja con menuitem y el historial va en tarjetas con sus datos nombrados; axe", async () => {
@@ -272,7 +272,7 @@ describe("Ficha de Organización", () => {
   it("sin read la guarda bloquea la ficha y no repite la lectura", async () => {
     let reads = 0; server.use(http.get("/api/platform/tenants/delta", () => { reads++; return HttpResponse.json(organization); })); const { queryClient } = render();
     await screen.findByRole("heading", { name: "Grupo Delta" }); act(() => queryClient.setQueryData(currentUserQueryKey, { ...platformOperator, effectivePermissions: { ...platformOperator.effectivePermissions, platform: ["platform.tenants.manage"] } }));
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible(); expect(reads).toBe(1);
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible(); expect(reads).toBe(1);
   });
 });
 

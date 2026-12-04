@@ -11,6 +11,7 @@
     "invitedBy": "{{inviter}} invited you",
     "company": "Company",
     "roles": "Roles",
+    "sent": "Sent",
     "expires": "Expires",
     "termsNotice": "By accepting, we create your account with this email and you accept the Terms and the Privacy Policy.",
     "joinsProfiles": "{{organization}} is added to your profiles.",

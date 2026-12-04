@@ -54,7 +54,7 @@ describe("«Qué cambió» entre lo tuyo y lo guardado ahora (O15)", () => {
   });
 
   it("cuando otra persona pasó un campo «De un catálogo» a Texto, lee cada lado con su campo y no muestra identidades ni filas iguales (KAN-175)", () => {
-    const zonaFresh = { id: "f-zona", key: "zona", name: "Zona", type: "Text" as const, required: false, unique: false, isActive: true, valuesCount: 2 };
+    const zonaFresh = { id: "f-zona", key: "zona", name: "Zona", type: "Text" as const, required: false, unique: false, isActive: true, valuesCount: 2, inUse: false };
     const rows = [
       view(seg, {}, { text: "Seguimiento programado", fields: { "f-zona": "z-cap" } }),
       view(ven, {}, { fields: { "f-zona": "z-nor" } }),
@@ -83,7 +83,7 @@ describe("«Qué cambió» entre lo tuyo y lo guardado ahora (O15)", () => {
   // Ana cambió el texto de una opción de la página 2 y volvió a la 1; Beto pasó «Zona» a Texto y guardó. La opción no está en la
   // página leída ahora: se compara con lo que Ana leyó, con su campo de entonces, y no sale «Capital» contra la identidad (KAN-175).
   it("una opción tocada fuera de la página leída ahora se compara con lo leído al abrir, con los campos de entonces (KAN-175)", () => {
-    const zonaFresh = { id: "f-zona", key: "zona", name: "Zona", type: "Text" as const, required: false, unique: false, isActive: true, valuesCount: 2 };
+    const zonaFresh = { id: "f-zona", key: "zona", name: "Zona", type: "Text" as const, required: false, unique: false, isActive: true, valuesCount: 2, inUse: false };
     const pagina2 = item("tra", 11, "Traslado", { fields: { "f-zona": "z-cap" } });
     // La lista de campos y su resumen, iguales de los dos lados: acá importa solo la opción.
     const zonaFields = [{ id: "f-zona", name: "Zona", summary: "Zona" }];
@@ -101,7 +101,7 @@ describe("«Qué cambió» entre lo tuyo y lo guardado ahora (O15)", () => {
   });
 
   it("un valor igual de un campo que se lee igual de los dos lados no es un cambio, aunque todavía cargue la fuente de un lado", () => {
-    const zona = { id: "f-zona", key: "zona", name: "Zona", type: "Catalog" as const, sourceCatalogId: "c-zonas", required: false, unique: false, isActive: true, valuesCount: 1 };
+    const zona = { id: "f-zona", key: "zona", name: "Zona", type: "Catalog" as const, sourceCatalogId: "c-zonas", required: false, unique: false, isActive: true, valuesCount: 1, inUse: false };
     const row = item("seg", 1, "Seguimiento", { fields: { "f-zona": "z-cap" } });
     const input = {
       name: "Motivos", rows: [view(row, {}, { fields: { "f-zona": "z-cap" } })], total: 3, active: 3, fresh: fresh({ fields: [zona] }),

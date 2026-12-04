@@ -400,7 +400,7 @@ describe("configuración real de gestión", () => {
     let calls = 0; server.use(http.get("/api/organization/assistant/settings", () => { calls++; return HttpResponse.json(organizationSettings()); }));
     const me = kind === "off" ? { ...businessManager, features: [] } : kind === "forbidden" ? { ...businessManager, effectivePermissions: { organization: [], platform: [], companies: {} } } : businessManager;
     mountSettings(me, undefined, kind === "unregistered" ? [] : undefined);
-    expect(await screen.findByRole("heading", { name: kind === "forbidden" ? "No tenés permiso para ver esta página" : "No encontramos esta página" })).toBeVisible(); expect(calls).toBe(0);
+    expect(await screen.findByText(kind === "forbidden" ? "No tenés permiso." : "No encontramos esta página")).toBeVisible(); expect(calls).toBe(0);
   });
 });
 

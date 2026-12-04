@@ -85,7 +85,8 @@ describe("Difusiones", () => {
     const broadcasts = vi.fn(() => HttpResponse.json(list()));
     server.use(http.get("/api/organization/whatsapp/broadcasts", broadcasts));
     mountWhatsApp(whatsappMember("whatsapp.customers"), "/org/whatsapp/difusiones");
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Difusiones" })).toBeVisible();
     expect(broadcasts).not.toHaveBeenCalled();
   });
 

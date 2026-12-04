@@ -4,22 +4,40 @@ import { axe } from "vitest-axe";
 import { DetailGrid } from "./DetailGrid";
 
 const items = [{ key: "who", label: "Quién", value: "Martín · m***@correo.com" }, { key: "name", label: "Nombre", value: <><s>{"Anterior"}</s>{" → Nuevo"}</> }];
-describe("DetailGrid (E5)", () => {
-  it("en la compu conserva la grilla de Auditoría y los valores que entrega quien la usa", async () => {
-    const { container } = render(<DetailGrid items={items} />);
-    expect(container.querySelector("dl")).toHaveClass("grid", "grid-cols-[10.625rem_minmax(0,1fr)]");
-    expect(screen.getByText("Quién").tagName).toBe("DT");
-    expect(screen.getByText("Martín · m***@correo.com").tagName).toBe("DD");
+describe("DetailGrid (Criterio-Tablas, 291)", () => {
+  it("en la compu dibuja la tabla de dos columnas (1fr/2fr) con la columna izquierda tintada y su borde", async () => {
+    const { container } = render(<DetailGrid items={items} aria-label="Datos" />);
+    const dl = container.querySelector("dl");
+    expect(dl).toHaveAttribute("aria-label", "Datos");
+    expect(dl).toHaveClass("grid", "grid-cols-[minmax(min-content,1fr)_2fr]", "rounded-[0.25rem]", "border", "border-[var(--borde2)]");
+    const term = screen.getByText("Quién");
+    const value = screen.getByText("Martín · m***@correo.com");
+    expect(term.tagName).toBe("DT");
+    expect(term).toHaveClass("bg-[var(--fila-alterna)]", "border-r", "border-[var(--borde)]");
+    expect(value.tagName).toBe("DD");
     expect(screen.getByText("Anterior")).toBeInTheDocument();
+    expect(screen.getByText("Nombre")).toHaveClass("border-t", "border-[var(--borde)]");
     expect(await axe(container)).toHaveNoViolations();
   });
 
-  it("en el teléfono conserva rótulos encima de los valores y las separaciones de Auditoría", async () => {
-    const { container } = render(<DetailGrid items={items} phone />);
-    expect(container.querySelector("dl")).toHaveClass("flex", "flex-col", "px-5", "pt-2", "pb-4");
-    expect(screen.getByText("Quién")).toHaveClass("text-[0.8125rem]", "text-[var(--t3)]");
-    expect(screen.getByText("Martín · m***@correo.com")).toHaveClass("text-[0.96875rem]", "font-medium");
-    expect(screen.getByText("Quién").parentElement).toHaveClass("border-t", "first:border-t-0");
+  it("flush va de borde a borde dentro de una caja o tarjeta, sin marco exterior propio", async () => {
+    const { container } = render(<DetailGrid items={items} flush />);
+    expect(container.querySelector("dl")).toHaveClass("rounded-none", "border-0");
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("en el teléfono usa 2fr/3fr con relleno compacto, corta etiquetas largas sin espacios y sin problemas de accesibilidad", async () => {
+    const longLabel = "MaxOrganizationChatRetentionDaysConfigurationField";
+    const { container } = render(<DetailGrid items={[...items, { key: "long", label: longLabel, value: "365" }]} phone />);
+    expect(container.querySelector("dl")).toHaveClass("grid", "grid-cols-[minmax(min-content,2fr)_3fr]");
+    expect(screen.getByText("Quién")).toHaveClass("px-2", "py-1.5", "bg-[var(--fila-alterna)]", "[overflow-wrap:anywhere]");
+    expect(screen.getByText(longLabel)).toHaveClass("min-w-0", "[overflow-wrap:anywhere]");
+    expect(screen.getByText("Martín · m***@correo.com")).toHaveClass("px-2", "py-1.5", "[overflow-wrap:anywhere]");
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("sin filas no dibuja un <dl> vacío", () => {
+    const { container } = render(<DetailGrid items={[]} />);
+    expect(container.querySelector("dl")).toBeNull();
   });
 });

@@ -1,4 +1,4 @@
-import { createContext, useContext } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 
 /// Lo que el marco le cuenta a la pantalla en el teléfono: si es un teléfono, a dónde vuelve ‹ cuando la pantalla
 /// no es una ficha (Usuarios vuelve a «Más») y qué dice debajo del título («Administración», «Grupo Delta»). La
@@ -7,8 +7,12 @@ export interface AppChrome {
   phone: boolean;
   parent: { to: string; label: string } | null;
   subtitle: string | null;
-  /** El nombre de la pantalla de Administración en la que está («Auditoría»): lo usa el aviso de error (M-Error-Org). */
+  /** El nombre de la pantalla de la ruta actual («Auditoría», «Roles y permisos», «Inicio»): lo usa el aviso sin permiso (Error-Org y M-Error-Org). */
   title?: string | null;
+  /** Si la ruta es hija de una opción del menú (`/org/roles/nuevo` de «Roles y permisos»), adónde vuelve «‹». */
+  childBack?: { to: string; label: string } | null;
+  /** En el teléfono, la cabecera de billetera del Inicio de la organización (M-Error-Org, «Sin permiso en Inicio»). */
+  phoneHomeSheet?: (content: ReactNode, fallbackOrganizationName?: string) => ReactNode;
   hideBottomNav: (hidden: boolean) => void;
   /** Una pantalla que no es de ninguna sección (el 403 o el 404, M-Error-Org) apaga la marca de la barra de abajo. */
   hideActiveSection?: (hidden: boolean) => void;

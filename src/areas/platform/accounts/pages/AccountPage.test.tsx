@@ -440,7 +440,7 @@ describe("Ficha de Cuenta de Plataforma", () => {
     let requested = 0; server.use(http.get("/api/platform/accounts/:id", () => { requested++; return HttpResponse.json(data); }));
     const { queryClient } = open(); const denied = { ...platformOperator, effectivePermissions: { platform: [], organization: [], companies: {} } };
     server.use(meHandlerFor(denied)); await act(async () => { await queryClient.cancelQueries({ queryKey: currentUserQueryKey }); queryClient.setQueryData(currentUserQueryKey, denied); });
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible(); expect(requested).toBe(0);
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible(); expect(requested).toBe(0);
   });
   it.each([false, true])("reenvío InProgress nativo agota31pedidos/30esperas y muestra final una vez (observer retirado=%s)", async (detached) => {
     data = platformAccountDetailFixture({ kind: "Invitación de operador vencida" }); const keys: (string | null)[] = []; let requests = 0; let failed = detached ? 2 : 0;
@@ -489,7 +489,8 @@ describe("Ficha de Cuenta de Plataforma", () => {
     server.use(http.post("/api/platform/operators/:id/invitation/resend", () => { resends++; return HttpResponse.json({ id: data.id, expiresAtUtc: "2026-10-08T12:00:00Z" }); }));
     const user = userEvent.setup(); open();
     const box = await screen.findByRole("region", { name: "Invitación" });
-    expect([...box.querySelectorAll("li")].map((row) => row.textContent)[2]).toMatch(/^EntregaNo se pudo enviar/);
+    expect(cardData(box)[2]?.[0]).toBe("Entrega");
+    expect(cardData(box)[2]?.[1]).toMatch(/^No se pudo enviar/);
     expect(within(box).getByRole("button", { name: "Más información sobre No se pudo enviar" }))
       .toHaveAccessibleDescription("El servidor de correo no la aceptó. Revisá la dirección y reenviala.");
     await user.click(screen.getByRole("button", { name: `Acciones de ${data.primaryEmail}` }));

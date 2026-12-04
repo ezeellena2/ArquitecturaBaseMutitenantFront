@@ -176,7 +176,7 @@ export function useCatalogFilters({ source, saved, canManage, error, sampleRequi
   const preview = useQuery({
     queryKey: catalogPreviewQueryKey(debounced ?? { source }),
     queryFn: ({ signal }) => previewCatalog(debounced!, signal),
-    enabled: debounced !== null, staleTime: 30_000, meta: { silent: true },
+    enabled: debounced !== null, staleTime: 30_000, meta: { silent: true, refreshesScreenOnForbidden: true },
   });
 
   function change(next: (draft: FiltersDraft) => FiltersDraft) {

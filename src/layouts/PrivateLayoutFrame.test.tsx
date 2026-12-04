@@ -50,45 +50,46 @@ describe("PrivateLayoutFrame", () => {
     expect(screen.getByRole("navigation", { name: "Administración" })).toBeVisible();
   });
 
-  // «Criterio · Marco» y «Criterio · Menús» (lienzo v104): la barra lleva las migas y tu menú, nada más. Sin ☰, también
-  // en la organización: el menú se achica solo con la flecha redonda de 28 en su borde.
+  // «Criterio · Marco» y «Criterio · Menús» (decisión 292): la barra lleva las migas y tu menú, sin ☰; el menú se contrae con
+  // «⋘» en el renglón de Inicio («Contraer el menú»), sin flecha redonda en el borde del menú.
   it.each([
     ["Personal", "/", personalNavigation, "personal"],
     ["la organización", "/org", businessNavigation, "business"],
-  ] as const)("en %s la barra no lleva ☰ y el menú se contrae con la flecha del borde", (_, path, navigation, scope) => {
+  ] as const)("en %s la barra no lleva ☰ y el menú se contrae con «⋘» en el renglón de Inicio", (_, path, navigation, scope) => {
+    localStorage.clear();
     render(<MemoryRouter initialEntries={[path]}><PrivateLayoutFrame navigation={navigation} scope={scope}><h1>{"Inicio"}</h1></PrivateLayoutFrame></MemoryRouter>);
     expect(screen.queryByRole("button", { name: "Abrir o contraer navegación" })).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Contraer menú" })).toHaveClass("size-7", "rounded-full");
+    const collapse = screen.getByRole("button", { name: "Contraer el menú" });
+    expect(collapse.closest("aside")).toHaveAccessibleName("Navegación principal");
+    expect(collapse).not.toHaveClass("rounded-full", "-right-3.5");
   });
 
-  // Tablero Usuarios: con el panel de Administración abierto, su flecha lo cierra; la del menú no se ve, y tampoco hay ☰.
-  it("con el panel de Administración abierto no hay ☰ ni la flecha del menú, solo la del panel", () => {
+  // Decisión 292 («Criterio · Menús»): con un panel abierto siguen «⋘»/«⋙» para contraer o expandir el menú sin cerrar el
+  // panel, y la flecha redonda del borde del panel cierra solo el panel dejando el menú como estaba.
+  it("con el panel de Administración abierto permite contraer y expandir el menú sin cerrar el panel, y la flecha del panel cierra solo el panel", async () => {
+    localStorage.clear();
     session.permissions = ["users.read"];
     render(<MemoryRouter initialEntries={["/org/usuarios"]}><PrivateLayoutFrame navigation={businessNavigation} scope="business"><h1>{"Usuarios"}</h1></PrivateLayoutFrame></MemoryRouter>);
-    expect(screen.queryByRole("button", { name: "Abrir o contraer navegación" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Contraer menú" })).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Cerrar Administración" })).toHaveClass("size-7", "rounded-full");
-  });
 
-  // Lienzo v107 («Criterio · Decisiones», flecha para achicar el menú; `.w-plegar` de los tableros): va en el borde del
-  // último panel, el de Administración si está abierta y si no el menú, también en Personal. Es la misma en los dos
-  // lugares: blanca, redonda, de 28, con borde arena, la flecha de 18 y a 64 de arriba.
-  it.each([
-    ["Personal", "/", personalNavigation, "personal", [], "Contraer menú", "Navegación principal"],
-    ["la organización", "/org", businessNavigation, "business", ["users.read"], "Contraer menú", "Navegación principal"],
-    ["la organización con Administración abierta", "/org/usuarios", businessNavigation, "business", ["users.read"], "Cerrar Administración", "Administración"],
-  ] as const)("en %s, la flecha va en el borde del último panel", (_, path, navigation, scope, permissions, name, panel) => {
-    localStorage.clear();
-    session.permissions = [...permissions];
-    render(<MemoryRouter initialEntries={[path]}><PrivateLayoutFrame navigation={navigation} scope={scope}><h1>{"Inicio"}</h1></PrivateLayoutFrame></MemoryRouter>);
-    const arrows = screen.getAllByRole("button", { name: /^(Contraer menú|Expandir menú|Cerrar Administración)$/ });
-    expect(arrows).toHaveLength(1);
-    const [arrow] = arrows;
-    expect(arrow).toHaveAccessibleName(name);
-    expect(arrow.closest("aside, nav")).toHaveAccessibleName(panel);
-    expect(arrow).toHaveClass("absolute", "-right-3.5", "top-16", "size-7", "rounded-full", "border-[var(--borde2)]", "bg-[var(--superficie)]",
-      "text-[var(--t1)]", "hover:text-[var(--marca)]");
-    expect(arrow.querySelector("svg")).toHaveClass("size-4.5");
+    const sidebar = screen.getByRole("complementary", { name: "Navegación principal" });
+    const panel = screen.getByRole("navigation", { name: "Administración" });
+    const closePanel = screen.getByRole("button", { name: "Cerrar Administración" });
+    expect(closePanel).toHaveClass("absolute", "-right-3.5", "top-16", "size-7", "rounded-full");
+    expect(closePanel.closest("nav")).toBe(panel);
+
+    const collapse = within(sidebar).getByRole("button", { name: "Contraer el menú" });
+    collapse.focus();
+    await userEvent.keyboard("{Enter}");
+    expect(sidebar).toHaveClass("w-16");
+    expect(screen.getByRole("navigation", { name: "Administración" })).toHaveClass("w-58");
+    expect(within(sidebar).getByRole("button", { name: "Expandir el menú" })).toHaveFocus();
+
+    await userEvent.click(screen.getByRole("button", { name: "Cerrar Administración" }));
+    expect(screen.queryByRole("navigation", { name: "Administración" })).not.toBeInTheDocument();
+    expect(sidebar).toHaveClass("w-16");
+
+    await userEvent.click(within(sidebar).getByRole("button", { name: "Expandir el menú" }));
+    expect(sidebar).toHaveClass("w-58");
   });
 
   it("en Inicio arranca con el panel cerrado", () => {

@@ -39,9 +39,7 @@ export function SelectSignupNumberDialog({ selection, connecting, error, onChoos
     <DialogContent size="sm" aria-describedby={undefined}>
       <DialogHeader><DialogTitle>{t("whatsapp:numbers.select.title")}</DialogTitle></DialogHeader>
       <DialogBody>
-        <div className="[&>*]:p-0!">
-          <DetailGrid phone={phone} items={[{ key: "waba", label: t("whatsapp:numbers.select.metaAccount"), value: selection.wabaName || selection.wabaId }]} />
-        </div>
+        <DetailGrid phone={phone} items={[{ key: "waba", label: t("whatsapp:numbers.select.metaAccount"), value: selection.wabaName || selection.wabaId }]} />
         <FormField label={t("whatsapp:numbers.select.number")} required>
           <Picker value={selectedPhoneNumberId || null} placeholder={t("whatsapp:numbers.select.placeholder")} describeChosen
             onChange={(value) => { setSelectedPhoneNumberId(value); onChoose?.(); }} options={options} />

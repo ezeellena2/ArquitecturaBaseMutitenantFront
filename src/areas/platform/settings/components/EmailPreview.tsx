@@ -1,8 +1,9 @@
 import { useTranslation } from "react-i18next";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { isEmailLogoUrl } from "../lib/rules";
 
 /**
- * «Así llega» (273, tablero Config-Plat-Base2, `.b2-correo`): el correo de un código con el nombre, el remitente y el
+ * «Así llega» (273 y 291, tablero Config-Plat-Base2, `.b2-correo`): el correo de un código con el nombre, el remitente y el
  * logo que se están editando, antes de guardarlos. El «De» suma la dirección que fija la instalación, que no se edita. El
  * código y el plazo son de ejemplo.
  */
@@ -11,11 +12,11 @@ export function EmailPreview({ appName, senderName, senderAddress, logoUrl }: { 
   const app = appName.trim(); const sender = senderName.trim(); const code = t("preview.code");
   return <div className="flex flex-col gap-2.5 lg:col-span-2">
     <p className="text-[0.8125rem] font-semibold text-[var(--t1)]">{t("preview.title")}</p>
-    <div role="group" aria-label={t("preview.label")} className="rounded-[0.25rem] border border-[var(--borde)] bg-[var(--s2)] text-[0.8125rem]">
-      <dl className="grid grid-cols-[4.375rem_minmax(0,1fr)] gap-x-2.5 gap-y-1 border-b border-[var(--borde)] px-3.5 py-2.5 text-[var(--t2)]">
-        <dt>{t("preview.from")}</dt><dd className="min-w-0 font-medium break-words text-[var(--t1)]">{sender}{senderAddress ? ` <${senderAddress}>` : null}</dd>
-        <dt>{t("preview.subject")}</dt><dd className="min-w-0 font-medium break-words text-[var(--t1)]">{t("preview.subjectText", { code, app })}</dd>
-      </dl>
+    <div role="group" aria-label={t("preview.label")} className="overflow-hidden rounded-[0.25rem] border border-[var(--borde)] bg-[var(--s2)] text-[0.8125rem]">
+      <DetailGrid flush className="border-b border-[var(--borde)]" items={[
+        { key: "from", label: t("preview.from"), value: <>{sender}{senderAddress ? ` <${senderAddress}>` : null}</>, valueClassName: "font-medium" },
+        { key: "subject", label: t("preview.subject"), value: t("preview.subjectText", { code, app }), valueClassName: "font-medium" },
+      ]} />
       <div className="mx-auto my-4 max-w-115 rounded-[0.25rem] border border-[var(--borde)] bg-[var(--superficie)] px-6 py-5 leading-normal text-[var(--t1)] max-md:mx-3">
         <div className="mb-3.5 flex items-center gap-2 font-bold">
           {isEmailLogoUrl(logoUrl) ? <img src={logoUrl.trim()} alt="" className="h-6.5 max-w-40 object-contain" /> : null}

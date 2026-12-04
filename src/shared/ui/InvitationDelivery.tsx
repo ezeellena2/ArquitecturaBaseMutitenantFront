@@ -5,8 +5,8 @@ import { invitationDeliveryTones } from "@/shared/format/statusTones";
 import { useFormat } from "@/shared/format/useFormat";
 import type { ResendInvitation } from "@/shared/hooks/useResendInvitation";
 import { useAppChrome } from "./app/AppChrome";
-import { SettingsItem } from "./app/SettingsGroup";
 import { ConfirmDialog } from "./ConfirmDialog";
+import { DetailGrid } from "./DetailGrid";
 import { StatusBadge } from "./format/StatusBadge";
 import { RotateIcon } from "./icons";
 import { InfoTip } from "./InfoTip";
@@ -55,9 +55,8 @@ export function ResendInvitationDialog({ resend, name, person, channel, pending 
 
 export interface InvitationDetail { key: string; label: string; value: ReactNode }
 
-/// La caja «Invitación» de una ficha (tableros Usuario-Base2 y Cuenta-Plat-Base2, primera en el cuerpo): cada dato con su
-/// nombre, en dos columnas en la compu (el nombre sobre arena clara) y uno debajo de otro en el teléfono (M-Usuario-Base2 y
-/// M-Cuenta-Plat-Base2). «Reenviar invitación» va en su encabezado cuando la ficha no lo tiene en la banda.
+/// La caja «Invitación» de una ficha (tableros Usuario-Base2, M-Usuario-Base2, Cuenta-Plat-Base2 y M-Cuenta-Plat-Base2; 291):
+/// cada dato con su nombre en `DetailGrid` borde a borde. «Reenviar invitación» va en su encabezado cuando no está en la banda.
 export function InvitationSection({ details, resend }: {
   details: readonly InvitationDetail[];
   resend?: { onClick: () => void; pending: boolean };
@@ -66,13 +65,8 @@ export function InvitationSection({ details, resend }: {
   const { phone } = useAppChrome();
   return <Section title={t("invitationDelivery.box.title")} action={resend ? { label: t("invitationDelivery.box.resend"), icon: RotateIcon,
     onClick: resend.onClick, pending: resend.pending, pendingLabel: t("invitationDelivery.resend.pending") } : undefined}>
-    {phone ? <ul className="m-0 list-none p-0">
-      {details.map((detail) => <SettingsItem key={detail.key} title={detail.label} detail={detail.value} />)}
-    </ul> : <dl className="m-0 grid grid-cols-[12.5rem_minmax(0,1fr)] text-[0.875rem] [&>div:first-child>*]:border-t-0">
-      {details.map((detail) => <div key={detail.key} className="contents">
-        <dt className="border-t border-[var(--borde)] bg-[var(--s2)] px-3.5 py-2.25 text-[var(--t2)]">{detail.label}</dt>
-        <dd className="m-0 flex min-w-0 flex-wrap items-center gap-1 border-t border-[var(--borde)] px-3.5 py-2.25 text-[var(--t1)] [overflow-wrap:anywhere]">{detail.value}</dd>
-      </div>)}
-    </dl>}
+    <DetailGrid flush phone={phone} items={details.map((detail) => ({
+      key: detail.key, label: detail.label, value: detail.value, valueClassName: "flex flex-wrap items-center gap-1",
+    }))} />
   </Section>;
 }

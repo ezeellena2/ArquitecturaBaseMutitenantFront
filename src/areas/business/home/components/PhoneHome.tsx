@@ -8,6 +8,7 @@ import { initials } from "@/shared/lib/initials";
 import { validationConstraints } from "@/shared/api/generated/validation";
 import { EmailText } from "@/shared/ui/format/EmailText";
 import { NumberText } from "@/shared/ui/format/NumberText";
+import { PhoneHomeSheet } from "@/shared/ui/app/PhoneHomeSheet";
 import { PhoneNotificationBell } from "@/layouts/notifications/NotificationBell";
 import { companyDetail } from "./companyDetail";
 import { areaIcons, areaPaths, pendingTotal, type HomeArea, type PendingRow, type PendingRowGroup } from "./pendingItems";
@@ -43,30 +44,24 @@ export function PhoneHome({ organization, moduleCards = [], companies, groups, f
 }) {
   const { t } = useTranslation("home");
 
-  return <div className="flex min-h-full flex-col">
-    {/* .c-top y .c-hola: 10 arriba y 46 abajo (la tarjeta blanca sube 26 sobre ellos), el saludo con la altura normal de
-        su letra y el nombre con interlineado 1,15. La campana (.c-campana), blanca sobre un velo claro, a 8 de arriba y 16
-        de la derecha; el saludo y el nombre le dejan su lugar y bajan de renglón antes de pasarle por debajo. */}
-    <div className="relative bg-[var(--marca)] pt-2.5 pr-17 pb-11.5 pl-5 text-[var(--superficie)]">
-      <div className="absolute top-2 right-4"><PhoneNotificationBell tone="cover" /></div>
-      <span className="block text-[0.9375rem] leading-[normal] opacity-80">{firstName ? t("greeting", { name: firstName }) : t("greetingUnnamed")}</span>
-      <h1 className="mt-0.5 text-[1.75rem] leading-[1.15] font-bold tracking-[-0.02em]">{organizationName}</h1>
-    </div>
-    <div className="relative z-[1] -mt-6.5 flex flex-1 flex-col overflow-hidden rounded-t-[1.5rem] bg-[var(--superficie)]">
-      {organization ? <>
-        <Shortcuts organization={organization} moduleCards={moduleCards} groups={groups} />
-        <div className="h-2 shrink-0 bg-[var(--s2)]" />
+  return <PhoneHomeSheet
+    greeting={firstName ? t("greeting", { name: firstName }) : t("greetingUnnamed")}
+    organizationName={organizationName}
+    bell={<PhoneNotificationBell tone="cover" />}
+  >
+    {organization ? <>
+      <Shortcuts organization={organization} moduleCards={moduleCards} groups={groups} />
+      <div className="h-2 shrink-0 bg-[var(--s2)]" />
+      <ToResolveRows groups={groups} />
+    </> : <>
+      <YourCompanies companies={companies} />
+      {/* M-Inicio-Miembro («Administra su empresa»): la franja gris, 8 debajo de las empresas, y su «Para resolver». */}
+      {groups.length > 0 ? <>
+        <div className="mt-2 h-2 shrink-0 bg-[var(--s2)]" />
         <ToResolveRows groups={groups} />
-      </> : <>
-        <YourCompanies companies={companies} />
-        {/* M-Inicio-Miembro («Administra su empresa»): la franja gris, 8 debajo de las empresas, y su «Para resolver». */}
-        {groups.length > 0 ? <>
-          <div className="mt-2 h-2 shrink-0 bg-[var(--s2)]" />
-          <ToResolveRows groups={groups} />
-        </> : null}
-      </>}
-    </div>
-  </div>;
+      </> : null}
+    </>}
+  </PhoneHomeSheet>;
 }
 
 function Shortcuts({ organization, moduleCards, groups }: { organization: HomeOrganizationSummary; moduleCards: readonly ModuleCardRow[]; groups: readonly PendingRowGroup[] }) {

@@ -59,7 +59,9 @@ beforeEach(() => serve());
 describe("CatalogEditorPage (FRM-Catalogo)", () => {
   it("abre con «El catálogo», la vista previa y la tabla editable, sin cambios para guardar y sin problemas de accesibilidad", async () => {
     const { container } = await openEditor();
-    expect(screen.getByText("Escritas a mano · Texto")).toBeInTheDocument();
+    const catalogSection = screen.getByRole("region", { name: "El catálogo" });
+    expect(within(catalogSection).getAllByRole("term").map((term) => term.textContent)).toEqual(["De dónde salen", "Tipo de valor"]);
+    expect(within(catalogSection).getAllByRole("definition").map((value) => value.textContent)).toEqual(["Escritas a mano", "Texto"]);
     expect(textbox("Texto de Seguimiento")).toHaveValue("Seguimiento");
     expect(screen.getByRole("group", { name: "Cómo se elige" })).toBeInTheDocument();
     expect(saveButton()).toBeDisabled();
@@ -556,7 +558,8 @@ describe("CatalogEditorPage: los errores (errores.md)", () => {
   it("sin permiso, la ficha es la pantalla de permiso: su consulta bloquea la vista", async () => {
     server.use(http.get(`${base}/c-motivos`, () => HttpResponse.json({ code: "Auth.Forbidden", status: 403, title: "Forbidden" }, { status: 403 })));
     mountForms(formsOwner, path);
-    expect(await screen.findByText("No tenés permiso para ver esta página")).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Catálogos" })).toBeVisible();
   });
 
   it("un catálogo que no existe es la pantalla de no encontrado, sin otro aviso abajo", async () => {
@@ -836,7 +839,7 @@ describe("CatalogEditorPage, «Así lo ve quien lo recibe» (FRM-Catalogo y M-FR
 
 // E13 · F5 (FRM-Catalogo-13 y su teléfono): el editor con los campos, «En WhatsApp», el guardado, el conflicto y la lectura.
 describe("CatalogEditorPage, los campos (E13)", () => {
-  const plazo: FormCatalogFieldDetail = { id: "f-plazo", key: "plazo", name: "Plazo", type: "WholeNumber", required: false, unique: false, isActive: true, valuesCount: 1 };
+  const plazo: FormCatalogFieldDetail = { id: "f-plazo", key: "plazo", name: "Plazo", type: "WholeNumber", required: false, unique: false, isActive: true, valuesCount: 1, inUse: false };
   const conPlazo = (extra: Partial<FormCatalogResponse> = {}) => catalog({ fields: [plazo], ...extra });
   const conValor = (value: string) => motivos.map((row) => row.id === "i-seg" ? { ...row, fields: { "f-plazo": value } } : row);
 
@@ -856,7 +859,7 @@ describe("CatalogEditorPage, los campos (E13)", () => {
 
   it("un campo nuevo viaja con su id local y, guardado, su columna se carga", async () => {
     serve({ put: () => HttpResponse.json({ version: 8, itemIdentityMap: [], fieldIdentityMap: [{ localId: puts[0]?.fields?.[0]?.localId ?? "", fieldId: "f-cuit" }] }) });
-    const cuit: FormCatalogFieldDetail = { id: "f-cuit", key: "cuit", name: "CUIT", type: "Text", required: false, unique: false, isActive: true, valuesCount: 0 };
+    const cuit: FormCatalogFieldDetail = { id: "f-cuit", key: "cuit", name: "CUIT", type: "Text", required: false, unique: false, isActive: true, valuesCount: 0, inUse: false };
     server.use(http.get(`${base}/c-motivos`, () => HttpResponse.json(puts.length ? catalog({ version: 8, fields: [cuit] }) : catalog())));
     const { user } = await openEditor();
     // Sin campos, «Agregar campos» abre en uno nuevo.
@@ -1426,7 +1429,7 @@ describe("CatalogEditorPage, Tanda 12 (KAN-171, KAN-172, KAN-173, KAN-175, KAN-1
 
   it("un 400 en sort.column se muestra en la franja del orden pendiente, y cambiar el tipo en el borrador actualiza el sentido (KAN-171)", async () => {
     const plazo: FormCatalogFieldDetail = { id: "f-plazo", key: "plazo", name: "Plazo de pago", type: "Text",
-      required: false, unique: false, isActive: true, valuesCount: 0 };
+      required: false, unique: false, isActive: true, valuesCount: 0, inUse: false };
     serve({
       detail: catalog({ fields: [plazo] }),
       put: () => HttpResponse.json({
@@ -1458,9 +1461,9 @@ describe("CatalogEditorPage, Tanda 12 (KAN-171, KAN-172, KAN-173, KAN-175, KAN-1
 
   it("en un 409 donde otra persona pasó un campo «De un catálogo» a Texto, no manda textos como ids ni muestra GUIDs (KAN-175)", async () => {
     const zonaCatalog: FormCatalogFieldDetail = { id: "f-zona", key: "zona", name: "Zona", type: "Catalog",
-      sourceCatalogId: "c-zonas", sourceCatalogName: "Zonas", required: false, unique: false, isActive: true, valuesCount: 1 };
+      sourceCatalogId: "c-zonas", sourceCatalogName: "Zonas", required: false, unique: false, isActive: true, valuesCount: 1, inUse: false };
     const zonaText: FormCatalogFieldDetail = { id: "f-zona", key: "zona", name: "Zona", type: "Text",
-      required: false, unique: false, isActive: true, valuesCount: 1 };
+      required: false, unique: false, isActive: true, valuesCount: 1, inUse: false };
     const requestedIds: string[] = [];
     let reads = 0;
     serve({
@@ -1540,8 +1543,8 @@ describe("CatalogEditorPage, Tanda 12 (KAN-171, KAN-172, KAN-173, KAN-175, KAN-1
   });
 
   it("quitar «Zona» en «Campos de …» lo saca de «Ordenar por…» (KAN-171)", async () => {
-    const zona: FormCatalogFieldDetail = { id: "f-zona", key: "zona", name: "Zona", type: "Text", required: false, unique: false, isActive: true, valuesCount: 0 };
-    const plazo: FormCatalogFieldDetail = { id: "f-plazo", key: "plazo", name: "Plazo de pago", type: "WholeNumber", required: false, unique: false, isActive: true, valuesCount: 0 };
+    const zona: FormCatalogFieldDetail = { id: "f-zona", key: "zona", name: "Zona", type: "Text", required: false, unique: false, isActive: true, valuesCount: 0, inUse: false };
+    const plazo: FormCatalogFieldDetail = { id: "f-plazo", key: "plazo", name: "Plazo de pago", type: "WholeNumber", required: false, unique: false, isActive: true, valuesCount: 0, inUse: false };
     serve({ detail: catalog({ fields: [zona, plazo] }) });
     const { user } = await openEditor();
     await user.click(screen.getByRole("button", { name: /^Agregar campos/ }));

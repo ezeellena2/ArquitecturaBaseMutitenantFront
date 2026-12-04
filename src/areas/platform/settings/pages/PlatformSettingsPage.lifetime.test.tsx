@@ -187,7 +187,7 @@ describe("Vida del guardado de Configuración", { timeout: 15_000 }, () => {
     const user = userEvent.setup(); const page = await editor(); await confirm(user);
     const retry = result === "retry" ? await screen.findByRole("button", { name: "Reintentar" }) : undefined; if (!retry) await waitFor(() => expect(release).toBeDefined());
     await act(async () => { page.queryClient.setQueryData(currentUserQueryKey, { ...platformOperator, effectivePermissions: { ...platformOperator.effectivePermissions, platform: ["platform.legal.manage"] } }); });
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
     if (retry) await act(async () => { fireEvent.click(retry); }); await finishMutation(page, release);
     expect(calls).toBe(1); expect(screen.queryByText("Guardamos la configuración.")).not.toBeInTheDocument(); expect(screen.queryByRole("dialog", { hidden: true })).not.toBeInTheDocument();
   });

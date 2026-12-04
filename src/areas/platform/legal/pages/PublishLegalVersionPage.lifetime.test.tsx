@@ -65,7 +65,7 @@ describe("vida y reintentos nativos de publicación", () => {
     const user = userEvent.setup(); let calls = 0; server.use(http.post("/api/platform/legal-documents", () => { calls++; return HttpResponse.error(); }));
     const page = renderRouteWithProviders("/plataforma/legales/nueva", { as: "platform-operator" }); await fill(); await send(user); const retry = await screen.findByRole("button", { name: "Reintentar" });
     if (reason === "route") { await act(async () => { void page.router.navigate("/plataforma/legales/nueva?documento=Privacy"); }); await screen.findByText("Política de privacidad · versión 1"); }
-    else { await act(async () => { page.queryClient.setQueryData(currentUserQueryKey, { ...platformOperator, effectivePermissions: { ...platformOperator.effectivePermissions, platform: [] } }); }); await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" }); }
+    else { await act(async () => { page.queryClient.setQueryData(currentUserQueryKey, { ...platformOperator, effectivePermissions: { ...platformOperator.effectivePermissions, platform: [] } }); }); expect(await screen.findByText("No tenés permiso.")).toBeVisible(); }
     await act(async () => { fireEvent.click(retry); }); expect(calls).toBe(1); expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
     if (reason === "route") expect(screen.getByRole("textbox", { name: "En español" })).toHaveValue("");
   });
@@ -85,7 +85,7 @@ describe("vida y reintentos nativos de publicación", () => {
       await screen.findByText("Política de privacidad · versión 1");
     } else {
       await act(async () => { page.queryClient.setQueryData(currentUserQueryKey, { ...platformOperator, effectivePermissions: { ...platformOperator.effectivePermissions, platform: [] } }); });
-      await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" });
+      expect(await screen.findByText("No tenés permiso.")).toBeVisible();
     }
     await act(async () => { release?.(); });
     await waitFor(() => expect(page.queryClient.getMutationCache().getAll().at(-1)?.state.error).toMatchObject({ name: "AbortError" }));

@@ -25,7 +25,7 @@ describe("LoadErrorPage", () => {
     expect(retry).toHaveAttribute("data-variant", "outline");
     expect(container.querySelector("svg")?.parentElement).toHaveClass("size-16", "rounded-full", "bg-[var(--s3)]");
     expect(container.querySelector("svg")).toHaveClass("text-[var(--peligro)]");
-    expect(screen.queryByRole("link", { name: "Ir al inicio" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Volver al inicio" })).not.toBeInTheDocument();
 
     await userEvent.click(retry);
     expect(onRetry).toHaveBeenCalledOnce();

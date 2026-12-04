@@ -14,7 +14,7 @@ import { SortDialog } from "./SortDialog";
 
 // Tablero FRM-Catalogo-Ordenar-13: «Proveedores» con un texto, un catálogo, un número, una fecha y un sí o no; «Rubro» está quitado.
 const detail = (id: string, name: string, type: FormCatalogFieldDetail["type"], isActive = true): FormCatalogFieldDetail =>
-  ({ id, key: id, name, type, required: false, unique: false, isActive, valuesCount: 0 });
+  ({ id, key: id, name, type, required: false, unique: false, isActive, valuesCount: 0, inUse: false });
 const fields = [detail("f-cuit", "CUIT", "Text"), detail("f-zona", "Zona", "Catalog"), detail("f-plazo", "Plazo de pago", "WholeNumber"),
   detail("f-alta", "Alta", "Date"), detail("f-iva", "Retiene IVA", "YesNo"), detail("f-rubro", "Rubro", "Text", false)];
 

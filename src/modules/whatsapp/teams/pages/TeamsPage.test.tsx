@@ -45,7 +45,8 @@ describe("Equipos de la organización", () => {
     const reads = vi.fn();
     server.use(http.get("/api/organization/whatsapp/teams", () => { reads(); return HttpResponse.json(page([])); }));
     const first = mountWhatsApp(whatsappMember("whatsapp.customers"), "/org/whatsapp/equipos");
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible();
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Equipos" })).toBeVisible();
     first.unmount();
     mountWhatsApp({ ...whatsappOwner, features: [] }, "/org/whatsapp/equipos");
     expect(await screen.findByRole("heading", { name: "No encontramos esta página" })).toBeVisible();

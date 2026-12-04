@@ -68,7 +68,7 @@ describe("Cuentas de Plataforma", () => {
     renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator" });
     const card = (await screen.findByRole("link", { name: /Lucía Fernández/u })).closest("li")!;
     expect(cardData(card).map(([label]) => label)).toEqual(["Perfiles", "Estado", "Último ingreso"]);
-    expect(card.querySelectorAll("dl > div")[2]).toHaveClass("col-span-2");
+    expect(card.querySelector("dl")).toHaveClass("grid-cols-[minmax(min-content,2fr)_3fr]");
     expect(screen.queryByText("•••• 4521")).not.toBeInTheDocument();
     expect(card.textContent).not.toContain("·");
   });
@@ -470,7 +470,7 @@ describe("Cuentas de Plataforma", () => {
     const { queryClient } = renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator" });
     const account = { ...platformOperator, effectivePermissions: { platform: [], organization: [], companies: {} } };
     server.use(meHandlerFor(account)); await act(async () => { await queryClient.cancelQueries({ queryKey: currentUserQueryKey }); queryClient.setQueryData(currentUserQueryKey, account); });
-    expect(await screen.findByRole("heading", { name: "No tenés permiso para ver esta página" })).toBeVisible(); expect(reads).toBe(0);
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible(); expect(reads).toBe(0);
   });
   it("en-US traduce estados, perfiles, métodos y confirmaciones", async () => {
     const user = userEvent.setup(); const { queryClient } = renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator" }); await screen.findByRole("link", { name: "Lucía Fernández" });

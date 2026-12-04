@@ -143,10 +143,103 @@ describe("bloqueo de la vista por un 403", () => {
     expect(getAccessError()).toBe(fromMutation);
   });
 
-  it("deja el 403 de una mutación en su formulario", async () => {
-    const client = createQueryClient();
-    await new MutationObserver(client, { mutationFn: () => Promise.reject(new ApiError(403, { code: "Authorization.Forbidden" })) })
-      .mutate().catch(() => undefined);
+  it("ante un 403 de pérdida de permiso en una mutación, vuelve a leer /api/me y la pantalla sin mostrar error en el formulario (290)", async () => {
+    clearAccessError();
+    const client = createQueryClient({ queries: { retry: false } });
+    const meReads = vi.fn().mockResolvedValue({ id: "u1" });
+    const screenReads = vi.fn().mockResolvedValue({ name: "Grupo Delta" });
+    const meObserver = new (await import("@tanstack/react-query")).QueryObserver(client, { queryKey: ["current-user"], queryFn: meReads });
+    const screenObserver = new (await import("@tanstack/react-query")).QueryObserver(client, { queryKey: ["settings"], queryFn: screenReads, meta: { silent: true, blocksView: true } });
+    const stopMe = meObserver.subscribe(() => {});
+    const stopScreen = screenObserver.subscribe(() => {});
+    try {
+      await vi.waitFor(() => expect(meReads).toHaveBeenCalledTimes(1));
+      await vi.waitFor(() => expect(screenReads).toHaveBeenCalledTimes(1));
+
+      const error = new ApiError(403, { code: "Http.Forbidden", detail: "No autorizado." });
+      await new MutationObserver(client, { mutationFn: () => Promise.reject(error) }).mutate().catch(() => undefined);
+
+      expect(getAccessError()).toBeNull();
+      expect(actionErrorMessage(error, i18n.t)).toBeNull();
+      await vi.waitFor(() => expect(meReads).toHaveBeenCalledTimes(2));
+      await vi.waitFor(() => expect(screenReads).toHaveBeenCalledTimes(2));
+    } finally {
+      stopMe();
+      stopScreen();
+    }
+  });
+
+  it("ante un 403 de pérdida de permiso al probar una vista previa, relee /api/me y la pantalla sin reintentar en bucle la vista previa (290)", async () => {
+    clearAccessError();
+    const client = createQueryClient({ queries: { retry: false } });
+    const meReads = vi.fn().mockResolvedValue({ id: "u1" });
+    const screenReads = vi.fn().mockResolvedValue({ id: "c-1" });
+    const previewReads = vi.fn().mockRejectedValue(new ApiError(403, { code: "Http.Forbidden" }));
+    const { QueryObserver } = await import("@tanstack/react-query");
+    const stopMe = new QueryObserver(client, { queryKey: ["current-user"], queryFn: meReads }).subscribe(() => {});
+    const stopScreen = new QueryObserver(client, { queryKey: ["catalog", "c-1"], queryFn: screenReads, meta: { silent: true, blocksView: true } }).subscribe(() => {});
+    try {
+      await vi.waitFor(() => expect(meReads).toHaveBeenCalledTimes(1));
+      await vi.waitFor(() => expect(screenReads).toHaveBeenCalledTimes(1));
+
+      await client.fetchQuery({ queryKey: ["preview"], queryFn: previewReads, meta: { silent: true, refreshesScreenOnForbidden: true } }).catch(() => undefined);
+
+      await vi.waitFor(() => expect(meReads).toHaveBeenCalledTimes(2));
+      await vi.waitFor(() => expect(screenReads).toHaveBeenCalledTimes(2));
+      expect(previewReads).toHaveBeenCalledTimes(1);
+    } finally {
+      stopMe();
+      stopScreen();
+    }
+  });
+
+  it("limpia el bloqueo de organización no disponible cuando /api/me confirma que volvió a estar activa, y lo mantiene si sigue suspendida", async () => {
+    clearAccessError();
+    const client = createQueryClient({ queries: { retry: false } });
+    let status: "Suspended" | "Active" = "Suspended";
+    const meReads = vi.fn().mockImplementation(async () => ({
+      id: "u1",
+      activeTenantId: "beta",
+      organizations: [{ id: "beta", name: "Beta S.R.L.", roleName: null, status, memberStatus: "Active", isSelectable: status === "Active" }],
+    }));
+    const { QueryObserver } = await import("@tanstack/react-query");
+    const stopMe = new QueryObserver(client, { queryKey: ["current-user"], queryFn: meReads }).subscribe(() => {});
+    try {
+      await vi.waitFor(() => expect(meReads).toHaveBeenCalledTimes(1));
+
+      const suspendedError = new ApiError(403, { code: "Tenancy.Tenant.Suspended", organizationName: "Beta S.R.L.", tenantId: "beta" });
+      await new MutationObserver(client, { mutationFn: () => Promise.reject(suspendedError) }).mutate().catch(() => undefined);
+
+      await vi.waitFor(() => expect(meReads).toHaveBeenCalledTimes(2));
+      expect(getAccessError()).toBe(suspendedError);
+
+      status = "Active";
+      await client.invalidateQueries({ queryKey: ["current-user"] });
+      await vi.waitFor(() => expect(meReads).toHaveBeenCalledTimes(3));
+      expect(getAccessError()).toBeNull();
+    } finally {
+      stopMe();
+    }
+  });
+
+  it("no publica la organización no disponible de un guardado viejo después de cambiar de organización", async () => {
+    clearAccessError();
+    const client = createQueryClient({ queries: { retry: false } });
+    let rejectLateSave!: (reason?: unknown) => void;
+    const promise = new Promise<never>((_, reject) => { rejectLateSave = reject; });
+    const mutation = client.getMutationCache().build(client, { mutationFn: () => promise });
+    const lateSave = mutation.execute(undefined).catch(() => undefined);
+
+    client.clear();
+    client.setQueryData(["current-user"], {
+      id: "u1",
+      activeTenantId: "gamma",
+      organizations: [{ id: "gamma", name: "Gamma S.A.", roleName: "Dueño", status: "Active", memberStatus: "Active", isSelectable: true }],
+    });
+
+    rejectLateSave(new ApiError(403, { code: "Tenancy.Tenant.Suspended", organizationName: "Beta S.R.L.", tenantId: "beta" }));
+    await lateSave;
+
     expect(getAccessError()).toBeNull();
   });
 });
