@@ -60,7 +60,43 @@
   },
   "records": {
     "bandStatus": "Respuestas · versión {{n}} publicada",
-    "loadError": "No pudimos cargar las respuestas."
+    "loadError": "No pudimos cargar las respuestas.",
+    "refreshError": "No pudimos actualizar las respuestas. Siguen las de antes.",
+    "unanswered": "Sin respuesta",
+    "phoneSummaryTotal_one": "{{n}} respuesta",
+    "phoneSummaryTotal_other": "{{n}} respuestas",
+    "phoneSummaryFiltered": "{{shown}} de {{total}} respuestas",
+    "phoneSummaryEmpty": "Sin respuestas",
+    "export": {
+      "button": "Exportar a Excel",
+      "emptyReason": "Todavía no hay respuestas para exportar."
+    },
+    "columns": {
+      "number": "N°",
+      "submittedAtUtc": "Recibida",
+      "respondent": "Cargó",
+      "respondentKind": "Es cliente",
+      "channel": "Canal",
+      "companies": "Empresas"
+    },
+    "channels": {
+      "WhatsApp": "WhatsApp"
+    },
+    "respondent": {
+      "unknownPerson": "Persona sin información",
+      "customerFallback": "Cliente"
+    },
+    "filters": {
+      "label": "Filtros de respuestas",
+      "search": "Buscar en textos largos"
+    },
+    "empty": {
+      "all": "Todavía no llegaron respuestas.",
+      "search": "Ninguna respuesta coincide con la búsqueda.",
+      "clearSearch": "Limpiar la búsqueda",
+      "filtered": "Ninguna respuesta coincide con los filtros."
+    },
+    "paginationLabel": "Paginado de respuestas"
   },
   "recordDetail": {
     "screen": "Respuesta",

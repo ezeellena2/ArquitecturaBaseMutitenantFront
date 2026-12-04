@@ -72,11 +72,83 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
 
 /// «Criterio · Tablas» (137): una columna fija al desplazar a lo ancho. Queda pegada a su lado, corrida lo que ocupan las
 /// fijas que tiene antes de ese lado (`offset`, por ejemplo «3rem» o «0rem»), por encima de las que pasan debajo y con el fondo
-/// de su fila sobre la superficie de la caja. La línea entre columnas la pone la tabla que la usa (`EditableTable`, E12).
+/// de su fila sobre la superficie de la caja. La línea entre columnas la pone la tabla que la usa (`EditableTable` y `DataTable`).
 type TablePinned = { side: "left" | "right"; offset: string }
 
+interface PinnableColumn {
+  readonly id: string
+  readonly pinned?: "left" | "right"
+  readonly width?: string
+}
+
+function pinnedWidthOf(column: PinnableColumn, owner: string): string {
+  if (column.width == null) {
+    throw new Error(`${owner}: la columna fija «${column.id}» tiene otra fija después y necesita width.`)
+  }
+  return column.width
+}
+
+function pinnedOffsetOf(before: readonly PinnableColumn[], owner: string): string {
+  const widths = before.map((column) => pinnedWidthOf(column, owner))
+  if (widths.length === 0) return "0px"
+  return widths.length === 1 ? widths[0]! : `calc(${widths.join(" + ")})`
+}
+
+/// Dónde queda cada fija: corrida lo que ocupan las fijas que tiene antes, desde su lado.
+function pinnedLayout(columns: readonly PinnableColumn[], owner = "Table"): (TablePinned | undefined)[] {
+  const left = columns.filter((column) => column.pinned === "left").length
+  const right = columns.filter((column) => column.pinned === "right").length
+  if (columns.slice(0, left).some((column) => column.pinned !== "left")
+    || columns.slice(columns.length - right).some((column) => column.pinned !== "right")) {
+    throw new Error(`${owner}: las columnas fijas van juntas, al principio o al final.`)
+  }
+  return columns.map((column, index) => {
+    if (column.pinned == null) return undefined
+    const before = column.pinned === "left" ? columns.slice(0, index) : columns.slice(index + 1)
+    return { side: column.pinned, offset: pinnedOffsetOf(before, owner) }
+  })
+}
+
+/// «Criterio · Tablas» (137): una línea fina entre columnas, también en las fijas. La línea entre la última fija de la
+/// izquierda y la primera que pasa debajo queda del lado de la fija, para que no se vaya al desplazar.
+const pinnedColumnLines = {
+  head: {
+    left: "shadow-[inset_1px_0_0_var(--borde-cab)]",
+    right: "shadow-[inset_-1px_0_0_var(--borde-cab)]",
+    both: "shadow-[inset_1px_0_0_var(--borde-cab),inset_-1px_0_0_var(--borde-cab)]",
+  },
+  cell: {
+    left: "shadow-[inset_1px_0_0_var(--borde)]",
+    right: "shadow-[inset_-1px_0_0_var(--borde)]",
+    both: "shadow-[inset_1px_0_0_var(--borde),inset_-1px_0_0_var(--borde)]",
+  },
+} as const
+
+function pinnedLineOf(index: number, lastLeft: number): keyof typeof pinnedColumnLines.cell | undefined {
+  const ownsLeft = index > 0 && index !== lastLeft + 1
+  const ownsRight = index === lastLeft
+  if (ownsLeft && ownsRight) return "both"
+  if (ownsLeft) return "left"
+  return ownsRight ? "right" : undefined
+}
+
+/// El elemento que toma el foco en una celda que pasa debajo de las fijas queda a la vista entero, entre ellas.
+function keepFocusedCellInView(event: React.FocusEvent<HTMLTableElement>) {
+  const cell = event.target instanceof Element ? event.target.closest("td, th") : null
+  const box = event.currentTarget.parentElement
+  if (!cell || !box || cell.hasAttribute("data-pinned") || !cell.parentElement) return
+  const pinned = (side: "left" | "right") => [...cell.parentElement!.children].filter((other) => other.getAttribute("data-pinned") === side)
+    .map((other) => other.getBoundingClientRect())
+  const boxRect = box.getBoundingClientRect()
+  const start = Math.max(boxRect.left, ...pinned("left").map((rect) => rect.right))
+  const end = Math.min(boxRect.right, ...pinned("right").map((rect) => rect.left))
+  const rect = cell.getBoundingClientRect()
+  if (rect.left < start) box.scrollLeft -= start - rect.left
+  else if (rect.right > end) box.scrollLeft += Math.min(rect.right - end, rect.left - start)
+}
+
 /// El fondo de una fija: la superficie de la caja y, encima, el de su fila (`TableRow`, colores opacos del tema), en el mismo orden.
-const pinnedCellBackground = "sticky z-2 bg-[var(--superficie)] group-even/fila:bg-[var(--fila-alterna)] group-hover/fila:bg-[var(--fila-hover)] group-has-aria-expanded/fila:bg-[var(--fila-hover)] group-data-[state=selected]/fila:bg-[var(--marca-t)]"
+const pinnedCellBackground = "sticky z-2 bg-[var(--superficie)] group-even/fila:bg-[var(--fila-alterna)] group-hover/fila:bg-[var(--fila-hover)] group-has-aria-expanded/fila:bg-[var(--fila-hover)] group-data-[state=selected]/fila:bg-[var(--marca-t)] group-data-[open]/fila:bg-[var(--marca-t)]"
 
 function pinnedStyle(pinned: TablePinned | undefined, style: React.CSSProperties | undefined): React.CSSProperties | undefined {
   return pinned ? { ...style, [pinned.side]: pinned.offset } : style
@@ -136,5 +208,9 @@ export {
   TableRow,
   TableCell,
   TableCaption,
+  pinnedLayout,
+  pinnedColumnLines,
+  pinnedLineOf,
+  keepFocusedCellInView,
 }
 export type { TablePinned }

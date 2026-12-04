@@ -313,4 +313,26 @@ describe("DataTable", () => {
     // El estado va a la izquierda, como en el tablero; solo los números y montos van a la derecha.
     expect(screen.getByRole("columnheader", { name: "Estado" })).not.toHaveClass("text-right");
   });
+
+  it("con una columna pinned deja esa columna fija a la izquierda, desplaza a lo ancho y conserva el borde en la fila abierta", () => {
+    const pinnedColumns: Column<Row>[] = [
+      { id: "name", header: "N°", type: "custom", width: "7rem", pinned: "left", mobile: "primary", sortable: true, sortAs: "number", cell: (row) => row.name },
+      { id: "email", header: "Correo", type: "text", minWidth: "12rem", value: (row) => row.email },
+      { id: "createdAtUtc", header: "Recibida", type: "dateTime", minWidth: "9.5rem", value: (row) => row.createdAtUtc, sortable: true },
+    ];
+    render(<DataTable columns={pinnedColumns} rows={rows} rowKey={(row) => row.id} openRowKey={rows[0].id} />);
+
+    const table = screen.getByRole("table");
+    expect(table).not.toHaveClass("table-fixed");
+    const [firstHead, secondHead] = screen.getAllByRole("columnheader");
+    expect(firstHead).toHaveAttribute("data-pinned", "left");
+    expect(firstHead).toHaveClass("sticky");
+    expect(firstHead.style.width).toBe("7rem");
+    expect(secondHead).not.toHaveAttribute("data-pinned");
+    expect(secondHead.style.minWidth).toBe("12rem");
+
+    const [firstCell] = within(screen.getAllByRole("row")[1]).getAllByRole("cell");
+    expect(firstCell).toHaveAttribute("data-pinned", "left");
+    expect(firstCell).toHaveClass("sticky", "shadow-[inset_3px_0_0_var(--marca),inset_-1px_0_0_var(--borde)]");
+  });
 });

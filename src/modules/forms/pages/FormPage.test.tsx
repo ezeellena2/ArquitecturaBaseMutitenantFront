@@ -32,6 +32,7 @@ const formDetail: FormDetailResponse = {
 
 beforeAll(async () => {
   await import("./FormPage");
+  await import("./FormRecordsPage");
 });
 
 beforeEach(() => {
@@ -102,6 +103,9 @@ describe("FormPage y createFormTabItems (E14 · F2)", () => {
       http.post("/api/organization/forms/f-visita/records/facets", () =>
         HttpResponse.json({ total: 1204, dimensions: [] }),
       ),
+      http.post("/api/organization/forms/f-visita/records/search", () =>
+        HttpResponse.json({ items: [], page: 1, pageSize: 10, totalCount: 1204, totalPages: 121, hasPrevious: false, hasNext: true }),
+      ),
     );
 
     const { container, router, user } = mountForms(
@@ -150,6 +154,9 @@ describe("FormPage y createFormTabItems (E14 · F2)", () => {
       ),
       http.post("/api/organization/forms/f-visita/records/facets", () =>
         HttpResponse.json({ total: 24, dimensions: [] }),
+      ),
+      http.post("/api/organization/forms/f-visita/records/search", () =>
+        HttpResponse.json({ items: [], page: 1, pageSize: 10, totalCount: 24, totalPages: 3, hasPrevious: false, hasNext: true }),
       ),
     );
 

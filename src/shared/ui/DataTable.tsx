@@ -7,7 +7,18 @@ import { useAppChrome } from "./app/AppChrome";
 import { Button } from "./button";
 import { EmptyState } from "./EmptyState";
 import { Spinner } from "./Spinner";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "./table";
+import {
+  keepFocusedCellInView,
+  pinnedColumnLines,
+  pinnedLayout,
+  pinnedLineOf,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "./table";
 import { BooleanText } from "./format/BooleanText";
 import { CultureText } from "./format/CultureText";
 import { DateRangeText } from "./format/DateRangeText";
@@ -40,6 +51,10 @@ interface ColumnBase {
   /** Solo `low` desaparece también en tablet. */
   priority?: "low";
   mobile?: MobileRole;
+  /** Fija al desplazar a lo ancho (137), como `N°` en la planilla de respuestas. */
+  pinned?: "left" | "right";
+  width?: string;
+  minWidth?: string;
   className?: string;
 }
 
@@ -234,40 +249,61 @@ export function DataTable<TRow>({
   </ul>;
   // «Criterio · Tablas»: un dato por celda y las filas de 40 como mínimo; un texto largo baja de renglón y la fila crece
   // (174). Un código con guiones no se parte (`TaxIdText`) y lo demás se corta solo donde no entra.
+  const scrollable = columns.some((column) => column.pinned != null || column.width != null || column.minWidth != null);
+  const pinned = scrollable ? pinnedLayout(columns, "DataTable") : undefined;
+  const lastLeft = scrollable ? columns.findLastIndex((column) => column.pinned === "left") : -1;
+  const sizeStyle = (column: Column<TRow>) =>
+    column.width || column.minWidth ? { width: column.width, minWidth: column.width ?? column.minWidth } : undefined;
+  const cellShadow = (index: number, open: boolean) => {
+    if (!scrollable) return cn(cellLine, open && index === 0 && "shadow-[inset_3px_0_0_var(--marca)]");
+    const line = pinnedLineOf(index, lastLeft);
+    if (open && index === 0) {
+      return line === "right"
+        ? "shadow-[inset_3px_0_0_var(--marca),inset_-1px_0_0_var(--borde)]"
+        : "shadow-[inset_3px_0_0_var(--marca)]";
+    }
+    return line && pinnedColumnLines.cell[line];
+  };
   const renderRow = (row: TRow) => {
     const key = rowKey(row);
     const open = openRowKey != null && key === openRowKey;
     return <TableRow key={key} aria-current={open ? "true" : undefined} data-open={open || undefined}
       className={cn("h-10", open && "bg-[var(--marca-t)] hover:bg-[var(--marca-t)]")}>
-      {columns.map((column, index) => <TableCell key={column.id} className={cn("whitespace-normal [overflow-wrap:anywhere]", column.type === "actions" ? "py-0" : "py-2",
-        edgeClass(column), cellLine, column.className, columnVisibility(column), alignClass(column), open && index === 0 && "shadow-[inset_3px_0_0_var(--marca)]")}>
+      {columns.map((column, index) => <TableCell key={column.id} pinned={pinned?.[index]} style={sizeStyle(column)}
+        className={cn("whitespace-normal [overflow-wrap:anywhere]", column.type === "actions" ? "py-0" : "py-2",
+          edgeClass(column), cellShadow(index, open), column.className, columnVisibility(column), alignClass(column))}>
         {columnCell(column, row)}
       </TableCell>)}
     </TableRow>;
   };
   return (
-    <Table refreshing={refreshing} className="table-fixed text-[0.8125rem]">
+    <Table refreshing={refreshing} onFocus={scrollable ? keepFocusedCellInView : undefined} className={cn(!scrollable && "table-fixed", "text-[0.8125rem]")}>
       <TableHeader refreshing={refreshing}>
         <TableRow className="bg-[var(--s2)] hover:bg-[var(--s2)]">
-          {columns.map((column) => (
-            <TableHead
-              key={column.id}
-              scope="col"
-              aria-sort={ariaSort(column, sort)}
-              className={cn(
-                "h-10 bg-[var(--cab)] py-0 text-[0.8125rem] font-semibold normal-case text-[var(--t2)] whitespace-normal",
-                edgeClass(column),
-                headLine,
-                column.className,
-                columnVisibility(column),
-                alignClass(column),
-              )}
-            >
-              {column.sortable && column.type !== "actions" && onSortChange ? (
-                <SortButton column={column} direction={ariaSort(column, sort)} onClick={() => onSortChange(nextSort(column, sort))} />
-              ) : column.type === "actions" ? <span className="sr-only">{column.header}</span> : column.header}
-            </TableHead>
-          ))}
+          {columns.map((column, index) => {
+            const line = scrollable ? pinnedLineOf(index, lastLeft) : undefined;
+            return (
+              <TableHead
+                key={column.id}
+                scope="col"
+                pinned={pinned?.[index]}
+                style={sizeStyle(column)}
+                aria-sort={ariaSort(column, sort)}
+                className={cn(
+                  "h-10 bg-[var(--cab)] py-0 text-[0.8125rem] font-semibold normal-case text-[var(--t2)] whitespace-normal",
+                  edgeClass(column),
+                  scrollable ? line && pinnedColumnLines.head[line] : headLine,
+                  column.className,
+                  columnVisibility(column),
+                  alignClass(column),
+                )}
+              >
+                {column.sortable && column.type !== "actions" && onSortChange ? (
+                  <SortButton column={column} direction={ariaSort(column, sort)} onClick={() => onSortChange(nextSort(column, sort))} />
+                ) : column.type === "actions" ? <span className="sr-only">{column.header}</span> : column.header}
+              </TableHead>
+            );
+          })}
         </TableRow>
       </TableHeader>
       <TableBody refreshing={refreshing}>
