@@ -9,12 +9,17 @@
     "new": "New form",
     "summaryTotal_one": "{{n}} form",
     "summaryTotal_other": "{{n}} forms",
+    "summaryActive_one": "{{n}} active",
+    "summaryActive_other": "{{n}} active",
     "summaryEmpty": "No forms",
     "columns": {
       "name": "Form",
       "questionCount": "Questions",
       "status": "On WhatsApp",
-      "updatedAtUtc": "Last change"
+      "updatedAtUtc": "Last change",
+      "recordCount": "Responses",
+      "lastRecordNumber": "Last response",
+      "lastRecordAtUtc": "Received"
     },
     "filters": {
       "label": "Form filters",
@@ -46,10 +51,20 @@
     "screen": "Form",
     "newTitle": "New form",
     "moreActions": "{{name}} actions",
-    "tabsLabel": "Form sections",
+    "tabsLabel": "Form views",
     "tabs": {
+      "records": "Responses",
+      "dashboard": "Dashboard",
       "design": "Design"
     }
+  },
+  "records": {
+    "bandStatus": "Responses · version {{n}} published",
+    "loadError": "We couldn't load the responses."
+  },
+  "recordDetail": {
+    "screen": "Response",
+    "backToRecords": "Back to Responses"
   },
   "formEditor": {
     "section": "The form",

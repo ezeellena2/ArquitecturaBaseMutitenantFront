@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams, useSearchParams } from "react-router";
@@ -40,13 +40,13 @@ import {
   formsDefinitionsQueryRoot,
   updateFormDraft,
 } from "../api/forms";
+import { fetchFormRecordFacets, formRecordFacetsQueryKey } from "../api/records";
 import type {
   CreateFormRequest,
   FormAudience,
   FormDetailResponse,
   FormPublicationResponse,
   FormPublicationState,
-  FormSummaryResponse,
   UpdateFormDraftRequest,
 } from "../api/types";
 import { MaxLengthInput } from "../components/catalog/CatalogCells";
@@ -78,20 +78,10 @@ import {
   isPublicationInProgress,
   type UnansweredPublicationAttempt,
 } from "../lib/formPublication";
-import { createFormTabs, type FormTabKey } from "../lib/formTabs";
-import { formsPath } from "../registration";
+import { cachedFormSummary, createFormTabs, formTabPath, type FormTabKey } from "../lib/formTabs";
+import { canReadFormRecords, canReadForms, formsPath } from "../registration";
 
 const audiences: readonly FormAudience[] = ["Employees", "Customers", "Both"];
-
-function listedFormName(queryClient: QueryClient, id: string): string | undefined {
-  for (const [, page] of queryClient.getQueriesData<{ items?: readonly FormSummaryResponse[] }>({
-    queryKey: [...formsDefinitionsQueryRoot, "list"],
-  })) {
-    const match = page?.items?.find((item) => item.id === id);
-    if (match) return match.name;
-  }
-  return undefined;
-}
 
 function errorShownInField(error: unknown): boolean {
   const byCode = formErrorField(error);
@@ -469,7 +459,9 @@ function LoadedFormEditor({
   const { t } = useTranslation(["forms", "common", "errors"]);
   const format = useFormat();
   const { phone } = useAppChrome();
+  const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const { data: me } = useCurrentUser();
   const catalogConfig = useDefaultCatalogIntegration(catalogIntegration);
 
   const [searchParams] = useSearchParams();
@@ -1024,11 +1016,29 @@ function LoadedFormEditor({
   );
 
   const back = { to: formsPath, label: t("forms:form.backToList") };
+  const canReadFormsFlag = me ? canReadForms(me) : true;
+  const canReadRecordsFlag = me ? canReadFormRecords(me) : false;
+  const cachedSummary = cachedFormSummary(queryClient, id);
+  const facetsCount = useQuery({
+    queryKey: formRecordFacetsQueryKey(id, { dimensions: [] }),
+    queryFn: ({ signal }) => fetchFormRecordFacets(id, { dimensions: [] }, signal),
+    enabled: loaded && hasActiveVersion && canReadRecordsFlag && cachedSummary.recordCount == null,
+    meta: { silent: true },
+  });
+  const recordCount = cachedSummary.recordCount ?? facetsCount.data?.total ?? null;
+
+  const handleTabChange = (next: FormTabKey) => {
+    if (next === "design") {
+      setTab("design");
+      return;
+    }
+    void navigate(formTabPath(base.id, next));
+  };
 
   if (!loaded) {
     return (
       <>
-        <Page title={listedFormName(queryClient, id) ?? t("forms:form.screen")} backTo={back}>
+        <Page title={cachedSummary.name ?? t("forms:form.screen")} backTo={back}>
           <FormSkeleton zones={2} />
         </Page>
       </>
@@ -1049,7 +1059,18 @@ function LoadedFormEditor({
         }
         actions={actionsNode}
         moreActions={phoneMoreActions}
-        tabs={createFormTabs(t, tab, setTab, { design: designContent })}
+        tabs={createFormTabs(
+          t,
+          tab,
+          handleTabChange,
+          { design: designContent },
+          {
+            canReadForms: canReadFormsFlag,
+            canReadRecords: canReadRecordsFlag,
+            hasPublishedVersion: hasActiveVersion,
+            recordCount,
+          },
+        )}
       />
       {edit.leaveDialog}
       <ConfirmDialog

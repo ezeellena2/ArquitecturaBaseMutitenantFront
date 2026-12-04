@@ -9,12 +9,17 @@
     "new": "Nuevo formulario",
     "summaryTotal_one": "{{n}} formulario",
     "summaryTotal_other": "{{n}} formularios",
+    "summaryActive_one": "{{n}} activo",
+    "summaryActive_other": "{{n}} activos",
     "summaryEmpty": "Sin formularios",
     "columns": {
       "name": "Formulario",
       "questionCount": "Preguntas",
       "status": "En WhatsApp",
-      "updatedAtUtc": "Último cambio"
+      "updatedAtUtc": "Último cambio",
+      "recordCount": "Respuestas",
+      "lastRecordNumber": "Última respuesta",
+      "lastRecordAtUtc": "Recibida"
     },
     "filters": {
       "label": "Filtros de formularios",
@@ -46,10 +51,20 @@
     "screen": "Formulario",
     "newTitle": "Nuevo formulario",
     "moreActions": "Acciones de {{name}}",
-    "tabsLabel": "Secciones del formulario",
+    "tabsLabel": "Vistas del formulario",
     "tabs": {
+      "records": "Respuestas",
+      "dashboard": "Tablero",
       "design": "Diseño"
     }
+  },
+  "records": {
+    "bandStatus": "Respuestas · versión {{n}} publicada",
+    "loadError": "No pudimos cargar las respuestas."
+  },
+  "recordDetail": {
+    "screen": "Respuesta",
+    "backToRecords": "Volver a Respuestas"
   },
   "formEditor": {
     "section": "El formulario",
