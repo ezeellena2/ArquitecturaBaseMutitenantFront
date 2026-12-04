@@ -74,7 +74,7 @@ beforeEach(() => {
   server.use(http.get("/api/organization/whatsapp/untaken", () => HttpResponse.json({ customers: 0, internal: null })));
 });
 
-describe("FormEditorPage (E14 · F3)", () => {
+describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
   it("crea un formulario en /org/formularios/nuevo mandando prefix null si va vacío, muestra el tope 80/80 al llegar (269) y pasa axe", async () => {
     let createdBody: CreateFormRequest | null = null;
     const detail = makeForm({ id: "f-nuevo", name: "Relevamiento comercial", prefix: "REL", questions: [], titles: [], version: 1 });

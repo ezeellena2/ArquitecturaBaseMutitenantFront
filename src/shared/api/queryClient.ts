@@ -110,7 +110,11 @@ export function createQueryClient(defaultOptions: DefaultOptions = appDefaults):
         if (publishesAccessError(error, false)) publishAccessError(error);
         if (mutation.meta?.handlesError !== true && isPermissionLossError(error)) {
           if (isOrganizationUnavailableError(error) && typeof error.problem.organizationName === "string" && typeof error.problem.tenantId === "string") {
-            publishAccessError(error);
+            const me = client.getQueryData<MeResponse>(currentUserQueryKey);
+            const isActiveMutation = client.getMutationCache().getAll().some((active) => active === mutation);
+            if (isActiveMutation && (!me?.activeTenantId || me.activeTenantId === error.problem.tenantId)) {
+              publishAccessError(error);
+            }
           }
           void client.invalidateQueries();
           return;
