@@ -11,7 +11,7 @@ describe("registro de Formularios", () => {
   it("instala el listado, el nuevo y el editor, solo en Empresa", () => {
     expect(formsRegistration.routes.map((entry) => [entry.access, entry.path]))
       .toEqual([["business", "/org/formularios/catalogos"], ["business", "/org/formularios/catalogos/nuevo"], ["business", "/org/formularios/catalogos/:id"]]);
-    expect(formsRegistration.permissions).toEqual({ organization: ["formcatalogs.read", "formcatalogs.manage"], platform: [] });
+    expect(formsRegistration.permissions).toEqual({ organization: ["forms.read", "forms.manage", "forms.publish", "formrecords.create", "formrecords.read", "formcatalogs.read", "formcatalogs.manage"], platform: [] });
     expect(Object.keys(formsRegistration.resources?.es ?? {})).toEqual(["forms", "enums"]);
     expect(Object.keys(formsRegistration.resources?.en ?? {})).toEqual(["forms", "enums"]);
   });
