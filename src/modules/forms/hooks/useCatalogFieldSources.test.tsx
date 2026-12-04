@@ -10,7 +10,7 @@ import { useCatalogFieldSources } from "./useCatalogFieldSources";
 const localidad = (index: number): FormCatalogItemRow => ({ id: `l-${String(index).padStart(4, "0")}`, position: index, text: `Localidad ${index}`, code: `L${index}`,
   detail: null, value: null, isActive: true, textRepeated: false, fields: {} });
 const field = (id: string): FormCatalogFieldDetail => ({ id, key: id, name: id, type: "Catalog", sourceCatalogId: "c-loc", sourceCatalogName: "Localidades",
-  required: false, unique: false, isActive: true, valuesCount: 0 });
+  required: false, unique: false, isActive: true, valuesCount: 0, inUse: false });
 
 describe("useCatalogFieldSources", () => {
   it("con más de 100 opciones de una fuente a la vista, las pide de a 100 y dice el texto de todas, también entre dos campos con la misma fuente", async () => {

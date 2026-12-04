@@ -63,7 +63,7 @@ function PartEditor({ settings, reload, register, onChange }: PlatformSettingsPa
   // El aviso de costo: el último país que se sumó, hasta que se guarda, se descarta o se lo saca.
   const [added, setAdded] = useState<string | null>(null);
   usePlatformSettingsPart({ register, edit, settings, reload, queryKey: platformWhatsAppSettingsKey, serverFields,
-    send: (values, version) => updatePlatformWhatsAppSettings({ ...values, version }), onReset: () => setAdded(null) });
+    send: (values, version) => updatePlatformWhatsAppSettings({ ...values, maxFlowSessionHours: settings.maxFlowSessionHours, version }), onReset: () => setAdded(null) });
 
   const enabled = enabledOptions(reference?.countries ?? [])
     .sort((left, right) => (left.sortOrder ?? Number.MAX_SAFE_INTEGER) - (right.sortOrder ?? Number.MAX_SAFE_INTEGER) || left.name.localeCompare(right.name, reference?.culture));

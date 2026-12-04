@@ -427,7 +427,7 @@ describe("ImportDialog (FRM-Catalogo-Importar)", () => {
 
 describe("ImportDialog con los campos del catálogo (E13, FRM-Catalogo-Importar con una columna más por campo)", () => {
   const field = (id: string, key: string, name: string, type: FormCatalogFieldDetail["type"], isActive = true): FormCatalogFieldDetail =>
-    ({ id, key, name, type, required: false, unique: false, isActive, valuesCount: 0 });
+    ({ id, key, name, type, required: false, unique: false, isActive, valuesCount: 0, inUse: false });
   const withFields: FormCatalogResponse = { ...catalog, fields: [field("f-cuit", "cuit", "CUIT", "Text"), field("f-viejo", "viejo", "Viejo", "Text", false),
     field("f-plazo", "plazo_de_pago", "Plazo de pago", "WholeNumber"), field("f-iva", "retiene_iva", "Retiene IVA", "YesNo")] };
   const headers = (dialog: HTMLElement) => within(within(dialog).getByRole("table", { name: "Filas pegadas" })).getAllByRole("columnheader");

@@ -119,7 +119,7 @@ export function savedFieldsAfter(inputs: readonly FormCatalogFieldInput[], ident
     return [{
       id, key: input.key ?? "", name: input.name ?? "", type: input.type ?? "Text", sourceCatalogId, sourceCatalogName: sourceNames(sourceCatalogId),
       required: input.required ?? false, unique: input.unique ?? false, maxLength: input.maxLength ?? null, min: input.min ?? null, max: input.max ?? null,
-      isActive: true, valuesCount: before?.valuesCount ?? 0,
+      isActive: true, valuesCount: before?.valuesCount ?? 0, inUse: before?.inUse ?? false, usedIn: before?.usedIn ?? null,
     }];
   });
   const removed = saved.filter((field) => !active.some((item) => item.id === field.id)).map((field) => ({ ...field, isActive: false }));
