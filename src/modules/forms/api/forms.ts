@@ -13,6 +13,7 @@ import type {
   FormPublicationResponse,
   FormStatusFilter,
   PagedResultOfFormCatalogUsedByRow,
+  PagedResultOfFormOverviewResponse,
   PagedResultOfFormSummaryResponse,
   PublicationCheckResponse,
   ResolveFormPublicationRequest,
@@ -21,14 +22,17 @@ import type {
 
 const base = "/api/organization/forms";
 
-/** El listado «Formularios» (E14, 79 y 264): página, búsqueda, orden y el filtro «Estado» sin cantidades (262). */
+/** El listado «Formularios» (E14 y E15, 79 y 264): página, búsqueda, orden (incluidos los de respuestas) y el filtro «Estado» sin cantidades (262). */
 export type FormsQuery = PagedRequest & { status?: FormStatusFilter };
+/** El listado «Formularios» cuando quien consulta tiene `formrecords.read` sin `forms.read` (`GET /api/organization/forms/overview`, E15). */
+export type FormsOverviewQuery = PagedRequest;
 /** Los formularios que usan un catálogo (`GET /api/organization/forms/catalogs/{id}/used-by`, pide `forms.read`). */
 export type CatalogUsedByQuery = PagedRequest;
 
 /** Las definiciones de formularios, sus publicaciones y «Lo usan» cuelgan de esta subraíz bajo `formsQueryRoot`. */
 export const formsDefinitionsQueryRoot = [...formsQueryRoot, "definitions"] as const;
 export const formsQueryKey = (query: FormsQuery) => [...formsDefinitionsQueryRoot, "list", query] as const;
+export const formsOverviewQueryKey = (query: FormsOverviewQuery) => [...formsDefinitionsQueryRoot, "overview", query] as const;
 export const formFilterCountsQueryKey = [...formsDefinitionsQueryRoot, "filter-counts"] as const;
 export const formQueryKey = (id: string) => [...formsDefinitionsQueryRoot, "detail", id] as const;
 export const formPublicationQueryKey = (id: string, publicationId: string) =>
@@ -43,6 +47,14 @@ const publicationPath = (id: string, publicationId: string) => `${formPath(id)}/
 
 export function fetchForms({ page, pageSize, sort, search, status }: FormsQuery, signal?: AbortSignal): Promise<PagedResultOfFormSummaryResponse> {
   return api.get(`${base}?${toSearch({ page, pageSize, sort, search, status })}`, { signal });
+}
+
+/** Formularios publicados con el nombre de su versión activa para quien solo tiene `formrecords.read` (E15, 79). */
+export function fetchFormsOverview(
+  { page, pageSize, sort, search }: FormsOverviewQuery,
+  signal?: AbortSignal,
+): Promise<PagedResultOfFormOverviewResponse> {
+  return api.get(`${base}/overview?${toSearch({ page, pageSize, sort, search })}`, { signal });
 }
 
 /** Solo `{ all }` para el resumen del listado («4 formularios», 262). */
