@@ -29,8 +29,8 @@ describe("registro de Formularios", () => {
       ],
       platform: [],
     });
-    expect(Object.keys(formsRegistration.resources?.es ?? {})).toEqual(["forms", "enums"]);
-    expect(Object.keys(formsRegistration.resources?.en ?? {})).toEqual(["forms", "enums"]);
+    expect(Object.keys(formsRegistration.resources?.es ?? {})).toEqual(["forms", "enums", "notifications"]);
+    expect(Object.keys(formsRegistration.resources?.en ?? {})).toEqual(["forms", "enums", "notifications"]);
   });
 
   it("los listados y fichas piden su permiso de lectura; los nuevos, diseñar/administrar; nunca roles", () => {
