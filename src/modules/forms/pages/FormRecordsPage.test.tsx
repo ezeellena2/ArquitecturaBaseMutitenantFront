@@ -415,4 +415,40 @@ describe("FormRecordsPage (E15 · F3)", () => {
     act(() => clearAccessError());
     expect(await screen.findByRole("searchbox", { name: "Buscar en textos largos" })).toHaveValue("");
   });
+
+  it("si falla una página nueva conserva las filas de antes con su aviso, y el paginador no se mueve mientras espera ni sobre las de antes", async () => {
+    let release!: () => void;
+    let mode: "ok" | "hang" | "fail" = "ok";
+    server.use(
+      http.post(`/api/organization/forms/${formId}/records/search`, async ({ request }) => {
+        const body = (await request.json()) as SearchFormRecordsRequest;
+        if (mode === "hang") {
+          await new Promise<void>((resolve) => {
+            release = resolve;
+          });
+        }
+        if (mode === "fail") return HttpResponse.json({ status: 500, title: "Error" }, { status: 500 });
+        return HttpResponse.json({ ...makeRows(true), page: body.page ?? 1, hasPrevious: (body.page ?? 1) > 1 });
+      }),
+    );
+
+    const { user } = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
+    expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
+
+    // Mientras llega la página 2, lo que se ve es la 1: el paginador no deja pedir otra desde ahí.
+    mode = "hang";
+    await user.click(screen.getByRole("button", { name: "Página siguiente" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Página siguiente" })).toBeDisabled());
+    mode = "ok";
+    release();
+    await waitFor(() => expect(screen.getByRole("button", { name: "Página anterior" })).toBeEnabled());
+
+    // FRM-Respuestas: si la página 3 no llega, siguen las filas de antes con el aviso, no el error de la primera carga.
+    mode = "fail";
+    await user.click(screen.getByRole("button", { name: "Página siguiente" }));
+    expect(await screen.findByText("No pudimos actualizar las respuestas. Siguen las de antes.")).toBeVisible();
+    expect(screen.getByRole("link", { name: "VIS-000130" })).toBeVisible();
+    expect(screen.queryByText("No pudimos cargar las respuestas.")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Página siguiente" })).toBeDisabled();
+  });
 });
