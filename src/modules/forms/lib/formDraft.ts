@@ -467,6 +467,58 @@ export function applyDraftUpdated(
 }
 
 /**
+ * El borrador que se ve cuando termina un guardado: si nada cambió desde el clic, el guardado (`saved`); si la persona siguió
+ * escribiendo, lo suyo, que queda como cambio sin guardar, con las identidades que asignó el servidor a las preguntas,
+ * opciones y títulos que ya viajaron, buscadas por su clave local (no por su lugar, que pudo cambiar).
+ */
+export function keepEditsMadeWhileSaving(current: FormDraftState, sent: FormDraftState, saved: FormDraftState): FormDraftState {
+  if (current === sent) return saved;
+  const sentItems = new Map(sent.items.map((item) => [editorItemKey(item), item]));
+  const savedItems = new Map(saved.items.map((item) => [editorItemKey(item), item]));
+  const items = current.items.map((item) =>
+    withIdsAssignedSince(item, sentItems.get(editorItemKey(item)), savedItems.get(editorItemKey(item))));
+  return { ...current, items };
+}
+
+/**
+ * `edited`, que se armó sobre `before`, con las identidades que tiene ahora `latest` (un guardado pudo asignarlas mientras
+ * tanto): la de la pregunta o el título, y la de cada opción por su clave local, solo donde la edición no las cambió. Un
+ * cambio de tipo vuelve otra la pregunta (`applyQuestionKindChange` le borra los ids): no toma los de antes.
+ */
+export function withIdsAssignedSince(
+  edited: FormEditorItem,
+  before: FormEditorItem | undefined,
+  latest: FormEditorItem | undefined,
+): FormEditorItem {
+  if (edited.itemKind === "title") {
+    if (before?.itemKind !== "title" || latest?.itemKind !== "title" || edited.title.titleId !== before.title.titleId) return edited;
+    return { itemKind: "title", title: { ...edited.title, titleId: latest.title.titleId } };
+  }
+  if (before?.itemKind !== "question" || latest?.itemKind !== "question") return edited;
+  const question = edited.question;
+  if (question.fieldId !== before.question.fieldId || question.kind !== before.question.kind
+    || latest.question.kind !== before.question.kind) return edited;
+  const choiceIdsBefore = new Map(before.question.options.map((option) => [option.localKey, option.choiceId]));
+  const choiceIdsNow = new Map(latest.question.options.map((option) => [option.localKey, option.choiceId]));
+  return {
+    itemKind: "question",
+    question: {
+      ...question,
+      fieldId: latest.question.fieldId,
+      options: question.options.map((option) =>
+        choiceIdsNow.has(option.localKey) && choiceIdsBefore.get(option.localKey) === option.choiceId
+          ? { ...option, choiceId: choiceIdsNow.get(option.localKey) ?? null }
+          : option),
+    },
+  };
+}
+
+/** La clave local de una pregunta o un título del editor. */
+export function editorItemKey(item: FormEditorItem): string {
+  return item.itemKind === "question" ? item.question.localKey : item.title.localKey;
+}
+
+/**
  * Al elegir «Conservar mis cambios» tras un 409, limpia las identidades que fueron quitadas en `fresh` para que el siguiente
  * `PUT` con `fresh.version` no falle por identidad inexistente (`FormDraft.cs`), y retira opciones cuya `choiceId` ya no está
  * en lo guardado (como anuncia la nota «No se puede conservar: la opción ya no está en lo guardado.»).

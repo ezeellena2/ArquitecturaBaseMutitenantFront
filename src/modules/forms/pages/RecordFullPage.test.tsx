@@ -1,0 +1,387 @@
+import { act, screen, waitFor, within } from "@testing-library/react";
+import { http, HttpResponse } from "msw";
+import { beforeEach, describe, expect, it } from "vitest";
+import { axe } from "vitest-axe";
+import { server } from "@/test/mocks/server";
+import { asPhone } from "@/test/utils/phone";
+import type {
+  FormRecordColumnsResponse,
+  FormRecordDetailResponse,
+  FormRecordNavigationRequest,
+  FormRecordNavigationResponse,
+  PagedResultOfFormRecordRowResponse,
+  SearchFormRecordsRequest,
+} from "../api/types";
+import { formRecordDetailQueryKey } from "../api/records";
+import { clearAllFormRecordStates } from "../lib/recordFilters";
+import { formsMember, mountForms } from "../test/support";
+
+const formId = "f-visita";
+const rec1 = "00000000-0000-4000-8000-000000000301";
+const rec2 = "00000000-0000-4000-8000-000000000302";
+const rec3 = "00000000-0000-4000-8000-000000000303";
+const recMissing = "00000000-0000-4000-8000-000000000399";
+const qClient = "00000000-0000-4000-8000-000000000101";
+const qNotes = "00000000-0000-4000-8000-000000000107";
+const convInternal = "00000000-0000-4000-8000-000000000802";
+const convCustomers = "00000000-0000-4000-8000-000000000801";
+
+const columnsResponse: FormRecordColumnsResponse = {
+  formName: "Visita a cliente",
+  prefix: "VIS",
+  activeVersionNumber: 4,
+  columns: [
+    { key: `field:${qClient}`, fieldId: qClient, label: "Cliente", type: "ShortText", retired: false, sortable: true, decimals: null, catalogField: null },
+    { key: `field:${qNotes}`, fieldId: qNotes, label: "Observaciones", type: "LongText", retired: false, sortable: true, decimals: null, catalogField: null },
+  ],
+  versions: [4, 3],
+  searchLabels: ["Observaciones"],
+};
+
+const tomas = { kind: "Member" as const, id: "00000000-0000-4000-8000-000000000402", name: "Tomás Acosta" };
+
+function detail(overrides: Partial<FormRecordDetailResponse> = {}): FormRecordDetailResponse {
+  return {
+    id: rec2,
+    displayNumber: "VIS-000126",
+    versionNumber: 4,
+    submittedAtUtc: "2026-10-13T18:30:00Z",
+    channel: "WhatsApp",
+    respondent: tomas,
+    companies: [],
+    formName: "Visita a cliente",
+    questions: [
+      { fieldId: qClient, type: "ShortText", label: "Cliente", maxLength: 80, decimals: null, catalogFields: null },
+      { fieldId: qNotes, type: "LongText", label: "Observaciones", maxLength: null, decimals: null, catalogFields: null },
+    ],
+    titles: [],
+    values: { [qClient]: { kind: "text", text: "Ferretería Rosales" }, [qNotes]: { kind: "text", text: "Cerramos el pedido de octubre." } },
+    sentBy: { name: "Lucía Fernández", atUtc: "2026-10-13T14:20:00Z" },
+    conversationId: convInternal,
+    conversationInbox: "internal",
+    ...overrides,
+  };
+}
+
+const detailsById: Record<string, FormRecordDetailResponse> = {
+  [rec1]: detail({ id: rec1, displayNumber: "VIS-000130", sentBy: null, conversationId: null, conversationInbox: null }),
+  [rec2]: detail(),
+  [rec3]: detail({ id: rec3, displayNumber: "VIS-000123", versionNumber: 3, conversationId: convCustomers, conversationInbox: "customers" }),
+};
+
+const defaultNav: Record<string, FormRecordNavigationResponse> = {
+  [rec1]: { previousId: null, nextId: rec2, position: 1, total: 3 },
+  [rec2]: { previousId: rec1, nextId: rec3, position: 2, total: 3 },
+  [rec3]: { previousId: rec2, nextId: null, position: 3, total: 3 },
+};
+
+function row(id: string) {
+  const found = detailsById[id]!;
+  return {
+    id,
+    displayNumber: found.displayNumber,
+    versionNumber: found.versionNumber,
+    submittedAtUtc: found.submittedAtUtc,
+    channel: found.channel,
+    respondent: found.respondent,
+    companies: [],
+    values: found.values,
+  };
+}
+
+const rowsResponse: PagedResultOfFormRecordRowResponse = {
+  items: [row(rec1), row(rec2), row(rec3)],
+  page: 1,
+  pageSize: 10,
+  totalCount: 24,
+  totalPages: 3,
+  hasPrevious: false,
+  hasNext: true,
+};
+
+const notFoundBody = { status: 404, code: "Forms.Record.NotFound", detail: "No existe." };
+
+/** La planilla y las dos rutas de B7 con los esquemas del contrato (todavía 501 en el back). */
+function setupHandlers({ onSearch, onNavigation, nav = defaultNav }: {
+  onSearch?: (body: SearchFormRecordsRequest) => void;
+  onNavigation?: (recordId: string, body: FormRecordNavigationRequest) => void;
+  nav?: Record<string, FormRecordNavigationResponse>;
+} = {}) {
+  server.use(
+    http.get(`/api/organization/forms/${formId}/records/columns`, () => HttpResponse.json(columnsResponse)),
+    http.post(`/api/organization/forms/${formId}/records/facets`, () => HttpResponse.json({ total: 24, dimensions: [] })),
+    http.post(`/api/organization/forms/${formId}/records/search`, async ({ request }) => {
+      const body = (await request.json()) as SearchFormRecordsRequest;
+      onSearch?.(body);
+      const page = body.page ?? 1;
+      return HttpResponse.json({ ...rowsResponse, page, hasPrevious: page > 1 });
+    }),
+    http.get(`/api/organization/forms/${formId}/records/:recordId`, ({ params }) => {
+      const found = detailsById[String(params.recordId)];
+      return found ? HttpResponse.json(found) : HttpResponse.json(notFoundBody, { status: 404 });
+    }),
+    http.post(`/api/organization/forms/${formId}/records/:recordId/navigation`, async ({ params, request }) => {
+      const recordId = String(params.recordId);
+      onNavigation?.(recordId, (await request.json()) as FormRecordNavigationRequest);
+      const found = nav[recordId];
+      return found ? HttpResponse.json(found) : HttpResponse.json(notFoundBody, { status: 404 });
+    }),
+  );
+}
+
+const fullPath = (recordId: string, search = "") => `/org/formularios/${formId}/respuestas/${recordId}/completa${search}`;
+const reader = formsMember(["forms.read", "formrecords.read"]);
+const searchboxName = "Buscar en textos largos";
+
+beforeEach(() => {
+  clearAllFormRecordStates();
+  window.localStorage.clear();
+  window.sessionStorage.clear();
+});
+
+describe("La pantalla completa de una respuesta (E15 · F6 · KAN-362)", () => {
+  it("una entrada directa arranca sin los filtros privados que quedaron en memoria y sin lo que no es público de la dirección", async () => {
+    const navCalls: Array<{ recordId: string; body: FormRecordNavigationRequest }> = [];
+    setupHandlers({ onNavigation: (recordId, body) => navCalls.push({ recordId, body }) });
+    const { router, user } = mountForms(reader, `/org/formularios/${formId}/respuestas?versions=4`);
+
+    // En la planilla queda una búsqueda privada en memoria.
+    await user.type(await screen.findByRole("searchbox", { name: searchboxName }), "pedido");
+    await waitFor(() => expect(screen.getByRole("searchbox", { name: searchboxName })).toHaveValue("pedido"));
+
+    // Un enlace compartido (sin la marca de la planilla), con basura en la dirección.
+    await act(async () => {
+      await router.navigate(fullPath(rec2, `?versions=4&respuesta=${rec3}&search=pedido&page=3`));
+    });
+    expect(await screen.findByRole("heading", { level: 1, name: "VIS-000126" })).toBeInTheDocument();
+    await waitFor(() => expect(navCalls.some((call) => call.recordId === rec2)).toBe(true));
+    const navigation = navCalls.find((call) => call.recordId === rec2)!.body;
+    expect(navigation.filters).toEqual({ versions: [4] });
+    expect(navigation.sort).toBe("-submittedAtUtc");
+
+    // Al volver, la planilla tampoco tiene la búsqueda: lo que recorren ↑ ↓ es lo que muestra.
+    const back = screen.getAllByRole("link", { name: "Volver a las respuestas" })[0]!;
+    expect(back).toHaveAttribute("href", `/org/formularios/${formId}/respuestas?versions=4`);
+    await user.click(back);
+    expect(await screen.findByRole("searchbox", { name: searchboxName })).toHaveValue("");
+  });
+
+  it("«Volver» regresa a la misma fila, página, filtros y orden, con el foco en la fila", async () => {
+    const searches: SearchFormRecordsRequest[] = [];
+    const navCalls: Array<{ recordId: string; body: FormRecordNavigationRequest }> = [];
+    setupHandlers({
+      onSearch: (body) => searches.push(body),
+      onNavigation: (recordId, body) => navCalls.push({ recordId, body }),
+      nav: { ...defaultNav, [rec2]: { previousId: rec1, nextId: rec3, position: 12, total: 24 } },
+    });
+    const { router, user } = mountForms(reader, `/org/formularios/${formId}/respuestas?sort=field:${qClient}&versions=4`);
+
+    await user.type(await screen.findByRole("searchbox", { name: searchboxName }), "pedido");
+    await waitFor(() => expect(searches.at(-1)?.filters?.search).toBe("pedido"));
+
+    // De la planilla a la vista rápida, y de ahí a la pantalla completa.
+    await user.click(await screen.findByRole("link", { name: "VIS-000126" }));
+    const dialog = await screen.findByRole("dialog", { name: "Respuesta VIS-000126" });
+    await user.click(within(dialog).getByRole("link", { name: "Abrir en pantalla completa" }));
+    await waitFor(() => expect(router.state.location.pathname).toBe(fullPath(rec2)));
+    expect(await screen.findByText("12 de 24")).toBeInTheDocument();
+    // Desde la planilla usa sus filtros y traduce su orden.
+    const navigation = navCalls.filter((call) => call.recordId === rec2).at(-1)!.body;
+    expect(navigation.filters?.search).toBe("pedido");
+    expect(navigation).toMatchObject({ sort: "field", sortFieldId: qClient });
+
+    await user.click(screen.getAllByRole("link", { name: "Volver a las respuestas" })[0]!);
+    await waitFor(() => expect(router.state.location.pathname).toBe(`/org/formularios/${formId}/respuestas`));
+    expect(new URLSearchParams(router.state.location.search).get("sort")).toBe(`field:${qClient}`);
+    expect(new URLSearchParams(router.state.location.search).get("respuesta")).toBeNull();
+    expect(await screen.findByRole("searchbox", { name: searchboxName })).toHaveValue("pedido");
+    await waitFor(() => expect(searches.at(-1)).toMatchObject({ page: 2, sort: "field", sortFieldId: qClient, filters: { search: "pedido" } }));
+    await waitFor(() => expect(document.querySelector(`[data-record-link="${rec2}"]`)).toHaveFocus());
+  });
+
+  it("muestra el número con su versión, quién y cuándo, las zonas y la actividad en ocho columnas con su banda y «—»", async () => {
+    setupHandlers();
+    const { container } = mountForms(reader, fullPath(rec2, "?versions=4"));
+
+    expect(await screen.findByRole("heading", { level: 1, name: "VIS-000126" })).toBeInTheDocument();
+    expect(screen.getByText("Versión 4")).toBeInTheDocument();
+    expect(screen.getByText("La respondió Tomás Acosta por WhatsApp el 13/10/2026, 15:30")).toBeInTheDocument();
+    expect(screen.getByText("Ferretería Rosales")).toBeInTheDocument();
+    expect(await screen.findByText("2 de 3")).toBeInTheDocument();
+
+    const activity = screen.getByRole("region", { name: "Actividad" });
+    expect(within(activity).getAllByRole("columnheader").map((header) => header.textContent)).toEqual([
+      "Fecha", "Hora", "Qué pasó", "Quién", "Canal", "Detalle", "Estado", "Acciones",
+    ]);
+    expect(within(activity).queryAllByRole("columnheader").some((header) => header.hasAttribute("aria-sort"))).toBe(false);
+    expect(within(activity).getByText("Al recibirla")).toBeInTheDocument();
+    expect(within(activity).getByText("La mandó")).toBeInTheDocument();
+    expect(within(activity).getByText("La respondió")).toBeInTheDocument();
+    expect(within(activity).getByText("Lucía Fernández")).toBeInTheDocument();
+    expect(within(activity).getAllByRole("img", { name: "Sin dato" })).toHaveLength(2);
+    expect(within(activity).getAllByText("Hecho")).toHaveLength(2);
+
+    // Las migas terminan en el formulario.
+    expect(within(screen.getByRole("navigation", { name: "Migas de pan" })).getByText("Visita a cliente")).toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("↑ ↓ reemplazan la dirección y «Abrir conversación» va a su bandeja solo si hay conversación", async () => {
+    setupHandlers();
+    const { router, user } = mountForms(reader, fullPath(rec2, "?versions=4"));
+
+    expect(await screen.findByRole("link", { name: "Abrir conversación" }))
+      .toHaveAttribute("href", `/org/whatsapp/chats/${convInternal}?inbox=internal`);
+    expect(await screen.findByText("2 de 3")).toBeInTheDocument();
+
+    const next = screen.getByRole("button", { name: "Respuesta siguiente" });
+    await user.click(next);
+    await waitFor(() => expect(router.state.location.pathname).toBe(fullPath(rec3)));
+    expect(router.state.historyAction).toBe("REPLACE");
+    expect(router.state.location.search).toBe("?versions=4");
+    expect(await screen.findByRole("heading", { level: 1, name: "VIS-000123" })).toBeInTheDocument();
+    expect(await screen.findByRole("link", { name: "Abrir conversación" }))
+      .toHaveAttribute("href", `/org/whatsapp/chats/${convCustomers}?inbox=customers`);
+    // En el borde, la flecha se apaga sin soltar el foco.
+    await waitFor(() => expect(screen.getByRole("button", { name: "Respuesta siguiente" })).toHaveAttribute("aria-disabled", "true"));
+    expect(screen.getByRole("button", { name: "Respuesta siguiente" })).toHaveFocus();
+
+    await user.click(screen.getByRole("button", { name: "Respuesta anterior" }));
+    expect(await screen.findByRole("heading", { level: 1, name: "VIS-000126" })).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole("button", { name: "Respuesta anterior" })).not.toHaveAttribute("aria-disabled"));
+    await user.click(screen.getByRole("button", { name: "Respuesta anterior" }));
+    expect(await screen.findByRole("heading", { level: 1, name: "VIS-000130" })).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole("button", { name: "Respuesta anterior" })).toHaveAttribute("aria-disabled", "true"));
+    expect(screen.queryByRole("link", { name: "Abrir conversación" })).not.toBeInTheDocument();
+    expect(router.state.location.pathname).toBe(fullPath(rec1));
+  });
+
+  it("si no pudo ubicar la respuesta en la lista, la sigue mostrando y ofrece «Reintentar» junto a ↑ ↓, también en el teléfono", async () => {
+    let navigationFails = true;
+    setupHandlers();
+    server.use(http.post(`/api/organization/forms/${formId}/records/:recordId/navigation`, ({ params }) => navigationFails
+      ? HttpResponse.json({ status: 500, code: "General.Unexpected", detail: "Falló." }, { status: 500 })
+      : HttpResponse.json(defaultNav[String(params.recordId)])));
+    const { container, unmount, user } = mountForms(reader, fullPath(rec2, "?versions=4"));
+
+    expect(await screen.findByRole("heading", { level: 1, name: "VIS-000126" })).toBeInTheDocument();
+    const notice = await screen.findByRole("alert");
+    expect(notice).toHaveTextContent("No pudimos cargar la anterior y la siguiente.");
+    expect(screen.getByText("Ferretería Rosales")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Respuesta siguiente" })).toHaveAttribute("aria-disabled", "true");
+    expect(await axe(container)).toHaveNoViolations();
+
+    navigationFails = false;
+    await user.click(within(notice).getByRole("button", { name: "Reintentar" }));
+    expect(await screen.findByText("2 de 3")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Respuesta siguiente" })).not.toHaveAttribute("aria-disabled");
+    unmount();
+
+    const undoPhone = asPhone();
+    try {
+      navigationFails = true;
+      mountForms(reader, fullPath(rec2, "?versions=4"));
+      expect(await screen.findByRole("heading", { level: 1, name: "VIS-000126" })).toBeInTheDocument();
+      expect(await screen.findByRole("alert")).toHaveTextContent("No pudimos cargar la anterior y la siguiente.");
+      expect(screen.getByText("Ferretería Rosales")).toBeInTheDocument();
+    } finally {
+      undoPhone();
+    }
+  });
+
+  it("si fallan las columnas, que ordenan ↑ ↓, la respuesta sigue a la vista y el aviso junto a las flechas las vuelve a pedir", async () => {
+    let columnsFail = true;
+    let navigations = 0;
+    setupHandlers({ onNavigation: () => { navigations += 1; } });
+    server.use(http.get(`/api/organization/forms/${formId}/records/columns`, () => columnsFail
+      ? HttpResponse.json({ status: 500, code: "General.Unexpected", detail: "Falló." }, { status: 500 })
+      : HttpResponse.json(columnsResponse)));
+    const { user } = mountForms(reader, fullPath(rec2, "?versions=4"));
+
+    expect(await screen.findByRole("heading", { level: 1, name: "VIS-000126" })).toBeInTheDocument();
+    const notice = await screen.findByRole("alert");
+    expect(notice).toHaveTextContent("No pudimos cargar la anterior y la siguiente.");
+    expect(screen.getByText("Ferretería Rosales")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Respuesta siguiente" })).toHaveAttribute("aria-disabled", "true");
+    expect(navigations).toBe(0);
+
+    columnsFail = false;
+    await user.click(within(notice).getByRole("button", { name: "Reintentar" }));
+    expect(await screen.findByText("2 de 3")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Respuesta siguiente" })).not.toHaveAttribute("aria-disabled");
+  });
+
+  it("una respuesta que no existe dice que no la encontramos y vuelve a la planilla", async () => {
+    setupHandlers();
+    const { user, router } = mountForms(reader, fullPath(recMissing, "?sort=number"));
+
+    expect(await screen.findByText("No encontramos esta respuesta.")).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1, name: "Visita a cliente" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Respuesta siguiente" })).not.toBeInTheDocument();
+    const buttons = screen.getAllByRole("link", { name: "Volver a las respuestas" });
+    await user.click(buttons.at(-1)!);
+    await waitFor(() => expect(router.state.location.pathname).toBe(`/org/formularios/${formId}/respuestas`));
+    expect(router.state.location.search).toBe("?sort=number");
+  });
+
+  it("si al volver a leerla responde 404, deja de mostrar lo leído y dice que no la encontramos", async () => {
+    setupHandlers();
+    const { client } = mountForms(reader, fullPath(rec2, "?versions=4"));
+    expect(await screen.findByText("Ferretería Rosales")).toBeInTheDocument();
+    expect(await screen.findByText("2 de 3")).toBeInTheDocument();
+
+    server.use(http.get(`/api/organization/forms/${formId}/records/:recordId`, ({ params }) => String(params.recordId) === rec2
+      ? HttpResponse.json(notFoundBody, { status: 404 })
+      : undefined));
+    await act(async () => {
+      await client.refetchQueries({ queryKey: formRecordDetailQueryKey(formId, rec2) });
+    });
+    expect(await screen.findByText("No encontramos esta respuesta.")).toBeInTheDocument();
+    expect(screen.queryByText("Ferretería Rosales")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Respuesta siguiente" })).not.toBeInTheDocument();
+  });
+
+  it("en el teléfono: la versión al lado del número, el renglón de ↑ ↓ y la actividad en recuadros", async () => {
+    const undoPhone = asPhone();
+    try {
+      setupHandlers();
+      const { container, router, user } = mountForms(reader, fullPath(rec2, "?versions=4"));
+
+      const heading = await screen.findByRole("heading", { level: 1, name: "VIS-000126" });
+      expect(heading.parentElement).toHaveTextContent("VIS-000126Versión 4");
+      expect(screen.getByText("La respondió Tomás Acosta por WhatsApp el 13/10/2026, 15:30")).toBeInTheDocument();
+      expect(await screen.findByText("2 de 3")).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: "Abrir conversación" }))
+        .toHaveAttribute("href", `/org/whatsapp/chats/${convInternal}?inbox=internal`);
+
+      const activity = screen.getByRole("region", { name: "Actividad" });
+      expect(within(activity).queryByRole("table")).not.toBeInTheDocument();
+      expect(within(activity).getByText("Al recibirla")).toBeInTheDocument();
+      expect(within(activity).getAllByRole("term").map((term) => term.textContent).slice(0, 6))
+        .toEqual(["Fecha", "Hora", "Quién", "Canal", "Detalle", "Estado"]);
+      expect(await axe(container)).toHaveNoViolations();
+
+      await user.click(screen.getByRole("button", { name: "Respuesta siguiente" }));
+      await waitFor(() => expect(router.state.location.pathname).toBe(fullPath(rec3)));
+      expect(await screen.findByRole("heading", { level: 1, name: "VIS-000123" })).toBeInTheDocument();
+    } finally {
+      undoPhone();
+    }
+  });
+
+  it("en el teléfono, una respuesta que no existe lleva «Respuesta» de título y el formulario debajo", async () => {
+    const undoPhone = asPhone();
+    try {
+      setupHandlers();
+      const { container } = mountForms(reader, fullPath(recMissing));
+      expect(await screen.findByText("No encontramos esta respuesta.")).toBeInTheDocument();
+      const heading = await screen.findByRole("heading", { level: 1, name: "Respuesta" });
+      await waitFor(() => expect(heading.closest("[data-slot=app-bar-title]")).toHaveTextContent("Visita a cliente"));
+      expect(await axe(container)).toHaveNoViolations();
+    } finally {
+      undoPhone();
+    }
+  });
+});

@@ -69,7 +69,21 @@
     "phoneSummaryEmpty": "Sin respuestas",
     "export": {
       "button": "Exportar a Excel",
-      "emptyReason": "Todavía no hay respuestas para exportar."
+      "emptyReason": "Todavía no hay respuestas para exportar.",
+      "title": "Exportar respuestas a Excel",
+      "records": "Respuestas",
+      "filters": "Filtros",
+      "noFilters": "Ninguno",
+      "columns": "Columnas",
+      "columnsHelp": "N°, recibida, quién la cargó, canal, empresas y las preguntas de todas las versiones, con todos los campos.",
+      "allColumns": "Todas las preguntas",
+      "visibleColumns": "Solo las visibles",
+      "allVisibleReason": "Se ven todas las columnas.",
+      "file": "Archivo",
+      "exporting": "Exportando…",
+      "waitReason": "Esperá a que termine de exportar.",
+      "tooManyReason": "El máximo es {{max}} respuestas. Acotá los filtros de la planilla.",
+      "downloaded": "Se descargó «{{file}}»."
     },
     "columns": {
       "number": "N°",
@@ -124,9 +138,120 @@
     },
     "paginationLabel": "Paginado de respuestas"
   },
+  "dashboard": {
+    "addChart": "Agregar gráfico",
+    "reset": "Volver al automático",
+    "groupBy": "Agrupar por",
+    "groupByValue": "Agrupar por: {{period}}",
+    "periods": {
+      "Day": "Día",
+      "Week": "Semana",
+      "Month": "Mes"
+    },
+    "kpi": {
+      "received": "Respuestas",
+      "sum": "Total",
+      "average": "Promedio",
+      "min": "Mínimo",
+      "max": "Máximo"
+    },
+    "received": {
+      "title": {
+        "Day": "Cuántas llegaron, por día",
+        "Week": "Cuántas llegaron, por semana",
+        "Month": "Cuántas llegaron, por mes"
+      },
+      "subtitle": "De todas las respuestas"
+    },
+    "number": {
+      "title": {
+        "Day": "{{label}}, por día",
+        "Week": "{{label}}, por semana",
+        "Month": "{{label}}, por mes"
+      },
+      "subtitle": "De la pregunta {{label}} · total"
+    },
+    "choice": {
+      "count": "Cuántas veces salió cada opción",
+      "countFromCatalog": "Del catálogo {{catalog}} · cuántas veces salió cada opción",
+      "multi": "Cada opción elegida, en cada respuesta",
+      "multiFromCatalog": "Del catálogo {{catalog}} · cada opción elegida, en cada respuesta",
+      "sum": "Total de {{field}} en cada opción",
+      "sumFromCatalog": "Del catálogo {{catalog}} · total de {{field}} en cada opción"
+    },
+    "respondents": {
+      "title": "Quién cargó",
+      "count": "Cantidad por persona",
+      "sum": "Total de {{field}} por persona"
+    },
+    "others": "Otras",
+    "actions": {
+      "menu": "Acciones de {{title}}",
+      "countByCount": "Contar: cantidad",
+      "countBySum": "Contar: total de {{field}}",
+      "chosen": "{{label}} (elegida)",
+      "showTable": "Ver como tabla",
+      "showChart": "Ver como gráfico",
+      "hide": "Quitar del tablero"
+    },
+    "table": {
+      "option": "Opción",
+      "person": "Persona",
+      "count": "Respuestas",
+      "share": "%",
+      "total": "Total",
+      "sum": "Total de {{field}}"
+    },
+    "empty": {
+      "all": "Todavía no hay respuestas",
+      "filtered": "Ninguna respuesta con estos filtros"
+    },
+    "loadError": "No pudimos cargar el tablero."
+  },
   "recordDetail": {
     "screen": "Respuesta",
-    "backToRecords": "Volver a Respuestas"
+    "dialogLabel": "Respuesta {{number}}",
+    "backToRecords": "Volver a las respuestas",
+    "backToGrid": "Volver a la planilla",
+    "defaultZone": "Datos",
+    "answeredSummary": "{{answered}} de {{total}} respondidas",
+    "collapseZone": "Plegar {{zone}}",
+    "expandZone": "Expandir {{zone}}",
+    "answeredBy": "La respondió {{person}} por {{channel}} el {{at}}",
+    "openFull": "Abrir en pantalla completa",
+    "openConversation": "Abrir conversación",
+    "previous": "Respuesta anterior",
+    "previousTooltip": "Anterior (↑)",
+    "next": "Respuesta siguiente",
+    "nextTooltip": "Siguiente (↓)",
+    "closeTooltip": "Cerrar (Esc)",
+    "version": "Versión {{n}}",
+    "position": "{{position}} de {{total}}",
+    "notFound": "No encontramos esta respuesta.",
+    "loadError": "No pudimos cargar la respuesta.",
+    "navigationError": "No pudimos cargar la anterior y la siguiente.",
+    "tabsLabel": "Secciones de la respuesta",
+    "tabs": {
+      "response": "Respuesta",
+      "activity": "Actividad"
+    },
+    "activity": {
+      "title": "Actividad",
+      "momentReceipt": "Al recibirla",
+      "sent": "La mandó",
+      "answered": "La respondió",
+      "statusDone": "Hecho",
+      "columns": {
+        "date": "Fecha",
+        "time": "Hora",
+        "what": "Qué pasó",
+        "who": "Quién",
+        "channel": "Canal",
+        "detail": "Detalle",
+        "status": "Estado",
+        "actions": "Acciones"
+      }
+    }
   },
   "formEditor": {
     "section": "El formulario",

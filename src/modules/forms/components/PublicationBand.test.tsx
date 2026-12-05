@@ -4,12 +4,14 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
+import { formQueryKey } from "../api/forms";
 import type {
   CreateFormPublicationRequest,
   FormDetailResponse,
   FormPublicationResponse,
   PublicationCheckResponse,
   ResolveFormPublicationRequest,
+  UpdateFormDraftRequest,
 } from "../api/types";
 import { formsMember, mountForms } from "../test/support";
 
@@ -213,6 +215,57 @@ describe("PublicationBand + cierre de publicación en FormEditorPage (E14 · F5)
     other.unmount();
   });
 
+  it("si otra persona guarda mientras se publica, guardar lo escrito en ese rato responde 409 con el conflicto lado a lado y no pisa lo suyo", async () => {
+    let currentForm = makeForm();
+    const sentVersions: number[] = [];
+    server.use(
+      http.get("/api/organization/forms/f-visita", () => HttpResponse.json(currentForm)),
+      http.post("/api/organization/forms/f-visita/publication-checks", () => HttpResponse.json(readyCheck)),
+      http.post("/api/organization/forms/f-visita/publications", () =>
+        HttpResponse.json({ publicationId: "pub-4", state: "Accepted" }, { status: 202 }),
+      ),
+      http.get("/api/organization/forms/f-visita/publications/pub-4", () =>
+        HttpResponse.json<FormPublicationResponse>(
+          currentForm.publication ?? { id: "pub-4", state: "Publishing", versionNumber: 4 },
+        ),
+      ),
+      http.put("/api/organization/forms/f-visita/draft", async ({ request }) => {
+        const body = (await request.json()) as UpdateFormDraftRequest;
+        sentVersions.push(Number(body.version));
+        if (body.version !== currentForm.version) {
+          return HttpResponse.json({ status: 409, code: "General.ConcurrencyConflict", title: "Conflicto" }, { status: 409 });
+        }
+        return HttpResponse.json({ version: currentForm.version + 1, questions: currentForm.questions, titles: currentForm.titles });
+      }),
+    );
+
+    const { user } = mountForms(formPublisher, "/org/formularios/f-visita");
+    const nameInput = await screen.findByRole("textbox", { name: /^Nombre/ });
+    await user.click(screen.getByRole("button", { name: "Publicar en WhatsApp" }));
+    const dlg = await screen.findByRole("dialog", { name: "Publicar la versión 4 en WhatsApp" });
+    await within(dlg).findByText("Observaciones");
+    await user.click(within(dlg).getByRole("button", { name: "Publicar versión 4" }));
+    expect(await screen.findByText("Publicando la versión 4")).toBeVisible();
+
+    // Ana cambia el nombre y no guarda; en ese rato Beto cambia el texto del botón y guarda, y la publicación termina.
+    await user.clear(nameInput);
+    await user.type(nameInput, "Visita de Ana");
+    currentForm = makeForm({
+      submitLabel: "Mandar",
+      version: 4,
+      modifiedBy: "Beto Ruiz",
+      activeVersion: { id: "v4", number: 4, publishedAtUtc: "2026-09-27T13:45:00Z" },
+      publication: { id: "pub-4", state: "Published", versionNumber: 4 },
+    });
+    expect(await screen.findByText("Publicado · versión 4", undefined, { timeout: 4_000 })).toBeVisible();
+    expect(nameInput).toHaveValue("Visita de Ana");
+
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    const conflict = await screen.findByRole("dialog", { name: "Revisar los cambios" });
+    expect(within(conflict).getByText(/Beto Ruiz/)).toBeVisible();
+    expect(sentVersions).toEqual([3]);
+  });
+
   it("ante corte de red al publicar relee el formulario y, si no figura, ofrece «Repetir el mismo intento» con la misma Idempotency-Key y contentHash (también en teléfono 320)", async () => {
     const sentAttempts: Array<{ key: string | null; body: CreateFormPublicationRequest }> = [];
     let currentForm = makeForm();
@@ -328,6 +381,87 @@ describe("PublicationBand + cierre de publicación en FormEditorPage (E14 · F5)
     await waitFor(() => expect(screen.queryByRole("button", { name: "Repetir el mismo intento" })).not.toBeInTheDocument());
     expect(screen.getByRole("button", { name: "Publicar en WhatsApp" })).not.toHaveAttribute("aria-disabled", "true");
     savedNew.unmount();
+  });
+
+  it("ante corte de red al publicar, si al releer otra persona ya guardó otra versión, no ofrece repetir el intento viejo", async () => {
+    let currentForm = makeForm();
+    let reads = 0;
+    let readsAtCut: number | null = null;
+    server.use(
+      http.get("/api/organization/forms/f-visita", () => {
+        reads += 1;
+        return HttpResponse.json(currentForm);
+      }),
+      http.post("/api/organization/forms/f-visita/publication-checks", () => HttpResponse.json(readyCheck)),
+      http.post("/api/organization/forms/f-visita/publications", () => {
+        // El pedido se corta, y antes de la relectura Laura guarda el borrador: la versión ya no es la que se revisó.
+        readsAtCut = reads;
+        currentForm = makeForm({ submitLabel: "Mandar", modifiedBy: "Laura Ríos", version: 9 });
+        return HttpResponse.error();
+      }),
+    );
+
+    const { user } = mountForms(formPublisher, "/org/formularios/f-visita");
+    await screen.findByRole("heading", { level: 1, name: "Visita a cliente" });
+    await user.click(screen.getByRole("button", { name: "Publicar en WhatsApp" }));
+    const sheet = await screen.findByRole("dialog", { name: "Publicar la versión 4 en WhatsApp" });
+    await within(sheet).findByText("Observaciones");
+    await user.click(within(sheet).getByRole("button", { name: "Publicar versión 4" }));
+
+    await waitFor(() => expect(readsAtCut).not.toBeNull());
+    await waitFor(() => expect(reads).toBe(readsAtCut! + 1));
+    await expect(
+      screen.findByRole("button", { name: "Repetir el mismo intento" }, { timeout: 300 }),
+    ).rejects.toThrow();
+    expect(screen.getByRole("button", { name: "Publicar en WhatsApp" })).not.toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("una relectura de la ficha que salió antes de aceptar la publicación y llega después no la borra ni corta su seguimiento", async () => {
+    let currentForm = makeForm();
+    let readStarted = false;
+    let releaseRead!: () => void;
+    const readGate = new Promise<void>((resolve) => {
+      releaseRead = resolve;
+    });
+    let holdNextRead = false;
+    server.use(
+      http.get("/api/organization/forms/f-visita", async () => {
+        const snapshot = currentForm;
+        if (holdNextRead) {
+          holdNextRead = false;
+          readStarted = true;
+          await readGate;
+        }
+        return HttpResponse.json(snapshot);
+      }),
+      http.post("/api/organization/forms/f-visita/publication-checks", () => HttpResponse.json(readyCheck)),
+      http.post("/api/organization/forms/f-visita/publications", () => {
+        currentForm = makeForm({ publication: { id: "pub-4", state: "Accepted", versionNumber: 4 } });
+        return HttpResponse.json({ publicationId: "pub-4", state: "Accepted" }, { status: 202 });
+      }),
+      http.get("/api/organization/forms/f-visita/publications/pub-4", () =>
+        HttpResponse.json<FormPublicationResponse>({ id: "pub-4", state: "Publishing", versionNumber: 4 })),
+    );
+
+    const { user, client } = mountForms(formPublisher, "/org/formularios/f-visita");
+    await screen.findByRole("heading", { level: 1, name: "Visita a cliente" });
+    await user.click(screen.getByRole("button", { name: "Publicar en WhatsApp" }));
+    const sheet = await screen.findByRole("dialog", { name: "Publicar la versión 4 en WhatsApp" });
+    await within(sheet).findByText("Observaciones");
+
+    // La pantalla vuelve a leer la ficha sola (por ejemplo, al volver a la ventana) antes de que el servidor tome el pedido.
+    holdNextRead = true;
+    void client.refetchQueries({ queryKey: formQueryKey("f-visita"), exact: true });
+    await waitFor(() => expect(readStarted).toBe(true));
+
+    await user.click(within(sheet).getByRole("button", { name: "Publicar versión 4" }));
+    expect(await screen.findByText("Publicando la versión 4")).toBeVisible();
+
+    releaseRead();
+    await expect(
+      waitFor(() => expect(screen.queryByText("Publicando la versión 4")).not.toBeInTheDocument(), { timeout: 300 }),
+    ).rejects.toThrow();
+    expect(screen.getByRole("button", { name: "Publicar en WhatsApp" })).toHaveAttribute("aria-disabled", "true");
   });
 
   it("en «Sin confirmar» muestra «Descartar esta publicación» solo sin cambios sin guardar, la apaga mientras consulta y confirma con foco en «Cancelar» (225)", async () => {

@@ -11,6 +11,7 @@ import type {
   FormRecordCompanyResponse,
   FormRecordRespondentResponse,
   FormRecordRowResponse,
+  FormRecordValueResponse,
   FormRespondentKind,
 } from "../api/types";
 
@@ -23,6 +24,11 @@ export function padCanonicalDecimal(canonical: string, decimals: number | null |
   const fraction = match[2] ?? "";
   const padded = fraction.length >= decimals ? fraction : fraction.padEnd(decimals, "0");
   return `${integer}.${padded}`;
+}
+
+/** Un número de una pregunta («1.217.381,00»): con sus decimales y los separadores de la cultura, sin pasar por `Number`. */
+export function formatQuestionNumber(format: FormatState, canonical: string, decimals: number | null | undefined): string {
+  return format.formatDecimalText(padCanonicalDecimal(canonical, decimals));
 }
 
 /** Encabezado visible de una columna dinámica («Proveedor» o «Proveedor · CUIT», decisión 263). */
@@ -49,14 +55,27 @@ export function columnSortKind(column: FormRecordColumnResponse): SortKind {
   }
 }
 
-/** Celda «Cargó» (precisión 6 y decisión 206): sin insignia pegada al nombre. */
-export function formatRespondentCell(respondent: FormRecordRespondentResponse, t: TFunction): ReactNode {
+/** El nombre de quien respondió (precisión 6): el suyo, «Cliente» si es un cliente sin WhatsApp, o `null` si no hay dato. */
+function knownRespondentName(respondent: FormRecordRespondentResponse, t: TFunction): string | null {
   const trimmed = respondent.name?.trim();
   if (trimmed) return trimmed;
-  if (respondent.kind === "Contact") {
-    return t("forms:records.respondent.customerFallback");
-  }
-  return createElement("span", { className: "text-[var(--t3)]" }, t("forms:records.respondent.unknownPerson"));
+  return respondent.kind === "Contact" ? t("forms:records.respondent.customerFallback") : null;
+}
+
+/** Celda «Cargó» (precisión 6 y decisión 206): sin insignia pegada al nombre. */
+export function formatRespondentCell(respondent: FormRecordRespondentResponse, t: TFunction): ReactNode {
+  return knownRespondentName(respondent, t)
+    ?? createElement("span", { className: "text-[var(--t3)]" }, t("forms:records.respondent.unknownPerson"));
+}
+
+/** El nombre de quien respondió en una frase («La respondió Tomás Acosta…»): sin dato, «Persona sin información». */
+export function formatRespondentName(respondent: FormRecordRespondentResponse, t: TFunction): string {
+  return knownRespondentName(respondent, t) ?? t("forms:records.respondent.unknownPerson");
+}
+
+/** El canal de una respuesta: «WhatsApp» traducido; un canal que esta versión todavía no conoce, tal cual llega. */
+export function formatChannel(channel: string, t: TFunction): string {
+  return channel === "WhatsApp" ? t("forms:records.channels.WhatsApp") : channel;
 }
 
 /** Celda «Es cliente» (decisión 206): «Sí» si respondió un cliente y «—» si respondió un miembro. */
@@ -88,30 +107,27 @@ function formatSealedChoiceFieldText(field: FormRecordChoiceFieldResponse, forma
   }
 }
 
-function formatSubcolumnCell(
-  row: FormRecordRowResponse,
-  column: FormRecordColumnResponse,
-  format: FormatState,
-): ReactNode {
-  const catalogField = column.catalogField;
-  if (!catalogField) return createElement(EmptyValue);
-  const raw = row.values[column.fieldId];
-  if (!raw || !("choices" in raw) || raw.choices.length === 0) {
-    return createElement(EmptyValue);
-  }
-
+/**
+ * Lo que sellaron las opciones elegidas en un dato de catálogo (`key`, decisión 263), en el orden en que se eligieron y sin
+ * los vacíos. Una pregunta sin opciones elegidas, o que no es de elegir, no sella nada.
+ */
+export function sealedFieldValues(
+  value: FormRecordValueResponse | null | undefined,
+  key: string,
+): FormRecordChoiceFieldResponse[] {
+  if (!value || !("choices" in value)) return [];
   const matched: FormRecordChoiceFieldResponse[] = [];
-  for (const choice of raw.choices) {
-    const found = choice.fields.find((item) => item.key === catalogField.key);
+  for (const choice of value.choices) {
+    const found = choice.fields.find((item) => item.key === key);
     if (found && found.value !== "") {
       matched.push(found);
     }
   }
+  return matched;
+}
 
-  if (matched.length === 0) {
-    return createElement(EmptyValue);
-  }
-
+/** Los valores de un dato sellado como un solo dato (263): una fecha sola con su formato, y varios separados por coma. */
+export function formatSealedFieldValues(matched: readonly FormRecordChoiceFieldResponse[], format: FormatState): ReactNode {
   if (matched.length === 1 && matched[0]?.type === "Date") {
     return createElement(DateText, { value: String(matched[0].value), kind: "date" });
   }
@@ -121,6 +137,17 @@ function formatSubcolumnCell(
   }
 
   return matched.map((item) => formatSealedChoiceFieldText(item, format)).join(", ");
+}
+
+function formatSubcolumnCell(
+  row: FormRecordRowResponse,
+  column: FormRecordColumnResponse,
+  format: FormatState,
+): ReactNode {
+  const catalogField = column.catalogField;
+  if (!catalogField) return createElement(EmptyValue);
+  const matched = sealedFieldValues(row.values[column.fieldId], catalogField.key);
+  return matched.length === 0 ? createElement(EmptyValue) : formatSealedFieldValues(matched, format);
 }
 
 /**
@@ -158,7 +185,7 @@ export function formatRecordCell(
     if (format.isLoading) {
       return createElement(FormatLoading, { className: "inline-block text-right tabular-nums" });
     }
-    const text = format.formatDecimalText(padCanonicalDecimal(value.number, column.decimals));
+    const text = formatQuestionNumber(format, value.number, column.decimals);
     return createElement("span", { className: "inline-block text-right tabular-nums" }, text);
   }
 

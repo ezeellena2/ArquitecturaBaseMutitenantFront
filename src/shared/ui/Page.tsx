@@ -91,6 +91,8 @@ interface PageProps {
   bodyClassName?: string;
   /** En el teléfono, lo que dice debajo del título si no es el camino ni la organización (el correo de una persona). */
   phoneSubtitle?: ReactNode;
+  /** En el teléfono, lo que va al lado del título en la barra y no debajo («VIS-000126 Versión 4», M-FRM-Respuesta). */
+  phoneTitleAside?: ReactNode;
   /** En el teléfono, crear algo nuevo es un «+» flotante en lugar de la acción principal de la banda. */
   fab?: { label: string; onClick?: () => void; to?: string };
   /** En el teléfono: `padded` con margen de 20, `flush` para listas de borde a borde, `gray` para grupos de ajustes y
@@ -139,6 +141,7 @@ export function Page({
   children,
   bodyClassName = "flex flex-col gap-3.5 p-4 text-[0.8125rem] lg:px-6 lg:py-5",
   phoneSubtitle,
+  phoneTitleAside,
   fab,
   phoneBody = "padded",
 }: PageProps): ReactNode {
@@ -211,7 +214,7 @@ export function Page({
     // chat mide justo el alto del marco: el `main` no se desplaza, la barra queda arriba y la caja de escribir, abajo.
     return withTabs(<div className={cn("flex flex-col", phoneBody === "chat" ? "min-h-0 flex-1" : "min-h-full shrink-0",
       phoneBody === "gray" ? "bg-[var(--s2)]" : "bg-[var(--superficie)]")}>
-      <AppBar title={title} titleHelp={info} back={back} subtitle={titleAside ?? phoneSubtitle ?? status ?? chrome.subtitle ?? undefined}
+      <AppBar title={title} titleHelp={info} titleAside={phoneTitleAside} back={back} subtitle={titleAside ?? phoneSubtitle ?? status ?? chrome.subtitle ?? undefined}
         leading={<div ref={setLeadingTools} className="flex items-center empty:hidden" />}
         actions={<>
           <div ref={setTools} className="flex items-center" />

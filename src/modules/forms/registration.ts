@@ -72,8 +72,8 @@ export const catalogsPath = "/org/formularios/catalogos";
 const FormsPage = lazy(() => import("./pages/FormsPage").then((module) => ({ default: module.FormsPage })));
 const FormPage = lazy(() => import("./pages/FormPage").then((module) => ({ default: module.FormPage })));
 const FormRecordsPage = lazy(() => import("./pages/FormRecordsPage").then((module) => ({ default: module.FormRecordsPage })));
-const FormRecordFullPage = lazy(() => import("./pages/FormPage").then((module) => ({ default: module.FormRecordFullPlaceholderPage })));
-const FormDashboardPage = lazy(() => import("./pages/FormPage").then((module) => ({ default: module.FormDashboardPlaceholderPage })));
+const FormRecordFullPage = lazy(() => import("./pages/RecordFullPage").then((module) => ({ default: module.RecordFullPage })));
+const FormDashboardPage = lazy(() => import("./pages/FormRecordsPage").then((module) => ({ default: module.FormDashboardPage })));
 const CatalogsPage = lazy(() => import("./pages/CatalogsPage").then((module) => ({ default: module.CatalogsPage })));
 const CatalogEditorPage = lazy(() => import("./pages/CatalogEditorPage").then((module) => ({ default: module.CatalogEditorPage })));
 

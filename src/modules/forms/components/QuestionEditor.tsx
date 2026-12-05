@@ -26,9 +26,11 @@ import {
   applyQuestionKindChange,
   createEmptyQuestion,
   createEmptyTitle,
+  editorItemKey,
   nextEditorKey,
   questionTypeSummary,
   toQuestionInput,
+  withIdsAssignedSince,
   type FormChoiceDraft,
   type FormEditorItem,
   type FormQuestionDraft,
@@ -75,10 +77,6 @@ interface PendingTypeChange {
   readonly inSheet: boolean;
 }
 
-function itemKeyOf(item: FormEditorItem): string {
-  return item.itemKind === "question" ? item.question.localKey : item.title.localKey;
-}
-
 function itemDisplayName(item: FormEditorItem, t: (key: string) => string): string {
   if (item.itemKind === "title") {
     return item.title.text.trim() || t("forms:formEditor.questions.untitledSection");
@@ -109,7 +107,7 @@ function resolveRowIssueView(
   t: (key: string) => string,
 ) {
   const { item, qIdx, tIdx } = entry;
-  const key = itemKeyOf(item);
+  const key = editorItemKey(item);
   const name = itemDisplayName(item, t);
   const itemLocalErr = item.itemKind === "question" ? localErrors[key] : undefined;
   const itemServerErrs =
@@ -587,7 +585,8 @@ export function QuestionEditor({
 
   const [openKey, setOpenKey] = useState<string | null>(null);
   const [seenRound, setSeenRound] = useState(0);
-  const [sheetDraft, setSheetDraft] = useState<{ item: FormEditorItem; isNew: boolean } | null>(null);
+  // `opened`: la pregunta o el título como estaba al abrir la hoja, para aplicar lo editado sobre el de ahora al tocar «Listo».
+  const [sheetDraft, setSheetDraft] = useState<{ item: FormEditorItem; isNew: boolean; opened?: FormEditorItem } | null>(null);
   const [removingQuestionKey, setRemovingQuestionKey] = useState<string | null>(null);
   const [pendingTypeChange, setPendingTypeChange] = useState<PendingTypeChange | null>(null);
   const restoreSheetFocus = useRestoreFocusOnClose(sheetDraft !== null);
@@ -595,8 +594,8 @@ export function QuestionEditor({
   if (openRequest && openRequest.round !== seenRound) {
     setSeenRound(openRequest.round);
     if (phone) {
-      const match = items.find((item) => itemKeyOf(item) === openRequest.key);
-      if (match) setSheetDraft({ item: match, isNew: false });
+      const match = items.find((item) => editorItemKey(item) === openRequest.key);
+      if (match) setSheetDraft({ item: match, isNew: false, opened: match });
     } else {
       setOpenKey(openRequest.key);
     }
@@ -623,7 +622,7 @@ export function QuestionEditor({
   const indexed = indexEditorItems(items);
 
   const updateItemByKey = (key: string, updater: (current: FormEditorItem) => FormEditorItem) => {
-    onChange(items.map((current) => (itemKeyOf(current) === key ? updater(current) : current)));
+    onChange(items.map((current) => (editorItemKey(current) === key ? updater(current) : current)));
   };
 
   const moveItem = (listIndex: number, delta: -1 | 1) => {
@@ -693,7 +692,7 @@ export function QuestionEditor({
 
   const confirmRemoveQuestion = () => {
     if (!removingQuestionKey) return;
-    onChange(items.filter((item) => itemKeyOf(item) !== removingQuestionKey));
+    onChange(items.filter((item) => editorItemKey(item) !== removingQuestionKey));
     if (openKey === removingQuestionKey) setOpenKey(null);
     setRemovingQuestionKey(null);
   };
@@ -703,8 +702,8 @@ export function QuestionEditor({
     if (sheetDraft.isNew) {
       onChange([...items, sheetDraft.item]);
     } else {
-      const targetKey = itemKeyOf(sheetDraft.item);
-      updateItemByKey(targetKey, () => sheetDraft.item);
+      // Sobre el de ahora, no sobre la copia de cuando se abrió: un guardado pudo asignarle ids mientras tanto.
+      updateItemByKey(editorItemKey(sheetDraft.item), (latest) => withIdsAssignedSince(sheetDraft.item, sheetDraft.opened, latest));
     }
     setSheetDraft(null);
   };
@@ -869,7 +868,7 @@ export function QuestionEditor({
                           canMoveDown={listIndex < items.length - 1}
                           onMoveUp={() => moveItem(listIndex, -1)}
                           onMoveDown={() => moveItem(listIndex, 1)}
-                          onEditOrView={() => setSheetDraft({ item, isNew: false })}
+                          onEditOrView={() => setSheetDraft({ item, isNew: false, opened: item })}
                           onRemove={() => onChange(items.filter((_, i) => i !== listIndex))}
                         />
                       </div>
@@ -909,7 +908,7 @@ export function QuestionEditor({
                         canMoveDown={listIndex < items.length - 1}
                         onMoveUp={() => moveItem(listIndex, -1)}
                         onMoveDown={() => moveItem(listIndex, 1)}
-                        onEditOrView={() => setSheetDraft({ item, isNew: false })}
+                        onEditOrView={() => setSheetDraft({ item, isNew: false, opened: item })}
                         onRemove={() => setRemovingQuestionKey(key)}
                       />
                     </div>

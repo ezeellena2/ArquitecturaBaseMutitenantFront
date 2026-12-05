@@ -69,7 +69,21 @@
     "phoneSummaryEmpty": "No responses",
     "export": {
       "button": "Export to Excel",
-      "emptyReason": "There are no responses to export yet."
+      "emptyReason": "There are no responses to export yet.",
+      "title": "Export responses to Excel",
+      "records": "Responses",
+      "filters": "Filters",
+      "noFilters": "None",
+      "columns": "Columns",
+      "columnsHelp": "No., received, who submitted it, channel, companies and the questions of every version, with all their fields.",
+      "allColumns": "All questions",
+      "visibleColumns": "Only the visible ones",
+      "allVisibleReason": "All the columns are showing.",
+      "file": "File",
+      "exporting": "Exporting…",
+      "waitReason": "Wait for the export to finish.",
+      "tooManyReason": "The limit is {{max}} responses. Narrow the table filters.",
+      "downloaded": "Downloaded “{{file}}”."
     },
     "columns": {
       "number": "No.",
@@ -124,9 +138,120 @@
     },
     "paginationLabel": "Responses pagination"
   },
+  "dashboard": {
+    "addChart": "Add chart",
+    "reset": "Back to automatic",
+    "groupBy": "Group by",
+    "groupByValue": "Group by: {{period}}",
+    "periods": {
+      "Day": "Day",
+      "Week": "Week",
+      "Month": "Month"
+    },
+    "kpi": {
+      "received": "Responses",
+      "sum": "Total",
+      "average": "Average",
+      "min": "Minimum",
+      "max": "Maximum"
+    },
+    "received": {
+      "title": {
+        "Day": "How many arrived, by day",
+        "Week": "How many arrived, by week",
+        "Month": "How many arrived, by month"
+      },
+      "subtitle": "From all responses"
+    },
+    "number": {
+      "title": {
+        "Day": "{{label}}, by day",
+        "Week": "{{label}}, by week",
+        "Month": "{{label}}, by month"
+      },
+      "subtitle": "From the question {{label}} · total"
+    },
+    "choice": {
+      "count": "How many times each option came up",
+      "countFromCatalog": "From the catalog {{catalog}} · how many times each option came up",
+      "multi": "Each option chosen, in each response",
+      "multiFromCatalog": "From the catalog {{catalog}} · each option chosen, in each response",
+      "sum": "Total of {{field}} for each option",
+      "sumFromCatalog": "From the catalog {{catalog}} · total of {{field}} for each option"
+    },
+    "respondents": {
+      "title": "Submitted by",
+      "count": "Count per person",
+      "sum": "Total of {{field}} per person"
+    },
+    "others": "Others",
+    "actions": {
+      "menu": "{{title}} actions",
+      "countByCount": "Count: number of responses",
+      "countBySum": "Count: total of {{field}}",
+      "chosen": "{{label}} (selected)",
+      "showTable": "Show as table",
+      "showChart": "Show as chart",
+      "hide": "Remove from dashboard"
+    },
+    "table": {
+      "option": "Option",
+      "person": "Person",
+      "count": "Responses",
+      "share": "%",
+      "total": "Total",
+      "sum": "Total of {{field}}"
+    },
+    "empty": {
+      "all": "No responses yet",
+      "filtered": "No responses match these filters"
+    },
+    "loadError": "We couldn't load the dashboard."
+  },
   "recordDetail": {
     "screen": "Response",
-    "backToRecords": "Back to Responses"
+    "dialogLabel": "Response {{number}}",
+    "backToRecords": "Back to responses",
+    "backToGrid": "Back to spreadsheet",
+    "defaultZone": "Details",
+    "answeredSummary": "{{answered}} of {{total}} answered",
+    "collapseZone": "Collapse {{zone}}",
+    "expandZone": "Expand {{zone}}",
+    "answeredBy": "Answered by {{person}} via {{channel}} on {{at}}",
+    "openFull": "Open full screen",
+    "openConversation": "Open conversation",
+    "previous": "Previous response",
+    "previousTooltip": "Previous (↑)",
+    "next": "Next response",
+    "nextTooltip": "Next (↓)",
+    "closeTooltip": "Close (Esc)",
+    "version": "Version {{n}}",
+    "position": "{{position}} of {{total}}",
+    "notFound": "We couldn't find this response.",
+    "loadError": "We couldn't load the response.",
+    "navigationError": "We couldn't load the previous and next responses.",
+    "tabsLabel": "Response sections",
+    "tabs": {
+      "response": "Response",
+      "activity": "Activity"
+    },
+    "activity": {
+      "title": "Activity",
+      "momentReceipt": "On receipt",
+      "sent": "Sent",
+      "answered": "Answered",
+      "statusDone": "Done",
+      "columns": {
+        "date": "Date",
+        "time": "Time",
+        "what": "What happened",
+        "who": "Who",
+        "channel": "Channel",
+        "detail": "Detail",
+        "status": "Status",
+        "actions": "Actions"
+      }
+    }
   },
   "formEditor": {
     "section": "The form",

@@ -232,7 +232,10 @@ describe("Formularios (FRM-Formularios y M-FRM-Formularios)", () => {
     await user.click(await screen.findByRole("link", { name: "Entrega de pedido" }));
 
     expect(router.state.location.pathname).toBe(`${listPath}/f-entrega`);
-    expect(await screen.findByRole("heading", { level: 1, name: "Entrega de pedido" })).toBeVisible();
+    // Mientras lee la ficha, el esqueleto ya lleva el encabezado con el nombre del listado; con la ficha leída, el editor
+    // dibuja el suyo y el del esqueleto sale del documento. Se espera el editor y se busca el encabezado de nuevo.
+    expect(await screen.findByRole("textbox", { name: /^Nombre/ })).toHaveValue("Entrega de pedido");
+    await waitFor(() => expect(screen.getByRole("heading", { level: 1, name: "Entrega de pedido" })).toBeVisible());
     expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
   });
 

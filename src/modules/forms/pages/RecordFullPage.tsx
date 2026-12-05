@@ -1,0 +1,203 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
+import { Link, useLocation, useNavigate, useParams } from "react-router";
+import { ApiError } from "@/shared/api/ApiError";
+import { apiErrorMessage, isNotFoundError } from "@/shared/api/errorMessage";
+import { useFormat } from "@/shared/format/useFormat";
+import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
+import { cn } from "@/shared/lib/utils";
+import type { ModuleContentProps } from "@/shared/modules/types";
+import { useAppChrome } from "@/shared/ui/app/AppChrome";
+import { Button } from "@/shared/ui/button";
+import { EmptyState } from "@/shared/ui/EmptyState";
+import { Page } from "@/shared/ui/Page";
+import { fetchFormRecordColumns, formRecordColumnsQueryKey } from "../api/records";
+import type { FormRecordColumnResponse } from "../api/types";
+import { RecordActivitySection } from "../components/records/RecordActivity";
+import { RecordForm, RecordLoadingBars } from "../components/records/RecordForm";
+import { RecordNavButtons, RecordNavError } from "../components/records/RecordNavigation";
+import { useRecordReading } from "../hooks/useRecordReading";
+import { cachedFormSummary } from "../lib/formTabs";
+import {
+  buildFormRecordFilters,
+  clearFormRecordState,
+  readRecordLinkState,
+  recordFullHref,
+  recordLinkState,
+  recordScopeKey,
+  recordsReturnHref,
+  rememberRecordReturn,
+  toApiRecordSort,
+  useFormRecordViewState,
+} from "../lib/recordFilters";
+import { recordAnsweredLine, recordConversationHref } from "../lib/recordForm";
+
+const emptyColumns: readonly FormRecordColumnResponse[] = [];
+
+/** Otro formulario en la misma ruta arranca de cero, como la planilla. */
+export function RecordFullPage({ me }: ModuleContentProps) {
+  const { id = "" } = useParams();
+  return <RecordFullView key={id} me={me} formId={id} />;
+}
+
+/**
+ * Una respuesta en su pantalla (163, 263 y 267; tableros FRM-Respuesta-Completa y M-FRM-Respuesta), la de un enlace
+ * compartido y la del teléfono, que no tiene vista rápida:
+ * - En la banda, el número con su versión, la línea gris de quién y cuándo y, a la derecha, «Abrir conversación» (solo con
+ *   la conversación, en su bandeja), la posición y ↑ ↓; en el teléfono, ese renglón queda fijo debajo de la barra.
+ * - Debajo, las zonas a todo el ancho y «Actividad», abierta: en la compu, la tabla de ocho columnas; en el teléfono, recuadros.
+ * - Desde la planilla (la marca va en la navegación, no en la dirección) usa sus filtros y su orden; una entrada directa
+ *   usa solo lo público de la dirección y deja la planilla sin filtros privados.
+ * - «Volver a las respuestas» lleva a la planilla con su orden, en la página de la respuesta que se estaba leyendo, y
+ *   enfoca su fila. ↑ ↓ reemplazan la dirección: «Volver» no pasa por cada respuesta leída.
+ */
+function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"]; readonly formId: string }) {
+  const { recordId = "" } = useParams();
+  const { t } = useTranslation(["forms", "common"]);
+  const format = useFormat();
+  const { phone } = useAppChrome();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const queryClient = useQueryClient();
+  const scopeKey = recordScopeKey(me);
+  const view = useFormRecordViewState(scopeKey, formId);
+  const linkState = readRecordLinkState(location.state);
+  const [directEntry] = useState(!linkState.fromRecords);
+
+  // Las columnas traducen el orden de la dirección (`field:<id>`) al del contrato y dan el nombre del formulario.
+  const columnsQuery = useQuery({
+    queryKey: formRecordColumnsQueryKey(formId),
+    queryFn: ({ signal }) => fetchFormRecordColumns(formId, signal),
+    enabled: Boolean(formId),
+    meta: { silent: true, blocksView: true },
+  });
+  const columns = columnsQuery.data?.columns ?? emptyColumns;
+  const apiSort = useMemo(() => toApiRecordSort(view.sort, columns), [view.sort, columns]);
+  const publicFilters = useMemo(() => buildFormRecordFilters({
+    debouncedSearch: "", companies: [], respondents: [], versions: view.versions, received: null, conditions: [],
+  }), [view.versions]);
+
+  const reading = useRecordReading({
+    scopeKey,
+    formId,
+    recordId,
+    apiSort,
+    apiFilters: directEntry ? publicFilters : view.apiFilters,
+    // Alcanzan las columnas ya leídas: una relectura de fondo que falla no apaga ↑ ↓.
+    navigationReady: columnsQuery.data !== undefined,
+  });
+  const { detail, navigation } = reading;
+
+  // Una entrada directa no hereda la búsqueda, las personas ni las condiciones que quedaron en memoria: al volver, la
+  // planilla muestra lo mismo que recorren ↑ ↓.
+  useEffect(() => {
+    if (directEntry) clearFormRecordState(scopeKey, formId);
+  }, [directEntry, scopeKey, formId]);
+
+  const position = navigation?.position;
+  useEffect(() => {
+    if (detail && position !== undefined) rememberRecordReturn(scopeKey, formId, detail.id, position);
+  }, [scopeKey, formId, detail, position]);
+
+  const formName = columnsQuery.data?.formName ?? cachedFormSummary(queryClient, formId).name;
+  const forbidden = reading.forbidden || (columnsQuery.error instanceof ApiError && columnsQuery.error.status === 403);
+  useBreadcrumbLeaf(forbidden ? undefined : formName);
+
+  const goTo = useCallback((nextId: string) => {
+    void navigate(recordFullHref(formId, nextId, location.search), { replace: true, state: directEntry ? undefined : recordLinkState() });
+  }, [navigate, formId, location.search, directEntry]);
+
+  if (forbidden) return null;
+
+  const back = { to: recordsReturnHref(formId, location.search), label: t("forms:recordDetail.backToRecords") };
+
+  if (reading.notFound || isNotFoundError(columnsQuery.error)) {
+    return (
+      <Page title={phone ? t("forms:recordDetail.screen") : formName ?? t("forms:recordDetail.screen")} phoneSubtitle={formName}
+        backTo={back}>
+        <div className="flex flex-1 flex-col items-center justify-center gap-3 px-5 py-12 text-center">
+          <strong className="text-[0.9375rem] font-semibold text-[var(--t1)]">{t("forms:recordDetail.notFound")}</strong>
+          <Button variant="outline" asChild className={phone ? "h-11" : undefined}>
+            <Link to={back.to}>{back.label}</Link>
+          </Button>
+        </div>
+      </Page>
+    );
+  }
+
+  const number = detail?.displayNumber ?? linkState.number;
+  const version = detail
+    ? <span className={cn("shrink-0 font-medium whitespace-nowrap text-[var(--t2)]", phone ? "text-[0.84375rem]" : "text-[0.8125rem]")}>
+      {t("forms:recordDetail.version", { n: format.formatInteger(detail.versionNumber) })}
+    </span>
+    : null;
+  const answeredLine = detail ? recordAnsweredLine(detail, t, format) : null;
+  const chatHref = detail ? recordConversationHref(detail.conversationId, detail.conversationInbox) : null;
+  const positionText = navigation
+    ? t("forms:recordDetail.position", { position: format.formatInteger(navigation.position), total: format.formatInteger(navigation.total) })
+    : null;
+  const conversation = chatHref
+    ? <Button variant="outline" asChild className={phone ? "ml-auto h-10" : undefined}><Link to={chatHref}>{t("forms:recordDetail.openConversation")}</Link></Button>
+    : null;
+  // Sin las columnas no se puede ubicar la respuesta: el aviso de ↑ ↓ las vuelve a pedir. Un 403 o un 404 ya cambiaron la
+  // pantalla más arriba.
+  const columnsError = detail && columnsQuery.data === undefined ? columnsQuery.error : null;
+  const arrows = <>
+    {columnsError ? <RecordNavError error={columnsError} onRetry={() => { void columnsQuery.refetch(); }} />
+      : reading.navigationError ? <RecordNavError error={reading.navigationError} onRetry={reading.retryNavigation} /> : null}
+    <RecordNavButtons previousId={reading.previousId} nextId={reading.nextId} onSelect={goTo} touch={phone} />
+  </>;
+
+  let body: ReactNode;
+  if (detail) {
+    body = phone ? <>
+      <div className="flex flex-col gap-2.5 px-4 pt-3"><RecordForm detail={detail} /></div>
+      <div className="px-4 pt-5 pb-6"><RecordActivitySection detail={detail} /></div>
+    </> : <>
+      <RecordForm detail={detail} />
+      <RecordActivitySection detail={detail} />
+    </>;
+  } else if (reading.loadError) {
+    body = <EmptyState framed={!phone} title={t("forms:recordDetail.loadError")} description={apiErrorMessage(reading.loadError, t)}
+      action={<Button type="button" variant="outline" onClick={reading.retry}>{t("common:actions.retry")}</Button>} />;
+  } else {
+    body = phone
+      ? <RecordLoadingBars className="px-5 py-5" />
+      : <div className="rounded-[0.75rem] border border-[var(--borde)] bg-[var(--superficie)] p-4"><RecordLoadingBars /></div>;
+  }
+
+  if (phone) {
+    return (
+      <Page title={number ?? t("forms:recordDetail.screen")} phoneTitleAside={version} phoneSubtitle={false} backTo={back} phoneBody="flush">
+        {/* M-FRM-Respuesta (.tr-sub y .tr-nav): debajo de la barra, quién y cuándo, y el renglón de la posición, ↑ ↓ y la
+            conversación, fijos mientras se lee. */}
+        <div className="sticky top-[calc(3.75rem+env(safe-area-inset-top))] z-10 border-b border-[var(--borde)] bg-[var(--superficie)]">
+          {answeredLine ? <p className="pr-4 pb-2.5 pl-13 text-[0.84375rem] text-[var(--t2)]">{answeredLine}</p> : null}
+          <div className="flex min-h-14 items-center gap-2 px-4 py-2">
+            {positionText ? <span className="mr-1 text-[0.875rem] whitespace-nowrap text-[var(--t2)] tabular-nums">{positionText}</span> : null}
+            {arrows}
+            {conversation}
+          </div>
+        </div>
+        {body}
+      </Page>
+    );
+  }
+
+  return (
+    <Page
+      title={number ?? t("forms:recordDetail.screen")}
+      titleAside={version}
+      status={answeredLine}
+      backTo={back}
+      actions={<>
+        {conversation}
+        {positionText ? <span className="px-1 text-[0.8125rem] whitespace-nowrap text-[var(--t2)] tabular-nums">{positionText}</span> : null}
+        <span className="flex items-center gap-1">{arrows}</span>
+      </>}
+    >
+      {body}
+    </Page>
+  );
+}

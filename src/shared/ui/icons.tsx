@@ -262,6 +262,26 @@ export function ChevronRightIcon(props: IconProps) {
   );
 }
 
+/// ↑ y ↓ de una ficha que se recorre en orden (tableros FRM-Respuesta, FRM-Respuesta-Completa y M-FRM-Respuesta, .nv):
+/// la respuesta anterior y la siguiente, con trazo 2.
+export function ArrowPreviousIcon(props: IconProps) {
+  return <Icon {...props}><path d="m6 15 6-6 6 6" /></Icon>;
+}
+
+export function ArrowNextIcon(props: IconProps) {
+  return <Icon {...props}><path d="m6 9 6 6 6-6" /></Icon>;
+}
+
+/// «Abrir en pantalla completa» (tablero FRM-Respuesta, .ib): las dos flechas hacia las esquinas.
+export function MaximizeIcon(props: IconProps) {
+  return <Icon {...props}><path d="M14 4h6v6" /><path d="m20 4-7 7" /><path d="M10 20H4v-6" /><path d="m4 20 7-7" /></Icon>;
+}
+
+/// «Abrir conversación» (tablero FRM-Respuesta, .ib): el globo de un chat.
+export function ConversationIcon(props: IconProps) {
+  return <Icon {...props}><path d="M5 5h14v10H9l-4 4z" /></Icon>;
+}
+
 /// La flecha de los desplegables (tableros: .fb-sel, .sel, el menú de la cuenta): chica, con trazo 2 a 14 px.
 export function ChevronDownIcon(props: IconProps) {
   return (

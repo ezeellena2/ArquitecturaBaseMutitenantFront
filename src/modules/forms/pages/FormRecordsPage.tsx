@@ -1,7 +1,7 @@
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useLocation, useNavigate, useParams } from "react-router";
+import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router";
 import { ApiError } from "@/shared/api/ApiError";
 import { publishAccessError } from "@/shared/api/accessErrorStore";
 import { apiErrorMessage, isNotFoundError } from "@/shared/api/errorMessage";
@@ -16,7 +16,7 @@ import { ListCard, type ListCardField } from "@/shared/ui/app/ListRow";
 import { Button } from "@/shared/ui/button";
 import { ColumnsMenu } from "@/shared/ui/ColumnsMenu";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
-import { FilterBar, type FilterBarFilter } from "@/shared/ui/FilterBar";
+import { FilterBar, type FilterBarFilter, type FilterBarSort } from "@/shared/ui/FilterBar";
 import { DateText } from "@/shared/ui/format/DateText";
 import { FormSkeleton } from "@/shared/ui/FormSkeleton";
 import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
@@ -41,7 +41,10 @@ import type {
   FormRecordRowResponse,
   SearchFormRecordsRequest,
 } from "../api/types";
+import { ExportDialog } from "../components/records/ExportDialog";
+import { FormDashboard } from "../components/records/FormDashboard";
 import { RecordFiltersMenu, RecordPhoneFilters } from "../components/records/RecordFiltersMenu";
+import { QuickView } from "../components/records/QuickView";
 import { cachedFormSummary, createFormTabs, formTabPath, type FormTabKey } from "../lib/formTabs";
 import {
   ALL_FILTER_OPTION,
@@ -52,6 +55,8 @@ import {
   filterableQuestionColumns,
   knownCompanyKey,
   quickViewHref,
+  recordFullHref,
+  recordLinkState,
   recordScopeKey,
   toApiRecordSort,
   useFormRecordViewState,
@@ -59,6 +64,7 @@ import {
 import {
   columnHeaderLabel,
   columnSortKind,
+  formatChannel,
   formatCompaniesCell,
   formatCustomerCell,
   formatRecordCell,
@@ -73,13 +79,18 @@ export function FormRecordsPage({ me }: ModuleContentProps) {
   return <FormRecordsShell me={me} activeTab="records" />;
 }
 
+/** «Tablero» (`/org/formularios/:id/tablero`, F8): la misma pantalla, con los filtros de la planilla y su tablero. */
+export function FormDashboardPage({ me }: ModuleContentProps) {
+  return <FormRecordsShell me={me} activeTab="dashboard" />;
+}
+
 interface FormRecordsShellProps {
   me: ModuleContentProps["me"];
   activeTab: "records" | "dashboard";
 }
 
 /** Otro formulario en la misma ruta arranca de cero: sin las filas del anterior ni la búsqueda que esperaba su turno. */
-export function FormRecordsShell(props: FormRecordsShellProps) {
+function FormRecordsShell(props: FormRecordsShellProps) {
   const { id = "" } = useParams();
   return <FormRecordsView key={id} {...props} />;
 }
@@ -104,6 +115,7 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
 
   const canReadFormsFlag = canReadForms(me);
   const canReadRecordsFlag = canReadFormRecords(me);
+  const canExport = me.effectivePermissions.organization.includes("formrecords.export");
   const back = { to: formsPath, label: t("forms:form.backToList") };
   const cached = cachedFormSummary(queryClient, id);
 
@@ -117,6 +129,8 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
   const dynamicColumns = columnsQuery.data?.columns ?? emptyColumns;
   const activeVersionNumber = columnsQuery.data?.activeVersionNumber ?? null;
   const [filtersMenuOpen, setFiltersMenuOpen] = useState(false);
+  // «Exportar a Excel» abierto, con a quién vuelve el foco: el ⋮ de la banda en el teléfono, que se va con su hoja.
+  const [exportOpener, setExportOpener] = useState<{ readonly returnFocusTo: HTMLElement | null } | null>(null);
 
   const facetsTotalQuery = useQuery({
     queryKey: formRecordFacetsQueryKey(id, { dimensions: [] }),
@@ -144,7 +158,8 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
   const facetsQuery = useQuery({
     queryKey: formRecordFacetsQueryKey(id, facetsRequest),
     queryFn: ({ signal }) => fetchFormRecordFacets(id, facetsRequest, signal),
-    enabled: Boolean(id) && activeVersionNumber != null && activeTab === "records",
+    // «Empresa» y «Filtros» son los mismos en la planilla y en el tablero.
+    enabled: Boolean(id) && activeVersionNumber != null,
     placeholderData: keepPreviousData,
     meta: { silent: true },
   });
@@ -162,7 +177,7 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
   );
   const companyResourceQuery = useResourceOptions(
     companyResource,
-    Boolean(id) && activeVersionNumber != null && activeTab === "records" && useCompanyRemote,
+    Boolean(id) && activeVersionNumber != null && useCompanyRemote,
   );
 
   const apiSort = useMemo(
@@ -248,8 +263,28 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
 
   useBreadcrumbLeaf(forbiddenError ? undefined : columnsQuery.data?.formName ?? cached.name);
 
+  const { setQuickViewRecordId } = view;
+  const closeQuickView = useCallback(() => setQuickViewRecordId(null), [setQuickViewRecordId]);
+
+  // «Volver» desde la pantalla completa: enfoca la fila de la respuesta que se estaba leyendo cuando llega su página y la
+  // tabla deja de releer (mientras relee, la tabla queda inerte y no toma el foco). En el teléfono, la tarjeta que la abre.
+  const { focusedRecordId, clearFocusedRecord } = view;
+  const rowsSettled = settledPage !== undefined && !searchQuery.isFetching;
+  useEffect(() => {
+    if (!focusedRecordId || !rowsSettled) return;
+    const row = document.querySelector<HTMLElement>(`[data-record-link="${CSS.escape(focusedRecordId)}"]`)
+      ?? document.querySelector<HTMLElement>(`a[href^="${CSS.escape(formRecordFullPath(id, focusedRecordId))}"]`);
+    row?.focus();
+    clearFocusedRecord();
+  }, [focusedRecordId, rowsSettled, id, clearFocusedRecord]);
+
   if (forbiddenError) {
     return null;
+  }
+
+  // M-FRM-Respuestas: en el teléfono no hay vista rápida; un enlace con `?respuesta=` abre la respuesta en su pantalla.
+  if (phone && view.quickViewRecordId) {
+    return <Navigate replace to={recordFullHref(id, view.quickViewRecordId, location.search)} state={recordLinkState()} />;
   }
 
   if (!id || (!columnsQuery.isPending && !columnsQuery.data && isNotFoundError(columnsQuery.error))) {
@@ -295,29 +330,140 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
     void navigate(`${formTabPath(id, next)}${next === "design" ? "" : view.publicSearch}`);
   };
 
+  const hasLongTextSearch = columnsQuery.data.searchLabels.length > 0;
+  const formName = columnsQuery.data.formName;
+  const versions = columnsQuery.data.versions;
+
+  const rawCompanyOptions = useCompanyRemote ? companyResourceQuery.items : (companyFacet?.options ?? []);
+  const companyOptions = [
+    { value: ALL_FILTER_OPTION, label: t("forms:records.filters.allCompanies") },
+    ...rawCompanyOptions.map((opt) => ({
+      value: opt.value,
+      label: opt.value === "none" ? opt.label || t("forms:records.filters.noCompany") : opt.label,
+    })),
+  ];
+  const selectedCompany = view.companies[0] ?? "";
+  const selectedCompanyLabel = selectedCompany
+    ? view.knownItems[knownCompanyKey(selectedCompany)]
+      ?? companyResourceQuery.knownItems.find((item) => item.value === selectedCompany)?.label
+    : undefined;
+
+  const companyFilter: FilterBarFilter = {
+    key: "company",
+    label: t("forms:records.filters.company"),
+    menuLabel: t("forms:records.filters.companyMenu"),
+    value: selectedCompany,
+    active: selectedCompany !== "",
+    options: companyOptions,
+    remote: useCompanyRemote ? companyResourceQuery.remote : undefined,
+    selectedLabel: selectedCompanyLabel,
+    onChange: (next) => {
+      if (!next || next === ALL_FILTER_OPTION) {
+        view.setCompanies([]);
+        return;
+      }
+      const chosenLabel =
+        companyOptions.find((opt) => opt.value === next)?.label
+        ?? companyResourceQuery.knownItems.find((item) => item.value === next)?.label;
+      view.setCompanies([next], chosenLabel ? { [knownCompanyKey(next)]: chosenLabel } : undefined);
+    },
+  };
+
+  const filterDimensions = buildRecordFilterDimensions(dynamicColumns, view, t);
+  const extraChips = buildRecordFilterChips({
+    columns: dynamicColumns,
+    view,
+    facetsMap,
+    format,
+    t,
+  });
+
+  // La barra de filtros es la misma en las dos pestañas (estado del módulo por formulario): la planilla suma «Columnas» y
+  // «Ordenar por», y el tablero, «Día | Semana | Mes».
+  const renderFilterBar = ({ trailing, sort }: { trailing?: ReactNode; sort?: FilterBarSort }) => (
+    <FilterBar
+      label={t("forms:records.filters.label")}
+      searchLabel={hasLongTextSearch ? t("forms:records.filters.search") : undefined}
+      searchValue={view.search}
+      onSearchChange={hasLongTextSearch ? view.setSearch : undefined}
+      searchMaxLength={maxSearchLength}
+      phoneTools={hasLongTextSearch ? "search-and-filter" : "filter"}
+      screen={formName}
+      filters={[companyFilter]}
+      extraFilters={!phone ? (
+        <RecordFiltersMenu
+          formId={id}
+          dimensions={filterDimensions}
+          versions={versions}
+          facetsMap={facetsMap}
+          facetsError={facetsQuery.isError}
+          view={view}
+          onOpenChange={setFiltersMenuOpen}
+        />
+      ) : undefined}
+      phoneFiltersContent={(
+        <RecordPhoneFilters
+          formId={id}
+          dimensions={filterDimensions}
+          versions={versions}
+          facetsMap={facetsMap}
+          facetsError={facetsQuery.isError}
+          view={view}
+          onOpenChange={setFiltersMenuOpen}
+        />
+      )}
+      extraChips={extraChips}
+      hasExtraFilters={extraChips.length > 0}
+      clearLabel={t("common:actions.clear")}
+      onClear={view.clearAllFilters}
+      trailing={trailing}
+      sort={sort}
+    />
+  );
+
+  // La bajada del teléfono: cuántas hay, cuántas de cuántas con filtros, o «Sin respuestas».
+  const phoneSummary = (emptyForm: boolean, shown: number | null) => emptyForm
+    ? t("forms:records.phoneSummaryEmpty")
+    : view.hasAnyActiveFilter && shown != null && unfilteredTotal != null
+      ? t("forms:records.phoneSummaryFiltered", {
+          shown: format.formatInteger(shown),
+          total: format.formatInteger(unfilteredTotal),
+        })
+      : unfilteredTotal != null
+        ? t("forms:records.phoneSummaryTotal", { count: unfilteredTotal, n: format.formatInteger(unfilteredTotal) })
+        : undefined;
+
+  const tabsAccess = {
+    canReadForms: canReadFormsFlag,
+    canReadRecords: canReadRecordsFlag,
+    hasPublishedVersion: true,
+    recordCount: unfilteredTotal,
+  };
+  const bandStatus = t("forms:records.bandStatus", { n: format.formatInteger(activeVersionNumber) });
+
   if (activeTab === "dashboard") {
     return (
-      <Page
-        title={columnsQuery.data.formName}
-        backTo={back}
-        status={t("forms:records.bandStatus", { n: format.formatInteger(activeVersionNumber) })}
-        tabs={createFormTabs(
-          t,
-          "dashboard",
-          handleTabChange,
-          { records: null, dashboard: null, design: null },
-          {
-            canReadForms: canReadFormsFlag,
-            canReadRecords: canReadRecordsFlag,
-            hasPublishedVersion: true,
-            recordCount: unfilteredTotal,
-          },
+      <FormDashboard
+        formId={id}
+        filters={view.apiFilters}
+        filtered={view.hasAnyActiveFilter}
+        onClearFilters={view.clearAllFilters}
+        toolbar={(trailing) => renderFilterBar({ trailing })}
+        frame={({ content, actions, total }) => (
+          <Page
+            title={formName}
+            backTo={back}
+            status={bandStatus}
+            phoneSubtitle={phoneSummary(!view.hasAnyActiveFilter && total === 0, total)}
+            phoneBody="gray"
+            actions={actions}
+            tabs={createFormTabs(t, "dashboard", handleTabChange, { records: null, dashboard: content, design: null }, tabsAccess)}
+          />
         )}
       />
     );
   }
 
-  const hasLongTextSearch = columnsQuery.data.searchLabels.length > 0;
   const hasCustomerOnPage = rows.some((row) => row.respondent.kind === "Contact");
 
   // Precisión 1: N° no se oculta; las fijas que se ocultan son submittedAtUtc, respondent, channel y companies.
@@ -351,6 +497,7 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
       cell: (row) => (
         <Link
           to={quickViewHref(id, row.id, location.search)}
+          data-record-link={row.id}
           className="font-semibold tabular-nums text-[var(--t1)] hover:underline"
         >
           {row.displayNumber}
@@ -394,8 +541,7 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
           type: "custom" as const,
           minWidth: "6.5rem",
           sortable: true,
-          cell: (row: FormRecordRowResponse) =>
-            row.channel === "WhatsApp" ? t("forms:records.channels.WhatsApp") : row.channel,
+          cell: (row: FormRecordRowResponse) => formatChannel(row.channel, t),
         }]
       : []),
     ...(isFixedVisible("companies")
@@ -459,7 +605,8 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
     ];
     return (
       <ListCard
-        to={formRecordFullPath(id, row.id)}
+        to={recordFullHref(id, row.id, location.search)}
+        state={recordLinkState(row.displayNumber)}
         title={row.displayNumber}
         fields={fields}
       />
@@ -502,115 +649,43 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
         }
       : undefined;
 
-  const phoneSubtitle = isTrulyEmptyForm
-    ? t("forms:records.phoneSummaryEmpty")
-    : view.hasAnyActiveFilter && filteredTotal != null && unfilteredTotal != null
-      ? t("forms:records.phoneSummaryFiltered", {
-          shown: format.formatInteger(filteredTotal),
-          total: format.formatInteger(unfilteredTotal),
-        })
-      : unfilteredTotal != null
-        ? t("forms:records.phoneSummaryTotal", { count: unfilteredTotal, n: format.formatInteger(unfilteredTotal) })
-        : undefined;
+  // 43: sin respuestas, «Exportar a Excel» queda grisado con su motivo. Una búsqueda ya resuelta con filas dice que las
+  // hay, aunque el total de las facetas siga en el 0 de antes (un orden nuevo vuelve a buscar, pero no a contar).
+  const settledHasRows = settledTotal !== undefined && settledTotal > 0;
+  const exportEmpty = !settledHasRows && (unfilteredTotal === 0 || isTrulyEmptyForm);
+  const exportDisabledReason = exportEmpty ? t("forms:records.export.emptyReason") : undefined;
+
+  const phoneSubtitle = phoneSummary(isTrulyEmptyForm, filteredTotal);
 
   const initialError = searchQuery.isError && !shownPage ? searchQuery.error : null;
 
-  const rawCompanyOptions = useCompanyRemote ? companyResourceQuery.items : (companyFacet?.options ?? []);
-  const companyOptions = [
-    { value: ALL_FILTER_OPTION, label: t("forms:records.filters.allCompanies") },
-    ...rawCompanyOptions.map((opt) => ({
-      value: opt.value,
-      label: opt.value === "none" ? opt.label || t("forms:records.filters.noCompany") : opt.label,
-    })),
+  // 226: el diálogo de exportar dice los filtros como los chips de la planilla, sin la ✕. La búsqueda, que no es un chip,
+  // también filtra el Excel: va primero, con el nombre del buscador, para que nunca diga «Ninguno» filtrando.
+  const appliedSearch = view.apiFilters?.search;
+  const exportFilterLabels = [
+    ...(appliedSearch ? [`${t("forms:records.filters.search")}: ${appliedSearch}`] : []),
+    ...(selectedCompany ? [`${companyFilter.label}: ${companyOptions.find((opt) => opt.value === selectedCompany)?.label ?? selectedCompanyLabel ?? ""}`] : []),
+    ...extraChips.map((chip) => chip.label),
   ];
-  const selectedCompany = view.companies[0] ?? "";
-  const selectedCompanyLabel = selectedCompany
-    ? view.knownItems[knownCompanyKey(selectedCompany)]
-      ?? companyResourceQuery.knownItems.find((item) => item.value === selectedCompany)?.label
-    : undefined;
-
-  const companyFilter: FilterBarFilter = {
-    key: "company",
-    label: t("forms:records.filters.company"),
-    menuLabel: t("forms:records.filters.companyMenu"),
-    value: selectedCompany,
-    active: selectedCompany !== "",
-    options: companyOptions,
-    remote: useCompanyRemote ? companyResourceQuery.remote : undefined,
-    selectedLabel: selectedCompanyLabel,
-    onChange: (next) => {
-      if (!next || next === ALL_FILTER_OPTION) {
-        view.setCompanies([]);
-        return;
-      }
-      const chosenLabel =
-        companyOptions.find((opt) => opt.value === next)?.label
-        ?? companyResourceQuery.knownItems.find((item) => item.value === next)?.label;
-      view.setCompanies([next], chosenLabel ? { [knownCompanyKey(next)]: chosenLabel } : undefined);
-    },
-  };
-
-  const filterDimensions = buildRecordFilterDimensions(dynamicColumns, view, t);
-  const extraChips = buildRecordFilterChips({
-    columns: dynamicColumns,
-    view,
-    facetsMap,
-    format,
-    t,
-  });
+  // «Solo las visibles» sigue a «Columnas»: las fijas que se ocultan y las preguntas que se ven (precisión 1).
+  const exportVisibleKeys = columnChoices.filter((choice) => isColumnVisible(choice, view.columnDiff)).map((choice) => choice.id);
 
   const recordsContent = (
     <div className="flex flex-col gap-3 md:gap-3.5">
-      {!isTrulyEmptyForm ? (
-        <FilterBar
-          label={t("forms:records.filters.label")}
-          searchLabel={hasLongTextSearch ? t("forms:records.filters.search") : undefined}
-          searchValue={view.search}
-          onSearchChange={hasLongTextSearch ? view.setSearch : undefined}
-          searchMaxLength={maxSearchLength}
-          phoneTools={hasLongTextSearch ? "search-and-filter" : "filter"}
-          screen={columnsQuery.data.formName}
-          filters={[companyFilter]}
-          extraFilters={!phone ? (
-            <RecordFiltersMenu
-              formId={id}
-              dimensions={filterDimensions}
-              versions={columnsQuery.data.versions}
-              facetsMap={facetsMap}
-              facetsError={facetsQuery.isError}
-              view={view}
-              onOpenChange={setFiltersMenuOpen}
-            />
-          ) : undefined}
-          phoneFiltersContent={(
-            <RecordPhoneFilters
-              formId={id}
-              dimensions={filterDimensions}
-              versions={columnsQuery.data.versions}
-              facetsMap={facetsMap}
-              facetsError={facetsQuery.isError}
-              view={view}
-              onOpenChange={setFiltersMenuOpen}
-            />
-          )}
-          extraChips={extraChips}
-          hasExtraFilters={extraChips.length > 0}
-          clearLabel={t("common:actions.clear")}
-          onClear={view.clearAllFilters}
-          trailing={!phone ? (
-            <ColumnsMenu
-              columns={columnChoices}
-              hidden={view.columnDiff}
-              onHiddenChange={view.setColumnDiff}
-            />
-          ) : undefined}
-          sort={{
-            columns: allSortableColumns,
-            value: view.sort,
-            onChange: view.setSort,
-          }}
-        />
-      ) : null}
+      {!isTrulyEmptyForm ? renderFilterBar({
+        trailing: !phone ? (
+          <ColumnsMenu
+            columns={columnChoices}
+            hidden={view.columnDiff}
+            onHiddenChange={view.setColumnDiff}
+          />
+        ) : undefined,
+        sort: {
+          columns: allSortableColumns,
+          value: view.sort,
+          onChange: view.setSort,
+        },
+      }) : null}
       <Surface className="overflow-hidden" phoneFlush>
         <DataTable
           columns={tableColumns}
@@ -634,28 +709,70 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
         />
         {paginationProps ? <Pagination {...paginationProps} /> : null}
       </Surface>
+      {!phone ? (
+        <QuickView
+          scopeKey={scopeKey}
+          formId={id}
+          recordId={view.quickViewRecordId}
+          knownNumber={rows.find((row) => row.id === view.quickViewRecordId)?.displayNumber}
+          currentSearch={location.search}
+          apiSort={apiSort}
+          apiFilters={view.apiFilters}
+          onSelectRecord={view.setQuickViewRecordId}
+          onClose={closeQuickView}
+        />
+      ) : null}
+      {exportOpener && canExport ? (
+        <ExportDialog
+          formId={id}
+          formName={columnsQuery.data.formName}
+          total={settledTotal}
+          counting={searchQuery.isFetching}
+          filterLabels={exportFilterLabels}
+          request={{ ...apiSort, ...(view.apiFilters ? { filters: view.apiFilters } : {}) }}
+          visibleKeys={exportVisibleKeys}
+          hasHiddenColumns={exportVisibleKeys.length < columnChoices.length}
+          returnFocusTo={exportOpener.returnFocusTo}
+          onClose={() => setExportOpener(null)}
+        />
+      ) : null}
     </div>
   );
 
   return (
     <Page
-      title={columnsQuery.data.formName}
+      title={formName}
       backTo={back}
-      status={t("forms:records.bandStatus", { n: format.formatInteger(activeVersionNumber) })}
+      status={bandStatus}
       phoneSubtitle={phoneSubtitle}
       phoneBody="flush"
-      tabs={createFormTabs(
-        t,
-        "records",
-        handleTabChange,
-        { records: recordsContent, dashboard: null, design: null },
-        {
-          canReadForms: canReadFormsFlag,
-          canReadRecords: canReadRecordsFlag,
-          hasPublishedVersion: true,
-          recordCount: unfilteredTotal,
-        },
-      )}
+      actions={
+        !phone && canExport ? (
+          <Button
+            type="button"
+            variant="outline"
+            disabledReason={exportDisabledReason}
+            onClick={() => setExportOpener({ returnFocusTo: null })}
+          >
+            {t("forms:records.export.button")}
+          </Button>
+        ) : undefined
+      }
+      moreActions={
+        phone && canExport
+          ? {
+              label: t("forms:form.moreActions", { name: columnsQuery.data.formName }),
+              items: [
+                {
+                  label: t("forms:records.export.button"),
+                  disabledReason: exportDisabledReason,
+                  onSelect: (trigger) => setExportOpener({ returnFocusTo: trigger }),
+                },
+              ],
+            }
+          : undefined
+      }
+      tabs={createFormTabs(t, "records", handleTabChange, { records: recordsContent, dashboard: null, design: null }, tabsAccess)}
     />
   );
 }

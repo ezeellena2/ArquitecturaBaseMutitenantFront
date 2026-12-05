@@ -1,11 +1,11 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams, useSearchParams } from "react-router";
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import { ApiError } from "@/shared/api/ApiError";
-import { actionErrorMessage, apiErrorMessage, isNotFoundError, isPermissionLossError } from "@/shared/api/errorMessage";
-import { retryWhileInProgress, useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
+import { actionErrorMessage, isNotFoundError } from "@/shared/api/errorMessage";
+import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { useFormat } from "@/shared/format/useFormat";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
 import { useEditPage } from "@/shared/hooks/useEditPage";
@@ -27,27 +27,11 @@ import { Page } from "@/shared/ui/Page";
 import { Picker } from "@/shared/ui/Picker";
 import { ReadOnlyField } from "@/shared/ui/ReadOnlyField";
 import { Section, SectionFields } from "@/shared/ui/Section";
-import { toastError, toastSuccess } from "@/shared/ui/sonner";
+import { toastSuccess } from "@/shared/ui/sonner";
 import { homeOf } from "@/tenancy/access";
-import {
-  createForm,
-  createFormPublication,
-  fetchForm,
-  fetchFormPublication,
-  formPublicationQueryKey,
-  formQueryKey,
-  formsDefinitionsQueryRoot,
-  updateFormDraft,
-} from "../api/forms";
+import { createForm, fetchForm, formQueryKey, formsDefinitionsQueryRoot } from "../api/forms";
 import { fetchFormRecordFacets, formRecordFacetsQueryKey } from "../api/records";
-import type {
-  CreateFormRequest,
-  FormAudience,
-  FormDetailResponse,
-  FormPublicationResponse,
-  FormPublicationState,
-  UpdateFormDraftRequest,
-} from "../api/types";
+import type { CreateFormRequest, FormAudience, FormDetailResponse } from "../api/types";
 import { MaxLengthInput } from "../components/catalog/CatalogCells";
 import { CatalogQuestionFields } from "../components/CatalogQuestionFields";
 import { FormConflictDialog } from "../components/FormConflictDialog";
@@ -56,39 +40,23 @@ import { OfficialPreviewDialog } from "../components/OfficialPreviewDialog";
 import { PublicationBand, PublicationStatusHeader } from "../components/PublicationBand";
 import { PublishDialog } from "../components/PublishDialog";
 import { QuestionEditor, type CatalogQuestionSlotProps } from "../components/QuestionEditor";
-import { formErrorField, formFieldErrors, isFormConflict, type FormFieldError } from "../errors";
+import { formErrorField, formFieldErrors, isShownInFormField, type FormFieldError } from "../errors";
+import { useFormPublicationTracking } from "../hooks/useFormPublicationTracking";
+import { useSavedFormDraft } from "../hooks/useSavedFormDraft";
 import {
-  applyDraftUpdated,
-  draftFromFormDetail,
   emptyNewFormDraft,
-  isDraftDirty,
-  matchesSavedContentIgnoringIds,
   normalizePrefixInput,
-  reconcileDraftWithFresh,
-  splitEditorItems,
   toCreateFormRequest,
-  toUpdateDraftRequest,
   validateFormDraft,
   type FormDraftState,
+  type FormEditorItem,
 } from "../lib/formDraft";
 import { formLimits } from "../lib/formLimits";
-import {
-  groupChannelIssuesByItemKey,
-  isPublicationInProgress,
-  type UnansweredPublicationAttempt,
-} from "../lib/formPublication";
+import { groupChannelIssuesByItemKey } from "../lib/formPublication";
 import { cachedFormSummary, createFormTabs, formTabPath, type FormTabKey } from "../lib/formTabs";
 import { canReadFormRecords, canReadForms, formsPath } from "../registration";
 
 const audiences: readonly FormAudience[] = ["Employees", "Customers", "Both"];
-
-function errorShownInField(error: unknown): boolean {
-  const byCode = formErrorField(error);
-  if (byCode === "name" || byCode === "prefix" || byCode === "audience" || byCode === "submitLabel" || byCode === "questions") {
-    return true;
-  }
-  return formFieldErrors(error).length > 0;
-}
 
 function serverPlainError(error: unknown, target: "name" | "prefix" | "audience" | "submitLabel"): string | undefined {
   const fromMap = formFieldErrors(error).find((err) => err.list === null && err.field === target)?.message;
@@ -291,7 +259,7 @@ export function NewFormEditor({ catalogIntegration }: { catalogIntegration?: Cat
     error: createMutation.error,
     onSeeNew: () => {},
     onContinueEditing: () => {},
-    errorMessage: (err) => (errorShownInField(err) ? null : actionErrorMessage(err, t)),
+    errorMessage: (err) => (isShownInFormField(err) ? null : actionErrorMessage(err, t)),
   });
 
   const validation = submitted
@@ -355,36 +323,39 @@ export function NewFormEditor({ catalogIntegration }: { catalogIntegration?: Cat
       >
         {phone ? <PreviewBarTool onOpen={() => setPreviewOpen(true)} /> : null}
         {edit.formError}
-        <FormDesignColumns phone={phone} draft={draft}>
-          <FormMetadataSection
-            draft={draft}
-            editable
-            isNew
-            prefixLocked={false}
-            nameError={validation.errors.name ?? serverPlainError(createMutation.error, "name")}
-            prefixError={validation.errors.prefix ?? serverPlainError(createMutation.error, "prefix")}
-            submitLabelError={serverPlainError(createMutation.error, "submitLabel")}
-            audienceError={serverPlainError(createMutation.error, "audience")}
-            onChange={(next) => {
-              if (createMutation.error) createMutation.reset();
-              setDraft(next);
-            }}
-          />
-          <QuestionEditor
-            items={draft.items}
-            editable
-            localErrors={validation.errors.byItemKey}
-            serverErrors={serverErrs}
-            includeCatalogKind={catalogConfig.includeCatalogKind}
-            catalogDisabledReason={catalogConfig.catalogDisabledReason}
-            renderCatalogFields={catalogConfig.renderCatalogFields}
-            openRequest={openRequest}
-            onChange={(items) => {
-              if (createMutation.error) createMutation.reset();
-              setDraft({ ...draft, items });
-            }}
-          />
-        </FormDesignColumns>
+        {/* Mientras se crea no se edita: lo escrito en ese rato se perdería al abrir el formulario creado. */}
+        <fieldset disabled={createMutation.isPending} className="m-0 min-w-0 border-0 p-0">
+          <FormDesignColumns phone={phone} draft={draft}>
+            <FormMetadataSection
+              draft={draft}
+              editable
+              isNew
+              prefixLocked={false}
+              nameError={validation.errors.name ?? serverPlainError(createMutation.error, "name")}
+              prefixError={validation.errors.prefix ?? serverPlainError(createMutation.error, "prefix")}
+              submitLabelError={serverPlainError(createMutation.error, "submitLabel")}
+              audienceError={serverPlainError(createMutation.error, "audience")}
+              onChange={(next) => {
+                if (createMutation.error) createMutation.reset();
+                setDraft(next);
+              }}
+            />
+            <QuestionEditor
+              items={draft.items}
+              editable
+              localErrors={validation.errors.byItemKey}
+              serverErrors={serverErrs}
+              includeCatalogKind={catalogConfig.includeCatalogKind}
+              catalogDisabledReason={catalogConfig.catalogDisabledReason}
+              renderCatalogFields={catalogConfig.renderCatalogFields}
+              openRequest={openRequest}
+              onChange={(items) => {
+                if (createMutation.error) createMutation.reset();
+                setDraft({ ...draft, items });
+              }}
+            />
+          </FormDesignColumns>
+        </fieldset>
       </Page>
       {edit.leaveDialog}
       {phone ? <FormPreviewDialog draft={draft} open={previewOpen} onOpenChange={setPreviewOpen} /> : null}
@@ -392,25 +363,33 @@ export function NewFormEditor({ catalogIntegration }: { catalogIntegration?: Cat
   );
 }
 
-function emptyLoadedDetail(id: string): FormDetailResponse {
-  return {
-    id,
-    name: "",
-    prefix: "",
-    prefixLocked: false,
-    audience: "Employees",
-    submitLabel: "",
-    questions: [],
-    titles: [],
-    activeVersion: null,
-    publication: null,
-    canManage: false,
-    canPublish: false,
-    hasConnectedNumber: false,
-    modifiedAtUtc: "1970-01-01T00:00:00Z",
-    modifiedBy: "",
-    version: 0,
-  };
+/** El aviso del 409 con el conflicto lado a lado: «Revisar» abre el diálogo (en el teléfono, en la franja de arriba). */
+function FormConflictBanner({ phone, onReview }: { phone: boolean; onReview: () => void }) {
+  const { t } = useTranslation("forms");
+  return phone ? (
+    <PhoneBand tone="warning" role="alert" icon={<AlertTriangleIcon className="mt-px size-4.5 shrink-0" strokeWidth={2} />}>
+      <span className="flex min-w-0 flex-1 flex-col gap-2">
+        {t("forms:formEditor.conflict.banner")}
+        <span className="flex gap-4.5 font-semibold">
+          <button type="button" onClick={onReview}>
+            {t("forms:formEditor.conflict.reviewPhone")}
+          </button>
+        </span>
+      </span>
+    </PhoneBand>
+  ) : (
+    <Banner
+      tone="warning"
+      role="alert"
+      action={
+        <Button type="button" variant="outline" size="sm" onClick={onReview}>
+          {t("forms:formEditor.conflict.review")}
+        </Button>
+      }
+    >
+      {t("forms:formEditor.conflict.banner")}
+    </Banner>
+  );
 }
 
 /** Ficha de un formulario guardado (`/org/formularios/:id`) con la pestaña «Diseño» y su editor completo (E14 F2, F3 y F5). */
@@ -422,6 +401,7 @@ export function SavedFormEditor({
   catalogIntegration?: CatalogEditorIntegration;
 }) {
   const { t } = useTranslation(["forms", "common", "errors"]);
+  const queryClient = useQueryClient();
   const back = { to: formsPath, label: t("forms:form.backToList") };
 
   const form = useQuery({
@@ -430,7 +410,15 @@ export function SavedFormEditor({
     meta: { silent: true, blocksView: true },
   });
 
-  if (!form.isPending && !form.data) {
+  if (form.isPending) {
+    return (
+      <Page title={cachedFormSummary(queryClient, id).name ?? t("forms:form.screen")} backTo={back}>
+        <FormSkeleton zones={2} />
+      </Page>
+    );
+  }
+
+  if (!form.data) {
     return isNotFoundError(form.error) ? (
       <NotFoundPage homePath={homeOf("business")} screen={t("forms:form.screen")} back={back} />
     ) : (
@@ -444,16 +432,18 @@ export function SavedFormEditor({
     );
   }
 
-  return <LoadedFormEditor key={id} id={id} initialDetail={form.data} catalogIntegration={catalogIntegration} />;
+  return <LoadedFormEditor key={id} saved={form.data} catalogIntegration={catalogIntegration} />;
 }
 
+/**
+ * El editor con la ficha ya leída: compone el borrador (`useSavedFormDraft`) y la publicación (`useFormPublicationTracking`),
+ * que leen y escriben la ficha en su caché, y dibuja la pantalla con sus diálogos.
+ */
 function LoadedFormEditor({
-  id,
-  initialDetail,
+  saved,
   catalogIntegration,
 }: {
-  id: string;
-  initialDetail: FormDetailResponse | undefined;
+  saved: FormDetailResponse;
   catalogIntegration?: CatalogEditorIntegration;
 }) {
   const { t } = useTranslation(["forms", "common", "errors"]);
@@ -463,508 +453,69 @@ function LoadedFormEditor({
   const queryClient = useQueryClient();
   const { data: me } = useCurrentUser();
   const catalogConfig = useDefaultCatalogIntegration(catalogIntegration);
-
   const [searchParams] = useSearchParams();
-  const [loaded, setLoaded] = useState(() => initialDetail !== undefined);
+
+  const editor = useSavedFormDraft(saved, searchParams.get("question"));
+  const publication = useFormPublicationTracking(saved, editor.edit.canAct);
+  const { draft, edit, validation, saveError } = editor;
+
   const [tab, setTab] = useState<FormTabKey>("design");
-  const [base, setBase] = useState<FormDetailResponse>(() => initialDetail ?? emptyLoadedDetail(id));
-  const [draft, setDraft] = useState<FormDraftState>(() => draftFromFormDetail(initialDetail ?? emptyLoadedDetail(id)));
-  const [openRequest, setOpenRequest] = useState<{ key: string; round: number } | null>(() => {
-    const questionId = searchParams.get("question");
-    if (!questionId || !initialDetail) return null;
-    const match = draft.items.find((it) => it.itemKind === "question" && it.question.fieldId === questionId);
-    return match && match.itemKind === "question" ? { key: match.question.localKey, round: 1 } : null;
-  });
-  if (!loaded && initialDetail) {
-    const nextDraft = draftFromFormDetail(initialDetail);
-    const questionId = searchParams.get("question");
-    const match = questionId
-      ? nextDraft.items.find((it) => it.itemKind === "question" && it.question.fieldId === questionId)
-      : undefined;
-    setLoaded(true);
-    setBase(initialDetail);
-    setDraft(nextDraft);
-    if (match && match.itemKind === "question") {
-      setOpenRequest({ key: match.question.localKey, round: 1 });
-    }
-  }
-  const [submitted, setSubmitted] = useState(false);
-  const [saveError, setSaveError] = useState<unknown>(null);
-  const [conflictFresh, setConflictFresh] = useState<FormDetailResponse | null>(null);
-  const [conflictOpen, setConflictOpen] = useState(false);
-  const [conflictUnreadable, setConflictUnreadable] = useState(false);
   const [discardOpen, setDiscardOpen] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [publishOpen, setPublishOpen] = useState(false);
   const [officialPreviewOpen, setOfficialPreviewOpen] = useState(false);
-  const [recoveringCut, setRecoveringCut] = useState(false);
-  const [pollingCut, setPollingCut] = useState(false);
-  const [unansweredAttempt, setUnansweredAttempt] = useState<UnansweredPublicationAttempt | null>(null);
-  const [repeatingAttempt, setRepeatingAttempt] = useState(false);
-
   const officialPreviewTriggerRef = useRef<HTMLElement | null>(null);
-  const startedHerePubIdRef = useRef<string | null>(null);
-  const lifetimeRef = useRef<AbortController | null>(null);
 
-  useEffect(() => {
-    const controller = new AbortController();
-    lifetimeRef.current = controller;
-    return () => controller.abort();
-  }, []);
+  useBreadcrumbLeaf(saved.name);
 
-  useBreadcrumbLeaf(loaded ? base.name : undefined);
+  const editable = saved.canManage;
+  const hasActiveVersion = saved.activeVersion !== null && saved.activeVersion !== undefined;
 
-  const editable = base.canManage;
-  const isDirty = editable && isDraftDirty(draft, base);
-
-  const saveMutation = useMutation({
-    mutationFn: (request: UpdateFormDraftRequest) => updateFormDraft(base.id, request),
-    meta: { handlesError: true },
-  });
-
-  const saving = saveMutation.isPending || recoveringCut;
-  const hasSideBySideConflict = isFormConflict(saveError) && conflictFresh !== null && !conflictUnreadable;
-
-  const reloadFreshAsBase = async () => {
-    const fresh = await queryClient.fetchQuery({
-      queryKey: formQueryKey(base.id),
-      queryFn: ({ signal }) => fetchForm(base.id, signal),
-      staleTime: 0,
-    });
-    setBase(fresh);
-    setDraft(draftFromFormDetail(fresh));
-    setUnansweredAttempt(null);
-    setSaveError(null);
-    setConflictFresh(null);
-    setConflictOpen(false);
-    setConflictUnreadable(false);
-    setSubmitted(false);
-  };
-
-  const edit = useEditPage({
-    isDirty,
-    error: hasSideBySideConflict ? undefined : saveError,
-    onSeeNew: () => {
-      void reloadFreshAsBase();
-    },
-    onContinueEditing: () => {
-      setSaveError(null);
-    },
-    errorMessage: (err) => (errorShownInField(err) ? null : actionErrorMessage(err, t)),
-  });
-
-  const validation = submitted
-    ? validateFormDraft(draft, { isNew: false, prefixLocked: base.prefixLocked }, t, format.formatInteger)
-    : { valid: true, errors: { byItemKey: {} } };
-
-  const serverErrs: readonly FormFieldError[] = formFieldErrors(saveError);
-
-  const handleSave = () => {
-    if (saving) return;
-    const check = validateFormDraft(draft, { isNew: false, prefixLocked: base.prefixLocked }, t, format.formatInteger);
-    setSubmitted(true);
-    if (!check.valid) {
-      const firstKey = Object.keys(check.errors.byItemKey)[0] ?? null;
-      if (firstKey) setOpenRequest((prev) => ({ key: firstKey, round: (prev?.round ?? 0) + 1 }));
-      return;
-    }
-    setSaveError(null);
-
-    const sent = toUpdateDraftRequest(draft, base.version, base.prefixLocked ? base.prefix : undefined);
-    saveMutation.mutate(sent, {
-      onSuccess: (updated) => {
-        if (!edit.canAct()) return;
-        const { nextDraft, nextSaved } = applyDraftUpdated(draft, base, sent, updated);
-        setBase(nextSaved);
-        setDraft(nextDraft);
-        setUnansweredAttempt(null);
-        setSubmitted(false);
-        setSaveError(null);
-        setConflictFresh(null);
-        setConflictOpen(false);
-        setConflictUnreadable(false);
-        queryClient.setQueryData(formQueryKey(base.id), nextSaved);
-        void queryClient.invalidateQueries({ queryKey: [...formsDefinitionsQueryRoot, "list"] });
-        toastSuccess(t("forms:formEditor.saved", { name: nextSaved.name }));
-      },
-      onError: async (err) => {
-        if (!edit.canAct()) return;
-        if (err instanceof ApiError && err.isNetworkError) {
-          setRecoveringCut(true);
-          try {
-            const fresh = await fetchForm(base.id);
-            if (!edit.canAct()) return;
-            if (matchesSavedContentIgnoringIds(sent, fresh)) {
-              setBase(fresh);
-              setDraft(draftFromFormDetail(fresh));
-              setUnansweredAttempt(null);
-              setSubmitted(false);
-              setSaveError(null);
-              setConflictFresh(null);
-              setConflictOpen(false);
-              queryClient.setQueryData(formQueryKey(base.id), fresh);
-              void queryClient.invalidateQueries({ queryKey: [...formsDefinitionsQueryRoot, "list"] });
-              toastSuccess(t("forms:formEditor.saved", { name: fresh.name }));
-              return;
-            }
-          } catch {
-            // La relectura también falló: se conserva el borrador y la versión previa en pantalla.
-          } finally {
-            setRecoveringCut(false);
-          }
-          toastError(t("forms:formEditor.notSaved"));
-          return;
-        }
-
-        if (isFormConflict(err)) {
-          setSaveError(err);
-          try {
-            const fresh = await fetchForm(base.id);
-            if (!edit.canAct()) return;
-            setConflictFresh(fresh);
-            setConflictUnreadable(false);
-            setConflictOpen(true);
-          } catch {
-            if (!edit.canAct()) return;
-            setConflictUnreadable(true);
-          }
-          return;
-        }
-
-        if (err instanceof ApiError && (err.status >= 500 || err.status === 429)) {
-          toastError(apiErrorMessage(err, t));
-          return;
-        }
-
-        setSaveError(err);
-        const firstServerErr = formFieldErrors(err).find((fe) => fe.list === "questions" && fe.index !== null);
-        if (firstServerErr && firstServerErr.index !== null) {
-          const split = splitEditorItems(draft.items);
-          const offending = split.questions[firstServerErr.index];
-          if (offending) setOpenRequest((prev) => ({ key: offending.localKey, round: (prev?.round ?? 0) + 1 }));
-        }
-      },
-    });
-  };
-
-  const handleUseSaved = () => {
-    if (!conflictFresh) return;
-    setBase(conflictFresh);
-    setDraft(draftFromFormDetail(conflictFresh));
-    setUnansweredAttempt(null);
-    setSaveError(null);
-    setConflictFresh(null);
-    setConflictOpen(false);
-    setSubmitted(false);
-    queryClient.setQueryData(formQueryKey(base.id), conflictFresh);
-  };
-
-  const handleKeepMine = () => {
-    if (!conflictFresh) return;
-    const reconciled = reconcileDraftWithFresh(draft, conflictFresh);
-    setBase(conflictFresh);
-    setDraft(reconciled);
-    setUnansweredAttempt(null);
-    setSaveError(null);
-    setConflictFresh(null);
-    setConflictOpen(false);
-    queryClient.setQueryData(formQueryKey(base.id), conflictFresh);
-  };
-
-  const handleDiscard = () => {
-    setDraft(draftFromFormDetail(base));
-    setSaveError(null);
-    setConflictFresh(null);
-    setConflictOpen(false);
-    setSubmitted(false);
-    setOpenRequest(null);
-    setDiscardOpen(false);
-  };
-
-  const applyServerStatePreservingDirtyDraft = (fresh: FormDetailResponse) => {
-    const dirtyBefore = editable && isDraftDirty(draft, base);
-    setBase(fresh);
-    if (!dirtyBefore) {
-      setDraft(draftFromFormDetail(fresh));
-    }
-    queryClient.setQueryData(formQueryKey(base.id), fresh);
-    void queryClient.invalidateQueries({ queryKey: [...formsDefinitionsQueryRoot, "list"] });
-  };
-
-  const reloadFormFromServer = async () => {
-    const fresh = await queryClient.fetchQuery({
-      queryKey: formQueryKey(base.id),
-      queryFn: ({ signal }) => fetchForm(base.id, signal),
-      staleTime: 0,
-    });
-    if (!edit.canAct()) return;
-    applyServerStatePreservingDirtyDraft(fresh);
-  };
-
-  const notifyOriginatingOutcome = (pub: FormPublicationResponse) => {
-    if (startedHerePubIdRef.current !== pub.id) return;
-    if (pub.state === "Published") {
-      startedHerePubIdRef.current = null;
-      toastSuccess(t("forms:publication.toasts.published", { n: format.formatInteger(pub.versionNumber) }));
-    } else if (pub.state === "Failed") {
-      startedHerePubIdRef.current = null;
-      toastError(t("forms:publication.toasts.failed", { n: format.formatInteger(pub.versionNumber) }));
-    }
-  };
-
-  const activePollPubId =
-    base.publication && isPublicationInProgress(base.publication.state) && !pollingCut
-      ? base.publication.id
-      : null;
-
-  const pollHandlersRef = useRef({
-    onSuccess: (_pub: FormPublicationResponse, _freshForm: FormDetailResponse | null) => {},
-    onFailure: (_err: unknown) => {},
-  });
-  useEffect(() => {
-    pollHandlersRef.current = {
-      onSuccess: (pub, freshForm) => {
-        if (!edit.canAct() || base.publication?.id !== pub.id) return;
-        if (freshForm) {
-          applyServerStatePreservingDirtyDraft(freshForm);
-        } else if (
-          base.publication.state !== pub.state
-          || base.publication.errorCode !== pub.errorCode
-          || (base.publication.issues?.length ?? 0) !== (pub.issues?.length ?? 0)
-          || base.publication.flowName !== pub.flowName
-        ) {
-          const nextBase: FormDetailResponse = { ...base, publication: pub };
-          setBase(nextBase);
-          queryClient.setQueryData(formQueryKey(base.id), nextBase);
-          void queryClient.invalidateQueries({ queryKey: [...formsDefinitionsQueryRoot, "list"] });
-        }
-        notifyOriginatingOutcome(pub);
-      },
-      onFailure: (err) => {
-        if (!edit.canAct() || activePollPubId === null || isPermissionLossError(err)) return;
-        setPollingCut(true);
-        toastError(t("forms:publication.toasts.pollingCut"));
-      },
-    };
-  });
-
-  useQuery({
-    queryKey: activePollPubId
-      ? formPublicationQueryKey(base.id, activePollPubId)
-      : ([...formsDefinitionsQueryRoot, "detail", base.id, "publications", "idle"] as const),
-    queryFn: async ({ signal }) => {
-      try {
-        const pub = await fetchFormPublication(base.id, activePollPubId!, signal);
-        const freshForm = pub.state === "Published" ? await fetchForm(base.id, signal) : null;
-        if (!signal.aborted) {
-          pollHandlersRef.current.onSuccess(pub, freshForm);
-        }
-        return pub;
-      } catch (err) {
-        if (!signal.aborted) {
-          pollHandlersRef.current.onFailure(err);
-        }
-        throw err;
-      }
-    },
-    enabled: activePollPubId !== null,
-    refetchInterval: 1_000,
-    retry: false,
-    staleTime: 0,
-    gcTime: 0,
-    meta: { silent: true },
-  });
-
-  const handlePublicationAccepted = ({
-    publicationId,
-    state,
-    versionNumber,
-  }: {
-    readonly publicationId: string;
-    readonly state: FormPublicationState;
-    readonly versionNumber: number;
-  }) => {
-    startedHerePubIdRef.current = publicationId;
-    setPollingCut(false);
-    setUnansweredAttempt(null);
-    const nextPub: FormPublicationResponse = { id: publicationId, state, versionNumber };
-    const nextBase: FormDetailResponse = { ...base, prefixLocked: true, publication: nextPub };
-    setBase(nextBase);
-    queryClient.setQueryData(formQueryKey(base.id), nextBase);
-    void queryClient.invalidateQueries({ queryKey: [...formsDefinitionsQueryRoot, "list"] });
-    if (!isPublicationInProgress(state)) {
-      notifyOriginatingOutcome(nextPub);
-      void reloadFormFromServer();
-    }
-  };
-
-  const handlePublicationNetworkCut = async (attempt: UnansweredPublicationAttempt) => {
-    const previousPubId = base.publication?.id;
-    try {
-      const fresh = await fetchForm(base.id);
-      if (!edit.canAct()) return;
-      const appeared = Boolean(
-        fresh.publication
-          && (fresh.publication.id !== previousPubId || fresh.publication.versionNumber === attempt.versionNumber),
-      );
-      applyServerStatePreservingDirtyDraft(fresh);
-      if (appeared && fresh.publication) {
-        startedHerePubIdRef.current = fresh.publication.id;
-        setPollingCut(false);
-        setUnansweredAttempt(null);
-        notifyOriginatingOutcome(fresh.publication);
-        return;
-      }
-    } catch {
-      // Si releer también falla por red, conservamos la clave para «Repetir el mismo intento».
-    }
-    if (!edit.canAct()) return;
-    setUnansweredAttempt(attempt);
-  };
-
-  const handleRepeatAttempt = async () => {
-    if (!unansweredAttempt || repeatingAttempt) return;
-    const signal = lifetimeRef.current?.signal;
-    if (!signal || signal.aborted) return;
-    setRepeatingAttempt(true);
-    try {
-      const accepted = await retryWhileInProgress(
-        () =>
-          createFormPublication(
-            base.id,
-            { contentHash: unansweredAttempt.contentHash },
-            unansweredAttempt.idempotencyKey,
-          ),
-        signal,
-      );
-      if (!edit.canAct()) return;
-      handlePublicationAccepted({
-        publicationId: accepted.publicationId,
-        state: accepted.state,
-        versionNumber: unansweredAttempt.versionNumber,
-      });
-    } catch (caught) {
-      if (!edit.canAct()) return;
-      if (caught instanceof ApiError && caught.isNetworkError) {
-        await handlePublicationNetworkCut(unansweredAttempt);
-      } else {
-        setUnansweredAttempt(null);
-        try {
-          await reloadFormFromServer();
-        } catch {
-          // Conserva lo visible si la recarga posterior falla.
-        }
-      }
-      if (!isPermissionLossError(caught)) {
-        const msg = apiErrorMessage(caught, t);
-        if (msg) toastError(msg);
-      }
-    } finally {
-      if (edit.canAct()) setRepeatingAttempt(false);
-    }
-  };
-
-  const handlePublicationChecked = async (nextPub: FormPublicationResponse) => {
-    setPollingCut(false);
-    if (nextPub.state === "Published") {
-      await reloadFormFromServer();
-    } else {
-      const nextBase: FormDetailResponse = { ...base, publication: nextPub };
-      setBase(nextBase);
-      queryClient.setQueryData(formQueryKey(base.id), nextBase);
-      void queryClient.invalidateQueries({ queryKey: [...formsDefinitionsQueryRoot, "list"] });
-    }
-    notifyOriginatingOutcome(nextPub);
-  };
-
-  const handleJumpToQuestion = (fieldId: string) => {
+  const openItem = (matches: (item: FormEditorItem) => boolean) => {
     setTab("design");
-    const match = draft.items.find((it) => it.itemKind === "question" && it.question.fieldId === fieldId);
-    if (match && match.itemKind === "question") {
-      setOpenRequest((prev) => ({ key: match.question.localKey, round: (prev?.round ?? 0) + 1 }));
-    }
-  };
-
-  const handleJumpToTitle = (titleId: string) => {
-    setTab("design");
-    const match = draft.items.find((it) => it.itemKind === "title" && it.title.titleId === titleId);
-    if (match && match.itemKind === "title") {
-      setOpenRequest((prev) => ({ key: match.title.localKey, round: (prev?.round ?? 0) + 1 }));
-    }
+    const match = draft.items.find(matches);
+    if (match) editor.requestOpen(match.itemKind === "question" ? match.question.localKey : match.title.localKey);
   };
 
   const channelIssuesByItemKey =
-    base.publication?.state === "Failed" && base.publication.issues?.length
-      ? groupChannelIssuesByItemKey(base.publication.issues, draft.items, {
-          form: base,
+    saved.publication?.state === "Failed" && saved.publication.issues?.length
+      ? groupChannelIssuesByItemKey(saved.publication.issues, draft.items, {
+          form: saved,
           t,
           formatInteger: format.formatInteger,
           formatEnum: format.formatEnum,
         })
       : {};
 
-  const conflictBanner = hasSideBySideConflict ? (
-    phone ? (
-      <PhoneBand
-        tone="warning"
-        role="alert"
-        icon={<AlertTriangleIcon className="mt-px size-4.5 shrink-0" strokeWidth={2} />}
-      >
-        <span className="flex min-w-0 flex-1 flex-col gap-2">
-          {t("forms:formEditor.conflict.banner")}
-          <span className="flex gap-4.5 font-semibold">
-            <button type="button" onClick={() => setConflictOpen(true)}>
-              {t("forms:formEditor.conflict.reviewPhone")}
-            </button>
-          </span>
-        </span>
-      </PhoneBand>
-    ) : (
-      <Banner
-        tone="warning"
-        role="alert"
-        action={
-          <Button type="button" variant="outline" size="sm" onClick={() => setConflictOpen(true)}>
-            {t("forms:formEditor.conflict.review")}
-          </Button>
-        }
-      >
-        {t("forms:formEditor.conflict.banner")}
-      </Banner>
-    )
-  ) : null;
-
-  const hasActiveVersion = base.activeVersion !== null && base.activeVersion !== undefined;
-
   const actionsNode =
-    editable || base.canPublish || (!phone && hasActiveVersion) ? (
+    editable || saved.canPublish || (!phone && hasActiveVersion) ? (
       <PublicationBand
-        form={base}
+        form={saved}
         phone={phone}
-        isDirty={isDirty}
-        saving={saving}
-        pollingCut={pollingCut}
-        unansweredAttempt={unansweredAttempt}
-        repeatingAttempt={repeatingAttempt}
+        isDirty={editor.isDirty}
+        saving={editor.saving}
+        pollingCut={publication.pollingCut}
+        unansweredAttempt={publication.unansweredAttempt}
+        repeatingAttempt={publication.repeatingAttempt}
         onDiscardDraft={() => setDiscardOpen(true)}
-        onSaveDraft={handleSave}
+        onSaveDraft={editor.save}
         onOpenPublish={() => setPublishOpen(true)}
         onOpenOfficialPreview={() => {
           officialPreviewTriggerRef.current = null;
           setOfficialPreviewOpen(true);
         }}
         onRepeatAttempt={() => {
-          void handleRepeatAttempt();
+          void publication.repeatAttempt();
         }}
-        onPublicationChecked={handlePublicationChecked}
-        onReloadForm={reloadFormFromServer}
+        onPublicationChecked={publication.onChecked}
+        onReloadForm={publication.reload}
       />
     ) : undefined;
 
   const phoneMoreActions =
     phone && hasActiveVersion
       ? {
-          label: t("forms:form.moreActions", { name: base.name }),
+          label: t("forms:form.moreActions", { name: saved.name }),
           items: [
             {
               label: t("forms:officialPreview.open"),
@@ -986,30 +537,24 @@ function LoadedFormEditor({
           draft={draft}
           editable={editable}
           isNew={false}
-          prefixLocked={base.prefixLocked}
+          prefixLocked={saved.prefixLocked}
           nameError={validation.errors.name ?? serverPlainError(saveError, "name")}
           prefixError={validation.errors.prefix ?? serverPlainError(saveError, "prefix")}
           submitLabelError={serverPlainError(saveError, "submitLabel")}
           audienceError={serverPlainError(saveError, "audience")}
-          onChange={(next) => {
-            if (saveError && !hasSideBySideConflict) setSaveError(null);
-            setDraft(next);
-          }}
+          onChange={editor.change}
         />
         <QuestionEditor
           items={draft.items}
           editable={editable}
           localErrors={validation.errors.byItemKey}
-          serverErrors={serverErrs}
+          serverErrors={editor.serverErrors}
           channelIssuesByItemKey={channelIssuesByItemKey}
           includeCatalogKind={catalogConfig.includeCatalogKind}
           catalogDisabledReason={catalogConfig.catalogDisabledReason}
           renderCatalogFields={catalogConfig.renderCatalogFields}
-          openRequest={openRequest}
-          onChange={(items) => {
-            if (saveError && !hasSideBySideConflict) setSaveError(null);
-            setDraft({ ...draft, items });
-          }}
+          openRequest={editor.openRequest}
+          onChange={(items) => editor.change({ ...draft, items })}
         />
       </FormDesignColumns>
     </>
@@ -1018,11 +563,11 @@ function LoadedFormEditor({
   const back = { to: formsPath, label: t("forms:form.backToList") };
   const canReadFormsFlag = me ? canReadForms(me) : true;
   const canReadRecordsFlag = me ? canReadFormRecords(me) : false;
-  const cachedSummary = cachedFormSummary(queryClient, id);
+  const cachedSummary = cachedFormSummary(queryClient, saved.id);
   const facetsCount = useQuery({
-    queryKey: formRecordFacetsQueryKey(id, { dimensions: [] }),
-    queryFn: ({ signal }) => fetchFormRecordFacets(id, { dimensions: [] }, signal),
-    enabled: loaded && hasActiveVersion && canReadRecordsFlag,
+    queryKey: formRecordFacetsQueryKey(saved.id, { dimensions: [] }),
+    queryFn: ({ signal }) => fetchFormRecordFacets(saved.id, { dimensions: [] }, signal),
+    enabled: hasActiveVersion && canReadRecordsFlag,
     meta: { silent: true },
   });
   // La cantidad que vuelve a leer, como en «Respuestas»; la de la lista guardada solo mientras llega.
@@ -1033,28 +578,20 @@ function LoadedFormEditor({
       setTab("design");
       return;
     }
-    void navigate(formTabPath(base.id, next));
+    void navigate(formTabPath(saved.id, next));
   };
-
-  if (!loaded) {
-    return (
-      <>
-        <Page title={cachedSummary.name ?? t("forms:form.screen")} backTo={back}>
-          <FormSkeleton zones={2} />
-        </Page>
-      </>
-    );
-  }
 
   return (
     <>
       <Page
-        title={base.name}
+        title={saved.name}
         backTo={back}
-        status={<PublicationStatusHeader form={base} phone={phone} />}
+        status={<PublicationStatusHeader form={saved} phone={phone} />}
         banner={
           <>
-            {conflictBanner}
+            {editor.hasSideBySideConflict ? (
+              <FormConflictBanner phone={phone} onReview={() => editor.conflict.setOpen(true)} />
+            ) : null}
             {edit.banner}
           </>
         }
@@ -1081,44 +618,37 @@ function LoadedFormEditor({
         description={t("forms:formEditor.discardDialog.description")}
         confirmLabel={t("forms:formEditor.discardDialog.confirm")}
         destructive
-        onConfirm={handleDiscard}
+        onConfirm={() => {
+          editor.discard();
+          setDiscardOpen(false);
+        }}
       />
       <FormConflictDialog
-        open={conflictOpen}
-        fresh={conflictFresh}
+        open={editor.conflict.open}
+        fresh={editor.conflict.fresh}
         yours={draft}
-        onOpenChange={setConflictOpen}
-        onUseSaved={handleUseSaved}
-        onKeepMine={handleKeepMine}
+        onOpenChange={editor.conflict.setOpen}
+        onUseSaved={editor.takeSaved}
+        onKeepMine={editor.keepMine}
       />
       <PublishDialog
         open={publishOpen}
         onOpenChange={setPublishOpen}
-        form={base}
-        onJumpToQuestion={handleJumpToQuestion}
-        onJumpToTitle={handleJumpToTitle}
-        onAccepted={handlePublicationAccepted}
-        onNetworkCut={handlePublicationNetworkCut}
-        onReloadSaved={(fresh) => {
-          setBase(fresh);
-          setDraft(draftFromFormDetail(fresh));
-          setUnansweredAttempt(null);
-          setSaveError(null);
-          setConflictFresh(null);
-          setConflictOpen(false);
-          setSubmitted(false);
-          queryClient.setQueryData(formQueryKey(base.id), fresh);
-          void queryClient.invalidateQueries({ queryKey: [...formsDefinitionsQueryRoot, "list"] });
-        }}
-        onSyncPublication={applyServerStatePreservingDirtyDraft}
+        form={saved}
+        onJumpToQuestion={(fieldId) => openItem((item) => item.itemKind === "question" && item.question.fieldId === fieldId)}
+        onJumpToTitle={(titleId) => openItem((item) => item.itemKind === "title" && item.title.titleId === titleId)}
+        onAccepted={publication.onAccepted}
+        onNetworkCut={publication.onNetworkCut}
+        onReloadSaved={editor.resetTo}
+        onSyncPublication={publication.putInCache}
       />
-      {base.activeVersion ? (
+      {saved.activeVersion ? (
         <OfficialPreviewDialog
           open={officialPreviewOpen}
           onOpenChange={setOfficialPreviewOpen}
-          formId={base.id}
-          versionId={base.activeVersion.id}
-          versionNumber={base.activeVersion.number}
+          formId={saved.id}
+          versionId={saved.activeVersion.id}
+          versionNumber={saved.activeVersion.number}
           returnFocusTo={officialPreviewTriggerRef}
         />
       ) : null}
