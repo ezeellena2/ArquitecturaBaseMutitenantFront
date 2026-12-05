@@ -2392,8 +2392,8 @@ export const validationConstraints = {
   },
   "SearchFormRecordsHttpRequest": {
     "page": {
-      "minimum": -2147483648,
-      "maximum": 2147483647
+      "minimum": 1,
+      "maximum": 1000000
     },
     "pageSize": {
       "minimum": -2147483648,
