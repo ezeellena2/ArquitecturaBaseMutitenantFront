@@ -36,6 +36,7 @@ import { MaxLengthInput } from "../components/catalog/CatalogCells";
 import { CatalogQuestionFields } from "../components/CatalogQuestionFields";
 import { FormConflictDialog } from "../components/FormConflictDialog";
 import { FormPreviewDialog, FormPreviewPhone } from "../components/FormPreviewPhone";
+import { FormWhatsAppStatus } from "../components/FormWhatsAppStatus";
 import { OfficialPreviewDialog } from "../components/OfficialPreviewDialog";
 import { PublicationBand, PublicationStatusHeader } from "../components/PublicationBand";
 import { PublishDialog } from "../components/PublishDialog";
@@ -226,6 +227,8 @@ function useDefaultCatalogIntegration(override?: CatalogEditorIntegration): Requ
   };
 }
 
+const newFormStatus = { status: "Draft", activeVersionNumber: null, publication: null } as const;
+
 /** Alta de un formulario en `/org/formularios/nuevo` (`FRM-Editor` s7 y `M-FRM-Editor` s25). */
 export function NewFormEditor({ catalogIntegration }: { catalogIntegration?: CatalogEditorIntegration }) {
   const { t } = useTranslation(["forms", "common", "errors"]);
@@ -297,6 +300,8 @@ export function NewFormEditor({ catalogIntegration }: { catalogIntegration?: Cat
       <Page
         title={t("forms:form.newTitle")}
         backTo={back}
+        // FRM-Editor s7 y M-FRM-Editor s25: el alta ya es un borrador, con su punto bajo el título y como subtítulo de la barra.
+        status={<FormWhatsAppStatus form={newFormStatus} phone={phone} editor />}
         banner={edit.banner}
         actions={
           <>

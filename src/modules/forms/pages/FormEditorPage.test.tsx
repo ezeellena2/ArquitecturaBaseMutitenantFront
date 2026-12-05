@@ -113,6 +113,25 @@ describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
     expect(await screen.findByRole("heading", { level: 1, name: "Relevamiento comercial" })).toBeVisible();
   });
 
+  it("el alta dice «Borrador» bajo el título, con su punto, y en el teléfono es el subtítulo de la barra (FRM-Editor s7, M-FRM-Editor s25)", async () => {
+    const desktop = mountForms(formDesigner, "/org/formularios/nuevo");
+    await screen.findByRole("heading", { level: 1, name: "Nuevo formulario" });
+    const subline = desktop.container.querySelector('[data-slot="page-subline"]');
+    expect(subline).toHaveTextContent("Borrador");
+    expect(subline!.querySelector('[data-slot="status-dot"]')).toBeInTheDocument();
+    desktop.unmount();
+
+    const restore = asPhone();
+    try {
+      mountForms(formDesigner, "/org/formularios/nuevo");
+      await screen.findByRole("heading", { level: 1, name: "Nuevo formulario" });
+      expect(screen.getByText("Borrador")).toBeVisible();
+      expect(screen.queryByText("Gestión de formularios")).not.toBeInTheDocument();
+    } finally {
+      restore();
+    }
+  });
+
   it("edita el borrador, bloquea el prefijo cuando hay versión publicada, muestra PrefixTaken en el campo, descarta con confirmación y respeta solo lectura y teléfono", async () => {
     const puts: UpdateFormDraftRequest[] = [];
     server.use(

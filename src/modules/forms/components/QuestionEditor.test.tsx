@@ -138,6 +138,11 @@ describe("QuestionEditor (E14 · F3)", () => {
     try {
       const { user, container } = mountEditor(savedItems, { phone: true });
       expect(await screen.findByText("Elegir varias, hasta 3")).toBeVisible();
+      // M-FRM-Editor: como en el escritorio, «Agregar título» va antes que «Agregar pregunta».
+      expect(screen.getAllByRole("button", { name: /^Agregar (título|pregunta)$/ }).map((button) => button.textContent)).toEqual([
+        "Agregar título",
+        "Agregar pregunta",
+      ]);
       const cards = [...container.querySelectorAll("li")];
       expect(cards.length).toBe(2);
       expect(cardData(cards[1]!)).toEqual([

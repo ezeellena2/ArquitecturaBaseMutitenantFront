@@ -803,15 +803,7 @@ export function QuestionEditor({
             </h2>
             {editable ? (
               <div className="flex flex-wrap items-center gap-3">
-                <Button
-                  type="button"
-                  variant="link"
-                  disabledReason={maxQuestionsReason}
-                  onClick={addQuestion}
-                  className="text-[0.90625rem] font-semibold text-[var(--marca-tx)]"
-                >
-                  {t("forms:formEditor.questions.addQuestion")}
-                </Button>
+                {/* M-FRM-Editor: como en el escritorio, el título antes que la pregunta. */}
                 <Button
                   type="button"
                   variant="link"
@@ -820,6 +812,15 @@ export function QuestionEditor({
                   className="text-[0.90625rem] font-semibold text-[var(--marca-tx)]"
                 >
                   {t("forms:formEditor.questions.addTitle")}
+                </Button>
+                <Button
+                  type="button"
+                  variant="link"
+                  disabledReason={maxQuestionsReason}
+                  onClick={addQuestion}
+                  className="text-[0.90625rem] font-semibold text-[var(--marca-tx)]"
+                >
+                  {t("forms:formEditor.questions.addQuestion")}
                 </Button>
               </div>
             ) : null}
