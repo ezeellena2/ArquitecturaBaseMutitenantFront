@@ -55,8 +55,11 @@ export function columnSortKind(column: FormRecordColumnResponse): SortKind {
   }
 }
 
+/** Lo que alcanza para nombrar a quien respondió: si es una cuenta o un cliente, cuando se sabe, y su nombre. */
+type RespondentNaming = { readonly kind?: FormRespondentKind | null; readonly name?: string | null };
+
 /** El nombre de quien respondió (precisión 6): el suyo, «Cliente» si es un cliente sin WhatsApp, o `null` si no hay dato. */
-function knownRespondentName(respondent: FormRecordRespondentResponse, t: TFunction): string | null {
+function knownRespondentName(respondent: RespondentNaming, t: TFunction): string | null {
   const trimmed = respondent.name?.trim();
   if (trimmed) return trimmed;
   return respondent.kind === "Contact" ? t("forms:records.respondent.customerFallback") : null;
@@ -68,8 +71,11 @@ export function formatRespondentCell(respondent: FormRecordRespondentResponse, t
     ?? createElement("span", { className: "text-[var(--t3)]" }, t("forms:records.respondent.unknownPerson"));
 }
 
-/** El nombre de quien respondió en una frase («La respondió Tomás Acosta…»): sin dato, «Persona sin información». */
-export function formatRespondentName(respondent: FormRecordRespondentResponse, t: TFunction): string {
+/**
+ * El nombre de quien respondió en una frase («La respondió Tomás Acosta…») o en una fila de «Quién cargó» del tablero, que lo dice
+ * igual que la planilla: sin dato, «Persona sin información».
+ */
+export function formatRespondentName(respondent: RespondentNaming, t: TFunction): string {
   return knownRespondentName(respondent, t) ?? t("forms:records.respondent.unknownPerson");
 }
 

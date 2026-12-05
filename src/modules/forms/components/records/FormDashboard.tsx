@@ -59,7 +59,7 @@ import {
   type DashboardCard,
   type DashboardSettings,
 } from "../../lib/dashboard";
-import { formatQuestionNumber } from "../../lib/values";
+import { formatQuestionNumber, formatRespondentName } from "../../lib/values";
 
 const periods: readonly FormDashboardPeriod[] = ["Day", "Week", "Month"];
 
@@ -694,7 +694,7 @@ function DashboardCardView({ card, data, period, settings, table, onToggleTable,
     const labelOf = (row: FormDashboardBreakdownRowResponse, others: boolean) => {
       if (others) return t("forms:dashboard.others");
       if (yesNo && (row.label === "true" || row.label === "false")) return format.formatBoolean(row.label === "true");
-      if (card.kind === "respondents" && !row.label.trim()) return t("forms:records.respondent.unknownPerson");
+      if (card.kind === "respondents") return formatRespondentName({ kind: row.kind, name: row.label }, t);
       return row.label;
     };
     const rows = card.kind === "choice"
