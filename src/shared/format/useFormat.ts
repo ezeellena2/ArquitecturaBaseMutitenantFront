@@ -34,6 +34,7 @@ export type FormatState = Formatters & BoundParsers & (
 const emptyText = (): string => "";
 const unavailableFormatters: Formatters = {
   formatMonth: emptyText,
+  formatWeek: emptyText,
   getMonthOptions: () => [],
   getAdjacentMonthYear: () => null,
   getCurrentMonth: emptyText,

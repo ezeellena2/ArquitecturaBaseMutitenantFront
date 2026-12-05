@@ -138,6 +138,75 @@
     },
     "paginationLabel": "Responses pagination"
   },
+  "dashboard": {
+    "addChart": "Add chart",
+    "reset": "Back to automatic",
+    "groupBy": "Group by",
+    "periods": {
+      "Day": "Day",
+      "Week": "Week",
+      "Month": "Month"
+    },
+    "kpi": {
+      "received": "Responses",
+      "sum": "Total",
+      "average": "Average",
+      "min": "Minimum",
+      "max": "Maximum"
+    },
+    "received": {
+      "title": {
+        "Day": "How many arrived, by day",
+        "Week": "How many arrived, by week",
+        "Month": "How many arrived, by month"
+      },
+      "subtitle": "From all responses"
+    },
+    "number": {
+      "title": {
+        "Day": "{{label}}, by day",
+        "Week": "{{label}}, by week",
+        "Month": "{{label}}, by month"
+      },
+      "subtitle": "From the question {{label}} · total"
+    },
+    "choice": {
+      "count": "How many times each option came up",
+      "countFromCatalog": "From the catalog {{catalog}} · how many times each option came up",
+      "multi": "Each option chosen, in each response",
+      "multiFromCatalog": "From the catalog {{catalog}} · each option chosen, in each response",
+      "sum": "Total of {{field}} for each option",
+      "sumFromCatalog": "From the catalog {{catalog}} · total of {{field}} for each option"
+    },
+    "respondents": {
+      "title": "Submitted by",
+      "count": "Count per person",
+      "sum": "Total of {{field}} per person"
+    },
+    "others": "Others",
+    "actions": {
+      "menu": "{{title}} actions",
+      "countByCount": "Count: number of responses",
+      "countBySum": "Count: total of {{field}}",
+      "chosen": "{{label}} (selected)",
+      "showTable": "Show as table",
+      "showChart": "Show as chart",
+      "hide": "Remove from dashboard"
+    },
+    "table": {
+      "option": "Option",
+      "person": "Person",
+      "count": "Responses",
+      "share": "%",
+      "total": "Total",
+      "sum": "Total of {{field}}"
+    },
+    "empty": {
+      "all": "No responses yet",
+      "filtered": "No responses match these filters"
+    },
+    "loadError": "We couldn't load the dashboard."
+  },
   "recordDetail": {
     "screen": "Response",
     "dialogLabel": "Response {{number}}",
