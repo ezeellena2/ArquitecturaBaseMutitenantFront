@@ -134,7 +134,8 @@ El árbol ubica responsabilidades. Solo enumera archivos que sirven como modelo 
     │   ├── forms/  Gestión de formularios (E12, Catálogos): registration.ts suma el panel, las rutas y la acción del asistente
     │   │   ├── api/
     │   │   ├── components/
-    │   │   │   └── catalog/  el editor de un catálogo: opciones, importar, filtros y vista previa
+    │   │   │   ├── catalog/  el editor de un catálogo: opciones, importar, filtros y vista previa
+    │   │   │   └── records/  las respuestas (E15): tablero, filtros, vista rápida, ficha, carga y exportación
     │   │   ├── hooks/
     │   │   ├── lib/
     │   │   ├── locales/  textos y enums propios, aportados por registration.ts
