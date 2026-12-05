@@ -191,7 +191,16 @@ describe("Catálogos", () => {
     expect(await screen.findByText("No pudimos cargar los catálogos.")).toBeVisible();
     expect(screen.getByText("Algo salió mal. Probá de nuevo en un rato.")).toBeVisible();
     expect(screen.getByRole("button", { name: "Reintentar" })).toBeVisible();
+    // Tablero FRM-Catalogos «Error» y «Cargando»: la banda va sin resumen, aunque filter-counts haya respondido.
+    await expect(screen.findByText("7 catálogos", {}, { timeout: 300 })).rejects.toThrow();
     failed.unmount();
+
+    serve();
+    server.use(http.get("/api/organization/forms/catalogs", () => new Promise<never>(() => {})));
+    const loading = mountForms(formsOwner, listPath);
+    await waitFor(() => expect(counts).toHaveBeenCalled());
+    await expect(screen.findByText("7 catálogos", {}, { timeout: 300 })).rejects.toThrow();
+    loading.unmount();
 
     // Un límite de uso: «Reintentar» espera la cuenta del Retry-After (errores, P2).
     serve(() => HttpResponse.json({ status: 429, code: "Security.RateLimit.Exceeded", title: "Too Many Requests", detail: "Hiciste muchos pedidos." }, { status: 429, headers: { "Retry-After": "41" } }));

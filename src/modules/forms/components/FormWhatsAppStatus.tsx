@@ -46,7 +46,8 @@ function describeFormWhatsAppStatus(
         label: t("forms:forms.status.needsReviewVersion", { n: version }),
       };
     }
-    return { tone: "pending", label: t("forms:forms.status.publishingVersion", { n: version }) };
+    // Tablero FRM-Formularios y FRM-Editor: mientras se publica, ámbar (atención), como «Sin confirmar».
+    return { tone: "warning", label: t("forms:forms.status.publishingVersion", { n: version }) };
   }
   if (form.status === "Published" || form.activeVersionNumber != null) {
     const active = formatInteger(form.activeVersionNumber ?? pub?.versionNumber ?? 1);

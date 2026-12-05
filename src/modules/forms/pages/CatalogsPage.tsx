@@ -55,8 +55,9 @@ export function CatalogsPage({ me }: ModuleContentProps) {
   // respuesta de la consulta sin búsqueda, que llega con 300 ms de debounce, y no la anterior que queda a la vista mientras
   // carga: al limpiar unos filtros sin coincidencias, la barra no se va.
   const emptyList = !filtered && !query.search && !catalogs.isPlaceholderData && catalogs.data?.totalCount === 0;
-  // «7 catálogos · 6 activos» (262); sin ninguno, «Sin catálogos».
-  const summary = totals ? totals.all === 0 ? t("forms:catalogs.summaryEmpty") : <>
+  // «7 catálogos · 6 activos» (262); sin ninguno, «Sin catálogos». Mientras la lista carga o si falló, la banda va sin
+  // resumen (FRM-Catalogos «Cargando» y «Error»), aunque filter-counts haya respondido.
+  const summary = totals && !catalogs.isPending && !catalogs.error ? totals.all === 0 ? t("forms:catalogs.summaryEmpty") : <>
     <span>{t("forms:catalogs.summaryTotal", countOf(format, totals.all))}</span><SublineSeparator />
     <span>{t("forms:catalogs.summaryActive", countOf(format, totals.active))}</span>
   </> : undefined;

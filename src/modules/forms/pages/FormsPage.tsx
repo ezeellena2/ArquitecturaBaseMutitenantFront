@@ -95,7 +95,8 @@ function FormsListLayout<TRow extends { id: string }>({
   return (
     <Page
       title={t("forms:nav.forms")}
-      summary={summary}
+      // Tablero FRM-Formularios «Cargando» y «Error»: sin resumen mientras la lista no llegó, aunque filter-counts respondiera.
+      summary={result.isPending || result.error ? undefined : summary}
       phoneBody="flush"
       fab={canDesign ? { label: t("forms:forms.new"), to: newFormPath } : undefined}
       actions={

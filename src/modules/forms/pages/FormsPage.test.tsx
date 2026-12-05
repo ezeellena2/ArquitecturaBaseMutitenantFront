@@ -134,6 +134,9 @@ describe("Formularios (FRM-Formularios y M-FRM-Formularios)", () => {
 
     const visitaRow = screen.getByRole("link", { name: "Visita a cliente" }).closest("tr")!;
     expect(within(visitaRow).getByText("Publicando la versión 4")).toBeVisible();
+    // Tablero FRM-Formularios: mientras se publica, el punto va en ámbar (atención), no en el celeste de «pendiente».
+    expect(within(visitaRow).getByText("Publicando la versión 4").parentElement!.querySelector('[data-slot="status-dot"]'))
+      .toHaveClass("bg-[var(--punto-alerta)]");
 
     expect(await axe(container)).toHaveNoViolations();
 
@@ -275,7 +278,16 @@ describe("Formularios (FRM-Formularios y M-FRM-Formularios)", () => {
     const failed = mountForms(formDesigner, listPath);
     expect(await screen.findByText("No pudimos cargar los formularios.")).toBeVisible();
     expect(screen.getByRole("button", { name: "Reintentar" })).toBeVisible();
+    // Tablero FRM-Formularios «Error» y «Cargando»: la banda va sin resumen, aunque filter-counts haya respondido.
+    await expect(screen.findByText("4 formularios", {}, { timeout: 300 })).rejects.toThrow();
     failed.unmount();
+
+    serve();
+    server.use(http.get("/api/organization/forms", () => new Promise<never>(() => {})));
+    const loading = mountForms(formDesigner, listPath);
+    await waitFor(() => expect(counts).toHaveBeenCalled());
+    await expect(screen.findByText("4 formularios", {}, { timeout: 300 })).rejects.toThrow();
+    loading.unmount();
 
     serve(() => HttpResponse.json(
       { status: 429, code: "Security.RateLimit.Exceeded", title: "Too Many Requests", detail: "Hiciste muchos pedidos." },
