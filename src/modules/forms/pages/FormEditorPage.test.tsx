@@ -5,6 +5,7 @@ import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
 import { choose } from "@/test/picker";
 import { asPhone } from "@/test/utils/phone";
+import { formQueryKey } from "../api/forms";
 import type { CreateFormRequest, FormDetailResponse, UpdateFormDraftRequest } from "../api/types";
 import { formsMember, mountForms } from "../test/support";
 
@@ -392,6 +393,44 @@ describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
     expect(screen.getByRole("button", { name: "Agregar pregunta" })).toBeDisabled();
     releaseCreate();
     expect(await screen.findByRole("heading", { level: 1, name: "Alta de cliente" })).toBeVisible();
+  });
+
+  it("un guardado que responde tarde no baja la versión de la caché: sin cambios, el borrador toma la más nueva y el próximo guardado viaja con ella", async () => {
+    let releaseSave!: () => void;
+    const saveGate = new Promise<void>((resolve) => {
+      releaseSave = resolve;
+    });
+    const bodies: UpdateFormDraftRequest[] = [];
+    server.use(
+      http.get("/api/organization/forms/f-visita", () => HttpResponse.json(makeForm())),
+      http.put("/api/organization/forms/f-visita/draft", async ({ request }) => {
+        const body = (await request.json()) as UpdateFormDraftRequest;
+        bodies.push(body);
+        if (bodies.length === 1) await saveGate;
+        const saved = makeForm();
+        return HttpResponse.json({ version: (body.version ?? 0) + 1, questions: saved.questions, titles: saved.titles });
+      }),
+    );
+
+    const page = mountForms(formDesigner, "/org/formularios/f-visita");
+    const nameInput = await screen.findByRole("textbox", { name: /^Nombre/ });
+    await page.user.clear(nameInput);
+    await page.user.type(nameInput, "Visita comercial");
+    await page.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(bodies).toHaveLength(1));
+
+    // Mientras el 200 (versión 4) viene en camino, la caché ya recibió la 5 (otra lectura de la ficha, como la que deja una
+    // publicación que termina).
+    page.client.setQueryData(formQueryKey("f-visita"), makeForm({ name: "Visita comercial", submitLabel: "Mandar", version: 5 }));
+    releaseSave();
+    await waitFor(() => expect(page.client.isMutating()).toBe(0));
+    await waitFor(() => expect(screen.getByRole("textbox", { name: /^Texto del botón final/ })).toHaveValue("Mandar"));
+    expect(page.client.getQueryData<FormDetailResponse>(formQueryKey("f-visita"))?.version).toBe(5);
+
+    await page.user.type(nameInput, " y técnica");
+    await page.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(bodies).toHaveLength(2));
+    expect(bodies[1]).toMatchObject({ name: "Visita comercial y técnica", submitLabel: "Mandar", version: 5 });
   });
 
   it("valida entradas hostiles (prefijo inválido y decimales fuera de rango), permite cerrar con «Listo» la pregunta autoabierta y bloquea al llegar a 40 preguntas", async () => {

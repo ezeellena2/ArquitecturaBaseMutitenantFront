@@ -6,7 +6,7 @@ import { actionErrorMessage, apiErrorMessage } from "@/shared/api/errorMessage";
 import { useFormat } from "@/shared/format/useFormat";
 import { useEditPage } from "@/shared/hooks/useEditPage";
 import { toastError, toastSuccess } from "@/shared/ui/sonner";
-import { fetchForm, formQueryKey, formsDefinitionsQueryRoot, updateFormDraft } from "../api/forms";
+import { fetchForm, formQueryKey, updateFormDraft } from "../api/forms";
 import type { FormDetailResponse, UpdateFormDraftRequest } from "../api/types";
 import { formFieldErrors, isFormConflict, isShownInFormField } from "../errors";
 import {
@@ -21,6 +21,7 @@ import {
   validateFormDraft,
   type FormDraftState,
 } from "../lib/formDraft";
+import { putFormInCache } from "../lib/formDetailCache";
 
 /** La pregunta o el título que el editor abre (y lleva a la vista): `round` lo vuelve a abrir aunque sea el mismo. */
 export interface FormOpenRequest {
@@ -77,10 +78,9 @@ export function useSavedFormDraft(saved: FormDetailResponse, initialQuestionId: 
 
   const requestOpen = (key: string) => setOpenRequest((previous) => ({ key, round: (previous?.round ?? 0) + 1 }));
 
-  const putInCache = (fresh: FormDetailResponse) => {
-    queryClient.setQueryData(formKey, fresh);
-    void queryClient.invalidateQueries({ queryKey: [...formsDefinitionsQueryRoot, "list"] });
-  };
+  // Un guardado que responde tarde no baja la caché: si ya tiene una versión más nueva, el borrador sin cambios la toma
+  // (arriba) y, con cambios, el próximo guardado muestra el conflicto.
+  const putInCache = (fresh: FormDetailResponse) => putFormInCache(queryClient, fresh);
 
   const clearSaveState = () => {
     setSaveError(null);
