@@ -13,7 +13,7 @@ import { recordFullHref, recordLinkState } from "../../lib/recordFilters";
 import { recordAnsweredLine, recordConversationHref } from "../../lib/recordForm";
 import { RecordActivity } from "./RecordActivity";
 import { RecordForm, RecordLoadingBars } from "./RecordForm";
-import { RecordIconLink, RecordNavButtons } from "./RecordNavigation";
+import { RecordIconLink, RecordNavButtons, RecordNavError } from "./RecordNavigation";
 
 export interface QuickViewProps {
   readonly scopeKey: string;
@@ -72,6 +72,7 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
           <RecordIconLink to={recordFullHref(formId, recordId, currentSearch)} state={recordLinkState(number)}
             label={t("forms:recordDetail.openFull")} icon={MaximizeIcon} />
           {chatHref ? <RecordIconLink to={chatHref} label={t("forms:recordDetail.openConversation")} icon={ConversationIcon} /> : null}
+          {reading.navigationError ? <RecordNavError error={reading.navigationError} onRetry={reading.retryNavigation} /> : null}
           <RecordNavButtons previousId={reading.previousId} nextId={reading.nextId} onSelect={onSelectRecord} keyboardHint />
         </TooltipProvider>
       )}

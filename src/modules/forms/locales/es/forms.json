@@ -229,6 +229,7 @@
     "position": "{{position}} de {{total}}",
     "notFound": "No encontramos esta respuesta.",
     "loadError": "No pudimos cargar la respuesta.",
+    "navigationError": "No pudimos cargar la anterior y la siguiente.",
     "tabsLabel": "Secciones de la respuesta",
     "tabs": {
       "response": "Respuesta",

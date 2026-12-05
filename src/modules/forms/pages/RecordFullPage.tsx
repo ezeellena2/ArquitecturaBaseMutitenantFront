@@ -16,7 +16,7 @@ import { fetchFormRecordColumns, formRecordColumnsQueryKey } from "../api/record
 import type { FormRecordColumnResponse } from "../api/types";
 import { RecordActivitySection } from "../components/records/RecordActivity";
 import { RecordForm, RecordLoadingBars } from "../components/records/RecordForm";
-import { RecordNavButtons } from "../components/records/RecordNavigation";
+import { RecordNavButtons, RecordNavError } from "../components/records/RecordNavigation";
 import { useRecordReading } from "../hooks/useRecordReading";
 import { cachedFormSummary } from "../lib/formTabs";
 import {
@@ -139,7 +139,10 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   const conversation = chatHref
     ? <Button variant="outline" asChild className={phone ? "ml-auto h-10" : undefined}><Link to={chatHref}>{t("forms:recordDetail.openConversation")}</Link></Button>
     : null;
-  const arrows = <RecordNavButtons previousId={reading.previousId} nextId={reading.nextId} onSelect={goTo} touch={phone} />;
+  const arrows = <>
+    {reading.navigationError ? <RecordNavError error={reading.navigationError} onRetry={reading.retryNavigation} /> : null}
+    <RecordNavButtons previousId={reading.previousId} nextId={reading.nextId} onSelect={goTo} touch={phone} />
+  </>;
 
   let body: ReactNode;
   if (detail) {
