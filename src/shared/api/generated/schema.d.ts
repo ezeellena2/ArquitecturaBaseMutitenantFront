@@ -37782,7 +37782,10 @@ export interface components {
             assignedToMe: boolean;
             lastForm?: null | components["schemas"]["WhatsAppConversationLastFormResponse"];
         };
-        /** @description Un problema de la oferta de opciones o del canal que impide mandar el formulario en esta conversación (E14, §5). */
+        /**
+         * @description Un problema de la oferta de opciones o del canal que impide mandar el formulario en esta conversación (E14, §5):
+         *     `minSelections` va con `TooFewOptions` y `maxOptions`, el tope de la pregunta, con `TooManyOptions`.
+         */
         WhatsAppFormOfferProblemResponse: {
             /** Format: uuid */
             fieldId?: null | string;
@@ -37790,6 +37793,8 @@ export interface components {
             code: string;
             /** Format: int32 */
             minSelections?: null | number;
+            /** Format: int32 */
+            maxOptions?: null | number;
         };
         /** @description La cantidad de opciones ofrecidas en una pregunta «De un catálogo», sin exponer los nombres de las opciones (E14, §5 y §16). */
         WhatsAppFormOptionCountResponse: {
