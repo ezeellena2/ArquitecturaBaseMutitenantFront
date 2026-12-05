@@ -12,6 +12,7 @@ import type {
   PagedResultOfFormRecordRowResponse,
   SearchFormRecordsRequest,
 } from "../api/types";
+import { formRecordDetailQueryKey } from "../api/records";
 import { clearAllFormRecordStates } from "../lib/recordFilters";
 import { formsMember, mountForms } from "../test/support";
 
@@ -323,6 +324,23 @@ describe("La pantalla completa de una respuesta (E15 · F6 · KAN-362)", () => {
     await user.click(buttons.at(-1)!);
     await waitFor(() => expect(router.state.location.pathname).toBe(`/org/formularios/${formId}/respuestas`));
     expect(router.state.location.search).toBe("?sort=number");
+  });
+
+  it("si al volver a leerla responde 404, deja de mostrar lo leído y dice que no la encontramos", async () => {
+    setupHandlers();
+    const { client } = mountForms(reader, fullPath(rec2, "?versions=4"));
+    expect(await screen.findByText("Ferretería Rosales")).toBeInTheDocument();
+    expect(await screen.findByText("2 de 3")).toBeInTheDocument();
+
+    server.use(http.get(`/api/organization/forms/${formId}/records/:recordId`, ({ params }) => String(params.recordId) === rec2
+      ? HttpResponse.json(notFoundBody, { status: 404 })
+      : undefined));
+    await act(async () => {
+      await client.refetchQueries({ queryKey: formRecordDetailQueryKey(formId, rec2) });
+    });
+    expect(await screen.findByText("No encontramos esta respuesta.")).toBeInTheDocument();
+    expect(screen.queryByText("Ferretería Rosales")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Respuesta siguiente" })).not.toBeInTheDocument();
   });
 
   it("en el teléfono: la versión al lado del número, el renglón de ↑ ↓ y la actividad en recuadros", async () => {
