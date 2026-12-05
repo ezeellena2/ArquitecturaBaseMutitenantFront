@@ -424,11 +424,17 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
     })),
   ];
 
-  // Columnas ordenables conocidas para «Ordenar por» (incluye las ocultas si la actual ordena por una de ellas).
-  const allSortableColumns = [
-    ...tableColumns,
+  // «Ordenar por» conoce también las que ordenan y no se ven: las ocultas en «Columnas» (fijas o preguntas) y, si es el
+  // orden activo, «Es cliente» sin clientes en la página (206). Así el orden activo siempre se puede leer y cambiar.
+  const activeSortField = view.sort.replace(/^-/, "");
+  const hiddenSortableColumns = [
+    { id: "submittedAtUtc", header: t("forms:records.columns.submittedAtUtc"), type: "dateTime", sortable: true },
+    ...(activeSortField === "respondentKind"
+      ? [{ id: "respondentKind", header: t("forms:records.columns.respondentKind"), type: "custom", sortable: true, sortAs: "boolean" as const }]
+      : []),
+    { id: "channel", header: t("forms:records.columns.channel"), type: "custom", sortable: true },
     ...dynamicColumns
-      .filter((col) => col.sortable && !tableColumns.some((shown) => shown.id === col.key))
+      .filter((col) => col.sortable)
       .map((col) => ({
         id: col.key,
         header: columnHeaderLabel(col),
@@ -436,7 +442,8 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
         sortable: true,
         sortAs: columnSortKind(col),
       })),
-  ];
+  ].filter((col) => !tableColumns.some((shown) => shown.id === col.id));
+  const allSortableColumns = [...tableColumns, ...hiddenSortableColumns];
 
   const firstActiveQuestion = visibleDynamicColumns.find((col) => !col.catalogField && !col.retired);
 
