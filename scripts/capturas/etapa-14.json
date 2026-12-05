@@ -239,11 +239,10 @@
         "now": "2026-10-15T14:00:00Z",
         "actions": [
           {
-            "type": "press",
+            "type": "click",
             "role": "button",
-            "name": "Estado",
-            "exact": true,
-            "key": "Enter"
+            "name": "Estado: todos",
+            "exact": true
           }
         ],
         "readySelector": "[role=\"listbox\"]",
@@ -652,7 +651,7 @@
       "label": "Borradores",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%3Fstatus%3DDraft",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%3Fstatus%3DDrafts",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -1619,7 +1618,10 @@
         "now": "2026-10-15T14:00:00Z",
         "actions": [],
         "readySelector": "[role=\"status\"]",
-        "hang": "/api/organization/forms",
+        "hang": {
+          "path": "/api/organization/forms?**",
+          "method": "GET"
+        },
         "responses": [
           {
             "method": "GET",
@@ -2636,7 +2638,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Filtros",
+            "name": "Filtros de formularios",
             "exact": true
           }
         ],
@@ -2855,7 +2857,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Filtros",
+            "name": "Filtros de formularios",
             "exact": true
           }
         ],
@@ -3072,7 +3074,10 @@
         "now": "2026-10-15T14:00:00Z",
         "actions": [],
         "readySelector": "[role=\"status\"]",
-        "hang": "/api/organization/forms",
+        "hang": {
+          "path": "/api/organization/forms?**",
+          "method": "GET"
+        },
         "responses": [
           {
             "method": "GET",
@@ -3218,7 +3223,10 @@
         "now": "2026-10-15T14:00:00Z",
         "actions": [],
         "readySelector": "[role=\"status\"]",
-        "hang": "/api/organization/forms",
+        "hang": {
+          "path": "/api/organization/forms?**",
+          "method": "GET"
+        },
         "responses": [
           {
             "method": "GET",
@@ -3682,15 +3690,14 @@
         "now": "2026-10-15T14:00:00Z",
         "actions": [
           {
-            "type": "press",
+            "type": "click",
             "role": "button",
-            "name": "Ordenar por",
-            "exact": true,
-            "key": "Enter"
+            "name": "Ordenar por: Formulario, de la A a la Z",
+            "exact": true
           }
         ],
-        "readySelector": "[role=\"listbox\"]",
-        "readyText": "Último cambio",
+        "readySelector": "[role=\"dialog\"]",
+        "readyText": "Columna",
         "responses": [
           {
             "method": "GET",
@@ -3902,15 +3909,14 @@
         "now": "2026-10-15T14:00:00Z",
         "actions": [
           {
-            "type": "press",
+            "type": "click",
             "role": "button",
-            "name": "Ordenar por",
-            "exact": true,
-            "key": "Enter"
+            "name": "Ordenar por: Formulario, de la A a la Z",
+            "exact": true
           }
         ],
-        "readySelector": "[role=\"listbox\"]",
-        "readyText": "Último cambio",
+        "readySelector": "[role=\"dialog\"]",
+        "readyText": "Columna",
         "responses": [
           {
             "method": "GET",
@@ -4486,6 +4492,15 @@
               "hasPrevious": false,
               "hasNext": false
             }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
+            }
           }
         ]
       }
@@ -4884,6 +4899,15 @@
               "totalPages": 1,
               "hasPrevious": false,
               "hasNext": false
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
             }
           }
         ]
@@ -5581,6 +5605,15 @@
               "hasPrevious": false,
               "hasNext": false
             }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
+            }
           }
         ]
       }
@@ -5719,6 +5752,15 @@
               "customers": 0,
               "internal": null
             }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
+            }
           }
         ]
       }
@@ -5746,7 +5788,7 @@
         "now": "2026-10-15T14:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "No encontramos el formulario",
+        "readyText": "No encontramos esta página",
         "responses": [
           {
             "method": "GET",
@@ -5869,6 +5911,15 @@
               "detail": "No existe.",
               "code": "Forms.Definition.NotFound",
               "traceId": "00-galeria-etapa-14-00"
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
             }
           }
         ]
@@ -6261,6 +6312,15 @@
               "hasPrevious": false,
               "hasNext": false
             }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
+            }
           }
         ]
       }
@@ -6651,6 +6711,15 @@
               "totalPages": 1,
               "hasPrevious": false,
               "hasNext": false
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
             }
           }
         ]
@@ -7680,6 +7749,15 @@
               "hasPrevious": false,
               "hasNext": false
             }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
+            }
           }
         ]
       }
@@ -8078,6 +8156,15 @@
               "hasPrevious": false,
               "hasNext": false
             }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
+            }
           }
         ]
       }
@@ -8119,17 +8206,19 @@
             "path": "/api/organization/forms/f-visita/publication-checks",
             "status": 200,
             "body": {
-              "versionNumber": 4,
-              "isFirstPublication": false,
-              "prefix": "VIS",
-              "questionCount": 3,
+              "contentHash": "sha256-vis-v4",
+              "canPublish": true,
+              "nextVersionNumber": 4,
               "hasConnectedNumber": true,
               "hasAccountWithoutFlow": false,
-              "contentHash": "sha256-vis-v4",
+              "issues": [],
               "changes": [
-                "Agregaste «Observaciones»."
-              ],
-              "issues": []
+                {
+                  "kind": "Added",
+                  "fieldId": "q-obs",
+                  "label": "Observaciones"
+                }
+              ]
             }
           },
           {
@@ -8494,6 +8583,15 @@
               "hasPrevious": false,
               "hasNext": false
             }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
+            }
           }
         ]
       }
@@ -8528,22 +8626,20 @@
           }
         ],
         "readySelector": "[role=\"dialog\"]",
-        "readyText": "Después de la primera publicación",
+        "readyText": "Queda fijo al publicar",
         "responses": [
           {
             "method": "POST",
             "path": "/api/organization/forms/f-visita/publication-checks",
             "status": 200,
             "body": {
-              "versionNumber": 1,
-              "isFirstPublication": true,
-              "prefix": "VIS",
-              "questionCount": 3,
+              "contentHash": "sha256-vis-v4",
+              "canPublish": true,
+              "nextVersionNumber": 1,
               "hasConnectedNumber": true,
               "hasAccountWithoutFlow": false,
-              "contentHash": "sha256-vis-v4",
-              "changes": [],
-              "issues": []
+              "issues": [],
+              "changes": []
             }
           },
           {
@@ -8904,6 +9000,15 @@
               "hasPrevious": false,
               "hasNext": false
             }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
+            }
           }
         ]
       }
@@ -8945,20 +9050,17 @@
             "path": "/api/organization/forms/f-visita/publication-checks",
             "status": 200,
             "body": {
-              "versionNumber": 4,
-              "isFirstPublication": false,
-              "prefix": "VIS",
-              "questionCount": 3,
+              "contentHash": "sha256-vis-v4",
+              "canPublish": false,
+              "nextVersionNumber": 4,
               "hasConnectedNumber": false,
               "hasAccountWithoutFlow": false,
-              "contentHash": "sha256-vis-v4",
+              "issues": [],
               "changes": [
-                "Agregaste «Observaciones»."
-              ],
-              "issues": [
                 {
-                  "code": "WhatsApp.Flow.NoConnectedNumber",
-                  "message": "No hay ningún número de WhatsApp conectado."
+                  "kind": "Added",
+                  "fieldId": "q-obs",
+                  "label": "Observaciones"
                 }
               ]
             }
@@ -9325,6 +9427,15 @@
               "hasPrevious": false,
               "hasNext": false
             }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
+            }
           }
         ]
       }
@@ -9547,7 +9658,10 @@
               "publication": {
                 "id": "pub-4",
                 "state": "Publishing",
-                "versionNumber": 4
+                "versionNumber": 4,
+                "flowName": null,
+                "errorCode": null,
+                "issues": []
               },
               "canManage": true,
               "canPublish": true,
@@ -9732,6 +9846,15 @@
               "totalPages": 1,
               "hasPrevious": false,
               "hasNext": false
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
             }
           }
         ]
@@ -9955,7 +10078,10 @@
               "publication": {
                 "id": "pub-4",
                 "state": "Unconfirmed",
-                "versionNumber": 4
+                "versionNumber": 4,
+                "flowName": null,
+                "errorCode": null,
+                "issues": []
               },
               "canManage": true,
               "canPublish": true,
@@ -10140,6 +10266,15 @@
               "totalPages": 1,
               "hasPrevious": false,
               "hasNext": false
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
             }
           }
         ]
@@ -10363,7 +10498,10 @@
               "publication": {
                 "id": "pub-4",
                 "state": "NeedsReview",
-                "versionNumber": 4
+                "versionNumber": 4,
+                "flowName": "f_visita_v4",
+                "errorCode": null,
+                "issues": []
               },
               "canManage": true,
               "canPublish": true,
@@ -10549,6 +10687,15 @@
               "hasPrevious": false,
               "hasNext": false
             }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
+            }
           }
         ]
       }
@@ -10592,7 +10739,8 @@
                 {
                   "code": "WhatsApp.Flow.QuestionRejected",
                   "fieldId": "q-motivo",
-                  "message": "WhatsApp rechazó esta pregunta."
+                  "message": "WhatsApp rechazó esta pregunta.",
+                  "path": "questions.1"
                 }
               ]
             }
@@ -10777,7 +10925,17 @@
               "publication": {
                 "id": "pub-4",
                 "state": "Failed",
-                "versionNumber": 4
+                "versionNumber": 4,
+                "flowName": null,
+                "errorCode": "WhatsApp.Flow.Rejected",
+                "issues": [
+                  {
+                    "code": "WhatsApp.Flow.QuestionRejected",
+                    "fieldId": "q-motivo",
+                    "message": "WhatsApp rechazó esta pregunta.",
+                    "path": "questions.1"
+                  }
+                ]
               },
               "canManage": true,
               "canPublish": true,
@@ -10962,6 +11120,15 @@
               "totalPages": 1,
               "hasPrevious": false,
               "hasNext": false
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
             }
           }
         ]
@@ -11185,7 +11352,10 @@
               "publication": {
                 "id": "pub-4",
                 "state": "Publishing",
-                "versionNumber": 4
+                "versionNumber": 4,
+                "flowName": null,
+                "errorCode": null,
+                "issues": []
               },
               "canManage": true,
               "canPublish": true,
@@ -11370,6 +11540,15 @@
               "totalPages": 1,
               "hasPrevious": false,
               "hasNext": false
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
             }
           }
         ]
@@ -11593,7 +11772,10 @@
               "publication": {
                 "id": "pub-4",
                 "state": "Publishing",
-                "versionNumber": 4
+                "versionNumber": 4,
+                "flowName": null,
+                "errorCode": null,
+                "issues": []
               },
               "canManage": true,
               "canPublish": true,
@@ -11778,6 +11960,15 @@
               "totalPages": 1,
               "hasPrevious": false,
               "hasNext": false
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
             }
           }
         ]
@@ -12001,7 +12192,10 @@
               "publication": {
                 "id": "pub-4",
                 "state": "Unconfirmed",
-                "versionNumber": 4
+                "versionNumber": 4,
+                "flowName": null,
+                "errorCode": null,
+                "issues": []
               },
               "canManage": true,
               "canPublish": true,
@@ -12186,6 +12380,15 @@
               "totalPages": 1,
               "hasPrevious": false,
               "hasNext": false
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
             }
           }
         ]
@@ -12409,7 +12612,10 @@
               "publication": {
                 "id": "pub-4",
                 "state": "Unconfirmed",
-                "versionNumber": 4
+                "versionNumber": 4,
+                "flowName": null,
+                "errorCode": null,
+                "issues": []
               },
               "canManage": true,
               "canPublish": true,
@@ -12594,6 +12800,15 @@
               "totalPages": 1,
               "hasPrevious": false,
               "hasNext": false
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
             }
           }
         ]
@@ -12817,7 +13032,10 @@
               "publication": {
                 "id": "pub-4",
                 "state": "NeedsReview",
-                "versionNumber": 4
+                "versionNumber": 4,
+                "flowName": "f_visita_v4",
+                "errorCode": null,
+                "issues": []
               },
               "canManage": true,
               "canPublish": true,
@@ -13002,6 +13220,15 @@
               "totalPages": 1,
               "hasPrevious": false,
               "hasNext": false
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
             }
           }
         ]
@@ -13225,7 +13452,10 @@
               "publication": {
                 "id": "pub-4",
                 "state": "NeedsReview",
-                "versionNumber": 4
+                "versionNumber": 4,
+                "flowName": "f_visita_v4",
+                "errorCode": null,
+                "issues": []
               },
               "canManage": true,
               "canPublish": true,
@@ -13410,6 +13640,15 @@
               "totalPages": 1,
               "hasPrevious": false,
               "hasNext": false
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
             }
           }
         ]
@@ -13810,6 +14049,15 @@
               "hasPrevious": false,
               "hasNext": false
             }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
+            }
           }
         ]
       }
@@ -13851,7 +14099,7 @@
             "path": "/api/organization/forms/f-visita/versions/v3/preview",
             "status": 200,
             "body": {
-              "previewUrl": "https://business.facebook.com/wa/manage/flows/99887766/preview/?token=abc&interactive=true",
+              "url": "https://business.facebook.com/wa/manage/flows/99887766/preview/?token=abc&interactive=true",
               "expiresAtUtc": "2026-10-15T13:00:00Z"
             }
           },
@@ -14216,6 +14464,15 @@
               "totalPages": 1,
               "hasPrevious": false,
               "hasNext": false
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
             }
           }
         ]
@@ -14628,6 +14885,15 @@
               "hasPrevious": false,
               "hasNext": false
             }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
+            }
           }
         ]
       }
@@ -15033,6 +15299,15 @@
               "totalPages": 1,
               "hasPrevious": false,
               "hasNext": false
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
             }
           }
         ]
@@ -15440,6 +15715,15 @@
               "hasPrevious": false,
               "hasNext": false
             }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
+            }
           }
         ]
       }
@@ -15488,7 +15772,7 @@
             "path": "/api/organization/forms/f-visita/versions/v3/preview",
             "status": 200,
             "body": {
-              "previewUrl": "https://business.facebook.com/wa/manage/flows/99887766/preview/?token=abc&interactive=true",
+              "url": "https://business.facebook.com/wa/manage/flows/99887766/preview/?token=abc&interactive=true",
               "expiresAtUtc": "2026-10-15T13:00:00Z"
             }
           },
@@ -15853,6 +16137,15 @@
               "totalPages": 1,
               "hasPrevious": false,
               "hasNext": false
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
             }
           }
         ]
@@ -15902,7 +16195,7 @@
             "path": "/api/organization/forms/f-visita/versions/v3/preview",
             "status": 200,
             "body": {
-              "previewUrl": "https://business.facebook.com/wa/manage/flows/99887766/preview/?token=abc&interactive=true",
+              "url": "https://business.facebook.com/wa/manage/flows/99887766/preview/?token=abc&interactive=true",
               "expiresAtUtc": "2026-10-15T13:00:00Z"
             }
           },
@@ -16267,6 +16560,15 @@
               "totalPages": 1,
               "hasPrevious": false,
               "hasNext": false
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
             }
           }
         ]
@@ -16686,6 +16988,15 @@
               "hasPrevious": false,
               "hasNext": false
             }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
+            }
           }
         ]
       }
@@ -17103,6 +17414,15 @@
               "totalPages": 1,
               "hasPrevious": false,
               "hasNext": false
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/f-visita/records/facets",
+            "status": 200,
+            "body": {
+              "total": 12,
+              "dimensions": []
             }
           }
         ]
@@ -17923,15 +18243,14 @@
         "now": "2026-10-15T14:00:00Z",
         "actions": [
           {
-            "type": "press",
+            "type": "click",
             "role": "button",
-            "name": "Ordenar por",
-            "exact": true,
-            "key": "Enter"
+            "name": "Ordenar por: Catálogo, de la A a la Z",
+            "exact": true
           }
         ],
-        "readySelector": "[role=\"listbox\"]",
-        "readyText": "Lo usan",
+        "readySelector": "[role=\"dialog\"]",
+        "readyText": "Columna",
         "responses": [
           {
             "method": "GET",
@@ -18129,15 +18448,14 @@
         "now": "2026-10-15T14:00:00Z",
         "actions": [
           {
-            "type": "press",
+            "type": "click",
             "role": "button",
-            "name": "Ordenar por",
-            "exact": true,
-            "key": "Enter"
+            "name": "Ordenar por: Catálogo, de la A a la Z",
+            "exact": true
           }
         ],
-        "readySelector": "[role=\"listbox\"]",
-        "readyText": "Lo usan",
+        "readySelector": "[role=\"dialog\"]",
+        "readyText": "Columna",
         "responses": [
           {
             "method": "GET",
@@ -18673,7 +18991,7 @@
         "now": "2026-10-15T14:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "Ningún formulario usa este catálogo.",
+        "readyText": "Ningún formulario lo usa.",
         "responses": [
           {
             "method": "GET",
@@ -19678,7 +19996,7 @@
         "now": "2026-10-15T14:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "Ningún formulario usa este catálogo.",
+        "readyText": "Ningún formulario lo usa.",
         "responses": [
           {
             "method": "GET",
@@ -20007,7 +20325,7 @@
         "now": "2026-10-15T14:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "Ningún formulario usa este catálogo.",
+        "readyText": "Ningún formulario lo usa.",
         "responses": [
           {
             "method": "GET",
@@ -20329,7 +20647,7 @@
       "label": "Con el botón",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -20658,7 +20976,7 @@
       "label": "Menú abierto",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -20995,7 +21313,7 @@
       "label": "Menú abierto",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -21332,7 +21650,7 @@
       "label": "Elegir el formulario",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -21668,7 +21986,7 @@
       "label": "En cola",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -22027,7 +22345,7 @@
       "label": "Sin confirmar",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -22386,14 +22704,14 @@
       "label": "Revisado",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-15T14:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "Revisado por",
+        "readyText": "Lo revisó",
         "responses": [
           {
             "method": "GET",
@@ -22652,14 +22970,14 @@
                     "failureReason": null,
                     "createdAtUtc": "2026-10-15T13:30:00Z",
                     "reviewedAtUtc": "2026-10-15T13:35:00Z",
-                    "reviewedBy": "Lucía Fernández",
                     "form": {
                       "sessionId": "s-rev",
                       "formName": "Visita a cliente",
                       "versionNumber": 3,
                       "state": "Waiting",
                       "canReadValues": true
-                    }
+                    },
+                    "reviewedByName": "Lucía Fernández"
                   },
                   {
                     "id": "m-1",
@@ -22747,7 +23065,7 @@
       "label": "Elegir el formulario",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -23090,7 +23408,7 @@
       "label": "Elegir el formulario",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -23433,7 +23751,7 @@
       "label": "En cola",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -23792,7 +24110,7 @@
       "label": "En cola",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -24151,7 +24469,7 @@
       "label": "Sin confirmar",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -24510,7 +24828,7 @@
       "label": "Sin confirmar",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -24869,14 +25187,14 @@
       "label": "Revisado",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-15T14:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "Revisado por",
+        "readyText": "Lo revisó",
         "responses": [
           {
             "method": "GET",
@@ -25135,14 +25453,14 @@
                     "failureReason": null,
                     "createdAtUtc": "2026-10-15T13:30:00Z",
                     "reviewedAtUtc": "2026-10-15T13:35:00Z",
-                    "reviewedBy": "Lucía Fernández",
                     "form": {
                       "sessionId": "s-rev",
                       "formName": "Visita a cliente",
                       "versionNumber": 3,
                       "state": "Waiting",
                       "canReadValues": true
-                    }
+                    },
+                    "reviewedByName": "Lucía Fernández"
                   },
                   {
                     "id": "m-1",
@@ -25230,14 +25548,14 @@
       "label": "Revisado",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-15T14:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "Revisado por",
+        "readyText": "Lo revisó",
         "responses": [
           {
             "method": "GET",
@@ -25496,14 +25814,14 @@
                     "failureReason": null,
                     "createdAtUtc": "2026-10-15T13:30:00Z",
                     "reviewedAtUtc": "2026-10-15T13:35:00Z",
-                    "reviewedBy": "Lucía Fernández",
                     "form": {
                       "sessionId": "s-rev",
                       "formName": "Visita a cliente",
                       "versionNumber": 3,
                       "state": "Waiting",
                       "canReadValues": true
-                    }
+                    },
+                    "reviewedByName": "Lucía Fernández"
                   },
                   {
                     "id": "m-1",
@@ -25591,7 +25909,7 @@
       "label": "Con el botón",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fclientes%2Fc-cliente",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-cliente",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -25904,7 +26222,7 @@
       "label": "Menú abierto",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fclientes%2Fc-cliente",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-cliente",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -26225,7 +26543,7 @@
       "label": "Menú abierto",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fclientes%2Fc-cliente",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-cliente",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -26546,7 +26864,7 @@
       "label": "Elegir el formulario",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fclientes%2Fc-cliente",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-cliente",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -26866,20 +27184,21 @@
       "label": "Sin formularios para clientes",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fclientes%2Fc-cliente",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-cliente",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-15T14:00:00Z",
         "actions": [
           {
-            "type": "click",
+            "type": "press",
             "role": "button",
             "name": "Enviar formulario",
-            "exact": true
+            "exact": true,
+            "key": "Shift"
           }
         ],
-        "readySelector": "[role=\"dialog\"]",
+        "readySelector": "main",
         "readyText": "No hay formularios publicados para clientes.",
         "responses": [
           {
@@ -27143,7 +27462,7 @@
             "status": 200,
             "body": {
               "available": false,
-              "reason": "NoPublishedForms",
+              "reason": "No hay formularios publicados para clientes.",
               "culture": "es-AR",
               "forms": {
                 "items": [],
@@ -27175,7 +27494,7 @@
       "label": "Elegir el formulario",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fclientes%2Fc-cliente",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-cliente",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -27502,7 +27821,7 @@
       "label": "Elegir el formulario",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fclientes%2Fc-cliente",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-cliente",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -27829,7 +28148,7 @@
       "label": "Sin formularios para clientes",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fclientes%2Fc-cliente",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-cliente",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -27841,12 +28160,6 @@
             "name": "Acciones de Valeria Gómez",
             "exact": true,
             "key": "Enter"
-          },
-          {
-            "type": "click",
-            "role": "menuitem",
-            "name": "Enviar formulario",
-            "exact": true
           }
         ],
         "readySelector": "[role=\"dialog\"]",
@@ -28113,7 +28426,7 @@
             "status": 200,
             "body": {
               "available": false,
-              "reason": "NoPublishedForms",
+              "reason": "No hay formularios publicados para clientes.",
               "culture": "es-AR",
               "forms": {
                 "items": [],
@@ -28145,7 +28458,7 @@
       "label": "Sin formularios para clientes",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fclientes%2Fc-cliente",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-cliente",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -28157,12 +28470,6 @@
             "name": "Acciones de Valeria Gómez",
             "exact": true,
             "key": "Enter"
-          },
-          {
-            "type": "click",
-            "role": "menuitem",
-            "name": "Enviar formulario",
-            "exact": true
           }
         ],
         "readySelector": "[role=\"dialog\"]",
@@ -28429,7 +28736,7 @@
             "status": 200,
             "body": {
               "available": false,
-              "reason": "NoPublishedForms",
+              "reason": "No hay formularios publicados para clientes.",
               "culture": "es-AR",
               "forms": {
                 "items": [],
@@ -28461,7 +28768,7 @@
       "label": "Guardada",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -28854,7 +29161,7 @@
       "label": "Guardada, todas",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -29254,14 +29561,14 @@
       "label": "Guardando",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-15T14:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "Guardando la respuesta",
+        "readyText": "La estamos guardando",
         "responses": [
           {
             "method": "GET",
@@ -29622,14 +29929,14 @@
       "label": "No se pudo guardar",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-15T14:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "No se pudo guardar",
+        "readyText": "No pudimos guardar la respuesta",
         "responses": [
           {
             "method": "GET",
@@ -29991,14 +30298,14 @@
       "label": "No reconocida",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-15T14:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "no corresponde a un envío",
+        "readyText": "no pudimos relacionar con un envío",
         "responses": [
           {
             "method": "GET",
@@ -30359,14 +30666,14 @@
       "label": "Sin permiso para ver",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-15T14:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "No tenés permiso para ver las respuestas.",
+        "readyText": "No tenés permiso para ver las respuestas de este formulario.",
         "responses": [
           {
             "method": "GET",
@@ -30715,7 +31022,7 @@
       "label": "Con elegir varias",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -31093,7 +31400,7 @@
       "label": "El mensaje ya no está",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -31475,14 +31782,14 @@
       "label": "Con un valor de catálogo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-15T14:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "Código de Proveedor",
+        "readyText": "Proveedor · Código",
         "responses": [
           {
             "method": "GET",
@@ -31853,7 +32160,7 @@
       "label": "Opción dada de baja",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -32222,7 +32529,7 @@
       "label": "Venció sin respuesta",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -32570,7 +32877,7 @@
       "label": "Guardada",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -32963,7 +33270,7 @@
       "label": "Guardada",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -33356,7 +33663,7 @@
       "label": "Guardada, todas",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -33756,7 +34063,7 @@
       "label": "Guardada, todas",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -34156,14 +34463,14 @@
       "label": "Guardando",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-15T14:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "Guardando la respuesta",
+        "readyText": "La estamos guardando",
         "responses": [
           {
             "method": "GET",
@@ -34524,14 +34831,14 @@
       "label": "Guardando",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-15T14:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "Guardando la respuesta",
+        "readyText": "La estamos guardando",
         "responses": [
           {
             "method": "GET",
@@ -34892,14 +35199,14 @@
       "label": "No se pudo guardar",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-15T14:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "No se pudo guardar",
+        "readyText": "No pudimos guardar la respuesta",
         "responses": [
           {
             "method": "GET",
@@ -35261,14 +35568,14 @@
       "label": "No se pudo guardar",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-15T14:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "No se pudo guardar",
+        "readyText": "No pudimos guardar la respuesta",
         "responses": [
           {
             "method": "GET",
@@ -35630,14 +35937,14 @@
       "label": "No reconocida",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-15T14:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "no corresponde a un envío",
+        "readyText": "no pudimos relacionar con un envío",
         "responses": [
           {
             "method": "GET",
@@ -35998,14 +36305,14 @@
       "label": "No reconocida",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-15T14:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "no corresponde a un envío",
+        "readyText": "no pudimos relacionar con un envío",
         "responses": [
           {
             "method": "GET",
@@ -36366,14 +36673,14 @@
       "label": "Sin permiso para ver",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-15T14:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "No tenés permiso para ver las respuestas.",
+        "readyText": "No tenés permiso para ver las respuestas de este formulario.",
         "responses": [
           {
             "method": "GET",
@@ -36722,14 +37029,14 @@
       "label": "Sin permiso para ver",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-15T14:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "No tenés permiso para ver las respuestas.",
+        "readyText": "No tenés permiso para ver las respuestas de este formulario.",
         "responses": [
           {
             "method": "GET",
@@ -37078,7 +37385,7 @@
       "label": "Con elegir varias",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -37456,7 +37763,7 @@
       "label": "Con elegir varias",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -37834,7 +38141,7 @@
       "label": "El mensaje ya no está",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -38216,7 +38523,7 @@
       "label": "El mensaje ya no está",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -38598,14 +38905,14 @@
       "label": "Con un valor de catálogo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-15T14:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "Código de Proveedor",
+        "readyText": "Proveedor · Código",
         "responses": [
           {
             "method": "GET",
@@ -38976,14 +39283,14 @@
       "label": "Con un valor de catálogo",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-15T14:00:00Z",
         "actions": [],
         "readySelector": "main",
-        "readyText": "Código de Proveedor",
+        "readyText": "Proveedor · Código",
         "responses": [
           {
             "method": "GET",
@@ -39354,7 +39661,7 @@
       "label": "Opción dada de baja",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -39723,7 +40030,7 @@
       "label": "Opción dada de baja",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -40092,7 +40399,7 @@
       "label": "Venció sin respuesta",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -40440,7 +40747,7 @@
       "label": "Venció sin respuesta",
       "captureExtent": "viewport",
       "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Finternos%2Fc-tomas",
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2Fc-tomas%3Finbox%3Dinternal",
         "captureMode": "harness",
         "site": "main",
         "userFixture": "visual-owner",
@@ -41422,7 +41729,7 @@
             "exact": true
           }
         ],
-        "readySelector": "[role=\"alertdialog\"]",
+        "readySelector": "[role=\"dialog\"]",
         "readyText": "¿Desvincular la conversación con La Clementina?",
         "responses": [
           {
@@ -42507,7 +42814,7 @@
             "exact": true
           }
         ],
-        "readySelector": "[role=\"alertdialog\"]",
+        "readySelector": "[role=\"dialog\"]",
         "readyText": "¿Desvincular la conversación con La Clementina?",
         "responses": [
           {
@@ -42732,7 +43039,7 @@
             "exact": true
           }
         ],
-        "readySelector": "[role=\"alertdialog\"]",
+        "readySelector": "[role=\"dialog\"]",
         "readyText": "¿Desvincular la conversación con La Clementina?",
         "responses": [
           {
@@ -42965,7 +43272,7 @@
                   "id": "n-form-fail",
                   "kind": "formPublicationFailed",
                   "occurredAtUtc": "2026-09-27T13:38:00Z",
-                  "unread": true,
+                  "read": false,
                   "link": "/org/formularios/f-visita",
                   "params": {
                     "formName": "Visita a cliente",
@@ -42974,9 +43281,9 @@
                 },
                 {
                   "id": "n-personal-login",
-                  "kind": "personalLoginMethodNeeded",
+                  "kind": "personalLoginMethod",
                   "occurredAtUtc": "2026-09-20T13:12:00Z",
-                  "unread": true,
+                  "read": false,
                   "link": "/cuenta",
                   "params": {}
                 }
@@ -43206,7 +43513,7 @@
                   "id": "n-form-fail",
                   "kind": "formPublicationFailed",
                   "occurredAtUtc": "2026-09-27T13:38:00Z",
-                  "unread": true,
+                  "read": false,
                   "link": "/org/formularios/f-visita",
                   "params": {
                     "formName": "Visita a cliente",
@@ -43215,9 +43522,9 @@
                 },
                 {
                   "id": "n-personal-login",
-                  "kind": "personalLoginMethodNeeded",
+                  "kind": "personalLoginMethod",
                   "occurredAtUtc": "2026-09-20T13:12:00Z",
-                  "unread": true,
+                  "read": false,
                   "link": "/cuenta",
                   "params": {}
                 }
@@ -43373,7 +43680,7 @@
                   "id": "n-form-fail",
                   "kind": "formPublicationFailed",
                   "occurredAtUtc": "2026-09-27T13:38:00Z",
-                  "unread": true,
+                  "read": false,
                   "link": "/org/formularios/f-visita",
                   "params": {
                     "formName": "Visita a cliente",
@@ -43382,9 +43689,9 @@
                 },
                 {
                   "id": "n-personal-login",
-                  "kind": "personalLoginMethodNeeded",
+                  "kind": "personalLoginMethod",
                   "occurredAtUtc": "2026-09-20T13:12:00Z",
-                  "unread": true,
+                  "read": false,
                   "link": "/cuenta",
                   "params": {}
                 }
@@ -45408,17 +45715,27 @@
                   {
                     "code": "users.read",
                     "name": "Ver usuarios",
-                    "description": "Ver la lista y el detalle de los usuarios de la organización."
+                    "description": "Ver la lista y el detalle de los usuarios de la organización.",
+                    "includes": [],
+                    "grantable": true
                   },
                   {
                     "code": "users.invite",
                     "name": "Invitar usuarios",
-                    "description": "Enviar, reenviar y cancelar invitaciones."
+                    "description": "Enviar, reenviar y cancelar invitaciones.",
+                    "includes": [
+                      "users.read"
+                    ],
+                    "grantable": true
                   },
                   {
                     "code": "users.manage",
                     "name": "Administrar usuarios",
-                    "description": "Cambiar roles, dar de baja y reactivar miembros."
+                    "description": "Cambiar roles, dar de baja y reactivar miembros.",
+                    "includes": [
+                      "users.read"
+                    ],
+                    "grantable": true
                   }
                 ]
               },
@@ -45429,17 +45746,27 @@
                   {
                     "code": "forms.read",
                     "name": "Ver formularios",
-                    "description": "La lista de formularios y su ficha."
+                    "description": "La lista de formularios y su ficha.",
+                    "includes": [],
+                    "grantable": true
                   },
                   {
                     "code": "forms.manage",
                     "name": "Diseñar formularios",
-                    "description": "Crear formularios y editar sus preguntas y textos."
+                    "description": "Crear formularios y editar sus preguntas y textos.",
+                    "includes": [
+                      "forms.read"
+                    ],
+                    "grantable": true
                   },
                   {
                     "code": "forms.publish",
                     "name": "Publicar formularios",
-                    "description": "Publicarlos en WhatsApp."
+                    "description": "Publicarlos en WhatsApp.",
+                    "includes": [
+                      "forms.read"
+                    ],
+                    "grantable": true
                   }
                 ]
               },
@@ -45450,12 +45777,16 @@
                   {
                     "code": "formrecords.create",
                     "name": "Responder formularios",
-                    "description": "Recibirlos por WhatsApp y completarlos."
+                    "description": "Recibirlos por WhatsApp y completarlos.",
+                    "includes": [],
+                    "grantable": true
                   },
                   {
                     "code": "formrecords.read",
                     "name": "Ver respuestas",
-                    "description": "Los valores de cada respuesta."
+                    "description": "Los valores de cada respuesta.",
+                    "includes": [],
+                    "grantable": true
                   }
                 ]
               },
@@ -45466,12 +45797,18 @@
                   {
                     "code": "formcatalogs.read",
                     "name": "Ver catálogos",
-                    "description": "La lista de catálogos y su ficha."
+                    "description": "La lista de catálogos y su ficha.",
+                    "includes": [],
+                    "grantable": true
                   },
                   {
                     "code": "formcatalogs.manage",
                     "name": "Administrar catálogos",
-                    "description": "Crear catálogos y editar sus opciones y filtros."
+                    "description": "Crear catálogos y editar sus opciones y filtros.",
+                    "includes": [
+                      "formcatalogs.read"
+                    ],
+                    "grantable": true
                   }
                 ]
               }
@@ -45696,17 +46033,27 @@
                   {
                     "code": "users.read",
                     "name": "Ver usuarios",
-                    "description": "Ver la lista y el detalle de los usuarios de la organización."
+                    "description": "Ver la lista y el detalle de los usuarios de la organización.",
+                    "includes": [],
+                    "grantable": true
                   },
                   {
                     "code": "users.invite",
                     "name": "Invitar usuarios",
-                    "description": "Enviar, reenviar y cancelar invitaciones."
+                    "description": "Enviar, reenviar y cancelar invitaciones.",
+                    "includes": [
+                      "users.read"
+                    ],
+                    "grantable": true
                   },
                   {
                     "code": "users.manage",
                     "name": "Administrar usuarios",
-                    "description": "Cambiar roles, dar de baja y reactivar miembros."
+                    "description": "Cambiar roles, dar de baja y reactivar miembros.",
+                    "includes": [
+                      "users.read"
+                    ],
+                    "grantable": true
                   }
                 ]
               },
@@ -45717,17 +46064,27 @@
                   {
                     "code": "forms.read",
                     "name": "Ver formularios",
-                    "description": "La lista de formularios y su ficha."
+                    "description": "La lista de formularios y su ficha.",
+                    "includes": [],
+                    "grantable": true
                   },
                   {
                     "code": "forms.manage",
                     "name": "Diseñar formularios",
-                    "description": "Crear formularios y editar sus preguntas y textos."
+                    "description": "Crear formularios y editar sus preguntas y textos.",
+                    "includes": [
+                      "forms.read"
+                    ],
+                    "grantable": true
                   },
                   {
                     "code": "forms.publish",
                     "name": "Publicar formularios",
-                    "description": "Publicarlos en WhatsApp."
+                    "description": "Publicarlos en WhatsApp.",
+                    "includes": [
+                      "forms.read"
+                    ],
+                    "grantable": true
                   }
                 ]
               },
@@ -45738,12 +46095,16 @@
                   {
                     "code": "formrecords.create",
                     "name": "Responder formularios",
-                    "description": "Recibirlos por WhatsApp y completarlos."
+                    "description": "Recibirlos por WhatsApp y completarlos.",
+                    "includes": [],
+                    "grantable": true
                   },
                   {
                     "code": "formrecords.read",
                     "name": "Ver respuestas",
-                    "description": "Los valores de cada respuesta."
+                    "description": "Los valores de cada respuesta.",
+                    "includes": [],
+                    "grantable": true
                   }
                 ]
               },
@@ -45754,12 +46115,18 @@
                   {
                     "code": "formcatalogs.read",
                     "name": "Ver catálogos",
-                    "description": "La lista de catálogos y su ficha."
+                    "description": "La lista de catálogos y su ficha.",
+                    "includes": [],
+                    "grantable": true
                   },
                   {
                     "code": "formcatalogs.manage",
                     "name": "Administrar catálogos",
-                    "description": "Crear catálogos y editar sus opciones y filtros."
+                    "description": "Crear catálogos y editar sus opciones y filtros.",
+                    "includes": [
+                      "formcatalogs.read"
+                    ],
+                    "grantable": true
                   }
                 ]
               }
@@ -45963,17 +46330,27 @@
                   {
                     "code": "users.read",
                     "name": "Ver usuarios",
-                    "description": "Ver la lista y el detalle de los usuarios de la organización."
+                    "description": "Ver la lista y el detalle de los usuarios de la organización.",
+                    "includes": [],
+                    "grantable": true
                   },
                   {
                     "code": "users.invite",
                     "name": "Invitar usuarios",
-                    "description": "Enviar, reenviar y cancelar invitaciones."
+                    "description": "Enviar, reenviar y cancelar invitaciones.",
+                    "includes": [
+                      "users.read"
+                    ],
+                    "grantable": true
                   },
                   {
                     "code": "users.manage",
                     "name": "Administrar usuarios",
-                    "description": "Cambiar roles, dar de baja y reactivar miembros."
+                    "description": "Cambiar roles, dar de baja y reactivar miembros.",
+                    "includes": [
+                      "users.read"
+                    ],
+                    "grantable": true
                   }
                 ]
               },
@@ -45984,17 +46361,27 @@
                   {
                     "code": "forms.read",
                     "name": "Ver formularios",
-                    "description": "La lista de formularios y su ficha."
+                    "description": "La lista de formularios y su ficha.",
+                    "includes": [],
+                    "grantable": true
                   },
                   {
                     "code": "forms.manage",
                     "name": "Diseñar formularios",
-                    "description": "Crear formularios y editar sus preguntas y textos."
+                    "description": "Crear formularios y editar sus preguntas y textos.",
+                    "includes": [
+                      "forms.read"
+                    ],
+                    "grantable": true
                   },
                   {
                     "code": "forms.publish",
                     "name": "Publicar formularios",
-                    "description": "Publicarlos en WhatsApp."
+                    "description": "Publicarlos en WhatsApp.",
+                    "includes": [
+                      "forms.read"
+                    ],
+                    "grantable": true
                   }
                 ]
               },
@@ -46005,12 +46392,16 @@
                   {
                     "code": "formrecords.create",
                     "name": "Responder formularios",
-                    "description": "Recibirlos por WhatsApp y completarlos."
+                    "description": "Recibirlos por WhatsApp y completarlos.",
+                    "includes": [],
+                    "grantable": true
                   },
                   {
                     "code": "formrecords.read",
                     "name": "Ver respuestas",
-                    "description": "Los valores de cada respuesta."
+                    "description": "Los valores de cada respuesta.",
+                    "includes": [],
+                    "grantable": true
                   }
                 ]
               },
@@ -46021,12 +46412,18 @@
                   {
                     "code": "formcatalogs.read",
                     "name": "Ver catálogos",
-                    "description": "La lista de catálogos y su ficha."
+                    "description": "La lista de catálogos y su ficha.",
+                    "includes": [],
+                    "grantable": true
                   },
                   {
                     "code": "formcatalogs.manage",
                     "name": "Administrar catálogos",
-                    "description": "Crear catálogos y editar sus opciones y filtros."
+                    "description": "Crear catálogos y editar sus opciones y filtros.",
+                    "includes": [
+                      "formcatalogs.read"
+                    ],
+                    "grantable": true
                   }
                 ]
               }
@@ -46230,17 +46627,27 @@
                   {
                     "code": "users.read",
                     "name": "Ver usuarios",
-                    "description": "Ver la lista y el detalle de los usuarios de la organización."
+                    "description": "Ver la lista y el detalle de los usuarios de la organización.",
+                    "includes": [],
+                    "grantable": true
                   },
                   {
                     "code": "users.invite",
                     "name": "Invitar usuarios",
-                    "description": "Enviar, reenviar y cancelar invitaciones."
+                    "description": "Enviar, reenviar y cancelar invitaciones.",
+                    "includes": [
+                      "users.read"
+                    ],
+                    "grantable": true
                   },
                   {
                     "code": "users.manage",
                     "name": "Administrar usuarios",
-                    "description": "Cambiar roles, dar de baja y reactivar miembros."
+                    "description": "Cambiar roles, dar de baja y reactivar miembros.",
+                    "includes": [
+                      "users.read"
+                    ],
+                    "grantable": true
                   }
                 ]
               },
@@ -46251,17 +46658,27 @@
                   {
                     "code": "forms.read",
                     "name": "Ver formularios",
-                    "description": "La lista de formularios y su ficha."
+                    "description": "La lista de formularios y su ficha.",
+                    "includes": [],
+                    "grantable": true
                   },
                   {
                     "code": "forms.manage",
                     "name": "Diseñar formularios",
-                    "description": "Crear formularios y editar sus preguntas y textos."
+                    "description": "Crear formularios y editar sus preguntas y textos.",
+                    "includes": [
+                      "forms.read"
+                    ],
+                    "grantable": true
                   },
                   {
                     "code": "forms.publish",
                     "name": "Publicar formularios",
-                    "description": "Publicarlos en WhatsApp."
+                    "description": "Publicarlos en WhatsApp.",
+                    "includes": [
+                      "forms.read"
+                    ],
+                    "grantable": true
                   }
                 ]
               },
@@ -46272,12 +46689,16 @@
                   {
                     "code": "formrecords.create",
                     "name": "Responder formularios",
-                    "description": "Recibirlos por WhatsApp y completarlos."
+                    "description": "Recibirlos por WhatsApp y completarlos.",
+                    "includes": [],
+                    "grantable": true
                   },
                   {
                     "code": "formrecords.read",
                     "name": "Ver respuestas",
-                    "description": "Los valores de cada respuesta."
+                    "description": "Los valores de cada respuesta.",
+                    "includes": [],
+                    "grantable": true
                   }
                 ]
               },
@@ -46288,12 +46709,18 @@
                   {
                     "code": "formcatalogs.read",
                     "name": "Ver catálogos",
-                    "description": "La lista de catálogos y su ficha."
+                    "description": "La lista de catálogos y su ficha.",
+                    "includes": [],
+                    "grantable": true
                   },
                   {
                     "code": "formcatalogs.manage",
                     "name": "Administrar catálogos",
-                    "description": "Crear catálogos y editar sus opciones y filtros."
+                    "description": "Crear catálogos y editar sus opciones y filtros.",
+                    "includes": [
+                      "formcatalogs.read"
+                    ],
+                    "grantable": true
                   }
                 ]
               }
@@ -46518,17 +46945,27 @@
                   {
                     "code": "users.read",
                     "name": "Ver usuarios",
-                    "description": "Ver la lista y el detalle de los usuarios de la organización."
+                    "description": "Ver la lista y el detalle de los usuarios de la organización.",
+                    "includes": [],
+                    "grantable": true
                   },
                   {
                     "code": "users.invite",
                     "name": "Invitar usuarios",
-                    "description": "Enviar, reenviar y cancelar invitaciones."
+                    "description": "Enviar, reenviar y cancelar invitaciones.",
+                    "includes": [
+                      "users.read"
+                    ],
+                    "grantable": true
                   },
                   {
                     "code": "users.manage",
                     "name": "Administrar usuarios",
-                    "description": "Cambiar roles, dar de baja y reactivar miembros."
+                    "description": "Cambiar roles, dar de baja y reactivar miembros.",
+                    "includes": [
+                      "users.read"
+                    ],
+                    "grantable": true
                   }
                 ]
               },
@@ -46539,17 +46976,27 @@
                   {
                     "code": "forms.read",
                     "name": "Ver formularios",
-                    "description": "La lista de formularios y su ficha."
+                    "description": "La lista de formularios y su ficha.",
+                    "includes": [],
+                    "grantable": true
                   },
                   {
                     "code": "forms.manage",
                     "name": "Diseñar formularios",
-                    "description": "Crear formularios y editar sus preguntas y textos."
+                    "description": "Crear formularios y editar sus preguntas y textos.",
+                    "includes": [
+                      "forms.read"
+                    ],
+                    "grantable": true
                   },
                   {
                     "code": "forms.publish",
                     "name": "Publicar formularios",
-                    "description": "Publicarlos en WhatsApp."
+                    "description": "Publicarlos en WhatsApp.",
+                    "includes": [
+                      "forms.read"
+                    ],
+                    "grantable": true
                   }
                 ]
               },
@@ -46560,12 +47007,16 @@
                   {
                     "code": "formrecords.create",
                     "name": "Responder formularios",
-                    "description": "Recibirlos por WhatsApp y completarlos."
+                    "description": "Recibirlos por WhatsApp y completarlos.",
+                    "includes": [],
+                    "grantable": true
                   },
                   {
                     "code": "formrecords.read",
                     "name": "Ver respuestas",
-                    "description": "Los valores de cada respuesta."
+                    "description": "Los valores de cada respuesta.",
+                    "includes": [],
+                    "grantable": true
                   }
                 ]
               },
@@ -46576,12 +47027,18 @@
                   {
                     "code": "formcatalogs.read",
                     "name": "Ver catálogos",
-                    "description": "La lista de catálogos y su ficha."
+                    "description": "La lista de catálogos y su ficha.",
+                    "includes": [],
+                    "grantable": true
                   },
                   {
                     "code": "formcatalogs.manage",
                     "name": "Administrar catálogos",
-                    "description": "Crear catálogos y editar sus opciones y filtros."
+                    "description": "Crear catálogos y editar sus opciones y filtros.",
+                    "includes": [
+                      "formcatalogs.read"
+                    ],
+                    "grantable": true
                   }
                 ]
               }
@@ -46806,17 +47263,27 @@
                   {
                     "code": "users.read",
                     "name": "Ver usuarios",
-                    "description": "Ver la lista y el detalle de los usuarios de la organización."
+                    "description": "Ver la lista y el detalle de los usuarios de la organización.",
+                    "includes": [],
+                    "grantable": true
                   },
                   {
                     "code": "users.invite",
                     "name": "Invitar usuarios",
-                    "description": "Enviar, reenviar y cancelar invitaciones."
+                    "description": "Enviar, reenviar y cancelar invitaciones.",
+                    "includes": [
+                      "users.read"
+                    ],
+                    "grantable": true
                   },
                   {
                     "code": "users.manage",
                     "name": "Administrar usuarios",
-                    "description": "Cambiar roles, dar de baja y reactivar miembros."
+                    "description": "Cambiar roles, dar de baja y reactivar miembros.",
+                    "includes": [
+                      "users.read"
+                    ],
+                    "grantable": true
                   }
                 ]
               },
@@ -46827,17 +47294,27 @@
                   {
                     "code": "forms.read",
                     "name": "Ver formularios",
-                    "description": "La lista de formularios y su ficha."
+                    "description": "La lista de formularios y su ficha.",
+                    "includes": [],
+                    "grantable": true
                   },
                   {
                     "code": "forms.manage",
                     "name": "Diseñar formularios",
-                    "description": "Crear formularios y editar sus preguntas y textos."
+                    "description": "Crear formularios y editar sus preguntas y textos.",
+                    "includes": [
+                      "forms.read"
+                    ],
+                    "grantable": true
                   },
                   {
                     "code": "forms.publish",
                     "name": "Publicar formularios",
-                    "description": "Publicarlos en WhatsApp."
+                    "description": "Publicarlos en WhatsApp.",
+                    "includes": [
+                      "forms.read"
+                    ],
+                    "grantable": true
                   }
                 ]
               },
@@ -46848,12 +47325,16 @@
                   {
                     "code": "formrecords.create",
                     "name": "Responder formularios",
-                    "description": "Recibirlos por WhatsApp y completarlos."
+                    "description": "Recibirlos por WhatsApp y completarlos.",
+                    "includes": [],
+                    "grantable": true
                   },
                   {
                     "code": "formrecords.read",
                     "name": "Ver respuestas",
-                    "description": "Los valores de cada respuesta."
+                    "description": "Los valores de cada respuesta.",
+                    "includes": [],
+                    "grantable": true
                   }
                 ]
               },
@@ -46864,12 +47345,18 @@
                   {
                     "code": "formcatalogs.read",
                     "name": "Ver catálogos",
-                    "description": "La lista de catálogos y su ficha."
+                    "description": "La lista de catálogos y su ficha.",
+                    "includes": [],
+                    "grantable": true
                   },
                   {
                     "code": "formcatalogs.manage",
                     "name": "Administrar catálogos",
-                    "description": "Crear catálogos y editar sus opciones y filtros."
+                    "description": "Crear catálogos y editar sus opciones y filtros.",
+                    "includes": [
+                      "formcatalogs.read"
+                    ],
+                    "grantable": true
                   }
                 ]
               }
