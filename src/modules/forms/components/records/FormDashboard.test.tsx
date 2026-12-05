@@ -1,10 +1,11 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { addCivilDays } from "@/shared/format/civilDate";
 import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
+import { formDashboardSettingsQueryKey } from "../../api/records";
 import type {
   FormDashboardBreakdownRowResponse,
   FormDashboardRequest,
@@ -287,6 +288,39 @@ describe("El tablero de respuestas (E15 · F8)", () => {
     await waitFor(() => expect(toastMocks.error).toHaveBeenLastCalledWith("No pudimos conectarnos. Revisá tu conexión."));
     expect(toastMocks.error).toHaveBeenCalledTimes(2);
     expect(await screen.findByRole("region", { name: "Fallas" })).toBeVisible();
+  });
+
+  it("al terminar el guardado queda lo guardado, aunque una relectura que salió durante el PUT haya traído lo de antes", async () => {
+    let release: (() => void) | null = null;
+    let held = false;
+    server.use(http.put(`/api/organization/forms/${formId}/dashboard-settings`, async ({ request }) => {
+      const body = (await request.json()) as UpdateFormDashboardSettingsRequest;
+      if (!held) {
+        held = true;
+        await new Promise<void>((resolve) => { release = resolve; });
+      }
+      saves.push(body);
+      settings = { hiddenCards: body.hiddenCards ?? [], countBy: body.countBy ?? {} };
+      return new HttpResponse(null, { status: 204 });
+    }));
+    const { client, user } = mountForms(reader, dashboardPath);
+    await screen.findByRole("region", { name: "Cuántas llegaron, por día" });
+
+    await cardAction(user, "Motivo", "Quitar del tablero");
+    await waitFor(() => expect(release).not.toBeNull());
+    expect(screen.queryByRole("region", { name: "Motivo" })).not.toBeInTheDocument();
+    // Con el PUT en curso, otra consulta relee los ajustes y trae los de antes del guardado.
+    await act(async () => {
+      await client.invalidateQueries({ queryKey: formDashboardSettingsQueryKey(formId) });
+    });
+    expect(await screen.findByRole("region", { name: "Motivo" })).toBeVisible();
+
+    await act(async () => release?.());
+    await waitFor(() => expect(screen.queryByRole("region", { name: "Motivo" })).not.toBeInTheDocument());
+    // El cambio siguiente sale de lo guardado: no devuelve «Motivo».
+    await cardAction(user, "Fallas", "Quitar del tablero");
+    await waitFor(() => expect(saves).toHaveLength(2));
+    expect([...saves[1]!.hiddenCards!].sort()).toEqual([`choice:${fieldReason}`, `choice:${fieldFaults}`].sort());
   });
 
   it("ve una tarjeta como tabla, que ordena en el navegador con «Otras» siempre al final (264)", async () => {

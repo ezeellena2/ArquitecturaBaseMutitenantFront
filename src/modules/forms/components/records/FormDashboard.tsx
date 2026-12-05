@@ -451,8 +451,9 @@ export function FormDashboard({ formId, filters, filtered, onClearFilters, toolb
     meta: { silent: true, blocksView: true },
   });
 
-  // Cada cambio se ve enseguida y los PUT salen de a uno, en orden: el último reemplaza todo. Si el último falla, se
-  // vuelve a leer lo guardado. El aviso va sin «Reintentar»: repetir un PUT viejo pisaría lo que se cambió después.
+  // Cada cambio se ve enseguida y los PUT salen de a uno, en orden: el último reemplaza todo. Si el último sale bien, lo
+  // guardado vuelve a la caché (una relectura que salió durante el PUT pudo traer lo de antes); si falla, se vuelve a leer
+  // lo guardado. El aviso va sin «Reintentar»: repetir un PUT viejo pisaría lo que se cambió después.
   const saveKey = [...settingsKey, "save"];
   const save = useMutation({
     mutationKey: saveKey,
@@ -460,6 +461,11 @@ export function FormDashboard({ formId, filters, filtered, onClearFilters, toolb
     mutationFn: (next: DashboardSettings) => updateFormDashboardSettings(formId, next),
     meta: { handlesError: true },
     onMutate: async (next) => {
+      await queryClient.cancelQueries({ queryKey: settingsKey });
+      queryClient.setQueryData(settingsKey, next);
+    },
+    onSuccess: async (_saved, next) => {
+      if (queryClient.isMutating({ mutationKey: saveKey }) > 1) return;
       await queryClient.cancelQueries({ queryKey: settingsKey });
       queryClient.setQueryData(settingsKey, next);
     },
