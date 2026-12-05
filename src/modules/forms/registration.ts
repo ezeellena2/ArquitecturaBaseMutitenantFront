@@ -1,4 +1,5 @@
 import { lazy } from "react";
+import type { MeResponse } from "@/shared/api/types";
 import type { AssistantActionAdapter } from "@/shared/assistant-actions";
 import type { ModuleGuard, ModuleNavigationPanel, ModuleNotificationKind, ModuleRegistration } from "@/shared/modules/types";
 import { CatalogsIcon, FormsIcon } from "./components/icons";
@@ -7,8 +8,8 @@ import { CatalogsIcon, FormsIcon } from "./components/icons";
 export const formsFeature = "forms";
 
 /**
- * Los siete permisos de la organización del módulo (E12 y E14): «Diseñar formularios» y «Publicar formularios» incluyen
- * «Ver formularios», y «Administrar catálogos» incluye «Ver catálogos» (decisión 260).
+ * Los ocho permisos de la organización del módulo (E12, E14 y E15): «Diseñar formularios» y «Publicar formularios» incluyen
+ * «Ver formularios», «Exportar respuestas» incluye «Ver respuestas», y «Administrar catálogos» incluye «Ver catálogos» (decisión 260).
  */
 export const formsPermissions = [
   "forms.read",
@@ -16,17 +17,36 @@ export const formsPermissions = [
   "forms.publish",
   "formrecords.create",
   "formrecords.read",
+  "formrecords.export",
   "formcatalogs.read",
   "formcatalogs.manage",
 ] as const;
 export type FormsPermission = (typeof formsPermissions)[number];
 
-/** Una pantalla de Formularios o Catálogos: Empresa, el módulo prendido y el permiso efectivo, nunca roles. */
-export function formsGuard(permission: FormsPermission): ModuleGuard {
+export function canReadForms(me: Pick<MeResponse, "effectivePermissions">): boolean {
+  return me.effectivePermissions.organization.includes("forms.read");
+}
+
+/** «Exportar respuestas» incluye «Ver respuestas» (decisión 260). */
+export function canReadFormRecords(me: Pick<MeResponse, "effectivePermissions">): boolean {
+  const granted = me.effectivePermissions.organization;
+  return granted.includes("formrecords.read") || granted.includes("formrecords.export");
+}
+
+function businessFormsGuard(predicate: (me: MeResponse) => boolean): ModuleGuard {
   return (me) =>
     me.access !== "business" ? "forbidden"
       : !me.features.includes(formsFeature) ? "unavailable"
-        : me.effectivePermissions.organization.includes(permission) ? "allowed" : "forbidden";
+        : predicate(me) ? "allowed" : "forbidden";
+}
+
+/** Una pantalla de Formularios, Respuestas o Catálogos: Empresa, el módulo prendido y el permiso efectivo, nunca roles. */
+export function formsGuard(permission: FormsPermission): ModuleGuard {
+  return businessFormsGuard((me) =>
+    permission === "formrecords.read"
+      ? canReadFormRecords(me)
+      : me.effectivePermissions.organization.includes(permission),
+  );
 }
 
 export const catalogsGuard = formsGuard;
@@ -36,15 +56,30 @@ export const formsPanel: ModuleNavigationPanel = { labelKey: "forms:nav.manageme
 
 /** El listado de formularios y adonde vuelve cada ficha. */
 export const formsPath = "/org/formularios";
+/** La planilla de respuestas de un formulario publicado (E15). */
+export const formRecordsPath = (id: string) => `${formsPath}/${encodeURIComponent(id)}/respuestas`;
+/** La planilla con la vista rápida de una respuesta abierta (E15). */
+export const formRecordQuickViewPath = (id: string, recordId: string) =>
+  `${formRecordsPath(id)}?respuesta=${encodeURIComponent(recordId)}`;
+/** La pantalla completa de una respuesta (E15). */
+export const formRecordFullPath = (id: string, recordId: string) =>
+  `${formRecordsPath(id)}/${encodeURIComponent(recordId)}/completa`;
+/** El tablero de respuestas de un formulario publicado (E15). */
+export const formDashboardPath = (id: string) => `${formsPath}/${encodeURIComponent(id)}/tablero`;
 /** El listado de catálogos y adonde vuelve su editor. */
 export const catalogsPath = "/org/formularios/catalogos";
 
 const FormsPage = lazy(() => import("./pages/FormsPage").then((module) => ({ default: module.FormsPage })));
 const FormPage = lazy(() => import("./pages/FormPage").then((module) => ({ default: module.FormPage })));
+const FormRecordsPage = lazy(() => import("./pages/FormRecordsPage").then((module) => ({ default: module.FormRecordsPage })));
+const FormRecordFullPage = lazy(() => import("./pages/FormPage").then((module) => ({ default: module.FormRecordFullPlaceholderPage })));
+const FormDashboardPage = lazy(() => import("./pages/FormPage").then((module) => ({ default: module.FormDashboardPlaceholderPage })));
 const CatalogsPage = lazy(() => import("./pages/CatalogsPage").then((module) => ({ default: module.CatalogsPage })));
 const CatalogEditorPage = lazy(() => import("./pages/CatalogEditorPage").then((module) => ({ default: module.CatalogEditorPage })));
 
+const readFormsOrRecords = businessFormsGuard((me) => canReadForms(me) || canReadFormRecords(me));
 const readForms = formsGuard("forms.read");
+const readFormRecords = formsGuard("formrecords.read");
 const readCatalogs = formsGuard("formcatalogs.read");
 const catalogPath = (id: string) => `${catalogsPath}/${encodeURIComponent(id)}`;
 
@@ -101,13 +136,16 @@ export const formsRegistration: ModuleRegistration = {
     {
       access: "business",
       path: formsPath,
-      guard: readForms,
+      guard: readFormsOrRecords,
       Page: FormsPage,
       navigation: { placement: "panel", panel: formsPanel, panelGroup: "forms", labelKey: "forms:nav.forms", icon: FormsIcon },
     },
     // «Nuevo formulario» abre el alta, cuyo POST pide «Diseñar formularios» (`forms.manage`), igual que «Nuevo catálogo» y «Nuevo rol».
     { access: "business", path: `${formsPath}/nuevo`, guard: formsGuard("forms.manage"), Page: FormPage },
     { access: "business", path: `${formsPath}/:id`, guard: readForms, Page: FormPage },
+    { access: "business", path: `${formsPath}/:id/respuestas`, guard: readFormRecords, Page: FormRecordsPage },
+    { access: "business", path: `${formsPath}/:id/respuestas/:recordId/completa`, guard: readFormRecords, Page: FormRecordFullPage },
+    { access: "business", path: `${formsPath}/:id/tablero`, guard: readFormRecords, Page: FormDashboardPage },
     {
       access: "business",
       path: catalogsPath,

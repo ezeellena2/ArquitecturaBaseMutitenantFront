@@ -9,12 +9,17 @@
     "new": "Nuevo formulario",
     "summaryTotal_one": "{{n}} formulario",
     "summaryTotal_other": "{{n}} formularios",
+    "summaryActive_one": "{{n}} activo",
+    "summaryActive_other": "{{n}} activos",
     "summaryEmpty": "Sin formularios",
     "columns": {
       "name": "Formulario",
       "questionCount": "Preguntas",
       "status": "En WhatsApp",
-      "updatedAtUtc": "Último cambio"
+      "updatedAtUtc": "Último cambio",
+      "recordCount": "Respuestas",
+      "lastRecordNumber": "Última respuesta",
+      "lastRecordAtUtc": "Recibida"
     },
     "filters": {
       "label": "Filtros de formularios",
@@ -46,10 +51,82 @@
     "screen": "Formulario",
     "newTitle": "Nuevo formulario",
     "moreActions": "Acciones de {{name}}",
-    "tabsLabel": "Secciones del formulario",
+    "tabsLabel": "Vistas del formulario",
     "tabs": {
+      "records": "Respuestas",
+      "dashboard": "Tablero",
       "design": "Diseño"
     }
+  },
+  "records": {
+    "bandStatus": "Respuestas · versión {{n}} publicada",
+    "loadError": "No pudimos cargar las respuestas.",
+    "refreshError": "No pudimos actualizar las respuestas. Siguen las de antes.",
+    "unanswered": "Sin respuesta",
+    "phoneSummaryTotal_one": "{{n}} respuesta",
+    "phoneSummaryTotal_other": "{{n}} respuestas",
+    "phoneSummaryFiltered": "{{shown}} de {{total}} respuestas",
+    "phoneSummaryEmpty": "Sin respuestas",
+    "export": {
+      "button": "Exportar a Excel",
+      "emptyReason": "Todavía no hay respuestas para exportar."
+    },
+    "columns": {
+      "number": "N°",
+      "submittedAtUtc": "Recibida",
+      "respondent": "Cargó",
+      "respondentKind": "Es cliente",
+      "channel": "Canal",
+      "companies": "Empresas"
+    },
+    "channels": {
+      "WhatsApp": "WhatsApp"
+    },
+    "respondent": {
+      "unknownPerson": "Persona sin información",
+      "customerFallback": "Cliente"
+    },
+    "filters": {
+      "label": "Filtros de respuestas",
+      "search": "Buscar en textos largos",
+      "company": "Empresa",
+      "companyMenu": "Filtrar por empresa",
+      "allCompanies": "Todas las empresas",
+      "noCompany": "Sin empresa",
+      "allDates": "Todas las fechas",
+      "allOptions": "Todas",
+      "versionTitle": "Versión del formulario",
+      "versionOption": "Versión {{n}}",
+      "versionChip": "Versión: {{n}}",
+      "receivedPresets": {
+        "Today": "Hoy",
+        "Last7Days": "Últimos 7 días",
+        "ThisMonth": "Este mes"
+      },
+      "receivedChipToday": "Recibida: hoy",
+      "receivedChipLast7Days": "Recibida: últimos 7 días",
+      "receivedChipThisMonth": "Recibida: este mes",
+      "from": "Desde",
+      "to": "Hasta",
+      "contains": "Contiene",
+      "containsPlaceholder": "Texto que contiene",
+      "rangeChipFrom": "{{field}}: desde {{min}}",
+      "rangeChipTo": "{{field}}: hasta {{max}}",
+      "rangeChipBetween": "{{field}}: {{min}} – {{max}}",
+      "invalidNumberRange": "El mínimo no puede ser mayor que el máximo.",
+      "invalidDateRange": "La fecha inicial no puede ser posterior a la final."
+    },
+    "empty": {
+      "all": "Todavía no llegaron respuestas.",
+      "search": "Ninguna respuesta coincide con la búsqueda.",
+      "clearSearch": "Limpiar la búsqueda",
+      "filtered": "Ninguna respuesta coincide con los filtros."
+    },
+    "paginationLabel": "Paginado de respuestas"
+  },
+  "recordDetail": {
+    "screen": "Respuesta",
+    "backToRecords": "Volver a Respuestas"
   },
   "formEditor": {
     "section": "El formulario",

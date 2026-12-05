@@ -2,9 +2,21 @@ import { useCallback, useMemo } from "react";
 import { useSearchParams } from "react-router";
 import { useQueryUpdate } from "./useQueryUpdate";
 
-/// Las columnas que «Columnas» (`ColumnsMenu`) ocultó, en la URL, como la página y los filtros de un listado: el enlace que
-/// se comparte y el botón atrás las conservan. Se guardan las ocultas y no las que se ven, así una columna nueva aparece
-/// sin tocar el enlace; sin ninguna oculta, el parámetro no va.
+export interface ColumnChoice {
+  readonly id: string;
+  readonly label: string;
+  /** Si nace visible sin tocar «Columnas» (por defecto `true`; una columna retirada nace en `false`). */
+  readonly defaultVisible?: boolean;
+}
+
+/** Si una columna se ve dada la lista de diferencias (`diff`) respecto de su `defaultVisible` (`true` por omisión). */
+export function isColumnVisible(column: Pick<ColumnChoice, "id" | "defaultVisible">, diff: readonly string[]): boolean {
+  const byDefault = column.defaultVisible ?? true;
+  return byDefault ? !diff.includes(column.id) : diff.includes(column.id);
+}
+
+/// Las columnas cuya visibilidad en «Columnas» (`ColumnsMenu`) difiere del defecto, en la URL: el enlace que se comparte y el
+/// botón atrás las conservan. Cuando todas nacen visibles, coincide con las ocultas; sin diferencias, el parámetro no va.
 export function useHiddenColumns(param = "hiddenColumns") {
   const [params] = useSearchParams();
   const update = useQueryUpdate();

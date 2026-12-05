@@ -318,4 +318,231 @@ describe("Formularios (FRM-Formularios y M-FRM-Formularios)", () => {
       restore320();
     }
   });
+
+  it("con formrecords.read y forms.read muestra Respuestas, Última respuesta y Recibida, ordena con lo vacío al final en servidor (264) y cada enlace abre su destino (275)", async () => {
+    const withRecordsFixture: FormSummaryResponse[] = [
+      row("f-vehiculo", "Control de vehículo", {
+        prefix: "VEH",
+        questionCount: 7,
+        updatedAtUtc: "2026-10-12T20:40:00Z",
+        activeVersionNumber: 2,
+        publication: { state: "Failed", versionNumber: 3 },
+        recordCount: 31,
+        lastRecord: { id: "rec-31", displayNumber: "VEH-000031", submittedAtUtc: "2026-10-12T21:05:00Z" },
+      }),
+      row("f-entrega", "Entrega de pedido", {
+        prefix: "ENT",
+        questionCount: 5,
+        updatedAtUtc: "2026-10-02T12:15:00Z",
+        activeVersionNumber: 1,
+        publication: null,
+        recordCount: 1248,
+        lastRecord: { id: "rec-48", displayNumber: "ENT-000048", submittedAtUtc: "2026-10-14T13:05:00Z" },
+      }),
+      row("f-reclamo", "Reclamo", {
+        prefix: "REC",
+        status: "Draft",
+        questionCount: 4,
+        updatedAtUtc: "2026-10-14T14:05:00Z",
+        activeVersionNumber: null,
+        publishedAtUtc: null,
+        publication: null,
+        recordCount: 0,
+        lastRecord: null,
+      }),
+    ];
+    serve(() => withRecordsFixture);
+    const fullDesigner = formsMember(["forms.read", "forms.manage", "formrecords.read"]);
+    const { container, router, user } = mountForms(fullDesigner, `${listPath}?page=2`);
+
+    expect(await screen.findByRole("link", { name: "Control de vehículo" })).toHaveAttribute("href", `${listPath}/f-vehiculo`);
+    expect(screen.queryByRole("columnheader", { name: "Preguntas" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("columnheader", { name: "Último cambio" })).not.toBeInTheDocument();
+
+    const vehiculoRow = screen.getByRole("link", { name: "Control de vehículo" }).closest("tr")!;
+    expect(within(vehiculoRow).getByRole("link", { name: "31" })).toHaveAttribute("href", `${listPath}/f-vehiculo/respuestas`);
+    expect(within(vehiculoRow).getByRole("link", { name: "VEH-000031" })).toHaveAttribute(
+      "href",
+      `${listPath}/f-vehiculo/respuestas?respuesta=rec-31`,
+    );
+    expect(within(vehiculoRow).getByText("12/10/2026, 18:05")).toBeVisible();
+
+    const entregaRow = screen.getByRole("link", { name: "Entrega de pedido" }).closest("tr")!;
+    expect(within(entregaRow).getByRole("link", { name: "1.248" })).toHaveAttribute("href", `${listPath}/f-entrega/respuestas`);
+
+    const reclamoRow = screen.getByRole("link", { name: "Reclamo" }).closest("tr")!;
+    expect(within(reclamoRow).queryByRole("link", { name: "0" })).not.toBeInTheDocument();
+    expect(within(reclamoRow).getByText("0")).toBeVisible();
+
+    expect(await axe(container)).toHaveNoViolations();
+
+    // 264: primer toque en el sentido útil, vuelve a la página 1.
+    await user.click(screen.getByRole("button", { name: "Respuestas" }));
+    await waitFor(() => expect(requests.at(-1)?.searchParams.get("sort")).toBe("-recordCount"));
+    expect(requests.at(-1)?.searchParams.get("page")).toBe("1");
+    expect(screen.getByRole("button", { name: "Ordenar por: Respuestas, de mayor a menor" })).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /^Respuestas/ }));
+    await waitFor(() => expect(requests.at(-1)?.searchParams.get("sort")).toBe("recordCount"));
+
+    await user.click(screen.getByRole("button", { name: "Última respuesta" }));
+    await waitFor(() => expect(requests.at(-1)?.searchParams.get("sort")).toBe("-lastRecordNumber"));
+
+    await user.click(screen.getByRole("button", { name: "Recibida" }));
+    await waitFor(() => expect(requests.at(-1)?.searchParams.get("sort")).toBe("-lastRecordAtUtc"));
+    expect(router.state.location.search).toContain("sort=-lastRecordAtUtc");
+    expect(screen.getByRole("button", { name: "Ordenar por: Recibida, más reciente primero" })).toBeInTheDocument();
+  });
+
+  it("quien solo tiene formrecords.read lee /overview, no pide filter-counts ni ofrece Estado, y tanto el nombre como la cantidad abren Respuestas (275)", async () => {
+    const overviewCalls: URL[] = [];
+    const formsCalls = vi.fn();
+    server.use(
+      http.get("/api/organization/forms", () => {
+        formsCalls();
+        return HttpResponse.json({ status: 403, title: "Forbidden" }, { status: 403 });
+      }),
+      http.get("/api/organization/forms/overview", ({ request }) => {
+        const url = new URL(request.url);
+        overviewCalls.push(url);
+        return HttpResponse.json({
+          items: [
+            {
+              id: "f-vehiculo",
+              name: "Control de vehículo",
+              prefix: "VEH",
+              recordCount: 31,
+              lastRecord: { id: "rec-31", displayNumber: "VEH-000031", submittedAtUtc: "2026-10-12T21:05:00Z" },
+            },
+            {
+              id: "f-entrega",
+              name: "Entrega de pedido",
+              prefix: "ENT",
+              recordCount: 48,
+              lastRecord: { id: "rec-48", displayNumber: "ENT-000048", submittedAtUtc: "2026-10-14T13:05:00Z" },
+            },
+            {
+              id: "f-visita",
+              name: "Visita a cliente",
+              prefix: "VIS",
+              recordCount: 0,
+              lastRecord: null,
+            },
+          ],
+          page: 1,
+          pageSize: 10,
+          totalCount: 3,
+          totalPages: 1,
+          hasPrevious: false,
+          hasNext: false,
+        });
+      }),
+    );
+
+    const recordsOnlyReader = formsMember(["formrecords.read"]);
+    const { container, user } = mountForms(recordsOnlyReader, `${listPath}?sort=status`);
+
+    expect(await screen.findByText("3 activos")).toBeVisible();
+    expect(overviewCalls.at(0)?.searchParams.get("sort")).toBe("name");
+    expect(formsCalls).not.toHaveBeenCalled();
+    expect(counts).not.toHaveBeenCalled();
+    expect(screen.queryByRole("link", { name: "Nuevo formulario" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Estado/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("columnheader", { name: "En WhatsApp" })).not.toBeInTheDocument();
+
+    const vehiculoLink = screen.getByRole("link", { name: "Control de vehículo" });
+    expect(vehiculoLink).toHaveAttribute("href", `${listPath}/f-vehiculo/respuestas`);
+    const vehiculoRow = vehiculoLink.closest("tr")!;
+    expect(within(vehiculoRow).getByRole("link", { name: "31" })).toHaveAttribute("href", `${listPath}/f-vehiculo/respuestas`);
+    expect(within(vehiculoRow).getByRole("link", { name: "VEH-000031" })).toHaveAttribute(
+      "href",
+      `${listPath}/f-vehiculo/respuestas?respuesta=rec-31`,
+    );
+
+    const visitaRow = screen.getByRole("link", { name: "Visita a cliente" }).closest("tr")!;
+    expect(within(visitaRow).getByRole("link", { name: "0" })).toHaveAttribute("href", `${listPath}/f-visita/respuestas`);
+
+    expect(await axe(container)).toHaveNoViolations();
+
+    await user.click(screen.getByRole("button", { name: "Respuestas" }));
+    await waitFor(() => expect(overviewCalls.at(-1)?.searchParams.get("sort")).toBe("-recordCount"));
+  });
+
+  it("en el teléfono con formrecords.read muestra Respuestas, Recibida y (solo con forms.read) En WhatsApp sin datos unidos con «·» (263)", async () => {
+    const restore390 = asPhone();
+    try {
+      serve(() => [
+        row("f-vehiculo", "Control de vehículo", {
+          prefix: "VEH",
+          activeVersionNumber: 2,
+          publication: { state: "Failed", versionNumber: 3 },
+          recordCount: 31,
+          lastRecord: { id: "rec-31", displayNumber: "VEH-000031", submittedAtUtc: "2026-10-12T21:05:00Z" },
+        }),
+        row("f-reclamo", "Reclamo", {
+          prefix: "REC",
+          status: "Draft",
+          activeVersionNumber: null,
+          publishedAtUtc: null,
+          publication: null,
+          recordCount: 0,
+          lastRecord: null,
+        }),
+      ]);
+
+      const both = mountForms(formsMember(["forms.read", "formrecords.read"]), listPath);
+      const card = await screen.findByRole("link", { name: "Control de vehículo" });
+      expect(card).toHaveAttribute("href", `${listPath}/f-vehiculo`);
+      const cardItem = card.closest("li")!;
+      expect(cardData(cardItem)).toEqual([
+        ["Respuestas", "31"],
+        ["Recibida", "12/10/2026, 18:05"],
+        ["En WhatsApp", "No se pudo publicar"],
+      ]);
+      expect(within(cardItem).getByRole("link", { name: "31" })).toHaveAttribute("href", `${listPath}/f-vehiculo/respuestas`);
+
+      const draftCard = screen.getByRole("link", { name: "Reclamo" }).closest("li")!;
+      expect(within(draftCard).queryByRole("link", { name: "0" })).not.toBeInTheDocument();
+      expect(cardData(draftCard)).toEqual([
+        ["Respuestas", "0"],
+        ["Recibida", "—"],
+        ["En WhatsApp", "Borrador"],
+      ]);
+      expect(await axe(both.container)).toHaveNoViolations();
+      both.unmount();
+
+      server.use(
+        http.get("/api/organization/forms/overview", () =>
+          HttpResponse.json({
+            items: [
+              {
+                id: "f-vehiculo",
+                name: "Control de vehículo",
+                prefix: "VEH",
+                recordCount: 31,
+                lastRecord: { id: "rec-31", displayNumber: "VEH-000031", submittedAtUtc: "2026-10-12T21:05:00Z" },
+              },
+            ],
+            page: 1,
+            pageSize: 10,
+            totalCount: 1,
+            totalPages: 1,
+            hasPrevious: false,
+            hasNext: false,
+          }),
+        ),
+      );
+      const recordsOnly = mountForms(formsMember(["formrecords.read"]), listPath);
+      const recordsCard = await screen.findByRole("link", { name: "Control de vehículo" });
+      expect(recordsCard).toHaveAttribute("href", `${listPath}/f-vehiculo/respuestas`);
+      expect(cardData(recordsCard.closest("li")!)).toEqual([
+        ["Respuestas", "31"],
+        ["Recibida", "12/10/2026, 18:05"],
+      ]);
+      expect(screen.queryByRole("button", { name: "Filtros de formularios" })).not.toBeInTheDocument();
+      expect(await axe(recordsOnly.container)).toHaveNoViolations();
+    } finally {
+      restore390();
+    }
+  });
 });

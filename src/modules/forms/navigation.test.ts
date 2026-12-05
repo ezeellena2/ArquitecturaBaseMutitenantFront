@@ -42,8 +42,8 @@ beforeAll(async () => {
 });
 
 describe("navegación de Formularios con el registro real", () => {
-  it("«Gestión de formularios» va después de WhatsApp, en dos grupos («Formularios» arriba, línea divisoria sin título y «Catálogos» abajo, 275)", async () => {
-    const nav = compose(businessNavigation, withForms(whatsappOwner, "forms.read", "formcatalogs.read"));
+  it("«Gestión de formularios» va después de WhatsApp, en dos grupos («Formularios» arriba, línea divisoria sin título y «Catálogos» abajo, sin «Respuestas», 275)", async () => {
+    const nav = compose(businessNavigation, withForms(whatsappOwner, "forms.read", "formrecords.read", "formrecords.export", "formcatalogs.read"));
     expect(panels(nav)).toEqual([
       ["whatsapp:title", ["/org/whatsapp/chats", "/org/whatsapp/contactos", "/org/whatsapp/difusiones"]],
       ["forms:nav.management", ["/org/formularios", "/org/formularios/catalogos"]],
@@ -73,6 +73,16 @@ describe("navegación de Formularios con el registro real", () => {
   it("con permiso de un solo grupo muestra esa opción sin línea divisoria suelta; sin permisos ni módulo no hay panel", () => {
     const onlyForms = compose(businessNavigation, withForms(whatsappOwner, "forms.read"));
     expect(panels(onlyForms)).toEqual([
+      ["whatsapp:title", ["/org/whatsapp/chats", "/org/whatsapp/contactos", "/org/whatsapp/difusiones"]],
+      ["forms:nav.management", ["/org/formularios"]],
+    ]);
+    const onlyRecords = compose(businessNavigation, withForms(whatsappOwner, "formrecords.read"));
+    expect(panels(onlyRecords)).toEqual([
+      ["whatsapp:title", ["/org/whatsapp/chats", "/org/whatsapp/contactos", "/org/whatsapp/difusiones"]],
+      ["forms:nav.management", ["/org/formularios"]],
+    ]);
+    const onlyExport = compose(businessNavigation, withForms(whatsappOwner, "formrecords.export"));
+    expect(panels(onlyExport)).toEqual([
       ["whatsapp:title", ["/org/whatsapp/chats", "/org/whatsapp/contactos", "/org/whatsapp/difusiones"]],
       ["forms:nav.management", ["/org/formularios"]],
     ]);

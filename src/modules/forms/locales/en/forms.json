@@ -9,12 +9,17 @@
     "new": "New form",
     "summaryTotal_one": "{{n}} form",
     "summaryTotal_other": "{{n}} forms",
+    "summaryActive_one": "{{n}} active",
+    "summaryActive_other": "{{n}} active",
     "summaryEmpty": "No forms",
     "columns": {
       "name": "Form",
       "questionCount": "Questions",
       "status": "On WhatsApp",
-      "updatedAtUtc": "Last change"
+      "updatedAtUtc": "Last change",
+      "recordCount": "Responses",
+      "lastRecordNumber": "Last response",
+      "lastRecordAtUtc": "Received"
     },
     "filters": {
       "label": "Form filters",
@@ -46,10 +51,82 @@
     "screen": "Form",
     "newTitle": "New form",
     "moreActions": "{{name}} actions",
-    "tabsLabel": "Form sections",
+    "tabsLabel": "Form views",
     "tabs": {
+      "records": "Responses",
+      "dashboard": "Dashboard",
       "design": "Design"
     }
+  },
+  "records": {
+    "bandStatus": "Responses · version {{n}} published",
+    "loadError": "We couldn't load the responses.",
+    "refreshError": "We couldn't refresh the responses. Showing the previous ones.",
+    "unanswered": "No answer",
+    "phoneSummaryTotal_one": "{{n}} response",
+    "phoneSummaryTotal_other": "{{n}} responses",
+    "phoneSummaryFiltered": "{{shown}} of {{total}} responses",
+    "phoneSummaryEmpty": "No responses",
+    "export": {
+      "button": "Export to Excel",
+      "emptyReason": "There are no responses to export yet."
+    },
+    "columns": {
+      "number": "No.",
+      "submittedAtUtc": "Received",
+      "respondent": "Submitted by",
+      "respondentKind": "Customer",
+      "channel": "Channel",
+      "companies": "Companies"
+    },
+    "channels": {
+      "WhatsApp": "WhatsApp"
+    },
+    "respondent": {
+      "unknownPerson": "Person without information",
+      "customerFallback": "Customer"
+    },
+    "filters": {
+      "label": "Response filters",
+      "search": "Search long text",
+      "company": "Company",
+      "companyMenu": "Filter by company",
+      "allCompanies": "All companies",
+      "noCompany": "No company",
+      "allDates": "All dates",
+      "allOptions": "All",
+      "versionTitle": "Form version",
+      "versionOption": "Version {{n}}",
+      "versionChip": "Version: {{n}}",
+      "receivedPresets": {
+        "Today": "Today",
+        "Last7Days": "Last 7 days",
+        "ThisMonth": "This month"
+      },
+      "receivedChipToday": "Received: today",
+      "receivedChipLast7Days": "Received: last 7 days",
+      "receivedChipThisMonth": "Received: this month",
+      "from": "From",
+      "to": "To",
+      "contains": "Contains",
+      "containsPlaceholder": "Containing text",
+      "rangeChipFrom": "{{field}}: from {{min}}",
+      "rangeChipTo": "{{field}}: up to {{max}}",
+      "rangeChipBetween": "{{field}}: {{min}} – {{max}}",
+      "invalidNumberRange": "The minimum can't be greater than the maximum.",
+      "invalidDateRange": "The start date can't be after the end date."
+    },
+    "empty": {
+      "all": "No responses have arrived yet.",
+      "search": "No response matches the search.",
+      "clearSearch": "Clear search",
+      "filtered": "No response matches the filters."
+    },
+    "paginationLabel": "Responses pagination"
+  },
+  "recordDetail": {
+    "screen": "Response",
+    "backToRecords": "Back to Responses"
   },
   "formEditor": {
     "section": "The form",

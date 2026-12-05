@@ -1,0 +1,499 @@
+import { act, screen, waitFor, within } from "@testing-library/react";
+import { http, HttpResponse } from "msw";
+import { beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { axe } from "vitest-axe";
+import { asPhone, cardData } from "@/test/utils/phone";
+import { clearAccessError } from "@/shared/api/accessErrorStore";
+import { server } from "@/test/mocks/server";
+import { formRecordsByFormQueryRoot } from "../api/records";
+import type {
+  FormDetailResponse,
+  FormRecordColumnsResponse,
+  PagedResultOfFormRecordRowResponse,
+   SearchFormRecordsRequest,
+} from "../api/types";
+import { clearAllFormRecordStates } from "../lib/recordFilters";
+import { formsMember, mountForms } from "../test/support";
+
+const fieldClient = "00000000-0000-4000-8000-000000000101";
+const fieldSale = "00000000-0000-4000-8000-000000000102";
+const fieldAmount = "00000000-0000-4000-8000-000000000103";
+const fieldFaults = "00000000-0000-4000-8000-000000000104";
+const fieldNotes = "00000000-0000-4000-8000-000000000105";
+const fieldRetired = "00000000-0000-4000-8000-000000000106";
+const catCuitId = "00000000-0000-4000-8000-000000000201";
+
+const formId = "f-visita";
+const rec1 = "00000000-0000-4000-8000-000000000301";
+const rec2 = "00000000-0000-4000-8000-000000000302";
+
+const publishedForm: FormDetailResponse = {
+  id: formId,
+  name: "Visita a cliente",
+  prefix: "VIS",
+  prefixLocked: true,
+  audience: "Both",
+  submitLabel: "Enviar",
+  questions: [],
+  titles: [],
+  activeVersion: { id: "v-4", number: 4, publishedAtUtc: "2026-10-08T17:20:00Z" },
+  publication: null,
+  canManage: true,
+  canPublish: true,
+  hasConnectedNumber: true,
+  modifiedAtUtc: "2026-10-08T17:20:00Z",
+  modifiedBy: "Lucía Fernández",
+  version: 4,
+};
+
+const columnsResponse: FormRecordColumnsResponse = {
+  formName: "Visita a cliente",
+  prefix: "VIS",
+  activeVersionNumber: 4,
+  columns: [
+    { key: `field:${fieldClient}`, fieldId: fieldClient, label: "Cliente", type: "Choice", retired: false, sortable: true, decimals: null, catalogField: null },
+    { key: `field:${fieldClient}:cuit`, fieldId: fieldClient, label: "Cliente · CUIT", type: "Choice", retired: false, sortable: true, decimals: null, catalogField: { id: catCuitId, key: "cuit", name: "CUIT" } },
+    { key: `field:${fieldSale}`, fieldId: fieldSale, label: "¿Se concretó la venta?", type: "YesNo", retired: false, sortable: true, decimals: null, catalogField: null },
+    { key: `field:${fieldAmount}`, fieldId: fieldAmount, label: "Monto estimado", type: "Number", retired: false, sortable: true, decimals: 2, catalogField: null },
+    { key: `field:${fieldFaults}`, fieldId: fieldFaults, label: "Fallas", type: "MultiChoice", retired: false, sortable: false, decimals: null, catalogField: null },
+    { key: `field:${fieldNotes}`, fieldId: fieldNotes, label: "Observaciones", type: "LongText", retired: false, sortable: true, decimals: null, catalogField: null },
+    { key: `field:${fieldRetired}`, fieldId: fieldRetired, label: "Contacto en el local", type: "ShortText", retired: true, sortable: true, decimals: null, catalogField: null },
+  ],
+  versions: [4, 3],
+  searchLabels: ["Observaciones"],
+};
+
+function makeRows(includeCustomer: boolean): PagedResultOfFormRecordRowResponse {
+  return {
+    items: [
+      {
+        id: rec1,
+        displayNumber: "VIS-000130",
+        versionNumber: 4,
+        submittedAtUtc: "2026-10-15T19:20:00Z",
+        channel: "WhatsApp",
+        respondent: { kind: "Member", id: "00000000-0000-4000-8000-000000000401", name: "Paula Méndez" },
+        companies: [{ id: "00000000-0000-4000-8000-000000000501", name: "Delta S.A." }],
+        values: {
+          [fieldClient]: {
+            kind: "choices",
+            choices: [{
+              id: "00000000-0000-4000-8000-000000000601",
+              label: "Corralón El Puente",
+              code: null,
+              detail: null,
+              value: null,
+              catalogName: "Clientes",
+              fields: [{ key: "cuit", name: "CUIT", type: "Text", value: "30-70988123-4", text: null }],
+            }],
+          },
+          [fieldSale]: { kind: "bool", bool: false },
+          [fieldAmount]: null,
+          [fieldFaults]: {
+            kind: "choices",
+            choices: [
+              { id: "00000000-0000-4000-8000-000000000602", label: "Ruido", code: null, detail: null, value: null, catalogName: null, fields: [] },
+              { id: "00000000-0000-4000-8000-000000000603", label: "Frío", code: null, detail: null, value: null, catalogName: null, fields: [] },
+            ],
+          },
+          [fieldNotes]: { kind: "text", text: "Pidieron presupuesto." },
+        },
+      },
+      {
+        id: rec2,
+        displayNumber: "VIS-000127",
+        versionNumber: 3,
+        submittedAtUtc: "2026-10-14T12:30:00Z",
+        channel: "WhatsApp",
+        respondent: includeCustomer
+          ? { kind: "Contact", id: "00000000-0000-4000-8000-000000000402", name: "Marta Gil" }
+          : { kind: "Member", id: null, name: null },
+        companies: [],
+        values: {
+          [fieldClient]: {
+            kind: "choices",
+            choices: [{
+              id: "00000000-0000-4000-8000-000000000604",
+              label: "Ferretería Sur",
+              code: null,
+              detail: null,
+              value: null,
+              catalogName: "Clientes",
+              fields: [],
+            }],
+          },
+          [fieldSale]: { kind: "bool", bool: true },
+          [fieldAmount]: { kind: "number", number: "0" },
+          [fieldNotes]: null,
+          [fieldRetired]: { kind: "text", text: "Juan Ortiz" },
+        },
+      },
+    ],
+    page: 1,
+    pageSize: 10,
+    totalCount: 24,
+    totalPages: 3,
+    hasPrevious: false,
+    hasNext: true,
+  };
+}
+
+const readerAndExporter = formsMember(["forms.read", "formrecords.read", "formrecords.export"]);
+
+beforeAll(async () => {
+  await import("./FormRecordsPage");
+});
+
+beforeEach(() => {
+  clearAllFormRecordStates();
+  window.localStorage.clear();
+  window.sessionStorage.clear();
+  server.use(
+    http.get("/api/organization/whatsapp/untaken", () => HttpResponse.json({ customers: 0, internal: null })),
+    http.get(`/api/organization/forms/${formId}`, () => HttpResponse.json(publishedForm)),
+    http.get(`/api/organization/forms/${formId}/records/columns`, () => HttpResponse.json(columnsResponse)),
+    http.post(`/api/organization/forms/${formId}/records/facets`, () => HttpResponse.json({ total: 24, dimensions: [] })),
+  );
+});
+
+describe("FormRecordsPage (E15 · F3)", () => {
+  it("renderiza columnas fijas con N° pinned, «Es cliente» condicional (206), valores «—» / «Sin respuesta» / 0 / false / varias / subcolumnas y columnas retiradas ocultas por defecto", async () => {
+    server.use(
+      http.post(`/api/organization/forms/${formId}/records/search`, () => HttpResponse.json(makeRows(true))),
+    );
+
+    const { container, router, user } = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
+
+    expect(await screen.findByRole("link", { name: "VIS-000130" })).toHaveAttribute(
+      "href",
+      `/org/formularios/${formId}/respuestas?respuesta=${rec1}`,
+    );
+    // «Exportar a Excel» llega con su diálogo (F7): hasta entonces no aparece, ni en la compu ni en el menú del teléfono.
+    expect(screen.queryByRole("button", { name: "Exportar a Excel" })).not.toBeInTheDocument();
+
+    const headers = screen.getAllByRole("columnheader").map((head) => head.textContent?.replace(/[↑↓]/g, "").trim());
+    expect(headers).toEqual([
+      "N°",
+      "Recibida",
+      "Cargó",
+      "Es cliente",
+      "Canal",
+      "Empresas",
+      "Cliente",
+      "Cliente · CUIT",
+      "¿Se concretó la venta?",
+      "Monto estimado",
+      "Fallas",
+      "Observaciones",
+    ]);
+    expect(screen.getByRole("columnheader", { name: "N°" })).toHaveAttribute("data-pinned", "left");
+
+    // 206: Marta Gil no tiene insignia pegada al nombre; «Es cliente» va después de Cargó con «Sí» y «—».
+    const rows = screen.getAllByRole("row");
+    const row1Cells = within(rows[1]!).getAllByRole("cell");
+    const row2Cells = within(rows[2]!).getAllByRole("cell");
+    expect(row1Cells[2]).toHaveTextContent(/^Paula Méndez$/);
+    expect(row1Cells[3]).toHaveTextContent("—");
+    expect(row1Cells[7]).toHaveTextContent("30-70988123-4");
+    expect(row1Cells[8]).toHaveTextContent("No");
+    expect(row1Cells[9]).toHaveTextContent("Sin respuesta");
+    expect(row1Cells[10]).toHaveTextContent("Ruido, Frío");
+
+    expect(row2Cells[2]).toHaveTextContent(/^Marta Gil$/);
+    expect(row2Cells[3]).toHaveTextContent("Sí");
+    expect(row2Cells[7]).toHaveTextContent("—");
+    expect(row2Cells[9]).toHaveTextContent("0,00");
+    expect(row2Cells[10]).toHaveTextContent("—");
+
+    // Prender la columna retirada en «Columnas» guarda solo esa diferencia en la URL y muestra su valor histórico.
+    await user.click(screen.getByRole("button", { name: "Columnas" }));
+    const listbox = await screen.findByRole("listbox", { name: "Columnas" });
+    await user.click(within(listbox).getByRole("option", { name: "Contacto en el local" }));
+    await user.keyboard("{Escape}");
+
+    expect(new URLSearchParams(router.state.location.search).get("columns")).toBe(`field:${fieldRetired}`);
+    expect(await screen.findByRole("columnheader", { name: "Contacto en el local" })).toBeVisible();
+    expect(screen.getByText("Juan Ortiz")).toBeVisible();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("omite la columna «Es cliente» si ninguna fila de la página es de un cliente y muestra «Persona sin información»", async () => {
+    server.use(
+      http.post(`/api/organization/forms/${formId}/records/search`, () => HttpResponse.json(makeRows(false))),
+    );
+
+    mountForms(formsMember(["formrecords.read"]), `/org/formularios/${formId}/respuestas`);
+    expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
+    expect(screen.queryByRole("columnheader", { name: "Es cliente" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Exportar a Excel" })).not.toBeInTheDocument();
+    expect(screen.getByText("Persona sin información")).toBeVisible();
+  });
+
+  it("ordena al primer toque en el sentido útil desde el encabezado y «Ordenar por», vuelve a la página 1, conserva el orden al limpiar y nunca filtra lo privado a la URL", async () => {
+    const requests: SearchFormRecordsRequest[] = [];
+    server.use(
+      http.post(`/api/organization/forms/${formId}/records/search`, async ({ request }) => {
+        const body = (await request.json()) as SearchFormRecordsRequest;
+        requests.push(body);
+        return HttpResponse.json({
+          ...makeRows(true),
+          page: body.page ?? 1,
+        });
+      }),
+    );
+
+    const { router, user } = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
+    expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
+
+    const sortBy = screen.getByRole("button", { name: "Ordenar por: Recibida, más reciente primero" });
+    expect(sortBy.parentElement?.lastElementChild).toBe(sortBy);
+
+    // Ir a la página 2 y ordenar por «Monto estimado» (número -> mayor a menor al primer toque) vuelve a la página 1.
+    await user.click(screen.getByRole("button", { name: "Página siguiente" }));
+    await waitFor(() => expect(requests.at(-1)?.page).toBe(2));
+
+    await user.click(screen.getByRole("button", { name: "Monto estimado" }));
+    await waitFor(() =>
+      expect(requests.at(-1)).toMatchObject({
+        page: 1,
+        sort: "-field",
+        sortFieldId: fieldAmount,
+      }),
+    );
+    expect(screen.getByRole("button", { name: "Ordenar por: Monto estimado, de mayor a menor" })).toBeVisible();
+
+    // Ordenar desde «Ordenar por» por la subcolumna «Cliente · CUIT» (texto -> de la A a la Z).
+    await user.click(screen.getByRole("button", { name: /^Ordenar por:/ }));
+    const sortDialog = await screen.findByRole("dialog", { name: "Ordenar por" });
+    await user.click(within(sortDialog).getByRole("button", { name: /^Columna/ }));
+    await user.click(await screen.findByRole("option", { name: "Cliente · CUIT" }));
+    await waitFor(() =>
+      expect(requests.at(-1)).toMatchObject({
+        page: 1,
+        sort: "catalogField",
+        sortFieldId: fieldClient,
+        sortCatalogFieldId: catCuitId,
+      }),
+    );
+
+    // Escribir en el buscador privado nunca pasa a la URL ni al storage, y «Limpiar» conserva el orden elegido.
+    const searchInput = screen.getByRole("searchbox", { name: "Buscar en textos largos" });
+    await user.type(searchInput, "compresor secreto");
+    await waitFor(() => expect(requests.at(-1)?.filters?.search).toBe("compresor secreto"));
+    expect(router.state.location.search).toBe(`?sort=field%3A${fieldClient}%3Acuit`);
+    expect(router.state.location.search).not.toContain("compresor");
+    expect(window.localStorage.length).toBe(0);
+    expect(window.sessionStorage.length).toBe(0);
+
+    await user.click(screen.getByRole("button", { name: /^Limpiar/ }));
+    await waitFor(() => expect(requests.at(-1)?.filters?.search).toBeUndefined());
+    expect(requests.at(-1)).toMatchObject({
+      sort: "catalogField",
+      sortFieldId: fieldClient,
+      sortCatalogFieldId: catCuitId,
+    });
+  });
+
+  it("atenúa las filas mientras relee (115) y ante un 403 retira todos los datos en pantalla y limpia lo privado en memoria", async () => {
+    let releaseRefetch!: () => void;
+    let mode: "ok" | "hang" | "forbidden" = "ok";
+
+    server.use(
+      http.post(`/api/organization/forms/${formId}/records/search`, async () => {
+        if (mode === "hang") {
+          await new Promise<void>((resolve) => {
+            releaseRefetch = resolve;
+          });
+          return HttpResponse.json(makeRows(true));
+        }
+        if (mode === "forbidden") {
+          return HttpResponse.json(
+            { status: 403, code: "Authorization.Forbidden", title: "Prohibido", detail: "No tenés permiso." },
+            { status: 403 },
+          );
+        }
+        return HttpResponse.json(makeRows(true));
+      }),
+    );
+
+    const { container, user } = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
+    expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
+
+    // 115: mientras relee, la tabla queda atenuada con tabla-relee e inert.
+    mode = "hang";
+    await user.click(screen.getByRole("button", { name: "Cliente" }));
+    await waitFor(() => expect(container.querySelector("thead")).toHaveClass("tabla-relee"));
+    expect(container.querySelector("tbody")).toHaveClass("opacity-50");
+    expect(container.querySelector("tbody")).toHaveAttribute("inert");
+    releaseRefetch();
+    await waitFor(() => expect(container.querySelector("thead")).not.toHaveClass("tabla-relee"));
+
+    // Un 403 al releer retira toda fila previa (nada de keepPreviousData visible) y muestra «No tenés permiso.».
+    mode = "forbidden";
+    await user.click(screen.getByRole("button", { name: "Cliente" }));
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(screen.queryByText("VIS-000130")).not.toBeInTheDocument();
+    expect(screen.queryByText("Paula Méndez")).not.toBeInTheDocument();
+  });
+
+  it("en el teléfono renderiza tarjetas hacia pantalla completa y pasa vitest-axe", async () => {
+    const restore = asPhone();
+    try {
+      server.use(
+        http.post(`/api/organization/forms/${formId}/records/search`, () => HttpResponse.json(makeRows(true))),
+      );
+
+      const { container } = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
+      const cardLink = await screen.findByRole("link", { name: "VIS-000130" });
+      expect(screen.queryByRole("button", { name: "Acciones de Visita a cliente" })).not.toBeInTheDocument();
+      expect(cardLink).toHaveAttribute("href", `/org/formularios/${formId}/respuestas/${rec1}/completa`);
+      expect(cardData(cardLink.closest("li")!)).toEqual([
+        ["Recibida", "15/10/2026, 16:20"],
+        ["Cargó", "Paula Méndez"],
+        ["Empresas", "Delta S.A."],
+        ["Cliente", "Corralón El Puente"],
+      ]);
+      const customerCard = screen.getByRole("link", { name: "VIS-000127" });
+      expect(cardData(customerCard.closest("li")!)).toEqual([
+        ["Recibida", "14/10/2026, 09:30"],
+        ["Cargó", "Marta Gil"],
+        ["Es cliente", "Sí"],
+        ["Cliente", "Ferretería Sur"],
+      ]);
+      expect(await axe(container)).toHaveNoViolations();
+    } finally {
+      restore();
+    }
+  });
+
+  it("al pasar a otro formulario en la misma ruta arranca de cero, sin la búsqueda que esperaba del anterior", async () => {
+    const otherId = "f-otro";
+    const ownSearches: SearchFormRecordsRequest[] = [];
+    const otherSearches: SearchFormRecordsRequest[] = [];
+    server.use(
+      http.post(`/api/organization/forms/${formId}/records/search`, async ({ request }) => {
+        ownSearches.push((await request.json()) as SearchFormRecordsRequest);
+        return HttpResponse.json(makeRows(true));
+      }),
+      http.get(`/api/organization/forms/${otherId}/records/columns`, () => HttpResponse.json({ ...columnsResponse, formName: "Pedir repuesto" })),
+      http.post(`/api/organization/forms/${otherId}/records/facets`, () => HttpResponse.json({ total: 0, dimensions: [] })),
+      http.post(`/api/organization/forms/${otherId}/records/search`, async ({ request }) => {
+        otherSearches.push((await request.json()) as SearchFormRecordsRequest);
+        return HttpResponse.json({ items: [], page: 1, pageSize: 10, totalCount: 0, totalPages: 0, hasPrevious: false, hasNext: false });
+      }),
+    );
+
+    const { router, user } = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
+    expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
+    await user.type(screen.getByRole("searchbox", { name: "Buscar en textos largos" }), "compresor secreto");
+    await waitFor(() => expect(ownSearches.at(-1)?.filters?.search).toBe("compresor secreto"));
+
+    await act(() => router.navigate(`/org/formularios/${otherId}/respuestas`));
+    expect(await screen.findByRole("heading", { level: 1, name: "Pedir repuesto" })).toBeVisible();
+    await waitFor(() => expect(otherSearches.length).toBeGreaterThan(0));
+    expect(otherSearches.map((body) => body.filters?.search)).not.toContain("compresor secreto");
+  });
+
+  it("ante un 403 que cambia la pantalla entera retira lo privado y las filas guardadas del formulario", async () => {
+    let forbidden = false;
+    server.use(
+      http.post(`/api/organization/forms/${formId}/records/search`, () => forbidden
+        ? HttpResponse.json({ status: 403, code: "Authorization.Forbidden", title: "Prohibido", detail: "No tenés permiso." }, { status: 403 })
+        : HttpResponse.json(makeRows(true))),
+    );
+
+    const { client, user } = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
+    expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
+    await user.type(screen.getByRole("searchbox", { name: "Buscar en textos largos" }), "compresor secreto");
+    await waitFor(() => expect(screen.getByRole("searchbox", { name: "Buscar en textos largos" })).toHaveValue("compresor secreto"));
+
+    forbidden = true;
+    await user.click(screen.getByRole("button", { name: "Cliente" }));
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(client.getQueryCache().findAll({ queryKey: formRecordsByFormQueryRoot(formId) })).toEqual([]);
+
+    // Con el permiso de vuelta, la planilla arranca sin la búsqueda privada de antes del 403.
+    forbidden = false;
+    act(() => clearAccessError());
+    expect(await screen.findByRole("searchbox", { name: "Buscar en textos largos" })).toHaveValue("");
+  });
+
+  it("si falla una página nueva conserva las filas de antes con su aviso, y el paginador no se mueve mientras espera ni sobre las de antes", async () => {
+    let release!: () => void;
+    let mode: "ok" | "hang" | "fail" = "ok";
+    server.use(
+      http.post(`/api/organization/forms/${formId}/records/search`, async ({ request }) => {
+        const body = (await request.json()) as SearchFormRecordsRequest;
+        if (mode === "hang") {
+          await new Promise<void>((resolve) => {
+            release = resolve;
+          });
+        }
+        if (mode === "fail") return HttpResponse.json({ status: 500, title: "Error" }, { status: 500 });
+        return HttpResponse.json({ ...makeRows(true), page: body.page ?? 1, hasPrevious: (body.page ?? 1) > 1 });
+      }),
+    );
+
+    const { user } = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
+    expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
+
+    // Mientras llega la página 2, lo que se ve es la 1: el paginador no deja pedir otra desde ahí.
+    mode = "hang";
+    await user.click(screen.getByRole("button", { name: "Página siguiente" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Página siguiente" })).toBeDisabled());
+    mode = "ok";
+    release();
+    await waitFor(() => expect(screen.getByRole("button", { name: "Página anterior" })).toBeEnabled());
+
+    // FRM-Respuestas: si la página 3 no llega, siguen las filas de antes con el aviso, no el error de la primera carga.
+    mode = "fail";
+    await user.click(screen.getByRole("button", { name: "Página siguiente" }));
+    expect(await screen.findByText("No pudimos actualizar las respuestas. Siguen las de antes.")).toBeVisible();
+    expect(screen.getByRole("link", { name: "VIS-000130" })).toBeVisible();
+    expect(screen.queryByText("No pudimos cargar las respuestas.")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Página siguiente" })).toBeDisabled();
+  });
+
+  it("decide que el formulario no tiene respuestas solo con un resultado sin filtros: borrar una búsqueda sin resultados deja la barra", async () => {
+    server.use(
+      http.post(`/api/organization/forms/${formId}/records/search`, async ({ request }) => {
+        const body = (await request.json()) as SearchFormRecordsRequest;
+        return body.filters?.search
+          ? HttpResponse.json({ items: [], page: 1, pageSize: 10, totalCount: 0, totalPages: 0, hasPrevious: false, hasNext: false })
+          : HttpResponse.json(makeRows(true));
+      }),
+    );
+
+    const { user } = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
+    expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
+    const search = screen.getByRole("searchbox", { name: "Buscar en textos largos" });
+    await user.type(search, "zzz");
+    expect(await screen.findByText("Ninguna respuesta coincide con la búsqueda.")).toBeVisible();
+
+    // La búsqueda se borra enseguida, pero el pedido sin ella sale después: mientras tanto el vacío sigue siendo de la búsqueda.
+    await user.clear(search);
+    expect(screen.getByRole("searchbox", { name: "Buscar en textos largos" })).toBe(search);
+    expect(screen.queryByText("Todavía no llegaron respuestas.")).not.toBeInTheDocument();
+    expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
+  });
+
+  it("«Ordenar por» dice el orden fijo activo aunque su columna no se vea", async () => {
+    server.use(
+      http.post(`/api/organization/forms/${formId}/records/search`, () => HttpResponse.json(makeRows(false))),
+    );
+
+    // «Recibida» oculta en «Columnas», con el orden por omisión.
+    const hiddenReceived = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas?columns=submittedAtUtc`);
+    expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
+    expect(screen.queryByRole("columnheader", { name: /Recibida/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Ordenar por: Recibida, más reciente primero" })).toBeVisible();
+    hiddenReceived.unmount();
+
+    // «Es cliente» sin clientes en la página (206): la columna no va, pero el orden sigue diciéndose.
+    const noCustomers = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas?sort=-respondentKind`);
+    expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
+    expect(screen.queryByRole("columnheader", { name: /Es cliente/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Ordenar por: Es cliente, / })).toBeVisible();
+    noCustomers.unmount();
+  });
+});
