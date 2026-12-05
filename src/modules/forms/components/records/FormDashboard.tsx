@@ -490,9 +490,13 @@ export function FormDashboard({ formId, filters, filtered, onClearFilters, toolb
   const shown = data?.period ?? period;
   const hidden = cards.filter((card) => settings.hiddenCards.includes(card.key));
   const visible = cards.filter((card) => !settings.hiddenCards.includes(card.key));
-  const total = data && !dashboardQuery.isPlaceholderData ? data.total : null;
-  const emptyForm = data !== undefined && data.total === 0 && !filtered;
-  const noMatch = data !== undefined && data.total === 0 && filtered;
+  // Lo que se ve es de otro pedido mientras llega el de ahora: el de antes de cambiar los filtros, o el de la búsqueda borrada,
+  // que sigue en el pedido hasta que sale. Un vacío de ahí no dice que el formulario no tiene respuestas: se ve la carga.
+  const stale = dashboardQuery.isPlaceholderData || (!filtered && filters !== undefined);
+  const empty = data !== undefined && data.total === 0;
+  const total = data && !stale ? data.total : null;
+  const emptyForm = empty && !stale && !filtered;
+  const noMatch = empty && !stale && filtered;
 
   // 262: «Día | Semana | Mes» son tres períodos para elegir, no dos vistas de lo mismo: van en la pieza para elegir, aunque
   // FRM-Tablero y M-FRM-Tablero los dibujen segmentados. En la barra de filtros, el botón dice lo elegido, como «Ordenar
@@ -577,7 +581,7 @@ export function FormDashboard({ formId, filters, filtered, onClearFilters, toolb
           action={<Button type="button" variant="outline" onClick={retry}>{t("common:actions.retry")}</Button>} />
       </Surface>
     );
-  } else if (!ready || format.isLoading) {
+  } else if (!ready || format.isLoading || (empty && stale)) {
     body = <DashboardLoading />;
   } else if (emptyForm || noMatch) {
     body = (

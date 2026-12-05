@@ -397,6 +397,33 @@ describe("El tablero de respuestas (E15 · F8)", () => {
     expect(requests.at(-1)).toEqual({ period: "Day" });
   });
 
+  it("al limpiar los filtros no dice que no hay respuestas mientras llega el tablero sin filtros", async () => {
+    let releaseUnfiltered = () => {};
+    const unfilteredGate = new Promise<void>((resolve) => { releaseUnfiltered = resolve; });
+    server.use(http.post(`/api/organization/forms/${formId}/records/dashboard`, async ({ request }) => {
+      const body = (await request.json()) as FormDashboardRequest;
+      if (body.filters) return HttpResponse.json(dashboard(body.period, 0));
+      await unfilteredGate;
+      return HttpResponse.json(dashboard(body.period, 24));
+    }));
+    const { container, user } = mountForms(reader, `${dashboardPath}?versions=3`);
+    expect(await screen.findByText("Ninguna respuesta con estos filtros")).toBeVisible();
+
+    // Mientras llega el tablero sin filtros, se ve la carga, no el vacío de antes.
+    await user.click(screen.getByRole("button", { name: "Limpiar filtros" }));
+    expect(screen.queryByText("Todavía no hay respuestas")).not.toBeInTheDocument();
+    expect(container.querySelector("[data-slot='dashboard-loading']")).not.toBeNull();
+    releaseUnfiltered();
+    expect(await screen.findByRole("region", { name: "Cuántas llegaron, por día" })).toBeVisible();
+
+    // Tampoco mientras sale el pedido sin la búsqueda que se borró.
+    await user.type(screen.getByRole("searchbox", { name: "Buscar en textos largos" }), "nada");
+    expect(await screen.findByText("Ninguna respuesta con estos filtros")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Limpiar filtros" }));
+    expect(screen.queryByText("Todavía no hay respuestas")).not.toBeInTheDocument();
+    expect(await screen.findByRole("region", { name: "Cuántas llegaron, por día" })).toBeVisible();
+  });
+
   it("en el teléfono: «Día | Semana | Mes» arriba, «Agregar gráfico» en la barra, la primera y la última fecha en el eje", async () => {
     const restore = asPhone();
     try {
