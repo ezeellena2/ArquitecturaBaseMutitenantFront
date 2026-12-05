@@ -6,7 +6,8 @@ import { ChevronDownIcon } from "./icons";
 /// mismo campo que al editar, apagado: fondo y texto grises (tableros: .o-txt y .ct.ro). Es el mismo trazo que la pieza
 /// para elegir apagada: borde, fondo `--s2`, texto `--t2`, 36 de alto (48 y radio 12 en el teléfono). Nunca un rótulo con texto suelto.
 /// - `control="select"`: un desplegable apagado, con su flechita en `--t3` («Vale en», «Estado», la moneda).
-/// - `control="area"` (o `long`): un texto largo apagado, de tres líneas como el Textarea («Descripción»).
+/// - `control="area"` (o `long`): un texto largo apagado, de tres líneas como el Textarea («Descripción»), con sus
+///   renglones y una palabra sin espacios cortada adentro del campo.
 /// - `prefix`: lo de adelante del valor, como la moneda de MoneyField («USD»).
 /// - `action`: un enlace adentro, a la derecha («Cambiar» la clave).
 /// - `info`: el ⓘ junto al rótulo («Los fija la plataforma.»).
@@ -38,7 +39,7 @@ export function ReadOnlyField({ label, control = "text", long = false, prefix, a
       narrow && "w-42 max-w-full max-md:w-45",
       area ? "min-h-21 items-start py-2 leading-[1.5] max-md:py-3" : "min-h-9 items-center py-1.5 max-md:min-h-12 max-md:py-2.5")}>
       {prefix ? <span className="shrink-0">{prefix}</span> : null}
-      <span className={cn("min-w-0 flex-1", area ? "whitespace-pre-wrap" : "wrap-break-word", muted && "text-[var(--t3)]")}>{children}</span>
+      <span className={cn("min-w-0 flex-1", area ? "whitespace-pre-wrap wrap-break-word" : "wrap-break-word", muted && "text-[var(--t3)]")}>{children}</span>
       {action ? <span className="shrink-0">{action}</span> : null}
       {control === "select" ? <ChevronDownIcon strokeWidth={2} aria-hidden="true" className="size-3.5 shrink-0 text-[var(--t3)] max-md:size-4.5" /> : null}
     </div>
