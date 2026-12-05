@@ -30,6 +30,13 @@ describe("ReadOnlyField", () => {
     expect(within(box as HTMLElement).getByText("Sin descripción")).toHaveClass("text-[var(--t3)]", "whitespace-pre-wrap");
   });
 
+  it("un texto largo con una palabra sin espacios la corta adentro del campo, sin perder sus renglones", () => {
+    const word = "a".repeat(200);
+    render(<ReadOnlyField long strong label="Observaciones">{`${word}\nsegundo renglón`}</ReadOnlyField>);
+    const box = screen.getByRole("group", { name: "Observaciones" }).querySelector("[data-slot=read-only-field]");
+    expect(within(box as HTMLElement).getByText(new RegExp(`^${word}`))).toHaveClass("whitespace-pre-wrap", "wrap-break-word");
+  });
+
   it("lleva adentro la moneda adelante y el enlace a la derecha, y el ⓘ junto al rótulo", async () => {
     const { container } = render(<>
       <ReadOnlyField label="Tope del mes" prefix="USD" info={<button type="button" aria-label="Lo fija la plataforma.">{"i"}</button>}>{"100,00"}</ReadOnlyField>
