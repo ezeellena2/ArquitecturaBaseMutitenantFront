@@ -37,6 +37,7 @@ const unavailableFormatters: Formatters = {
   getMonthOptions: () => [],
   getAdjacentMonthYear: () => null,
   getCurrentMonth: emptyText,
+  getCurrentDate: emptyText,
   formatDate: emptyText,
   formatDateTime: emptyText,
   formatTime: emptyText,

@@ -41,6 +41,7 @@ import type {
   FormRecordRowResponse,
   SearchFormRecordsRequest,
 } from "../api/types";
+import { ExportDialog } from "../components/records/ExportDialog";
 import { RecordFiltersMenu, RecordPhoneFilters } from "../components/records/RecordFiltersMenu";
 import { QuickView } from "../components/records/QuickView";
 import { cachedFormSummary, createFormTabs, formTabPath, type FormTabKey } from "../lib/formTabs";
@@ -108,6 +109,7 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
 
   const canReadFormsFlag = canReadForms(me);
   const canReadRecordsFlag = canReadFormRecords(me);
+  const canExport = me.effectivePermissions.organization.includes("formrecords.export");
   const back = { to: formsPath, label: t("forms:form.backToList") };
   const cached = cachedFormSummary(queryClient, id);
 
@@ -121,6 +123,8 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
   const dynamicColumns = columnsQuery.data?.columns ?? emptyColumns;
   const activeVersionNumber = columnsQuery.data?.activeVersionNumber ?? null;
   const [filtersMenuOpen, setFiltersMenuOpen] = useState(false);
+  // «Exportar a Excel» abierto, con a quién vuelve el foco: el ⋮ de la banda en el teléfono, que se va con su hoja.
+  const [exportOpener, setExportOpener] = useState<{ readonly returnFocusTo: HTMLElement | null } | null>(null);
 
   const facetsTotalQuery = useQuery({
     queryKey: formRecordFacetsQueryKey(id, { dimensions: [] }),
@@ -527,6 +531,10 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
         }
       : undefined;
 
+  // 43: sin respuestas, «Exportar a Excel» queda grisado con su motivo.
+  const exportEmpty = unfilteredTotal === 0 || isTrulyEmptyForm;
+  const exportDisabledReason = exportEmpty ? t("forms:records.export.emptyReason") : undefined;
+
   const phoneSubtitle = isTrulyEmptyForm
     ? t("forms:records.phoneSummaryEmpty")
     : view.hasAnyActiveFilter && filteredTotal != null && unfilteredTotal != null
@@ -583,6 +591,17 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
     format,
     t,
   });
+
+  // 226: el diálogo de exportar dice los filtros como los chips de la planilla, sin la ✕. La búsqueda, que no es un chip,
+  // también filtra el Excel: va primero, con el nombre del buscador, para que nunca diga «Ninguno» filtrando.
+  const appliedSearch = view.apiFilters?.search;
+  const exportFilterLabels = [
+    ...(appliedSearch ? [`${t("forms:records.filters.search")}: ${appliedSearch}`] : []),
+    ...(selectedCompany ? [`${companyFilter.label}: ${companyOptions.find((opt) => opt.value === selectedCompany)?.label ?? selectedCompanyLabel ?? ""}`] : []),
+    ...extraChips.map((chip) => chip.label),
+  ];
+  // «Solo las visibles» sigue a «Columnas»: las fijas que se ocultan y las preguntas que se ven (precisión 1).
+  const exportVisibleKeys = columnChoices.filter((choice) => isColumnVisible(choice, view.columnDiff)).map((choice) => choice.id);
 
   const recordsContent = (
     <div className="flex flex-col gap-3 md:gap-3.5">
@@ -672,6 +691,20 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
           onClose={closeQuickView}
         />
       ) : null}
+      {exportOpener && canExport ? (
+        <ExportDialog
+          formId={id}
+          formName={columnsQuery.data.formName}
+          total={settledTotal}
+          counting={searchQuery.isFetching}
+          filterLabels={exportFilterLabels}
+          request={{ ...apiSort, ...(view.apiFilters ? { filters: view.apiFilters } : {}) }}
+          visibleKeys={exportVisibleKeys}
+          hasHiddenColumns={exportVisibleKeys.length < columnChoices.length}
+          returnFocusTo={exportOpener.returnFocusTo}
+          onClose={() => setExportOpener(null)}
+        />
+      ) : null}
     </div>
   );
 
@@ -682,6 +715,32 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
       status={t("forms:records.bandStatus", { n: format.formatInteger(activeVersionNumber) })}
       phoneSubtitle={phoneSubtitle}
       phoneBody="flush"
+      actions={
+        !phone && canExport ? (
+          <Button
+            type="button"
+            variant="outline"
+            disabledReason={exportDisabledReason}
+            onClick={() => setExportOpener({ returnFocusTo: null })}
+          >
+            {t("forms:records.export.button")}
+          </Button>
+        ) : undefined
+      }
+      moreActions={
+        phone && canExport
+          ? {
+              label: t("forms:form.moreActions", { name: columnsQuery.data.formName }),
+              items: [
+                {
+                  label: t("forms:records.export.button"),
+                  disabledReason: exportDisabledReason,
+                  onSelect: (trigger) => setExportOpener({ returnFocusTo: trigger }),
+                },
+              ],
+            }
+          : undefined
+      }
       tabs={createFormTabs(
         t,
         "records",

@@ -47,4 +47,11 @@ describe("período mensual central", () => {
     expect(format("es-AR", "America/Argentina/Buenos_Aires", "2027-01-01T01:00:00Z").getCurrentMonth()).toBe("2026-12");
     expect(format("en-US", "Pacific/Kiritimati", "2026-12-31T12:00:00Z").getCurrentMonth()).toBe("2027-01");
   });
+
+  it("obtiene la fecha civil de hoy del reloj central en la zona efectiva, también en el cambio de año", () => {
+    expect(format().getCurrentDate()).toBe("2026-10-31");
+    expect(format("en-US", "UTC").getCurrentDate()).toBe("2026-11-01");
+    expect(format("es-AR", "America/Argentina/Buenos_Aires", "2027-01-01T01:00:00Z").getCurrentDate()).toBe("2026-12-31");
+    expect(format("en-US", "Pacific/Kiritimati", "2026-12-31T12:00:00Z").getCurrentDate()).toBe("2027-01-01");
+  });
 });

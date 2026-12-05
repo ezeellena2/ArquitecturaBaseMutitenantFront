@@ -1,5 +1,6 @@
+import type { TFunction } from "i18next";
 import { ApiError } from "@/shared/api/ApiError";
-import { isConcurrencyConflict } from "@/shared/api/errorMessage";
+import { apiErrorMessage, isConcurrencyConflict } from "@/shared/api/errorMessage";
 import type { FormCatalogFieldUsage, FormCatalogInvalidRow, FormPublicationIssueResponse } from "./api/types";
 
 /// Dónde va un rechazo del back en el editor de un catálogo: un dato de la ficha, una columna de una opción, la fila
@@ -243,4 +244,14 @@ export function formPublicationInProgressId(error: unknown): string | null {
 export function formPublicationIssues(error: unknown): readonly FormPublicationIssueResponse[] | null {
   if (!(error instanceof ApiError) || !Array.isArray(error.problem.issues) || !error.problem.issues.length) return null;
   return error.problem.issues as FormPublicationIssueResponse[];
+}
+
+const recordExportTimedOut = "Forms.RecordExport.TimedOut";
+
+/** Lo que dice el aviso de una exportación de respuestas que falló (E15, FRM-Respuestas-Exportar): `TimedOut` (503) es el
+ * presupuesto de 30 s, con el texto del back («No pudimos armar el archivo. Probá de nuevo.»), y no el «Algo salió mal» de
+ * cualquier 5xx. Lo demás, con el texto común: `Busy`, `TooMany` y `TooManyAtOnce` traen el suyo en el `detail`. */
+export function recordExportErrorMessage(error: unknown, t: TFunction): string {
+  if (error instanceof ApiError && error.code === recordExportTimedOut && error.detail) return error.detail;
+  return apiErrorMessage(error, t);
 }

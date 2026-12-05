@@ -69,7 +69,21 @@
     "phoneSummaryEmpty": "No responses",
     "export": {
       "button": "Export to Excel",
-      "emptyReason": "There are no responses to export yet."
+      "emptyReason": "There are no responses to export yet.",
+      "title": "Export responses to Excel",
+      "records": "Responses",
+      "filters": "Filters",
+      "noFilters": "None",
+      "columns": "Columns",
+      "columnsHelp": "No., received, who submitted it, channel, companies and the questions of every version, with all their fields.",
+      "allColumns": "All questions",
+      "visibleColumns": "Only the visible ones",
+      "allVisibleReason": "All the columns are showing.",
+      "file": "File",
+      "exporting": "Exporting…",
+      "waitReason": "Wait for the export to finish.",
+      "tooManyReason": "The limit is {{max}} responses. Narrow the table filters.",
+      "downloaded": "Downloaded “{{file}}”."
     },
     "columns": {
       "number": "No.",
