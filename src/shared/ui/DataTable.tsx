@@ -258,9 +258,9 @@ export function DataTable<TRow>({
     if (!scrollable) return cn(cellLine, open && index === 0 && "shadow-[inset_3px_0_0_var(--marca)]");
     const line = pinnedLineOf(index, lastLeft);
     if (open && index === 0) {
-      return line === "right"
-        ? "shadow-[inset_3px_0_0_var(--marca),inset_-1px_0_0_var(--borde)]"
-        : "shadow-[inset_3px_0_0_var(--marca)]";
+      // La barra de 3 de lo abierto y, si la fija cierra a la derecha, su línea: cada una en su sombra de Tailwind, que se
+      // suman en el mismo `box-shadow`.
+      return cn("shadow-[inset_3px_0_0_var(--marca)]", line === "right" && "inset-shadow-[-1px_0_0_var(--borde)]");
     }
     return line && pinnedColumnLines.cell[line];
   };
