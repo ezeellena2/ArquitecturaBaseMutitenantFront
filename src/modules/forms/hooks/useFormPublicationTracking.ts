@@ -20,6 +20,7 @@ import {
   publicationPollDelayMs,
   type UnansweredPublicationAttempt,
 } from "../lib/formPublication";
+import { putFormInCache } from "../lib/formDetailCache";
 
 interface PollHandlers {
   readonly onSuccess: (pub: FormPublicationResponse, freshForm: FormDetailResponse | null) => void;
@@ -56,10 +57,8 @@ export function useFormPublicationTracking(saved: FormDetailResponse, canAct: ()
   const listChanged = () => {
     void queryClient.invalidateQueries({ queryKey: [...formsDefinitionsQueryRoot, "list"] });
   };
-  const putInCache = (fresh: FormDetailResponse) => {
-    queryClient.setQueryData(formKey, fresh);
-    listChanged();
-  };
+  // Una consulta lenta no pisa una ficha más nueva que dejó un guardado mientras tanto.
+  const putInCache = (fresh: FormDetailResponse) => putFormInCache(queryClient, fresh);
   const putPublicationInCache = (publication: FormPublicationResponse, extra: Partial<FormDetailResponse> = {}) => {
     queryClient.setQueryData<FormDetailResponse>(formKey, (previous) =>
       previous ? { ...previous, ...extra, publication } : previous);
