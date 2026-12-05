@@ -20,7 +20,7 @@ import {
   publicationPollDelayMs,
   type UnansweredPublicationAttempt,
 } from "../lib/formPublication";
-import { putFormInCache } from "../lib/formDetailCache";
+import { fetchFormRead, putFormReadInCache } from "../lib/formDetailCache";
 
 interface PollHandlers {
   readonly onSuccess: (pub: FormPublicationResponse, freshForm: FormDetailResponse | null) => void;
@@ -57,8 +57,8 @@ export function useFormPublicationTracking(saved: FormDetailResponse, canAct: ()
   const listChanged = () => {
     void queryClient.invalidateQueries({ queryKey: [...formsDefinitionsQueryRoot, "list"] });
   };
-  // Una consulta lenta no pisa una ficha más nueva que dejó un guardado mientras tanto.
-  const putInCache = (fresh: FormDetailResponse) => putFormInCache(queryClient, fresh);
+  // Lo que se relee acá no cambia el borrador ni su versión en la caché: con otra versión trae solo la publicación.
+  const putInCache = (fresh: FormDetailResponse) => putFormReadInCache(queryClient, fresh);
   const putPublicationInCache = (publication: FormPublicationResponse, extra: Partial<FormDetailResponse> = {}) => {
     queryClient.setQueryData<FormDetailResponse>(formKey, (previous) =>
       previous ? { ...previous, ...extra, publication } : previous);
@@ -68,7 +68,7 @@ export function useFormPublicationTracking(saved: FormDetailResponse, canAct: ()
   const reload = async () => {
     await queryClient.fetchQuery({
       queryKey: formKey,
-      queryFn: ({ signal }) => fetchForm(saved.id, signal),
+      queryFn: ({ signal }) => fetchFormRead(queryClient, saved.id, signal),
       staleTime: 0,
     });
     listChanged();

@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiError } from "@/shared/api/ApiError";
 import { actionErrorMessage, apiErrorMessage } from "@/shared/api/errorMessage";
@@ -21,7 +21,7 @@ import {
   validateFormDraft,
   type FormDraftState,
 } from "../lib/formDraft";
-import { putFormInCache } from "../lib/formDetailCache";
+import { putFormInCache, putSavedFormInCache } from "../lib/formDetailCache";
 
 /** La pregunta o el título que el editor abre (y lleva a la vista): `round` lo vuelve a abrir aunque sea el mismo. */
 export interface FormOpenRequest {
@@ -37,10 +37,10 @@ function openRequestFor(draft: FormDraftState, questionId: string | null): FormO
 
 /**
  * El borrador de un formulario guardado (E14 F3). La ficha vive en la caché de `formQueryKey(id)` (`saved`), y acá queda
- * solo lo del cliente: el borrador y la lectura sobre la que se armó (`origin`), cuya versión viaja en el `PUT`. Sin
- * cambios sin guardar, el borrador sigue a lo guardado; con cambios, conserva esa lectura aunque la ficha se relea (una
- * publicación que termina, otra persona que guarda), así el guardado responde 409 y muestra el conflicto lado a lado en
- * lugar de pisar lo que guardó otro. Lo escrito mientras se guarda queda como cambio sin guardar.
+ * solo lo del cliente: el borrador y la lectura sobre la que se armó (`origin`), cuya versión viaja en el `PUT`. Esa base es
+ * la lectura inicial o la que eligió la persona, y después la de cada guardado propio; una relectura de la ficha no la
+ * cambia (formularios.md). Si otra persona guardó, el guardado responde 409 y muestra el conflicto lado a lado en lugar de
+ * pisar lo suyo. Lo escrito mientras se guarda queda como cambio sin guardar.
  */
 export function useSavedFormDraft(saved: FormDetailResponse, initialQuestionId: string | null) {
   const { t } = useTranslation(["forms", "common", "errors"]);
@@ -61,6 +61,8 @@ export function useSavedFormDraft(saved: FormDetailResponse, initialQuestionId: 
   const [conflictOpen, setConflictOpen] = useState(false);
   const [conflictUnreadable, setConflictUnreadable] = useState(false);
   const [recoveringCut, setRecoveringCut] = useState(false);
+  // Las versiones de las que partieron los guardados propios: una ficha con alguna de ellas en la caché ya quedó atrás.
+  const replacedVersions = useRef(new Set<number>());
 
   const saveMutation = useMutation({
     mutationFn: (request: UpdateFormDraftRequest) => updateFormDraft(saved.id, request),
@@ -68,19 +70,10 @@ export function useSavedFormDraft(saved: FormDetailResponse, initialQuestionId: 
   });
   const saving = saveMutation.isPending || recoveringCut;
 
-  if (saved.version > origin.version && !saving && !isDraftDirty(draft, origin)) {
-    setOrigin(saved);
-    setDraft(draftFromFormDetail(saved));
-  }
-
   const isDirty = saved.canManage && isDraftDirty(draft, origin);
   const hasSideBySideConflict = isFormConflict(saveError) && conflictFresh !== null && !conflictUnreadable;
 
   const requestOpen = (key: string) => setOpenRequest((previous) => ({ key, round: (previous?.round ?? 0) + 1 }));
-
-  // Un guardado que responde tarde no baja la caché: si ya tiene una versión más nueva, el borrador sin cambios la toma
-  // (arriba) y, con cambios, el próximo guardado muestra el conflicto.
-  const putInCache = (fresh: FormDetailResponse) => putFormInCache(queryClient, fresh);
 
   const clearSaveState = () => {
     setSaveError(null);
@@ -95,7 +88,7 @@ export function useSavedFormDraft(saved: FormDetailResponse, initialQuestionId: 
     setDraft(draftFromFormDetail(fresh));
     setSubmitted(false);
     clearSaveState();
-    putInCache(fresh);
+    putFormInCache(queryClient, fresh);
   };
 
   const reloadSaved = async () => {
@@ -140,13 +133,15 @@ export function useSavedFormDraft(saved: FormDetailResponse, initialQuestionId: 
     setSaveError(null);
 
     const sentDraft = draft;
-    const sent = toUpdateDraftRequest(draft, origin.version, saved.prefixLocked ? saved.prefix : undefined);
+    const sentVersion = origin.version;
+    const sent = toUpdateDraftRequest(draft, sentVersion, saved.prefixLocked ? saved.prefix : undefined);
     const adopt = (fresh: FormDetailResponse, savedDraft: FormDraftState) => {
       setOrigin(fresh);
       setDraft((current) => keepEditsMadeWhileSaving(current, sentDraft, savedDraft));
       setSubmitted(false);
       clearSaveState();
-      putInCache(fresh);
+      replacedVersions.current.add(sentVersion);
+      putSavedFormInCache(queryClient, fresh, replacedVersions.current);
       toastSuccess(t("forms:formEditor.saved", { name: fresh.name }));
     };
 
@@ -218,7 +213,7 @@ export function useSavedFormDraft(saved: FormDetailResponse, initialQuestionId: 
     setOrigin(conflictFresh);
     setDraft(reconcileDraftWithFresh(draft, conflictFresh));
     clearSaveState();
-    putInCache(conflictFresh);
+    putFormInCache(queryClient, conflictFresh);
   };
 
   const discard = () => {
@@ -246,6 +241,5 @@ export function useSavedFormDraft(saved: FormDetailResponse, initialQuestionId: 
     keepMine,
     discard,
     resetTo,
-    putInCache,
   };
 }
