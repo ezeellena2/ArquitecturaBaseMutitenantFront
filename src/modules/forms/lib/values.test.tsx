@@ -133,6 +133,15 @@ describe("values (E15 · F3)", () => {
     const three = renderWithProviders(<CellHarness column={subMissingCol} />);
     expect(await screen.findByRole("img", { name: "Sin dato" })).toHaveTextContent("—");
     three.unmount();
+
+    // La subcolumna dice lo mismo que su pregunta: «Sin respuesta» si quedó vacía y «—» si no existía en esa versión.
+    const unansweredSub = renderWithProviders(<CellHarness column={{ ...subCuitCol, key: `field:${fieldEmpty}:cuit`, fieldId: fieldEmpty }} />);
+    expect(await screen.findByText("Sin respuesta")).toBeVisible();
+    unansweredSub.unmount();
+
+    const absentSub = renderWithProviders(<CellHarness column={{ ...subCuitCol, key: `field:${fieldAbsent}:cuit`, fieldId: fieldAbsent }} />);
+    expect(await screen.findByRole("img", { name: "Sin dato" })).toHaveTextContent("—");
+    absentSub.unmount();
   });
 
   it("formatea Cargó, Es cliente y Empresas según las reglas 206 y 263", async () => {
