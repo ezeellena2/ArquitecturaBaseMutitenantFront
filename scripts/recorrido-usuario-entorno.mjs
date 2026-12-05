@@ -96,12 +96,30 @@ export function createPrivateCommand(readyFile, { wait = (file) => waitFile(file
 /** Binding del control publicado: nunca reinicia ni sustituye el destinatario de un cursor. */
 // E11 (WhatsAppBrowserControl.Organization del back): el número de una organización sin Meta, lo que escribe o toca la
 // persona, el turno del bot y lo que salió. El escenario va hasta 40 porque el PhoneNumberId lo lleva y tiene tope 60.
-const organizationOrders = { orgNumber: ["tenantId"], orgInbound: ["text", "reply"], orgProcess: [], orgOutbound: [] };
+// E14: `orgDeliver` despacha lo pendiente del chat y devuelve el último formulario enviado; `orgFormReply` lo responde
+// con las respuestas por pregunta (su id o `field_<id>`), como lo manda WhatsApp.
+const organizationOrders = { orgNumber: ["tenantId"], orgInbound: ["text", "reply"], orgProcess: [], orgOutbound: [], orgDeliver: [], orgFormReply: ["answers", "flowIndex"] };
 const botButtons = ["bot.link", "bot.promotions.yes", "bot.promotions.no", "bot.unsubscribe"];
+
+const formFieldKey = /^(?:field_[0-9a-f]{32}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i;
+
+// Las respuestas de un formulario: hasta 40 preguntas, y cada valor vacío, un texto o las opciones elegidas (hasta 20).
+function formAnswer(value) {
+  if (value === null) return true;
+  if (typeof value === "string") return value.length <= 1000 && !value.includes(String.fromCharCode(0));
+  return Array.isArray(value) && value.length <= 20
+    && value.every((choice) => typeof choice === "string" && choice.length > 0 && choice.length <= 80 && !/\p{Cc}/u.test(choice));
+}
 
 function organizationOrder(kind, scenario, extra) {
   assert.ok(scenario.length <= 40, "El escenario de una organización va hasta 40 caracteres.");
   if (kind === "orgNumber") assert.ok(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(extra.tenantId ?? ""), "La organización no es válida.");
+  if (kind === "orgFormReply") {
+    const { answers, flowIndex } = extra;
+    assert.ok(answers !== null && typeof answers === "object" && !Array.isArray(answers) && Object.keys(answers).length <= 40
+      && Object.entries(answers).every(([key, value]) => formFieldKey.test(key) && formAnswer(value)), "Las respuestas van por pregunta, con un texto o las opciones elegidas.");
+    assert.ok(flowIndex === undefined || (Number.isInteger(flowIndex) && flowIndex >= 0 && flowIndex <= 100), "El formulario a responder es uno de los enviados.");
+  }
   if (kind !== "orgInbound") return;
   const { text, reply } = extra;
   assert.ok((text === undefined) !== (reply === undefined), "Lo que entra es un texto o una respuesta, nunca los dos.");

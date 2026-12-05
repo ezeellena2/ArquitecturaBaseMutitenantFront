@@ -185,3 +185,34 @@ test("las órdenes de la E11 llevan solo la organización, un texto o una respue
   await assert.rejects(long("orgProcess"), /40 caracteres/);
   assert.equal(calls.length, sent + 1);
 });
+
+test("las órdenes de la E14 entregan el formulario y lo responden solo con respuestas por pregunta", async () => {
+  const calls = [];
+  const whatsapp = environment.createWhatsAppControl(async (suffix, request) => { calls.push(request); return { ok: true }; });
+  const org = await whatsapp.begin("walkthrough-e14-form-1440", "+5491134567886");
+  const fieldId = "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee";
+  const catalogKey = `field_${"b".repeat(32)}`;
+  const answers = { [fieldId]: "12.50", [catalogKey]: ["7", "9"], [`field_${"c".repeat(32)}`]: null };
+  await org("orgDeliver");
+  await org("orgFormReply", { answers });
+  await org("orgFormReply", { answers: {}, flowIndex: 0 });
+  assert.deepEqual(calls.slice(1).map(({ kind, scenario, phone, ...extra }) => [kind, scenario, phone, extra]), [
+    ["orgDeliver", "walkthrough-e14-form-1440", "+5491134567886", {}],
+    ["orgFormReply", "walkthrough-e14-form-1440", "+5491134567886", { answers }],
+    ["orgFormReply", "walkthrough-e14-form-1440", "+5491134567886", { answers: {}, flowIndex: 0 }],
+  ]);
+  const sent = calls.length;
+  for (const [kind, extra, error] of [
+    ["orgDeliver", { answers }, /parámetros/], ["orgFormReply", { answers, text: "Hola" }, /parámetros/],
+    ["orgFormReply", {}, /por pregunta/], ["orgFormReply", { answers: [] }, /por pregunta/],
+    ["orgFormReply", { answers: { cliente: "Ana" } }, /por pregunta/], ["orgFormReply", { answers: { [fieldId]: 12 } }, /por pregunta/],
+    ["orgFormReply", { answers: { [fieldId]: "x".repeat(1001) } }, /por pregunta/],
+    ["orgFormReply", { answers: { [fieldId]: `a${String.fromCharCode(0)}b` } }, /por pregunta/],
+    ["orgFormReply", { answers: { [catalogKey]: [""] } }, /por pregunta/], ["orgFormReply", { answers: { [catalogKey]: ["a\nb"] } }, /por pregunta/],
+    ["orgFormReply", { answers: { [catalogKey]: Array.from({ length: 21 }, (_, index) => String(index)) } }, /por pregunta/],
+    ["orgFormReply", { answers: Object.fromEntries(Array.from({ length: 41 }, (_, index) => [`field_${index.toString(16).padStart(32, "0")}`, null])) }, /por pregunta/],
+    ["orgFormReply", { answers, flowIndex: -1 }, /uno de los enviados/], ["orgFormReply", { answers, flowIndex: 1.5 }, /uno de los enviados/],
+    ["orgFormReply", { answers, flowIndex: 101 }, /uno de los enviados/],
+  ]) await assert.rejects(org(kind, extra), error, `${kind} ${JSON.stringify(extra).slice(0, 60)}`);
+  assert.equal(calls.length, sent);
+});
