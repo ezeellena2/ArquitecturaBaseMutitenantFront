@@ -6,6 +6,7 @@ import { server } from "@/test/mocks/server";
 import { choose } from "@/test/picker";
 import { asPhone } from "@/test/utils/phone";
 import type { CreateFormRequest, FormDetailResponse, UpdateFormDraftRequest } from "../api/types";
+import { formLimits } from "../lib/formLimits";
 import { formsMember, mountForms } from "../test/support";
 
 const formDesigner = formsMember(["forms.read", "forms.manage", "forms.publish"]);
@@ -93,6 +94,8 @@ describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
     const eightyChars = "A".repeat(80);
     await user.type(nameInput, eightyChars);
     expect(screen.getByText("80/80")).toBeVisible();
+    // El texto del botón final toma su tope del contrato, como el nombre (269).
+    expect(screen.getByRole("textbox", { name: /^Texto del botón final/ })).toHaveAttribute("maxlength", String(formLimits.submitLabel));
 
     await user.clear(nameInput);
     await user.type(nameInput, "Relevamiento comercial");

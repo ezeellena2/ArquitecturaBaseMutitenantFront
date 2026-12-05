@@ -80,7 +80,9 @@ function problemText(
 ): string {
   switch (problem.code) {
     case "Forms.Offer.TooManyOptions": {
-      const limit = (count ?? 201) > 200 ? 200 : 20;
+      // El tope de la pregunta lo manda el back (200 en «elegir una», 20 en «elegir varias»). Solo si no llega, porque
+      // responde la versión anterior (dos versiones conviven) o el envío lo rechazó, se deduce de la cantidad como antes.
+      const limit = problem.maxOptions ?? ((count ?? 201) > 200 ? 200 : 20);
       return t("chats.sendForm.problems.tooManyOptions", { n: format.formatInteger(limit) });
     }
     case "Forms.Offer.NoOptions":

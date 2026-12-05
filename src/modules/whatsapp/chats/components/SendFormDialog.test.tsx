@@ -302,14 +302,23 @@ describe("Enviar formulario y lastForm en Chats (E14 · F8)", () => {
         versionId: "v-200",
         name: "Pasa 200",
         optionCounts: [{ fieldId: "q-2", label: "Supervisor", count: 201 }],
-        offerProblems: [{ fieldId: "q-2", label: "Supervisor", code: "Forms.Offer.TooManyOptions" }],
+        offerProblems: [{ fieldId: "q-2", label: "Supervisor", code: "Forms.Offer.TooManyOptions", maxOptions: 200 }],
       }),
+      // «Elegir varias» sobre un catálogo a mano de 500 activas: la cantidad es el total y el tope lo manda el back (20).
       sendableForm({
         definitionId: "f-20",
         versionId: "v-20",
         name: "Pasa 20 en varias",
-        optionCounts: [{ fieldId: "q-3", label: "Fallas", count: 21 }],
-        offerProblems: [{ fieldId: "q-3", label: "Fallas", code: "Forms.Offer.TooManyOptions" }],
+        optionCounts: [{ fieldId: "q-3", label: "Fallas", count: 500 }],
+        offerProblems: [{ fieldId: "q-3", label: "Fallas", code: "Forms.Offer.TooManyOptions", maxOptions: 20 }],
+      }),
+      // Una versión anterior del back no manda maxOptions: se deduce de la cantidad (regla 12, dos versiones conviven).
+      sendableForm({
+        definitionId: "f-old",
+        versionId: "v-old",
+        name: "Pasa 20 sin tope del servidor",
+        optionCounts: [{ fieldId: "q-8", label: "Causas", count: 21 }],
+        offerProblems: [{ fieldId: "q-8", label: "Causas", code: "Forms.Offer.TooManyOptions" }],
       }),
       sendableForm({
         definitionId: "f-none",
@@ -356,6 +365,7 @@ describe("Enviar formulario y lastForm en Chats (E14 · F8)", () => {
     const expectedProblems: readonly [string, string][] = [
       ["Pasa 200", "Supera las 200 opciones que admite WhatsApp. Ajustá el catálogo antes de mandar."],
       ["Pasa 20 en varias", "Supera las 20 opciones que admite WhatsApp. Ajustá el catálogo antes de mandar."],
+      ["Pasa 20 sin tope del servidor", "Supera las 20 opciones que admite WhatsApp. Ajustá el catálogo antes de mandar."],
       ["Sin opciones", "No tiene opciones y la pregunta es obligatoria."],
       ["Pocas opciones", "Tiene 1 opción y se piden al menos 2."],
       ["Opción larga", "Una opción es más larga de lo que admite WhatsApp."],
