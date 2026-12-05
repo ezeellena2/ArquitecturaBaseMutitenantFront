@@ -134,15 +134,18 @@ function pinnedLineOf(index: number, lastLeft: number): keyof typeof pinnedColum
 
 /// El elemento que toma el foco en una celda que pasa debajo de las fijas queda a la vista entero, entre ellas.
 function keepFocusedCellInView(event: React.FocusEvent<HTMLTableElement>) {
-  const cell = event.target instanceof Element ? event.target.closest("td, th") : null
+  const target = event.target instanceof Element ? event.target : null
+  const cell = target?.closest("td, th")
   const box = event.currentTarget.parentElement
-  if (!cell || !box || cell.hasAttribute("data-pinned") || !cell.parentElement) return
+  if (!target || !cell || !box || cell.hasAttribute("data-pinned") || !cell.parentElement) return
   const pinned = (side: "left" | "right") => [...cell.parentElement!.children].filter((other) => other.getAttribute("data-pinned") === side)
     .map((other) => other.getBoundingClientRect())
   const boxRect = box.getBoundingClientRect()
   const start = Math.max(boxRect.left, ...pinned("left").map((rect) => rect.right))
   const end = Math.min(boxRect.right, ...pinned("right").map((rect) => rect.left))
-  const rect = cell.getBoundingClientRect()
+  // La celda entera si entra entre las fijas; si es más ancha, lo que tomó el foco, que así no se va de la vista.
+  const cellRect = cell.getBoundingClientRect()
+  const rect = cellRect.right - cellRect.left <= end - start ? cellRect : target.getBoundingClientRect()
   if (rect.left < start) box.scrollLeft -= start - rect.left
   else if (rect.right > end) box.scrollLeft += Math.min(rect.right - end, rect.left - start)
 }
