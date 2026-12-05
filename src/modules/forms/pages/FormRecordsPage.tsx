@@ -1,7 +1,7 @@
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useLocation, useNavigate, useParams } from "react-router";
+import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router";
 import { ApiError } from "@/shared/api/ApiError";
 import { publishAccessError } from "@/shared/api/accessErrorStore";
 import { apiErrorMessage, isNotFoundError } from "@/shared/api/errorMessage";
@@ -42,6 +42,7 @@ import type {
   SearchFormRecordsRequest,
 } from "../api/types";
 import { RecordFiltersMenu, RecordPhoneFilters } from "../components/records/RecordFiltersMenu";
+import { QuickView } from "../components/records/QuickView";
 import { cachedFormSummary, createFormTabs, formTabPath, type FormTabKey } from "../lib/formTabs";
 import {
   ALL_FILTER_OPTION,
@@ -52,6 +53,7 @@ import {
   filterableQuestionColumns,
   knownCompanyKey,
   quickViewHref,
+  recordFullHref,
   recordScopeKey,
   toApiRecordSort,
   useFormRecordViewState,
@@ -59,12 +61,13 @@ import {
 import {
   columnHeaderLabel,
   columnSortKind,
+  formatChannel,
   formatCompaniesCell,
   formatCustomerCell,
   formatRecordCell,
   formatRespondentCell,
 } from "../lib/values";
-import { canReadFormRecords, canReadForms, formRecordFullPath, formsPath } from "../registration";
+import { canReadFormRecords, canReadForms, formsPath } from "../registration";
 
 const maxSearchLength = validationConstraints.FormRecordFiltersHttpRequest.search.maxLength;
 const emptyColumns: readonly FormRecordColumnResponse[] = [];
@@ -248,8 +251,16 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
 
   useBreadcrumbLeaf(forbiddenError ? undefined : columnsQuery.data?.formName ?? cached.name);
 
+  const { setQuickViewRecordId } = view;
+  const closeQuickView = useCallback(() => setQuickViewRecordId(null), [setQuickViewRecordId]);
+
   if (forbiddenError) {
     return null;
+  }
+
+  // M-FRM-Respuestas: en el teléfono no hay vista rápida; un enlace con `?respuesta=` abre la respuesta en su pantalla.
+  if (phone && view.quickViewRecordId) {
+    return <Navigate replace to={recordFullHref(id, view.quickViewRecordId, location.search)} />;
   }
 
   if (!id || (!columnsQuery.isPending && !columnsQuery.data && isNotFoundError(columnsQuery.error))) {
@@ -351,6 +362,7 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
       cell: (row) => (
         <Link
           to={quickViewHref(id, row.id, location.search)}
+          data-record-link={row.id}
           className="font-semibold tabular-nums text-[var(--t1)] hover:underline"
         >
           {row.displayNumber}
@@ -394,8 +406,7 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
           type: "custom" as const,
           minWidth: "6.5rem",
           sortable: true,
-          cell: (row: FormRecordRowResponse) =>
-            row.channel === "WhatsApp" ? t("forms:records.channels.WhatsApp") : row.channel,
+          cell: (row: FormRecordRowResponse) => formatChannel(row.channel, t),
         }]
       : []),
     ...(isFixedVisible("companies")
@@ -459,7 +470,7 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
     ];
     return (
       <ListCard
-        to={formRecordFullPath(id, row.id)}
+        to={recordFullHref(id, row.id, location.search)}
         title={row.displayNumber}
         fields={fields}
       />
@@ -634,6 +645,19 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
         />
         {paginationProps ? <Pagination {...paginationProps} /> : null}
       </Surface>
+      {!phone ? (
+        <QuickView
+          scopeKey={scopeKey}
+          formId={id}
+          recordId={view.quickViewRecordId}
+          knownNumber={rows.find((row) => row.id === view.quickViewRecordId)?.displayNumber}
+          currentSearch={location.search}
+          apiSort={apiSort}
+          apiFilters={view.apiFilters}
+          onSelectRecord={view.setQuickViewRecordId}
+          onClose={closeQuickView}
+        />
+      ) : null}
     </div>
   );
 

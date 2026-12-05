@@ -126,7 +126,44 @@
   },
   "recordDetail": {
     "screen": "Respuesta",
-    "backToRecords": "Volver a Respuestas"
+    "dialogLabel": "Respuesta {{number}}",
+    "backToRecords": "Volver a Respuestas",
+    "backToGrid": "Volver a la planilla",
+    "defaultZone": "Datos",
+    "answeredSummary": "{{answered}} de {{total}} respondidas",
+    "collapseZone": "Plegar {{zone}}",
+    "expandZone": "Expandir {{zone}}",
+    "answeredBy": "La respondió {{person}} por {{channel}} el {{at}}",
+    "openFull": "Abrir en pantalla completa",
+    "openConversation": "Abrir conversación",
+    "previous": "Respuesta anterior",
+    "previousTooltip": "Anterior (↑)",
+    "next": "Respuesta siguiente",
+    "nextTooltip": "Siguiente (↓)",
+    "closeTooltip": "Cerrar (Esc)",
+    "version": "Versión {{n}}",
+    "position": "{{position}} de {{total}}",
+    "notFound": "No encontramos esta respuesta.",
+    "loadError": "No pudimos cargar la respuesta.",
+    "tabsLabel": "Secciones de la respuesta",
+    "tabs": {
+      "response": "Respuesta",
+      "activity": "Actividad"
+    },
+    "activity": {
+      "momentReceipt": "Al recibirla",
+      "sent": "La mandó",
+      "answered": "La respondió",
+      "statusDone": "Hecho",
+      "columns": {
+        "date": "Fecha",
+        "time": "Hora",
+        "who": "Quién",
+        "channel": "Canal",
+        "detail": "Detalle",
+        "status": "Estado"
+      }
+    }
   },
   "formEditor": {
     "section": "El formulario",

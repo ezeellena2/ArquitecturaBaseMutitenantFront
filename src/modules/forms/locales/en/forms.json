@@ -126,7 +126,44 @@
   },
   "recordDetail": {
     "screen": "Response",
-    "backToRecords": "Back to Responses"
+    "dialogLabel": "Response {{number}}",
+    "backToRecords": "Back to Responses",
+    "backToGrid": "Back to spreadsheet",
+    "defaultZone": "Details",
+    "answeredSummary": "{{answered}} of {{total}} answered",
+    "collapseZone": "Collapse {{zone}}",
+    "expandZone": "Expand {{zone}}",
+    "answeredBy": "Answered by {{person}} via {{channel}} on {{at}}",
+    "openFull": "Open full screen",
+    "openConversation": "Open conversation",
+    "previous": "Previous response",
+    "previousTooltip": "Previous (↑)",
+    "next": "Next response",
+    "nextTooltip": "Next (↓)",
+    "closeTooltip": "Close (Esc)",
+    "version": "Version {{n}}",
+    "position": "{{position}} of {{total}}",
+    "notFound": "We couldn't find this response.",
+    "loadError": "We couldn't load the response.",
+    "tabsLabel": "Response sections",
+    "tabs": {
+      "response": "Response",
+      "activity": "Activity"
+    },
+    "activity": {
+      "momentReceipt": "On receipt",
+      "sent": "Sent",
+      "answered": "Answered",
+      "statusDone": "Done",
+      "columns": {
+        "date": "Date",
+        "time": "Time",
+        "who": "Who",
+        "channel": "Channel",
+        "detail": "Detail",
+        "status": "Status"
+      }
+    }
   },
   "formEditor": {
     "section": "The form",

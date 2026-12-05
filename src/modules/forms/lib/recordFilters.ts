@@ -22,7 +22,7 @@ import type {
   FormRespondentKind,
   SearchFormRecordsRequest,
 } from "../api/types";
-import { formRecordsPath } from "../registration";
+import { formRecordFullPath, formRecordsPath } from "../registration";
 
 /** Orden por omisión de la planilla («Recibida, más reciente primero», decisión 264). */
 export const defaultRecordSort = "-submittedAtUtc";
@@ -153,6 +153,12 @@ export function quickViewHref(formId: string, recordId: string, currentSearch: s
   }
   next.set("respuesta", recordId);
   return `${formRecordsPath(formId)}?${next.toString()}`;
+}
+
+/** Arma el enlace a la pantalla completa conservando orden, versiones y columnas públicas (sin `respuesta`). */
+export function recordFullHref(formId: string, recordId: string, currentSearch: string): string {
+  const clean = buildPublicSearch(new URLSearchParams(currentSearch));
+  return `${formRecordFullPath(formId, recordId)}${clean}`;
 }
 
 function parseVersionsParam(raw: string | null): number[] {

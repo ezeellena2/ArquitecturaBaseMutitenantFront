@@ -443,3 +443,35 @@ describe("Picker en el teléfono", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Para ver los clientes necesitás el permiso «Atender clientes».");
   });
 });
+
+describe("Picker en solo lectura (174 y 266)", () => {
+  it("muestra todas las elegidas enteras separadas por coma, sin «y N más» ni cortar con «…», baja de renglón y no abre la lista", async () => {
+    const user = userEvent.setup();
+    const { container } = renderWithProviders(
+      <FormField label="Fallas detectadas">
+        <Picker
+          readOnly
+          multiple
+          options={fields}
+          value={["campo don pedro", "campo el ombú", "campo el tala", "campo la celina", "campo la esperanza"]}
+        />
+      </FormField>,
+    );
+
+    const trigger = screen.getByRole("button", {
+      name: "Fallas detectadas Campo Don Pedro, Campo El Ombú, Campo El Tala, Campo La Celina, Campo La Esperanza",
+    });
+    expect(trigger).toBeDisabled();
+    expect(trigger).toHaveClass("min-h-9", "h-auto");
+    expect(trigger).toHaveTextContent(
+      "Campo Don Pedro, Campo El Ombú, Campo El Tala, Campo La Celina, Campo La Esperanza",
+    );
+    expect(trigger).not.toHaveTextContent(/más/);
+    expect(trigger.querySelector(".truncate")).toBeNull();
+
+    await user.click(trigger);
+    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});
+

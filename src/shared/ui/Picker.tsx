@@ -68,11 +68,15 @@ interface PickerBase {
   /** En el campo, después de lo elegido y antes de la flecha: «Revisá» en lo que propone el asistente (tableros
    * *-Propuesta, .acc-rev). No entra en el nombre del botón; su motivo va en la descripción del campo. */
   adornment?: ReactNode;
+  /** Lectura de una respuesta recibida (174 y 266): muestra todas las elegidas enteras sin «y N más» ni «…», baja de renglón y no abre la lista. */
+  readOnly?: boolean;
 }
 
 export type PickerProps = PickerBase & (
-  | { multiple?: false; value: string | null; onChange: (value: string) => void }
-  | { multiple: true; value: readonly string[]; onChange: (value: string[]) => void }
+  | { readOnly: true; multiple?: false; value: string | null; onChange?: (value: string) => void }
+  | { readOnly: true; multiple: true; value: readonly string[]; onChange?: (value: string[]) => void }
+  | { readOnly?: false; multiple?: false; value: string | null; onChange: (value: string) => void }
+  | { readOnly?: false; multiple: true; value: readonly string[]; onChange: (value: string[]) => void }
 );
 
 /** El texto de la etiqueta de su `FormField`, sin el asterisco de obligatorio. */
@@ -128,7 +132,7 @@ export function Picker(props: PickerProps) {
   const onListKeyDown = usePickerKeyboard({ rows, current, searchable, remote, setActive, choose });
 
   function show() {
-    if (props.disabled || props.disabledReason !== undefined) return;
+    if (props.readOnly || props.disabled || props.disabledReason !== undefined) return;
     const index = rows.findIndex((row) => row.selected);
     setActive(index >= 0 ? index : rows.findIndex((row) => !row.disabled));
     setPicked(values);
@@ -146,32 +150,35 @@ export function Picker(props: PickerProps) {
   }
 
   function choose(row: PickerRow | undefined, index: number) {
-    if (!row) return;
+    if (!row || props.readOnly) return;
     if (row.disabled) { setActive(index); return; }
     const value = row.option.value;
-    if (!props.multiple) { props.onChange(value); hide(); return; }
+    if (!props.multiple) { props.onChange?.(value); hide(); return; }
     const base = staged ? picked : props.value;
     const next = base.includes(value) ? base.filter((item) => item !== value) : [...base, value];
-    if (staged) setPicked(next); else props.onChange(next);
+    if (staged) setPicked(next); else props.onChange?.(next);
     if (row.option === list.create) { setLocalSearch(""); remote?.onSearch(""); }
   }
 
   function done() {
-    if (props.multiple) props.onChange([...picked]);
+    if (props.multiple && !props.readOnly) props.onChange?.([...picked]);
     hide();
   }
 
   const nameId = props.label !== undefined || !fieldLabelId ? `${uid}-name` : fieldLabelId, valueId = `${uid}-value`, listboxId = `${uid}-listbox`, triggerId = props.id ?? `${uid}-trigger`;
   const trigger = pickerTrigger({ props, choice, multiple, open, phone, uid, nameId, valueId, listboxId, triggerId, triggerRef: focus.triggerRef,
     loading: remote?.loading, show });
+  // El nombre y lo elegido van afuera del botón: lo nombran sin sumarse a su texto.
+  const words = <>{nameId === fieldLabelId ? null : <span id={nameId} hidden>{props.label}</span>}<span id={valueId} hidden>{choice.spoken}</span></>;
+
+  if (props.readOnly) return <>{words}{trigger}</>;
+
   const content = <PickerList uid={uid} listboxId={listboxId} nameId={nameId} title={title} list={list} multiple={multiple} searchable={searchable}
     search={search} open={open} current={current} phone={phone} optionCount={props.options.length} chosenCount={chosen.size} max={props.max}
     total={props.total ?? remote?.total} pageSize={props.pageSize} countLabel={props.countLabel} noMatchesLabel={props.noMatchesLabel} emptyReason={props.emptyReason} remote={remote}
     listRef={focus.listRef} searchRef={focus.searchRef} onListKeyDown={onListKeyDown}
     onSearch={(text) => { setActive(0); if (remote) remote.onSearch(text); else setLocalSearch(text); }}
     onHover={(index) => { if (index !== current) setActive(index); }} onChoose={choose} />;
-  // El nombre y lo elegido van afuera del botón: lo nombran sin sumarse a su texto.
-  const words = <>{nameId === fieldLabelId ? null : <span id={nameId} hidden>{props.label}</span>}<span id={valueId} hidden>{choice.spoken}</span></>;
 
   if (phone) return <>
     {words}
@@ -215,6 +222,7 @@ interface PickerTriggerInput {
  * su motivo, adentro de su tooltip. Es un elemento y no un componente: la lista de escritorio lo usa como su disparador. */
 function pickerTrigger({ props, choice, multiple, open, phone, uid, nameId, valueId, listboxId, triggerId, triggerRef, loading, show }: PickerTriggerInput): ReactElement {
   const { picks, empty, single, detail, spoken } = choice;
+  const readOnly = props.readOnly === true;
   const reasonId = `${uid}-reason`;
   const off = props.disabledReason !== undefined;
   const describedBy = [props["aria-describedby"], off ? reasonId : undefined].filter(Boolean).join(" ") || undefined;
@@ -222,23 +230,23 @@ function pickerTrigger({ props, choice, multiple, open, phone, uid, nameId, valu
     ref: triggerRef,
     id: triggerId,
     type: "button" as const,
-    disabled: props.disabled && !off,
+    disabled: (props.disabled || readOnly) && !off,
     "aria-disabled": off || undefined,
-    "aria-haspopup": phone ? "dialog" as const : "listbox" as const,
-    "aria-expanded": open,
-    "aria-controls": open && !phone ? listboxId : undefined,
+    "aria-haspopup": readOnly ? undefined : phone ? "dialog" as const : "listbox" as const,
+    "aria-expanded": readOnly ? undefined : open,
+    "aria-controls": !readOnly && open && !phone ? listboxId : undefined,
     // El botón de la barra que dice lo suyo («Estado: activos») se llama con eso.
     "aria-labelledby": props.triggerLabel !== undefined ? undefined : `${nameId} ${valueId}`,
     "aria-invalid": props["aria-invalid"],
     "aria-describedby": describedBy,
     "aria-busy": loading || undefined,
-    onKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => {
+    onKeyDown: readOnly ? undefined : (event: KeyboardEvent<HTMLButtonElement>) => {
       if ((event.key === "ArrowDown" || event.key === "ArrowUp") && !open && !off) { event.preventDefault(); show(); }
     },
-    onClick: phone ? show : undefined,
+    onClick: !readOnly && phone ? show : undefined,
   };
   const arrow = <ChevronDownIcon aria-hidden="true" strokeWidth={2}
-    className="size-3.5 shrink-0 text-[var(--t2)] group-disabled:text-[var(--t3)] group-aria-disabled:text-[var(--t3)] max-md:size-4.5 max-md:text-[var(--t1)]" />;
+    className="size-3.5 shrink-0 text-[var(--t2)] group-disabled:text-[var(--t3)] group-aria-disabled:text-[var(--t3)] max-md:size-4.5 max-md:text-[var(--t1)] max-md:group-disabled:text-[var(--t3)]" />;
   const button = props.trigger === "row"
     // M-Usuario-Base2: la fila de una ficha del teléfono, como `SettingsItem`: el nombre, lo elegido en gris y la flecha.
     ? <button {...triggerProps} className={cn(settingsItemClass, "w-full text-left outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--foco-halo)] aria-disabled:opacity-55", props.className)}>
@@ -260,18 +268,29 @@ function pickerTrigger({ props, choice, multiple, open, phone, uid, nameId, valu
         : <span aria-hidden="true" className="truncate">{single?.short ?? spoken}</span>}
       <ChevronDownIcon aria-hidden="true" strokeWidth={2} className="size-3.5 shrink-0" />
     </Button>
-    // «Criterio · Elegir», Cerrada: un campo con su flecha fina; en el teléfono, de 48 con letra de 16 (sin el zoom de iOS).
+    // «Criterio · Elegir», Cerrada: un campo con su flecha fina; en solo lectura (174 y 266), muestra todas enteras y baja de renglón.
     : <button {...triggerProps} className={cn(
-      "group flex h-9 w-full min-w-0 items-center gap-2 rounded-[0.5rem] border border-[var(--borde2)] bg-[var(--superficie)] px-3 text-left text-[0.8125rem] text-[var(--t1)] outline-none max-md:h-12 max-md:rounded-[0.75rem] max-md:px-3.5 max-md:text-[1rem]",
+      "group flex w-full min-w-0 items-center gap-2 rounded-[0.5rem] border border-[var(--borde2)] bg-[var(--superficie)] px-3 text-left text-[0.8125rem] text-[var(--t1)] outline-none max-md:rounded-[0.75rem] max-md:px-3.5 max-md:text-[1rem]",
+      readOnly ? "min-h-9 h-auto py-1.5 max-md:min-h-12 max-md:py-2.5" : "h-9 max-md:h-12",
       "focus-visible:border-[var(--marca)] focus-visible:ring-[3px] focus-visible:ring-[var(--foco-halo)] aria-expanded:border-[var(--marca)] aria-expanded:ring-[3px] aria-expanded:ring-[var(--foco-halo)] aria-invalid:border-destructive",
-      "disabled:cursor-default disabled:border-[var(--borde)] disabled:bg-[var(--s2)] disabled:text-[var(--t2)] aria-disabled:cursor-not-allowed aria-disabled:border-[var(--borde)] aria-disabled:bg-[var(--s2)] aria-disabled:text-[var(--t3)]",
+      readOnly
+        ? "disabled:cursor-default disabled:border-[var(--borde)] disabled:bg-[var(--s2)] disabled:text-[var(--t1)]"
+        : "disabled:cursor-default disabled:border-[var(--borde)] disabled:bg-[var(--s2)] disabled:text-[var(--t2)] aria-disabled:cursor-not-allowed aria-disabled:border-[var(--borde)] aria-disabled:bg-[var(--s2)] aria-disabled:text-[var(--t3)]",
       props.className)}>
       {single?.icon && !single.short ? <span aria-hidden="true" className="flex shrink-0">{single.icon}</span> : null}
-      {empty ? <span aria-hidden="true" className="min-w-0 flex-1 truncate text-[var(--t3)]">{spoken}</span>
-        : multiple ? <ChoiceSummary labels={picks.map((option) => option.label)} />
-          : <span aria-hidden="true" className="min-w-0 flex-1 truncate">
-            {single?.short ?? single?.label}{detail ? <span className="text-[var(--t3)]">{` · ${detail}`}</span> : null}
-          </span>}
+      {readOnly
+        ? empty
+          ? <span aria-hidden="true" className="min-w-0 flex-1 whitespace-normal wrap-break-word text-[var(--t3)]">{spoken}</span>
+          : multiple
+            ? <span aria-hidden="true" className="min-w-0 flex-1 whitespace-normal wrap-break-word">{picks.map((option) => option.label).join(", ")}</span>
+            : <span aria-hidden="true" className="min-w-0 flex-1 whitespace-normal wrap-break-word">
+              {single?.short ?? single?.label}{detail ? <span className="text-[var(--t3)]">{` · ${detail}`}</span> : null}
+            </span>
+        : empty ? <span aria-hidden="true" className="min-w-0 flex-1 truncate text-[var(--t3)]">{spoken}</span>
+          : multiple ? <ChoiceSummary labels={picks.map((option) => option.label)} />
+            : <span aria-hidden="true" className="min-w-0 flex-1 truncate">
+              {single?.short ?? single?.label}{detail ? <span className="text-[var(--t3)]">{` · ${detail}`}</span> : null}
+            </span>}
       {props.adornment ? <span aria-hidden="true" className="flex shrink-0">{props.adornment}</span> : null}
       {arrow}
     </button>;
