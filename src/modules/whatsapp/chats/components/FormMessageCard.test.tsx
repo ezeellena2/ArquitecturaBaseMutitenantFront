@@ -186,6 +186,31 @@ describe("FormMessageCard en MessageThread (E14 · F8)", () => {
     expect(screen.queryByText("Seguimiento")).not.toBeInTheDocument();
   });
 
+  it("la respuesta propia en «Mis mensajes» ocupa el ancho del tablero y dice «Tu respuesta» al lado del nombre (T16)", async () => {
+    const saved = formMessage(
+      {
+        sessionId: "s-own",
+        formName: "Retiro de pedido",
+        state: "Saved",
+        displayNumber: "RET-000018",
+        canReadValues: true,
+        values: [{ fieldId: "f1", label: "¿Retiraste el pedido?", type: "YesNo", value: "Sí" }],
+      },
+      { createdAtUtc: "2026-09-27T13:44:00Z" },
+    );
+
+    for (const phone of [false, true]) {
+      const { unmount } = mountFormThread([saved], { phone, perspective: { kind: "person", organizationName: "La Clementina" } });
+      const subtitle = await screen.findByText("Tu respuesta");
+      const header = subtitle.parentElement!;
+      // Tablero «Mis mensajes» (.r-cab): el nombre y «Tu respuesta» van juntos, sin empujar el subtítulo a la derecha.
+      expect(within(header).getByText("Retiro de pedido")).not.toHaveClass("flex-1");
+      // .w-m:has(.r-gl) al 72 % y .ap-m:has(.r-gl) al 88 %, no el 86 % y el 90 % de la respuesta que ve el equipo.
+      expect(header.parentElement!.parentElement).toHaveClass(phone ? "w-[88%]" : "w-[72%]");
+      unmount();
+    }
+  });
+
   it("en el teléfono abre la hoja con todas las respuestas y sus renglones de catálogo", async () => {
     const saved = formMessage(
       {

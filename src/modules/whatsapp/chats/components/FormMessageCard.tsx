@@ -300,7 +300,9 @@ function FormResponseBubble({
     <div
       className={cn(
         "flex flex-col gap-0.75",
-        phone ? "w-[90%] max-w-[90%] gap-0.5" : "w-[86%] max-w-[86%]",
+        // La respuesta propia («Mis mensajes», T16) es más angosta que la que ve el equipo: .w-m/.ap-m:has(.r-gl).
+        phone ? (own ? "w-[88%] max-w-[88%]" : "w-[90%] max-w-[90%]") : own ? "w-[72%] max-w-[72%]" : "w-[86%] max-w-[86%]",
+        phone && "gap-0.5",
         own ? "items-end self-end" : "self-start",
       )}
     >
@@ -318,7 +320,8 @@ function FormResponseBubble({
           )}
         >
           <FileText aria-hidden="true" className="size-4.5 shrink-0 text-[var(--marca-tx)]" />
-          <strong className="min-w-0 flex-1 font-semibold [overflow-wrap:anywhere]">{headerTitle}</strong>
+          {/* .r-cab de «Mis mensajes»: «Tu respuesta» va al lado del nombre; la del equipo lo deja a la derecha. */}
+          <strong className={cn("min-w-0 font-semibold [overflow-wrap:anywhere]", !own && "flex-1")}>{headerTitle}</strong>
           <small className="shrink-0 text-[0.75rem] text-[var(--t2)]">{headerSubtitle}</small>
         </div>
 
