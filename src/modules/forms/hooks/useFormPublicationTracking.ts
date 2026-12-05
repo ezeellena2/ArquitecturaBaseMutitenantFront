@@ -156,6 +156,7 @@ export function useFormPublicationTracking(saved: FormDetailResponse, canAct: ()
   const onNetworkCut = async (attempt: UnansweredPublicationAttempt) => {
     const previousPubId = saved.publication?.id;
     const checkedVersion = saved.version;
+    let contentChanged = false;
     try {
       const fresh = await fetchForm(saved.id);
       if (!canAct()) return;
@@ -171,11 +172,14 @@ export function useFormPublicationTracking(saved: FormDetailResponse, canAct: ()
         notifyOriginatingOutcome(fresh.publication);
         return;
       }
+      // El intento vale solo para el contenido que se revisó. Si mientras tanto alguien guardó otra versión, no se repite:
+      // la caché conserva la versión propia (`putFormReadInCache`), así que la comparación va acá, con la que respondió.
+      contentChanged = fresh.version !== checkedVersion;
     } catch {
       // Si releer también falla por red, conservamos la clave para «Repetir el mismo intento».
     }
     if (!canAct()) return;
-    setPending({ attempt, formVersion: checkedVersion });
+    setPending(contentChanged ? null : { attempt, formVersion: checkedVersion });
   };
 
   const repeatAttempt = async () => {

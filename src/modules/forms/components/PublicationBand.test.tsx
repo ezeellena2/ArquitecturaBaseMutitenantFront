@@ -382,6 +382,39 @@ describe("PublicationBand + cierre de publicación en FormEditorPage (E14 · F5)
     savedNew.unmount();
   });
 
+  it("ante corte de red al publicar, si al releer otra persona ya guardó otra versión, no ofrece repetir el intento viejo", async () => {
+    let currentForm = makeForm();
+    let reads = 0;
+    let readsAtCut: number | null = null;
+    server.use(
+      http.get("/api/organization/forms/f-visita", () => {
+        reads += 1;
+        return HttpResponse.json(currentForm);
+      }),
+      http.post("/api/organization/forms/f-visita/publication-checks", () => HttpResponse.json(readyCheck)),
+      http.post("/api/organization/forms/f-visita/publications", () => {
+        // El pedido se corta, y antes de la relectura Laura guarda el borrador: la versión ya no es la que se revisó.
+        readsAtCut = reads;
+        currentForm = makeForm({ submitLabel: "Mandar", modifiedBy: "Laura Ríos", version: 9 });
+        return HttpResponse.error();
+      }),
+    );
+
+    const { user } = mountForms(formPublisher, "/org/formularios/f-visita");
+    await screen.findByRole("heading", { level: 1, name: "Visita a cliente" });
+    await user.click(screen.getByRole("button", { name: "Publicar en WhatsApp" }));
+    const sheet = await screen.findByRole("dialog", { name: "Publicar la versión 4 en WhatsApp" });
+    await within(sheet).findByText("Observaciones");
+    await user.click(within(sheet).getByRole("button", { name: "Publicar versión 4" }));
+
+    await waitFor(() => expect(readsAtCut).not.toBeNull());
+    await waitFor(() => expect(reads).toBe(readsAtCut! + 1));
+    await expect(
+      screen.findByRole("button", { name: "Repetir el mismo intento" }, { timeout: 300 }),
+    ).rejects.toThrow();
+    expect(screen.getByRole("button", { name: "Publicar en WhatsApp" })).not.toHaveAttribute("aria-disabled", "true");
+  });
+
   it("en «Sin confirmar» muestra «Descartar esta publicación» solo sin cambios sin guardar, la apaga mientras consulta y confirma con foco en «Cancelar» (225)", async () => {
     let currentForm = makeForm({
       publication: { id: "pub-4", state: "Unconfirmed", versionNumber: 4 },
