@@ -13,7 +13,7 @@ import type {
   PagedResultOfFormRecordRowResponse,
   SearchFormRecordsRequest,
 } from "../../api/types";
-import { clearAllFormRecordStates } from "../../lib/recordFilters";
+import { clearAllFormRecordStates } from "../../hooks/useFormRecordViewState";
 import { formsMember, mountForms } from "../../test/support";
 
 const toastMocks = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));

@@ -14,7 +14,7 @@ import type {
   SearchFormRecordsRequest,
 } from "../../api/types";
 import { formRecordDetailQueryKey } from "../../api/records";
-import { clearAllFormRecordStates } from "../../lib/recordFilters";
+import { clearAllFormRecordStates } from "../../hooks/useFormRecordViewState";
 import { formsMember, mountForms } from "../../test/support";
 
 const formId = "f-visita";

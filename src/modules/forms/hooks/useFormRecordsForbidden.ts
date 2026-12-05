@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { ApiError } from "@/shared/api/ApiError";
 import { publishAccessError } from "@/shared/api/accessErrorStore";
 import { formRecordsByFormQueryRoot } from "../api/records";
-import { clearFormRecordState } from "../lib/recordFilters";
+import { clearFormRecordState } from "./useFormRecordViewState";
 
 function isForbidden(error: unknown): error is ApiError {
   return error instanceof ApiError && error.status === 403;

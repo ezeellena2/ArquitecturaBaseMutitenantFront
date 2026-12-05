@@ -6,7 +6,8 @@ import { Button } from "@/shared/ui/button";
 import { NumberText } from "@/shared/ui/format/NumberText";
 import { Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
 import type { FormRecordFacetDimensionResponse } from "../../api/types";
-import type { FormRecordViewState, RecordFilterDimension } from "../../lib/recordFilters";
+import type { FormRecordViewState } from "../../hooks/useFormRecordViewState";
+import type { RecordFilterDimension } from "../../lib/recordFilterChips";
 import { RecordFacetControl } from "./RecordFacetControl";
 
 export interface RecordFiltersMenuProps {

@@ -16,19 +16,17 @@ import type { FormRecordColumnResponse } from "../api/types";
 import { RecordActivitySection } from "../components/records/RecordActivity";
 import { RecordForm, RecordLoadingBars } from "../components/records/RecordForm";
 import { RecordNavButtons, RecordNavError } from "../components/records/RecordNavigation";
+import { clearFormRecordState, rememberRecordReturn, useFormRecordViewState } from "../hooks/useFormRecordViewState";
 import { useRecordReading } from "../hooks/useRecordReading";
 import { cachedFormSummary } from "../lib/formTabs";
 import {
   buildFormRecordFilters,
-  clearFormRecordState,
   readRecordLinkState,
   recordFullHref,
   recordLinkState,
   recordScopeKey,
   recordsReturnHref,
-  rememberRecordReturn,
   toApiRecordSort,
-  useFormRecordViewState,
 } from "../lib/recordFilters";
 import { recordAnsweredLine, recordConversationHref } from "../lib/recordForm";
 

@@ -25,6 +25,7 @@ import { toastError } from "@/shared/ui/sonner";
 import { Surface } from "@/shared/ui/Surface";
 import { homeOf } from "@/tenancy/access";
 import {
+  facetResourceOptions,
   fetchFormRecordColumns,
   fetchFormRecordFacets,
   formRecordColumnsQueryKey,
@@ -44,13 +45,12 @@ import { FormDashboard } from "../components/records/FormDashboard";
 import { RecordFiltersMenu, RecordPhoneFilters } from "../components/records/RecordFiltersMenu";
 import { QuickView } from "../components/records/QuickView";
 import { useFormRecordsForbidden } from "../hooks/useFormRecordsForbidden";
+import { useFormRecordViewState } from "../hooks/useFormRecordViewState";
 import { cachedFormSummary, createFormTabs, formTabPath, type FormTabKey } from "../lib/formTabs";
+import { buildRecordFilterChips, buildRecordFilterDimensions } from "../lib/recordFilterChips";
 import {
   ALL_FILTER_OPTION,
-  buildRecordFilterChips,
-  buildRecordFilterDimensions,
   companyOptionLabel,
-  facetResourceOptions,
   filterableQuestionColumns,
   knownCompanyKey,
   quickViewHref,
@@ -58,7 +58,6 @@ import {
   recordLinkState,
   recordScopeKey,
   toApiRecordSort,
-  useFormRecordViewState,
 } from "../lib/recordFilters";
 import {
   columnHeaderLabel,

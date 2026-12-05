@@ -1,4 +1,6 @@
+import { validationConstraints } from "@/shared/api/generated/validation";
 import { api } from "@/shared/api/httpClient";
+import type { ResourceOptions } from "@/shared/api/resourceOptions";
 import { contentDispositionFileName } from "@/shared/lib/saveFile";
 import { formsQueryRoot } from "./catalogs";
 import type {
@@ -8,9 +10,11 @@ import type {
   FormDashboardSettingsResponse,
   FormRecordColumnsResponse,
   FormRecordDetailResponse,
+  FormRecordFacetOptionResponse,
   FormRecordFacetOptionsRequest,
   FormRecordFacetsRequest,
   FormRecordFacetsResponse,
+  FormRecordFiltersRequest,
   FormRecordNavigationRequest,
   FormRecordNavigationResponse,
   PagedResultOfFormRecordFacetOptionResponse,
@@ -140,4 +144,35 @@ export function updateFormDashboardSettings(
   signal?: AbortSignal,
 ): Promise<void> {
   return api.put(`${formPath(id)}/dashboard-settings`, request, { signal });
+}
+
+/** Opciones de una faceta que se piden de a una página (`POST .../records/facet-options`). */
+export const FACET_OPTIONS_PAGE_SIZE = 20;
+const maxFacetSearchLength = validationConstraints.FormRecordFacetOptionsHttpRequest.search.maxLength;
+
+/** Recurso paginado de opciones de una faceta en el servidor (`POST .../records/facet-options`, páginas de 20). */
+export function facetResourceOptions(
+  formId: string,
+  dimension: string,
+  apiFilters: FormRecordFiltersRequest | undefined,
+): ResourceOptions<FormRecordFacetOptionResponse> {
+  const lookupKeyRoot = [...formRecordsByFormQueryRoot(formId), "facet-options", dimension];
+  return {
+    queryKeyRoot: [...lookupKeyRoot, apiFilters ?? null],
+    lookupKeyRoot,
+    pageSize: FACET_OPTIONS_PAGE_SIZE,
+    id: (item) => item.value,
+    queryFn: (query, signal) =>
+      fetchFormRecordFacetOptions(
+        formId,
+        {
+          dimension,
+          ...(apiFilters ? { filters: apiFilters } : {}),
+          ...(query.search ? { search: query.search.slice(0, maxFacetSearchLength) } : {}),
+          page: query.page,
+          pageSize: FACET_OPTIONS_PAGE_SIZE,
+        },
+        signal,
+      ),
+  };
 }

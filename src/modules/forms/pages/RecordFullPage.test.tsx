@@ -14,7 +14,7 @@ import type {
 } from "../api/types";
 import { clearAccessError } from "@/shared/api/accessErrorStore";
 import { formRecordDetailQueryKey, formRecordsByFormQueryRoot } from "../api/records";
-import { clearAllFormRecordStates } from "../lib/recordFilters";
+import { clearAllFormRecordStates } from "../hooks/useFormRecordViewState";
 import { formsMember, mountForms } from "../test/support";
 
 const formId = "f-visita";

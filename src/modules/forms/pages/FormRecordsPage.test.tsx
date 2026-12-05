@@ -12,7 +12,7 @@ import type {
   PagedResultOfFormRecordRowResponse,
    SearchFormRecordsRequest,
 } from "../api/types";
-import { clearAllFormRecordStates } from "../lib/recordFilters";
+import { clearAllFormRecordStates } from "../hooks/useFormRecordViewState";
 import { formsMember, mountForms } from "../test/support";
 
 const fieldClient = "00000000-0000-4000-8000-000000000101";

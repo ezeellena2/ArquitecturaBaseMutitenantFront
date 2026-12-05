@@ -8,6 +8,7 @@ import { cn } from "@/shared/lib/utils";
 import { DateField } from "@/shared/ui/fields/DateField";
 import { Input } from "@/shared/ui/input";
 import { Picker, type PickerOption } from "@/shared/ui/Picker";
+import { FACET_OPTIONS_PAGE_SIZE, facetResourceOptions } from "../../api/records";
 import type {
   FormRecordColumnResponse,
   FormRecordConditionInput,
@@ -19,14 +20,12 @@ import {
   compareCanonicalDecimals,
   decodeRespondentOption,
   encodeRespondentOption,
-  FACET_OPTIONS_PAGE_SIZE,
-  facetResourceOptions,
   knownFieldOptionKey,
   knownRespondentKey,
   respondentOptionLabel,
-  type FormRecordViewState,
-  type RecordFilterDimension,
 } from "../../lib/recordFilters";
+import type { FormRecordViewState } from "../../hooks/useFormRecordViewState";
+import type { RecordFilterDimension } from "../../lib/recordFilterChips";
 
 const maxContainsLength = validationConstraints.FormRecordFiltersHttpRequest.search.maxLength;
 const receivedPresets: readonly NonNullable<FormRecordReceivedPreset>[] = ["Today", "Last7Days", "ThisMonth"];
