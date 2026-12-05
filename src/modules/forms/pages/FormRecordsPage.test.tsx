@@ -168,7 +168,8 @@ describe("FormRecordsPage (E15 · F3)", () => {
       "href",
       `/org/formularios/${formId}/respuestas?respuesta=${rec1}`,
     );
-    expect(screen.getByRole("button", { name: "Exportar a Excel" })).toBeEnabled();
+    // «Exportar a Excel» llega con su diálogo (F7): hasta entonces no aparece, ni en la compu ni en el menú del teléfono.
+    expect(screen.queryByRole("button", { name: "Exportar a Excel" })).not.toBeInTheDocument();
 
     const headers = screen.getAllByRole("columnheader").map((head) => head.textContent?.replace(/[↑↓]/g, "").trim());
     expect(headers).toEqual([
@@ -344,6 +345,7 @@ describe("FormRecordsPage (E15 · F3)", () => {
 
       const { container } = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
       const cardLink = await screen.findByRole("link", { name: "VIS-000130" });
+      expect(screen.queryByRole("button", { name: "Acciones de Visita a cliente" })).not.toBeInTheDocument();
       expect(cardLink).toHaveAttribute("href", `/org/formularios/${formId}/respuestas/${rec1}/completa`);
       expect(cardData(cardLink.closest("li")!)).toEqual([
         ["Recibida", "15/10/2026, 16:20"],
