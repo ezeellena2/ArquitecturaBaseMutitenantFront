@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
@@ -168,7 +168,7 @@ async function openExport(user: ReturnType<typeof mountForms>["user"]) {
 describe("Exportar respuestas a Excel (E15 · F7)", () => {
   it("dice qué exporta con los chips de la planilla, apaga «Solo las visibles» sin columnas ocultas, manda lo privado solo en el cuerpo y baja el archivo", async () => {
     const calls = serveExport(() => excel("Visita a cliente-2026-10-15.xlsx"));
-    const { container, router, user } = mountForms(exporter, `${pagePath}?versions=3`);
+    const { router, user } = mountForms(exporter, `${pagePath}?versions=3`);
     expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
 
     await user.type(screen.getByRole("searchbox", { name: "Buscar en textos largos" }), "compresor secreto");
@@ -188,7 +188,7 @@ describe("Exportar respuestas a Excel (E15 · F7)", () => {
     expect(visibleOnly).toHaveAttribute("aria-disabled", "true");
     expect(visibleOnly).toHaveAccessibleDescription("Se ven todas las columnas.");
     await user.click(screen.getByRole("option", { name: "Todas las preguntas" }));
-    expect(await axe(container)).toHaveNoViolations();
+    expect(await axe(document.body)).toHaveNoViolations();
 
     await user.click(within(dialog).getByRole("button", { name: "Exportar a Excel" }));
     await waitFor(() => expect(screen.queryByRole("dialog", { name: "Exportar respuestas a Excel" })).not.toBeInTheDocument());
@@ -314,11 +314,28 @@ describe("Exportar respuestas a Excel (E15 · F7)", () => {
     expect(screen.queryByRole("dialog", { name: "Exportar respuestas a Excel" })).not.toBeInTheDocument();
   });
 
+  it("si la búsqueda ya trajo filas, su total gana sobre el 0 que quedó de las facetas y deja exportar", async () => {
+    total = 0;
+    const { router, user } = mountForms(exporter, pagePath);
+    await waitFor(() => expect(screen.getByRole("button", { name: "Exportar a Excel" }))
+      .toHaveAccessibleDescription("Todavía no hay respuestas para exportar."));
+
+    // Llega una respuesta: el orden nuevo vuelve a buscar y las facetas siguen con el 0 de antes.
+    server.use(http.post(`/api/organization/forms/${formId}/records/facets`, () => HttpResponse.json({ total: 0, dimensions: [] })));
+    total = 1;
+    await act(async () => {
+      await router.navigate(`${pagePath}?sort=number`);
+    });
+    expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
+    await waitFor(() => expect(screen.getByRole("button", { name: "Exportar a Excel" })).not.toHaveAttribute("aria-disabled"));
+    expect(await openExport(user)).toBeVisible();
+  });
+
   it("en el teléfono se abre desde «Acciones», exporta todas las preguntas sin «Columnas» y devuelve el foco al ⋮", async () => {
     const restore = asPhone();
     try {
       const calls = serveExport(() => excel("Visita a cliente.xlsx"));
-      const { container, user } = mountForms(exporter, `${pagePath}?columns=submittedAtUtc`);
+      const { user } = mountForms(exporter, `${pagePath}?columns=submittedAtUtc`);
       expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
 
       const more = screen.getByRole("button", { name: "Acciones de Visita a cliente" });
@@ -329,7 +346,7 @@ describe("Exportar respuestas a Excel (E15 · F7)", () => {
 
       expect(cardData(dialog).map(([label]) => label)).toEqual(["Respuestas", "Filtros", "Archivo"]);
       expect(within(dialog).queryByRole("button", { name: pickerName("Columnas") })).not.toBeInTheDocument();
-      expect(await axe(container)).toHaveNoViolations();
+      expect(await axe(document.body)).toHaveNoViolations();
 
       await user.click(within(dialog).getByRole("button", { name: "Cancelar" }));
       await waitFor(() => expect(screen.queryByRole("dialog", { name: "Exportar respuestas a Excel" })).not.toBeInTheDocument());

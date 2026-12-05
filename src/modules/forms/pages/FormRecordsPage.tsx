@@ -649,8 +649,10 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
         }
       : undefined;
 
-  // 43: sin respuestas, «Exportar a Excel» queda grisado con su motivo.
-  const exportEmpty = unfilteredTotal === 0 || isTrulyEmptyForm;
+  // 43: sin respuestas, «Exportar a Excel» queda grisado con su motivo. Una búsqueda ya resuelta con filas dice que las
+  // hay, aunque el total de las facetas siga en el 0 de antes (un orden nuevo vuelve a buscar, pero no a contar).
+  const settledHasRows = settledTotal !== undefined && settledTotal > 0;
+  const exportEmpty = !settledHasRows && (unfilteredTotal === 0 || isTrulyEmptyForm);
   const exportDisabledReason = exportEmpty ? t("forms:records.export.emptyReason") : undefined;
 
   const phoneSubtitle = phoneSummary(isTrulyEmptyForm, filteredTotal);
