@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   answerForm, audienceLabels, choiceIds, customerWrites, deliverForm, fieldName, flowKey, formulariosDefinitions, formulariosManualChecks,
-  formulariosPhones, formulariosSteps, offeredIds, questionsByLabel, questionTypeLabels, recordNumber, runFormulariosJourney, visitForm,
+  formulariosPhones, formulariosSteps, offeredIds, questionsByLabel, questionTypeLabels, recordNumber, runFormulariosJourney, signOutOwner,
+  visitForm,
 } from "./recorrido-usuario-formularios.mjs";
 
 const base = new URL("https://localtest.me:5174/");
@@ -111,6 +112,25 @@ test("Formularios sigue al recorrido con sus sesiones, el control de WhatsApp y 
   const steps = formulariosSteps(journey);
   assert.deepEqual(Object.keys(steps), ["01", "02", "03"]);
   await assert.rejects(steps["02"](), /sigue/u);
+});
+
+// FOR-03 a 390 terminaba en un chat: ahí no hay ni «Más» ni «Volver a Más», y salir esperaba 30 s y vencía.
+test("en el teléfono, la Dueña sale de un chat por Inicio de la organización; en la compu o fuera de un chat, sale directo", async () => {
+  const calls = [];
+  const pageAt = (pathname) => ({
+    url: () => new URL(pathname, base).href,
+    goto: async (url) => { calls.push(["goto", new URL(url).pathname]); },
+    getByRole: (role, { name }) => ({ waitFor: async () => { calls.push(["espera", role, name]); } }),
+  });
+  const ctx = (width, pathname) => ({ page: pageAt(pathname), base, width, organization: "Recorrido",
+    signOut: async (page, organization) => { calls.push(["sale", organization]); } });
+
+  await signOutOwner(ctx(390, "/org/whatsapp/chats/01a24796-32b3-772f-800b-6c0227dafe23"));
+  assert.deepEqual(calls.splice(0), [["goto", "/org"], ["espera", "navigation", "Secciones"], ["sale", "Recorrido"]]);
+  await signOutOwner(ctx(390, "/org/whatsapp/chats"));
+  await signOutOwner(ctx(390, "/org/formularios"));
+  await signOutOwner(ctx(1440, "/org/whatsapp/chats/01a24796-32b3-772f-800b-6c0227dafe23"));
+  assert.deepEqual(calls, [["sale", "Recorrido"], ["sale", "Recorrido"], ["sale", "Recorrido"]]);
 });
 
 test("si un paso falla, la Dueña sale igual y el informe dice dónde quedó, sin seguir con los otros", async () => {

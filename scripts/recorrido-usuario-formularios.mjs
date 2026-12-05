@@ -551,10 +551,22 @@ export function formulariosSteps(ctx) {
       const answers = await openAnswers(page, { displayNumber: "VIS-000002", count: 7, formName: current.name, phone });
       await answers.getByText(catalog.name, { exact: true }).first().waitFor();
       if (phone) await page.keyboard.press("Escape");
-      await ctx.signOut(page, organization);
+      await signOutOwner(ctx);
       return `«Motivo» de «Motivos de visita» (varias, hasta 2) se guardó y salió en la versión 3; el diálogo dijo sus opciones y la respuesta con «${reasons.join("» y «")}» volvió «Guardada como VIS-000002», con el catálogo debajo.`;
     },
   };
+}
+
+/**
+ * La Dueña sale. En el teléfono, un chat esconde la barra «Secciones» y su flecha vuelve a la lista de chats, así que no
+ * están ni «Más» ni «Volver a Más»: primero vuelve a Inicio de la organización, que tiene la barra.
+ */
+export async function signOutOwner({ page, base, width, signOut, organization }) {
+  if (width < 768 && /^\/org\/whatsapp\/chats\/[^/]+/u.test(new URL(page.url()).pathname)) {
+    await page.goto(new URL("/org", base).href);
+    await page.getByRole("navigation", { name: "Secciones", exact: true }).waitFor();
+  }
+  await signOut(page, organization);
 }
 
 /** Sigue a Catálogos en las mismas pestañas; arranca y termina con la Dueña afuera, también si un paso falla. */
@@ -573,7 +585,7 @@ export async function runFormulariosJourney(ctx) {
       try { return await steps[key](); }
       catch (error) {
         route = new URL(ctx.page.url()).pathname;
-        await ctx.signOut(ctx.page, ctx.organization).catch(() => {});
+        await signOutOwner(ctx).catch(() => {});
         throw error;
       }
     }, (error) => `Ruta ${route ?? new URL(ctx.page.url()).pathname}; ${error.name}. Los teléfonos, los códigos y los enlaces se omiten.`);
