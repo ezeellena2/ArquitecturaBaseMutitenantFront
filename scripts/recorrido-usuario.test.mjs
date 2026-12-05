@@ -33,6 +33,15 @@ test("el recorrido de una etapa corre solo sus pasos, con la clave de sus commit
   assert.equal(stageJourneyOf("13-campos").definitions, formsDefinitions);
   assert.equal(stageJourneyOf("12-catalogos"), stageJourneyOf("13-campos"));
   assert.equal(stageJourneyOf("99-inexistente"), null);
+  // La E14 corre con `--etapa=14-formularios` (verificar-etapa.js): sus tres pasos, aparte de los de Catálogos.
+  assert.deepEqual(parseJourneyArguments(["--no-build", "--width=1440", "--etapa=14-formularios"]), { build: false, widths: [1440], stage: "14-formularios" });
+  const { formulariosDefinitions, formulariosManualChecks, runFormulariosJourney } = await import("./recorrido-usuario-formularios.mjs");
+  const formularios = stageJourneyOf("14-formularios");
+  assert.equal(formularios.title, "14 · Formularios");
+  assert.equal(formularios.definitions, formulariosDefinitions);
+  assert.equal(formularios.manual, formulariosManualChecks);
+  assert.equal(formularios.run, runFormulariosJourney);
+  assert.notEqual(formularios, stageJourneyOf("13-campos"));
 });
 
 test("el índice de una corrida móvil cuenta sólo sus 55 pasos y no inventa desktop pendiente", () => {
