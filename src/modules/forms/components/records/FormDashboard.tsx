@@ -18,8 +18,8 @@ import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { NumberText } from "@/shared/ui/format/NumberText";
 import { PercentText } from "@/shared/ui/format/PercentText";
 import { loadingBlock } from "@/shared/ui/PageLoading";
+import { Picker } from "@/shared/ui/Picker";
 import { ActionMenuItem, PhoneActionsSheet, RowActions, type RowAction } from "@/shared/ui/RowActions";
-import { SegmentedControl } from "@/shared/ui/SegmentedControl";
 import { toastError } from "@/shared/ui/sonner";
 import { Surface } from "@/shared/ui/Surface";
 import { sortRows } from "@/shared/ui/tableSort";
@@ -488,16 +488,21 @@ export function FormDashboard({ formId, filters, filtered, onClearFilters, toolb
   const emptyForm = data !== undefined && data.total === 0 && !filtered;
   const noMatch = data !== undefined && data.total === 0 && filtered;
 
-  const segmented = (
-    <SegmentedControl
-      aria-label={t("forms:dashboard.groupBy")}
-      fullWidth
-      options={periods.map((key) => ({
-        key,
-        label: t(`forms:dashboard.periods.${key}`),
-        pressed: period === key,
-        onSelect: () => setPeriod(key),
-      }))}
+  // 262: «Día | Semana | Mes» son tres períodos para elegir, no dos vistas de lo mismo: van en la pieza para elegir, aunque
+  // FRM-Tablero y M-FRM-Tablero los dibujen segmentados. En la barra de filtros, el botón dice lo elegido, como «Ordenar
+  // por»; en el teléfono, a todo el ancho.
+  const groupBy = (
+    <Picker
+      trigger="button"
+      label={t("forms:dashboard.groupBy")}
+      triggerLabel={t("forms:dashboard.groupByValue", { period: t(`forms:dashboard.periods.${period}`) })}
+      value={period}
+      options={periods.map((key) => ({ value: key, label: t(`forms:dashboard.periods.${key}`) }))}
+      onChange={(next) => {
+        const chosen = periods.find((key) => key === next);
+        if (chosen && chosen !== period) setPeriod(chosen);
+      }}
+      className={phone ? "h-11 w-full justify-between rounded-[0.625rem] border-[var(--borde2)] px-3.5 text-[0.875rem] text-[var(--t1)]" : undefined}
     />
   );
 
@@ -606,8 +611,8 @@ export function FormDashboard({ formId, filters, filtered, onClearFilters, toolb
 
   const content = (
     <div className="flex flex-col gap-3 md:gap-3.5">
-      {phone && ready && !emptyForm && !noMatch ? segmented : null}
-      {toolbar(!phone ? <div className="w-48">{segmented}</div> : undefined)}
+      {phone && ready && !emptyForm && !noMatch ? groupBy : null}
+      {toolbar(!phone ? groupBy : undefined)}
       {body}
       {phoneAdd}
     </div>
