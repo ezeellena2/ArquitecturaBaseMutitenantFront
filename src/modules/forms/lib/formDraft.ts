@@ -467,6 +467,40 @@ export function applyDraftUpdated(
 }
 
 /**
+ * El borrador que se ve cuando termina un guardado: si nada cambió desde el clic, el guardado (`saved`); si la persona siguió
+ * escribiendo, lo suyo, que queda como cambio sin guardar, con las identidades que asignó el servidor a las preguntas,
+ * opciones y títulos que ya viajaron, buscadas por su clave local (no por su lugar, que pudo cambiar).
+ */
+export function keepEditsMadeWhileSaving(current: FormDraftState, sent: FormDraftState, saved: FormDraftState): FormDraftState {
+  if (current === sent) return saved;
+  const questions = new Map<string, FormQuestionDraft>();
+  const titles = new Map<string, FormTitleDraft>();
+  for (const item of saved.items) {
+    if (item.itemKind === "question") questions.set(item.question.localKey, item.question);
+    else titles.set(item.title.localKey, item.title);
+  }
+  const items = current.items.map((item): FormEditorItem => {
+    if (item.itemKind === "title") {
+      const savedTitle = titles.get(item.title.localKey);
+      return savedTitle ? { itemKind: "title", title: { ...item.title, titleId: savedTitle.titleId } } : item;
+    }
+    const savedQuestion = questions.get(item.question.localKey);
+    if (!savedQuestion) return item;
+    const choiceIds = new Map(savedQuestion.options.map((option) => [option.localKey, option.choiceId]));
+    return {
+      itemKind: "question",
+      question: {
+        ...item.question,
+        fieldId: savedQuestion.fieldId,
+        options: item.question.options.map((option) =>
+          choiceIds.has(option.localKey) ? { ...option, choiceId: choiceIds.get(option.localKey) ?? null } : option),
+      },
+    };
+  });
+  return { ...current, items };
+}
+
+/**
  * Al elegir «Conservar mis cambios» tras un 409, limpia las identidades que fueron quitadas en `fresh` para que el siguiente
  * `PUT` con `fresh.version` no falle por identidad inexistente (`FormDraft.cs`), y retira opciones cuya `choiceId` ya no está
  * en lo guardado (como anuncia la nota «No se puede conservar: la opción ya no está en lo guardado.»).

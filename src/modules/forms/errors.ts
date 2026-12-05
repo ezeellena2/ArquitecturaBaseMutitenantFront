@@ -158,6 +158,15 @@ export function formErrorField(error: unknown): FormErrorField | null {
   return error instanceof ApiError && error.code ? formFields[error.code] ?? null : null;
 }
 
+/** El error de un guardado del editor que ya se dice en su campo o en su pregunta, y no en la franja de arriba. */
+export function isShownInFormField(error: unknown): boolean {
+  const byCode = formErrorField(error);
+  if (byCode === "name" || byCode === "prefix" || byCode === "audience" || byCode === "submitLabel" || byCode === "questions") {
+    return true;
+  }
+  return formFieldErrors(error).length > 0;
+}
+
 /** Solo `General.ConcurrencyConflict` pone el editor de un formulario en conflicto lado a lado (138). */
 export function isFormConflict(error: unknown): boolean {
   return isConcurrencyConflict(error);
