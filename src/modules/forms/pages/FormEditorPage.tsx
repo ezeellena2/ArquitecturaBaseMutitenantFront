@@ -1022,10 +1022,11 @@ function LoadedFormEditor({
   const facetsCount = useQuery({
     queryKey: formRecordFacetsQueryKey(id, { dimensions: [] }),
     queryFn: ({ signal }) => fetchFormRecordFacets(id, { dimensions: [] }, signal),
-    enabled: loaded && hasActiveVersion && canReadRecordsFlag && cachedSummary.recordCount == null,
+    enabled: loaded && hasActiveVersion && canReadRecordsFlag,
     meta: { silent: true },
   });
-  const recordCount = cachedSummary.recordCount ?? facetsCount.data?.total ?? null;
+  // La cantidad que vuelve a leer, como en «Respuestas»; la de la lista guardada solo mientras llega.
+  const recordCount = facetsCount.data?.total ?? cachedSummary.recordCount ?? null;
 
   const handleTabChange = (next: FormTabKey) => {
     if (next === "design") {
