@@ -58,6 +58,8 @@ export interface FormRecordMemoryEntry {
   readonly knownItems: Readonly<Record<string, string>>;
   readonly lastPublicSearch: string;
   readonly resetSeq: number;
+  /** La fila que «Volver» enfoca al regresar de la pantalla completa: la de la respuesta que se estaba leyendo. */
+  readonly focusedRecordId: string | null;
 }
 
 const emptyEntry: FormRecordMemoryEntry = {
@@ -71,6 +73,7 @@ const emptyEntry: FormRecordMemoryEntry = {
   knownItems: {},
   lastPublicSearch: "",
   resetSeq: 0,
+  focusedRecordId: null,
 };
 
 let activeScope: string | null = null;
@@ -159,6 +162,46 @@ export function quickViewHref(formId: string, recordId: string, currentSearch: s
 export function recordFullHref(formId: string, recordId: string, currentSearch: string): string {
   const clean = buildPublicSearch(new URLSearchParams(currentSearch));
   return `${formRecordFullPath(formId, recordId)}${clean}`;
+}
+
+/** «Volver a las respuestas» desde la pantalla completa: la planilla con el orden, las versiones y las columnas de la dirección. */
+export function recordsReturnHref(formId: string, currentSearch: string): string {
+  return `${formRecordsPath(formId)}${buildPublicSearch(new URLSearchParams(currentSearch))}`;
+}
+
+/**
+ * Lo que lleva la navegación (no la dirección) cuando la pantalla completa se abre desde la planilla: que viene de ella,
+ * así usa sus filtros y su página en memoria, y el número de la fila, para que la banda lo diga mientras carga. Sin esta
+ * marca, la entrada es directa (un enlace compartido o de otra pantalla) y arranca sin filtros privados.
+ */
+export interface RecordLinkState {
+  readonly fromRecords: true;
+  readonly number?: string;
+}
+
+export function recordLinkState(number?: string): RecordLinkState {
+  return number ? { fromRecords: true, number } : { fromRecords: true };
+}
+
+export function readRecordLinkState(state: unknown): { readonly fromRecords: boolean; readonly number: string | undefined } {
+  if (typeof state !== "object" || state === null || !("fromRecords" in state) || state.fromRecords !== true) {
+    return { fromRecords: false, number: undefined };
+  }
+  const number = "number" in state && typeof state.number === "string" ? state.number : undefined;
+  return { fromRecords: true, number };
+}
+
+/**
+ * Lo que «Volver» recupera de la pantalla completa (E15): la página de la respuesta que se está leyendo, que sale de su
+ * posición con los filtros y el orden de la planilla, y su fila, para enfocarla. Si con ↑ ↓ se pasó a otra página, vuelve a
+ * esa. Sin cambios no avisa, así no relee la pantalla que lo escribe.
+ */
+export function rememberRecordReturn(scopeKey: string, formId: string, recordId: string, position: number): void {
+  if (!Number.isSafeInteger(position) || position < 1) return;
+  const current = readEntry(scopeKey, formId);
+  const page = Math.ceil(position / current.pageSize);
+  if (current.page === page && current.focusedRecordId === recordId) return;
+  writeEntry(scopeKey, formId, (prev) => ({ ...prev, page: Math.ceil(position / prev.pageSize), focusedRecordId: recordId }));
 }
 
 function parseVersionsParam(raw: string | null): number[] {
@@ -444,6 +487,11 @@ export function useFormRecordViewState(scopeKey: string, formId: string) {
     writeEntry(scopeKey, formId, (prev) => ({ ...prev, resetSeq: prev.resetSeq + 1 }));
   }, [scopeKey, formId]);
 
+  const clearFocusedRecord = useCallback(() => {
+    if (readEntry(scopeKey, formId).focusedRecordId === null) return;
+    writeEntry(scopeKey, formId, (prev) => ({ ...prev, focusedRecordId: null }));
+  }, [scopeKey, formId]);
+
   const clearAllFilters = useCallback(() => {
     writeEntry(scopeKey, formId, (prev) => ({
       ...prev,
@@ -493,6 +541,7 @@ export function useFormRecordViewState(scopeKey: string, formId: string) {
     conditions: entry.conditions,
     knownItems: entry.knownItems,
     resetSeq: entry.resetSeq,
+    focusedRecordId: entry.focusedRecordId,
     sort,
     versions,
     columnDiff,
@@ -517,6 +566,7 @@ export function useFormRecordViewState(scopeKey: string, formId: string) {
     setQuickViewRecordId,
     bumpReset,
     clearAllFilters,
+    clearFocusedRecord,
   };
 }
 

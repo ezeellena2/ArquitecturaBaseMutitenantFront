@@ -127,7 +127,7 @@
   "recordDetail": {
     "screen": "Response",
     "dialogLabel": "Response {{number}}",
-    "backToRecords": "Back to Responses",
+    "backToRecords": "Back to responses",
     "backToGrid": "Back to spreadsheet",
     "defaultZone": "Details",
     "answeredSummary": "{{answered}} of {{total}} answered",
@@ -151,6 +151,7 @@
       "activity": "Activity"
     },
     "activity": {
+      "title": "Activity",
       "momentReceipt": "On receipt",
       "sent": "Sent",
       "answered": "Answered",
@@ -158,10 +159,12 @@
       "columns": {
         "date": "Date",
         "time": "Time",
+        "what": "What happened",
         "who": "Who",
         "channel": "Channel",
         "detail": "Detail",
-        "status": "Status"
+        "status": "Status",
+        "actions": "Actions"
       }
     }
   },

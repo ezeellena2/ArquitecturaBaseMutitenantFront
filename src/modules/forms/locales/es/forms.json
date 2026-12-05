@@ -127,7 +127,7 @@
   "recordDetail": {
     "screen": "Respuesta",
     "dialogLabel": "Respuesta {{number}}",
-    "backToRecords": "Volver a Respuestas",
+    "backToRecords": "Volver a las respuestas",
     "backToGrid": "Volver a la planilla",
     "defaultZone": "Datos",
     "answeredSummary": "{{answered}} de {{total}} respondidas",
@@ -151,6 +151,7 @@
       "activity": "Actividad"
     },
     "activity": {
+      "title": "Actividad",
       "momentReceipt": "Al recibirla",
       "sent": "La mandó",
       "answered": "La respondió",
@@ -158,10 +159,12 @@
       "columns": {
         "date": "Fecha",
         "time": "Hora",
+        "what": "Qué pasó",
         "who": "Quién",
         "channel": "Canal",
         "detail": "Detalle",
-        "status": "Estado"
+        "status": "Estado",
+        "actions": "Acciones"
       }
     }
   },
