@@ -12,7 +12,8 @@ import type {
   PagedResultOfFormRecordRowResponse,
   SearchFormRecordsRequest,
 } from "../api/types";
-import { formRecordDetailQueryKey } from "../api/records";
+import { clearAccessError } from "@/shared/api/accessErrorStore";
+import { formRecordDetailQueryKey, formRecordsByFormQueryRoot } from "../api/records";
 import { clearAllFormRecordStates } from "../lib/recordFilters";
 import { formsMember, mountForms } from "../test/support";
 
@@ -341,6 +342,46 @@ describe("La pantalla completa de una respuesta (E15 · F6 · KAN-362)", () => {
     expect(await screen.findByText("No encontramos esta respuesta.")).toBeInTheDocument();
     expect(screen.queryByText("Ferretería Rosales")).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Respuesta siguiente" })).not.toBeInTheDocument();
+  });
+
+  it("si al volver a leer las columnas responden 403, retira lo privado y las consultas del formulario aunque la respuesta no haya contestado", async () => {
+    setupHandlers();
+    const { client, router, user } = mountForms(reader, `/org/formularios/${formId}/respuestas?versions=4`);
+    await user.type(await screen.findByRole("searchbox", { name: searchboxName }), "pedido");
+    await waitFor(() => expect(screen.getByRole("searchbox", { name: searchboxName })).toHaveValue("pedido"));
+    await user.click(await screen.findByRole("link", { name: "VIS-000126" }));
+    const dialog = await screen.findByRole("dialog", { name: "Respuesta VIS-000126" });
+    await user.click(within(dialog).getByRole("link", { name: "Abrir en pantalla completa" }));
+    await waitFor(() => expect(router.state.location.pathname).toBe(fullPath(rec2)));
+    expect(await screen.findByRole("heading", { level: 1, name: "VIS-000126" })).toBeInTheDocument();
+    expect(await screen.findByText("2 de 3")).toBeInTheDocument();
+    expect(screen.queryByRole("searchbox", { name: searchboxName })).not.toBeInTheDocument();
+
+    // Le sacan «ver respuestas»: las columnas contestan 403 enseguida y la respuesta, después de que cambió la pantalla.
+    const forbiddenBody = { status: 403, code: "Authorization.Forbidden", title: "Prohibido", detail: "No tenés permiso." };
+    let releaseRecord = () => {};
+    const recordGate = new Promise<void>((resolve) => { releaseRecord = resolve; });
+    const slowForbidden = async () => {
+      await recordGate;
+      return HttpResponse.json(forbiddenBody, { status: 403 });
+    };
+    server.use(
+      http.get(`/api/organization/forms/${formId}/records/columns`, () => HttpResponse.json(forbiddenBody, { status: 403 })),
+      http.get(`/api/organization/forms/${formId}/records/:recordId`, slowForbidden),
+      http.post(`/api/organization/forms/${formId}/records/:recordId/navigation`, slowForbidden),
+    );
+    act(() => {
+      void client.invalidateQueries({ queryKey: formRecordsByFormQueryRoot(formId) });
+    });
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(client.getQueryCache().findAll({ queryKey: formRecordsByFormQueryRoot(formId) })).toEqual([]);
+    releaseRecord();
+
+    // Con el permiso de vuelta, la planilla arranca sin la búsqueda privada de antes del 403.
+    setupHandlers();
+    act(() => clearAccessError());
+    await act(() => router.navigate(`/org/formularios/${formId}/respuestas`));
+    expect(await screen.findByRole("searchbox", { name: searchboxName })).toHaveValue("");
   });
 
   it("en el teléfono: la versión al lado del número, el renglón de ↑ ↓ y la actividad en recuadros", async () => {

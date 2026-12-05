@@ -2,7 +2,6 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
-import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage, isNotFoundError } from "@/shared/api/errorMessage";
 import { useFormat } from "@/shared/format/useFormat";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
@@ -86,6 +85,7 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
     apiFilters: directEntry ? publicFilters : view.apiFilters,
     // Alcanzan las columnas ya leídas: una relectura de fondo que falla no apaga ↑ ↓.
     navigationReady: columnsQuery.data !== undefined,
+    screenErrors: [columnsQuery.error],
   });
   const { detail, navigation } = reading;
 
@@ -101,7 +101,7 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   }, [scopeKey, formId, detail, position]);
 
   const formName = columnsQuery.data?.formName ?? cachedFormSummary(queryClient, formId).name;
-  const forbidden = reading.forbidden || (columnsQuery.error instanceof ApiError && columnsQuery.error.status === 403);
+  const forbidden = reading.forbidden;
   useBreadcrumbLeaf(forbidden ? undefined : formName);
 
   const goTo = useCallback((nextId: string) => {

@@ -2,8 +2,6 @@ import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-quer
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router";
-import { ApiError } from "@/shared/api/ApiError";
-import { publishAccessError } from "@/shared/api/accessErrorStore";
 import { apiErrorMessage, isNotFoundError } from "@/shared/api/errorMessage";
 import { validationConstraints } from "@/shared/api/generated/validation";
 import { useFormat } from "@/shared/format/useFormat";
@@ -31,7 +29,6 @@ import {
   fetchFormRecordFacets,
   formRecordColumnsQueryKey,
   formRecordFacetsQueryKey,
-  formRecordsByFormQueryRoot,
   formRecordsSearchQueryKey,
   searchFormRecords,
 } from "../api/records";
@@ -45,12 +42,12 @@ import { ExportDialog } from "../components/records/ExportDialog";
 import { FormDashboard } from "../components/records/FormDashboard";
 import { RecordFiltersMenu, RecordPhoneFilters } from "../components/records/RecordFiltersMenu";
 import { QuickView } from "../components/records/QuickView";
+import { useFormRecordsForbidden } from "../hooks/useFormRecordsForbidden";
 import { cachedFormSummary, createFormTabs, formTabPath, type FormTabKey } from "../lib/formTabs";
 import {
   ALL_FILTER_OPTION,
   buildRecordFilterChips,
   buildRecordFilterDimensions,
-  clearFormRecordState,
   facetResourceOptions,
   filterableQuestionColumns,
   knownCompanyKey,
@@ -93,12 +90,6 @@ interface FormRecordsShellProps {
 function FormRecordsShell(props: FormRecordsShellProps) {
   const { id = "" } = useParams();
   return <FormRecordsView key={id} {...props} />;
-}
-
-/** Un 403 retira todo: lo privado en memoria y las consultas guardadas del formulario. */
-function purgeFormRecords(queryClient: ReturnType<typeof useQueryClient>, scopeKey: string, formId: string) {
-  clearFormRecordState(scopeKey, formId);
-  queryClient.removeQueries({ queryKey: formRecordsByFormQueryRoot(formId) });
 }
 
 function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
@@ -203,23 +194,11 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
     meta: { silent: true, blocksView: true },
   });
 
-  const forbiddenError = [columnsQuery.error, searchQuery.error, facetsQuery.error, facetsTotalQuery.error].find(
-    (err): err is ApiError => err instanceof ApiError && err.status === 403,
+  const forbiddenError = useFormRecordsForbidden(
+    scopeKey,
+    id,
+    [columnsQuery.error, searchQuery.error, facetsQuery.error, facetsTotalQuery.error],
   );
-
-  useEffect(() => {
-    if (!forbiddenError || !id) return;
-    purgeFormRecords(queryClient, scopeKey, id);
-    publishAccessError(forbiddenError);
-  }, [forbiddenError, scopeKey, id, queryClient]);
-
-  // El 403 de una consulta principal cambia la pantalla entera (AppShell) y esta puede irse sin llegar a verlo: al irse,
-  // si alguna consulta del formulario quedó en 403, retira igual lo privado.
-  useEffect(() => () => {
-    const denied = queryClient.getQueryCache().findAll({ queryKey: formRecordsByFormQueryRoot(id) })
-      .some((query) => query.state.error instanceof ApiError && query.state.error.status === 403);
-    if (denied) purgeFormRecords(queryClient, scopeKey, id);
-  }, [queryClient, scopeKey, id]);
 
   // Si la página pedida quedó fuera de rango al cambiar el total, salta a la última página disponible.
   const settledPage = searchQuery.isPlaceholderData ? undefined : searchQuery.data;

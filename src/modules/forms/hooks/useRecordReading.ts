@@ -1,17 +1,16 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo } from "react";
-import { ApiError } from "@/shared/api/ApiError";
-import { publishAccessError } from "@/shared/api/accessErrorStore";
 import { isNotFoundError } from "@/shared/api/errorMessage";
 import {
   fetchFormRecord,
   fetchFormRecordNavigation,
   formRecordDetailQueryKey,
   formRecordNavigationQueryKey,
-  formRecordsByFormQueryRoot,
 } from "../api/records";
 import type { FormRecordFiltersRequest, FormRecordNavigationRequest, SearchFormRecordsRequest } from "../api/types";
-import { clearFormRecordState } from "../lib/recordFilters";
+import { useFormRecordsForbidden } from "./useFormRecordsForbidden";
+
+const noErrors: readonly unknown[] = [];
 
 export interface RecordReadingInput {
   readonly scopeKey: string;
@@ -24,6 +23,8 @@ export interface RecordReadingInput {
    * la dirección (`field:<id>`) al del contrato: sin ellas, la anterior y la siguiente saldrían de otro orden.
    */
   readonly navigationReady?: boolean;
+  /** Los errores de otras consultas de la pantalla cuyo 403 también retira todo: las columnas de la pantalla completa. */
+  readonly screenErrors?: readonly unknown[];
 }
 
 /**
@@ -32,12 +33,20 @@ export interface RecordReadingInput {
  * solo en el cuerpo del pedido, nunca en la dirección.
  * - Lo que llega tarde de otra respuesta no se muestra: el detalle vale solo si es el de `recordId`.
  * - Un 404 del detalle la da por no encontrada aunque estuviera leída de antes.
- * - Un 403 retira todo, como la planilla: borra lo privado en memoria, saca las consultas del formulario y lo publica.
+ * - Un 403 retira todo con la misma pieza que la planilla (`useFormRecordsForbidden`), también si la pantalla se va
+ *   antes de verlo.
  * - Si falla dónde va, la respuesta leída queda a la vista: `navigationError` va aparte de `loadError`, con su
  *   `retryNavigation`.
  */
-export function useRecordReading({ scopeKey, formId, recordId, apiSort, apiFilters, navigationReady = true }: RecordReadingInput) {
-  const queryClient = useQueryClient();
+export function useRecordReading({
+  scopeKey,
+  formId,
+  recordId,
+  apiSort,
+  apiFilters,
+  navigationReady = true,
+  screenErrors = noErrors,
+}: RecordReadingInput) {
   const enabled = Boolean(formId && recordId);
 
   const detailQuery = useQuery({
@@ -59,16 +68,7 @@ export function useRecordReading({ scopeKey, formId, recordId, apiSort, apiFilte
     meta: { silent: true },
   });
 
-  const forbiddenError = [detailQuery.error, navigationQuery.error].find(
-    (error): error is ApiError => error instanceof ApiError && error.status === 403,
-  );
-
-  useEffect(() => {
-    if (!forbiddenError || !formId) return;
-    clearFormRecordState(scopeKey, formId);
-    queryClient.removeQueries({ queryKey: formRecordsByFormQueryRoot(formId) });
-    publishAccessError(forbiddenError);
-  }, [forbiddenError, scopeKey, formId, queryClient]);
+  const forbiddenError = useFormRecordsForbidden(scopeKey, formId, [detailQuery.error, navigationQuery.error, ...screenErrors]);
 
   const loaded = detailQuery.data;
   const loadedId: unknown = loaded?.id;
