@@ -133,17 +133,18 @@ test("en el teléfono, la Dueña sale de un chat por Inicio de la organización;
   assert.deepEqual(calls, [["sale", "Recorrido"], ["sale", "Recorrido"], ["sale", "Recorrido"]]);
 });
 
-test("si un paso falla, la Dueña sale igual y el informe dice dónde quedó, sin seguir con los otros", async () => {
-  const recorded = []; let signedOut = 0; let diagnostic;
+test("si un paso falla, la captura sale antes de que la Dueña salga, y el informe dice dónde quedó, sin seguir con los otros", async () => {
+  const recorded = []; const events = []; let diagnostic;
   const page = { goto: async () => { throw new Error("sin red"); }, url: () => "https://localtest.me:5174/org/formularios" };
   const journey = { page, platformPage: {}, width: 390, env: { whatsapp: { begin: async () => {} } }, base, login: async () => {},
-    signOut: async () => { signedOut++; }, owner: "duena@example.test", organization: "Recorrido 390", operator: "operador@example.test",
+    signOut: async () => { events.push("sale"); }, owner: "duena@example.test", organization: "Recorrido 390", operator: "operador@example.test",
+    // Como recordedStep: el diagnóstico y la captura van después de la acción que falló, antes de devolver el fallo.
     record: async (id, width, getPage, action, describe) => {
       recorded.push([id, width]);
-      try { return await action(); } catch (error) { diagnostic = describe(error); throw error; }
+      try { return await action(); } catch (error) { diagnostic = describe(error); events.push("captura"); throw error; }
     } };
   await assert.rejects(runFormulariosJourney(journey), /sin red/u);
   assert.deepEqual(recorded, [["FOR-01", 390]]);
-  assert.equal(signedOut, 1);
+  assert.deepEqual(events, ["captura", "sale"]);
   assert.equal(diagnostic, "Ruta /org/formularios; Error. Los teléfonos, los códigos y los enlaces se omiten.");
 });

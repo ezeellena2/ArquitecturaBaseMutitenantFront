@@ -569,7 +569,10 @@ export async function signOutOwner({ page, base, width, signOut, organization })
   await signOut(page, organization);
 }
 
-/** Sigue a Catálogos en las mismas pestañas; arranca y termina con la Dueña afuera, también si un paso falla. */
+/**
+ * Sigue a Catálogos en las mismas pestañas; arranca y termina con la Dueña afuera, también si un paso falla. Si falla, sale
+ * después de la captura del paso, así la captura muestra la pantalla donde quedó y no la portada.
+ */
 export async function runFormulariosJourney(ctx) {
   assert.ok(ctx?.platformPage && ctx.page && typeof ctx.base === "object", "Formularios necesita la pestaña de la organización y la de Plataforma.");
   assert.equal(typeof ctx.env?.whatsapp?.begin, "function", "Formularios necesita el control de WhatsApp del entorno.");
@@ -580,14 +583,12 @@ export async function runFormulariosJourney(ctx) {
   const steps = formulariosSteps(ctx);
   for (const { id } of formulariosDefinitions) {
     const key = id.slice("FOR-".length);
-    let route = null;
-    await ctx.record(id, ctx.width, () => ctx.page, async () => {
-      try { return await steps[key](); }
-      catch (error) {
-        route = new URL(ctx.page.url()).pathname;
-        await signOutOwner(ctx).catch(() => {});
-        throw error;
-      }
-    }, (error) => `Ruta ${route ?? new URL(ctx.page.url()).pathname}; ${error.name}. Los teléfonos, los códigos y los enlaces se omiten.`);
+    try {
+      await ctx.record(id, ctx.width, () => ctx.page, steps[key],
+        (error) => `Ruta ${new URL(ctx.page.url()).pathname}; ${error.name}. Los teléfonos, los códigos y los enlaces se omiten.`);
+    } catch (error) {
+      await signOutOwner(ctx).catch(() => {});
+      throw error;
+    }
   }
 }

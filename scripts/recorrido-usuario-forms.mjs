@@ -588,75 +588,70 @@ export function formsSteps(ctx) {
     "03": async () => {
       await asOwner();
       await prepared();
-      let result;
-      try {
-        await openCatalogs(page, base);
-        await startCatalog(page, { name: "Zonas", description: "Dónde entrega cada proveedor." });
-        await addOptions(page, zoneOptions, { phone });
-        const zones = await createCatalog(page);
-        await openCatalogs(page, base);
-        await startCatalog(page, { name: "Proveedores", description: "A quiénes se les compra." });
-        await addOptions(page, fieldProviders.map(({ text, code }) => ({ text, code })), { phone });
-        const providers = await createCatalog(page);
+      await openCatalogs(page, base);
+      await startCatalog(page, { name: "Zonas", description: "Dónde entrega cada proveedor." });
+      await addOptions(page, zoneOptions, { phone });
+      const zones = await createCatalog(page);
+      await openCatalogs(page, base);
+      await startCatalog(page, { name: "Proveedores", description: "A quiénes se les compra." });
+      await addOptions(page, fieldProviders.map(({ text, code }) => ({ text, code })), { phone });
+      const providers = await createCatalog(page);
 
-        await addFields(page, providerFields(zones.name), { phone });
-        if (!phone) {
-          // La columna de un campo nuevo queda grisada hasta guardar el catálogo, con su motivo.
-          const header = page.getByRole("columnheader").getByText("Zona", { exact: true });
-          assert.equal(await header.getAttribute("aria-disabled"), "true", "La columna de la Zona nueva está grisada hasta guardar.");
-        }
-        const withFields = await saveCatalog(page, providers.id);
-        assert.equal(withFields.fieldIdentityMap?.length, 2, "Guardar responde la identidad de los dos campos nuevos.");
-
-        for (const provider of fieldProviders) await setOptionFields(page, provider.text, { CUIT: provider.cuit, Zona: { pick: provider.zone } }, { phone });
-        await saveCatalog(page, providers.id);
-        const zoneIds = Object.fromEntries((await catalogState(page, zones.id)).items.map((item) => [item.text, item.id]));
-        let state = await catalogState(page, providers.id);
-        const { CUIT: cuit, Zona: zone } = state.fields;
-        assert.ok(cuit && zone && zone.sourceCatalogId === zones.id, "Los campos son el CUIT y la Zona, que toma los valores de «Zonas».");
-        assert.deepEqual(state.items.map((item) => [item.text, item.fields[cuit.id], item.fields[zone.id]]),
-          fieldProviders.map((provider) => [provider.text, provider.cuit, zoneIds[provider.zone]]), "Cada opción guardó su CUIT y la identidad de su zona.");
-
-        // «En WhatsApp»: la descripción pasa del detalle al CUIT y la zona; «Por ejemplo» y el teléfono la muestran.
-        await choosePlaces(page, "Descripción · hasta 300", ["Detalle", "CUIT", "Zona"], { phone });
-        const [first] = fieldProviders;
-        assert.deepEqual(await exampleText(page), [first.text, presented(first.cuit, first.zone)], "«Por ejemplo» arma la primera opción como el servidor.");
-        const shown = await previewRows(page, { phone });
-        assert.deepEqual(shown, fieldProviders.map((provider) => ({ title: provider.text, detail: presented(provider.cuit, provider.zone) })),
-          `El teléfono muestra ${JSON.stringify(shown)}.`);
-        await saveCatalog(page, providers.id);
-
-        // Un título que no entra: con la zona en el título, «Aislantes Norte · Gran Buenos Aires» pasa de 30; se guarda igual.
-        const tooLong = fieldProviders.filter((provider) => presented(provider.text, provider.zone).length > titleLimit);
-        assert.deepEqual(tooLong.map((provider) => provider.text), ["Aislantes Norte"]);
-        await choosePlaces(page, "Título · hasta 30 caracteres", ["Zona"], { phone });
-        await saveCatalog(page, providers.id);
-        const notice = page.getByText(titleTooLongNotice(1), { exact: true }).filter({ visible: true }).first();
-        await notice.waitFor();
-        state = await catalogState(page, providers.id);
-        assert.equal(state.detail.presentationIssues.count, 1, "El servidor avisa una opción que no entra.");
-        assert.equal(state.items.find((item) => item.text === tooLong[0].text)?.presentationIssue, "TitleTooLong");
-
-        // Corrige y guarda: el título vuelve al texto y el aviso se va.
-        await choosePlaces(page, "Título · hasta 30 caracteres", ["Zona"], { phone });
-        await saveCatalog(page, providers.id);
-        await notice.waitFor({ state: "hidden" });
-        state = await catalogState(page, providers.id);
-        assert.deepEqual(state.detail.presentation, { title: ["text"], description: [`field:${cuit.id}`, `field:${zone.id}`] });
-        assert.equal(state.detail.presentationIssues.count, 0);
-        result = `«Proveedores» sumó el CUIT y la Zona (de «Zonas»), con la columna grisada hasta guardar; cada opción cargó sus valores; la descripción en WhatsApp quedó «CUIT, Zona» («${presented(first.cuit, first.zone)}»), y la zona en el título avisó «${titleTooLongNotice(1)}» hasta corregirlo.`;
-      } catch (error) {
-        // Termina afuera también si falló, sin tapar lo que falló.
-        await ctx.signOut(page, organization).catch(() => {});
-        throw error;
+      await addFields(page, providerFields(zones.name), { phone });
+      if (!phone) {
+        // La columna de un campo nuevo queda grisada hasta guardar el catálogo, con su motivo.
+        const header = page.getByRole("columnheader").getByText("Zona", { exact: true });
+        assert.equal(await header.getAttribute("aria-disabled"), "true", "La columna de la Zona nueva está grisada hasta guardar.");
       }
+      const withFields = await saveCatalog(page, providers.id);
+      assert.equal(withFields.fieldIdentityMap?.length, 2, "Guardar responde la identidad de los dos campos nuevos.");
+
+      for (const provider of fieldProviders) await setOptionFields(page, provider.text, { CUIT: provider.cuit, Zona: { pick: provider.zone } }, { phone });
+      await saveCatalog(page, providers.id);
+      const zoneIds = Object.fromEntries((await catalogState(page, zones.id)).items.map((item) => [item.text, item.id]));
+      let state = await catalogState(page, providers.id);
+      const { CUIT: cuit, Zona: zone } = state.fields;
+      assert.ok(cuit && zone && zone.sourceCatalogId === zones.id, "Los campos son el CUIT y la Zona, que toma los valores de «Zonas».");
+      assert.deepEqual(state.items.map((item) => [item.text, item.fields[cuit.id], item.fields[zone.id]]),
+        fieldProviders.map((provider) => [provider.text, provider.cuit, zoneIds[provider.zone]]), "Cada opción guardó su CUIT y la identidad de su zona.");
+
+      // «En WhatsApp»: la descripción pasa del detalle al CUIT y la zona; «Por ejemplo» y el teléfono la muestran.
+      await choosePlaces(page, "Descripción · hasta 300", ["Detalle", "CUIT", "Zona"], { phone });
+      const [first] = fieldProviders;
+      assert.deepEqual(await exampleText(page), [first.text, presented(first.cuit, first.zone)], "«Por ejemplo» arma la primera opción como el servidor.");
+      const shown = await previewRows(page, { phone });
+      assert.deepEqual(shown, fieldProviders.map((provider) => ({ title: provider.text, detail: presented(provider.cuit, provider.zone) })),
+        `El teléfono muestra ${JSON.stringify(shown)}.`);
+      await saveCatalog(page, providers.id);
+
+      // Un título que no entra: con la zona en el título, «Aislantes Norte · Gran Buenos Aires» pasa de 30; se guarda igual.
+      const tooLong = fieldProviders.filter((provider) => presented(provider.text, provider.zone).length > titleLimit);
+      assert.deepEqual(tooLong.map((provider) => provider.text), ["Aislantes Norte"]);
+      await choosePlaces(page, "Título · hasta 30 caracteres", ["Zona"], { phone });
+      await saveCatalog(page, providers.id);
+      const notice = page.getByText(titleTooLongNotice(1), { exact: true }).filter({ visible: true }).first();
+      await notice.waitFor();
+      state = await catalogState(page, providers.id);
+      assert.equal(state.detail.presentationIssues.count, 1, "El servidor avisa una opción que no entra.");
+      assert.equal(state.items.find((item) => item.text === tooLong[0].text)?.presentationIssue, "TitleTooLong");
+
+      // Corrige y guarda: el título vuelve al texto y el aviso se va.
+      await choosePlaces(page, "Título · hasta 30 caracteres", ["Zona"], { phone });
+      await saveCatalog(page, providers.id);
+      await notice.waitFor({ state: "hidden" });
+      state = await catalogState(page, providers.id);
+      assert.deepEqual(state.detail.presentation, { title: ["text"], description: [`field:${cuit.id}`, `field:${zone.id}`] });
+      assert.equal(state.detail.presentationIssues.count, 0);
       await ctx.signOut(page, organization);
-      return result;
+      return `«Proveedores» sumó el CUIT y la Zona (de «Zonas»), con la columna grisada hasta guardar; cada opción cargó sus valores; la descripción en WhatsApp quedó «CUIT, Zona» («${presented(first.cuit, first.zone)}»), y la zona en el título avisó «${titleTooLongNotice(1)}» hasta corregirlo.`;
     },
   };
 }
 
-/** Sigue a las acciones del asistente en las mismas pestañas; arranca y termina con la Dueña afuera. */
+/**
+ * Sigue a las acciones del asistente en las mismas pestañas; arranca y termina con la Dueña afuera, también si un paso falla.
+ * Si falla, sale después de la captura del paso, así la captura muestra la pantalla donde quedó y no la portada.
+ */
 export async function runFormsJourney(ctx) {
   assert.ok(ctx?.platformPage && ctx.page && typeof ctx.base === "object", "Catálogos necesita la pestaña de la organización y la de Plataforma.");
   assert.ok([ctx.record, ctx.login, ctx.signOut].every((value) => typeof value === "function")
@@ -665,7 +660,12 @@ export async function runFormsJourney(ctx) {
   const steps = formsSteps(ctx);
   for (const { id } of formsDefinitions) {
     const key = id.slice("FRM-".length);
-    await ctx.record(id, ctx.width, () => ctx.page, steps[key],
-      (error) => `Ruta ${new URL(ctx.page.url()).pathname}; ${error.name}. Los correos y los códigos se omiten.`);
+    try {
+      await ctx.record(id, ctx.width, () => ctx.page, steps[key],
+        (error) => `Ruta ${new URL(ctx.page.url()).pathname}; ${error.name}. Los correos y los códigos se omiten.`);
+    } catch (error) {
+      await ctx.signOut(ctx.page, ctx.organization).catch(() => {});
+      throw error;
+    }
   }
 }

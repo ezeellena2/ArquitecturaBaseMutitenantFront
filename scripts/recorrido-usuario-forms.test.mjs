@@ -133,6 +133,23 @@ test("el recorrido corre los tres pasos en orden, en la pestaña de la organizac
   assert.deepEqual(recorded, [["FRM-01", "organización", "function", 390], ["FRM-02", "organización", "function", 390], ["FRM-03", "organización", "function", 390]]);
 });
 
+test("si un paso falla, la captura sale antes de que la Dueña salga, y no sigue con los otros", async () => {
+  const recorded = []; const events = []; let diagnostic;
+  const page = { goto: async () => { throw new Error("sin red"); }, url: () => "https://localtest.me:5174/org/catalogos" };
+  const journey = { page, platformPage: {}, width: 1440, base, login: async () => {},
+    signOut: async (signedOutPage, organization) => { events.push(["sale", signedOutPage === page, organization]); },
+    owner: "e2e-recorrido-empresa@example.test", organization: "Recorrido 1440", operator: "e2e-a3-operator@example.test",
+    // Como recordedStep: el diagnóstico y la captura van después de la acción que falló, antes de devolver el fallo.
+    record: async (id, width, getPage, action, describe) => {
+      recorded.push([id, width]);
+      try { return await action(); } catch (error) { diagnostic = describe(error); events.push(["captura"]); throw error; }
+    } };
+  await assert.rejects(runFormsJourney(journey), /sin red/u);
+  assert.deepEqual(recorded, [["FRM-01", 1440]]);
+  assert.deepEqual(events, [["captura"], ["sale", true, "Recorrido 1440"]]);
+  assert.equal(diagnostic, "Ruta /org/catalogos; Error. Los correos y los códigos se omiten.");
+});
+
 test("sin la pestaña de Plataforma o sin las sesiones del recorrido, Catálogos no abre pantallas ni se declara aprobado", async () => {
   const touched = [];
   const page = new Proxy({}, { get: (_, name) => { touched.push(String(name)); return () => {}; } });
