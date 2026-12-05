@@ -26,6 +26,11 @@ export function padCanonicalDecimal(canonical: string, decimals: number | null |
   return `${integer}.${padded}`;
 }
 
+/** Un número de una pregunta («1.217.381,00»): con sus decimales y los separadores de la cultura, sin pasar por `Number`. */
+export function formatQuestionNumber(format: FormatState, canonical: string, decimals: number | null | undefined): string {
+  return format.formatDecimalText(padCanonicalDecimal(canonical, decimals));
+}
+
 /** Encabezado visible de una columna dinámica («Proveedor» o «Proveedor · CUIT», decisión 263). */
 export function columnHeaderLabel(column: FormRecordColumnResponse): string {
   if (!column.catalogField) return column.label;
@@ -180,7 +185,7 @@ export function formatRecordCell(
     if (format.isLoading) {
       return createElement(FormatLoading, { className: "inline-block text-right tabular-nums" });
     }
-    const text = format.formatDecimalText(padCanonicalDecimal(value.number, column.decimals));
+    const text = formatQuestionNumber(format, value.number, column.decimals);
     return createElement("span", { className: "inline-block text-right tabular-nums" }, text);
   }
 

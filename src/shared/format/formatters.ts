@@ -1,5 +1,6 @@
 import { getPhoneParser, loadPhoneParser, type PhoneParser } from "./phoneParser";
 import type { CultureReference, ReferenceData } from "@/shared/referenceData/referenceData";
+import { addCivilDays } from "./civilDate";
 import { getCultureProfile } from "./cultureProfiles";
 import { shiftDecimal } from "./decimalScale";
 import { parseMonth } from "./parsers";
@@ -159,6 +160,11 @@ export function createFormatters({ referenceData, culture, timeZone, now, transl
     last.setUTCFullYear(first.getUTCFullYear(), first.getUTCMonth() + 1, 0);
     const day = (date: Date) => `${value}-${String(date.getUTCDate()).padStart(2, "0")}`;
     return formatDateRange({ start: day(first), end: day(last) });
+  }
+
+  /** La semana civil que empieza el lunes `start`, como su rango, «21/09/2026 – 27/09/2026» (205, el tablero de la E15). */
+  function formatWeek(start: string): string {
+    return formatDateRange({ start, end: addCivilDays(start, 6) });
   }
 
   /** Al elegir, los meses van con su número, «01» a «12», nunca con su nombre (205). */
@@ -365,7 +371,7 @@ export function createFormatters({ referenceData, culture, timeZone, now, transl
   function formatText(value: string): string { return value; }
 
   return {
-    formatMonth, getMonthOptions, getAdjacentMonthYear, getCurrentMonth, getCurrentDate,
+    formatMonth, formatWeek, getMonthOptions, getAdjacentMonthYear, getCurrentMonth, getCurrentDate,
     formatDate, formatDateTime, formatTime, formatDateRange,
     formatInteger, formatDecimalText, formatDecimal, formatQuantity, formatPercent, formatMoney, formatTariff, formatTariffAmount, formatCompact,
     formatFileSize, formatDuration, formatPhone, formatTimeZone, formatTimeZoneOffset, formatCulture, formatTaxId,
