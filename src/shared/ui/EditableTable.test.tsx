@@ -161,11 +161,24 @@ describe("EditableTable", () => {
     place(code, 100, 196);
     screen.getByRole("textbox", { name: "Código de a" }).focus();
     expect(box.scrollLeft).toBe(300 - (288 - 100));
-    // Y «Detalle», debajo de las acciones: la caja avanza lo que lo tapa, sin llevar su principio debajo de «Texto».
+    // Y «Detalle», debajo de las acciones: la caja avanza lo que lo tapa.
     box.scrollLeft = 300;
-    place(detail, 400, 592);
-    screen.getByRole("textbox", { name: "Detalle de a" }).focus();
-    expect(box.scrollLeft).toBe(300 + (400 - 288));
+    place(detail, 400, 560);
+    const detailField = screen.getByRole("textbox", { name: "Detalle de a" });
+    detailField.focus();
+    expect(box.scrollLeft).toBe(300 + (560 - 456));
+    // Una celda más ancha que el lugar entre las fijas se guía por el campo: si ya se ve entero, no se mueve.
+    detailField.blur();
+    box.scrollLeft = 300;
+    place(detail, 0, 700);
+    place(detailField, 300, 440);
+    detailField.focus();
+    expect(box.scrollLeft).toBe(300);
+    // Y si queda debajo de las acciones, avanza sin llevar su principio debajo de «Texto».
+    detailField.blur();
+    place(detailField, 408, 584);
+    detailField.focus();
+    expect(box.scrollLeft).toBe(300 + (408 - 288));
     // Una fija no mueve nada.
     box.scrollLeft = 300;
     screen.getByRole("textbox", { name: "Texto de a" }).focus();

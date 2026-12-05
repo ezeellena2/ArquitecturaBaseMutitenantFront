@@ -1,0 +1,143 @@
+import { api } from "@/shared/api/httpClient";
+import { contentDispositionFileName } from "@/shared/lib/saveFile";
+import { formsQueryRoot } from "./catalogs";
+import type {
+  ExportFormRecordsRequest,
+  FormDashboardRequest,
+  FormDashboardResponse,
+  FormDashboardSettingsResponse,
+  FormRecordColumnsResponse,
+  FormRecordDetailResponse,
+  FormRecordFacetOptionsRequest,
+  FormRecordFacetsRequest,
+  FormRecordFacetsResponse,
+  FormRecordNavigationRequest,
+  FormRecordNavigationResponse,
+  PagedResultOfFormRecordFacetOptionResponse,
+  PagedResultOfFormRecordRowResponse,
+  SearchFormRecordsRequest,
+  UpdateFormDashboardSettingsRequest,
+} from "./types";
+
+const base = "/api/organization/forms";
+const spreadsheetAccept = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/problem+json, application/json";
+
+/** Las respuestas, sus facetas, el detalle y el tablero cuelgan de esta subraíz en memoria bajo `formsQueryRoot`. */
+export const formRecordsQueryRoot = [...formsQueryRoot, "records"] as const;
+export const formRecordsByFormQueryRoot = (formId: string) => [...formRecordsQueryRoot, formId] as const;
+export const formRecordColumnsQueryKey = (formId: string) => [...formRecordsByFormQueryRoot(formId), "columns"] as const;
+export const formRecordsSearchQueryKey = (formId: string, request: SearchFormRecordsRequest) =>
+  [...formRecordsByFormQueryRoot(formId), "search", request] as const;
+export const formRecordFacetsQueryKey = (formId: string, request: FormRecordFacetsRequest) =>
+  [...formRecordsByFormQueryRoot(formId), "facets", request] as const;
+export const formRecordFacetOptionsQueryKey = (formId: string, request: FormRecordFacetOptionsRequest) =>
+  [...formRecordsByFormQueryRoot(formId), "facet-options", request] as const;
+export const formRecordDetailQueryKey = (formId: string, recordId: string) =>
+  [...formRecordsByFormQueryRoot(formId), "detail", recordId] as const;
+export const formRecordNavigationQueryKey = (formId: string, recordId: string, request: FormRecordNavigationRequest) =>
+  [...formRecordsByFormQueryRoot(formId), "navigation", recordId, request] as const;
+export const formDashboardQueryKey = (formId: string, request: FormDashboardRequest) =>
+  [...formRecordsByFormQueryRoot(formId), "dashboard", request] as const;
+export const formDashboardSettingsQueryKey = (formId: string) =>
+  [...formRecordsByFormQueryRoot(formId), "dashboard-settings"] as const;
+
+const formPath = (id: string) => `${base}/${encodeURIComponent(id)}`;
+const recordsPath = (id: string) => `${formPath(id)}/records`;
+const recordPath = (id: string, recordId: string) => `${recordsPath(id)}/${encodeURIComponent(recordId)}`;
+
+/** Columnas dinámicas y subcolumnas selladas de la planilla de respuestas (E15, precisión 1). */
+export function fetchFormRecordColumns(id: string, signal?: AbortSignal): Promise<FormRecordColumnsResponse> {
+  return api.get(`${recordsPath(id)}/columns`, { signal });
+}
+
+/** Planilla paginada con filtros privados y orden en el cuerpo JSON, nunca en la query string (E15). */
+export function searchFormRecords(
+  id: string,
+  request: SearchFormRecordsRequest,
+  signal?: AbortSignal,
+): Promise<PagedResultOfFormRecordRowResponse> {
+  return api.post(`${recordsPath(id)}/search`, request, { signal });
+}
+
+/** Primeras 20 opciones y conteos de cada dimensión visible de filtro, con los filtros privados en el cuerpo (E15). */
+export function fetchFormRecordFacets(
+  id: string,
+  request: FormRecordFacetsRequest,
+  signal?: AbortSignal,
+): Promise<FormRecordFacetsResponse> {
+  return api.post(`${recordsPath(id)}/facets`, request, { signal });
+}
+
+/** Página buscable de opciones de una dimensión de faceta de respuestas (E15, precisión 7). */
+export function fetchFormRecordFacetOptions(
+  id: string,
+  request: FormRecordFacetOptionsRequest,
+  signal?: AbortSignal,
+): Promise<PagedResultOfFormRecordFacetOptionResponse> {
+  return api.post(`${recordsPath(id)}/facet-options`, request, { signal });
+}
+
+/** Detalle de una respuesta con la forma de la versión en que se cargó y su origen de WhatsApp (E15, 266 y precisión 10). */
+export function fetchFormRecord(
+  id: string,
+  recordId: string,
+  signal?: AbortSignal,
+): Promise<FormRecordDetailResponse> {
+  return api.get(recordPath(id, recordId), { signal });
+}
+
+/** Respuesta anterior, siguiente y posición bajo los filtros y el orden activos (E15, precisión 4). */
+export function fetchFormRecordNavigation(
+  id: string,
+  recordId: string,
+  request: FormRecordNavigationRequest,
+  signal?: AbortSignal,
+): Promise<FormRecordNavigationResponse> {
+  return api.post(`${recordPath(id, recordId)}/navigation`, request, { signal });
+}
+
+/**
+ * Descarga hasta 10.000 respuestas filtradas en `.xlsx` como `Blob` junto con el nombre sugerido en `Content-Disposition`,
+ * enviando los filtros privados solo en el cuerpo JSON (E15, §El Excel).
+ */
+export async function exportFormRecords(
+  id: string,
+  request: ExportFormRecordsRequest,
+  fallbackFileName = "respuestas.xlsx",
+  signal?: AbortSignal,
+): Promise<{ blob: Blob; fileName: string }> {
+  const response = await api.response(`${recordsPath(id)}/export`, {
+    method: "POST",
+    body: JSON.stringify(request),
+    headers: { Accept: spreadsheetAccept },
+    cache: "no-store",
+    signal,
+  });
+  const fileName = contentDispositionFileName(response.headers.get("content-disposition"), fallbackFileName);
+  const blob = await response.blob();
+  signal?.throwIfAborted();
+  return { blob, fileName };
+}
+
+/** Tablero de respuestas agrupado por día, semana o mes en la zona horaria de quien consulta (E15, 57). */
+export function fetchFormDashboard(
+  id: string,
+  request: FormDashboardRequest,
+  signal?: AbortSignal,
+): Promise<FormDashboardResponse> {
+  return api.post(`${recordsPath(id)}/dashboard`, request, { signal });
+}
+
+/** Ajustes personales del tablero guardados por persona y formulario (E15). */
+export function fetchFormDashboardSettings(id: string, signal?: AbortSignal): Promise<FormDashboardSettingsResponse> {
+  return api.get(`${formPath(id)}/dashboard-settings`, { signal });
+}
+
+/** Reemplaza los ajustes personales del tablero sin versión (204, E15). */
+export function updateFormDashboardSettings(
+  id: string,
+  request: UpdateFormDashboardSettingsRequest,
+  signal?: AbortSignal,
+): Promise<void> {
+  return api.put(`${formPath(id)}/dashboard-settings`, request, { signal });
+}

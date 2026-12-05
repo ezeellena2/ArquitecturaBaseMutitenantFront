@@ -1,5 +1,8 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
+import { z } from "zod";
 import { server } from "@/test/mocks/server";
 import {
   catalogUsedByQueryKey,
@@ -13,18 +16,80 @@ import {
   fetchFormPreview,
   fetchFormPublication,
   fetchForms,
+  fetchFormsOverview,
   formFilterCountsQueryKey,
   formPreviewQueryKey,
   formPublicationQueryKey,
   formQueryKey,
   formsDefinitionsQueryRoot,
+  formsOverviewQueryKey,
   formsQueryKey,
   refreshFormPublication,
   resolveFormPublication,
   updateFormDraft,
 } from "./forms";
+import type {
+  FormLastRecordSummaryResponse,
+  FormOverviewResponse,
+  FormSummaryResponse,
+  PagedResultOfFormOverviewResponse,
+  PagedResultOfFormSummaryResponse,
+} from "./types";
 
 const base = "/api/organization/forms";
+const examplesPath = path.resolve(import.meta.dirname, "../../../../../ArquitecturaBaseMutitenant/docs/contracts/examples/forms.json");
+
+const lastRecordSchema: z.ZodType<FormLastRecordSummaryResponse> = z.strictObject({
+  id: z.guid(),
+  displayNumber: z.string(),
+  submittedAtUtc: z.iso.datetime({ offset: true }),
+});
+
+const formSummarySchema: z.ZodType<FormSummaryResponse> = z.strictObject({
+  id: z.guid(),
+  name: z.string(),
+  prefix: z.string(),
+  audience: z.enum(["Employees", "Customers", "Both"]),
+  status: z.enum(["Published", "Draft"]),
+  questionCount: z.number().int(),
+  updatedAtUtc: z.iso.datetime({ offset: true }),
+  activeVersionNumber: z.number().int().nullable().optional(),
+  publishedAtUtc: z.iso.datetime({ offset: true }).nullable().optional(),
+  publication: z.strictObject({
+    state: z.enum(["Accepted", "Preparing", "Publishing", "Unconfirmed", "NeedsReview", "ActivationPending", "Published", "Failed"]),
+    versionNumber: z.number().int(),
+  }).nullable().optional(),
+  recordCount: z.number().int().nullable().optional(),
+  lastRecord: lastRecordSchema.nullable().optional(),
+});
+
+const pagedFormSummarySchema: z.ZodType<PagedResultOfFormSummaryResponse> = z.strictObject({
+  items: z.array(formSummarySchema),
+  page: z.number().int(),
+  pageSize: z.number().int(),
+  totalCount: z.number().int(),
+  totalPages: z.number().int().optional(),
+  hasPrevious: z.boolean().optional(),
+  hasNext: z.boolean().optional(),
+});
+
+const formOverviewSchema: z.ZodType<FormOverviewResponse> = z.strictObject({
+  id: z.guid(),
+  name: z.string(),
+  prefix: z.string(),
+  recordCount: z.number().int(),
+  lastRecord: lastRecordSchema.nullable().optional(),
+});
+
+const pagedFormOverviewSchema: z.ZodType<PagedResultOfFormOverviewResponse> = z.strictObject({
+  items: z.array(formOverviewSchema),
+  page: z.number().int(),
+  pageSize: z.number().int(),
+  totalCount: z.number().int(),
+  totalPages: z.number().int().optional(),
+  hasPrevious: z.boolean().optional(),
+  hasNext: z.boolean().optional(),
+});
 
 describe("Contrato HTTP y cliente de Formularios (E14 · F1)", () => {
   it("arma las claves bajo formsQueryRoot sin chocar con los catálogos", () => {
@@ -173,5 +238,94 @@ describe("Contrato HTTP y cliente de Formularios (E14 · F1)", () => {
     ]);
     expect(preview.url).toContain("business.facebook.com");
     expect(usedBy.items).toEqual([{ formId: "f-1", name: "Visita a cliente" }]);
+  });
+
+  it("suma los órdenes de respuestas en fetchForms, fetchFormsOverview y valida con zod estricto contra examples/forms.json", async () => {
+    expect(formsOverviewQueryKey({ page: 1, pageSize: 10, sort: "-recordCount" })).toEqual([
+      "forms", "definitions", "overview", { page: 1, pageSize: 10, sort: "-recordCount" },
+    ]);
+
+    const urls: URL[] = [];
+    const summaryPayload: PagedResultOfFormSummaryResponse = {
+      items: [
+        {
+          id: "00000000-0000-4000-8000-000000000020",
+          name: "Visita a cliente",
+          prefix: "VIS",
+          audience: "Employees",
+          status: "Published",
+          questionCount: 7,
+          updatedAtUtc: "2026-10-15T19:20:00Z",
+          activeVersionNumber: 4,
+          publishedAtUtc: "2026-10-15T19:00:00Z",
+          publication: { state: "Published", versionNumber: 4 },
+          recordCount: 24,
+          lastRecord: {
+            id: "00000000-0000-4000-8000-000000000130",
+            displayNumber: "VIS-000130",
+            submittedAtUtc: "2026-10-15T19:20:00Z",
+          },
+        },
+      ],
+      page: 1,
+      pageSize: 10,
+      totalCount: 1,
+      totalPages: 1,
+      hasPrevious: false,
+      hasNext: false,
+    };
+    const overviewPayload: PagedResultOfFormOverviewResponse = {
+      items: [
+        {
+          id: "00000000-0000-4000-8000-000000000020",
+          name: "Visita a cliente",
+          prefix: "VIS",
+          recordCount: 24,
+          lastRecord: {
+            id: "00000000-0000-4000-8000-000000000130",
+            displayNumber: "VIS-000130",
+            submittedAtUtc: "2026-10-15T19:20:00Z",
+          },
+        },
+      ],
+      page: 1,
+      pageSize: 10,
+      totalCount: 1,
+      totalPages: 1,
+      hasPrevious: false,
+      hasNext: false,
+    };
+
+    server.use(
+      http.get(base, ({ request }) => {
+        urls.push(new URL(request.url));
+        return HttpResponse.json(summaryPayload);
+      }),
+      http.get(`${base}/overview`, ({ request }) => {
+        urls.push(new URL(request.url));
+        return HttpResponse.json(overviewPayload);
+      }),
+    );
+
+    const listed = await fetchForms({ page: 1, pageSize: 10, sort: "-lastRecordAtUtc" });
+    const overview = await fetchFormsOverview({ page: 1, pageSize: 10, sort: "-recordCount", search: "visita" });
+
+    expect(Object.fromEntries(urls[0].searchParams)).toEqual({ page: "1", pageSize: "10", sort: "-lastRecordAtUtc" });
+    expect(Object.fromEntries(urls[1].searchParams)).toEqual({ page: "1", pageSize: "10", sort: "-recordCount", search: "visita" });
+    expect(pagedFormSummarySchema.parse(listed)).toEqual(summaryPayload);
+    expect(pagedFormOverviewSchema.parse(overview)).toEqual(overviewPayload);
+
+    const recorded = JSON.parse(readFileSync(examplesPath, "utf8")) as {
+      examples: Array<{ name?: string; method: string; path: string; status: number; body?: unknown }>;
+    };
+    const listExamples = recorded.examples.filter((item) => item.method === "GET" && item.path === base && item.status === 200);
+    expect(listExamples.length).toBeGreaterThan(0);
+    for (const example of listExamples) {
+      expect(pagedFormSummarySchema.safeParse(example.body).success).toBe(true);
+    }
+    const overviewExamples = recorded.examples.filter((item) => item.method === "GET" && item.path === `${base}/overview` && item.status === 200);
+    for (const example of overviewExamples) {
+      expect(pagedFormOverviewSchema.safeParse(example.body).success).toBe(true);
+    }
   });
 });

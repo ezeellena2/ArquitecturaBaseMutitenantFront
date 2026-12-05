@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { ListFilter } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Popover as PopoverPrimitive } from "radix-ui";
@@ -44,11 +44,19 @@ export interface FilterBarSort {
   onChange: (sort: string) => void;
 }
 
+export interface FilterBarChip {
+  readonly key: string;
+  readonly label: string;
+  readonly onRemove: () => void;
+}
+
 export interface FilterBarProps {
   label: string;
-  searchLabel: string;
-  searchValue: string;
-  onSearchChange: (value: string) => void;
+  /** Cuando una pantalla no tiene búsqueda por texto libre (E15 sin textos largos), se omite. */
+  searchLabel?: string;
+  searchValue?: string;
+  onSearchChange?: (value: string) => void;
+  searchMaxLength?: number;
   /** Los tres primeros van a la vista; los demás, en un solo «Filtros» (144). */
   filters: readonly FilterBarFilter[];
   clearLabel: string;
@@ -63,6 +71,16 @@ export interface FilterBarProps {
   singleRow?: boolean;
   /** «Ordenar por», último en la barra y separado de los filtros, porque no saca filas (264). */
   sort?: FilterBarSort;
+  /** Controles de filtro propios junto a los de la barra (por ejemplo «Filtros» con condiciones de la E15). */
+  extraFilters?: ReactNode;
+  /** Controles adicionales dentro de la pantalla «Filtros» del teléfono (E15). */
+  phoneFiltersContent?: ReactNode;
+  /** Chips de filtros propios aplicados (E15), con su × y «Limpiar todo». */
+  extraChips?: readonly FilterBarChip[];
+  /** Si hay algún filtro propio activo fuera de `filters` (habilita «Limpiar» y el punto del ícono del teléfono). */
+  hasExtraFilters?: boolean;
+  /** Acción a la derecha antes de «Ordenar por» (por ejemplo «Columnas» en la planilla de respuestas). */
+  trailing?: ReactNode;
 }
 
 /** Cuántos filtros van a la vista, al lado del buscador («Criterio · Menús», Filtros). */
@@ -113,8 +131,9 @@ function FilterField({ filter, phone }: { filter: FilterBarFilter; phone: boolea
 export function FilterBar({
   label,
   searchLabel,
-  searchValue,
+  searchValue = "",
   onSearchChange,
+  searchMaxLength,
   filters,
   clearLabel,
   onClear,
@@ -123,34 +142,59 @@ export function FilterBar({
   screen,
   singleRow = false,
   sort,
+  extraFilters,
+  phoneFiltersContent,
+  extraChips,
+  hasExtraFilters = false,
+  trailing,
 }: FilterBarProps) {
   const { t } = useTranslation();
-  const hasFilters = searchValue.trim().length > 0 || filters.some((filter) => filter.active);
+  const hasSearchControl = Boolean(searchLabel && onSearchChange);
+  const anyFilterDot = filters.some((filter) => filter.active) || hasExtraFilters;
+  const hasFilters = searchValue.trim().length > 0 || anyFilterDot;
   const { phone } = useAppChrome();
   const [searchOpen, setSearchOpen] = useState(searchValue.trim().length > 0);
   const [sheetOpen, setSheetOpen] = useState(false);
   const shown = filters.slice(0, visibleFilters);
   const more = filters.slice(visibleFilters);
   const applied = more.filter((filter) => filter.active);
+  const showPhoneFilterButton = (filters.length > 0 || Boolean(phoneFiltersContent)) && phoneTools !== "none";
+  const phoneChips: FilterBarChip[] = [
+    ...filters
+      .filter((filter) => filter.active)
+      .map((filter) => ({ key: filter.key, label: chipText(filter), onRemove: () => filter.onChange(filter.options[0]?.value ?? "") })),
+    ...(extraChips ?? []),
+  ];
+  const desktopChips: FilterBarChip[] = [
+    ...applied.map((filter) => ({ key: filter.key, label: chipText(filter), onRemove: () => filter.onChange(filter.options[0]?.value ?? "") })),
+    ...(extraChips ?? []),
+  ];
+  const showDesktopChips = desktopChips.length > 0 || (more.length > 0 && hasFilters);
 
-  // Tableros M-Usuarios y M-FRM-Catalogos: en el teléfono la lupa y el filtro son íconos de la barra de arriba. La lupa
-  // abre el buscador debajo de la barra; el filtro abre «Filtros» a pantalla completa, con cada filtro en la pieza para
-  // elegir (262), sin cantidades, que se aplica al elegir, y «Limpiar todo» y «Listo» abajo. Con algo aplicado, el ícono
+  // Tableros M-Usuarios, M-FRM-Catalogos y M-FRM-Respuestas: en el teléfono la lupa y el filtro son íconos de la barra de
+  // arriba. La lupa abre el buscador debajo de la barra; el filtro abre «Filtros» a pantalla completa, con cada filtro en
+  // su pieza (262), sin cantidades, que se aplica al elegir, y «Limpiar todo» y «Listo» abajo. Con algo aplicado, el ícono
   // lleva un punto.
   if (phone) return <>
     <AppBarTools>
-      {phoneTools === "search-and-filter" ? <AppIconButton label={searchLabel} aria-pressed={searchOpen} onClick={() => setSearchOpen((open) => !open)}><SearchIcon /></AppIconButton> : null}
-      {filters.length > 0 && phoneTools !== "none" ? <AppIconButton label={label} onClick={() => setSheetOpen(true)}>
+      {hasSearchControl && phoneTools === "search-and-filter" ? <AppIconButton label={searchLabel!} aria-pressed={searchOpen} onClick={() => setSearchOpen((open) => !open)}><SearchIcon /></AppIconButton> : null}
+      {showPhoneFilterButton ? <AppIconButton label={label} onClick={() => setSheetOpen(true)}>
         <ListFilter />
-        {filters.some((filter) => filter.active) ? <span data-slot="filter-dot" aria-hidden="true" className="absolute top-2 right-2 size-2 rounded-full bg-[var(--marca)]" /> : null}
+        {anyFilterDot ? <span data-slot="filter-dot" aria-hidden="true" className="absolute top-2 right-2 size-2 rounded-full bg-[var(--marca)]" /> : null}
       </AppIconButton> : null}
     </AppBarTools>
-    {searchOpen && phoneTools === "search-and-filter" ? <div className="px-4 pt-1 pb-2">
+    {hasSearchControl && searchOpen && phoneTools === "search-and-filter" ? <div className="px-4 pt-1 pb-2">
       <label className="flex h-11.5 items-center gap-2.5 rounded-[0.75rem] bg-[var(--s3)] px-3.5 text-[var(--t3)]">
         <SearchIcon className="size-4.5 shrink-0" />
-        <input type="search" autoFocus value={searchValue} onChange={(event) => onSearchChange(event.target.value)} aria-label={searchLabel} placeholder={searchLabel}
+        <input type="search" autoFocus value={searchValue} maxLength={searchMaxLength} onChange={(event) => onSearchChange!(event.target.value)} aria-label={searchLabel} placeholder={searchLabel}
           className="min-w-0 flex-1 bg-transparent text-[0.96875rem] text-[var(--t1)] outline-none placeholder:text-[var(--t3)]" />
       </label>
+    </div> : null}
+    {extraChips && phoneChips.length > 0 ? <div data-slot="filter-chips" className="flex flex-wrap items-center gap-2 px-4 pt-2 pb-1">
+      {phoneChips.map((chip) => <FilterChip key={chip.key} removeLabel={t("filters.remove", { filter: chip.label })} onRemove={chip.onRemove}>
+        {chip.label}
+      </FilterChip>)}
+      <ClearButton onClick={onClear}>{t("filters.clearAll")}</ClearButton>
     </div> : null}
     {sort && sortableColumns(sort.columns).length > 0 ? <SortBy sort={sort} phone /> : null}
     <Dialog open={sheetOpen} onOpenChange={setSheetOpen}>
@@ -168,6 +212,7 @@ export function FilterBar({
         </header>
         <div className="min-h-0 overflow-y-auto pb-4">
           {filters.map((filter) => <FilterField key={filter.key} filter={filter} phone />)}
+          {phoneFiltersContent}
         </div>
         <div className="flex gap-2.5 border-t border-[var(--borde)] px-4 pt-3 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
           <Button type="button" variant="outline" className="h-12 flex-1" disabled={!hasFilters} onClick={onClear}>{t("filters.clearAll")}</Button>
@@ -188,33 +233,38 @@ export function FilterBar({
       className={cn("flex flex-col items-stretch gap-2 p-2.5 md:px-3 md:py-2.5", className)}
     >
       <div className={cn("flex flex-col items-stretch gap-2 md:flex-row md:items-center", singleRow ? "md:flex-nowrap" : "md:flex-wrap")}>
-        <div className={cn("relative w-full", singleRow ? "md:w-auto md:min-w-25 md:flex-1" : "md:w-90")}>
-          <SearchIcon
-            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[var(--t3)]"
-          />
-          <Input
-            type="search"
-            value={searchValue}
-            onChange={(event) => onSearchChange(event.target.value)}
-            aria-label={searchLabel}
-            placeholder={searchLabel}
-            className="h-9 rounded-[0.5rem] border-[var(--borde)] bg-[var(--s2)] pl-9 text-[0.8125rem]"
-          />
-        </div>
-        <div data-slot="filter-pills" className={cn("flex items-center gap-2", singleRow ? "shrink-0 flex-nowrap" : "flex-wrap", sort && !singleRow && "md:flex-1")}>
+        {hasSearchControl ? (
+          <div className={cn("relative w-full", singleRow ? "md:w-auto md:min-w-25 md:flex-1" : "md:w-90")}>
+            <SearchIcon
+              className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[var(--t3)]"
+            />
+            <Input
+              type="search"
+              value={searchValue}
+              maxLength={searchMaxLength}
+              onChange={(event) => onSearchChange!(event.target.value)}
+              aria-label={searchLabel}
+              placeholder={searchLabel}
+              className="h-9 rounded-[0.5rem] border-[var(--borde)] bg-[var(--s2)] pl-9 text-[0.8125rem]"
+            />
+          </div>
+        ) : null}
+        <div data-slot="filter-pills" className={cn("flex items-center gap-2", singleRow ? "shrink-0 flex-nowrap" : "flex-wrap", (sort || trailing) && !singleRow && "md:flex-1")}>
           {shown.map((filter) => <FilterMenu key={filter.key} filter={filter} />)}
           {more.length > 0 ? <MoreFilters filters={more} applied={applied.length} /> : null}
-          {hasFilters && more.length === 0 ? <ClearButton onClick={onClear}>{clearLabel}</ClearButton> : null}
+          {extraFilters}
+          {hasFilters && !showDesktopChips ? <ClearButton onClick={onClear}>{clearLabel}</ClearButton> : null}
+          {trailing ? <div className="flex items-center md:ml-auto">{trailing}</div> : null}
           {sort && sortableColumns(sort.columns).length > 0 ? <>
-            {filters.length > 0 ? <span data-slot="sort-separator" aria-hidden="true" className="hidden w-px self-stretch bg-[var(--borde)] md:block" /> : null}
-            <SortBy sort={sort} phone={false} />
+            {filters.length > 0 || Boolean(extraFilters) || Boolean(trailing) ? <span data-slot="sort-separator" aria-hidden="true" className="hidden w-px self-stretch bg-[var(--borde)] md:block" /> : null}
+            <SortBy sort={sort} phone={false} withAutoMargin={!trailing} />
           </> : null}
         </div>
       </div>
-      {more.length > 0 && hasFilters ? <div data-slot="filter-chips" className="flex flex-wrap items-center gap-2">
-        {applied.map((filter) => <FilterChip key={filter.key} removeLabel={t("filters.remove", { filter: chipText(filter) })}
-          onRemove={() => filter.onChange(filter.options[0]?.value ?? "")}>
-          {chipText(filter)}
+      {showDesktopChips ? <div data-slot="filter-chips" className="flex flex-wrap items-center gap-2">
+        {desktopChips.map((chip) => <FilterChip key={chip.key} removeLabel={t("filters.remove", { filter: chip.label })}
+          onRemove={chip.onRemove}>
+          {chip.label}
         </FilterChip>)}
         <ClearButton onClick={onClear}>{t("filters.clearAll")}</ClearButton>
       </div> : null}
@@ -324,7 +374,7 @@ function SortFields({ sort, phone }: { sort: FilterBarSort; phone: boolean }) {
 /// «Ordenar por» (264, «Criterio · Tablas · base 2»): dice el orden con palabras («Ordenar por: Recibida, más reciente
 /// primero») y abre la pieza con «Columna» y «Orden». En la compu va último en la barra, a la derecha; en el teléfono ocupa
 /// el ancho, arriba de la lista, y abre la pieza a pantalla completa.
-function SortBy({ sort, phone }: { sort: FilterBarSort; phone: boolean }) {
+function SortBy({ sort, phone, withAutoMargin = true }: { sort: FilterBarSort; phone: boolean; withAutoMargin?: boolean }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const label = sortByLabel(t, sort.columns, sort.value);
@@ -356,7 +406,7 @@ function SortBy({ sort, phone }: { sort: FilterBarSort; phone: boolean }) {
   return (
     <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
       <PopoverPrimitive.Trigger asChild>
-        <Button type="button" variant="outline" data-slot="sort-by" className={cn(filterButtonClass(false), "ml-auto whitespace-nowrap", open && "border-[var(--marca)]")}>
+        <Button type="button" variant="outline" data-slot="sort-by" className={cn(filterButtonClass(false), withAutoMargin && "ml-auto", "whitespace-nowrap", open && "border-[var(--marca)]")}>
           {label}
           <ChevronDownIcon aria-hidden="true" className="size-3.5" />
         </Button>

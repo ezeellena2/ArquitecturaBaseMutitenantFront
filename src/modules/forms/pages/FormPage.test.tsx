@@ -4,6 +4,7 @@ import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import i18n from "@/shared/i18n";
 import { server } from "@/test/mocks/server";
+import { formsDefinitionsQueryRoot } from "../api/forms";
 import type { FormDetailResponse } from "../api/types";
 import { createFormTabItems } from "../lib/formTabs";
 import { formsMember, mountForms } from "../test/support";
@@ -32,6 +33,7 @@ const formDetail: FormDetailResponse = {
 
 beforeAll(async () => {
   await import("./FormPage");
+  await import("./FormRecordsPage");
 });
 
 beforeEach(() => {
@@ -80,5 +82,125 @@ describe("FormPage y createFormTabItems (E14 · F2)", () => {
     const forbidden = mountForms(formReader, "/org/formularios/nuevo");
     expect(await screen.findByText("No tenés permiso.")).toBeVisible();
     expect(await axe(forbidden.container)).toHaveNoViolations();
+  });
+
+  it("con versión publicada y ambos permisos muestra Respuestas (con cantidad), Tablero y Diseño en ese orden y navega entre rutas (193)", async () => {
+    const published: FormDetailResponse = {
+      ...formDetail,
+      activeVersion: { id: "v-4", number: 4, publishedAtUtc: "2026-10-08T17:20:00Z" },
+    };
+    server.use(
+      http.get("/api/organization/forms/f-visita", () => HttpResponse.json(published)),
+      http.get("/api/organization/forms/f-visita/records/columns", () =>
+        HttpResponse.json({
+          formName: "Visita a cliente",
+          prefix: "VIS",
+          activeVersionNumber: 4,
+          columns: [],
+          versions: [4],
+          searchLabels: [],
+        }),
+      ),
+      http.post("/api/organization/forms/f-visita/records/facets", () =>
+        HttpResponse.json({ total: 1204, dimensions: [] }),
+      ),
+      http.post("/api/organization/forms/f-visita/records/search", () =>
+        HttpResponse.json({ items: [], page: 1, pageSize: 10, totalCount: 1204, totalPages: 121, hasPrevious: false, hasNext: true }),
+      ),
+    );
+
+    const { container, router, user } = mountForms(
+      formsMember(["forms.read", "forms.manage", "formrecords.read"]),
+      "/org/formularios/f-visita",
+    );
+
+    expect(await screen.findByRole("heading", { level: 1, name: "Visita a cliente" })).toBeVisible();
+    await screen.findByRole("tablist", { name: "Vistas del formulario" });
+    await screen.findByRole("tab", { name: "Respuestas 1.204" });
+    const tabs = screen.getAllByRole("tab");
+    expect(tabs.map((tab) => tab.textContent?.trim())).toEqual(["Respuestas 1.204", "Tablero", "Diseño"]);
+    expect(tabs[2]).toHaveAttribute("aria-selected", "true");
+    expect(await axe(container)).toHaveNoViolations();
+
+    await user.click(tabs[0]!);
+    expect(router.state.location.pathname).toBe("/org/formularios/f-visita/respuestas");
+    expect(await screen.findByRole("tab", { name: /Respuestas/, selected: true })).toBeVisible();
+    expect(await axe(container)).toHaveNoViolations();
+
+    await user.click(screen.getByRole("tab", { name: "Tablero" }));
+    expect(router.state.location.pathname).toBe("/org/formularios/f-visita/tablero");
+    expect(await screen.findByRole("tab", { name: "Tablero", selected: true })).toBeVisible();
+    expect(await axe(container)).toHaveNoViolations();
+
+    await user.click(screen.getByRole("tab", { name: "Diseño" }));
+    expect(router.state.location.pathname).toBe("/org/formularios/f-visita");
+  });
+
+  it("respeta las combinaciones de permisos: dos pestañas sin forms.read (barra visible, 193) y sin barra si falta versión publicada o formrecords.read", async () => {
+    const published: FormDetailResponse = {
+      ...formDetail,
+      activeVersion: { id: "v-4", number: 4, publishedAtUtc: "2026-10-08T17:20:00Z" },
+    };
+    server.use(
+      http.get("/api/organization/forms/f-visita", () => HttpResponse.json(published)),
+      http.get("/api/organization/forms/f-visita/records/columns", () =>
+        HttpResponse.json({
+          formName: "Visita a cliente",
+          prefix: "VIS",
+          activeVersionNumber: 4,
+          columns: [],
+          versions: [4],
+          searchLabels: [],
+        }),
+      ),
+      http.post("/api/organization/forms/f-visita/records/facets", () =>
+        HttpResponse.json({ total: 24, dimensions: [] }),
+      ),
+      http.post("/api/organization/forms/f-visita/records/search", () =>
+        HttpResponse.json({ items: [], page: 1, pageSize: 10, totalCount: 24, totalPages: 3, hasPrevious: false, hasNext: true }),
+      ),
+    );
+
+    // 1) formrecords.read sin forms.read: ve «Respuestas» y «Tablero» (con 2 pestañas ya aparece la barra, 193).
+    const recordsOnly = mountForms(formsMember(["formrecords.read"]), "/org/formularios/f-visita/respuestas");
+    expect(await screen.findByRole("heading", { level: 1, name: "Visita a cliente" })).toBeVisible();
+    await screen.findByRole("tab", { name: "Respuestas 24" });
+    expect(screen.getAllByRole("tab").map((tab) => tab.textContent?.trim())).toEqual(["Respuestas 24", "Tablero"]);
+    expect(await axe(recordsOnly.container)).toHaveNoViolations();
+    recordsOnly.unmount();
+
+    // 2) forms.read sin formrecords.read en publicado: solo «Diseño», sin barra; /respuestas da 403.
+    const formsOnly = mountForms(formReader, "/org/formularios/f-visita");
+    expect(await screen.findByRole("heading", { level: 1, name: "Visita a cliente" })).toBeVisible();
+    expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
+    formsOnly.unmount();
+
+    const forbiddenRecords = mountForms(formReader, "/org/formularios/f-visita/respuestas");
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    forbiddenRecords.unmount();
+
+    // 3) borrador sin versión publicada con ambos permisos: solo «Diseño», sin barra.
+    server.use(http.get("/api/organization/forms/f-borrador", () => HttpResponse.json({ ...formDetail, id: "f-borrador", activeVersion: null })));
+    const draftBoth = mountForms(formsMember(["forms.read", "formrecords.read"]), "/org/formularios/f-borrador");
+    expect(await screen.findByRole("heading", { level: 1, name: "Visita a cliente" })).toBeVisible();
+    expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
+    draftBoth.unmount();
+  });
+
+  it("en «Diseño» la cantidad de «Respuestas» es la que vuelve a leer, y la de la lista guardada solo la muestra mientras tanto", async () => {
+    const published: FormDetailResponse = {
+      ...formDetail,
+      activeVersion: { id: "v-4", number: 4, publishedAtUtc: "2026-10-08T17:20:00Z" },
+    };
+    server.use(
+      http.get("/api/organization/forms/f-visita", () => HttpResponse.json(published)),
+      http.post("/api/organization/forms/f-visita/records/facets", () => HttpResponse.json({ total: 25, dimensions: [] })),
+    );
+
+    const { client } = mountForms(formsMember(["forms.read", "forms.manage", "formrecords.read"]), "/org/formularios/f-visita");
+    // La lista que se vio antes guardó 24; desde entonces llegó otra respuesta.
+    client.setQueryData([...formsDefinitionsQueryRoot, "list", {}], { items: [{ id: "f-visita", name: "Visita a cliente", recordCount: 24 }] });
+
+    expect(await screen.findByRole("tab", { name: "Respuestas 25" })).toBeVisible();
   });
 });

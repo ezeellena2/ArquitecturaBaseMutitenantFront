@@ -1,22 +1,151 @@
+import type { QueryClient } from "@tanstack/react-query";
 import type { TFunction } from "i18next";
-import type { ReactNode } from "react";
+import { createElement, type ReactNode } from "react";
+import { NumberText } from "@/shared/ui/format/NumberText";
 import type { PageTab, PageTabs } from "@/shared/ui/Page";
+import { formsDefinitionsQueryRoot } from "../api/forms";
+import { formRecordsByFormQueryRoot } from "../api/records";
+import type {
+  FormDashboardResponse,
+  FormOverviewResponse,
+  FormRecordFacetsResponse,
+  FormRecordFiltersRequest,
+  FormSummaryResponse,
+  PagedResultOfFormRecordRowResponse,
+} from "../api/types";
+import { formDashboardPath, formRecordsPath, formsPath } from "../registration";
 
-export type FormTabKey = "design";
+export type FormTabKey = "records" | "dashboard" | "design";
+
+export interface FormTabsAccess {
+  readonly canReadForms?: boolean;
+  readonly canReadRecords?: boolean;
+  readonly hasPublishedVersion?: boolean;
+  readonly recordCount?: number | null;
+}
 
 export interface FormTabSlots {
-  readonly design: ReactNode;
+  readonly records?: ReactNode;
+  readonly dashboard?: ReactNode;
+  readonly design?: ReactNode;
+}
+
+/** Ruta de cada pestaña de un formulario guardado (E15 F2). */
+export function formTabPath(formId: string, tab: FormTabKey): string {
+  switch (tab) {
+    case "records":
+      return formRecordsPath(formId);
+    case "dashboard":
+      return formDashboardPath(formId);
+    case "design":
+      return `${formsPath}/${encodeURIComponent(formId)}`;
+  }
+}
+
+function isEmptyRecordFilters(filters: FormRecordFiltersRequest | null | undefined): boolean {
+  if (!filters) return true;
+  return (
+    !filters.search &&
+    !filters.companies?.length &&
+    !filters.respondents?.length &&
+    !filters.versions?.length &&
+    !filters.received &&
+    !filters.conditions?.length
+  );
+}
+
+/** Nombre y cantidad de respuestas ya leídos en caché de listados o consultas sin filtro del mismo formulario. */
+export function cachedFormSummary(
+  queryClient: QueryClient,
+  id: string,
+): { name?: string; recordCount?: number | null } {
+  let name: string | undefined;
+  let recordCount: number | null | undefined;
+
+  for (const [, page] of queryClient.getQueriesData<{ items?: readonly FormSummaryResponse[] }>({
+    queryKey: [...formsDefinitionsQueryRoot, "list"],
+  })) {
+    const match = page?.items?.find((item) => item.id === id);
+    if (match) {
+      name ??= match.name;
+      if (match.recordCount != null) recordCount ??= match.recordCount;
+    }
+  }
+
+  for (const [, page] of queryClient.getQueriesData<{ items?: readonly FormOverviewResponse[] }>({
+    queryKey: [...formsDefinitionsQueryRoot, "overview"],
+  })) {
+    const match = page?.items?.find((item) => item.id === id);
+    if (match) {
+      name ??= match.name;
+      recordCount ??= match.recordCount;
+    }
+  }
+
+  if (recordCount == null) {
+    for (const [key, data] of queryClient.getQueriesData<
+      FormRecordFacetsResponse | PagedResultOfFormRecordRowResponse | FormDashboardResponse
+    >({ queryKey: formRecordsByFormQueryRoot(id) })) {
+      const kind = key[3];
+      const req = key[4] as { filters?: FormRecordFiltersRequest | null } | undefined;
+      if (!data || !isEmptyRecordFilters(req?.filters)) continue;
+      if (kind === "facets" && "total" in data) {
+        recordCount = data.total;
+        break;
+      }
+      if (kind === "search" && "totalCount" in data) {
+        recordCount = data.totalCount;
+        break;
+      }
+      if (kind === "dashboard" && "total" in data) {
+        recordCount = data.total;
+        break;
+      }
+    }
+  }
+
+  return { name, recordCount };
 }
 
 /**
- * Las pestañas de un formulario guardado, armadas exclusivamente para `Page tabs` (E14 F2, decisión 193):
- * mientras exista solo «Diseño», `Page` dibuja el contenido sin barra de pestañas; las etapas siguientes
- * suman «Respuestas», «Tablero» y «Para aprobar» acá mismo.
+ * Las pestañas de un formulario guardado, armadas exclusivamente para `Page tabs` (E14 F2 y E15 F2, decisiones 79 y 193):
+ * «Respuestas» (con su cantidad) y «Tablero» van antes de «Diseño» cuando hay `formrecords.read` y versión publicada;
+ * «Diseño» requiere `forms.read`. Con una sola pestaña visible, `Page` dibuja el contenido sin barra; desde dos, aparece.
  */
-export function createFormTabItems(t: TFunction, slots: FormTabSlots): PageTab[] {
-  return [
-    { value: "design", label: t("forms:form.tabs.design"), content: slots.design },
-  ];
+export function createFormTabItems(
+  t: TFunction,
+  slots: FormTabSlots,
+  access: FormTabsAccess = {},
+): PageTab[] {
+  const showRecords = Boolean(access.canReadRecords && access.hasPublishedVersion);
+  const showDesign = access.canReadForms ?? true;
+  const items: PageTab[] = [];
+
+  if (showRecords) {
+    items.push(
+      {
+        value: "records",
+        label: t("forms:form.tabs.records"),
+        count: access.recordCount != null ? createElement(NumberText, { value: access.recordCount }) : undefined,
+        content: slots.records ?? null,
+      },
+      {
+        value: "dashboard",
+        label: t("forms:form.tabs.dashboard"),
+        content: slots.dashboard ?? null,
+      },
+    );
+  }
+
+  if (showDesign) {
+    items.push({
+      value: "design",
+      label: t("forms:form.tabs.design"),
+      content: slots.design ?? null,
+    });
+  }
+
+  return items;
 }
 
 export function createFormTabs(
@@ -24,11 +153,12 @@ export function createFormTabs(
   value: FormTabKey,
   onValueChange: (value: FormTabKey) => void,
   slots: FormTabSlots,
+  access: FormTabsAccess = {},
 ): PageTabs {
   return {
     label: t("forms:form.tabsLabel"),
     value,
     onValueChange: (next) => onValueChange(next as FormTabKey),
-    items: createFormTabItems(t, slots),
+    items: createFormTabItems(t, slots, access),
   };
 }
