@@ -289,6 +289,29 @@ describe("La pantalla completa de una respuesta (E15 · F6 · KAN-362)", () => {
     }
   });
 
+  it("si fallan las columnas, que ordenan ↑ ↓, la respuesta sigue a la vista y el aviso junto a las flechas las vuelve a pedir", async () => {
+    let columnsFail = true;
+    let navigations = 0;
+    setupHandlers({ onNavigation: () => { navigations += 1; } });
+    server.use(http.get(`/api/organization/forms/${formId}/records/columns`, () => columnsFail
+      ? HttpResponse.json({ status: 500, code: "General.Unexpected", detail: "Falló." }, { status: 500 })
+      : HttpResponse.json(columnsResponse)));
+    const { user } = mountForms(reader, fullPath(rec2, "?versions=4"));
+
+    expect(await screen.findByRole("heading", { level: 1, name: "VIS-000126" })).toBeInTheDocument();
+    const notice = await screen.findByRole("alert");
+    expect(notice).toHaveTextContent("No pudimos cargar la anterior y la siguiente.");
+    expect(screen.getByText("Ferretería Rosales")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Respuesta siguiente" })).toHaveAttribute("aria-disabled", "true");
+    expect(navigations).toBe(0);
+
+    columnsFail = false;
+    await user.click(within(notice).getByRole("button", { name: "Reintentar" }));
+    expect(await screen.findByText("2 de 3")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Respuesta siguiente" })).not.toHaveAttribute("aria-disabled");
+  });
+
   it("una respuesta que no existe dice que no la encontramos y vuelve a la planilla", async () => {
     setupHandlers();
     const { user, router } = mountForms(reader, fullPath(recMissing, "?sort=number"));
