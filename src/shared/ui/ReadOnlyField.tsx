@@ -11,7 +11,10 @@ import { ChevronDownIcon } from "./icons";
 /// - `action`: un enlace adentro, a la derecha («Cambiar» la clave).
 /// - `info`: el ⓘ junto al rótulo («Los fija la plataforma.»).
 /// - `muted`: un valor vacío («Sin descripción»), en el gris de un campo vacío.
-export function ReadOnlyField({ label, control = "text", long = false, prefix, action, info, muted = false, children }: {
+/// - `strong`: lo respondido en una respuesta recibida (266, E15): el mismo recuadro gris, con el valor en negro.
+/// - `narrow`: un número o una fecha de una respuesta, angostos (205 y 266).
+export function ReadOnlyField({ label, control = "text", long = false, prefix, action, info, muted = false, strong = false,
+  narrow = false, children }: {
   label: string;
   control?: "text" | "select" | "area";
   long?: boolean;
@@ -19,6 +22,8 @@ export function ReadOnlyField({ label, control = "text", long = false, prefix, a
   action?: ReactNode;
   info?: ReactNode;
   muted?: boolean;
+  strong?: boolean;
+  narrow?: boolean;
   children: ReactNode;
 }) {
   const labelId = useId();
@@ -27,8 +32,10 @@ export function ReadOnlyField({ label, control = "text", long = false, prefix, a
     <span className="inline-flex items-center gap-1 text-[0.78125rem] font-semibold text-[var(--t2)] max-md:text-[0.84375rem] max-md:leading-[normal]">
       <span id={labelId}>{label}</span>{info}
     </span>
-    <div data-slot="read-only-field" className={cn("flex w-full min-w-0 gap-2 rounded-[0.5rem] border border-[var(--borde)] bg-[var(--s2)] px-3 text-[0.8125rem] text-[var(--t2)]",
+    <div data-slot="read-only-field" className={cn("flex w-full min-w-0 gap-2 rounded-[0.5rem] border border-[var(--borde)] bg-[var(--s2)] px-3 text-[0.8125rem]",
+      strong ? "text-[var(--t1)]" : "text-[var(--t2)]",
       "max-md:rounded-[0.75rem] max-md:px-3.5 max-md:text-[1rem]",
+      narrow && "w-42 max-w-full max-md:w-45",
       area ? "min-h-21 items-start py-2 leading-[1.5] max-md:py-3" : "min-h-9 items-center py-1.5 max-md:min-h-12 max-md:py-2.5")}>
       {prefix ? <span className="shrink-0">{prefix}</span> : null}
       <span className={cn("min-w-0 flex-1", area ? "whitespace-pre-wrap" : "wrap-break-word", muted && "text-[var(--t3)]")}>{children}</span>
