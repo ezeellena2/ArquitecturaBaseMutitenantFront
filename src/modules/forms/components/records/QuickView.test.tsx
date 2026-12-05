@@ -13,6 +13,7 @@ import type {
   PagedResultOfFormRecordRowResponse,
   SearchFormRecordsRequest,
 } from "../../api/types";
+import { formRecordDetailQueryKey } from "../../api/records";
 import { clearAllFormRecordStates } from "../../lib/recordFilters";
 import { formsMember, mountForms } from "../../test/support";
 
@@ -522,6 +523,24 @@ describe("La vista rápida de una respuesta (E15 · F5 · KAN-361)", () => {
       await router.navigate(`/org/formularios/${formId}/respuestas?respuesta=columns`);
     });
     expect(await within(await screen.findByRole("dialog", { name: "Respuesta" })).findByText("No encontramos esta respuesta.")).toBeInTheDocument();
+  });
+
+  it("si al volver a leerla responde 404, deja de mostrar lo leído y dice «No encontramos esta respuesta.»", async () => {
+    let gone = false;
+    setupHandlers({ detail: (recordId) => gone && recordId === rec2 ? HttpResponse.json(notFoundBody, { status: 404 }) : detailResponse(recordId) });
+    const { client } = mountForms(reader, `/org/formularios/${formId}/respuestas?respuesta=${rec2}`);
+
+    const read = await screen.findByRole("dialog", { name: "Respuesta VIS-000126" });
+    expect(within(read).getByText("Ferretería Rosales")).toBeInTheDocument();
+
+    gone = true;
+    await act(async () => {
+      await client.refetchQueries({ queryKey: formRecordDetailQueryKey(formId, rec2) });
+    });
+    const notFound = await screen.findByRole("dialog", { name: "Respuesta" });
+    expect(await within(notFound).findByText("No encontramos esta respuesta.")).toBeInTheDocument();
+    expect(within(notFound).queryByText("Ferretería Rosales")).not.toBeInTheDocument();
+    expect(within(notFound).queryByRole("button", { name: "Respuesta siguiente" })).not.toBeInTheDocument();
   });
 
   it("en el teléfono no hay vista rápida: un enlace con ?respuesta= abre la respuesta en su pantalla", async () => {

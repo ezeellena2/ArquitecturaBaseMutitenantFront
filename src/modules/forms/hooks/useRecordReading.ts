@@ -31,6 +31,7 @@ export interface RecordReadingInput {
  * cargó (266) y dónde va con los filtros y el orden de la planilla (la anterior, la siguiente y «2 de 4»), que viajan
  * solo en el cuerpo del pedido, nunca en la dirección.
  * - Lo que llega tarde de otra respuesta no se muestra: el detalle vale solo si es el de `recordId`.
+ * - Un 404 del detalle la da por no encontrada aunque estuviera leída de antes.
  * - Un 403 retira todo, como la planilla: borra lo privado en memoria, saca las consultas del formulario y lo publica.
  * - Si falla dónde va, la respuesta leída queda a la vista: `navigationError` va aparte de `loadError`, con su
  *   `retryNavigation`.
@@ -71,10 +72,13 @@ export function useRecordReading({ scopeKey, formId, recordId, apiSort, apiFilte
 
   const loaded = detailQuery.data;
   const loadedId: unknown = loaded?.id;
-  const detail = recordId && typeof loadedId === "string" && loadedId.toLowerCase() === recordId.toLowerCase() ? loaded : undefined;
+  // Un 404 al volver a leerla la da por faltante aunque haya quedado leída de antes: lo que el servicio ya no devuelve
+  // no sigue a la vista. Un 404 solo de dónde va es otra cosa (`navigationError`) y no la esconde.
+  const missing = isNotFoundError(detailQuery.error);
+  const detail = !missing && recordId && typeof loadedId === "string" && loadedId.toLowerCase() === recordId.toLowerCase() ? loaded : undefined;
   // Lo que no es la respuesta pedida (una dirección escrita a mano que cae en otra ruta, como `?respuesta=columns`) se
   // lee como no encontrada y no queda cargando.
-  const notFound = !detail && (isNotFoundError(detailQuery.error) || loaded !== undefined);
+  const notFound = !detail && (missing || loaded !== undefined);
   const navigation = forbiddenError ? undefined : navigationQuery.data;
 
   return {
