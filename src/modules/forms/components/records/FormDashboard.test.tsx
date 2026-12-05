@@ -212,17 +212,25 @@ describe("El tablero de respuestas (E15 · F8)", () => {
   it("agrupa por semana y por mes: la marca lleva el primer día y el cartel, el rango (205)", async () => {
     const { user } = mountForms(reader, dashboardPath);
     await screen.findByRole("region", { name: "Cuántas llegaron, por día" });
-    const groupBy = screen.getByRole("group", { name: "Agrupar por" });
+    // 262: tres períodos para elegir van en la pieza para elegir, con su botón en la barra de filtros, como «Ordenar por».
+    const groupBy = within(screen.getByRole("search")).getByRole("button", { name: "Agrupar por: Día" });
+    expect(groupBy).toHaveAttribute("aria-haspopup", "listbox");
 
-    await user.click(within(groupBy).getByRole("button", { name: "Semana" }));
+    await user.click(groupBy);
+    const list = await screen.findByRole("listbox", { name: "Agrupar por" });
+    expect(within(list).getAllByRole("option").map((option) => option.textContent)).toEqual(["Día", "Semana", "Mes"]);
+    expect(within(list).getByRole("option", { name: "Día" })).toHaveAttribute("aria-selected", "true");
+    expect(await axe(document.body)).toHaveNoViolations();
+    await user.click(within(list).getByRole("option", { name: "Semana" }));
     const weekly = await screen.findByRole("region", { name: "Cuántas llegaron, por semana" });
     expect(requests.at(-1)).toEqual({ period: "Week" });
-    expect(within(groupBy).getByRole("button", { name: "Semana" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Agrupar por: Semana" })).toBeVisible();
     expect(within(weekly).getAllByRole("listitem")[0]).toHaveAccessibleName("21/09/2026 – 27/09/2026 · 3 respuestas");
     expect(marks(weekly)).toEqual(["21/09/2026", "28/09/2026", "05/10/2026", "12/10/2026"]);
     expect(card("Monto estimado, por semana")).toBeVisible();
 
-    await user.click(within(groupBy).getByRole("button", { name: "Mes" }));
+    await user.click(screen.getByRole("button", { name: "Agrupar por: Semana" }));
+    await user.click(within(await screen.findByRole("listbox", { name: "Agrupar por" })).getByRole("option", { name: "Mes" }));
     const monthly = await screen.findByRole("region", { name: "Cuántas llegaron, por mes" });
     expect(within(monthly).getAllByRole("listitem")[0]).toHaveAccessibleName("01/09/2026 – 30/09/2026 · 4 respuestas");
     expect(marks(monthly)).toEqual(["01/09/2026", "01/10/2026"]);
@@ -345,7 +353,7 @@ describe("El tablero de respuestas (E15 · F8)", () => {
       const { container, user } = mountForms(reader, dashboardPath);
       const received = await screen.findByRole("region", { name: "Cuántas llegaron, por día" });
       expect(screen.getByText("24 respuestas")).toBeVisible();
-      expect(screen.getByRole("group", { name: "Agrupar por" })).toBeVisible();
+      expect(screen.getByRole("button", { name: "Agrupar por: Día" })).toBeVisible();
       expect(screen.queryByRole("region", { name: "Fallas" })).not.toBeInTheDocument();
       const shown = marks(received);
       expect(shown[0]).toBe("26/09/2026");
@@ -358,6 +366,14 @@ describe("El tablero de respuestas (E15 · F8)", () => {
       await user.click(within(sheet).getByRole("menuitem", { name: "Fallas" }));
       expect(await screen.findByRole("region", { name: "Fallas" })).toBeVisible();
       await waitFor(() => expect(saves.at(-1)).toEqual({ hiddenCards: [], countBy: {} }));
+
+      // La lista de períodos ocupa la pantalla, con su nombre arriba.
+      await user.click(screen.getByRole("button", { name: "Agrupar por: Día" }));
+      const periods = await screen.findByRole("dialog", { name: "Agrupar por" });
+      expect(await axe(periods)).toHaveNoViolations();
+      await user.click(within(periods).getByRole("option", { name: "Mes" }));
+      expect(await screen.findByRole("region", { name: "Cuántas llegaron, por mes" })).toBeVisible();
+      expect(requests.at(-1)).toEqual({ period: "Month" });
     } finally {
       restore();
     }

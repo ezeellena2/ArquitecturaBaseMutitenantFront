@@ -142,6 +142,7 @@
     "addChart": "Add chart",
     "reset": "Back to automatic",
     "groupBy": "Group by",
+    "groupByValue": "Group by: {{period}}",
     "periods": {
       "Day": "Day",
       "Week": "Week",
