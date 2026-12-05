@@ -17,6 +17,7 @@ import { fixtureChecks } from "./test-e2e-real-whatsapp-ipc.mjs";
 import { runAssistantRealE2E } from "./test-e2e-real-assistant.mjs";
 import { runActionsRealE2E } from "./test-e2e-real-acciones.mjs";
 import { runFormsRealE2E } from "./test-e2e-real-forms.mjs";
+import { runFormulariosRealE2E } from "./test-e2e-real-formularios.mjs";
 import { acceptAssistantNoticeFromHome } from "./assistant-real-ui.mjs";
 import { completeOperatorFactor } from "./platform-factor-real.mjs";
 import { etapa9Cases } from "./test-e2e-real-e9.mjs";
@@ -2630,6 +2631,12 @@ test("Acciones del asistente en 1440 y 390: «Invitar usuario» desde una propue
 // de «Cómo se cierra» de la de la E13, con Formularios prendido por Plataforma en una organización nueva del entorno aislado.
 test("Catálogos de la E12 y sus campos de la E13 en 1440: a mano, carga de una vez, miembros, contactos, volumen con EXPLAIN, campos importados y exportados, el CUIT en WhatsApp y una zona dada de baja", { timeout: 2_400_000 }, async () => {
   await runFormsRealE2E({ build: false });
+});
+
+// E14 · Formularios (verificación): los casos de la fila «E2E real y recorrido» de la §10 de su plan, con el canal de prueba de
+// WhatsApp (sin Meta), una cuenta en inglés y la vista oficial simulada. Meta real va a mano (I1 de la etapa 10).
+test("Formularios de la E14 en 1440: siete tipos, publicar, una cuenta en inglés, responder y recargar, un catálogo de varias, una opción dada de baja, la red cortada al publicar y la vista oficial", { timeout: 1_800_000 }, async () => {
+  await runFormulariosRealE2E({ build: false });
 });
 
 test("WhatsApp real en 1440 y 390: OTP, recuperación humana, enlaces y baja", { timeout: 1_920_000 }, async (t) => {
