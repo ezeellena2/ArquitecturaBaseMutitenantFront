@@ -2,8 +2,19 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { formulariosPhones, questionTypeLabels } from "./recorrido-usuario-formularios.mjs";
 import {
-  e2eForm, englishFlowTexts, formulariosDependencies, formulariosE2ECases, formulariosE2ESteps, runFormulariosRealE2E, validateFormulariosCases,
+  e2eForm, englishFlowTexts, flowIdentifiesForm, formulariosDependencies, formulariosE2ECases, formulariosE2ESteps, runFormulariosRealE2E,
+  validateFormulariosCases,
 } from "./test-e2e-real-formularios.mjs";
+
+// §6.4: con el id de Meta el formulario sale por flow_id y sin nombre (el canal de prueba siempre devuelve un id); sin id, por
+// el nombre de la publicación. FOR-02 leía flowName como si siempre viniera.
+test("el formulario que sale se reconoce por su id de Meta sin nombre o, sin id, por el nombre publicado", () => {
+  assert.equal(flowIdentifiesForm({ flowId: "1234567890", flowName: null }, "Visita a cliente"), true);
+  assert.equal(flowIdentifiesForm({ flowId: null, flowName: "Visita a cliente · v1 · ab63a1f9" }, "Visita a cliente"), true);
+  assert.equal(flowIdentifiesForm({ flowId: "1234567890", flowName: "Visita a cliente · v1" }, "Visita a cliente"), false);
+  assert.equal(flowIdentifiesForm({ flowId: null, flowName: "Otro · v1" }, "Visita a cliente"), false);
+  assert.equal(flowIdentifiesForm({ flowId: "", flowName: null }, "Visita a cliente"), false);
+});
 
 test("el E2E de Formularios tiene los casos de la fila «E2E real y recorrido» de la §10 de la E14, en orden, y un paso por caso", () => {
   assert.deepEqual(formulariosE2ECases.map(([id]) => id), ["FOR-01", "FOR-02", "FOR-03", "FOR-04", "FOR-05", "FOR-06", "FOR-07"]);

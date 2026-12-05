@@ -74,6 +74,15 @@ export const englishFlowTexts = Object.freeze({
 });
 
 /**
+ * Cómo identifica WhatsApp el formulario que sale (§6.4, WhatsAppFlowSessionBuilder): con el id de Meta va por `flow_id` y sin
+ * nombre; sin id, por el nombre de la publicación, que empieza con el del formulario. Dice si el envío nombra ese formulario así.
+ */
+export function flowIdentifiesForm(flow, formName) {
+  if (typeof flow?.flowId === "string" && flow.flowId.trim() !== "") return flow.flowName === null || flow.flowName === undefined;
+  return typeof flow?.flowName === "string" && flow.flowName.startsWith(formName);
+}
+
+/**
  * La cuenta de quien recibe, en inglés: se registra con su WhatsApp (OTP del control) en un navegador aparte y guarda «English»
  * en «Tus datos» (PUT /api/me con su versión). Así el chat de Clientes de ese número propone y manda en inglés.
  */
@@ -184,7 +193,7 @@ export function formulariosE2ESteps({ page, browser, env, org, tag }) {
       assert.equal(flow.data.sys_num_2, englishFlowTexts.numberHelp);
       assert.equal(flow.data.sys_multi_2, englishFlowTexts.chooseUpTo(2));
       assert.deepEqual(flow.data.sys_yes_no, englishFlowTexts.yesNo);
-      assert.ok(flow.flowName.startsWith(current.name), "El formulario que llega es el publicado, con su nombre en castellano.");
+      assert.ok(flowIdentifiesForm(flow, current.name), `El formulario sale por su id de Meta o por el nombre publicado: ${JSON.stringify({ flowId: flow.flowId, flowName: flow.flowName })}.`);
       await chatLog(page).getByRole("group", { name: `Formulario: ${current.name}`, exact: true }).first().waitFor();
       return `La cuenta en inglés recibió «${englishFlowTexts.message(current.name)}» con «${englishFlowTexts.cta}», «${englishFlowTexts.numberHelp}», «${englishFlowTexts.chooseUpTo(2)}» y Yes/No; el formulario, el publicado en castellano.`;
     },
