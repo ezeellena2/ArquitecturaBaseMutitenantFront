@@ -202,6 +202,7 @@ const breakdownRowSchema: z.ZodType<FormDashboardBreakdownRowResponse> = z.stric
   share: z.number().nullable().optional(),
   sums: z.record(z.string(), z.string()),
   sumShares: z.record(z.string(), z.number().nullable()),
+  kind: respondentKindSchema.nullable().optional(),
 });
 
 const dashboardSchema: z.ZodType<FormDashboardResponse> = z.strictObject({
