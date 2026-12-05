@@ -1,9 +1,11 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import { asPhone, cardData } from "@/test/utils/phone";
+import { clearAccessError } from "@/shared/api/accessErrorStore";
 import { server } from "@/test/mocks/server";
+import { formRecordsByFormQueryRoot } from "../api/records";
 import type {
   FormDetailResponse,
   FormRecordColumnsResponse,
@@ -360,5 +362,57 @@ describe("FormRecordsPage (E15 · F3)", () => {
     } finally {
       restore();
     }
+  });
+
+  it("al pasar a otro formulario en la misma ruta arranca de cero, sin la búsqueda que esperaba del anterior", async () => {
+    const otherId = "f-otro";
+    const ownSearches: SearchFormRecordsRequest[] = [];
+    const otherSearches: SearchFormRecordsRequest[] = [];
+    server.use(
+      http.post(`/api/organization/forms/${formId}/records/search`, async ({ request }) => {
+        ownSearches.push((await request.json()) as SearchFormRecordsRequest);
+        return HttpResponse.json(makeRows(true));
+      }),
+      http.get(`/api/organization/forms/${otherId}/records/columns`, () => HttpResponse.json({ ...columnsResponse, formName: "Pedir repuesto" })),
+      http.post(`/api/organization/forms/${otherId}/records/facets`, () => HttpResponse.json({ total: 0, dimensions: [] })),
+      http.post(`/api/organization/forms/${otherId}/records/search`, async ({ request }) => {
+        otherSearches.push((await request.json()) as SearchFormRecordsRequest);
+        return HttpResponse.json({ items: [], page: 1, pageSize: 10, totalCount: 0, totalPages: 0, hasPrevious: false, hasNext: false });
+      }),
+    );
+
+    const { router, user } = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
+    expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
+    await user.type(screen.getByRole("searchbox", { name: "Buscar en textos largos" }), "compresor secreto");
+    await waitFor(() => expect(ownSearches.at(-1)?.filters?.search).toBe("compresor secreto"));
+
+    await act(() => router.navigate(`/org/formularios/${otherId}/respuestas`));
+    expect(await screen.findByRole("heading", { level: 1, name: "Pedir repuesto" })).toBeVisible();
+    await waitFor(() => expect(otherSearches.length).toBeGreaterThan(0));
+    expect(otherSearches.map((body) => body.filters?.search)).not.toContain("compresor secreto");
+  });
+
+  it("ante un 403 que cambia la pantalla entera retira lo privado y las filas guardadas del formulario", async () => {
+    let forbidden = false;
+    server.use(
+      http.post(`/api/organization/forms/${formId}/records/search`, () => forbidden
+        ? HttpResponse.json({ status: 403, code: "Authorization.Forbidden", title: "Prohibido", detail: "No tenés permiso." }, { status: 403 })
+        : HttpResponse.json(makeRows(true))),
+    );
+
+    const { client, user } = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
+    expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
+    await user.type(screen.getByRole("searchbox", { name: "Buscar en textos largos" }), "compresor secreto");
+    await waitFor(() => expect(screen.getByRole("searchbox", { name: "Buscar en textos largos" })).toHaveValue("compresor secreto"));
+
+    forbidden = true;
+    await user.click(screen.getByRole("button", { name: "Cliente" }));
+    expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+    expect(client.getQueryCache().findAll({ queryKey: formRecordsByFormQueryRoot(formId) })).toEqual([]);
+
+    // Con el permiso de vuelta, la planilla arranca sin la búsqueda privada de antes del 403.
+    forbidden = false;
+    act(() => clearAccessError());
+    expect(await screen.findByRole("searchbox", { name: "Buscar en textos largos" })).toHaveValue("");
   });
 });
