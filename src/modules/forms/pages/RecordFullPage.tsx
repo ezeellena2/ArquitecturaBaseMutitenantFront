@@ -84,7 +84,8 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
     recordId,
     apiSort,
     apiFilters: directEntry ? publicFilters : view.apiFilters,
-    navigationReady: columnsQuery.isSuccess,
+    // Alcanzan las columnas ya leídas: una relectura de fondo que falla no apaga ↑ ↓.
+    navigationReady: columnsQuery.data !== undefined,
   });
   const { detail, navigation } = reading;
 
@@ -139,8 +140,12 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   const conversation = chatHref
     ? <Button variant="outline" asChild className={phone ? "ml-auto h-10" : undefined}><Link to={chatHref}>{t("forms:recordDetail.openConversation")}</Link></Button>
     : null;
+  // Sin las columnas no se puede ubicar la respuesta: el aviso de ↑ ↓ las vuelve a pedir. Un 403 o un 404 ya cambiaron la
+  // pantalla más arriba.
+  const columnsError = detail && columnsQuery.data === undefined ? columnsQuery.error : null;
   const arrows = <>
-    {reading.navigationError ? <RecordNavError error={reading.navigationError} onRetry={reading.retryNavigation} /> : null}
+    {columnsError ? <RecordNavError error={columnsError} onRetry={() => { void columnsQuery.refetch(); }} />
+      : reading.navigationError ? <RecordNavError error={reading.navigationError} onRetry={reading.retryNavigation} /> : null}
     <RecordNavButtons previousId={reading.previousId} nextId={reading.nextId} onSelect={goTo} touch={phone} />
   </>;
 
