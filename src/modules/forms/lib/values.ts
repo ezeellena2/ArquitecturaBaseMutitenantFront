@@ -158,17 +158,18 @@ export function formatRecordCell(
   format: FormatState,
   t: TFunction,
 ): ReactNode {
-  if (column.catalogField) {
-    return formatSubcolumnCell(row, column, format);
-  }
-
   if (!Object.hasOwn(row.values, column.fieldId)) {
     return createElement(EmptyValue);
   }
 
+  // Una subcolumna «pregunta · campo» de una pregunta que quedó vacía dice lo mismo que su pregunta.
   const value = row.values[column.fieldId];
   if (value == null) {
     return createElement("span", { className: "text-[var(--t3)]" }, t("forms:records.unanswered"));
+  }
+
+  if (column.catalogField) {
+    return formatSubcolumnCell(row, column, format);
   }
 
   if ("text" in value) {
