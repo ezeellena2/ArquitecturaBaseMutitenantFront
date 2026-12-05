@@ -6,7 +6,7 @@ import { useController, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { ApiError } from "@/shared/api/ApiError";
-import { actionErrorMessage } from "@/shared/api/errorMessage";
+import { apiErrorMessage, isPermissionLossError } from "@/shared/api/errorMessage";
 import { applyApiErrorToForm } from "@/shared/api/formErrors";
 import { validationConstraints } from "@/shared/api/generated/validation";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
@@ -228,7 +228,7 @@ export function SendFormDialog({
   const [unresolvedAttempt, setUnresolvedAttempt] = useState(false);
   const [recheckingAfterCut, setRecheckingAfterCut] = useState(false);
   const [windowClosedDuringOpen, setWindowClosedDuringOpen] = useState(false);
-  const [unavailableFormName, setUnavailableFormName] = useState<string | null>(null);
+  const [unavailable, setUnavailable] = useState<{ definitionId: string; versionId: string; name: string } | null>(null);
   const [rejectedProblem, setRejectedProblem] = useState<WhatsAppFormOfferProblemResponse | null>(null);
   const [confirmingLeave, setConfirmingLeave] = useState(false);
 
@@ -236,6 +236,14 @@ export function SendFormDialog({
 
   const options = useResourceOptions(sendableFormOptions(scope, row.id));
   const selected = options.knownItems.find((item) => item.definitionId === definition.field.value);
+  // Un formulario que dejó de estar disponible vuelve a poder mandarse si la lista releída trae otra versión vigente (se
+  // publicó de nuevo con el diálogo abierto): se manda esa, la que dice «Versión».
+  const unavailableFormName =
+    unavailable
+    && unavailable.definitionId === definition.field.value
+    && (selected?.versionId ?? unavailable.versionId) === unavailable.versionId
+      ? unavailable.name
+      : null;
 
   const { failure, clear, fail, close, closeSucceeded } = useDialogFailure(
     () => onClose(),
@@ -285,7 +293,7 @@ export function SendFormDialog({
       return;
     }
     if (error.code === "WhatsApp.Chat.FormUnavailable") {
-      setUnavailableFormName(selected?.name ?? "");
+      if (selected) setUnavailable({ definitionId: selected.definitionId, versionId: selected.versionId, name: selected.name });
       void options.refetch();
       return;
     }
@@ -294,6 +302,9 @@ export function SendFormDialog({
       return;
     }
     if (applyApiErrorToForm(error, form.setError, serverFields)) return;
+    // Con `handlesError` el aviso global no corre: la pérdida de permiso vuelve a leer la pantalla acá, y todo error se dice
+    // abajo, en el diálogo (red, 5xx y 429 también).
+    if (isPermissionLossError(error)) void queryClient.invalidateQueries();
     fail(error);
   }
 
@@ -325,7 +336,7 @@ export function SendFormDialog({
     if (definitionId === definition.field.value) return;
     definition.field.onChange(definitionId);
     form.clearErrors("definitionId");
-    setUnavailableFormName(null);
+    setUnavailable(null);
     setRejectedProblem(null);
     setUnresolvedAttempt(false);
     clear();
@@ -494,7 +505,7 @@ export function SendFormDialog({
             ) : null}
 
             <div className="empty:hidden">
-              <FormError message={actionErrorMessage(failure, t)} />
+              <FormError message={failure === undefined ? null : apiErrorMessage(failure, t)} />
             </div>
           </DialogBody>
           <DialogFooter>
