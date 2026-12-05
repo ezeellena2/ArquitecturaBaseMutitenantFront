@@ -236,7 +236,7 @@ async function runSecurityCases(h, selected) {
       requireExclusivePlatformActor(await read(h, page, "/api/me"), ["platform.audit.read"]); await leave();
       // «Administrar cuentas» ya no sirve: incluye «Ver cuentas» (260). «Administrar operadores» no abre ninguna pantalla.
       const screenlessMe = await login(screenless.email); requireExclusivePlatformActor(screenlessMe, ["platform.operators.manage"]);
-      await page.goto(url("/plataforma")); await page.getByRole("heading", { name: "No tenés permiso para ver esta página", exact: true }).waitFor();
+      await page.goto(url("/plataforma")); await page.getByRole("status").filter({ hasText: "No tenés permiso." }).waitFor();
       assert.equal(new URL(page.url()).pathname, "/plataforma");
       requireExclusivePlatformActor(await read(h, page, "/api/me"), ["platform.operators.manage"]);
       assert.equal(await page.locator('a[href="/plataforma/cuentas"], a[href="/plataforma/organizaciones"], a[href="/plataforma/auditoria"], a[href="/plataforma/recuperaciones"], a[href="/plataforma/legales"], a[href="/plataforma/configuracion"]').filter({ visible: true }).count(), 0);

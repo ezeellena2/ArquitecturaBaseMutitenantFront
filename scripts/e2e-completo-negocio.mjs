@@ -512,7 +512,7 @@ export async function runBusinessAccessRepairCases(h) {
       await clickForResponse(page, page.getByRole("dialog").getByRole("button", { name: "Dar de baja", exact: true }), `/api/roles/${disposable.id}`, "DELETE", 204);
       await requireProblem(await h.api(page, `/api/roles/${disposable.id}`), 404, "Roles.Role.NotFound"); return "Rol propio sin personas inactivado por UI204 y lectura404.";
     });
-    await run("31", ["24"], async () => { await as(partialEmail); await requireProblem(await h.api(page, "/api/organization/audit"), 403); await requireProblem(await h.api(page, "/api/organization/audit/actors/paged"), 403); await page.goto(new URL("/org/auditoria", h.base).href); await page.getByRole("heading", { name: "No tenés permiso para ver esta página", exact: true }).waitFor(); return "Miembro propio sin audit.read no obtuvo eventos, actores ni pantalla privada."; });
+    await run("31", ["24"], async () => { await as(partialEmail); await requireProblem(await h.api(page, "/api/organization/audit"), 403); await requireProblem(await h.api(page, "/api/organization/audit/actors/paged"), 403); await page.goto(new URL("/org/auditoria", h.base).href); await page.getByRole("status").filter({ hasText: "No tenés permiso." }).waitFor(); return "Miembro propio sin audit.read no obtuvo eventos, actores ni pantalla privada."; });
     await run("38", ["31"], async () => {
       await as(owner.email); const cachedRole = await createReadRole(h, page, `Lectura Roles reparación ${tag}`, "Ver roles"); const email = `e2e-repara-cache-${tag}@example.test`; const cachedMember = await invite(h, page, email, { roleName: cachedRole.name });
       await leave(); live = await h.newPage(); capturePage = live; const logged = await h.login(live, email, "business"); currentEmail = email; requireOrganizationPermissions(logged, ["roles.read"]);
@@ -746,7 +746,7 @@ export async function runBusinessCases(h) {
     await page.getByRole("heading", { name: "Tus empresas", exact: true }).waitFor();
     await requireProblem(await h.api(page, "/api/users/paged"), 403);
     await page.goto(new URL("/org/usuarios", h.base).href);
-    await page.getByRole("heading", { name: "No tenés permiso para ver esta página", exact: true }).waitFor();
+    await page.getByRole("status").filter({ hasText: "No tenés permiso." }).waitFor();
     return "El miembro sin permisos ve su Inicio y la ruta/API Usuarios rechazan el acceso.";
   });
   await run("36", ["07", "01"], async () => {
@@ -754,7 +754,7 @@ export async function runBusinessCases(h) {
     await requireProblem(await h.api(page, `/api/companies/${companyA.id}`), 403, "Http.Forbidden");
     await requireProblem(await h.api(page, `/api/companies/${companyA.id}/members/paged`), 403, "Http.Forbidden");
     await page.goto(new URL(`/org/empresas/${companyA.id}`, h.base).href);
-    await page.getByRole("heading", { name: "No tenés permiso para ver esta página", exact: true }).waitFor();
+    await page.getByRole("status").filter({ hasText: "No tenés permiso." }).waitFor();
     assert.equal(await page.getByRole("heading", { name: a.companyName, exact: true }).count(), 0);
     for (const name of ["Editar empresa", "Agregar miembro", "Más acciones"]) assert.equal(await page.getByRole("button", { name, exact: true }).count(), 0);
     return "La empresa existe en A, pero su miembro sin permisos recibió403 en ambas APIs y Sin permiso en la ficha, sin datos ni acciones.";
@@ -1078,7 +1078,7 @@ export async function runBusinessCases(h) {
     await requireProblem(await h.api(page, "/api/organization/audit"), 403);
     await requireProblem(await h.api(page, "/api/organization/audit/actors/paged"), 403);
     await page.goto(new URL("/org/auditoria", h.base).href);
-    await page.getByRole("heading", { name: "No tenés permiso para ver esta página", exact: true }).waitFor();
+    await page.getByRole("status").filter({ hasText: "No tenés permiso." }).waitFor();
     return "Ni eventos ni selector de actores se obtuvieron sin audit.read; URL mostró permiso denegado.";
   });
   await run("38", ["17", "31", "37"], async () => {

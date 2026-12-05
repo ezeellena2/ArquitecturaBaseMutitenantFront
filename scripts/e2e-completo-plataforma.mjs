@@ -69,7 +69,7 @@ const platformRepairPlan = [
 
 export const platformDefinitions = [
   definition(1, reduced, "Ingresar y consultar Organizaciones sin controles de gestión", "/plataforma/organizaciones", "Sólo tiene platform.tenants.read, ve Organizaciones y no puede crear ni administrar.", true),
-  ...deniedPages.map(([number, title, route]) => definition(number, reduced, `Abrir ${title} por su URL`, route, "La pantalla dice «No tenés permiso para ver esta página».", true)),
+  ...deniedPages.map(([number, title, route]) => definition(number, reduced, `Abrir ${title} por su URL`, route, "La pantalla dice «No tenés permiso.».", true)),
   definition(7, reduced, "Consultar por API áreas sin permiso", "/api/platform/*", "Cuentas, configuración, auditoría, recuperaciones y legales responden 403 con code y traceId.", true),
   definition(8, "Persona nueva", "Registrarse por UI para probar estados de cuenta", "/registro", "Cuenta sintética real creada por UI y acceso Personal cerrado antes de continuar."),
   definition(9, "Dueño nuevo", "Crear organización por UI para probar su suspensión", "/registro/empresa", "Organización sintética creada por UI, con empresa y Dueño."),
@@ -576,7 +576,7 @@ export async function runPlatformCases(h) {
     });
     for (const [number, title, route] of deniedPages) await record(number, page, async () => {
       await page.goto(url(route));
-      await page.getByRole("heading", { name: "No tenés permiso para ver esta página", exact: true }).waitFor();
+      await page.getByRole("status").filter({ hasText: "No tenés permiso." }).waitFor();
       return `${title} por URL directa muestra el rechazo de permiso.`;
     }, [1]);
     await record(7, page, async () => {

@@ -201,7 +201,8 @@ export async function runModuleDependency(h, outcomes, id, dependencies, getPage
 
 const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jh5kAAAAASUVORK5CYII=", "base64");
 const heading = (page, name) => page.getByRole("heading", { name, exact: true }).waitFor();
-const forbidden = "No tenés permiso para ver esta página";
+// Decisión 290 (KAN-328): sin el permiso, «No tenés permiso.» dentro de la pantalla.
+const forbidden = (page) => page.getByRole("status").filter({ hasText: "No tenés permiso." }).waitFor();
 const notFound = "No encontramos esta página";
 const noPermission = ["Http.Forbidden"];
 const privateMissing = ["Assistant.Conversation.NotFound", "Assistant.Attachment.NotFound"];
@@ -356,7 +357,7 @@ export async function runModuleCases(h) {
       assert.deepEqual(member.effectivePermissions.organization, []);
       assert.equal(member.features.includes("assistant"), true);
       await requireModuleProblem(await h.api(page, "/api/organization/assistant"), 403, noPermission);
-      await page.goto(new URL("/org/asistente", h.base).href); await heading(page, forbidden);
+      await page.goto(new URL("/org/asistente", h.base).href); await forbidden(page);
       assert.equal(await page.getByRole("textbox", { name: "Tu consulta", exact: true }).count(), 0);
       await assertViewport(page);
       return "Con el módulo habilitado, el miembro sin roles recibió 403 y una pantalla Sin permiso sin compositor.";
@@ -364,7 +365,7 @@ export async function runModuleCases(h) {
     for (const [id, suffix] of [["19", "configuracion"], ["20", "uso"]]) await run(id, ["18"], async () => {
       const endpoint = suffix === "uso" ? "usage" : "settings";
       await requireModuleProblem(await h.api(page, "/api/organization/assistant/" + endpoint), 403, noPermission);
-      await page.goto(new URL("/org/asistente/" + suffix, h.base).href); await heading(page, forbidden);
+      await page.goto(new URL("/org/asistente/" + suffix, h.base).href); await forbidden(page);
       await assertViewport(page);
       return "La pantalla y su API denegaron el permiso de administración sin exponer datos.";
     });
@@ -425,7 +426,7 @@ export async function runModuleCases(h) {
       const areas = [["chats", "customers/conversations"], ["contactos", "contacts"], ["difusiones", "broadcasts"], ["numeros", "numbers"], ["bot", "numbers"], ["equipos", "teams"], ["plantillas", "templates"]];
       for (const [route, endpoint] of areas) {
         await requireModuleProblem(await h.api(page, "/api/organization/whatsapp/" + endpoint), 403, noPermission);
-        await page.goto(new URL("/org/whatsapp/" + route, h.base).href); await heading(page, forbidden);
+        await page.goto(new URL("/org/whatsapp/" + route, h.base).href); await forbidden(page);
       }
       await requireModuleProblem(await h.api(page, "/api/organization/whatsapp/internal/conversations"), 403, noPermission);
       await assertViewport(page);

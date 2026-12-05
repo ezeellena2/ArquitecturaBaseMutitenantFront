@@ -1176,7 +1176,8 @@ test("registro real y puerta empresa usan un PostgreSQL aislado, front, Api y pi
             assert.equal(await reduced.getByRole("button", { name: "Suspender", exact: true }).count(), 0);
             assert.equal(await reduced.getByRole("tab", { name: "Dominio verificado", exact: true }).count(), 0);
             await reduced.goto(new URL("/plataforma/configuracion", baseUrl).href);
-            await reduced.getByRole("heading", { name: "No tenés permiso para ver esta página", exact: true }).waitFor();
+            // Decisión 290 (KAN-328): sin el permiso, «No tenés permiso.» dentro de la pantalla, en su propia URL.
+            await reduced.getByRole("status").getByText("No tenés permiso.", { exact: true }).waitFor();
           } finally { await reducedContext.close(); }
         }],
         ["A1: operador probado en ambas puertas sale del lado público y conserva Plataforma", async (platformPage, setStage) => {
@@ -1877,11 +1878,12 @@ test("registro real y puerta empresa usan un PostgreSQL aislado, front, Api y pi
               await recipientPage.getByRole("heading", { name: "Te sumás a Empresa E2E", exact: true }).waitFor({ timeout: 15_000 });
               await recipientPage.getByText(`La invitación es para ${email}.`, { exact: true }).waitFor();
               assert.equal(new URL(recipientPage.url()).hash, "", "El fragmento secreto debe retirarse de la URL.");
-              // Tablero Invitacion: la empresa y los roles elegidos al invitar, y quién invita con su rol.
+              // Tablero Invitacion: la empresa, los roles elegidos y la fecha de envío; quién invita lleva solo su rol (KAN-329).
               const offered = recipientPage.locator("dl");
               await offered.getByText(e2eCompanyName, { exact: true }).waitFor();
               await offered.getByText("Dueño, Administrador", { exact: true }).waitFor();
-              await recipientPage.getByText(/^Dueño · /).waitFor();
+              await offered.getByText("Enviada", { exact: true }).waitFor();
+              await recipientPage.getByText(/ te invitó$/).locator("..").getByText("Dueño", { exact: true }).waitFor();
 
               if (existingAccount) {
                 setStage("ingresa la cuenta existente sin crear Personal");
@@ -1972,7 +1974,7 @@ test("registro real y puerta empresa usan un PostgreSQL aislado, front, Api y pi
             const companyMembers = companyAdminPage.getByRole("table");
             await companyMembers.waitFor();
             await companyMembers.getByRole("row").filter({ hasText: companyAdminEmail }).getByText("Administrador", { exact: true }).waitFor();
-            assert.equal(await companyAdminPage.getByRole("heading", { name: "No tenés permiso para ver esta página" }).count(), 0);
+            assert.equal(await companyAdminPage.getByText("No tenés permiso.", { exact: true }).count(), 0);
 
             setStage("busca un miembro y filtra los miembros por estado");
             const membersRead = (check) => companyAdminPage.waitForResponse((response) => {
