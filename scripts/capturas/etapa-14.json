@@ -4515,13 +4515,13 @@
           {
             "type": "fill",
             "role": "textbox",
-            "name": "Botón final",
+            "name": "Texto del botón final",
             "value": "Enviar visita",
             "exact": true
           }
         ],
         "readySelector": "main",
-        "readyText": "Guardar borrador",
+        "readyText": "Guardar cambios",
         "responses": [
           {
             "method": "GET",
@@ -13440,7 +13440,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Ver vista oficial de WhatsApp",
+            "name": "Ver vista oficial",
             "exact": true
           }
         ],
@@ -13839,7 +13839,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Ver vista oficial de WhatsApp",
+            "name": "Ver vista oficial",
             "exact": true
           }
         ],
@@ -14246,12 +14246,12 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Ver vista oficial de WhatsApp",
+            "name": "Ver vista oficial",
             "exact": true
           }
         ],
         "readySelector": "[role=\"dialog\"]",
-        "readyText": "Reintentar",
+        "readyText": "Cargarla de nuevo",
         "responses": [
           {
             "method": "GET",
@@ -14664,7 +14664,7 @@
           {
             "type": "click",
             "role": "menuitem",
-            "name": "Ver vista oficial de WhatsApp",
+            "name": "Ver vista oficial",
             "exact": true
           }
         ],
@@ -15070,7 +15070,7 @@
           {
             "type": "click",
             "role": "menuitem",
-            "name": "Ver vista oficial de WhatsApp",
+            "name": "Ver vista oficial",
             "exact": true
           }
         ],
@@ -15476,7 +15476,7 @@
           {
             "type": "click",
             "role": "menuitem",
-            "name": "Ver vista oficial de WhatsApp",
+            "name": "Ver vista oficial",
             "exact": true
           }
         ],
@@ -15890,7 +15890,7 @@
           {
             "type": "click",
             "role": "menuitem",
-            "name": "Ver vista oficial de WhatsApp",
+            "name": "Ver vista oficial",
             "exact": true
           }
         ],
@@ -16304,12 +16304,12 @@
           {
             "type": "click",
             "role": "menuitem",
-            "name": "Ver vista oficial de WhatsApp",
+            "name": "Ver vista oficial",
             "exact": true
           }
         ],
         "readySelector": "[role=\"dialog\"]",
-        "readyText": "Reintentar",
+        "readyText": "Cargarla de nuevo",
         "responses": [
           {
             "method": "GET",
@@ -16722,12 +16722,12 @@
           {
             "type": "click",
             "role": "menuitem",
-            "name": "Ver vista oficial de WhatsApp",
+            "name": "Ver vista oficial",
             "exact": true
           }
         ],
         "readySelector": "[role=\"dialog\"]",
-        "readyText": "Reintentar",
+        "readyText": "Cargarla de nuevo",
         "responses": [
           {
             "method": "GET",
