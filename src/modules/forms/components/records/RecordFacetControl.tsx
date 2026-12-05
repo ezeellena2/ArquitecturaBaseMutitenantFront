@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { validationConstraints } from "@/shared/api/generated/validation";
 import { NumberAmbiguousError } from "@/shared/format/parsers";
@@ -342,8 +342,7 @@ function DecimalRangeFilter({
   const toId = useId();
   const alertId = useId();
 
-  const existingGte = view.conditions.find((c) => c.fieldId === column.fieldId && c.operator === "gte")?.values?.[0] ?? null;
-  const existingLte = view.conditions.find((c) => c.fieldId === column.fieldId && c.operator === "lte")?.values?.[0] ?? null;
+  const { existingGte, existingLte } = rangeBounds(view, column.fieldId);
 
   const [fromDraft, setFromDraft] = useState<string | null>(null);
   const [toDraft, setToDraft] = useState<string | null>(null);
@@ -369,10 +368,7 @@ function DecimalRangeFilter({
     if (nextFrom !== null && nextTo !== null && compareCanonicalDecimals(nextFrom, nextTo) > 0) {
       return;
     }
-    const nextConditions: FormRecordConditionInput[] = [];
-    if (nextFrom !== null) nextConditions.push({ fieldId: column.fieldId, operator: "gte", values: [nextFrom] });
-    if (nextTo !== null) nextConditions.push({ fieldId: column.fieldId, operator: "lte", values: [nextTo] });
-    view.setFieldConditions(column.fieldId, nextConditions);
+    view.setFieldConditions(column.fieldId, rangeConditions(column.fieldId, nextFrom, nextTo));
   }
 
   function handleFromChange(raw: string) {
@@ -414,57 +410,46 @@ function DecimalRangeFilter({
         : null;
 
   return (
-    // «Desde» y «Hasta» se repiten en cada pregunta (en el teléfono van apiladas): el grupo lleva el nombre de la suya.
-    <div role="group" aria-labelledby={`${fromId}-title`} className={cn("flex flex-col", phone ? "gap-2 pt-5" : "gap-2")}>
-      <span id={`${fromId}-title`} className={cn("text-[0.8125rem] font-semibold", phone ? "px-4 text-[var(--t3)]" : "text-[var(--t1)]")}>
-        {label}
-      </span>
-      <div className={cn("grid grid-cols-2", phone ? "gap-3 px-4" : "gap-2")}>
-        <div className="flex flex-col gap-1">
-          <label htmlFor={fromId} className="text-[0.8125rem] text-[var(--t2)]">
-            {t("forms:records.filters.from")}
-          </label>
-          <Input
-            id={fromId}
-            type="text"
-            inputMode="decimal"
-            value={fromDraft ?? displayedFrom}
-            disabled={format.isLoading}
-            aria-invalid={inverted || showFromProblem || undefined}
-            aria-describedby={errorMessage ? alertId : undefined}
-            onBlur={() => {
-              if (fromProblem !== null) setFromTouched(true);
-              else setFromDraft(null);
-            }}
-            onChange={(event) => handleFromChange(event.target.value)}
-          />
-        </div>
-        <div className="flex flex-col gap-1">
-          <label htmlFor={toId} className="text-[0.8125rem] text-[var(--t2)]">
-            {t("forms:records.filters.to")}
-          </label>
-          <Input
-            id={toId}
-            type="text"
-            inputMode="decimal"
-            value={toDraft ?? displayedTo}
-            disabled={format.isLoading}
-            aria-invalid={inverted || showToProblem || undefined}
-            aria-describedby={errorMessage ? alertId : undefined}
-            onBlur={() => {
-              if (toProblem !== null) setToTouched(true);
-              else setToDraft(null);
-            }}
-            onChange={(event) => handleToChange(event.target.value)}
-          />
-        </div>
-      </div>
-      {errorMessage ? (
-        <p id={alertId} role="alert" className={cn("text-[0.8125rem] text-[var(--peligro)]", phone && "px-4")}>
-          {errorMessage}
-        </p>
-      ) : null}
-    </div>
+    <RangeFilterGroup
+      label={label}
+      phone={phone}
+      fromId={fromId}
+      toId={toId}
+      alertId={alertId}
+      errorMessage={errorMessage}
+      from={
+        <Input
+          id={fromId}
+          type="text"
+          inputMode="decimal"
+          value={fromDraft ?? displayedFrom}
+          disabled={format.isLoading}
+          aria-invalid={inverted || showFromProblem || undefined}
+          aria-describedby={errorMessage ? alertId : undefined}
+          onBlur={() => {
+            if (fromProblem !== null) setFromTouched(true);
+            else setFromDraft(null);
+          }}
+          onChange={(event) => handleFromChange(event.target.value)}
+        />
+      }
+      to={
+        <Input
+          id={toId}
+          type="text"
+          inputMode="decimal"
+          value={toDraft ?? displayedTo}
+          disabled={format.isLoading}
+          aria-invalid={inverted || showToProblem || undefined}
+          aria-describedby={errorMessage ? alertId : undefined}
+          onBlur={() => {
+            if (toProblem !== null) setToTouched(true);
+            else setToDraft(null);
+          }}
+          onChange={(event) => handleToChange(event.target.value)}
+        />
+      }
+    />
   );
 }
 
@@ -484,8 +469,7 @@ function DateRangeFilter({
   const toId = useId();
   const alertId = useId();
 
-  const existingGte = view.conditions.find((c) => c.fieldId === column.fieldId && c.operator === "gte")?.values?.[0] ?? null;
-  const existingLte = view.conditions.find((c) => c.fieldId === column.fieldId && c.operator === "lte")?.values?.[0] ?? null;
+  const { existingGte, existingLte } = rangeBounds(view, column.fieldId);
 
   const [fromDate, setFromDate] = useState<string | null>(existingGte);
   const [toDate, setToDate] = useState<string | null>(existingLte);
@@ -494,16 +478,89 @@ function DateRangeFilter({
 
   function applyDates(nextFrom: string | null, nextTo: string | null) {
     if (nextFrom !== null && nextTo !== null && nextFrom > nextTo) return;
-    const nextConditions: FormRecordConditionInput[] = [];
-    if (nextFrom !== null) nextConditions.push({ fieldId: column.fieldId, operator: "gte", values: [nextFrom] });
-    if (nextTo !== null) nextConditions.push({ fieldId: column.fieldId, operator: "lte", values: [nextTo] });
-    view.setFieldConditions(column.fieldId, nextConditions);
+    view.setFieldConditions(column.fieldId, rangeConditions(column.fieldId, nextFrom, nextTo));
   }
 
   return (
-    // «Desde» y «Hasta» se repiten en cada pregunta (en el teléfono van apiladas): el grupo lleva el nombre de la suya.
-    <div role="group" aria-labelledby={`${fromId}-title`} className={cn("flex flex-col", phone ? "gap-2 pt-5" : "gap-2")}>
-      <span id={`${fromId}-title`} className={cn("text-[0.8125rem] font-semibold", phone ? "px-4 text-[var(--t3)]" : "text-[var(--t1)]")}>
+    <RangeFilterGroup
+      label={label}
+      phone={phone}
+      fromId={fromId}
+      toId={toId}
+      alertId={alertId}
+      errorMessage={inverted ? t("forms:records.filters.invalidDateRange") : null}
+      from={
+        <DateField
+          id={fromId}
+          value={fromDate}
+          aria-invalid={inverted || undefined}
+          aria-describedby={inverted ? alertId : undefined}
+          onChange={(next) => {
+            setFromDate(next);
+            applyDates(next, toDate);
+          }}
+        />
+      }
+      to={
+        <DateField
+          id={toId}
+          value={toDate}
+          aria-invalid={inverted || undefined}
+          aria-describedby={inverted ? alertId : undefined}
+          onChange={(next) => {
+            setToDate(next);
+            applyDates(fromDate, next);
+          }}
+        />
+      }
+    />
+  );
+}
+
+/** Los límites «desde» (`gte`) y «hasta» (`lte`) que la vista ya tiene para una pregunta de rango. */
+function rangeBounds(view: FormRecordViewState, fieldId: string) {
+  const bound = (operator: "gte" | "lte") =>
+    view.conditions.find((c) => c.fieldId === fieldId && c.operator === operator)?.values?.[0] ?? null;
+  return { existingGte: bound("gte"), existingLte: bound("lte") };
+}
+
+/** Las condiciones de un rango, con solo los límites escritos. */
+function rangeConditions(fieldId: string, from: string | null, to: string | null): FormRecordConditionInput[] {
+  const conditions: FormRecordConditionInput[] = [];
+  if (from !== null) conditions.push({ fieldId, operator: "gte", values: [from] });
+  if (to !== null) conditions.push({ fieldId, operator: "lte", values: [to] });
+  return conditions;
+}
+
+/**
+ * Marco común de los rangos de número y de fecha: título, «Desde» y «Hasta» con sus controles, y el aviso.
+ * «Desde» y «Hasta» se repiten en cada pregunta (en el teléfono van apiladas): el grupo lleva el nombre de la suya.
+ */
+function RangeFilterGroup({
+  label,
+  phone,
+  fromId,
+  toId,
+  alertId,
+  errorMessage,
+  from,
+  to,
+}: {
+  readonly label: string;
+  readonly phone: boolean;
+  readonly fromId: string;
+  readonly toId: string;
+  readonly alertId: string;
+  readonly errorMessage: string | null;
+  readonly from: ReactNode;
+  readonly to: ReactNode;
+}) {
+  const { t } = useTranslation("forms");
+  const titleId = useId();
+
+  return (
+    <div role="group" aria-labelledby={titleId} className={cn("flex flex-col", phone ? "gap-2 pt-5" : "gap-2")}>
+      <span id={titleId} className={cn("text-[0.8125rem] font-semibold", phone ? "px-4 text-[var(--t3)]" : "text-[var(--t1)]")}>
         {label}
       </span>
       <div className={cn("grid grid-cols-2", phone ? "gap-3 px-4" : "gap-2")}>
@@ -511,36 +568,18 @@ function DateRangeFilter({
           <label htmlFor={fromId} className="text-[0.8125rem] text-[var(--t2)]">
             {t("forms:records.filters.from")}
           </label>
-          <DateField
-            id={fromId}
-            value={fromDate}
-            aria-invalid={inverted || undefined}
-            aria-describedby={inverted ? alertId : undefined}
-            onChange={(next) => {
-              setFromDate(next);
-              applyDates(next, toDate);
-            }}
-          />
+          {from}
         </div>
         <div className="flex flex-col gap-1">
           <label htmlFor={toId} className="text-[0.8125rem] text-[var(--t2)]">
             {t("forms:records.filters.to")}
           </label>
-          <DateField
-            id={toId}
-            value={toDate}
-            aria-invalid={inverted || undefined}
-            aria-describedby={inverted ? alertId : undefined}
-            onChange={(next) => {
-              setToDate(next);
-              applyDates(fromDate, next);
-            }}
-          />
+          {to}
         </div>
       </div>
-      {inverted ? (
+      {errorMessage ? (
         <p id={alertId} role="alert" className={cn("text-[0.8125rem] text-[var(--peligro)]", phone && "px-4")}>
-          {t("forms:records.filters.invalidDateRange")}
+          {errorMessage}
         </p>
       ) : null}
     </div>
