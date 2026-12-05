@@ -294,6 +294,19 @@ describe("httpClient", () => {
     expect(seenSignal?.aborted).toBe(true);
   });
 
+  // Chrome entrega un 204 o un 205 con `body` vacío pero no nulo; rearmar la respuesta con ese cuerpo tiraba un TypeError
+  // y cada acción que el servidor contesta sin contenido (el registro, un borrado) mostraba «No pudimos conectarnos».
+  it.each([204, 205])("una respuesta %i con cuerpo vacío, como la da Chrome, se resuelve sin error de red", async (status) => {
+    const response = new Response(null, { status });
+    Object.defineProperty(response, "body", { value: new ReadableStream<Uint8Array>({ start: (stream) => stream.close() }) });
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(response);
+    try {
+      await expect(api.post("/api/sin-contenido", {})).resolves.toBeUndefined();
+    } finally {
+      fetchSpy.mockRestore();
+    }
+  });
+
   it("si el caller aborta mientras llega el cuerpo conserva AbortError", async () => {
     const controller = new AbortController();
     const handler = vi.fn(() => new HttpResponse(new ReadableStream<Uint8Array>(), { headers: { "content-type": "application/json" } }));

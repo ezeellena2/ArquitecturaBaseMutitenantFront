@@ -169,9 +169,11 @@ async function send(
 
 // KAN-97: el plazo cubre también el cuerpo. Si se cortara al llegar los encabezados, un servidor que deja colgado el
 // cuerpo dejaría el pedido esperando para siempre; por eso se lee entero acá, con el plazo corriendo, y sigue como una
-// respuesta ya leída (con el mismo estado y los mismos encabezados).
+// respuesta ya leída (con el mismo estado y los mismos encabezados). Un 204, 205 o 304 no lleva cuerpo por HTTP, aunque
+// Chrome lo entregue con `body` vacío y no nulo; rearmarlo con cuerpo tira un TypeError, así que sigue tal cual.
+const nullBodyStatuses = new Set([204, 205, 304]);
 async function readWithin(response: Response, signal: AbortSignal): Promise<Response> {
-  if (response.body === null) return response;
+  if (response.body === null || nullBodyStatuses.has(response.status)) return response;
   signal.throwIfAborted();
   const body = await untilAborted(response.arrayBuffer(), signal);
   return new Response(body, { status: response.status, statusText: response.statusText, headers: response.headers });
