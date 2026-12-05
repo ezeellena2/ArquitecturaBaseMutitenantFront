@@ -69,7 +69,21 @@
     "phoneSummaryEmpty": "Sin respuestas",
     "export": {
       "button": "Exportar a Excel",
-      "emptyReason": "Todavía no hay respuestas para exportar."
+      "emptyReason": "Todavía no hay respuestas para exportar.",
+      "title": "Exportar respuestas a Excel",
+      "records": "Respuestas",
+      "filters": "Filtros",
+      "noFilters": "Ninguno",
+      "columns": "Columnas",
+      "columnsHelp": "N°, recibida, quién la cargó, canal, empresas y las preguntas de todas las versiones, con todos los campos.",
+      "allColumns": "Todas las preguntas",
+      "visibleColumns": "Solo las visibles",
+      "allVisibleReason": "Se ven todas las columnas.",
+      "file": "Archivo",
+      "exporting": "Exportando…",
+      "waitReason": "Esperá a que termine de exportar.",
+      "tooManyReason": "El máximo es {{max}} respuestas. Acotá los filtros de la planilla.",
+      "downloaded": "Se descargó «{{file}}»."
     },
     "columns": {
       "number": "N°",

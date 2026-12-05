@@ -177,10 +177,16 @@ export function createFormatters({ referenceData, culture, timeZone, now, transl
 
   /** Contexto de presentación de la persona; no define períodos de facturación ni cuotas. */
   function getCurrentMonth(): string {
-    const parts = parseCivil(clock().toISOString(), timeZone, culture);
-    const value = `${String(parts.year).padStart(4, "0")}-${String(parts.month).padStart(2, "0")}`;
+    const value = getCurrentDate().slice(0, 7);
     if (parseMonth(value) === null) throw new Error("El mes actual no es válido.");
     return value;
+  }
+
+  /** La fecha civil de hoy (`yyyy-MM-dd`) del reloj central en la zona efectiva: la del nombre de un archivo (E15). */
+  function getCurrentDate(): string {
+    const parts = parseCivil(clock().toISOString(), timeZone, culture);
+    const pad = (value: number) => String(value).padStart(2, "0");
+    return `${String(parts.year).padStart(4, "0")}-${pad(parts.month)}-${pad(parts.day)}`;
   }
 
   function formatDateRange(value: DateRangeValue): string {
@@ -359,7 +365,7 @@ export function createFormatters({ referenceData, culture, timeZone, now, transl
   function formatText(value: string): string { return value; }
 
   return {
-    formatMonth, getMonthOptions, getAdjacentMonthYear, getCurrentMonth,
+    formatMonth, getMonthOptions, getAdjacentMonthYear, getCurrentMonth, getCurrentDate,
     formatDate, formatDateTime, formatTime, formatDateRange,
     formatInteger, formatDecimalText, formatDecimal, formatQuantity, formatPercent, formatMoney, formatTariff, formatTariffAmount, formatCompact,
     formatFileSize, formatDuration, formatPhone, formatTimeZone, formatTimeZoneOffset, formatCulture, formatTaxId,
