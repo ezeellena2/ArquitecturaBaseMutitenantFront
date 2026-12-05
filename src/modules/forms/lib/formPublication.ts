@@ -40,6 +40,16 @@ export function isPublicationInProgress(state: FormPublicationState | null | und
   return state === "Accepted" || state === "Preparing" || state === "Publishing" || state === "ActivationPending";
 }
 
+/**
+ * Cada cuánto vuelve a consultar el editor una publicación en curso, según cuántas consultas ya respondieron: la primera al
+ * segundo (lo común es que Meta conteste enseguida) y después cada vez más espaciado, hasta el ritmo de las otras pantallas
+ * (30 s), así una publicación que Meta deja pendiente no gasta la cuota de pedidos de la persona ni la de su organización.
+ */
+export function publicationPollDelayMs(answeredPolls: number): number {
+  const doublings = Math.min(Math.max(0, answeredPolls - 1), 5);
+  return Math.min(1_000 * 2 ** doublings, 30_000);
+}
+
 const optionPathIndex = /\.options(?:\[(\d+)\]|\.(\d+))/;
 const questionPathIndex = /^questions(?:\[(\d+)\]|\.(\d+))/;
 const titlePathIndex = /^titles(?:\[(\d+)\]|\.(\d+))/;

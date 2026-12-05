@@ -338,6 +338,62 @@ describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
     expect(screen.getByRole("heading", { level: 1, name: "Visita con pregunta nueva" })).toBeVisible();
   });
 
+  it("lo que se escribe mientras se guarda queda como cambio sin guardar, y el alta no deja editar mientras crea", async () => {
+    let releaseSave!: () => void;
+    const saveGate = new Promise<void>((resolve) => {
+      releaseSave = resolve;
+    });
+    const bodies: UpdateFormDraftRequest[] = [];
+    server.use(
+      http.get("/api/organization/forms/f-visita", () => HttpResponse.json(makeForm())),
+      http.put("/api/organization/forms/f-visita/draft", async ({ request }) => {
+        const body = (await request.json()) as UpdateFormDraftRequest;
+        bodies.push(body);
+        if (bodies.length === 1) await saveGate;
+        const saved = makeForm();
+        return HttpResponse.json({ version: 3 + bodies.length, questions: saved.questions, titles: saved.titles });
+      }),
+    );
+
+    const saving = mountForms(formDesigner, "/org/formularios/f-visita");
+    const nameInput = await screen.findByRole("textbox", { name: /^Nombre/ });
+    await saving.user.clear(nameInput);
+    await saving.user.type(nameInput, "Visita comercial");
+    await saving.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(bodies).toHaveLength(1));
+
+    // Con la conexión lenta sigue escribiendo: al llegar el 200, lo suyo queda y se puede volver a guardar.
+    await saving.user.type(nameInput, " y técnica");
+    releaseSave();
+    expect(await screen.findByRole("heading", { level: 1, name: "Visita comercial" })).toBeVisible();
+    expect(nameInput).toHaveValue("Visita comercial y técnica");
+    await saving.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(bodies).toHaveLength(2));
+    expect(bodies[1]).toMatchObject({ name: "Visita comercial y técnica", version: 4 });
+    saving.unmount();
+
+    let releaseCreate!: () => void;
+    const createGate = new Promise<void>((resolve) => {
+      releaseCreate = resolve;
+    });
+    const created = makeForm({ id: "f-alta", name: "Alta de cliente", questions: [], titles: [], version: 1 });
+    server.use(
+      http.post("/api/organization/forms", async () => {
+        await createGate;
+        return HttpResponse.json(created, { status: 201 });
+      }),
+      http.get("/api/organization/forms/f-alta", () => HttpResponse.json(created)),
+    );
+    const creating = mountForms(formDesigner, "/org/formularios/nuevo");
+    const newName = await screen.findByRole("textbox", { name: /^Nombre/ });
+    await creating.user.type(newName, "Alta de cliente");
+    await creating.user.click(screen.getByRole("button", { name: "Guardar borrador" }));
+    await waitFor(() => expect(newName).toBeDisabled());
+    expect(screen.getByRole("button", { name: "Agregar pregunta" })).toBeDisabled();
+    releaseCreate();
+    expect(await screen.findByRole("heading", { level: 1, name: "Alta de cliente" })).toBeVisible();
+  });
+
   it("valida entradas hostiles (prefijo inválido y decimales fuera de rango), permite cerrar con «Listo» la pregunta autoabierta y bloquea al llegar a 40 preguntas", async () => {
     const fortyQuestions = Array.from({ length: 40 }, (_, i) => ({
       fieldId: `q-${i + 1}`,
