@@ -451,4 +451,27 @@ describe("FormRecordsPage (E15 · F3)", () => {
     expect(screen.queryByText("No pudimos cargar las respuestas.")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Página siguiente" })).toBeDisabled();
   });
+
+  it("decide que el formulario no tiene respuestas solo con un resultado sin filtros: borrar una búsqueda sin resultados deja la barra", async () => {
+    server.use(
+      http.post(`/api/organization/forms/${formId}/records/search`, async ({ request }) => {
+        const body = (await request.json()) as SearchFormRecordsRequest;
+        return body.filters?.search
+          ? HttpResponse.json({ items: [], page: 1, pageSize: 10, totalCount: 0, totalPages: 0, hasPrevious: false, hasNext: false })
+          : HttpResponse.json(makeRows(true));
+      }),
+    );
+
+    const { user } = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
+    expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
+    const search = screen.getByRole("searchbox", { name: "Buscar en textos largos" });
+    await user.type(search, "zzz");
+    expect(await screen.findByText("Ninguna respuesta coincide con la búsqueda.")).toBeVisible();
+
+    // La búsqueda se borra enseguida, pero el pedido sin ella sale después: mientras tanto el vacío sigue siendo de la búsqueda.
+    await user.clear(search);
+    expect(screen.getByRole("searchbox", { name: "Buscar en textos largos" })).toBe(search);
+    expect(screen.queryByText("Todavía no llegaron respuestas.")).not.toBeInTheDocument();
+    expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
+  });
 });

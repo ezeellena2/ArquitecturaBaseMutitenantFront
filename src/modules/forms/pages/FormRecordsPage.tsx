@@ -284,9 +284,10 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
   const shownPage = searchQuery.data ?? previousPage;
   const rows = shownPage?.items ?? [];
   const filteredTotal = searchQuery.data?.totalCount ?? null;
+  // El total del formulario: el de las facetas o, si no llegó, el de un resultado ya resuelto de un pedido sin filtros.
   const unfilteredTotal =
     facetsTotalQuery.data?.total
-    ?? (!view.hasAnyActiveFilter ? filteredTotal : null)
+    ?? (!view.apiFilters ? settledTotal : undefined)
     ?? cached.recordCount
     ?? null;
 
@@ -459,7 +460,9 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
     );
   };
 
-  const isTrulyEmptyForm = !view.hasAnyActiveFilter && settledPage !== undefined && settledPage.totalCount === 0;
+  // «Sin respuestas» sale de un resultado ya resuelto de un pedido sin filtros: una búsqueda borrada deja de contar enseguida,
+  // pero el pedido sin ella sale después.
+  const isTrulyEmptyForm = !view.hasAnyActiveFilter && !view.apiFilters && settledPage?.totalCount === 0;
   const searchOnlyActive = view.search.trim().length > 0 && !view.hasActiveNonSearchFilters;
 
   const emptyTitle = isTrulyEmptyForm
