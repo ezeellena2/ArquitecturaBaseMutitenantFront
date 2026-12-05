@@ -333,6 +333,6 @@ describe("DataTable", () => {
 
     const [firstCell] = within(screen.getAllByRole("row")[1]).getAllByRole("cell");
     expect(firstCell).toHaveAttribute("data-pinned", "left");
-    expect(firstCell).toHaveClass("sticky", "shadow-[inset_3px_0_0_var(--marca),inset_-1px_0_0_var(--borde)]");
+    expect(firstCell).toHaveClass("sticky", "shadow-[inset_3px_0_0_var(--marca)]", "inset-shadow-[-1px_0_0_var(--borde)]");
   });
 });
