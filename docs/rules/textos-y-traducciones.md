@@ -30,7 +30,7 @@
 
 ## Lo verifica
 - `parity.test.ts` (E1)
-- `src/locales/keys.test.ts`: cada clave escrita a mano existe, y su namespace va en el `useTranslation` del componente (KAN-91). `src/test/public-entry.test.ts`: los textos no vuelven a cargarse todos al arrancar (`eager: true`), y los JSON de los módulos no entran estáticos en lo que carga `main.tsx`.
+- `src/locales/keys.test.ts` (base de la 12, E12): cada clave escrita a mano existe, y su namespace va en el `useTranslation` del componente (KAN-91). `src/test/public-entry.test.ts` (base de la 12, E12): los textos no vuelven a cargarse todos al arrancar (`eager: true`), y los JSON de los módulos no entran estáticos en lo que carga `main.tsx`.
 - `src/locales/vocabulary.test.ts` (base de la 12, E12): ninguna palabra vieja en los textos en español del núcleo y de los módulos; ningún tuteo en español («puedes», «tú», «para ti», «Revisa tu correo», «Intenta de nuevo»: va «podés», «vos», «Revisá», «Intentá»), y ningún «tenant» en español ni en inglés
 - `text-props.test.ts` (E12): ningún texto fijo en `placeholder`, `aria-label`, `title`, `alt`, `label` y los demás props que se leen, también dentro de una expresión: van con `t()` (`react/jsx-no-literals` mira solo el texto entre etiquetas)
 

@@ -3,6 +3,7 @@ import { validationConstraints } from "@/shared/api/generated/validation";
 const update = validationConstraints.UpdateFormDraftHttpRequest;
 const sectionTitle = validationConstraints.FormSectionTitleHttpInput;
 const question = validationConstraints.FormQuestionHttpInput;
+const choice = validationConstraints.FormChoiceHttpInput;
 
 /**
  * Topes del editor de formularios (E14, decisión 269 y `FormDraft` en el back): salen de `validationConstraints` y de las
@@ -11,7 +12,11 @@ const question = validationConstraints.FormQuestionHttpInput;
 export const formLimits = {
   name: update.name.maxLength,
   prefix: update.prefix.maxLength,
+  submitLabel: update.submitLabel.maxLength,
   sectionTitle: sectionTitle.text.maxLength,
+  questionLabel: question.label.maxLength,
+  questionHelp: question.help.maxLength,
+  choiceLabel: choice.label.maxLength,
   questions: update.questions.maxItems,
   /** `FormDraft.MaxTitles` en el dominio del back. */
   titles: 40,

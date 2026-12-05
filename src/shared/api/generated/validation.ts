@@ -419,6 +419,9 @@ export const validationConstraints = {
     "prefix": {
       "maxLength": 12
     },
+    "submitLabel": {
+      "maxLength": 80
+    },
     "questions": {
       "maxItems": 40
     },
@@ -759,6 +762,11 @@ export const validationConstraints = {
       "maxItems": 20
     }
   },
+  "FormChoiceHttpInput": {
+    "label": {
+      "maxLength": 200
+    }
+  },
   "FormDashboardBreakdownRowResponse": {
     "count": {
       "minimum": -2147483648,
@@ -860,6 +868,12 @@ export const validationConstraints = {
     }
   },
   "FormQuestionHttpInput": {
+    "label": {
+      "maxLength": 200
+    },
+    "help": {
+      "maxLength": 500
+    },
     "maxLength": {
       "minimum": -2147483648,
       "maximum": 2147483647
@@ -2392,8 +2406,8 @@ export const validationConstraints = {
   },
   "SearchFormRecordsHttpRequest": {
     "page": {
-      "minimum": -2147483648,
-      "maximum": 2147483647
+      "minimum": 1,
+      "maximum": 1000000
     },
     "pageSize": {
       "minimum": -2147483648,
@@ -2520,6 +2534,9 @@ export const validationConstraints = {
     },
     "prefix": {
       "maxLength": 12
+    },
+    "submitLabel": {
+      "maxLength": 80
     },
     "questions": {
       "maxItems": 40
@@ -2868,6 +2885,10 @@ export const validationConstraints = {
   },
   "WhatsAppFormOfferProblemResponse": {
     "minSelections": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "maxOptions": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }

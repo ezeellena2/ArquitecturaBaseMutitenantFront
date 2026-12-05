@@ -21,7 +21,6 @@ import { FormField } from "@/shared/ui/FormField";
 import { FormSkeleton } from "@/shared/ui/FormSkeleton";
 import { AlertTriangleIcon, EyeIcon } from "@/shared/ui/icons";
 import { InfoTip } from "@/shared/ui/InfoTip";
-import { Input } from "@/shared/ui/input";
 import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
 import { NotFoundPage } from "@/shared/ui/NotFoundPage";
 import { Page } from "@/shared/ui/Page";
@@ -146,8 +145,9 @@ function FormMetadataSection({
 
         {editable ? (
           <FormField label={t("forms:formEditor.fields.submitLabel")} required error={submitLabelError}>
-            <Input
+            <MaxLengthInput
               value={draft.submitLabel}
+              maxLength={formLimits.submitLabel}
               autoComplete="off"
               onChange={(event) => onChange({ ...draft, submitLabel: event.target.value })}
             />
