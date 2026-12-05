@@ -1,11 +1,15 @@
 import type { TFunction } from "i18next";
 import type { FormatState } from "@/shared/format/useFormat";
-import type { FilterBarChip } from "@/shared/ui/FilterBar";
-import type { FormRecordColumnResponse, FormRecordFacetDimensionResponse } from "../api/types";
+import type { RemoteOptions } from "@/shared/hooks/useResourceOptions";
+import type { FilterBarChip, FilterBarFilter } from "@/shared/ui/FilterBar";
+import type { FormRecordColumnResponse, FormRecordFacetDimensionResponse, FormRecordFacetOptionResponse } from "../api/types";
 import type { FormRecordViewState } from "../hooks/useFormRecordViewState";
 import {
+  ALL_FILTER_OPTION,
+  companyOptionLabel,
   encodeRespondentOption,
   filterableQuestionColumns,
+  knownCompanyKey,
   knownFieldOptionKey,
   knownRespondentKey,
   respondentOptionLabel,
@@ -173,4 +177,50 @@ export function buildRecordFilterChips(input: {
   }
 
   return chips;
+}
+
+/**
+ * «Empresa» en la barra de filtros de la planilla y del tablero: «Todas las empresas» primero y cada empresa con su nombre
+ * (`companyOptionLabel`). Lo elegido de otra página del servidor se nombra con lo que se recordó al elegirlo o con lo que
+ * trajo alguna búsqueda (`knownOptions`).
+ */
+export function buildRecordCompanyFilter(input: {
+  readonly options: readonly FormRecordFacetOptionResponse[];
+  readonly knownOptions: readonly FormRecordFacetOptionResponse[];
+  readonly remote: RemoteOptions | undefined;
+  readonly view: Pick<FormRecordViewState, "companies" | "knownItems" | "setCompanies">;
+  readonly t: TFunction;
+}): FilterBarFilter {
+  const { options, knownOptions, remote, view, t } = input;
+  const nameOf = (option: FormRecordFacetOptionResponse) => companyOptionLabel(option.value, option.label, t);
+  const filterOptions = [
+    { value: ALL_FILTER_OPTION, label: t("forms:records.filters.allCompanies") },
+    ...options.map((option) => ({ value: option.value, label: nameOf(option) })),
+  ];
+  const selected = view.companies[0] ?? "";
+  const known = knownOptions.find((option) => option.value === selected);
+  return {
+    key: "company",
+    label: t("forms:records.filters.company"),
+    menuLabel: t("forms:records.filters.companyMenu"),
+    value: selected,
+    active: selected !== "",
+    options: filterOptions,
+    remote,
+    selectedLabel: selected ? view.knownItems[knownCompanyKey(selected)] ?? (known ? nameOf(known) : undefined) : undefined,
+    onChange: (next) => {
+      if (!next || next === ALL_FILTER_OPTION) {
+        view.setCompanies([]);
+        return;
+      }
+      const chosen = filterOptions.find((option) => option.value === next)?.label
+        ?? knownOptions.find((option) => option.value === next)?.label;
+      view.setCompanies([next], chosen ? { [knownCompanyKey(next)]: chosen } : undefined);
+    },
+  };
+}
+
+/** Lo elegido en un filtro de la barra, como lo dice su chip: la opción de la lista o lo recordado al elegirla. */
+export function selectedFilterLabel(filter: FilterBarFilter): string {
+  return filter.options.find((option) => option.value === filter.value)?.label ?? filter.selectedLabel ?? "";
 }

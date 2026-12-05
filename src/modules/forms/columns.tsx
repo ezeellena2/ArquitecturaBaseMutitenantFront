@@ -3,14 +3,33 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { countOf } from "@/shared/format/countOf";
 import type { FormatState } from "@/shared/format/useFormat";
-import { ListCard } from "@/shared/ui/app/ListRow";
+import { isColumnVisible, type ColumnChoice } from "@/shared/hooks/useHiddenColumns";
+import { ListCard, type ListCardField } from "@/shared/ui/app/ListRow";
 import type { Column } from "@/shared/ui/DataTable";
 import { DateText } from "@/shared/ui/format/DateText";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { NumberText } from "@/shared/ui/format/NumberText";
-import type { FormCatalogRow, FormLastRecordSummaryResponse, FormOverviewResponse, FormSummaryResponse } from "./api/types";
+import type { SortableColumn } from "@/shared/ui/tableSort";
+import type {
+  FormCatalogRow,
+  FormLastRecordSummaryResponse,
+  FormOverviewResponse,
+  FormRecordColumnResponse,
+  FormRecordRowResponse,
+  FormSummaryResponse,
+} from "./api/types";
 import { CatalogStatusText, SourceText, ValueTypeText } from "./components/catalog/CatalogCells";
 import { FormWhatsAppStatus } from "./components/FormWhatsAppStatus";
+import { quickViewHref, recordFullHref, recordLinkState } from "./lib/recordFilters";
+import {
+  columnHeaderLabel,
+  columnSortKind,
+  formatChannel,
+  formatCompaniesCell,
+  formatCustomerCell,
+  formatRecordCell,
+  formatRespondentCell,
+} from "./lib/values";
 import { catalogsPath, formRecordQuickViewPath, formRecordsPath, formsPath } from "./registration";
 
 /** La ficha de un formulario guardado, que abre en «Diseño» (275). */
@@ -247,4 +266,179 @@ export function catalogPhoneRow(catalog: FormCatalogRow, t: TFunction, format: F
     { label: t("forms:catalogs.columns.usedBy"), value: catalog.usedByCount ? t("forms:catalogs.usedBy", countOf(format, catalog.usedByCount)) : <EmptyValue /> },
     { label: t("forms:catalogs.columns.status"), value: <CatalogStatusText catalog={catalog} /> },
   ]} />;
+}
+
+/** «Columnas» de la planilla de respuestas (precisión 1): N° no se oculta; se ocultan las fijas Recibida, Cargó, Canal y
+ * Empresas, y cada pregunta, con las retiradas ocultas por defecto. */
+export function formRecordColumnChoices(columns: readonly FormRecordColumnResponse[], t: TFunction): ColumnChoice[] {
+  return [
+    { id: "submittedAtUtc", label: t("forms:records.columns.submittedAtUtc") },
+    { id: "respondent", label: t("forms:records.columns.respondent") },
+    { id: "channel", label: t("forms:records.columns.channel") },
+    { id: "companies", label: t("forms:records.columns.companies") },
+    ...columns.map((col) => ({ id: col.key, label: columnHeaderLabel(col), defaultVisible: !col.retired })),
+  ];
+}
+
+/** Las preguntas que se ven, según «Columnas». */
+export function visibleRecordQuestionColumns(columns: readonly FormRecordColumnResponse[], columnDiff: readonly string[]) {
+  return columns.filter((col) => isColumnVisible({ id: col.key, defaultVisible: !col.retired }, columnDiff));
+}
+
+/**
+ * Las columnas de la planilla de respuestas (FRM-Respuestas): N° fijo a la izquierda, que abre la vista rápida; las fijas
+ * que se ven; «Es cliente», después de Cargó, solo si alguna fila de la página es de un cliente (206), y las preguntas que se
+ * ven.
+ */
+export function createFormRecordColumns(input: {
+  readonly formId: string;
+  readonly currentSearch: string;
+  readonly columns: readonly FormRecordColumnResponse[];
+  readonly columnDiff: readonly string[];
+  readonly hasCustomerOnPage: boolean;
+  readonly format: FormatState;
+  readonly t: TFunction;
+}): Column<FormRecordRowResponse>[] {
+  const { formId, currentSearch, columns, columnDiff, hasCustomerOnPage, format, t } = input;
+  const isFixedVisible = (key: string) => isColumnVisible({ id: key, defaultVisible: true }, columnDiff);
+  return [
+    {
+      id: "number",
+      header: t("forms:records.columns.number"),
+      type: "custom",
+      width: "7.5rem",
+      pinned: "left",
+      mobile: "primary",
+      sortable: true,
+      sortAs: "number",
+      cell: (row) => (
+        <Link
+          to={quickViewHref(formId, row.id, currentSearch)}
+          data-record-link={row.id}
+          className="font-semibold tabular-nums text-[var(--t1)] hover:underline"
+        >
+          {row.displayNumber}
+        </Link>
+      ),
+    },
+    ...(isFixedVisible("submittedAtUtc")
+      ? [{
+          id: "submittedAtUtc",
+          header: t("forms:records.columns.submittedAtUtc"),
+          type: "dateTime" as const,
+          minWidth: "9.5rem",
+          sortable: true,
+          value: (row: FormRecordRowResponse) => row.submittedAtUtc,
+        }]
+      : []),
+    ...(isFixedVisible("respondent")
+      ? [{
+          id: "respondent",
+          header: t("forms:records.columns.respondent"),
+          type: "custom" as const,
+          minWidth: "11rem",
+          cell: (row: FormRecordRowResponse) => formatRespondentCell(row.respondent, t),
+        }]
+      : []),
+    ...(hasCustomerOnPage
+      ? [{
+          id: "respondentKind",
+          header: t("forms:records.columns.respondentKind"),
+          type: "custom" as const,
+          minWidth: "6.5rem",
+          sortable: true,
+          sortAs: "boolean" as const,
+          cell: (row: FormRecordRowResponse) => formatCustomerCell(row.respondent.kind),
+        }]
+      : []),
+    ...(isFixedVisible("channel")
+      ? [{
+          id: "channel",
+          header: t("forms:records.columns.channel"),
+          type: "custom" as const,
+          minWidth: "6.5rem",
+          sortable: true,
+          cell: (row: FormRecordRowResponse) => formatChannel(row.channel, t),
+        }]
+      : []),
+    ...(isFixedVisible("companies")
+      ? [{
+          id: "companies",
+          header: t("forms:records.columns.companies"),
+          type: "custom" as const,
+          minWidth: "9.5rem",
+          cell: (row: FormRecordRowResponse) => formatCompaniesCell(row.companies),
+        }]
+      : []),
+    ...visibleRecordQuestionColumns(columns, columnDiff).map((col): Column<FormRecordRowResponse> => ({
+      id: col.key,
+      header: columnHeaderLabel(col),
+      type: "custom",
+      minWidth: col.type === "LongText"
+        ? "14rem"
+        : col.type === "Number" || col.type === "Date" || col.type === "YesNo"
+          ? "8rem"
+          : "10rem",
+      sortable: col.sortable,
+      sortAs: columnSortKind(col),
+      className: col.type === "Number" && !col.catalogField ? "text-right tabular-nums" : undefined,
+      cell: (row) => formatRecordCell(row, col, format, t),
+    })),
+  ];
+}
+
+/**
+ * Lo que ofrece «Ordenar por» en la planilla de respuestas: las columnas de la tabla y también las que ordenan y no se ven,
+ * las ocultas en «Columnas» (fijas o preguntas) y, si es el orden activo, «Es cliente» sin clientes en la página (206). Así
+ * el orden activo siempre se puede leer y cambiar.
+ */
+export function formRecordSortColumns(input: {
+  readonly tableColumns: readonly Column<FormRecordRowResponse>[];
+  readonly columns: readonly FormRecordColumnResponse[];
+  readonly sort: string;
+  readonly t: TFunction;
+}): SortableColumn[] {
+  const { tableColumns, columns, sort, t } = input;
+  const activeSortField = sort.replace(/^-/, "");
+  const hidden: SortableColumn[] = [
+    { id: "submittedAtUtc", header: t("forms:records.columns.submittedAtUtc"), type: "dateTime", sortable: true },
+    ...(activeSortField === "respondentKind"
+      ? [{ id: "respondentKind", header: t("forms:records.columns.respondentKind"), type: "custom", sortable: true, sortAs: "boolean" as const }]
+      : []),
+    { id: "channel", header: t("forms:records.columns.channel"), type: "custom", sortable: true },
+    ...columns
+      .filter((col) => col.sortable)
+      .map((col) => ({ id: col.key, header: columnHeaderLabel(col), type: "custom", sortable: true, sortAs: columnSortKind(col) })),
+  ];
+  return [...tableColumns, ...hidden.filter((col) => !tableColumns.some((shown) => shown.id === col.id))];
+}
+
+/**
+ * La tarjeta de una respuesta en el teléfono (M-FRM-Respuestas), que abre su pantalla completa: Recibida, Cargó, «Es
+ * cliente» o Empresas, y la primera pregunta activa que se ve.
+ */
+export function formRecordPhoneRow(row: FormRecordRowResponse, input: {
+  readonly formId: string;
+  readonly currentSearch: string;
+  readonly firstQuestion: FormRecordColumnResponse | undefined;
+  readonly format: FormatState;
+  readonly t: TFunction;
+}): ReactNode {
+  const { formId, currentSearch, firstQuestion, format, t } = input;
+  const fields: ListCardField[] = [
+    { label: t("forms:records.columns.submittedAtUtc"), value: <DateText value={row.submittedAtUtc} kind="dateTime" /> },
+    { label: t("forms:records.columns.respondent"), value: formatRespondentCell(row.respondent, t) },
+    row.respondent.kind === "Contact"
+      ? { label: t("forms:records.columns.respondentKind"), value: formatCustomerCell("Contact") }
+      : { label: t("forms:records.columns.companies"), value: formatCompaniesCell(row.companies) },
+    ...(firstQuestion ? [{ label: columnHeaderLabel(firstQuestion), value: formatRecordCell(row, firstQuestion, format, t) }] : []),
+  ];
+  return (
+    <ListCard
+      to={recordFullHref(formId, row.id, currentSearch)}
+      state={recordLinkState(row.displayNumber)}
+      title={row.displayNumber}
+      fields={fields}
+    />
+  );
 }
