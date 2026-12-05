@@ -12446,7 +12446,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Columnas y subcolumnas selladas de la planilla de respuestas en orden activo y retiradas, versiones publicadas y etiquetas de textos largos (E15, precisión 1). */
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Columnas y subcolumnas selladas de la planilla de respuestas en orden activo y retiradas, versiones publicadas y etiquetas de textos largos (E15, precisión 1). */
         get: {
             parameters: {
                 query?: never;
@@ -12514,15 +12514,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         put?: never;
@@ -12542,7 +12533,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Planilla paginada de respuestas con filtros privados y orden en el cuerpo JSON, sin escribir nada (E15, precisiones 2, 5, 6 y 8). */
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Planilla paginada de respuestas con filtros privados y orden en el cuerpo JSON, sin escribir nada (E15, precisiones 2, 5, 6 y 8). */
         post: {
             parameters: {
                 query?: never;
@@ -12625,15 +12616,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         delete?: never;
@@ -12651,7 +12633,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Conteos y primeras 20 opciones de cada dimensión visible de filtro, ignorando en cada una su propio filtro (E15, precisión 7). */
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Conteos y primeras 20 opciones de cada dimensión visible de filtro, ignorando en cada una su propio filtro (E15, precisión 7). */
         post: {
             parameters: {
                 query?: never;
@@ -12734,15 +12716,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         delete?: never;
@@ -12760,7 +12733,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Página buscable de opciones de una dimensión de faceta de respuestas (E15, precisión 7). */
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Página buscable de opciones de una dimensión de faceta de respuestas (E15, precisión 7). */
         post: {
             parameters: {
                 query?: never;
@@ -12843,15 +12816,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         delete?: never;
@@ -12867,7 +12831,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Detalle de la respuesta con la forma de la versión en que se cargó, quién la mandó y, con permiso de su bandeja, conversationId y conversationInbox (E15, 266 y precisión 10). */
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Detalle de la respuesta con la forma de la versión en que se cargó, quién la mandó y, con permiso de su bandeja, conversationId y conversationInbox (E15, 266 y precisión 10). */
         get: {
             parameters: {
                 query?: never;
@@ -12936,15 +12900,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         put?: never;
@@ -12964,7 +12919,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Respuesta anterior, siguiente y posición bajo los filtros y el orden activos, en una consulta (E15, precisión 4). */
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Respuesta anterior, siguiente y posición bajo los filtros y el orden activos, en una consulta (E15, precisión 4). */
         post: {
             parameters: {
                 query?: never;
@@ -13048,15 +13003,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         delete?: never;
@@ -13074,7 +13020,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. XLSX de hasta 10.000 respuestas con los filtros y el orden activos, en el carril de barrera Records (E15, precisión 9). */
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. XLSX de hasta 10.000 respuestas con los filtros y el orden activos, en el carril de barrera Records (E15, precisión 9). */
         post: {
             parameters: {
                 query?: never;
@@ -13095,6 +13041,12 @@ export interface paths {
                 /** @description OK */
                 200: {
                     headers: {
+                        /** @description attachment, con el nombre <formulario>-<aaaa-mm-dd>.xlsx en la zona de quien exporta, también en UTF-8 (filename*). */
+                        "Content-Disposition"?: string;
+                        /** @description no-store: el navegador no guarda las respuestas exportadas. */
+                        "Cache-Control"?: "no-store";
+                        /** @description nosniff: el navegador no adivina el tipo del archivo. */
+                        "X-Content-Type-Options"?: "nosniff";
                         [name: string]: unknown;
                     };
                     content: {
@@ -13166,15 +13118,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
                 /** @description Service Unavailable; Forms.RecordExport.TimedOut */
                 503: {
                     headers: {
@@ -13201,7 +13144,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Tablero de respuestas agrupado en SQL en la zona horaria de quien consulta, hasta 366 períodos (E15, precisión 9). */
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Tablero de respuestas agrupado en SQL en la zona horaria de quien consulta, hasta 366 períodos (E15, precisión 9). */
         post: {
             parameters: {
                 query?: never;
@@ -13284,15 +13227,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         delete?: never;
@@ -13308,7 +13242,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Ajustes personales del tablero (tarjetas ocultas y qué cuenta cada una) para quien consulta. */
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Ajustes personales del tablero (tarjetas ocultas y qué cuenta cada una) para quien consulta. */
         get: {
             parameters: {
                 query?: never;
@@ -13376,18 +13310,9 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
-        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Reemplaza los ajustes personales del tablero por formulario sin versión (hasta 100 claves entre hiddenCards y countBy). */
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Reemplaza los ajustes personales del tablero por formulario sin versión (hasta 100 claves entre hiddenCards y countBy). */
         put: {
             parameters: {
                 query?: never;
@@ -13461,15 +13386,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -13721,7 +13637,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Listado paginado de formularios publicados para quien tiene formrecords.read sin forms.read (E15, 79): devuelve el nombre de la versión activa y sort por name, recordCount, lastRecordNumber o lastRecordAtUtc, con - delante el otro sentido. */
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Listado paginado de formularios publicados para quien tiene formrecords.read sin forms.read (E15, 79): devuelve el nombre de la versión activa y sort por name, recordCount, lastRecordNumber o lastRecordAtUtc, con - delante el otro sentido. */
         get: {
             parameters: {
                 query?: {
@@ -13794,15 +13710,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -36007,6 +35914,8 @@ export interface components {
         /**
          * @description Una fila de opción, «Otras» o persona en el tablero: decimal? FormDashboardBreakdownRowResponse.Share y IReadOnlyDictionary&lt;Guid, decimal?&gt; FormDashboardBreakdownRowResponse.SumShares viajan como fracción redondeada
          *     a dos decimales (`AwayFromZero`), o `null` sin base, y IReadOnlyDictionary&lt;Guid, string&gt; FormDashboardBreakdownRowResponse.Sums como texto decimal canónico (E15).
+         *     FormRespondentKind? FormDashboardBreakdownRowResponse.Kind dice, solo en una fila de persona, si cargó una cuenta o un cliente, para que el front nombre como en la
+         *     planilla a quien llega sin nombre; en una opción y en «Otras» va en `null`.
          */
         FormDashboardBreakdownRowResponse: {
             label: string;
@@ -36020,6 +35929,7 @@ export interface components {
             sumShares: {
                 [key: string]: null | number;
             };
+            kind?: null | components["schemas"]["FormRespondentKind"];
         };
         /** @description Reparto de opciones de una pregunta de elegir o de sí/no en el tablero (E15). */
         FormDashboardChoiceCardResponse: {
