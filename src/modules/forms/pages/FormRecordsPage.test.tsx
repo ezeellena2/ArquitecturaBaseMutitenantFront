@@ -5,7 +5,7 @@ import { axe } from "vitest-axe";
 import { asPhone, cardData } from "@/test/utils/phone";
 import { clearAccessError } from "@/shared/api/accessErrorStore";
 import { server } from "@/test/mocks/server";
-import { formRecordsByFormQueryRoot } from "../api/records";
+import { formRecordsByFormQueryRoot, formRecordsSearchQueryKey } from "../api/records";
 import type {
   FormDetailResponse,
   FormRecordColumnsResponse,
@@ -453,6 +453,31 @@ describe("FormRecordsPage (E15 · F3)", () => {
     expect(screen.getByRole("link", { name: "VIS-000130" })).toBeVisible();
     expect(screen.queryByText("No pudimos cargar las respuestas.")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Página siguiente" })).toBeDisabled();
+  });
+
+  it("las filas de antes salen de la caché: si se retiran de ahí, dejan de verse", async () => {
+    let fail = false;
+    server.use(
+      http.post(`/api/organization/forms/${formId}/records/search`, async ({ request }) => {
+        const body = (await request.json()) as SearchFormRecordsRequest;
+        if (fail) return HttpResponse.json({ status: 500, title: "Error" }, { status: 500 });
+        return HttpResponse.json({ ...makeRows(true), page: body.page ?? 1, hasPrevious: (body.page ?? 1) > 1 });
+      }),
+    );
+
+    const { client, user } = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
+    expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
+    fail = true;
+    await user.click(screen.getByRole("button", { name: "Página siguiente" }));
+    expect(await screen.findByText("No pudimos actualizar las respuestas. Siguen las de antes.")).toBeVisible();
+    expect(screen.getByRole("link", { name: "VIS-000130" })).toBeVisible();
+
+    act(() => {
+      client.removeQueries({ queryKey: formRecordsSearchQueryKey(formId, { page: 1, pageSize: 10, sort: "-submittedAtUtc" }), exact: true });
+    });
+    await act(() => client.refetchQueries({ queryKey: formRecordsByFormQueryRoot(formId), type: "active" }));
+    expect(await screen.findByText("No pudimos cargar las respuestas.")).toBeVisible();
+    expect(screen.queryByRole("link", { name: "VIS-000130" })).not.toBeInTheDocument();
   });
 
   it("decide que el formulario no tiene respuestas solo con un resultado sin filtros: borrar una búsqueda sin resultados deja la barra", async () => {

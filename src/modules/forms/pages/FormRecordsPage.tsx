@@ -36,6 +36,7 @@ import type {
   FormRecordColumnResponse,
   FormRecordFacetsRequest,
   FormRecordRowResponse,
+  PagedResultOfFormRecordRowResponse,
   SearchFormRecordsRequest,
 } from "../api/types";
 import { ExportDialog } from "../components/records/ExportDialog";
@@ -213,10 +214,13 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
 
   // FRM-Respuestas s12: si falla una relectura teniendo filas previas, conserva las de antes y avisa abajo con Reintentar.
   // También si falla una página, un filtro o un orden nuevos: keepPreviousData sostiene las de antes solo mientras espera,
-  // así que quedan las últimas que llegaron, con el paginador quieto hasta que llegue lo pedido.
-  const [lastSettledPage, setLastSettledPage] = useState(settledPage);
-  if (settledPage && settledPage !== lastSettledPage) setLastSettledPage(settledPage);
-  const previousPage = searchQuery.isError && !searchQuery.data ? lastSettledPage : undefined;
+  // así que quedan las últimas que llegaron, con el paginador quieto hasta que llegue lo pedido. Se recuerda qué pedido fue,
+  // no sus filas: las filas se leen de la caché, donde las alcanzan la relectura y la purga de un 403.
+  const [lastSettledRequest, setLastSettledRequest] = useState<SearchFormRecordsRequest>();
+  if (settledPage && lastSettledRequest !== searchRequest) setLastSettledRequest(searchRequest);
+  const previousPage = searchQuery.isError && !searchQuery.data && lastSettledRequest
+    ? queryClient.getQueryData<PagedResultOfFormRecordRowResponse>(formRecordsSearchQueryKey(id, lastSettledRequest))
+    : undefined;
   const hasPreviousRows = searchQuery.data !== undefined || previousPage !== undefined;
   const lastNotifiedErrorAt = useRef<number>(0);
   useEffect(() => {
