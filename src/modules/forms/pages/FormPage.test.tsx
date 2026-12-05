@@ -4,6 +4,7 @@ import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import i18n from "@/shared/i18n";
 import { server } from "@/test/mocks/server";
+import { formsDefinitionsQueryRoot } from "../api/forms";
 import type { FormDetailResponse } from "../api/types";
 import { createFormTabItems } from "../lib/formTabs";
 import { formsMember, mountForms } from "../test/support";
@@ -184,5 +185,22 @@ describe("FormPage y createFormTabItems (E14 · F2)", () => {
     expect(await screen.findByRole("heading", { level: 1, name: "Visita a cliente" })).toBeVisible();
     expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
     draftBoth.unmount();
+  });
+
+  it("en «Diseño» la cantidad de «Respuestas» es la que vuelve a leer, y la de la lista guardada solo la muestra mientras tanto", async () => {
+    const published: FormDetailResponse = {
+      ...formDetail,
+      activeVersion: { id: "v-4", number: 4, publishedAtUtc: "2026-10-08T17:20:00Z" },
+    };
+    server.use(
+      http.get("/api/organization/forms/f-visita", () => HttpResponse.json(published)),
+      http.post("/api/organization/forms/f-visita/records/facets", () => HttpResponse.json({ total: 25, dimensions: [] })),
+    );
+
+    const { client } = mountForms(formsMember(["forms.read", "forms.manage", "formrecords.read"]), "/org/formularios/f-visita");
+    // La lista que se vio antes guardó 24; desde entonces llegó otra respuesta.
+    client.setQueryData([...formsDefinitionsQueryRoot, "list", {}], { items: [{ id: "f-visita", name: "Visita a cliente", recordCount: 24 }] });
+
+    expect(await screen.findByRole("tab", { name: "Respuestas 25" })).toBeVisible();
   });
 });
