@@ -385,6 +385,47 @@ describe("RecordFiltersMenu y chips de respuestas (E15 · F4)", () => {
     expect(screen.getByRole("button", { name: "Quitar Proveedor: Aceros Rosario" })).toBeVisible();
   });
 
+  it("nombra en «Cargó» a quien llega sin nombre (B6): «Persona sin información» si es una persona y «Cliente» si es un contacto, también en el chip", async () => {
+    const unnamedMember = "00000000-0000-4000-8000-000000000862";
+    const unnamedContact = "00000000-0000-4000-8000-000000000863";
+    const facets = makeFacets();
+    const respondentFacet = facets.dimensions.find((dim) => dim.key === "respondent")!;
+    respondentFacet.options = [
+      { value: `Member:${unnamedMember}`, label: "", count: 3, retired: false },
+      { value: `Contact:${unnamedContact}`, label: "", count: 2, retired: false },
+    ];
+    const searches: SearchFormRecordsRequest[] = [];
+    server.use(
+      http.post(`/api/organization/forms/${formId}/records/facets`, () => HttpResponse.json(facets)),
+      http.post(`/api/organization/forms/${formId}/records/search`, async ({ request }) => {
+        searches.push((await request.json()) as SearchFormRecordsRequest);
+        return HttpResponse.json(sampleRows);
+      }),
+    );
+
+    const { user } = mountForms(
+      formsMember(["forms.read", "formrecords.read"]),
+      `/org/formularios/${formId}/respuestas`,
+    );
+
+    expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
+    await user.click(screen.getByRole("button", { name: /^Filtros/ }));
+    const dialog = await screen.findByRole("dialog", { name: "Filtros" });
+    await user.click(within(dialog).getByRole("tab", { name: "Cargó" }));
+    await user.click(within(dialog).getByRole("button", { name: /Cargó/ }));
+    const respondentList = await screen.findByRole("listbox", { name: "Cargó" });
+    expect(within(respondentList).getByRole("option", { name: "Cliente" })).toBeVisible();
+    await user.click(within(respondentList).getByRole("option", { name: "Persona sin información" }));
+
+    await waitFor(() => {
+      expect(searches.at(-1)?.filters?.respondents).toEqual([{ kind: "Member", id: unnamedMember }]);
+    });
+    expect(within(dialog).getByRole("button", { name: /Cargó/ })).toHaveTextContent("Persona sin información");
+
+    await user.keyboard("{Escape}");
+    expect(await screen.findByText("Cargó: Persona sin información")).toBeVisible();
+  });
+
   it("no frena aplicar ni limpiar filtros válidos cuando fallan las facetas del servidor, y funciona a pantalla completa en teléfono", async () => {
     const searches: SearchFormRecordsRequest[] = [];
     server.use(

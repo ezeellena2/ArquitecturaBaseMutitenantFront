@@ -23,6 +23,7 @@ import type {
   SearchFormRecordsRequest,
 } from "../api/types";
 import { formRecordFullPath, formRecordsPath } from "../registration";
+import { formatRespondentName } from "./values";
 
 /** Orden por omisión de la planilla («Recibida, más reciente primero», decisión 264). */
 export const defaultRecordSort = "-submittedAtUtc";
@@ -273,6 +274,15 @@ export function decodeRespondentOption(raw: string): { kind: FormRespondentKind;
   if (!match || !match[1] || !match[2]) return null;
   const kind: FormRespondentKind = match[1].toLowerCase() === "contact" ? "Contact" : "Member";
   return { kind, id: match[2] };
+}
+
+/**
+ * El nombre de una opción de «Cargó»: la etiqueta que trae o, si llega vacía (B6), lo que dice la planilla para quien
+ * no tiene nombre: «Cliente» para un contacto y «Persona sin información» para una persona.
+ */
+export function respondentOptionLabel(value: string, label: string, t: TFunction): string {
+  const decoded = decodeRespondentOption(value);
+  return decoded ? formatRespondentName({ kind: decoded.kind, name: label }, t) : label;
 }
 
 /** Arma el objeto `filters` que viaja únicamente en el cuerpo JSON de los POST. */
@@ -774,7 +784,9 @@ export function buildRecordFilterChips(input: {
   for (const respondent of view.respondents) {
     const encoded = encodeRespondentOption(respondent);
     const fromFacet = facetsMap.get("respondent")?.options.find((opt) => opt.value === encoded)?.label;
-    const personLabel = view.knownItems[knownRespondentKey(encoded)] ?? fromFacet ?? encoded;
+    const personLabel =
+      view.knownItems[knownRespondentKey(encoded)]
+      ?? (fromFacet !== undefined ? respondentOptionLabel(encoded, fromFacet, t) : encoded);
     chips.push({
       key: `respondent:${encoded}`,
       label: `${t("forms:records.columns.respondent")}: ${personLabel}`,
