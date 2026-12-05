@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { keepEditsMadeWhileSaving, type FormDraftState, type FormQuestionDraft } from "./formDraft";
+import { applyQuestionKindChange, keepEditsMadeWhileSaving, type FormDraftState, type FormQuestionDraft } from "./formDraft";
 
 const motivo: FormQuestionDraft = {
   localKey: "q1", fieldId: null, kind: "Choice", catalogMultiple: false, label: "Motivo", help: "", required: false,
@@ -56,5 +56,25 @@ describe("keepEditsMadeWhileSaving", () => {
       label: "Motivo de la visita",
       options: [{ localKey: "o1", choiceId: "c-seg" }, { localKey: "o2", choiceId: null, label: "Cobranza" }],
     });
+  });
+
+  it("si la pregunta cambió de tipo mientras se guardaba, es otra: no vuelve a tomar los ids de lo guardado", () => {
+    const savedQuestion = saved.items[0]!.itemKind === "question" ? saved.items[0]!.question : motivo;
+    const changedType = (sentDraft: FormDraftState, from: FormQuestionDraft): FormDraftState => ({
+      ...sentDraft,
+      items: [{ itemKind: "question", question: applyQuestionKindChange(from, "MultiChoice") }, sentDraft.items[1]!],
+    });
+
+    // Una pregunta nueva (viajó sin id) y una ya guardada (viajó con el suyo): las dos pasan a «Elegir varias».
+    for (const [sentDraft, before] of [[sent, motivo], [saved, savedQuestion]] as const) {
+      const kept = keepEditsMadeWhileSaving(changedType(sentDraft, before), sentDraft, saved);
+      const keptQuestion = kept.items[0];
+      expect(keptQuestion?.itemKind === "question" && keptQuestion.question).toMatchObject({
+        kind: "MultiChoice",
+        fieldId: null,
+        options: [{ localKey: "o1", choiceId: null }],
+      });
+      expect(kept.items[1]).toEqual(saved.items[1]);
+    }
   });
 });

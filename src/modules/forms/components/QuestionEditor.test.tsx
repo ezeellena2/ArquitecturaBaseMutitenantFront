@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it } from "vitest";
@@ -136,6 +136,53 @@ describe("QuestionEditor (E14 · F3)", () => {
       await user.type(labelInput, "Razón social");
       await user.click(within(sheet).getByRole("button", { name: "Listo" }));
       expect(screen.getByText("Razón social")).toBeVisible();
+    } finally {
+      restore();
+    }
+  });
+
+  it("en el teléfono, «Listo» aplica la hoja sobre la pregunta de ahora: conserva los ids que asignó un guardado mientras estaba abierta", async () => {
+    const restore = asPhone();
+    try {
+      const fallas = savedItems[1]!.itemKind === "question" ? savedItems[1]!.question : null;
+      const unsaved: FormEditorItem = {
+        itemKind: "question",
+        question: { ...fallas!, fieldId: null, options: fallas!.options.map((option) => ({ ...option, choiceId: null })) },
+      };
+      function SavingHarness() {
+        const [items, setItems] = useState<readonly FormEditorItem[]>([unsaved]);
+        return (
+          <>
+            <QuestionEditor items={items} onChange={setItems} editable />
+            <button type="button" data-testid="saved" onClick={() => setItems([savedItems[1]!])} />
+            <output data-testid="items">{JSON.stringify(items)}</output>
+          </>
+        );
+      }
+      const user = userEvent.setup();
+      render(
+        <AppProviders client={createQueryClient({ queries: { retry: false } })} modules={moduleComposition}>
+          <AppChromeProvider value={{ phone: true, parent: null, subtitle: null, hideBottomNav: () => {} }}>
+            <SavingHarness />
+          </AppChromeProvider>
+        </AppProviders>,
+      );
+
+      await user.click(await screen.findByRole("button", { name: "Editar Fallas" }));
+      const sheet = await screen.findByRole("dialog", { name: "Editar pregunta" });
+      // Con la hoja abierta llega el 200 del guardado, que le asigna ids a la pregunta y a sus opciones.
+      fireEvent.click(screen.getByTestId("saved"));
+      const labelInput = within(sheet).getByRole("textbox", { name: /^Pregunta/ });
+      await user.clear(labelInput);
+      await user.type(labelInput, "Fallas del equipo");
+      await user.click(within(sheet).getByRole("button", { name: "Listo" }));
+
+      const [item] = JSON.parse(screen.getByTestId("items").textContent ?? "[]") as FormEditorItem[];
+      expect(item?.itemKind === "question" && item.question).toMatchObject({
+        label: "Fallas del equipo",
+        fieldId: "f2",
+        options: [{ localKey: "o1", choiceId: "c1" }, { localKey: "o2", choiceId: "c2" }],
+      });
     } finally {
       restore();
     }

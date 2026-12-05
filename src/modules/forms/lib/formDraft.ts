@@ -473,31 +473,49 @@ export function applyDraftUpdated(
  */
 export function keepEditsMadeWhileSaving(current: FormDraftState, sent: FormDraftState, saved: FormDraftState): FormDraftState {
   if (current === sent) return saved;
-  const questions = new Map<string, FormQuestionDraft>();
-  const titles = new Map<string, FormTitleDraft>();
-  for (const item of saved.items) {
-    if (item.itemKind === "question") questions.set(item.question.localKey, item.question);
-    else titles.set(item.title.localKey, item.title);
-  }
-  const items = current.items.map((item): FormEditorItem => {
-    if (item.itemKind === "title") {
-      const savedTitle = titles.get(item.title.localKey);
-      return savedTitle ? { itemKind: "title", title: { ...item.title, titleId: savedTitle.titleId } } : item;
-    }
-    const savedQuestion = questions.get(item.question.localKey);
-    if (!savedQuestion) return item;
-    const choiceIds = new Map(savedQuestion.options.map((option) => [option.localKey, option.choiceId]));
-    return {
-      itemKind: "question",
-      question: {
-        ...item.question,
-        fieldId: savedQuestion.fieldId,
-        options: item.question.options.map((option) =>
-          choiceIds.has(option.localKey) ? { ...option, choiceId: choiceIds.get(option.localKey) ?? null } : option),
-      },
-    };
-  });
+  const sentItems = new Map(sent.items.map((item) => [editorItemKey(item), item]));
+  const savedItems = new Map(saved.items.map((item) => [editorItemKey(item), item]));
+  const items = current.items.map((item) =>
+    withIdsAssignedSince(item, sentItems.get(editorItemKey(item)), savedItems.get(editorItemKey(item))));
   return { ...current, items };
+}
+
+/**
+ * `edited`, que se armó sobre `before`, con las identidades que tiene ahora `latest` (un guardado pudo asignarlas mientras
+ * tanto): la de la pregunta o el título, y la de cada opción por su clave local, solo donde la edición no las cambió. Un
+ * cambio de tipo vuelve otra la pregunta (`applyQuestionKindChange` le borra los ids): no toma los de antes.
+ */
+export function withIdsAssignedSince(
+  edited: FormEditorItem,
+  before: FormEditorItem | undefined,
+  latest: FormEditorItem | undefined,
+): FormEditorItem {
+  if (edited.itemKind === "title") {
+    if (before?.itemKind !== "title" || latest?.itemKind !== "title" || edited.title.titleId !== before.title.titleId) return edited;
+    return { itemKind: "title", title: { ...edited.title, titleId: latest.title.titleId } };
+  }
+  if (before?.itemKind !== "question" || latest?.itemKind !== "question") return edited;
+  const question = edited.question;
+  if (question.fieldId !== before.question.fieldId || question.kind !== before.question.kind
+    || latest.question.kind !== before.question.kind) return edited;
+  const choiceIdsBefore = new Map(before.question.options.map((option) => [option.localKey, option.choiceId]));
+  const choiceIdsNow = new Map(latest.question.options.map((option) => [option.localKey, option.choiceId]));
+  return {
+    itemKind: "question",
+    question: {
+      ...question,
+      fieldId: latest.question.fieldId,
+      options: question.options.map((option) =>
+        choiceIdsNow.has(option.localKey) && choiceIdsBefore.get(option.localKey) === option.choiceId
+          ? { ...option, choiceId: choiceIdsNow.get(option.localKey) ?? null }
+          : option),
+    },
+  };
+}
+
+/** La clave local de una pregunta o un título del editor. */
+export function editorItemKey(item: FormEditorItem): string {
+  return item.itemKind === "question" ? item.question.localKey : item.title.localKey;
 }
 
 /**
