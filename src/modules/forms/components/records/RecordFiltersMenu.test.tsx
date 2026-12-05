@@ -449,6 +449,12 @@ describe("RecordFiltersMenu y chips de respuestas (E15 · F4)", () => {
       expect(within(mobileScreen).getByText("Monto estimado")).toBeVisible();
       expect(within(mobileScreen).getByText("Cargó")).toBeVisible();
       expect(within(mobileScreen).getByText("Versión del formulario")).toBeVisible();
+      // Apiladas, «Desde» y «Hasta» se repiten: cada par va en un grupo con el nombre de su pregunta.
+      for (const question of ["Monto estimado", "Fecha de la visita"]) {
+        const range = within(mobileScreen).getByRole("group", { name: question });
+        expect(within(range).getByLabelText("Desde")).toBeInTheDocument();
+        expect(within(range).getByLabelText("Hasta")).toBeInTheDocument();
+      }
       expect(await axe(mobileScreen)).toHaveNoViolations();
       mobile.unmount();
     } finally {

@@ -414,8 +414,9 @@ function DecimalRangeFilter({
         : null;
 
   return (
-    <div className={cn("flex flex-col", phone ? "gap-2 pt-5" : "gap-2")}>
-      <span className={cn("text-[0.8125rem] font-semibold", phone ? "px-4 text-[var(--t3)]" : "text-[var(--t1)]")}>
+    // «Desde» y «Hasta» se repiten en cada pregunta (en el teléfono van apiladas): el grupo lleva el nombre de la suya.
+    <div role="group" aria-labelledby={`${fromId}-title`} className={cn("flex flex-col", phone ? "gap-2 pt-5" : "gap-2")}>
+      <span id={`${fromId}-title`} className={cn("text-[0.8125rem] font-semibold", phone ? "px-4 text-[var(--t3)]" : "text-[var(--t1)]")}>
         {label}
       </span>
       <div className={cn("grid grid-cols-2", phone ? "gap-3 px-4" : "gap-2")}>
@@ -500,8 +501,9 @@ function DateRangeFilter({
   }
 
   return (
-    <div className={cn("flex flex-col", phone ? "gap-2 pt-5" : "gap-2")}>
-      <span className={cn("text-[0.8125rem] font-semibold", phone ? "px-4 text-[var(--t3)]" : "text-[var(--t1)]")}>
+    // «Desde» y «Hasta» se repiten en cada pregunta (en el teléfono van apiladas): el grupo lleva el nombre de la suya.
+    <div role="group" aria-labelledby={`${fromId}-title`} className={cn("flex flex-col", phone ? "gap-2 pt-5" : "gap-2")}>
+      <span id={`${fromId}-title`} className={cn("text-[0.8125rem] font-semibold", phone ? "px-4 text-[var(--t3)]" : "text-[var(--t1)]")}>
         {label}
       </span>
       <div className={cn("grid grid-cols-2", phone ? "gap-3 px-4" : "gap-2")}>
