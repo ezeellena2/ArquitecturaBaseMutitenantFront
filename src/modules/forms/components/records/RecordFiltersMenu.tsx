@@ -1,10 +1,10 @@
 import { ListFilter } from "lucide-react";
-import { Popover as PopoverPrimitive } from "radix-ui";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 import { NumberText } from "@/shared/ui/format/NumberText";
+import { Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
 import type { FormRecordFacetDimensionResponse } from "../../api/types";
 import type { FormRecordViewState, RecordFilterDimension } from "../../lib/recordFilters";
 import { RecordFacetControl } from "./RecordFacetControl";
@@ -72,14 +72,14 @@ export function RecordFiltersMenu({
   }
 
   return (
-    <PopoverPrimitive.Root
+    <Popover
       open={open}
       onOpenChange={(next) => {
         setOpen(next);
         onOpenChange?.(next);
       }}
     >
-      <PopoverPrimitive.Trigger asChild>
+      <PopoverTrigger asChild>
         <Button
           type="button"
           variant="outline"
@@ -98,76 +98,74 @@ export function RecordFiltersMenu({
             </span>
           ) : null}
         </Button>
-      </PopoverPrimitive.Trigger>
-      <PopoverPrimitive.Portal>
-        <PopoverPrimitive.Content
-          align="start"
-          sideOffset={4}
-          collisionPadding={8}
-          role="dialog"
+      </PopoverTrigger>
+      <PopoverContent
+        align="start"
+        sideOffset={4}
+        collisionPadding={8}
+        role="dialog"
+        aria-label={t("common:filters.title")}
+        className="z-50 flex max-h-[min(28rem,var(--radix-popover-content-available-height))] w-130 max-w-[calc(100vw-2rem)] overflow-hidden rounded-[0.625rem] border border-[var(--borde2)] bg-[var(--superficie)] text-[0.8125rem] text-[var(--t1)] shadow-[var(--sombra-menu)]"
+      >
+        <div
+          role="tablist"
+          aria-orientation="vertical"
           aria-label={t("common:filters.title")}
-          className="z-50 flex max-h-[min(28rem,var(--radix-popover-content-available-height))] w-130 max-w-[calc(100vw-2rem)] overflow-hidden rounded-[0.625rem] border border-[var(--borde2)] bg-[var(--superficie)] text-[0.8125rem] text-[var(--t1)] shadow-[var(--sombra-menu)]"
+          className="flex w-55 shrink-0 flex-col overflow-y-auto border-r border-[var(--borde)]"
         >
-          <div
-            role="tablist"
-            aria-orientation="vertical"
-            aria-label={t("common:filters.title")}
-            className="flex w-55 shrink-0 flex-col overflow-y-auto border-r border-[var(--borde)]"
-          >
-            {dimensions.map((item, index) => {
-              const selected = item.key === current.key;
-              return (
-                <button
-                  key={item.key}
-                  ref={(el) => {
-                    tabRefs.current[index] = el;
-                  }}
-                  id={`${baseId}-tab-${index}`}
-                  type="button"
-                  role="tab"
-                  tabIndex={selected ? 0 : -1}
-                  aria-selected={selected}
-                  aria-controls={panelId}
-                  onClick={() => setSelectedKey(item.key)}
-                  onKeyDown={(event) => handleTabKeyDown(event, index)}
-                  className={cn(
-                    "flex min-h-9.5 items-center justify-between gap-2 px-3.5 py-2 text-left text-[var(--t1)] not-first:border-t not-first:border-[var(--borde)] hover:bg-[var(--s2)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--foco)]",
-                    selected &&
-                      "bg-[var(--marca-t)] font-semibold text-[var(--marca-tx)] shadow-[inset_3px_0_0_var(--marca)] hover:bg-[var(--marca-t)]",
-                  )}
-                >
-                  <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{item.label}</span>
-                  {item.active ? (
-                    <span
-                      data-slot="filter-dot"
-                      aria-hidden="true"
-                      className="size-1.5 shrink-0 rounded-full bg-[var(--marca)]"
-                    />
-                  ) : null}
-                </button>
-              );
-            })}
-          </div>
-          <div
-            id={panelId}
-            role="tabpanel"
-            aria-labelledby={`${baseId}-tab-${currentIndex}`}
-            className="flex min-w-0 flex-1 flex-col overflow-y-auto p-3.5"
-          >
-            <RecordFacetControl
-              key={current.key}
-              formId={formId}
-              dimension={current}
-              versions={versions}
-              facetsMap={facetsMap}
-              facetsError={facetsError}
-              view={view}
-              phone={false}
-            />
-          </div>
-        </PopoverPrimitive.Content>
-      </PopoverPrimitive.Portal>
-    </PopoverPrimitive.Root>
+          {dimensions.map((item, index) => {
+            const selected = item.key === current.key;
+            return (
+              <button
+                key={item.key}
+                ref={(el) => {
+                  tabRefs.current[index] = el;
+                }}
+                id={`${baseId}-tab-${index}`}
+                type="button"
+                role="tab"
+                tabIndex={selected ? 0 : -1}
+                aria-selected={selected}
+                aria-controls={panelId}
+                onClick={() => setSelectedKey(item.key)}
+                onKeyDown={(event) => handleTabKeyDown(event, index)}
+                className={cn(
+                  "flex min-h-9.5 items-center justify-between gap-2 px-3.5 py-2 text-left text-[var(--t1)] not-first:border-t not-first:border-[var(--borde)] hover:bg-[var(--s2)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--foco)]",
+                  selected &&
+                    "bg-[var(--marca-t)] font-semibold text-[var(--marca-tx)] shadow-[inset_3px_0_0_var(--marca)] hover:bg-[var(--marca-t)]",
+                )}
+              >
+                <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{item.label}</span>
+                {item.active ? (
+                  <span
+                    data-slot="filter-dot"
+                    aria-hidden="true"
+                    className="size-1.5 shrink-0 rounded-full bg-[var(--marca)]"
+                  />
+                ) : null}
+              </button>
+            );
+          })}
+        </div>
+        <div
+          id={panelId}
+          role="tabpanel"
+          aria-labelledby={`${baseId}-tab-${currentIndex}`}
+          className="flex min-w-0 flex-1 flex-col overflow-y-auto p-3.5"
+        >
+          <RecordFacetControl
+            key={current.key}
+            formId={formId}
+            dimension={current}
+            versions={versions}
+            facetsMap={facetsMap}
+            facetsError={facetsError}
+            view={view}
+            phone={false}
+          />
+        </div>
+      </PopoverContent>
+    </Popover>
   );
 }
 
