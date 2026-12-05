@@ -128,12 +128,16 @@ export async function askAssistant(page, text, reply) {
   }
 }
 
-/** El nombre accesible de la tarjeta de una acción: su título solo o, desde KAN-329, «<título>: <de quién o qué>». */
-export const actionCardName = (name) => new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}(?:: .+)?$`, "u");
+/**
+ * El nombre accesible de la tarjeta de una acción: su título solo o, desde KAN-329, «<título>: <de quién o qué>». Con
+ * `subject`, exige ese sujeto en la banda (decisión 291): el destino o el primer texto propuesto, que ya no repite su renglón.
+ */
+export const actionCardName = (name, subject) =>
+  new RegExp(`^${escapeRegExp(name)}${subject === undefined ? "(?:: .+)?" : `: ${escapeRegExp(subject)}`}$`, "u");
 
-/** La última tarjeta de una acción en el hilo, ya con su propuesta leída del servidor. */
-export async function actionCard(page, name) {
-  const card = page.getByRole("group", { name: actionCardName(name) }).last();
+/** La última tarjeta de una acción en el hilo, ya con su propuesta leída del servidor; con `subject`, con ese sujeto en la banda. */
+export async function actionCard(page, name, subject) {
+  const card = page.getByRole("group", { name: actionCardName(name, subject) }).last();
   await card.waitFor({ timeout: 30_000 });
   return card;
 }
@@ -172,9 +176,9 @@ export async function inviteFromProposalInTwoTabs({ page, base, width, names }) 
   await askAssistant(page, actionMessage("users.invite@1", [
     { field: "email", value: names.invitee }, { field: "roles", value: [names.similar] },
   ]), proposedReply);
-  const card = await actionCard(page, "Invitación de usuario");
+  const card = await actionCard(page, "Invitación de usuario", names.invitee);
   const rows = await cardRows(card);
-  assert.deepEqual(rows, [["Correo", names.invitee], ["Roles de la organización", `${names.sales}Revisá`], ["Motivo", "Hay más de una opción parecida."]],
+  assert.deepEqual(rows, [["Roles de la organización", `${names.sales}Revisá`], ["Motivo", "Hay más de una opción parecida."]],
     `La tarjeta dice ${JSON.stringify(rows)}.`);
   const open = card.getByRole("link", { name: "Revisar e invitar", exact: true });
   if (phone) {
@@ -362,9 +366,9 @@ export function accionesSteps(ctx) {
       await askAssistant(page, actionMessage("users.edit@1", [
         { field: "roles", value: [{ op: "add", value: names.sales }, { op: "remove", value: names.depot }] },
       ], names.member), proposedReply);
-      const card = await actionCard(page, "Cambio de roles");
+      const card = await actionCard(page, "Cambio de roles", memberLabel);
       const rows = await cardRows(card);
-      assert.deepEqual(rows, [["Persona", memberLabel], ["Se suma en la organización", names.sales], ["Se quita en la organización", names.depot]],
+      assert.deepEqual(rows, [["Se suma en la organización", names.sales], ["Se quita en la organización", names.depot]],
         `La tarjeta dice ${JSON.stringify(rows)}.`);
       const open = card.getByRole("link", { name: "Revisar cambios", exact: true });
       const proposalId = proposalIdOf(await open.getAttribute("href"), base);
@@ -399,9 +403,9 @@ export function accionesSteps(ctx) {
         { field: "name", value: names.coordination }, { field: "description", value: "Coordina a las personas de cada equipo." },
         { field: "scope", value: "Una empresa específica" }, { field: "company", value: company }, { field: "permissions", value: ["Ver miembros"] },
       ]), proposedReply);
-      const card = await actionCard(page, "Rol nuevo");
+      const card = await actionCard(page, "Rol nuevo", names.coordination);
       const rows = await cardRows(card);
-      assert.deepEqual(rows, [["Nombre", names.coordination], ["Descripción", "Coordina a las personas de cada equipo."],
+      assert.deepEqual(rows, [["Descripción", "Coordina a las personas de cada equipo."],
         ["Vale en", "Una empresa específica"], ["Empresa", company], ["Permisos", "Ver miembros"]], `La tarjeta dice ${JSON.stringify(rows)}.`);
       const open = card.getByRole("link", { name: "Revisar y crear", exact: true });
       const proposalId = proposalIdOf(await open.getAttribute("href"), base);
@@ -432,9 +436,9 @@ export function accionesSteps(ctx) {
       await askAssistant(page, actionMessage("roles.edit@1", [
         { field: "permissions", value: [{ op: "add", value: "Ver roles" }, { op: "remove", value: "Ver usuarios" }] },
       ], names.sales), proposedReply);
-      const card = await actionCard(page, "Cambio de rol");
+      const card = await actionCard(page, "Cambio de rol", names.sales);
       const rows = await cardRows(card);
-      assert.deepEqual(rows, [["Rol", names.sales], ["Se suma", "Ver roles"], ["Se quita", "Ver usuarios"]], `La tarjeta dice ${JSON.stringify(rows)}.`);
+      assert.deepEqual(rows, [["Se suma", "Ver roles"], ["Se quita", "Ver usuarios"]], `La tarjeta dice ${JSON.stringify(rows)}.`);
       const open = card.getByRole("link", { name: "Revisar cambios", exact: true });
       const proposalId = proposalIdOf(await open.getAttribute("href"), base);
       await open.click();
@@ -459,8 +463,8 @@ export function accionesSteps(ctx) {
       await prepared();
       await ownerAssistant();
       await askAssistant(page, actionMessage("roles.remove@1", [], names.hr), proposedReply);
-      const card = await actionCard(page, "Baja de rol");
-      assert.deepEqual(await cardRows(card), [["Rol", names.hr]]);
+      const card = await actionCard(page, "Baja de rol", names.hr);
+      assert.equal(await card.locator("dl").count(), 0, "La baja nombra el rol en la banda, sin otros renglones.");
       const open = card.getByRole("link", { name: "Revisar y dar de baja", exact: true });
       const proposalId = proposalIdOf(await open.getAttribute("href"), base);
       await open.click();
@@ -524,8 +528,8 @@ export function accionesSteps(ctx) {
       await prepared();
       await ownerAssistant();
       await askAssistant(page, actionMessage("users.remove@1", [], names.member), proposedReply);
-      const card = await actionCard(page, "Quitar de la organización");
-      assert.deepEqual(await cardRows(card), [["Persona", memberLabel], ...memberDetail]);
+      const card = await actionCard(page, "Quitar de la organización", memberLabel);
+      assert.deepEqual(memberDetail.length ? await cardRows(card) : [], memberDetail);
       const open = card.getByRole("link", { name: "Revisar y quitar", exact: true });
       assert.equal(await open.getAttribute("data-variant"), "danger", "Quitar va con el botón rojo.");
       const proposalId = proposalIdOf(await open.getAttribute("href"), base);

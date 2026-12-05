@@ -17,6 +17,16 @@ test("el nombre de la tarjeta de una acción admite su sujeto y no otro título"
   assert.ok(actionCardName("Rol (nuevo)").test("Rol (nuevo): Coordinación"));
 });
 
+// Decisión 291: el destino o el primer texto propuesto va en la banda de la tarjeta y ya no repite su renglón, así que el
+// recorrido lo pide en el nombre de la tarjeta y no entre los renglones.
+test("con su sujeto, el nombre de la tarjeta exige ese sujeto en la banda", () => {
+  const invite = actionCardName("Invitación de usuario", "ana+1@ejemplo.test");
+  assert.ok(invite.test("Invitación de usuario: ana+1@ejemplo.test"));
+  assert.ok(!invite.test("Invitación de usuario"));
+  assert.ok(!invite.test("Invitación de usuario: otra@ejemplo.test"));
+  assert.ok(!invite.test("Invitación de usuario: ana+1@ejemplo.test.ar"));
+});
+
 test("las acciones del asistente tienen sus nueve pasos en orden, uno por caso de la I3, y nada para probar a mano", () => {
   assert.deepEqual(accionesDefinitions.map((step) => step.id), Array.from({ length: 9 }, (_, index) => `ACC-${String(index + 1).padStart(2, "0")}`));
   for (const step of accionesDefinitions) assert.ok(step.title.startsWith("Acciones · ") && step.expected.length > 40, step.id);
