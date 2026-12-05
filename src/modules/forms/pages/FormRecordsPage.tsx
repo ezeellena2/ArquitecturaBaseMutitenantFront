@@ -54,6 +54,7 @@ import {
   knownCompanyKey,
   quickViewHref,
   recordFullHref,
+  recordLinkState,
   recordScopeKey,
   toApiRecordSort,
   useFormRecordViewState,
@@ -67,7 +68,7 @@ import {
   formatRecordCell,
   formatRespondentCell,
 } from "../lib/values";
-import { canReadFormRecords, canReadForms, formsPath } from "../registration";
+import { canReadFormRecords, canReadForms, formRecordFullPath, formsPath } from "../registration";
 
 const maxSearchLength = validationConstraints.FormRecordFiltersHttpRequest.search.maxLength;
 const emptyColumns: readonly FormRecordColumnResponse[] = [];
@@ -254,13 +255,25 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
   const { setQuickViewRecordId } = view;
   const closeQuickView = useCallback(() => setQuickViewRecordId(null), [setQuickViewRecordId]);
 
+  // «Volver» desde la pantalla completa: enfoca la fila de la respuesta que se estaba leyendo cuando llega su página y la
+  // tabla deja de releer (mientras relee, la tabla queda inerte y no toma el foco). En el teléfono, la tarjeta que la abre.
+  const { focusedRecordId, clearFocusedRecord } = view;
+  const rowsSettled = settledPage !== undefined && !searchQuery.isFetching;
+  useEffect(() => {
+    if (!focusedRecordId || !rowsSettled) return;
+    const row = document.querySelector<HTMLElement>(`[data-record-link="${CSS.escape(focusedRecordId)}"]`)
+      ?? document.querySelector<HTMLElement>(`a[href^="${CSS.escape(formRecordFullPath(id, focusedRecordId))}"]`);
+    row?.focus();
+    clearFocusedRecord();
+  }, [focusedRecordId, rowsSettled, id, clearFocusedRecord]);
+
   if (forbiddenError) {
     return null;
   }
 
   // M-FRM-Respuestas: en el teléfono no hay vista rápida; un enlace con `?respuesta=` abre la respuesta en su pantalla.
   if (phone && view.quickViewRecordId) {
-    return <Navigate replace to={recordFullHref(id, view.quickViewRecordId, location.search)} />;
+    return <Navigate replace to={recordFullHref(id, view.quickViewRecordId, location.search)} state={recordLinkState()} />;
   }
 
   if (!id || (!columnsQuery.isPending && !columnsQuery.data && isNotFoundError(columnsQuery.error))) {
@@ -471,6 +484,7 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
     return (
       <ListCard
         to={recordFullHref(id, row.id, location.search)}
+        state={recordLinkState(row.displayNumber)}
         title={row.displayNumber}
         fields={fields}
       />

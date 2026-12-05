@@ -57,18 +57,20 @@ export interface ListCardField {
 // Tableros M-Filas-Base2, M-Usuarios-Base2 y Criterio-Tablas (.b2-tj, 263 y 291): en el teléfono, la fila de una lista es una
 // tarjeta con el nombre en 16 y sus datos en la pieza común `DetailGrid` (2fr/3fr), sin datos unidos con «·» debajo del nombre.
 // El ⋮ va arriba a la derecha, con 44 para tocar; tocar la tarjeta abre su ficha.
-export function ListCard({ leading, title, fields, trailing, to, onClick, className }: {
+export function ListCard({ leading, title, fields, trailing, to, state, onClick, className }: {
   leading?: ReactNode;
   title: ReactNode;
   fields: readonly ListCardField[];
   trailing?: ReactNode;
   to?: string;
+  /** Lo que viaja en la navegación y no en la dirección (de dónde se llega a la ficha). */
+  state?: unknown;
   onClick?: () => void;
   className?: string;
 }) {
   const titleClass = "text-base leading-[1.3] font-semibold text-[var(--t1)] [overflow-wrap:anywhere]";
   const heading = to
-    ? <Link to={to} className={cn(titleClass, "after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-[var(--foco)]")}>{title}</Link>
+    ? <Link to={to} state={state} className={cn(titleClass, "after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-[var(--foco)]")}>{title}</Link>
     : <span className={titleClass}>{title}</span>;
   const body = <>
     {leading ? <span className="shrink-0">{leading}</span> : null}

@@ -2,23 +2,18 @@ import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { useFormat } from "@/shared/format/useFormat";
-import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 import { EmptyState } from "@/shared/ui/EmptyState";
 import { ConversationIcon, MaximizeIcon } from "@/shared/ui/icons";
-import { loadingBlock } from "@/shared/ui/PageLoading";
 import { SidePanel } from "@/shared/ui/SidePanel";
 import { TooltipProvider } from "@/shared/ui/tooltip";
 import type { FormRecordFiltersRequest, SearchFormRecordsRequest } from "../../api/types";
 import { useRecordArrowKeys, useRecordReading } from "../../hooks/useRecordReading";
-import { recordFullHref } from "../../lib/recordFilters";
+import { recordFullHref, recordLinkState } from "../../lib/recordFilters";
 import { recordAnsweredLine, recordConversationHref } from "../../lib/recordForm";
 import { RecordActivity } from "./RecordActivity";
-import { RecordForm } from "./RecordForm";
+import { RecordForm, RecordLoadingBars } from "./RecordForm";
 import { RecordIconLink, RecordNavButtons } from "./RecordNavigation";
-
-/** Mientras carga (tablero FRM-Respuesta, .esq): renglones de carga en lugar de la línea gris, las pestañas y las zonas. */
-const loadingBars = ["w-[60%]", "w-[85%]", "w-[72%]", "w-[90%]", "w-[66%]"] as const;
 
 export interface QuickViewProps {
   readonly scopeKey: string;
@@ -74,7 +69,8 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
       )}
       headerActions={notFound ? null : (
         <TooltipProvider>
-          <RecordIconLink to={recordFullHref(formId, recordId, currentSearch)} label={t("forms:recordDetail.openFull")} icon={MaximizeIcon} />
+          <RecordIconLink to={recordFullHref(formId, recordId, currentSearch)} state={recordLinkState(number)}
+            label={t("forms:recordDetail.openFull")} icon={MaximizeIcon} />
           {chatHref ? <RecordIconLink to={chatHref} label={t("forms:recordDetail.openConversation")} icon={ConversationIcon} /> : null}
           <RecordNavButtons previousId={reading.previousId} nextId={reading.nextId} onSelect={onSelectRecord} keyboardHint />
         </TooltipProvider>
@@ -103,11 +99,7 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
       ) : loadError ? (
         <EmptyState framed={false} title={t("forms:recordDetail.loadError")} description={apiErrorMessage(loadError, t)}
           action={<Button type="button" variant="outline" onClick={reading.retry}>{t("common:actions.retry")}</Button>} />
-      ) : (
-        <div role="status" aria-label={t("common:states.loading")} className="flex flex-col gap-3.5 py-1">
-          {loadingBars.map((width) => <span key={width} className={cn(loadingBlock, "h-3", width)} />)}
-        </div>
-      )}
+      ) : <RecordLoadingBars className="py-1" />}
     </SidePanel>
   );
 }

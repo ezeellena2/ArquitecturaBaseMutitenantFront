@@ -19,6 +19,11 @@ export interface RecordReadingInput {
   readonly recordId: string | null;
   readonly apiSort: Pick<SearchFormRecordsRequest, "sort" | "sortFieldId" | "sortCatalogFieldId">;
   readonly apiFilters: FormRecordFiltersRequest | undefined;
+  /**
+   * Si ya se puede ubicar la respuesta. La pantalla completa espera las columnas del formulario, que traducen el orden de
+   * la dirección (`field:<id>`) al del contrato: sin ellas, la anterior y la siguiente saldrían de otro orden.
+   */
+  readonly navigationReady?: boolean;
 }
 
 /**
@@ -28,7 +33,7 @@ export interface RecordReadingInput {
  * - Lo que llega tarde de otra respuesta no se muestra: el detalle vale solo si es el de `recordId`.
  * - Un 403 retira todo, como la planilla: borra lo privado en memoria, saca las consultas del formulario y lo publica.
  */
-export function useRecordReading({ scopeKey, formId, recordId, apiSort, apiFilters }: RecordReadingInput) {
+export function useRecordReading({ scopeKey, formId, recordId, apiSort, apiFilters, navigationReady = true }: RecordReadingInput) {
   const queryClient = useQueryClient();
   const enabled = Boolean(formId && recordId);
 
@@ -47,7 +52,7 @@ export function useRecordReading({ scopeKey, formId, recordId, apiSort, apiFilte
   const navigationQuery = useQuery({
     queryKey: formRecordNavigationQueryKey(formId, recordId ?? "", navigationRequest),
     queryFn: ({ signal }) => fetchFormRecordNavigation(formId, recordId ?? "", navigationRequest, signal),
-    enabled,
+    enabled: enabled && navigationReady,
     meta: { silent: true },
   });
 

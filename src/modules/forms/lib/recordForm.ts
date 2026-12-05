@@ -1,4 +1,5 @@
 import type { TFunction } from "i18next";
+import type { ReactNode } from "react";
 import type { FormatState } from "@/shared/format/useFormat";
 import type {
   FormRecordChoiceFieldResponse,
@@ -6,7 +7,7 @@ import type {
   FormRecordValueResponse,
   FormRecordVersionQuestionResponse,
 } from "../api/types";
-import { formatChannel, formatRespondentName, sealedFieldValues } from "./values";
+import { formatChannel, formatRespondentCell, formatRespondentName, sealedFieldValues } from "./values";
 
 export type RecordZoneColumns = 1 | 2 | 3;
 
@@ -168,4 +169,40 @@ export function recordAnsweredLine(
     channel: formatChannel(detail.channel, t),
     at: format.formatDateTime(detail.submittedAtUtc),
   });
+}
+
+/** Un renglón de la actividad (267): qué pasó, cuándo, quién y por qué canal. */
+export interface RecordActivityEvent {
+  readonly key: "sent" | "answered";
+  readonly what: string;
+  readonly atUtc: string;
+  readonly who: ReactNode;
+  readonly channel: string;
+}
+
+/**
+ * Los renglones del momento «Al recibirla» (267), los mismos en recuadros y en la tabla de ocho columnas: la mandó, si salió
+ * de un envío, y la respondió, las dos por su canal. No llevan detalle ni acciones: esta etapa solo lee.
+ */
+export function recordActivityEvents(
+  detail: Pick<FormRecordDetailResponse, "submittedAtUtc" | "channel" | "respondent" | "sentBy">,
+  t: TFunction,
+): RecordActivityEvent[] {
+  const channel = formatChannel(detail.channel, t);
+  return [
+    ...(detail.sentBy ? [{
+      key: "sent" as const,
+      what: t("forms:recordDetail.activity.sent"),
+      atUtc: detail.sentBy.atUtc,
+      who: formatRespondentCell({ kind: "Member", name: detail.sentBy.name }, t),
+      channel,
+    }] : []),
+    {
+      key: "answered" as const,
+      what: t("forms:recordDetail.activity.answered"),
+      atUtc: detail.submittedAtUtc,
+      who: formatRespondentCell(detail.respondent, t),
+      channel,
+    },
+  ];
 }

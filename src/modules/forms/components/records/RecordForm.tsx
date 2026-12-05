@@ -3,10 +3,23 @@ import { useTranslation } from "react-i18next";
 import { useFormat } from "@/shared/format/useFormat";
 import { cn } from "@/shared/lib/utils";
 import { ChevronDownIcon } from "@/shared/ui/icons";
+import { loadingBlock } from "@/shared/ui/PageLoading";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/shared/ui/tooltip";
 import type { FormRecordDetailResponse } from "../../api/types";
 import { buildRecordZones, columnsForZoneWidth, packZoneRows, type RecordFormZone, type RecordZoneColumns } from "../../lib/recordForm";
 import { RecordValueField } from "./RecordValues";
+
+/** Mientras carga (tableros FRM-Respuesta y FRM-Respuesta-Completa, .esq): renglones de carga en lugar de las zonas. */
+const loadingBars = ["w-[60%]", "w-[85%]", "w-[72%]", "w-[90%]", "w-[66%]"] as const;
+
+export function RecordLoadingBars({ className }: { readonly className?: string }) {
+  const { t } = useTranslation("common");
+  return (
+    <div role="status" aria-label={t("common:states.loading")} className={cn("flex flex-col gap-3.5", className)}>
+      {loadingBars.map((width) => <span key={width} className={cn(loadingBlock, "h-3", width)} />)}
+    </div>
+  );
+}
 
 /**
  * Las columnas salen del ancho de la zona y no del de la pantalla (87), medido con `ResizeObserver`: la misma respuesta
