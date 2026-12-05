@@ -12439,6 +12439,1053 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/organization/forms/{id}/records/columns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Columnas y subcolumnas selladas de la planilla de respuestas en orden activo y retiradas, versiones publicadas y etiquetas de textos largos (E15, precisión 1). */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormRecordColumnsResponse"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/{id}/records/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Planilla paginada de respuestas con filtros privados y orden en el cuerpo JSON, sin escribir nada (E15, precisiones 2, 5, 6 y 8). */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SearchFormRecordsHttpRequest"];
+                    "text/json": components["schemas"]["SearchFormRecordsHttpRequest"];
+                    "application/*+json": components["schemas"]["SearchFormRecordsHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PagedResultOfFormRecordRowResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed; Forms.RecordFilter.Invalid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/{id}/records/facets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Conteos y primeras 20 opciones de cada dimensión visible de filtro, ignorando en cada una su propio filtro (E15, precisión 7). */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["FormRecordFacetsHttpRequest"];
+                    "text/json": components["schemas"]["FormRecordFacetsHttpRequest"];
+                    "application/*+json": components["schemas"]["FormRecordFacetsHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormRecordFacetsResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed; Forms.RecordFilter.Invalid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/{id}/records/facet-options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Página buscable de opciones de una dimensión de faceta de respuestas (E15, precisión 7). */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["FormRecordFacetOptionsHttpRequest"];
+                    "text/json": components["schemas"]["FormRecordFacetOptionsHttpRequest"];
+                    "application/*+json": components["schemas"]["FormRecordFacetOptionsHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PagedResultOfFormRecordFacetOptionResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed; Forms.RecordFilter.Invalid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/{id}/records/{recordId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Detalle de la respuesta con la forma de la versión en que se cargó, quién la mandó y, con permiso de su bandeja, conversationId y conversationInbox (E15, 266 y precisión 10). */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    recordId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormRecordDetailResponse"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound; Forms.Record.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/{id}/records/{recordId}/navigation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Respuesta anterior, siguiente y posición bajo los filtros y el orden activos, en una consulta (E15, precisión 4). */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    recordId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["FormRecordNavigationHttpRequest"];
+                    "text/json": components["schemas"]["FormRecordNavigationHttpRequest"];
+                    "application/*+json": components["schemas"]["FormRecordNavigationHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormRecordNavigationResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed; Forms.RecordFilter.Invalid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound; Forms.Record.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/{id}/records/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. XLSX de hasta 10.000 respuestas con los filtros y el orden activos, en el carril de barrera Records (E15, precisión 9). */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ExportFormRecordsHttpRequest"];
+                    "text/json": components["schemas"]["ExportFormRecordsHttpRequest"];
+                    "application/*+json": components["schemas"]["ExportFormRecordsHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": string;
+                    };
+                };
+                /** @description Bad Request; Validation.Failed; Forms.RecordFilter.Invalid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; Forms.RecordExport.TooMany; Forms.RecordExport.Busy */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Too Many Requests; Forms.RecordExport.TooManyAtOnce; Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Service Unavailable; Forms.RecordExport.TimedOut */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/{id}/records/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Tablero de respuestas agrupado en SQL en la zona horaria de quien consulta, hasta 366 períodos (E15, precisión 9). */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["FormDashboardHttpRequest"];
+                    "text/json": components["schemas"]["FormDashboardHttpRequest"];
+                    "application/*+json": components["schemas"]["FormDashboardHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormDashboardResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed; Forms.RecordFilter.Invalid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/{id}/dashboard-settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Ajustes personales del tablero (tarjetas ocultas y qué cuenta cada una) para quien consulta. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormDashboardSettingsResponse"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Reemplaza los ajustes personales del tablero por formulario sin versión (hasta 100 claves entre hiddenCards y countBy). */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateFormDashboardSettingsHttpRequest"];
+                    "text/json": components["schemas"]["UpdateFormDashboardSettingsHttpRequest"];
+                    "application/*+json": components["schemas"]["UpdateFormDashboardSettingsHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Bad Request; Validation.Failed; Forms.Dashboard.SettingsInvalid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/organization/forms": {
         parameters: {
             query?: never;
@@ -12446,7 +13493,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Formularios de la organización (E14). La organización sale del token; un formulario ajeno o con forms apagada es 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Listado paginado (10 por defecto; 20, 50 o 100) con search, status (all, published o drafts) y sort por name, questionCount, status o updatedAtUtc, con - delante el otro sentido (264). */
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Listado paginado (10 por defecto; 20, 50 o 100) con search, status (All, Published o Drafts) y sort por name, questionCount, status, updatedAtUtc, recordCount, lastRecordNumber o lastRecordAtUtc, con - delante el otro sentido (264); recordCount y lastRecord son null sin formrecords.read. */
         get: {
             parameters: {
                 query?: {
@@ -12539,7 +13586,7 @@ export interface paths {
             };
         };
         put?: never;
-        /** @description Formularios de la organización (E14). La organización sale del token; un formulario ajeno o con forms apagada es 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Alta con el primer borrador y Location; sin prefix, el servidor propone uno libre a partir del nombre. */
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Alta con el primer borrador y Location; sin prefix, el servidor propone uno libre a partir del nombre. */
         post: {
             parameters: {
                 query?: never;
@@ -12667,6 +13714,112 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/organization/forms/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Listado paginado de formularios publicados para quien tiene formrecords.read sin forms.read (E15, 79): devuelve el nombre de la versión activa y sort por name, recordCount, lastRecordNumber o lastRecordAtUtc, con - delante el otro sentido. */
+        get: {
+            parameters: {
+                query?: {
+                    Page?: number;
+                    PageSize?: 10 | 20 | 50 | 100;
+                    Sort?: string;
+                    Search?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PagedResultOfFormOverviewResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/organization/forms/filter-counts": {
         parameters: {
             query?: never;
@@ -12674,7 +13827,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Formularios de la organización (E14). La organización sale del token; un formulario ajeno o con forms apagada es 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Solo {all}: el total que dice el resumen del listado (262). */
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Solo {all}: el total que dice el resumen del listado (262). */
         get: {
             parameters: {
                 query?: never;
@@ -12766,7 +13919,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Formularios de la organización (E14). La organización sale del token; un formulario ajeno o con forms apagada es 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Detalle del formulario con su borrador, su versión activa, la última publicación y los permisos de quien consulta. */
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Detalle del formulario con su borrador, su versión activa, la última publicación y los permisos de quien consulta. */
         get: {
             parameters: {
                 query?: never;
@@ -12861,7 +14014,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** @description Formularios de la organización (E14). La organización sale del token; un formulario ajeno o con forms apagada es 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Guarda el borrador con concurrencia optimista (version) y devuelve la versión nueva y las identidades emitidas en el mismo orden. */
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Guarda el borrador con concurrencia optimista (version) y devuelve la versión nueva y las identidades emitidas en el mismo orden. */
         put: {
             parameters: {
                 query?: never;
@@ -12989,7 +14142,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Formularios de la organización (E14). La organización sale del token; un formulario ajeno o con forms apagada es 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Comprueba qué se publica en el diálogo sin escribir nada (T8 y T25): devuelve contentHash, canPublish, nextVersionNumber, issues y changes. */
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Comprueba qué se publica en el diálogo sin escribir nada (T8 y T25): devuelve contentHash, canPublish, nextVersionNumber, issues y changes. */
         post: {
             parameters: {
                 query?: never;
@@ -13083,7 +14236,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Formularios de la organización (E14). La organización sale del token; un formulario ajeno o con forms apagada es 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Acepta la publicación (202) con el contentHash comprobado y Idempotency-Key; la misma clave devuelve la misma publicación («Repetir el mismo intento»). */
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Acepta la publicación (202) con el contentHash comprobado y Idempotency-Key; la misma clave devuelve la misma publicación («Repetir el mismo intento»). */
         post: {
             parameters: {
                 query?: never;
@@ -13220,7 +14373,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Formularios de la organización (E14). La organización sale del token; un formulario ajeno o con forms apagada es 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Estado actual de una publicación en WhatsApp. */
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Estado actual de una publicación en WhatsApp. */
         get: {
             parameters: {
                 query?: never;
@@ -13317,7 +14470,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Formularios de la organización (E14). La organización sale del token; un formulario ajeno o con forms apagada es 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. «Consultar publicación»: le pregunta el estado a Meta sin repetir un POST ni pedir Idempotency-Key. */
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. «Consultar publicación»: le pregunta el estado a Meta sin repetir un POST ni pedir Idempotency-Key. */
         post: {
             parameters: {
                 query?: never;
@@ -13412,7 +14565,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Formularios de la organización (E14). La organización sale del token; un formulario ajeno o con forms apagada es 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. «Salió» o «No salió» sobre una publicación en NeedsReview (175); lo protege el estado, sin version ni Idempotency-Key. */
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. «Salió» o «No salió» sobre una publicación en NeedsReview (175); lo protege el estado, sin version ni Idempotency-Key. */
         post: {
             parameters: {
                 query?: never;
@@ -13531,7 +14684,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Formularios de la organización (E14). La organización sale del token; un formulario ajeno o con forms apagada es 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. «Descartar esta publicación» sobre una en Unconfirmed (225); lo protege el estado, sin version ni Idempotency-Key. */
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. «Descartar esta publicación» sobre una en Unconfirmed (225); lo protege el estado, sin version ni Idempotency-Key. */
         post: {
             parameters: {
                 query?: never;
@@ -13633,7 +14786,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Formularios de la organización (E14). La organización sale del token; un formulario ajeno o con forms apagada es 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Enlace interactivo temporal de la vista oficial de Meta (176), con Cache-Control: no-store. */
+        /** @description Formularios y respuestas de la organización (E14 y E15). La organización sale del token; un formulario o respuesta ajenos o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Enlace interactivo temporal de la vista oficial de Meta (176), con Cache-Control: no-store. */
         get: {
             parameters: {
                 query?: never;
@@ -34358,6 +35511,17 @@ export interface components {
         };
         /** @description Correo normalizado para comparar y enviar; el dominio IDN se guarda en ASCII. */
         Email: null | string;
+        /** @description Exportación de hasta 10.000 respuestas filtradas y ordenadas a Excel (E15). */
+        ExportFormRecordsHttpRequest: {
+            filters?: null | components["schemas"]["FormRecordFiltersHttpRequest"];
+            sort?: null | string;
+            /** Format: uuid */
+            sortFieldId?: null | string;
+            /** Format: uuid */
+            sortCatalogFieldId?: null | string;
+            columns?: null | components["schemas"]["FormRecordExportColumns"];
+            visibleKeys?: null | string[];
+        };
         /** @description La versión activa del formulario, si ya se publicó al menos una vez. */
         FormActiveVersionResponse: {
             /** Format: uuid */
@@ -34841,6 +36005,89 @@ export interface components {
             label: string;
         };
         /**
+         * @description Una fila de opción, «Otras» o persona en el tablero: decimal? FormDashboardBreakdownRowResponse.Share y IReadOnlyDictionary&lt;Guid, decimal?&gt; FormDashboardBreakdownRowResponse.SumShares viajan como fracción redondeada
+         *     a dos decimales (`AwayFromZero`), o `null` sin base, y IReadOnlyDictionary&lt;Guid, string&gt; FormDashboardBreakdownRowResponse.Sums como texto decimal canónico (E15).
+         */
+        FormDashboardBreakdownRowResponse: {
+            label: string;
+            /** Format: int32 */
+            count: number;
+            /** Format: double */
+            share?: null | number;
+            sums: {
+                [key: string]: string;
+            };
+            sumShares: {
+                [key: string]: null | number;
+            };
+        };
+        /** @description Reparto de opciones de una pregunta de elegir o de sí/no en el tablero (E15). */
+        FormDashboardChoiceCardResponse: {
+            /** Format: uuid */
+            fieldId: string;
+            label: string;
+            type: components["schemas"]["FormQuestionType"];
+            catalogName?: null | string;
+            /** Format: int32 */
+            answered: number;
+            options: components["schemas"]["FormDashboardBreakdownRowResponse"][];
+            others?: null | components["schemas"]["FormDashboardBreakdownRowResponse"];
+        };
+        /** @description Un período del gráfico de recepción con la fecha civil de inicio (`yyyy-MM-dd`) y la cantidad recibida. */
+        FormDashboardCountBucketResponse: {
+            /** Format: date */
+            start: string;
+            /** Format: int32 */
+            count: number;
+        };
+        /** @description Consulta del tablero de respuestas agrupado por día, semana o mes en la zona horaria de quien consulta (E15). */
+        FormDashboardHttpRequest: {
+            filters?: null | components["schemas"]["FormRecordFiltersHttpRequest"];
+            period?: null | components["schemas"]["FormDashboardPeriod"];
+        };
+        /** @description Resumen y serie por período de una pregunta numérica de la versión activa (E15, 263). */
+        FormDashboardNumberCardResponse: {
+            /** Format: uuid */
+            fieldId: string;
+            label: string;
+            /** Format: int32 */
+            decimals: number;
+            sum: string;
+            average?: null | string;
+            min?: null | string;
+            max?: null | string;
+            buckets: components["schemas"]["FormDashboardTotalBucketResponse"][];
+        };
+        /**
+         * @description Agrupación temporal de las tarjetas del tablero de respuestas (E15).
+         * @enum {string}
+         */
+        FormDashboardPeriod: "Day" | "Week" | "Month";
+        /** @description Tablero de respuestas calculado en la zona horaria de quien consulta (E15, 57 y precisión 9). */
+        FormDashboardResponse: {
+            period: components["schemas"]["FormDashboardPeriod"];
+            /** Format: int32 */
+            total: number;
+            buckets: components["schemas"]["FormDashboardCountBucketResponse"][];
+            numbers: components["schemas"]["FormDashboardNumberCardResponse"][];
+            choices: components["schemas"]["FormDashboardChoiceCardResponse"][];
+            respondents: components["schemas"]["FormDashboardBreakdownRowResponse"][];
+            respondentsOthers?: null | components["schemas"]["FormDashboardBreakdownRowResponse"];
+        };
+        /** @description Ajustes personales del tablero de respuestas guardados por persona y formulario (E15). */
+        FormDashboardSettingsResponse: {
+            hiddenCards: string[];
+            countBy: {
+                [key: string]: string;
+            };
+        };
+        /** @description Un período del gráfico de una pregunta numérica con el total como texto decimal canónico. */
+        FormDashboardTotalBucketResponse: {
+            /** Format: date */
+            start: string;
+            total: string;
+        };
+        /**
          * @description El detalle de un formulario (E14, §5): su borrador actual, si el prefijo ya quedó fijo, la versión activa, la última publicación,
          *     permisos de quien consulta, si hay un número de WhatsApp conectado y quién guardó el borrador por última vez.
          */
@@ -34876,6 +36123,27 @@ export interface components {
         FormFilterCountsResponse: {
             /** Format: int32 */
             all: number;
+        };
+        /** @description La última respuesta recibida de un formulario (`Number = LastRecordNumber`, E15, precisión 3). */
+        FormLastRecordSummaryResponse: {
+            /** Format: uuid */
+            id: string;
+            displayNumber: string;
+            /** Format: date-time */
+            submittedAtUtc: string;
+        };
+        /**
+         * @description Una fila de `GET /api/organization/forms/overview` para quien tiene `formrecords.read` sin `forms.read` (E15, 79):
+         *     solo formularios publicados, con el nombre de su versión activa.
+         */
+        FormOverviewResponse: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            prefix: string;
+            /** Format: int32 */
+            recordCount: number;
+            lastRecord?: null | components["schemas"]["FormLastRecordSummaryResponse"];
         };
         /** @description El enlace interactivo temporal de la vista oficial de Meta (E14, §5 y decisión 176). */
         FormPreviewLinkResponse: {
@@ -34991,6 +36259,278 @@ export interface components {
          * @enum {string}
          */
         FormQuestionType: "ShortText" | "LongText" | "Number" | "Date" | "YesNo" | "Choice" | "MultiChoice";
+        /** @description Metadatos de un campo de catálogo sellado en una pregunta «De un catálogo» (E15, precisiones 1 y 5). */
+        FormRecordCatalogFieldResponse: {
+            /** Format: uuid */
+            id: string;
+            key: string;
+            name: string;
+        };
+        /**
+         * @description Un campo de catálogo sellado junto con la opción elegida (E15, precisión 5): JsonElement FormRecordChoiceFieldResponse.Value es el valor canónico y
+         *     string? FormRecordChoiceFieldResponse.Text expone el texto sellado cuando el campo es «De un catálogo».
+         */
+        FormRecordChoiceFieldResponse: {
+            key: string;
+            name: string;
+            type: components["schemas"]["FormCatalogFieldType"];
+            value: boolean | string;
+            text?: null | string;
+        };
+        /** @description Una opción sellada en una pregunta de selección, con sus datos de catálogo si aplica (E15, precisión 5). */
+        FormRecordChoiceResponse: {
+            /** Format: uuid */
+            id: string;
+            label: string;
+            code?: null | string;
+            detail?: null | string;
+            value?: null | string;
+            catalogName?: null | string;
+            fields: components["schemas"]["FormRecordChoiceFieldResponse"][];
+        };
+        /** @description Una columna dinámica de pregunta o de campo sellado de catálogo en la planilla de respuestas (E15, precisión 1). */
+        FormRecordColumnResponse: {
+            key: string;
+            /** Format: uuid */
+            fieldId: string;
+            label: string;
+            type: components["schemas"]["FormQuestionType"];
+            retired: boolean;
+            sortable: boolean;
+            /** Format: int32 */
+            decimals?: null | number;
+            catalogField?: null | components["schemas"]["FormRecordCatalogFieldResponse"];
+        };
+        /**
+         * @description Columnas de la planilla de respuestas de un formulario (E15, precisión 1): primero las preguntas de la versión activa en su orden,
+         *     después las retiradas, y tras cada pregunta de catálogo sus subcolumnas selladas (`field:&lt;fieldId&gt;:&lt;key&gt;`).
+         */
+        FormRecordColumnsResponse: {
+            formName: string;
+            prefix: string;
+            /** Format: int32 */
+            activeVersionNumber?: null | number;
+            columns: components["schemas"]["FormRecordColumnResponse"][];
+            versions: number[];
+            searchLabels: string[];
+        };
+        /** @description Una empresa de la organización asociada al miembro al momento de responder (E15, precisión 6). */
+        FormRecordCompanyResponse: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
+        /** @description Una condición sobre una pregunta del formulario (`contains`, `equals`, `gte`, `lte`, `in`, `anyOf`, `answered`, `unanswered` o `notAsked`, E15). */
+        FormRecordConditionHttpInput: {
+            /** Format: uuid */
+            fieldId?: null | string;
+            operator?: null | string;
+            values?: null | string[];
+        };
+        /**
+         * @description Detalle completo de una respuesta en la forma de la versión con que se cargó (E15, decisión 266 y precisiones 5 y 10).
+         *     Guid? FormRecordDetailResponse.ConversationId y string? FormRecordDetailResponse.ConversationInbox (`customers` o `internal`) vienen solo si quien consulta
+         *     tiene permiso sobre esa bandeja.
+         */
+        FormRecordDetailResponse: {
+            /** Format: uuid */
+            id: string;
+            displayNumber: string;
+            /** Format: int32 */
+            versionNumber: number;
+            /** Format: date-time */
+            submittedAtUtc: string;
+            channel: string;
+            respondent: components["schemas"]["FormRecordRespondentResponse"];
+            companies: components["schemas"]["FormRecordCompanyResponse"][];
+            formName: string;
+            questions: components["schemas"]["FormRecordVersionQuestionResponse"][];
+            titles: components["schemas"]["FormSectionTitleResponse"][];
+            values: {
+                [key: string]: null | components["schemas"]["FormRecordValueResponse"];
+            };
+            sentBy?: null | components["schemas"]["FormRecordSentByResponse"];
+            /** Format: uuid */
+            conversationId?: null | string;
+            /** @enum {null|string} */
+            conversationInbox?: "customers" | "internal" | null;
+        };
+        /** @enum {null|string} */
+        FormRecordExportColumns: "All" | "Visible" | null;
+        /** @description Una dimensión de facetas con hasta 20 opciones e indicador bool FormRecordFacetDimensionResponse.HasMore. */
+        FormRecordFacetDimensionResponse: {
+            key: string;
+            options: components["schemas"]["FormRecordFacetOptionResponse"][];
+            hasMore: boolean;
+            /** Format: int32 */
+            answered?: null | number;
+            /** Format: int32 */
+            unanswered?: null | number;
+            /** Format: int32 */
+            notAsked?: null | number;
+        };
+        /** @description Una opción elegible dentro de una faceta de respuestas (E15, precisión 7). */
+        FormRecordFacetOptionResponse: {
+            value: string;
+            label: string;
+            /** Format: int32 */
+            count: number;
+            retired: boolean;
+        };
+        /** @description Opciones paginadas y buscables adentro de una dimensión de faceta de respuestas (E15, precisión 7). */
+        FormRecordFacetOptionsHttpRequest: {
+            filters?: null | components["schemas"]["FormRecordFiltersHttpRequest"];
+            dimension?: null | string;
+            search?: null | string;
+            /** Format: int32 */
+            page?: null | number;
+            /**
+             * Format: int32
+             * @enum {null|integer}
+             */
+            pageSize?: 10 | 20 | 50 | 100 | null;
+        };
+        /** @description Lectura de facetas visibles de respuestas (`company`, `respondent`, `version`, `received` o `field:&lt;id&gt;`, E15). */
+        FormRecordFacetsHttpRequest: {
+            filters?: null | components["schemas"]["FormRecordFiltersHttpRequest"];
+            dimensions?: null | string[];
+        };
+        /** @description Conteos y opciones de las dimensiones visibles del filtro de la planilla (E15, precisión 7). */
+        FormRecordFacetsResponse: {
+            /** Format: int32 */
+            total: number;
+            dimensions: components["schemas"]["FormRecordFacetDimensionResponse"][];
+        };
+        /**
+         * @description Filtros privados de respuestas que viajan únicamente en el cuerpo JSON (E15, §Contrato): nunca por query, URL ni logs.
+         *     `companies` admite identificadores de empresa o `"none"`; hasta 20 condiciones y 100 valores por lista.
+         */
+        FormRecordFiltersHttpRequest: {
+            search?: null | string;
+            companies?: null | string[];
+            respondents?: null | components["schemas"]["FormRecordRespondentFilterHttpInput"][];
+            versions?: null | number[];
+            received?: null | components["schemas"]["FormRecordReceivedFilterHttpInput"];
+            conditions?: null | components["schemas"]["FormRecordConditionHttpInput"][];
+        };
+        /** @description Posición y respuestas vecinas anterior y siguiente bajo los filtros y el orden activos de la planilla (E15, precisión 4). */
+        FormRecordNavigationHttpRequest: {
+            filters?: null | components["schemas"]["FormRecordFiltersHttpRequest"];
+            sort?: null | string;
+            /** Format: uuid */
+            sortFieldId?: null | string;
+            /** Format: uuid */
+            sortCatalogFieldId?: null | string;
+        };
+        /** @description Vecinos anterior y siguiente y posición de una respuesta bajo los filtros y el orden activos (E15, precisión 4). */
+        FormRecordNavigationResponse: {
+            /** Format: uuid */
+            previousId?: null | string;
+            /** Format: uuid */
+            nextId?: null | string;
+            /** Format: int32 */
+            position: number;
+            /** Format: int32 */
+            total: number;
+        };
+        /** @description Rango de fecha de recepción: por `preset` en la zona de quien consulta o `fromUtc`/`toUtc` con fin exclusivo (E15, precisión 8). */
+        FormRecordReceivedFilterHttpInput: {
+            preset?: null | components["schemas"]["FormRecordReceivedPreset"];
+            /** Format: date-time */
+            fromUtc?: null | string;
+            /** Format: date-time */
+            toUtc?: null | string;
+        };
+        /** @enum {null|string} */
+        FormRecordReceivedPreset: "Today" | "Last7Days" | "ThisMonth" | null;
+        /** @description Persona elegida en el filtro «Cargó»: cuenta de miembro o contacto de cliente (E15, precisión 6). */
+        FormRecordRespondentFilterHttpInput: {
+            kind?: null | components["schemas"]["FormRespondentKind"];
+            /** Format: uuid */
+            id?: null | string;
+        };
+        /** @description Quién cargó la respuesta (E15, precisión 6): string? FormRecordRespondentResponse.Name va en `null` cuando la cuenta ya no tiene información. */
+        FormRecordRespondentResponse: {
+            kind: components["schemas"]["FormRespondentKind"];
+            /** Format: uuid */
+            id?: null | string;
+            name?: null | string;
+        };
+        /** @description Una fila paginada de la planilla de respuestas (`POST /api/organization/forms/{id}/records/search`, E15). */
+        FormRecordRowResponse: {
+            /** Format: uuid */
+            id: string;
+            displayNumber: string;
+            /** Format: int32 */
+            versionNumber: number;
+            /** Format: date-time */
+            submittedAtUtc: string;
+            channel: string;
+            respondent: components["schemas"]["FormRecordRespondentResponse"];
+            companies: components["schemas"]["FormRecordCompanyResponse"][];
+            values: {
+                [key: string]: null | components["schemas"]["FormRecordValueResponse"];
+            };
+        };
+        /** @description Quién envió el formulario en la conversación de origen y cuándo (E15, 267). */
+        FormRecordSentByResponse: {
+            name?: null | string;
+            /** Format: date-time */
+            atUtc: string;
+        };
+        /**
+         * @description Valor tipado de una pregunta en una respuesta (E15, precisión 5): en `values`, ausente significa que la pregunta no existía
+         *     en esa versión y `null` que quedó «Sin respuesta».
+         */
+        FormRecordValueResponse: components["schemas"]["FormRecordValueResponseFormRecordTextValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordNumberValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordDateValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordBoolValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordChoicesValueResponse"];
+        /** @description Valor booleano («Sí o no») de una respuesta. */
+        FormRecordValueResponseFormRecordBoolValueResponse: {
+            /** @enum {string} */
+            kind?: "bool";
+            bool: boolean;
+        };
+        /** @description Opciones elegidas en «Elegir una» o «Elegir varias», en el orden en que se eligieron (E15, precisión 5). */
+        FormRecordValueResponseFormRecordChoicesValueResponse: {
+            /** @enum {string} */
+            kind?: "choices";
+            choices: components["schemas"]["FormRecordChoiceResponse"][];
+        };
+        /** @description Valor de fecha civil (`yyyy-MM-dd`) de una respuesta. */
+        FormRecordValueResponseFormRecordDateValueResponse: {
+            /** @enum {string} */
+            kind?: "date";
+            /** Format: date */
+            date: string;
+        };
+        /** @description Valor numérico de una respuesta como texto decimal canónico. */
+        FormRecordValueResponseFormRecordNumberValueResponse: {
+            /** @enum {string} */
+            kind?: "number";
+            number: string;
+        };
+        /** @description Valor de texto corto o largo de una respuesta. */
+        FormRecordValueResponseFormRecordTextValueResponse: {
+            /** @enum {string} */
+            kind?: "text";
+            text: string;
+        };
+        /** @description Una pregunta de la versión sellada con que se cargó la respuesta, para su lectura como formulario (E15, 266). */
+        FormRecordVersionQuestionResponse: {
+            /** Format: uuid */
+            fieldId: string;
+            type: components["schemas"]["FormQuestionType"];
+            label: string;
+            /** Format: int32 */
+            maxLength?: null | number;
+            /** Format: int32 */
+            decimals?: null | number;
+            catalogFields?: null | components["schemas"]["FormRecordCatalogFieldResponse"][];
+        };
+        /**
+         * @description Quién respondió un formulario (E14, §3 y T15): un miembro de la organización o un cliente de la bandeja Clientes.
+         * @enum {string}
+         */
+        FormRespondentKind: "Member" | "Contact";
         /** @description Un título de sección del borrador (E14, T24): `start` es cuántas preguntas van antes; uno nuevo viaja sin `titleId`. */
         FormSectionTitleHttpInput: {
             /** Format: uuid */
@@ -35024,8 +36564,8 @@ export interface components {
             versionNumber: number;
         };
         /**
-         * @description Una fila del listado «Formularios» (E14, §5 y decisión 79), con las preguntas del borrador, el último cambio, la versión activa
-         *     y, si hay una publicación abierta o fallida reciente, su resumen.
+         * @description Una fila del listado «Formularios» (E14 y E15, decisión 79), con las preguntas del borrador, el último cambio, la versión activa,
+         *     el resumen de la última publicación y, con `formrecords.read`, la cantidad de respuestas y la última recibida.
          */
         FormSummaryResponse: {
             /** Format: uuid */
@@ -35043,6 +36583,9 @@ export interface components {
             /** Format: date-time */
             publishedAtUtc?: null | string;
             publication?: null | components["schemas"]["FormSummaryPublicationResponse"];
+            /** Format: int32 */
+            recordCount?: null | number;
+            lastRecord?: null | components["schemas"]["FormLastRecordSummaryResponse"];
         };
         /** @description Entrega la URL del desafío Google al controller sin exponerla en la representación textual del objeto. */
         GoogleChallengeResponse: {
@@ -35703,6 +37246,48 @@ export interface components {
         /** @description Representa una página y el total de resultados para que el consumidor pueda mostrar navegación anterior y siguiente. */
         PagedResultOfFormCatalogUsedByRow: {
             items: components["schemas"]["FormCatalogUsedByRow"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            totalCount: number;
+            /** Format: int32 */
+            totalPages?: number;
+            hasPrevious?: boolean;
+            hasNext?: boolean;
+        };
+        /** @description Representa una página y el total de resultados para que el consumidor pueda mostrar navegación anterior y siguiente. */
+        PagedResultOfFormOverviewResponse: {
+            items: components["schemas"]["FormOverviewResponse"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            totalCount: number;
+            /** Format: int32 */
+            totalPages?: number;
+            hasPrevious?: boolean;
+            hasNext?: boolean;
+        };
+        /** @description Representa una página y el total de resultados para que el consumidor pueda mostrar navegación anterior y siguiente. */
+        PagedResultOfFormRecordFacetOptionResponse: {
+            items: components["schemas"]["FormRecordFacetOptionResponse"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            totalCount: number;
+            /** Format: int32 */
+            totalPages?: number;
+            hasPrevious?: boolean;
+            hasNext?: boolean;
+        };
+        /** @description Representa una página y el total de resultados para que el consumidor pueda mostrar navegación anterior y siguiente. */
+        PagedResultOfFormRecordRowResponse: {
+            items: components["schemas"]["FormRecordRowResponse"][];
             /** Format: int32 */
             page: number;
             /** Format: int32 */
@@ -36972,6 +38557,25 @@ export interface components {
         };
         /** @enum {null|string} */
         RoleScopeFilter: "Organization" | "Company" | null;
+        /**
+         * @description Búsqueda paginada de la planilla de respuestas (E15, decisión 264): `sort` es `number`, `submittedAtUtc`,
+         *     `respondentKind`, `channel`, `field` (con `sortFieldId`) o `catalogField` (con los dos ids), con `-` delante el otro sentido.
+         */
+        SearchFormRecordsHttpRequest: {
+            filters?: null | components["schemas"]["FormRecordFiltersHttpRequest"];
+            /** Format: int32 */
+            page?: null | number;
+            /**
+             * Format: int32
+             * @enum {null|integer}
+             */
+            pageSize?: 10 | 20 | 50 | 100 | null;
+            sort?: null | string;
+            /** Format: uuid */
+            sortFieldId?: null | string;
+            /** Format: uuid */
+            sortCatalogFieldId?: null | string;
+        };
         SendAssistantMessageHttpRequest: {
             text?: null | string;
             attachmentIds?: null | string[];
@@ -37158,6 +38762,16 @@ export interface components {
             fields?: null | components["schemas"]["FormCatalogFieldHttpInput"][];
             presentation?: null | components["schemas"]["FormCatalogPresentationHttpInput"];
             confirmedFieldRemovals?: null | string[];
+        };
+        /**
+         * @description Guardado de ajustes personales del tablero por formulario (E15): reemplaza todo sin versión, hasta 100 claves entre
+         *     `hiddenCards` y `countBy` (`count` o `sum:&lt;fieldId&gt;`).
+         */
+        UpdateFormDashboardSettingsHttpRequest: {
+            hiddenCards?: null | string[];
+            countBy?: null | {
+                [key: string]: string;
+            };
         };
         /** @description Guardar el borrador de un formulario con la versión leída (E14, §5); responde 409 si otra persona guardó antes. */
         UpdateFormDraftHttpRequest: {

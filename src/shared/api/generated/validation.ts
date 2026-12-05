@@ -501,6 +501,11 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "ExportFormRecordsHttpRequest": {
+    "visibleKeys": {
+      "maxItems": 500
+    }
+  },
   "FormActiveVersionResponse": {
     "number": {
       "minimum": -2147483648,
@@ -762,6 +767,59 @@ export const validationConstraints = {
       "maxLength": 200
     }
   },
+  "FormDashboardBreakdownRowResponse": {
+    "count": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormDashboardChoiceCardResponse": {
+    "answered": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "options": {
+      "maxItems": 6
+    }
+  },
+  "FormDashboardCountBucketResponse": {
+    "count": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormDashboardNumberCardResponse": {
+    "decimals": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "buckets": {
+      "maxItems": 366
+    }
+  },
+  "FormDashboardResponse": {
+    "total": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "buckets": {
+      "maxItems": 366
+    },
+    "numbers": {
+      "maxItems": 40
+    },
+    "choices": {
+      "maxItems": 40
+    },
+    "respondents": {
+      "maxItems": 6
+    }
+  },
+  "FormDashboardSettingsResponse": {
+    "hiddenCards": {
+      "maxItems": 100
+    }
+  },
   "FormDetailResponse": {
     "questions": {
       "maxItems": 40
@@ -780,6 +838,12 @@ export const validationConstraints = {
   },
   "FormFilterCountsResponse": {
     "all": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormOverviewResponse": {
+    "recordCount": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }
@@ -851,6 +915,151 @@ export const validationConstraints = {
       "maxItems": 50
     }
   },
+  "FormRecordChoiceResponse": {
+    "fields": {
+      "maxItems": 20
+    }
+  },
+  "FormRecordColumnResponse": {
+    "decimals": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormRecordColumnsResponse": {
+    "activeVersionNumber": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "versions": {
+      "items": {
+        "minimum": -2147483648,
+        "maximum": 2147483647
+      }
+    }
+  },
+  "FormRecordConditionHttpInput": {
+    "values": {
+      "maxItems": 100
+    }
+  },
+  "FormRecordDetailResponse": {
+    "versionNumber": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "questions": {
+      "maxItems": 40
+    },
+    "titles": {
+      "maxItems": 50
+    }
+  },
+  "FormRecordFacetDimensionResponse": {
+    "options": {
+      "maxItems": 20
+    },
+    "answered": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "unanswered": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "notAsked": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormRecordFacetOptionResponse": {
+    "count": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormRecordFacetOptionsHttpRequest": {
+    "search": {
+      "maxLength": 100
+    },
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormRecordFacetsHttpRequest": {
+    "dimensions": {
+      "maxItems": 100
+    }
+  },
+  "FormRecordFacetsResponse": {
+    "total": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "dimensions": {
+      "maxItems": 100
+    }
+  },
+  "FormRecordFiltersHttpRequest": {
+    "search": {
+      "maxLength": 100
+    },
+    "companies": {
+      "maxItems": 100
+    },
+    "respondents": {
+      "maxItems": 100
+    },
+    "versions": {
+      "maxItems": 100,
+      "items": {
+        "minimum": -2147483648,
+        "maximum": 2147483647
+      }
+    },
+    "conditions": {
+      "maxItems": 20
+    }
+  },
+  "FormRecordNavigationResponse": {
+    "position": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "total": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormRecordRowResponse": {
+    "versionNumber": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormRecordValueResponseFormRecordChoicesValueResponse": {
+    "choices": {
+      "maxItems": 20
+    }
+  },
+  "FormRecordVersionQuestionResponse": {
+    "maxLength": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "decimals": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "catalogFields": {
+      "maxItems": 100
+    }
+  },
   "FormSectionTitleHttpInput": {
     "text": {
       "maxLength": 80
@@ -878,6 +1087,10 @@ export const validationConstraints = {
       "maximum": 2147483647
     },
     "activeVersionNumber": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "recordCount": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }
@@ -1314,6 +1527,60 @@ export const validationConstraints = {
     }
   },
   "PagedResultOfFormCatalogUsedByRow": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfFormOverviewResponse": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfFormRecordFacetOptionResponse": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfFormRecordRowResponse": {
     "page": {
       "minimum": -2147483648,
       "maximum": 2147483647
@@ -2137,6 +2404,16 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "SearchFormRecordsHttpRequest": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "SendAssistantMessageHttpRequest": {
     "text": {
       "maxLength": 8000
@@ -2244,6 +2521,11 @@ export const validationConstraints = {
     },
     "confirmedFieldRemovals": {
       "maxItems": 20
+    }
+  },
+  "UpdateFormDashboardSettingsHttpRequest": {
+    "hiddenCards": {
+      "maxItems": 100
     }
   },
   "UpdateFormDraftHttpRequest": {
@@ -2917,6 +3199,47 @@ export const schemaEnumValues = {
       null
     ]
   },
+  "FormRecordDetailResponse": {
+    "conversationInbox": [
+      "customers",
+      "internal",
+      null
+    ]
+  },
+  "FormRecordFacetOptionsHttpRequest": {
+    "pageSize": [
+      10,
+      20,
+      50,
+      100,
+      null
+    ]
+  },
+  "FormRecordValueResponseFormRecordBoolValueResponse": {
+    "kind": [
+      "bool"
+    ]
+  },
+  "FormRecordValueResponseFormRecordChoicesValueResponse": {
+    "kind": [
+      "choices"
+    ]
+  },
+  "FormRecordValueResponseFormRecordDateValueResponse": {
+    "kind": [
+      "date"
+    ]
+  },
+  "FormRecordValueResponseFormRecordNumberValueResponse": {
+    "kind": [
+      "number"
+    ]
+  },
+  "FormRecordValueResponseFormRecordTextValueResponse": {
+    "kind": [
+      "text"
+    ]
+  },
   "PagedRequest": {
     "pageSize": [
       10,
@@ -2938,6 +3261,15 @@ export const schemaEnumValues = {
   "PlatformFactorVerifyChallenge": {
     "state": [
       "verify"
+    ]
+  },
+  "SearchFormRecordsHttpRequest": {
+    "pageSize": [
+      10,
+      20,
+      50,
+      100,
+      null
     ]
   },
   "VerifyPlatformFactorAuthorizeResponse": {
@@ -3167,6 +3499,11 @@ export const schemaEnums = {
     "DecimalNumber",
     "Date"
   ],
+  "FormDashboardPeriod": [
+    "Day",
+    "Week",
+    "Month"
+  ],
   "FormPublicationChangeKind": [
     "Added",
     "Changed",
@@ -3195,6 +3532,21 @@ export const schemaEnums = {
     "YesNo",
     "Choice",
     "MultiChoice"
+  ],
+  "FormRecordExportColumns": [
+    "All",
+    "Visible",
+    null
+  ],
+  "FormRecordReceivedPreset": [
+    "Today",
+    "Last7Days",
+    "ThisMonth",
+    null
+  ],
+  "FormRespondentKind": [
+    "Member",
+    "Contact"
   ],
   "FormStatus": [
     "Published",
