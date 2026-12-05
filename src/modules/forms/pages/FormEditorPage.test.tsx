@@ -395,7 +395,7 @@ describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
     expect(await screen.findByRole("heading", { level: 1, name: "Alta de cliente" })).toBeVisible();
   });
 
-  it("un guardado que responde tarde no baja la versión de la caché: sin cambios, el borrador toma la más nueva y el próximo guardado viaja con ella", async () => {
+  it("un guardado que responde tarde no pisa en la caché la ficha que guardó otra persona, y el borrador sigue sobre su propio guardado", async () => {
     let releaseSave!: () => void;
     const saveGate = new Promise<void>((resolve) => {
       releaseSave = resolve;
@@ -419,18 +419,20 @@ describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
     await page.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
     await waitFor(() => expect(bodies).toHaveLength(1));
 
-    // Mientras el 200 (versión 4) viene en camino, la caché ya recibió la 5 (otra lectura de la ficha, como la que deja una
-    // publicación que termina).
-    page.client.setQueryData(formQueryKey("f-visita"), makeForm({ name: "Visita comercial", submitLabel: "Mandar", version: 5 }));
+    // Mientras el 200 (versión 4) viene en camino, una relectura deja en la caché lo que guardó otra persona después. Su
+    // versión es menor a propósito: es opaca (xmin) y no dice cuál es más nueva.
+    page.client.setQueryData(formQueryKey("f-visita"), makeForm({ name: "Visita de Laura", submitLabel: "Mandar", version: 2 }));
     releaseSave();
     await waitFor(() => expect(page.client.isMutating()).toBe(0));
-    await waitFor(() => expect(screen.getByRole("textbox", { name: /^Texto del botón final/ })).toHaveValue("Mandar"));
-    expect(page.client.getQueryData<FormDetailResponse>(formQueryKey("f-visita"))?.version).toBe(5);
+    expect(page.client.getQueryData<FormDetailResponse>(formQueryKey("f-visita"))).toMatchObject({ name: "Visita de Laura", version: 2 });
+    expect(nameInput).toHaveValue("Visita comercial");
+    expect(screen.getByRole("textbox", { name: /^Texto del botón final/ })).toHaveValue("Enviar");
 
+    // El próximo guardado parte del propio (versión 4): el servidor, que tiene el de Laura, respondería 409 con el conflicto.
     await page.user.type(nameInput, " y técnica");
     await page.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
     await waitFor(() => expect(bodies).toHaveLength(2));
-    expect(bodies[1]).toMatchObject({ name: "Visita comercial y técnica", submitLabel: "Mandar", version: 5 });
+    expect(bodies[1]).toMatchObject({ name: "Visita comercial y técnica", submitLabel: "Enviar", version: 4 });
   });
 
   it("valida entradas hostiles (prefijo inválido y decimales fuera de rango), permite cerrar con «Listo» la pregunta autoabierta y bloquea al llegar a 40 preguntas", async () => {
