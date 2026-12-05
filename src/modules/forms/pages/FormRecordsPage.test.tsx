@@ -474,4 +474,24 @@ describe("FormRecordsPage (E15 · F3)", () => {
     expect(screen.queryByText("Todavía no llegaron respuestas.")).not.toBeInTheDocument();
     expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
   });
+
+  it("«Ordenar por» dice el orden fijo activo aunque su columna no se vea", async () => {
+    server.use(
+      http.post(`/api/organization/forms/${formId}/records/search`, () => HttpResponse.json(makeRows(false))),
+    );
+
+    // «Recibida» oculta en «Columnas», con el orden por omisión.
+    const hiddenReceived = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas?columns=submittedAtUtc`);
+    expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
+    expect(screen.queryByRole("columnheader", { name: /Recibida/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Ordenar por: Recibida, más reciente primero" })).toBeVisible();
+    hiddenReceived.unmount();
+
+    // «Es cliente» sin clientes en la página (206): la columna no va, pero el orden sigue diciéndose.
+    const noCustomers = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas?sort=-respondentKind`);
+    expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
+    expect(screen.queryByRole("columnheader", { name: /Es cliente/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Ordenar por: Es cliente, / })).toBeVisible();
+    noCustomers.unmount();
+  });
 });
