@@ -503,7 +503,7 @@ export const validationConstraints = {
   },
   "ExportFormRecordsHttpRequest": {
     "visibleKeys": {
-      "maxItems": 500
+      "maxItems": 16384
     }
   },
   "FormActiveVersionResponse": {
