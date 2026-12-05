@@ -182,9 +182,13 @@ export async function inviteFromProposalInTwoTabs({ page, base, width, names }) 
     `La tarjeta dice ${JSON.stringify(rows)}.`);
   const open = card.getByRole("link", { name: "Revisar e invitar", exact: true });
   if (phone) {
-    const box = await open.boundingBox();
-    const cardBox = await card.boundingBox();
-    assert.ok(box && cardBox && box.width > cardBox.width * 0.8 && box.y > cardBox.y + cardBox.height / 2, "En el teléfono el botón va abajo, entero.");
+    // Decisión 291 y M-Asistente-Org-Acciones: en el teléfono el botón va en la banda de arriba, alineado al inicio, a su
+    // ancho y con alto de 44, antes de los datos.
+    const [box, cardBox, dataBox] = await Promise.all([open.boundingBox(), card.boundingBox(), card.locator("dl").boundingBox()]);
+    assert.ok(box && cardBox && dataBox, "La tarjeta, sus datos y el botón están a la vista.");
+    assert.ok(box.y + box.height <= dataBox.y, "En el teléfono el botón va en la banda, arriba de los datos.");
+    assert.ok(box.x - cardBox.x <= 16 && box.width < cardBox.width * 0.8, "En el teléfono el botón va al inicio de la banda, a su ancho.");
+    assert.ok(box.height >= 43.5, `En el teléfono el botón tiene alto de 44 y tiene ${box.height}.`);
   }
   const href = await open.getAttribute("href");
   const proposalId = proposalIdOf(href, base);
