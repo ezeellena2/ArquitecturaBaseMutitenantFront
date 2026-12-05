@@ -76,13 +76,24 @@ export function FormRecordsPage({ me }: ModuleContentProps) {
   return <FormRecordsShell me={me} activeTab="records" />;
 }
 
-export function FormRecordsShell({
-  me,
-  activeTab,
-}: {
+interface FormRecordsShellProps {
   me: ModuleContentProps["me"];
   activeTab: "records" | "dashboard";
-}) {
+}
+
+/** Otro formulario en la misma ruta arranca de cero: sin las filas del anterior ni la búsqueda que esperaba su turno. */
+export function FormRecordsShell(props: FormRecordsShellProps) {
+  const { id = "" } = useParams();
+  return <FormRecordsView key={id} {...props} />;
+}
+
+/** Un 403 retira todo: lo privado en memoria y las consultas guardadas del formulario. */
+function purgeFormRecords(queryClient: ReturnType<typeof useQueryClient>, scopeKey: string, formId: string) {
+  clearFormRecordState(scopeKey, formId);
+  queryClient.removeQueries({ queryKey: formRecordsByFormQueryRoot(formId) });
+}
+
+function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
   const { id = "" } = useParams();
   const { t } = useTranslation(["forms", "common", "errors"]);
   const format = useFormat();
@@ -187,10 +198,17 @@ export function FormRecordsShell({
 
   useEffect(() => {
     if (!forbiddenError || !id) return;
-    clearFormRecordState(scopeKey, id);
-    queryClient.removeQueries({ queryKey: formRecordsByFormQueryRoot(id) });
+    purgeFormRecords(queryClient, scopeKey, id);
     publishAccessError(forbiddenError);
   }, [forbiddenError, scopeKey, id, queryClient]);
+
+  // El 403 de una consulta principal cambia la pantalla entera (AppShell) y esta puede irse sin llegar a verlo: al irse,
+  // si alguna consulta del formulario quedó en 403, retira igual lo privado.
+  useEffect(() => () => {
+    const denied = queryClient.getQueryCache().findAll({ queryKey: formRecordsByFormQueryRoot(id) })
+      .some((query) => query.state.error instanceof ApiError && query.state.error.status === 403);
+    if (denied) purgeFormRecords(queryClient, scopeKey, id);
+  }, [queryClient, scopeKey, id]);
 
   // Si la página pedida quedó fuera de rango al cambiar el total, salta a la última página disponible.
   const settledPage = searchQuery.isPlaceholderData ? undefined : searchQuery.data;
