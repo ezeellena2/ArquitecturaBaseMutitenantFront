@@ -573,6 +573,84 @@ describe("Enviar formulario y lastForm en Chats (E14 · F8)", () => {
     expect(sent).toEqual(["v-visita-3", "v-visita-4"]);
   });
 
+  it("si el formulario deja de estar disponible, la versión que quedó guardada de otra búsqueda no vuelve a habilitar el envío", async () => {
+    let searched = false;
+    let unpublished = false;
+    let reread = 0;
+    setupOrgChat(chatRow(), {
+      forms: (url) => {
+        // La búsqueda «Visita» quedó guardada con la versión 2; la lista sin buscar trae la 3 hasta que se da de baja.
+        if ((url.searchParams.get("search") ?? "").trim()) {
+          searched = true;
+          return formsPayload([sendableForm({ versionId: "v-visita-2", versionNumber: 2 })]);
+        }
+        if (unpublished) reread++;
+        return formsPayload(unpublished ? [] : [sendableForm()]);
+      },
+    });
+    const sent: string[] = [];
+    server.use(
+      http.post(`${org}/internal/conversations/c-tomas/forms`, async ({ request }) => {
+        sent.push(((await request.json()) as { versionId: string }).versionId);
+        unpublished = true;
+        return HttpResponse.json({ code: "WhatsApp.Chat.FormUnavailable", detail: "Ya no está disponible." }, { status: 409 });
+      }),
+    );
+
+    const { user } = mountWhatsApp(ownerWithForms, "/org/whatsapp/chats?inbox=internal");
+    await user.click(await screen.findByRole("button", { name: "Enviar formulario" }));
+    const dialog = await screen.findByRole("dialog", { name: "Enviar un formulario a Tomás Acosta" });
+    await openPicker(user, "Formulario", dialog);
+    await user.type(screen.getByPlaceholderText("Buscar"), "Visita");
+    await waitFor(() => expect(searched).toBe(true));
+    await user.click(await screen.findByRole("option", { name: "Visita a cliente" }));
+    // Al cerrarse, el selector vuelve a la lista sin buscar, que trae la versión vigente.
+    const version = () => within(dialog).getByText("Versión").nextElementSibling;
+    await waitFor(() => expect(version()).toHaveTextContent("3"));
+
+    const submit = () => within(dialog).getByRole("button", { name: "Enviar formulario" });
+    await user.click(submit());
+    // La lista releída ya no lo trae: lo único que queda es la versión 2 guardada de la búsqueda, que no lo habilita.
+    await waitFor(() => expect(reread).toBeGreaterThan(0));
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    expect(
+      within(dialog).getByText("Visita a cliente ya no está disponible para Tomás Acosta. Elegí otro.", { selector: ":not([hidden])" }),
+    ).toBeVisible();
+    expect(submit()).toHaveAttribute("aria-disabled", "true");
+    await user.click(submit());
+    expect(sent).toEqual(["v-visita-3"]);
+  });
+
+  it("si se elige otro formulario mientras se manda, el aviso de no disponible no cae sobre el nuevo", async () => {
+    setupOrgChat(chatRow());
+    let release = () => {};
+    const answered = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    server.use(
+      http.post(`${org}/internal/conversations/c-tomas/forms`, async () => {
+        await answered;
+        return HttpResponse.json({ code: "WhatsApp.Chat.FormUnavailable", detail: "Ya no está disponible." }, { status: 409 });
+      }),
+    );
+
+    const { user } = mountWhatsApp(ownerWithForms, "/org/whatsapp/chats?inbox=internal");
+    await user.click(await screen.findByRole("button", { name: "Enviar formulario" }));
+    const dialog = await screen.findByRole("dialog", { name: "Enviar un formulario a Tomás Acosta" });
+    await openPicker(user, "Formulario", dialog);
+    await user.click(await screen.findByRole("option", { name: "Visita a cliente" }));
+    const submit = () => within(dialog).getByRole("button", { name: "Enviar formulario" });
+    await user.click(submit());
+
+    // Mientras sale «Visita a cliente», la operadora elige «Entrega de pedido»; después el servidor rechaza la primera.
+    await openPicker(user, "Formulario", dialog);
+    await user.click(await screen.findByRole("option", { name: "Entrega de pedido" }));
+    release();
+    await waitFor(() => expect(within(dialog).getByRole("button", { name: "Cancelar" })).toBeEnabled());
+    expect(within(dialog).queryByText(/ya no está disponible/)).not.toBeInTheDocument();
+    expect(submit()).not.toHaveAttribute("aria-disabled");
+  });
+
   it("en teléfono (390 y 320) ofrece «Enviar formulario» en el menú ⋮ con su motivo apagado, y dibuja todos los estados de lastForm manteniendo «Sin confirmar» al revisar (285)", async () => {
     for (const width of [390, 320] as const) {
       asPhone();
