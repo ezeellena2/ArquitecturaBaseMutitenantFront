@@ -10,6 +10,7 @@ import { choose } from "@/test/picker";
 import { asPhone, cardData } from "@/test/utils/phone";
 import { QuestionEditor } from "./QuestionEditor";
 import { splitEditorItems, type FormEditorItem } from "../lib/formDraft";
+import { formLimits } from "../lib/formLimits";
 
 function Harness({ initial, editable = true }: { initial: readonly FormEditorItem[]; editable?: boolean }) {
   const [items, setItems] = useState<readonly FormEditorItem[]>(initial);
@@ -115,6 +116,21 @@ describe("QuestionEditor (E14 · F3)", () => {
     await user.click(within(removeDialog).getByRole("button", { name: "Quitar pregunta" }));
     expect(screen.queryByText("Fallas")).not.toBeInTheDocument();
     expect(screen.getByTestId("starts")).toHaveTextContent('[{"text":"Cierre","start":1}]');
+  });
+
+  it("toma del contrato los topes de la pregunta, su ayuda y sus opciones, y muestra el contador al llegar (269)", async () => {
+    const { user } = mountEditor(savedItems);
+
+    await user.click(await screen.findByRole("button", { name: "Editar Fallas" }));
+    const labelInput = screen.getByRole("textbox", { name: /^Pregunta/ });
+    expect(labelInput).toHaveAttribute("maxlength", String(formLimits.questionLabel));
+    expect(screen.getByRole("textbox", { name: /^Ayuda para quien lo recibe/ })).toHaveAttribute("maxlength", String(formLimits.questionHelp));
+    expect(screen.getByRole("textbox", { name: "Opción 1" })).toHaveAttribute("maxlength", String(formLimits.choiceLabel));
+
+    await user.clear(labelInput);
+    await user.click(labelInput);
+    await user.paste("P".repeat(formLimits.questionLabel));
+    expect(screen.getByText(`${formLimits.questionLabel}/${formLimits.questionLabel}`)).toBeVisible();
   });
 
   it("en el teléfono muestra tarjetas con DetailGrid y edita en hoja inferior con botones fijos abajo", async () => {

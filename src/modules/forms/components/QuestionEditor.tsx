@@ -259,10 +259,11 @@ function OptionsFields({
             return (
               <li key={opt.localKey} className="flex flex-col gap-1">
                 <div className="flex items-center gap-1.5">
-                  <Input
+                  <MaxLengthInput
                     aria-label={t("forms:formEditor.questions.fields.optionLabel", { n: format.formatInteger(idx + 1) })}
                     placeholder={t("forms:formEditor.questions.fields.optionPlaceholder")}
                     value={opt.label}
+                    maxLength={formLimits.choiceLabel}
                     aria-invalid={optErr ? true : undefined}
                     onChange={(event) => {
                       const next = question.options.map((current, i) =>
@@ -379,8 +380,9 @@ function QuestionFieldsPanel({
       <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
         {editable ? (
           <FormField label={t("forms:formEditor.questions.fields.label")} required error={labelServerErr}>
-            <Input
+            <MaxLengthInput
               value={question.label}
+              maxLength={formLimits.questionLabel}
               autoComplete="off"
               onChange={(event) => onChange({ ...question, label: event.target.value })}
             />
@@ -480,9 +482,10 @@ function QuestionFieldsPanel({
       <div className="grid grid-cols-1 items-start gap-3.5 md:grid-cols-2">
         {editable ? (
           <FormField label={t("forms:formEditor.questions.fields.help")}>
-            <Input
+            <MaxLengthInput
               placeholder={t("forms:formEditor.questions.fields.helpPlaceholder")}
               value={question.help}
+              maxLength={formLimits.questionHelp}
               onChange={(event) => onChange({ ...question, help: event.target.value })}
             />
           </FormField>

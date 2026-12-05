@@ -302,14 +302,23 @@ describe("Enviar formulario y lastForm en Chats (E14 · F8)", () => {
         versionId: "v-200",
         name: "Pasa 200",
         optionCounts: [{ fieldId: "q-2", label: "Supervisor", count: 201 }],
-        offerProblems: [{ fieldId: "q-2", label: "Supervisor", code: "Forms.Offer.TooManyOptions" }],
+        offerProblems: [{ fieldId: "q-2", label: "Supervisor", code: "Forms.Offer.TooManyOptions", maxOptions: 200 }],
       }),
+      // «Elegir varias» sobre un catálogo a mano de 500 activas: la cantidad es el total y el tope lo manda el back (20).
       sendableForm({
         definitionId: "f-20",
         versionId: "v-20",
         name: "Pasa 20 en varias",
-        optionCounts: [{ fieldId: "q-3", label: "Fallas", count: 21 }],
-        offerProblems: [{ fieldId: "q-3", label: "Fallas", code: "Forms.Offer.TooManyOptions" }],
+        optionCounts: [{ fieldId: "q-3", label: "Fallas", count: 500 }],
+        offerProblems: [{ fieldId: "q-3", label: "Fallas", code: "Forms.Offer.TooManyOptions", maxOptions: 20 }],
+      }),
+      // Una versión anterior del back no manda maxOptions: se deduce de la cantidad (regla 12, dos versiones conviven).
+      sendableForm({
+        definitionId: "f-old",
+        versionId: "v-old",
+        name: "Pasa 20 sin tope del servidor",
+        optionCounts: [{ fieldId: "q-8", label: "Causas", count: 21 }],
+        offerProblems: [{ fieldId: "q-8", label: "Causas", code: "Forms.Offer.TooManyOptions" }],
       }),
       sendableForm({
         definitionId: "f-none",
@@ -356,6 +365,7 @@ describe("Enviar formulario y lastForm en Chats (E14 · F8)", () => {
     const expectedProblems: readonly [string, string][] = [
       ["Pasa 200", "Supera las 200 opciones que admite WhatsApp. Ajustá el catálogo antes de mandar."],
       ["Pasa 20 en varias", "Supera las 20 opciones que admite WhatsApp. Ajustá el catálogo antes de mandar."],
+      ["Pasa 20 sin tope del servidor", "Supera las 20 opciones que admite WhatsApp. Ajustá el catálogo antes de mandar."],
       ["Sin opciones", "No tiene opciones y la pregunta es obligatoria."],
       ["Pocas opciones", "Tiene 1 opción y se piden al menos 2."],
       ["Opción larga", "Una opción es más larga de lo que admite WhatsApp."],
@@ -502,6 +512,143 @@ describe("Enviar formulario y lastForm en Chats (E14 · F8)", () => {
 
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(await screen.findByRole("group", { name: "Formulario: Visita a cliente" })).toBeVisible();
+  });
+
+  it("dice en el diálogo un 5xx, un 429 y un corte de red al enviar, y deja volver a enviar", async () => {
+    setupOrgChat(chatRow());
+    const replies = [
+      () => HttpResponse.json({ code: "General.Unexpected", detail: "Error interno." }, { status: 500 }),
+      () => HttpResponse.json({ code: "Security.RateLimit.Exceeded", detail: "Too many requests." }, { status: 429 }),
+      () => HttpResponse.error(),
+    ];
+    let attempt = 0;
+    server.use(http.post(`${org}/internal/conversations/c-tomas/forms`, () => replies[attempt++]!()));
+
+    const { user } = mountWhatsApp(ownerWithForms, "/org/whatsapp/chats?inbox=internal");
+    await user.click(await screen.findByRole("button", { name: "Enviar formulario" }));
+    const dialog = await screen.findByRole("dialog", { name: "Enviar un formulario a Tomás Acosta" });
+    await openPicker(user, "Formulario", dialog);
+    await user.click(await screen.findByRole("option", { name: "Visita a cliente" }));
+    const submit = () => within(dialog).getByRole("button", { name: "Enviar formulario" });
+
+    await user.click(submit());
+    expect(await within(dialog).findByText("Algo salió mal. Probá de nuevo en un rato.")).toBeVisible();
+    await user.click(submit());
+    expect(await within(dialog).findByText("Hiciste muchos pedidos seguidos. Esperá un momento.")).toBeVisible();
+    await user.click(submit());
+    expect(await within(dialog).findByText("No pudimos conectarnos. Revisá tu conexión.")).toBeVisible();
+    expect(submit()).not.toHaveAttribute("aria-disabled");
+  });
+
+  it("si el formulario se publica de nuevo con el diálogo abierto, manda la versión vigente sin volver a elegirlo", async () => {
+    let version = { versionId: "v-visita-3", versionNumber: 3 };
+    setupOrgChat(chatRow(), { forms: () => formsPayload([sendableForm(version)]) });
+    const sent: string[] = [];
+    server.use(
+      http.post(`${org}/internal/conversations/c-tomas/forms`, async ({ request }) => {
+        const body = (await request.json()) as { versionId: string };
+        sent.push(body.versionId);
+        if (body.versionId !== version.versionId) {
+          return HttpResponse.json({ code: "WhatsApp.Chat.FormUnavailable", detail: "Ya no está disponible." }, { status: 409 });
+        }
+        return HttpResponse.json({ sessionId: "s-ok", messageId: "m-ok" }, { status: 202 });
+      }),
+    );
+
+    const { user } = mountWhatsApp(ownerWithForms, "/org/whatsapp/chats?inbox=internal");
+    await user.click(await screen.findByRole("button", { name: "Enviar formulario" }));
+    const dialog = await screen.findByRole("dialog", { name: "Enviar un formulario a Tomás Acosta" });
+    await openPicker(user, "Formulario", dialog);
+    await user.click(await screen.findByRole("option", { name: "Visita a cliente" }));
+
+    // Mientras la operadora escribe, un administrador publica la versión 4.
+    version = { versionId: "v-visita-4", versionNumber: 4 };
+    const submit = () => within(dialog).getByRole("button", { name: "Enviar formulario" });
+    await user.click(submit());
+    await waitFor(() => expect(within(dialog).getByText("4")).toBeVisible());
+    await waitFor(() => expect(submit()).not.toHaveAttribute("aria-disabled"));
+
+    await user.click(submit());
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(sent).toEqual(["v-visita-3", "v-visita-4"]);
+  });
+
+  it("si el formulario deja de estar disponible, la versión que quedó guardada de otra búsqueda no vuelve a habilitar el envío", async () => {
+    let searched = false;
+    let unpublished = false;
+    let reread = 0;
+    setupOrgChat(chatRow(), {
+      forms: (url) => {
+        // La búsqueda «Visita» quedó guardada con la versión 2; la lista sin buscar trae la 3 hasta que se da de baja.
+        if ((url.searchParams.get("search") ?? "").trim()) {
+          searched = true;
+          return formsPayload([sendableForm({ versionId: "v-visita-2", versionNumber: 2 })]);
+        }
+        if (unpublished) reread++;
+        return formsPayload(unpublished ? [] : [sendableForm()]);
+      },
+    });
+    const sent: string[] = [];
+    server.use(
+      http.post(`${org}/internal/conversations/c-tomas/forms`, async ({ request }) => {
+        sent.push(((await request.json()) as { versionId: string }).versionId);
+        unpublished = true;
+        return HttpResponse.json({ code: "WhatsApp.Chat.FormUnavailable", detail: "Ya no está disponible." }, { status: 409 });
+      }),
+    );
+
+    const { user } = mountWhatsApp(ownerWithForms, "/org/whatsapp/chats?inbox=internal");
+    await user.click(await screen.findByRole("button", { name: "Enviar formulario" }));
+    const dialog = await screen.findByRole("dialog", { name: "Enviar un formulario a Tomás Acosta" });
+    await openPicker(user, "Formulario", dialog);
+    await user.type(screen.getByPlaceholderText("Buscar"), "Visita");
+    await waitFor(() => expect(searched).toBe(true));
+    await user.click(await screen.findByRole("option", { name: "Visita a cliente" }));
+    // Al cerrarse, el selector vuelve a la lista sin buscar, que trae la versión vigente.
+    const version = () => within(dialog).getByText("Versión").nextElementSibling;
+    await waitFor(() => expect(version()).toHaveTextContent("3"));
+
+    const submit = () => within(dialog).getByRole("button", { name: "Enviar formulario" });
+    await user.click(submit());
+    // La lista releída ya no lo trae: lo único que queda es la versión 2 guardada de la búsqueda, que no lo habilita.
+    await waitFor(() => expect(reread).toBeGreaterThan(0));
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    expect(
+      within(dialog).getByText("Visita a cliente ya no está disponible para Tomás Acosta. Elegí otro.", { selector: ":not([hidden])" }),
+    ).toBeVisible();
+    expect(submit()).toHaveAttribute("aria-disabled", "true");
+    await user.click(submit());
+    expect(sent).toEqual(["v-visita-3"]);
+  });
+
+  it("si se elige otro formulario mientras se manda, el aviso de no disponible no cae sobre el nuevo", async () => {
+    setupOrgChat(chatRow());
+    let release = () => {};
+    const answered = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    server.use(
+      http.post(`${org}/internal/conversations/c-tomas/forms`, async () => {
+        await answered;
+        return HttpResponse.json({ code: "WhatsApp.Chat.FormUnavailable", detail: "Ya no está disponible." }, { status: 409 });
+      }),
+    );
+
+    const { user } = mountWhatsApp(ownerWithForms, "/org/whatsapp/chats?inbox=internal");
+    await user.click(await screen.findByRole("button", { name: "Enviar formulario" }));
+    const dialog = await screen.findByRole("dialog", { name: "Enviar un formulario a Tomás Acosta" });
+    await openPicker(user, "Formulario", dialog);
+    await user.click(await screen.findByRole("option", { name: "Visita a cliente" }));
+    const submit = () => within(dialog).getByRole("button", { name: "Enviar formulario" });
+    await user.click(submit());
+
+    // Mientras sale «Visita a cliente», la operadora elige «Entrega de pedido»; después el servidor rechaza la primera.
+    await openPicker(user, "Formulario", dialog);
+    await user.click(await screen.findByRole("option", { name: "Entrega de pedido" }));
+    release();
+    await waitFor(() => expect(within(dialog).getByRole("button", { name: "Cancelar" })).toBeEnabled());
+    expect(within(dialog).queryByText(/ya no está disponible/)).not.toBeInTheDocument();
+    expect(submit()).not.toHaveAttribute("aria-disabled");
   });
 
   it("en teléfono (390 y 320) ofrece «Enviar formulario» en el menú ⋮ con su motivo apagado, y dibuja todos los estados de lastForm manteniendo «Sin confirmar» al revisar (285)", async () => {
