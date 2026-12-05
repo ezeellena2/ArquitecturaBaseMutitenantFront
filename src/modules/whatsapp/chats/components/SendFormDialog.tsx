@@ -238,12 +238,14 @@ export function SendFormDialog({
 
   const options = useResourceOptions(sendableFormOptions(scope, row.id));
   const selected = options.knownItems.find((item) => item.definitionId === definition.field.value);
-  // Un formulario que dejó de estar disponible vuelve a poder mandarse si la lista releída trae otra versión vigente (se
-  // publicó de nuevo con el diálogo abierto): se manda esa, la que dice «Versión».
+  // Un formulario que dejó de estar disponible vuelve a poder mandarse si la lista releída de la búsqueda actual trae otra versión
+  // vigente (se publicó de nuevo con el diálogo abierto): se manda esa, la que dice «Versión». Una versión que quedó en la caché de
+  // otra búsqueda no lo habilita.
+  const current = options.items.find((item) => item.definitionId === definition.field.value);
   const unavailableFormName =
     unavailable
     && unavailable.definitionId === definition.field.value
-    && (selected?.versionId ?? unavailable.versionId) === unavailable.versionId
+    && (current?.versionId ?? unavailable.versionId) === unavailable.versionId
       ? unavailable.name
       : null;
 
@@ -258,7 +260,7 @@ export function SendFormDialog({
 
   const windowClosed = windowClosedDuringOpen || !row.windowOpenUntilUtc || isPast(row.windowOpenUntilUtc);
 
-  async function handleSendError(error: ApiError) {
+  async function handleSendError(error: ApiError, request: SendWhatsAppFormRequest) {
     if (error.isNetworkError) {
       setRecheckingAfterCut(true);
       try {
@@ -295,7 +297,11 @@ export function SendFormDialog({
       return;
     }
     if (error.code === "WhatsApp.Chat.FormUnavailable") {
-      if (selected) setUnavailable({ definitionId: selected.definitionId, versionId: selected.versionId, name: selected.name });
+      // Se marca el que se mandó, no el elegido ahora: la persona pudo cambiarlo mientras se enviaba.
+      if (request.definitionId && request.versionId) {
+        const name = options.knownItems.find((item) => item.definitionId === request.definitionId)?.name ?? "";
+        setUnavailable({ definitionId: request.definitionId, versionId: request.versionId, name });
+      }
       void options.refetch();
       return;
     }
@@ -311,8 +317,8 @@ export function SendFormDialog({
   }
 
   const action = useResourceAction<SendWhatsAppFormRequest>({
-    onError: (error) => {
-      void handleSendError(error);
+    onError: (error, request) => {
+      void handleSendError(error, request);
     },
   });
 
