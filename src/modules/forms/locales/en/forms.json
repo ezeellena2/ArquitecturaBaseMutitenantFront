@@ -107,6 +107,7 @@
       "companyMenu": "Filter by company",
       "allCompanies": "All companies",
       "noCompany": "No company",
+      "unavailableCompany": "Company not available",
       "allDates": "All dates",
       "allOptions": "All",
       "versionTitle": "Form version",

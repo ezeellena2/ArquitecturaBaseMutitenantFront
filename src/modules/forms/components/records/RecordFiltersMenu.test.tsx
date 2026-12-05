@@ -426,6 +426,29 @@ describe("RecordFiltersMenu y chips de respuestas (E15 · F4)", () => {
     expect(await screen.findByText("Cargó: Persona sin información")).toBeVisible();
   });
 
+  it("nombra «Empresa no disponible» a una empresa borrada, que llega sin nombre, en la lista de «Empresa» y en su botón", async () => {
+    const deletedCompany = "00000000-0000-4000-8000-000000000864";
+    const facets = makeFacets();
+    facets.dimensions.find((dim) => dim.key === "company")!.options.push({ value: deletedCompany, label: "", count: 2, retired: false });
+    const searches: SearchFormRecordsRequest[] = [];
+    server.use(
+      http.post(`/api/organization/forms/${formId}/records/facets`, () => HttpResponse.json(facets)),
+      http.post(`/api/organization/forms/${formId}/records/search`, async ({ request }) => {
+        searches.push((await request.json()) as SearchFormRecordsRequest);
+        return HttpResponse.json(sampleRows);
+      }),
+    );
+
+    const { user } = mountForms(formsMember(["forms.read", "formrecords.read"]), `/org/formularios/${formId}/respuestas`);
+    expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
+    await user.click(screen.getByRole("button", { name: /^Empresa/ }));
+    const companyList = await screen.findByRole("listbox", { name: "Empresa" });
+    await user.click(within(companyList).getByRole("option", { name: "Empresa no disponible" }));
+
+    await waitFor(() => expect(searches.at(-1)?.filters?.companies).toEqual([deletedCompany]));
+    expect(await screen.findByRole("button", { name: /Empresa no disponible/ })).toBeVisible();
+  });
+
   it("no frena aplicar ni limpiar filtros válidos cuando fallan las facetas del servidor, y funciona a pantalla completa en teléfono", async () => {
     const searches: SearchFormRecordsRequest[] = [];
     server.use(

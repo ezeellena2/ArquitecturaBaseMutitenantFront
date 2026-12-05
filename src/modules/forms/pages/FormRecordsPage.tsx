@@ -49,6 +49,7 @@ import {
   ALL_FILTER_OPTION,
   buildRecordFilterChips,
   buildRecordFilterDimensions,
+  companyOptionLabel,
   facetResourceOptions,
   filterableQuestionColumns,
   knownCompanyKey,
@@ -320,15 +321,13 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
   const rawCompanyOptions = useCompanyRemote ? companyResourceQuery.items : (companyFacet?.options ?? []);
   const companyOptions = [
     { value: ALL_FILTER_OPTION, label: t("forms:records.filters.allCompanies") },
-    ...rawCompanyOptions.map((opt) => ({
-      value: opt.value,
-      label: opt.value === "none" ? opt.label || t("forms:records.filters.noCompany") : opt.label,
-    })),
+    ...rawCompanyOptions.map((opt) => ({ value: opt.value, label: companyOptionLabel(opt.value, opt.label, t) })),
   ];
   const selectedCompany = view.companies[0] ?? "";
+  const knownSelectedCompany = companyResourceQuery.knownItems.find((item) => item.value === selectedCompany);
   const selectedCompanyLabel = selectedCompany
     ? view.knownItems[knownCompanyKey(selectedCompany)]
-      ?? companyResourceQuery.knownItems.find((item) => item.value === selectedCompany)?.label
+      ?? (knownSelectedCompany ? companyOptionLabel(knownSelectedCompany.value, knownSelectedCompany.label, t) : undefined)
     : undefined;
 
   const companyFilter: FilterBarFilter = {

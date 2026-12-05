@@ -285,6 +285,15 @@ export function respondentOptionLabel(value: string, label: string, t: TFunction
   return decoded ? formatRespondentName({ kind: decoded.kind, name: label }, t) : label;
 }
 
+/**
+ * El nombre de una opción de «Empresa»: la etiqueta que trae o, si llega vacía, «Sin empresa» para las respuestas sin
+ * empresa y «Empresa no disponible» para una empresa borrada, que el servicio ya no nombra.
+ */
+export function companyOptionLabel(value: string, label: string, t: TFunction): string {
+  if (label) return label;
+  return value === "none" ? t("forms:records.filters.noCompany") : t("forms:records.filters.unavailableCompany");
+}
+
 /** Arma el objeto `filters` que viaja únicamente en el cuerpo JSON de los POST. */
 export function buildFormRecordFilters(input: {
   readonly debouncedSearch: string;
