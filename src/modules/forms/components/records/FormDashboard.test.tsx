@@ -13,6 +13,7 @@ import type {
   FormDashboardSettingsResponse,
   FormDetailResponse,
   FormRecordColumnsResponse,
+  FormRespondentKind,
   UpdateFormDashboardSettingsRequest,
 } from "../../api/types";
 import { clearAllFormRecordStates } from "../../lib/recordFilters";
@@ -76,6 +77,12 @@ function row(label: string, count: number, share: number | null, sum = "0", sumS
   return { label, count, share, sums: { [fieldAmount]: sum }, sumShares: { [fieldAmount]: sumShare } };
 }
 
+/** Una fila de «Quién cargó»: dice si cargó una cuenta o un cliente, para nombrar como la planilla a quien llega sin nombre. */
+function person(kind: FormRespondentKind, label: string, count: number, share: number | null, sum = "0", sumShare: number | null = null)
+  : FormDashboardBreakdownRowResponse {
+  return { ...row(label, count, share, sum, sumShare), kind };
+}
+
 // FRM-Tablero, «Por día»: del sábado 26/09/2026 al jueves 15/10/2026, con los días vacíos.
 const dayCounts = [1, 0, 2, 1, 0, 1, 2, 1, 0, 1, 3, 1, 0, 2, 1, 1, 0, 2, 2, 3];
 const dayTotals = ["125500", "0", "87900", "15700", "0", "54200", "212000", "31000", "0", "125500", "160300", "0", "0", "98400", "42000", "15800", "0", "76600", "54300", "118400"];
@@ -109,18 +116,20 @@ function dashboard(period: FormDashboardRequest["period"], total = 24): FormDash
       { fieldId: fieldFaults, label: "Fallas", type: "MultiChoice", answered: 17,
         options: [row("Luz", 12, 0.71), row("Frío", 8, 0.47), row("Ruido", 8, 0.47), row("Puerta", 5, 0.29)] },
     ],
-    respondents: [
-      row("Paula Méndez", 7, 0.29, "212000", 0.17),
-      row("Tomás Acosta", 6, 0.25, "300000", 0.25),
-      row("", 4, 0.17, "100000", 0.08),
-      row("Lucía Fernández", 3, 0.13),
-      row("Martín Paz", 2, 0.08),
+    // La fila sin nombre es la de las cuentas dadas de baja.
+    respondents: respondents ?? [
+      person("Member", "Paula Méndez", 7, 0.29, "212000", 0.17),
+      person("Member", "Tomás Acosta", 6, 0.25, "300000", 0.25),
+      person("Member", "", 4, 0.17, "100000", 0.08),
+      person("Member", "Lucía Fernández", 3, 0.13),
+      person("Member", "Martín Paz", 2, 0.08),
     ],
     respondentsOthers: row("Otras", 2, 0.08),
   };
 }
 
 let total = 24;
+let respondents: FormDashboardBreakdownRowResponse[] | null = null;
 let settings: FormDashboardSettingsResponse = { hiddenCards: [], countBy: {} };
 let requests: FormDashboardRequest[] = [];
 let saves: UpdateFormDashboardSettingsRequest[] = [];
@@ -133,6 +142,7 @@ beforeEach(() => {
   clearAllFormRecordStates();
   toastMocks.error.mockClear();
   total = 24;
+  respondents = null;
   settings = { hiddenCards: [], countBy: {} };
   requests = [];
   saves = [];
@@ -208,6 +218,13 @@ describe("El tablero de respuestas (E15 · F8)", () => {
       "Paula Méndez7 · 29%", "Tomás Acosta6 · 25%", "Persona sin información4 · 17%", "Lucía Fernández3 · 13%", "Martín Paz2 · 8%", "Otras2 · 8%",
     ]);
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("en «Quién cargó» nombra como la planilla a quien llega sin nombre: «Cliente» si es un cliente y, si no, «Persona sin información»", async () => {
+    respondents = [person("Contact", "", 3, 0.5), person("Member", "", 2, 0.33), person("Contact", "Rosa Díaz", 1, 0.17)];
+    mountForms(reader, dashboardPath);
+    await screen.findByRole("region", { name: "Cuántas llegaron, por día" });
+    expect(breakdown(card("Quién cargó"))).toEqual(["Cliente3 · 50%", "Persona sin información2 · 33%", "Rosa Díaz1 · 17%", "Otras2 · 8%"]);
   });
 
   it("agrupa por semana y por mes: la marca lleva el primer día y el cartel, el rango (205)", async () => {
