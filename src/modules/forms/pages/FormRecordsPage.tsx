@@ -107,7 +107,6 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
 
   const canReadFormsFlag = canReadForms(me);
   const canReadRecordsFlag = canReadFormRecords(me);
-  const canExport = me.effectivePermissions.organization.includes("formrecords.export");
   const back = { to: formsPath, label: t("forms:form.backToList") };
   const cached = cachedFormSummary(queryClient, id);
 
@@ -514,9 +513,6 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
         }
       : undefined;
 
-  const exportEmpty = unfilteredTotal === 0 || isTrulyEmptyForm;
-  const exportDisabledReason = exportEmpty ? t("forms:records.export.emptyReason") : undefined;
-
   const phoneSubtitle = isTrulyEmptyForm
     ? t("forms:records.phoneSummaryEmpty")
     : view.hasAnyActiveFilter && filteredTotal != null && unfilteredTotal != null
@@ -672,32 +668,6 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
       status={t("forms:records.bandStatus", { n: format.formatInteger(activeVersionNumber) })}
       phoneSubtitle={phoneSubtitle}
       phoneBody="flush"
-      actions={
-        !phone && canExport ? (
-          <Button
-            type="button"
-            variant="outline"
-            disabled={exportEmpty}
-            disabledReason={exportDisabledReason}
-          >
-            {t("forms:records.export.button")}
-          </Button>
-        ) : undefined
-      }
-      moreActions={
-        phone && canExport
-          ? {
-              label: t("forms:form.moreActions", { name: columnsQuery.data.formName }),
-              items: [
-                {
-                  label: t("forms:records.export.button"),
-                  disabledReason: exportDisabledReason,
-                  onSelect: () => undefined,
-                },
-              ],
-            }
-          : undefined
-      }
       tabs={createFormTabs(
         t,
         "records",
