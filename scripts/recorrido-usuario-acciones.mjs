@@ -128,9 +128,12 @@ export async function askAssistant(page, text, reply) {
   }
 }
 
+/** El nombre accesible de la tarjeta de una acción: su título solo o, desde KAN-329, «<título>: <de quién o qué>». */
+export const actionCardName = (name) => new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}(?:: .+)?$`, "u");
+
 /** La última tarjeta de una acción en el hilo, ya con su propuesta leída del servidor. */
 export async function actionCard(page, name) {
-  const card = page.getByRole("group", { name, exact: true }).last();
+  const card = page.getByRole("group", { name: actionCardName(name) }).last();
   await card.waitFor({ timeout: 30_000 });
   return card;
 }
@@ -323,7 +326,7 @@ export function accionesSteps(ctx) {
       await askAssistant(member, actionMessage("users.invite@1", [
         { field: "email", value: names.other }, { field: "roles", value: [names.audit] },
       ]), notProposedReply);
-      assert.equal(await member.getByRole("group", { name: "Invitación de usuario", exact: true }).count(), 0, "Lo que no se resuelve no deja tarjeta.");
+      assert.equal(await member.getByRole("group", { name: actionCardName("Invitación de usuario") }).count(), 0, "Lo que no se resuelve no deja tarjeta.");
       await askAssistant(member, actionMessage("users.invite@1", [
         { field: "email", value: names.other }, { field: "roles", value: [names.inviter] },
       ]), proposedReply);
@@ -486,7 +489,7 @@ export function accionesSteps(ctx) {
       await askAssistant(page, actionMessage("users.invite@1", [
         { field: "email", value: names.replaced }, { field: "roles", value: [names.wholesale] },
       ]), proposedReply);
-      const cards = page.getByRole("group", { name: "Invitación de usuario", exact: true });
+      const cards = page.getByRole("group", { name: actionCardName("Invitación de usuario") });
       for (const deadline = Date.now() + 30_000; await cards.count() < 2;) {
         assert.ok(Date.now() < deadline, "La segunda tarjeta no llegó.");
         await pause(250);

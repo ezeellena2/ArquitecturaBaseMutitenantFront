@@ -1,11 +1,21 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  accionesDefinitions, accionesManualChecks, accionesNames, accionesRoles, actionMarker, actionMessage, memberAsProposed, notProposedReply,
-  proposalIdOf, proposedReply, runAccionesJourney,
+  accionesDefinitions, accionesManualChecks, accionesNames, accionesRoles, actionCardName, actionMarker, actionMessage, memberAsProposed,
+  notProposedReply, proposalIdOf, proposedReply, runAccionesJourney,
 } from "./recorrido-usuario-acciones.mjs";
 
 const base = new URL("https://localtest.me:5174/");
+
+// KAN-329: la tarjeta se nombra «<título>: <de quién o qué>»; el recorrido la encuentra con o sin el sujeto, y no confunde
+// una tarjeta con otra que empieza igual.
+test("el nombre de la tarjeta de una acción admite su sujeto y no otro título", () => {
+  const invite = actionCardName("Invitación de usuario");
+  assert.ok(invite.test("Invitación de usuario"));
+  assert.ok(invite.test("Invitación de usuario: ana@ejemplo.test"));
+  assert.ok(!invite.test("Invitación de usuarios: ana@ejemplo.test"));
+  assert.ok(actionCardName("Rol (nuevo)").test("Rol (nuevo): Coordinación"));
+});
 
 test("las acciones del asistente tienen sus nueve pasos en orden, uno por caso de la I3, y nada para probar a mano", () => {
   assert.deepEqual(accionesDefinitions.map((step) => step.id), Array.from({ length: 9 }, (_, index) => `ACC-${String(index + 1).padStart(2, "0")}`));
