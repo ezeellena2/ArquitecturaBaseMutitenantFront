@@ -1,7 +1,9 @@
 import type { ComponentType } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { useRetryAfterOf } from "@/shared/api/useRetryAfterCountdown";
 import { cn } from "@/shared/lib/utils";
+import { Button } from "@/shared/ui/button";
 import { ArrowNextIcon, ArrowPreviousIcon } from "@/shared/ui/icons";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/shared/ui/tooltip";
 
@@ -68,5 +70,21 @@ export function RecordNavButtons({ previousId, nextId, onSelect, keyboardHint = 
         </Tooltip>
       ))}
     </TooltipProvider>
+  );
+}
+
+/**
+ * Lo que va junto a ↑ ↓ si no se pudo ubicar la respuesta en la lista: un aviso chico con «Reintentar» (que espera la
+ * cuenta de un 429), como el de las columnas de un catálogo. La respuesta leída sigue a la vista. Va en un `span`: en la
+ * pantalla completa queda dentro del renglón de las flechas.
+ */
+export function RecordNavError({ error, onRetry }: { readonly error: unknown; readonly onRetry: () => void }) {
+  const { t } = useTranslation(["forms", "common"]);
+  const limit = useRetryAfterOf(error);
+  return (
+    <span role="alert" className="flex min-w-0 flex-wrap items-center gap-x-2 text-[0.8125rem] text-[var(--peligro)]">
+      {t("forms:recordDetail.navigationError")}
+      <Button type="button" size="sm" variant="link" disabled={limit.isRunning} onClick={onRetry}>{limit.label ?? t("common:actions.retry")}</Button>
+    </span>
   );
 }

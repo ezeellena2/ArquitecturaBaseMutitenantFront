@@ -32,6 +32,8 @@ export interface RecordReadingInput {
  * solo en el cuerpo del pedido, nunca en la dirección.
  * - Lo que llega tarde de otra respuesta no se muestra: el detalle vale solo si es el de `recordId`.
  * - Un 403 retira todo, como la planilla: borra lo privado en memoria, saca las consultas del formulario y lo publica.
+ * - Si falla dónde va, la respuesta leída queda a la vista: `navigationError` va aparte de `loadError`, con su
+ *   `retryNavigation`.
  */
 export function useRecordReading({ scopeKey, formId, recordId, apiSort, apiFilters, navigationReady = true }: RecordReadingInput) {
   const queryClient = useQueryClient();
@@ -85,6 +87,12 @@ export function useRecordReading({ scopeKey, formId, recordId, apiSort, apiFilte
     loadError: !detail && !notFound && !forbiddenError ? detailQuery.error : null,
     retry: () => {
       void detailQuery.refetch();
+      void navigationQuery.refetch();
+    },
+    // Con la respuesta a la vista, si no se pudo ubicar en la lista, ↑ ↓ se apagan y al lado va el aviso con «Reintentar».
+    // Un 404 es una respuesta que los filtros dejan afuera: no tiene anterior ni siguiente, y reintentar no cambiaría nada.
+    navigationError: detail && !navigation && !forbiddenError && !isNotFoundError(navigationQuery.error) ? navigationQuery.error : null,
+    retryNavigation: () => {
       void navigationQuery.refetch();
     },
   };

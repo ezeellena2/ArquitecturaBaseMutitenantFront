@@ -255,6 +255,40 @@ describe("La pantalla completa de una respuesta (E15 · F6 · KAN-362)", () => {
     expect(router.state.location.pathname).toBe(fullPath(rec1));
   });
 
+  it("si no pudo ubicar la respuesta en la lista, la sigue mostrando y ofrece «Reintentar» junto a ↑ ↓, también en el teléfono", async () => {
+    let navigationFails = true;
+    setupHandlers();
+    server.use(http.post(`/api/organization/forms/${formId}/records/:recordId/navigation`, ({ params }) => navigationFails
+      ? HttpResponse.json({ status: 500, code: "General.Unexpected", detail: "Falló." }, { status: 500 })
+      : HttpResponse.json(defaultNav[String(params.recordId)])));
+    const { container, unmount, user } = mountForms(reader, fullPath(rec2, "?versions=4"));
+
+    expect(await screen.findByRole("heading", { level: 1, name: "VIS-000126" })).toBeInTheDocument();
+    const notice = await screen.findByRole("alert");
+    expect(notice).toHaveTextContent("No pudimos cargar la anterior y la siguiente.");
+    expect(screen.getByText("Ferretería Rosales")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Respuesta siguiente" })).toHaveAttribute("aria-disabled", "true");
+    expect(await axe(container)).toHaveNoViolations();
+
+    navigationFails = false;
+    await user.click(within(notice).getByRole("button", { name: "Reintentar" }));
+    expect(await screen.findByText("2 de 3")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Respuesta siguiente" })).not.toHaveAttribute("aria-disabled");
+    unmount();
+
+    const undoPhone = asPhone();
+    try {
+      navigationFails = true;
+      mountForms(reader, fullPath(rec2, "?versions=4"));
+      expect(await screen.findByRole("heading", { level: 1, name: "VIS-000126" })).toBeInTheDocument();
+      expect(await screen.findByRole("alert")).toHaveTextContent("No pudimos cargar la anterior y la siguiente.");
+      expect(screen.getByText("Ferretería Rosales")).toBeInTheDocument();
+    } finally {
+      undoPhone();
+    }
+  });
+
   it("una respuesta que no existe dice que no la encontramos y vuelve a la planilla", async () => {
     setupHandlers();
     const { user, router } = mountForms(reader, fullPath(recMissing, "?sort=number"));

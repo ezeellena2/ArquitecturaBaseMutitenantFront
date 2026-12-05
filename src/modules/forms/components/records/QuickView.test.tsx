@@ -442,6 +442,48 @@ describe("La vista rápida de una respuesta (E15 · F5 · KAN-361)", () => {
     expect(screen.getByRole("dialog", { name: "Respuesta VIS-000126" })).toBeInTheDocument();
   });
 
+  it("si no pudo ubicar la respuesta en la lista, la sigue mostrando y ofrece «Reintentar» junto a ↑ ↓", async () => {
+    let navigationFails = true;
+    setupHandlers();
+    server.use(http.post(`/api/organization/forms/${formId}/records/:recordId/navigation`, ({ params }) => navigationFails
+      ? HttpResponse.json({ status: 500, code: "General.Unexpected", detail: "Falló." }, { status: 500 })
+      : HttpResponse.json(navById[String(params.recordId)])));
+    const { client, user } = mountForms(reader, `/org/formularios/${formId}/respuestas?sort=number&versions=4`);
+
+    await user.click(await screen.findByRole("link", { name: "VIS-000126" }));
+    const dialog = await screen.findByRole("dialog", { name: "Respuesta VIS-000126" });
+    const notice = await within(dialog).findByRole("alert");
+    expect(notice).toHaveTextContent("No pudimos cargar la anterior y la siguiente.");
+    expect(within(dialog).getByText("Ferretería Rosales")).toBeInTheDocument();
+    expect(within(dialog).getByRole("button", { name: "Respuesta anterior" })).toHaveAttribute("aria-disabled", "true");
+    expect(within(dialog).getByRole("button", { name: "Respuesta siguiente" })).toHaveAttribute("aria-disabled", "true");
+    expect(await axe(document.body)).toHaveNoViolations();
+
+    navigationFails = false;
+    await user.click(within(notice).getByRole("button", { name: "Reintentar" }));
+    expect(await within(dialog).findByText("2 de 4")).toBeInTheDocument();
+    expect(within(dialog).queryByRole("alert")).not.toBeInTheDocument();
+    expect(within(dialog).getByRole("button", { name: "Respuesta anterior" })).not.toHaveAttribute("aria-disabled");
+
+    // Una respuesta que los filtros dejan afuera (404) no tiene anterior ni siguiente: reintentar no cambiaría nada.
+    let outside = 0;
+    server.use(http.post(`/api/organization/forms/${formId}/records/:recordId/navigation`, () => {
+      outside += 1;
+      return HttpResponse.json(notFoundBody, { status: 404 });
+    }));
+    await user.click(screen.getByRole("link", { name: "VIS-000123" }));
+    const other = await screen.findByRole("dialog", { name: "Respuesta VIS-000123" });
+    await waitFor(() => {
+      expect(outside).toBe(1);
+      expect(client.isFetching()).toBe(0);
+    });
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    expect(within(other).queryByRole("alert")).not.toBeInTheDocument();
+    expect(within(other).getByRole("button", { name: "Respuesta siguiente" })).toHaveAttribute("aria-disabled", "true");
+  });
+
   it("descarta lo que llega tarde de otra fila y dice «No encontramos esta respuesta.» con un 404", async () => {
     let resolveLate: (() => void) | null = null;
     setupHandlers({

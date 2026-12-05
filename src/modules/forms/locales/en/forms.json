@@ -229,6 +229,7 @@
     "position": "{{position}} of {{total}}",
     "notFound": "We couldn't find this response.",
     "loadError": "We couldn't load the response.",
+    "navigationError": "We couldn't load the previous and next responses.",
     "tabsLabel": "Response sections",
     "tabs": {
       "response": "Response",
