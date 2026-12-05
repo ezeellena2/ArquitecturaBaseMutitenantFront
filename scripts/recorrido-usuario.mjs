@@ -19,6 +19,7 @@ import { base12bDefinitions, base12bManualChecks, runBase12bJourney } from "./re
 import { accionesDefinitions, accionesManualChecks, runAccionesJourney } from "./recorrido-usuario-acciones.mjs";
 import { formsDefinitions, formsManualChecks, runFormsJourney } from "./recorrido-usuario-forms.mjs";
 import { formulariosDefinitions, formulariosManualChecks, runFormulariosJourney } from "./recorrido-usuario-formularios.mjs";
+import { respuestasDefinitions, respuestasManualChecks, runRespuestasJourney } from "./recorrido-usuario-respuestas.mjs";
 import { runAssistantJourney } from "./assistant-real-ui.mjs";
 import { completeOperatorFactor } from "./platform-factor-real.mjs";
 
@@ -167,6 +168,10 @@ export const stageJourneys = Object.freeze([
   // La E14 necesita, además, el control de WhatsApp del entorno (`env`) para el número y el cliente de prueba.
   Object.freeze({ claves: Object.freeze(["14-formularios"]), title: "14 · Formularios",
     definitions: formulariosDefinitions, manual: formulariosManualChecks, run: runFormulariosJourney }),
+  // La E15 también: su número y su cliente, que escribe con su nombre en el perfil (la orden `forms` del entorno). Arma su
+  // propio catálogo y su formulario, así corre sola o detrás de la E14.
+  Object.freeze({ claves: Object.freeze(["15-respuestas"]), title: "15 · Respuestas",
+    definitions: respuestasDefinitions, manual: respuestasManualChecks, run: runRespuestasJourney }),
 ]);
 export function stageJourneyOf(clave) {
   return stageJourneys.find((journey) => journey.claves.includes(clave)) ?? null;
@@ -664,6 +669,7 @@ async function runWidth({ width, context, env, record, output, signal, journey =
   // Formularios (E14, verificación): «Visita a cliente» armado, publicado y mandado a un cliente por el número de prueba, y una
   // pregunta de «Motivos de visita».
   await runFormulariosJourney({ page, platformPage, width, env, base: baseUrl, record, signOut, login, owner: businessEmail, organization, operator });
+  await runRespuestasJourney({ page, platformPage, width, env, base: baseUrl, record, signOut, login, owner: businessEmail, organization, operator });
   // Salida real de la sesión de Plataforma, sin tocar cookies a mano entre recorridos.
   await platformPage.setViewportSize(viewport(1440)); await signOut(platformPage, "Plataforma");
   await platformPage.close(); await page.close();
@@ -680,10 +686,10 @@ export async function main({ build = true, widths: selectedWidths = widths, stag
   const steps = journey ? journey.definitions.map(({ id, title, expected }) => ({ id, title, expected })) : definitions.map(([id, title, expected]) => ({ id, title, expected }));
   if (!journey) {
     steps.splice(29, 0, ...e8Definitions);
-    steps.push(...await loadAssistantJourneyDefinitions(), ...e11Definitions, ...e9Definitions, ...base12Definitions, ...base12bDefinitions, ...accionesDefinitions, ...formsDefinitions, ...formulariosDefinitions);
+    steps.push(...await loadAssistantJourneyDefinitions(), ...e11Definitions, ...e9Definitions, ...base12Definitions, ...base12bDefinitions, ...accionesDefinitions, ...formsDefinitions, ...formulariosDefinitions, ...respuestasDefinitions);
   }
-  const report = { date, stage: journey ? journey.title : "Etapas 7, 8, 8b, 11, 9 y base de la 12, con su segunda parte, acciones del asistente, 12 · Catálogos, 13 · Campos de los catálogos y 14 · Formularios", widths: selectedWidths, sourceRevision: e8SourceRevision,
-    manual: journey ? [...journey.manual] : [...e8ManualChecks, "Anthropic real: cargar la clave y probar el proveedor externo.", ...e11ManualChecks, ...e9ManualChecks, ...base12ManualChecks, ...base12bManualChecks, ...accionesManualChecks, ...formsManualChecks, ...formulariosManualChecks], startedAtUtc: new Date(started).toISOString(), finished: false, cleanup: "pendiente", steps: steps.map((step) => ({ ...step, results: selectedWidths.map((width) => ({ width, status: "pending", actual: "Pendiente" })) })) };
+  const report = { date, stage: journey ? journey.title : "Etapas 7, 8, 8b, 11, 9 y base de la 12, con su segunda parte, acciones del asistente, 12 · Catálogos, 13 · Campos de los catálogos, 14 · Formularios y 15 · Respuestas", widths: selectedWidths, sourceRevision: e8SourceRevision,
+    manual: journey ? [...journey.manual] : [...e8ManualChecks, "Anthropic real: cargar la clave y probar el proveedor externo.", ...e11ManualChecks, ...e9ManualChecks, ...base12ManualChecks, ...base12bManualChecks, ...accionesManualChecks, ...formsManualChecks, ...formulariosManualChecks, ...respuestasManualChecks], startedAtUtc: new Date(started).toISOString(), finished: false, cleanup: "pendiente", steps: steps.map((step) => ({ ...step, results: selectedWidths.map((width) => ({ width, status: "pending", actual: "Pendiente" })) })) };
   const persist = async () => {
     await writeFile(path.join(output, "resultados.json"), `${JSON.stringify(report, null, 2)}\n`);
     await writeFile(path.join(output, "index.html"), renderIndex(report));
