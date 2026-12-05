@@ -219,9 +219,15 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
   }, [settledCount, settledTotal, page, pageSize, setPage]);
 
   // FRM-Respuestas s12: si falla una relectura teniendo filas previas, conserva las de antes y avisa abajo con Reintentar.
+  // También si falla una página, un filtro o un orden nuevos: keepPreviousData sostiene las de antes solo mientras espera,
+  // así que quedan las últimas que llegaron, con el paginador quieto hasta que llegue lo pedido.
+  const [lastSettledPage, setLastSettledPage] = useState(settledPage);
+  if (settledPage && settledPage !== lastSettledPage) setLastSettledPage(settledPage);
+  const previousPage = searchQuery.isError && !searchQuery.data ? lastSettledPage : undefined;
+  const hasPreviousRows = searchQuery.data !== undefined || previousPage !== undefined;
   const lastNotifiedErrorAt = useRef<number>(0);
   useEffect(() => {
-    if (!searchQuery.isError || !searchQuery.data || forbiddenError) return;
+    if (!searchQuery.isError || !hasPreviousRows || forbiddenError) return;
     if (searchQuery.errorUpdatedAt === lastNotifiedErrorAt.current) return;
     lastNotifiedErrorAt.current = searchQuery.errorUpdatedAt;
     toastError(t("forms:records.refreshError"), {
@@ -234,7 +240,7 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
     });
   }, [
     searchQuery.isError,
-    searchQuery.data,
+    hasPreviousRows,
     searchQuery.errorUpdatedAt,
     searchQuery,
     forbiddenError,
@@ -275,7 +281,8 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
     return <NotFoundPage homePath={homeOf("business")} screen={t("forms:form.screen")} back={back} />;
   }
 
-  const rows = searchQuery.data?.items ?? [];
+  const shownPage = searchQuery.data ?? previousPage;
+  const rows = shownPage?.items ?? [];
   const filteredTotal = searchQuery.data?.totalCount ?? null;
   const unfilteredTotal =
     facetsTotalQuery.data?.total
@@ -467,7 +474,7 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
       ? <Button type="button" variant="outline" onClick={view.clearSearch}>{t("forms:records.empty.clearSearch")}</Button>
       : <Button type="button" variant="outline" onClick={view.clearAllFilters}>{t("common:filters.clearAll")}</Button>;
 
-  const pageData = searchQuery.data;
+  const pageData = shownPage;
   const totalPages = pageData?.totalPages ?? (pageData ? Math.max(1, Math.ceil(pageData.totalCount / pageData.pageSize)) : undefined);
   const paginationProps: PaginationProps | undefined =
     pageData && pageData.totalCount > 0 && totalPages !== undefined
@@ -480,6 +487,8 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
           hasNext: pageData.hasNext ?? pageData.page < totalPages,
           onPageChange: view.setPage,
           onPageSizeChange: view.setPageSize,
+          // Lo que se ve no es lo pedido (todavía no llega, o falló): desde ahí no se pide otra página.
+          disabled: searchQuery.isPlaceholderData || previousPage !== undefined,
           label: t("forms:records.paginationLabel"),
         }
       : undefined;
@@ -498,7 +507,7 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
         ? t("forms:records.phoneSummaryTotal", { count: unfilteredTotal, n: format.formatInteger(unfilteredTotal) })
         : undefined;
 
-  const initialError = searchQuery.isError && !searchQuery.data ? searchQuery.error : null;
+  const initialError = searchQuery.isError && !shownPage ? searchQuery.error : null;
 
   const rawCompanyOptions = useCompanyRemote ? companyResourceQuery.items : (companyFacet?.options ?? []);
   const companyOptions = [
