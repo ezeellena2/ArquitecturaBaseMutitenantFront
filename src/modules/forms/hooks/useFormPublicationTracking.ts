@@ -64,6 +64,9 @@ export function useFormPublicationTracking(saved: FormDetailResponse, canAct: ()
       previous ? { ...previous, ...extra, publication } : previous);
     listChanged();
   };
+  // Una lectura de la ficha que salió antes de que el servidor tomara la publicación no la puede borrar al llegar después:
+  // se cancela antes de anotarla. La caché vuelve a lo último que se escribió en ella, así que no se pierde un guardado propio.
+  const cancelEarlierReads = () => queryClient.cancelQueries({ queryKey: formKey, exact: true });
 
   const reload = async () => {
     await queryClient.fetchQuery({
@@ -137,11 +140,13 @@ export function useFormPublicationTracking(saved: FormDetailResponse, canAct: ()
     meta: { silent: true },
   });
 
-  const onAccepted = ({ publicationId, state, versionNumber }: {
+  const onAccepted = async ({ publicationId, state, versionNumber }: {
     readonly publicationId: string;
     readonly state: FormPublicationState;
     readonly versionNumber: number;
   }) => {
+    await cancelEarlierReads();
+    if (!canAct()) return;
     startedHerePubIdRef.current = publicationId;
     setPollingCut(false);
     setPending(null);
@@ -159,6 +164,7 @@ export function useFormPublicationTracking(saved: FormDetailResponse, canAct: ()
     let contentChanged = false;
     try {
       const fresh = await fetchForm(saved.id);
+      await cancelEarlierReads();
       if (!canAct()) return;
       const appeared = Boolean(
         fresh.publication
@@ -197,7 +203,7 @@ export function useFormPublicationTracking(saved: FormDetailResponse, canAct: ()
         signal,
       );
       if (!canAct()) return;
-      onAccepted({ publicationId: accepted.publicationId, state: accepted.state, versionNumber: unansweredAttempt.versionNumber });
+      await onAccepted({ publicationId: accepted.publicationId, state: accepted.state, versionNumber: unansweredAttempt.versionNumber });
     } catch (caught) {
       if (!canAct()) return;
       if (caught instanceof ApiError && caught.isNetworkError) {

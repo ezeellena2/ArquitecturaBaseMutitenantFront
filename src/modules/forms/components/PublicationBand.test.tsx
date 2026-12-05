@@ -4,6 +4,7 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
+import { formQueryKey } from "../api/forms";
 import type {
   CreateFormPublicationRequest,
   FormDetailResponse,
@@ -413,6 +414,54 @@ describe("PublicationBand + cierre de publicación en FormEditorPage (E14 · F5)
       screen.findByRole("button", { name: "Repetir el mismo intento" }, { timeout: 300 }),
     ).rejects.toThrow();
     expect(screen.getByRole("button", { name: "Publicar en WhatsApp" })).not.toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("una relectura de la ficha que salió antes de aceptar la publicación y llega después no la borra ni corta su seguimiento", async () => {
+    let currentForm = makeForm();
+    let readStarted = false;
+    let releaseRead!: () => void;
+    const readGate = new Promise<void>((resolve) => {
+      releaseRead = resolve;
+    });
+    let holdNextRead = false;
+    server.use(
+      http.get("/api/organization/forms/f-visita", async () => {
+        const snapshot = currentForm;
+        if (holdNextRead) {
+          holdNextRead = false;
+          readStarted = true;
+          await readGate;
+        }
+        return HttpResponse.json(snapshot);
+      }),
+      http.post("/api/organization/forms/f-visita/publication-checks", () => HttpResponse.json(readyCheck)),
+      http.post("/api/organization/forms/f-visita/publications", () => {
+        currentForm = makeForm({ publication: { id: "pub-4", state: "Accepted", versionNumber: 4 } });
+        return HttpResponse.json({ publicationId: "pub-4", state: "Accepted" }, { status: 202 });
+      }),
+      http.get("/api/organization/forms/f-visita/publications/pub-4", () =>
+        HttpResponse.json<FormPublicationResponse>({ id: "pub-4", state: "Publishing", versionNumber: 4 })),
+    );
+
+    const { user, client } = mountForms(formPublisher, "/org/formularios/f-visita");
+    await screen.findByRole("heading", { level: 1, name: "Visita a cliente" });
+    await user.click(screen.getByRole("button", { name: "Publicar en WhatsApp" }));
+    const sheet = await screen.findByRole("dialog", { name: "Publicar la versión 4 en WhatsApp" });
+    await within(sheet).findByText("Observaciones");
+
+    // La pantalla vuelve a leer la ficha sola (por ejemplo, al volver a la ventana) antes de que el servidor tome el pedido.
+    holdNextRead = true;
+    void client.refetchQueries({ queryKey: formQueryKey("f-visita"), exact: true });
+    await waitFor(() => expect(readStarted).toBe(true));
+
+    await user.click(within(sheet).getByRole("button", { name: "Publicar versión 4" }));
+    expect(await screen.findByText("Publicando la versión 4")).toBeVisible();
+
+    releaseRead();
+    await expect(
+      waitFor(() => expect(screen.queryByText("Publicando la versión 4")).not.toBeInTheDocument(), { timeout: 300 }),
+    ).rejects.toThrow();
+    expect(screen.getByRole("button", { name: "Publicar en WhatsApp" })).toHaveAttribute("aria-disabled", "true");
   });
 
   it("en «Sin confirmar» muestra «Descartar esta publicación» solo sin cambios sin guardar, la apaga mientras consulta y confirma con foco en «Cancelar» (225)", async () => {
