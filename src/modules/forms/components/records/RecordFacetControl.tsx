@@ -23,6 +23,7 @@ import {
   facetResourceOptions,
   knownFieldOptionKey,
   knownRespondentKey,
+  respondentOptionLabel,
   type FormRecordViewState,
   type RecordFilterDimension,
 } from "../../lib/recordFilters";
@@ -139,6 +140,7 @@ export function RecordFacetControl({
           dimensionKey="respondent"
           currentValue={current}
           knownLabel={current !== ALL_FILTER_OPTION ? view.knownItems[knownRespondentKey(current)] : undefined}
+          labelOf={(value, label) => respondentOptionLabel(value, label, t)}
           facetsMap={facetsMap}
           facetsError={facetsError}
           view={view}
@@ -260,6 +262,7 @@ function ServerFacetPicker({
   dimensionKey,
   currentValue,
   knownLabel,
+  labelOf = (_value, label) => label,
   facetsMap,
   facetsError,
   view,
@@ -270,6 +273,8 @@ function ServerFacetPicker({
   readonly dimensionKey: string;
   readonly currentValue: string;
   readonly knownLabel: string | undefined;
+  /** El nombre que se muestra de cada opción; «Cargó» nombra a quien llega sin nombre. */
+  readonly labelOf?: (value: string, label: string) => string;
   readonly facetsMap: ReadonlyMap<string, FormRecordFacetDimensionResponse>;
   readonly facetsError: boolean;
   readonly view: FormRecordViewState;
@@ -287,15 +292,18 @@ function ServerFacetPicker({
   );
   const resourceQuery = useResourceOptions(resource, useServer && open);
 
-  const options: PickerOption[] = useServer
-    ? resourceQuery.items.map((item) => ({ value: item.value, label: item.label }))
-    : (facet?.options ?? []).map((item) => ({ value: item.value, label: item.label }));
+  const named = (item: { readonly value: string; readonly label: string } | undefined) =>
+    item ? labelOf(item.value, item.label) : undefined;
+  const options: PickerOption[] = (useServer ? resourceQuery.items : (facet?.options ?? [])).map((item) => ({
+    value: item.value,
+    label: labelOf(item.value, item.label),
+  }));
 
   const resolvedSelectedLabel =
     currentValue !== ALL_FILTER_OPTION
       ? knownLabel
-        ?? resourceQuery.knownItems.find((item) => item.value === currentValue)?.label
-        ?? facet?.options.find((item) => item.value === currentValue)?.label
+        ?? named(resourceQuery.knownItems.find((item) => item.value === currentValue))
+        ?? named(facet?.options.find((item) => item.value === currentValue))
       : undefined;
 
   const selectedOptions: PickerOption[] =
@@ -317,8 +325,8 @@ function ServerFacetPicker({
         if (next === currentValue) return;
         const chosen =
           options.find((opt) => opt.value === next)?.label
-          ?? resourceQuery.knownItems.find((item) => item.value === next)?.label
-          ?? facet?.options.find((item) => item.value === next)?.label;
+          ?? named(resourceQuery.knownItems.find((item) => item.value === next))
+          ?? named(facet?.options.find((item) => item.value === next));
         onSelect(next, chosen);
       }}
     />
