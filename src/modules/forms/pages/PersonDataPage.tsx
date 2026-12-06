@@ -1,9 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { Pencil, Plus } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router";
+import { useNavigate, useSearchParams } from "react-router";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
+import {
+  assistantActionKey, assistantProposalParam, useAssistantProposal, useAssistantProposalQuery, useDropAssistantProposal, useLoadAssistantProposalOnce,
+} from "@/shared/assistant-actions";
 import { countOf } from "@/shared/format/countOf";
 import { useFormat } from "@/shared/format/useFormat";
 import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
@@ -20,12 +23,13 @@ import { RowActions } from "@/shared/ui/RowActions";
 import { Section } from "@/shared/ui/Section";
 import { Surface } from "@/shared/ui/Surface";
 import {
-  fetchPersonData, fetchPersonDataValues, personDataListQueryKey, personDataValuesQueryKey, type PersonDataQuery, type PersonDataValuesQuery,
+  fetchPersonData, fetchPersonDataValues, personDataListQueryKey, personDataQueryRoot, personDataValuesQueryKey, type PersonDataQuery, type PersonDataValuesQuery,
 } from "../api/personData";
 import type { FormPersonDataRow, FormPersonDataValuesRow } from "../api/types";
 import { createPeopleColumns, createPersonDataColumns, personDataPhoneRow, personPhoneRow } from "../components/personData/PersonDataColumns";
-import { PersonDataDialog } from "../components/personData/PersonDataDialog";
+import { PersonDataDialog, type PersonDataDialogProposal } from "../components/personData/PersonDataDialog";
 import { activePersonDataPageSize, peopleNameSort, peopleSort, peopleWithoutData, personDataLimits } from "../lib/personData";
+import { personDataCreateAction, personDataEditAction, personDataProposalBase, toProposedPersonData } from "../lib/personDataProposal";
 
 const noFilters = [] as const;
 // «Datos» no tiene filtros ni búsqueda: su barra solo ordena y nunca ofrece «Limpiar».
@@ -35,6 +39,15 @@ const activeQuery: PersonDataQuery = { page: 1, pageSize: activePersonDataPageSi
 const memberPath = (memberId: string) => `/org/usuarios/${encodeURIComponent(memberId)}`;
 // En la compu, la barra de búsqueda y orden va dentro de la caja de su tabla (FRM-Datos-Personas, .dp-fb), con la línea abajo.
 const barInBox = "rounded-none border-x-0 border-t-0";
+
+/**
+ * El dato que edita una propuesta del asistente, leído por su nombre de ahora (`target.label`) y elegido por su identidad: puede
+ * estar dado de baja o fuera de la página que se ve. `null` si ya no está.
+ */
+async function fetchProposalTarget(target: { id: string; label: string }, signal: AbortSignal): Promise<FormPersonDataRow | null> {
+  const found = await fetchPersonData({ page: 1, pageSize: activePersonDataPageSize, search: target.label }, signal);
+  return found.items.find((item) => item.id === target.id) ?? null;
+}
 
 /**
  * «Datos de las personas» (tableros FRM-Datos-Personas y M-FRM-Datos-Personas), en Administración, con `formpersondata.manage`:
@@ -53,7 +66,33 @@ export function PersonDataPage({ me }: ModuleContentProps) {
   const canReadPeople = granted.includes("users.read");
   const canEditPeople = granted.includes("users.manage");
   const [tab, setTab] = useState("data");
-  const [editing, setEditing] = useState<{ row: FormPersonDataRow | null; trigger: HTMLElement | null } | null>(null);
+  const [editing, setEditing] = useState<{ row: FormPersonDataRow | null; trigger: HTMLElement | null; proposal?: PersonDataDialogProposal } | null>(null);
+
+  // La propuesta del asistente (B13, F7): agregar o editar un dato abre su diálogo con lo propuesto, sin guardar. Editar espera
+  // el dato como está guardado, para aplicar lo propuesto sobre él.
+  const [params] = useSearchParams();
+  const proposalRead = useAssistantProposalQuery(params.get(assistantProposalParam)).data;
+  const editTarget = proposalRead?.kind === "action" && proposalRead.state === "new"
+    && assistantActionKey(proposalRead.action, proposalRead.version) === personDataEditAction ? proposalRead.target ?? null : null;
+  const target = useQuery({
+    queryKey: [...personDataQueryRoot, "proposal-target", editTarget?.id ?? ""],
+    queryFn: ({ signal }) => fetchProposalTarget(editTarget!, signal),
+    enabled: editTarget !== null, staleTime: Infinity, meta: { silent: true },
+  });
+  const targetRow = editTarget ? target.data ?? undefined : undefined;
+  const editBase = useMemo(() => targetRow && personDataProposalBase(targetRow, (type) => format.formatEnum("FormPersonDataType", type)), [targetRow, format]);
+  const createProposal = useAssistantProposal(personDataCreateAction, toProposedPersonData);
+  const editProposal = useAssistantProposal(personDataEditAction, toProposedPersonData, editBase);
+  const proposed = createProposal.status === "ready" ? { row: null, proposal: createProposal }
+    : editProposal.status === "ready" && targetRow ? { row: targetRow, proposal: editProposal } : undefined;
+  useLoadAssistantProposalOnce(proposed && { proposalId: proposed.proposal.proposalId, ...proposed },
+    (ready) => setEditing({ row: ready.row, trigger: null, proposal: ready.proposal }));
+  const dropProposal = useDropAssistantProposal();
+  const closeDialog = () => {
+    // Cerrado, el diálogo de la propuesta no vuelve a abrir: la pantalla queda como siempre.
+    if (editing?.proposal) dropProposal();
+    setEditing(null);
+  };
 
   const data = usePagedQuery({
     filterKeys: noFilters, prefix: "datos.",
@@ -146,7 +185,7 @@ export function PersonDataPage({ me }: ModuleContentProps) {
           : peopleTable : null}
       </div>}
     </Page>
-    {editing ? <PersonDataDialog row={editing.row} trigger={editing.trigger} onClose={() => setEditing(null)}
+    {editing ? <PersonDataDialog row={editing.row} trigger={editing.trigger} proposal={editing.proposal} onClose={closeDialog}
       onReload={async (id) => {
         const [fresh, freshActive] = await Promise.all([list.refetch(), active.refetch()]);
         return [...(fresh.data?.items ?? []), ...(freshActive.data?.items ?? [])].find((item) => item.id === id) ?? null;
