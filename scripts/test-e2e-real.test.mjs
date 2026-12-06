@@ -19,6 +19,7 @@ import { runActionsRealE2E } from "./test-e2e-real-acciones.mjs";
 import { runFormsRealE2E } from "./test-e2e-real-forms.mjs";
 import { runFormulariosRealE2E } from "./test-e2e-real-formularios.mjs";
 import { runRespuestasRealE2E } from "./test-e2e-real-respuestas.mjs";
+import { runDatosPersonasRealE2E } from "./test-e2e-real-datos-personas.mjs";
 import { acceptAssistantNoticeFromHome } from "./assistant-real-ui.mjs";
 import { completeOperatorFactor } from "./platform-factor-real.mjs";
 import { etapa9Cases } from "./test-e2e-real-e9.mjs";
@@ -2649,6 +2650,13 @@ test("Formularios de la E14 en 1440: siete tipos, publicar, una cuenta en inglé
 // campos, «elegir varias» y una opcional vacía, de la lista al tablero, con el Excel leído del paquete. Abrirlo en Excel va a mano.
 test("Respuestas de la E15 en 1440: de la lista a la planilla, la respuesta, el Excel y el tablero, un catálogo importado, un dato sellado, un cliente con su nombre y un enlace en otra pestaña", { timeout: 1_800_000 }, async () => {
   await runRespuestasRealE2E({ build: false });
+});
+
+// E16 · Datos de las personas y filtros (verificación): con el Meta simulado de la E14 (el canal de prueba de WhatsApp), definir
+// «Zona», cargarla, armar el filtro, publicar con avisos y mandar a quien tiene el dato y a quien no; después sacar a una
+// persona y revocar la invitación de otra, con sus valores borrados. La prueba con Meta va en la I1 de la etapa 10.
+test("Datos de las personas de la E16 en 1440: «Zona» de un catálogo, cargada por persona, el filtro según quien lo recibe, publicar con avisos, mandar por Internos a quien tiene el dato y a quien no, y sacar o revocar con sus valores borrados", { timeout: 1_800_000 }, async () => {
+  await runDatosPersonasRealE2E({ build: false });
 });
 
 test("WhatsApp real en 1440 y 390: OTP, recuperación humana, enlaces y baja", { timeout: 1_920_000 }, async (t) => {
