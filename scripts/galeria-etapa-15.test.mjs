@@ -167,3 +167,31 @@ test("el listado y el Excel: la última respuesta de «Visita a cliente» es la 
     assert.ok(response.rawBody && response.contentType.includes("spreadsheetml") && response.headers["Content-Disposition"].includes("Visita%20a%20cliente"), entry.id);
   }
 });
+
+test("cada clic nombra el botón entero: «Filtros 1» con un filtro aplicado y «Columnas» del Excel con lo elegido, no su ⓘ", () => {
+  // En la verificación de la E15, «Filtros» exacto no encontró «Filtros 1» y «Columnas» por una parte encontró también
+  // «Más información sobre Columnas»: Playwright cortó por modo estricto.
+  const clicks = gallery.cases.flatMap((entry) => entry.app.actions.filter((action) => action.type === "click").map((action) => ({ entry, action })));
+  const sheetFilters = clicks.filter(({ action }) => /^Filtros( \d+)?$/u.test(action.name) && !action.within);
+  assert.ok(sheetFilters.length > 0);
+  for (const { entry, action } of sheetFilters) {
+    const applied = new URLSearchParams(routeOf(entry)?.split("?")[1] ?? "").has("versions") ? 1 : 0;
+    assert.equal(action.name, applied ? `Filtros ${applied}` : "Filtros", entry.id);
+  }
+  const columns = clicks.filter(({ action }) => action.within?.name === "Exportar respuestas a Excel" && action.name.startsWith("Columnas"));
+  assert.ok(columns.length >= 2);
+  for (const { entry, action } of columns) assert.deepEqual([action.name, action.exact], ["Columnas Todas las preguntas", true], entry.id);
+});
+
+test("las respuestas de la galería llevan el canal como lo guarda el back («whatsapp», contrato de la E14)", () => {
+  const channels = new Set(JSON.stringify(gallery).match(/"channel":"[^"]*"/gu));
+  assert.deepEqual([...channels], ['"channel":"whatsapp"']);
+});
+
+test("«Por semana» aprieta «Semana» en el segmentado «Día | Semana | Mes» de FRM-Tablero, sin la lista de «Agrupar por»", () => {
+  const weekly = gallery.cases.filter((entry) => entry.app.actions.some((action) => action.name === "Semana"));
+  assert.equal(weekly.length, 1);
+  assert.deepEqual(weekly[0].app.actions.map(({ type, role, name, exact }) => ({ type, role, name, exact })),
+    [{ type: "click", role: "button", name: "Semana", exact: true }]);
+  assert.ok(!JSON.stringify(gallery).includes("Agrupar por:"));
+});

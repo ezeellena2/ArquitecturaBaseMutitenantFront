@@ -135,7 +135,7 @@ function visitRow([n, submittedAtUtc, versionNumber, respondent, rowCompanies, c
     ...(chosenFaults ? { [visitFields.fallas]: picked(...chosenFaults.map((label) => faults[label])) } : {}),
     ...(contact ? { [visitFields.contacto]: text(contact) } : {}),
   };
-  return { id: recordGuid(n), displayNumber: `VIS-000${n}`, versionNumber, submittedAtUtc, channel: "WhatsApp", respondent, companies: rowCompanies, values };
+  return { id: recordGuid(n), displayNumber: `VIS-000${n}`, versionNumber, submittedAtUtc, channel: "whatsapp", respondent, companies: rowCompanies, values };
 }
 export const visitRows = visitData.map(visitRow);
 
@@ -154,7 +154,7 @@ const partData = [
 ];
 function partRow([n, submittedAtUtc, versionNumber, respondent, rowCompanies, chosenFaults, providerName, notes]) {
   return {
-    id: recordGuid(1000 + n), displayNumber: `REP-${String(n).padStart(6, "0")}`, versionNumber, submittedAtUtc, channel: "WhatsApp", respondent,
+    id: recordGuid(1000 + n), displayNumber: `REP-${String(n).padStart(6, "0")}`, versionNumber, submittedAtUtc, channel: "whatsapp", respondent,
     companies: rowCompanies,
     values: { [partFields.fallas]: picked(...chosenFaults.map((label) => faults[label])), [partFields.proveedor]: picked(provider(providerName, versionNumber === 2)),
       [partFields.observaciones]: notes === null ? null : text(notes) },
@@ -344,7 +344,8 @@ const press = (role, name, key, extra = {}) => ({ type: "press", role, name, exa
 
 const filtersDialog = dialog("Filtros");
 const exportDialog = dialog("Exportar respuestas a Excel");
-const openFilters = (phone) => [click(phone ? "Filtros de respuestas" : "Filtros")];
+/** «Filtros»: con filtros aplicados, el botón suma la cantidad a su nombre («Filtros 1»). */
+const openFilters = (phone, applied = 0) => [click(phone ? "Filtros de respuestas" : applied ? `Filtros ${applied}` : "Filtros")];
 /** En «Filtros» de la compu, la pestaña de una dimensión y su pieza; en el teléfono, las piezas van apiladas en la hoja. */
 const filterPiece = (phone, label) => [...openFilters(phone), ...(phone ? [] : [clickIn(filtersDialog, label, "tab")]), piece(label, { within: filtersDialog })];
 const lastWeek = [piece("Recibida", { within: filtersDialog }), choose("Últimos 7 días")];
@@ -473,7 +474,7 @@ function filtersStates() {
       [...serverClient, { type: "fill", role: "combobox", name: "Buscar en Cliente", value: "Zárate", exact: true }], ready.listbox, { readyText: "Ninguna opción coincide" }),
     base("Con filtros aplicados", sheet(visit, { rows: visitRows.filter(isSale), total: visitRows.filter(isSale).length }),
       [...openFilters(false), ...lastWeek, ...salesOnly], ready.dialog, { readyText: "Últimos 7 días" }),
-    state("Ninguna coincide", recordsPath(visit, versionThree), emptySheet(visit, 24), openFilters(false), ready.dialog,
+    state("Ninguna coincide", recordsPath(visit, versionThree), emptySheet(visit, 24), openFilters(false, 1), ready.dialog,
       { readyText: "Ninguna respuesta coincide con los filtros." }),
   ];
 }
@@ -538,7 +539,8 @@ function exported(form) {
 function exportStates() {
   const base = (name, responses, actions, readySelector, extra = {}) => state(name, recordsPath(visit), responses, actions, readySelector, extra);
   const exportApi = `${recordsApi(visit)}/export`;
-  const columnsPiece = piece("Columnas", { within: exportDialog });
+  // Por su nombre entero («Columnas» y lo elegido): por una parte también coincide la ⓘ, «Más información sobre Columnas».
+  const columnsPiece = clickIn(exportDialog, "Columnas Todas las preguntas");
   const hiddenNotes = `?columns=${encodeURIComponent(`field:${visitFields.observaciones}`)}`;
   return [
     base("Exportar", sheet(visit), openExport(false), ready.dialog, { readyTexts: ["Exportar respuestas a Excel", exportFileName(visit)] }),
@@ -574,7 +576,7 @@ function dashboardStates(phone) {
   return [
     shared.day, shared.tip,
     base("Por semana", [api("POST", dashboardApi(visit), visitDashboard("Week"), 200, { afterResponse: { method: "POST", path: dashboardApi(visit) } }), ...dashboard(visit)],
-      [click("Agrupar por: Día"), choose("Semana")], grid, { readyText: "Cuántas llegaron, por semana" }),
+      [click("Semana")], grid, { readyText: "Cuántas llegaron, por semana" }),
     shared.menu, shared.table,
     base("La tabla, ordenada por persona", dashboard(visit), [...asTable("Quién cargó"), click("Persona")], grid, { readyText: "Persona" }),
     base("Agregar gráfico: menú", dashboard(visit), [menu("Agregar gráfico")], ready.menu, { readyText: "Volver al automático" }),
