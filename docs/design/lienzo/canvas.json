@@ -4508,6 +4508,33 @@
       "x": 15200,
       "y": 18334,
       "title": "Plataforma · Administración · Formularios · Configuración (nueva) · el máximo de un archivo"
+    },
+    "Asistente-Org-Reporte.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "page": "acciones-asistente",
+      "title": "Inicio · un reporte del asistente, en el hilo (KAN-335)",
+      "w": 1440,
+      "x": 700,
+      "y": 2000
+    },
+    "M-Asistente-Org-Reporte.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "acciones-asistente",
+      "title": "Inicio · un reporte del asistente · teléfono",
+      "w": 390,
+      "x": 2240,
+      "y": 2000
+    },
+    "M320-Asistente-Org-Reporte.dc.html": {
+      "h": 700,
+      "is_interactive": true,
+      "page": "acciones-asistente",
+      "title": "Inicio · un reporte del asistente · teléfono chico (320)",
+      "w": 320,
+      "x": 2730,
+      "y": 2000
     }
   },
   "createdOnFiles": {
@@ -4929,6 +4956,9 @@
     "M-Usuario-Propuesta.dc.html",
     "M-Rol-Propuesta.dc.html",
     "M-Confirmar-Propuesta.dc.html",
+    "Asistente-Org-Reporte.dc.html",
+    "M-Asistente-Org-Reporte.dc.html",
+    "M320-Asistente-Org-Reporte.dc.html",
     "Sesion.dc.html",
     "Perfil-Suspendido.dc.html",
     "Recuperar.dc.html",
