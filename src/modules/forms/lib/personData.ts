@@ -13,6 +13,11 @@ export const personDataLimits = {
   name: create.name.maxLength,
   key: create.key.maxLength,
   active: validationConstraints.FormMemberPersonDataResponse.definitions.maxItems,
+  /**
+   * El largo de un valor de texto en la ficha: el de un texto de un campo (270), que el contrato publica en el valor fijo de
+   * un filtro; los valores de una persona van en un diccionario, que no lo lleva.
+   */
+  value: validationConstraints.FormRecipientFilterHttpInput.value.maxLength,
 } as const;
 
 /** Los tipos de un dato, en el orden de la pieza (FRM-Datos-Personas, «Elegir el tipo»). */

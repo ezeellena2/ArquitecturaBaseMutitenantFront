@@ -30,6 +30,13 @@ export function useModulePageActions(page: "users") {
   return me ? registry.flatMap((module) => module.pageActions?.[page] ?? []).filter((action) => action.guard(me) === "allowed") : [];
 }
 
+/** Las pestañas que los módulos suman a la ficha de un usuario, ya filtradas por su guarda. */
+export function useModuleUserDetailTabs() {
+  const registry = useModuleRegistry();
+  const { data: me } = useCurrentUser();
+  return me ? registry.flatMap((module) => module.userDetailTabs ?? []).filter((tab) => tab.guard(me) === "allowed") : [];
+}
+
 /** Las partes que los módulos suman a Plataforma › Configuración, ya filtradas por su guarda, cada una con su clave. */
 export function useModulePlatformSettings() {
   const registry = useModuleRegistry();

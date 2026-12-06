@@ -266,6 +266,14 @@ describe("Page", () => {
       expect(list.className).toContain("max-md:[&>*]:text-center");
     });
 
+    // FRM-Usuario-Datos: la pestaña de un módulo conserva lo escrito al volver a otra; las demás se desmontan, como siempre.
+    it("un grupo con keepMounted sigue montado y escondido mientras otra pestaña está abierta", () => {
+      const tabs = groups(true);
+      renderPage({ ...tabs, value: "members", items: [tabs.items[0], { ...tabs.items[1], keepMounted: true }] } as ReturnType<typeof groups>, false);
+      expect(screen.getByText("los roles")).not.toBeVisible();
+      expect(screen.getByText("los miembros")).toBeVisible();
+    });
+
     // Tableros M-* (.ap-bar .sub): en el teléfono, debajo del título, el «·» va como texto, « · », y no con los 6 de la compu.
     it("en el teléfono, el separador de la línea de abajo del título es « · »", () => {
       renderWithProviders(<AppChromeProvider value={{ phone: true, parent: null, subtitle: null, hideBottomNav: () => {} }}>

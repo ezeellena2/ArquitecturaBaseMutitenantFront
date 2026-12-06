@@ -2,7 +2,7 @@ import { IdCard } from "lucide-react";
 import { lazy } from "react";
 import type { MeResponse } from "@/shared/api/types";
 import type { AssistantActionAdapter } from "@/shared/assistant-actions";
-import type { ModuleGuard, ModuleNavigationPanel, ModuleNotificationKind, ModuleRegistration } from "@/shared/modules/types";
+import type { ModuleGuard, ModuleNavigationPanel, ModuleNotificationKind, ModuleRegistration, ModuleUserDetailTab } from "@/shared/modules/types";
 import { CatalogsIcon, FormsIcon } from "./components/icons";
 
 /** La llave del módulo por organización (`[FeatureGate("forms")]`): apagada, las rutas son un 404. */
@@ -82,12 +82,21 @@ const FormDashboardPage = lazy(() => import("./pages/FormRecordsPage").then((mod
 const CatalogsPage = lazy(() => import("./pages/CatalogsPage").then((module) => ({ default: module.CatalogsPage })));
 const CatalogEditorPage = lazy(() => import("./pages/CatalogEditorPage").then((module) => ({ default: module.CatalogEditorPage })));
 const PersonDataPage = lazy(() => import("./pages/PersonDataPage").then((module) => ({ default: module.PersonDataPage })));
+const MemberDataTab = lazy(() => import("./tabs/MemberDataTab").then((module) => ({ default: module.MemberDataTab })));
 
 const readFormsOrRecords = businessFormsGuard((me) => canReadForms(me) || canReadFormRecords(me));
 const readForms = formsGuard("forms.read");
 const readFormRecords = formsGuard("formrecords.read");
 const readCatalogs = formsGuard("formcatalogs.read");
 const catalogPath = (id: string) => `${catalogsPath}/${encodeURIComponent(id)}`;
+
+/**
+ * La pestaña «Datos» de la ficha de un usuario (E16, FRM-Usuario-Datos): los valores de los datos de las personas, con el módulo
+ * prendido y «Administrar usuarios» (`users.manage`), el permiso de cargarlos; quien solo los lee los ve en «Datos de las personas».
+ */
+export const formsUserDetailTabs: readonly ModuleUserDetailTab[] = [
+  { value: "data", labelKey: "forms:memberData.tab", guard: businessFormsGuard((me) => me.effectivePermissions.organization.includes("users.manage")), Content: MemberDataTab },
+];
 
 /**
  * Las acciones del asistente de Formularios (ADR 0068, §17): cambiar las opciones de un catálogo a mano se confirma en su
@@ -170,5 +179,6 @@ export const formsRegistration: ModuleRegistration = {
       navigation: { placement: "administration", labelKey: "forms:nav.personData", icon: IdCard },
     },
   ],
+  userDetailTabs: formsUserDetailTabs,
   assistantActions: formsAssistantActions,
 };

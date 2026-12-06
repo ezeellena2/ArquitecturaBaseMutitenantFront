@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueries, useQueryClient } from "@tanstack/react-query";
 import { Building2 } from "lucide-react";
 import { CloseIcon, ShieldIcon, UserMinusIcon } from "@/shared/ui/icons";
-import { useMemo, useState } from "react";
+import { Suspense, useCallback, useMemo, useState } from "react";
 import { useController } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
 import { useNavigate, useParams, useSearchParams } from "react-router";
@@ -36,7 +36,8 @@ import { FormField } from "@/shared/ui/FormField";
 import { List, ListItem } from "@/shared/ui/List";
 import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
 import { NotFoundPage } from "@/shared/ui/NotFoundPage";
-import { Page, SublineSeparator } from "@/shared/ui/Page";
+import { useModuleUserDetailTabs } from "@/shared/modules/useModules";
+import { Page, SublineSeparator, type PageTab } from "@/shared/ui/Page";
 import { ReadOnlyField } from "@/shared/ui/ReadOnlyField";
 import { RowActions } from "@/shared/ui/RowActions";
 import { Section, SectionFields } from "@/shared/ui/Section";
@@ -67,6 +68,8 @@ type SaveOrigin = "page" | "dialog";
 /// «Sumar empresa» o «Cambiar roles» de una empresa; `returnFocusTo`, el ⋮ que lo abrió. `version` es la de la ficha al
 /// abrirlo: el diálogo arranca con lo de ese momento y, si mientras tanto otra persona cambió algo, guardar da 409.
 type CompanyDialogState = { mode: "add" | "roles"; assignment: CompanyAssignment; version: number; returnFocusTo?: HTMLElement | null };
+/// La pestaña del acceso, cuando algún módulo suma las suyas (FRM-Usuario-Datos).
+const accessTab = "access";
 
 interface SaveVariables {
   request: UpdateOrganizationUserRequest;
@@ -135,6 +138,24 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
   const roleIdsField = useController({ control: form.control, name: "roleIds" });
   const current: AccessForm = { isActive: isActiveField.field.value, roleIds: roleIdsField.field.value };
   const [companyDialog, setCompanyDialog] = useState<CompanyDialogState | null>(null);
+  // FRM-Usuario-Datos: las pestañas que suman los módulos («Datos»). Sin ninguna, la ficha va como siempre, sin la barra. Cada
+  // una se monta al abrirla y sigue montada, con lo que tenga escrito; si tiene cambios sin guardar, salir pregunta.
+  const moduleTabs = useModuleUserDetailTabs();
+  const [chosenTab, setChosenTab] = useState(accessTab);
+  const [openedTabs, setOpenedTabs] = useState<ReadonlySet<string>>(() => new Set());
+  const [dirtyTabs, setDirtyTabs] = useState<ReadonlySet<string>>(() => new Set());
+  const tab = moduleTabs.some((item) => item.value === chosenTab) ? chosenTab : accessTab;
+  const inModuleTab = tab !== accessTab;
+  const markTabDirty = useCallback((value: string, dirty: boolean) => setDirtyTabs((current) => {
+    if (current.has(value) === dirty) return current;
+    const next = new Set(current);
+    if (dirty) next.add(value); else next.delete(value);
+    return next;
+  }), []);
+  const openTab = (value: string) => {
+    setChosenTab(value);
+    if (value !== accessTab) setOpenedTabs((current) => current.has(value) ? current : new Set(current).add(value));
+  };
   // Lo que el back rechazó en la ficha, al guardar el acceso o al quitar de la organización: va en su franja (tablero Usuario).
   const [failure, setFailure] = useState<{ error: unknown; action: UserAction }>();
   const [confirmAction, setConfirmAction] = useState<"disable" | "remove" | "revoke" | null>(null);
@@ -185,7 +206,7 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
   // Tableros Usuario y Avisos: el 409 en su cartel, «Cambios sin guardar» en la banda, el error de guardado en la franja
   // y «¿Salir sin guardar?» antes de irse con cambios.
   const edit = useEditPage({
-    isDirty, error: failure?.error,
+    isDirty: isDirty || moduleTabs.some((item) => dirtyTabs.has(item.value)), error: failure?.error,
     onSeeNew: () => { void reload().then((fresh) => { if (fresh) resetTo(fresh); setFailure(undefined); }); },
     onContinueEditing: () => setFailure(undefined),
     errorMessage: (error) => userErrorMessage(error, t, { self, action: failure?.action ?? "save" }),
@@ -361,17 +382,96 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
     {detail}
   </>;
 
+  const accessBody = <div className="flex flex-col gap-4 max-md:gap-0">
+    {/* Tablero Usuario: el error de guardado, en una franja debajo de la banda. En el teléfono va en la banda debajo de
+        la barra (M-Usuario, v106): la pone useEditPage en `banner`. */}
+    {edit.formError}
+
+    {/* Usuario-Propuesta y su M-: si la persona cambió desde que el asistente preparó la propuesta, lo dice arriba; «Lo
+        que cambia» ya va sobre lo de ahora. */}
+    {changedSinceProposal ? <Banner tone="warning" className="max-md:mx-4 max-md:mt-4">{t("users:detail.proposal.changedSince", { name: displayName })}</Banner> : null}
+    {proposing ? <AssistantProposalChangesSection rows={changeRows} /> : null}
+
+    {/* Tableros Usuario-Base2 y M-Usuario-Base2 (0066 §4): la caja «Invitación», primera en el cuerpo, con por dónde salió,
+        a quién, hasta cuándo vale y su entrega; «Reenviar invitación» en su encabezado. */}
+    {isInvitation ? <InvitationSection details={[
+      { key: "channel", label: t("common:invitationDelivery.box.channel"), value: t(channel === "email" ? "common:invitationDelivery.box.channelEmail" : "common:invitationDelivery.box.channelWhatsApp") },
+      { key: "contact", label: t(channel === "email" ? "common:invitationDelivery.box.email" : "common:invitationDelivery.box.phone"), value: userContact(member) ?? <EmptyValue /> },
+      { key: "expires", label: t("common:invitationDelivery.box.expires"), value: <DateText value={member.invitationExpiresAtUtc} kind="dateTime" /> },
+      { key: "delivery", label: t("common:invitationDelivery.column"), value: <InvitationDeliveryBadge value={member.invitationDelivery} channel={channel} /> },
+    ]} resend={canInvite && member.invitationId ? { onClick: () => confirmResend.start(), pending: resend.isPending } : undefined} /> : null}
+
+    <Section title={t("users:detail.accessTitle")}>
+      <form id="user-access" noValidate aria-label={displayName || t("users:detail.title")} onSubmit={(event) => { void submit(event); }}>
+        {/* Tablero M-Usuario: en el teléfono, filas con › que abren una hoja para elegir. */}
+        {phone ? <ul className="m-0 list-none p-0">
+          {/* 175: el renglón «Estado» va solo si se puede cambiar; si no, repetía la banda. */}
+          {editable && isMember ? <SettingsItem title={t("users:detail.status")} detail={stateLabel} onClick={() => setSheet("state")} /> : null}
+          {/* M-Usuario-Base2 («Elegir los roles»): la fila abre la pieza a pantalla completa, con la descripción de cada rol, lo
+              que no se puede dar apagado con su motivo (269) y «Listo (N)». */}
+          {editable ? <li className={settingsLineClass}>
+            <Picker trigger="row" multiple label={t("users:detail.organizationRoles")} placeholder={t("users:detail.noRoles")} remote={orgOptions.remote}
+              selectedOptions={selectedRoleOptions}
+              options={orgRoles.map((role) => ({ value: role.id, label: role.name, description: role.description ?? undefined, disabledReason: role.grantable === false ? t("common:roleChoice.notGrantable") : undefined }))}
+              value={current.roleIds} onChange={(roleIds) => changeAccess({ roleIds })} />
+          </li> : <SettingsItem title={t("users:detail.organizationRoles")} detail={roleNames || t("users:detail.noRoles")} />}
+        </ul> : <SectionFields className="grid gap-4 md:grid-cols-2">
+          {editable && isMember ? <FormField label={t("users:detail.status")}>
+            <Picker value={current.isActive ? "Active" : "Inactive"} onChange={(value) => { if ((value === "Active") !== current.isActive) changeAccess({ isActive: value === "Active" }); }}
+              options={[{ value: "Active", label: t("users:states.Active"), description: t("users:detail.statusActiveDescription") },
+                { value: "Inactive", label: t("users:states.Inactive"), description: t("users:detail.statusInactiveDescription") }]} />
+          </FormField> : null}
+          {editable ? <RolesField label={t("users:detail.organizationRoles")} allLabel={t("users:detail.allRoles")}
+            remote={orgOptions.remote} allCount={orgOptions.allCount} allOptions={async () => (await orgOptions.allItems()).map((role) => ({ value: role.id, label: role.name, disabledReason: role.grantable === false ? t("common:roleChoice.notGrantable") : undefined }))}
+            review={rolesReview} selectedOptions={selectedRoleOptions} options={orgRoles.map((role) => ({ value: role.id, label: role.name, description: role.description ?? undefined, disabledReason: role.grantable === false ? t("common:roleChoice.notGrantable") : undefined }))} value={current.roleIds}
+            onChange={(roleIds) => changeAccess({ roleIds })} placeholder={t("users:detail.noRoles")} />
+            : <ReadOnlyField control="select" label={t("users:detail.organizationRoles")} muted={!member.roles.some((role) => role.scope === "Organization")}>{member.roles.filter((role) => role.scope === "Organization").map((role) => role.name).join(", ") || t("users:detail.noRoles")}</ReadOnlyField>}
+        </SectionFields>}
+      </form>
+    </Section>
+
+    <Section title={t("users:detail.companyAccess")} action={editable ? { label: t("users:detail.addCompany"),
+      disabled: companies.isPending || save.isPending,
+      // 211: con todas las empresas asignadas no hay nada para agregar, y el botón lo dice.
+      disabledReason: !companies.isPending && companies.allCount !== undefined && companies.allCount === activeAssignedCount ? t("users:detail.allCompaniesAssigned") : undefined,
+      onClick: () => openCompanyDialog({ mode: "add", assignment: { companyId: "", roleIds: [] }, version: member.version }) } : undefined}>
+        {member.companies.length === 0 ? <p className="p-4 text-[0.8125rem] text-[var(--t2)] md:px-5">{t("users:detail.noCompanies")}</p> : <List label={t("users:detail.companyAccess")}>
+          {member.companies.map((company) => {
+            const preserved = preservedCompanyIds.has(company.companyId);
+            const assignment = { companyId: company.companyId, roleIds: company.roles.map((role) => role.id) };
+            const roleNames = company.roles.map((role) => role.name).join(", ") || t("users:detail.companyNoRoles");
+            return <ListItem key={company.companyId} icon={<Building2 aria-hidden="true" />} title={company.companyName}
+              detail={preserved ? <>{roleNames}<Separator />{t("users:detail.companyInactive")}</> : roleNames}>
+              {editable && !preserved ? <RowActions label={t("users:detail.companyActions", { name: company.companyName })} title={company.companyName} actions={[
+                { label: t("users:detail.changeCompanyRoles"), accessibleName: t("users:detail.changeCompanyRoles"), icon: ShieldIcon,
+                  onSelect: (trigger) => openCompanyDialog({ mode: "roles", assignment, version: member.version, returnFocusTo: trigger }) },
+                { label: t("users:detail.removeCompanyAction"), accessibleName: t("users:detail.removeCompanyAction"), icon: UserMinusIcon, destructive: true,
+                  onSelect: () => saveCompanies(changeableAssignments.filter((item) => item.companyId !== company.companyId), t("users:detail.messages.companyRemoved", { name: displayName, company: company.companyName }), "page") },
+              ]} /> : null}
+            </ListItem>;
+          })}
+        </List>}
+    </Section>
+  </div>;
+
+  // Lo de cada módulo se carga al abrir su pestaña, con su espera adentro de ella y no en la de la pantalla entera.
+  const moduleTabItems = moduleTabs.map((item): PageTab => ({ value: item.value, label: t(item.labelKey), keepMounted: true, className: "flex flex-1 flex-col",
+    content: openedTabs.has(item.value) ? <Suspense fallback={<p role="status" className="p-4">{t("common:states.loading")}</p>}>
+      <item.Content memberId={memberId} onDirtyChange={(dirty) => markTabDirty(item.value, dirty)} />
+    </Suspense> : null }));
+
   return <>
     <Page banner={edit.banner} backTo={{ to: "/org/usuarios", label: t("users:back") }} title={displayName || t("users:detail.title")} summary={summary}
       titleAside={proposing ? <AssistantProposalMark /> : undefined}
       // M-Usuario-Base2: el título de una invitación ya es su contacto; debajo, su estado y cuándo vence.
-      phoneSubtitle={isInvitation ? <><StatusBadge tones={userStateTones} value={shownState} />{" · "}{detail}</> : userContact(member) ?? undefined} phoneBody="gray"
+      phoneSubtitle={isInvitation ? <><StatusBadge tones={userStateTones} value={shownState} />{" · "}{detail}</> : userContact(member) ?? undefined} phoneBody={inModuleTab ? "flush" : "gray"}
       // Usuario-Base2: «Reenviar invitación» va a la vista, en la caja «Invitación»; el ⋮ queda con revocarla o quitar (209).
       moreActions={canManage && !pendingDeletion ? { label: t("users:detail.moreActions"), items: [
         { label: t("users:actions.revoke"), icon: CloseIcon, onSelect: () => setConfirmAction("revoke"), destructive: true, hidden: !isInvitation || !member.invitationId },
         { label: t("users:actions.remove"), icon: UserMinusIcon, onSelect: openRemove, destructive: true, hidden: !isMember },
       ] } : undefined}
-      actions={canManage ? pendingDeletion
+      // FRM-Usuario-Datos: en la pestaña de un módulo, sus botones van adentro de ella; los del acceso, solo en «Acceso».
+      actions={canManage && !inModuleTab ? pendingDeletion
         ? <Button type="button" variant="danger" onClick={openRemove}>{t("users:actions.remove")}</Button>
         : <>
           <Button type="button" variant="outline" onClick={discard}>{t("users:detail.discard")}</Button>
@@ -379,78 +479,10 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
           <Button type="submit" form="user-access" disabled={!isDirty} pending={save.isPending}>
             {t("users:detail.save")}
           </Button>
-        </> : undefined}>
-      <div className="flex flex-col gap-4 max-md:gap-0">
-        {/* Tablero Usuario: el error de guardado, en una franja debajo de la banda. En el teléfono va en la banda debajo de
-            la barra (M-Usuario, v106): la pone useEditPage en `banner`. */}
-        {edit.formError}
-
-        {/* Usuario-Propuesta y su M-: si la persona cambió desde que el asistente preparó la propuesta, lo dice arriba; «Lo
-            que cambia» ya va sobre lo de ahora. */}
-        {changedSinceProposal ? <Banner tone="warning" className="max-md:mx-4 max-md:mt-4">{t("users:detail.proposal.changedSince", { name: displayName })}</Banner> : null}
-        {proposing ? <AssistantProposalChangesSection rows={changeRows} /> : null}
-
-        {/* Tableros Usuario-Base2 y M-Usuario-Base2 (0066 §4): la caja «Invitación», primera en el cuerpo, con por dónde salió,
-            a quién, hasta cuándo vale y su entrega; «Reenviar invitación» en su encabezado. */}
-        {isInvitation ? <InvitationSection details={[
-          { key: "channel", label: t("common:invitationDelivery.box.channel"), value: t(channel === "email" ? "common:invitationDelivery.box.channelEmail" : "common:invitationDelivery.box.channelWhatsApp") },
-          { key: "contact", label: t(channel === "email" ? "common:invitationDelivery.box.email" : "common:invitationDelivery.box.phone"), value: userContact(member) ?? <EmptyValue /> },
-          { key: "expires", label: t("common:invitationDelivery.box.expires"), value: <DateText value={member.invitationExpiresAtUtc} kind="dateTime" /> },
-          { key: "delivery", label: t("common:invitationDelivery.column"), value: <InvitationDeliveryBadge value={member.invitationDelivery} channel={channel} /> },
-        ]} resend={canInvite && member.invitationId ? { onClick: () => confirmResend.start(), pending: resend.isPending } : undefined} /> : null}
-
-        <Section title={t("users:detail.accessTitle")}>
-          <form id="user-access" noValidate aria-label={displayName || t("users:detail.title")} onSubmit={(event) => { void submit(event); }}>
-            {/* Tablero M-Usuario: en el teléfono, filas con › que abren una hoja para elegir. */}
-            {phone ? <ul className="m-0 list-none p-0">
-              {/* 175: el renglón «Estado» va solo si se puede cambiar; si no, repetía la banda. */}
-              {editable && isMember ? <SettingsItem title={t("users:detail.status")} detail={stateLabel} onClick={() => setSheet("state")} /> : null}
-              {/* M-Usuario-Base2 («Elegir los roles»): la fila abre la pieza a pantalla completa, con la descripción de cada rol, lo
-                  que no se puede dar apagado con su motivo (269) y «Listo (N)». */}
-              {editable ? <li className={settingsLineClass}>
-                <Picker trigger="row" multiple label={t("users:detail.organizationRoles")} placeholder={t("users:detail.noRoles")} remote={orgOptions.remote}
-                  selectedOptions={selectedRoleOptions}
-                  options={orgRoles.map((role) => ({ value: role.id, label: role.name, description: role.description ?? undefined, disabledReason: role.grantable === false ? t("common:roleChoice.notGrantable") : undefined }))}
-                  value={current.roleIds} onChange={(roleIds) => changeAccess({ roleIds })} />
-              </li> : <SettingsItem title={t("users:detail.organizationRoles")} detail={roleNames || t("users:detail.noRoles")} />}
-            </ul> : <SectionFields className="grid gap-4 md:grid-cols-2">
-              {editable && isMember ? <FormField label={t("users:detail.status")}>
-                <Picker value={current.isActive ? "Active" : "Inactive"} onChange={(value) => { if ((value === "Active") !== current.isActive) changeAccess({ isActive: value === "Active" }); }}
-                  options={[{ value: "Active", label: t("users:states.Active"), description: t("users:detail.statusActiveDescription") },
-                    { value: "Inactive", label: t("users:states.Inactive"), description: t("users:detail.statusInactiveDescription") }]} />
-              </FormField> : null}
-              {editable ? <RolesField label={t("users:detail.organizationRoles")} allLabel={t("users:detail.allRoles")}
-                remote={orgOptions.remote} allCount={orgOptions.allCount} allOptions={async () => (await orgOptions.allItems()).map((role) => ({ value: role.id, label: role.name, disabledReason: role.grantable === false ? t("common:roleChoice.notGrantable") : undefined }))}
-                review={rolesReview} selectedOptions={selectedRoleOptions} options={orgRoles.map((role) => ({ value: role.id, label: role.name, description: role.description ?? undefined, disabledReason: role.grantable === false ? t("common:roleChoice.notGrantable") : undefined }))} value={current.roleIds}
-                onChange={(roleIds) => changeAccess({ roleIds })} placeholder={t("users:detail.noRoles")} />
-                : <ReadOnlyField control="select" label={t("users:detail.organizationRoles")} muted={!member.roles.some((role) => role.scope === "Organization")}>{member.roles.filter((role) => role.scope === "Organization").map((role) => role.name).join(", ") || t("users:detail.noRoles")}</ReadOnlyField>}
-            </SectionFields>}
-          </form>
-        </Section>
-
-        <Section title={t("users:detail.companyAccess")} action={editable ? { label: t("users:detail.addCompany"),
-          disabled: companies.isPending || save.isPending,
-          // 211: con todas las empresas asignadas no hay nada para agregar, y el botón lo dice.
-          disabledReason: !companies.isPending && companies.allCount !== undefined && companies.allCount === activeAssignedCount ? t("users:detail.allCompaniesAssigned") : undefined,
-          onClick: () => openCompanyDialog({ mode: "add", assignment: { companyId: "", roleIds: [] }, version: member.version }) } : undefined}>
-            {member.companies.length === 0 ? <p className="p-4 text-[0.8125rem] text-[var(--t2)] md:px-5">{t("users:detail.noCompanies")}</p> : <List label={t("users:detail.companyAccess")}>
-              {member.companies.map((company) => {
-                const preserved = preservedCompanyIds.has(company.companyId);
-                const assignment = { companyId: company.companyId, roleIds: company.roles.map((role) => role.id) };
-                const roleNames = company.roles.map((role) => role.name).join(", ") || t("users:detail.companyNoRoles");
-                return <ListItem key={company.companyId} icon={<Building2 aria-hidden="true" />} title={company.companyName}
-                  detail={preserved ? <>{roleNames}<Separator />{t("users:detail.companyInactive")}</> : roleNames}>
-                  {editable && !preserved ? <RowActions label={t("users:detail.companyActions", { name: company.companyName })} title={company.companyName} actions={[
-                    { label: t("users:detail.changeCompanyRoles"), accessibleName: t("users:detail.changeCompanyRoles"), icon: ShieldIcon,
-                      onSelect: (trigger) => openCompanyDialog({ mode: "roles", assignment, version: member.version, returnFocusTo: trigger }) },
-                    { label: t("users:detail.removeCompanyAction"), accessibleName: t("users:detail.removeCompanyAction"), icon: UserMinusIcon, destructive: true,
-                      onSelect: () => saveCompanies(changeableAssignments.filter((item) => item.companyId !== company.companyId), t("users:detail.messages.companyRemoved", { name: displayName, company: company.companyName }), "page") },
-                  ]} /> : null}
-                </ListItem>;
-              })}
-            </List>}
-        </Section>
-      </div>
+        </> : undefined}
+      tabs={moduleTabs.length > 0 ? { label: t("users:detail.tabsLabel"), value: tab, onValueChange: openTab, items: [
+        { value: accessTab, label: t("users:detail.accessTab"), content: accessBody }, ...moduleTabItems] } : undefined}>
+      {accessBody}
     </Page>
     {/* Tablero M-Usuario (v99): el estado, con tilde y sin descripción, se elige y la hoja se cierra. Los roles van en la
         pieza (arriba, la fila de «Roles de la organización»). */}

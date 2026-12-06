@@ -75,6 +75,29 @@ export interface ModulePageAction {
   guard: ModuleGuard;
 }
 
+/**
+ * Lo que la ficha de un usuario le da a la pestaña de un módulo. La pestaña es dueña de lo suyo: sus campos, su guardado,
+ * aparte del acceso, y sus errores; en la compu, sus botones van adentro de ella y, en el teléfono, fijos abajo.
+ */
+export interface ModuleUserDetailTabProps {
+  memberId: string;
+  /** Cambió si tiene cambios sin guardar: con cambios, salir de la ficha pregunta antes. */
+  onDirtyChange: (dirty: boolean) => void;
+}
+
+/**
+ * Una pestaña de un módulo en la ficha de un usuario (`FRM-Usuario-Datos`): con alguna, la ficha lleva «Acceso» y las de
+ * los módulos; sin ninguna, queda como siempre, sin la barra. Su contenido se monta al abrirla y sigue montado, escondido,
+ * al volver a «Acceso», para no perder lo escrito.
+ */
+export interface ModuleUserDetailTab {
+  value: string;
+  labelKey: string;
+  guard: ModuleGuard;
+  /** React.lazy: se carga al abrir la pestaña. */
+  Content: ComponentType<ModuleUserDetailTabProps>;
+}
+
 /** La tarjeta de un área del módulo en el Inicio de la organización (`HomeResponse.moduleCards`, «WhatsApp · 2 números»). */
 export interface ModuleHomeCard {
   /** La clave de `HomeModuleCard.key` que manda el back. */
@@ -138,6 +161,8 @@ export interface ModuleRegistration {
   organizationUi?: { nameKey: string; guard: ModuleGuard; Content: ComponentType<ModuleOrganizationUiProps> };
   /** Acciones en la banda de pantallas del núcleo, por pantalla. */
   pageActions?: { readonly users?: readonly ModulePageAction[] };
+  /** Las pestañas que el módulo suma a la ficha de un usuario («Datos», E16), después de «Acceso». */
+  userDetailTabs?: readonly ModuleUserDetailTab[];
   /** Lo que el módulo suma al Inicio de la organización: sus tarjetas y sus tipos de «Para resolver». */
   businessHome?: { readonly cards?: readonly ModuleHomeCard[]; readonly pending?: readonly ModulePendingKind[] };
   /** Cómo se leen los avisos que el módulo suma a la campana, en los tres accesos (base de la 12). */

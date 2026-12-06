@@ -1170,5 +1170,16 @@
       "inUseUnnamed_other": "It's used in {{n}} forms. While it's used, its type or catalog can't change and it can't be deactivated.",
       "save": "Save"
     }
+  },
+  "memberData": {
+    "tab": "Data",
+    "title": "Data",
+    "empty": "The organization doesn't have any people data yet.",
+    "loadError": "We couldn't load the data.",
+    "discard": "Discard changes",
+    "discardShort": "Discard",
+    "save": "Save changes",
+    "saved": "We saved the person's data.",
+    "notSaved": "We couldn't save the data. What you wrote is kept."
   }
 }

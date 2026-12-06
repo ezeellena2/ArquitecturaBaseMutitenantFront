@@ -79,6 +79,29 @@ describe("composición real de Formularios", () => {
     expect(await screen.findByRole("heading", { name: title, level: 1 })).toBeVisible();
   });
 
+  // FRM-Usuario-Datos: la pestaña «Datos» entra a la ficha del usuario por el registro neutral (`userDetailTabs`). Con el
+  // módulo apagado o desinstalado, la ficha queda como siempre, sin la barra de pestañas.
+  it("la ficha de un usuario suma «Datos» solo con el módulo instalado y prendido", async () => {
+    await import("@/areas/business/users/pages/UserDetailPage");
+    const empty = { items: [], page: 1, pageSize: 10, totalCount: 0, totalPages: 1, hasPrevious: false, hasNext: false };
+    server.use(
+      http.get("/api/users/member-1", () => HttpResponse.json({ memberId: "member-1", userId: "user-1", displayName: "Tomás Acosta", email: "tomas@example.com",
+        state: "Active", hasManagedEmail: false, roles: [], companies: [], invitationId: null, invitationIssuedAtUtc: null, invitationExpiresAtUtc: null,
+        version: 2, createdAtUtc: "2026-09-27T12:00:00Z", deletionScheduledForUtc: null })),
+      http.get("/api/roles/paged", () => HttpResponse.json(empty)),
+      http.get("/api/companies/paged", () => HttpResponse.json(empty)),
+    );
+    for (const [modules, features] of [[moduleComposition, []], [[], ["forms"]]] as const) {
+      const app = mount("/org/usuarios/member-1", { ...member(), features: [...features] }, modules);
+      expect(await screen.findByRole("heading", { level: 1, name: "Tomás Acosta" })).toBeVisible();
+      expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
+      app.unmount();
+    }
+    mount("/org/usuarios/member-1", member());
+    const tabs = await screen.findByRole("tablist", { name: "Vistas del usuario" });
+    expect(within(tabs).getAllByRole("tab").map((tab) => tab.textContent)).toEqual(["Acceso", "Datos"]);
+  });
+
   it("en el teléfono, Más tiene el grupo «Gestión de formularios» con «Catálogos»", async () => {
     const restore = asPhone();
     try {

@@ -103,6 +103,8 @@
     "title": "Usuario",
     "loading": "Cargando usuario",
     "accessTitle": "Acceso a la organización",
+    "tabsLabel": "Vistas del usuario",
+    "accessTab": "Acceso",
     "organizationRoles": "Roles de la organización",
     "companyAccess": "Empresas",
     "companyActions": "Acciones de {{name}}",

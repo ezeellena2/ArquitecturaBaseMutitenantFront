@@ -103,6 +103,8 @@
     "title": "User",
     "loading": "Loading user",
     "accessTitle": "Organization access",
+    "tabsLabel": "User views",
+    "accessTab": "Access",
     "organizationRoles": "Organization roles",
     "companyAccess": "Companies",
     "companyActions": "Actions for {{name}}",

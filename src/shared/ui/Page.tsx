@@ -49,6 +49,8 @@ export interface PageTab {
   className?: string;
   /** Un grupo que quien mira no puede ver (por permiso). */
   hidden?: boolean;
+  /** Su contenido sigue montado, escondido, mientras otra pestaña está abierta: conserva lo que se está editando en él. */
+  keepMounted?: boolean;
 }
 
 /** Los grupos de datos de una ficha y el que está abierto. */
@@ -199,7 +201,8 @@ export function Page({
     </TabsTrigger>)}
   </TabsList> : null;
   const content = tabbed
-    ? groups.map((group) => <TabsContent key={group.value} value={group.value} className={group.className}>{group.content}</TabsContent>)
+    ? groups.map((group) => <TabsContent key={group.value} value={group.value} className={group.className}
+      {...(group.keepMounted ? { forceMount: true, hidden: group.value !== openGroup } : {})}>{group.content}</TabsContent>)
     : groups.length === 1 ? <div data-slot="page-group" className={groups[0].className}>{groups[0].content}</div> : children;
   const withTabs = (page: ReactNode) => tabbed
     ? <Tabs value={openGroup} onValueChange={tabbed.onValueChange} className="contents!">{page}</Tabs>
