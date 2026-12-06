@@ -418,6 +418,20 @@ describe("CatalogQuestionFields · Qué opciones ve cada persona (E16 · F5)", (
     expect(screen.queryByRole("link", { name: "Cargar los datos" })).not.toBeInTheDocument();
   });
 
+  it("«Como si lo recibiera» sin persona de ejemplo para quien no ve los datos de las personas, con el máximo igual (decisión del 2026-12-06)", async () => {
+    const calls = filterHandlers();
+    const designer = formsMember(["forms.read", "forms.manage", "formcatalogs.read"]);
+    const hidden = ["users.manage", "users.read", "formpersondata.manage"];
+    const me: MeResponse = { ...designer, effectivePermissions: { ...designer.effectivePermissions,
+      organization: designer.effectivePermissions.organization.filter((permission) => !hidden.includes(permission)) } };
+    const { user } = mountFields({ me, initial: { recipientFilters: [recipientZona()] } });
+
+    await user.click(await screen.findByRole("button", { name: /«Qué opciones ve cada persona»/ }));
+    expect(await screen.findByText("Como mucho 18 por persona (Centro, la más grande): entra en el desplegable (200).")).toBeVisible();
+    expect(screen.queryByRole("button", { name: pickerName("Como si lo recibiera") })).not.toBeInTheDocument();
+    expect(calls.previews).toHaveLength(0);
+  });
+
   it("sin formcatalogs.read: los filtros guardados por su nombre, sin cambiarlos y sin vista previa", async () => {
     const calls = filterHandlers();
     const { user } = mountFields({

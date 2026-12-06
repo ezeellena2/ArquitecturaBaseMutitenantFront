@@ -75,6 +75,10 @@ export function RecipientFiltersZone({ question, catalog, editable, canReadCatal
   const me = useCurrentUser();
   const permissions = me.data?.effectivePermissions.organization ?? [];
   const canLoadData = permissions.includes("formpersondata.manage") && permissions.includes("users.manage");
+  // La persona de ejemplo, solo para quien ya ve los datos de las personas (decisión del 2026-12-06): `users.manage`, como en la
+  // pestaña «Datos», o `formpersondata.manage` con `users.read`, como en la tabla de valores. El back decide igual.
+  const canPickSample = permissions.includes("users.manage")
+    || (permissions.includes("formpersondata.manage") && permissions.includes("users.read"));
   const filters = question.recipientFilters ?? [];
   const catalogId = question.catalogId ?? "";
   const [open, setOpen] = useState(false);
@@ -190,7 +194,8 @@ export function RecipientFiltersZone({ question, catalog, editable, canReadCatal
             </p>
           ) : null}
           {canReadCatalogs ? (
-            <OfferPreview question={question} catalogId={catalogId} complete={complete} inputs={inputs} maximums={maxData} />
+            <OfferPreview question={question} catalogId={catalogId} complete={complete} inputs={inputs} maximums={maxData}
+              canPickSample={canPickSample} />
           ) : null}
           {canReadCatalogs && maxData ? <PeopleWithoutData maximums={maxData} canLoadData={canLoadData} /> : null}
           {canReadCatalogs && complete && maximums.isError ? (
@@ -373,13 +378,17 @@ function FixedValue({ filter, field, sourceItem, editable, error, onChange }: {
   );
 }
 
-/** «Como si lo recibiera»: la persona de ejemplo y lo que le llegaría, en dos columnas lo que tiene (138), y el máximo por persona. */
-function OfferPreview({ question, catalogId, complete, inputs, maximums }: {
+/**
+ * «Como si lo recibiera»: la persona de ejemplo y lo que le llegaría, en dos columnas lo que tiene (138), y el máximo por persona.
+ * Sin `canPickSample` no se elige persona: sus opciones dejarían deducir su dato (decisión del 2026-12-06).
+ */
+function OfferPreview({ question, catalogId, complete, inputs, maximums, canPickSample }: {
   question: FormQuestionDraft;
   catalogId: string;
   complete: boolean;
   inputs: ReturnType<typeof toRecipientFilterInput>[];
   maximums: FormCatalogOfferMaximumsResponse | undefined;
+  canPickSample: boolean;
 }) {
   const { t } = useTranslation("forms");
   const format = useFormat();
@@ -411,27 +420,29 @@ function OfferPreview({ question, catalogId, complete, inputs, maximums }: {
 
   return (
     <div className="flex flex-col gap-2.5">
-      <div className="grid grid-cols-1 items-end gap-3 md:grid-cols-2">
-        <FormField label={t("forms:formEditor.catalogQuestion.filters.sample")}>
-          <Picker
-            value={sample?.id ?? null}
-            remote={members.remote}
-            onOpenChange={setListOpen}
-            placeholder={t("forms:catalog.sample.memberPlaceholder")}
-            options={members.items.map((member) => ({
-              value: member.memberId,
-              label: member.name,
-              description: [member.roles.join(", "), member.companies.join(", ")].filter(Boolean).join(" · ") || undefined,
-            }))}
-            selectedOptions={sample ? [{ value: sample.id, label: sample.name }] : []}
-            onChange={(id) => {
-              const member = members.knownItems.find((item) => item.memberId === id);
-              if (member) setSample({ id: member.memberId, name: member.name });
-            }}
-          />
-        </FormField>
-        {result ? <div className="min-h-9 text-[0.875rem] leading-snug">{result}</div> : null}
-      </div>
+      {canPickSample ? (
+        <div className="grid grid-cols-1 items-end gap-3 md:grid-cols-2">
+          <FormField label={t("forms:formEditor.catalogQuestion.filters.sample")}>
+            <Picker
+              value={sample?.id ?? null}
+              remote={members.remote}
+              onOpenChange={setListOpen}
+              placeholder={t("forms:catalog.sample.memberPlaceholder")}
+              options={members.items.map((member) => ({
+                value: member.memberId,
+                label: member.name,
+                description: [member.roles.join(", "), member.companies.join(", ")].filter(Boolean).join(" · ") || undefined,
+              }))}
+              selectedOptions={sample ? [{ value: sample.id, label: sample.name }] : []}
+              onChange={(id) => {
+                const member = members.knownItems.find((item) => item.memberId === id);
+                if (member) setSample({ id: member.memberId, name: member.name });
+              }}
+            />
+          </FormField>
+          {result ? <div className="min-h-9 text-[0.875rem] leading-snug">{result}</div> : null}
+        </div>
+      ) : null}
       {missing ? (
         <DetailGrid items={[{ key: "missing", label: missing, value: <EmptyValue /> }]} />
       ) : null}
