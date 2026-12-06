@@ -47,7 +47,7 @@ function detail(overrides: Partial<FormRecordDetailResponse> = {}): FormRecordDe
     displayNumber: "VIS-000126",
     versionNumber: 4,
     submittedAtUtc: "2026-10-13T18:30:00Z",
-    channel: "WhatsApp",
+    channel: "whatsapp",
     respondent: tomas,
     companies: [],
     formName: "Visita a cliente",

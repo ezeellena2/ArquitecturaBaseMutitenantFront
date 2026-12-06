@@ -79,9 +79,12 @@ export function formatRespondentName(respondent: RespondentNaming, t: TFunction)
   return knownRespondentName(respondent, t) ?? t("forms:records.respondent.unknownPerson");
 }
 
-/** El canal de una respuesta: «WhatsApp» traducido; un canal que esta versión todavía no conoce, tal cual llega. */
+/**
+ * El canal de una respuesta, como lo guarda el back (`whatsapp`, contrato de la E14): «WhatsApp» traducido; un canal que esta
+ * versión todavía no conoce, tal cual llega.
+ */
 export function formatChannel(channel: string, t: TFunction): string {
-  return channel === "WhatsApp" ? t("forms:records.channels.WhatsApp") : channel;
+  return channel === "whatsapp" ? t("forms:records.channels.WhatsApp") : channel;
 }
 
 /** Celda «Es cliente» (decisión 206): «Sí» si respondió un cliente y «—» si respondió un miembro. */

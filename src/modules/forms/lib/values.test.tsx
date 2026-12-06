@@ -7,6 +7,7 @@ import type { FormRecordColumnResponse, FormRecordRowResponse } from "../api/typ
 import {
   columnHeaderLabel,
   formatCompaniesCell,
+  formatChannel,
   formatCustomerCell,
   formatRecordCell,
   formatRespondentCell,
@@ -31,7 +32,7 @@ const baseRow: FormRecordRowResponse = {
   displayNumber: "VIS-000001",
   versionNumber: 2,
   submittedAtUtc: "2026-10-15T19:20:00Z",
-  channel: "WhatsApp",
+  channel: "whatsapp",
   respondent: { kind: "Member", id: "00000000-0000-4000-8000-000000000800", name: "Paula Méndez" },
   companies: [{ id: "00000000-0000-4000-8000-000000000700", name: "Delta S.A." }],
   values: {
@@ -163,5 +164,11 @@ describe("values (E15 · F3)", () => {
     await waitFor(() => expect(screen.getByTestId("customer-yes")).toHaveTextContent("Sí"));
     expect(screen.getByTestId("customer-no")).toHaveTextContent("—");
     expect(screen.getByTestId("companies-empty")).toHaveTextContent("—");
+  });
+
+  it("nombra el canal como lo guarda el back («whatsapp», contrato de la E14) y deja tal cual uno que no conoce", () => {
+    // La verificación de la E15 mostró «por whatsapp» y «whatsapp» en «Canal»: se comparaba con «WhatsApp».
+    expect(formatChannel("whatsapp", i18n.t)).toBe("WhatsApp");
+    expect(formatChannel("email", i18n.t)).toBe("email");
   });
 });

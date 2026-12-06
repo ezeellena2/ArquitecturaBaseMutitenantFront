@@ -85,7 +85,7 @@ function rows(totalCount: number): PagedResultOfFormRecordRowResponse {
     displayNumber: "VIS-000130",
     versionNumber: 4,
     submittedAtUtc: "2026-10-15T19:20:00Z",
-    channel: "WhatsApp" as const,
+    channel: "whatsapp" as const,
     respondent: { kind: "Member" as const, id: "00000000-0000-4000-8000-000000000921", name: "Paula Méndez" },
     companies: [],
     values: { [fieldClient]: { kind: "text" as const, text: "Corralón El Puente" }, [fieldNotes]: null },

@@ -74,7 +74,7 @@ const sampleRows: PagedResultOfFormRecordRowResponse = {
       displayNumber: "VIS-000130",
       versionNumber: 4,
       submittedAtUtc: "2026-10-15T19:20:00Z",
-      channel: "WhatsApp",
+      channel: "whatsapp",
       respondent: { kind: "Member", id: memberAna, name: "Ana Gómez" },
       companies: [{ id: companyDelta, name: "Delta S.A." }],
       values: {
