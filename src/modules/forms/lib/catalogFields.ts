@@ -2,8 +2,8 @@ import { validationConstraints } from "@/shared/api/generated/validation";
 import type { FormatState } from "@/shared/format/useFormat";
 import { stripDiacritics } from "@/shared/lib/text";
 import type {
-  FormCatalogFieldDetail, FormCatalogFieldIdentity, FormCatalogFieldInput, FormCatalogFieldType, FormCatalogFieldUsage, FormCatalogItemSortInput,
-  FormCatalogPresentationDetail, FormCatalogValueType,
+  FormCatalogFieldDetail, FormCatalogFieldIdentity, FormCatalogFieldInput, FormCatalogFieldRole, FormCatalogFieldType, FormCatalogFieldUsage,
+  FormCatalogItemSortInput, FormCatalogPresentationDetail, FormCatalogValueType,
 } from "../api/types";
 import { compareCanonicalDecimals, editableValue, readValue } from "./catalogValues";
 
@@ -24,8 +24,11 @@ export const catalogFieldLimits = {
 /** Los tipos de un campo, en el orden de la pieza (FRM-Catalogo-Campos). */
 export const catalogFieldTypes: readonly FormCatalogFieldType[] = ["Text", "WholeNumber", "DecimalNumber", "Date", "YesNo", "Catalog"];
 
+/** Los papeles de un campo, en el orden de la pieza (FRM-Catalogo-16, 262): «Dato», el de siempre, y «Filtro». */
+export const catalogFieldRoles: readonly FormCatalogFieldRole[] = ["Data", "Filter"];
+
 /** Lo que rechazó el servidor o frenó la pantalla de un campo, en su lugar del modal. */
-export type CatalogFieldErrors = Partial<Record<"row" | "name" | "key" | "type" | "length" | "range" | "catalog" | "required", string>>;
+export type CatalogFieldErrors = Partial<Record<"row" | "name" | "key" | "type" | "length" | "range" | "catalog" | "required" | "role", string>>;
 
 /**
  * Un campo en el borrador del editor: uno guardado (`id`) o uno nuevo, todavía sin `id`. El nombre, el largo y el rango van
@@ -48,6 +51,8 @@ export interface CatalogFieldDraft {
   readonly maxLength: string;
   readonly min: string;
   readonly max: string;
+  /** Su papel (E16): «Dato» o «Filtro». Uno guardado antes de la E16, que no lo trae, es «Dato». */
+  readonly role: FormCatalogFieldRole;
   /** Las opciones con valor: quitar uno con valores pide marcar la confirmación. */
   readonly valuesCount: number;
   /** Si algún formulario usa este campo (E14 F7), y hasta tres preguntas cuando quien mira tiene `forms.read` (`null` sin ese permiso). */
@@ -76,7 +81,7 @@ export function fieldDraftsOf(details: readonly FormCatalogFieldDetail[], format
       localKey: detail.id, id: detail.id, key: detail.key, keyEdited: true, name: detail.name, type: detail.type,
       sourceCatalogId: detail.sourceCatalogId ?? null, sourceCatalogName: detail.sourceCatalogName ?? null,
       required: detail.required, unique: detail.unique, maxLength: detail.maxLength == null ? "" : String(detail.maxLength),
-      min: range(detail.min), max: range(detail.max), valuesCount: detail.valuesCount,
+      min: range(detail.min), max: range(detail.max), role: detail.role ?? "Data", valuesCount: detail.valuesCount,
       ...(detail.inUse !== undefined ? { inUse: detail.inUse } : {}),
       ...(detail.usedIn !== undefined ? { usedIn: detail.usedIn } : {}),
     };
@@ -106,6 +111,7 @@ export function fieldInputsOf(draft: CatalogFieldsDraft, format: FormatState, t:
       required: field.required, unique: field.unique,
       maxLength: length !== null && Number.isFinite(length) ? length : null,
       min: rangeInput(field.min, valueType, format, t), max: rangeInput(field.max, valueType, format, t),
+      role: field.role,
     };
   });
 }
@@ -124,18 +130,18 @@ export function savedFieldsAfter(inputs: readonly FormCatalogFieldInput[], ident
     return [{
       id, key: input.key ?? "", name: input.name ?? "", type: input.type ?? "Text", sourceCatalogId, sourceCatalogName: sourceNames(sourceCatalogId),
       required: input.required ?? false, unique: input.unique ?? false, maxLength: input.maxLength ?? null, min: input.min ?? null, max: input.max ?? null,
-      isActive: true, valuesCount: before?.valuesCount ?? 0, inUse: before?.inUse ?? false, usedIn: before?.usedIn ?? null,
+      role: input.role ?? "Data", isActive: true, valuesCount: before?.valuesCount ?? 0, inUse: before?.inUse ?? false, usedIn: before?.usedIn ?? null,
     }];
   });
   const removed = saved.filter((field) => !active.some((item) => item.id === field.id)).map((field) => ({ ...field, isActive: false }));
   return [...active, ...removed];
 }
 
-/** Un campo nuevo: Texto y opcional, sin nombre ni clave (nace opcional, 130). */
+/** Un campo nuevo: Texto, opcional y «Dato», sin nombre ni clave (nace opcional, 130). */
 export function newFieldDraft(): CatalogFieldDraft {
   return {
     localKey: `local-${crypto.randomUUID()}`, id: null, key: "", keyEdited: false, name: "", type: "Text", sourceCatalogId: null,
-    sourceCatalogName: null, required: false, unique: false, maxLength: "", min: "", max: "", valuesCount: 0,
+    sourceCatalogName: null, required: false, unique: false, maxLength: "", min: "", max: "", role: "Data", valuesCount: 0,
   };
 }
 
@@ -202,7 +208,7 @@ export function removedFieldKeysOf(saved: readonly FormCatalogFieldDetail[], cur
 export function isBlankNewField(field: CatalogFieldDraft): boolean {
   return field.id === null && field.name.trim() === "" && field.key === ""
     && field.type === "Text" && field.maxLength === "" && field.min === "" && field.max === ""
-    && field.sourceCatalogId === null && !field.unique;
+    && field.sourceCatalogId === null && !field.unique && field.role === "Data";
 }
 
 export interface FieldValidationContext {
@@ -366,7 +372,8 @@ export function fieldColumnsOf(draft: CatalogFieldsDraft, saved: readonly FormCa
 }
 
 const comparable = (draft: CatalogFieldsDraft) => JSON.stringify([
-  draft.fields.map(({ id, key, name, type, sourceCatalogId, required, unique, maxLength, min, max }) => [id, key, name, type, sourceCatalogId, required, unique, maxLength, min, max]),
+  draft.fields.map(({ id, key, name, type, sourceCatalogId, required, unique, maxLength, min, max, role }) =>
+    [id, key, name, type, sourceCatalogId, required, unique, maxLength, min, max, role]),
   draft.confirmedRemovals,
 ]);
 

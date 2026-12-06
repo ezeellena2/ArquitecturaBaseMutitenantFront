@@ -759,7 +759,9 @@
       "sampleRequired": "Elegí una persona.",
       "itemInUseBy": {
         "options": "No se puede borrar: la usa otra opción. Podés darla de baja.",
-        "records": "No se puede borrar: la eligió una respuesta. Podés darla de baja."
+        "records": "No se puede borrar: la eligió una respuesta. Podés darla de baja.",
+        "forms": "No se puede borrar: la usa un formulario. Podés darla de baja.",
+        "people": "No se puede borrar: la tiene una persona en sus datos. Podés darla de baja."
       }
     },
     "preview": {
@@ -1042,7 +1044,8 @@
         "length": "Largo",
         "range": "Rango",
         "catalog": "Catálogo",
-        "rules": "Reglas"
+        "rules": "Reglas",
+        "role": "Papel"
       },
       "namePlaceholder": "Nombre del campo",
       "nameRequired": "Escribí el nombre del campo.",
@@ -1050,6 +1053,8 @@
       "keyRequired": "Escribí la clave.",
       "keyHelp": "La usan la plantilla, la importación y lo guardado. No cambia después de guardar.",
       "keyLocked": "No cambia: el campo ya está guardado",
+      "roleHelp": "Filtro: decide qué opciones ve cada persona, o arma un filtro fijo de una pregunta. Dato: se muestra con la opción elegida. Los dos se guardan con la respuesta.",
+      "inUseByFilter": "Lo usa un filtro de «{{question}}», de {{form}}.",
       "keyDuplicate": "Ya la usa «{{name}}».",
       "keyStart": "Tiene que empezar con una letra.",
       "keyReserved": "Esa clave está reservada.",

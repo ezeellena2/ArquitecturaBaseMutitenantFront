@@ -145,11 +145,12 @@ export function OptionsSection({ editor, editable, isNew, actions, onImport, row
     </header>;
 
   // Lo que el servidor rechazó de un campo: «Zona» · Tipo: 1.097 opciones tienen un valor que no es un número entero.
-  // «Revisar» abre «Campos de …» en ese campo (FRM-Catalogo-13, «Cambiar el tipo con errores»).
+  // «Revisar» abre «Campos de …» en ese campo (FRM-Catalogo-13, «Cambiar el tipo con errores»). Desde la E16, también el papel
+  // que no se puede cambiar porque lo usa un filtro: «Zona» · Papel: Lo usa un filtro de «…», de … (FRM-Catalogo-16).
   const issue = editor.fieldIssue;
   const issueField = issue ? editor.fields.fields.find((field) => field.localKey === issue.localKey) : undefined;
   const issueName = issueField?.name ?? issue?.fieldName;
-  const issuePart = issue?.part && ["name", "key", "type", "length", "range", "catalog"].includes(issue.part) ? t(`forms:catalog.fieldsDialog.labels.${issue.part}`)
+  const issuePart = issue?.part && ["name", "key", "type", "length", "range", "catalog", "role"].includes(issue.part) ? t(`forms:catalog.fieldsDialog.labels.${issue.part}`)
     : issue?.part === "required" ? t("forms:catalog.fieldsDialog.labels.rules") : null;
   const fieldIssue = issue && issueName
     ? <Banner tone="danger" className="mx-4 mt-3" action={issueField ? <Button type="button" size="sm" variant="outline" onClick={() => setFieldsDialog({ initialKey: issue.localKey })}>{t("forms:catalog.fieldIssue.review")}</Button> : undefined}>

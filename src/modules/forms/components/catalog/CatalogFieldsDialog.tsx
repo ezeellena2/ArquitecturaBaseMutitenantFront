@@ -186,7 +186,8 @@ export function CatalogFieldsDialog({ catalogId, catalogName, value, removedKeys
 
   const desktop = <>
     <DialogHeader><DialogTitle>{title}</DialogTitle></DialogHeader>
-    <div className="grid h-[29.375rem] grid-cols-[23.75rem_minmax(0,1fr)]">
+    {/* FRM-Catalogo-16: la lista se ensancha a 420 para que «Papel» tenga su columna sin quitarle lugar al nombre. */}
+    <div className="grid h-[29.375rem] grid-cols-[26.25rem_minmax(0,1fr)]">
       <div className="flex min-h-0 flex-col border-r border-[var(--borde)] bg-[var(--s2)]">
         <div className="flex min-h-11 shrink-0 items-center justify-between gap-3 border-b border-[var(--borde)] bg-[var(--cab)] px-3 text-[0.8125rem] font-semibold text-[var(--t2)]">
           <span id={listId}>{t("forms:catalog.fieldsDialog.list")}</span>

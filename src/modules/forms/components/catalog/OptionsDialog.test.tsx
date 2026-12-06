@@ -411,6 +411,55 @@ describe("Una columna por campo (E13)", () => {
     expect(screen.queryByText(/No se puede borrar porque se usa/)).not.toBeInTheDocument();
   });
 
+  // E16 (129): `ItemInUse` suma `forms` (un filtro fijo del borrador o de la versión activa la nombra) y `people` (una persona la
+  // tiene en sus datos), cada uno con su oración debajo de la opción, en lugar del texto genérico, como `records` de la E14.
+  it.each([
+    ["forms", "No se puede borrar: la usa un formulario. Podés darla de baja."],
+    ["people", "No se puede borrar: la tiene una persona en sus datos. Podés darla de baja."],
+  ])("borrar una opción en uso por `%s` dice su motivo debajo de la opción, en la tabla y en el modal", async (use, sentence) => {
+    serveProveedores(() => HttpResponse.json({ status: 409, code: "Forms.Catalog.ItemInUse", traceId: "t",
+      errors: { "deleteItems.0": ["No se puede borrar porque se usa. Podés darla de baja."] }, uses: [use] }, { status: 409 }));
+    const { user } = await openProveedores();
+    await user.click(screen.getByRole("button", { name: "Borrar Aceros Rosario" }));
+    await user.click(await screen.findByRole("button", { name: "Borrar opción" }));
+    await user.click(saveButton());
+    const dialog = await screen.findByRole("dialog", { name: "Opciones de «Proveedores»" });
+    expect(within(dialog).getByText(sentence)).toBeVisible();
+    await user.click(within(dialog).getByRole("button", { name: "Cancelar" }));
+    expect(screen.getByText(sentence)).toBeVisible();
+    expect(screen.queryByText(/No se puede borrar porque se usa/)).not.toBeInTheDocument();
+  });
+
+  it("cambiar el papel de un campo que usa un filtro: el servidor lo rechaza y el motivo va debajo de «Papel», sin preguntar por quitarlo (FRM-Catalogo-16)", async () => {
+    serveProveedores(() => HttpResponse.json({ status: 409, code: "Forms.Catalog.FieldInUse", traceId: "t",
+      errors: { "fields.1": ["Un formulario usa este campo."] }, uses: ["filters"],
+      forms: [{ formId: "f-visita", formName: "Visita a cliente", fieldId: "q-proveedores", questionLabel: "Proveedores a consultar", version: "Active" }] },
+    { status: 409 }));
+    server.use(http.get(`${base}/c-proveedores`, () => HttpResponse.json({
+      ...proveedores, fields: fields.map((item) => item.id === "f-zona" ? { ...item, role: "Filter" as const } : item) })));
+    const { user } = await openProveedores();
+    await user.click(screen.getByRole("button", { name: "Agregar campos · 3" }));
+    const fieldsDialog = await screen.findByRole("dialog", { name: "Campos de «Proveedores»" });
+    await user.click(within(fieldsDialog).getByRole("button", { name: /Zona/ }));
+    await user.click(within(fieldsDialog).getByRole("button", { name: pickerName("Papel") }));
+    await user.click(await screen.findByRole("option", { name: "Dato" }));
+    await user.click(within(fieldsDialog).getByRole("button", { name: "Listo" }));
+    await user.click(saveButton());
+    await waitFor(() => expect(provPuts).toHaveLength(1));
+    expect(provPuts[0]!.fields?.map((item) => item.role)).toEqual(["Data", "Data", "Data"]);
+
+    const reason = "Lo usa un filtro de «Proveedores a consultar», de Visita a cliente.";
+    expect(await screen.findByText(`«Zona» · Papel: ${reason}`)).toBeInTheDocument();
+    expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Revisar" }));
+    const review = await screen.findByRole("dialog", { name: "Campos de «Proveedores»" });
+    const zona = within(review).getByRole("region", { name: "Campo 2 de 3" });
+    const role = within(zona).getByRole("button", { name: pickerName("Papel") });
+    expect(role).toHaveAccessibleName("Papel Dato");
+    expect(role).toHaveAttribute("aria-invalid", "true");
+    expect(within(zona).getByRole("alert")).toHaveTextContent(reason);
+  });
+
   it("cambiar el tipo manda sin frenar y muestra los errores del servidor arriba de la tabla y en cada fila; «Revisar» abre el campo (lección 4)", async () => {
     serveProveedores(() => HttpResponse.json({ status: 400, code: "Forms.Catalog.FieldTypeNotConvertible", traceId: "t",
       errors: { "fields.0.type": ["3 opciones tienen un valor que no es un número entero."] }, invalidCount: 3,

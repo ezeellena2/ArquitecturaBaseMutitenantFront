@@ -101,9 +101,9 @@ describe("catalogFields", () => {
     const cuit = { ...field(null, "cuit", "CUIT"), maxLength: "13", sourceCatalogId: "c-otro" };
     expect(fieldInputsOf({ fields: [plazo, zona, cuit], confirmedRemovals: [] }, esAR, t)).toEqual([
       // «1.500» no se lee (207): va como está escrito y lo rechaza el servidor (lección 4).
-      { id: "f-plazo", key: "plazo", name: "Plazo", type: "WholeNumber", sourceCatalogId: null, required: false, unique: false, maxLength: null, min: "1.500", max: "12" },
-      { localId: "local-zona", key: "zona", name: "Zona", type: "Catalog", sourceCatalogId: "c-zonas", required: false, unique: false, maxLength: null, min: null, max: null },
-      { localId: "local-cuit", key: "cuit", name: "CUIT", type: "Text", sourceCatalogId: null, required: false, unique: false, maxLength: 13, min: null, max: null },
+      { id: "f-plazo", key: "plazo", name: "Plazo", type: "WholeNumber", sourceCatalogId: null, required: false, unique: false, maxLength: null, min: "1.500", max: "12", role: "Data" },
+      { localId: "local-zona", key: "zona", name: "Zona", type: "Catalog", sourceCatalogId: "c-zonas", required: false, unique: false, maxLength: null, min: null, max: null, role: "Data" },
+      { localId: "local-cuit", key: "cuit", name: "CUIT", type: "Text", sourceCatalogId: null, required: false, unique: false, maxLength: 13, min: null, max: null, role: "Data" },
     ]);
   });
 

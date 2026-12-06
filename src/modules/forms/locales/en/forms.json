@@ -759,7 +759,9 @@
       "sampleRequired": "Choose a person.",
       "itemInUseBy": {
         "options": "It can't be deleted: another option uses it. You can deactivate it.",
-        "records": "It can't be deleted: a response chose it. You can deactivate it."
+        "records": "It can't be deleted: a response chose it. You can deactivate it.",
+        "forms": "It can't be deleted: a form uses it. You can deactivate it.",
+        "people": "It can't be deleted: a person has it in their data. You can deactivate it."
       }
     },
     "preview": {
@@ -1042,7 +1044,8 @@
         "length": "Length",
         "range": "Range",
         "catalog": "Catalog",
-        "rules": "Rules"
+        "rules": "Rules",
+        "role": "Role"
       },
       "namePlaceholder": "Field name",
       "nameRequired": "Enter the field name.",
@@ -1050,6 +1053,8 @@
       "keyRequired": "Enter the key.",
       "keyHelp": "The template, imports and saved data use it. It doesn't change after saving.",
       "keyLocked": "It doesn't change: the field is already saved",
+      "roleHelp": "Filter: decides which options each person sees, or sets up a fixed filter for a question. Data: shown with the chosen option. Both are saved with the response.",
+      "inUseByFilter": "A filter in “{{question}}”, in {{form}}, uses it.",
       "keyDuplicate": "“{{name}}” already uses it.",
       "keyStart": "It must start with a letter.",
       "keyReserved": "That key is reserved.",

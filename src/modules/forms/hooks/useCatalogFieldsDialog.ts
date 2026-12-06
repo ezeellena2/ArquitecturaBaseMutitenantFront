@@ -17,6 +17,7 @@ export type FieldPatch = Partial<Omit<CatalogFieldDraft, "localKey" | "id" | "va
 const clearedBy: Partial<Record<keyof FieldPatch, (keyof CatalogFieldErrors)[]>> = {
   name: ["name", "key", "row"], key: ["key"], type: ["type", "length", "range", "catalog", "row"],
   sourceCatalogId: ["catalog", "row"], maxLength: ["length", "row"], min: ["range", "row"], max: ["range", "row"], required: ["required"],
+  role: ["role", "row"],
 };
 
 /** El nombre de un campo como se lee en el modal: el escrito o «Sin nombre». */

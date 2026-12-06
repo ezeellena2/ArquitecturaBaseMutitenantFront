@@ -129,6 +129,18 @@ export function catalogFieldInUse(error: unknown): { uses: readonly string[]; fo
   return { uses, forms };
 }
 
+/// El uso de `FieldInUse` por un filtro de una pregunta «De un catálogo» (E16): el campo no se quita ni cambia de papel, tipo o fuente.
+const fieldUsedByFilters = "filters";
+
+/**
+ * La primera pregunta cuyo filtro usa el campo (E16, `uses: filters`), para decir «Lo usa un filtro de «…», de …» debajo de lo
+ * que se quiso cambiar. `null` si no lo usa un filtro o si quien mira no tiene `forms.read` (`forms: null`).
+ */
+export function catalogFieldFilterUsage(error: unknown): FormCatalogFieldUsage | null {
+  const inUse = catalogFieldInUse(error);
+  return inUse?.uses.includes(fieldUsedByFilters) ? inUse.forms?.[0] ?? null : null;
+}
+
 /** Dónde va un rechazo del back en el editor de un formulario (E14, §4 y §9). */
 export type FormErrorField =
   | "name"

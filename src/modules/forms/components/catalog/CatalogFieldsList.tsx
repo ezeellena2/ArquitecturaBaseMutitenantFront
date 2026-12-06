@@ -37,8 +37,8 @@ function NewBadge({ field }: { field: CatalogFieldDraft }) {
 }
 
 /**
- * La lista de la izquierda del modal en la compu (263): número, nombre y tipo, cada uno en su columna; el elegido, marcado y con
- * ↑ ↓ si se puede editar.
+ * La lista de la izquierda del modal en la compu (263): número, nombre, tipo y papel (E16, FRM-Catalogo-16), cada uno en su
+ * columna; el elegido, marcado y con ↑ ↓ si se puede editar.
  */
 export function DesktopFieldsList({ list, selectedKey, readOnly, labelledBy, onSelect, onMove }: {
   list: readonly CatalogFieldDraft[];
@@ -56,11 +56,12 @@ export function DesktopFieldsList({ list, selectedKey, readOnly, labelledBy, onS
       const on = field.localKey === selectedKey;
       return <li key={field.localKey} className={cn("grid grid-cols-[minmax(0,1fr)_2.625rem] items-center border-b border-[var(--borde)] pr-2", on && "bg-[var(--marca-t)] shadow-[inset_3px_0_0_var(--marca)]")}>
         <button type="button" aria-current={on ? "true" : undefined} onClick={() => onSelect(field.localKey)}
-          className="grid min-h-13 w-full grid-cols-[1.25rem_minmax(0,1fr)_2.75rem_7.25rem] items-center gap-x-2.5 py-2 pl-3 text-left text-[0.84375rem] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--foco)]">
+          className="grid min-h-13 w-full grid-cols-[1.25rem_minmax(0,1fr)_2.75rem_6.5rem_2.75rem] items-center gap-x-2.5 py-2 pl-3 text-left text-[0.84375rem] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--foco)]">
           <span className="text-center text-[0.8125rem] text-[var(--t3)] tabular-nums"><FieldNumber field={field} list={list} /></span>
           <span className="flex min-w-0 items-center gap-1.5"><FieldNameText field={field} /><ErrorMark field={field} /></span>
           <span><NewBadge field={field} /></span>
           <span className="text-[0.78125rem] leading-[1.3] text-[var(--t2)]">{format.formatEnum("FormCatalogFieldType", field.type)}</span>
+          <span className="text-[0.78125rem] leading-[1.3] whitespace-nowrap text-[var(--t2)]">{format.formatEnum("FormCatalogFieldRole", field.role)}</span>
         </button>
         {on && !readOnly ? <span className="inline-flex justify-self-end">
           <IconButton label={t("forms:catalog.fieldsDialog.up", { name: fieldName(field) })} disabled={index === 0} className="size-7" onClick={() => onMove(-1)}>
@@ -75,7 +76,10 @@ export function DesktopFieldsList({ list, selectedKey, readOnly, labelledBy, onS
   </ul>;
 }
 
-/** La lista del teléfono (M-FRM-Catalogo-Campos, 291): cada campo con su número, su nombre y su tipo en `DetailGrid`; tocarlo abre el campo. */
+/**
+ * La lista del teléfono (M-FRM-Catalogo-Campos, 291, y M-FRM-Catalogo-16): cada campo con su número y su nombre, y su tipo y su
+ * papel en `DetailGrid`, cada uno en su renglón (263); tocarlo abre el campo.
+ */
 export function PhoneFieldsList({ list, labelledBy, onSelect }: {
   list: readonly CatalogFieldDraft[];
   labelledBy: string;
@@ -91,6 +95,7 @@ export function PhoneFieldsList({ list, labelledBy, onSelect }: {
       </button>
       <DetailGrid flush phone className="-mx-4 -mb-3 border-t border-[var(--borde)]" items={[
         { key: "type", label: t("forms:catalog.fieldsDialog.labels.type"), value: format.formatEnum("FormCatalogFieldType", field.type) },
+        { key: "role", label: t("forms:catalog.fieldsDialog.labels.role"), value: format.formatEnum("FormCatalogFieldRole", field.role) },
       ]} />
     </li>)}
   </ul>;

@@ -33,6 +33,10 @@
     "TitleTooLong": "No entra en el título de WhatsApp.",
     "DescriptionTooLong": "No entra en la descripción de WhatsApp."
   },
+  "FormCatalogFieldRole": {
+    "Data": "Dato",
+    "Filter": "Filtro"
+  },
   "FormCatalogFieldType": {
     "Text": "Texto",
     "WholeNumber": "Número entero",

@@ -18,7 +18,8 @@ import { CatalogFieldsDialog } from "./CatalogFieldsDialog";
 const saved = (id: string, name: string, extra: Partial<CatalogFieldDraft> = {}): CatalogFieldDraft =>
   ({ ...newFieldDraft(), localKey: id, id, key: name.toLowerCase(), keyEdited: true, name, ...extra });
 const cuit = saved("f-cuit", "CUIT", { required: true, unique: true, maxLength: "13", valuesCount: 1097 });
-const zona = saved("f-zona", "Zona", { type: "Catalog", sourceCatalogId: "c-zonas", sourceCatalogName: "Zonas", required: true });
+// FRM-Catalogo-16: Zona es un campo de papel «Filtro»; CUIT, «Dato».
+const zona = saved("f-zona", "Zona", { type: "Catalog", sourceCatalogId: "c-zonas", sourceCatalogName: "Zonas", required: true, role: "Filter" });
 const proveedores: CatalogFieldsDraft = { fields: [cuit, zona], confirmedRemovals: [] };
 
 const row = (id: string, name: string, optionsCount: number): FormCatalogRow =>
@@ -58,12 +59,13 @@ const names = () => items().map((item) => within(item).getAllByRole("button")[0]
 const textbox = (name: string) => within(dialog()).getByRole("textbox", { name });
 
 describe("CatalogFieldsDialog (FRM-Catalogo-Campos)", () => {
-  it("la lista tiene el número, el nombre y el tipo, cada uno en su columna (263), y el campo, su nombre, su clave con su candado, su tipo, el largo y las reglas", async () => {
+  it("la lista tiene el número, el nombre, el tipo y el papel, cada uno en su columna (263), y el campo, su nombre, su clave con su candado, su tipo, el largo y las reglas", async () => {
     mount();
     expect(await within(dialog()).findByText("2 de 20")).toBeInTheDocument();
     const [first, second] = items().map((item) => [...within(item).getAllByRole("button")[0]!.children].map((cell) => cell.textContent));
-    expect(first).toEqual(["1", "CUIT", "", "Texto"]);
-    expect(second).toEqual(["2", "Zona", "", "De un catálogo"]);
+    // Nunca «De un catálogo · Filtro» en una celda (FRM-Catalogo-16).
+    expect(first).toEqual(["1", "CUIT", "", "Texto", "Dato"]);
+    expect(second).toEqual(["2", "Zona", "", "De un catálogo", "Filtro"]);
     const field = within(dialog()).getByRole("region", { name: "Campo 1 de 2" });
     expect(within(field).getByRole("textbox", { name: "Nombre" })).toHaveValue("CUIT");
     // Guardada, la clave queda fija: se lee, con su candado (130).
@@ -380,6 +382,50 @@ describe("CatalogFieldsDialog (FRM-Catalogo-Campos)", () => {
     expect(within(dialog()).getByText(`${catalogFieldLimits.key}/${catalogFieldLimits.key}`)).toBeInTheDocument();
   });
 
+  describe("«Papel» (FRM-Catalogo-16)", () => {
+    it("va en la pieza, después de las reglas, con «Dato» y «Filtro» y su ayuda en la (i) (262); elegirlo lo cambia en su columna y en «Listo»", async () => {
+      const { user, result } = mount();
+      await within(dialog()).findByText("2 de 20");
+      const field = within(dialog()).getByRole("region", { name: "Campo 1 de 2" });
+      const role = within(field).getByRole("button", { name: pickerName("Papel") });
+      expect(role).toHaveAccessibleName("Papel Dato");
+      expect(role).toHaveAccessibleDescription(
+        "Filtro: decide qué opciones ve cada persona, o arma un filtro fijo de una pregunta. Dato: se muestra con la opción elegida. Los dos se guardan con la respuesta.");
+      const labels = [...field.querySelectorAll("label")].map((label) => label.textContent);
+      expect(labels.indexOf("Papel")).toBeGreaterThan(labels.indexOf("Reglas"));
+      await user.click(role);
+      expect((await screen.findAllByRole("option")).map((option) => option.textContent)).toEqual(["Dato", "Filtro"]);
+      await user.click(screen.getByRole("option", { name: "Filtro" }));
+      expect(within(field).getByRole("button", { name: pickerName("Papel") })).toHaveAccessibleName("Papel Filtro");
+      expect([...within(items()[0]!).getAllByRole("button")[0]!.children].map((cell) => cell.textContent)).toEqual(["1", "CUIT", "", "Texto", "Filtro"]);
+      expect(await axe(dialog())).toHaveNoViolations();
+      await user.click(within(dialog()).getByRole("button", { name: "Listo" }));
+      expect(result.done[0]!.fields.map((item) => item.role)).toEqual(["Filter", "Filter"]);
+    });
+
+    it("un campo nuevo nace «Dato»", async () => {
+      const { user } = mount();
+      await user.click(within(dialog()).getByRole("button", { name: "Agregar campo" }));
+      const field = within(dialog()).getByRole("region", { name: "Nuevo campo" });
+      expect(within(field).getByRole("button", { name: pickerName("Papel") })).toHaveAccessibleName("Papel Dato");
+    });
+
+    it("en uso por un filtro, el motivo que rechazó el servidor va debajo de «Papel», y cambiarlo otra vez lo saca", async () => {
+      const reason = "Lo usa un filtro de «Proveedores a consultar», de Visita a cliente.";
+      const rejected = { ...zona, role: "Data" as const, errors: { role: reason } };
+      const { user } = mount({ value: { fields: [cuit, rejected], confirmedRemovals: [] } });
+      await user.click(within(dialog()).getByRole("button", { name: /Zona/ }));
+      const field = within(dialog()).getByRole("region", { name: "Campo 2 de 2" });
+      const role = within(field).getByRole("button", { name: pickerName("Papel") });
+      expect(role).toHaveAttribute("aria-invalid", "true");
+      expect(role).toHaveAccessibleDescription(expect.stringContaining(reason) as string);
+      expect(within(field).getByRole("alert")).toHaveTextContent(reason);
+      await user.click(role);
+      await user.click(await screen.findByRole("option", { name: "Filtro" }));
+      expect(within(field).queryByRole("alert")).not.toBeInTheDocument();
+    });
+  });
+
   it("quien solo lee ve los mismos datos, sin editar, y lo cierra", async () => {
     const { user, result } = mount({ readOnly: true });
     expect(within(dialog()).queryByRole("button", { name: "Agregar campo" })).not.toBeInTheDocument();
@@ -387,6 +433,7 @@ describe("CatalogFieldsDialog (FRM-Catalogo-Campos)", () => {
     expect(within(dialog()).queryByRole("textbox")).not.toBeInTheDocument();
     expect(within(dialog()).getByText("Hasta 13 caracteres")).toBeInTheDocument();
     expect(within(dialog()).getByText("Obligatorio · Único")).toBeInTheDocument();
+    expect(within(dialog()).getByText("Papel")).toBeInTheDocument();
     await user.click(within(dialog()).getAllByRole("button", { name: "Cerrar" }).at(-1)!);
     expect(result).toEqual({ done: [], closed: 1 });
   });
@@ -403,6 +450,11 @@ describe("CatalogFieldsDialog (FRM-Catalogo-Campos)", () => {
       const card = within(screenDialog).getAllByRole("listitem")[0]!;
       expect(within(card).getByText("Tipo")).toBeInTheDocument();
       expect(within(card).getByText("Texto")).toBeInTheDocument();
+      // M-FRM-Catalogo-16: el papel, en su renglón, nunca junto al tipo con «·» (263).
+      expect(within(card).getByText("Papel")).toBeInTheDocument();
+      expect(within(card).getByText("Dato")).toBeInTheDocument();
+      expect(within(within(screenDialog).getAllByRole("listitem")[1]!).getByText("Filtro")).toBeInTheDocument();
+      expect(within(screenDialog).queryByText(/·\s*(Dato|Filtro)/)).not.toBeInTheDocument();
       await user.click(within(card).getByRole("button"));
       expect(screen.getByRole("dialog", { name: "Campo 1 de 2" })).toBeInTheDocument();
       expect(screen.getByRole("textbox", { name: "Nombre" })).toHaveValue("CUIT");

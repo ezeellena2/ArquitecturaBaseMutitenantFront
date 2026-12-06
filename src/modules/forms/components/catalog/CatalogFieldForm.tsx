@@ -6,10 +6,10 @@ import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { LockIcon } from "@/shared/ui/icons";
 import { Input } from "@/shared/ui/input";
 import { Picker } from "@/shared/ui/Picker";
-import type { FormCatalogFieldType } from "../../api/types";
+import type { FormCatalogFieldRole, FormCatalogFieldType } from "../../api/types";
 import type { CatalogFieldEditing } from "../../hooks/useCatalogFieldsDialog";
 import {
-  catalogFieldLimits, catalogFieldTypes, fieldLiveErrors, rangeValueType, type CatalogFieldDraft, type CatalogFieldErrors,
+  catalogFieldLimits, catalogFieldRoles, catalogFieldTypes, fieldLiveErrors, rangeValueType, type CatalogFieldDraft, type CatalogFieldErrors,
 } from "../../lib/catalogFields";
 import { CatalogCombo } from "./CatalogCombo";
 import { MaxLengthInput } from "./CatalogCells";
@@ -58,7 +58,7 @@ function FieldTypeDetail({ field, catalogId, edit, liveErrors }: {
 
 /**
  * Un campo en el modal, para editar: su nombre, su clave (que nace del nombre y, guardada, queda con su candado, 130), su tipo con
- * el largo, el rango o el catálogo debajo, y sus reglas. Lo que rechazó el servidor o frenó la pantalla va en su parte.
+ * el largo, el rango o el catálogo debajo, sus reglas y su papel (E16). Lo que rechazó el servidor o frenó la pantalla va en su parte.
  */
 export function CatalogFieldForm({ field, list, removedKeys = noRemovedKeys, catalogId, editing }: {
   field: CatalogFieldDraft;
@@ -103,6 +103,12 @@ export function CatalogFieldForm({ field, list, removedKeys = noRemovedKeys, cat
         <CheckboxField label={t("forms:catalog.fieldsDialog.unique")} checked={field.unique} onCheckedChange={(unique) => editing.edit(field, { unique })} />
       </span>}
     </OptionField>
+    {/* «Papel» (FRM-Catalogo-16): en la pieza, con su ayuda en la (i) (262); si el servidor rechaza cambiarlo, el motivo va debajo. */}
+    <OptionField label={t("forms:catalog.fieldsDialog.labels.role")} help={t("forms:catalog.fieldsDialog.roleHelp")} error={field.errors?.role}>
+      {(control) => <Picker id={control.id} aria-describedby={control["aria-describedby"]} aria-invalid={control["aria-invalid"]}
+        value={field.role} onChange={(role) => editing.edit(field, { role: role as FormCatalogFieldRole })}
+        options={catalogFieldRoles.map((role) => ({ value: role, label: format.formatEnum("FormCatalogFieldRole", role) }))} />}
+    </OptionField>
   </>;
 }
 
@@ -126,5 +132,6 @@ export function CatalogFieldRead({ field }: { field: CatalogFieldDraft }) {
       {read(field.sourceCatalogName)}
     </OptionField> : null}
     <OptionField label={t("forms:catalog.fieldsDialog.labels.rules")}>{read(rules)}</OptionField>
+    <OptionField label={t("forms:catalog.fieldsDialog.labels.role")}>{read(format.formatEnum("FormCatalogFieldRole", field.role))}</OptionField>
   </>;
 }

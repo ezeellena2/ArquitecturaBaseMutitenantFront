@@ -870,7 +870,7 @@ describe("CatalogEditorPage, los campos (E13)", () => {
     await user.click(saveButton());
     await waitFor(() => expect(puts).toHaveLength(1));
     expect(puts[0].fields).toEqual([{ localId: expect.stringMatching(/^local-/) as string, key: "cuit", name: "CUIT", type: "Text", sourceCatalogId: null,
-      required: false, unique: false, maxLength: null, min: null, max: null }]);
+      required: false, unique: false, maxLength: null, min: null, max: null, role: "Data" }]);
     expect(puts[0].confirmedFieldRemovals).toBeUndefined();
     expect(await screen.findByRole("textbox", { name: "CUIT de Seguimiento" })).toBeEnabled();
   });

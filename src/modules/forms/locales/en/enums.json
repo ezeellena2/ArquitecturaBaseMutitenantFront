@@ -33,6 +33,10 @@
     "TitleTooLong": "It doesn't fit in the WhatsApp title.",
     "DescriptionTooLong": "It doesn't fit in the WhatsApp description."
   },
+  "FormCatalogFieldRole": {
+    "Data": "Data",
+    "Filter": "Filter"
+  },
   "FormCatalogFieldType": {
     "Text": "Text",
     "WholeNumber": "Whole number",

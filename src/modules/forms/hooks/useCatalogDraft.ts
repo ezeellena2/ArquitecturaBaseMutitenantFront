@@ -15,7 +15,7 @@ import type {
   FormCatalogValueType,
   UpdateFormCatalogRequest,
 } from "../api/types";
-import { catalogFieldErrors, catalogFieldInUse, catalogInvalidRows } from "../errors";
+import { catalogFieldErrors, catalogFieldFilterUsage, catalogFieldInUse, catalogInvalidRows } from "../errors";
 import {
   checkCatalogFields, fieldColumnsOf, fieldDraftsOf, fieldInputsOf, removedFieldKeysOf, sameFieldsDraft, sortAfterFields,
   type CatalogFieldDraft, type CatalogFieldErrors, type CatalogFieldsDraft,
@@ -88,6 +88,7 @@ const itemFields = { code: 1, text: 1, detail: 1, value: 1 } as const;
 const serverFieldPart: Readonly<Record<string, keyof CatalogFieldErrors>> = {
   name: "name", key: "key", type: "type", required: "required",
   length: "length", maxLength: "length", range: "range", min: "range", max: "range", catalog: "catalog", sourceCatalogId: "catalog",
+  role: "role",
 };
 
 function otherRowsOf(extraRows: readonly FormCatalogItemRow[], touched: Readonly<Record<string, FormCatalogItemRow>>): FormCatalogItemRow[] {
@@ -628,6 +629,17 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
   // genérico, no pegado a él.
   const inUseSentence = (uses: readonly string[]) => uses.find((use) => i18n.exists(`forms:catalog.errors.itemInUseBy.${use}`));
 
+  // Dónde va el `FieldInUse` de un campo que sigue (E16): en la parte que nombra el servidor o, sin ella, en lo que el borrador le
+  // cambió al guardado: el papel, el tipo o la fuente.
+  const inUsePart = (serverPart: string | undefined, localKey: string): keyof CatalogFieldErrors => {
+    const named = serverPart ? serverFieldPart[serverPart] : undefined;
+    if (named) return named;
+    const draft = fields.fields.find((field) => field.localKey === localKey);
+    const before = savedFields.fields.find((field) => field.localKey === localKey);
+    if (!draft || !before) return "row";
+    return draft.role !== before.role ? "role" : draft.type !== before.type ? "type" : draft.sourceCatalogId !== before.sourceCatalogId ? "catalog" : "row";
+  };
+
   /** Un rechazo del servidor: cada error en su campo, con el índice de lo que se mandó. */
   function applyServerErrors(error: unknown) {
     const next: Record<string, RowError> = {};
@@ -648,9 +660,20 @@ export function useCatalogDraft({ pageRows, extraRows, saved, valueType }: {
       if (fieldError.list === "fields") {
         if (inUsePayload) {
           const savedField = sent.current.savedFields[fieldError.index];
-          if (savedField) {
-            rejectedInUse ??= { localKey: savedField.localKey, name: savedField.name, forms: inUsePayload.forms };
+          if (!savedField) continue;
+          // E16: si el campo viajó, no se quitó: el servidor rechazó cambiarle el papel, el tipo o la fuente porque lo usa un
+          // filtro, y el motivo va debajo de lo que cambió (FRM-Catalogo-16), con «Revisar» arriba de la tabla.
+          if (sent.current.fields.includes(savedField.localKey)) {
+            const part = inUsePart(fieldError.part, savedField.localKey);
+            const usage = catalogFieldFilterUsage(error);
+            const message = usage
+              ? t("forms:catalog.fieldsDialog.inUseByFilter", { question: usage.questionLabel, form: usage.formName })
+              : fieldError.message;
+            fieldErrors[savedField.localKey] = { ...fieldErrors[savedField.localKey], [part]: message };
+            issue ??= { localKey: savedField.localKey, fieldName: savedField.name, part, message, invalid: null };
+            continue;
           }
+          rejectedInUse ??= { localKey: savedField.localKey, name: savedField.name, forms: inUsePayload.forms };
           continue;
         }
         const removal = error instanceof ApiError && error.code === "Forms.Catalog.FieldRemovalNotConfirmed";
