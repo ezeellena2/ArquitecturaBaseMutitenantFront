@@ -146,7 +146,7 @@ describe("pestaña «Datos» de la ficha del usuario (FRM-Usuario-Datos)", () =>
     expect(screen.queryByRole("region", { name: "Acceso a la organización" })).not.toBeInTheDocument();
   }, 20_000);
 
-  it("una opción dada de baja se conserva y dice «De baja», primera en la lista", async () => {
+  it("una opción dada de baja se conserva y dice «De baja», primera en la lista después de «Sin valor»", async () => {
     serve(reading({ [zone.id]: { value: "z-cuyo", label: "Cuyo", inactive: true } }));
     const { panel, user } = await openData();
     const picker = within(panel).getByRole("button", { name: pickerName("Zona") });
@@ -156,9 +156,22 @@ describe("pestaña «Datos» de la ficha del usuario (FRM-Usuario-Datos)", () =>
     const list = await screen.findByRole("listbox");
     await within(list).findByRole("option", { name: /Centro/ });
     const options = within(list).getAllByRole("option");
-    expect(options[0]).toHaveTextContent("CuyoDe baja");
-    expect(options[0]).toHaveAttribute("aria-selected", "true");
-    expect(options.map((option) => option.textContent)).toEqual(["CuyoDe baja", ...zones.map((item) => item.text)]);
+    expect(options[1]).toHaveTextContent("CuyoDe baja");
+    expect(options[1]).toHaveAttribute("aria-selected", "true");
+    expect(options.map((option) => option.textContent)).toEqual(["Sin valor", "CuyoDe baja", ...zones.map((item) => item.text)]);
+  }, 15_000);
+
+  it("un dato de un catálogo se vacía con «Sin valor», como uno de texto, y se guarda nulo", async () => {
+    const writes = serve();
+    const { panel, user } = await openData();
+    const picker = within(panel).getByRole("button", { name: pickerName("Zona") });
+    expect(picker).toHaveTextContent("Centro");
+    await user.click(picker);
+    await user.click(await within(await screen.findByRole("listbox")).findByRole("option", { name: "Sin valor" }));
+    expect(within(panel).getByRole("button", { name: pickerName("Zona") })).toHaveTextContent("Elegí una opción");
+
+    await user.click(within(panel).getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(writes.data).toEqual([{ values: { [zone.id]: null }, version: 3 }]));
   }, 15_000);
 
   it("en el teléfono, los botones van fijos abajo: «Descartar» y «Guardar cambios», con «Guardando…» mientras guarda", async () => {

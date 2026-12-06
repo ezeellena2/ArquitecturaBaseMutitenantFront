@@ -114,7 +114,8 @@ interface ChoiceValueProps {
 }
 
 /// Un dato «De un catálogo»: la pieza (262) con las opciones activas de su fuente, que pide al servidor al abrirse. La guardada
-/// que está dada de baja va primera, con «De baja» en gris, y se conserva mientras no se elija otra.
+/// que está dada de baja va primera, con «De baja» en gris, y se conserva mientras no se elija otra. «Sin valor», arriba de
+/// todo, lo vacía como se vacía un dato de texto: se guarda nulo y la persona deja de filtrarse por ese dato.
 function ChoiceValue({ dataId, value, saved, proposed, onChange, id, ...aria }: ChoiceValueProps) {
   const { t } = useTranslation("forms");
   const [opened, setOpened] = useState(false);
@@ -127,6 +128,7 @@ function ChoiceValue({ dataId, value, saved, proposed, onChange, id, ...aria }: 
     aria-invalid={aria["aria-invalid"]} aria-describedby={aria["aria-describedby"]}
     options={options.items.map((item) => ({ value: item.id, label: item.text }))}
     selectedOptions={chosenId ? [{ value: chosenId, label: chosen?.label ?? "", description: chosen?.inactive ? t("catalog.status.inactive") : undefined }] : []}
+    first={{ value: "", label: t("catalog.fieldValues.none") }}
     onOpenChange={(open) => { if (open) setOpened(true); }}
     onChange={(next) => { if (next !== value) onChange(next); }} />;
 }
