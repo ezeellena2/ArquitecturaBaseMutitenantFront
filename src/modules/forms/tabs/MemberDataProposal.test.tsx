@@ -1,25 +1,14 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
-import { beforeAll, describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import type { AssistantProposalResponse } from "@/shared/api/types";
 import { server } from "@/test/mocks/server";
 import { pickerName } from "@/test/picker";
 import type { FormMemberPersonDataResponse, UpdateMemberPersonDataRequest } from "../api/types";
 import { formsMember, mountForms } from "../test/support";
 
-// F7: «Cargar los datos de una persona» (formpersondata.values.edit@1, B13) se confirma en la pestaña «Datos» de su ficha. Hasta
-// que B13 publique la acción en assistant-actions.json, el contrato de la prueba la suma como lo armado como dato.
-vi.mock("@/shared/api/generated/assistant-actions", async (importOriginal) => {
-  const original = await importOriginal<typeof import("@/shared/api/generated/assistant-actions")>();
-  return {
-    ...original,
-    assistantActions: [...original.assistantActions, {
-      id: "formpersondata.values.edit", version: 1, kind: "edit", requirement: { kind: "organization", permission: "users.manage" }, module: "forms",
-      saveRoute: "PUT api/organization/forms/person-data/members/{memberId}", confirmation: "page", screen: "userDetail", effect: "none",
-      target: { readRoute: "GET api/organization/forms/person-data/members/{memberId}" }, fieldsFromTarget: true, fields: [],
-    }],
-  };
-});
+// F7: «Cargar los datos de una persona» (formpersondata.values.edit@1, B13) se confirma en la pestaña «Datos» de su ficha, con
+// los campos de la persona destino: sus datos activos, por su identidad.
 
 const path = "/org/usuarios/member-1?proposal=p-1";
 const base = "/api/organization/forms/person-data";

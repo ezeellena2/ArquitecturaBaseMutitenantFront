@@ -12449,9 +12449,8 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * «Como si lo recibiera» de una pregunta con filtros por destinatario (E16): no escribe. Contrato publicado en la K1: responde
-         *     501 hasta que B9 la conecte con su servicio.
-         * @description Catálogos de Formularios (E12). La organización sale del token; un catálogo ajeno o con forms apagada es 404. «Como si lo recibiera» de una pregunta con filtros por destinatario sin guardar (E16): el estado (Ready, RecipientDataMissing con missingData o FilterUnavailable), el total exacto y hasta 20 opciones con la presentación de la pregunta. No escribe ni toma bloqueos; 501 hasta la B9.
+         * «Como si lo recibiera» de una pregunta con filtros por destinatario sin guardar (E16, B9): no escribe ni toma bloqueos.
+         * @description Catálogos de Formularios (E12). La organización sale del token; un catálogo ajeno o con forms apagada es 404. «Como si lo recibiera» de una pregunta con filtros por destinatario sin guardar (E16): el estado (Ready, RecipientDataMissing con missingData o FilterUnavailable), el total exacto y hasta 20 opciones con la presentación de la pregunta. No escribe ni toma bloqueos.
          */
         post: {
             parameters: {
@@ -12535,15 +12534,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         delete?: never;
@@ -12562,9 +12552,8 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * El máximo por persona y las personas sin el dato, con los filtros sin guardar (E16, precisión 7): no escribe. Contrato
-         *     publicado en la K1: responde 501 hasta que B9 la conecte con su servicio.
-         * @description Catálogos de Formularios (E12). La organización sale del token; un catálogo ajeno o con forms apagada es 404. El máximo por persona con los filtros sin guardar (E16, precisión 7): max, maxLabel (los valores de la combinación más grande, null con solo filtros fijos), limit y peopleWithoutData, cuántas personas activas con formrecords.create no tienen cada dato, sin nombres. No escribe; 501 hasta la B9.
+         * El máximo por persona y las personas sin el dato, con los filtros sin guardar (E16, B9, precisión 7): no escribe.
+         * @description Catálogos de Formularios (E12). La organización sale del token; un catálogo ajeno o con forms apagada es 404. El máximo por persona con los filtros sin guardar (E16, precisión 7): max, maxLabel (los valores de la combinación más grande, null con solo filtros fijos), limit y peopleWithoutData, cuántas personas activas con formrecords.create no tienen cada dato, sin nombres. No escribe ni toma bloqueos.
          */
         post: {
             parameters: {
@@ -12648,15 +12637,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         delete?: never;
@@ -12672,7 +12652,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Datos de las personas de la organización (E16). La organización sale del token; un dato o una persona ajenos, o con forms apagada, responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Listado paginado (10 por defecto; 20, 50 o 100) con search (nombre o clave), status (All, Active o Inactive) y sort por name, key, type, catalogName o status, con - delante el otro sentido; sin sort, en su posición (264). usedBy trae hasta 5 nombres de formularios (null sin forms.read) y usedByCount, cuántos son; valueCount, cuántas personas tienen el dato. */
+        /** @description Datos de las personas de la organización (E16). La organización sale del token; un dato o una persona ajenos, o con forms apagada, responden 404. Listado paginado (10 por defecto; 20, 50 o 100) con search (nombre o clave), status (All, Active o Inactive) y sort por name, key, type, catalogName o status, con - delante el otro sentido; sin sort, en su posición (264). usedBy trae hasta 5 nombres de formularios (null sin forms.read) y usedByCount, cuántos son; valueCount, cuántas personas tienen el dato. */
         get: {
             parameters: {
                 query?: {
@@ -12753,19 +12733,10 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         put?: never;
-        /** @description Datos de las personas de la organización (E16). La organización sale del token; un dato o una persona ajenos, o con forms apagada, responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Alta con Location y la fila del dato: {name, key, type, catalogId?}. La clave cumple ^[a-z][a-z0-9_]{0,39}$, nace del nombre en la pantalla, queda fija y no se repite en la organización, tampoco con uno dado de baja. Hasta 20 datos activos (TooMany). */
+        /** @description Datos de las personas de la organización (E16). La organización sale del token; un dato o una persona ajenos, o con forms apagada, responden 404. Alta con Location y la fila del dato: {name, key, type, catalogId?}. La clave cumple ^[a-z][a-z0-9_]{0,39}$, nace del nombre en la pantalla, queda fija y no se repite en la organización, tampoco con uno dado de baja. Hasta 20 datos activos (TooMany). */
         post: {
             parameters: {
                 query?: never;
@@ -12867,15 +12838,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         delete?: never;
@@ -12892,7 +12854,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** @description Datos de las personas de la organización (E16). La organización sale del token; un dato o una persona ajenos, o con forms apagada, responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Guarda el dato con su versión: {name, type, catalogId?, isActive, version, confirmValueRemoval?}; la clave no viaja. En uso por el borrador o la versión activa de un formulario, el tipo, el catálogo y la baja dan InUse (forms con hasta 3 preguntas, null sin forms.read). Cambiar el tipo o el catálogo de un dato con valores pide confirmValueRemoval (ValueRemovalNotConfirmed con count). Reactivar respeta el tope de 20. Devuelve {version}. */
+        /** @description Datos de las personas de la organización (E16). La organización sale del token; un dato o una persona ajenos, o con forms apagada, responden 404. Guarda el dato con su versión: {name, type, catalogId?, isActive, version, confirmValueRemoval?}; la clave no viaja. En uso por el borrador o la versión activa de un formulario, el tipo, el catálogo y la baja dan InUse (forms con hasta 3 preguntas, null sin forms.read). Cambiar el tipo o el catálogo de un dato con valores pide confirmValueRemoval (ValueRemovalNotConfirmed con count). Reactivar respeta el tope de 20. Devuelve {version}. */
         put: {
             parameters: {
                 query?: never;
@@ -12984,15 +12946,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         post?: never;
@@ -13011,7 +12964,7 @@ export interface paths {
         };
         /**
          * Los catálogos a mano activos que pueden ser la fuente de un dato, con sus opciones activas (precisión 2).
-         * @description Datos de las personas de la organización (E16). La organización sale del token; un dato o una persona ajenos, o con forms apagada, responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Los catálogos a mano activos que pueden ser la fuente de un dato, paginados, con search y optionsCount (precisión 2).
+         * @description Datos de las personas de la organización (E16). La organización sale del token; un dato o una persona ajenos, o con forms apagada, responden 404. Los catálogos a mano activos que pueden ser la fuente de un dato, paginados, con search y optionsCount (precisión 2).
          */
         get: {
             parameters: {
@@ -13091,15 +13044,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         put?: never;
@@ -13119,7 +13063,7 @@ export interface paths {
         };
         /**
          * La tabla de valores: pide los dos permisos, porque muestra a las personas de la organización.
-         * @description Datos de las personas de la organización (E16). La organización sale del token; un dato o una persona ajenos, o con forms apagada, responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. La tabla de las personas, paginada, sin correos ni miembros quitados: search por el nombre, status (el de la persona, como en Usuarios) y sort por name o attribute (con - delante el otro sentido); con attribute, sortAttributeId es el dato que ordena (un texto por su valor y uno de catálogo por el texto de su opción, con lo vacío al final en los dos sentidos, 264). Un sortAttributeId que no es un dato activo, o attribute sin él, da 400 en sortAttributeId. values va por la identidad de cada dato, con {value, label, inactive}; version es null si la persona todavía no tiene valores. Pide formpersondata.manage y users.read.
+         * @description Datos de las personas de la organización (E16). La organización sale del token; un dato o una persona ajenos, o con forms apagada, responden 404. La tabla de las personas, paginada, sin correos ni miembros quitados: search por el nombre, status (el de la persona, como en Usuarios) y sort por name o attribute (con - delante el otro sentido); con attribute, sortAttributeId es el dato que ordena (un texto por su valor y uno de catálogo por el texto de su opción, con lo vacío al final en los dos sentidos, 264). Un sortAttributeId que no es un dato activo, o attribute sin él, da 400 en sortAttributeId. values va por la identidad de cada dato, con {value, label, inactive}; version es null si la persona todavía no tiene valores. Pide formpersondata.manage y users.read.
          */
         get: {
             parameters: {
@@ -13202,15 +13146,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         put?: never;
@@ -13230,7 +13165,7 @@ export interface paths {
         };
         /**
          * Los datos activos de tipo catálogo, para el «Dato de la persona» de un filtro según quien lo recibe.
-         * @description Datos de las personas de la organización (E16). La organización sale del token; un dato o una persona ajenos, o con forms apagada, responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Los datos activos de tipo catálogo, paginados y con search, para el «Dato de la persona» de un filtro según quien lo recibe.
+         * @description Datos de las personas de la organización (E16). La organización sale del token; un dato o una persona ajenos, o con forms apagada, responden 404. Los datos activos de tipo catálogo, paginados y con search, para el «Dato de la persona» de un filtro según quien lo recibe.
          */
         get: {
             parameters: {
@@ -13310,15 +13245,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         put?: never;
@@ -13338,7 +13264,7 @@ export interface paths {
         };
         /**
          * Las opciones activas de la fuente de un dato, para cargarlo en la ficha; no concede `formcatalogs.read`.
-         * @description Datos de las personas de la organización (E16). La organización sale del token; un dato o una persona ajenos, o con forms apagada, responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Las opciones activas de la fuente de un dato, paginadas y con search, para cargarlo en la ficha de una persona. No concede formcatalogs.read.
+         * @description Datos de las personas de la organización (E16). La organización sale del token; un dato o una persona ajenos, o con forms apagada, responden 404. Las opciones activas de la fuente de un dato, paginadas y con search, para cargarlo en la ficha de una persona. No concede formcatalogs.read.
          */
         get: {
             parameters: {
@@ -13420,15 +13346,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         put?: never;
@@ -13446,7 +13363,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Datos de las personas de la organización (E16). La organización sale del token; un dato o una persona ajenos, o con forms apagada, responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. La pestaña «Datos» de una persona: los datos activos de la organización (definitions), sus valores por la identidad del dato ({value, label, inactive}) y la versión de su fila, null si todavía no tiene. */
+        /** @description Datos de las personas de la organización (E16). La organización sale del token; un dato o una persona ajenos, o con forms apagada, responden 404. La pestaña «Datos» de una persona: los datos activos de la organización (definitions), sus valores por la identidad del dato ({value, label, inactive}) y la versión de su fila, null si todavía no tiene. */
         get: {
             parameters: {
                 query?: never;
@@ -13514,18 +13431,9 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
-        /** @description Datos de las personas de la organización (E16). La organización sale del token; un dato o una persona ajenos, o con forms apagada, responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Guarda los valores de una persona por delta, con su versión (null si todavía no tiene fila): ausente conserva y null limpia; un texto hasta 300 y uno de catálogo con la identidad de una opción activa de su fuente (ValueInvalid en values.{id}). Sin cambios no escribe. Devuelve {version}. */
+        /** @description Datos de las personas de la organización (E16). La organización sale del token; un dato o una persona ajenos, o con forms apagada, responden 404. Guarda los valores de una persona por delta, con su versión (null si todavía no tiene fila): ausente conserva y null limpia; un texto hasta 300 y uno de catálogo con la identidad de una opción activa de su fuente (ValueInvalid en values.{id}). Sin cambios no escribe. Devuelve {version}. */
         put: {
             parameters: {
                 query?: never;
@@ -13610,15 +13518,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -16399,15 +16298,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         put?: never;
@@ -16519,15 +16409,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -36287,7 +36168,7 @@ export interface components {
         /** @enum {null|string} */
         AssistantReportUnavailableReason: "dataset" | "module" | "permission" | "subject" | null;
         /** @enum {string} */
-        AssistantRouteKey: "business.users" | "business.roles" | "business.companies" | "business.audit" | "business.home" | "platform.organizations" | "platform.accounts" | "platform.recoveries" | "platform.audit" | "platform.assistant.usage" | "personal.account" | "personal.organizations" | "business.forms.catalogs";
+        AssistantRouteKey: "business.users" | "business.roles" | "business.companies" | "business.audit" | "business.home" | "platform.organizations" | "platform.accounts" | "platform.recoveries" | "platform.audit" | "platform.assistant.usage" | "personal.account" | "personal.organizations" | "business.forms.catalogs" | "business.forms.persondata";
         AssistantSecurityRowResponse: {
             /** Format: uuid */
             id: string;

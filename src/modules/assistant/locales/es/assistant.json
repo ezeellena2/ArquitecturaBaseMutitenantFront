@@ -169,7 +169,8 @@
       "audit": "Ver auditoría",
       "home": "Ir al inicio",
       "forms": {
-        "catalogs": "Ver catálogos"
+        "catalogs": "Ver catálogos",
+        "persondata": "Ver datos de las personas"
       }
     },
     "platform": {
@@ -437,6 +438,48 @@
       "subject": "La cuenta de esa persona se dio de baja."
     },
     "actions": {
+      "formpersondata": {
+        "create": {
+          "name": "Dato de las personas nuevo",
+          "open": "Revisar y agregar",
+          "applied": "Dato agregado",
+          "appliedLink": "Ver en Datos de las personas",
+          "reviewLink": "Revisar en Datos de las personas",
+          "noPermission": "Ya no tenés el permiso «Administrar los datos de las personas».",
+          "fields": {
+            "name": "Nombre",
+            "code": "Clave",
+            "type": "Tipo",
+            "catalog": "Catálogo"
+          }
+        },
+        "edit": {
+          "name": "Cambio de dato de las personas",
+          "open": "Revisar cambios",
+          "applied": "Dato cambiado",
+          "appliedLink": "Ver en Datos de las personas",
+          "target": "Dato",
+          "noPermission": "Ya no tenés el permiso «Administrar los datos de las personas».",
+          "noTarget": "El dato ya no está en la organización.",
+          "fields": {
+            "name": "Nombre",
+            "type": "Tipo",
+            "catalog": "Catálogo",
+            "isActive": "Dato activo"
+          }
+        },
+        "values": {
+          "edit": {
+            "name": "Datos de una persona",
+            "open": "Revisar cambios",
+            "applied": "Datos cargados",
+            "appliedLink": "Ver la ficha",
+            "target": "Persona",
+            "noPermission": "Ya no tenés el permiso «Administrar usuarios».",
+            "noTarget": "La persona ya no está en la organización."
+          }
+        }
+      },
       "catalogoptions": {
         "edit": {
           "name": "Cambio de opciones",

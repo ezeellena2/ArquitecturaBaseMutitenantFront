@@ -18,6 +18,7 @@ describe("enlaces del asistente", () => {
   });
   it("la pantalla de un módulo se nombra para comprobar que esté registrada y permitida; la del núcleo, no", () => {
     expect(moduleLinkPath("business.forms.catalogs")).toBe("/org/formularios/catalogos");
+    expect(moduleLinkPath("business.forms.persondata")).toBe("/org/datos-de-las-personas");
     expect(moduleLinkPath("platform.assistant.usage")).toBe("/plataforma/asistente/uso");
     expect(moduleLinkPath("business.users")).toBeNull();
     expect(moduleLinkPath("constructor" as AssistantRouteKey)).toBeNull();

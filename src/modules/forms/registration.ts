@@ -89,6 +89,9 @@ const readForms = formsGuard("forms.read");
 const readFormRecords = formsGuard("formrecords.read");
 const readCatalogs = formsGuard("formcatalogs.read");
 const catalogPath = (id: string) => `${catalogsPath}/${encodeURIComponent(id)}`;
+/** La ficha de una persona, en Usuarios, donde está la pestaña «Datos»; sin destino, la lista. */
+const memberPath = (target: { readonly id: string } | null | undefined) =>
+  target ? `/org/usuarios/${encodeURIComponent(target.id)}` : "/org/usuarios";
 
 /**
  * La pestaña «Datos» de la ficha de un usuario (E16, FRM-Usuario-Datos): los valores de los datos de las personas, con el módulo
@@ -101,14 +104,33 @@ export const formsUserDetailTabs: readonly ModuleUserDetailTab[] = [
 ];
 
 /**
- * Las acciones del asistente de Formularios (ADR 0068, §17): cambiar las opciones de un catálogo a mano se confirma en su
- * editor, con lo propuesto cargado y sin guardar, y la tarjeta aplicada lleva al catálogo.
+ * Las acciones del asistente de Formularios (ADR 0068, §17), cada una con la pantalla de siempre, lo propuesto cargado y sin
+ * guardar: cambiar las opciones de un catálogo a mano, en su editor; crear y cambiar un dato de las personas, en su diálogo de
+ * «Datos de las personas», que con `?proposal=<id>` abre sobre el dato que nombra (E16); y cargar los datos de una persona, en
+ * la pestaña «Datos» de su ficha, que la ficha abre sola.
  */
 export const formsAssistantActions: readonly AssistantActionAdapter[] = [
   {
     action: "catalogoptions.edit@1",
     href: (proposal) => (proposal.target ? catalogPath(proposal.target.id) : catalogsPath),
     appliedHref: (proposal) => (proposal.target ? catalogPath(proposal.target.id) : undefined),
+  },
+  {
+    // Un dato no tiene pantalla propia: la tarjeta aplicada lleva a la lista, y ahí se revisa una «Sin confirmar».
+    action: "formpersondata.create@1",
+    href: () => personDataPath,
+    appliedHref: () => personDataPath,
+    reviewHref: personDataPath,
+  },
+  {
+    action: "formpersondata.edit@1",
+    href: () => personDataPath,
+    appliedHref: () => personDataPath,
+  },
+  {
+    action: "formpersondata.values.edit@1",
+    href: (proposal) => memberPath(proposal.target),
+    appliedHref: (proposal) => (proposal.target ? memberPath(proposal.target) : undefined),
   },
 ];
 

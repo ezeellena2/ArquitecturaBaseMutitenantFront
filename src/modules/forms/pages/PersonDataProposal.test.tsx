@@ -1,36 +1,14 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
-import { beforeAll, describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import type { AssistantProposalResponse, MeResponse } from "@/shared/api/types";
 import { server } from "@/test/mocks/server";
 import { pickerName } from "@/test/picker";
 import type { FormPersonDataRow } from "../api/types";
 import { formsMember, mountForms } from "../test/support";
 
-// F7: «Agregar dato» y «Editar dato» abiertos desde una propuesta del asistente (formpersondata.create@1 y .edit@1, B13). Hasta
-// que B13 publique sus acciones en assistant-actions.json, el contrato de la prueba las suma con los campos que va a publicar.
-vi.mock("@/shared/api/generated/assistant-actions", async (importOriginal) => {
-  const original = await importOriginal<typeof import("@/shared/api/generated/assistant-actions")>();
-  const requirement = { kind: "organization", permission: "formpersondata.manage" };
-  const common = { requirement, module: "forms", confirmation: "dialog", screen: "personData", effect: "none", fieldsFromTarget: false } as const;
-  return {
-    ...original,
-    assistantActions: [...original.assistantActions, {
-      ...common, id: "formpersondata.create", version: 1, kind: "create", saveRoute: "POST api/organization/forms/person-data",
-      fields: [
-        { name: "name", type: "text", required: true, maxLength: 80 }, { name: "dataKey", type: "text", required: true, maxLength: 40 },
-        { name: "type", type: "choice", required: true }, { name: "catalog", type: "choice", required: false, dependsOn: "type" },
-      ],
-    }, {
-      ...common, id: "formpersondata.edit", version: 1, kind: "edit", saveRoute: "PUT api/organization/forms/person-data/{id}",
-      target: { readRoute: "GET api/organization/forms/person-data" },
-      fields: [
-        { name: "name", type: "text", required: false, maxLength: 80 }, { name: "type", type: "choice", required: false },
-        { name: "catalog", type: "choice", required: false, dependsOn: "type" }, { name: "isActive", type: "boolean", required: false },
-      ],
-    }],
-  };
-});
+// F7: «Agregar dato» y «Editar dato» abiertos desde una propuesta del asistente (formpersondata.create@1 y .edit@1, B13), con
+// los campos que publica assistant-actions.json.
 
 const base = "/api/organization/forms/person-data";
 const proposalUrl = "/api/organization/assistant/proposals/p-1";
@@ -93,7 +71,7 @@ describe("Datos de las personas con una propuesta del asistente", () => {
   it("agregar: todo lo propuesto se ve, con «Revisá» en lo dudoso, y se manda lo que se ve con la clave de la propuesta", async () => {
     serve(proposal({ values: [
       { field: "name", value: "Zona" },
-      { field: "dataKey", value: "zona" },
+      { field: "code", value: "zona" },
       { field: "type", value: "Catalog", label: "De un catálogo" },
       { field: "catalog", value: "c-zonas", label: "Zonas", doubt: "Assistant.Action.Doubt.Similar" },
     ] }));

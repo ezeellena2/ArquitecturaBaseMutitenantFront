@@ -140,7 +140,7 @@ export function PersonDataDialog({ row, trigger, proposal, onClose, onReload }: 
   /** «Revisá» en un campo mientras sigue lo propuesto. */
   const reviewOf = (field: string, kept: boolean) => (proposal && kept && !alreadySaved ? review([proposal.doubtOf(field)]) : undefined);
   const nameReview = reviewOf("name", draft.name === proposed?.name);
-  const keyReview = base ? undefined : reviewOf("dataKey", draft.key === proposed?.key);
+  const keyReview = base ? undefined : reviewOf("code", draft.key === proposed?.key);
   const typeReview = reviewOf("type", draft.type === proposed?.type);
   const catalogReview = reviewOf("catalog", draft.catalog?.id === proposed?.catalog?.id);
   const serverErrors = serverFieldErrors(failure);

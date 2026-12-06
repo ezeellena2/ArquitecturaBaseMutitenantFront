@@ -4,18 +4,12 @@ import { personDataLimits, personDataTypes } from "./personData";
 
 // «Agregar dato» y «Editar dato» que propone el asistente (B13, spec 16 «Acciones del asistente»): se confirman en el diálogo
 // del dato, en «Datos de las personas», con lo propuesto cargado y sin guardar. Los campos son los que publica B13 en
-// assistant-actions.json: name, dataKey (la clave: un campo `key` lo frena AssistantActionDeclarationTests), type (Text o
+// assistant-actions.json: name, code (la clave: un campo `key` lo frena AssistantActionDeclarationTests), type (Text o
 // Catalog), catalog (el catálogo a mano, que depende del tipo) y, al editar, isActive. La clave no cambia al editar.
 
-/**
- * Hasta que B13 publique sus acciones en assistant-actions.json y `npm run contracts` las traiga, su clave no está en la unión
- * de los tipos generados. Sin publicar, `useAssistantProposal` no abre ninguna propuesta de ellas: la pantalla es la de siempre.
- */
-const unpublishedKey = (key: string) => key as AssistantActionKey;
-
-export const personDataCreateAction = unpublishedKey("formpersondata.create@1");
-export const personDataEditAction = unpublishedKey("formpersondata.edit@1");
-export const memberDataEditAction = unpublishedKey("formpersondata.values.edit@1");
+export const personDataCreateAction: AssistantActionKey = "formpersondata.create@1";
+export const personDataEditAction: AssistantActionKey = "formpersondata.edit@1";
+export const memberDataEditAction: AssistantActionKey = "formpersondata.values.edit@1";
 
 /** Lo propuesto, con la forma del diálogo del dato. */
 export interface ProposedPersonData {
@@ -35,14 +29,14 @@ const textOf = (value: unknown) => (typeof value === "string" ? value : undefine
  * diálogo pide elegirlo como siempre.
  */
 export function toProposedPersonData(values: AssistantProposalValues): ProposedPersonData | undefined {
-  const { name, dataKey, type, catalog, isActive } = values.fields;
+  const { name, code, type, catalog, isActive } = values.fields;
   const proposedName = textOf(name?.value);
   const proposedType = personDataTypes.find((item) => item === type?.value);
   if (proposedName === undefined || proposedType === undefined) return undefined;
   const catalogId = textOf(catalog?.value);
   return {
     name: proposedName,
-    key: textOf(dataKey?.value) ?? "",
+    key: textOf(code?.value) ?? "",
     type: proposedType,
     catalog: proposedType === "Catalog" && catalogId ? { id: catalogId, name: catalog?.label ?? "" } : null,
     isActive: typeof isActive?.value === "boolean" ? isActive.value : true,

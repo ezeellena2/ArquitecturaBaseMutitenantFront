@@ -169,7 +169,8 @@
       "audit": "View audit",
       "home": "Go home",
       "forms": {
-        "catalogs": "View catalogs"
+        "catalogs": "View catalogs",
+        "persondata": "View people data"
       }
     },
     "platform": {
@@ -437,6 +438,48 @@
       "subject": "That person's account was closed."
     },
     "actions": {
+      "formpersondata": {
+        "create": {
+          "name": "New people data item",
+          "open": "Review and add",
+          "applied": "Data item added",
+          "appliedLink": "View in People data",
+          "reviewLink": "Review in People data",
+          "noPermission": "You no longer have the “Manage people data” permission.",
+          "fields": {
+            "name": "Name",
+            "code": "Key",
+            "type": "Type",
+            "catalog": "Catalog"
+          }
+        },
+        "edit": {
+          "name": "People data item change",
+          "open": "Review changes",
+          "applied": "Data item changed",
+          "appliedLink": "View in People data",
+          "target": "Data item",
+          "noPermission": "You no longer have the “Manage people data” permission.",
+          "noTarget": "The data item is no longer in the organization.",
+          "fields": {
+            "name": "Name",
+            "type": "Type",
+            "catalog": "Catalog",
+            "isActive": "Active data item"
+          }
+        },
+        "values": {
+          "edit": {
+            "name": "A person's data",
+            "open": "Review changes",
+            "applied": "Data saved",
+            "appliedLink": "View profile",
+            "target": "Person",
+            "noPermission": "You no longer have the “Manage users” permission.",
+            "noTarget": "The person is no longer in the organization."
+          }
+        }
+      },
       "catalogoptions": {
         "edit": {
           "name": "Options change",
