@@ -95,7 +95,9 @@ const catalogPath = (id: string) => `${catalogsPath}/${encodeURIComponent(id)}`;
  * prendido y «Administrar usuarios» (`users.manage`), el permiso de cargarlos; quien solo los lee los ve en «Datos de las personas».
  */
 export const formsUserDetailTabs: readonly ModuleUserDetailTab[] = [
-  { value: "data", labelKey: "forms:memberData.tab", guard: businessFormsGuard((me) => me.effectivePermissions.organization.includes("users.manage")), Content: MemberDataTab },
+  // «Cargar los datos de una persona» que propone el asistente (B13) se confirma en la pestaña, con lo propuesto y sin guardar.
+  { value: "data", labelKey: "forms:memberData.tab", guard: businessFormsGuard((me) => me.effectivePermissions.organization.includes("users.manage")), Content: MemberDataTab,
+    assistantActions: ["formpersondata.values.edit@1"] },
 ];
 
 /**

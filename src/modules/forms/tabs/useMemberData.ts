@@ -68,7 +68,7 @@ interface SaveVariables {
  * lo escrito. Se guarda aparte del acceso y solo lo que cambió. Los errores quedan en la pestaña: el de un dato, debajo de
  * su campo; el 409 y los demás, en su cartel; una falla de la red o del servidor, en el aviso del tablero, con lo escrito.
  */
-export function useMemberData(memberId: string, read: FormMemberPersonDataResponse) {
+export function useMemberData(memberId: string, read: FormMemberPersonDataResponse, onSaved?: (version: number) => void) {
   const { t } = useTranslation("forms");
   const client = useQueryClient();
   const { form, version, resetTo, wrote } = useEditForm({ read, toValues: memberDataValues });
@@ -91,6 +91,7 @@ export function useMemberData(memberId: string, read: FormMemberPersonDataRespon
       setFailure(undefined);
       form.reset(sent);
       toastSuccess(t("memberData.saved"));
+      onSaved?.(result.version);
       // Los valores cambian la tabla de «Datos de las personas», la vista previa y el máximo por persona de un catálogo.
       await Promise.all([client.invalidateQueries({ queryKey: personDataQueryRoot }), client.invalidateQueries({ queryKey: catalogOffersQueryRoot })]);
       const fresh = client.getQueryData<FormMemberPersonDataResponse>(memberPersonDataQueryKey(memberId));

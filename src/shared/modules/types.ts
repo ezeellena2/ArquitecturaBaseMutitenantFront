@@ -96,6 +96,11 @@ export interface ModuleUserDetailTab {
   guard: ModuleGuard;
   /** React.lazy: se carga al abrir la pestaña. */
   Content: ComponentType<ModuleUserDetailTabProps>;
+  /**
+   * Las acciones del asistente que se confirman en la pestaña (`<id>@<versión>`): con `?proposal=<id>` de una de ellas, la
+   * ficha abre la pestaña una vez, y la pestaña carga la propuesta con `useAssistantProposal`.
+   */
+  assistantActions?: readonly string[];
 }
 
 /** La tarjeta de un área del módulo en el Inicio de la organización (`HomeResponse.moduleCards`, «WhatsApp · 2 números»). */

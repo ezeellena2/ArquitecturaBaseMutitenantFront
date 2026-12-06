@@ -22,7 +22,7 @@ import { useEditPage } from "@/shared/hooks/useEditPage";
 import { orderLike } from "@/shared/lib/orderLike";
 import { InfoTip } from "@/shared/ui/InfoTip";
 import {
-  AssistantProposalChangesSection, AssistantProposalMark, assistantProposalParam, useAssistantProposal, useAssistantProposalConfirmation,
+  AssistantProposalChangesSection, AssistantProposalMark, assistantActionKey, assistantProposalParam, useAssistantProposal, useAssistantProposalConfirmation,
   useAssistantProposalFieldReview, useAssistantProposalQuery, useDropAssistantProposal, useLoadAssistantProposalOnce,
 } from "@/shared/assistant-actions";
 import { Banner } from "@/shared/ui/Banner";
@@ -129,7 +129,8 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
   // persona, aplicado sobre lo que la ficha leyó (los roles de ahora; si nombra una empresa, los de esa empresa). Lo que
   // se aplica, lo que se manda y «Lo que cambia» salen de lib/proposal.
   const [searchParams] = useSearchParams();
-  const proposalCompanyId = proposedCompanyId(useAssistantProposalQuery(searchParams.get(assistantProposalParam)).data?.values);
+  const proposalRead = useAssistantProposalQuery(searchParams.get(assistantProposalParam)).data;
+  const proposalCompanyId = proposedCompanyId(proposalRead?.values);
   const proposalBase = useMemo(() => userProposalBase(member, proposalCompanyId), [member, proposalCompanyId]);
   const editProposal = useAssistantProposal("users.edit@1", toEditProposal, proposalBase);
   const removeProposal = useAssistantProposal("users.remove@1", toRemoveProposal);
@@ -156,6 +157,14 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
     setChosenTab(value);
     if (value !== accessTab) setOpenedTabs((current) => current.has(value) ? current : new Set(current).add(value));
   };
+  // Una propuesta que se confirma en la pestaña de un módulo («Datos», formpersondata.values.edit@1) la abre, una vez por propuesta.
+  const proposalTab = proposalRead?.kind === "action" && proposalRead.state === "new"
+    ? moduleTabs.find((item) => item.assistantActions?.includes(assistantActionKey(proposalRead.action, proposalRead.version)))?.value : undefined;
+  const [tabOpenedFor, setTabOpenedFor] = useState<string | null>(null);
+  if (proposalTab && proposalRead && tabOpenedFor !== proposalRead.id) {
+    setTabOpenedFor(proposalRead.id);
+    openTab(proposalTab);
+  }
   // Lo que el back rechazó en la ficha, al guardar el acceso o al quitar de la organización: va en su franja (tablero Usuario).
   const [failure, setFailure] = useState<{ error: unknown; action: UserAction }>();
   const [confirmAction, setConfirmAction] = useState<"disable" | "remove" | "revoke" | null>(null);
