@@ -30,6 +30,12 @@ export const formulariosManualChecks = [
 export const formsRoute = "/org/formularios";
 export const formsApi = "/api/organization/forms";
 export const customerChatsApi = "/api/organization/whatsapp/customers/conversations";
+export const internalChatsApi = "/api/organization/whatsapp/internal/conversations";
+/** La API de una bandeja: Clientes, la de siempre, o Internos, la de las personas de la organización (E16). */
+export const chatsApiOf = (inbox = "customers") => {
+  assert.ok(inbox === "customers" || inbox === "internal", "La bandeja es Clientes o Internos.");
+  return inbox === "internal" ? internalChatsApi : customerChatsApi;
+};
 /** Los tipos de respuesta como los nombra «Tipo de respuesta» (enums FormQuestionType y el del catálogo). */
 export const questionTypeLabels = { ShortText: "Texto corto", LongText: "Texto largo", Number: "Número", Date: "Fecha", YesNo: "Sí o no",
   Choice: "Elegir una", MultiChoice: "Elegir varias", Catalog: "Elegir de un catálogo" };
@@ -194,12 +200,15 @@ export async function addTitle(page, text, { phone = false } = {}) {
 }
 
 /** «Editar <pregunta>» y los cambios pedidos; «Listo», sin guardar. */
-export async function editQuestion(page, label, changes, { phone = false } = {}) {
+export async function editQuestion(page, label, changes, { phone = false, then } = {}) {
   const section = questionsSection(page);
   await visibleFirst(section.getByRole("button", { name: `Editar ${label}`, exact: true })).click();
   const scope = phone ? page.getByRole("dialog", { name: "Editar pregunta", exact: true }) : section;
   await fillQuestion(page, scope, changes);
+  // `then` sigue en la pregunta abierta (los filtros de la E16), antes de «Listo»; lo que devuelve, vuelve.
+  const result = then ? await then(scope) : undefined;
   await closeItem(scope, phone, "Pregunta");
+  return result;
 }
 
 /** Arma un formulario nuevo por la pantalla: sus datos, un título si lo trae y sus preguntas. No lo crea. */
@@ -233,7 +242,7 @@ export async function saveForm(page, form) {
  * `observePublishing`, la consulta del estado espera hasta ver «Publicando la versión N» en la banda: el trabajador de prueba
  * publica en milisegundos. Termina con «Publicamos la versión N.» y «Publicado · versión N».
  */
-export async function publishForm(page, form, version, { observePublishing = false } = {}) {
+export async function publishForm(page, form, version, { observePublishing = false, warnings = [] } = {}) {
   const checked = await act(page, apiResponse("POST", `${formsApi}/${form.id}/publication-checks`),
     () => visibleFirst(page.getByRole("button", { name: "Publicar en WhatsApp", exact: true })).click(), { status: 200 });
   const check = await checked.json();
@@ -241,6 +250,9 @@ export async function publishForm(page, form, version, { observePublishing = fal
   assert.equal(check.nextVersionNumber, version, `Sale la versión ${version}.`);
   const dialog = page.getByRole("dialog", { name: new RegExp(`^Publicar la versión ${version}(?: en WhatsApp)?$`, "u") });
   await dialog.waitFor();
+  // Los avisos (E16) no frenan: la zona «Avisos» y cada texto, y se publica igual.
+  if (warnings.length > 0) await visibleFirst(dialog.getByText("Avisos", { exact: true })).waitFor();
+  for (const text of warnings) await visibleFirst(dialog.getByText(text, { exact: true })).waitFor();
   let release = () => {};
   const held = new Promise((resolve) => { release = resolve; });
   const poll = (url) => new RegExp(`^${escapeRegExp(formsApi)}/${form.id}/publications/[0-9a-f-]{36}$`, "u").test(url.pathname);
@@ -261,7 +273,7 @@ export async function publishForm(page, form, version, { observePublishing = fal
   const { publicationId } = await accepted.json();
   await page.getByText(`Publicamos la versión ${version}.`, { exact: true }).first().waitFor({ timeout: 60_000 });
   await visibleFirst(page.getByText(`Publicado · versión ${version}`, { exact: true })).waitFor();
-  return { publicationId, key };
+  return { publicationId, key, check };
 }
 
 /** Lo que pide la vista oficial a Meta, que acá nunca sale: una página simulada en su lugar. */
@@ -324,20 +336,21 @@ export async function customerWrites(org, text) {
   return turn;
 }
 
-/** La conversación de Clientes de ese teléfono, sin mostrarlo. */
-export async function conversationOf(page, phone) {
-  const list = await assistantApi(page, { route: customerChatsApi });
-  assert.equal(list.status, 200, `Clientes respondió ${list.status}.`);
+/** La conversación de ese teléfono en la bandeja (Clientes, o Internos con `inbox: "internal"`), sin mostrarlo. */
+export async function conversationOf(page, phone, { inbox = "customers" } = {}) {
+  const list = await assistantApi(page, { route: chatsApiOf(inbox) });
+  assert.equal(list.status, 200, `La bandeja respondió ${list.status}.`);
   const conversation = list.body.conversations.items.find((item) => item.displayNumber === phone);
-  assert.ok(conversation, "La conversación del cliente está en Clientes.");
+  assert.ok(conversation, "La conversación de esa persona está en la bandeja.");
   return conversation;
 }
 
-/** El chat por su dirección: su detalle y los formularios que se le pueden mandar, como los lee la pantalla. */
-export async function openChat(page, base, conversationId) {
-  const detailPath = `${customerChatsApi}/${conversationId}`;
+/** El chat por su dirección (en Internos, con `?inbox=internal`): su detalle y los formularios que se le pueden mandar, como los lee la pantalla. */
+export async function openChat(page, base, conversationId, { inbox = "customers" } = {}) {
+  const detailPath = `${chatsApiOf(inbox)}/${conversationId}`;
+  const route = `/org/whatsapp/chats/${conversationId}${inbox === "internal" ? "?inbox=internal" : ""}`;
   const [detail, forms] = await Promise.all([page.waitForResponse(apiResponse("GET", detailPath)),
-    page.waitForResponse(apiResponse("GET", `${detailPath}/forms`)), page.goto(new URL(`/org/whatsapp/chats/${conversationId}`, base).href)]);
+    page.waitForResponse(apiResponse("GET", `${detailPath}/forms`)), page.goto(new URL(route, base).href)]);
   assert.equal(detail.status(), 200, `El chat respondió ${detail.status()}.`);
   assert.equal(forms.status(), 200, `Los formularios del chat respondieron ${forms.status()}.`);
   await chatLog(page).waitFor();
@@ -353,17 +366,16 @@ async function barAction(page, label) {
 }
 
 /** «Tomar» (en el teléfono, en el ⋮): el chat queda de quien tiene la sesión. */
-export async function takeChat(page, conversationId, { phone = false } = {}) {
-  await act(page, apiResponse("POST", `${customerChatsApi}/${conversationId}/take`),
+export async function takeChat(page, conversationId, { phone = false, inbox = "customers" } = {}) {
+  await act(page, apiResponse("POST", `${chatsApiOf(inbox)}/${conversationId}/take`),
     () => phone ? barAction(page, "Tomar") : page.getByRole("button", { name: "Tomar", exact: true }).click(), { status: 200 });
 }
 
 /**
- * «Enviar formulario» (o, con `resend`, el diálogo que ya abrió «Mandar de nuevo»): elige el formulario, espera las opciones
- * de esta persona y manda con el mensaje que propone (202). `expectedMessage` es ese mensaje; `optionsText`, lo que dice de
- * las opciones de un catálogo («3 opciones»).
+ * «Enviar formulario» (en el teléfono, en el ⋮; con `resend`, el diálogo que ya abrió «Mandar de nuevo»): elige el
+ * formulario y espera las opciones de esta persona. Devuelve el diálogo, sin mandar nada.
  */
-export async function sendFormFromChat(page, conversationId, formName, { phone = false, resend = false, expectedMessage, optionsText } = {}) {
+export async function chooseChatForm(page, formName, { phone = false, resend = false } = {}) {
   if (!resend) {
     if (phone) await barAction(page, "Enviar formulario");
     else await visibleFirst(page.getByRole("button", { name: "Enviar formulario", exact: true })).click();
@@ -372,9 +384,19 @@ export async function sendFormFromChat(page, conversationId, formName, { phone =
   await dialog.waitFor();
   await pick(page, dialog, "Formulario", formName);
   await dialog.getByText("Preparando las opciones para esta persona…", { exact: true }).waitFor({ state: "hidden" });
+  return dialog;
+}
+
+/**
+ * «Enviar formulario» (o, con `resend`, el diálogo que ya abrió «Mandar de nuevo»): elige el formulario, espera las opciones
+ * de esta persona y manda con el mensaje que propone (202). `expectedMessage` es ese mensaje; `optionsText`, lo que dice de
+ * las opciones de un catálogo («3 opciones»).
+ */
+export async function sendFormFromChat(page, conversationId, formName, { phone = false, resend = false, expectedMessage, optionsText, inbox = "customers" } = {}) {
+  const dialog = await chooseChatForm(page, formName, { phone, resend });
   if (optionsText) await dialog.getByText(optionsText, { exact: true }).first().waitFor();
   if (expectedMessage) await waitValue(dialog.getByRole("textbox", { name: /^Mensaje que lo acompaña/u }), expectedMessage);
-  await act(page, apiResponse("POST", `${customerChatsApi}/${conversationId}/forms`),
+  await act(page, apiResponse("POST", `${chatsApiOf(inbox)}/${conversationId}/forms`),
     () => dialog.getByRole("button", { name: "Enviar formulario", exact: true }).click(), { status: 202 });
   await dialog.waitFor({ state: "hidden" });
 }

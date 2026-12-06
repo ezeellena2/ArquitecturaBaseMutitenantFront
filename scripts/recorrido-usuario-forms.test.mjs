@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { factorKeeper } from "./platform-factor-real.mjs";
 import {
-  addFields, apiResponse, catalogsApi, catalogsRoute, choosePlaces, csv, enableModule, fieldProviders, fieldTypeLabels, formsDefinitions, formsManualChecks,
+  addFields, apiResponse, catalogsApi, catalogsRoute, choosePlaces, csv, enableModule, fieldProviders, fieldRoleLabels, fieldTypeLabels, formsDefinitions, formsManualChecks,
   formsModuleName, newFieldsNotice, nextPreview, optionText, pastedReasons, presented, providerFields, reviewCounts, runFormsJourney, setOptionFields,
   sourceLabels, titleLimit, titleTooLongNotice, tsv, valueTypeLabels, visitReasons, zoneOptions,
 } from "./recorrido-usuario-forms.mjs";
@@ -32,6 +32,8 @@ test("los textos de los campos que espera el recorrido son los de la app, en esp
   const forms = locale("forms").catalog;
   const enums = locale("enums");
   assert.deepEqual(fieldTypeLabels, enums.FormCatalogFieldType);
+  assert.deepEqual(fieldRoleLabels, enums.FormCatalogFieldRole, "«Papel» de un campo (E16).");
+  assert.equal(forms.fieldsDialog.labels.role, "Papel");
   assert.equal(newFieldsNotice, forms.fieldsDialog.saveToLoadValues);
   const issue = (count) => forms.presentation.issues[`TitleTooLong_${count === 1 ? "one" : "other"}`].replace("{{n}}", String(count)).replace("{{max}}", String(titleLimit));
   assert.equal(titleTooLongNotice(1), issue(1));

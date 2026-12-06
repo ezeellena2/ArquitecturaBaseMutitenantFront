@@ -311,6 +311,8 @@ export const optionText = (name) => name.length > 30 ? `${name.slice(0, 29)}…`
 
 /** Los tipos de un campo como los dice la pieza «Tipo» (enums.json de Formularios, FormCatalogFieldType). */
 export const fieldTypeLabels = { Text: "Texto", WholeNumber: "Número entero", DecimalNumber: "Número con decimales", Date: "Fecha", YesNo: "Sí/No", Catalog: "De un catálogo" };
+/** «Papel» de un campo (FormCatalogFieldRole, E16): «Dato», el de siempre, o «Filtro», que decide qué opciones ve cada persona. */
+export const fieldRoleLabels = { Data: "Dato", Filter: "Filtro" };
 /** Lo que avisa «Listo» de «Campos de …» si hay un campo nuevo (forms:catalog.fieldsDialog.saveToLoadValues). */
 export const newFieldsNotice = "Guardá el catálogo para cargar los valores de los campos nuevos.";
 /** El tope del título de una opción en WhatsApp (36), el del texto de una opción del contrato. */
@@ -349,7 +351,8 @@ export async function openFieldsDialog(page) {
 
 /** Escribe un campo en el modal: nombre (la clave nace de él), tipo, largo, rango, el catálogo buscando en el combo y «Único». */
 async function fillField(page, dialog, field) {
-  assert.ok(field?.name && (!field.type || field.type in fieldTypeLabels), "Un campo con su nombre y un tipo del contrato.");
+  assert.ok(field?.name && (!field.type || field.type in fieldTypeLabels) && (!field.role || field.role in fieldRoleLabels),
+    "Un campo con su nombre, y un tipo y un papel del contrato.");
   await dialog.getByRole("textbox", { name: "Nombre", exact: true }).fill(field.name);
   if (field.type && field.type !== "Text") await pick(page, dialog, "Tipo", fieldTypeLabels[field.type]);
   if (field.length) await dialog.getByRole("textbox", { name: "Largo", exact: true }).fill(field.length);
@@ -363,6 +366,8 @@ async function fillField(page, dialog, field) {
     await page.getByRole("listbox").waitFor({ state: "hidden" });
   }
   if (field.unique) await dialog.getByRole("checkbox", { name: "Único", exact: true }).click();
+  // «Papel», en la pieza (262): un campo nuevo arranca como «Dato».
+  if (field.role && field.role !== "Data") await pick(page, dialog, "Papel", fieldRoleLabels[field.role]);
 }
 
 /**
