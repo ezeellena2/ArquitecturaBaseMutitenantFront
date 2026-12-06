@@ -24,7 +24,7 @@ it.each(["es", "en"])("traduce el catálogo publicado completo y oculta identifi
   const published = Object.keys(es.tools.labels).map((key) => `Tool.${key}`);
   const app = await mount(published.map((key, index) => event(key, "running", `private-${index}`)), language);
   expect(screen.getAllByRole("status")).toHaveLength(published.length);
-  expect(published).toHaveLength(19);
+  expect(published).toHaveLength(20);
   for (const key of published) expect(app.container.textContent).not.toContain(key);
   expect(app.container.textContent).not.toMatch(/private-|tools\.|Consultando información|Looking up information/);
   expect(screen.getByText(language === "es" ? "Consultando tus organizaciones…" : "Looking up your organizations…")).toBeVisible();
@@ -51,4 +51,17 @@ it("claves y estados desconocidos usan texto genérico sin revelar identificador
   const app = await mount([event("private.Tool.payload"), event("__proto__", "failed"), event("Tool.org_users", "private-state" as AssistantToolEventResponse["state"])]);
   expect(screen.getAllByRole("status").map((node) => node.textContent)).toEqual(["Consultando información…", "No se pudo consultar la información.", "Consultando información…"]);
   expect(app.container.textContent).not.toMatch(/private|__proto__|org_users|tools\./);
+});
+
+it.each([
+  ["es", "Armando el reporte…", "Reporte listo", "No se pudo armar el reporte."],
+  ["en", "Building the report…", "Report ready", "Could not build the report."],
+])("muestra el estado del reporte en %s sin el identificador", async (language, running, complete, failed) => {
+  const app = await mount([event("Tool.report", "running", "r1")], language);
+  expect(screen.getByRole("status")).toHaveTextContent(running);
+  app.update([event("Tool.report", "complete", "r1")]);
+  expect(screen.getByRole("status")).toHaveTextContent(complete);
+  app.update([event("Tool.report", "failed", "r1")]);
+  expect(screen.getByRole("status")).toHaveTextContent(failed);
+  expect(app.container.textContent).not.toMatch(/Tool\.report|tools\./);
 });

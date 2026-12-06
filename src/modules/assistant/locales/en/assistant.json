@@ -408,6 +408,11 @@
         "running": "Looking up help…",
         "complete": "Looked up help",
         "failed": "Could not look up help."
+      },
+      "report": {
+        "running": "Building the report…",
+        "complete": "Report ready",
+        "failed": "Could not build the report."
       }
     },
     "companiesAndUsers": "Looked up Companies and Users"

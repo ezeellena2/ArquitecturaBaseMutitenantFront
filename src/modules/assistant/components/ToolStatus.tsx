@@ -24,6 +24,7 @@ const publishedLabels = new Set([
   "Tool.my_organizations",
   "Tool.my_interactions",
   "Tool.help_article",
+  "Tool.report",
 ]);
 
 export function ToolStatus({ turn, pending }: { turn: AssistantTurnState | null; pending: boolean }) {

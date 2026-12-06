@@ -408,6 +408,11 @@
         "running": "Consultando ayuda…",
         "complete": "Consultó ayuda",
         "failed": "No se pudo consultar ayuda."
+      },
+      "report": {
+        "running": "Armando el reporte…",
+        "complete": "Reporte listo",
+        "failed": "No se pudo armar el reporte."
       }
     },
     "companiesAndUsers": "Consultó Empresas y Usuarios"
