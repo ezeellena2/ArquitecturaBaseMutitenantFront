@@ -116,8 +116,10 @@ const decodeXml = (text) => text.replace(/&(?:#x([0-9a-f]+)|#(\d+)|(amp|lt|gt|qu
   hex ? String.fromCodePoint(Number.parseInt(hex, 16)) : decimal ? String.fromCodePoint(Number(decimal))
     : { amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'" }[named.toLowerCase()]);
 const attributes = (tag) => Object.fromEntries([...tag.matchAll(/([\w:]+)="([^"]*)"/gu)].map(([, key, value]) => [key, decodeXml(value)]));
+// Los elementos del libro, de la hoja y de los textos van con prefijo o sin él: ClosedXML (el back) escribe `<x:sheet>`,
+// `<x:row>`, `<x:c>`, `<x:si>`, `<x:t>`; Excel, sin prefijo. Por eso cada patrón acepta `(?:\w+:)?` delante del nombre.
 /** El texto de los `<t>` de un fragmento (un `<si>` con varias corridas o un `<is>`). */
-const runsText = (xml) => [...xml.matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/gu)].map(([, text]) => decodeXml(text)).join("");
+const runsText = (xml) => [...xml.matchAll(/<(?:\w+:)?t(?:\s[^>]*)?>([\s\S]*?)<\/(?:\w+:)?t>/gu)].map(([, text]) => decodeXml(text)).join("");
 const columnIndex = (reference) => [...reference.replace(/\d+$/u, "")].reduce((total, letter) => total * 26 + letter.charCodeAt(0) - 64, 0) - 1;
 const partText = (parts, name) => {
   const part = parts.get(name);
@@ -154,20 +156,21 @@ export function readXlsx(bytes) {
   const parts = unzip(bytes);
   const problems = xlsxProblems(parts);
   assert.deepEqual(problems, [], "El paquete del .xlsx está entero.");
-  const [, sheetTag] = partText(parts, "xl/workbook.xml").match(/<sheet\b([^>]*)\/?>/u) ?? [];
+  const [, sheetTag] = partText(parts, "xl/workbook.xml").match(/<(?:\w+:)?sheet\b([^>]*)\/?>/u) ?? [];
   assert.ok(sheetTag, "El libro tiene una hoja.");
   const sheet = attributes(sheetTag);
   const relation = [...partText(parts, "xl/_rels/workbook.xml.rels").matchAll(/<Relationship\b([^>]*)\/?>/gu)]
     .map(([, tag]) => attributes(tag)).find((item) => item.Id === sheet["r:id"]);
   assert.ok(relation, "La hoja tiene su relación en el libro.");
   const shared = parts.has("xl/sharedStrings.xml")
-    ? [...partText(parts, "xl/sharedStrings.xml").matchAll(/<si>([\s\S]*?)<\/si>|<si\/>/gu)].map(([, body]) => runsText(body ?? "")) : [];
+    ? [...partText(parts, "xl/sharedStrings.xml").matchAll(/<(?:\w+:)?si>([\s\S]*?)<\/(?:\w+:)?si>|<(?:\w+:)?si\/>/gu)].map(([, body]) => runsText(body ?? "")) : [];
   const rows = [];
-  for (const [, rowTag, rowBody = ""] of partText(parts, resolvePart("xl", relation.Target)).matchAll(/<row\b([^>]*?)(?:\/>|>([\s\S]*?)<\/row>)/gu)) {
+  const sheetXml = partText(parts, resolvePart("xl", relation.Target));
+  for (const [, rowTag, rowBody = ""] of sheetXml.matchAll(/<(?:\w+:)?row\b([^>]*?)(?:\/>|>([\s\S]*?)<\/(?:\w+:)?row>)/gu)) {
     const row = [];
-    for (const [, cellTag, cellBody = ""] of rowBody.matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/gu)) {
+    for (const [, cellTag, cellBody = ""] of rowBody.matchAll(/<(?:\w+:)?c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/(?:\w+:)?c>)/gu)) {
       const { r, t } = attributes(cellTag);
-      const raw = cellBody.match(/<v>([\s\S]*?)<\/v>/u)?.[1];
+      const raw = cellBody.match(/<(?:\w+:)?v>([\s\S]*?)<\/(?:\w+:)?v>/u)?.[1];
       const text = t === "s" ? shared[Number(raw)] ?? "" : t === "inlineStr" ? runsText(cellBody) : raw === undefined ? "" : decodeXml(raw);
       row[r ? columnIndex(r) : row.length] = text;
     }

@@ -119,6 +119,20 @@ test("el .xlsx se lee del directorio central: textos compartidos y en línea, en
   assert.equal(unzip(zipOf(workbookParts())).get("_rels/.rels").toString("utf8").includes("xl/workbook.xml"), true, "Una parte guardada sin comprimir.");
 });
 
+test("el .xlsx de ClosedXML, con el prefijo «x:» en el libro, la hoja y los textos, se lee igual que el de Excel", () => {
+  // Así cortó RES-01 en el E2E de la verificación de la E15 (2026-12-05): «El libro tiene una hoja», porque el back escribe
+  // con ClosedXML `<x:sheet>`, `<x:row>`, `<x:c>`, `<x:v>`, `<x:si>` y `<x:t>`, y el lector buscaba los nombres sin prefijo.
+  // Los tipos de contenido y las relaciones del paquete van sin prefijo también en ClosedXML.
+  const closedXml = workbookParts().map(([name, text, options]) => [name, /^xl\/(?:workbook\.xml|sharedStrings\.xml|worksheets\/)/u.test(name)
+    ? `﻿${text.replace(/<(\/?)(?![?!])/gu, "<$1x:")}` : text, options]);
+  assert.match(closedXml.find(([name]) => name === "xl/workbook.xml")[1], /<x:sheets><x:sheet name="Respuestas"/u);
+  assert.match(closedXml.find(([name]) => name === "xl/worksheets/sheet1.xml")[1], /<x:row r="1" spans="1:4"><x:c r="A1" t="s"><x:v>0<\/x:v><\/x:c>/u);
+  const sheet = readXlsx(zipOf(closedXml));
+  assert.equal(sheet.name, "Respuestas");
+  assert.deepEqual(sheet.rows, readXlsx(zipOf(workbookParts())).rows);
+  assert.equal(sheetRecords(sheet)["REP-000001"].Fallas, "Ruido; Pérdida de agua");
+});
+
 test("un .xlsx al que le falta una parte o una relación no se da por bueno", () => {
   assert.deepEqual(xlsxProblems(unzip(zipOf(workbookParts()))), []);
   const withoutSheet = workbookParts().filter(([name]) => name !== "xl/worksheets/sheet1.xml");
