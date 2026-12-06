@@ -7,8 +7,9 @@ import { deflateRawSync } from "node:zlib";
 import { chromium } from "playwright";
 import { formulariosPhones, questionTypeLabels } from "./recorrido-usuario-formularios.mjs";
 import {
-  chosen, customerProfileName, expectEmptyAnswer, faultOptions, partsAnswers, partsForm, partsProviders, providersCatalogName, readXlsx, respuestasDefinitions,
-  respuestasManualChecks, respuestasPhones, respuestasSteps, rowsByNumber, runRespuestasJourney, sheetRecords, unzip, xlsxProblems,
+  backToRecords, chosen, customerProfileName, expectEmptyAnswer, faultOptions, partsAnswers, partsForm, partsProviders, providersCatalogName, readXlsx, respuestasDefinitions,
+  recordsRoute, respuestasManualChecks, respuestasPhones, respuestasSteps, rowsByNumber, runRespuestasJourney, sheetRecords, unzip,
+  xlsxProblems,
 } from "./recorrido-usuario-respuestas.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -204,4 +205,40 @@ test("«Revisar las respuestas» espera «Sin respuesta» solo en la celda de la
   assert.match(review, /celda de «Observaciones» dice «Sin respuesta»/u);
   assert.match(review, /deja vacío el control de «Observaciones»/u);
   assert.doesNotMatch(review, /muestra «Sin respuesta»/u);
+});
+
+test("«Volver a las respuestas» en la misma pestaña no espera otra búsqueda; en otra pestaña devuelve la que hace", async () => {
+  // Así cortó RES-01 en la verificación de la E15 (2026-12-05): la planilla volvió bien con lo que ya tenía, sin buscar otra
+  // vez, y el paso esperó 30 s un POST /search que no iba a llegar.
+  const form = { id: "f1" };
+  const origin = "http://respuestas.localhost";
+  const planilla = `${origin}${recordsRoute(form.id)}`;
+  const record = `${planilla}/r1`;
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const page = await browser.newPage();
+    let searchOnLoad = false;
+    await page.route(`${origin}/**`, (route) => {
+      const { pathname } = new URL(route.request().url());
+      if (pathname.endsWith("/search")) return route.fulfill({ json: { items: [{ displayNumber: "REP-000001" }] } });
+      if (pathname === recordsRoute(form.id)) {
+        const search = searchOnLoad
+          ? `<script>fetch("/api/organization/forms/${form.id}/records/search", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ sortFieldId: "q1" }) });</script>`
+          : "";
+        return route.fulfill({ contentType: "text/html", body: `<main><h1>Respuestas</h1>${search}</main>` });
+      }
+      return route.fulfill({ contentType: "text/html", body: `<main><a href="${recordsRoute(form.id)}">Volver a las respuestas</a></main>` });
+    });
+    await page.goto(record);
+    const started = Date.now();
+    assert.equal(await backToRecords(page, form), undefined);
+    assert.equal(page.url(), planilla);
+    assert.ok(Date.now() - started < 10_000, "Vuelve sin esperar una búsqueda que no llega.");
+
+    searchOnLoad = true;
+    await page.goto(record);
+    const back = await backToRecords(page, form, { search: true });
+    assert.equal(back.request.sortFieldId, "q1");
+    assert.deepEqual(back.body.items.map((row) => row.displayNumber), ["REP-000001"]);
+  } finally { await browser.close(); }
 });

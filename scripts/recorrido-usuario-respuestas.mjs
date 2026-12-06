@@ -307,10 +307,18 @@ export async function openRecord(page, number, { phone = false, full = false } =
   return { scope: page, position: await fullRecord(page, number) };
 }
 
-/** «Volver a las respuestas» de la pantalla completa (la flecha de la barra en el teléfono): la búsqueda de la planilla. */
-export function backToRecords(page, form) {
-  return searchAfter(page, form.id, () => visibleFirst(page.getByRole("link", { name: "Volver a las respuestas", exact: true })
-    .or(page.getByRole("button", { name: "Volver a las respuestas", exact: true }))).click());
+/**
+ * «Volver a las respuestas» de la pantalla completa (la flecha de la barra en el teléfono). En la misma pestaña, la planilla
+ * vuelve con lo que ya tenía y no busca otra vez mientras sus datos siguen frescos: se espera su dirección. Con `search`
+ * (otra pestaña, que no la tenía), espera y devuelve la búsqueda.
+ */
+export async function backToRecords(page, form, { search = false } = {}) {
+  const back = () => visibleFirst(page.getByRole("link", { name: "Volver a las respuestas", exact: true })
+    .or(page.getByRole("button", { name: "Volver a las respuestas", exact: true }))).click();
+  if (search) return searchAfter(page, form.id, back);
+  await back();
+  await page.waitForURL((url) => url.pathname === recordsRoute(form.id));
+  return undefined;
 }
 
 /**
@@ -622,7 +630,7 @@ export function respuestasSteps(ctx, { scenario = `walkthrough-e15-${ctx.width}`
         assert.ok(!request.filters?.conditions?.length, "En otra pestaña, sin los filtros privados.");
         assert.equal(request.sortFieldId, questions.Cantidad.fieldId, "El orden viaja en el enlace.");
         assert.equal(await fullRecord(other, "REP-000004"), "1 de 4", "Entre las cuatro, sin el filtro.");
-        const back = await backToRecords(other, current);
+        const back = await backToRecords(other, current, { search: true });
         assert.equal(back.request.sortFieldId, questions.Cantidad.fieldId, "La planilla vuelve con el mismo orden.");
         assert.ok(!back.request.filters?.conditions?.length, "Y sin el filtro.");
         assert.deepEqual(back.body.items.map((row) => row.displayNumber), ["REP-000004", "REP-000003", "REP-000001", "REP-000002"]);
