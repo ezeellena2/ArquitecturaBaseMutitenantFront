@@ -8,6 +8,10 @@ import type {
   FormCatalogFilterCountsResponse,
   FormCatalogImportMode,
   FormCatalogImportPreviewResponse,
+  FormCatalogOfferMaximumsRequest,
+  FormCatalogOfferMaximumsResponse,
+  FormCatalogOfferPreviewRequest,
+  FormCatalogOfferPreviewResponse,
   FormCatalogPreviewRequest,
   FormCatalogPreviewResponse,
   FormCatalogReference,
@@ -49,6 +53,13 @@ export const membersSourceQueryKey = [...catalogsQueryRoot, "sources", "members"
 export const catalogPreviewQueryKey = (request: FormCatalogPreviewRequest) => [...catalogsQueryRoot, "preview", request] as const;
 /** Lo guardado ahora cuando guardar dio un 409: una lectura por cada revisión (`round`), aparte de la ficha que se edita. */
 export const catalogConflictQueryKey = (id: string, round: number, query: CatalogItemsQuery) => [...catalogsQueryRoot, "conflict", id, round, query] as const;
+/**
+ * «Como si lo recibiera» y el máximo por persona de una pregunta con filtros sin guardar (E16), por catálogo y pedido. También
+ * dependen de los datos de las personas y sus valores: una escritura de esos invalida esta raíz junto con la suya.
+ */
+export const catalogOffersQueryRoot = [...catalogsQueryRoot, "offers"] as const;
+export const catalogOfferPreviewQueryKey = (id: string, request: FormCatalogOfferPreviewRequest) => [...catalogOffersQueryRoot, "previews", id, request] as const;
+export const catalogOfferMaximumsQueryKey = (id: string, request: FormCatalogOfferMaximumsRequest) => [...catalogOffersQueryRoot, "maximums", id, request] as const;
 /** Las opciones guardadas que toca una propuesta del asistente, por la propuesta. */
 export const catalogProposalTargetsQueryKey = (id: string, proposalId: string) => [...catalogsQueryRoot, "proposal-targets", id, proposalId] as const;
 
@@ -139,6 +150,19 @@ export function fetchMembersSource(signal?: AbortSignal): Promise<FormCatalogSou
 /** La vista previa de unos filtros sin guardar: solo lee. */
 export function previewCatalog(request: FormCatalogPreviewRequest, signal?: AbortSignal): Promise<FormCatalogPreviewResponse> {
   return api.post(`${base}/previews`, request, { signal });
+}
+
+/**
+ * «Como si lo recibiera» (E16): el estado (`Ready`, `RecipientDataMissing` con el dato que falta o `FilterUnavailable`), el
+ * total exacto y hasta 20 opciones con la presentación de la pregunta, para la persona de ejemplo. Solo lee.
+ */
+export function previewCatalogOffer(id: string, request: FormCatalogOfferPreviewRequest, signal?: AbortSignal): Promise<FormCatalogOfferPreviewResponse> {
+  return api.post(`${catalogPath(id)}/offer-previews`, request, { signal });
+}
+
+/** El máximo de opciones por persona con esos filtros, el tope de WhatsApp y cuántas personas no tienen cada dato (E16). Solo lee. */
+export function fetchCatalogOfferMaximums(id: string, request: FormCatalogOfferMaximumsRequest, signal?: AbortSignal): Promise<FormCatalogOfferMaximumsResponse> {
+  return api.post(`${catalogPath(id)}/offer-maximums`, request, { signal });
 }
 
 function lookup<T, TPage extends PagedResource<T> = PagedResource<T>>(path: string, key: string, id: (item: T) => string): ResourceOptions<T, TPage> {
