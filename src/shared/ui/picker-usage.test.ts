@@ -13,6 +13,7 @@ const twoViews = new Map([
   ["modules/whatsapp/bot/components/BotScreen.tsx", "«Configuración | Recorrido»: dos vistas del mismo bot"],
   ["modules/whatsapp/chats/components/ChatsWorkspace.tsx", "«Clientes | Internos»: dos vistas de la bandeja (tablero Criterio-Elegir)"],
   ["modules/forms/components/catalog/CatalogPreviewPhone.tsx", "«Una opción | Varias»: dos vistas de la misma vista previa de un catálogo (FRM-Catalogo)"],
+  ["modules/forms/components/records/FormDashboard.tsx", "«Día | Semana | Mes»: vistas del mismo tablero, agrupado por período (FRM-Tablero, spec E15)"],
 ]);
 
 // Las vistas previas que imitan WhatsApp: sus radios dibujan cómo se ve la lista en el teléfono de quien la recibe, no eligen

@@ -227,28 +227,47 @@ describe("El tablero de respuestas (E15 · F8)", () => {
     expect(breakdown(card("Quién cargó"))).toEqual(["Cliente3 · 50%", "Persona sin información2 · 33%", "Rosa Díaz1 · 17%", "Otras2 · 8%"]);
   });
 
+  it("la cantidad y el porcentaje de un reparto quedan en un renglón, con las barras de todas las filas del mismo largo", async () => {
+    respondents = [person("Contact", "Rosa Díaz", 15, 0.6522), person("Member", "Martín Paz", 128, 0.3478)];
+    const { user } = mountForms(reader, dashboardPath);
+    await screen.findByRole("region", { name: "Cuántas llegaron, por día" });
+    const respondentsCard = card("Quién cargó");
+    expect(breakdown(respondentsCard)).toEqual(["Rosa Díaz15 · 65,22%", "Martín Paz128 · 34,78%", "Otras2 · 8%"]);
+
+    // La columna de la cifra es de la lista, no de cada fila: mide lo que pide la más ancha y nunca menos que la del tablero.
+    const list = respondentsCard.querySelector("[data-slot='dashboard-breakdown']")!;
+    expect(list).toHaveClass("grid", "grid-cols-[minmax(7.5rem,0.9fr)_minmax(0,1.4fr)_minmax(5.25rem,max-content)]");
+    for (const item of within(respondentsCard).getAllByRole("listitem")) expect(item).toHaveClass("col-span-full", "grid-cols-subgrid");
+    const figure = within(respondentsCard).getAllByRole("listitem")[0]!.querySelector("[data-slot='dashboard-breakdown-figure']")!;
+    expect([...figure.children].map((part) => [part.textContent, part.className])).toEqual([["15", "whitespace-nowrap"], ["65,22%", "whitespace-nowrap"]]);
+
+    // En la tabla, la columna del porcentaje deja «100,00%» en un renglón.
+    await cardAction(user, "Quién cargó", "Ver como tabla");
+    const share = within(within(card("Quién cargó")).getByRole("table")).getByRole("columnheader", { name: /%/ });
+    expect(share.style.width).toBe("6rem");
+  });
+
   it("agrupa por semana y por mes: la marca lleva el primer día y el cartel, el rango (205)", async () => {
     const { user } = mountForms(reader, dashboardPath);
     await screen.findByRole("region", { name: "Cuántas llegaron, por día" });
-    // 262: tres períodos para elegir van en la pieza para elegir, con su botón en la barra de filtros, como «Ordenar por».
-    const groupBy = within(screen.getByRole("search")).getByRole("button", { name: "Agrupar por: Día" });
-    expect(groupBy).toHaveAttribute("aria-haspopup", "listbox");
-
-    await user.click(groupBy);
-    const list = await screen.findByRole("listbox", { name: "Agrupar por" });
-    expect(within(list).getAllByRole("option").map((option) => option.textContent)).toEqual(["Día", "Semana", "Mes"]);
-    expect(within(list).getByRole("option", { name: "Día" })).toHaveAttribute("aria-selected", "true");
+    // «Día | Semana | Mes» son vistas del mismo tablero: el segmentado de FRM-Tablero, en la barra de filtros (spec E15).
+    const groupBy = within(screen.getByRole("search")).getByRole("group", { name: "Agrupar por" });
+    expect(within(groupBy).getAllByRole("button").map((button) => button.textContent)).toEqual(["Día", "Semana", "Mes"]);
+    expect(within(groupBy).getByRole("button", { name: "Día" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.queryByRole("button", { name: /^Agrupar por/ })).not.toBeInTheDocument();
+    // No se encoge en la barra ni parte «Semana» en dos renglones (la verificación de la E15 lo vio así a 1440).
+    expect(groupBy.parentElement).toHaveClass("w-max", "min-w-48", "shrink-0");
     expect(await axe(document.body)).toHaveNoViolations();
-    await user.click(within(list).getByRole("option", { name: "Semana" }));
+    await user.click(within(groupBy).getByRole("button", { name: "Semana" }));
     const weekly = await screen.findByRole("region", { name: "Cuántas llegaron, por semana" });
     expect(requests.at(-1)).toEqual({ period: "Week" });
-    expect(screen.getByRole("button", { name: "Agrupar por: Semana" })).toBeVisible();
+    expect(within(groupBy).getByRole("button", { name: "Semana" })).toHaveAttribute("aria-pressed", "true");
+    expect(within(groupBy).getByRole("button", { name: "Día" })).toHaveAttribute("aria-pressed", "false");
     expect(within(weekly).getAllByRole("listitem")[0]).toHaveAccessibleName("21/09/2026 – 27/09/2026 · 3 respuestas");
     expect(marks(weekly)).toEqual(["21/09/2026", "28/09/2026", "05/10/2026", "12/10/2026"]);
     expect(card("Monto estimado, por semana")).toBeVisible();
 
-    await user.click(screen.getByRole("button", { name: "Agrupar por: Semana" }));
-    await user.click(within(await screen.findByRole("listbox", { name: "Agrupar por" })).getByRole("option", { name: "Mes" }));
+    await user.click(within(groupBy).getByRole("button", { name: "Mes" }));
     const monthly = await screen.findByRole("region", { name: "Cuántas llegaron, por mes" });
     expect(within(monthly).getAllByRole("listitem")[0]).toHaveAccessibleName("01/09/2026 – 30/09/2026 · 4 respuestas");
     expect(marks(monthly)).toEqual(["01/09/2026", "01/10/2026"]);
@@ -431,7 +450,7 @@ describe("El tablero de respuestas (E15 · F8)", () => {
       const { container, user } = mountForms(reader, dashboardPath);
       const received = await screen.findByRole("region", { name: "Cuántas llegaron, por día" });
       expect(screen.getByText("24 respuestas")).toBeVisible();
-      expect(screen.getByRole("button", { name: "Agrupar por: Día" })).toBeVisible();
+      expect(screen.getByRole("group", { name: "Agrupar por" })).toBeVisible();
       expect(screen.queryByRole("region", { name: "Fallas" })).not.toBeInTheDocument();
       const shown = marks(received);
       expect(shown[0]).toBe("26/09/2026");
@@ -445,11 +464,11 @@ describe("El tablero de respuestas (E15 · F8)", () => {
       expect(await screen.findByRole("region", { name: "Fallas" })).toBeVisible();
       await waitFor(() => expect(saves.at(-1)).toEqual({ hiddenCards: [], countBy: {} }));
 
-      // La lista de períodos ocupa la pantalla, con su nombre arriba.
-      await user.click(screen.getByRole("button", { name: "Agrupar por: Día" }));
-      const periods = await screen.findByRole("dialog", { name: "Agrupar por" });
-      expect(await axe(periods)).toHaveNoViolations();
-      await user.click(within(periods).getByRole("option", { name: "Mes" }));
+      // El segmentado va arriba, a todo el ancho (M-FRM-Tablero), y cambia el período sin abrir otra pantalla.
+      const periods = screen.getByRole("group", { name: "Agrupar por" });
+      expect(periods).toHaveClass("w-full");
+      await user.click(within(periods).getByRole("button", { name: "Mes" }));
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
       expect(await screen.findByRole("region", { name: "Cuántas llegaron, por mes" })).toBeVisible();
       expect(requests.at(-1)).toEqual({ period: "Month" });
     } finally {

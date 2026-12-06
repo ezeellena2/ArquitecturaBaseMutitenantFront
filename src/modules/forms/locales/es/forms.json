@@ -143,7 +143,6 @@
     "addChart": "Agregar gráfico",
     "reset": "Volver al automático",
     "groupBy": "Agrupar por",
-    "groupByValue": "Agrupar por: {{period}}",
     "periods": {
       "Day": "Día",
       "Week": "Semana",

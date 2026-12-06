@@ -18,8 +18,8 @@ import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { NumberText } from "@/shared/ui/format/NumberText";
 import { PercentText } from "@/shared/ui/format/PercentText";
 import { loadingBlock } from "@/shared/ui/PageLoading";
-import { Picker } from "@/shared/ui/Picker";
 import { ActionMenuItem, PhoneActionsSheet, RowActions, type RowAction } from "@/shared/ui/RowActions";
+import { SegmentedControl } from "@/shared/ui/SegmentedControl";
 import { toastError } from "@/shared/ui/sonner";
 import { Surface } from "@/shared/ui/Surface";
 import { sortRows } from "@/shared/ui/tableSort";
@@ -252,31 +252,39 @@ function BarChart({ label, period, bars, wide, kind }: {
   );
 }
 
-/** El reparto de una tarjeta (FRM-Tablero, .tb-hor): el nombre, la barra con la parte del back y «14 · 64%». */
+/**
+ * El reparto de una tarjeta (FRM-Tablero, .tb-hor): el nombre, la barra con la parte del back y «14 · 64%». Las filas comparten
+ * las columnas de la lista (subgrid): la de la cifra mide lo que pide la más ancha, nunca menos que la del tablero, así «14 ·
+ * 65,22%» queda en un renglón y las barras de todas las filas miden lo mismo; cada parte de la cifra no se corta por dentro.
+ */
 function BreakdownBars({ rows, counted }: { rows: readonly BreakdownRow[]; counted: FormDashboardNumberCardResponse | null }) {
   const { t } = useTranslation("forms");
   const format = useFormat();
   // Una pregunta opcional que nadie contestó con estos filtros no tiene filas.
   if (rows.length === 0) return <p className="text-[0.8125rem] text-[var(--t3)]">{t("forms:records.unanswered")}</p>;
   return (
-    <ul className="flex flex-col gap-2.5">
+    <ul
+      data-slot="dashboard-breakdown"
+      className={cn(
+        "grid gap-x-3 gap-y-2.5 text-[0.8125rem]",
+        counted
+          ? "grid-cols-[minmax(7.5rem,0.9fr)_minmax(0,1.4fr)_minmax(9rem,max-content)]"
+          : "grid-cols-[minmax(7.5rem,0.9fr)_minmax(0,1.4fr)_minmax(5.25rem,max-content)]",
+      )}
+    >
       {rows.map((row) => (
-        <li
-          key={row.key}
-          className={cn(
-            "grid items-center gap-3 text-[0.8125rem]",
-            counted ? "grid-cols-[minmax(7.5rem,0.9fr)_minmax(0,1.4fr)_9rem]" : "grid-cols-[minmax(7.5rem,0.9fr)_minmax(0,1.4fr)_5.25rem]",
-          )}
-        >
+        <li key={row.key} className="col-span-full grid grid-cols-subgrid items-center">
           <span className={cn("min-w-0 [overflow-wrap:anywhere]", row.others ? "text-[var(--t2)]" : "text-[var(--t1)]")}>{row.label}</span>
           <span aria-hidden="true" className="h-2.5 overflow-hidden rounded-[0.3125rem] bg-[var(--s3)]">
             <i className="block h-full rounded-[0.3125rem] bg-[var(--marca)]" style={{ width: `${Math.min(1, row.share ?? 0) * 100}%` }} />
           </span>
-          <span className="text-right text-[var(--t2)] tabular-nums">
-            {counted
-              ? row.sum !== null ? formatQuestionNumber(format, row.sum, counted.decimals) : <EmptyValue />
-              : <NumberText value={row.count} />}
-            {row.share != null ? <>{" · "}<PercentText value={row.share} /></> : null}
+          <span data-slot="dashboard-breakdown-figure" className="text-right text-[var(--t2)] tabular-nums">
+            <span className="whitespace-nowrap">
+              {counted
+                ? row.sum !== null ? formatQuestionNumber(format, row.sum, counted.decimals) : <EmptyValue />
+                : <NumberText value={row.count} />}
+            </span>
+            {row.share != null ? <>{" · "}<span className="whitespace-nowrap"><PercentText value={row.share} /></span></> : null}
           </span>
         </li>
       ))}
@@ -317,7 +325,8 @@ function BreakdownTable({ rows, counted, person }: {
         : <NumberText value={row.count} />,
       sortValue: (row) => (counted ? (row.sum !== null ? Number(row.sum) : null) : row.count),
     },
-    { id: "share", header: t("forms:dashboard.table.share"), type: "percent", mobile: "status", sortable: true, width: "4.5rem", value: (row) => row.share },
+    // A 6rem, «100,00%» entra en un renglón con el margen de la última columna; a 4.5rem se partía por la coma.
+    { id: "share", header: t("forms:dashboard.table.share"), type: "percent", mobile: "status", sortable: true, width: "6rem", value: (row) => row.share },
   ];
   const sorted = [...sortRows(rows.filter((row) => !row.others), columns, sort), ...rows.filter((row) => row.others)];
   return (
@@ -498,21 +507,18 @@ export function FormDashboard({ formId, filters, filtered, onClearFilters, toolb
   const emptyForm = empty && !stale && !filtered;
   const noMatch = empty && !stale && filtered;
 
-  // 262: «Día | Semana | Mes» son tres períodos para elegir, no dos vistas de lo mismo: van en la pieza para elegir, aunque
-  // FRM-Tablero y M-FRM-Tablero los dibujen segmentados. En la barra de filtros, el botón dice lo elegido, como «Ordenar
-  // por»; en el teléfono, a todo el ancho.
+  // «Día | Semana | Mes» son vistas del mismo tablero y quedan en el segmentado, como lo dibujan FRM-Tablero y M-FRM-Tablero
+  // (la spec de la E15 las deja afuera de la 262, en `twoViews` de picker-usage.test.ts).
   const groupBy = (
-    <Picker
-      trigger="button"
-      label={t("forms:dashboard.groupBy")}
-      triggerLabel={t("forms:dashboard.groupByValue", { period: t(`forms:dashboard.periods.${period}`) })}
-      value={period}
-      options={periods.map((key) => ({ value: key, label: t(`forms:dashboard.periods.${key}`) }))}
-      onChange={(next) => {
-        const chosen = periods.find((key) => key === next);
-        if (chosen && chosen !== period) setPeriod(chosen);
-      }}
-      className={phone ? "h-11 w-full justify-between rounded-[0.625rem] border-[var(--borde2)] px-3.5 text-[0.875rem] text-[var(--t1)]" : undefined}
+    <SegmentedControl
+      aria-label={t("forms:dashboard.groupBy")}
+      fullWidth
+      options={periods.map((key) => ({
+        key,
+        label: t(`forms:dashboard.periods.${key}`),
+        pressed: period === key,
+        onSelect: () => setPeriod(key),
+      }))}
     />
   );
 
@@ -622,7 +628,9 @@ export function FormDashboard({ formId, filters, filtered, onClearFilters, toolb
   const content = (
     <div className="flex flex-col gap-3 md:gap-3.5">
       {phone && ready && !emptyForm && !noMatch ? groupBy : null}
-      {toolbar(!phone ? groupBy : undefined)}
+      {/* En la barra no se encoge (`.tb-seg` del tablero: 192 y flex-shrink 0) y crece a lo que pide «Semana», que con el margen
+          de cada botón no entra en un tercio de 192: las tres partes iguales y cada nombre en un renglón. */}
+      {toolbar(!phone ? <div data-slot="dashboard-group-by" className="w-max min-w-48 shrink-0">{groupBy}</div> : undefined)}
       {body}
       {phoneAdd}
     </div>
