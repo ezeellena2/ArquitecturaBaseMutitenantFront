@@ -740,7 +740,7 @@ describe("Enviar formulario con filtros por destinatario (E16 · F6)", () => {
     const submit = () => within(dialog).getByRole("button", { name: "Enviar formulario" });
 
     const expected: readonly [string, string][] = [
-      ["Visita a cliente", "A Tomás Acosta le falta «Zona». Cargala en Datos de las personas."],
+      ["Visita a cliente", "A Tomás Acosta le falta el dato «Zona». Cargalo en Datos de las personas."],
       ["Filtro caído", "El filtro dejó de funcionar. Avisale a quien administra los formularios."],
     ];
     for (const [formName, text] of expected) {
@@ -792,7 +792,7 @@ describe("Enviar formulario con filtros por destinatario (E16 · F6)", () => {
     const submit = () => within(dialog).getByRole("button", { name: "Enviar formulario" });
     await user.click(submit());
 
-    const text = "A Tomás Acosta le falta «Zona». Cargala en Datos de las personas.";
+    const text = "A Tomás Acosta le falta el dato «Zona». Cargalo en Datos de las personas.";
     expect(await within(dialog).findByText(text, { selector: ":not([hidden])" })).toBeVisible();
     expect(submit()).toHaveAttribute("aria-disabled", "true");
     await user.click(submit());
