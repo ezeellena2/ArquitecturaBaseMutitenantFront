@@ -135,6 +135,7 @@ El árbol ubica responsabilidades. Solo enumera archivos que sirven como modelo 
     │   │   ├── api/
     │   │   ├── components/
     │   │   │   ├── catalog/  el editor de un catálogo: opciones, importar, filtros y vista previa
+    │   │   │   ├── personData/  «Datos de las personas» (E16): las columnas de sus tablas y el diálogo del dato
     │   │   │   └── records/  las respuestas (E15): tablero, filtros, vista rápida, ficha, carga y exportación
     │   │   ├── hooks/
     │   │   ├── lib/
@@ -142,6 +143,7 @@ El árbol ubica responsabilidades. Solo enumera archivos que sirven como modelo 
     │   │   │   ├── en/
     │   │   │   └── es/
     │   │   ├── pages/
+    │   │   ├── tabs/  la pestaña «Datos» que el registro suma a la ficha de un usuario (E16)
     │   │   └── test/
     │   └── whatsapp/  una carpeta por área, cada una con su routes.ts; registration.ts las compone
     │       ├── api/  alias del schema (types.ts) y el contador del menú (CC09)
