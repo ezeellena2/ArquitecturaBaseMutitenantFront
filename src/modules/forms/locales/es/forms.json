@@ -3,7 +3,8 @@
   "nav": {
     "management": "Gestión de formularios",
     "forms": "Formularios",
-    "catalogs": "Catálogos"
+    "catalogs": "Catálogos",
+    "personData": "Datos de las personas"
   },
   "forms": {
     "new": "Nuevo formulario",
@@ -1109,6 +1110,65 @@
       "withPart": "«{{field}}» · {{part}}: {{message}}",
       "plain": "«{{field}}»: {{message}}",
       "review": "Revisar"
+    }
+  },
+  "personData": {
+    "title": "Datos de las personas",
+    "data": "Datos",
+    "dataHelp": "Los datos que tiene cada persona eligen de un catálogo o son un texto. Los valores se cargan en la ficha del usuario.",
+    "dataFilters": "Ordenar los datos",
+    "add": "Agregar dato",
+    "full": "Llegó a {{max}} datos, el máximo de una organización.",
+    "empty": "Todavía no hay datos.",
+    "loadError": "No pudimos cargar los datos.",
+    "people": "Personas",
+    "peopleFilters": "Buscar y ordenar personas",
+    "searchPeople": "Buscar personas",
+    "peopleCount_one": "{{n}} persona",
+    "peopleCount_other": "{{n}} personas",
+    "missing": "{{n}} sin {{name}}",
+    "peopleEmpty": "No hay personas para mostrar.",
+    "peopleLoadError": "No pudimos cargar las personas.",
+    "needsUsersRead": "Para ver las personas necesitás «Ver usuarios».",
+    "columns": {
+      "name": "Dato",
+      "key": "Clave",
+      "type": "Tipo",
+      "catalog": "Catálogo",
+      "usedBy": "Lo usan",
+      "status": "Estado",
+      "actions": "Acciones",
+      "person": "Persona"
+    },
+    "usedByCount_one": "{{n}} formulario",
+    "usedByCount_other": "{{n}} formularios",
+    "usedByMore": "{{names}} y {{n}} más",
+    "rowActions": "Acciones de {{name}}",
+    "edit": "Editar",
+    "dialog": {
+      "addTitle": "Agregar dato",
+      "editTitle": "Editar dato",
+      "name": "Nombre",
+      "namePlaceholder": "Nombre del dato",
+      "nameRequired": "Escribí el nombre del dato.",
+      "key": "Clave",
+      "keyPlaceholder": "clave",
+      "keyHelp": "No cambia después de guardar.",
+      "keyLocked": "No cambia: el dato ya está guardado",
+      "keyRequired": "Escribí la clave.",
+      "keyStart": "Tiene que empezar con una letra.",
+      "type": "Tipo",
+      "catalog": "Catálogo",
+      "catalogRequired": "Elegí un catálogo.",
+      "active": "Dato activo",
+      "confirmRemoval_one": "Sí, cambiar el dato y borrar los valores de {{n}} persona",
+      "confirmRemoval_other": "Sí, cambiar el dato y borrar los valores de {{n}} personas",
+      "inUse": "Se usa en estos formularios. Mientras se use, no se puede cambiar su tipo o catálogo ni darlo de baja.",
+      "inUseMore_one": "Y {{n}} más",
+      "inUseMore_other": "Y {{n}} más",
+      "inUseUnnamed_one": "Se usa en {{n}} formulario. Mientras se use, no se puede cambiar su tipo o catálogo ni darlo de baja.",
+      "inUseUnnamed_other": "Se usa en {{n}} formularios. Mientras se use, no se puede cambiar su tipo o catálogo ni darlo de baja.",
+      "save": "Guardar"
     }
   }
 }

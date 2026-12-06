@@ -5,7 +5,11 @@ import { useFormat } from "@/shared/format/useFormat";
 import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
 import { Picker } from "@/shared/ui/Picker";
 import { catalogsQueryRoot, fetchCatalogs, type CatalogsQuery } from "../../api/catalogs";
-import type { FormCatalogRow, FormCatalogSourceFilter, FormCatalogStatusFilter } from "../../api/types";
+import type { FormCatalogRow, FormCatalogSourceFilter, FormCatalogStatusFilter, FormPersonDataCatalogRow } from "../../api/types";
+
+/** Un catálogo de la lista: el de `GET /catalogs`, o el de una fuente propia, como `GET /person-data/catalogs` (E16). */
+type CatalogComboItem = FormCatalogRow | FormPersonDataCatalogRow;
+const isCatalogRow = (item: CatalogComboItem): item is FormCatalogRow => "isActive" in item;
 
 export interface CatalogComboProps {
   value: string | null;
@@ -19,6 +23,12 @@ export interface CatalogComboProps {
   status?: FormCatalogStatusFilter;
   /** Parámetros adicionales de consulta (p. ej. `sort`), además del paginado y la búsqueda remota. */
   queryParams?: Pick<CatalogsQuery, "sort">;
+  /**
+   * De dónde salen los catálogos, si no es `GET /catalogs`. «Datos de las personas» (E16) elige de `GET /person-data/catalogs`,
+   * los catálogos a mano activos, que pide `formpersondata.manage` y no `formcatalogs.read`. Con ella no valen `source`,
+   * `status` ni `queryParams`, y `onChange` no trae `row`.
+   */
+  resource?: ResourceOptions<FormPersonDataCatalogRow>;
   disabled?: boolean;
   disabledReason?: string;
   id?: string;
@@ -34,6 +44,7 @@ export interface CatalogComboProps {
  * - En preguntas «De un catálogo» (E14 F4): `source={null}` y `status="All"`, ofreciendo los tres orígenes y mostrando
  *   apagados con su motivo los dados de baja (`De baja`) y los que no se pueden usar (`unusableReason`), o apagado entero
  *   cuando falta `formcatalogs.read`.
+ * - En «Datos de las personas» (E16): con `resource`, la fuente de un dato, sin pedir `formcatalogs.read`.
  */
 export function CatalogCombo({
   value,
@@ -43,6 +54,7 @@ export function CatalogCombo({
   source = "Manual",
   status = "Active",
   queryParams,
+  resource,
   disabled,
   disabledReason,
   id,
@@ -56,8 +68,8 @@ export function CatalogCombo({
   const [opened, setOpened] = useState(false);
   const sort = queryParams?.sort;
 
-  const resource = useMemo<ResourceOptions<FormCatalogRow>>(
-    () => ({
+  const catalogs = useMemo<ResourceOptions<CatalogComboItem>>(
+    () => resource ? { ...resource, id: (catalog) => catalog.id } : ({
       queryKeyRoot: [...catalogsQueryRoot, "combo", source ?? "all-sources", status, sort ?? "default-sort"],
       id: (catalog) => catalog.id,
       queryFn: (query, signal) =>
@@ -71,14 +83,15 @@ export function CatalogCombo({
           signal,
         ),
     }),
-    [sort, source, status],
+    [resource, sort, source, status],
   );
 
-  const query = useResourceOptions(resource, opened && !disabled);
+  const query = useResourceOptions(catalogs, opened && !disabled);
   const byId = new Map(query.knownItems.map((catalog) => [catalog.id, catalog]));
 
-  const reasonOf = (catalog: FormCatalogRow): string | undefined => {
+  const reasonOf = (catalog: CatalogComboItem): string | undefined => {
     if (catalog.id === except?.id) return except.reason;
+    if (!isCatalogRow(catalog)) return undefined;
     if (!catalog.isActive) return format.formatEnum("FormCatalogStatus", "Inactive");
     if (!catalog.usable) {
       return catalog.unusableReason
@@ -123,7 +136,7 @@ export function CatalogCombo({
       onChange={(next) => {
         if (next !== value) {
           const picked = byId.get(next);
-          onChange({ id: next, name: picked?.name ?? "", row: picked });
+          onChange({ id: next, name: picked?.name ?? "", row: picked && isCatalogRow(picked) ? picked : undefined });
         }
       }}
     />

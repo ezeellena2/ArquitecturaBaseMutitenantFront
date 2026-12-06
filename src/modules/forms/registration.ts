@@ -1,3 +1,4 @@
+import { IdCard } from "lucide-react";
 import { lazy } from "react";
 import type { MeResponse } from "@/shared/api/types";
 import type { AssistantActionAdapter } from "@/shared/assistant-actions";
@@ -8,8 +9,9 @@ import { CatalogsIcon, FormsIcon } from "./components/icons";
 export const formsFeature = "forms";
 
 /**
- * Los ocho permisos de la organización del módulo (E12, E14 y E15): «Diseñar formularios» y «Publicar formularios» incluyen
+ * Los nueve permisos de la organización del módulo (E12, E14, E15 y E16): «Diseñar formularios» y «Publicar formularios» incluyen
  * «Ver formularios», «Exportar respuestas» incluye «Ver respuestas», y «Administrar catálogos» incluye «Ver catálogos» (decisión 260).
+ * «Datos de las personas» (`formpersondata.manage`) no incluye nada: su área no tiene un «Ver» (257 y 260).
  */
 export const formsPermissions = [
   "forms.read",
@@ -20,6 +22,7 @@ export const formsPermissions = [
   "formrecords.export",
   "formcatalogs.read",
   "formcatalogs.manage",
+  "formpersondata.manage",
 ] as const;
 export type FormsPermission = (typeof formsPermissions)[number];
 
@@ -68,6 +71,8 @@ export const formRecordFullPath = (id: string, recordId: string) =>
 export const formDashboardPath = (id: string) => `${formsPath}/${encodeURIComponent(id)}/tablero`;
 /** El listado de catálogos y adonde vuelve su editor. */
 export const catalogsPath = "/org/formularios/catalogos";
+/** «Datos de las personas» (E16), en Administración. */
+export const personDataPath = "/org/datos-de-las-personas";
 
 const FormsPage = lazy(() => import("./pages/FormsPage").then((module) => ({ default: module.FormsPage })));
 const FormPage = lazy(() => import("./pages/FormPage").then((module) => ({ default: module.FormPage })));
@@ -76,6 +81,7 @@ const FormRecordFullPage = lazy(() => import("./pages/RecordFullPage").then((mod
 const FormDashboardPage = lazy(() => import("./pages/FormRecordsPage").then((module) => ({ default: module.FormDashboardPage })));
 const CatalogsPage = lazy(() => import("./pages/CatalogsPage").then((module) => ({ default: module.CatalogsPage })));
 const CatalogEditorPage = lazy(() => import("./pages/CatalogEditorPage").then((module) => ({ default: module.CatalogEditorPage })));
+const PersonDataPage = lazy(() => import("./pages/PersonDataPage").then((module) => ({ default: module.PersonDataPage })));
 
 const readFormsOrRecords = businessFormsGuard((me) => canReadForms(me) || canReadFormRecords(me));
 const readForms = formsGuard("forms.read");
@@ -155,6 +161,14 @@ export const formsRegistration: ModuleRegistration = {
     },
     { access: "business", path: `${catalogsPath}/nuevo`, guard: formsGuard("formcatalogs.manage"), Page: CatalogEditorPage },
     { access: "business", path: `${catalogsPath}/:id`, guard: readCatalogs, Page: CatalogEditorPage },
+    // «Datos de las personas» (E16): en Administración, con su permiso y la feature; los valores de cada persona se cargan en su ficha.
+    {
+      access: "business",
+      path: personDataPath,
+      guard: formsGuard("formpersondata.manage"),
+      Page: PersonDataPage,
+      navigation: { placement: "administration", labelKey: "forms:nav.personData", icon: IdCard },
+    },
   ],
   assistantActions: formsAssistantActions,
 };

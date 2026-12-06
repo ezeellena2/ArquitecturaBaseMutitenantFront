@@ -8,7 +8,7 @@ const business = (...organization: string[]): MeResponse => ({ ...businessWithou
 const route = (path: string) => formsRegistration.routes.find((entry) => entry.path === path)!;
 
 describe("registro de Formularios", () => {
-  it("instala Formularios, Respuestas, Tablero y Catálogos y los ocho permisos en Empresa", () => {
+  it("instala Formularios, Respuestas, Tablero, Catálogos y Datos de las personas y los nueve permisos en Empresa", () => {
     expect(formsRegistration.routes.map((entry) => [entry.access, entry.path])).toEqual([
       ["business", "/org/formularios"],
       ["business", "/org/formularios/nuevo"],
@@ -19,6 +19,7 @@ describe("registro de Formularios", () => {
       ["business", "/org/formularios/catalogos"],
       ["business", "/org/formularios/catalogos/nuevo"],
       ["business", "/org/formularios/catalogos/:id"],
+      ["business", "/org/datos-de-las-personas"],
     ]);
     expect(formsRegistration.permissions).toEqual({
       organization: [
@@ -30,6 +31,7 @@ describe("registro de Formularios", () => {
         "formrecords.export",
         "formcatalogs.read",
         "formcatalogs.manage",
+        "formpersondata.manage",
       ],
       platform: [],
     });
@@ -85,6 +87,15 @@ describe("registro de Formularios", () => {
     expect(create.guard(business("formcatalogs.read"))).toBe("forbidden");
     expect(create.guard(business("formcatalogs.read", "formcatalogs.manage"))).toBe("allowed");
     expect(create.guard({ ...business("formcatalogs.manage"), features: [] })).toBe("unavailable");
+  });
+
+  it("«Datos de las personas» va en Administración, con `formpersondata.manage` y la feature (E16)", () => {
+    const personData = route("/org/datos-de-las-personas");
+    expect(personData.navigation).toMatchObject({ placement: "administration", labelKey: "forms:nav.personData" });
+    expect(personData.guard(business("formpersondata.manage"))).toBe("allowed");
+    expect(personData.guard({ ...business("formpersondata.manage"), features: [] })).toBe("unavailable");
+    expect(personData.guard(business("formcatalogs.manage", "users.manage"))).toBe("forbidden");
+    expect(personData.guard({ ...business(), permissions: ["formpersondata.manage"] })).toBe("forbidden");
   });
 
   it("Personal y Plataforma no entran, aunque tengan la llave", () => {

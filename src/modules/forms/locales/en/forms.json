@@ -3,7 +3,8 @@
   "nav": {
     "management": "Form management",
     "forms": "Forms",
-    "catalogs": "Catalogs"
+    "catalogs": "Catalogs",
+    "personData": "People data"
   },
   "forms": {
     "new": "New form",
@@ -1109,6 +1110,65 @@
       "withPart": "“{{field}}” · {{part}}: {{message}}",
       "plain": "“{{field}}”: {{message}}",
       "review": "Review"
+    }
+  },
+  "personData": {
+    "title": "People data",
+    "data": "Data",
+    "dataHelp": "Each person's data is picked from a catalog or is a text. The values are entered on the user's page.",
+    "dataFilters": "Sort the data",
+    "add": "Add data item",
+    "full": "You reached {{max}} data items, the limit for an organization.",
+    "empty": "There are no data items yet.",
+    "loadError": "We couldn't load the data.",
+    "people": "People",
+    "peopleFilters": "Search and sort people",
+    "searchPeople": "Search people",
+    "peopleCount_one": "{{n}} person",
+    "peopleCount_other": "{{n}} people",
+    "missing": "{{n}} without {{name}}",
+    "peopleEmpty": "There are no people to show.",
+    "peopleLoadError": "We couldn't load the people.",
+    "needsUsersRead": "To see the people you need «View users».",
+    "columns": {
+      "name": "Data item",
+      "key": "Key",
+      "type": "Type",
+      "catalog": "Catalog",
+      "usedBy": "Used by",
+      "status": "Status",
+      "actions": "Actions",
+      "person": "Person"
+    },
+    "usedByCount_one": "{{n}} form",
+    "usedByCount_other": "{{n}} forms",
+    "usedByMore": "{{names}} and {{n}} more",
+    "rowActions": "Actions for {{name}}",
+    "edit": "Edit",
+    "dialog": {
+      "addTitle": "Add data item",
+      "editTitle": "Edit data item",
+      "name": "Name",
+      "namePlaceholder": "Data item name",
+      "nameRequired": "Enter the data item's name.",
+      "key": "Key",
+      "keyPlaceholder": "key",
+      "keyHelp": "It doesn't change after saving.",
+      "keyLocked": "It doesn't change: the data item is already saved",
+      "keyRequired": "Enter the key.",
+      "keyStart": "It has to start with a letter.",
+      "type": "Type",
+      "catalog": "Catalog",
+      "catalogRequired": "Choose a catalog.",
+      "active": "Active data item",
+      "confirmRemoval_one": "Yes, change the data item and delete the values of {{n}} person",
+      "confirmRemoval_other": "Yes, change the data item and delete the values of {{n}} people",
+      "inUse": "It's used in these forms. While it's used, its type or catalog can't change and it can't be deactivated.",
+      "inUseMore_one": "And {{n}} more",
+      "inUseMore_other": "And {{n}} more",
+      "inUseUnnamed_one": "It's used in {{n}} form. While it's used, its type or catalog can't change and it can't be deactivated.",
+      "inUseUnnamed_other": "It's used in {{n}} forms. While it's used, its type or catalog can't change and it can't be deactivated.",
+      "save": "Save"
     }
   }
 }
