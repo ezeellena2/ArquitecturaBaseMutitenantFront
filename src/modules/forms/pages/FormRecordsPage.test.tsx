@@ -523,3 +523,87 @@ describe("FormRecordsPage (E15 · F3)", () => {
     noCustomers.unmount();
   });
 });
+
+describe("FormRecordsPage (E16 · F6)", () => {
+  const catZonaId = "00000000-0000-4000-8000-000000000202";
+  const zonaKey = `field:${fieldClient}:zona`;
+  const withFilterColumn: FormRecordColumnsResponse = {
+    ...columnsResponse,
+    columns: columnsResponse.columns.flatMap((col) =>
+      col.key === `field:${fieldClient}:cuit`
+        ? [
+            { ...col, catalogField: { id: catCuitId, key: "cuit", name: "CUIT", role: "Data" as const } },
+            { ...col, key: zonaKey, label: "Cliente · Zona", catalogField: { id: catZonaId, key: "zona", name: "Zona", role: "Filter" as const } },
+          ]
+        : [col],
+    ),
+  };
+  const rowsWithZona = (): PagedResultOfFormRecordRowResponse => {
+    const page = makeRows(true);
+    const [first, ...rest] = page.items;
+    const client = first!.values[fieldClient];
+    return {
+      ...page,
+      items: [
+        {
+          ...first!,
+          values: {
+            ...first!.values,
+            [fieldClient]: client?.kind === "choices"
+              ? {
+                  ...client,
+                  choices: client.choices.map((choice) => ({
+                    ...choice,
+                    fields: [...choice.fields, { key: "zona", name: "Zona", type: "Catalog", value: "z-centro", text: "Centro" }],
+                  })),
+                }
+              : client,
+          },
+        },
+        ...rest,
+      ],
+    };
+  };
+
+  beforeEach(() => {
+    server.use(
+      http.get(`/api/organization/forms/${formId}/records/columns`, () => HttpResponse.json(withFilterColumn)),
+      http.post(`/api/organization/forms/${formId}/records/search`, () => HttpResponse.json(rowsWithZona())),
+    );
+  });
+
+  it("las subcolumnas de un filtro salen apagadas en «Columnas» y se prenden guardando solo esa diferencia en la URL", async () => {
+    const { container, router, user } = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
+    await screen.findByRole("link", { name: "VIS-000130" });
+
+    expect(screen.getByRole("columnheader", { name: "Cliente · CUIT" })).toBeVisible();
+    expect(screen.queryByRole("columnheader", { name: "Cliente · Zona" })).not.toBeInTheDocument();
+    expect(screen.queryByText("Centro")).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Columnas" }));
+    const listbox = await screen.findByRole("listbox", { name: "Columnas" });
+    expect(within(listbox).getByRole("option", { name: "Cliente · CUIT" })).toHaveAttribute("aria-selected", "true");
+    const zona = within(listbox).getByRole("option", { name: "Cliente · Zona" });
+    expect(zona).toHaveAttribute("aria-selected", "false");
+    await user.click(zona);
+    await user.keyboard("{Escape}");
+
+    expect(new URLSearchParams(router.state.location.search).get("columns")).toBe(zonaKey);
+    expect(await screen.findByRole("columnheader", { name: "Cliente · Zona" })).toBeVisible();
+    expect(screen.getByText("Centro")).toBeVisible();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("en el teléfono no hay «Columnas» y la tarjeta no trae la subcolumna del filtro", async () => {
+    const restore = asPhone();
+    try {
+      mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
+      const cardLink = await screen.findByRole("link", { name: "VIS-000130" });
+      expect(screen.queryByRole("button", { name: "Columnas" })).not.toBeInTheDocument();
+      expect(cardData(cardLink.closest("li")!).map(([label]) => label)).not.toContain("Cliente · Zona");
+      expect(screen.queryByText("Centro")).not.toBeInTheDocument();
+    } finally {
+      restore();
+    }
+  });
+});

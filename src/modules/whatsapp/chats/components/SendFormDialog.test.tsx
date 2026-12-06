@@ -711,3 +711,91 @@ describe("Enviar formulario y lastForm en Chats (E14 · F8)", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+describe("Enviar formulario con filtros por destinatario (E16 · F6)", () => {
+  it("dice por qué no se puede mandar: le falta el dato (con el dato), el filtro no funciona y es un cliente", async () => {
+    setupOrgChat(chatRow(), {
+      forms: formsPayload([
+        sendableForm({
+          definitionId: "f-zona",
+          versionId: "v-zona",
+          name: "Visita a cliente",
+          optionCounts: [{ fieldId: "q-prov", label: "Proveedores a consultar", count: 0 }],
+          offerProblems: [
+            { fieldId: "q-prov", label: "Proveedores a consultar", code: "Forms.Offer.RecipientDataMissing", dataName: "Zona" },
+          ],
+        }),
+        sendableForm({
+          definitionId: "f-filtro",
+          versionId: "v-filtro",
+          name: "Filtro caído",
+          optionCounts: [{ fieldId: "q-prov", label: "Proveedores a consultar", count: 0 }],
+          offerProblems: [{ fieldId: "q-prov", label: "Proveedores a consultar", code: "Forms.Offer.FilterUnavailable" }],
+        }),
+      ]),
+    });
+    const { user, container } = mountWhatsApp(ownerWithForms, "/org/whatsapp/chats?inbox=internal");
+    await user.click(await screen.findByRole("button", { name: "Enviar formulario" }));
+    const dialog = await screen.findByRole("dialog", { name: "Enviar un formulario a Tomás Acosta" });
+    const submit = () => within(dialog).getByRole("button", { name: "Enviar formulario" });
+
+    const expected: readonly [string, string][] = [
+      ["Visita a cliente", "A Tomás Acosta le falta «Zona». Cargala en Datos de las personas."],
+      ["Filtro caído", "El filtro dejó de funcionar. Avisale a quien administra los formularios."],
+    ];
+    for (const [formName, text] of expected) {
+      await openPicker(user, "Formulario", dialog);
+      await user.click(await screen.findByRole("option", { name: formName }));
+      expect(within(dialog).getByText("Proveedores a consultar").nextElementSibling).toHaveTextContent(text);
+      expect(submit()).toHaveAttribute("aria-disabled", "true");
+      expect(submit()).toHaveAccessibleDescription(text);
+    }
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("en Clientes, un formulario que depende de un dato de la persona no se manda, con su motivo", async () => {
+    const customerRow = chatRow({ id: "c-cliente", inbox: "Customers", contactName: "Martina López" });
+    setupOrgChat(customerRow, {
+      forms: formsPayload([
+        sendableForm({
+          offerProblems: [{ fieldId: "q-prov", label: "Proveedores a consultar", code: "Forms.Offer.NotForCustomers" }],
+        }),
+      ]),
+    });
+    const { user } = mountWhatsApp(ownerWithForms, "/org/whatsapp/chats?inbox=customers");
+    await user.click(await screen.findByRole("button", { name: "Enviar formulario" }));
+    const dialog = await screen.findByRole("dialog", { name: "Enviar un formulario a Martina López" });
+    await openPicker(user, "Formulario", dialog);
+    await user.click(await screen.findByRole("option", { name: "Visita a cliente" }));
+    const text = "Depende de un dato de la persona: no se le puede mandar a un cliente.";
+    expect(within(dialog).getByText("Proveedores a consultar").nextElementSibling).toHaveTextContent(text);
+    expect(within(dialog).getByRole("button", { name: "Enviar formulario" })).toHaveAccessibleDescription(text);
+  });
+
+  it("si el envío choca con que le falta el dato, lo dice con el dato y apaga el envío", async () => {
+    setupOrgChat(chatRow(), { forms: formsPayload([sendableForm()]) });
+    let posted = 0;
+    server.use(
+      http.post(`${org}/internal/conversations/c-tomas/forms`, () => {
+        posted += 1;
+        return HttpResponse.json(
+          { status: 409, code: "Forms.Offer.RecipientDataMissing", detail: "A quien lo recibe le falta un dato.", dataName: "Zona" },
+          { status: 409 },
+        );
+      }),
+    );
+    const { user } = mountWhatsApp(ownerWithForms, "/org/whatsapp/chats?inbox=internal");
+    await user.click(await screen.findByRole("button", { name: "Enviar formulario" }));
+    const dialog = await screen.findByRole("dialog", { name: "Enviar un formulario a Tomás Acosta" });
+    await openPicker(user, "Formulario", dialog);
+    await user.click(await screen.findByRole("option", { name: "Visita a cliente" }));
+    const submit = () => within(dialog).getByRole("button", { name: "Enviar formulario" });
+    await user.click(submit());
+
+    const text = "A Tomás Acosta le falta «Zona». Cargala en Datos de las personas.";
+    expect(await within(dialog).findByText(text, { selector: ":not([hidden])" })).toBeVisible();
+    expect(submit()).toHaveAttribute("aria-disabled", "true");
+    await user.click(submit());
+    expect(posted).toBe(1);
+  });
+});

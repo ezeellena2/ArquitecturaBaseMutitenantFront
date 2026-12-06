@@ -420,3 +420,115 @@ describe("PublishDialog (E14 · F5)", () => {
     expect(screen.getByRole("button", { name: "Descartar esta publicación" })).toBeVisible();
   });
 });
+
+describe("PublishDialog (E16 · F6)", () => {
+  const filteredForm = () => {
+    const form = makeForm();
+    return {
+      ...form,
+      questions: form.questions.map((q) =>
+        q.fieldId === "q-proveedor"
+          ? {
+              ...q,
+              label: "Proveedores a consultar",
+              recipientFilters: [
+                { fieldId: "fld-rubro", fieldName: "Rubro", mode: "fixed" as const, value: "opt-frio", valueLabel: "Frío" },
+              ],
+            }
+          : q,
+      ),
+    };
+  };
+
+  it("solo avisos: la zona «Avisos» no frena, y el máximo se dice solo si no entra (157)", async () => {
+    let posted = 0;
+    server.use(
+      http.get("/api/organization/forms/f-visita", () => HttpResponse.json(filteredForm())),
+      http.post("/api/organization/forms/f-visita/publication-checks", () =>
+        HttpResponse.json(
+          makeCheck({
+            warnings: [
+              { fieldId: "q-proveedor", code: "MaxOptionsPerRecipient", max: 18, maxLabel: "Norte", limit: 200 },
+              { fieldId: "q-proveedor", code: "MaxOptionsPerRecipient", max: 240, maxLabel: "Centro", limit: 200 },
+              { fieldId: "q-proveedor", code: "PeopleWithoutData", people: 2, dataName: "Zona" },
+              { fieldId: "q-proveedor", code: "NotForCustomers" },
+            ],
+          }),
+        ),
+      ),
+      http.post("/api/organization/forms/f-visita/publications", () => {
+        posted += 1;
+        return HttpResponse.json(
+          { status: 409, code: "Forms.Publication.InProgress", detail: "Ya hay una publicación en curso.", publicationId: "pub-x" },
+          { status: 409 },
+        );
+      }),
+    );
+
+    const { user, container } = mountForms(formPublisher, "/org/formularios/f-visita");
+    await screen.findByRole("heading", { level: 1, name: "Visita a cliente" });
+    await user.click(screen.getByRole("button", { name: "Publicar en WhatsApp" }));
+    const dialog = await screen.findByRole("dialog", { name: "Publicar la versión 4 en WhatsApp" });
+
+    const warnings = await within(dialog).findByRole("region", { name: "Avisos" });
+    expect(within(warnings).getByText("Como mucho 240 opciones por persona (Centro), de un límite de 200.")).toBeVisible();
+    expect(within(warnings).queryByText(/Como mucho 18/)).not.toBeInTheDocument();
+    expect(
+      within(warnings).getByText("2 personas sin Zona. No se les va a poder mandar hasta que tengan el dato."),
+    ).toBeVisible();
+    expect(
+      within(warnings).getByText("No se le va a poder mandar a un cliente: depende de un dato de la persona."),
+    ).toBeVisible();
+    expect(within(warnings).getAllByText("Proveedores a consultar")).toHaveLength(3);
+    expect(within(warnings).queryByRole("button", { name: "Ir a la pregunta" })).not.toBeInTheDocument();
+    expect(within(dialog).queryByRole("region", { name: "Problemas" })).not.toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
+
+    const publish = within(dialog).getByRole("button", { name: "Publicar versión 4" });
+    expect(publish).not.toHaveAttribute("aria-disabled");
+    await user.click(publish);
+    await waitFor(() => expect(posted).toBe(1));
+  });
+
+  it("problemas y avisos juntos: el filtro fijo que no entra frena, el máximo que da cero avisa, y «Avisos» va entre las dos zonas", async () => {
+    server.use(
+      http.get("/api/organization/forms/f-visita", () => HttpResponse.json(filteredForm())),
+      http.post("/api/organization/forms/f-visita/publication-checks", () =>
+        HttpResponse.json(
+          makeCheck({
+            canPublish: false,
+            issues: [
+              { fieldId: "q-proveedor", path: "questions.2.catalogId", code: "Forms.Draft.CatalogTooLarge", limit: 200, length: 240 },
+            ],
+            warnings: [
+              { fieldId: "q-proveedor", code: "NoOptionsForRecipients", max: 0, limit: 200 },
+              { fieldId: "q-proveedor", code: "PeopleWithoutData", people: 1, dataName: "Zona" },
+            ],
+          }),
+        ),
+      ),
+    );
+
+    const { user, container } = mountForms(formPublisher, "/org/formularios/f-visita");
+    await screen.findByRole("heading", { level: 1, name: "Visita a cliente" });
+    await user.click(screen.getByRole("button", { name: "Publicar en WhatsApp" }));
+    const dialog = await screen.findByRole("dialog", { name: "Publicar la versión 4 en WhatsApp" });
+
+    const issues = await within(dialog).findByRole("region", { name: "Problemas" });
+    expect(
+      within(issues).getByText("El filtro «Rubro es Frío» deja 240 opciones, y WhatsApp muestra hasta 200."),
+    ).toBeVisible();
+    const warnings = within(dialog).getByRole("region", { name: "Avisos" });
+    expect(within(warnings).getByText("Con estos filtros nadie ve ninguna opción.")).toBeVisible();
+    expect(
+      within(warnings).getByText("1 persona sin Zona. No se le va a poder mandar hasta que tenga el dato."),
+    ).toBeVisible();
+
+    const what = within(dialog).getByRole("region", { name: "Qué se publica" });
+    expect(issues.compareDocumentPosition(warnings) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(warnings.compareDocumentPosition(what) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    expect(within(dialog).getByRole("button", { name: "Publicar versión 4" })).toHaveAttribute("aria-disabled", "true");
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});

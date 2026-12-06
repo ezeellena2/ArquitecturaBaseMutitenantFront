@@ -183,6 +183,10 @@
       "presentationInvalid": "Una opción es más larga de lo que admite WhatsApp.",
       "catalogUnavailable": "El catálogo no se puede usar. Avisale a quien lo administra.",
       "notPublishedForNumber": "No está publicado para este número. Avisale a quien publica los formularios.",
+      "recipientDataMissing": "A {{name}} le falta «{{data}}». Cargala en Datos de las personas.",
+      "recipientDataMissingUnnamed": "A {{name}} le falta un dato de la persona. Cargalo en Datos de las personas.",
+      "filterUnavailable": "El filtro dejó de funcionar. Avisale a quien administra los formularios.",
+      "notForCustomers": "Depende de un dato de la persona: no se le puede mandar a un cliente.",
       "generic": "No se puede mandar este formulario ahora."
     }
   },

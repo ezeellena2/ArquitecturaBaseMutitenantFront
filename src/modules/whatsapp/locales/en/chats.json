@@ -183,6 +183,10 @@
       "presentationInvalid": "An option is longer than WhatsApp allows.",
       "catalogUnavailable": "The catalog can't be used. Let whoever manages it know.",
       "notPublishedForNumber": "It isn't published for this number. Let whoever publishes forms know.",
+      "recipientDataMissing": "{{name}} is missing «{{data}}». Add it in People data.",
+      "recipientDataMissingUnnamed": "{{name}} is missing a person data item. Add it in People data.",
+      "filterUnavailable": "The filter stopped working. Let whoever manages the forms know.",
+      "notForCustomers": "It depends on a person's data: it can't be sent to a customer.",
       "generic": "This form can't be sent right now."
     }
   },

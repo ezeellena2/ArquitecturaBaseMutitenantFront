@@ -69,16 +69,39 @@ const offerProblemCodes = new Set([
   "Forms.Offer.TooFewOptions",
   "Forms.Offer.PresentationInvalid",
   "Forms.Offer.CatalogUnavailable",
+  "Forms.Offer.RecipientDataMissing",
+  "Forms.Offer.FilterUnavailable",
+  "Forms.Offer.NotForCustomers",
   "WhatsApp.Flow.NotPublishedForNumber",
 ]);
+
+/** Lo que dice un rechazo del envío por la oferta: el código y, con `RecipientDataMissing`, el dato que falta (E16). */
+function rejectedOfferProblem(error: ApiError): WhatsAppFormOfferProblemResponse {
+  const dataName = error.problem.dataName;
+  return {
+    code: error.code ?? "",
+    fieldId: null,
+    label: null,
+    dataName: typeof dataName === "string" && dataName.trim() !== "" ? dataName : null,
+  };
+}
 
 function problemText(
   problem: WhatsAppFormOfferProblemResponse,
   count: number | undefined,
+  recipient: string,
   format: FormatState,
   t: ReturnType<typeof useTranslation<"whatsapp">>["t"],
 ): string {
   switch (problem.code) {
+    case "Forms.Offer.RecipientDataMissing":
+      return problem.dataName
+        ? t("chats.sendForm.problems.recipientDataMissing", { name: recipient, data: problem.dataName })
+        : t("chats.sendForm.problems.recipientDataMissingUnnamed", { name: recipient });
+    case "Forms.Offer.FilterUnavailable":
+      return t("chats.sendForm.problems.filterUnavailable");
+    case "Forms.Offer.NotForCustomers":
+      return t("chats.sendForm.problems.notForCustomers");
     case "Forms.Offer.TooManyOptions": {
       // El tope de la pregunta lo manda el back (200 en «elegir una», 20 en «elegir varias»). Solo si no llega, porque
       // responde la versión anterior (dos versiones conviven) o el envío lo rechazó, se deduce de la cantidad como antes.
@@ -109,13 +132,14 @@ function problemText(
 function renderProblemValue(
   problem: WhatsAppFormOfferProblemResponse,
   count: number | undefined,
+  recipient: string,
   format: FormatState,
   t: ReturnType<typeof useTranslation<"whatsapp">>["t"],
 ): ReactNode {
   return (
     <span className="flex items-start gap-1.5 text-[var(--peligro)]">
       <CircleAlert aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
-      <span>{problemText(problem, count, format, t)}</span>
+      <span>{problemText(problem, count, recipient, format, t)}</span>
     </span>
   );
 }
@@ -125,6 +149,7 @@ function buildFormDetailItems(
   extraProblem: WhatsAppFormOfferProblemResponse | null,
   windowOpenUntilUtc: string | null,
   windowClosed: boolean,
+  recipient: string,
   format: FormatState,
   t: ReturnType<typeof useTranslation<"whatsapp">>["t"],
 ): DetailGridItem[] {
@@ -147,7 +172,7 @@ function buildFormDetailItems(
         key: `field-${oc.fieldId}`,
         label: problem?.label ?? oc.label,
         value: problem
-          ? renderProblemValue(problem, oc.count, format, t)
+          ? renderProblemValue(problem, oc.count, recipient, format, t)
           : t("chats.sendForm.optionsCount", countOf(format, oc.count)),
       });
     }
@@ -157,7 +182,7 @@ function buildFormDetailItems(
       items.push({
         key: problem.fieldId ? `field-${problem.fieldId}` : `channel-problem-${index}`,
         label: problem.fieldId ? (problem.label ?? t("chats.sendForm.form")) : t("chats.sendForm.inWhatsApp"),
-        value: renderProblemValue(problem, undefined, format, t),
+        value: renderProblemValue(problem, undefined, recipient, format, t),
       });
     });
   }
@@ -306,7 +331,7 @@ export function SendFormDialog({
       return;
     }
     if (error.code && offerProblemCodes.has(error.code)) {
-      setRejectedProblem({ code: error.code, fieldId: null, label: null });
+      setRejectedProblem(rejectedOfferProblem(error));
       return;
     }
     if (applyApiErrorToForm(error, form.setError, serverFields)) return;
@@ -371,7 +396,7 @@ export function SendFormDialog({
       : preparingOptions
         ? t("chats.sendForm.preparingOptions")
         : firstOfferProblem && !format.isLoading
-          ? problemText(firstOfferProblem, firstProblemCount, format, t)
+          ? problemText(firstOfferProblem, firstProblemCount, name, format, t)
           : undefined;
 
   function onSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -407,6 +432,7 @@ export function SendFormDialog({
         rejectedProblem,
         row.windowOpenUntilUtc ?? null,
         windowClosed,
+        name,
         format,
         t,
       );

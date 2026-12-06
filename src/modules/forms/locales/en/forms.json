@@ -482,6 +482,8 @@
       "catalogTooLargeNamed": "“{{catalog}}” has {{length}} options, and WhatsApp shows up to {{limit}}.",
       "catalogTooLargeCounts": "The catalog has {{length}} options, and WhatsApp shows up to {{limit}}.",
       "catalogTooLargeGeneric": "The catalog exceeds WhatsApp's option limit.",
+      "catalogTooLargeFilter": "The filter «{{filter}}» leaves {{length}} options, and WhatsApp shows up to {{limit}}.",
+      "catalogTooLargeFilters": "The filters leave {{length}} options, and WhatsApp shows up to {{limit}}.",
       "catalogUnavailable": "This catalog can't be used.",
       "catalogPresentationInvalid": "An option ends up empty or doesn't fit on WhatsApp.",
       "titleNoQuestions": "It has no questions below it.",
@@ -492,6 +494,18 @@
       "tooManyComponents": "It exceeds the 50 items WhatsApp allows.",
       "responseTooLarge": "The response may exceed the size WhatsApp allows.",
       "generic": "WhatsApp didn't accept this part of the form."
+    },
+    "warnings": {
+      "zone": "Warnings",
+      "zoneHelp": "They don't stop publishing, but they're worth reviewing.",
+      "maxOptions": "At most {{max}} options per person ({{label}}), out of a limit of {{limit}}.",
+      "maxOptionsUnlabeled": "At most {{max}} options per person, out of a limit of {{limit}}.",
+      "noOptions": "With these filters, nobody sees any option.",
+      "peopleWithoutData_one": "{{n}} person without {{name}}. It can't be sent to them until they have it.",
+      "peopleWithoutData_other": "{{n}} people without {{name}}. It can't be sent to them until they have it.",
+      "peopleWithoutDataUnnamed_one": "{{n}} person without the data. It can't be sent to them until they have it.",
+      "peopleWithoutDataUnnamed_other": "{{n}} people without the data. It can't be sent to them until they have it.",
+      "notForCustomers": "It can't be sent to a customer: it depends on a person's data."
     },
     "draftChanged": {
       "byPerson": "{{name}} saved changes to this form on {{date}}.",

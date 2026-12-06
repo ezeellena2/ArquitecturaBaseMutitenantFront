@@ -268,21 +268,26 @@ export function catalogPhoneRow(catalog: FormCatalogRow, t: TFunction, format: F
   ]} />;
 }
 
+/** Si una pregunta se ve sin tocar «Columnas»: las retiradas y las subcolumnas de un campo «Filtro» (E16, precisión 10), no. */
+function recordColumnVisibleByDefault(col: FormRecordColumnResponse): boolean {
+  return !col.retired && col.catalogField?.role !== "Filter";
+}
+
 /** «Columnas» de la planilla de respuestas (precisión 1): N° no se oculta; se ocultan las fijas Recibida, Cargó, Canal y
- * Empresas, y cada pregunta, con las retiradas ocultas por defecto. */
+ * Empresas, y cada pregunta, con las retiradas y las subcolumnas de los filtros ocultas por defecto. */
 export function formRecordColumnChoices(columns: readonly FormRecordColumnResponse[], t: TFunction): ColumnChoice[] {
   return [
     { id: "submittedAtUtc", label: t("forms:records.columns.submittedAtUtc") },
     { id: "respondent", label: t("forms:records.columns.respondent") },
     { id: "channel", label: t("forms:records.columns.channel") },
     { id: "companies", label: t("forms:records.columns.companies") },
-    ...columns.map((col) => ({ id: col.key, label: columnHeaderLabel(col), defaultVisible: !col.retired })),
+    ...columns.map((col) => ({ id: col.key, label: columnHeaderLabel(col), defaultVisible: recordColumnVisibleByDefault(col) })),
   ];
 }
 
 /** Las preguntas que se ven, según «Columnas». */
 export function visibleRecordQuestionColumns(columns: readonly FormRecordColumnResponse[], columnDiff: readonly string[]) {
-  return columns.filter((col) => isColumnVisible({ id: col.key, defaultVisible: !col.retired }, columnDiff));
+  return columns.filter((col) => isColumnVisible({ id: col.key, defaultVisible: recordColumnVisibleByDefault(col) }, columnDiff));
 }
 
 /**

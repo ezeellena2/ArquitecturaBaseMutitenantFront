@@ -4,6 +4,7 @@ import type {
   FormPublicationIssueResponse,
   FormPublicationResponse,
   FormPublicationState,
+  FormPublicationWarningResponse,
   FormQuestionResponse,
   FormQuestionType,
 } from "../api/types";
@@ -132,6 +133,18 @@ function describeIssueDetail(
     }
     case "Forms.Draft.CatalogTooLarge": {
       if (hasCounts) {
+        // Con filtros fijos y sin uno según quien lo recibe, la cuenta es la de las opciones que deja el filtro (E16).
+        const filters = question?.recipientFilters ?? [];
+        const fixed = filters.every((filter) => filter.mode !== "recipient") ? filters : [];
+        const [single] = fixed;
+        if (fixed.length === 1 && single) {
+          const summary = t("forms:formEditor.catalogQuestion.filters.summaryFixed", {
+            field: single.fieldName,
+            value: single.valueLabel ?? single.value ?? "",
+          });
+          return t("forms:publishDialog.issues.catalogTooLargeFilter", { filter: summary, length, limit });
+        }
+        if (fixed.length > 1) return t("forms:publishDialog.issues.catalogTooLargeFilters", { length, limit });
         const catalogName = question?.catalogId ? catalogNames?.get(question.catalogId) : undefined;
         return catalogName
           ? t("forms:publishDialog.issues.catalogTooLargeNamed", { catalog: catalogName, length, limit })
@@ -214,6 +227,53 @@ export function formatPublicationIssue(
     detail: describeIssueDetail(issue, undefined, false, ctx),
     target: { kind: "form" },
   };
+}
+
+export interface FormattedPublicationWarning {
+  readonly subject: string;
+  readonly detail: string;
+}
+
+function describeWarningDetail(warning: FormPublicationWarningResponse, t: TFunction, formatInteger: (value: number) => string) {
+  switch (warning.code) {
+    case "MaxOptionsPerRecipient": {
+      if (warning.max == null || warning.limit == null) return null;
+      if (warning.max === 0) return t("forms:publishDialog.warnings.noOptions");
+      if (warning.max <= warning.limit) return null;
+      const values = { max: formatInteger(warning.max), limit: formatInteger(warning.limit) };
+      return warning.maxLabel
+        ? t("forms:publishDialog.warnings.maxOptions", { ...values, label: warning.maxLabel })
+        : t("forms:publishDialog.warnings.maxOptionsUnlabeled", values);
+    }
+    case "NoOptionsForRecipients":
+      return t("forms:publishDialog.warnings.noOptions");
+    case "PeopleWithoutData": {
+      if (!warning.people) return null;
+      const count = { count: warning.people, n: formatInteger(warning.people) };
+      return warning.dataName
+        ? t("forms:publishDialog.warnings.peopleWithoutData", { ...count, name: warning.dataName })
+        : t("forms:publishDialog.warnings.peopleWithoutDataUnnamed", count);
+    }
+    case "NotForCustomers":
+      return t("forms:publishDialog.warnings.notForCustomers");
+    default:
+      return null;
+  }
+}
+
+/**
+ * Un aviso de publicar (E16, 37 y 112), que no frena: la pregunta y lo que pasa. El máximo por persona se dice solo si no
+ * entra en el límite de WhatsApp o da cero (157); si entra, `null`, aunque llegue así de otra versión del back.
+ */
+export function formatPublicationWarning(
+  warning: FormPublicationWarningResponse,
+  ctx: Pick<PublicationIssueFormatContext, "form" | "t" | "formatInteger">,
+): FormattedPublicationWarning | null {
+  const { form, t, formatInteger } = ctx;
+  const detail = describeWarningDetail(warning, t, formatInteger);
+  if (detail === null) return null;
+  const question = form.questions.find((q) => q.fieldId === warning.fieldId);
+  return { subject: question?.label.trim() || t("forms:formEditor.questions.untitled"), detail };
 }
 
 /** Agrupa por `localKey` del editor los problemas devueltos cuando la última publicación falló (`FRM-Publicando` s3). */

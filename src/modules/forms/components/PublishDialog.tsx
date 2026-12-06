@@ -1,6 +1,6 @@
 import { useQueries, useQuery } from "@tanstack/react-query";
-import { CircleAlert } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { CircleAlert, Info } from "lucide-react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import { ApiError } from "@/shared/api/ApiError";
@@ -31,6 +31,7 @@ import type {
 import { formPublicationInProgressId, formPublicationIssues } from "../errors";
 import {
   formatPublicationIssue,
+  formatPublicationWarning,
   type UnansweredPublicationAttempt,
 } from "../lib/formPublication";
 
@@ -71,6 +72,27 @@ function WhatZoneSkeleton() {
   );
 }
 
+/** Una zona del diálogo, «Problemas» o «Avisos» (112): su cabecera con la (i) y una fila por cosa que decir. */
+function PublishZone({ headingId, title, help, children }: {
+  readonly headingId: string;
+  readonly title: string;
+  readonly help: string;
+  readonly children: ReactNode;
+}) {
+  return (
+    <section
+      aria-labelledby={headingId}
+      className="overflow-hidden rounded-[0.625rem] border border-[var(--borde)] bg-[var(--superficie)]"
+    >
+      <div className="flex min-h-9.5 items-center gap-1.5 border-b border-[var(--borde-cab)] bg-[var(--cab)] px-3.5 py-1.5 text-[0.8125rem] font-semibold text-[var(--t1)]">
+        <h3 id={headingId}>{title}</h3>
+        <InfoTip text={help} title={title} />
+      </div>
+      <ul>{children}</ul>
+    </section>
+  );
+}
+
 function PublishDialogSession({
   form,
   onClose,
@@ -90,6 +112,7 @@ function PublishDialogSession({
   const { phone } = useAppChrome();
   const me = useCurrentUser();
   const issuesHeadingId = useId();
+  const warningsHeadingId = useId();
   const whatHeadingId = useId();
 
   const lifetimeRef = useRef<AbortController | null>(null);
@@ -167,6 +190,12 @@ function PublishDialogSession({
       formatEnum: format.formatEnum,
     }),
   );
+
+  // Los avisos (E16, 37) no frenan: no cuentan para el motivo de «Publicar» apagado.
+  const formattedWarnings = (check?.warnings ?? []).flatMap((warning) => {
+    const formatted = formatPublicationWarning(warning, { form, t, formatInteger: format.formatInteger });
+    return formatted ? [formatted] : [];
+  });
 
   const isFirstPublication = !form.prefixLocked && !form.activeVersion;
   const changes = check?.changes ?? [];
@@ -467,51 +496,64 @@ function PublishDialogSession({
         ) : null}
 
         {formattedIssues.length > 0 ? (
-          <section
-            aria-labelledby={issuesHeadingId}
-            className="overflow-hidden rounded-[0.625rem] border border-[var(--borde)] bg-[var(--superficie)]"
+          <PublishZone
+            headingId={issuesHeadingId}
+            title={t("forms:publishDialog.issues.zone")}
+            help={t("forms:publishDialog.issues.zoneHelp")}
           >
-            <div className="flex min-h-9.5 items-center gap-1.5 border-b border-[var(--borde-cab)] bg-[var(--cab)] px-3.5 py-1.5 text-[0.8125rem] font-semibold text-[var(--t1)]">
-              <h3 id={issuesHeadingId}>{t("forms:publishDialog.issues.zone")}</h3>
-              <InfoTip
-                text={t("forms:publishDialog.issues.zoneHelp")}
-                title={t("forms:publishDialog.issues.zone")}
-              />
-            </div>
-            <ul>
-              {formattedIssues.map((item, idx) => (
-                <li
-                  key={idx}
-                  className="flex flex-wrap items-center gap-3 border-t border-[var(--borde)] px-3.5 py-2.5 first:border-t-0"
-                >
-                  <CircleAlert aria-hidden="true" className="size-4 shrink-0 text-[var(--peligro)]" />
-                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <strong className="font-semibold text-[var(--t1)] [overflow-wrap:anywhere]">{item.subject}</strong>
-                    <span className="text-[var(--t2)] [overflow-wrap:anywhere]">{item.detail}</span>
-                  </span>
-                  {item.target.kind === "question" ? (
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      onClick={() => onJumpToQuestion(item.target.kind === "question" ? item.target.fieldId : "")}
-                    >
-                      {t("forms:publishDialog.issues.goToQuestion")}
-                    </Button>
-                  ) : item.target.kind === "title" ? (
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      onClick={() => onJumpToTitle(item.target.kind === "title" ? item.target.titleId : "")}
-                    >
-                      {t("forms:publishDialog.issues.goToTitle")}
-                    </Button>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
-          </section>
+            {formattedIssues.map((item, idx) => (
+              <li
+                key={idx}
+                className="flex flex-wrap items-center gap-3 border-t border-[var(--borde)] px-3.5 py-2.5 first:border-t-0"
+              >
+                <CircleAlert aria-hidden="true" className="size-4 shrink-0 text-[var(--peligro)]" />
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <strong className="font-semibold text-[var(--t1)] [overflow-wrap:anywhere]">{item.subject}</strong>
+                  <span className="text-[var(--t2)] [overflow-wrap:anywhere]">{item.detail}</span>
+                </span>
+                {item.target.kind === "question" ? (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => onJumpToQuestion(item.target.kind === "question" ? item.target.fieldId : "")}
+                  >
+                    {t("forms:publishDialog.issues.goToQuestion")}
+                  </Button>
+                ) : item.target.kind === "title" ? (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => onJumpToTitle(item.target.kind === "title" ? item.target.titleId : "")}
+                  >
+                    {t("forms:publishDialog.issues.goToTitle")}
+                  </Button>
+                ) : null}
+              </li>
+            ))}
+          </PublishZone>
+        ) : null}
+
+        {formattedWarnings.length > 0 ? (
+          <PublishZone
+            headingId={warningsHeadingId}
+            title={t("forms:publishDialog.warnings.zone")}
+            help={t("forms:publishDialog.warnings.zoneHelp")}
+          >
+            {formattedWarnings.map((item, idx) => (
+              <li
+                key={idx}
+                className="flex items-start gap-3 border-t border-[var(--borde)] px-3.5 py-2.5 first:border-t-0"
+              >
+                <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[var(--alerta)]" />
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <strong className="font-semibold text-[var(--t1)] [overflow-wrap:anywhere]">{item.subject}</strong>
+                  <span className="text-[var(--t2)] [overflow-wrap:anywhere]">{item.detail}</span>
+                </span>
+              </li>
+            ))}
+          </PublishZone>
         ) : null}
 
         {phone ? (

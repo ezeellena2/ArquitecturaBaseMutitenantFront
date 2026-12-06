@@ -482,6 +482,8 @@
       "catalogTooLargeNamed": "«{{catalog}}» tiene {{length}} opciones, y WhatsApp muestra hasta {{limit}}.",
       "catalogTooLargeCounts": "El catálogo tiene {{length}} opciones, y WhatsApp muestra hasta {{limit}}.",
       "catalogTooLargeGeneric": "El catálogo pasa el tope de opciones de WhatsApp.",
+      "catalogTooLargeFilter": "El filtro «{{filter}}» deja {{length}} opciones, y WhatsApp muestra hasta {{limit}}.",
+      "catalogTooLargeFilters": "Los filtros dejan {{length}} opciones, y WhatsApp muestra hasta {{limit}}.",
       "catalogUnavailable": "Este catálogo no se puede usar.",
       "catalogPresentationInvalid": "Una opción queda vacía o no entra en WhatsApp.",
       "titleNoQuestions": "No tiene preguntas debajo.",
@@ -492,6 +494,18 @@
       "tooManyComponents": "Supera los 50 elementos que admite WhatsApp.",
       "responseTooLarge": "La respuesta puede superar el tamaño que admite WhatsApp.",
       "generic": "WhatsApp no aceptó esta parte del formulario."
+    },
+    "warnings": {
+      "zone": "Avisos",
+      "zoneHelp": "No frenan la publicación, pero conviene revisarlos.",
+      "maxOptions": "Como mucho {{max}} opciones por persona ({{label}}), de un límite de {{limit}}.",
+      "maxOptionsUnlabeled": "Como mucho {{max}} opciones por persona, de un límite de {{limit}}.",
+      "noOptions": "Con estos filtros nadie ve ninguna opción.",
+      "peopleWithoutData_one": "{{n}} persona sin {{name}}. No se le va a poder mandar hasta que tenga el dato.",
+      "peopleWithoutData_other": "{{n}} personas sin {{name}}. No se les va a poder mandar hasta que tengan el dato.",
+      "peopleWithoutDataUnnamed_one": "{{n}} persona sin el dato. No se le va a poder mandar hasta que lo tenga.",
+      "peopleWithoutDataUnnamed_other": "{{n}} personas sin el dato. No se les va a poder mandar hasta que lo tengan.",
+      "notForCustomers": "No se le va a poder mandar a un cliente: depende de un dato de la persona."
     },
     "draftChanged": {
       "byPerson": "{{name}} guardó cambios en este formulario el {{date}}.",
