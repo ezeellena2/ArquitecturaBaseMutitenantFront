@@ -145,7 +145,8 @@ export function useSavedFormDraft(saved: FormDetailResponse, initialQuestionId: 
       toastSuccess(t("forms:formEditor.saved", { name: fresh.name }));
     };
 
-    saveMutation.mutate(sent, {
+    // Viaja con los filtros fijos guardados como los escribe la persona; `sent`, como se guardaron, para comparar con lo que vuelve.
+    saveMutation.mutate(toUpdateDraftRequest(draft, sentVersion, saved.prefixLocked ? saved.prefix : undefined, format), {
       onSuccess: (updated) => {
         if (!edit.canAct()) return;
         const current = queryClient.getQueryData<FormDetailResponse>(formKey) ?? origin;

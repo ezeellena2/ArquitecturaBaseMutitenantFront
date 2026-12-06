@@ -339,6 +339,24 @@ describe("CatalogQuestionFields · Qué opciones ve cada persona (E16 · F5)", (
     expect(calls.maximums.at(-1)).toMatchObject({ multiple: true });
   });
 
+  it("un filtro fijo de número con decimales guardado se ve y se manda como se escribe en español, no canónico", async () => {
+    const priceField: FormCatalogFieldDetail = {
+      id: "f-precio", key: "precio", name: "Precio", type: "DecimalNumber", required: false, unique: false, isActive: true, valuesCount: 30,
+      inUse: false, role: "Filter",
+    };
+    const calls = filterHandlers({ fields: [priceField, zonaField] });
+    const { user } = mountFields({ me: editor, initial: { recipientFilters: [recipientZona({
+      localKey: "rf-precio", mode: "fixed", fieldId: "f-precio", fieldName: "Precio", personDataId: null, personDataName: null,
+      value: "2.125", valueLabel: "2,125",
+    })] } });
+
+    expect(await screen.findByText("Precio es 2,125")).toBeVisible();
+    await user.click(zone());
+    const fixed = screen.getByRole("group", { name: "Filtro fijo" });
+    expect(within(fixed).getByRole("textbox", { name: "Valor fijo" })).toHaveValue("2,125");
+    await waitFor(() => expect(calls.maximums.at(-1)).toMatchObject({ filters: [{ fieldId: "f-precio", mode: "fixed", value: "2,125" }] }));
+  });
+
   it("a quien le falta el dato se le dice, con el dato y su valor en dos columnas (138)", async () => {
     filterHandlers({ preview: () => ({ status: "RecipientDataMissing", total: 0, options: [], missingData: "Zona" }) });
     const { user } = mountFields({ me: editor, initial: { recipientFilters: [recipientZona()] } });

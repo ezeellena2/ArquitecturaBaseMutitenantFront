@@ -1,8 +1,11 @@
 import type { TFunction } from "i18next";
 import { describe, expect, it } from "vitest";
-import type { FormQuestionResponse } from "../api/types";
-import { createEmptyQuestion, draftFromFormDetail, toQuestionInput, validateFormDraft, type FormDraftState } from "./formDraft";
-import { sameRecipientFilters, type RecipientFilterDraft } from "./recipientFilters";
+import { createFormatters } from "@/shared/format/formatters";
+import type { FormatState } from "@/shared/format/useFormat";
+import { referenceDataFixture } from "@/test/mocks/handlers";
+import type { FormDetailResponse, FormQuestionResponse } from "../api/types";
+import { createEmptyQuestion, draftFromFormDetail, isDraftDirty, toQuestionInput, toUpdateDraftRequest, validateFormDraft, type FormDraftState } from "./formDraft";
+import { sameRecipientFilters, writtenRecipientFilterValue, type RecipientFilterDraft } from "./recipientFilters";
 
 const t = ((key: string) => key) as unknown as TFunction;
 const k = "forms:formEditor.catalogQuestion.filters";
@@ -53,5 +56,42 @@ describe("filtros por destinatario en el borrador (E16 · F5)", () => {
     expect(sameRecipientFilters(toQuestionInput(question!).recipientFilters, saved.recipientFilters)).toBe(true);
     expect(sameRecipientFilters([], undefined)).toBe(true);
     expect(sameRecipientFilters(input.recipientFilters, saved.recipientFilters)).toBe(false);
+  });
+
+  it("un número con decimales guardado se ve y se manda como se escribe en español, y el borrador sigue sin cambios", () => {
+    const format = (culture: string) => ({
+      ...createFormatters({ referenceData: referenceDataFixture(culture), culture, timeZone: "UTC", translate: (key: string) => key }),
+      isLoading: false,
+    }) as unknown as FormatState;
+    const es = format("es-AR");
+    const fixed = (value: string, valueLabel: string | null) =>
+      filter({ mode: "fixed", fieldId: "f-precio", personDataId: null, personDataName: null, value, valueLabel });
+
+    // «2.125» canónico es «2,125» en español: un solo separador de miles, que el servidor rechaza por ambiguo, no se manda.
+    expect(writtenRecipientFilterValue(fixed("2.125", "2,125"), es)).toBe("2,125");
+    expect(writtenRecipientFilterValue(fixed("1500.5", "1.500,5"), es)).toBe("1500,5");
+    expect(writtenRecipientFilterValue(fixed("1500", "1.500"), es)).toBe("1500");
+    // Un texto se muestra igual que su canónico; una fecha, una opción o sí y no no tienen forma de número; lo escrito va tal cual.
+    expect(writtenRecipientFilterValue(fixed("2.125", "2.125"), es)).toBe("2.125");
+    expect(writtenRecipientFilterValue(fixed("2026-03-12", "12/03/2026"), es)).toBe("2026-03-12");
+    expect(writtenRecipientFilterValue(fixed("r-frio", "Frío"), es)).toBe("r-frio");
+    expect(writtenRecipientFilterValue(fixed("2.125", null), es)).toBe("2.125");
+    expect(writtenRecipientFilterValue(fixed("2.125", "2.125"), format("en-US"))).toBe("2.125");
+
+    const saved = {
+      name: "Visita", prefix: "VIS", audience: "Employees", submitLabel: "Enviar", version: 7, prefixLocked: false, titles: [],
+      questions: [{
+        fieldId: "q-f", type: "Choice", label: "Proveedor", required: true, options: [], catalogId: "cat-prov",
+        recipientFilters: [{ fieldId: "f-precio", fieldName: "Precio", mode: "fixed", value: "2.125", valueLabel: "2,125" }],
+      }],
+    } as unknown as FormDetailResponse;
+    const read = draftFromFormDetail(saved);
+    // Cambiar solo el nombre vuelve a mandar el filtro como lo lee el servidor; para comparar, sigue el canónico guardado.
+    const renamed = { ...read, name: "Visita técnica" };
+    expect(toUpdateDraftRequest(renamed, 7, undefined, es).questions?.[0]?.recipientFilters).toEqual([
+      { fieldId: "f-precio", mode: "fixed", personDataId: null, value: "2,125" },
+    ]);
+    expect(toUpdateDraftRequest(renamed, 7).questions?.[0]?.recipientFilters?.[0]?.value).toBe("2.125");
+    expect(isDraftDirty(read, saved)).toBe(false);
   });
 });

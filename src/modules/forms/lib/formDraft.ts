@@ -1,4 +1,5 @@
 import type { TFunction } from "i18next";
+import type { FormatState } from "@/shared/format/useFormat";
 import type {
   CreateFormRequest,
   FormAudience,
@@ -253,7 +254,8 @@ function parseWholeNumber(raw: string): number | null {
   return Number.isSafeInteger(parsed) ? parsed : null;
 }
 
-export function toQuestionInput(question: FormQuestionDraft): FormQuestionInput {
+/** La pregunta como viaja; con `format`, sus filtros fijos como los lee el servidor (`toRecipientFilterInput`). */
+export function toQuestionInput(question: FormQuestionDraft, format?: FormatState): FormQuestionInput {
   const type = apiTypeOfQuestion(question);
   const isText = type === "ShortText" || type === "LongText";
   const isNumber = type === "Number";
@@ -288,14 +290,18 @@ export function toQuestionInput(question: FormQuestionDraft): FormQuestionInput 
     presentation: isCatalog && question.presentation
       ? { title: [...question.presentation.title], description: [...question.presentation.description] }
       : null,
-    recipientFilters: isCatalog ? (question.recipientFilters ?? []).map(toRecipientFilterInput) : null,
+    recipientFilters: isCatalog ? (question.recipientFilters ?? []).map((filter) => toRecipientFilterInput(filter, format)) : null,
     options,
   };
 }
 
-export function toUpdateDraftRequest(draft: FormDraftState, version: number, lockedPrefix?: string): UpdateFormDraftRequest {
+/**
+ * El `PUT` del borrador. Sin `format`, como se compara con la lectura (lo sucio, el corte de red); con él, como viaja: un filtro
+ * fijo guardado, como lo escribe la persona (`writtenRecipientFilterValue`).
+ */
+export function toUpdateDraftRequest(draft: FormDraftState, version: number, lockedPrefix?: string, format?: FormatState): UpdateFormDraftRequest {
   const { questions, titles } = splitEditorItems(draft.items);
-  const questionInputs = questions.map(toQuestionInput);
+  const questionInputs = questions.map((question) => toQuestionInput(question, format));
   const titleInputs: FormSectionTitleInput[] = titles.map((title) => ({
     titleId: title.titleId,
     text: title.text.trim(),
@@ -320,7 +326,7 @@ export function toCreateFormRequest(draft: FormDraftState): CreateFormRequest {
     prefix: trimmedPrefix === "" ? null : trimmedPrefix,
     audience: draft.audience,
     submitLabel: draft.submitLabel.trim(),
-    questions: questions.map(toQuestionInput),
+    questions: questions.map((question) => toQuestionInput(question)),
     titles: titles.map((title) => ({
       titleId: null,
       text: title.text.trim(),

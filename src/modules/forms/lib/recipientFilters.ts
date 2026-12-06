@@ -1,5 +1,7 @@
 import type { TFunction } from "i18next";
+import type { FormatState } from "@/shared/format/useFormat";
 import type { FormRecipientFilterInput, FormRecipientFilterMode, FormRecipientFilterResponse } from "../api/types";
+import { editableValue } from "./catalogValues";
 
 export type RecipientFilterMode = NonNullable<FormRecipientFilterMode>;
 
@@ -15,7 +17,10 @@ export interface RecipientFilterDraft {
   readonly fieldName: string | null;
   readonly personDataId: string | null;
   readonly personDataName: string | null;
-  /** El valor fijo como viaja: lo escrito, `true` o `false`, o la identidad de la opción de la fuente; `""` es sin valor. */
+  /**
+   * El valor fijo: lo escrito, `true` o `false`, o la identidad de la opción de la fuente; `""` es sin valor. Uno guardado es el
+   * canónico que devolvió el servidor, con su `valueLabel`; al escribir otro, `valueLabel` se olvida.
+   */
   readonly value: string;
   readonly valueLabel: string | null;
 }
@@ -40,10 +45,29 @@ export function recipientFilterFromResponse(filter: FormRecipientFilterResponse,
   };
 }
 
-export function toRecipientFilterInput(filter: RecipientFilterDraft): FormRecipientFilterInput {
-  return filter.mode === "recipient"
-    ? { fieldId: filter.fieldId, mode: "recipient", personDataId: filter.personDataId, value: null }
-    : { fieldId: filter.fieldId, mode: "fixed", personDataId: null, value: filter.value.trim() };
+const canonicalFraction = /^-?\d+\.\d+$/;
+
+/**
+ * El valor fijo como lo escribe la persona en su idioma, que es como lo lee el servidor (E16): lo escrito, tal cual. Uno guardado
+ * llega canónico, y un número con decimales que su idioma escribe distinto («2.125», que el servidor muestra «2,125») se ve y se
+ * manda como se escribe en una celda del catálogo («2,125», sin miles), así se vuelve a leer igual: en español, «2.125» es un
+ * solo separador de miles y el servidor lo rechaza por ambiguo. Lo distingue `valueLabel`: un texto se muestra igual que su
+ * canónico, y una fecha, una opción o sí y no no tienen esa forma.
+ */
+export function writtenRecipientFilterValue(filter: RecipientFilterDraft, format: FormatState): string {
+  const { value, valueLabel } = filter;
+  if (valueLabel === null || valueLabel === value || !canonicalFraction.test(value)) return value;
+  return editableValue(value, "DecimalNumber", format);
+}
+
+/**
+ * El filtro como viaja. Con `format`, el valor fijo como lo lee el servidor (`writtenRecipientFilterValue`): así va al guardar el
+ * borrador, en la vista previa y en el máximo. Sin él, el valor como se guardó, para compararlo con la lectura.
+ */
+export function toRecipientFilterInput(filter: RecipientFilterDraft, format?: FormatState): FormRecipientFilterInput {
+  if (filter.mode === "recipient") return { fieldId: filter.fieldId, mode: "recipient", personDataId: filter.personDataId, value: null };
+  const value = format ? writtenRecipientFilterValue(filter, format) : filter.value;
+  return { fieldId: filter.fieldId, mode: "fixed", personDataId: null, value: value.trim() };
 }
 
 /** Lo que falta en un filtro: el campo, y el dato de la persona o el valor fijo según su modo; `null` si está completo. */

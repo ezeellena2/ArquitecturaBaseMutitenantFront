@@ -44,6 +44,7 @@ import { nextEditorKey, type FormQuestionDraft } from "../lib/formDraft";
 import {
   isRecipientFilterComplete,
   toRecipientFilterInput,
+  writtenRecipientFilterValue,
   type RecipientFilterDraft,
   type RecipientFilterErrors,
   type RecipientFilterMode,
@@ -87,7 +88,7 @@ export function RecipientFiltersZone({ question, catalog, editable, canReadCatal
 
   const personData = useResourceOptions(personDataOptions, open && editable);
   const complete = filters.length > 0 && filters.every(isRecipientFilterComplete);
-  const inputs = filters.map(toRecipientFilterInput);
+  const inputs = filters.map((filter) => toRecipientFilterInput(filter, format));
   const maxKey = useDebouncedValue(complete ? JSON.stringify({ multiple: question.catalogMultiple, filters: inputs }) : "");
   const maxRequest = maxKey ? (JSON.parse(maxKey) as FormCatalogOfferMaximumsRequest) : null;
   const maximums = useQuery({
@@ -343,6 +344,7 @@ function FixedValue({ filter, field, sourceItem, editable, error, onChange }: {
   onChange: (next: RecipientFilterDraft) => void;
 }) {
   const { t } = useTranslation("forms");
+  const format = useFormat();
   const label = t("forms:formEditor.catalogQuestion.filters.value");
   if (!field) {
     // Sin el catálogo (o sin elegir el campo todavía): lo guardado, por su nombre, sin poder cambiarlo.
@@ -353,9 +355,11 @@ function FixedValue({ filter, field, sourceItem, editable, error, onChange }: {
       </FormField>
     );
   }
+  // Uno guardado llega canónico: se ve como se escribe en el idioma de la persona («2,125»), igual que en el editor del catálogo.
+  const written = writtenRecipientFilterValue(filter, format);
   const value: FieldValue = field.type === "YesNo"
     ? (filter.value === "true" ? true : filter.value === "false" ? false : null)
-    : filter.value === "" ? null : filter.value;
+    : written === "" ? null : written;
   return (
     <FormField label={label} error={error}>
       <FieldValueControl
