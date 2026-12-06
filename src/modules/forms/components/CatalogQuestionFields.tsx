@@ -35,6 +35,7 @@ import { catalogsPath } from "../registration";
 import { CatalogCombo } from "./catalog/CatalogCombo";
 import { PresentationEditor, PresentationIssuesNotice } from "./catalog/PresentationEditor";
 import { MultiChoiceRangeFields } from "./MultiChoiceRangeFields";
+import { RecipientFiltersZone } from "./RecipientFiltersZone";
 
 const noIssues: FormCatalogPresentationIssues = { count: 0, examples: [] };
 
@@ -51,7 +52,8 @@ export interface CatalogQuestionFieldsProps {
  * Campos exclusivos de una pregunta «Elegir de un catálogo» (`FRM-Editor` s14-s19/s30 y `M-FRM-Editor` s6, decisiones 111 y 145):
  * el selector `CatalogCombo` con los tres orígenes y apagados los dados de baja o inutilizables, el estado vacío con enlace a
  * Catálogos, «Permitir elegir varias» con mínimo/máximo y aviso si supera 20 opciones, y la zona plegable «En WhatsApp» que
- * arranca cerrada con su resumen y se abre sola ante un error o un aviso.
+ * arranca cerrada con su resumen y se abre sola ante un error o un aviso. En un catálogo a mano, antes, «Qué opciones ve cada
+ * persona» (E16), con los filtros por destinatario; sin `formcatalogs.read`, solo los guardados, sin cambiarlos.
  */
 export function CatalogQuestionFields({
   question,
@@ -197,6 +199,8 @@ export function CatalogQuestionFields({
                 catalogId: picked.id,
                 catalogName: picked.name,
                 presentation: null,
+                // Los filtros son de los campos de un catálogo: con otro, se arman de nuevo.
+                recipientFilters: picked.id === catalogId ? question.recipientFilters : [],
               });
             }}
           />
@@ -237,6 +241,19 @@ export function CatalogQuestionFields({
           />
         ) : null}
       </div>
+
+      {catalogId && (isManualCatalog || (!canReadCatalogs && (question.recipientFilters?.length ?? 0) > 0)) ? (
+        <RecipientFiltersZone
+          key={catalogId}
+          question={question}
+          catalog={isManualCatalog ? catalogDetail : undefined}
+          editable={editable}
+          canReadCatalogs={canReadCatalogs}
+          localErrors={localErrors?.recipientFilters}
+          serverErrors={serverErrors}
+          onChange={(recipientFilters) => onChange({ ...question, recipientFilters })}
+        />
+      ) : null}
 
       {catalogId && canReadCatalogs ? (
         <div

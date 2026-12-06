@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { useState } from "react";
@@ -6,13 +6,17 @@ import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 import { moduleComposition } from "@/app/moduleComposition";
 import { AppProviders } from "@/app/providers";
+import { currentUserQueryKey } from "@/auth/useCurrentUser";
 import { createQueryClient } from "@/shared/api/queryClient";
+import type { MeResponse } from "@/shared/api/types";
 import { choose, pickerName } from "@/test/picker";
+import { pagedOptions } from "@/test/mocks/pagedOptions";
 import { server } from "@/test/mocks/server";
-import type { FormCatalogResponse } from "../api/types";
+import type { FormCatalogFieldDetail, FormCatalogOfferMaximumsResponse, FormCatalogOfferPreviewResponse, FormCatalogResponse } from "../api/types";
 import type { FormFieldError } from "../errors";
 import { createEmptyQuestion, type FormQuestionDraft, type QuestionLocalErrors } from "../lib/formDraft";
-import { withoutFields } from "../test/support";
+import type { RecipientFilterDraft } from "../lib/recipientFilters";
+import { formsMember, withoutFields } from "../test/support";
 import { CatalogQuestionFields } from "./CatalogQuestionFields";
 
 function makeCatalog(extra: Partial<FormCatalogResponse> = {}): FormCatalogResponse {
@@ -40,11 +44,15 @@ function mountFields({
   canReadCatalogs = true,
   localErrors,
   serverErrors = [],
+  editable = true,
+  me,
 }: {
   initial?: Partial<FormQuestionDraft>;
   canReadCatalogs?: boolean;
   localErrors?: QuestionLocalErrors;
   serverErrors?: readonly FormFieldError[];
+  editable?: boolean;
+  me?: MeResponse;
 } = {}) {
   const start: FormQuestionDraft = {
     ...createEmptyQuestion("Catalog"),
@@ -58,7 +66,7 @@ function mountFields({
       <MemoryRouter>
         <CatalogQuestionFields
           question={question}
-          editable
+          editable={editable}
           canReadCatalogs={canReadCatalogs}
           localErrors={localErrors}
           serverErrors={serverErrors}
@@ -68,6 +76,7 @@ function mountFields({
     );
   }
   const client = createQueryClient({ queries: { retry: false } });
+  if (me) client.setQueryData(currentUserQueryKey, me);
   return {
     user: userEvent.setup(),
     ...render(
@@ -158,5 +167,223 @@ describe("CatalogQuestionFields (E14 · F4)", () => {
     mountFields({ canReadCatalogs: false });
     const combo = await screen.findByRole("button", { name: pickerName("Catálogo") });
     expect(combo).toHaveAttribute("aria-disabled", "true");
+  });
+});
+
+const zonaField: FormCatalogFieldDetail = {
+  id: "f-zona", key: "zona", name: "Zona", type: "Catalog", sourceCatalogId: "cat-zonas", sourceCatalogName: "Zonas",
+  required: false, unique: false, isActive: true, valuesCount: 30, inUse: false, role: "Filter",
+};
+const rubroField: FormCatalogFieldDetail = {
+  id: "f-rubro", key: "rubro", name: "Rubro", type: "Catalog", sourceCatalogId: "cat-rubros", sourceCatalogName: "Rubros",
+  required: false, unique: false, isActive: true, valuesCount: 30, inUse: false, role: "Filter",
+};
+const cuitField: FormCatalogFieldDetail = {
+  id: "f-cuit", key: "cuit", name: "CUIT", type: "Text", required: false, unique: false, isActive: true, valuesCount: 30, inUse: false, role: "Data",
+};
+
+const fitsMax: FormCatalogOfferMaximumsResponse = {
+  max: 18, maxLabel: "Centro", limit: 200, peopleWithoutData: [{ personDataId: "pd-zona", name: "Zona", count: 2 }],
+};
+
+/** Quien edita formularios, con «Datos de las personas» y «Administrar usuarios» (269), salvo que se pida otra cosa. */
+const editor = formsMember(["forms.read", "forms.manage", "formcatalogs.read", "formpersondata.manage"]);
+
+function recipientZona(extra: Partial<RecipientFilterDraft> = {}): RecipientFilterDraft {
+  return {
+    localKey: "rf-zona", mode: "recipient", fieldId: "f-zona", fieldName: "Zona", personDataId: "pd-zona", personDataName: "Zona",
+    value: "", valueLabel: null, ...extra,
+  };
+}
+
+/** Los pedidos de la zona: el catálogo con sus campos de filtro, los datos de las personas, el máximo y la vista previa. */
+function filterHandlers({
+  fields = [zonaField, rubroField, cuitField],
+  personData = [{ id: "pd-zona", name: "Zona", catalogId: "cat-zonas" }, { id: "pd-suc", name: "Sucursal", catalogId: "cat-suc" }],
+  maximums = () => fitsMax,
+  preview = (): FormCatalogOfferPreviewResponse => ({ status: "Ready", total: 14, options: [], missingData: null }),
+}: {
+  fields?: FormCatalogFieldDetail[];
+  personData?: { id: string; name: string; catalogId: string | null }[];
+  maximums?: (body: { multiple?: boolean | null }) => FormCatalogOfferMaximumsResponse;
+  preview?: () => FormCatalogOfferPreviewResponse;
+} = {}) {
+  const calls = { maximums: [] as unknown[], previews: [] as unknown[] };
+  server.use(
+    http.get("/api/organization/forms/catalogs/cat-prov", () => HttpResponse.json(makeCatalog({ fields, presentation: { title: ["text"], description: [] } }))),
+    http.get("/api/organization/forms/catalogs/cat-prov/items", () => HttpResponse.json(pagedOptions([]))),
+    http.get("/api/organization/forms/catalogs/cat-rubros/items", () => HttpResponse.json(pagedOptions([
+      { id: "r-frio", position: 1, code: "FRI", text: "Frío", detail: null, value: null, isActive: true, textRepeated: false, fields: {} },
+    ]))),
+    http.get("/api/organization/forms/person-data/options", () => HttpResponse.json(pagedOptions(personData))),
+    http.get("/api/organization/forms/catalogs/sample-members", () => HttpResponse.json(pagedOptions([
+      { memberId: "m-juan", name: "Juan Gómez", companies: [], roles: ["Vendedor"] },
+    ]))),
+    http.post("/api/organization/forms/catalogs/cat-prov/offer-maximums", async ({ request }) => {
+      const body = (await request.json()) as { multiple?: boolean | null };
+      calls.maximums.push(body);
+      return HttpResponse.json(maximums(body));
+    }),
+    http.post("/api/organization/forms/catalogs/cat-prov/offer-previews", async ({ request }) => {
+      calls.previews.push(await request.json());
+      return HttpResponse.json(preview());
+    }),
+  );
+  return calls;
+}
+
+const zone = () => screen.getByRole("button", { name: /«Qué opciones ve cada persona»/ });
+
+describe("CatalogQuestionFields · Qué opciones ve cada persona (E16 · F5)", () => {
+  it("arranca plegada con lo configurado en su banda y, abierta, ofrece un solo «Agregar filtro ▾» con sus dos opciones y sus motivos (134, 145 y 262)", async () => {
+    filterHandlers({ personData: [{ id: "pd-suc", name: "Sucursal", catalogId: "cat-suc" }] });
+    const { user } = mountFields({ me: editor, initial: { recipientFilters: [recipientZona({ mode: "fixed", fieldId: "f-rubro", fieldName: "Rubro", personDataId: null, personDataName: null, value: "r-frio", valueLabel: "Frío" })] } });
+
+    expect(await screen.findByText("Rubro es Frío")).toBeVisible();
+    expect(zone()).toHaveAttribute("aria-expanded", "false");
+
+    await user.click(zone());
+    expect(screen.getAllByRole("button", { name: /^Agregar filtro/ })).toHaveLength(1);
+    const fixed = screen.getByRole("group", { name: "Filtro fijo" });
+    expect(within(fixed).getByRole("button", { name: pickerName("Campo") })).toHaveTextContent("Rubro");
+    expect(within(fixed).getByRole("button", { name: pickerName("Valor fijo") })).toHaveTextContent("Frío");
+
+    await user.click(screen.getByRole("button", { name: /^Agregar filtro/ }));
+    const recipient = await screen.findByRole("menuitem", { name: "Según quien lo recibe" });
+    await waitFor(() => expect(recipient).toHaveAttribute("aria-disabled", "true"));
+    expect(recipient).toHaveAccessibleDescription("Ningún dato de las personas elige de «Zonas».");
+    await user.click(screen.getByRole("menuitem", { name: "Filtro fijo" }));
+
+    // El único campo de filtro libre queda elegido; el valor fijo, en la pieza, con las opciones de su fuente.
+    const added = screen.getAllByRole("group", { name: "Filtro fijo" })[1]!;
+    expect(within(added).getByRole("button", { name: pickerName("Campo") })).toHaveTextContent("Zona");
+    expect(screen.getByRole("button", { name: /^Agregar filtro/ })).toHaveAccessibleDescription("Cada campo de filtro ya tiene su filtro.");
+    await user.click(within(added).getByRole("button", { name: "Quitar el filtro" }));
+    expect(screen.getAllByRole("group", { name: "Filtro fijo" })).toHaveLength(1);
+  });
+
+  it("según quien lo recibe: el dato de otra fuente se ve apagado con su motivo, y elegirlo arma el filtro en la pieza (262)", async () => {
+    filterHandlers();
+    const { user } = mountFields({ me: editor });
+
+    await user.click(await screen.findByRole("button", { name: /«Qué opciones ve cada persona»/ }));
+    await user.click(screen.getByRole("button", { name: /^Agregar filtro/ }));
+    await user.click(await screen.findByRole("menuitem", { name: "Según quien lo recibe" }));
+
+    const box = screen.getByRole("group", { name: "Según quien lo recibe" });
+    expect(within(box).getByRole("button", { name: pickerName("Campo") })).toHaveTextContent("Zona");
+    await user.click(within(box).getByRole("button", { name: pickerName("Dato de la persona") }));
+    const other = await screen.findByRole("option", { name: /Sucursal/ });
+    expect(other).toHaveAttribute("aria-disabled", "true");
+    expect(other).toHaveAccessibleDescription(/No elige de «Zonas»\./);
+    await user.click(screen.getByRole("option", { name: /^Zona/ }));
+    expect(within(box).getByRole("button", { name: pickerName("Dato de la persona") })).toHaveTextContent("Zona");
+
+    await user.click(zone());
+    expect(screen.getByText("Zona según quien lo recibe")).toBeVisible();
+  });
+
+  it("sin campos de filtro, «Agregar filtro ▾» queda grisado con su motivo", async () => {
+    filterHandlers({ fields: [cuitField] });
+    const { user } = mountFields({ me: editor });
+
+    await user.click(await screen.findByRole("button", { name: /«Qué opciones ve cada persona»/ }));
+    const add = screen.getByRole("button", { name: /^Agregar filtro/ });
+    expect(add).toHaveAttribute("aria-disabled", "true");
+    expect(add).toHaveAccessibleDescription("Este catálogo no tiene campos de filtro.");
+  });
+
+  it("un filtro sin completar abre la zona sola y marca solo lo que falta (O16 y 145)", async () => {
+    filterHandlers();
+    mountFields({
+      me: editor,
+      initial: { recipientFilters: [recipientZona({ personDataId: null, personDataName: null })] },
+      localErrors: { recipientFilters: { "rf-zona": { personData: "Elegí el dato de la persona." } } },
+    });
+
+    expect(await screen.findByText("Elegí el dato de la persona.")).toBeVisible();
+    expect(zone()).toHaveAttribute("aria-expanded", "true");
+    expect(screen.queryByText("Elegí el campo.")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: pickerName("Como si lo recibiera") })).toBeVisible();
+  });
+
+  it("el rechazo del servidor de un filtro va en su recuadro y abre la zona", async () => {
+    filterHandlers();
+    mountFields({
+      me: editor,
+      initial: { recipientFilters: [recipientZona()] },
+      serverErrors: [{ list: "questions", index: 0, field: "recipientFilter", filterIndex: 0, message: "El filtro no sirve." }],
+    });
+
+    const box = await screen.findByRole("group", { name: "Según quien lo recibe" });
+    expect(within(box).getByText("El filtro no sirve.")).toBeVisible();
+  });
+
+  it("«Como si lo recibiera»: la persona y su resultado, y el máximo y las personas sin el dato se actualizan solos (138)", async () => {
+    const calls = filterHandlers({
+      maximums: (body) => (body.multiple ? { ...fitsMax, max: 24, limit: 20 } : fitsMax),
+    });
+    const { user } = mountFields({ me: editor, initial: { recipientFilters: [recipientZona()] } });
+
+    await user.click(await screen.findByRole("button", { name: /«Qué opciones ve cada persona»/ }));
+    expect(await screen.findByText("Como mucho 18 por persona (Centro, la más grande): entra en el desplegable (200).")).toBeVisible();
+    expect(screen.getByText(/2 personas sin Zona/)).toBeVisible();
+    expect(screen.getByRole("link", { name: "Cargar los datos" })).toHaveAttribute("href", "/org/datos-de-las-personas");
+
+    await choose(user, "Como si lo recibiera", /Juan Gómez/);
+    expect(await screen.findByText("14 opciones")).toBeVisible();
+    expect(calls.previews[0]).toMatchObject({ sampleMemberId: "m-juan", multiple: false, filters: [{ fieldId: "f-zona", mode: "recipient", personDataId: "pd-zona" }] });
+
+    await user.click(screen.getByRole("checkbox", { name: "Permitir elegir varias" }));
+    expect(await screen.findByText("Como mucho 24 por persona (Centro, la más grande): no entra en el desplegable (20).")).toBeVisible();
+    expect(calls.maximums.at(-1)).toMatchObject({ multiple: true });
+  });
+
+  it("a quien le falta el dato se le dice, con el dato y su valor en dos columnas (138)", async () => {
+    filterHandlers({ preview: () => ({ status: "RecipientDataMissing", total: 0, options: [], missingData: "Zona" }) });
+    const { user } = mountFields({ me: editor, initial: { recipientFilters: [recipientZona()] } });
+
+    await user.click(await screen.findByRole("button", { name: /«Qué opciones ve cada persona»/ }));
+    await choose(user, "Como si lo recibiera", /Juan Gómez/);
+    expect(await screen.findByText("La persona no tiene el dato necesario; no se le puede mandar el formulario.")).toBeVisible();
+    const term = screen.getByRole("term");
+    expect(term).toHaveTextContent("Zona");
+    expect(screen.getByRole("definition")).toHaveTextContent("—");
+  });
+
+  it("se abre sola con el aviso del máximo que no entra", async () => {
+    filterHandlers({ maximums: () => ({ ...fitsMax, max: 240 }) });
+    mountFields({ me: editor, initial: { recipientFilters: [recipientZona()] } });
+
+    expect(await screen.findByText("Como mucho 240 por persona (Centro, la más grande): no entra en el desplegable (200).")).toBeVisible();
+    expect(zone()).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("«Cargar los datos» solo con formpersondata.manage y users.manage (269)", async () => {
+    filterHandlers();
+    const withoutUsers = formsMember(["forms.read", "forms.manage", "formcatalogs.read", "formpersondata.manage"]);
+    const me: MeResponse = { ...withoutUsers, effectivePermissions: { ...withoutUsers.effectivePermissions,
+      organization: withoutUsers.effectivePermissions.organization.filter((permission) => permission !== "users.manage") } };
+    const { user } = mountFields({ me, initial: { recipientFilters: [recipientZona()] } });
+
+    await user.click(await screen.findByRole("button", { name: /«Qué opciones ve cada persona»/ }));
+    expect(await screen.findByText("2 personas sin Zona")).toBeVisible();
+    expect(screen.queryByRole("link", { name: "Cargar los datos" })).not.toBeInTheDocument();
+  });
+
+  it("sin formcatalogs.read: los filtros guardados por su nombre, sin cambiarlos y sin vista previa", async () => {
+    const calls = filterHandlers();
+    const { user } = mountFields({
+      me: editor,
+      canReadCatalogs: false,
+      initial: { recipientFilters: [recipientZona()] },
+    });
+
+    expect(await screen.findByText("Zona según quien lo recibe")).toBeVisible();
+    await user.click(zone());
+    const box = screen.getByRole("group", { name: "Según quien lo recibe" });
+    expect(within(box).getByRole("button", { name: pickerName("Dato de la persona") })).toBeDisabled();
+    expect(screen.queryByRole("button", { name: pickerName("Como si lo recibiera") })).not.toBeInTheDocument();
+    expect(calls.maximums).toHaveLength(0);
   });
 });

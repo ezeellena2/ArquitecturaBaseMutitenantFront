@@ -15,6 +15,14 @@ import type {
   UpdateFormDraftRequest,
 } from "../api/types";
 import { formLimits } from "./formLimits";
+import {
+  missingRecipientFilterParts,
+  recipientFilterFromResponse,
+  sameRecipientFilters,
+  toRecipientFilterInput,
+  type RecipientFilterDraft,
+  type RecipientFilterErrors,
+} from "./recipientFilters";
 
 export type FormQuestionKind = FormQuestionType | "Catalog";
 
@@ -40,6 +48,8 @@ export interface FormQuestionDraft {
   readonly catalogId: string | null;
   readonly catalogName: string | null;
   readonly presentation: FormCatalogPresentationDetail | null;
+  /** «Qué opciones ve cada persona» (E16), solo en una pregunta de un catálogo; ausente es sin filtros, como en el contrato. */
+  readonly recipientFilters?: readonly RecipientFilterDraft[];
 }
 
 export interface FormTitleDraft {
@@ -68,6 +78,8 @@ export interface QuestionLocalErrors {
   readonly options?: string;
   readonly catalog?: string;
   readonly presentation?: string;
+  /** Lo que le falta a cada filtro de la pregunta, por su clave local (O16). */
+  readonly recipientFilters?: Readonly<Record<string, RecipientFilterErrors>>;
 }
 
 export interface FormLocalErrors {
@@ -172,6 +184,7 @@ function questionFromResponse(question: FormQuestionResponse): FormQuestionDraft
     presentation: question.presentation
       ? { title: [...question.presentation.title], description: [...question.presentation.description] }
       : null,
+    recipientFilters: (question.recipientFilters ?? []).map((filter) => recipientFilterFromResponse(filter, nextEditorKey("rf"))),
   };
 }
 
@@ -275,6 +288,7 @@ export function toQuestionInput(question: FormQuestionDraft): FormQuestionInput 
     presentation: isCatalog && question.presentation
       ? { title: [...question.presentation.title], description: [...question.presentation.description] }
       : null,
+    recipientFilters: isCatalog ? (question.recipientFilters ?? []).map(toRecipientFilterInput) : null,
     options,
   };
 }
@@ -348,6 +362,7 @@ function sameQuestionContent(sent: FormQuestionInput, saved: FormQuestionRespons
     || (sent.maxSelections ?? null) !== (saved.maxSelections ?? null)
     || (sent.catalogId ?? null) !== (saved.catalogId ?? null)
     || !samePresentation(sent.presentation, saved.presentation)
+    || !sameRecipientFilters(sent.recipientFilters, saved.recipientFilters)
     || sentOptions.length !== saved.options.length
   ) {
     return false;
@@ -421,6 +436,11 @@ export function applyDraftUpdated(
         choiceId: updatedQuestion?.options[optIdx]?.choiceId ?? opt.choiceId,
         label: opt.label.trim(),
       }));
+      // Los filtros, como los guardó el back (un valor fijo normalizado y sus nombres), con las claves locales de antes.
+      const nextFilters = updatedQuestion
+        ? (updatedQuestion.recipientFilters ?? []).map((filter, filterIdx) =>
+            recipientFilterFromResponse(filter, item.question.recipientFilters?.[filterIdx]?.localKey ?? nextEditorKey("rf")))
+        : item.question.recipientFilters;
       return {
         itemKind: "question",
         question: {
@@ -429,6 +449,7 @@ export function applyDraftUpdated(
           label: item.question.label.trim(),
           help: item.question.help.trim(),
           options: nextOptions,
+          recipientFilters: nextFilters,
         },
       };
     }
@@ -612,6 +633,7 @@ export function applyQuestionKindChange(question: FormQuestionDraft, nextKind: F
     catalogId: null,
     catalogName: null,
     presentation: null,
+    recipientFilters: [],
   };
 }
 
@@ -673,6 +695,14 @@ export function validateFormDraft(
       }
       if (q.presentation && q.presentation.title.length === 0) {
         qErr = { ...qErr, presentation: t("forms:catalog.presentation.titleNeedsOne") };
+      }
+      const filterErrors: Record<string, RecipientFilterErrors> = {};
+      for (const filter of q.recipientFilters ?? []) {
+        const missing = missingRecipientFilterParts(filter, t);
+        if (missing) filterErrors[filter.localKey] = missing;
+      }
+      if (Object.keys(filterErrors).length > 0) {
+        qErr = { ...qErr, recipientFilters: filterErrors };
       }
     }
     if (Object.keys(qErr).length > 0) {

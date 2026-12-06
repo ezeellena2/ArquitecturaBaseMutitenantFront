@@ -153,6 +153,7 @@ export type FormErrorField =
   | "option"
   | "catalog"
   | "presentation"
+  | "recipientFilter"
   | "title";
 
 const formFields: Readonly<Record<string, FormErrorField>> = {
@@ -193,6 +194,8 @@ export interface FormFieldError {
   readonly field: FormErrorField;
   readonly message: string;
   readonly optionIndex?: number;
+  /** El filtro de «Qué opciones ve cada persona» (E16) que se rechazó: `questions.{i}.recipientFilters.{j}`. */
+  readonly filterIndex?: number;
   readonly part?: string;
 }
 
@@ -226,6 +229,7 @@ function formFieldOf(key: string): Omit<FormFieldError, "message"> | null {
     if (head === "catalogId") return { list: "questions", index, field: "catalog" };
     if (head === "options") return { list: "questions", index, field: "options" };
     if (head === "presentation") return { list: "questions", index, field: "presentation", ...(tail ? { part: tail } : {}) };
+    if (head === "recipientFilters") return { list: "questions", index, field: "recipientFilter", ...(tail ? { filterIndex: Number(tail) } : {}) };
     return { list: "questions", index, field: "question", ...(head ? { part: head } : {}) };
   }
   const title = sectionTitleKey.exec(key);
