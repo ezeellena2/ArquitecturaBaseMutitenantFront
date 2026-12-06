@@ -339,6 +339,35 @@ describe("CatalogQuestionFields · Qué opciones ve cada persona (E16 · F5)", (
     expect(calls.maximums.at(-1)).toMatchObject({ multiple: true });
   });
 
+  it("cambiar el catálogo pregunta antes de quitar sus filtros, con cuántos se van, y cancelar los conserva (162)", async () => {
+    filterHandlers();
+    server.use(
+      http.get("/api/organization/forms/catalogs", () => HttpResponse.json(pagedOptions([
+        { id: "cat-prov", name: "Proveedores", source: "Manual", valueType: "Text", optionsCount: 1097, isActive: true, usable: true },
+        { id: "cat-rubros", name: "Rubros", source: "Manual", valueType: "Text", optionsCount: 12, isActive: true, usable: true },
+      ]))),
+      http.get("/api/organization/forms/catalogs/cat-rubros", () => HttpResponse.json(makeCatalog({ id: "cat-rubros", name: "Rubros", fields: [], presentation: { title: ["text"], description: [] } }))),
+      http.get("/api/organization/forms/catalogs/cat-rubros/items", () => HttpResponse.json(pagedOptions([]))),
+    );
+    const { user } = mountFields({ me: editor, initial: { recipientFilters: [
+      recipientZona(),
+      recipientZona({ localKey: "rf-rubro", mode: "fixed", fieldId: "f-rubro", fieldName: "Rubro", personDataId: null, personDataName: null, value: "r-frio", valueLabel: "Frío" }),
+    ] } });
+    expect(await screen.findByText("Zona según quien lo recibe · Rubro es Frío")).toBeVisible();
+
+    await choose(user, "Catálogo", /Rubros/);
+    const dialog = await screen.findByRole("dialog", { name: "¿Cambiar a «Rubros»?" });
+    expect(dialog).toHaveTextContent("Se quitan los 2 filtros de «Qué opciones ve cada persona».");
+    await user.click(within(dialog).getByRole("button", { name: "Cancelar" }));
+    expect(screen.getByRole("button", { name: pickerName("Catálogo") })).toHaveTextContent("Proveedores");
+    expect(screen.getByText("Zona según quien lo recibe · Rubro es Frío")).toBeVisible();
+
+    await choose(user, "Catálogo", /Rubros/);
+    await user.click(within(await screen.findByRole("dialog", { name: "¿Cambiar a «Rubros»?" })).getByRole("button", { name: "Cambiar" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: pickerName("Catálogo") })).toHaveTextContent("Rubros"));
+    expect(screen.queryByText("Zona según quien lo recibe · Rubro es Frío")).not.toBeInTheDocument();
+  });
+
   it("un filtro fijo de número con decimales guardado se ve y se manda como se escribe en español, no canónico", async () => {
     const priceField: FormCatalogFieldDetail = {
       id: "f-precio", key: "precio", name: "Precio", type: "DecimalNumber", required: false, unique: false, isActive: true, valuesCount: 30,

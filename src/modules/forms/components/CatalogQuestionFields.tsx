@@ -7,6 +7,7 @@ import { useCurrentUser } from "@/auth/useCurrentUser";
 import { useFormat } from "@/shared/format/useFormat";
 import { cn } from "@/shared/lib/utils";
 import { CheckboxField } from "@/shared/ui/CheckboxField";
+import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
 import { FormField } from "@/shared/ui/FormField";
 import { Picker } from "@/shared/ui/Picker";
 import {
@@ -32,7 +33,7 @@ import {
 import type { FormQuestionDraft, QuestionLocalErrors } from "../lib/formDraft";
 import { formLimits } from "../lib/formLimits";
 import { catalogsPath } from "../registration";
-import { CatalogCombo } from "./catalog/CatalogCombo";
+import { CatalogCombo, type CatalogComboProps } from "./catalog/CatalogCombo";
 import { PresentationEditor, PresentationIssuesNotice } from "./catalog/PresentationEditor";
 import { MultiChoiceRangeFields } from "./MultiChoiceRangeFields";
 import { RecipientFiltersZone } from "./RecipientFiltersZone";
@@ -55,6 +56,8 @@ export interface CatalogQuestionFieldsProps {
  * arranca cerrada con su resumen y se abre sola ante un error o un aviso. En un catálogo a mano, antes, «Qué opciones ve cada
  * persona» (E16), con los filtros por destinatario; sin `formcatalogs.read`, solo los guardados, sin cambiarlos.
  */
+type PickedCatalog = Parameters<CatalogComboProps["onChange"]>[0];
+
 export function CatalogQuestionFields({
   question,
   editable,
@@ -73,6 +76,7 @@ export function CatalogQuestionFields({
   const [pickedCount, setPickedCount] = useState<number | null>(null);
   const [zoneOpen, setZoneOpen] = useState(false);
   const [seenAlertKey, setSeenAlertKey] = useState("||");
+  const [pendingCatalog, setPendingCatalog] = useState<PickedCatalog | null>(null);
 
   if (catalogId !== seenCatalogId) {
     setSeenCatalogId(catalogId);
@@ -175,6 +179,19 @@ export function CatalogQuestionFields({
   const maxErr = localErrors?.maxSelections ?? serverErrors.find((err) => err.part === "maxSelections")?.message;
   const noCatalogsAvailable = editable && canReadCatalogs && !catalogId && filterCounts.data?.all === 0;
 
+  // Los filtros son de los campos de un catálogo: con otro se quitan, y eso se pregunta antes, con cuántos se van (162).
+  const lostFilters = question.recipientFilters?.length ?? 0;
+  const applyCatalog = (picked: PickedCatalog) => {
+    setPickedCount(picked.row?.optionsCount ?? null);
+    onChange({
+      ...question,
+      catalogId: picked.id,
+      catalogName: picked.name,
+      presentation: null,
+      recipientFilters: picked.id === catalogId ? question.recipientFilters : [],
+    });
+  };
+
   return (
     <div className="flex flex-col gap-3.5">
       <div className="flex flex-col gap-1.5">
@@ -193,18 +210,19 @@ export function CatalogQuestionFields({
             disabled={!editable || !canReadCatalogs}
             disabledReason={!canReadCatalogs ? t("forms:formEditor.catalogQuestion.permissionRequired") : undefined}
             onChange={(picked) => {
-              setPickedCount(picked.row?.optionsCount ?? null);
-              onChange({
-                ...question,
-                catalogId: picked.id,
-                catalogName: picked.name,
-                presentation: null,
-                // Los filtros son de los campos de un catálogo: con otro, se arman de nuevo.
-                recipientFilters: picked.id === catalogId ? question.recipientFilters : [],
-              });
+              if (picked.id !== catalogId && lostFilters > 0) setPendingCatalog(picked);
+              else applyCatalog(picked);
             }}
           />
         </FormField>
+        <ConfirmDialog
+          open={pendingCatalog !== null}
+          onOpenChange={(open) => { if (!open) setPendingCatalog(null); }}
+          title={pendingCatalog ? t("forms:formEditor.catalogQuestion.catalogChange.title", { catalog: pendingCatalog.name }) : ""}
+          description={t("forms:formEditor.catalogQuestion.catalogChange.filters", { count: lostFilters, n: format.formatInteger(lostFilters) })}
+          confirmLabel={t("forms:formEditor.catalogQuestion.catalogChange.confirm")}
+          onConfirm={() => { if (pendingCatalog) applyCatalog(pendingCatalog); setPendingCatalog(null); }}
+        />
         {noCatalogsAvailable ? (
           <p className="flex flex-wrap items-center gap-2 text-[0.8125rem] text-[var(--t2)]">
             <span>{t("forms:formEditor.catalogQuestion.noCatalogs")}</span>

@@ -351,6 +351,12 @@
       "unusableWithReason": "Can't be used: {{reason}}",
       "noCatalogs": "There are no catalogs available yet.",
       "goToCatalogs": "Go to Catalogs",
+      "catalogChange": {
+        "title": "Change to “{{catalog}}”?",
+        "filters_one": "The filter in “Which options each person sees” will be removed.",
+        "filters_other": "The {{n}} filters in “Which options each person sees” will be removed.",
+        "confirm": "Change"
+      },
       "allowMultiple": "Allow choosing several",
       "allowMultipleHelp": "WhatsApp shows up to 20 options in a multiple-choice question. With a minimum of 1 or more, it's required.",
       "tooManyForMulti": "It has {{n}} options. With several, WhatsApp shows up to {{max}}.",
