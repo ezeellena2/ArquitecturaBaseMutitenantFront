@@ -445,6 +445,14 @@ export const validationConstraints = {
       "maxItems": 50
     }
   },
+  "CreateFormPersonDataHttpRequest": {
+    "name": {
+      "maxLength": 80
+    },
+    "key": {
+      "maxLength": 40
+    }
+  },
   "CreatePlatformTenantHttpRequest": {
     "name": {
       "maxLength": 120
@@ -662,6 +670,38 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "FormCatalogOfferMaximumsHttpRequest": {
+    "filters": {
+      "maxItems": 20
+    }
+  },
+  "FormCatalogOfferMaximumsResponse": {
+    "max": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "limit": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "peopleWithoutData": {
+      "maxItems": 20
+    }
+  },
+  "FormCatalogOfferPreviewHttpRequest": {
+    "filters": {
+      "maxItems": 20
+    }
+  },
+  "FormCatalogOfferPreviewResponse": {
+    "total": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "options": {
+      "maxItems": 20
+    }
+  },
   "FormCatalogPresentationDetail": {
     "title": {
       "maxItems": 24
@@ -858,8 +898,38 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "FormMemberPersonDataResponse": {
+    "definitions": {
+      "maxItems": 20
+    }
+  },
   "FormOverviewResponse": {
     "recordCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormPersonDataCatalogRow": {
+    "optionsCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormPersonDataMissingCount": {
+    "count": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormPersonDataRow": {
+    "usedBy": {
+      "maxItems": 5
+    },
+    "usedByCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "valueCount": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }
@@ -881,6 +951,20 @@ export const validationConstraints = {
     },
     "issues": {
       "maxItems": 200
+    }
+  },
+  "FormPublicationWarningResponse": {
+    "max": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "limit": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "people": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "FormQuestionHttpInput": {
@@ -908,6 +992,9 @@ export const validationConstraints = {
     },
     "options": {
       "maxItems": 50
+    },
+    "recipientFilters": {
+      "maxItems": 20
     }
   },
   "FormQuestionResponse": {
@@ -929,6 +1016,14 @@ export const validationConstraints = {
     },
     "options": {
       "maxItems": 50
+    },
+    "recipientFilters": {
+      "maxItems": 20
+    }
+  },
+  "FormRecipientFilterHttpInput": {
+    "value": {
+      "maxLength": 300
     }
   },
   "FormRecordChoiceResponse": {
@@ -1561,6 +1656,96 @@ export const validationConstraints = {
     }
   },
   "PagedResultOfFormOverviewResponse": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfFormPersonDataCatalogRow": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfFormPersonDataChoiceRow": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfFormPersonDataOptionRow": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfFormPersonDataRow": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfFormPersonDataValuesRow": {
     "page": {
       "minimum": -2147483648,
       "maximum": 2147483647
@@ -2333,6 +2518,10 @@ export const validationConstraints = {
     },
     "issues": {
       "maxItems": 200
+    },
+    "count": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "PublicationCheckResponse": {
@@ -2345,6 +2534,9 @@ export const validationConstraints = {
     },
     "changes": {
       "maxItems": 80
+    },
+    "warnings": {
+      "maxItems": 200
     }
   },
   "PublishedLegalDocumentResponse": {
@@ -2559,6 +2751,11 @@ export const validationConstraints = {
     },
     "titles": {
       "maxItems": 50
+    }
+  },
+  "UpdateFormPersonDataHttpRequest": {
+    "name": {
+      "maxLength": 80
     }
   },
   "UpdateMeHttpRequest": {
@@ -3468,6 +3665,10 @@ export const schemaEnums = {
     "List",
     "Boolean"
   ],
+  "FormCatalogFieldRole": [
+    "Data",
+    "Filter"
+  ],
   "FormCatalogFieldType": [
     "Text",
     "WholeNumber",
@@ -3489,6 +3690,11 @@ export const schemaEnums = {
     "Up",
     "Down",
     null
+  ],
+  "FormCatalogOfferPreviewStatus": [
+    "Ready",
+    "RecipientDataMissing",
+    "FilterUnavailable"
   ],
   "FormCatalogPresentationIssue": [
     "TitleEmpty",
@@ -3532,6 +3738,16 @@ export const schemaEnums = {
     "Week",
     "Month"
   ],
+  "FormPersonDataStatusFilter": [
+    "All",
+    "Active",
+    "Inactive",
+    null
+  ],
+  "FormPersonDataType": [
+    "Text",
+    "Catalog"
+  ],
   "FormPublicationChangeKind": [
     "Added",
     "Changed",
@@ -3552,6 +3768,12 @@ export const schemaEnums = {
     "Published",
     "Failed"
   ],
+  "FormPublicationWarningCode": [
+    "MaxOptionsPerRecipient",
+    "NoOptionsForRecipients",
+    "PeopleWithoutData",
+    "NotForCustomers"
+  ],
   "FormQuestionType": [
     "ShortText",
     "LongText",
@@ -3560,6 +3782,11 @@ export const schemaEnums = {
     "YesNo",
     "Choice",
     "MultiChoice"
+  ],
+  "FormRecipientFilterMode": [
+    "fixed",
+    "recipient",
+    null
   ],
   "FormRecordExportColumns": [
     "All",

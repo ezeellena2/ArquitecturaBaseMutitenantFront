@@ -107,6 +107,7 @@ const readyCheck: PublicationCheckResponse = {
   hasAccountWithoutFlow: false,
   issues: [],
   changes: [{ kind: "Added", fieldId: "q-obs", label: "Observaciones" }],
+  warnings: [],
 };
 
 beforeAll(async () => {

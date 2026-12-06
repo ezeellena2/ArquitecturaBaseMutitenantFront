@@ -109,6 +109,7 @@ function makeCheck(extra: Partial<PublicationCheckResponse> = {}): PublicationCh
       { kind: "Changed", fieldId: "q-proveedor", label: "Fallas" },
       { kind: "Removed", fieldId: "q-firma", label: "Firma" },
     ],
+    warnings: [],
     ...extra,
   };
 }
