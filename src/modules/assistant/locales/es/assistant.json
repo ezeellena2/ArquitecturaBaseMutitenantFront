@@ -427,6 +427,39 @@
       "description": "Ver costos y consultas agregados sin leer conversaciones."
     }
   },
+  "reportCard": {
+    "name": "Reporte",
+    "rows": "Primeras filas del reporte",
+    "total_one": "{{total}} fila en total",
+    "total_other": "{{total}} filas en total",
+    "downloadXlsx": "Descargar Excel",
+    "downloadCsv": "Descargar CSV",
+    "loading": "Cargando el reporte…",
+    "failed": "No se pudo cargar el reporte.",
+    "unavailable": "Este reporte ya no está disponible",
+    "reasons": {
+      "dataset": "Estos datos ya no se pueden consultar.",
+      "module": "El módulo de estos datos está apagado en la organización.",
+      "permission": "Ya no tenés el permiso para ver estos datos.",
+      "subject": "Incluye a una persona que se dio de baja."
+    },
+    "datasets": {
+      "members": {
+        "permission": "Ya no tenés el permiso para ver los usuarios."
+      },
+      "audit_entries": {
+        "permission": "Ya no tenés el permiso para ver la auditoría."
+      },
+      "whatsapp_chats": {
+        "permission": "Ya no tenés el permiso para ver los chats de WhatsApp.",
+        "module": "El módulo WhatsApp está apagado en la organización."
+      },
+      "form_catalogs": {
+        "permission": "Ya no tenés el permiso para ver los catálogos.",
+        "module": "El módulo Formularios está apagado en la organización."
+      }
+    }
+  },
   "actionCard": {
     "reason": "Motivo",
     "replaced": "Reemplazada",

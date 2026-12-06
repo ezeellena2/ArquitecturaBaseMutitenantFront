@@ -1,7 +1,7 @@
 import { toSearch } from "@/shared/api/toSearch";
 import { api } from "@/shared/api/httpClient";
 import type { VersionResponse } from "@/shared/api/types";
-import type { AssistantConversationListQuery, AssistantConversationResponse, AssistantConversationSummaryCursorResponse, AssistantConversationSummaryResponse, AssistantFeedbackRequest, AssistantMessageListQuery, AssistantNoticeRequest, AssistantQuickRequest, AssistantQuickResponse, AssistantStateResponse, CreateAssistantConversationRequest, SendAssistantMessageRequest, StopAssistantTurnRequest, UpdateAssistantConversationRequest } from "@/modules/assistant/api/types";
+import type { AssistantConversationListQuery, AssistantConversationResponse, AssistantConversationSummaryCursorResponse, AssistantConversationSummaryResponse, AssistantFeedbackRequest, AssistantMessageListQuery, AssistantNoticeRequest, AssistantQuickRequest, AssistantQuickResponse, AssistantReportResponse, AssistantStateResponse, CreateAssistantConversationRequest, SendAssistantMessageRequest, StopAssistantTurnRequest, UpdateAssistantConversationRequest } from "@/modules/assistant/api/types";
 import type { Access } from "@/tenancy/access";
 
 // Identidad local para caché y vida del runtime. La autorización HTTP sale solo del token.
@@ -19,6 +19,9 @@ export const assistantConversationQueryKey = (scope: AssistantScope, id: string,
   [...assistantQueryKeyRoot(scope), "detail", id, query] as const;
 
 const prefixes: Record<Access, string> = { consumer: "me", business: "organization", platform: "platform" };
+
+/// El reporte de un mensaje (ADR 0074, pilar 2): solo Empresa lo tiene en esta etapa.
+export const assistantReportQueryKey = (scope: AssistantScope, id: string) => [...assistantQueryKeyRoot(scope), "report", id] as const;
 
 export function assistantPath(scope: AssistantScope): string {
   return `/api/${prefixes[scope.access]}/assistant`;
@@ -77,4 +80,13 @@ export function runAssistantQuick(scope: AssistantScope, key: string, request: A
 
 export function setAssistantFeedback(scope: AssistantScope, id: string, messageId: string, request: AssistantFeedbackRequest, signal?: AbortSignal): Promise<VersionResponse> {
   return api.put<VersionResponse>(`${assistantConversationPath(scope, id)}/messages/${encodeURIComponent(messageId)}/feedback`, request, { signal });
+}
+
+export function assistantReportPath(scope: AssistantScope, id: string): string {
+  return `${assistantPath(scope)}/reports/${encodeURIComponent(id)}`;
+}
+
+/// El reporte calculado ahora, con los permisos de quien mira: las primeras filas y el total, o `unavailable` con su motivo.
+export function fetchAssistantReport(scope: AssistantScope, id: string, signal?: AbortSignal): Promise<AssistantReportResponse> {
+  return api.get<AssistantReportResponse>(assistantReportPath(scope, id), { signal });
 }

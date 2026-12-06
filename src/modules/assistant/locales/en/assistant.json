@@ -427,6 +427,39 @@
       "description": "View aggregated costs and queries without reading conversations."
     }
   },
+  "reportCard": {
+    "name": "Report",
+    "rows": "First rows of the report",
+    "total_one": "{{total}} row in total",
+    "total_other": "{{total}} rows in total",
+    "downloadXlsx": "Download Excel",
+    "downloadCsv": "Download CSV",
+    "loading": "Loading the report…",
+    "failed": "The report couldn't be loaded.",
+    "unavailable": "This report is no longer available",
+    "reasons": {
+      "dataset": "This data can no longer be queried.",
+      "module": "The module for this data is turned off in the organization.",
+      "permission": "You no longer have permission to see this data.",
+      "subject": "It includes a person whose account was closed."
+    },
+    "datasets": {
+      "members": {
+        "permission": "You no longer have permission to see users."
+      },
+      "audit_entries": {
+        "permission": "You no longer have permission to see the audit log."
+      },
+      "whatsapp_chats": {
+        "permission": "You no longer have permission to see WhatsApp chats.",
+        "module": "The WhatsApp module is turned off in the organization."
+      },
+      "form_catalogs": {
+        "permission": "You no longer have permission to see catalogs.",
+        "module": "The Forms module is turned off in the organization."
+      }
+    }
+  },
   "actionCard": {
     "reason": "Reason",
     "replaced": "Replaced",

@@ -96,7 +96,7 @@ function unavailableText(contract: AssistantActionContract, reason: AssistantPro
 
 const compactButtonClass = "h-6 px-2.5 text-[0.8125rem]";
 
-function ActionCardFrame({ name, subject, phone, action, body, footer }: {
+export function ActionCardFrame({ name, subject, phone, action, body, footer }: {
   name: string;
   subject?: string;
   phone: boolean;
@@ -137,7 +137,7 @@ function ActionCardFrame({ name, subject, phone, action, body, footer }: {
   </div>;
 }
 
-function CardStatus({ tone, label, detail }: { tone: "neutral" | "ok" | "warning"; label: string; detail?: string }) {
+export function CardStatus({ tone, label, detail }: { tone: "neutral" | "ok" | "warning"; label: string; detail?: string }) {
   const dot = tone === "ok" ? "bg-[var(--aviso-ok)]" : tone === "warning" ? "bg-[var(--punto-alerta)]" : "bg-[var(--t3)]";
   return <>
     <span className="inline-flex items-center gap-1.5 text-[var(--t1)]">
