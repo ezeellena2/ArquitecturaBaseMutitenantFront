@@ -169,10 +169,11 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
     return (
       <Page title={number ?? t("forms:recordDetail.screen")} phoneTitleAside={version} phoneSubtitle={false} backTo={back} phoneBody="flush">
         {/* M-FRM-Respuesta (.tr-sub y .tr-nav): debajo de la barra, quién y cuándo, y el renglón de la posición, ↑ ↓ y la
-            conversación, fijos mientras se lee. */}
+            conversación, fijos mientras se lee. A 320 no entran en un renglón: «Abrir conversación» baja, entero y a la derecha,
+            en vez de desplazar la pantalla de costado. */}
         <div className="sticky top-[calc(3.75rem+env(safe-area-inset-top))] z-10 border-b border-[var(--borde)] bg-[var(--superficie)]">
           {answeredLine ? <p className="pr-4 pb-2.5 pl-13 text-[0.84375rem] text-[var(--t2)]">{answeredLine}</p> : null}
-          <div className="flex min-h-14 items-center gap-2 px-4 py-2">
+          <div className="flex min-h-14 flex-wrap items-center gap-2 px-4 py-2">
             {positionText ? <span className="mr-1 text-[0.875rem] whitespace-nowrap text-[var(--t2)] tabular-nums">{positionText}</span> : null}
             {arrows}
             {conversation}

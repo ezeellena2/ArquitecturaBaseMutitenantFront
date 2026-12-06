@@ -396,6 +396,9 @@ describe("La pantalla completa de una respuesta (E15 · F6 · KAN-362)", () => {
       expect(await screen.findByText("2 de 3")).toBeInTheDocument();
       expect(screen.getByRole("link", { name: "Abrir conversación" }))
         .toHaveAttribute("href", `/org/whatsapp/chats/${convInternal}?inbox=internal`);
+      // A 320 la posición, ↑ ↓ y «Abrir conversación» no entran en un renglón: el botón baja entero en vez de desplazar la
+      // pantalla de costado (galería de la E15, m-frm-respuesta-*-320).
+      expect(screen.getByRole("link", { name: "Abrir conversación" }).parentElement).toHaveClass("flex-wrap");
 
       const activity = screen.getByRole("region", { name: "Actividad" });
       expect(within(activity).queryByRole("table")).not.toBeInTheDocument();
