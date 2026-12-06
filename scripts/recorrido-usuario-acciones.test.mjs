@@ -45,6 +45,9 @@ test("el mensaje del escenario lleva el marcador del modelo falso y la propuesta
   const invite = JSON.parse(actionMessage("users.invite@1", [{ field: "roles", value: [{ op: "add", value: "Ventas" }] }]).slice(actionMarker.length + 1));
   assert.deepEqual(Object.keys(invite), ["action", "values"]);
   assert.throws(() => actionMessage("users.invite", []), /versión/u);
+  // Las acciones de tres partes, como formpersondata.values.edit@1 (E16), también van con su versión.
+  assert.ok(actionMessage("formpersondata.values.edit@1", []).startsWith(actionMarker));
+  assert.throws(() => actionMessage("formpersondata.values.edit", []), /versión/u);
   assert.throws(() => actionMessage("users.invite@1", [{ value: "x" }]), /campo/u);
   assert.throws(() => actionMessage("users.remove@1", [], " "), /destino/u);
   assert.notEqual(proposedReply, notProposedReply);

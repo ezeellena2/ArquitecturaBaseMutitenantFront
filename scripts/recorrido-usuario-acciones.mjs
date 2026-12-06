@@ -34,7 +34,7 @@ export const notProposedReply = "No pude prepararla con esos datos. Revisalos y 
 /** El escenario de una acción del modelo falso: el marcador y la propuesta como la escribe el modelo. */
 export const actionMarker = "[E2E:action]";
 export function actionMessage(action, values, target) {
-  assert.match(action, /^[a-z]+\.[a-z]+@\d+$/u, "La acción va con su versión, como la publica assistant-actions.json.");
+  assert.match(action, /^[a-z]+(?:\.[a-z]+)+@\d+$/u, "La acción va con su versión, como la publica assistant-actions.json.");
   assert.ok(Array.isArray(values) && values.every((value) => value && typeof value.field === "string" && "value" in value),
     "Cada valor lleva su campo y lo que escribió el modelo.");
   assert.ok(target === undefined || (typeof target === "string" && target.trim() !== ""), "El destino es un texto.");
