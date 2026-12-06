@@ -49,4 +49,16 @@ describe("ReadOnlyField", () => {
     expect(within(key).getByRole("button", { name: "Cambiar" }).closest("[data-slot=read-only-field]")).not.toBeNull();
     expect(await axe(container)).toHaveNoViolations();
   });
+
+  it("un número o una fecha de una respuesta va angosto y a la derecha, y un texto, a la izquierda", () => {
+    // FRM-Respuesta y FRM-Respuesta-Completa (.e15-c.ang.num): «Monto estimado» y «Fecha de la visita» van a la derecha.
+    render(<>
+      <ReadOnlyField label="Monto estimado" strong narrow>{"125.500,00"}</ReadOnlyField>
+      <ReadOnlyField label="Cliente" strong>{"Ferretería Rosales"}</ReadOnlyField>
+    </>);
+    const amount = screen.getByRole("group", { name: "Monto estimado" });
+    expect(amount.querySelector("[data-slot=read-only-field]")).toHaveClass("w-42");
+    expect(within(amount).getByText("125.500,00")).toHaveClass("text-right");
+    expect(screen.getByText("Ferretería Rosales")).not.toHaveClass("text-right");
+  });
 });

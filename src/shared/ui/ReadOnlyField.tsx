@@ -13,7 +13,7 @@ import { ChevronDownIcon } from "./icons";
 /// - `info`: el ⓘ junto al rótulo («Los fija la plataforma.»).
 /// - `muted`: un valor vacío («Sin descripción»), en el gris de un campo vacío.
 /// - `strong`: lo respondido en una respuesta recibida (266, E15): el mismo recuadro gris, con el valor en negro.
-/// - `narrow`: un número o una fecha de una respuesta, angostos (205 y 266).
+/// - `narrow`: un número o una fecha de una respuesta, angostos y a la derecha (205 y 266; `.e15-c.ang.num` de FRM-Respuesta).
 export function ReadOnlyField({ label, control = "text", long = false, prefix, action, info, muted = false, strong = false,
   narrow = false, children }: {
   label: string;
@@ -39,7 +39,8 @@ export function ReadOnlyField({ label, control = "text", long = false, prefix, a
       narrow && "w-42 max-w-full max-md:w-45",
       area ? "min-h-21 items-start py-2 leading-[1.5] max-md:py-3" : "min-h-9 items-center py-1.5 max-md:min-h-12 max-md:py-2.5")}>
       {prefix ? <span className="shrink-0">{prefix}</span> : null}
-      <span className={cn("min-w-0 flex-1", area ? "whitespace-pre-wrap wrap-break-word" : "wrap-break-word", muted && "text-[var(--t3)]")}>{children}</span>
+      <span className={cn("min-w-0 flex-1", area ? "whitespace-pre-wrap wrap-break-word" : "wrap-break-word", narrow && "text-right",
+        muted && "text-[var(--t3)]")}>{children}</span>
       {action ? <span className="shrink-0">{action}</span> : null}
       {control === "select" ? <ChevronDownIcon strokeWidth={2} aria-hidden="true" className="size-3.5 shrink-0 text-[var(--t3)] max-md:size-4.5" /> : null}
     </div>
