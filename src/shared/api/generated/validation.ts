@@ -93,6 +93,12 @@ export const validationConstraints = {
       "maximum": 4294967295
     }
   },
+  "AssistantMessageReportResponse": {
+    "version": {
+      "minimum": 0,
+      "maximum": 4294967295
+    }
+  },
   "AssistantMessageResponse": {
     "version": {
       "minimum": 0,
@@ -203,6 +209,16 @@ export const validationConstraints = {
     "version": {
       "minimum": 0,
       "maximum": 4294967295
+    }
+  },
+  "AssistantReportResponse": {
+    "version": {
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "totalRows": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "AssistantStateResponse": {
@@ -3365,6 +3381,18 @@ export const schemaEnums = {
     "down",
     null
   ],
+  "AssistantReportExportFormat": [
+    "xlsx",
+    "csv",
+    null
+  ],
+  "AssistantReportUnavailableReason": [
+    "dataset",
+    "module",
+    "permission",
+    "subject",
+    null
+  ],
   "AssistantRouteKey": [
     "business.users",
     "business.roles",
@@ -3636,6 +3664,15 @@ export const schemaEnums = {
     "verify",
     "setup",
     "recoveryCodes"
+  ],
+  "ReportColumnType": [
+    "text",
+    "enum",
+    "date",
+    "uuid",
+    "bool",
+    "currency",
+    "number"
   ],
   "RoleScope": [
     "Organization",

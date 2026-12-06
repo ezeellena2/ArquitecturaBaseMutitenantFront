@@ -15115,6 +15115,238 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/organization/assistant/reports/{reportId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * El reporte de un mensaje de quien pide (ADR 0074, pilar 2), calculado ahora con sus permisos: las primeras 20 filas y el
+         *     total, o `unavailable` con el motivo. Pide además el permiso vivo del dataset, que mide el servicio.
+         * @description Asistente privado con consultas fijas, turnos durables por SSE, archivos privados y exportación. Identidad, acceso y organización se derivan del contexto firmado. JSON estricto; UTC con Z; versiones uint/xmin. Reporte de un mensaje (ADR 0074, pilar 2), solo de quien pide: la de otra persona u organización es 404 Assistant.Report.NotFound. Vuelve a ejecutar la consulta guardada con los permisos de ahora y devuelve columnas con su nombre en la cultura de quien pide, las primeras 20 filas y totalRows. Si ya no se puede, 200 con unavailable (dataset, module, permission o subject), sin columnas ni filas; sin dataset, también sin título.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    reportId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AssistantReportResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Assistant.Report.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/assistant/reports/{reportId}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * La planilla del reporte, en xlsx o csv, con todas sus filas hasta el tope de la descarga.
+         * @description Asistente privado con consultas fijas, turnos durables por SSE, archivos privados y exportación. Identidad, acceso y organización se derivan del contexto firmado. JSON estricto; UTC con Z; versiones uint/xmin. Descarga del reporte de un mensaje (ADR 0074, pilar 2), solo de quien pide: xlsx o csv (con ; y BOM), con la cultura de la cuenta y todas las filas hasta 10000; más es 409 Assistant.Report.TooManyRows con maxRows. Vuelve a ejecutar la consulta guardada con los permisos de ahora: sin el dataset, el permiso, el módulo o con una persona dada de baja, 409 Assistant.Report.Unavailable con reason (dataset, module, permission o subject). La de otra persona u organización es 404 Assistant.Report.NotFound. Usa la cuota de la conversación.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    reportId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["AssistantReportExportHttpRequest"];
+                    "text/json": components["schemas"]["AssistantReportExportHttpRequest"];
+                    "application/*+json": components["schemas"]["AssistantReportExportHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        "Cache-Control"?: "no-store";
+                        /** @description attachment; filename autorizado y escapado. */
+                        "Content-Disposition"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": string;
+                        "text/csv": string;
+                    };
+                };
+                /** @description Bad Request; Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Assistant.Report.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; Assistant.Report.Unavailable; Assistant.Report.TooManyRows */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/organization/assistant": {
         parameters: {
             query?: never;
@@ -34565,7 +34797,18 @@ export interface components {
             version: number;
             state: components["schemas"]["AssistantProposalState"];
         };
-        /** @description Un mensaje del historial y del SSE; `Proposal` es la propuesta del turno, si la hay (ADR 0068 §8). */
+        /** @description Lo que el mensaje del historial y del SSE dice de su reporte; lo demás lo calcula el GET del reporte. */
+        AssistantMessageReportResponse: {
+            /** Format: uuid */
+            id: string;
+            dataset: string;
+            /** Format: int32 */
+            version: number;
+        };
+        /**
+         * @description Un mensaje del historial y del SSE; `Proposal` es la propuesta del turno, si la hay (ADR 0068 §8), y `Report`, su
+         *     reporte (ADR 0074, pilar 2).
+         */
         AssistantMessageResponse: {
             /** Format: uuid */
             id: string;
@@ -34580,6 +34823,7 @@ export interface components {
             links: components["schemas"]["AssistantLinkResponse"][];
             rating?: null | components["schemas"]["AssistantRating"];
             proposal?: null | components["schemas"]["AssistantMessageProposalResponse"];
+            report?: null | components["schemas"]["AssistantMessageReportResponse"];
         };
         /** @enum {string} */
         AssistantMessageRole: "user" | "assistant";
@@ -34814,6 +35058,38 @@ export interface components {
             /** Format: date-time */
             createdAtUtc: string;
         };
+        /** @description Una columna de la tarjeta: su clave, su tipo y su nombre en la cultura de quien pide. */
+        AssistantReportColumnResponse: {
+            key: string;
+            type: components["schemas"]["ReportColumnType"];
+            label: string;
+        };
+        /** @enum {null|string} */
+        AssistantReportExportFormat: "xlsx" | "csv" | null;
+        /** @description La descarga de un reporte: `xlsx` o `csv`, con todas sus filas hasta el tope. */
+        AssistantReportExportHttpRequest: {
+            format?: null | components["schemas"]["AssistantReportExportFormat"];
+        };
+        /**
+         * @description El reporte de un mensaje (ADR 0074, pilar 2), leído por id desde su tarjeta. El reporte guardado es solo la consulta: las filas
+         *     y los nombres se calculan en cada lectura, con los permisos de ese momento, y van como mucho las primeras
+         *     int AssistantTechnicalLimits.QuickRows. Con `Unavailable`, no hay columnas ni filas, y sin dataset tampoco título.
+         */
+        AssistantReportResponse: {
+            /** Format: uuid */
+            id: string;
+            dataset: string;
+            /** Format: int32 */
+            version: number;
+            title?: null | string;
+            columns: components["schemas"]["AssistantReportColumnResponse"][];
+            rows: unknown[][];
+            /** Format: int32 */
+            totalRows: number;
+            unavailable?: null | components["schemas"]["AssistantReportUnavailableReason"];
+        };
+        /** @enum {null|string} */
+        AssistantReportUnavailableReason: "dataset" | "module" | "permission" | "subject" | null;
         /** @enum {string} */
         AssistantRouteKey: "business.users" | "business.roles" | "business.companies" | "business.audit" | "business.home" | "platform.organizations" | "platform.accounts" | "platform.recoveries" | "platform.audit" | "platform.assistant.usage" | "personal.account" | "personal.organizations" | "business.forms.catalogs";
         AssistantSecurityRowResponse: {
@@ -38379,6 +38655,11 @@ export interface components {
         RegisterOrganizationDomainHttpRequest: {
             domain?: null | string;
         };
+        /**
+         * @description El tipo de una columna: el de su dimensión, o un número si es una métrica.
+         * @enum {string}
+         */
+        ReportColumnType: "text" | "enum" | "date" | "uuid" | "bool" | "currency" | "number";
         /** @description Recibe el motivo de baja desde una sesión iniciada. ToString oculta el texto para evitar que se registre en logs. */
         RequestAccountDeletionHttpRequest: {
             reason?: null | string;
