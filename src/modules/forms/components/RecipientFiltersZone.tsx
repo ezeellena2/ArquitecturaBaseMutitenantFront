@@ -12,6 +12,7 @@ import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
 import { cn } from "@/shared/lib/utils";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Button } from "@/shared/ui/button";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/shared/ui/dropdown-menu";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { FormField } from "@/shared/ui/FormField";
@@ -49,8 +50,6 @@ import {
 } from "../lib/recipientFilters";
 import { personDataPath } from "../registration";
 import { FieldValueControl } from "./catalog/CatalogCells";
-
-const k = "forms:formEditor.catalogQuestion.filters";
 
 export interface RecipientFiltersZoneProps {
   readonly question: FormQuestionDraft;
@@ -103,7 +102,9 @@ export function RecipientFiltersZone({ question, catalog, editable, canReadCatal
   const localKeys = Object.keys(localErrors ?? {}).join(",");
   const filterServerErrors = serverErrors.filter((err) => err.field === "recipientFilter");
   const maxAlert = maxData && (maxData.max === 0 || maxData.max > maxData.limit) ? `${maxData.max}/${maxData.limit}` : "";
-  const alertKey = `${localKeys}|${filterServerErrors.map((err) => err.message).join(",")}|${maxAlert}`;
+  // La zona se abre sola cuando cambia lo que avisa: un filtro sin completar, un rechazo del servidor (su filtro y su texto) o el máximo.
+  const serverAlert = filterServerErrors.map((filterError) => `${filterError.filterIndex ?? ""}:${filterError.message}`).join(",");
+  const alertKey = `${localKeys}|${serverAlert}|${maxAlert}`;
   if (alertKey !== seenAlertKey) {
     setSeenAlertKey(alertKey);
     if (alertKey !== "||") setOpen(true);
@@ -112,7 +113,7 @@ export function RecipientFiltersZone({ question, catalog, editable, canReadCatal
   const usedIds = new Set(filters.map((filter) => filter.fieldId).filter(Boolean));
   const freeFields = filterFields.filter((field) => !usedIds.has(field.id));
   const freeCatalogFields = freeFields.filter((field) => field.type === "Catalog" && field.sourceCatalogId);
-  const addReason = filterFields.length === 0 ? t(`${k}.noFilterFields`) : freeFields.length === 0 ? t(`${k}.allFieldsUsed`) : undefined;
+  const addReason = filterFields.length === 0 ? t("forms:formEditor.catalogQuestion.filters.noFilterFields") : freeFields.length === 0 ? t("forms:formEditor.catalogQuestion.filters.allFieldsUsed") : undefined;
   const recipientReason = recipientOffReason(freeCatalogFields, personData.items, personData.data !== undefined, t);
 
   const describeValue = (filter: RecipientFilterDraft, field: FormCatalogFieldDetail | undefined): string => {
@@ -125,8 +126,8 @@ export function RecipientFiltersZone({ question, catalog, editable, canReadCatal
     const name = field?.name ?? filter.fieldName;
     if (!name) return [];
     return [filter.mode === "recipient"
-      ? t(`${k}.summaryRecipient`, { field: name })
-      : t(`${k}.summaryFixed`, { field: name, value: describeValue(filter, field) })];
+      ? t("forms:formEditor.catalogQuestion.filters.summaryRecipient", { field: name })
+      : t("forms:formEditor.catalogQuestion.filters.summaryFixed", { field: name, value: describeValue(filter, field) })];
   }).join(" · ");
 
   const add = (mode: RecipientFilterMode) => {
@@ -147,8 +148,8 @@ export function RecipientFiltersZone({ question, catalog, editable, canReadCatal
     <div className={cn("overflow-hidden rounded-[0.625rem] border bg-[var(--superficie)]", localKeys || filterServerErrors.length ? "border-[var(--peligro)]" : "border-[var(--borde)]")}>
       <div className="flex min-h-[2.625rem] items-center justify-between gap-2 bg-[var(--cab)] px-3 py-1.5 text-[0.8125rem]">
         <span className="flex shrink-0 items-center gap-1 font-semibold text-[var(--t2)]">
-          {t(`${k}.zone`)}
-          <InfoTip text={t(`${k}.zoneHelp`)} title={t(`${k}.zone`)} />
+          {t("forms:formEditor.catalogQuestion.filters.zone")}
+          <InfoTip text={t("forms:formEditor.catalogQuestion.filters.zoneHelp")} title={t("forms:formEditor.catalogQuestion.filters.zone")} />
         </span>
         <span className="ml-auto flex min-w-0 items-center gap-2">
           {open
@@ -157,7 +158,7 @@ export function RecipientFiltersZone({ question, catalog, editable, canReadCatal
           <button
             type="button"
             aria-expanded={open}
-            aria-label={t(open ? `${k}.collapse` : `${k}.expand`)}
+            aria-label={t(open ? "forms:formEditor.catalogQuestion.filters.collapse" : "forms:formEditor.catalogQuestion.filters.expand")}
             onClick={() => setOpen((prev) => !prev)}
             className="inline-flex size-7.5 shrink-0 items-center justify-center rounded-[0.5rem] border border-[var(--borde2)] bg-[var(--superficie)] text-[var(--t1)] hover:bg-[var(--s2)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]"
           >
@@ -207,12 +208,12 @@ function recipientOffReason(
   loaded: boolean,
   t: TFunction,
 ): string | undefined {
-  if (catalogFields.length === 0) return t(`${k}.noCatalogFilterFields`);
+  if (catalogFields.length === 0) return t("forms:formEditor.catalogQuestion.filters.noCatalogFilterFields");
   if (!loaded) return undefined;
   const sources = new Set(catalogFields.map((field) => field.sourceCatalogId));
   if (personData.some((row) => row.catalogId && sources.has(row.catalogId))) return undefined;
   const names = [...new Set(catalogFields.map((field) => `«${field.sourceCatalogName ?? ""}»`))];
-  return t(`${k}.noPersonData`, { catalogs: names.join(", ") });
+  return t("forms:formEditor.catalogQuestion.filters.noPersonData", { catalogs: names.join(", ") });
 }
 
 function AddFilterMenu({ addReason, recipientReason, onAdd }: {
@@ -224,7 +225,7 @@ function AddFilterMenu({ addReason, recipientReason, onAdd }: {
   const id = useId();
   const trigger = (
     <Button type="button" variant="outline" size="sm" disabledReason={addReason}>
-      {t(`${k}.add`)}
+      {t("forms:formEditor.catalogQuestion.filters.add")}
       <ChevronDown aria-hidden="true" className="size-4" />
     </Button>
   );
@@ -232,9 +233,9 @@ function AddFilterMenu({ addReason, recipientReason, onAdd }: {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>{trigger}</DropdownMenuTrigger>
-      <DropdownMenuContent align="end" aria-label={t(`${k}.add`)} className="w-60">
-        <ActionMenuItem id={`${id}-recipient`} label={t(`${k}.recipient`)} disabledReason={recipientReason} onSelect={() => onAdd("recipient")} />
-        <ActionMenuItem id={`${id}-fixed`} label={t(`${k}.fixed`)} onSelect={() => onAdd("fixed")} />
+      <DropdownMenuContent align="end" aria-label={t("forms:formEditor.catalogQuestion.filters.add")} className="w-60">
+        <ActionMenuItem id={`${id}-recipient`} label={t("forms:formEditor.catalogQuestion.filters.recipient")} disabledReason={recipientReason} onSelect={() => onAdd("recipient")} />
+        <ActionMenuItem id={`${id}-fixed`} label={t("forms:formEditor.catalogQuestion.filters.fixed")} onSelect={() => onAdd("fixed")} />
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -256,9 +257,9 @@ function FilterBox({ filter, field, fieldChoices, personData, sourceItem, editab
 }) {
   const { t } = useTranslation("forms");
   const { phone } = useAppChrome();
-  const legend = t(filter.mode === "recipient" ? `${k}.recipient` : `${k}.fixed`);
+  const legend = t(filter.mode === "recipient" ? "forms:formEditor.catalogQuestion.filters.recipient" : "forms:formEditor.catalogQuestion.filters.fixed");
   const removeButton = onRemove ? (
-    <IconButton label={t(`${k}.remove`)} className="size-8 border border-[var(--borde)]" onClick={onRemove}>
+    <IconButton label={t("forms:formEditor.catalogQuestion.filters.remove")} className="size-8 border border-[var(--borde)]" onClick={onRemove}>
       <CloseIcon className="size-4" />
     </IconButton>
   ) : null;
@@ -270,7 +271,7 @@ function FilterBox({ filter, field, fieldChoices, personData, sourceItem, editab
       <legend className="float-left mb-0.5 min-h-8 pr-10 text-[0.8125rem] leading-8 font-semibold text-[var(--t2)] md:min-h-0 md:leading-normal">{legend}</legend>
       {phone && removeButton ? <span className="absolute top-3 right-3">{removeButton}</span> : null}
       <div className="grid grid-cols-1 items-start gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_2rem]">
-        <FormField label={t(`${k}.field`)} error={errors?.field}>
+        <FormField label={t("forms:formEditor.catalogQuestion.filters.field")} error={errors?.field}>
           <Picker
             value={filter.fieldId}
             disabled={!editable}
@@ -309,7 +310,7 @@ function PersonDataPicker({ filter, field, personData, editable, error, onChange
   const { t } = useTranslation("forms");
   const known = personData.knownItems.find((row) => row.id === filter.personDataId);
   return (
-    <FormField label={t(`${k}.personData`)} error={error}>
+    <FormField label={t("forms:formEditor.catalogQuestion.filters.personData")} error={error}>
       <Picker
         value={filter.personDataId}
         disabled={!editable}
@@ -318,7 +319,7 @@ function PersonDataPicker({ filter, field, personData, editable, error, onChange
           value: row.id,
           label: row.name,
           disabledReason: field?.sourceCatalogId && row.catalogId !== field.sourceCatalogId
-            ? t(`${k}.notFromCatalog`, { catalog: field.sourceCatalogName ?? "" })
+            ? t("forms:formEditor.catalogQuestion.filters.notFromCatalog", { catalog: field.sourceCatalogName ?? "" })
             : undefined,
         }))}
         selectedOptions={filter.personDataId ? [{ value: filter.personDataId, label: known?.name ?? filter.personDataName ?? "" }] : []}
@@ -342,7 +343,7 @@ function FixedValue({ filter, field, sourceItem, editable, error, onChange }: {
   onChange: (next: RecipientFilterDraft) => void;
 }) {
   const { t } = useTranslation("forms");
-  const label = t(`${k}.value`);
+  const label = t("forms:formEditor.catalogQuestion.filters.value");
   if (!field) {
     // Sin el catálogo (o sin elegir el campo todavía): lo guardado, por su nombre, sin poder cambiarlo.
     return (
@@ -397,17 +398,17 @@ function OfferPreview({ question, catalogId, complete, inputs, maximums }: {
     result = <b className="text-[var(--peligro)]">{apiErrorMessage(preview.error, t)}</b>;
   } else if (request && preview.data) {
     const { status, total } = preview.data;
-    if (status === "RecipientDataMissing") result = <b className="text-[var(--peligro)]">{t(`${k}.dataMissing`)}</b>;
-    else if (status === "FilterUnavailable") result = <b className="text-[var(--peligro)]">{t(`${k}.filterUnavailable`)}</b>;
-    else if (maximums && total > maximums.limit) result = <b className="text-[var(--peligro)]">{t(`${k}.overLimit`, { limit: format.formatInteger(maximums.limit) })}</b>;
-    else result = <b>{t(`${k}.options`, { count: total, n: format.formatInteger(total) })}</b>;
+    if (status === "RecipientDataMissing") result = <b className="text-[var(--peligro)]">{t("forms:formEditor.catalogQuestion.filters.dataMissing")}</b>;
+    else if (status === "FilterUnavailable") result = <b className="text-[var(--peligro)]">{t("forms:formEditor.catalogQuestion.filters.filterUnavailable")}</b>;
+    else if (maximums && total > maximums.limit) result = <b className="text-[var(--peligro)]">{t("forms:formEditor.catalogQuestion.filters.overLimit", { limit: format.formatInteger(maximums.limit) })}</b>;
+    else result = <b>{t("forms:formEditor.catalogQuestion.filters.options", { count: total, n: format.formatInteger(total) })}</b>;
   }
   const missing = request && preview.data?.status === "RecipientDataMissing" ? preview.data.missingData : null;
 
   return (
     <div className="flex flex-col gap-2.5">
       <div className="grid grid-cols-1 items-end gap-3 md:grid-cols-2">
-        <FormField label={t(`${k}.sample`)}>
+        <FormField label={t("forms:formEditor.catalogQuestion.filters.sample")}>
           <Picker
             value={sample?.id ?? null}
             remote={members.remote}
@@ -428,10 +429,7 @@ function OfferPreview({ question, catalogId, complete, inputs, maximums }: {
         {result ? <div className="min-h-9 text-[0.875rem] leading-snug">{result}</div> : null}
       </div>
       {missing ? (
-        <dl className="grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)] gap-x-3 gap-y-1 text-[0.8125rem]">
-          <dt className="text-[var(--t3)]">{missing}</dt>
-          <dd><EmptyValue /></dd>
-        </dl>
+        <DetailGrid items={[{ key: "missing", label: missing, value: <EmptyValue /> }]} />
       ) : null}
       {maximums ? <MaximumLine maximums={maximums} /> : null}
     </div>
@@ -445,10 +443,10 @@ function MaximumLine({ maximums }: { maximums: FormCatalogOfferMaximumsResponse 
   const values = { max: format.formatInteger(max), limit: format.formatInteger(limit), label: maxLabel ?? "" };
   const fits = max <= limit;
   const text = max === 0
-    ? t(`${k}.maxZero`)
+    ? t("forms:formEditor.catalogQuestion.filters.maxZero")
     : maxLabel
-      ? t(fits ? `${k}.maxFits` : `${k}.maxOver`, values)
-      : t(fits ? `${k}.maxFitsFixed` : `${k}.maxOverFixed`, values);
+      ? t(fits ? "forms:formEditor.catalogQuestion.filters.maxFits" : "forms:formEditor.catalogQuestion.filters.maxOver", values)
+      : t(fits ? "forms:formEditor.catalogQuestion.filters.maxFitsFixed" : "forms:formEditor.catalogQuestion.filters.maxOverFixed", values);
   return <span className={cn("text-[0.8125rem]", max === 0 || !fits ? "text-[var(--peligro)]" : "text-[var(--t2)]")}>{text}</span>;
 }
 
@@ -458,14 +456,14 @@ function PeopleWithoutData({ maximums, canLoadData }: { maximums: FormCatalogOff
   const format = useFormat();
   const missing = maximums.peopleWithoutData.filter((row) => row.count > 0);
   if (missing.length === 0) return null;
-  const text = missing.map((row) => t(`${k}.peopleWithout`, { count: row.count, n: format.formatInteger(row.count), name: row.name })).join(" · ");
+  const text = missing.map((row) => t("forms:formEditor.catalogQuestion.filters.peopleWithout", { count: row.count, n: format.formatInteger(row.count), name: row.name })).join(" · ");
   return (
     <p className="text-[0.8125rem] text-[var(--t2)]">
       {text}
       {canLoadData ? (
         <>
           {" · "}
-          <Link to={personDataPath} className="font-semibold text-[var(--marca-tx)] hover:underline">{t(`${k}.loadData`)}</Link>
+          <Link to={personDataPath} className="font-semibold text-[var(--marca-tx)] hover:underline">{t("forms:formEditor.catalogQuestion.filters.loadData")}</Link>
         </>
       ) : null}
     </p>

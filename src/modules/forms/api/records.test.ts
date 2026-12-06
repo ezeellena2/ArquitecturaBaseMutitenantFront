@@ -48,11 +48,14 @@ const contractsRoot = path.resolve(import.meta.dirname, "../../../../../Arquitec
 const questionTypeSchema = z.enum(["ShortText", "LongText", "Number", "Date", "YesNo", "Choice", "MultiChoice"]);
 const catalogFieldTypeSchema = z.enum(["Text", "WholeNumber", "DecimalNumber", "Date", "YesNo", "Catalog"]);
 const respondentKindSchema = z.enum(["Member", "Contact"]);
+// El papel de un campo de catálogo (E16): ausente es `Data`.
+const catalogFieldRoleSchema = z.enum(["Data", "Filter"]);
 
 const catalogFieldSchema = z.strictObject({
   id: z.guid(),
   key: z.string(),
   name: z.string(),
+  role: catalogFieldRoleSchema.optional(),
 });
 
 const columnsResponseSchema: z.ZodType<FormRecordColumnsResponse> = z.strictObject({
@@ -79,6 +82,7 @@ const choiceFieldSchema: z.ZodType<FormRecordChoiceFieldResponse> = z.strictObje
   type: catalogFieldTypeSchema,
   value: z.union([z.string(), z.boolean()]),
   text: z.string().nullable().optional(),
+  role: catalogFieldRoleSchema.optional(),
 });
 
 const choiceSchema: z.ZodType<FormRecordChoiceResponse> = z.strictObject({
