@@ -311,6 +311,17 @@ export async function openRecord(page, number, { phone = false, full = false } =
 }
 
 /**
+ * «Limpiar todo»: la planilla vuelve a la búsqueda sin filtros. Si esa búsqueda sigue fresca (la del principio, hace menos de
+ * 30 s), sale de la caché sin pedir otra, así que se esperan las filas y que no quede ningún chip, no un pedido.
+ */
+export async function clearFilters(page, numbers, { phone = false, chips = [] } = {}) {
+  await visibleFirst(page.getByRole("button", { name: "Limpiar todo", exact: true })).click();
+  await expectRows(page, numbers, { phone });
+  for (const chip of chips)
+    assert.equal(await page.getByText(chip, { exact: true }).filter({ visible: true }).count(), 0, `Sin el chip «${chip}».`);
+}
+
+/**
  * «Volver a las respuestas» de la pantalla completa (la flecha de la barra en el teléfono). En la misma pestaña, la planilla
  * vuelve con lo que ya tenía y no busca otra vez mientras sus datos siguen frescos: se espera su dirección. Con `search`
  * (otra pestaña, que no la tenía), espera y devuelve la búsqueda.
@@ -508,8 +519,7 @@ export function respuestasSteps(ctx, { scenario = `walkthrough-e15-${ctx.width}`
       assert.equal(row.Observaciones, "", "La opcional vacía queda vacía en el Excel.");
 
       // «Tablero», sin filtros: cuántas llegaron y el reparto de «Fallas».
-      await searchAfter(page, form.id, () => visibleFirst(page.getByRole("button", { name: "Limpiar todo", exact: true })).click(),
-        (request) => !request.filters?.conditions?.length);
+      await clearFilters(page, ["REP-000002", "REP-000001"], { phone, chips: ["Fallas: Ruido"] });
       const board = await openDashboard(page, form);
       assert.equal(board.total, 2, "El tablero cuenta las dos.");
       const faults = board.choices.find((choice) => choice.fieldId === questions.Fallas.fieldId);

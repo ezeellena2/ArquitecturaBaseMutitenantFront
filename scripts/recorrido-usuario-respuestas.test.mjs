@@ -7,7 +7,7 @@ import { deflateRawSync } from "node:zlib";
 import { chromium } from "playwright";
 import { formulariosPhones, questionTypeLabels } from "./recorrido-usuario-formularios.mjs";
 import {
-  backToRecords, chosen, customerProfileName, expectEmptyAnswer, faultOptions, partsAnswers, partsForm, partsProviders, providersCatalogName, readXlsx, respuestasDefinitions,
+  backToRecords, chosen, clearFilters, customerProfileName, expectEmptyAnswer, faultOptions, partsAnswers, partsForm, partsProviders, providersCatalogName, readXlsx, respuestasDefinitions,
   recordsRoute, respuestasManualChecks, respuestasPhones, respuestasSteps, rowsByNumber, runRespuestasJourney, sheetRecords, unzip,
   xlsxProblems,
 } from "./recorrido-usuario-respuestas.mjs";
@@ -124,7 +124,7 @@ test("el .xlsx de ClosedXML, con el prefijo «x:» en el libro, la hoja y los te
   // con ClosedXML `<x:sheet>`, `<x:row>`, `<x:c>`, `<x:v>`, `<x:si>` y `<x:t>`, y el lector buscaba los nombres sin prefijo.
   // Los tipos de contenido y las relaciones del paquete van sin prefijo también en ClosedXML.
   const closedXml = workbookParts().map(([name, text, options]) => [name, /^xl\/(?:workbook\.xml|sharedStrings\.xml|worksheets\/)/u.test(name)
-    ? `﻿${text.replace(/<(\/?)(?![?!])/gu, "<$1x:")}` : text, options]);
+    ? `\uFEFF${text.replace(/<(\/?)(?![?!])/gu, "<$1x:")}` : text, options]);
   assert.match(closedXml.find(([name]) => name === "xl/workbook.xml")[1], /<x:sheets><x:sheet name="Respuestas"/u);
   assert.match(closedXml.find(([name]) => name === "xl/worksheets/sheet1.xml")[1], /<x:row r="1" spans="1:4"><x:c r="A1" t="s"><x:v>0<\/x:v><\/x:c>/u);
   const sheet = readXlsx(zipOf(closedXml));
@@ -254,5 +254,26 @@ test("«Volver a las respuestas» en la misma pestaña no espera otra búsqueda;
     const back = await backToRecords(page, form, { search: true });
     assert.equal(back.request.sortFieldId, "q1");
     assert.deepEqual(back.body.items.map((row) => row.displayNumber), ["REP-000001"]);
+  } finally { await browser.close(); }
+});
+
+test("«Limpiar todo» espera las filas sin filtro y que se vaya el chip, sin esperar otra búsqueda", async () => {
+  // Así cortó RES-01 en el E2E de la verificación de la E15 (2026-12-06): «Limpiar todo» volvió a la búsqueda sin filtros del
+  // principio, todavía fresca, y la planilla la sacó de la caché sin pedirla otra vez; el paso esperó 30 s un POST /search.
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const page = await browser.newPage();
+    const requests = [];
+    page.on("request", (request) => requests.push(request.url()));
+    await page.setContent(`<main><span>Fallas: Ruido</span><button type="button">Limpiar todo</button><p id="rows">REP-000001</p></main>
+      <script>document.querySelector("button").addEventListener("click", () => setTimeout(() => {
+        document.querySelector("span").remove(); document.querySelector("#rows").textContent = "REP-000002 REP-000001"; }, 200));</script>`);
+    const started = Date.now();
+    await clearFilters(page, ["REP-000002", "REP-000001"], { phone: true, chips: ["Fallas: Ruido"] });
+    assert.ok(Date.now() - started < 10_000, "Vuelve sin esperar una búsqueda que no llega.");
+    assert.deepEqual(requests, [], "La planilla volvió sin pedir nada.");
+    // Si el chip queda, lo dice.
+    await page.setContent("<main><span>Fallas: Ruido</span><button type=\"button\">Limpiar todo</button><p>REP-000002 REP-000001</p></main>");
+    await assert.rejects(clearFilters(page, ["REP-000002", "REP-000001"], { phone: true, chips: ["Fallas: Ruido"] }), /Sin el chip «Fallas: Ruido»/u);
   } finally { await browser.close(); }
 });
