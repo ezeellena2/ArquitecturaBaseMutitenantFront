@@ -4,9 +4,10 @@ import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { deflateRawSync } from "node:zlib";
+import { chromium } from "playwright";
 import { formulariosPhones, questionTypeLabels } from "./recorrido-usuario-formularios.mjs";
 import {
-  chosen, customerProfileName, faultOptions, partsAnswers, partsForm, partsProviders, providersCatalogName, readXlsx, respuestasDefinitions,
+  chosen, customerProfileName, expectEmptyAnswer, faultOptions, partsAnswers, partsForm, partsProviders, providersCatalogName, readXlsx, respuestasDefinitions,
   respuestasManualChecks, respuestasPhones, respuestasSteps, rowsByNumber, runRespuestasJourney, sheetRecords, unzip, xlsxProblems,
 } from "./recorrido-usuario-respuestas.mjs";
 
@@ -157,4 +158,50 @@ test("Respuestas no arranca sin el control de WhatsApp, las órdenes del entorno
   await assert.rejects(runRespuestasJourney({ page: {}, platformPage: {}, base, width: 1440, env: { whatsapp: env.whatsapp }, ...session }), /órdenes del entorno/u);
   await assert.rejects(runRespuestasJourney({ page: {}, platformPage: {}, base, width: 768, env, ...session }), /1440 o a 390/u);
   await assert.rejects(runRespuestasJourney({ page: {}, platformPage: {}, base, width: 1440, env, ...session, operator: "" }), /operador/u);
+});
+
+/** Una pestaña de mentira que anota qué se hizo: entrar a /org, esperar la pantalla y pedir la API. */
+function recordingPage({ outside = false } = {}) {
+  const calls = [];
+  const locator = () => ({ or: locator, filter: locator, first: locator, count: async () => (outside ? 1 : 0),
+    waitFor: async () => { calls.push("espera la pantalla"); } });
+  const page = { goto: async () => { calls.push("entra a /org"); }, getByRole: locator,
+    evaluate: async () => { calls.push("pide /api/me"); return { status: 401, body: {} }; } };
+  return { page, calls };
+}
+
+test("sin `login` (el E2E entra antes), el paso espera la pantalla privada antes de pedir /api/me", async () => {
+  // Así cortó RES-01 en el E2E de la verificación de la E15 (2026-12-05): /api/me se pidió antes de que la pestaña recuperara
+  // la sesión de empresa y respondió 401.
+  const { page, calls } = recordingPage();
+  const steps = respuestasSteps({ page, platformPage: {}, width: 1440, env: {}, base: new URL("http://localtest.me:5192"), organization: "Empresa E2E" });
+  await assert.rejects(steps["01"](), /La sesión lee \/api\/me/u);
+  assert.deepEqual(calls, ["entra a /org", "espera la pantalla", "pide /api/me"]);
+  // Afuera y sin cómo volver a entrar, lo dice en vez de seguir sin sesión.
+  const outside = recordingPage({ outside: true });
+  const again = respuestasSteps({ page: outside.page, platformPage: {}, width: 1440, env: {}, base: new URL("http://localtest.me:5192"), organization: "Empresa E2E" });
+  await assert.rejects(again["01"](), /no sabe volver a entrar/u);
+  assert.deepEqual(outside.calls, ["entra a /org", "espera la pantalla"]);
+});
+
+test("una pregunta sin respuesta se ve en la respuesta como su control vacío, no con «Sin respuesta»", async () => {
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const page = await browser.newPage();
+    const field = (label, value) => `<div role="group" aria-labelledby="l-${label}"><span><span id="l-${label}">${label}</span></span>`
+      + `<div data-slot="read-only-field"><span>${value}</span></div></div>`;
+    // Como RecordValues.tsx y los tableros FRM-Respuesta y M-FRM-Respuesta: el rótulo arriba y el recuadro vacío.
+    await page.setContent(`<section>${field("Repuesto", "Bomba de agua")}${field("Observaciones", "")}</section>`);
+    await expectEmptyAnswer(page, "Observaciones");
+    await assert.rejects(expectEmptyAnswer(page, "Repuesto"), /deja su control vacío/u);
+    await page.setContent(`<section>${field("Observaciones", "Sin respuesta")}</section>`);
+    await assert.rejects(expectEmptyAnswer(page, "Observaciones"), /dice «Sin respuesta»/u);
+  } finally { await browser.close(); }
+});
+
+test("«Revisar las respuestas» espera «Sin respuesta» solo en la celda de la planilla y el control vacío en la respuesta", () => {
+  const review = respuestasDefinitions.find((step) => step.id === "RES-01").expected;
+  assert.match(review, /celda de «Observaciones» dice «Sin respuesta»/u);
+  assert.match(review, /deja vacío el control de «Observaciones»/u);
+  assert.doesNotMatch(review, /muestra «Sin respuesta»/u);
 });

@@ -37,6 +37,8 @@ export function validateRespuestasCases(cases) {
 
 /** El operador de Plataforma que prende los módulos (el del asistente real a 1440). */
 const operatorEmail = "e2e-a1-operator@example.test";
+/** La organización de la preparación E7 (E7Preparation.cs): el menú de la Dueña dice su nombre cuando la pestaña recuperó la sesión. */
+export const respuestasE2EOrganization = "Empresa E2E";
 
 /** Cuántas veces se eligió cada opción, como lo cuentan el tablero y los filtros. */
 const counts = (options) => Object.fromEntries(options.map((option) => [option.label, option.count]));
@@ -49,7 +51,7 @@ export function expectedCounts(answers, pickOf) {
 /** Los pasos del recorrido con el número y el cliente del E2E, y RES-06 con la API de lo que dejaron. */
 export function respuestasE2ESteps({ page, platformPage, env, tag }) {
   // La Dueña ya entró (sin `login`, los pasos no vuelven a pedir el ingreso).
-  const steps = respuestasSteps({ page, platformPage, width: 1440, env, base: baseUrl, operator: operatorEmail },
+  const steps = respuestasSteps({ page, platformPage, width: 1440, env, base: baseUrl, operator: operatorEmail, organization: respuestasE2EOrganization },
     { scenario: `e15-e2e-${tag}`, customer: respuestasPhones.e2e });
   let done = 0;
   const run = (key) => async () => { const result = await steps[key](); done = Math.max(done, Number(key)); return result; };

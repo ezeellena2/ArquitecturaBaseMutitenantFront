@@ -21,7 +21,7 @@ import {
 
 const definition = (id, title, expected, extra = {}) => ({ id: `RES-${id}`, title: `Respuestas · ${title}`, expected, ...extra });
 export const respuestasDefinitions = [
-  definition("01", "Revisar las respuestas", "Plataforma prende Formularios y WhatsApp y el control conecta un número sin Meta. La Dueña arma «Proveedores de repuestos» y «Pedido de repuesto» (REP), lo publica, y un cliente con «Marta Gil» en su perfil responde dos: REP-000001, sin observaciones, y REP-000002. En «Formularios», «Respuestas» dice 2 y abre la planilla; «Filtros» › «Fallas» › «Ruido» deja solo REP-000001, con su chip. Su vista rápida (en el teléfono, la pantalla completa) muestra «Sin respuesta» en las observaciones, «Actividad» y «1 de 1»; «Exportar a Excel» baja un .xlsx con esa sola respuesta y sus dos fallas en una celda, y «Tablero» muestra cuántas llegaron por día y el reparto de «Fallas».", { controlled: true }),
+  definition("01", "Revisar las respuestas", "Plataforma prende Formularios y WhatsApp y el control conecta un número sin Meta. La Dueña arma «Proveedores de repuestos» y «Pedido de repuesto» (REP), lo publica, y un cliente con «Marta Gil» en su perfil responde dos: REP-000001, sin observaciones, y REP-000002. En «Formularios», «Respuestas» dice 2 y abre la planilla; «Filtros» › «Fallas» › «Ruido» deja solo REP-000001, con su chip. En la compu, su celda de «Observaciones» dice «Sin respuesta»; su vista rápida (en el teléfono, la pantalla completa) deja vacío el control de «Observaciones» y muestra «Actividad» y «1 de 1»; «Exportar a Excel» baja un .xlsx con esa sola respuesta y sus dos fallas en una celda, y «Tablero» muestra cuántas llegaron por día y el reparto de «Fallas».", { controlled: true }),
   definition("02", "Del catálogo a la planilla", "En la compu, «Importar» pega tres proveedores desde Excel, los revisa y los aplica (en el teléfono, se cargan con «Agregar opción»). Sin volver a publicar, el formulario que se manda ofrece las 4 opciones y la respuesta con «Aceros Rosario» llega como REP-000003: la planilla la muestra en «Proveedor» y el Excel también.", { controlled: true }),
   definition("03", "Del campo a la planilla", "El catálogo suma el campo «CUIT» y se carga el de dos proveedores. REP-000004, con «Aceros Rosario», guarda su CUIT: la planilla suma «Proveedor · CUIT», con «—» en las respuestas de antes; ordenada por esa columna, REP-000004 va primera; la respuesta muestra el dato y el Excel lleva la columna.", { controlled: true }),
   definition("04", "Un cliente con su nombre", "En la planilla, «Cargó» dice «Marta Gil» y «Es cliente», «Sí». La respuesta dice «La respondió Marta Gil por WhatsApp el …» y «Abrir conversación» abre su chat de Clientes, sin mandarle nada.", { controlled: true }),
@@ -69,6 +69,17 @@ export const partsAnswers = Object.freeze([
 
 const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
 const visibleFirst = (locator) => locator.filter({ visible: true }).first();
+
+/**
+ * Una pregunta sin respuesta en la vista rápida o la pantalla completa: su control de solo lectura, con el rótulo arriba y el
+ * recuadro vacío (spec de la E15, «Cómo se lee una respuesta»; RecordValues.tsx). «Sin respuesta» es solo de la celda de la planilla.
+ */
+export async function expectEmptyAnswer(scope, label) {
+  const field = visibleFirst(scope.getByRole("group", { name: label, exact: true }));
+  await field.waitFor();
+  const value = (await field.locator('[data-slot="read-only-field"]').innerText()).trim();
+  assert.equal(value, "", `«${label}» sin respuesta deja su control vacío, y dice «${value}».`);
+}
 export const recordsRoute = (formId) => `${formsRoute}/${formId}/respuestas`;
 const recordsApi = (formId) => `${formsApi}/${formId}/records`;
 
@@ -351,14 +362,16 @@ export function respuestasSteps(ctx, { scenario = `walkthrough-e15-${ctx.width}`
   const phone = width < 768;
   let org; let catalog; let form; let conversationId; let flows = 0; let answered = 0;
 
-  // La Dueña adentro, en Inicio de la organización: si salió (un paso anterior falló), vuelve a entrar.
+  // La Dueña adentro, en Inicio de la organización: si salió (un paso anterior falló), vuelve a entrar. Siempre se espera la
+  // pantalla privada: la API se pide con la sesión que la pestaña recupera al cargar (sin esperarla, /api/me daba 401).
   const entered = async () => {
     await page.goto(new URL("/org", base).href);
-    if (typeof ctx.login !== "function") return;
     const loginBox = page.getByRole("textbox", { name: "Correo electrónico", exact: true }).or(page.getByRole("link", { name: "Ingresá", exact: true }));
     const inside = page.getByRole("button", { name: new RegExp(`, ${escapeRegExp(organization)}$`, "u") }).or(page.getByRole("navigation", { name: "Secciones", exact: true }));
     await loginBox.or(inside).filter({ visible: true }).first().waitFor({ timeout: 30_000 });
-    if (await loginBox.filter({ visible: true }).count()) await ctx.login(ctx.owner, "business", page);
+    if (!await loginBox.filter({ visible: true }).count()) return;
+    assert.equal(typeof ctx.login, "function", "La Dueña quedó afuera de la organización y este recorrido no sabe volver a entrar.");
+    await ctx.login(ctx.owner, "business", page);
   };
   const ready = () => {
     assert.ok(form && conversationId && org, "Este paso sigue a «Revisar las respuestas», que arma el formulario y el chat con el cliente.");
@@ -454,7 +467,7 @@ export function respuestasSteps(ctx, { scenario = `walkthrough-e15-${ctx.width}`
       // La vista rápida (en el teléfono, la pantalla completa): la opcional vacía, «Actividad» y la posición con el filtro.
       const opened = await openRecord(page, "REP-000001", { phone });
       assert.equal(opened.position, "1 de 1", "Con el filtro, es la única.");
-      await visibleFirst(opened.scope.getByText("Sin respuesta", { exact: true })).waitFor();
+      await expectEmptyAnswer(opened.scope, "Observaciones");
       await visibleFirst(opened.scope.getByText("Abrasivos del Sur", { exact: true })).waitFor();
       // La vista rápida separa «Respuesta» y «Actividad» en pestañas; la pantalla completa del teléfono las muestra una abajo de la otra.
       if (!phone) await opened.scope.getByRole("tab", { name: "Actividad", exact: true }).click();
@@ -492,7 +505,7 @@ export function respuestasSteps(ctx, { scenario = `walkthrough-e15-${ctx.width}`
       assert.deepEqual(Object.fromEntries(faults.options.map((option) => [option.label, option.count])), { "Pérdida de agua": 1, Ruido: 1, "No enciende": 1 });
       assert.equal(Number(board.numbers.find((number) => number.fieldId === questions.Cantidad.fieldId)?.sum), 3, "La cantidad suma 3.");
       await visibleFirst(page.getByRole("region", { name: "Fallas", exact: true })).waitFor();
-      return "«Pedido de repuesto» publicado y respondido dos veces por «Marta Gil»; «Respuestas: 2» abrió la planilla, «Fallas: Ruido» dejó REP-000001 con su chip y «Sin respuesta» en las observaciones, la respuesta dijo «1 de 1», el Excel bajó con esa sola fila y «Ruido; Pérdida de agua» en una celda, y el tablero contó 2 con el reparto de «Fallas».";
+      return "«Pedido de repuesto» publicado y respondido dos veces por «Marta Gil»; «Respuestas: 2» abrió la planilla, «Fallas: Ruido» dejó REP-000001 con su chip y «Sin respuesta» en la celda de las observaciones, la respuesta dejó vacío su control y dijo «1 de 1», el Excel bajó con esa sola fila y «Ruido; Pérdida de agua» en una celda, y el tablero contó 2 con el reparto de «Fallas».";
     },
     "02": async () => {
       const current = ready();
