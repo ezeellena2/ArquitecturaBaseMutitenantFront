@@ -89,6 +89,36 @@ export async function waitForPrivateHeading(page, name, acceptTerms) {
   await heading.waitFor();
 }
 
+/** El aviso modal de la primera consulta del asistente («Antes de tu primera consulta»). */
+export const assistantNotice = (page) => page.getByRole("dialog", { name: "Antes de tu primera consulta", exact: true });
+
+/** Si el aviso del asistente está abierto, lo acepta con «Entendido» y espera que se cierre. */
+export async function acceptOpenAssistantNotice(page, onStage = () => {}) {
+  const notice = assistantNotice(page);
+  if (!await notice.isVisible()) return;
+  onStage("acepta explícitamente el aviso del asistente por Entendido");
+  await notice.getByRole("button", { name: "Entendido", exact: true }).click();
+  await notice.waitFor({ state: "hidden" });
+  onStage("el aviso quedó aceptado antes de interactuar con el perfil");
+}
+
+/**
+ * Después de entrar: espera los términos nuevos o el menú del perfil, y los términos se aceptan por pantalla. En la compu, el
+ * Inicio de Plataforma es el asistente y, la primera vez de un operador, su aviso modal puede abrir antes que el menú: lo tapa
+ * (el menú queda fuera del árbol accesible), así que también se espera el aviso y se acepta (verificación de la E15).
+ */
+export async function acceptCurrentTerms(page, { timeout = 20_000 } = {}) {
+  const terms = page.getByRole("heading", { name: "Actualizamos los términos" });
+  const chrome = page.getByRole("button", { name: /, (Plataforma|Personal|Empresa E2E)$/ });
+  await terms.or(chrome).or(assistantNotice(page)).first().waitFor({ timeout });
+  if (await terms.isVisible()) {
+    await page.getByRole("checkbox", { name: /Leí y acepto/ }).check();
+    await page.getByRole("button", { name: "Aceptar y seguir", exact: true }).click();
+    await terms.waitFor({ state: "hidden" });
+  }
+  await acceptOpenAssistantNotice(page);
+}
+
 /** Completa el código cuando sus seis controles accesibles están listos. */
 export async function fillOtp(page, code) {
   const boxes = page.getByRole("group", { name: "Código" }).locator("input");

@@ -92,6 +92,25 @@ for (const width of [1440, 390]) test(`acepta términos por UI antes de esperar 
   } finally { await context.close(); }
 });
 
+test("en la compu, si el aviso del asistente abre antes que el menú de Plataforma, se acepta y después se espera el menú", async () => {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  try {
+    const page = await context.newPage(); page.setDefaultTimeout(2_000);
+    // Así cortó 5a en la verificación de la E15 (2026-12-05): el aviso modal tapaba «…, Plataforma» y la espera vencía.
+    await page.setContent(`<header aria-hidden="true"><button>Operador E2E 5a, Plataforma</button></header>
+      <main><h2>¿Qué querés consultar?</h2><div role="dialog" aria-label="Antes de tu primera consulta"><button>Entendido</button></div></main>`);
+    await page.evaluate(() => document.querySelector('[role="dialog"] button').addEventListener("click", () => {
+      document.body.dataset.accepted = "explicit";
+      document.querySelector('[role="dialog"]').remove();
+      document.querySelector("header").removeAttribute("aria-hidden");
+    }));
+    let submissions = 0;
+    await waitForPlatformSession(page, () => { submissions++; });
+    assert.equal(await page.locator("body").getAttribute("data-accepted"), "explicit");
+    assert.equal(submissions, 0, "Sin términos pendientes no se acepta nada más.");
+  } finally { await context.close(); }
+});
+
 for (const width of [1440, 390]) test(`operador obtiene un contexto propio con el viewport ${width}`, async () => {
   const person = await browser.newContext(); const operator = await newPlatformContext(browser, width);
   try {

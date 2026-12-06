@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { fillOtp } from "./test-e2e-real-ui.mjs";
+import { acceptOpenAssistantNotice, assistantNotice, fillOtp } from "./test-e2e-real-ui.mjs";
 import { completeOperatorFactor } from "./platform-factor-real.mjs";
 import { createAssistantControl } from "./assistant-real-control.mjs";
 import { pickerButton } from "./e2e-pieza.mjs";
@@ -131,20 +131,11 @@ async function home(page, base, access, width) {
 }
 /** Los focos de acceso esperan State por su UI y aceptan el aviso sólo con el botón visible. */
 export async function acceptAssistantNoticeFromHome(page, onStage = () => {}) {
-  const notice = page.getByRole("dialog", { name: "Antes de tu primera consulta", exact: true });
-  await notice.or(page.getByRole("heading", { name: "¿Qué querés consultar?", exact: true }))
+  await assistantNotice(page).or(page.getByRole("heading", { name: "¿Qué querés consultar?", exact: true }))
     .or(page.getByRole("heading", { name: "El asistente todavía no está configurado", exact: true })).first().waitFor();
   await acceptNotice(page, onStage);
 }
-async function acceptNotice(page, onStage = () => {}) {
-  const notice = page.getByRole("dialog", { name: "Antes de tu primera consulta", exact: true });
-  if (await notice.isVisible()) {
-    onStage("acepta explícitamente el aviso del asistente por Entendido");
-    await notice.getByRole("button", { name: "Entendido", exact: true }).click();
-    await notice.waitFor({ state: "hidden" });
-    onStage("el aviso quedó aceptado antes de interactuar con el perfil");
-  }
-}
+const acceptNotice = acceptOpenAssistantNotice;
 async function sendFromUi(page, text) {
   await page.getByRole("textbox", { name: "Tu consulta", exact: true }).fill(text);
   const response = page.waitForResponse((item) => /\/assistant\/conversations\/[^/]+\/messages$/.test(new URL(item.url()).pathname)

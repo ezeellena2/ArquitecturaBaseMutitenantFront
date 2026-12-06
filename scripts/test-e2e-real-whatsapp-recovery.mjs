@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { newCaseContext } from "./test-e2e-real-case.mjs";
+import { acceptOpenAssistantNotice, assistantNotice } from "./test-e2e-real-ui.mjs";
 
 /** Conserva el formulario leído: el servicio real marca el aviso antes de decidir, sin GET ni rebase. */
 export async function decideAfterRecoveryNotice(fixture, pending, decide) {
@@ -37,12 +38,16 @@ export async function waitForPlatformSession(page, submitAcceptance) {
   const terms = page.getByRole("heading", { name: "Actualizamos los términos", exact: true });
   const home = page.viewportSize().width === 390 ? page.getByRole("navigation", { name: "Secciones", exact: true })
     : page.getByRole("button", { name: /, Plataforma$/ });
-  await terms.or(home).first().waitFor();
+  // En la compu, el aviso de la primera consulta del asistente puede abrir antes que el menú y lo tapa: se acepta antes.
+  const notice = assistantNotice(page);
+  await terms.or(home).or(notice).first().waitFor();
   if (await terms.isVisible()) {
     await page.getByRole("checkbox", { name: /Leí y acepto/ }).check();
     await submitAcceptance();
     await terms.waitFor({ state: "hidden" });
+    await home.or(notice).first().waitFor();
   }
+  await acceptOpenAssistantNotice(page);
   await home.waitFor();
 }
 /** Cada actor conserva su propio navegador aislado, con cierre del recorrido también ante fallos. */

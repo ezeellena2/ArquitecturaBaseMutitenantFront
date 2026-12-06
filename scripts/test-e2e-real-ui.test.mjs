@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { chromium } from "playwright";
-import { ensureBusinessPageDraft, expectOrganizationModules, expectRecoveryEmailInUse, fillOtp, openAccountEmailDialog, openPhoneMore, openPlatformAccountSearch, waitForPrivateHeading } from "./test-e2e-real-ui.mjs";
+import { acceptCurrentTerms, ensureBusinessPageDraft, expectOrganizationModules, expectRecoveryEmailInUse, fillOtp, openAccountEmailDialog, openPhoneMore, openPlatformAccountSearch, waitForPrivateHeading } from "./test-e2e-real-ui.mjs";
 
 for (const width of [1440, 390]) for (const whatsapp of [false, true]) test(`Agregar correo conserva el destino con WhatsApp ${whatsapp} en ${width}`, async () => {
   const browser = await chromium.launch({ headless: true });
@@ -138,5 +138,53 @@ test("el código espera los controles que aparecen después del título", async 
     assert.equal(await entry, null);
     assert.deepEqual(await page.getByRole("group", { name: "Código" }).locator("input").evaluateAll(inputs => inputs.map(input => input.value)),
       ["1", "2", "3", "4", "5", "6"]);
+  } finally { await browser.close(); }
+});
+
+// El aviso de la primera consulta es modal: el menú del perfil queda fuera del árbol accesible mientras está abierto.
+const noticeOverMenu = `<header aria-hidden="true"><button>Operador E2E e9a, Plataforma</button></header>
+  <main><h2>¿Qué querés consultar?</h2><div role="dialog" aria-label="Antes de tu primera consulta"><button>Entendido</button></div></main>`;
+const acceptsNotice = () => document.querySelector('[role="dialog"] button').addEventListener("click", () => {
+  document.body.dataset.accepted = "explicit";
+  document.querySelector('[role="dialog"]').remove();
+  document.querySelector("header").removeAttribute("aria-hidden");
+});
+
+test("al entrar, si el aviso del asistente abre antes que el menú del perfil, se acepta en vez de esperar el menú tapado", async () => {
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    // Así cortaron 5a, A3, 5b, 5d y E9 en la verificación de la E15 (2026-12-05): el menú esperado estaba tapado por el aviso.
+    await page.setContent(noticeOverMenu);
+    await page.evaluate(acceptsNotice);
+    await acceptCurrentTerms(page, { timeout: 2_000 });
+    assert.equal(await page.locator("body").getAttribute("data-accepted"), "explicit");
+    assert.equal(await page.getByRole("button", { name: /, Plataforma$/ }).isVisible(), true);
+  } finally { await browser.close(); }
+});
+
+test("al entrar, los términos nuevos se aceptan por pantalla y, si después abre el aviso, también", async () => {
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    await page.setContent(`<section id="terms"><h1>Actualizamos los términos</h1><label><input type="checkbox">Leí y acepto los Términos</label>
+      <button>Aceptar y seguir</button></section>`);
+    await page.evaluate((after) => document.querySelector("#terms button").addEventListener("click", () => {
+      if (!document.querySelector("#terms input").checked) return;
+      document.body.dataset.terms = "accepted";
+      document.querySelector("#terms").remove();
+      document.body.insertAdjacentHTML("beforeend", after);
+      document.querySelector('[role="dialog"] button').addEventListener("click", () => {
+        document.body.dataset.accepted = "explicit";
+        document.querySelector('[role="dialog"]').remove();
+        document.querySelector("header").removeAttribute("aria-hidden");
+      });
+    }), noticeOverMenu);
+    await acceptCurrentTerms(page, { timeout: 2_000 });
+    assert.equal(await page.locator("body").getAttribute("data-terms"), "accepted");
+    assert.equal(await page.locator("body").getAttribute("data-accepted"), "explicit");
+    // Con el menú a la vista y sin términos ni aviso, sigue de largo sin tocar nada.
+    await page.setContent("<header><button>Persona E2E, Personal</button></header><main><h1>Inicio</h1></main>");
+    await acceptCurrentTerms(page, { timeout: 2_000 });
   } finally { await browser.close(); }
 });

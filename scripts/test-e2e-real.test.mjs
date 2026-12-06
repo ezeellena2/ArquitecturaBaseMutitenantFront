@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { caseDelay as delay, caseStage, newCaseContext, runCase } from "./test-e2e-real-case.mjs";
 import { pickupCode, plainTextBody } from "./test-e2e-real-mail.mjs";
-import { accountAddMethodName, ensureBusinessPageDraft, expectOrganizationModules, expectRecoveryEmailInUse, fillOtp, openAccountEmailDialog, waitForPrivateHeading } from "./test-e2e-real-ui.mjs";
+import { acceptCurrentTerms, accountAddMethodName, ensureBusinessPageDraft, expectOrganizationModules, expectRecoveryEmailInUse, fillOtp, openAccountEmailDialog, waitForPrivateHeading } from "./test-e2e-real-ui.mjs";
 import { waitForPlatformSession } from "./test-e2e-real-whatsapp-recovery.mjs";
 import { reloadResponse, responsesForAction } from "./test-e2e-real-whatsapp-action.mjs";
 import { acceptPublishedLegalAndReturn, assertPendingTerms, assertPublishedLegalVersion, assertPublishedTerms, observeLegalTransition, parseLegalPublicationReceipt } from "./test-e2e-real-legal.mjs";
@@ -528,17 +528,6 @@ async function preserveLegacyPublicSession(context, readyFile) {
   }
 }
 
-async function acceptCurrentTerms(page) {
-  const terms = page.getByRole("heading", { name: "Actualizamos los términos" });
-  const chrome = page.getByRole("button", { name: /, (Plataforma|Personal|Empresa E2E)$/ });
-  await terms.or(chrome).first().waitFor({ timeout: 20_000 });
-  if (await terms.isVisible()) {
-    await page.getByRole("checkbox", { name: /Leí y acepto/ }).check();
-    await page.getByRole("button", { name: "Aceptar y seguir", exact: true }).click();
-    await terms.waitFor({ state: "hidden" });
-  }
-}
-
 /** El primer factor por pantalla: el correo, el código del pickup y «Verificar». */
 async function signInFirstFactor(page, email, access = "platform", onStage = () => {}) {
   page.setDefaultTimeout(30_000);
@@ -560,7 +549,20 @@ async function loginThroughUi(page, email, access = "platform", onStage = () => 
   const step = access === "platform" ? await completeOperatorFactor(page, email, { ...factor, confirmWhenAsked: reauth === "auto" }) : undefined;
   await expectPath(page, access === "platform" ? "/plataforma" : access === "business" ? "/org" : "/", "ingreso real desde pantalla");
   await acceptCurrentTerms(page);
+  if (access === "platform") await settlePlatformHome(page, email, onStage);
   return step;
+}
+
+// El preparador (PlatformCommand.cs) deja a estos dos solo con «Ver organizaciones»: su Inicio no tiene el asistente.
+const operatorsWithoutAssistant = new Set(["e2e-reduced@example.test", operatorEmails.a2]);
+
+/**
+ * En la compu, el Inicio de un operador con el asistente es el asistente: se espera que cargue y, la primera vez, se acepta su
+ * aviso modal, que si abre tarde tapa lo que el caso toque después. En el teléfono el asistente vive en su sección.
+ */
+async function settlePlatformHome(page, email, onStage) {
+  if (operatorsWithoutAssistant.has(email) || (page.viewportSize()?.width ?? 1280) < 768) return;
+  await acceptAssistantNoticeFromHome(page, onStage);
 }
 
 async function platformNavigate(page, panel, link) {
@@ -1151,6 +1153,7 @@ test("registro real y puerta empresa usan un PostgreSQL aislado, front, Api y pi
           await expectPath(platformPage, "/plataforma", "ingreso del operador");
           setStage("muestra el listado real de Organizaciones");
           await waitForPlatformSession(platformPage, () => acceptCurrentTerms(platformPage));
+          await settlePlatformHome(platformPage, operatorEmails["5a"], setStage);
           await platformNavigate(platformPage, "Gestión", "Organizaciones");
 
           setStage("F5 conserva el acceso exclusivo de Plataforma");
