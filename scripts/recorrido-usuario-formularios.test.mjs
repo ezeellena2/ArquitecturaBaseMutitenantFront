@@ -3,7 +3,7 @@ import { test } from "node:test";
 import {
   answerForm, audienceLabels, choiceIds, customerWrites, deliverForm, fieldName, flowKey, formulariosDefinitions, formulariosManualChecks,
   formulariosPhones, formulariosSteps, offeredIds, questionsByLabel, questionTypeLabels, recordNumber, runFormulariosJourney, signOutOwner,
-  visitForm,
+  signOutOwnerFromHome, visitForm,
 } from "./recorrido-usuario-formularios.mjs";
 
 const base = new URL("https://localtest.me:5174/");
@@ -130,7 +130,14 @@ test("en el teléfono, la Dueña sale de un chat por Inicio de la organización;
   await signOutOwner(ctx(390, "/org/whatsapp/chats"));
   await signOutOwner(ctx(390, "/org/formularios"));
   await signOutOwner(ctx(1440, "/org/whatsapp/chats/01a24796-32b3-772f-800b-6c0227dafe23"));
-  assert.deepEqual(calls, [["sale", "Recorrido"], ["sale", "Recorrido"], ["sale", "Recorrido"]]);
+  assert.deepEqual(calls.splice(0), [["sale", "Recorrido"], ["sale", "Recorrido"], ["sale", "Recorrido"]]);
+
+  // CIC-05 a 390: al cerrar, la salida desde Inicio miraba «Más» antes de que se dibujara la barra «Secciones», buscaba
+  // «Volver a Más», que en Inicio no está, y vencía a los 30 s. En el teléfono espera la barra; en la compu, no hace falta.
+  await signOutOwnerFromHome(ctx(390, "/org/formularios"));
+  assert.deepEqual(calls.splice(0), [["goto", "/org"], ["espera", "navigation", "Secciones"], ["sale", "Recorrido"]]);
+  await signOutOwnerFromHome(ctx(1440, "/org/formularios/f-visita"));
+  assert.deepEqual(calls, [["goto", "/org"], ["sale", "Recorrido"]]);
 });
 
 test("si un paso falla, la captura sale antes de que la Dueña salga, y el informe dice dónde quedó, sin seguir con los otros", async () => {

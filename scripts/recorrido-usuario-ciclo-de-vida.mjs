@@ -7,7 +7,7 @@ import {
 } from "./recorrido-usuario-forms.mjs";
 import {
   answerForm, chatLog, conversationOf, createForm, customerChatsApi, customerWrites, deliverForm, draftForm, editQuestion, fieldName, formDetail,
-  formsApi, formsRoute, openChat, openForm, publishForm, questionsByLabel, recordNumber, saveForm, savedForm, sendFormFromChat, signOutOwner,
+  formsApi, formsRoute, openChat, openForm, publishForm, questionsByLabel, recordNumber, saveForm, savedForm, sendFormFromChat, signOutOwnerFromHome,
   takeChat,
 } from "./recorrido-usuario-formularios.mjs";
 
@@ -428,15 +428,9 @@ export async function runCicloDeVidaJourney(ctx) {
       await ctx.record(id, ctx.width, steps.capture, steps[id.slice("CIC-".length)],
         (error) => `Ruta ${new URL(ctx.page.url()).pathname}; ${error.name}. Los teléfonos, los códigos y los enlaces se omiten.`);
     } catch (error) {
-      await signOutFromHome(ctx).catch(() => {});
+      await signOutOwnerFromHome(ctx).catch(() => {});
       throw error;
     }
   }
-  await signOutFromHome(ctx);
-}
-
-/** La Dueña sale desde Inicio de la organización: en el teléfono, un chat esconde la barra «Secciones». */
-async function signOutFromHome(ctx) {
-  await ctx.page.goto(new URL("/org", ctx.base).href);
-  await signOutOwner(ctx);
+  await signOutOwnerFromHome(ctx);
 }

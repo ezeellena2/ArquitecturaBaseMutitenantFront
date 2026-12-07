@@ -8,7 +8,7 @@ import {
 } from "./recorrido-usuario-forms.mjs";
 import {
   answerForm, choiceIds, conversationOf, createForm, customerChatsApi, deliverForm, draftForm, formDetail, formsApi, formsRoute, offeredIds,
-  openChat, openForms, publishForm, questionsByLabel, savedForm, sendFormFromChat, signOutOwner, takeChat,
+  openChat, openForms, publishForm, questionsByLabel, savedForm, sendFormFromChat, signOutOwnerFromHome, takeChat,
 } from "./recorrido-usuario-formularios.mjs";
 
 // Respuestas en el recorrido de usuario (E15, verificación): `revisar-las-respuestas`, `del-catalogo-a-la-planilla` y
@@ -673,15 +673,9 @@ export async function runRespuestasJourney(ctx) {
       await ctx.record(id, ctx.width, () => ctx.page, steps[id.slice("RES-".length)],
         (error) => `Ruta ${new URL(ctx.page.url()).pathname}; ${error.name}. Los teléfonos, los códigos y los enlaces se omiten.`);
     } catch (error) {
-      await signOutFromHome(ctx).catch(() => {});
+      await signOutOwnerFromHome(ctx).catch(() => {});
       throw error;
     }
   }
-  await signOutFromHome(ctx).catch(() => {});
-}
-
-/** La Dueña sale desde Inicio de la organización: en el teléfono, una respuesta o un chat esconden la barra «Secciones». */
-async function signOutFromHome(ctx) {
-  await ctx.page.goto(new URL("/org", ctx.base).href);
-  await signOutOwner(ctx);
+  await signOutOwnerFromHome(ctx).catch(() => {});
 }

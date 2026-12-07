@@ -12,7 +12,7 @@ import {
 } from "./recorrido-usuario-forms.mjs";
 import {
   chooseChatForm, conversationOf, createForm, customerWrites, deliverForm, draftForm, editQuestion, fieldName, flowKey, formDetail, internalChatsApi,
-  openChat, openForm, publishForm, questionsByLabel, saveForm, sendFormFromChat, signOutOwner, takeChat,
+  openChat, openForm, publishForm, questionsByLabel, saveForm, sendFormFromChat, signOutOwnerFromHome, takeChat,
 } from "./recorrido-usuario-formularios.mjs";
 import { sendWithCooldown } from "./recorrido-usuario-whatsapp.mjs";
 import { plainTextBody } from "./test-e2e-real-mail.mjs";
@@ -571,16 +571,10 @@ export async function runDatosPersonasJourney(ctx) {
         await ctx.record(id, ctx.width, steps.capture, steps[id.slice("DAT-".length)],
           (error) => `Ruta ${new URL(ctx.page.url()).pathname}; ${error.name}. Los teléfonos, los códigos y los enlaces se omiten.`);
       } catch (error) {
-        await signOutFromHome(ctx).catch(() => {});
+        await signOutOwnerFromHome(ctx).catch(() => {});
         throw error;
       }
     }
-    await signOutFromHome(ctx).catch(() => {});
+    await signOutOwnerFromHome(ctx).catch(() => {});
   } finally { await steps.close(); }
-}
-
-/** La Dueña sale desde Inicio de la organización: en el teléfono, un chat esconde la barra «Secciones». */
-async function signOutFromHome(ctx) {
-  await ctx.page.goto(new URL("/org", ctx.base).href);
-  await signOutOwner(ctx);
 }

@@ -580,15 +580,30 @@ export function formulariosSteps(ctx) {
 }
 
 /**
+ * Inicio de la organización. En el teléfono espera la barra «Secciones», que se dibuja después de la carga: `signOutMobile`
+ * mira si está «Más» sin esperarla, y si todavía no la ve busca «Volver a Más», que en Inicio no existe (CIC-05 a 390).
+ */
+async function openOrganizationHome({ page, base, width }) {
+  await page.goto(new URL("/org", base).href);
+  if (width < 768) await page.getByRole("navigation", { name: "Secciones", exact: true }).waitFor();
+}
+
+/**
  * La Dueña sale. En el teléfono, un chat esconde la barra «Secciones» y su flecha vuelve a la lista de chats, así que no
  * están ni «Más» ni «Volver a Más»: primero vuelve a Inicio de la organización, que tiene la barra.
  */
-export async function signOutOwner({ page, base, width, signOut, organization }) {
-  if (width < 768 && /^\/org\/whatsapp\/chats\/[^/]+/u.test(new URL(page.url()).pathname)) {
-    await page.goto(new URL("/org", base).href);
-    await page.getByRole("navigation", { name: "Secciones", exact: true }).waitFor();
-  }
-  await signOut(page, organization);
+export async function signOutOwner(ctx) {
+  if (ctx.width < 768 && /^\/org\/whatsapp\/chats\/[^/]+/u.test(new URL(ctx.page.url()).pathname)) await openOrganizationHome(ctx);
+  await ctx.signOut(ctx.page, ctx.organization);
+}
+
+/**
+ * La Dueña sale desde Inicio de la organización, al terminar un recorrido o cuando falla un paso: deja atrás cualquier
+ * pantalla, también un chat o una respuesta, que esconden la barra «Secciones» en el teléfono.
+ */
+export async function signOutOwnerFromHome(ctx) {
+  await openOrganizationHome(ctx);
+  await ctx.signOut(ctx.page, ctx.organization);
 }
 
 /**
