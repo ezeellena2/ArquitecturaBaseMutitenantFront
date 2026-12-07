@@ -39,6 +39,12 @@ export const formPath = (id: string) => `${formsPath}/${encodeURIComponent(id)}`
 export const formQuestionPath = (formId: string, fieldId: string) =>
   `${formPath(formId)}?question=${encodeURIComponent(fieldId)}`;
 
+/** «Reactivar» desde el ⋮ de la lista (131): lleva al formulario y abre ahí su diálogo, el de publicar. */
+export const formReactivateParam = "reactivate";
+
+/** La ficha de un formulario dado de baja con el diálogo «Reactivar» abierto (FRM-Formularios-17 y M-FRM-Formularios-17). */
+export const formReactivatePath = (id: string) => `${formPath(id)}?${formReactivateParam}=1`;
+
 /** El editor de un catálogo guardado. */
 export const catalogPath = (id: string) => `${catalogsPath}/${encodeURIComponent(id)}`;
 
@@ -167,11 +173,12 @@ export function createFormOverviewColumns(t: TFunction): Column<FormOverviewResp
   ];
 }
 
-/// M-FRM-Formularios y M-FRM-Formularios-15 (263 y 275): tarjeta sin datos unidos con «·» debajo del nombre.
+/// M-FRM-Formularios, M-FRM-Formularios-15 y M-FRM-Formularios-17 (263 y 275): tarjeta sin datos unidos con «·» debajo del
+/// nombre y, arriba a la derecha, el ⋮ de la fila (E17).
 export function formPhoneRow(
   form: FormSummaryResponse,
   t: TFunction,
-  { canReadRecords = false }: { canReadRecords?: boolean } = {},
+  { canReadRecords = false, actions }: { canReadRecords?: boolean; actions?: ReactNode } = {},
 ): ReactNode {
   if (canReadRecords) {
     const count = form.recordCount ?? 0;
@@ -201,11 +208,12 @@ export function formPhoneRow(
           },
           { label: t("forms:forms.columns.status"), value: <FormWhatsAppStatus form={form} /> },
         ]}
+        trailing={actions}
       />
     );
   }
 
-  return <ListCard key={form.id} to={formPath(form.id)} title={form.name} fields={[
+  return <ListCard key={form.id} to={formPath(form.id)} title={form.name} trailing={actions} fields={[
     { label: t("forms:forms.columns.questionCount"), value: <NumberText value={form.questionCount} /> },
     { label: t("forms:forms.columns.updatedAtUtc"), value: <DateText value={form.updatedAtUtc} kind="dateTime" /> },
     { label: t("forms:forms.columns.status"), value: <FormWhatsAppStatus form={form} /> },

@@ -1,8 +1,9 @@
 import { useQuery, type UseQueryResult } from "@tanstack/react-query";
-import { Plus } from "lucide-react";
-import type { ReactNode } from "react";
+import type { TFunction } from "i18next";
+import { Ban, Copy, Eye, Pencil, Plus, RotateCcw, Trash2 } from "lucide-react";
+import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { countOf } from "@/shared/format/countOf";
 import { useFormat } from "@/shared/format/useFormat";
@@ -12,8 +13,9 @@ import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Button } from "@/shared/ui/button";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
 import { FilterBar, type FilterBarFilter } from "@/shared/ui/FilterBar";
-import { Page } from "@/shared/ui/Page";
+import { Page, SublineSeparator } from "@/shared/ui/Page";
 import { Pagination, type PaginationProps } from "@/shared/ui/Pagination";
+import { RowActions, type RowAction } from "@/shared/ui/RowActions";
 import { Surface } from "@/shared/ui/Surface";
 import {
   fetchFormFilterCounts,
@@ -26,12 +28,24 @@ import {
   type FormsQuery,
 } from "../api/forms";
 import type { FormOverviewResponse, FormSummaryResponse } from "../api/types";
-import { createFormColumns, createFormOverviewColumns, formOverviewPhoneRow, formPhoneRow } from "../columns";
+import {
+  createFormColumns,
+  createFormOverviewColumns,
+  formOverviewPhoneRow,
+  formPath,
+  formPhoneRow,
+  formReactivatePath,
+} from "../columns";
+import { isFormActivePublished, isFormDeactivated, openPublicationReason, removeDisabledReason } from "../lib/formLifecycle";
 import { canReadFormRecords, canReadForms, formsPath } from "../registration";
 
 const formFilterKeys = ["status"] as const;
-const overviewFilterKeys = [] as const;
-const statusFilters = ["Published", "Drafts"] as const;
+const overviewFilterKeys = ["status"] as const;
+/** «Estado» (79 y 262): sin nada elegido, los activos (publicados y borradores); «Dados de baja», aparte (E17). */
+const statusFilters = ["Published", "Drafts", "Deactivated"] as const;
+/** Quien solo ve respuestas filtra Activos o Dados de baja (E17): si no, no llegaría a las respuestas de un dado de baja. */
+const overviewStatusFilters = ["Deactivated"] as const;
+const deactivatedValue = "Deactivated";
 const allValue = "all";
 const newFormPath = `${formsPath}/nuevo`;
 
@@ -56,6 +70,74 @@ function normalizeSort(sort: string | undefined, allowedFields: ReadonlySet<stri
   return allowedFields.has(field) ? sort : "name";
 }
 
+/** Lo elegido en el ⋮ de una fila que se abre sobre la lista (M-FRM-Formularios-17: «Copiar», «Dar de baja» y «Borrar»). */
+interface FormListAction {
+  readonly kind: "copy" | "deactivate" | "remove";
+  readonly form: FormSummaryResponse;
+  /** El ⋮ de la fila, que recupera el foco cuando se cierra el diálogo. */
+  readonly trigger: HTMLButtonElement | null;
+}
+
+/**
+ * El diálogo de lo elegido en el ⋮, sobre la lista, con `listAction` y su cierre: «Copiar» lo dibuja CopyFormDialog (E17 F4),
+ * y «Dar de baja» y «Borrar», LifecycleDialogs (E17 F3). Hasta entonces, la lista solo recuerda qué se eligió.
+ */
+function FormListActionDialog(): ReactNode {
+  return null;
+}
+
+/**
+ * El ⋮ de una fila (FRM-Formularios-17, 261), por estado y permiso: Editar (o Ver, sin «Administrar formularios»),
+ * Reactivar, Copiar, Dar de baja y, separado y en rojo, Borrar. Sin el permiso, la opción no se dibuja; lo que el estado no
+ * deja usar queda apagado con su motivo (43): Borrar con respuestas (132), con envíos abiertos o con una publicación
+ * abierta; Dar de baja y Reactivar, mientras se publica. «Reactivar» lleva al formulario y abre ahí su diálogo (131).
+ */
+function formRowActions(form: FormSummaryResponse, input: {
+  readonly canManage: boolean;
+  readonly canPublish: boolean;
+  readonly t: TFunction;
+  readonly formatInteger: (value: number) => string;
+  readonly navigate: (to: string) => void;
+  readonly open: (action: FormListAction) => void;
+}): RowAction[] {
+  const { canManage, canPublish, t, formatInteger, navigate, open } = input;
+  const publishing = openPublicationReason(form.publication, t, formatInteger);
+  const option = (key: "edit" | "view" | "copy" | "deactivate" | "reactivate" | "remove") => {
+    const label = t(`forms:forms.actions.${key}`);
+    return { label, accessibleName: label };
+  };
+  return [
+    canManage
+      ? { ...option("edit"), icon: Pencil, onSelect: () => navigate(formPath(form.id)) }
+      : { ...option("view"), icon: Eye, onSelect: () => navigate(formPath(form.id)) },
+    { ...option("reactivate"), icon: RotateCcw, hidden: !canPublish || !isFormDeactivated(form), disabledReason: publishing,
+      onSelect: () => navigate(formReactivatePath(form.id)) },
+    { ...option("copy"), icon: Copy, hidden: !canManage, onSelect: (trigger) => open({ kind: "copy", form, trigger }) },
+    { ...option("deactivate"), icon: Ban, hidden: !canPublish || !isFormActivePublished(form), disabledReason: publishing,
+      onSelect: (trigger) => open({ kind: "deactivate", form, trigger }) },
+    { ...option("remove"), icon: Trash2, destructive: true, hidden: !canManage,
+      disabledReason: removeDisabledReason(form, t, formatInteger), onSelect: (trigger) => open({ kind: "remove", form, trigger }) },
+  ];
+}
+
+/** «Estado» en la barra: «Activos» primero y separado, sin cantidades (262). */
+function statusFilterOf(
+  t: TFunction,
+  value: string | undefined,
+  onChange: (value: string | undefined) => void,
+  options: readonly { value: string; label: string }[],
+): FilterBarFilter {
+  return {
+    key: "status",
+    label: t("forms:forms.filters.status"),
+    menuLabel: t("forms:forms.filters.statusMenu"),
+    value: value ?? "",
+    active: value !== undefined,
+    onChange: (next: string) => onChange(next === allValue ? undefined : next),
+    options: [{ value: allValue, label: t("forms:forms.filters.active") }, ...options],
+  };
+}
+
 function FormsListLayout<TRow extends { id: string }>({
   summary,
   canDesign,
@@ -73,7 +155,7 @@ function FormsListLayout<TRow extends { id: string }>({
   result,
   paginationProps,
 }: {
-  summary: string | undefined;
+  summary: ReactNode;
   canDesign: boolean;
   columns: readonly Column<TRow>[];
   rows: readonly TRow[];
@@ -157,8 +239,11 @@ function FormsListLayout<TRow extends { id: string }>({
 function FormsDefinitionsView({ me }: ModuleContentProps) {
   const { t } = useTranslation(["forms", "common"]);
   const format = useFormat();
+  const navigate = useNavigate();
   const canDesign = me.effectivePermissions.organization.includes("forms.manage");
+  const canPublish = me.effectivePermissions.organization.includes("forms.publish");
   const canReadRecords = canReadFormRecords(me);
+  const [listAction, setListAction] = useState<FormListAction | null>(null);
   const allowedSortFields = canReadRecords ? formsWithRecordsSortFields : formsOnlySortFields;
 
   const { filters, pagination, query, result: forms, paginationProps } = usePagedQuery({
@@ -180,37 +265,54 @@ function FormsDefinitionsView({ me }: ModuleContentProps) {
     meta: { silent: true },
   });
 
-  const columns = createFormColumns(t, { canReadRecords });
+  const rowActions = (form: FormSummaryResponse) => (
+    <RowActions
+      label={t("forms:form.moreActions", { name: form.name })}
+      title={form.name}
+      actions={formRowActions(form, {
+        canManage: canDesign,
+        canPublish,
+        t,
+        formatInteger: format.formatInteger,
+        navigate: (to) => { void navigate(to); },
+        open: setListAction,
+      })}
+    />
+  );
+  const columns: Column<FormSummaryResponse>[] = [
+    ...createFormColumns(t, { canReadRecords }),
+    { id: "actions", header: t("forms:forms.columns.actions"), type: "actions", cell: rowActions },
+  ];
   const effectiveSort = normalizeSort(pagination.sort, allowedSortFields);
   const filtered = Boolean(query.status || pagination.search);
-  const emptyList = !filtered && !query.search && !forms.isPlaceholderData && forms.data?.totalCount === 0;
+  const deactivatedCount = counts.data?.deactivated ?? 0;
+  // Sin activos pero con dados de baja, la barra queda: es por donde se llega a ellos (E17).
+  const emptyList = !filtered && !query.search && !forms.isPlaceholderData && forms.data?.totalCount === 0 && deactivatedCount === 0;
+  // «5 activos · 1 dado de baja» (FRM-Formularios-17); con «Dados de baja» elegido, solo esos.
   const summary = counts.data
-    ? counts.data.all === 0
-      ? t("forms:forms.summaryEmpty")
-      : t("forms:forms.summaryTotal", countOf(format, counts.data.all))
+    ? query.status === deactivatedValue
+      ? t("forms:forms.summaryDeactivated", countOf(format, counts.data.deactivated))
+      : counts.data.all === 0 && deactivatedCount === 0
+        ? t("forms:forms.summaryEmpty")
+        : <>
+          <span>{t("forms:forms.summaryActive", countOf(format, counts.data.all))}</span>
+          {deactivatedCount > 0 ? <><SublineSeparator /><span>{t("forms:forms.summaryDeactivated", countOf(format, deactivatedCount))}</span></> : null}
+        </>
     : undefined;
 
-  const statusFilter: FilterBarFilter = {
-    key: "status",
-    label: t("forms:forms.filters.status"),
-    menuLabel: t("forms:forms.filters.statusMenu"),
-    value: query.status ?? "",
-    active: query.status !== undefined,
-    onChange: (value: string) => filters.setFilter("status", value === allValue ? undefined : value),
-    options: [
-      { value: allValue, label: t("forms:forms.filters.allStatuses") },
-      { value: "Published", label: t("forms:forms.filters.published") },
-      { value: "Drafts", label: t("forms:forms.filters.drafts") },
-    ],
-  };
+  const statusFilter = statusFilterOf(t, query.status ?? undefined, (value) => filters.setFilter("status", value), [
+    { value: "Published", label: t("forms:forms.filters.published") },
+    { value: "Drafts", label: t("forms:forms.filters.drafts") },
+    { value: deactivatedValue, label: t("forms:forms.filters.deactivated") },
+  ]);
 
-  return (
+  return <>
     <FormsListLayout<FormSummaryResponse>
       summary={summary}
       canDesign={canDesign}
       columns={columns}
       rows={forms.data?.items ?? []}
-      mobileRow={(form) => formPhoneRow(form, t, { canReadRecords })}
+      mobileRow={(form) => formPhoneRow(form, t, { canReadRecords, actions: rowActions(form) })}
       sort={effectiveSort}
       onSortChange={pagination.setSort}
       searchValue={pagination.search ?? ""}
@@ -222,7 +324,8 @@ function FormsDefinitionsView({ me }: ModuleContentProps) {
       result={forms}
       paginationProps={paginationProps}
     />
-  );
+    {listAction ? <FormListActionDialog /> : null}
+  </>;
 }
 
 function FormsOverviewView() {
@@ -232,33 +335,54 @@ function FormsOverviewView() {
   const { filters, pagination, query, result: overview, paginationProps } = usePagedQuery({
     filterKeys: overviewFilterKeys,
     defaultSort: "name",
-    toQuery: (page): FormsOverviewQuery => ({
+    toQuery: (page, values): FormsOverviewQuery => ({
       ...page,
       sort: normalizeSort(page.sort, validOverviewSortFields),
+      status: overviewStatusFilters.find((entry) => entry === values.status),
     }),
     queryKey: formsOverviewQueryKey,
     queryFn: fetchFormsOverview,
     meta: { silent: true, blocksView: true },
   });
 
+  // El resumen cuenta los del estado elegido sin la búsqueda: «4 activos» o «1 dado de baja» (FRM-Formularios-17).
+  const statusFirstPage: FormsOverviewQuery = { page: 1, pageSize: 10, sort: "name", status: query.status };
   const unfilteredTotal = useQuery({
-    queryKey: formsOverviewQueryKey({ page: 1, pageSize: 10, sort: "name" }),
-    queryFn: ({ signal }) => fetchFormsOverview({ page: 1, pageSize: 10, sort: "name" }, signal),
+    queryKey: formsOverviewQueryKey(statusFirstPage),
+    queryFn: ({ signal }) => fetchFormsOverview(statusFirstPage, signal),
     enabled: Boolean(query.search),
     meta: { silent: true },
   });
 
   const columns = createFormOverviewColumns(t);
   const effectiveSort = normalizeSort(pagination.sort, validOverviewSortFields);
-  const filtered = Boolean(pagination.search);
-  const emptyList = !filtered && !query.search && !overview.isPlaceholderData && overview.data?.totalCount === 0;
-  const totalActive =
+  const filtered = Boolean(query.status || pagination.search);
+  const noActive = !filtered && !query.search && !overview.isPlaceholderData && overview.data?.totalCount === 0;
+  // Sin activos, la barra se va solo si tampoco hay dados de baja: sin `filter-counts`, lo pregunta la primera página de
+  // «Dados de baja», la misma que se lee al elegirlo (E17).
+  const deactivatedFirstPage: FormsOverviewQuery = { page: 1, pageSize: 10, sort: "name", status: deactivatedValue };
+  const deactivated = useQuery({
+    queryKey: formsOverviewQueryKey(deactivatedFirstPage),
+    queryFn: ({ signal }) => fetchFormsOverview(deactivatedFirstPage, signal),
+    enabled: noActive,
+    meta: { silent: true },
+  });
+  const hasDeactivated = (deactivated.data?.totalCount ?? 0) > 0;
+  const emptyList = noActive && !hasDeactivated;
+  const total =
     query.search || overview.isPlaceholderData ? unfilteredTotal.data?.totalCount : overview.data?.totalCount;
-  const summary = totalActive !== undefined
-    ? totalActive === 0
-      ? t("forms:forms.summaryEmpty")
-      : t("forms:forms.summaryActive", countOf(format, totalActive))
+  // Sin activos, el resumen espera a saber si hay dados de baja, para no decir «Sin formularios» y cambiarlo enseguida.
+  const summary = total !== undefined && !(noActive && deactivated.isPending)
+    ? query.status === deactivatedValue
+      ? t("forms:forms.summaryDeactivated", countOf(format, total))
+      : total === 0 && !hasDeactivated
+        ? t("forms:forms.summaryEmpty")
+        : t("forms:forms.summaryActive", countOf(format, total))
     : undefined;
+
+  const statusFilter = statusFilterOf(t, query.status ?? undefined, (value) => filters.setFilter("status", value), [
+    { value: deactivatedValue, label: t("forms:forms.filters.deactivated") },
+  ]);
 
   return (
     <FormsListLayout<FormOverviewResponse>
@@ -271,7 +395,7 @@ function FormsOverviewView() {
       onSortChange={pagination.setSort}
       searchValue={pagination.search ?? ""}
       onSearchChange={pagination.setSearch}
-      filterItems={[]}
+      filterItems={[statusFilter]}
       filtered={filtered}
       emptyList={emptyList}
       onClear={filters.clear}
@@ -282,9 +406,10 @@ function FormsOverviewView() {
 }
 
 /**
- * Listado «Formularios» (tableros FRM-Formularios-15 y M-FRM-Formularios-15, E14 F2 y E15 F2):
- * con `forms.read` lee `GET /api/organization/forms` (+ `filter-counts`); quien solo tiene `formrecords.read`
- * lee `GET /api/organization/forms/overview` y su nombre abre «Respuestas» (275).
+ * Listado «Formularios» (tableros FRM-Formularios-17 y M-FRM-Formularios-17, E14 F2, E15 F2 y E17 F2):
+ * con `forms.read` lee `GET /api/organization/forms` (+ `filter-counts`), con «Dados de baja» en «Estado» y el ⋮ de cada
+ * fila; quien solo tiene `formrecords.read` lee `GET /api/organization/forms/overview`, filtra Activos o Dados de baja y su
+ * nombre abre «Respuestas» (275).
  */
 export function FormsPage({ me }: ModuleContentProps) {
   return canReadForms(me) ? <FormsDefinitionsView me={me} /> : <FormsOverviewView />;

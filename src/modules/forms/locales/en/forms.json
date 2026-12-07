@@ -8,10 +8,10 @@
   },
   "forms": {
     "new": "New form",
-    "summaryTotal_one": "{{n}} form",
-    "summaryTotal_other": "{{n}} forms",
     "summaryActive_one": "{{n}} active",
     "summaryActive_other": "{{n}} active",
+    "summaryDeactivated_one": "{{n}} deactivated",
+    "summaryDeactivated_other": "{{n}} deactivated",
     "summaryEmpty": "No forms",
     "columns": {
       "name": "Form",
@@ -20,16 +20,31 @@
       "updatedAtUtc": "Last change",
       "recordCount": "Responses",
       "lastRecordNumber": "Last response",
-      "lastRecordAtUtc": "Received"
+      "lastRecordAtUtc": "Received",
+      "actions": "Actions"
     },
     "filters": {
       "label": "Form filters",
       "search": "Search form",
-      "status": "Status: all",
+      "status": "Status",
       "statusMenu": "Filter by status",
-      "allStatuses": "All statuses",
+      "active": "Active",
       "published": "Published",
-      "drafts": "Drafts"
+      "drafts": "Drafts",
+      "deactivated": "Deactivated"
+    },
+    "actions": {
+      "edit": "Edit",
+      "view": "View",
+      "copy": "Copy",
+      "deactivate": "Deactivate",
+      "reactivate": "Reactivate",
+      "remove": "Delete"
+    },
+    "reasons": {
+      "hasRecords": "It has responses and can't be deleted.",
+      "openSends": "It has open sends and can't be deleted.",
+      "publishing": "Version {{n}} is being published."
     },
     "status": {
       "draft": "Draft",
@@ -39,7 +54,17 @@
       "needsReviewVersion": "Needs review · version {{n}}",
       "failed": "Couldn't publish",
       "failedVersion": "Couldn't publish version {{n}}",
-      "activeVersionStillPublished": "Published version {{n}} is still active."
+      "activeVersionStillPublished": "Published version {{n}} is still active.",
+      "deactivatedVersion": "Deactivated · version {{n}}",
+      "retirement": {
+        "pending_one": "Deprecated on WhatsApp when the open send expires.",
+        "pending_other": "Deprecated on WhatsApp when the {{n}} open sends expire.",
+        "pendingNow": "No open sends: its Flows are being deprecated now.",
+        "deprecated": "Already deprecated on WhatsApp.",
+        "deprecatedAt": "Deprecated on WhatsApp on {{at}}.",
+        "uncertain": "Unconfirmed on WhatsApp. We keep checking without asking again.",
+        "needsAttention": "Couldn't deprecate on WhatsApp: it was rejected after four attempts. Nothing about the form is blocked."
+      }
     },
     "empty": {
       "all": "There are no forms yet.",

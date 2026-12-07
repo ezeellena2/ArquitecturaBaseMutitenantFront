@@ -8,10 +8,10 @@
   },
   "forms": {
     "new": "Nuevo formulario",
-    "summaryTotal_one": "{{n}} formulario",
-    "summaryTotal_other": "{{n}} formularios",
     "summaryActive_one": "{{n}} activo",
     "summaryActive_other": "{{n}} activos",
+    "summaryDeactivated_one": "{{n}} dado de baja",
+    "summaryDeactivated_other": "{{n}} dados de baja",
     "summaryEmpty": "Sin formularios",
     "columns": {
       "name": "Formulario",
@@ -20,16 +20,31 @@
       "updatedAtUtc": "Último cambio",
       "recordCount": "Respuestas",
       "lastRecordNumber": "Última respuesta",
-      "lastRecordAtUtc": "Recibida"
+      "lastRecordAtUtc": "Recibida",
+      "actions": "Acciones"
     },
     "filters": {
       "label": "Filtros de formularios",
       "search": "Buscar formulario",
-      "status": "Estado: todos",
+      "status": "Estado",
       "statusMenu": "Filtrar por estado",
-      "allStatuses": "Todos los estados",
+      "active": "Activos",
       "published": "Publicados",
-      "drafts": "Borradores"
+      "drafts": "Borradores",
+      "deactivated": "Dados de baja"
+    },
+    "actions": {
+      "edit": "Editar",
+      "view": "Ver",
+      "copy": "Copiar",
+      "deactivate": "Dar de baja",
+      "reactivate": "Reactivar",
+      "remove": "Borrar"
+    },
+    "reasons": {
+      "hasRecords": "Tiene respuestas y no se puede borrar.",
+      "openSends": "Tiene envíos abiertos y no se puede borrar.",
+      "publishing": "Se está publicando la versión {{n}}."
     },
     "status": {
       "draft": "Borrador",
@@ -39,7 +54,17 @@
       "needsReviewVersion": "Necesita revisión · versión {{n}}",
       "failed": "No se pudo publicar",
       "failedVersion": "No se pudo publicar la versión {{n}}",
-      "activeVersionStillPublished": "La versión {{n}} publicada sigue activa."
+      "activeVersionStillPublished": "La versión {{n}} publicada sigue activa.",
+      "deactivatedVersion": "De baja · versión {{n}}",
+      "retirement": {
+        "pending_one": "Se deprecan en WhatsApp cuando venza el envío abierto.",
+        "pending_other": "Se deprecan en WhatsApp cuando venzan los {{n}} envíos abiertos.",
+        "pendingNow": "No hay envíos abiertos: se deprecan ahora sus Flows.",
+        "deprecated": "Ya deprecados en WhatsApp.",
+        "deprecatedAt": "Deprecados en WhatsApp el {{at}}.",
+        "uncertain": "Sin confirmar en WhatsApp. Lo seguimos consultando, sin pedirlo de nuevo.",
+        "needsAttention": "No se pudo deprecar en WhatsApp: lo rechazó después de cuatro intentos. No frena nada del formulario."
+      }
     },
     "empty": {
       "all": "Todavía no hay formularios.",
