@@ -71,6 +71,16 @@ test("el recorrido de una etapa corre solo sus pasos, con la clave de sus commit
   assert.equal(ciclo.manual, cicloDeVidaManualChecks);
   assert.equal(ciclo.run, runCicloDeVidaJourney);
   assert.notEqual(ciclo, datos);
+  // Los reportes del asistente corren con `--etapa=catalogo-y-reportes`: pedir un reporte y descargarlo, con su número y su cliente.
+  assert.deepEqual(parseJourneyArguments(["--no-build", "--width=390", "--etapa=catalogo-y-reportes"]),
+    { build: false, widths: [390], stage: "catalogo-y-reportes" });
+  const { reportesDefinitions, reportesManualChecks, runReportesJourney } = await import("./recorrido-usuario-reportes.mjs");
+  const reportes = stageJourneyOf("catalogo-y-reportes");
+  assert.equal(reportes.title, "Catálogo de capacidades y reportes");
+  assert.equal(reportes.definitions, reportesDefinitions);
+  assert.equal(reportes.manual, reportesManualChecks);
+  assert.equal(reportes.run, runReportesJourney);
+  assert.notEqual(reportes, ciclo);
 });
 
 test("el índice de una corrida móvil cuenta sólo sus 55 pasos y no inventa desktop pendiente", () => {
