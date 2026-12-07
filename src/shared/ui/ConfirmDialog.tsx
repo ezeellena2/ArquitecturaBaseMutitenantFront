@@ -2,7 +2,7 @@ import { useRef, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import { Button } from "./button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "./dialog";
+import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "./dialog";
 import { TextWithEmails } from "./format/EmailText";
 
 interface ConfirmDialogProps {
@@ -16,6 +16,12 @@ interface ConfirmDialogProps {
   /** Lo que la acción frena, dicho antes de tocarla: la confirmación queda apagada con su motivo (la baja de un rol que
    * todavía tienen personas, abierta desde una propuesta del asistente; Confirmar-Propuesta). */
   confirmDisabledReason?: string;
+  /** La confirmación apagada sin motivo propio: mientras se lee lo que la decide, o cuando ya lo dice la franja (`banner`). */
+  confirmDisabled?: boolean;
+  /** La franja de lo que cambió desde que se abrió, arriba de la frase («Cambió la situación del formulario», FRM-Reactivar-Eliminar). */
+  banner?: ReactNode;
+  /** Lo que acompaña a la frase debajo, como el aviso de lo que no se deshace en WhatsApp (FRM-Reactivar-Eliminar). */
+  notice?: ReactNode;
   /// Por defecto, "Cancelar". Cuando la confirmación es salir o quedarse, conviene nombrar lo que se conserva
   /// ("Seguir editando"): "Cancelar" frente a "Salir sin guardar" no dice si se cancela la salida o los cambios.
   cancelLabel?: string;
@@ -44,6 +50,9 @@ export function ConfirmDialog({
   description,
   confirmLabel,
   confirmDisabledReason,
+  confirmDisabled,
+  banner,
+  notice,
   cancelLabel,
   destructive,
   onConfirm,
@@ -73,7 +82,14 @@ export function ConfirmDialog({
         </DialogHeader>
         {/* Tablero Avisos («¿Salir sin guardar?») y M-Avisos: el texto con la letra de los diálogos, con 20 de margen en la
             compu y 8/20/16 en la hoja del teléfono. */}
-        {description ? <DialogDescription className="p-5 max-md:pt-2 max-md:pb-4"><TextWithEmails value={description} /></DialogDescription> : null}
+        {banner || notice
+          // Con franja o aviso, la frase va entre los dos, con el margen y los 14 de separación del cuerpo de un diálogo.
+          ? <DialogBody>
+            {banner}
+            {description ? <DialogDescription><TextWithEmails value={description} /></DialogDescription> : null}
+            {notice}
+          </DialogBody>
+          : description ? <DialogDescription className="p-5 max-md:pt-2 max-md:pb-4"><TextWithEmails value={description} /></DialogDescription> : null}
         <DialogFooter>
           <Button ref={cancel} type="button" variant="outline" disabled={pending} onClick={() => onOpenChange(false)}>
             {cancelLabel ?? t("actions.cancel")}
@@ -84,6 +100,7 @@ export function ConfirmDialog({
             pending={pending}
             pendingLabel={pendingLabel}
             disabledReason={confirmDisabledReason}
+            disabled={confirmDisabled}
             onClick={() => {
               onConfirm();
               if (!waits) onOpenChange(false);

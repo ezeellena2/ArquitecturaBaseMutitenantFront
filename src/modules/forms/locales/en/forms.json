@@ -546,6 +546,44 @@
     "inProgress": {
       "byPerson": "{{name}} is publishing version {{n}}.",
       "generic": "Version {{n}} is already being published."
+    },
+    "reactivate": {
+      "title": "Reactivate “{{name}}”",
+      "confirm": "Reactivate with version {{n}}",
+      "publishing": "Reactivating…",
+      "nextRecord": "Next response",
+      "issuesHelp": "They must be fixed to reactivate.",
+      "resolveIssuesReason": "Fix the issues to reactivate."
+    }
+  },
+  "lifecycle": {
+    "deactivate": {
+      "title": "Deactivate “{{name}}”",
+      "stops": "Stops happening",
+      "kept": "Is kept",
+      "chat": "Chat",
+      "chatStops": "It is no longer sent",
+      "records": "Responses",
+      "openSends": "Open sends",
+      "openSendsValue_one": "{{n}}, it can be answered until it expires",
+      "openSendsValue_other": "{{n}}, they can be answered until they expire",
+      "whatsAppLater": "This can't be undone on WhatsApp. The last open send expires on {{at}}; then its Flows are deprecated. To use it again, reactivate it with a new version.",
+      "whatsAppLaterUndated": "This can't be undone on WhatsApp. When the open sends expire, its Flows are deprecated. To use it again, reactivate it with a new version.",
+      "whatsAppNow": "This can't be undone on WhatsApp. There are no open sends: its Flows are deprecated now. To use it again, reactivate it with a new version.",
+      "confirm": "Deactivate",
+      "pending": "Deactivating…",
+      "failed": "We couldn't deactivate it. Nothing changed.",
+      "done": "We deactivated “{{name}}”."
+    },
+    "remove": {
+      "title": "Delete “{{name}}”?",
+      "description": "It no longer appears in the list, it can't be used again and the prefix {{prefix}} stays reserved.",
+      "whatsApp": "This can't be undone on WhatsApp: its Flows are deprecated once there are no open sends left.",
+      "changed": "The form's situation changed. Close this dialog and review it before deleting it.",
+      "confirm": "Delete",
+      "pending": "Deleting…",
+      "failed": "We couldn't delete it. Nothing changed.",
+      "done": "We deleted “{{name}}”."
     }
   },
   "publication": {

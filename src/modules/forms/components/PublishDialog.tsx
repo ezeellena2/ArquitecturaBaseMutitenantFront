@@ -177,9 +177,17 @@ function PublishDialogSession({
       ? raceView.versionNumber
       : (check?.nextVersionNumber ?? (form.activeVersion?.number ?? 0) + 1);
   const formattedVersion = format.formatInteger(versionNumber);
-  const dialogTitle = phone
-    ? t("forms:publishDialog.titlePhone", { n: formattedVersion })
-    : t("forms:publishDialog.title", { n: formattedVersion });
+  // Publicar un dado de baja es reactivarlo (E17, 131): «Reactivar «…»», con la próxima respuesta, porque la numeración
+  // sigue, y sin «No hay cambios»: los Flows viejos no se recuperan.
+  const reactivating = form.deactivated != null;
+  const dialogTitle = reactivating
+    ? t("forms:publishDialog.reactivate.title", { name: form.name })
+    : phone
+      ? t("forms:publishDialog.titlePhone", { n: formattedVersion })
+      : t("forms:publishDialog.title", { n: formattedVersion });
+  const confirmLabel = reactivating
+    ? t("forms:publishDialog.reactivate.confirm", { n: formattedVersion })
+    : t("forms:publishDialog.confirm", { n: formattedVersion });
 
   const formattedIssues = effectiveIssues.map((issue) =>
     formatPublicationIssue(issue, {
@@ -204,6 +212,9 @@ function PublishDialogSession({
   const removedLabels = changes.filter((c) => c.kind === "Removed").map((c) => c.label);
 
   const whatItems: DetailGridItem[] = [
+    ...(reactivating && check?.nextRecordNumber
+      ? [{ key: "nextRecord", label: t("forms:publishDialog.reactivate.nextRecord"), value: check.nextRecordNumber }]
+      : []),
     {
       key: "draft",
       label: t("forms:publishDialog.what.draft"),
@@ -273,6 +284,7 @@ function PublishDialogSession({
 
   const nothingToPublish = Boolean(
     check
+      && !reactivating
       && !check.canPublish
       && formattedIssues.length === 0
       && check.hasConnectedNumber
@@ -282,7 +294,7 @@ function PublishDialogSession({
 
   const primaryDisabledReason =
     formattedIssues.length > 0
-      ? t("forms:publishDialog.resolveIssuesReason")
+      ? t(reactivating ? "forms:publishDialog.reactivate.resolveIssuesReason" : "forms:publishDialog.resolveIssuesReason")
       : check && !check.hasConnectedNumber
         ? t("forms:publication.reasons.noConnectedNumber")
         : nothingToPublish
@@ -499,7 +511,7 @@ function PublishDialogSession({
           <PublishZone
             headingId={issuesHeadingId}
             title={t("forms:publishDialog.issues.zone")}
-            help={t("forms:publishDialog.issues.zoneHelp")}
+            help={t(reactivating ? "forms:publishDialog.reactivate.issuesHelp" : "forms:publishDialog.issues.zoneHelp")}
           >
             {formattedIssues.map((item, idx) => (
               <li
@@ -583,19 +595,19 @@ function PublishDialogSession({
         </Button>
         {checkQuery.isPending ? (
           <Button type="button" pending pendingLabel={t("forms:publishDialog.checking")}>
-            {t("forms:publishDialog.confirm", { n: formattedVersion })}
+            {confirmLabel}
           </Button>
         ) : (
           <Button
             type="button"
             pending={submitting}
-            pendingLabel={t("forms:publishDialog.publishing")}
+            pendingLabel={t(reactivating ? "forms:publishDialog.reactivate.publishing" : "forms:publishDialog.publishing")}
             disabledReason={primaryDisabledReason}
             onClick={() => {
               void handlePublish();
             }}
           >
-            {t("forms:publishDialog.confirm", { n: formattedVersion })}
+            {confirmLabel}
           </Button>
         )}
       </DialogFooter>
@@ -603,7 +615,10 @@ function PublishDialogSession({
   );
 }
 
-/** Diálogo «Publicar la versión N en WhatsApp» (`FRM-Publicar` y `M-FRM-Editor` s8, decisiones 103, 112, 121, 225, 285 y T25). */
+/**
+ * Diálogo «Publicar la versión N en WhatsApp» (`FRM-Publicar` y `M-FRM-Editor` s8, decisiones 103, 112, 121, 225, 285 y T25).
+ * Sobre un dado de baja es «Reactivar «…»», con «Próxima respuesta» y «Reactivar con la versión N» (E17, FRM-Reactivar-Eliminar, 131).
+ */
 export function PublishDialog({
   open,
   onOpenChange,

@@ -1,0 +1,377 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { TFunction } from "i18next";
+import { useId, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { ApiError } from "@/shared/api/ApiError";
+import { apiErrorMessage, isNotFoundError, isPermissionLossError, isStateConflict } from "@/shared/api/errorMessage";
+import { useFormat, type FormatState } from "@/shared/format/useFormat";
+import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
+import { Button } from "@/shared/ui/button";
+import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
+import { DetailGrid, type DetailGridItem } from "@/shared/ui/DetailGrid";
+import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
+import { FormError } from "@/shared/ui/FormError";
+import { Skeleton } from "@/shared/ui/skeleton";
+import { toastSuccess } from "@/shared/ui/sonner";
+import {
+  deactivateForm,
+  deleteForm,
+  fetchForm,
+  fetchFormLifecycle,
+  formLifecycleQueryKey,
+  formQueryKey,
+  formsDefinitionsQueryRoot,
+} from "../api/forms";
+import type { FormLifecycleResponse, FormSummaryResponse } from "../api/types";
+import { removeDisabledReason } from "../lib/formLifecycle";
+
+/** El formulario sobre el que se abre un diálogo del ciclo de vida: una fila de la lista o la ficha del editor. */
+export type LifecycleFormTarget = Pick<FormSummaryResponse, "id" | "name" | "prefix"> & {
+  readonly activeVersionNumber?: number | null;
+};
+
+/** Los 409 de estado que dicen que el formulario ya no está como cuando se abrió el diálogo (43): cerrar relee la lista. */
+const deactivateConflictCodes = ["Forms.Definition.AlreadyDeactivated", "Forms.Definition.NotPublished", "Forms.Publication.InProgress"] as const;
+const removeConflictCodes = ["Forms.Definition.HasRecords", "Forms.Definition.HasOpenSends", "Forms.Publication.InProgress"] as const;
+
+/** Sin respuesta o con un 5xx no se sabe si salió (43): antes de decir que falló, se vuelve a leer. */
+function isUnknownOutcome(error: unknown): boolean {
+  return error instanceof ApiError && (error.isNetworkError || error.status >= 500);
+}
+
+type LifecycleFailure =
+  | { readonly kind: "notApplied" }
+  | { readonly kind: "conflict"; readonly error: unknown }
+  | { readonly kind: "error"; readonly error: unknown };
+
+/**
+ * Dar de baja y borrar (E17): la acción, sin el aviso de abajo (el error queda en el diálogo, 161). Si no se sabe si salió,
+ * relee el formulario sin tocar la caché (lo leído no pisa nada, 43) y decide con eso; un 409 de estado o un 404 deja la
+ * acción apagada y, al cerrar, relee la lista. Un segundo clic mientras trabaja no manda otra vez.
+ */
+function useLifecycleAction({ formId, run, landed, conflictCodes, keepDetail, changedAtOpen = false, onDone, onClose }: {
+  readonly formId: string;
+  readonly run: () => Promise<unknown>;
+  /** Si lo pedido ya está hecho, según una lectura nueva del formulario. */
+  readonly landed: () => Promise<boolean>;
+  readonly conflictCodes: readonly string[];
+  /** Al borrar, la ficha del formulario deja de existir: no se relee (respondería 404 en el editor que se va). */
+  readonly keepDetail: boolean;
+  /** Lo leído al abrir ya no coincide con lo que mostraba la lista: al cerrar, se relee. */
+  readonly changedAtOpen?: boolean;
+  readonly onDone: () => void;
+  readonly onClose: () => void;
+}) {
+  const queryClient = useQueryClient();
+  const [failure, setFailure] = useState<LifecycleFailure | null>(null);
+  const [checking, setChecking] = useState(false);
+  const running = useRef(false);
+  const stale = useRef(false);
+  const mutation = useMutation({ mutationFn: run, meta: { handlesError: true } });
+
+  const changed = () => {
+    if (keepDetail) {
+      void queryClient.invalidateQueries({ queryKey: formsDefinitionsQueryRoot });
+      return;
+    }
+    const detail = formQueryKey(formId);
+    queryClient.removeQueries({ queryKey: detail, type: "inactive" });
+    void queryClient.invalidateQueries({
+      queryKey: formsDefinitionsQueryRoot,
+      predicate: (query) => !detail.every((part, index) => query.queryKey[index] === part),
+    });
+  };
+
+  const submit = async () => {
+    if (running.current) return;
+    running.current = true;
+    setFailure(null);
+    try {
+      await mutation.mutateAsync();
+    } catch (error) {
+      if (!isUnknownOutcome(error)) {
+        // Sin el permiso o sin la organización, como cualquier guardado: se vuelven a leer los permisos y la pantalla (290).
+        if (isPermissionLossError(error)) void queryClient.invalidateQueries();
+        const conflicted = isNotFoundError(error) || isStateConflict(error, conflictCodes);
+        if (conflicted) stale.current = true;
+        setFailure(conflicted ? { kind: "conflict", error } : { kind: "error", error });
+        running.current = false;
+        return;
+      }
+      setChecking(true);
+      let applied = false;
+      try {
+        applied = await landed();
+      } catch {
+        // La relectura tampoco respondió: queda el error de la acción, y reintentar manda lo mismo.
+        setFailure({ kind: "error", error });
+        return;
+      } finally {
+        setChecking(false);
+        running.current = false;
+      }
+      if (!applied) {
+        setFailure({ kind: "notApplied" });
+        return;
+      }
+    }
+    running.current = false;
+    stale.current = false;
+    changed();
+    onDone();
+  };
+
+  const pending = mutation.isPending || checking;
+  return {
+    failure,
+    pending,
+    submit,
+    close: () => {
+      if (pending) return;
+      if (stale.current || changedAtOpen) changed();
+      onClose();
+    },
+  };
+}
+
+/** Lo que muestran los diálogos, leído al abrirlos y nunca de la caché (contrato de `GET /{id}/lifecycle`). */
+function useLifecycleRead(formId: string) {
+  return useQuery({
+    queryKey: formLifecycleQueryKey(formId),
+    queryFn: ({ signal }) => fetchFormLifecycle(formId, signal),
+    staleTime: 0,
+    gcTime: 0,
+    retry: false,
+    refetchOnWindowFocus: false,
+    meta: { silent: true },
+  });
+}
+
+interface LifecycleLine {
+  readonly key: string;
+  readonly label: string;
+  readonly value: string;
+}
+
+/**
+ * «Deja de pasar» y «Se conserva» (213), cada una una lista de líneas a la que las etapas siguientes suman las suyas, y lo
+ * que pasa en WhatsApp, con y sin envíos abiertos (FRM-Dar-De-Baja). Sin `formrecords.read` no hay línea de respuestas.
+ */
+function deactivationSummary(lifecycle: FormLifecycleResponse, t: TFunction, format: FormatState) {
+  const stops: LifecycleLine[] = [
+    { key: "chat", label: t("forms:lifecycle.deactivate.chat"), value: t("forms:lifecycle.deactivate.chatStops") },
+  ];
+  const kept: LifecycleLine[] = [];
+  if (lifecycle.recordCount != null) {
+    kept.push({ key: "records", label: t("forms:lifecycle.deactivate.records"), value: format.formatInteger(lifecycle.recordCount) });
+  }
+  if (lifecycle.openSends > 0) {
+    kept.push({
+      key: "openSends",
+      label: t("forms:lifecycle.deactivate.openSends"),
+      value: t("forms:lifecycle.deactivate.openSendsValue", { count: lifecycle.openSends, n: format.formatInteger(lifecycle.openSends) }),
+    });
+  }
+  const whatsApp = lifecycle.openSends === 0
+    ? t("forms:lifecycle.deactivate.whatsAppNow")
+    : lifecycle.lastExpiresAtUtc
+      ? t("forms:lifecycle.deactivate.whatsAppLater", { at: format.formatDateTime(lifecycle.lastExpiresAtUtc) })
+      : t("forms:lifecycle.deactivate.whatsAppLaterUndated");
+  return { stops, kept, whatsApp };
+}
+
+/** Un grupo del diálogo de la baja: su rótulo y sus líneas, con la pieza de etiqueta y valor (291). */
+function LifecycleGroup({ title, lines }: { readonly title: string; readonly lines: readonly LifecycleLine[] }) {
+  const headingId = useId();
+  if (lines.length === 0) return null;
+  const items: DetailGridItem[] = lines.map((line) => ({ key: line.key, label: line.label, value: line.value }));
+  return (
+    <section aria-labelledby={headingId} className="flex min-w-0 flex-col gap-1.5">
+      <h3 id={headingId} className="text-[0.78125rem] font-semibold text-[var(--t2)]">{title}</h3>
+      <DetailGrid items={items} />
+    </section>
+  );
+}
+
+/** Mientras se lee lo que decide la baja: la caja con sus tres renglones, sin que el diálogo salte al llegar (160). */
+function LifecycleSkeleton() {
+  return (
+    <div data-slot="lifecycle-skeleton" className="flex flex-col gap-2.5 rounded-[0.625rem] border border-[var(--borde)] px-3.5 py-3">
+      <Skeleton className="h-3.5 w-[85%]" />
+      <Skeleton className="h-3.5 w-[60%]" />
+      <Skeleton className="h-3.5 w-[75%]" />
+    </div>
+  );
+}
+
+/**
+ * «Dar de baja «…»» (FRM-Dar-De-Baja, 213): lee `lifecycle` al abrir y dice, en «Deja de pasar» y «Se conserva», qué cambia,
+ * con los envíos abiertos entre lo que se conserva, y debajo lo que pasa en WhatsApp. Se monta solo abierto; el foco arranca
+ * en «Cancelar» (161) y el error queda en el diálogo.
+ */
+export function DeactivateFormDialog({ form, onClose, returnFocusTo }: {
+  readonly form: LifecycleFormTarget;
+  readonly onClose: () => void;
+  readonly returnFocusTo?: HTMLElement | null;
+}) {
+  const { t } = useTranslation(["forms", "common", "errors"]);
+  const format = useFormat();
+  const restoreFocus = useRestoreFocusOnClose(true, returnFocusTo);
+  const cancel = useRef<HTMLButtonElement>(null);
+  const lifecycle = useLifecycleRead(form.id);
+  const action = useLifecycleAction({
+    formId: form.id,
+    run: () => deactivateForm(form.id),
+    landed: async () => (await fetchForm(form.id)).deactivated != null,
+    conflictCodes: deactivateConflictCodes,
+    keepDetail: true,
+    // Si otra persona lo borró mientras la lista estaba abierta, al cerrar se relee.
+    changedAtOpen: isNotFoundError(lifecycle.error),
+    onDone: () => {
+      toastSuccess(t("forms:lifecycle.deactivate.done", { name: form.name }));
+      onClose();
+    },
+    onClose,
+  });
+
+  const failure = action.failure;
+  const failureMessage = !failure
+    ? null
+    : failure.kind === "notApplied"
+      ? t("forms:lifecycle.deactivate.failed")
+      : apiErrorMessage(failure.error, t);
+  const summary = lifecycle.data ? deactivationSummary(lifecycle.data, t, format) : null;
+
+  return (
+    <Dialog open onOpenChange={(next) => { if (!next) action.close(); }}>
+      <DialogContent
+        aria-describedby={undefined}
+        showCloseButton={!action.pending}
+        onOpenAutoFocus={(event) => { event.preventDefault(); cancel.current?.focus(); }}
+        onCloseAutoFocus={restoreFocus}
+      >
+        <DialogHeader>
+          <DialogTitle>{t("forms:lifecycle.deactivate.title", { name: form.name })}</DialogTitle>
+        </DialogHeader>
+        <DialogBody className="text-[0.8125rem]">
+          <FormError message={failureMessage} />
+          {lifecycle.isError ? (
+            <FormError message={apiErrorMessage(lifecycle.error, t)} />
+          ) : summary ? (
+            <>
+              <LifecycleGroup title={t("forms:lifecycle.deactivate.stops")} lines={summary.stops} />
+              <LifecycleGroup title={t("forms:lifecycle.deactivate.kept")} lines={summary.kept} />
+              <FormError tone="warning" role="status" message={summary.whatsApp} />
+            </>
+          ) : (
+            <LifecycleSkeleton />
+          )}
+        </DialogBody>
+        <DialogFooter>
+          <Button ref={cancel} type="button" variant="outline" disabled={action.pending} onClick={action.close}>
+            {t("common:actions.cancel")}
+          </Button>
+          {lifecycle.isError ? (
+            <Button type="button" onClick={() => { void lifecycle.refetch(); }}>{t("common:actions.retry")}</Button>
+          ) : (
+            <Button
+              type="button"
+              pending={action.pending}
+              pendingLabel={t("forms:lifecycle.deactivate.pending")}
+              disabled={!summary || failure?.kind === "conflict"}
+              onClick={() => { void action.submit(); }}
+            >
+              {t("forms:lifecycle.deactivate.confirm")}
+            </Button>
+          )}
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+/**
+ * «¿Borrar «…»?» (FRM-Reactivar-Eliminar, 213): una frase, la línea de WhatsApp si llegó a publicarse y la franja si cambió
+ * la situación desde la lista (respuestas, envíos abiertos o una publicación abierta, leídos al abrir) o al borrar (un 409
+ * o un 404), con «Borrar» apagado. Borra con la versión de la ficha: la del editor (`version`) o, desde la lista, la que
+ * lee al abrir. Se monta solo abierto.
+ */
+export function RemoveFormDialog({ form, version, onClose, onRemoved, returnFocusTo }: {
+  readonly form: LifecycleFormTarget;
+  readonly version?: number;
+  readonly onClose: () => void;
+  /** Después de borrar; por defecto, `onClose`. El editor vuelve a la lista. */
+  readonly onRemoved?: () => void;
+  readonly returnFocusTo?: HTMLElement | null;
+}) {
+  const { t } = useTranslation(["forms", "common", "errors"]);
+  const format = useFormat();
+  const lifecycle = useLifecycleRead(form.id);
+  const detail = useQuery({
+    queryKey: formQueryKey(form.id),
+    queryFn: ({ signal }) => fetchForm(form.id, signal),
+    enabled: version === undefined,
+    staleTime: 0,
+    meta: { silent: true },
+  });
+  const currentVersion = version ?? detail.data?.version;
+  const read = lifecycle.data;
+  const readError = lifecycle.isError ? lifecycle.error : detail.isError ? detail.error : null;
+  const changedAtOpen = isNotFoundError(readError) || Boolean(read && removeDisabledReason({
+    activeVersionNumber: form.activeVersionNumber,
+    hasRecords: (detail.data?.hasRecords ?? false) || (read.recordCount ?? 0) > 0,
+    openSends: read.openSends,
+    publication: detail.data?.publication ?? null,
+  }, t, format.formatInteger));
+  const action = useLifecycleAction({
+    formId: form.id,
+    run: () => deleteForm(form.id, currentVersion ?? 0),
+    landed: async () => {
+      try {
+        await fetchForm(form.id);
+        return false;
+      } catch (error) {
+        if (isNotFoundError(error)) return true;
+        throw error;
+      }
+    },
+    conflictCodes: removeConflictCodes,
+    keepDetail: false,
+    changedAtOpen,
+    onDone: () => {
+      toastSuccess(t("forms:lifecycle.remove.done", { name: form.name }));
+      (onRemoved ?? onClose)();
+    },
+    onClose,
+  });
+
+  const failure = action.failure;
+  const bannerMessage = changedAtOpen || failure?.kind === "conflict"
+    ? t("forms:lifecycle.remove.changed")
+    : failure?.kind === "notApplied"
+      ? t("forms:lifecycle.remove.failed")
+      : failure
+        ? apiErrorMessage(failure.error, t)
+        : readError
+          ? apiErrorMessage(readError, t)
+          : null;
+  const published = form.activeVersionNumber != null || read?.retirement != null;
+
+  return (
+    <ConfirmDialog
+      open
+      onOpenChange={(next) => { if (!next) action.close(); }}
+      title={t("forms:lifecycle.remove.title", { name: form.name })}
+      description={t("forms:lifecycle.remove.description", { prefix: form.prefix })}
+      banner={bannerMessage ? <FormError message={bannerMessage} /> : undefined}
+      notice={published ? <FormError tone="warning" role="status" message={t("forms:lifecycle.remove.whatsApp")} /> : undefined}
+      confirmLabel={t("forms:lifecycle.remove.confirm")}
+      confirmDisabled={!read || currentVersion === undefined || changedAtOpen || failure?.kind === "conflict"}
+      destructive
+      pending={action.pending}
+      pendingLabel={t("forms:lifecycle.remove.pending")}
+      onConfirm={() => { void action.submit(); }}
+      returnFocusTo={returnFocusTo}
+    />
+  );
+}

@@ -546,6 +546,44 @@
     "inProgress": {
       "byPerson": "{{name}} está publicando la versión {{n}}.",
       "generic": "Ya se está publicando la versión {{n}}."
+    },
+    "reactivate": {
+      "title": "Reactivar «{{name}}»",
+      "confirm": "Reactivar con la versión {{n}}",
+      "publishing": "Reactivando…",
+      "nextRecord": "Próxima respuesta",
+      "issuesHelp": "Hay que resolverlos para reactivar.",
+      "resolveIssuesReason": "Resolvé los problemas para reactivar."
+    }
+  },
+  "lifecycle": {
+    "deactivate": {
+      "title": "Dar de baja «{{name}}»",
+      "stops": "Deja de pasar",
+      "kept": "Se conserva",
+      "chat": "Chat",
+      "chatStops": "No se manda más",
+      "records": "Respuestas",
+      "openSends": "Envíos abiertos",
+      "openSendsValue_one": "{{n}}, se puede responder hasta que vence",
+      "openSendsValue_other": "{{n}}, se pueden responder hasta que vencen",
+      "whatsAppLater": "En WhatsApp no se deshace. El último envío abierto vence el {{at}}; después se deprecan sus Flows. Para volver a usarlo, se reactiva con una versión nueva.",
+      "whatsAppLaterUndated": "En WhatsApp no se deshace. Cuando venzan los envíos abiertos, se deprecan sus Flows. Para volver a usarlo, se reactiva con una versión nueva.",
+      "whatsAppNow": "En WhatsApp no se deshace. No hay envíos abiertos: se deprecan ahora sus Flows. Para volver a usarlo, se reactiva con una versión nueva.",
+      "confirm": "Dar de baja",
+      "pending": "Dando de baja…",
+      "failed": "No pudimos darlo de baja. No cambió nada.",
+      "done": "Dimos de baja «{{name}}»."
+    },
+    "remove": {
+      "title": "¿Borrar «{{name}}»?",
+      "description": "Deja de aparecer en la lista, no se puede volver a usar y el prefijo {{prefix}} queda reservado.",
+      "whatsApp": "En WhatsApp no se deshace: sus Flows se deprecan cuando no queden envíos abiertos.",
+      "changed": "Cambió la situación del formulario. Cerrá este diálogo y revisalo antes de borrarlo.",
+      "confirm": "Borrar",
+      "pending": "Borrando…",
+      "failed": "No pudimos borrarlo. No cambió nada.",
+      "done": "Borramos «{{name}}»."
     }
   },
   "publication": {

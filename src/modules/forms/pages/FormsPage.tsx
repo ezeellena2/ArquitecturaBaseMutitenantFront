@@ -36,6 +36,7 @@ import {
   formPhoneRow,
   formReactivatePath,
 } from "../columns";
+import { DeactivateFormDialog, RemoveFormDialog } from "../components/LifecycleDialogs";
 import { isFormActivePublished, isFormDeactivated, openPublicationReason, removeDisabledReason } from "../lib/formLifecycle";
 import { canReadFormRecords, canReadForms, formsPath } from "../registration";
 
@@ -79,10 +80,12 @@ interface FormListAction {
 }
 
 /**
- * El diálogo de lo elegido en el ⋮, sobre la lista, con `listAction` y su cierre: «Copiar» lo dibuja CopyFormDialog (E17 F4),
- * y «Dar de baja» y «Borrar», LifecycleDialogs (E17 F3). Hasta entonces, la lista solo recuerda qué se eligió.
+ * El diálogo de lo elegido en el ⋮, sobre la lista, con `listAction` y su cierre: «Dar de baja» y «Borrar», LifecycleDialogs
+ * (E17 F3), con el foco de vuelta en el ⋮ de la fila; «Copiar» lo dibuja CopyFormDialog (E17 F4).
  */
-function FormListActionDialog(): ReactNode {
+function FormListActionDialog({ action, onClose }: { readonly action: FormListAction; readonly onClose: () => void }): ReactNode {
+  if (action.kind === "deactivate") return <DeactivateFormDialog form={action.form} returnFocusTo={action.trigger} onClose={onClose} />;
+  if (action.kind === "remove") return <RemoveFormDialog form={action.form} returnFocusTo={action.trigger} onClose={onClose} />;
   return null;
 }
 
@@ -324,7 +327,7 @@ function FormsDefinitionsView({ me }: ModuleContentProps) {
       result={forms}
       paginationProps={paginationProps}
     />
-    {listAction ? <FormListActionDialog /> : null}
+    {listAction ? <FormListActionDialog action={listAction} onClose={() => setListAction(null)} /> : null}
   </>;
 }
 

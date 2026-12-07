@@ -1,15 +1,24 @@
 import { screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
+import { renderWithProviders } from "@/test/utils/renderWithProviders";
 import type {
   FormCatalogResponse,
   FormDetailResponse,
   PublicationCheckResponse,
 } from "../api/types";
 import { formsMember, mountForms } from "../test/support";
+import { PublishDialog } from "./PublishDialog";
+
+function gateOf() {
+  let release!: () => void;
+  const opened = new Promise<void>((resolve) => { release = resolve; });
+  return { opened, release };
+}
 
 const formPublisher = formsMember(["forms.read", "forms.manage", "forms.publish", "formcatalogs.read"]);
 
@@ -532,5 +541,77 @@ describe("PublishDialog (E16 · F6)", () => {
 
     expect(within(dialog).getByRole("button", { name: "Publicar versión 4" })).toHaveAttribute("aria-disabled", "true");
     expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+describe("Reactivar (E17 · F3, FRM-Reactivar-Eliminar, 131)", () => {
+  const deactivated = makeForm({ deactivated: { byName: "Ana Gómez", atUtc: "2026-10-09T13:12:00Z" } });
+  const noop = () => {};
+
+  function mountReactivate(form: FormDetailResponse = deactivated) {
+    const view = renderWithProviders(
+      <PublishDialog
+        open
+        onOpenChange={noop}
+        form={form}
+        onJumpToQuestion={noop}
+        onJumpToTitle={noop}
+        onAccepted={noop}
+        onNetworkCut={async () => {}}
+        onReloadSaved={noop}
+        onSyncPublication={noop}
+      />,
+      { as: "business-e6-admin" },
+    );
+    return { ...view, user: userEvent.setup() };
+  }
+
+  it("sin cambios: «Reactivar «…»» con la próxima respuesta y sin «No hay cambios», y mientras trabaja «Reactivando…»; axe", async () => {
+    const checked = gateOf();
+    const posted = gateOf();
+    server.use(
+      http.post("/api/organization/forms/f-visita/publication-checks", async () => {
+        await checked.opened;
+        return HttpResponse.json(makeCheck({ changes: [], nextRecordNumber: "VIS-000025" }));
+      }),
+      http.post("/api/organization/forms/f-visita/publications", async () => {
+        await posted.opened;
+        return HttpResponse.json({ publicationId: "pub-4", state: "Accepted", versionNumber: 4 }, { status: 202 });
+      }),
+    );
+    const { container, user } = mountReactivate();
+
+    const dialog = await screen.findByRole("dialog", { name: "Reactivar «Visita a cliente»" });
+    expect(within(dialog).getByRole("button", { name: /Comprobando…/ })).toHaveAttribute("aria-busy", "true");
+    checked.release();
+    const what = await within(dialog).findByRole("region", { name: "Qué se publica" });
+    expect(await within(what).findByText("Próxima respuesta")).toBeVisible();
+    expect(within(what).getByText("VIS-000025")).toBeVisible();
+    expect(within(dialog).queryByText("No hay cambios respecto de la versión publicada.")).not.toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
+
+    const reactivate = within(dialog).getByRole("button", { name: "Reactivar con la versión 4" });
+    expect(reactivate).not.toHaveAttribute("aria-disabled");
+    await user.click(reactivate);
+    expect(await within(dialog).findByRole("button", { name: /Reactivando…/ })).toHaveAttribute("aria-busy", "true");
+    posted.release();
+  });
+
+  it("con algo que corregir: «Problemas» dice que hay que resolverlos para reactivar y el botón queda apagado con su motivo", async () => {
+    server.use(
+      http.post("/api/organization/forms/f-visita/publication-checks", () =>
+        HttpResponse.json(makeCheck({
+          canPublish: false,
+          issues: [{ fieldId: "q-motivo", path: "questions.1.options.0.label", code: "WhatsApp.Flow.TextTooLong", limit: 30, length: 42 }],
+        }))),
+    );
+    mountReactivate();
+
+    const dialog = await screen.findByRole("dialog", { name: "Reactivar «Visita a cliente»" });
+    const issues = await within(dialog).findByRole("region", { name: "Problemas" });
+    expect(within(issues).getByRole("button", { name: /Problemas/ })).toHaveAccessibleDescription("Hay que resolverlos para reactivar.");
+    const reactivate = within(dialog).getByRole("button", { name: "Reactivar con la versión 4" });
+    expect(reactivate).toHaveAttribute("aria-disabled", "true");
+    expect(reactivate).toHaveAccessibleDescription("Resolvé los problemas para reactivar.");
   });
 });
