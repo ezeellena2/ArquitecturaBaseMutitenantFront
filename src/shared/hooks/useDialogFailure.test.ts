@@ -7,11 +7,11 @@ import { useDialogFailure } from "./useDialogFailure";
 
 const queryRoot = ["accounts"] as const;
 const stateCodes = ["Users.User.InvalidTransition", "Legal.AccountDeletion.AlreadyPending"];
-function setup(root: readonly string[] | null = queryRoot) {
+function setup(root: readonly string[] | null = queryRoot, options: { readonly notFound?: boolean } = {}) {
   const client = new QueryClient();
   const invalidate = vi.spyOn(client, "invalidateQueries");
   const onClose = vi.fn();
-  const view = renderHook(() => useDialogFailure(onClose, root, stateCodes), {
+  const view = renderHook(() => useDialogFailure(onClose, root, stateCodes, options), {
     wrapper: ({ children }: { children: ReactNode }) => createElement(QueryClientProvider, { client }, children),
   });
   return { ...view, invalidate, onClose };
@@ -38,6 +38,21 @@ describe("useDialogFailure (E5)", () => {
     act(() => result.current.close());
     expect(invalidate).not.toHaveBeenCalled();
     expect(onClose).toHaveBeenCalledWith(false);
+  });
+
+  // E17: dar de baja o borrar un formulario que otra persona borró responde 404, y la lista que lo mostraba quedó vieja.
+  it("con notFound, un 404 es un conflicto: al cerrar relee la raíz; sin notFound, no", () => {
+    const withNotFound = setup(queryRoot, { notFound: true });
+    act(() => withNotFound.result.current.fail(new ApiError(404, { code: "Forms.Definition.NotFound" })));
+    act(() => withNotFound.result.current.close());
+    expect(withNotFound.invalidate).toHaveBeenCalledWith({ queryKey: queryRoot });
+    expect(withNotFound.onClose).toHaveBeenCalledWith(true);
+
+    const without = setup();
+    act(() => without.result.current.fail(new ApiError(404, { code: "Forms.Definition.NotFound" })));
+    act(() => without.result.current.close());
+    expect(without.invalidate).not.toHaveBeenCalled();
+    expect(without.onClose).toHaveBeenCalledWith(false);
   });
 
   it("closeSucceeded cierra sin marcar conflicto ni invalidar aunque antes haya fallado con 409", () => {

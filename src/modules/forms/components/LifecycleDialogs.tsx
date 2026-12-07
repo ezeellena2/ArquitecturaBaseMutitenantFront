@@ -7,6 +7,7 @@ import { apiErrorMessage, isNotFoundError, isPermissionLossError, isStateConflic
 import { invalidateOfferedForms } from "@/shared/api/resourceOptions";
 import { AssistantProposalMark, useAssistantProposal, useAssistantProposalConfirmation } from "@/shared/assistant-actions";
 import { useFormat, type FormatState } from "@/shared/format/useFormat";
+import { useDialogFailure } from "@/shared/hooks/useDialogFailure";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
@@ -40,40 +41,37 @@ function isUnknownOutcome(error: unknown): boolean {
   return error instanceof ApiError && (error.isNetworkError || error.status >= 500);
 }
 
-type LifecycleFailure =
-  | { readonly kind: "notApplied" }
-  | { readonly kind: "conflict"; readonly error: unknown }
-  | { readonly kind: "error"; readonly error: unknown };
+/** La relectura después de un corte dice que no salió (43): el diálogo lo dice con su texto, no con el del error. */
+const notApplied = { notApplied: true } as const;
 
 /**
- * Dar de baja y borrar (E17): la acción, sin el aviso de abajo (el error queda en el diálogo, 161). Si no se sabe si salió,
- * relee el formulario sin tocar la caché (lo leído no pisa nada, 43) y decide con eso; un 409 de estado o un 404 deja la
- * acción apagada y, al cerrar, relee la lista. Un segundo clic mientras trabaja no manda otra vez.
+ * Dar de baja y borrar (E17): la acción, sin el aviso de abajo. El error queda en el diálogo (161) con `useDialogFailure`:
+ * un 409 de estado o un 404 deja la acción apagada y, al cerrar, relee la lista y la ficha, también la del editor que
+ * sigue abierto, para que el próximo intento parta de lo nuevo. Si no se sabe si salió, relee el formulario sin tocar la
+ * caché (lo leído no pisa nada, 43) y decide con eso. Un segundo clic mientras trabaja no manda otra vez.
  */
-function useLifecycleAction({ formId, run, landed, conflictCodes, keepDetail, changedAtOpen = false, onDone, onClose }: {
+function useLifecycleAction({ formId, run, landed, conflictCodes, removes, changedAtOpen = false, onDone, onClose }: {
   readonly formId: string;
   readonly run: () => Promise<unknown>;
   /** Si lo pedido ya está hecho, según una lectura nueva del formulario. */
   readonly landed: () => Promise<boolean>;
   readonly conflictCodes: readonly string[];
-  /** Al borrar, la ficha del formulario deja de existir: no se relee (respondería 404 en el editor que se va). */
-  readonly keepDetail: boolean;
-  /** Lo leído al abrir ya no coincide con lo que mostraba la lista: al cerrar, se relee. */
+  /** Borrar: después de borrar, la ficha deja de existir y no se relee (respondería 404 en el editor que se va). */
+  readonly removes: boolean;
+  /** Lo leído al abrir ya no coincide con lo que mostraba la pantalla: al cerrar, se relee. */
   readonly changedAtOpen?: boolean;
   readonly onDone: () => void;
   readonly onClose: () => void;
 }) {
   const queryClient = useQueryClient();
-  const [failure, setFailure] = useState<LifecycleFailure | null>(null);
   const [checking, setChecking] = useState(false);
   const running = useRef(false);
-  const stale = useRef(false);
   const mutation = useMutation({ mutationFn: run, meta: { handlesError: true } });
 
-  const changed = () => {
-    // «Enviar formulario» de un chat deja de ofrecer el dado de baja o el borrado (E17, lección 3).
+  /** «Enviar formulario» de un chat deja de ofrecer el dado de baja o el borrado (E17, lección 3), y se relee lo suyo. */
+  const reread = (removed: boolean) => {
     void invalidateOfferedForms(queryClient);
-    if (keepDetail) {
+    if (!removed) {
       void queryClient.invalidateQueries({ queryKey: formsDefinitionsQueryRoot });
       return;
     }
@@ -85,19 +83,27 @@ function useLifecycleAction({ formId, run, landed, conflictCodes, keepDetail, ch
     });
   };
 
+  const failures = useDialogFailure(
+    (conflicted) => {
+      if (conflicted || changedAtOpen) reread(false);
+      onClose();
+    },
+    null,
+    conflictCodes,
+    { notFound: true },
+  );
+
   const submit = async () => {
     if (running.current) return;
     running.current = true;
-    setFailure(null);
+    failures.clear();
     try {
       await mutation.mutateAsync();
     } catch (error) {
       if (!isUnknownOutcome(error)) {
         // Sin el permiso o sin la organización, como cualquier guardado: se vuelven a leer los permisos y la pantalla (290).
         if (isPermissionLossError(error)) void queryClient.invalidateQueries();
-        const conflicted = isNotFoundError(error) || isStateConflict(error, conflictCodes);
-        if (conflicted) stale.current = true;
-        setFailure(conflicted ? { kind: "conflict", error } : { kind: "error", error });
+        failures.fail(error);
         running.current = false;
         return;
       }
@@ -107,32 +113,35 @@ function useLifecycleAction({ formId, run, landed, conflictCodes, keepDetail, ch
         applied = await landed();
       } catch {
         // La relectura tampoco respondió: queda el error de la acción, y reintentar manda lo mismo.
-        setFailure({ kind: "error", error });
+        failures.fail(error);
         return;
       } finally {
         setChecking(false);
         running.current = false;
       }
       if (!applied) {
-        setFailure({ kind: "notApplied" });
+        failures.fail(notApplied);
         return;
       }
     }
     running.current = false;
-    stale.current = false;
-    changed();
+    reread(removes);
     onDone();
   };
 
   const pending = mutation.isPending || checking;
+  const failure = failures.failure;
   return {
-    failure,
+    /** El error de la acción, que el diálogo dice con `apiErrorMessage`. */
+    error: failure === notApplied ? undefined : failure,
+    /** La relectura dice que no salió. */
+    notApplied: failure === notApplied,
+    /** El formulario ya no está como cuando se abrió el diálogo (un 409 de estado o un 404): la acción queda apagada. */
+    conflict: isNotFoundError(failure) || isStateConflict(failure, conflictCodes),
     pending,
     submit,
     close: () => {
-      if (pending) return;
-      if (stale.current || changedAtOpen) changed();
-      onClose();
+      if (!pending) failures.close();
     },
   };
 }
@@ -223,7 +232,7 @@ export function DeactivateFormDialog({ form, onClose, onDeactivated, proposed = 
     run: () => deactivateForm(form.id),
     landed: async () => (await fetchForm(form.id)).deactivated != null,
     conflictCodes: deactivateConflictCodes,
-    keepDetail: true,
+    removes: false,
     // Si otra persona lo borró mientras la lista estaba abierta, al cerrar se relee.
     changedAtOpen: isNotFoundError(lifecycle.error),
     onDone: () => {
@@ -234,12 +243,11 @@ export function DeactivateFormDialog({ form, onClose, onDeactivated, proposed = 
     onClose,
   });
 
-  const failure = action.failure;
-  const failureMessage = !failure
-    ? null
-    : failure.kind === "notApplied"
-      ? t("forms:lifecycle.deactivate.failed")
-      : apiErrorMessage(failure.error, t);
+  const failureMessage = action.notApplied
+    ? t("forms:lifecycle.deactivate.failed")
+    : action.error === undefined
+      ? null
+      : apiErrorMessage(action.error, t);
   const summary = lifecycle.data ? deactivationSummary(lifecycle.data, t, format) : null;
 
   return (
@@ -285,7 +293,7 @@ export function DeactivateFormDialog({ form, onClose, onDeactivated, proposed = 
               type="button"
               pending={action.pending}
               pendingLabel={t("forms:lifecycle.deactivate.pending")}
-              disabled={!summary || failure?.kind === "conflict"}
+              disabled={!summary || action.conflict}
               onClick={() => { void action.submit(); }}
             >
               {t("forms:lifecycle.deactivate.confirm")}
@@ -345,7 +353,7 @@ export function RemoveFormDialog({ form, version, onClose, onRemoved, proposed =
       }
     },
     conflictCodes: removeConflictCodes,
-    keepDetail: false,
+    removes: true,
     changedAtOpen,
     onDone: () => {
       toastSuccess(t("forms:lifecycle.remove.done", { name: form.name }));
@@ -354,13 +362,12 @@ export function RemoveFormDialog({ form, version, onClose, onRemoved, proposed =
     onClose,
   });
 
-  const failure = action.failure;
-  const bannerMessage = changedAtOpen || failure?.kind === "conflict"
+  const bannerMessage = changedAtOpen || action.conflict
     ? t("forms:lifecycle.remove.changed")
-    : failure?.kind === "notApplied"
+    : action.notApplied
       ? t("forms:lifecycle.remove.failed")
-      : failure
-        ? apiErrorMessage(failure.error, t)
+      : action.error !== undefined
+        ? apiErrorMessage(action.error, t)
         : readError
           ? apiErrorMessage(readError, t)
           : null;
@@ -376,7 +383,7 @@ export function RemoveFormDialog({ form, version, onClose, onRemoved, proposed =
       banner={bannerMessage ? <FormError message={bannerMessage} /> : undefined}
       notice={published ? <FormError tone="warning" role="status" message={t("forms:lifecycle.remove.whatsApp")} /> : undefined}
       confirmLabel={t("forms:lifecycle.remove.confirm")}
-      confirmDisabled={!read || currentVersion === undefined || changedAtOpen || failure?.kind === "conflict"}
+      confirmDisabled={!read || currentVersion === undefined || changedAtOpen || action.conflict}
       destructive
       pending={action.pending}
       pendingLabel={t("forms:lifecycle.remove.pending")}

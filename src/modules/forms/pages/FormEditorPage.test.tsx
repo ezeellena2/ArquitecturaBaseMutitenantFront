@@ -751,6 +751,49 @@ describe("El formulario dado de baja (E17 · F5)", { timeout: 20_000 }, () => {
     await waitFor(() => expect(router.state.location.search).toBe(""));
   });
 
+  it("cerrar «¿Borrar…?» después de un 409 vuelve a leer la ficha, y el siguiente intento borra con la versión nueva", async () => {
+    let form = deactivatedForm({ version: 2 });
+    serveDeactivated(() => form, () => ({ openSends: 0, recordCount: 0, retirement: { state: "Pending" } }));
+    const deletes: string[] = [];
+    server.use(
+      http.delete("/api/organization/forms/f-visita", ({ request }) => {
+        deletes.push(new URL(request.url).search);
+        if (deletes.length === 1) {
+          // Otra persona guardó el borrador mientras tanto: la ficha pasa a la versión 3.
+          form = deactivatedForm({ version: 3 });
+          return HttpResponse.json(
+            { status: 409, code: "General.ConcurrencyConflict", detail: "Otra persona lo cambió.", traceId: "t" },
+            { status: 409 },
+          );
+        }
+        return new HttpResponse(null, { status: 204 });
+      }),
+      http.get("/api/organization/forms", () => HttpResponse.json({ items: [], page: 1, pageSize: 20, totalCount: 0, totalPages: 1, hasPrevious: false, hasNext: false })),
+    );
+
+    const { user, router } = mountForms(formDesigner, "/org/formularios/f-visita");
+    const openRemove = async () => {
+      (await screen.findByRole("button", { name: "Acciones de Visita a cliente" })).focus();
+      await user.keyboard("{Enter}");
+      await user.click(await screen.findByRole("menuitem", { name: "Borrar" }));
+      const confirm = await screen.findByRole("dialog", { name: "¿Borrar «Visita a cliente»?" });
+      await waitFor(() => expect(within(confirm).getByRole("button", { name: "Borrar" })).toBeEnabled());
+      return confirm;
+    };
+
+    const first = await openRemove();
+    await user.click(within(first).getByRole("button", { name: "Borrar" }));
+    expect(await within(first).findByText("Cambió la situación del formulario. Cerrá este diálogo y revisalo antes de borrarlo.")).toBeVisible();
+    expect(within(first).getByRole("button", { name: "Borrar" })).toBeDisabled();
+    await user.click(within(first).getByRole("button", { name: "Cancelar" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+
+    const second = await openRemove();
+    await user.click(within(second).getByRole("button", { name: "Borrar" }));
+    await waitFor(() => expect(router.state.location.pathname).toBe("/org/formularios"));
+    expect(deletes).toEqual(["?version=2", "?version=3"]);
+  });
+
   it("borrar desde el ⋮ vuelve a la lista sin preguntar y vuelve a leer los formularios que ofrece «Enviar formulario» (lección 3)", async () => {
     serveDeactivated(() => deactivatedForm(), () => ({ openSends: 0, recordCount: 0, retirement: { state: "Pending" } }));
     let deleted = false;
