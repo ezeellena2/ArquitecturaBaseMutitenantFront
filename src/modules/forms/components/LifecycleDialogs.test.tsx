@@ -402,6 +402,21 @@ describe("Las propuestas del asistente (B13)", () => {
     expect(router.state.location.search).toBe("");
   });
 
+  it("una propuesta de borrar uno con envíos abiertos dice por qué no se puede borrar y apaga «Borrar»", async () => {
+    const writes = proposalApi("forms.remove", { id: "f-herramientas", label: "Pedido de herramientas", version: 5 });
+    server.use(
+      http.get("/api/organization/forms/f-herramientas/lifecycle", () => HttpResponse.json(lifecycle({ openSends: 3 }))),
+      http.get("/api/organization/forms/f-herramientas", () => HttpResponse.json(detail(rows[2]!, { version: 5 }))),
+    );
+    mountForms(formDesigner, `${listPath}?proposal=p-1`);
+
+    const dialog = await screen.findByRole("dialog", { name: /¿Borrar «Pedido de herramientas»\?/ });
+    expect(await within(dialog).findByRole("alert")).toHaveTextContent("Tiene envíos abiertos y no se puede borrar.");
+    expect(within(dialog).queryByText(/Cambió la situación/)).not.toBeInTheDocument();
+    expect(within(dialog).getByRole("button", { name: "Borrar" })).toBeDisabled();
+    expect(writes.applied).toEqual([]);
+  });
+
   it("cerrar la confirmación de borrar no borra, saca la propuesta y deja la lista de siempre", async () => {
     const writes = proposalApi("forms.remove", { id: "f-herramientas", label: "Pedido de herramientas", version: 5 });
     let deletes = 0;

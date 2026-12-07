@@ -561,7 +561,8 @@ function LoadedFormEditor({
     setLifecycleAction({ kind, trigger });
 
   // FRM-Editor-Baja y M-FRM-Editor-Baja: el ⋮ de un dado de baja lleva Copiar y, separado, Borrar, apagado con su motivo
-  // (132 y 211); en el teléfono, primero «Reactivar». Sin el permiso, la opción no se dibuja.
+  // (132 y 211); en el teléfono, primero «Reactivar». Sin el permiso, la opción no se dibuja. La ficha no trae los envíos
+  // abiertos (se leen al abrir la ⓘ, 175): si no dejan borrar, lo dice el diálogo con el motivo de la lista.
   const moreActions = deactivated
     ? {
         label: t("forms:form.moreActions", { name: saved.name }),
@@ -737,6 +738,7 @@ function LoadedFormEditor({
         <RemoveFormDialog
           form={{ id: saved.id, name: saved.name, prefix: saved.prefix, activeVersionNumber: saved.activeVersion?.number ?? null }}
           version={saved.version}
+          explainBlock
           returnFocusTo={lifecycleAction.trigger}
           onClose={() => setLifecycleAction(null)}
           onRemoved={() => {

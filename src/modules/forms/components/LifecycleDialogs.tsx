@@ -311,7 +311,7 @@ export function DeactivateFormDialog({ form, onClose, onDeactivated, proposed = 
  * o un 404), con «Borrar» apagado. Borra con la versión de la ficha: la del editor (`version`) o, desde la lista, la que
  * lee al abrir. Se monta solo abierto.
  */
-export function RemoveFormDialog({ form, version, onClose, onRemoved, proposed = false, returnFocusTo }: {
+export function RemoveFormDialog({ form, version, onClose, onRemoved, proposed = false, explainBlock = false, returnFocusTo }: {
   readonly form: LifecycleFormTarget;
   readonly version?: number;
   readonly onClose: () => void;
@@ -319,6 +319,11 @@ export function RemoveFormDialog({ form, version, onClose, onRemoved, proposed =
   readonly onRemoved?: () => void;
   /** Abierto desde una propuesta del asistente: «Propuesta del asistente» junto al título (regla 9 de la 0068). */
   readonly proposed?: boolean;
+  /**
+   * Quien lo abre no sabe los envíos abiertos (el editor, cuya ficha no los trae, y la propuesta del asistente): si lo leído
+   * al abrir no deja borrar, la franja dice el motivo, el mismo con que la lista apaga «Borrar», y no que cambió la situación.
+   */
+  readonly explainBlock?: boolean;
   readonly returnFocusTo?: HTMLElement | null;
 }) {
   const { t } = useTranslation(["forms", "common", "errors"]);
@@ -334,12 +339,15 @@ export function RemoveFormDialog({ form, version, onClose, onRemoved, proposed =
   const currentVersion = version ?? detail.data?.version;
   const read = lifecycle.data;
   const readError = lifecycle.isError ? lifecycle.error : detail.isError ? detail.error : null;
-  const changedAtOpen = isNotFoundError(readError) || Boolean(read && removeDisabledReason({
-    activeVersionNumber: form.activeVersionNumber,
-    hasRecords: (detail.data?.hasRecords ?? false) || (read.recordCount ?? 0) > 0,
-    openSends: read.openSends,
-    publication: detail.data?.publication ?? null,
-  }, t, format.formatInteger));
+  const blockedReason = read
+    ? removeDisabledReason({
+        activeVersionNumber: form.activeVersionNumber,
+        hasRecords: (detail.data?.hasRecords ?? false) || (read.recordCount ?? 0) > 0,
+        openSends: read.openSends,
+        publication: detail.data?.publication ?? null,
+      }, t, format.formatInteger)
+    : undefined;
+  const changedAtOpen = isNotFoundError(readError) || blockedReason !== undefined;
   const action = useLifecycleAction({
     formId: form.id,
     run: () => deleteForm(form.id, currentVersion ?? 0),
@@ -362,15 +370,19 @@ export function RemoveFormDialog({ form, version, onClose, onRemoved, proposed =
     onClose,
   });
 
-  const bannerMessage = changedAtOpen || action.conflict
+  const bannerMessage = action.conflict
     ? t("forms:lifecycle.remove.changed")
-    : action.notApplied
-      ? t("forms:lifecycle.remove.failed")
-      : action.error !== undefined
-        ? apiErrorMessage(action.error, t)
-        : readError
-          ? apiErrorMessage(readError, t)
-          : null;
+    : explainBlock && blockedReason !== undefined
+      ? blockedReason
+      : changedAtOpen
+        ? t("forms:lifecycle.remove.changed")
+        : action.notApplied
+          ? t("forms:lifecycle.remove.failed")
+          : action.error !== undefined
+            ? apiErrorMessage(action.error, t)
+            : readError
+              ? apiErrorMessage(readError, t)
+              : null;
   const published = form.activeVersionNumber != null || read?.retirement != null;
 
   return (
@@ -430,8 +442,8 @@ export function DeactivateFormProposalDialog({ onClose, onSaved }: {
 /**
  * «¿Borrar «…»?» desde una propuesta del asistente (`forms.remove@1`, ADR 0068 §9, como Confirmar-Propuesta): con
  * `?proposal=<id>`, la lista abre la confirmación de siempre sobre el formulario que nombra la propuesta, con «Propuesta del
- * asistente» junto al título. Lo lee de nuevo para decir su prefijo, si llegó a publicarse y si cambió su situación; el
- * nombre y la versión con que borra son los de la propuesta. Después del 204 la marca aplicada, sin versión. Cerrarla saca
+ * asistente» junto al título. Lo lee de nuevo para decir su prefijo, si llegó a publicarse y, si no se puede borrar, por qué
+ * (la propuesta no sabe los envíos abiertos); el nombre y la versión con que borra son los de la propuesta. Después del 204 la marca aplicada, sin versión. Cerrarla saca
  * `?proposal` y no vuelve a abrir; la lista sigue como siempre.
  */
 export function RemoveFormProposalDialog({ canManage }: { readonly canManage: boolean }) {
@@ -452,6 +464,7 @@ export function RemoveFormProposalDialog({ canManage }: { readonly canManage: bo
       form={{ id: target.id, name: target.label, prefix: detail.data.prefix, activeVersionNumber: detail.data.activeVersion?.number ?? null }}
       version={target.version}
       proposed
+      explainBlock
       onRemoved={() => {
         void open.markApplied();
         close();

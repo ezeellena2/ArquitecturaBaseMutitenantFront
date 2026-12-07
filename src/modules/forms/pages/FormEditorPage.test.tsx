@@ -751,6 +751,18 @@ describe("El formulario dado de baja (E17 · F5)", { timeout: 20_000 }, () => {
     await waitFor(() => expect(router.state.location.search).toBe(""));
   });
 
+  it("con envíos abiertos, «¿Borrar…?» dice por qué no se puede borrar, no que cambió la situación, y apaga «Borrar»", async () => {
+    serveDeactivated(() => deactivatedForm(), () => ({ openSends: 2, recordCount: 0, retirement: { state: "Pending" } }));
+    const { user } = mountForms(formDesigner, "/org/formularios/f-visita");
+    (await screen.findByRole("button", { name: "Acciones de Visita a cliente" })).focus();
+    await user.keyboard("{Enter}");
+    await user.click(await screen.findByRole("menuitem", { name: "Borrar" }));
+    const confirm = await screen.findByRole("dialog", { name: "¿Borrar «Visita a cliente»?" });
+    expect(await within(confirm).findByRole("alert")).toHaveTextContent("Tiene envíos abiertos y no se puede borrar.");
+    expect(within(confirm).queryByText(/Cambió la situación/)).not.toBeInTheDocument();
+    expect(within(confirm).getByRole("button", { name: "Borrar" })).toBeDisabled();
+  });
+
   it("cerrar «¿Borrar…?» después de un 409 vuelve a leer la ficha, y el siguiente intento borra con la versión nueva", async () => {
     let form = deactivatedForm({ version: 2 });
     serveDeactivated(() => form, () => ({ openSends: 0, recordCount: 0, retirement: { state: "Pending" } }));
