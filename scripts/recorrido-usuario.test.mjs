@@ -61,6 +61,16 @@ test("el recorrido de una etapa corre solo sus pasos, con la clave de sus commit
   assert.equal(datos.manual, datosPersonasManualChecks);
   assert.equal(datos.run, runDatosPersonasJourney);
   assert.notEqual(datos, respuestas);
+  // La E17 corre con `--etapa=17-ciclo-de-vida`: sus cinco pasos, que arman sus formularios, su catálogo y su número.
+  assert.deepEqual(parseJourneyArguments(["--no-build", "--width=1440", "--etapa=17-ciclo-de-vida"]),
+    { build: false, widths: [1440], stage: "17-ciclo-de-vida" });
+  const { cicloDeVidaDefinitions, cicloDeVidaManualChecks, runCicloDeVidaJourney } = await import("./recorrido-usuario-ciclo-de-vida.mjs");
+  const ciclo = stageJourneyOf("17-ciclo-de-vida");
+  assert.equal(ciclo.title, "17 · Ciclo de vida y copiar");
+  assert.equal(ciclo.definitions, cicloDeVidaDefinitions);
+  assert.equal(ciclo.manual, cicloDeVidaManualChecks);
+  assert.equal(ciclo.run, runCicloDeVidaJourney);
+  assert.notEqual(ciclo, datos);
 });
 
 test("el índice de una corrida móvil cuenta sólo sus 55 pasos y no inventa desktop pendiente", () => {
