@@ -163,6 +163,31 @@ test("el editor: «Proveedores a consultar» con «Zona según quien lo recibe»
   assert.equal(responseOf(byState("FRM-Editor-16", "El filtro no funciona"), "POST", `${catalogs}/c-prov/offer-previews`).body.status, "FilterUnavailable");
 });
 
+test("«Visita a cliente» es como la devuelve el back: cada «Varias opciones» con su mínimo y su máximo, y lo que puede según los permisos", () => {
+  // Con el mínimo en null el editor arma 1 y abre la ficha con cambios: «Publicar en WhatsApp» queda apagado («Primero guardá los cambios.»).
+  for (const entry of gallery.cases.filter((item) => item.group === "editor-16" || item.group === "publicar-16")) {
+    const form = responseOf(entry, "GET", "/api/organization/forms/f-visita").body;
+    for (const question of form.questions.filter((item) => item.type === "MultiChoice")) {
+      const { minSelections: min, maxSelections: max } = question;
+      assert.ok(Number.isInteger(min) && Number.isInteger(max) && min >= 0 && min <= max, `${entry.id}: ${question.label}`);
+      assert.equal(question.required, min > 0, `${entry.id}: ${question.label}`);
+    }
+    // El back calcula canManage y canPublish con los permisos de quien pide: «Solo lectura» no muestra Editar, Subir, Bajar ni Quitar.
+    const permissions = permissionsOf(entry);
+    assert.equal(form.canManage, permissions.includes("forms.manage"), entry.id);
+    assert.equal(form.canPublish, permissions.includes("forms.publish"), entry.id);
+  }
+});
+
+test("la pestaña «Datos» espera textos que se leen: el valor de un dato de texto va en su caja, que getByText no lee", () => {
+  for (const entry of gallery.cases.filter((item) => item.group === "usuario-datos")) {
+    const reading = responseOf(entry, "GET", `${personDataApi}/members/member-tomas`).body;
+    const inBoxes = reading.definitions.filter((item) => item.type === "Text").map((item) => reading.values[item.id]?.label).filter(Boolean);
+    assert.ok(inBoxes.length > 0, entry.id);
+    for (const text of [entry.app.readyText, ...(entry.app.readyTexts ?? [])].filter(Boolean)) assert.ok(!inBoxes.includes(text), `${entry.id}: ${text}`);
+  }
+});
+
 test("publicar: los avisos no frenan, los problemas sí, y el filtro que deja demasiadas opciones es el único fijo de la pregunta", () => {
   const codes = new Set(["MaxOptionsPerRecipient", "NoOptionsForRecipients", "PeopleWithoutData", "NotForCustomers"]);
   for (const entry of gallery.cases.filter((item) => item.group === "publicar-16")) {

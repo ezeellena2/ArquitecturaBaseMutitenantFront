@@ -229,9 +229,10 @@ function memberDataStates(phone) {
   const names = phone
     ? { data: "Datos", changed: "Con cambios", saving: "Guardando", inactive: "Una opción dada de baja" }
     : { data: "Datos", changed: "Datos: con cambios", saving: "Datos: guardando", inactive: "Datos: una opción dada de baja" };
+  // «Casa central», el valor de «Sucursal», va dentro de su caja de texto, que getByText no lee: listo es «Sucursal» y «Centro», la zona elegida.
   const states = [
     base("Acceso", [], ready.main, { readyText: "No está en ninguna empresa." }),
-    base(names.data, [openData], ready.main, { readyText: "Casa central" }),
+    base(names.data, [openData], ready.main, { readyTexts: ["Sucursal", "Centro"] }),
     base(names.changed, toNorte, ready.main, { readyText: "Norte" }),
     base(names.saving, [...toNorte, save], `[role="tabpanel"] ${ready.pending}`, { hang: { path: memberDataApi, method: "PUT" } }),
     base(names.inactive, [openData, piece("Zona", { within: panel })], ready.listbox, { readyText: "De baja",
@@ -297,7 +298,8 @@ export function visitForm({ filters = [zoneRecipient], audience = "Employees" } 
     questions: [question("q-cliente", "ShortText", "Cliente", { required: true }), question("q-fecha", "Date", "Fecha de la visita"),
       question("q-venta", "YesNo", "¿Se concretó la venta?"), question("q-monto", "Number", "Monto estimado", { decimals: 2 }),
       question("q-prov", "Choice", providersLabel, { catalogId: "c-prov", recipientFilters: filters }),
-      question("q-fallas", "MultiChoice", "Fallas", { required: true, maxSelections: 3,
+      // Como la devuelve el back: una de «Varias opciones» trae su mínimo y su máximo, y es obligatoria si el mínimo pasa de cero (FormDraft).
+      question("q-fallas", "MultiChoice", "Fallas", { required: true, minSelections: 1, maxSelections: 3,
         options: ["Frío", "Ruido", "Puerta", "Luz"].map((label) => ({ choiceId: `o-${fieldKey(label)}`, label })) }),
       question("q-obs", "LongText", "Observaciones")],
     titles: [{ titleId: "t-resultado", text: "Resultado de la visita", start: 2 }],
@@ -349,8 +351,9 @@ function editorStates(phone) {
     { me: meEditor(), ...extra, screen: undefined });
   const opened = phone ? ready.dialog : ready.main;
   const juan = [...openQuestion, expand, ...sampleAs("Juan Gómez")];
+  // Sin «forms.manage» ni «forms.publish», el back devuelve el formulario sin poder cambiarlo ni publicarlo: el editor va en solo lectura.
   const readOnly = base("Solo lectura", [click(`Ver pregunta ${providersLabel}`), expand, ...sampleAs("Juan Gómez")], opened,
-    { readyText: "14 opciones", me: meEditor({ forms: ["forms.read"] }) });
+    { readyText: "14 opciones", me: meEditor({ forms: ["forms.read"] }), screen: { form: { ...visitForm(), canManage: false, canPublish: false } } });
   const noLoad = base("Sin permiso para cargar los datos", juan, opened, { readyTexts: ["14 opciones", "2 personas sin Zona"], me: meEditor({ users: ["users.read"] }) });
   const shared = {
     folded: base("Zonas plegadas", openQuestion, opened, { readyText: "Zona según quien lo recibe" }),
