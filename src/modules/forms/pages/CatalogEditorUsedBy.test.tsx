@@ -275,6 +275,7 @@ describe("CatalogEditorPage · «Lo usan» y usos en catálogos (E14 F7)", () =>
       canManage: true,
       canPublish: true,
       hasConnectedNumber: true,
+      hasRecords: false,
       modifiedAtUtc: "2026-11-20T12:00:00Z",
       activeVersion: { id: "v-1", number: 1, publishedAtUtc: "2026-11-20T12:00:00Z" },
       questions: [

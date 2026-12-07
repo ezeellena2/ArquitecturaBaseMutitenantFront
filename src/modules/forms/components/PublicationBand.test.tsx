@@ -92,6 +92,7 @@ function makeForm(extra: Partial<FormDetailResponse> = {}): FormDetailResponse {
     canManage: true,
     canPublish: true,
     hasConnectedNumber: true,
+    hasRecords: false,
     modifiedAtUtc: "2026-09-27T13:38:00Z",
     modifiedBy: "Lucía Fernández",
     version: 3,
@@ -108,6 +109,7 @@ const readyCheck: PublicationCheckResponse = {
   issues: [],
   changes: [{ kind: "Added", fieldId: "q-obs", label: "Observaciones" }],
   warnings: [],
+  nextRecordNumber: "VIS-000025",
 };
 
 beforeAll(async () => {

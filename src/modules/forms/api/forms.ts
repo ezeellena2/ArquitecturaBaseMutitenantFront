@@ -3,11 +3,16 @@ import { toSearch } from "@/shared/api/toSearch";
 import type { PagedRequest } from "@/shared/api/types";
 import { formsQueryRoot } from "./catalogs";
 import type {
+  CopyFormRequest,
   CreateFormPublicationRequest,
   CreateFormRequest,
+  FormCopyProposalResponse,
+  FormDeactivationResponse,
   FormDetailResponse,
   FormDraftUpdatedResponse,
   FormFilterCountsResponse,
+  FormLifecycleResponse,
+  FormOverviewStatusFilter,
   FormPreviewLinkResponse,
   FormPublicationAcceptedResponse,
   FormPublicationResponse,
@@ -22,10 +27,16 @@ import type {
 
 const base = "/api/organization/forms";
 
-/** El listado «Formularios» (E14 y E15, 79 y 264): página, búsqueda, orden (incluidos los de respuestas) y el filtro «Estado» sin cantidades (262). */
+/**
+ * El listado «Formularios» (E14, E15 y E17; 79, 262 y 264): página, búsqueda, orden (incluidos los de respuestas; por el estado,
+ * los dados de baja al final) y el filtro «Estado» sin cantidades, con «Dados de baja» (`Deactivated`); `All` son los activos.
+ */
 export type FormsQuery = PagedRequest & { status?: FormStatusFilter };
-/** El listado «Formularios» cuando quien consulta tiene `formrecords.read` sin `forms.read` (`GET /api/organization/forms/overview`, E15). */
-export type FormsOverviewQuery = PagedRequest;
+/**
+ * El listado «Formularios» cuando quien consulta tiene `formrecords.read` sin `forms.read` (`GET /api/organization/forms/overview`,
+ * E15), con el filtro «Activos» o «Dados de baja» (E17); sin `status`, todos.
+ */
+export type FormsOverviewQuery = PagedRequest & { status?: FormOverviewStatusFilter };
 /** Los formularios que usan un catálogo (`GET /api/organization/forms/catalogs/{id}/used-by`, pide `forms.read`). */
 export type CatalogUsedByQuery = PagedRequest;
 
@@ -39,6 +50,10 @@ export const formPublicationQueryKey = (id: string, publicationId: string) =>
   [...formsDefinitionsQueryRoot, "detail", id, "publications", publicationId] as const;
 export const formPreviewQueryKey = (id: string, versionId: string) =>
   [...formsDefinitionsQueryRoot, "detail", id, "versions", versionId, "preview"] as const;
+/** Lo que muestran «Dar de baja» y «Borrar», leído al abrirlos (E17); cuelga del detalle, así lo relee quien lo invalida. */
+export const formLifecycleQueryKey = (id: string) => [...formQueryKey(id), "lifecycle"] as const;
+/** El nombre y el prefijo que propone «Copiar» (E17), leídos al abrir el diálogo. */
+export const formCopyProposalQueryKey = (id: string) => [...formQueryKey(id), "copy-proposal"] as const;
 export const catalogUsedByQueryRoot = (catalogId: string) => [...formsDefinitionsQueryRoot, "used-by", catalogId] as const;
 export const catalogUsedByQueryKey = (catalogId: string, query: CatalogUsedByQuery) => [...catalogUsedByQueryRoot(catalogId), query] as const;
 
@@ -49,15 +64,15 @@ export function fetchForms({ page, pageSize, sort, search, status }: FormsQuery,
   return api.get(`${base}?${toSearch({ page, pageSize, sort, search, status })}`, { signal });
 }
 
-/** Formularios publicados con el nombre de su versión activa para quien solo tiene `formrecords.read` (E15, 79). */
+/** Formularios publicados con el nombre de su versión activa para quien solo tiene `formrecords.read` (E15, 79), y su baja (E17). */
 export function fetchFormsOverview(
-  { page, pageSize, sort, search }: FormsOverviewQuery,
+  { page, pageSize, sort, search, status }: FormsOverviewQuery,
   signal?: AbortSignal,
 ): Promise<PagedResultOfFormOverviewResponse> {
-  return api.get(`${base}/overview?${toSearch({ page, pageSize, sort, search })}`, { signal });
+  return api.get(`${base}/overview?${toSearch({ page, pageSize, sort, search, status })}`, { signal });
 }
 
-/** Solo `{ all }` para el resumen del listado («4 formularios», 262). */
+/** `{ all, deactivated }` para el resumen del listado («4 activos · 1 dado de baja», 262). */
 export function fetchFormFilterCounts(signal?: AbortSignal): Promise<FormFilterCountsResponse> {
   return api.get(`${base}/filter-counts`, { signal });
 }
@@ -116,6 +131,34 @@ export function discardFormPublication(id: string, publicationId: string): Promi
 /** Enlace temporal de la vista oficial de Meta (176). */
 export function fetchFormPreview(id: string, versionId: string, signal?: AbortSignal): Promise<FormPreviewLinkResponse> {
   return api.get(`${formPath(id)}/versions/${encodeURIComponent(versionId)}/preview`, { signal });
+}
+
+/**
+ * Los envíos abiertos, su último vencimiento, las respuestas (`null` sin `formrecords.read`) y el retiro de los Flows en WhatsApp,
+ * para los diálogos «Dar de baja» y «Borrar» (E17).
+ */
+export function fetchFormLifecycle(id: string, signal?: AbortSignal): Promise<FormLifecycleResponse> {
+  return api.get(`${formPath(id)}/lifecycle`, { signal });
+}
+
+/** «Dar de baja» (E17): sin cuerpo, versión ni `Idempotency-Key`; dos a la vez dan `Forms.Definition.AlreadyDeactivated`. */
+export function deactivateForm(id: string): Promise<FormDeactivationResponse> {
+  return api.post(`${formPath(id)}/deactivation`);
+}
+
+/** «Borrar» (E17) con la versión leída: 204; con respuestas da `HasRecords` y con envíos abiertos, `HasOpenSends`. */
+export function deleteForm(id: string, version: number): Promise<void> {
+  return api.delete<void>(`${formPath(id)}?${toSearch({ version })}`);
+}
+
+/** El nombre «… (copia)» y el primer prefijo libre que propone «Copiar» (E17). */
+export function fetchFormCopyProposal(id: string, signal?: AbortSignal): Promise<FormCopyProposalResponse> {
+  return api.get(`${formPath(id)}/copy-proposal`, { signal });
+}
+
+/** «Copiar» (E17): 201 con el detalle del borrador nuevo; la misma `Idempotency-Key` repite la misma copia al reintentar. */
+export function copyForm(id: string, request: CopyFormRequest, idempotencyKey: string): Promise<FormDetailResponse> {
+  return api.post(`${formPath(id)}/copies`, request, { headers: { "Idempotency-Key": idempotencyKey } });
 }
 
 /** Formularios que usan un catálogo (E14, §5). */

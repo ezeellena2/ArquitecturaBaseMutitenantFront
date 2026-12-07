@@ -60,6 +60,7 @@ function makeForm(extra: Partial<FormDetailResponse> = {}): FormDetailResponse {
     canManage: true,
     canPublish: true,
     hasConnectedNumber: true,
+    hasRecords: false,
     modifiedAtUtc: "2026-10-08T17:20:00Z",
     modifiedBy: "Lucía Fernández",
     version: 3,

@@ -395,6 +395,14 @@ export const validationConstraints = {
       "maxLength": 32
     }
   },
+  "CopyFormHttpRequest": {
+    "name": {
+      "maxLength": 80
+    },
+    "prefix": {
+      "maxLength": 12
+    }
+  },
   "CountryReferenceHttpResponse": {
     "sortOrder": {
       "minimum": -2147483648,
@@ -896,6 +904,20 @@ export const validationConstraints = {
     "all": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    },
+    "deactivated": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormLifecycleResponse": {
+    "openSends": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "recordCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "FormMemberPersonDataResponse": {
@@ -1202,6 +1224,10 @@ export const validationConstraints = {
       "maximum": 2147483647
     },
     "recordCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "openSends": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }
@@ -3739,6 +3765,11 @@ export const schemaEnums = {
     "Week",
     "Month"
   ],
+  "FormOverviewStatusFilter": [
+    "Active",
+    "Deactivated",
+    null
+  ],
   "FormPersonDataStatusFilter": [
     "All",
     "Active",
@@ -3804,6 +3835,12 @@ export const schemaEnums = {
     "Member",
     "Contact"
   ],
+  "FormRetirementState": [
+    "Pending",
+    "Uncertain",
+    "Deprecated",
+    "NeedsAttention"
+  ],
   "FormStatus": [
     "Published",
     "Draft"
@@ -3812,6 +3849,7 @@ export const schemaEnums = {
     "All",
     "Published",
     "Drafts",
+    "Deactivated",
     null
   ],
   "HomePublicPageState": [

@@ -8,7 +8,7 @@ import { fetchFormRead, putFormInCache, putFormReadInCache, putSavedFormInCache 
 
 const form = (version: number, name: string, publication: FormPublicationResponse | null = null): FormDetailResponse => ({
   id: "f-visita", name, prefix: "VIS", prefixLocked: false, audience: "Employees", submitLabel: "Enviar", questions: [],
-  titles: [], activeVersion: null, publication, canManage: true, canPublish: true, hasConnectedNumber: true,
+  titles: [], activeVersion: null, publication, canManage: true, canPublish: true, hasConnectedNumber: true, hasRecords: false,
   modifiedAtUtc: "2026-10-08T17:20:00Z", modifiedBy: "Lucía Fernández", version,
 });
 const published: FormPublicationResponse = { id: "pub-1", state: "Published", versionNumber: 2 };

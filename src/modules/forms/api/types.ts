@@ -188,3 +188,13 @@ export type PagedResultOfFormPersonDataRow = ApiSchemas["PagedResultOfFormPerson
 export type PagedResultOfFormPersonDataValuesRow = ApiSchemas["PagedResultOfFormPersonDataValuesRow"];
 export type UpdateFormPersonDataRequest = ApiSchemas["UpdateFormPersonDataHttpRequest"];
 export type UpdateMemberPersonDataRequest = ApiSchemas["UpdateMemberPersonDataHttpRequest"];
+
+// Alias de los tipos del ciclo de vida: dar de baja, borrar y copiar (E17), del mismo schema generado.
+export type CopyFormRequest = ApiSchemas["CopyFormHttpRequest"];
+export type FormCopyProposalResponse = ApiSchemas["FormCopyProposalResponse"];
+export type FormDeactivatedResponse = ApiSchemas["FormDeactivatedResponse"];
+export type FormDeactivationResponse = ApiSchemas["FormDeactivationResponse"];
+export type FormLifecycleResponse = ApiSchemas["FormLifecycleResponse"];
+export type FormOverviewStatusFilter = ApiSchemas["FormOverviewStatusFilter"];
+export type FormRetirementResponse = ApiSchemas["FormRetirementResponse"];
+export type FormRetirementState = ApiSchemas["FormRetirementState"];

@@ -88,6 +88,7 @@ function makeForm(extra: Partial<FormDetailResponse> = {}): FormDetailResponse {
     canManage: true,
     canPublish: true,
     hasConnectedNumber: true,
+    hasRecords: false,
     modifiedAtUtc: "2026-09-27T13:38:00Z",
     modifiedBy: "Lucía Fernández",
     version: 3,
@@ -110,6 +111,7 @@ function makeCheck(extra: Partial<PublicationCheckResponse> = {}): PublicationCh
       { kind: "Removed", fieldId: "q-firma", label: "Firma" },
     ],
     warnings: [],
+    nextRecordNumber: "VIS-000025",
     ...extra,
   };
 }

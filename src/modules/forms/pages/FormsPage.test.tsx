@@ -24,6 +24,7 @@ const row = (id: string, name: string, extra: Partial<FormSummaryResponse> = {})
   activeVersionNumber: 1,
   publishedAtUtc: "2026-10-02T12:15:00Z",
   publication: null,
+  hasRecords: false,
   ...extra,
 });
 
@@ -224,6 +225,7 @@ describe("Formularios (FRM-Formularios y M-FRM-Formularios)", () => {
       canManage: true,
       canPublish: true,
       hasConnectedNumber: true,
+      hasRecords: false,
       modifiedAtUtc: "2026-10-02T12:15:00Z",
       modifiedBy: "Lucía Fernández",
       version: 1,
