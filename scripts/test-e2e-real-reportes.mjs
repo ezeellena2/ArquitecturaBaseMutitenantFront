@@ -152,6 +152,9 @@ export function reportesE2ESteps({ page, platformPage, browser, env, tag }) {
       await assistantLogin(other, env, baseUrl, names.otherOwner, "business");
       // El asistente prendido en la B, así el 404 es del reporte y no del módulo.
       await control("prepare", { email: names.otherOwner, access: "business" });
+      // Sin aceptar el aviso, el back contesta 400 AcceptanceRequired antes de buscar el reporte.
+      await other.goto(new URL(assistantHomeRoute("business", 1440), baseUrl).href);
+      await acceptAssistantNoticeFromHome(other);
       const me = await assistantApi(other, { route: "/api/me" });
       assert.equal(me.body?.activeTenantId, created.tenantId, "La Dueña de la B está en la B.");
       const read = await assistantApi(other, { route: `${reportsApi}/${id}` });

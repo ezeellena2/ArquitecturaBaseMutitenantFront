@@ -65,3 +65,18 @@ test("casos inválidos no levantan el entorno, y el E2E entero lo engancha", asy
   assert.ok(main.includes('import { runReportesRealE2E } from "./test-e2e-real-reportes.mjs";'));
   assert.ok(main.includes("await runReportesRealE2E({ build: false });"));
 });
+
+// Sin el aviso aceptado, el back contesta 400 Assistant.Notice.AcceptanceRequired antes de buscar el reporte (no revela si
+// existe): quien lee un reporte por la API, la persona del 02 o la Dueña de la B, acepta el aviso antes, o el 404 nunca llega.
+test("quien lee el reporte por su id acepta antes el aviso del asistente", () => {
+  const source = readFileSync(path.join(root, "scripts", "test-e2e-real-reportes.mjs"), "utf8");
+  for (const [id, who] of [["REP-02", "member"], ["REP-03", "other"]]) {
+    const start = source.indexOf(`"${id}": async () => {`);
+    assert.ok(start >= 0, id);
+    const block = source.slice(start, source.indexOf("\n    },\n", start));
+    const accepted = block.indexOf(`await acceptAssistantNoticeFromHome(${who});`);
+    const read = block.indexOf(`assistantApi(${who}, { route: \`\${reportsApi}/\${id}\` })`);
+    assert.ok(read > 0, `${id} lee el reporte por su id.`);
+    assert.ok(accepted > 0 && accepted < read, `${id} acepta el aviso antes de leer el reporte.`);
+  }
+});
