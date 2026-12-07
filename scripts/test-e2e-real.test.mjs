@@ -20,6 +20,7 @@ import { runFormsRealE2E } from "./test-e2e-real-forms.mjs";
 import { runFormulariosRealE2E } from "./test-e2e-real-formularios.mjs";
 import { runRespuestasRealE2E } from "./test-e2e-real-respuestas.mjs";
 import { runDatosPersonasRealE2E } from "./test-e2e-real-datos-personas.mjs";
+import { runCicloDeVidaRealE2E } from "./test-e2e-real-ciclo-de-vida.mjs";
 import { acceptAssistantNoticeFromHome } from "./assistant-real-ui.mjs";
 import { completeOperatorFactor } from "./platform-factor-real.mjs";
 import { etapa9Cases } from "./test-e2e-real-e9.mjs";
@@ -2657,6 +2658,13 @@ test("Respuestas de la E15 en 1440: de la lista a la planilla, la respuesta, el 
 // persona y revocar la invitación de otra, con sus valores borrados. La prueba con Meta va en la I1 de la etapa 10.
 test("Datos de las personas de la E16 en 1440: «Zona» de un catálogo, cargada por persona, el filtro según quien lo recibe, publicar con avisos, mandar por Internos a quien tiene el dato y a quien no, y sacar o revocar con sus valores borrados", { timeout: 1_800_000 }, async () => {
   await runDatosPersonasRealE2E({ build: false });
+});
+
+// La E17 (verificación: «con el canal de prueba de la E14, dar de baja con un envío abierto y responderlo; reactivar, con
+// versión nueva y la numeración siguiente; borrar un borrador y un publicado sin respuestas; copiar uno con catálogo y filtro, y
+// publicar la copia»). La prueba con Meta va en la I1 de la etapa 10.
+test("Ciclo de vida de la E17 en 1440: dar de baja con un envío abierto y responderlo, reactivar con la versión 2 y la numeración siguiente, borrar un borrador y un publicado sin respuestas, y copiar uno con catálogo y filtro y publicar la copia", { timeout: 1_800_000 }, async () => {
+  await runCicloDeVidaRealE2E({ build: false });
 });
 
 test("WhatsApp real en 1440 y 390: OTP, recuperación humana, enlaces y baja", { timeout: 1_920_000 }, async (t) => {
