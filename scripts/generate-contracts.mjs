@@ -97,7 +97,7 @@ export interface AssistantActionContractField {
 export interface AssistantActionContract {
   readonly id: string;
   readonly version: number;
-  readonly kind: "create" | "edit" | "remove";
+  readonly kind: "create" | "edit" | "remove" | "other";
   readonly requirement: { readonly kind: string; readonly permission: string; readonly organizationPermission?: string; readonly companyField?: string };
   readonly module?: string;
   readonly saveRoute: string;

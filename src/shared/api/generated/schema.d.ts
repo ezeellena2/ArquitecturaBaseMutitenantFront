@@ -15005,7 +15005,7 @@ export interface paths {
         post?: never;
         /**
          * Borrar (E17): con la version del formulario; sin respuestas, envíos abiertos ni publicación en curso.
-         * @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Borrar (E17) con ?version=: sin respuestas (HasRecords), sin envíos abiertos (HasOpenSends) ni publicación en curso. El borrado es lógico y el prefijo queda reservado; después el formulario responde Forms.Definition.NotFound.
+         * @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Borrar (E17) con ?version=: sin respuestas (HasRecords), sin envíos abiertos (HasOpenSends) ni publicación en curso. El borrado es lógico y el prefijo queda reservado; después el formulario responde Forms.Definition.NotFound.
          */
         delete: {
             parameters: {
@@ -15085,15 +15085,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -15996,7 +15987,7 @@ export interface paths {
         };
         /**
          * Lo que muestran los diálogos de dar de baja y de borrar, leído al abrirlos (E17).
-         * @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Lo que muestran los diálogos de dar de baja y de borrar, leído al abrirlos (E17): openSends (sesiones vigentes y respuestas recibidas a tiempo sin capturar), lastExpiresAtUtc (el vencimiento más lejano), recordCount (null sin formrecords.read) y retirement {state: Pending, Uncertain, Deprecated o NeedsAttention, deprecatedAtUtc}, solo de un dado de baja que tuvo un Flow.
+         * @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Lo que muestran los diálogos de dar de baja y de borrar, leído al abrirlos (E17): openSends (sesiones vigentes y respuestas recibidas a tiempo sin capturar), lastExpiresAtUtc (el vencimiento más lejano), recordCount (null sin formrecords.read) y retirement {state: Pending, Uncertain, Deprecated o NeedsAttention, deprecatedAtUtc}, solo de un dado de baja que tuvo un Flow.
          */
         get: {
             parameters: {
@@ -16065,15 +16056,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         put?: never;
@@ -16095,7 +16077,7 @@ export interface paths {
         put?: never;
         /**
          * Dar de baja (E17): sin cuerpo, sin version ni Idempotency-Key; lo protege el estado.
-         * @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Dar de baja (E17): sin cuerpo, sin version ni Idempotency-Key; lo protege el estado, y dos a la vez dan AlreadyDeactivated. Deja de ofrecerse en WhatsApp y los envíos abiertos se siguen recibiendo. Devuelve {deactivatedAtUtc}.
+         * @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Dar de baja (E17): sin cuerpo, sin version ni Idempotency-Key; lo protege el estado, y dos a la vez dan AlreadyDeactivated. Deja de ofrecerse en WhatsApp y los envíos abiertos se siguen recibiendo. Devuelve {deactivatedAtUtc}.
          */
         post: {
             parameters: {
@@ -16173,15 +16155,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         delete?: never;
@@ -16199,7 +16172,7 @@ export interface paths {
         };
         /**
          * El nombre y el prefijo que se proponen para copiar el formulario (E17).
-         * @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Propone copiar (E17): name es «<nombre> (copia)» en la cultura del pedido, cortado con «…» para entrar en 80, y prefix el primer prefijo libre desde el original (VIS2, VIS3…), contando los borrados.
+         * @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Propone copiar (E17): name es «<nombre> (copia)» en la cultura del pedido, cortado con «…» para entrar en 80, y prefix el primer prefijo libre desde el original (VIS2, VIS3…), contando los borrados.
          */
         get: {
             parameters: {
@@ -16268,15 +16241,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         put?: never;
@@ -16298,7 +16262,7 @@ export interface paths {
         put?: never;
         /**
          * Copiar (E17): un formulario nuevo en borrador con el borrador idéntico al del original.
-         * @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Copiar (E17) con {name, prefix} e Idempotency-Key: un formulario nuevo en borrador con el borrador idéntico al del original (identidades, catálogos, presentación, filtros por destinatario, títulos, para quién es y botón), sin versiones, publicaciones ni respuestas. Devuelve 201 con el detalle y Location.
+         * @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Copiar (E17) con {name, prefix} e Idempotency-Key: un formulario nuevo en borrador con el borrador idéntico al del original (identidades, catálogos, presentación, filtros por destinatario, títulos, para quién es y botón), sin versiones, publicaciones ni respuestas. Devuelve 201 con el detalle y Location.
          */
         post: {
             parameters: {
@@ -16396,15 +16360,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -36701,7 +36656,7 @@ export interface components {
         /** @enum {null|string} */
         AssistantReportUnavailableReason: "dataset" | "module" | "permission" | "subject" | null;
         /** @enum {string} */
-        AssistantRouteKey: "business.users" | "business.roles" | "business.companies" | "business.audit" | "business.home" | "platform.organizations" | "platform.accounts" | "platform.recoveries" | "platform.audit" | "platform.assistant.usage" | "personal.account" | "personal.organizations" | "business.forms.catalogs" | "business.forms.persondata";
+        AssistantRouteKey: "business.users" | "business.roles" | "business.companies" | "business.audit" | "business.home" | "platform.organizations" | "platform.accounts" | "platform.recoveries" | "platform.audit" | "platform.assistant.usage" | "personal.account" | "personal.organizations" | "business.forms.catalogs" | "business.forms.persondata" | "business.forms";
         AssistantSecurityRowResponse: {
             /** Format: uuid */
             id: string;

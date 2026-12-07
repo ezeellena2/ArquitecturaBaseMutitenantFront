@@ -3630,7 +3630,8 @@ export const schemaEnums = {
     "personal.account",
     "personal.organizations",
     "business.forms.catalogs",
-    "business.forms.persondata"
+    "business.forms.persondata",
+    "business.forms"
   ],
   "AssistantToolState": [
     "running",

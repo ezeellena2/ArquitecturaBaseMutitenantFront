@@ -18,7 +18,7 @@ export interface AssistantActionContractField {
 export interface AssistantActionContract {
   readonly id: string;
   readonly version: number;
-  readonly kind: "create" | "edit" | "remove";
+  readonly kind: "create" | "edit" | "remove" | "other";
   readonly requirement: { readonly kind: string; readonly permission: string; readonly organizationPermission?: string; readonly companyField?: string };
   readonly module?: string;
   readonly saveRoute: string;
@@ -149,6 +149,44 @@ export const assistantActions: readonly AssistantActionContract[] = [
       "readRoute": "GET api/organization/forms/person-data/members/{memberId}"
     },
     "fieldsFromTarget": true,
+    "fields": []
+  },
+  {
+    "id": "forms.deactivate",
+    "version": 1,
+    "kind": "other",
+    "requirement": {
+      "kind": "organization",
+      "permission": "forms.publish"
+    },
+    "module": "forms",
+    "saveRoute": "POST api/organization/forms/{id}/deactivation",
+    "confirmation": "dialog",
+    "screen": "forms",
+    "effect": "changesWhatsApp",
+    "target": {
+      "readRoute": "GET api/organization/forms/{id}"
+    },
+    "fieldsFromTarget": false,
+    "fields": []
+  },
+  {
+    "id": "forms.remove",
+    "version": 1,
+    "kind": "remove",
+    "requirement": {
+      "kind": "organization",
+      "permission": "forms.manage"
+    },
+    "module": "forms",
+    "saveRoute": "DELETE api/organization/forms/{id}",
+    "confirmation": "removeConfirmation",
+    "screen": "forms",
+    "effect": "changesWhatsApp",
+    "target": {
+      "readRoute": "GET api/organization/forms/{id}"
+    },
+    "fieldsFromTarget": false,
     "fields": []
   },
   {
@@ -349,6 +387,8 @@ export const assistantActionKeys = [
   "formpersondata.create@1",
   "formpersondata.edit@1",
   "formpersondata.values.edit@1",
+  "forms.deactivate@1",
+  "forms.remove@1",
   "roles.create@1",
   "roles.edit@1",
   "roles.remove@1",

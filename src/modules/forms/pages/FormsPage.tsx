@@ -37,7 +37,7 @@ import {
   formReactivatePath,
 } from "../columns";
 import { CopyFormDialog } from "../components/CopyFormDialog";
-import { DeactivateFormDialog, RemoveFormDialog } from "../components/LifecycleDialogs";
+import { DeactivateFormDialog, RemoveFormDialog, RemoveFormProposalDialog } from "../components/LifecycleDialogs";
 import { isFormActivePublished, isFormDeactivated, openPublicationReason, removeDisabledReason } from "../lib/formLifecycle";
 import { canReadFormRecords, canReadForms, formsPath } from "../registration";
 
@@ -328,7 +328,8 @@ function FormsDefinitionsView({ me }: ModuleContentProps) {
       result={forms}
       paginationProps={paginationProps}
     />
-    {listAction ? <FormListActionDialog action={listAction} onClose={() => setListAction(null)} /> : null}
+    {/* Con `?proposal=<id>` de un borrado que propone el asistente, la confirmación abre sobre el formulario que nombra (E17 F6). */}
+    {listAction ? <FormListActionDialog action={listAction} onClose={() => setListAction(null)} /> : <RemoveFormProposalDialog canManage={canDesign} />}
   </>;
 }
 

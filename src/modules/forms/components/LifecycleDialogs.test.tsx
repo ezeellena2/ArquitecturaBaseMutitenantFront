@@ -309,3 +309,124 @@ describe("Borrar (FRM-Reactivar-Eliminar, 213)", () => {
     expect(within(dialog).getByRole("button", { name: "Borrar" })).toBeDisabled();
   });
 });
+
+// Las propuestas del asistente (B13, ADR 0068 §9): dar de baja, en su diálogo sobre el Inicio, y borrar, en la confirmación
+// de la lista, con «Propuesta del asistente» junto al título. Todo lo propuesto se ve (el formulario que nombra) y se manda
+// lo que se ve (ese formulario y, al borrar, la versión que leyó la propuesta).
+describe("Las propuestas del asistente (B13)", () => {
+  const proposalPath = "/api/organization/assistant/proposals/p-1";
+
+  function proposalApi(action: "forms.deactivate" | "forms.remove", target: { id: string; label: string; version: number }, overrides: Record<string, unknown> = {}) {
+    const writes = { applied: [] as unknown[] };
+    const read = { id: "p-1", conversationId: "c-1", kind: "action", action, version: 1, state: "new", values: [], target, ...overrides };
+    server.use(
+      http.get(proposalPath, () => HttpResponse.json(read)),
+      http.post(`${proposalPath}/applied`, async ({ request }) => {
+        writes.applied.push(await request.json());
+        return HttpResponse.json({ ...read, state: "applied" });
+      }),
+    );
+    return writes;
+  }
+
+  it("dar de baja abre sobre el Inicio el formulario que nombra, con «Propuesta del asistente», y al confirmar da de baja ese y la marca aplicada", async () => {
+    const writes = proposalApi("forms.deactivate", { id: "f-visita", label: "Visita a cliente", version: 4 });
+    const posts: unknown[] = [];
+    server.use(
+      http.get("/api/organization/forms/f-visita/lifecycle", () => HttpResponse.json(lifecycle({ openSends: 2, lastExpiresAtUtc: "2026-10-25T21:40:00Z", recordCount: 24 }))),
+      http.post("/api/organization/forms/f-visita/deactivation", async ({ request }) => {
+        posts.push(await request.text());
+        return HttpResponse.json({ deactivatedAtUtc: "2026-10-09T13:12:00Z" });
+      }),
+    );
+    const { router, user } = mountForms(formDesigner, "/org?proposal=p-1");
+
+    const dialog = await screen.findByRole("dialog", { name: /Dar de baja «Visita a cliente»/ });
+    expect(within(dialog).getByText("Propuesta del asistente")).toBeVisible();
+    expect(await within(dialog).findByRole("status")).toHaveTextContent("El último envío abierto vence el");
+    expect(await axe(dialog)).toHaveNoViolations();
+    await user.click(within(dialog).getByRole("button", { name: "Dar de baja" }));
+
+    expect(await screen.findByText("Dimos de baja «Visita a cliente».")).toBeVisible();
+    expect(posts).toEqual([""]);
+    await waitFor(() => expect(writes.applied).toEqual([{}]));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(router.state.location.search).toBe("");
+  });
+
+  it("si la baja no sale, el error queda en el diálogo y la propuesta no se marca aplicada; cerrar no da de baja", async () => {
+    const writes = proposalApi("forms.deactivate", { id: "f-visita", label: "Visita a cliente", version: 4 });
+    server.use(
+      http.get("/api/organization/forms/f-visita/lifecycle", () => HttpResponse.json(lifecycle({ recordCount: 24 }))),
+      http.post("/api/organization/forms/f-visita/deactivation", () =>
+        conflict("Forms.Definition.AlreadyDeactivated", "El formulario ya está dado de baja.")),
+    );
+    const { router, user } = mountForms(formDesigner, "/org?proposal=p-1");
+
+    const dialog = await screen.findByRole("dialog", { name: /Dar de baja «Visita a cliente»/ });
+    await within(dialog).findByRole("status");
+    await user.click(within(dialog).getByRole("button", { name: "Dar de baja" }));
+    expect(await within(dialog).findByRole("alert")).toHaveTextContent("El formulario ya está dado de baja.");
+    await user.click(within(dialog).getByRole("button", { name: "Cancelar" }));
+
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(router.state.location.search).toBe("");
+    expect(writes.applied).toEqual([]);
+  });
+
+  it("borrar abre la confirmación de la lista sobre el formulario que nombra, con su prefijo y la línea de WhatsApp, y borra con la versión de la propuesta", async () => {
+    const writes = proposalApi("forms.remove", { id: "f-herramientas", label: "Pedido de herramientas", version: 5 });
+    let deleted: string | null = null;
+    server.use(
+      http.get("/api/organization/forms/f-herramientas/lifecycle", () => HttpResponse.json(lifecycle())),
+      http.get("/api/organization/forms/f-herramientas", () => HttpResponse.json(detail(rows[2]!, { version: 5 }))),
+      http.delete("/api/organization/forms/f-herramientas", ({ request }) => {
+        deleted = new URL(request.url).search;
+        return new HttpResponse(null, { status: 204 });
+      }),
+    );
+    const { router, user } = mountForms(formDesigner, `${listPath}?proposal=p-1`);
+
+    const dialog = await screen.findByRole("dialog", { name: /¿Borrar «Pedido de herramientas»\?/ });
+    expect(within(dialog).getByText("Propuesta del asistente")).toBeVisible();
+    expect(within(dialog).getByText("Deja de aparecer en la lista, no se puede volver a usar y el prefijo HER queda reservado.")).toBeVisible();
+    expect(within(dialog).getByRole("status")).toHaveTextContent("En WhatsApp no se deshace");
+    await waitFor(() => expect(within(dialog).getByRole("button", { name: "Borrar" })).toBeEnabled());
+    expect(await axe(dialog)).toHaveNoViolations();
+    await user.click(within(dialog).getByRole("button", { name: "Borrar" }));
+
+    expect(await screen.findByText("Borramos «Pedido de herramientas».")).toBeVisible();
+    expect(deleted).toBe("?version=5");
+    await waitFor(() => expect(writes.applied).toEqual([{}]));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(router.state.location.search).toBe("");
+  });
+
+  it("cerrar la confirmación de borrar no borra, saca la propuesta y deja la lista de siempre", async () => {
+    const writes = proposalApi("forms.remove", { id: "f-herramientas", label: "Pedido de herramientas", version: 5 });
+    let deletes = 0;
+    server.use(
+      http.get("/api/organization/forms/f-herramientas/lifecycle", () => HttpResponse.json(lifecycle())),
+      http.get("/api/organization/forms/f-herramientas", () => HttpResponse.json(detail(rows[2]!, { version: 5 }))),
+      http.delete("/api/organization/forms/f-herramientas", () => { deletes++; return new HttpResponse(null, { status: 204 }); }),
+    );
+    const { router, user } = mountForms(formDesigner, `${listPath}?proposal=p-1`);
+
+    const dialog = await screen.findByRole("dialog", { name: /¿Borrar «Pedido de herramientas»\?/ });
+    await user.click(within(dialog).getByRole("button", { name: "Cancelar" }));
+
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(router.state.location.search).toBe("");
+    expect(await screen.findByRole("link", { name: "Pedido de herramientas" })).toBeVisible();
+    expect(deletes).toBe(0);
+    expect(writes.applied).toEqual([]);
+  });
+
+  it("una propuesta de borrar que ya no está disponible no abre la confirmación", async () => {
+    proposalApi("forms.remove", { id: "f-herramientas", label: "Pedido de herramientas", version: 5 }, { state: "unavailable", unavailableReason: "target" });
+    mountForms(formDesigner, `${listPath}?proposal=p-1`);
+
+    await screen.findByRole("link", { name: "Pedido de herramientas" });
+    expect(screen.queryByRole("dialog", { name: /¿Borrar/ })).not.toBeInTheDocument();
+  });
+});

@@ -170,6 +170,7 @@
       "audit": "Ver auditoría",
       "home": "Ir al inicio",
       "forms": {
+        "list": "Ver formularios",
         "catalogs": "Ver catálogos",
         "persondata": "Ver datos de las personas"
       }
@@ -533,6 +534,24 @@
             "noPermission": "Ya no tenés el permiso «Administrar usuarios».",
             "noTarget": "La persona ya no está en la organización."
           }
+        }
+      },
+      "forms": {
+        "deactivate": {
+          "name": "Baja de formulario",
+          "open": "Revisar y dar de baja",
+          "applied": "Formulario dado de baja",
+          "target": "Formulario",
+          "noPermission": "Ya no tenés el permiso «Publicar formularios».",
+          "noTarget": "El formulario ya no está en la organización."
+        },
+        "remove": {
+          "name": "Borrado de formulario",
+          "open": "Revisar y borrar",
+          "applied": "Formulario borrado",
+          "target": "Formulario",
+          "noPermission": "Ya no tenés el permiso «Diseñar formularios».",
+          "noTarget": "El formulario ya no está en la organización."
         }
       },
       "catalogoptions": {

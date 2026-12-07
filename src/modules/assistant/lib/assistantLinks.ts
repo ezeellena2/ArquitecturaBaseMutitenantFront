@@ -13,13 +13,17 @@ export interface AssistantLinkContext {
   onOpenOrganization?: (id: string) => void;
 }
 
-/** Cada enlace con su acceso, su permiso y su pantalla; `module`, si la pantalla la presta un módulo (puede estar apagado). */
-const routes: Record<AssistantRouteKey, { access: AssistantScope["access"]; path: string; permission?: string; id?: keyof AssistantLinkResponse["parameters"]; module?: true }> = {
+/**
+ * Cada enlace con su acceso, su permiso y su pantalla; `module`, si la pantalla la presta un módulo (puede estar apagado), y
+ * `label`, el texto cuando `links.<routeKey>` ya agrupa los de sus pantallas hijas (`business.forms`).
+ */
+const routes: Record<AssistantRouteKey, { access: AssistantScope["access"]; path: string; permission?: string; id?: keyof AssistantLinkResponse["parameters"]; module?: true; label?: string }> = {
   "business.users": { access: "business", path: "/org/usuarios", permission: "users.read", id: "userId" },
   "business.roles": { access: "business", path: "/org/roles", permission: "roles.read", id: "roleId" },
   "business.companies": { access: "business", path: "/org/empresas", permission: "companies.read", id: "companyId" },
   "business.audit": { access: "business", path: "/org/auditoria", permission: "audit.read" },
   "business.home": { access: "business", path: homeOf("business") },
+  "business.forms": { access: "business", path: "/org/formularios", permission: "forms.read", module: true, label: "links.business.forms.list" },
   "business.forms.catalogs": { access: "business", path: "/org/formularios/catalogos", permission: "formcatalogs.read", module: true },
   "business.forms.persondata": { access: "business", path: "/org/datos-de-las-personas", permission: "formpersondata.manage", module: true },
   "platform.organizations": { access: "platform", path: "/plataforma/organizaciones", permission: "platform.tenants.read", id: "tenantId" },
@@ -64,5 +68,5 @@ export function resolveAssistantLink(link: AssistantLinkResponse, context: Assis
       if (value != null && Number.isSafeInteger(value) && value > 0) query[key] = value;
     }
   }
-  return { to: `${route.path}${id ? `/${encodeURIComponent(id)}` : ""}${toSearch(query, true)}`, labelKey: `links.${link.routeKey}` };
+  return { to: `${route.path}${id ? `/${encodeURIComponent(id)}` : ""}${toSearch(query, true)}`, labelKey: route.label ?? `links.${link.routeKey}` };
 }

@@ -170,6 +170,7 @@
       "audit": "View audit",
       "home": "Go home",
       "forms": {
+        "list": "View forms",
         "catalogs": "View catalogs",
         "persondata": "View people data"
       }
@@ -533,6 +534,24 @@
             "noPermission": "You no longer have the “Manage users” permission.",
             "noTarget": "The person is no longer in the organization."
           }
+        }
+      },
+      "forms": {
+        "deactivate": {
+          "name": "Form deactivation",
+          "open": "Review and deactivate",
+          "applied": "Form deactivated",
+          "target": "Form",
+          "noPermission": "You no longer have the “Publish forms” permission.",
+          "noTarget": "The form is no longer in the organization."
+        },
+        "remove": {
+          "name": "Form deletion",
+          "open": "Review and delete",
+          "applied": "Form deleted",
+          "target": "Form",
+          "noPermission": "You no longer have the “Design forms” permission.",
+          "noTarget": "The form is no longer in the organization."
         }
       },
       "catalogoptions": {

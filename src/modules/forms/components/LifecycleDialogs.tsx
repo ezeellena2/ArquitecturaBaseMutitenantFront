@@ -1,10 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { TFunction } from "i18next";
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage, isNotFoundError, isPermissionLossError, isStateConflict } from "@/shared/api/errorMessage";
 import { invalidateOfferedForms } from "@/shared/api/resourceOptions";
+import { AssistantProposalMark, useAssistantProposal, useAssistantProposalConfirmation } from "@/shared/assistant-actions";
 import { useFormat, type FormatState } from "@/shared/format/useFormat";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import { Button } from "@/shared/ui/button";
@@ -203,9 +204,13 @@ function LifecycleSkeleton() {
  * con los envíos abiertos entre lo que se conserva, y debajo lo que pasa en WhatsApp. Se monta solo abierto; el foco arranca
  * en «Cancelar» (161) y el error queda en el diálogo.
  */
-export function DeactivateFormDialog({ form, onClose, returnFocusTo }: {
-  readonly form: LifecycleFormTarget;
+export function DeactivateFormDialog({ form, onClose, onDeactivated, proposed = false, returnFocusTo }: {
+  readonly form: Pick<LifecycleFormTarget, "id" | "name">;
   readonly onClose: () => void;
+  /** Después de dar de baja, antes de cerrar: la propuesta del asistente pasa a aplicada. */
+  readonly onDeactivated?: () => void;
+  /** Abierto desde una propuesta del asistente: «Propuesta del asistente» junto al título (regla 9 de la 0068). */
+  readonly proposed?: boolean;
   readonly returnFocusTo?: HTMLElement | null;
 }) {
   const { t } = useTranslation(["forms", "common", "errors"]);
@@ -222,6 +227,7 @@ export function DeactivateFormDialog({ form, onClose, returnFocusTo }: {
     // Si otra persona lo borró mientras la lista estaba abierta, al cerrar se relee.
     changedAtOpen: isNotFoundError(lifecycle.error),
     onDone: () => {
+      onDeactivated?.();
       toastSuccess(t("forms:lifecycle.deactivate.done", { name: form.name }));
       onClose();
     },
@@ -245,7 +251,14 @@ export function DeactivateFormDialog({ form, onClose, returnFocusTo }: {
         onCloseAutoFocus={restoreFocus}
       >
         <DialogHeader>
-          <DialogTitle>{t("forms:lifecycle.deactivate.title", { name: form.name })}</DialogTitle>
+          {proposed ? (
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <DialogTitle>{t("forms:lifecycle.deactivate.title", { name: form.name })}</DialogTitle>
+              <AssistantProposalMark />
+            </div>
+          ) : (
+            <DialogTitle>{t("forms:lifecycle.deactivate.title", { name: form.name })}</DialogTitle>
+          )}
         </DialogHeader>
         <DialogBody className="text-[0.8125rem]">
           <FormError message={failureMessage} />
@@ -290,12 +303,14 @@ export function DeactivateFormDialog({ form, onClose, returnFocusTo }: {
  * o un 404), con «Borrar» apagado. Borra con la versión de la ficha: la del editor (`version`) o, desde la lista, la que
  * lee al abrir. Se monta solo abierto.
  */
-export function RemoveFormDialog({ form, version, onClose, onRemoved, returnFocusTo }: {
+export function RemoveFormDialog({ form, version, onClose, onRemoved, proposed = false, returnFocusTo }: {
   readonly form: LifecycleFormTarget;
   readonly version?: number;
   readonly onClose: () => void;
   /** Después de borrar; por defecto, `onClose`. El editor vuelve a la lista. */
   readonly onRemoved?: () => void;
+  /** Abierto desde una propuesta del asistente: «Propuesta del asistente» junto al título (regla 9 de la 0068). */
+  readonly proposed?: boolean;
   readonly returnFocusTo?: HTMLElement | null;
 }) {
   const { t } = useTranslation(["forms", "common", "errors"]);
@@ -356,6 +371,7 @@ export function RemoveFormDialog({ form, version, onClose, onRemoved, returnFocu
       open
       onOpenChange={(next) => { if (!next) action.close(); }}
       title={t("forms:lifecycle.remove.title", { name: form.name })}
+      titleAside={proposed ? <AssistantProposalMark /> : undefined}
       description={t("forms:lifecycle.remove.description", { prefix: form.prefix })}
       banner={bannerMessage ? <FormError message={bannerMessage} /> : undefined}
       notice={published ? <FormError tone="warning" role="status" message={t("forms:lifecycle.remove.whatsApp")} /> : undefined}
@@ -366,6 +382,74 @@ export function RemoveFormDialog({ form, version, onClose, onRemoved, returnFocu
       pendingLabel={t("forms:lifecycle.remove.pending")}
       onConfirm={() => { void action.submit(); }}
       returnFocusTo={returnFocusTo}
+    />
+  );
+}
+
+/** Dar de baja y borrar no tienen campos: lo que se confirma es cuál, el formulario que nombra la propuesta (B13). */
+const toLifecycleProposal = (): true => true;
+
+/**
+ * «Dar de baja «…»» desde una propuesta del asistente (`forms.deactivate@1`, ADR 0068 §9): el diálogo de siempre, sobre el
+ * Inicio o el asistente del teléfono (`AssistantProposalDialog`), con «Propuesta del asistente» junto al título y sobre el
+ * formulario que nombra la propuesta, con el nombre que trae. Da de baja ese mismo formulario y, después del 200 (o si la
+ * relectura dice que salió), marca la propuesta aplicada, sin versión, y vuelve a leer lo de abajo (`onSaved`). Se monta con
+ * la propuesta ya leída: lo que mostró al abrir no cambia con otra lectura. Sin destino no hay qué dar de baja: se cierra.
+ */
+export function DeactivateFormProposalDialog({ onClose, onSaved }: {
+  readonly onClose: () => void;
+  readonly onSaved?: () => Promise<unknown>;
+}) {
+  const proposal = useAssistantProposal("forms.deactivate@1", toLifecycleProposal);
+  const [opened] = useState(() => (proposal.status === "ready" ? proposal : undefined));
+  const target = opened?.proposal.target;
+  useEffect(() => {
+    if (!target) onClose();
+  }, [target, onClose]);
+  if (!opened || !target) return null;
+  return (
+    <DeactivateFormDialog
+      form={{ id: target.id, name: target.label }}
+      proposed
+      onDeactivated={() => {
+        void opened.markApplied();
+        void onSaved?.();
+      }}
+      onClose={onClose}
+    />
+  );
+}
+
+/**
+ * «¿Borrar «…»?» desde una propuesta del asistente (`forms.remove@1`, ADR 0068 §9, como Confirmar-Propuesta): con
+ * `?proposal=<id>`, la lista abre la confirmación de siempre sobre el formulario que nombra la propuesta, con «Propuesta del
+ * asistente» junto al título. Lo lee de nuevo para decir su prefijo, si llegó a publicarse y si cambió su situación; el
+ * nombre y la versión con que borra son los de la propuesta. Después del 204 la marca aplicada, sin versión. Cerrarla saca
+ * `?proposal` y no vuelve a abrir; la lista sigue como siempre.
+ */
+export function RemoveFormProposalDialog({ canManage }: { readonly canManage: boolean }) {
+  const proposal = useAssistantProposal("forms.remove@1", toLifecycleProposal);
+  const confirmation = useAssistantProposalConfirmation(proposal.status === "ready" ? proposal : undefined);
+  const open = confirmation.open;
+  const target = open?.proposal.target;
+  const detail = useQuery({
+    queryKey: formQueryKey(target?.id ?? ""),
+    queryFn: ({ signal }) => fetchForm(target!.id, signal),
+    enabled: canManage && Boolean(target),
+    staleTime: 0,
+  });
+  if (!open || !target || !canManage || detail.data?.id !== target.id) return null;
+  const close = () => confirmation.close(open.proposalId);
+  return (
+    <RemoveFormDialog
+      form={{ id: target.id, name: target.label, prefix: detail.data.prefix, activeVersionNumber: detail.data.activeVersion?.number ?? null }}
+      version={target.version}
+      proposed
+      onRemoved={() => {
+        void open.markApplied();
+        close();
+      }}
+      onClose={close}
     />
   );
 }

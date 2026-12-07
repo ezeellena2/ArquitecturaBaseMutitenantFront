@@ -83,6 +83,9 @@ const CatalogsPage = lazy(() => import("./pages/CatalogsPage").then((module) => 
 const CatalogEditorPage = lazy(() => import("./pages/CatalogEditorPage").then((module) => ({ default: module.CatalogEditorPage })));
 const PersonDataPage = lazy(() => import("./pages/PersonDataPage").then((module) => ({ default: module.PersonDataPage })));
 const MemberDataTab = lazy(() => import("./tabs/MemberDataTab").then((module) => ({ default: module.MemberDataTab })));
+const DeactivateFormProposalDialog = lazy(() =>
+  import("./components/LifecycleDialogs").then((module) => ({ default: module.DeactivateFormProposalDialog })),
+);
 
 const readFormsOrRecords = businessFormsGuard((me) => canReadForms(me) || canReadFormRecords(me));
 const readForms = formsGuard("forms.read");
@@ -106,8 +109,9 @@ export const formsUserDetailTabs: readonly ModuleUserDetailTab[] = [
 /**
  * Las acciones del asistente de Formularios (ADR 0068, §17), cada una con la pantalla de siempre, lo propuesto cargado y sin
  * guardar: cambiar las opciones de un catálogo a mano, en su editor; crear y cambiar un dato de las personas, en su diálogo de
- * «Datos de las personas», que con `?proposal=<id>` abre sobre el dato que nombra (E16); y cargar los datos de una persona, en
- * la pestaña «Datos» de su ficha, que la ficha abre sola.
+ * «Datos de las personas», que con `?proposal=<id>` abre sobre el dato que nombra (E16); cargar los datos de una persona, en
+ * la pestaña «Datos» de su ficha, que la ficha abre sola; dar de baja un formulario, en su diálogo sobre el Inicio, y
+ * borrarlo, en la confirmación de la lista, que con `?proposal=<id>` abre sobre el formulario que nombra (E17).
  */
 export const formsAssistantActions: readonly AssistantActionAdapter[] = [
   {
@@ -131,6 +135,17 @@ export const formsAssistantActions: readonly AssistantActionAdapter[] = [
     action: "formpersondata.values.edit@1",
     href: (proposal) => memberPath(proposal.target),
     appliedHref: (proposal) => (proposal.target ? memberPath(proposal.target) : undefined),
+  },
+  {
+    // «Dar de baja «…»» (FRM-Dar-De-Baja) abre donde está la tarjeta; la tarjeta aplicada va sin enlace, como la baja de un rol.
+    action: "forms.deactivate@1",
+    href: () => formsPath,
+    Dialog: DeactivateFormProposalDialog,
+  },
+  {
+    // Borrado, el formulario ya no se ve: la tarjeta aplicada va sin enlace.
+    action: "forms.remove@1",
+    href: () => formsPath,
   },
 ];
 

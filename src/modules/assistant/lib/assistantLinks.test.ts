@@ -17,11 +17,17 @@ describe("enlaces del asistente", () => {
     expect(resolveAssistantLink({ ...link("business.users"), query: { status: "Pending" } }, { ...context, scope: { ...context.scope, access: "business" } })?.to).toBe("/org/usuarios?state=Invited");
   });
   it("la pantalla de un módulo se nombra para comprobar que esté registrada y permitida; la del núcleo, no", () => {
+    expect(moduleLinkPath("business.forms")).toBe("/org/formularios");
     expect(moduleLinkPath("business.forms.catalogs")).toBe("/org/formularios/catalogos");
     expect(moduleLinkPath("business.forms.persondata")).toBe("/org/datos-de-las-personas");
     expect(moduleLinkPath("platform.assistant.usage")).toBe("/plataforma/asistente/uso");
     expect(moduleLinkPath("business.users")).toBeNull();
     expect(moduleLinkPath("constructor" as AssistantRouteKey)).toBeNull();
+  });
+  it("la lista de formularios pide «Ver formularios» y lleva su propio texto, aparte de los de sus pantallas hijas", () => {
+    const business = { ...context, scope: { ...context.scope, access: "business" as const } };
+    expect(resolveAssistantLink(link("business.forms"), business)).toEqual({ to: "/org/formularios", labelKey: "links.business.forms.list" });
+    expect(resolveAssistantLink(link("business.forms"), { ...business, hasPermission: (permission) => permission !== "forms.read" })).toBeNull();
   });
   it("no usa labelKey del servidor y codifica la búsqueda", () => {
     const result = resolveAssistantLink({ ...link("platform.accounts"), query: { search: "a&x=1" } }, context);
