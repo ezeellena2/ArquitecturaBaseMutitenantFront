@@ -23,6 +23,7 @@ export function backendProxy(mode: string) {
     "/webhooks": backend,
     "/health": backend,
     "/alive": backend,
+    "/ops": backend,
     ...(mode === "development" ? { "/swagger": backend, "/openapi": backend } : {}),
   };
 }

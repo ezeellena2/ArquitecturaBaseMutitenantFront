@@ -16,10 +16,12 @@ describe("backend proxy prefixes", () => {
     const development = backendProxy("development");
     const production = backendProxy("production");
 
-    for (const prefix of ["/api", "/account", "/connect", "/health", "/alive"]) {
+    for (const prefix of ["/api", "/account", "/connect", "/health", "/alive", "/ops"]) {
       expect(development).toHaveProperty(prefix);
       expect(production).toHaveProperty(prefix);
     }
+    expect(development["/ops"].changeOrigin).toBe(false);
+    expect(production["/ops"].changeOrigin).toBe(false);
     expect(development).toHaveProperty("/swagger");
     expect(development).toHaveProperty("/openapi");
     expect(production).not.toHaveProperty("/swagger");
