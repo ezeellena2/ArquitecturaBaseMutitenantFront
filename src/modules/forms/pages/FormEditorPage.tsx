@@ -574,7 +574,14 @@ function LoadedFormEditor({
             disabledReason: reactivateReason,
             onSelect: () => setPublishOpen(true),
           },
-          { label: t("forms:forms.actions.copy"), icon: Copy, hidden: !editable, onSelect: openLifecycle("copy") },
+          {
+            label: t("forms:forms.actions.copy"),
+            icon: Copy,
+            hidden: !editable,
+            // Copiar copia lo guardado: con cambios sin guardar, primero se guardan, como para reactivar.
+            disabledReason: editor.isDirty || editor.saving ? t("forms:publication.reasons.unsavedChanges") : undefined,
+            onSelect: openLifecycle("copy"),
+          },
           {
             label: t("forms:forms.actions.remove"),
             icon: Trash2,

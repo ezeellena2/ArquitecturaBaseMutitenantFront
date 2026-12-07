@@ -697,16 +697,26 @@ describe("El formulario dado de baja (E17 · F5)", { timeout: 20_000 }, () => {
     expect(within(menu).getByRole("menuitem", { name: "Borrar" })).toHaveAccessibleDescription("Tiene respuestas y no se puede borrar.");
     await user.keyboard("{Escape}");
 
-    // Editar apaga «Reactivar» con su motivo; guardar lo vuelve a prender.
+    // Editar apaga «Reactivar» y «Copiar», que copia lo guardado, con su motivo; guardar los vuelve a prender.
     const name = screen.getByRole("textbox", { name: /^Nombre/ });
     await user.clear(name);
     await user.type(name, "Visita a cliente 2");
     expect(screen.getByRole("button", { name: "Reactivar" })).toHaveAttribute("aria-disabled", "true");
     expect(screen.getByRole("button", { name: "Reactivar" })).toHaveAccessibleDescription("Primero guardá los cambios.");
+    await user.click(screen.getByRole("button", { name: /^Acciones de Visita a cliente/ }));
+    const dirtyMenu = await screen.findByRole("menu");
+    expect(within(dirtyMenu).getByRole("menuitem", { name: "Copiar" })).toHaveAttribute("aria-disabled", "true");
+    expect(within(dirtyMenu).getByRole("menuitem", { name: "Copiar" })).toHaveAccessibleDescription("Primero guardá los cambios.");
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("menu")).not.toBeInTheDocument());
     await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
     await waitFor(() => expect(puts).toHaveLength(1));
     expect(puts[0]).toMatchObject({ name: "Visita a cliente 2" });
     await waitFor(() => expect(screen.getByRole("button", { name: "Reactivar" })).not.toHaveAttribute("aria-disabled"));
+    await user.click(screen.getByRole("button", { name: /^Acciones de Visita a cliente/ }));
+    expect(within(await screen.findByRole("menu")).getByRole("menuitem", { name: "Copiar" })).not.toHaveAttribute("aria-disabled");
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("menu")).not.toBeInTheDocument());
     expect(await axe(container)).toHaveNoViolations();
   });
 
