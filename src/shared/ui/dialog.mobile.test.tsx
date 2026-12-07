@@ -35,6 +35,26 @@ describe("Dialog mobile layout", () => {
     expect(screen.getByRole("button", { name: "Guardar" }).parentElement).toHaveClass("max-md:[&_button]:h-12", "max-md:[&_button]:flex-1", "max-md:border-0");
   });
 
+  // M-FRM-Formularios-17 a 320: «Cancelar» y «Reactivar con la versión 3» no entran en una fila y la hoja se desplazaba de
+  // costado (341 de ancho). Si no entran enteros, cada uno va a lo ancho, en su orden; en la compu, en una fila.
+  it("wraps the phone footer buttons when they do not fit side by side", () => {
+    render(
+      <Dialog open>
+        <DialogContent>
+          <DialogHeader><DialogTitle>{"Reactivar «Relevamiento de obra»"}</DialogTitle></DialogHeader>
+          <DialogFooter>
+            <button type="button">{"Cancelar"}</button>
+            <button type="button">{"Reactivar con la versión 3"}</button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>,
+    );
+
+    const footer = screen.getByRole("button", { name: "Cancelar" }).parentElement;
+    expect(footer).toHaveClass("flex-row", "max-md:flex-wrap", "md:justify-end");
+    expect(footer?.className).not.toMatch(/(^|\s)flex-wrap(\s|$)/);
+  });
+
   // Hojas del teléfono (.ap-hoja .hc): debajo de la manija (8 + 5 + 4), el encabezado mide 52 con 4 arriba y abajo, y el ✕
   // de 44, con su cruz de 22, queda centrado con el título, a 6 del borde.
   it("centers the phone sheet ✕ with the title, as the M-* sheets", () => {

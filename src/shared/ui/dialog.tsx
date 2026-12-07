@@ -175,11 +175,13 @@ function DialogFooter({
 }) {
   const { t } = useTranslation()
 
+  // En el teléfono los botones van uno al lado del otro mientras entran enteros; si no (a 320, «Cancelar» y «Reactivar con
+  // la versión 3»), cada uno va a lo ancho, en su orden, así la hoja nunca se desplaza de costado y el foco sigue lo que se ve.
   return (
     <div
       data-slot="dialog-footer"
       className={cn(
-        "sticky bottom-0 flex flex-row gap-2.5 bg-[var(--superficie)] px-5 pt-2 pb-[calc(1rem+env(safe-area-inset-bottom))] max-md:border-0 max-md:[&_button]:h-12 max-md:[&_button]:flex-1 max-md:[&_button]:rounded-[0.75rem] max-md:[&_button]:text-[0.9375rem] md:justify-end md:border-t md:border-[var(--borde)] md:py-3 md:[&_button]:w-auto",
+        "sticky bottom-0 flex flex-row gap-2.5 bg-[var(--superficie)] px-5 pt-2 pb-[calc(1rem+env(safe-area-inset-bottom))] max-md:flex-wrap max-md:border-0 max-md:[&_button]:h-12 max-md:[&_button]:flex-1 max-md:[&_button]:rounded-[0.75rem] max-md:[&_button]:text-[0.9375rem] md:justify-end md:border-t md:border-[var(--borde)] md:py-3 md:[&_button]:w-auto",
         className
       )}
       {...props}
