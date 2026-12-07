@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { HttpResponse, delay, http } from "msw";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -35,7 +35,7 @@ const ready = (overrides: Partial<AssistantReportResponse> = {}): AssistantRepor
     { key: "started_at", type: "date", label: "Inicio" },
     { key: "count", type: "number", label: "Cantidad" },
   ],
-  rows: [["Clientes", true, "2026-11-20", 1280], ["Internos", false, null, 7]],
+  rows: [["Customers", true, "2026-11-20", 1280], ["Internal", false, null, 7]],
   totalRows: 1280,
   ...overrides,
 });
@@ -64,12 +64,14 @@ describe("AssistantReportCard", () => {
   it("muestra el nombre, la tabla con las filas formateadas, el total y las dos descargas", async () => {
     mount(() => HttpResponse.json(ready()));
     const found = await card();
-    const table = within(found).getByRole("region", { name: "Primeras filas del reporte" });
+    const table = within(found).getByRole("table", { name: "Primeras filas del reporte" });
     expect(within(table).getAllByRole("columnheader").map((cell) => cell.textContent)).toEqual(["Bandeja", "Esperando respuesta", "Inicio", "Cantidad"]);
     const rows = within(table).getAllByRole("row");
     expect(rows).toHaveLength(3);
     const first = within(rows[1]).getAllByRole("cell").map((cell) => cell.textContent);
+    // El valor de un enum con su texto, no el nombre que manda el back.
     expect(first[0]).toBe("Clientes");
+    expect(within(rows[2]).getAllByRole("cell")[0].textContent).toBe("Internos");
     expect(first[1]).toBe("Sí");
     expect(first[2]).toMatch(/2026/u);
     expect(first[3]).toMatch(/^1\.?280$/u);
@@ -90,6 +92,53 @@ describe("AssistantReportCard", () => {
     expect(within(found).getByText(text)).toBeInTheDocument();
     expect(within(found).queryByRole("button")).toBeNull();
     expect(within(found).queryByRole("table")).toBeNull();
+  });
+
+  it("un valor de enum que esta versión no conoce se ve como llega, sin una clave de texto", async () => {
+    mount(() => HttpResponse.json(ready({ rows: [["Archived", true, null, 1]], totalRows: 1 })));
+    const found = await card();
+    const cells = within(within(found).getByRole("table")).getAllByRole("cell");
+    expect(cells[0].textContent).toBe("Archived");
+  });
+
+  it("un motivo de «ya no disponible» que esta versión no conoce no muestra su clave: queda solo «ya no disponible»", async () => {
+    mount(() => HttpResponse.json(ready({ columns: [], rows: [], totalRows: 0, unavailable: "retention" as AssistantReportResponse["unavailable"] })));
+    const found = await card();
+    expect(within(found).getByText("Este reporte ya no está disponible")).toBeInTheDocument();
+    expect(found.textContent).not.toContain("reportCard.");
+  });
+
+  it("si la descarga pasa el tiempo de la consulta pide acotar el filtro, no «Algo salió mal»", async () => {
+    server.use(http.post(`${path}/export`, () => HttpResponse.json(
+      { code: "Reports.Query.Timeout", detail: "La consulta tardó demasiado. Probá con un filtro más acotado.", status: 503 },
+      { status: 503, headers: { "content-type": "application/problem+json" } })));
+    mount(() => HttpResponse.json(ready()));
+    const found = await card();
+    await userEvent.click(within(found).getByRole("button", { name: "Descargar Excel" }));
+    await waitFor(() => expect(toastError).toHaveBeenCalledWith("La consulta tardó demasiado. Probá con un filtro más acotado."));
+    expect(saveBlobAs).not.toHaveBeenCalled();
+  });
+
+  it("no lee el reporte hasta que la tarjeta se ve: una conversación larga no corre todas las agregaciones al abrirse", async () => {
+    let observed: ((entries: Partial<IntersectionObserverEntry>[]) => void) | undefined;
+    vi.stubGlobal("IntersectionObserver", class {
+      constructor(callback: (entries: Partial<IntersectionObserverEntry>[]) => void) { observed = callback; }
+      observe() {}
+      disconnect() {}
+    });
+    try {
+      let calls = 0;
+      mount(() => { calls += 1; return HttpResponse.json(ready()); });
+      const found = await screen.findByRole("group", { name: "Reporte" });
+      expect(within(found).getByText("Cargando el reporte…")).toBeInTheDocument();
+      await new Promise((resolve) => setTimeout(resolve, 30));
+      expect(calls).toBe(0);
+      act(() => observed?.([{ isIntersecting: true }]));
+      expect(await card()).toBeInTheDocument();
+      expect(calls).toBe(1);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it("sin el dataset tampoco hay título: queda «Reporte» con el motivo común", async () => {

@@ -57,7 +57,8 @@
     "rejected": "The provider rejected the request.",
     "keyUnreadable": "We couldn't read the saved key: replace it.",
     "unsupportedProvider": "The connection is paused: the saved provider isn't available in this version. Save the settings to discard it.",
-    "platformUnavailable": "The assistant isn't available for now."
+    "platformUnavailable": "The assistant isn't available for now.",
+    "reportTimeout": "The query took too long. Try a narrower filter."
   },
   "cancel": "Cancel",
   "quick": {
@@ -447,6 +448,22 @@
       "module": "The module for this data is turned off in the organization.",
       "permission": "You no longer have permission to see this data.",
       "subject": "It includes a person whose account was closed."
+    },
+    "values": {
+      "members": {
+        "status": { "Invited": "Invitation pending", "Active": "Active", "Inactive": "Deactivated" }
+      },
+      "audit_entries": {
+        "action": { "Created": "Created", "Updated": "Changed", "Deleted": "Deleted", "Restored": "Restored", "Custom": "Other action" },
+        "actor_kind": { "User": "Person", "PlatformOperator": "Platform operator", "System": "System" }
+      },
+      "whatsapp_chats": {
+        "inbox": { "Customers": "Customers", "Internal": "Internal" }
+      },
+      "form_catalogs": {
+        "status": { "Active": "Active", "Inactive": "Deactivated" },
+        "source": { "Manual": "Written by hand", "Members": "From the members", "Contacts": "From the WhatsApp contacts" }
+      }
     },
     "datasets": {
       "members": {

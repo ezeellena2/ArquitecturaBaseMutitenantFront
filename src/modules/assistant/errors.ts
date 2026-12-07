@@ -3,6 +3,9 @@ import type { AssistantErrorEventResponse } from "@/modules/assistant/api/types"
 import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
 
+/// La consulta de un reporte pasó el `statement_timeout` (`ReportQueryErrors.Timeout`): un 503 o el fallo de un turno.
+const reportQueryTimeoutCode = "Reports.Query.Timeout";
+
 /// Cada falla del proveedor con su texto (0064 §7), el mismo que el back tiene para cada código (`AssistantTexts`).
 const streamTexts: Readonly<Record<string, string>> = {
   "Assistant.Provider.Unavailable": "streamErrors.unavailable",
@@ -15,6 +18,8 @@ const streamTexts: Readonly<Record<string, string>> = {
   "Assistant.Provider.KeyUnreadable": "streamErrors.keyUnreadable",
   "Assistant.Provider.UnsupportedProvider": "streamErrors.unsupportedProvider",
   "Assistant.Provider.PlatformUnavailable": "streamErrors.platformUnavailable",
+  // Un reporte que pasó el `statement_timeout`: corta el turno, y la persona tiene que acotar el filtro, no repetirlo igual.
+  [reportQueryTimeoutCode]: "streamErrors.reportTimeout",
 };
 
 /// Lo que arregla quien paga: la clave rechazada o ilegible, el cupo de su cuenta y el proveedor desconocido. Con la clave de
@@ -73,4 +78,11 @@ export function assistantLimitRefusal(error: unknown): AssistantLimitRefusal | n
 /// Una conversación que esta versión no puede leer (0064 §6): su GET responde 409 y se puede borrar.
 export function isUnavailableConversation(error: unknown): boolean {
   return error instanceof ApiError && error.code === "Assistant.Conversation.Unavailable";
+}
+
+/// Lo que falla al descargar un reporte: el 503 del tiempo agotado trae su texto («Probá con un filtro más acotado»), no
+/// «Algo salió mal»; lo demás, como cualquier error.
+export function assistantReportErrorMessage(error: unknown, t: TFunction): string {
+  if (error instanceof ApiError && error.code === reportQueryTimeoutCode) return t("assistant:streamErrors.reportTimeout");
+  return apiErrorMessage(error, t);
 }

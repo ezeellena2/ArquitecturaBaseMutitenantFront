@@ -57,7 +57,8 @@
     "rejected": "El proveedor rechazó el pedido.",
     "keyUnreadable": "No pudimos leer la clave guardada: reemplazala.",
     "unsupportedProvider": "La conexión está pausada: el proveedor guardado no está disponible en esta versión. Guardá la configuración para descartarlo.",
-    "platformUnavailable": "El asistente no está disponible por ahora."
+    "platformUnavailable": "El asistente no está disponible por ahora.",
+    "reportTimeout": "La consulta tardó demasiado. Probá con un filtro más acotado."
   },
   "cancel": "Cancelar",
   "quick": {
@@ -447,6 +448,22 @@
       "module": "El módulo de estos datos está apagado en la organización.",
       "permission": "Ya no tenés el permiso para ver estos datos.",
       "subject": "Incluye a una persona que se dio de baja."
+    },
+    "values": {
+      "members": {
+        "status": { "Invited": "Invitación pendiente", "Active": "Activo", "Inactive": "De baja" }
+      },
+      "audit_entries": {
+        "action": { "Created": "Alta", "Updated": "Cambio", "Deleted": "Baja", "Restored": "Restauración", "Custom": "Otra acción" },
+        "actor_kind": { "User": "Persona", "PlatformOperator": "Operador de Plataforma", "System": "Sistema" }
+      },
+      "whatsapp_chats": {
+        "inbox": { "Customers": "Clientes", "Internal": "Internos" }
+      },
+      "form_catalogs": {
+        "status": { "Active": "Activo", "Inactive": "De baja" },
+        "source": { "Manual": "Escritas a mano", "Members": "De los miembros", "Contacts": "De los contactos de WhatsApp" }
+      }
     },
     "datasets": {
       "members": {

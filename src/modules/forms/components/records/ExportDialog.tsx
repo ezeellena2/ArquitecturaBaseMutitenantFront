@@ -1,12 +1,12 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiError } from "@/shared/api/ApiError";
 import { isPermissionLossError } from "@/shared/api/errorMessage";
 import { useRetryAfterCountdown } from "@/shared/api/useRetryAfterCountdown";
 import { useFormat } from "@/shared/format/useFormat";
+import { useBlobDownload } from "@/shared/hooks/useBlobDownload";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
-import { saveBlobAs } from "@/shared/lib/saveFile";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Button } from "@/shared/ui/button";
 import { DetailGrid, type DetailGridItem } from "@/shared/ui/DetailGrid";
@@ -70,45 +70,27 @@ export function ExportDialog({
   const restoreFocus = useRestoreFocusOnClose(true, returnFocusTo ?? null);
   const limit = useRetryAfterCountdown();
   const [selection, setSelection] = useState<ExportColumns>("All");
-  // El doble clic no pide dos archivos: el segundo llega antes de que el botón se apague.
-  const running = useRef(false);
-  const lifetime = useRef<AbortController | null>(null);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    lifetime.current = controller;
-    return () => controller.abort();
-  }, []);
 
   const fileName = `${formName}-${format.getCurrentDate()}.xlsx`;
   // En el teléfono no hay «Columnas»: exporta todas las preguntas.
   const columns: ExportColumns = phone ? "All" : selection;
 
-  // El diálogo dice todos sus errores (`handlesError`): el de `TimedOut` es un 503 con su texto, no «Algo salió mal».
-  const exportMutation = useMutation({
-    mutationFn: (body: ExportFormRecordsRequest) => exportFormRecords(formId, body, fileName, lifetime.current?.signal),
-    meta: { handlesError: true },
-  });
-  const exporting = exportMutation.isPending;
+  // El diálogo dice todos sus errores: el de `TimedOut` es un 503 con su texto, no «Algo salió mal».
+  const download = useBlobDownload((body: ExportFormRecordsRequest, signal) => exportFormRecords(formId, body, fileName, signal));
+  const exporting = download.isPending;
 
   const startExport = () => {
-    const signal = lifetime.current?.signal;
-    if (running.current || !signal || signal.aborted) return;
-    running.current = true;
     const body: ExportFormRecordsRequest = {
       ...request,
       columns,
       ...(columns === "Visible" ? { visibleKeys: [...visibleKeys] } : {}),
     };
-    exportMutation.mutate(body, {
-      onSuccess: ({ blob, fileName: savedName }) => {
-        if (signal.aborted) return;
-        saveBlobAs(blob, savedName, { signal });
+    download.start(body, {
+      onSaved: (savedName) => {
         toastSuccess(t("forms:records.export.downloaded", { file: savedName }));
         onClose();
       },
       onError: (error) => {
-        if (signal.aborted) return;
         // 290: sin el permiso, se vuelven a leer los permisos y la planilla, y el botón deja de estar.
         if (isPermissionLossError(error)) {
           onClose();
@@ -121,9 +103,6 @@ export function ExportDialog({
           void queryClient.invalidateQueries({ queryKey: formRecordsByFormQueryRoot(formId) });
         }
         toastError(recordExportErrorMessage(error, t));
-      },
-      onSettled: () => {
-        running.current = false;
       },
     });
   };
