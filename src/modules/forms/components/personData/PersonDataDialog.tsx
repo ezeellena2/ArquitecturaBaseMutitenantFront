@@ -211,7 +211,7 @@ export function PersonDataDialog({ row, trigger, proposal, onClose, onReload }: 
   const moreUses = base && usedBy ? base.usedByCount - usedBy.length : 0;
 
   return <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
-    <DialogContent size="sm" onCloseAutoFocus={restoreFocus}>
+    <DialogContent onCloseAutoFocus={restoreFocus}>
       <DialogHeader>{proposal
         ? <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <DialogTitle>{t(base ? "forms:personData.dialog.editTitle" : "forms:personData.dialog.addTitle")}</DialogTitle><AssistantProposalMark />

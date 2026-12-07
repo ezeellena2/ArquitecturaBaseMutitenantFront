@@ -224,6 +224,8 @@ describe("Datos de las personas", () => {
     const { user } = mountForms(manager, path);
     await user.click(await within(await screen.findByRole("region", { name: "Datos" })).findByRole("button", { name: "Agregar dato" }));
     const dialog = await screen.findByRole("dialog", { name: "Agregar dato" });
+    // De tres a cinco campos: el ancho normal de 560 (tablero FRM-Datos-Personas; el de 420 es para uno o dos campos).
+    expect(dialog).toHaveClass("md:max-w-140");
     await user.type(within(dialog).getByRole("textbox", { name: "Nombre" }), "Región norte");
     expect(within(dialog).getByRole("textbox", { name: "Clave" })).toHaveValue("region_norte");
 
@@ -244,6 +246,7 @@ describe("Datos de las personas", () => {
     const { user } = mountForms(manager, path);
     await openEdit(user, "Zona");
     const dialog = await screen.findByRole("dialog", { name: "Editar dato" });
+    expect(dialog).toHaveClass("md:max-w-140");
     expect(within(dialog).getByRole("button", { name: pickerName("Tipo") })).toBeDisabled();
     expect(within(dialog).getByRole("button", { name: pickerName("Catálogo") })).toBeDisabled();
     expect(within(dialog).getByRole("checkbox", { name: "Dato activo" })).toBeDisabled();
