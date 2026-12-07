@@ -36,6 +36,7 @@ import {
   formPhoneRow,
   formReactivatePath,
 } from "../columns";
+import { CopyFormDialog } from "../components/CopyFormDialog";
 import { DeactivateFormDialog, RemoveFormDialog } from "../components/LifecycleDialogs";
 import { isFormActivePublished, isFormDeactivated, openPublicationReason, removeDisabledReason } from "../lib/formLifecycle";
 import { canReadFormRecords, canReadForms, formsPath } from "../registration";
@@ -81,12 +82,12 @@ interface FormListAction {
 
 /**
  * El diálogo de lo elegido en el ⋮, sobre la lista, con `listAction` y su cierre: «Dar de baja» y «Borrar», LifecycleDialogs
- * (E17 F3), con el foco de vuelta en el ⋮ de la fila; «Copiar» lo dibuja CopyFormDialog (E17 F4).
+ * (E17 F3), con el foco de vuelta en el ⋮ de la fila; «Copiar», CopyFormDialog (E17 F4), que al terminar abre la copia.
  */
 function FormListActionDialog({ action, onClose }: { readonly action: FormListAction; readonly onClose: () => void }): ReactNode {
   if (action.kind === "deactivate") return <DeactivateFormDialog form={action.form} returnFocusTo={action.trigger} onClose={onClose} />;
   if (action.kind === "remove") return <RemoveFormDialog form={action.form} returnFocusTo={action.trigger} onClose={onClose} />;
-  return null;
+  return <CopyFormDialog form={action.form} returnFocusTo={action.trigger} onClose={onClose} />;
 }
 
 /**

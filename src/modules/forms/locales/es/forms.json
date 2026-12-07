@@ -584,6 +584,17 @@
       "pending": "Borrando…",
       "failed": "No pudimos borrarlo. No cambió nada.",
       "done": "Borramos «{{name}}»."
+    },
+    "copy": {
+      "title": "Copiar «{{name}}»",
+      "help": "Se copia el borrador, con sus preguntas, y queda en borrador. No se copian versiones ni respuestas.",
+      "name": "Nombre",
+      "prefix": "Prefijo de numeración",
+      "prefixHelp": "Las respuestas se numeran {{prefix}}-000001. Se puede cambiar hasta publicar por primera vez.",
+      "required": "Completá este dato.",
+      "prefixTaken": "Ya hay un formulario con ese prefijo. Elegí otro.",
+      "confirm": "Copiar",
+      "pending": "Copiando…"
     }
   },
   "publication": {

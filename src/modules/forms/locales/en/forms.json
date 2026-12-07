@@ -584,6 +584,17 @@
       "pending": "Deleting…",
       "failed": "We couldn't delete it. Nothing changed.",
       "done": "We deleted “{{name}}”."
+    },
+    "copy": {
+      "title": "Copy “{{name}}”",
+      "help": "The draft is copied, with its questions, and stays as a draft. Versions and responses aren't copied.",
+      "name": "Name",
+      "prefix": "Numbering prefix",
+      "prefixHelp": "Responses are numbered {{prefix}}-000001. It can be changed until it's published for the first time.",
+      "required": "Enter this information.",
+      "prefixTaken": "There's already a form with that prefix. Choose another one.",
+      "confirm": "Copy",
+      "pending": "Copying…"
     }
   },
   "publication": {

@@ -48,9 +48,10 @@ export async function retryWhileInProgress<T>(send: () => Promise<T>, signal: Ab
 // `sameOperation` permite distinguir envíos con datos corregidos o un recorrido nuevo mediante variables completas.
 // `meta` va al manejo global de errores; por ejemplo, `{ handlesError: true }` si la pantalla muestra también red,
 // 5xx y 429 en su lugar.
+// `gcTime: 0` saca la mutación de la caché apenas nadie la mira: lo mandado no queda guardado al cerrar el diálogo.
 export function useIdempotentMutation<TData, TVariables>(
   fn: (variables: TVariables, idempotencyKey: string) => Promise<TData>,
-  options?: { meta?: MutationMeta; sameOperation?: (previous: TVariables, next: TVariables) => boolean },
+  options?: { meta?: MutationMeta; sameOperation?: (previous: TVariables, next: TVariables) => boolean; gcTime?: number },
 ) {
   const keyRef = useRef<string | null>(null);
   const operationRef = useRef<{ variables: TVariables } | null>(null);
@@ -66,6 +67,7 @@ export function useIdempotentMutation<TData, TVariables>(
   return useMutation<TData, ApiError, TVariables>({
     retry: false,
     meta: options?.meta,
+    ...(options?.gcTime === undefined ? {} : { gcTime: options.gcTime }),
     mutationFn: async (variables) => {
       if (options?.sameOperation) {
         if (operationRef.current && !options.sameOperation(operationRef.current.variables, variables)) {
