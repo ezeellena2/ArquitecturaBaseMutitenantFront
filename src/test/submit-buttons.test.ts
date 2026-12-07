@@ -15,6 +15,7 @@ const allowed: ReadonlyArray<readonly [RegExp, string, string?]> = [
   [/^(?:Boolean\(\w+\)|mode === "roles") && !(?:form\.formState\.)?isDirty$/, "al editar, sin cambios; al crear, nunca"],
   [/^blocked$/, "un bloqueo de negocio conocido antes de confirmar, explicado en la franja (ReasonDialog)", "shared/platform/ReasonDialog.tsx"],
   [/^unavailable$/, "disponibilidad externa del asistente, independiente del texto y los adjuntos", "modules/assistant/components/AttachmentComposer.tsx"],
+  [/^copyUnavailable$/, "la propuesta de «Copiar» que se lee al abrir, o el original que ya no existe (404, dicho en la franja)", "modules/forms/components/CopyFormDialog.tsx"],
   [/^isPending$/, "la sesión que se está leyendo"],
   [/^!(?:csrf|antiforgery\.data)\?\.requestToken$/, "la protección del envío que se está cargando"],
 ];
@@ -178,6 +179,13 @@ describe("botones de envío («Criterio · Botones»)", () => {
     expect(violations(source, "modules/assistant/components/AttachmentComposer.tsx")).toEqual([]);
     expect(violations(source)).toEqual(["unavailable"]);
     expect(violations(source, "areas/business/roles/RoleEditorPage.tsx")).toEqual(["unavailable"]);
+  });
+
+  it("admite sólo la espera de la propuesta de «Copiar» en su diálogo (E17)", () => {
+    const source = '<Button type="submit" disabled={copyUnavailable} pending={pending}>Copiar</Button>';
+    expect(violations(source, "modules/forms/components/CopyFormDialog.tsx")).toEqual([]);
+    expect(violations(source, "modules/forms/components/RenameFormDialog.tsx")).toEqual(["copyUnavailable"]);
+    expect(violations('<Button type="submit" disabled={copyUnavailable || !name}>Copiar</Button>', "modules/forms/components/CopyFormDialog.tsx")).toEqual(["copyUnavailable || !name"]);
   });
 
   it.each(["unavailable || !text", "unavailable || pending", "!isValid", "!text", "!unavailable", "unavailable && !text", "unavailable || !form.formState.isValid"])("rechaza validación o espera añadida a disponibilidad: %s", (disabled) => {

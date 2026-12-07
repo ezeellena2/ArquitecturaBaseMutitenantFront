@@ -145,6 +145,9 @@ export function CopyFormDialog({ form, onClose, returnFocusTo }: {
   const trimmedPrefix = values?.prefix.trim() ?? "";
   const shownPrefix = isValidPrefix(trimmedPrefix) ? trimmedPrefix : proposal.data?.prefix ?? trimmedPrefix;
   const locked = pending || gone;
+  // «Copiar» espera el nombre y el prefijo que se leen al abrir, y no sirve si el original ya no existe (404, dicho en la
+  // franja): nada de eso depende de lo escrito, que se valida al tocarlo (formularios.md, «Criterio · Botones»).
+  const copyUnavailable = !loaded || gone;
 
   // Al llegar la propuesta, el foco pasa al nombre (mientras tanto está en «Cancelar», lo único que se puede usar).
   useEffect(() => {
@@ -253,7 +256,7 @@ export function CopyFormDialog({ form, onClose, returnFocusTo }: {
             {readError && !isNotFoundError(readError) ? (
               <Button type="button" onClick={() => { void proposal.refetch(); }}>{t("common:actions.retry")}</Button>
             ) : (
-              <Button type="submit" pending={pending} pendingLabel={t("forms:lifecycle.copy.pending")} disabled={!values || gone}>
+              <Button type="submit" pending={pending} pendingLabel={t("forms:lifecycle.copy.pending")} disabled={copyUnavailable}>
                 {t("forms:lifecycle.copy.confirm")}
               </Button>
             )}
