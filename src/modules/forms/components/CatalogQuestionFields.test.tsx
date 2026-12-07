@@ -9,6 +9,7 @@ import { AppProviders } from "@/app/providers";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
 import { createQueryClient } from "@/shared/api/queryClient";
 import type { MeResponse } from "@/shared/api/types";
+import { AppChromeProvider } from "@/shared/ui/app/AppChrome";
 import { choose, pickerName } from "@/test/picker";
 import { pagedOptions } from "@/test/mocks/pagedOptions";
 import { server } from "@/test/mocks/server";
@@ -46,6 +47,7 @@ function mountFields({
   serverErrors = [],
   editable = true,
   me,
+  phone = false,
 }: {
   initial?: Partial<FormQuestionDraft>;
   canReadCatalogs?: boolean;
@@ -53,6 +55,7 @@ function mountFields({
   serverErrors?: readonly FormFieldError[];
   editable?: boolean;
   me?: MeResponse;
+  phone?: boolean;
 } = {}) {
   const start: FormQuestionDraft = {
     ...createEmptyQuestion("Catalog"),
@@ -64,14 +67,16 @@ function mountFields({
     const [question, setQuestion] = useState<FormQuestionDraft>(start);
     return (
       <MemoryRouter>
-        <CatalogQuestionFields
-          question={question}
-          editable={editable}
-          canReadCatalogs={canReadCatalogs}
-          localErrors={localErrors}
-          serverErrors={serverErrors}
-          onChange={setQuestion}
-        />
+        <AppChromeProvider value={{ phone, parent: null, subtitle: null, hideBottomNav: () => {} }}>
+          <CatalogQuestionFields
+            question={question}
+            editable={editable}
+            canReadCatalogs={canReadCatalogs}
+            localErrors={localErrors}
+            serverErrors={serverErrors}
+            onChange={setQuestion}
+          />
+        </AppChromeProvider>
       </MemoryRouter>
     );
   }
@@ -244,6 +249,8 @@ describe("CatalogQuestionFields · Qué opciones ve cada persona (E16 · F5)", (
 
     await user.click(zone());
     expect(screen.getAllByRole("button", { name: /^Agregar filtro/ })).toHaveLength(1);
+    // Un botón de agregar lleva su «+» (tablero FRM-Editor-16: «+ Agregar filtro ⌄»).
+    expect(screen.getByRole("button", { name: /^Agregar filtro/ }).querySelector(".lucide-plus")).not.toBeNull();
     const fixed = screen.getByRole("group", { name: "Filtro fijo" });
     expect(within(fixed).getByRole("button", { name: pickerName("Campo") })).toHaveTextContent("Rubro");
     expect(within(fixed).getByRole("button", { name: pickerName("Valor fijo") })).toHaveTextContent("Frío");
@@ -291,6 +298,30 @@ describe("CatalogQuestionFields · Qué opciones ve cada persona (E16 · F5)", (
     const add = screen.getByRole("button", { name: /^Agregar filtro/ });
     expect(add).toHaveAttribute("aria-disabled", "true");
     expect(add).toHaveAccessibleDescription("Este catálogo no tiene campos de filtro.");
+  });
+
+  it("en el teléfono, el título va solo en su renglón, debajo «Agregar filtro» y el ⌃ de 44, y agregar abre la hoja desde abajo (M-FRM-Editor-16)", async () => {
+    filterHandlers();
+    const { user } = mountFields({ me: editor, phone: true });
+
+    await user.click(await screen.findByRole("button", { name: /«Qué opciones ve cada persona»/ }));
+    const collapse = zone();
+    const add = screen.getByRole("button", { name: "Agregar filtro" });
+    // A 390 y a 320 el título con la (i), «Agregar filtro» y el ⌃ no entran en un renglón: el ⌃ quedaba afuera de la hoja.
+    const actions = collapse.parentElement!;
+    expect(actions).toContainElement(add);
+    expect(actions.parentElement).toHaveClass("flex-col");
+    expect(within(actions).queryByText("Qué opciones ve cada persona")).not.toBeInTheDocument();
+    expect(collapse).toHaveClass("size-11");
+
+    expect(add).toHaveAttribute("aria-haspopup", "dialog");
+    await user.click(add);
+    const sheet = await screen.findByRole("dialog", { name: "Agregar filtro" });
+    const menu = within(sheet).getByRole("menu", { name: "Agregar filtro" });
+    expect(within(menu).getAllByRole("menuitem").map((item) => item.getAttribute("aria-label"))).toEqual(["Según quien lo recibe", "Filtro fijo"]);
+    await user.click(within(menu).getByRole("menuitem", { name: "Filtro fijo" }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Agregar filtro" })).not.toBeInTheDocument());
+    expect(screen.getAllByRole("group", { name: "Filtro fijo" })).toHaveLength(1);
   });
 
   it("un filtro sin completar abre la zona sola y marca solo lo que falta (O16 y 145)", async () => {

@@ -1,5 +1,5 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Plus } from "lucide-react";
 import type { TFunction } from "i18next";
 import { useId, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -20,7 +20,7 @@ import { IconButton } from "@/shared/ui/IconButton";
 import { CloseIcon } from "@/shared/ui/icons";
 import { InfoTip } from "@/shared/ui/InfoTip";
 import { Picker } from "@/shared/ui/Picker";
-import { ActionMenuItem } from "@/shared/ui/RowActions";
+import { ActionMenuItem, PhoneActionsSheet } from "@/shared/ui/RowActions";
 import {
   catalogOfferMaximumsQueryKey,
   catalogOfferPreviewQueryKey,
@@ -71,6 +71,7 @@ export interface RecipientFiltersZoneProps {
  */
 export function RecipientFiltersZone({ question, catalog, editable, canReadCatalogs, localErrors, serverErrors, onChange }: RecipientFiltersZoneProps) {
   const { t } = useTranslation("forms");
+  const { phone } = useAppChrome();
   const format = useFormat();
   const me = useCurrentUser();
   const permissions = me.data?.effectivePermissions.organization ?? [];
@@ -151,21 +152,25 @@ export function RecipientFiltersZone({ question, catalog, editable, canReadCatal
 
   return (
     <div className={cn("overflow-hidden rounded-[0.625rem] border bg-[var(--superficie)]", localKeys || filterServerErrors.length ? "border-[var(--peligro)]" : "border-[var(--borde)]")}>
-      <div className="flex min-h-[2.625rem] items-center justify-between gap-2 bg-[var(--cab)] px-3 py-1.5 text-[0.8125rem]">
-        <span className="flex shrink-0 items-center gap-1 font-semibold text-[var(--t2)]">
+      {/* En el teléfono (M-FRM-Editor-16, .t-zona .tzc) el título va solo en su renglón y debajo «Agregar filtro» o lo configurado,
+          con el ⌃ de 44 a la derecha: en un renglón no entran a 390 ni a 320 y el ⌃ quedaba afuera de la hoja. */}
+      <div className={cn("flex bg-[var(--cab)] px-3",
+        phone ? "flex-col gap-1 py-2.5 text-[0.875rem]" : "min-h-[2.625rem] items-center justify-between gap-2 py-1.5 text-[0.8125rem]")}>
+        <span className={cn("flex items-center gap-1 font-semibold text-[var(--t2)]", phone ? "min-w-0" : "shrink-0")}>
           {t("forms:formEditor.catalogQuestion.filters.zone")}
           <InfoTip text={t("forms:formEditor.catalogQuestion.filters.zoneHelp")} title={t("forms:formEditor.catalogQuestion.filters.zone")} />
         </span>
-        <span className="ml-auto flex min-w-0 items-center gap-2">
+        <span className={cn("flex min-w-0 items-center", phone ? "justify-end gap-2.5" : "ml-auto gap-2")}>
           {open
-            ? editable && canReadCatalogs ? <AddFilterMenu addReason={addReason} recipientReason={recipientReason} onAdd={add} /> : null
-            : <span className="min-w-0 wrap-break-word text-right text-[var(--t2)]">{summary}</span>}
+            ? editable && canReadCatalogs ? <AddFilterMenu phone={phone} addReason={addReason} recipientReason={recipientReason} onAdd={add} /> : null
+            : <span className={cn("min-w-0 wrap-break-word text-right text-[var(--t2)]", phone && "text-[0.84375rem]")}>{summary}</span>}
           <button
             type="button"
             aria-expanded={open}
             aria-label={t(open ? "forms:formEditor.catalogQuestion.filters.collapse" : "forms:formEditor.catalogQuestion.filters.expand")}
             onClick={() => setOpen((prev) => !prev)}
-            className="inline-flex size-7.5 shrink-0 items-center justify-center rounded-[0.5rem] border border-[var(--borde2)] bg-[var(--superficie)] text-[var(--t1)] hover:bg-[var(--s2)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]"
+            className={cn("inline-flex shrink-0 items-center justify-center border border-[var(--borde2)] bg-[var(--superficie)] text-[var(--t1)] hover:bg-[var(--s2)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]",
+              phone ? "size-11 rounded-[0.625rem]" : "size-7.5 rounded-[0.5rem]")}
           >
             <ChevronDown aria-hidden="true" className={cn("size-4 transition-transform", open && "rotate-180")} />
           </button>
@@ -222,24 +227,47 @@ function recipientOffReason(
   return t("forms:formEditor.catalogQuestion.filters.noPersonData", { catalogs: names.join(", ") });
 }
 
-function AddFilterMenu({ addReason, recipientReason, onAdd }: {
+/**
+ * «Agregar filtro» y sus dos opciones. En la compu, «+ Agregar filtro ⌄» abre su menú (FRM-Editor-16); en el teléfono, el enlace
+ * «Agregar filtro» abre la hoja desde abajo con ese título (M-FRM-Editor-16), como el ⋮ de una fila (responsive: «Criterio · Menús»).
+ */
+function AddFilterMenu({ phone, addReason, recipientReason, onAdd }: {
+  phone: boolean;
   addReason: string | undefined;
   recipientReason: string | undefined;
   onAdd: (mode: RecipientFilterMode) => void;
 }) {
   const { t } = useTranslation("forms");
   const id = useId();
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const label = t("forms:formEditor.catalogQuestion.filters.add");
+  if (phone) {
+    const choices = [
+      { mode: "recipient" as const, label: t("forms:formEditor.catalogQuestion.filters.recipient"), disabledReason: recipientReason },
+      { mode: "fixed" as const, label: t("forms:formEditor.catalogQuestion.filters.fixed") },
+    ].map((choice) => ({ ...choice, accessibleName: choice.label }));
+    return <>
+      <Button type="button" variant="link" className="mr-auto min-h-11" disabledReason={addReason}
+        aria-haspopup={addReason ? undefined : "dialog"} aria-expanded={addReason ? undefined : sheetOpen}
+        onClick={() => setSheetOpen(true)}>
+        {label}
+      </Button>
+      {addReason ? null : <PhoneActionsSheet open={sheetOpen} onOpenChange={setSheetOpen} label={label} title={label} regular={choices} destructive={[]}
+        reasonId={id} onSelect={(choice) => { setSheetOpen(false); onAdd(choice.mode); }} />}
+    </>;
+  }
   const trigger = (
     <Button type="button" variant="outline" size="sm" disabledReason={addReason}>
-      {t("forms:formEditor.catalogQuestion.filters.add")}
-      <ChevronDown aria-hidden="true" className="size-4" />
+      <Plus aria-hidden="true" className="size-4" />
+      {label}
+      <ChevronDown aria-hidden="true" className="size-3.5" />
     </Button>
   );
   if (addReason) return trigger;
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>{trigger}</DropdownMenuTrigger>
-      <DropdownMenuContent align="end" aria-label={t("forms:formEditor.catalogQuestion.filters.add")} className="w-60">
+      <DropdownMenuContent align="end" aria-label={label} className="w-60">
         <ActionMenuItem id={`${id}-recipient`} label={t("forms:formEditor.catalogQuestion.filters.recipient")} disabledReason={recipientReason} onSelect={() => onAdd("recipient")} />
         <ActionMenuItem id={`${id}-fixed`} label={t("forms:formEditor.catalogQuestion.filters.fixed")} onSelect={() => onAdd("fixed")} />
       </DropdownMenuContent>
