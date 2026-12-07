@@ -3,7 +3,7 @@
   "titulo": "Archivos en el chat",
   "etapa": "Etapa 18 · Fotos y documentos",
   "orden": 2,
-  "resumen": "Lucía ve lo que mandó una clienta en el chat y le manda un PDF.",
+  "resumen": "Lucía ve lo que mandó una clienta en el chat, le manda un PDF y ve qué pasa si no se sabe si salió, si no salió o si pasaron las 24 horas.",
   "pasos": [
     {
       "tablero": "WA-Chats-Adjuntos",
@@ -13,7 +13,7 @@
       "resaltar": ".ad-aud",
       "actor": "Lucía · Dueña · web",
       "titulo": "Lo que manda la clienta",
-      "texto": "Las fotos, los audios, los videos y los documentos se ven y se descargan desde el chat. Un documento de un tipo que no se guarda sigue diciendo «Mandó un documento».",
+      "texto": "Las fotos, los audios, los videos y los documentos se ven y se descargan desde el chat. Un audio o un video dicen su tipo y su tamaño, y la duración la da el reproductor al cargarlo. Un documento de un tipo que no se guarda sigue diciendo «Mandó un documento».",
       "avanzar": "Siguiente.",
       "ruta": "WhatsApp › Chats",
       "accion": "Ve lo que llegó."
@@ -39,10 +39,49 @@
       "resaltar": ".w-m.sal .r-doc",
       "actor": "Lucía · Dueña · web",
       "titulo": "Queda en el chat",
-      "texto": "Si WhatsApp no lo acepta, dice «No se pudo mandar», sin reintento. Fuera de las 24 horas, el clip queda grisado, con el motivo.",
-      "avanzar": "Fin del recorrido.",
+      "texto": "El documento queda en el hilo, con su nombre, su tamaño y «Descargar». En la lista de chats dice «Vos: Documento», nunca el nombre del archivo.",
+      "avanzar": "Siguiente.",
       "ruta": "WhatsApp › Chats",
       "accion": "Ve el archivo en el chat."
+    },
+    {
+      "tablero": "WA-Chats-Adjuntos",
+      "tweaks": {
+        "estado": "Sin confirmar"
+      },
+      "resaltar": ".w-m.sal button.b2-lnk:has-text(\"Marcar como revisado\")",
+      "actor": "Lucía · Dueña · web",
+      "titulo": "Si no se sabe si salió",
+      "texto": "Si WhatsApp no confirmó el envío, dice «Sin confirmar», con su (i), y no se repite solo: lo revisa alguien que puede enviar en esta bandeja y lo marca como revisado, sin reenviarlo.",
+      "avanzar": "Siguiente.",
+      "ruta": "WhatsApp › Chats",
+      "accion": "Marca el envío como revisado."
+    },
+    {
+      "tablero": "WA-Chats-Adjuntos",
+      "tweaks": {
+        "estado": "No se pudo"
+      },
+      "resaltar": ".w-m.sal .ta-fallo",
+      "actor": "Lucía · Dueña · web",
+      "titulo": "Si no salió",
+      "texto": "Si WhatsApp lo rechaza, dice «No se pudo mandar», con su motivo debajo. Lo que no llegó a salir, como una falla al subirlo, se reintenta solo.",
+      "avanzar": "Siguiente.",
+      "ruta": "WhatsApp › Chats",
+      "accion": "Ve el motivo."
+    },
+    {
+      "tablero": "WA-Chats-Adjuntos",
+      "tweaks": {
+        "estado": "Fuera de las 24 horas"
+      },
+      "resaltar": "button.ad-clip[aria-disabled=\"true\"]",
+      "actor": "Lucía · Dueña · web",
+      "titulo": "Fuera de las 24 horas",
+      "texto": "Pasadas las 24 horas desde el último mensaje de la clienta, el clip queda grisado, con el motivo en su tooltip; siguen las plantillas.",
+      "avanzar": "Fin del recorrido.",
+      "ruta": "WhatsApp › Chats",
+      "accion": "Ve el clip grisado."
     }
   ]
 }

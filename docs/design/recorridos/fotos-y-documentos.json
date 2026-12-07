@@ -3,20 +3,46 @@
   "titulo": "Fotos y documentos en un formulario",
   "etapa": "Etapa 18 · Fotos y documentos",
   "orden": 1,
-  "resumen": "Lucía suma una pregunta de foto, Tomás la responde con la cámara y las fotos se ven en el chat, en la planilla y en el visor.",
+  "resumen": "Lucía fija el tamaño de un archivo, suma una pregunta de foto, Tomás la responde con la cámara y las fotos y los documentos se ven en el chat, en la planilla, en el visor y en la respuesta.",
   "pasos": [
+    {
+      "tablero": "FRM-Config-Org",
+      "tweaks": {
+        "estado": "Sin cambios"
+      },
+      "resaltar": "input[aria-label=\"Tamaño máximo de un archivo\"]",
+      "actor": "Lucía · Dueña · web",
+      "titulo": "Fija el tamaño de un archivo",
+      "texto": "En la Configuración de Formularios, cada foto y cada documento que llega en una respuesta pesa hasta 10 MB. Va de 1 a 25, nunca más que el máximo de la plataforma, y una versión ya publicada conserva el suyo.",
+      "avanzar": "Siguiente.",
+      "ruta": "/org/formularios/configuracion",
+      "accion": "Fija el tamaño máximo."
+    },
     {
       "tablero": "FRM-Editor-18",
       "tweaks": {
         "estado": "Pregunta de foto"
       },
-      "resaltar": ".q-src",
+      "resaltar": "button.b2-pkc[aria-label=\"De dónde sale la foto\"]",
       "actor": "Lucía · Dueña · web",
       "titulo": "Suma una pregunta de foto",
-      "texto": "«Fotos de la visita» sale solo de la cámara, y pide entre una y cuatro. La (i) de «Cuántas fotos» dice los topes.",
+      "texto": "«Fotos de la visita» sale solo de la cámara: el origen se elige en la pieza, como cualquier otra elección. «Cuántas fotos» dice el mínimo y el máximo.",
       "avanzar": "Siguiente.",
       "ruta": "/org/formularios/:id",
       "accion": "Arma la pregunta."
+    },
+    {
+      "tablero": "FRM-Editor-18",
+      "tweaks": {
+        "estado": "La (i) de Cuántas fotos"
+      },
+      "resaltar": ".b2-i[role=img]",
+      "actor": "Lucía · Dueña · web",
+      "titulo": "Los topes, en la (i)",
+      "texto": "La (i) de «Cuántas fotos» dice el tamaño de cada foto, el de la Configuración de Formularios, y cuántos archivos pide el formulario, hasta 10 por respuesta.",
+      "avanzar": "Siguiente.",
+      "ruta": "/org/formularios/:id",
+      "accion": "Lee los topes."
     },
     {
       "tablero": "WA-Chats-Respuesta-18",
@@ -52,7 +78,7 @@
       "resaltar": ".pl-arch",
       "actor": "Lucía · Dueña · web",
       "titulo": "Y en la planilla",
-      "texto": "Cada pregunta de archivo es una columna: la miniatura y cuántas fotos, o cuántos documentos y de qué tipo. «—» quiere decir que la pregunta no existía en esa versión.",
+      "texto": "Cada pregunta de archivo es una columna, que no ordena: la miniatura y cuántas fotos, o cuántos documentos, sin sus tipos. «Sin respuesta» si no se respondió, y «—» si la pregunta no existía en esa versión.",
       "avanzar": "Tocá la foto.",
       "ruta": "/org/formularios/:id/respuestas",
       "accion": "Abre las fotos."
@@ -65,7 +91,7 @@
       "resaltar": ".w-dlg.visor",
       "actor": "Lucía · Dueña · web",
       "titulo": "El visor",
-      "texto": "Anterior, siguiente, la tira de miniaturas y «Descargar». Si pierde el permiso, se cierra.",
+      "texto": "Anterior, siguiente y la tira de miniaturas; al pie, el nombre, el tamaño, la fecha de la foto y «Descargar». Si pierde el permiso, se cierra.",
       "avanzar": "Siguiente.",
       "ruta": "/org/formularios/:id/respuestas",
       "accion": "Mira las fotos."
@@ -73,15 +99,28 @@
     {
       "tablero": "FRM-Respuesta-18",
       "tweaks": {
-        "estado": "Fotos"
+        "estado": "Respuesta"
       },
-      "resaltar": ".d2-fotos",
+      "resaltar": "section.e18-zf[aria-label=\"Fotos y documentos\"]",
       "actor": "Lucía · Dueña · web",
       "titulo": "En la respuesta",
-      "texto": "La vista rápida suma la pestaña «Fotos», y la pantalla completa, «Descargar», con los documentos.",
-      "avanzar": "Fin del recorrido.",
+      "texto": "La respuesta se lee como el formulario: al final, la zona «Fotos y documentos», sin una pestaña aparte. Cada pregunta es su control, con las miniaturas o cada documento con su nombre y su tamaño al lado.",
+      "avanzar": "Siguiente.",
       "ruta": "/org/formularios/:id/respuestas?respuesta=VIS-000126",
       "accion": "Revisa la respuesta."
+    },
+    {
+      "tablero": "FRM-Respuesta-Completa-18",
+      "tweaks": {
+        "estado": "Descargar: menú"
+      },
+      "resaltar": "[role=menu][aria-label=\"Descargar\"]",
+      "actor": "Lucía · Dueña · web",
+      "titulo": "Descargar los documentos",
+      "texto": "La pantalla completa suma «Descargar ▾», con los documentos de la respuesta.",
+      "avanzar": "Fin del recorrido.",
+      "ruta": "/org/formularios/:id/respuestas/:recordId/completa",
+      "accion": "Descarga un documento."
     }
   ]
 }
