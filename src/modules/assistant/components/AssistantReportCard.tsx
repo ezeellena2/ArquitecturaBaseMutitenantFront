@@ -15,6 +15,7 @@ import { useInView } from "@/shared/hooks/useInView";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
+import { Spinner } from "@/shared/ui/Spinner";
 import { toastError } from "@/shared/ui/sonner";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
 import { assistantReportErrorMessage } from "../errors";
@@ -100,6 +101,8 @@ export function AssistantReportCard({ report: summary, scope }: { report: Assist
     enabled: seen,
     staleTime: 30_000,
     refetchOnWindowFocus: false,
+    // El error de la lectura lo dice la tarjeta, con «Reintentar»: sin el aviso emergente genérico, que lo diría dos veces.
+    meta: { silent: true },
   });
 
   // La tarjeta dice sus propios errores: el 409 del tope o de «ya no disponible» y el 503 del tiempo agotado traen su texto.
@@ -118,9 +121,9 @@ export function AssistantReportCard({ report: summary, scope }: { report: Assist
   const report = query.data;
   if (!report) {
     if (query.isError) {
-      return <ActionCardFrame name={name} phone={phone} footer={<span className="flex items-center gap-2">
+      return <ActionCardFrame name={name} phone={phone} footer={<span className={cn("flex gap-2", phone ? "flex-col items-stretch" : "items-center")}>
         <span role="alert" className="min-w-0 flex-1 text-[var(--peligro-tx)]">{t("reportCard.failed")}</span>
-        <Button type="button" variant="outline" size={phone ? "lg" : "sm"} className={phone ? undefined : buttonClass} pending={query.isFetching}
+        <Button type="button" variant="outline" size={phone ? "lg" : "sm"} className={phone ? "w-full" : buttonClass} pending={query.isFetching}
           onClick={() => void query.refetch()}>{t("retry")}</Button>
       </span>} />;
     }
@@ -128,7 +131,9 @@ export function AssistantReportCard({ report: summary, scope }: { report: Assist
       body={<div ref={frame} aria-hidden="true" className="flex flex-col gap-2 border-b border-[var(--borde)] p-3 [&>span]:block [&>span]:h-2.5 [&>span]:rounded-[0.1875rem] [&>span]:bg-[var(--s3)]">
         <span /><span className="w-[86%]" /><span className="w-[72%]" /><span className="w-[80%]" />
       </div>}
-      footer={<span role="status">{t("reportCard.loading")}</span>} />;
+      footer={<span role="status" className="inline-flex items-center gap-1.5">
+        <Spinner decorative className="inline-flex shrink-0 [&>span]:size-3 [&>span]:border-[var(--borde2)]" />{t("reportCard.loading")}
+      </span>} />;
   }
 
   const title = report.title ?? undefined;
@@ -140,12 +145,13 @@ export function AssistantReportCard({ report: summary, scope }: { report: Assist
   const exporting = exportFile.isPending;
   return <ActionCardFrame name={name} subject={title} phone={phone}
     body={report.columns.length > 0 ? <ReportTable report={report} label={t("reportCard.rows")} has={has} /> : undefined}
-    footer={<span className={cn("flex gap-2", phone ? "flex-col items-start" : "items-center")}>
+    footer={<span className={cn("flex gap-2", phone ? "flex-col items-stretch" : "items-center")}>
       <span className="min-w-0 flex-1">{t("reportCard.total", { count: report.totalRows, total: format.formatInteger(report.totalRows) })}</span>
-      <span className="flex shrink-0 flex-wrap gap-1.5">
-        <Button type="button" size={phone ? "lg" : "sm"} className={phone ? undefined : buttonClass} disabled={exporting}
+      {/* En el teléfono las dos descargas van apiladas y a todo el ancho (M-Asistente-Org-Reporte). */}
+      <span className={cn("flex shrink-0 gap-1.5", phone ? "flex-col gap-2" : "flex-wrap")}>
+        <Button type="button" size={phone ? "lg" : "sm"} className={phone ? "w-full" : buttonClass} disabled={exporting}
           pending={exporting && exportFile.variables === "xlsx"} onClick={() => download("xlsx")}>{t("reportCard.downloadXlsx")}</Button>
-        <Button type="button" variant="outline" size={phone ? "lg" : "sm"} className={phone ? undefined : buttonClass} disabled={exporting}
+        <Button type="button" variant="outline" size={phone ? "lg" : "sm"} className={phone ? "w-full" : buttonClass} disabled={exporting}
           pending={exporting && exportFile.variables === "csv"} onClick={() => download("csv")}>{t("reportCard.downloadCsv")}</Button>
       </span>
     </span>} />;

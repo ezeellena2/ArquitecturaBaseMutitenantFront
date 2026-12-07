@@ -8,8 +8,9 @@ import type { AssistantScope } from "@/modules/assistant/api/assistant";
 import type { AssistantReportResponse } from "@/modules/assistant/api/types";
 import { resetHttpClient } from "@/shared/api/httpClient";
 import { saveBlobAs } from "@/shared/lib/saveFile";
-import { toastError } from "@/shared/ui/sonner";
+import { toastError, toastErrorWithCode } from "@/shared/ui/sonner";
 import { server } from "@/test/mocks/server";
+import { asPhone } from "@/test/utils/phone";
 import { renderWithProviders } from "@/test/utils/renderWithProviders";
 import { AssistantReportCard } from "./AssistantReportCard";
 
@@ -21,6 +22,7 @@ vi.mock("@/shared/lib/saveFile", async (importOriginal) => ({
 vi.mock("@/shared/ui/sonner", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/shared/ui/sonner")>(),
   toastError: vi.fn(),
+  toastErrorWithCode: vi.fn(),
 }));
 
 const scope: AssistantScope = { access: "business", userId: "u-1", tenantId: "t-1" };
@@ -51,6 +53,7 @@ afterEach(() => {
   resetHttpClient();
   vi.mocked(saveBlobAs).mockClear();
   vi.mocked(toastError).mockClear();
+  vi.mocked(toastErrorWithCode).mockClear();
 });
 
 describe("AssistantReportCard", () => {
@@ -59,6 +62,8 @@ describe("AssistantReportCard", () => {
     const found = await screen.findByRole("group", { name: "Reporte" });
     expect(within(found).getByText("Cargando el reporte…")).toBeInTheDocument();
     expect(within(found).queryByRole("button")).toBeNull();
+    // Como el tablero: el texto va precedido del indicador que gira, oculto al lector de pantalla.
+    expect(within(found).getByRole("status").querySelector("[aria-hidden='true'] .animate-spin")).not.toBeNull();
   });
 
   it("muestra el nombre, la tabla con las filas formateadas, el total y las dos descargas", async () => {
@@ -155,6 +160,36 @@ describe("AssistantReportCard", () => {
     await userEvent.click(within(found).getByRole("button", { name: "Reintentar" }));
     expect(await card()).toBeInTheDocument();
     expect(calls).toBe(2);
+  });
+
+  it("el error de la lectura se dice una sola vez, en la tarjeta: sin el aviso emergente genérico", async () => {
+    mount(() => HttpResponse.json({ code: "General.Unexpected", traceId: "00-abc-01" }, { status: 500 }));
+    const found = await screen.findByRole("group", { name: "Reporte" });
+    expect(await within(found).findByRole("alert")).toHaveTextContent("No se pudo cargar el reporte.");
+    expect(toastError).not.toHaveBeenCalled();
+    expect(toastErrorWithCode).not.toHaveBeenCalled();
+  });
+
+  it("en el teléfono, las descargas y «Reintentar» van apiladas y a todo el ancho (M-Asistente-Org-Reporte)", async () => {
+    const restore = asPhone();
+    try {
+      let calls = 0;
+      mount(() => (++calls === 1 ? HttpResponse.json({ code: "General.Unexpected" }, { status: 500 }) : HttpResponse.json(ready())));
+      const failed = await screen.findByRole("group", { name: "Reporte" });
+      await within(failed).findByRole("alert");
+      const retry = within(failed).getByRole("button", { name: "Reintentar" });
+      expect(retry).toHaveClass("w-full");
+      expect(retry.parentElement).toHaveClass("flex-col");
+      await userEvent.click(retry);
+      const found = await card();
+      for (const label of ["Descargar Excel", "Descargar CSV"]) {
+        const button = within(found).getByRole("button", { name: label });
+        expect(button).toHaveClass("w-full");
+        expect(button.parentElement).toHaveClass("flex-col");
+      }
+    } finally {
+      restore();
+    }
   });
 
   it("descarga con POST …/export y el formato elegido, con el nombre del servidor; el doble clic pide una sola vez", async () => {
