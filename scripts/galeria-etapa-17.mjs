@@ -31,8 +31,8 @@ const viewports = { 1440: { width: 1440, height: 900 }, 390: { width: 390, heigh
 export const meOwner = meE15();
 /** Ve y publica, sin «Administrar formularios»: Ver y Dar de baja («Solo puede publicar»). */
 export const mePublishOnly = meE15({ forms: ["forms.read", "forms.publish"] });
-/** Solo ve formularios y respuestas: el ⋮ dice «Ver». */
-export const meReadOnly = meE15({ forms: ["forms.read"], records: ["formrecords.read"] });
+/** Solo ve formularios, sin respuestas: la lista con Preguntas y Último cambio, sin ⋮ («Solo lectura», 15-respuestas). */
+export const meReadOnly = meE15({ forms: ["forms.read"], records: [] });
 /** Solo ve respuestas: la lista de «Respuestas», con Activos o Dados de baja. */
 export const meRecordsOnly = meE15({ forms: [], records: ["formrecords.read"] });
 const meNoForms = meE15({ forms: [], records: [] });
@@ -241,7 +241,7 @@ function listStates(phone) {
     reasonIn("Acciones de un dado de baja", "Relevamiento de obra", "Borrar", texts.hasRecords, { route: deactivatedPath }),
     reasonIn("Acciones mientras se publica", "Visita a cliente", "Dar de baja", texts.publishing, { responses: listScreen({ active: publishing }) }),
     actionsOf("Solo puede publicar", "Visita a cliente", { me: mePublishOnly, readyText: "Dar de baja" }),
-    actionsOf("Solo lectura", "Visita a cliente", { me: meReadOnly, readyText: "Ver" }),
+    on("Solo lectura", { me: meReadOnly, readyTexts: ["Visita a cliente", "Último cambio"] }),
     recordsOnly,
     on("Quien solo ve respuestas: dados de baja", { route: deactivatedPath, responses: overviewScreen(), me: meRecordsOnly, readyTexts: ["REL-000012", "1 dado de baja"] }),
     on("Sin coincidencias", { route: `${formsPath}?search=mantenimiento`,

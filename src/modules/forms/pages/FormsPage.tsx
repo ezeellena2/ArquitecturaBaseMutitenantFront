@@ -283,10 +283,10 @@ function FormsDefinitionsView({ me }: ModuleContentProps) {
       })}
     />
   );
-  const columns: Column<FormSummaryResponse>[] = [
-    ...createFormColumns(t, { canReadRecords }),
-    { id: "actions", header: t("forms:forms.columns.actions"), type: "actions", cell: rowActions },
-  ];
+  // Solo con «Ver formularios» el ⋮ diría solo «Ver», lo mismo que el clic en la fila: no va («Solo lectura» de FRM-Formularios-17).
+  const hasRowActions = canDesign || canPublish;
+  const columns: Column<FormSummaryResponse>[] = createFormColumns(t, { canReadRecords });
+  if (hasRowActions) columns.push({ id: "actions", header: t("forms:forms.columns.actions"), type: "actions", cell: rowActions });
   const effectiveSort = normalizeSort(pagination.sort, allowedSortFields);
   const filtered = Boolean(query.status || pagination.search);
   const deactivatedCount = counts.data?.deactivated ?? 0;
@@ -316,7 +316,7 @@ function FormsDefinitionsView({ me }: ModuleContentProps) {
       canDesign={canDesign}
       columns={columns}
       rows={forms.data?.items ?? []}
-      mobileRow={(form) => formPhoneRow(form, t, { canReadRecords, actions: rowActions(form) })}
+      mobileRow={(form) => formPhoneRow(form, t, { canReadRecords, actions: hasRowActions ? rowActions(form) : undefined })}
       sort={effectiveSort}
       onSortChange={pagination.setSort}
       searchValue={pagination.search ?? ""}

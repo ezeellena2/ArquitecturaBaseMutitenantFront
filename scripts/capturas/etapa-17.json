@@ -5558,17 +5558,12 @@
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-10-16T15:00:00Z",
-        "actions": [
-          {
-            "type": "press",
-            "role": "button",
-            "name": "Acciones de Visita a cliente",
-            "exact": true,
-            "key": "Enter"
-          }
+        "actions": [],
+        "readySelector": "main",
+        "readyTexts": [
+          "Visita a cliente",
+          "Último cambio"
         ],
-        "readySelector": "[role=\"menu\"]",
-        "readyText": "Ver",
         "responses": [
           {
             "method": "GET",
@@ -5623,8 +5618,7 @@
                   "whatsapp.manage",
                   "formcatalogs.read",
                   "formcatalogs.manage",
-                  "forms.read",
-                  "formrecords.read"
+                  "forms.read"
                 ],
                 "companies": {}
               },
@@ -5652,8 +5646,7 @@
                 "whatsapp.manage",
                 "formcatalogs.read",
                 "formcatalogs.manage",
-                "forms.read",
-                "formrecords.read"
+                "forms.read"
               ],
               "culture": "es-AR",
               "timeZoneId": "America/Argentina/Buenos_Aires",

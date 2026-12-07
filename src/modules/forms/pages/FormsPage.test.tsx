@@ -496,7 +496,8 @@ describe("Formularios (FRM-Formularios y M-FRM-Formularios)", () => {
     expect(counts).not.toHaveBeenCalled();
   });
 
-  it("en el teléfono con formrecords.read muestra Respuestas, Recibida y (solo con forms.read) En WhatsApp sin datos unidos con «·» (263)", async () => {
+  // M-FRM-Formularios-17 reemplaza la «Recibida» de M-FRM-Formularios-15 por «Última respuesta», también para quien solo ve respuestas.
+  it("en el teléfono con formrecords.read muestra Respuestas, Última respuesta y (solo con forms.read) En WhatsApp sin datos unidos con «·» (263)", async () => {
     const restore390 = asPhone();
     try {
       serve(() => [
@@ -524,7 +525,7 @@ describe("Formularios (FRM-Formularios y M-FRM-Formularios)", () => {
       const cardItem = card.closest("li")!;
       expect(cardData(cardItem)).toEqual([
         ["Respuestas", "31"],
-        ["Recibida", "12/10/2026, 18:05"],
+        ["Última respuesta", "VEH-000031"],
         ["En WhatsApp", "No se pudo publicar"],
       ]);
       expect(within(cardItem).getByRole("link", { name: "31" })).toHaveAttribute("href", `${listPath}/f-vehiculo/respuestas`);
@@ -533,7 +534,7 @@ describe("Formularios (FRM-Formularios y M-FRM-Formularios)", () => {
       expect(within(draftCard).queryByRole("link", { name: "0" })).not.toBeInTheDocument();
       expect(cardData(draftCard)).toEqual([
         ["Respuestas", "0"],
-        ["Recibida", "—"],
+        ["Última respuesta", "—"],
         ["En WhatsApp", "Borrador"],
       ]);
       expect(await axe(both.container)).toHaveNoViolations();
@@ -565,7 +566,7 @@ describe("Formularios (FRM-Formularios y M-FRM-Formularios)", () => {
       expect(recordsCard).toHaveAttribute("href", `${listPath}/f-vehiculo/respuestas`);
       expect(cardData(recordsCard.closest("li")!)).toEqual([
         ["Respuestas", "31"],
-        ["Recibida", "12/10/2026, 18:05"],
+        ["Última respuesta", "VEH-000031"],
       ]);
       // E17: también quien solo ve respuestas filtra por «Estado» (M-FRM-Formularios-17 «Quien solo ve respuestas: filtros»).
       expect(screen.getByRole("button", { name: "Filtros de formularios" })).toBeVisible();
@@ -656,7 +657,7 @@ describe("Formularios: el ciclo de vida en la lista (E17)", () => {
     }
   });
 
-  it("sin «Administrar formularios» el ⋮ dice Ver: con «Publicar», Dar de baja y Reactivar; en solo lectura, nada más", async () => {
+  it("sin «Administrar formularios» el ⋮ dice Ver: con «Publicar», Dar de baja y Reactivar; en solo lectura no hay ⋮ y la fila abre el formulario", async () => {
     serve(() => lifecycleFixture);
     const publisher = mountForms(solelyPublisher, listPath);
     await screen.findByRole("link", { name: "Entrega de pedido" });
@@ -668,11 +669,25 @@ describe("Formularios: el ciclo de vida en la lista (E17)", () => {
     expect(await openRowMenu(publisher.user, "Reclamo")).toEqual([["Ver", null]]);
     publisher.unmount();
 
+    // «Solo lectura» de FRM-Formularios-17: Formulario, Preguntas, En WhatsApp y Último cambio, sin la columna del ⋮, que
+    // diría solo «Ver», lo mismo que el nombre.
     const reader = mountForms(formReader, listPath);
-    await screen.findByRole("link", { name: "Relevamiento de obra" });
-    expect(await openRowMenu(reader.user, "Relevamiento de obra")).toEqual([["Ver", null]]);
-    await reader.user.click(screen.getByRole("menuitem", { name: "Ver" }));
+    const name = await screen.findByRole("link", { name: "Relevamiento de obra" });
+    expect(screen.queryByRole("columnheader", { name: "Acciones" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Acciones de / })).not.toBeInTheDocument();
+    await reader.user.click(name);
     await waitFor(() => expect(reader.router.state.location.pathname).toBe(`${listPath}/f-relevamiento`));
+    reader.unmount();
+
+    // En el teléfono, la tarjeta tampoco lleva el ⋮.
+    const restore390 = asPhone();
+    try {
+      mountForms(formReader, listPath);
+      expect(await screen.findByRole("link", { name: "Relevamiento de obra" })).toBeVisible();
+      expect(screen.queryByRole("button", { name: /^Acciones de / })).not.toBeInTheDocument();
+    } finally {
+      restore390();
+    }
   });
 
   it("«Reactivar» lleva al formulario y pide abrir ahí su diálogo (131); mientras se reactiva, espera a la publicación", async () => {

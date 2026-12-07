@@ -157,6 +157,12 @@ export function createFormColumns(
   ];
 }
 
+/// «Última respuesta» de la tarjeta del teléfono (M-FRM-Formularios-17 y sus tableros siguientes): el número, como texto,
+/// porque la tarjeta entera ya es un enlace; sin respuestas, «—».
+function lastRecordPhoneField(t: TFunction, lastRecord: FormLastRecordSummaryResponse | null | undefined): ListCardField {
+  return { label: t("forms:forms.columns.lastRecordNumber"), value: lastRecord ? lastRecord.displayNumber : <EmptyValue /> };
+}
+
 /// Columnas del listado cuando quien consulta solo tiene `formrecords.read` (`GET /overview`, FRM-Formularios-15): el nombre abre «Respuestas» (275).
 export function createFormOverviewColumns(t: TFunction): Column<FormOverviewResponse>[] {
   return [
@@ -174,7 +180,8 @@ export function createFormOverviewColumns(t: TFunction): Column<FormOverviewResp
 }
 
 /// M-FRM-Formularios, M-FRM-Formularios-15 y M-FRM-Formularios-17 (263 y 275): tarjeta sin datos unidos con «·» debajo del
-/// nombre y, arriba a la derecha, el ⋮ de la fila (E17).
+/// nombre y, arriba a la derecha, el ⋮ de la fila (E17). Con permiso de respuestas lleva Respuestas, Última respuesta y En
+/// WhatsApp, como M-FRM-Formularios-17, que reemplaza la «Recibida» de la E15.
 export function formPhoneRow(
   form: FormSummaryResponse,
   t: TFunction,
@@ -202,10 +209,7 @@ export function formPhoneRow(
               <NumberText value={count} />
             ),
           },
-          {
-            label: t("forms:forms.columns.lastRecordAtUtc"),
-            value: form.lastRecord ? <DateText value={form.lastRecord.submittedAtUtc} kind="dateTime" /> : <EmptyValue />,
-          },
+          lastRecordPhoneField(t, form.lastRecord),
           { label: t("forms:forms.columns.status"), value: <FormWhatsAppStatus form={form} /> },
         ]}
         trailing={actions}
@@ -220,7 +224,8 @@ export function formPhoneRow(
   ]} />;
 }
 
-/// M-FRM-Formularios-15 para quien solo tiene `formrecords.read` (263 y 275): la tarjeta abre «Respuestas», con Respuestas y Recibida.
+/// M-FRM-Formularios-17 para quien solo tiene `formrecords.read` (263 y 275): la tarjeta abre «Respuestas», con Respuestas y
+/// Última respuesta.
 export function formOverviewPhoneRow(form: FormOverviewResponse, t: TFunction): ReactNode {
   return (
     <ListCard
@@ -229,10 +234,7 @@ export function formOverviewPhoneRow(form: FormOverviewResponse, t: TFunction): 
       title={form.name}
       fields={[
         { label: t("forms:forms.columns.recordCount"), value: <NumberText value={form.recordCount} /> },
-        {
-          label: t("forms:forms.columns.lastRecordAtUtc"),
-          value: form.lastRecord ? <DateText value={form.lastRecord.submittedAtUtc} kind="dateTime" /> : <EmptyValue />,
-        },
+        lastRecordPhoneField(t, form.lastRecord),
       ]}
     />
   );
