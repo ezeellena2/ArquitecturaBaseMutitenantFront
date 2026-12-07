@@ -632,11 +632,19 @@ describe("El formulario dado de baja (E17 · F5)", { timeout: 20_000 }, () => {
     expect(reads).toHaveLength(0);
     const dialog = await openDetails(pending.user, "Visita a cliente · dado de baja");
     expect(within(dialog).getByText("Lo dio de baja Ana Gómez el 09/10/2026, 10:12.")).toBeVisible();
-    expect(within(dialog).getByRole("heading", { name: "En WhatsApp" })).toBeVisible();
-    expect(await within(dialog).findByText("Se deprecan cuando venzan los 2 envíos abiertos. El último vence el 10/10/2026 a las 18:40.")).toBeVisible();
+    // «En WhatsApp» es una fila de DetailGrid, con el valor a la derecha (FRM-Editor-Baja), nunca un subtítulo con el texto abajo.
+    expect(within(dialog).queryByRole("heading", { name: "En WhatsApp" })).not.toBeInTheDocument();
+    expect(within(dialog).getByRole("term")).toHaveTextContent("En WhatsApp");
+    await waitFor(() => expect(within(dialog).getByRole("definition")).toHaveTextContent(
+      "Se deprecan cuando venzan los 2 envíos abiertos. El último vence el 10/10/2026 a las 18:40."));
     expect(await axe(pending.container)).toHaveNoViolations();
-    // La × es la del teléfono; en la compu se cierra con «Cerrar», abajo.
-    await pending.user.click(within(dialog).getAllByRole("button", { name: "Cerrar" }).at(-1)!);
+    // En la compu lleva la × del encabezado y «Cerrar», abajo, como su tablero.
+    const closes = within(dialog).getAllByRole("button", { name: "Cerrar" });
+    expect(closes).toHaveLength(2);
+    const cross = closes.find((button) => button.dataset.slot === "dialog-close")!;
+    expect(cross).toBeDefined();
+    expect(cross).not.toHaveClass("md:hidden");
+    await pending.user.click(cross);
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     pending.unmount();
 
@@ -729,7 +737,8 @@ describe("El formulario dado de baja (E17 · F5)", { timeout: 20_000 }, () => {
       expect(screen.queryByRole("button", { name: "Así lo ve quien lo recibe" })).not.toBeInTheDocument();
       const dialog = await openDetails(user, "De baja");
       expect(within(dialog).getByText("Visita a cliente · versión 2")).toBeVisible();
-      expect(within(dialog).getByText("Deprecados el 12/10/2026, 18:45.")).toBeVisible();
+      expect(within(dialog).getByRole("term")).toHaveTextContent("En WhatsApp");
+      expect(within(dialog).getByRole("definition")).toHaveTextContent("Deprecados el 12/10/2026, 18:45.");
       await user.keyboard("{Escape}");
       await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
 

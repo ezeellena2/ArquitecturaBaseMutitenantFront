@@ -5,6 +5,7 @@ import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { useFormat } from "@/shared/format/useFormat";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Button } from "@/shared/ui/button";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
 import { FormError } from "@/shared/ui/FormError";
 import { Skeleton } from "@/shared/ui/skeleton";
@@ -47,8 +48,9 @@ function RetirementText({ form, open }: { readonly form: FormDetailResponse; rea
 
 /**
  * La ⓘ de un dado de baja (FRM-Editor-Baja y M-FRM-Editor-Baja, 175): quién lo dio de baja y cuándo, en una frase, y debajo
- * «En WhatsApp», qué pasa con sus Flows; sin Flow, solo la frase. Los envíos abiertos se leen al abrirla, nunca de la caché.
- * En el teléfono es la hoja de abajo, «De baja» con el nombre y la versión, y se cierra con la ×.
+ * la fila «En WhatsApp» de `DetailGrid`, qué pasa con sus Flows; sin Flow, solo la frase. Los envíos abiertos se leen al
+ * abrirla, nunca de la caché. En la compu se cierra con la × o con «Cerrar»; en el teléfono es la hoja de abajo, «De baja»
+ * con el nombre y la versión, y se cierra con la ×.
  */
 export function DeactivationDetailsDialog({ form, open, onOpenChange }: {
   readonly form: FormDetailResponse;
@@ -62,7 +64,7 @@ export function DeactivationDetailsDialog({ form, open, onOpenChange }: {
   if (!deactivated) return null;
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent size="sm" showCloseButton="phone">
+      <DialogContent size="sm">
         <DialogHeader>
           <DialogTitle>
             {phone ? t("forms:form.deactivation.titlePhone") : t("forms:form.deactivation.title", { name: form.name })}
@@ -79,14 +81,10 @@ export function DeactivationDetailsDialog({ form, open, onOpenChange }: {
         <DialogBody className="gap-3.5 text-[0.84375rem] text-[var(--t1)] max-md:text-[0.9375rem]">
           <p>{t("forms:form.deactivation.by", { name: deactivated.byName, at: format.formatDateTime(deactivated.atUtc) })}</p>
           {form.retirement ? (
-            <section className="flex flex-col gap-1">
-              <h3 className="text-[0.78125rem] font-semibold text-[var(--t3)] max-md:text-[0.84375rem]">
-                {t("forms:form.deactivation.whatsApp")}
-              </h3>
-              <div>
-                <RetirementText form={form} open={open} />
-              </div>
-            </section>
+            <DetailGrid
+              phone={phone}
+              items={[{ key: "whatsApp", label: t("forms:form.deactivation.whatsApp"), value: <RetirementText form={form} open={open} /> }]}
+            />
           ) : null}
         </DialogBody>
         {phone ? null : (
