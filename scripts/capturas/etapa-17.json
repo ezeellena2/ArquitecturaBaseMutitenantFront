@@ -19572,8 +19572,7 @@
         "actions": [],
         "readySelector": "main",
         "readyTexts": [
-          "VIS-000130",
-          "4 activos"
+          "VIS-000130"
         ],
         "responses": [
           {
@@ -19794,8 +19793,7 @@
         "actions": [],
         "readySelector": "main",
         "readyTexts": [
-          "VIS-000130",
-          "4 activos"
+          "VIS-000130"
         ],
         "responses": [
           {

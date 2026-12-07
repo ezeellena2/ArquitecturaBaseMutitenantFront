@@ -194,7 +194,9 @@ function listStates(phone) {
   const loading = on("Cargando", { responses: [counts(5, 1)], readySelector: ready.status, hang: { path: `${formsApi}?**`, method: "GET" } });
   const failed = on("No se pudo cargar", { responses: [counts(5, 1), api("GET", formsApi, unexpected(), 500)], readyText: "No pudimos cargar los formularios." });
   const deactivated = on("Dados de baja", { route: deactivatedPath, readyTexts: ["Relevamiento de obra", "De baja · versión 2"] });
-  const recordsOnly = on("Quien solo ve respuestas", { responses: overviewScreen(), me: meRecordsOnly, readyTexts: ["VIS-000130", "4 activos"] });
+  // En el teléfono, `Page` no muestra el resumen «4 activos», y M-FRM-Formularios-17 tampoco lo tiene.
+  const recordsOnly = on("Quien solo ve respuestas", { responses: overviewScreen(), me: meRecordsOnly,
+    readyTexts: phone ? ["VIS-000130"] : ["VIS-000130", "4 activos"] });
   if (phone) {
     const sheet = (name, form, extra = {}) => on(name, { actions: [rowMenu(true, form)], readySelector: ready.dialog, ...extra });
     return [
