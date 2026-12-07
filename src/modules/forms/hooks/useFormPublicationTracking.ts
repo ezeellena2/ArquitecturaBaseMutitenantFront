@@ -203,7 +203,7 @@ export function useFormPublicationTracking(saved: FormDetailResponse, canAct: ()
       const accepted = await retryWhileInProgress(
         () => createFormPublication(
           saved.id,
-          { contentHash: unansweredAttempt.contentHash },
+          { contentHash: unansweredAttempt.contentHash, reactivate: unansweredAttempt.reactivate },
           unansweredAttempt.idempotencyKey,
         ),
         signal,

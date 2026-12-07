@@ -39,13 +39,18 @@ describe("formDetailCache", () => {
     const client = createQueryClient({ queries: { retry: false } });
     client.setQueryData(key, form(7, "Visita comercial"));
 
+    // La baja (E17) tampoco depende del borrador: darlo de baja no cambia su versión.
+    const deactivated = { byName: "Ana Gómez", atUtc: "2026-12-07T12:40:00Z" };
     putFormReadInCache(client, {
       ...form(900, "Visita", published),
       prefixLocked: true,
       activeVersion: { id: "v2", number: 2, publishedAtUtc: "2026-10-08T17:30:00Z" },
+      deactivated,
+      retirement: { state: "Pending" },
     });
     expect(cached(client)).toMatchObject({
       version: 7, name: "Visita comercial", prefixLocked: true, publication: published, activeVersion: { number: 2 },
+      deactivated, retirement: { state: "Pending" },
     });
 
     putFormReadInCache(client, form(7, "Visita comercial al día", published));

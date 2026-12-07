@@ -10,10 +10,14 @@ import type {
 } from "../api/types";
 import type { FormEditorItem } from "./formDraft";
 
-/** Pedido `POST /{id}/publications` cuya respuesta de red se cortó y aún no apareció al releer `GET /{id}` (§9, 175). */
+/**
+ * Pedido `POST /{id}/publications` cuya respuesta de red se cortó y aún no apareció al releer `GET /{id}` (§9, 175). Repetirlo
+ * manda el mismo cuerpo: el `contentHash` y el `reactivate` que dijo el chequeo (revisión de la E17).
+ */
 export interface UnansweredPublicationAttempt {
   readonly idempotencyKey: string;
   readonly contentHash: string;
+  readonly reactivate: boolean;
   readonly versionNumber: number;
 }
 

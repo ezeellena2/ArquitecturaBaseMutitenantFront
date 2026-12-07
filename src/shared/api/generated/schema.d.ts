@@ -15235,7 +15235,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Comprueba qué se publica en el diálogo sin escribir nada (T8 y T25): devuelve contentHash, canPublish, nextVersionNumber, issues, changes y warnings (E16): MaxOptionsPerRecipient (solo si pasa el límite) y NoOptionsForRecipients (si da cero, 157) con max y maxLabel, PeopleWithoutData con people y dataName, y NotForCustomers. Un cambio de filtro cuenta como una pregunta cambiada en changes. nextRecordNumber es la próxima respuesta, armada como displayNumber (E17), y sobre un formulario dado de baja no hay NothingToPublish: publicarlo es reactivarlo. */
+        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Comprueba qué se publica en el diálogo sin escribir nada (T8 y T25): devuelve contentHash, canPublish, nextVersionNumber, issues, changes y warnings (E16): MaxOptionsPerRecipient (solo si pasa el límite) y NoOptionsForRecipients (si da cero, 157) con max y maxLabel, PeopleWithoutData con people y dataName, y NotForCustomers. Un cambio de filtro cuenta como una pregunta cambiada en changes. nextRecordNumber es la próxima respuesta, armada como displayNumber (E17), y sobre un formulario dado de baja no hay NothingToPublish: publicarlo es reactivarlo, y reactivates lo dice. */
         post: {
             parameters: {
                 query?: never;
@@ -15329,7 +15329,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Acepta la publicación (202) con el contentHash comprobado y Idempotency-Key; la misma clave devuelve la misma publicación («Repetir el mismo intento»). Sobre un formulario dado de baja, reactiva: sella una versión nueva aunque el borrador no cambie, y sigue de baja hasta que la versión se activa (E17). */
+        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Responde 501 General.Contract.NotImplemented hasta que su tarea conecte la ruta con su servicio. Acepta la publicación (202) con el contentHash comprobado y Idempotency-Key; la misma clave devuelve la misma publicación («Repetir el mismo intento»). Sobre un formulario dado de baja, reactiva: sella una versión nueva aunque el borrador no cambie, y sigue de baja hasta que la versión se activa (E17). reactivate (ausente es false) repite el reactivates del chequeo: si no coincide con la baja, 409 General.ConcurrencyConflict antes que cualquier otra regla. */
         post: {
             parameters: {
                 query?: never;
@@ -15395,7 +15395,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Conflict; Request.InProgress; Forms.Publication.DraftChanged; Forms.Publication.InProgress; Forms.Publication.NothingToPublish */
+                /** @description Conflict; Request.InProgress; General.ConcurrencyConflict; Forms.Publication.DraftChanged; Forms.Publication.InProgress; Forms.Publication.NothingToPublish */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -37152,9 +37152,14 @@ export interface components {
             /** Format: uuid */
             catalogId?: null | string;
         };
-        /** @description Iniciar una publicación en WhatsApp con el `contentHash` que devolvió `publication-checks` (E14, §5 y T8). */
+        /**
+         * @description Iniciar una publicación en WhatsApp con el `contentHash` que devolvió `publication-checks` (E14, §5 y T8), y
+         *     `reactivate` en `true` si ese chequeo dijo `reactivates`: ausente vale `false`, y si no coincide con la baja
+         *     del formulario, 409 `General.ConcurrencyConflict` (revisión de la E17).
+         */
         CreateFormPublicationHttpRequest: {
             contentHash?: null | string;
+            reactivate?: null | boolean;
         };
         CreatePlatformTenantHttpRequest: {
             name?: null | string;
@@ -40515,7 +40520,8 @@ export interface components {
          * @description Lo que muestra el diálogo «Publicar en WhatsApp» (E14, §5 y T25): no escribe nada y devuelve el string PublicationCheckResponse.ContentHash del
          *     borrador guardado que luego exige `POST …/publications` (T8). IReadOnlyList&lt;FormPublicationWarningResponse&gt; PublicationCheckResponse.Warnings son los avisos de los filtros por
          *     destinatario (E16), que no frenan. string PublicationCheckResponse.NextRecordNumber es la próxima respuesta, armada como su número visible
-         *     (`REL-000013`): al reactivar un formulario dado de baja, la numeración sigue (E17).
+         *     (`REL-000013`): al reactivar un formulario dado de baja, la numeración sigue (E17). bool PublicationCheckResponse.Reactivates dice si publicar
+         *     esto reactiva uno dado de baja: el diálogo pasa a «Reactivar» y lo devuelve en `reactivate` al publicar (revisión de la E17).
          */
         PublicationCheckResponse: {
             contentHash: string;
@@ -40528,6 +40534,7 @@ export interface components {
             changes: components["schemas"]["FormPublicationChangeResponse"][];
             warnings: components["schemas"]["FormPublicationWarningResponse"][];
             nextRecordNumber: string;
+            reactivates: boolean;
         };
         PublicPageHttpResponse: {
             slug?: null | string;

@@ -111,6 +111,7 @@ const readyCheck: PublicationCheckResponse = {
   changes: [{ kind: "Added", fieldId: "q-obs", label: "Observaciones" }],
   warnings: [],
   nextRecordNumber: "VIS-000025",
+  reactivates: false,
 };
 
 beforeAll(async () => {
@@ -321,7 +322,9 @@ describe("PublicationBand + cierre de publicación en FormEditorPage (E14 · F5)
       expect(sentAttempts[0]?.key).toBeTruthy();
       expect(sentAttempts[1]?.key).toBe(sentAttempts[0]?.key);
       expect(sentAttempts[1]?.body.contentHash).toBe("hash-fijo-v4");
-      expect(sentAttempts[1]?.body.contentHash).toBe(sentAttempts[0]?.body.contentHash);
+      // El mismo cuerpo, también `reactivate` (revisión de la E17): la misma clave con otro cuerpo no es el mismo intento.
+      expect(sentAttempts[1]?.body).toEqual({ contentHash: "hash-fijo-v4", reactivate: false });
+      expect(sentAttempts[1]?.body).toEqual(sentAttempts[0]?.body);
       unmount();
     } finally {
       restoreNarrow();

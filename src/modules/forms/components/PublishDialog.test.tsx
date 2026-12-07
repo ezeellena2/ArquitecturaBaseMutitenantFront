@@ -7,6 +7,7 @@ import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
 import { renderWithProviders } from "@/test/utils/renderWithProviders";
 import type {
+  CreateFormPublicationRequest,
   FormCatalogResponse,
   FormDetailResponse,
   PublicationCheckResponse,
@@ -121,6 +122,7 @@ function makeCheck(extra: Partial<PublicationCheckResponse> = {}): PublicationCh
     ],
     warnings: [],
     nextRecordNumber: "VIS-000025",
+    reactivates: false,
     ...extra,
   };
 }
@@ -572,7 +574,7 @@ describe("Reactivar (E17 · F3, FRM-Reactivar-Eliminar, 131)", () => {
     server.use(
       http.post("/api/organization/forms/f-visita/publication-checks", async () => {
         await checked.opened;
-        return HttpResponse.json(makeCheck({ changes: [], nextRecordNumber: "VIS-000025" }));
+        return HttpResponse.json(makeCheck({ changes: [], nextRecordNumber: "VIS-000025", reactivates: true }));
       }),
       http.post("/api/organization/forms/f-visita/publications", async () => {
         await posted.opened;
@@ -603,6 +605,7 @@ describe("Reactivar (E17 · F3, FRM-Reactivar-Eliminar, 131)", () => {
         HttpResponse.json(makeCheck({
           canPublish: false,
           issues: [{ fieldId: "q-motivo", path: "questions.1.options.0.label", code: "WhatsApp.Flow.TextTooLong", limit: 30, length: 42 }],
+          reactivates: true,
         }))),
     );
     mountReactivate();
@@ -613,5 +616,126 @@ describe("Reactivar (E17 · F3, FRM-Reactivar-Eliminar, 131)", () => {
     const reactivate = within(dialog).getByRole("button", { name: "Reactivar con la versión 4" });
     expect(reactivate).toHaveAttribute("aria-disabled", "true");
     expect(reactivate).toHaveAccessibleDescription("Resolvé los problemas para reactivar.");
+  });
+});
+
+describe("Reactivar desde un editor abierto antes de la baja (revisión de la E17, decisión del 2026-12-07)", () => {
+  const noop = () => {};
+  const publishedAt = (bodies: CreateFormPublicationRequest[], keys: Array<string | null>) =>
+    http.post("/api/organization/forms/f-visita/publications", async ({ request }) => {
+      bodies.push((await request.json()) as CreateFormPublicationRequest);
+      keys.push(request.headers.get("Idempotency-Key"));
+      return HttpResponse.json({ publicationId: "pub-4", state: "Accepted" }, { status: 202 });
+    });
+
+  function mountDialog(form: FormDetailResponse) {
+    const view = renderWithProviders(
+      <PublishDialog
+        open
+        onOpenChange={noop}
+        form={form}
+        onJumpToQuestion={noop}
+        onJumpToTitle={noop}
+        onAccepted={noop}
+        onNetworkCut={async () => {}}
+        onReloadSaved={noop}
+        onSyncPublication={noop}
+      />,
+      { as: "business-e6-admin" },
+    );
+    return { ...view, user: userEvent.setup() };
+  }
+
+  it("con la ficha activa y el chequeo que dice que reactiva, pasa a «Reactivar «…»» con la próxima respuesta y confirmar manda reactivate: true", async () => {
+    const checked = gateOf();
+    const bodies: CreateFormPublicationRequest[] = [];
+    server.use(
+      http.post("/api/organization/forms/f-visita/publication-checks", async () => {
+        await checked.opened;
+        return HttpResponse.json(makeCheck({ changes: [], reactivates: true }));
+      }),
+      publishedAt(bodies, []),
+    );
+    const { user } = mountDialog(makeForm());
+
+    // Mientras el chequeo carga, vale lo que dice la ficha: activa.
+    expect(await screen.findByRole("dialog", { name: "Publicar la versión 4 en WhatsApp" })).toBeVisible();
+    checked.release();
+    const dialog = await screen.findByRole("dialog", { name: "Reactivar «Visita a cliente»" });
+    expect(await within(dialog).findByText("Próxima respuesta")).toBeVisible();
+    expect(within(dialog).queryByText("No hay cambios respecto de la versión publicada.")).not.toBeInTheDocument();
+
+    await user.click(within(dialog).getByRole("button", { name: "Reactivar con la versión 4" }));
+    await waitFor(() => expect(bodies).toEqual([{ contentHash: "hash-v4", reactivate: true }]));
+  });
+
+  it("con la ficha activa y el chequeo que no reactiva, dice «Publicar…» y manda reactivate: false", async () => {
+    const bodies: CreateFormPublicationRequest[] = [];
+    server.use(
+      http.post("/api/organization/forms/f-visita/publication-checks", () => HttpResponse.json(makeCheck())),
+      publishedAt(bodies, []),
+    );
+    const { user } = mountDialog(makeForm());
+
+    const dialog = await screen.findByRole("dialog", { name: "Publicar la versión 4 en WhatsApp" });
+    await within(dialog).findByText("Observaciones");
+    expect(within(dialog).queryByText("Próxima respuesta")).not.toBeInTheDocument();
+    await user.click(within(dialog).getByRole("button", { name: "Publicar versión 4" }));
+    await waitFor(() => expect(bodies).toEqual([{ contentHash: "hash-v4", reactivate: false }]));
+  });
+
+  it("un 409 General.ConcurrencyConflict al confirmar relee el chequeo y la ficha, y el diálogo queda en «Reactivar» sin cerrarse con un error", async () => {
+    let deactivated = false;
+    const current = () => (deactivated
+      ? makeForm({ deactivated: { byName: "Ana Gómez", atUtc: "2026-12-07T12:40:00Z" }, retirement: { state: "Pending" } })
+      : makeForm());
+    const bodies: CreateFormPublicationRequest[] = [];
+    const keys: Array<string | null> = [];
+    let checks = 0;
+    server.use(
+      http.get("/api/organization/forms/f-visita", () => HttpResponse.json(current())),
+      http.post("/api/organization/forms/f-visita/publication-checks", () => {
+        checks += 1;
+        return HttpResponse.json(makeCheck({ reactivates: deactivated }));
+      }),
+      http.post("/api/organization/forms/f-visita/publications", async ({ request }) => {
+        bodies.push((await request.json()) as CreateFormPublicationRequest);
+        keys.push(request.headers.get("Idempotency-Key"));
+        if (bodies.length === 1) {
+          return HttpResponse.json(
+            { status: 409, code: "General.ConcurrencyConflict", detail: "Otra persona cambió esto mientras lo editabas.", traceId: "t" },
+            { status: 409 },
+          );
+        }
+        return HttpResponse.json({ publicationId: "pub-4", state: "Accepted" }, { status: 202 });
+      }),
+    );
+
+    const { user, container } = mountForms(formPublisher, "/org/formularios/f-visita");
+    await screen.findByRole("heading", { level: 1, name: "Visita a cliente" });
+    await user.click(screen.getByRole("button", { name: "Publicar en WhatsApp" }));
+    const dialog = await screen.findByRole("dialog", { name: "Publicar la versión 4 en WhatsApp" });
+    await within(dialog).findByText("Observaciones");
+
+    // Ana lo da de baja desde la lista; Beto, con el editor abierto, confirma «Publicar».
+    deactivated = true;
+    await user.click(within(dialog).getByRole("button", { name: "Publicar versión 4" }));
+
+    const reactivating = await screen.findByRole("dialog", { name: "Reactivar «Visita a cliente»" });
+    expect(within(reactivating).getByRole("status")).toHaveTextContent(
+      "Cambió la situación del formulario. Revisá lo que se publica antes de confirmar.",
+    );
+    expect(within(reactivating).queryByRole("alert")).not.toBeInTheDocument();
+    expect(await within(reactivating).findByText("Próxima respuesta")).toBeVisible();
+    expect(checks).toBe(2);
+    // La ficha también se relee: la banda del editor dice que está de baja.
+    expect(await screen.findByText("De baja · versión 3")).toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
+
+    await user.click(within(reactivating).getByRole("button", { name: "Reactivar con la versión 4" }));
+    await waitFor(() => expect(bodies).toHaveLength(2));
+    expect(bodies).toEqual([{ contentHash: "hash-v4", reactivate: false }, { contentHash: "hash-v4", reactivate: true }]);
+    // Otro pedido, otra clave: el 409 no la guardó, pero el cuerpo cambió.
+    expect(keys[1]).not.toBe(keys[0]);
   });
 });

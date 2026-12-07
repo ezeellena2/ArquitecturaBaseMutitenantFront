@@ -708,7 +708,7 @@ describe("Formularios: el ciclo de vida en la lista (E17)", () => {
       http.get("/api/organization/forms/f-relevamiento", () => HttpResponse.json(detail)),
       http.post("/api/organization/forms/f-relevamiento/publication-checks", () => HttpResponse.json({
         contentHash: "hash-v3", canPublish: true, nextVersionNumber: 3, hasConnectedNumber: true, hasAccountWithoutFlow: false,
-        issues: [], changes: [], warnings: [], nextRecordNumber: "REL-000013",
+        issues: [], changes: [], warnings: [], nextRecordNumber: "REL-000013", reactivates: true,
       })),
     );
     const { router, user } = mountForms(formDesigner, listPath);

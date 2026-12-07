@@ -753,7 +753,7 @@ describe("El formulario dado de baja (E17 · F5)", { timeout: 20_000 }, () => {
     server.use(
       http.post("/api/organization/forms/f-visita/publication-checks", () => HttpResponse.json({
         contentHash: "hash-v3", canPublish: true, nextVersionNumber: 3, hasConnectedNumber: true, hasAccountWithoutFlow: false,
-        issues: [], changes: [], warnings: [], nextRecordNumber: "VIS-000013",
+        issues: [], changes: [], warnings: [], nextRecordNumber: "VIS-000013", reactivates: true,
       })),
     );
     const { router } = mountForms(formDesigner, "/org/formularios/f-visita?reactivate=1");

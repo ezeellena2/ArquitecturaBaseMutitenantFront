@@ -11,13 +11,14 @@ function listChanged(queryClient: QueryClient): void {
 
 /**
  * Una relectura de fondo sobre la ficha de la caché. Con la misma versión, la ficha entera, con la publicación al día. Con
- * otra, solo lo que no depende del borrador: la publicación, la versión activa, el bloqueo del prefijo y lo que la persona
- * puede hacer. Esa relectura pudo salir antes de un guardado propio, y la versión no dice cuál de las dos es más nueva.
+ * otra, solo lo que no depende del borrador: la publicación, la versión activa, el bloqueo del prefijo, la baja y el retiro
+ * de sus Flows (E17: dar de baja no cambia la versión del borrador) y lo que la persona puede hacer. Esa relectura pudo
+ * salir antes de un guardado propio, y la versión no dice cuál de las dos es más nueva.
  */
 function withRead(cached: FormDetailResponse | undefined, read: FormDetailResponse): FormDetailResponse {
   if (!cached || cached.version === read.version) return read;
-  const { prefixLocked, activeVersion, publication, canManage, canPublish, hasConnectedNumber } = read;
-  return { ...cached, prefixLocked, activeVersion, publication, canManage, canPublish, hasConnectedNumber };
+  const { prefixLocked, activeVersion, publication, deactivated, retirement, canManage, canPublish, hasConnectedNumber } = read;
+  return { ...cached, prefixLocked, activeVersion, publication, deactivated, retirement, canManage, canPublish, hasConnectedNumber };
 }
 
 /** La ficha que eligió la persona («Ver lo nuevo», «Usar lo guardado», «Conservar mis cambios») reemplaza a la de la caché. */

@@ -37,6 +37,7 @@ import {
 } from "./forms";
 import type {
   CopyFormRequest,
+  CreateFormPublicationRequest,
   FormCopyProposalResponse,
   FormDeactivatedResponse,
   FormDeactivationResponse,
@@ -191,7 +192,15 @@ const publicationCheckSchema = z.strictObject({
     dataName: z.string().nullable().optional(),
   })),
   nextRecordNumber: z.string(),
+  /** Si publicar esto reactiva uno dado de baja (revisión de la E17): el diálogo pasa a «Reactivar» y lo devuelve al publicar. */
+  reactivates: z.boolean(),
 }) satisfies z.ZodType<PublicationCheckResponse>;
+
+/** `reactivate` repite el `reactivates` del chequeo; ausente vale `false`, y si no coincide con la baja, 409. */
+const createPublicationRequestSchema = z.strictObject({
+  contentHash: z.string().nullable().optional(),
+  reactivate: z.boolean().nullable().optional(),
+}) satisfies z.ZodType<CreateFormPublicationRequest>;
 
 const lifecycleSchema = z.strictObject({
   openSends: z.number().int().nonnegative(),
@@ -219,6 +228,7 @@ const componentSchemas: ReadonlyArray<readonly [string, z.ZodObject]> = [
   ["FormDeactivatedResponse", deactivatedSchema],
   ["FormRetirementResponse", retirementSchema],
   ["PublicationCheckResponse", publicationCheckSchema],
+  ["CreateFormPublicationHttpRequest", createPublicationRequestSchema],
   ["FormLifecycleResponse", lifecycleSchema],
   ["FormDeactivationResponse", deactivationSchema],
   ["FormCopyProposalResponse", copyProposalSchema],
@@ -373,7 +383,7 @@ describe("Contrato HTTP y cliente de Formularios (E14 · F1, E17 · F1)", () => 
         calls.push({ method: request.method, path: new URL(request.url).pathname, idem: request.headers.get("Idempotency-Key") });
         return HttpResponse.json({
           contentHash: "abc123", canPublish: true, nextVersionNumber: 1, hasConnectedNumber: true, hasAccountWithoutFlow: false,
-          issues: [], changes: [], warnings: [], nextRecordNumber: "VIS-000025",
+          issues: [], changes: [], warnings: [], nextRecordNumber: "VIS-000025", reactivates: true,
         });
       }),
       http.post(`${base}/f-1/publications`, async ({ request }) => {
@@ -413,7 +423,7 @@ describe("Contrato HTTP y cliente de Formularios (E14 · F1, E17 · F1)", () => 
     );
 
     const check = await checkFormPublication("f-1");
-    await createFormPublication("f-1", { contentHash: "abc123" }, "idem-pub-1");
+    await createFormPublication("f-1", { contentHash: "abc123", reactivate: check.reactivates }, "idem-pub-1");
     await fetchFormPublication("f-1", "p-1");
     await refreshFormPublication("f-1", "p-1");
     await resolveFormPublication("f-1", "p-1", { outcome: "Published" });
@@ -423,7 +433,7 @@ describe("Contrato HTTP y cliente de Formularios (E14 · F1, E17 · F1)", () => 
 
     expect(calls).toEqual([
       { method: "POST", path: `${base}/f-1/publication-checks`, idem: null },
-      { method: "POST", path: `${base}/f-1/publications`, idem: "idem-pub-1", body: { contentHash: "abc123" } },
+      { method: "POST", path: `${base}/f-1/publications`, idem: "idem-pub-1", body: { contentHash: "abc123", reactivate: true } },
       { method: "GET", path: `${base}/f-1/publications/p-1`, idem: null },
       { method: "POST", path: `${base}/f-1/publications/p-1/check`, idem: null },
       { method: "POST", path: `${base}/f-1/publications/p-1/resolution`, idem: null, body: { outcome: "Published" } },

@@ -1,10 +1,10 @@
-import { useQueries, useQuery } from "@tanstack/react-query";
+import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CircleAlert, Info } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import { ApiError } from "@/shared/api/ApiError";
-import { apiErrorMessage } from "@/shared/api/errorMessage";
+import { apiErrorMessage, isConcurrencyConflict } from "@/shared/api/errorMessage";
 import { retryWhileInProgress } from "@/shared/api/useIdempotentMutation";
 import { useFormat } from "@/shared/format/useFormat";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
@@ -48,6 +48,7 @@ export interface PublishDialogProps {
   }) => void;
   readonly onNetworkCut: (attempt: UnansweredPublicationAttempt) => Promise<void>;
   readonly onReloadSaved: (fresh: FormDetailResponse) => void;
+  /** Una relectura de fondo de la ficha, sin tocar el borrador: la publicación en curso o la baja que el editor no sabía. */
   readonly onSyncPublication: (fresh: FormDetailResponse) => void;
 }
 
@@ -115,8 +116,10 @@ function PublishDialogSession({
   const warningsHeadingId = useId();
   const whatHeadingId = useId();
 
+  const queryClient = useQueryClient();
   const lifetimeRef = useRef<AbortController | null>(null);
-  const keyByHashRef = useRef<{ hash: string; key: string } | null>(null);
+  // La clave vale para un mismo cuerpo: el mismo `contentHash` y el mismo `reactivate`.
+  const keyByBodyRef = useRef<{ hash: string; reactivate: boolean; key: string } | null>(null);
 
   const [submitting, setSubmittingState] = useState(false);
   const setSubmitting = (next: boolean) => {
@@ -126,6 +129,8 @@ function PublishDialogSession({
   const [submitFailure, setSubmitFailure] = useState<unknown>(null);
   const [overrideIssues, setOverrideIssues] = useState<readonly FormPublicationIssueResponse[] | null>(null);
   const [raceView, setRaceView] = useState<PublishRaceView | null>(null);
+  // El servidor dijo que publicar reactiva, o ya no, al revés de lo que mostraba el diálogo: se releyó y se avisa arriba.
+  const [situationChanged, setSituationChanged] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -133,8 +138,9 @@ function PublishDialogSession({
     return () => controller.abort();
   }, []);
 
+  const checkQueryKey = [...formsDefinitionsQueryRoot, "detail", form.id, "publication-check"] as const;
   const checkQuery = useQuery({
-    queryKey: [...formsDefinitionsQueryRoot, "detail", form.id, "publication-check"] as const,
+    queryKey: checkQueryKey,
     queryFn: ({ signal }) => checkFormPublication(form.id, signal),
     staleTime: 0,
     gcTime: 0,
@@ -178,8 +184,9 @@ function PublishDialogSession({
       : (check?.nextVersionNumber ?? (form.activeVersion?.number ?? 0) + 1);
   const formattedVersion = format.formatInteger(versionNumber);
   // Publicar un dado de baja es reactivarlo (E17, 131): «Reactivar «…»», con la próxima respuesta, porque la numeración
-  // sigue, y sin «No hay cambios»: los Flows viejos no se recuperan.
-  const reactivating = form.deactivated != null;
+  // sigue, y sin «No hay cambios»: los Flows viejos no se recuperan. Lo dice el chequeo (`reactivates`), no la ficha del
+  // editor, que pudo abrirse antes de la baja (revisión de la E17); la ficha vale solo mientras el chequeo carga.
+  const reactivating = check ? check.reactivates : form.deactivated != null;
   const dialogTitle = reactivating
     ? t("forms:publishDialog.reactivate.title", { name: form.name })
     : phone
@@ -306,22 +313,31 @@ function PublishDialogSession({
     const signal = lifetimeRef.current?.signal;
     if (!signal || signal.aborted) return;
 
-    if (!keyByHashRef.current || keyByHashRef.current.hash !== check.contentHash) {
-      keyByHashRef.current = { hash: check.contentHash, key: globalThis.crypto.randomUUID() };
+    // `reactivate` repite lo que mostró el diálogo: si no coincide con la baja, el servidor responde 409 y no publica.
+    const reactivate = check.reactivates;
+    const sameBody = keyByBodyRef.current?.hash === check.contentHash && keyByBodyRef.current.reactivate === reactivate;
+    if (!keyByBodyRef.current || !sameBody) {
+      keyByBodyRef.current = { hash: check.contentHash, reactivate, key: globalThis.crypto.randomUUID() };
     }
-    const idempotencyKey = keyByHashRef.current.key;
+    const idempotencyKey = keyByBodyRef.current.key;
     const attempt: UnansweredPublicationAttempt = {
       idempotencyKey,
       contentHash: check.contentHash,
+      reactivate,
       versionNumber: check.nextVersionNumber,
     };
 
     setSubmitting(true);
     setSubmitFailure(null);
+    setSituationChanged(false);
 
     try {
       const accepted = await retryWhileInProgress(
-        () => createFormPublication(form.id, { contentHash: attempt.contentHash }, attempt.idempotencyKey),
+        () => createFormPublication(
+          form.id,
+          { contentHash: attempt.contentHash, reactivate: attempt.reactivate },
+          attempt.idempotencyKey,
+        ),
         signal,
       );
       if (signal.aborted) return;
@@ -341,7 +357,24 @@ function PublishDialogSession({
 
       // Un 4xx definitivo renueva la clave por si se vuelve a intentar; red y 5xx conservan la misma.
       if (caught instanceof ApiError && caught.status >= 400 && caught.status < 500 && caught.status !== 429) {
-        keyByHashRef.current = null;
+        keyByBodyRef.current = null;
+      }
+
+      // Otra persona lo dio de baja, o lo reactivó, después de abrir el editor (409 `General.ConcurrencyConflict`, revisión
+      // de la E17): no se publicó nada. Se vuelven a leer el chequeo, que dice si publicar reactiva, y la ficha, para que la
+      // banda del editor diga lo mismo, y el diálogo sigue abierto con el estado nuevo, sin repetir el pedido.
+      if (isConcurrencyConflict(caught)) {
+        setOverrideIssues(null);
+        setSituationChanged(true);
+        void queryClient.resetQueries({ queryKey: checkQueryKey, exact: true });
+        setSubmitting(false);
+        try {
+          const fresh = await fetchForm(form.id, signal);
+          if (!signal.aborted) onSyncPublication(fresh);
+        } catch {
+          // Si no se puede releer la ficha, el chequeo nuevo igual dice si publicar reactiva.
+        }
+        return;
       }
 
       if (caught instanceof ApiError && caught.code === "Forms.Publication.DraftChanged") {
@@ -495,6 +528,12 @@ function PublishDialogSession({
         <DialogTitle>{dialogTitle}</DialogTitle>
       </DialogHeader>
       <DialogBody className="flex flex-col gap-3.5 text-[0.8125rem]">
+        {situationChanged ? (
+          <Banner tone="warning" role="status">
+            {t("forms:publishDialog.situationChanged")}
+          </Banner>
+        ) : null}
+
         {submitFailure !== null ? (
           <Banner tone="danger" role="alert">
             {apiErrorMessage(submitFailure, t)}
