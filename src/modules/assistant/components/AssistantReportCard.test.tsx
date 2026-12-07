@@ -44,10 +44,15 @@ const ready = (overrides: Partial<AssistantReportResponse> = {}): AssistantRepor
 
 function mount(respond: () => Response | Promise<Response>) {
   server.use(http.get(path, respond));
-  return renderWithProviders(<main><AssistantReportCard report={{ id: "r-1", dataset: "whatsapp_chats", version: 1 }} scope={scope} /></main>, { as: "business-admin" });
+  return renderWithProviders(<main><AssistantReportCard report={{ id: "r-1", dataset: "whatsapp_chats", version: 1, title }} scope={scope} /></main>, { as: "business-admin" });
 }
 
-const card = () => screen.findByRole("group", { name: `Reporte: ${title}` });
+// El nombre ya está mientras carga (viaja con el mensaje): la tarjeta leída es la que dejó de decir «Cargando el reporte…».
+const card = async () => {
+  const found = await screen.findByRole("group", { name: `Reporte: ${title}` });
+  await waitFor(() => expect(within(found).queryByText("Cargando el reporte…")).not.toBeInTheDocument());
+  return found;
+};
 
 afterEach(() => {
   resetHttpClient();
@@ -59,7 +64,7 @@ afterEach(() => {
 describe("AssistantReportCard", () => {
   it("mientras lee el reporte dice «Cargando el reporte…» sin botones", async () => {
     mount(async () => { await delay("infinite"); return HttpResponse.json(ready()); });
-    const found = await screen.findByRole("group", { name: "Reporte" });
+    const found = await screen.findByRole("group", { name: `Reporte: ${title}` });
     expect(within(found).getByText("Cargando el reporte…")).toBeInTheDocument();
     expect(within(found).queryByRole("button")).toBeNull();
     // Como el tablero: el texto va precedido del indicador que gira, oculto al lector de pantalla.
@@ -134,7 +139,7 @@ describe("AssistantReportCard", () => {
     try {
       let calls = 0;
       mount(() => { calls += 1; return HttpResponse.json(ready()); });
-      const found = await screen.findByRole("group", { name: "Reporte" });
+      const found = await screen.findByRole("group", { name: `Reporte: ${title}` });
       expect(within(found).getByText("Cargando el reporte…")).toBeInTheDocument();
       await new Promise((resolve) => setTimeout(resolve, 30));
       expect(calls).toBe(0);
@@ -148,14 +153,14 @@ describe("AssistantReportCard", () => {
 
   it("sin el dataset tampoco hay título: queda «Reporte» con el motivo común", async () => {
     mount(() => HttpResponse.json(ready({ title: null, columns: [], rows: [], totalRows: 0, unavailable: "dataset" })));
-    const found = await screen.findByRole("group", { name: "Reporte" });
+    const found = await screen.findByRole("group", { name: `Reporte: ${title}` });
     await within(found).findByText("Estos datos ya no se pueden consultar.");
   });
 
   it("si la lectura falla lo dice ahí, y «Reintentar» la vuelve a pedir", async () => {
     let calls = 0;
     mount(() => (++calls === 1 ? HttpResponse.json({ code: "General.Unexpected" }, { status: 500 }) : HttpResponse.json(ready())));
-    const found = await screen.findByRole("group", { name: "Reporte" });
+    const found = await screen.findByRole("group", { name: `Reporte: ${title}` });
     expect(await within(found).findByRole("alert")).toHaveTextContent("No se pudo cargar el reporte.");
     await userEvent.click(within(found).getByRole("button", { name: "Reintentar" }));
     expect(await card()).toBeInTheDocument();
@@ -164,7 +169,7 @@ describe("AssistantReportCard", () => {
 
   it("el error de la lectura se dice una sola vez, en la tarjeta: sin el aviso emergente genérico", async () => {
     mount(() => HttpResponse.json({ code: "General.Unexpected", traceId: "00-abc-01" }, { status: 500 }));
-    const found = await screen.findByRole("group", { name: "Reporte" });
+    const found = await screen.findByRole("group", { name: `Reporte: ${title}` });
     expect(await within(found).findByRole("alert")).toHaveTextContent("No se pudo cargar el reporte.");
     expect(toastError).not.toHaveBeenCalled();
     expect(toastErrorWithCode).not.toHaveBeenCalled();
@@ -175,7 +180,7 @@ describe("AssistantReportCard", () => {
     try {
       let calls = 0;
       mount(() => (++calls === 1 ? HttpResponse.json({ code: "General.Unexpected" }, { status: 500 }) : HttpResponse.json(ready())));
-      const failed = await screen.findByRole("group", { name: "Reporte" });
+      const failed = await screen.findByRole("group", { name: `Reporte: ${title}` });
       await within(failed).findByRole("alert");
       const retry = within(failed).getByRole("button", { name: "Reintentar" });
       expect(retry).toHaveClass("w-full");

@@ -119,15 +119,19 @@ export function AssistantReportCard({ report: summary, scope }: { report: Assist
 
   const name = t("reportCard.name");
   const report = query.data;
+  // El nombre viaja con el mensaje: la tarjeta lo dice también mientras carga o si falla la lectura.
+  const subject = summary.title ?? undefined;
   if (!report) {
     if (query.isError) {
-      return <ActionCardFrame name={name} phone={phone} footer={<span className={cn("flex gap-2", phone ? "flex-col items-stretch" : "items-center")}>
-        <span role="alert" className="min-w-0 flex-1 text-[var(--peligro-tx)]">{t("reportCard.failed")}</span>
+      return <ActionCardFrame name={name} subject={subject} phone={phone} footer={<span className={cn("flex gap-2", phone ? "flex-col items-stretch" : "items-center")}>
+        <span role="alert" className="inline-flex min-w-0 flex-1 items-center gap-1.5 text-[var(--peligro-tx)]">
+          <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-[var(--peligro-tx)]" />{t("reportCard.failed")}
+        </span>
         <Button type="button" variant="outline" size={phone ? "lg" : "sm"} className={phone ? "w-full" : buttonClass} pending={query.isFetching}
           onClick={() => void query.refetch()}>{t("retry")}</Button>
       </span>} />;
     }
-    return <ActionCardFrame name={name} phone={phone}
+    return <ActionCardFrame name={name} subject={subject} phone={phone}
       body={<div ref={frame} aria-hidden="true" className="flex flex-col gap-2 border-b border-[var(--borde)] p-3 [&>span]:block [&>span]:h-2.5 [&>span]:rounded-[0.1875rem] [&>span]:bg-[var(--s3)]">
         <span /><span className="w-[86%]" /><span className="w-[72%]" /><span className="w-[80%]" />
       </div>}

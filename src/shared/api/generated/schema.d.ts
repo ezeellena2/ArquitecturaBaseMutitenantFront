@@ -36362,13 +36362,17 @@ export interface components {
             version: number;
             state: components["schemas"]["AssistantProposalState"];
         };
-        /** @description Lo que el mensaje del historial y del SSE dice de su reporte; lo demás lo calcula el GET del reporte. */
+        /**
+         * @description Lo que el mensaje del historial y del SSE dice de su reporte, con su nombre para que la tarjeta lo muestre mientras carga o si
+         *     falla la lectura (sin el dataset, `null`); lo demás lo calcula el GET del reporte.
+         */
         AssistantMessageReportResponse: {
             /** Format: uuid */
             id: string;
             dataset: string;
             /** Format: int32 */
             version: number;
+            title?: null | string;
         };
         /**
          * @description Un mensaje del historial y del SSE; `Proposal` es la propuesta del turno, si la hay (ADR 0068 §8), y `Report`, su
