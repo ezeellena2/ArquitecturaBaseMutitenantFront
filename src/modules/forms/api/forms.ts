@@ -141,6 +141,19 @@ export function fetchFormLifecycle(id: string, signal?: AbortSignal): Promise<Fo
   return api.get(`${formPath(id)}/lifecycle`, { signal });
 }
 
+/** `lifecycle` como lo leen sus diálogos y la ⓘ de un dado de baja: al abrirlos y nunca de la caché, sin reintentos (E17). */
+export function formLifecycleQuery(id: string) {
+  return {
+    queryKey: formLifecycleQueryKey(id),
+    queryFn: ({ signal }: { signal: AbortSignal }) => fetchFormLifecycle(id, signal),
+    staleTime: 0,
+    gcTime: 0,
+    retry: false,
+    refetchOnWindowFocus: false,
+    meta: { silent: true },
+  };
+}
+
 /** «Dar de baja» (E17): sin cuerpo, versión ni `Idempotency-Key`; dos a la vez dan `Forms.Definition.AlreadyDeactivated`. */
 export function deactivateForm(id: string): Promise<FormDeactivationResponse> {
   return api.post(`${formPath(id)}/deactivation`);

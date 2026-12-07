@@ -6,6 +6,7 @@ import { useNavigate } from "react-router";
 import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage, isNotFoundError, isPermissionLossError } from "@/shared/api/errorMessage";
 import { validationConstraints } from "@/shared/api/generated/validation";
+import { invalidateOfferedForms } from "@/shared/api/resourceOptions";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import { Button } from "@/shared/ui/button";
@@ -194,6 +195,7 @@ export function CopyFormDialog({ form, onClose, returnFocusTo }: {
     }
     void queryClient.invalidateQueries({ queryKey: [...formsDefinitionsQueryRoot, "list"] });
     void queryClient.invalidateQueries({ queryKey: formFilterCountsQueryKey });
+    void invalidateOfferedForms(queryClient);
     onClose();
     void navigate(formTabPath(createdId, "design"));
   };

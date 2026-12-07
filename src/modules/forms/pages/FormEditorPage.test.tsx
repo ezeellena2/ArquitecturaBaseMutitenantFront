@@ -6,7 +6,8 @@ import { server } from "@/test/mocks/server";
 import { choose } from "@/test/picker";
 import { asPhone } from "@/test/utils/phone";
 import { formQueryKey } from "../api/forms";
-import type { CreateFormRequest, FormDetailResponse, UpdateFormDraftRequest } from "../api/types";
+import { offeredFormsQueryPart } from "@/shared/api/resourceOptions";
+import type { CreateFormRequest, FormDetailResponse, FormLifecycleResponse, UpdateFormDraftRequest } from "../api/types";
 import { formLimits } from "../lib/formLimits";
 import { formsMember, mountForms } from "../test/support";
 
@@ -586,5 +587,191 @@ describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
     await withoutCatalogPerm.user.click(screen.getByRole("button", { name: /^Tipo de respuesta/ }));
     expect(screen.getByRole("option", { name: /Elegir de un catálogo/ })).toHaveAttribute("aria-disabled", "true");
     withoutCatalogPerm.unmount();
+  });
+});
+
+describe("El formulario dado de baja (E17 · F5)", { timeout: 20_000 }, () => {
+  const details = "Quién lo dio de baja, cuándo y qué pasa en WhatsApp";
+  const offeredKey = ["whatsapp", "chats", "internal", offeredFormsQueryPart, "c-tomas", {}] as const;
+
+  function deactivatedForm(extra: Partial<FormDetailResponse> = {}): FormDetailResponse {
+    return makeForm({
+      prefixLocked: true,
+      activeVersion: { id: "v2", number: 2, publishedAtUtc: "2026-09-20T12:00:00Z" },
+      deactivated: { byName: "Ana Gómez", atUtc: "2026-10-09T13:12:00Z" },
+      retirement: { state: "Pending" },
+      ...extra,
+    });
+  }
+
+  function serveDeactivated(form: () => FormDetailResponse, lifecycle: () => FormLifecycleResponse = () => ({ openSends: 0, recordCount: 0 })) {
+    const lifecycleReads: string[] = [];
+    server.use(
+      http.get("/api/organization/forms/f-visita", () => HttpResponse.json(form())),
+      http.get("/api/organization/forms/f-visita/lifecycle", ({ request }) => {
+        lifecycleReads.push(request.url);
+        return HttpResponse.json(lifecycle());
+      }),
+    );
+    return lifecycleReads;
+  }
+
+  async function openDetails(user: ReturnType<typeof mountForms>["user"], name: string) {
+    await user.click(await screen.findByRole("button", { name: details }));
+    return screen.findByRole("dialog", { name });
+  }
+
+  it("dice «De baja · versión 2» con su ⓘ: quién y cuándo en una frase y lo que pasa en WhatsApp, en sus cuatro estados (175)", async () => {
+    let form = deactivatedForm();
+    let lifecycle: FormLifecycleResponse = { openSends: 2, lastExpiresAtUtc: "2026-10-10T21:40:00Z", recordCount: 12, retirement: { state: "Pending" } };
+    const reads = serveDeactivated(() => form, () => lifecycle);
+
+    // Pendiente, con envíos abiertos: los lee al abrir la ⓘ y dice cuándo vence el último.
+    const pending = mountForms(formDesigner, "/org/formularios/f-visita");
+    expect(await screen.findByText("De baja · versión 2")).toBeVisible();
+    expect(reads).toHaveLength(0);
+    const dialog = await openDetails(pending.user, "Visita a cliente · dado de baja");
+    expect(within(dialog).getByText("Lo dio de baja Ana Gómez el 09/10/2026, 10:12.")).toBeVisible();
+    expect(within(dialog).getByRole("heading", { name: "En WhatsApp" })).toBeVisible();
+    expect(await within(dialog).findByText("Se deprecan cuando venzan los 2 envíos abiertos. El último vence el 10/10/2026 a las 18:40.")).toBeVisible();
+    expect(await axe(pending.container)).toHaveNoViolations();
+    // La × es la del teléfono; en la compu se cierra con «Cerrar», abajo.
+    await pending.user.click(within(dialog).getAllByRole("button", { name: "Cerrar" }).at(-1)!);
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    pending.unmount();
+
+    // Pendiente, sin envíos abiertos: el texto de «Dar de baja».
+    lifecycle = { openSends: 0, lastExpiresAtUtc: null, recordCount: 12, retirement: { state: "Pending" } };
+    const now = mountForms(formDesigner, "/org/formularios/f-visita");
+    const nowDialog = await openDetails(now.user, "Visita a cliente · dado de baja");
+    expect(await within(nowDialog).findByText("No hay envíos abiertos: se deprecan ahora sus Flows.")).toBeVisible();
+    now.unmount();
+
+    // Ya deprecados: la fecha, sin leer los envíos.
+    form = deactivatedForm({ retirement: { state: "Deprecated", deprecatedAtUtc: "2026-10-12T21:45:00Z" } });
+    const before = reads.length;
+    const deprecated = mountForms(formDesigner, "/org/formularios/f-visita");
+    const deprecatedDialog = await openDetails(deprecated.user, "Visita a cliente · dado de baja");
+    expect(within(deprecatedDialog).getByText("Deprecados el 12/10/2026, 18:45.")).toBeVisible();
+    expect(reads).toHaveLength(before);
+    deprecated.unmount();
+
+    // Sin confirmar y «No se pudo»: van al lado, con su ⓘ de ayuda, sin la ⓘ que abre el detalle.
+    for (const [state, label, help] of [
+      ["Uncertain", "Sin confirmar en WhatsApp", "Lo seguimos consultando, sin pedirlo de nuevo."],
+      ["NeedsAttention", "No se pudo deprecar en WhatsApp", "WhatsApp lo rechazó después de cuatro intentos. No frena nada del formulario."],
+    ] as const) {
+      form = deactivatedForm({ retirement: { state } });
+      const mounted = mountForms(formDesigner, "/org/formularios/f-visita");
+      expect(await screen.findByText(label)).toBeVisible();
+      expect(screen.getByText("De baja · versión 2")).toBeVisible();
+      expect(screen.getByRole("img", { name: help })).toBeVisible();
+      expect(screen.queryByRole("button", { name: details })).not.toBeInTheDocument();
+      mounted.unmount();
+    }
+  });
+
+  it("«Reactivar» va en el lugar de «Publicar», sin la vista oficial; el ⋮ lleva Copiar y Borrar, apagado con respuestas, y se edita y se guarda como siempre", async () => {
+    const puts: UpdateFormDraftRequest[] = [];
+    serveDeactivated(() => deactivatedForm({ hasRecords: true }));
+    server.use(
+      http.put("/api/organization/forms/f-visita/draft", async ({ request }) => {
+        const body = (await request.json()) as UpdateFormDraftRequest;
+        puts.push(body);
+        return HttpResponse.json({ version: 4, questions: makeForm().questions, titles: makeForm().titles });
+      }),
+    );
+
+    const { user, container } = mountForms(formDesigner, "/org/formularios/f-visita");
+    const reactivate = await screen.findByRole("button", { name: "Reactivar" });
+    expect(reactivate).not.toHaveAttribute("aria-disabled");
+    expect(screen.queryByRole("button", { name: "Publicar en WhatsApp" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Ver vista oficial" })).not.toBeInTheDocument();
+
+    screen.getByRole("button", { name: "Acciones de Visita a cliente" }).focus();
+    await user.keyboard("{Enter}");
+    const menu = await screen.findByRole("menu");
+    expect(within(menu).getAllByRole("menuitem")).toHaveLength(2);
+    expect(within(menu).getByRole("menuitem", { name: "Copiar" })).not.toHaveAttribute("aria-disabled");
+    expect(within(menu).getByRole("menuitem", { name: "Borrar" })).toHaveAttribute("aria-disabled", "true");
+    expect(within(menu).getByRole("menuitem", { name: "Borrar" })).toHaveAccessibleDescription("Tiene respuestas y no se puede borrar.");
+    await user.keyboard("{Escape}");
+
+    // Editar apaga «Reactivar» con su motivo; guardar lo vuelve a prender.
+    const name = screen.getByRole("textbox", { name: /^Nombre/ });
+    await user.clear(name);
+    await user.type(name, "Visita a cliente 2");
+    expect(screen.getByRole("button", { name: "Reactivar" })).toHaveAttribute("aria-disabled", "true");
+    expect(screen.getByRole("button", { name: "Reactivar" })).toHaveAccessibleDescription("Primero guardá los cambios.");
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(puts).toHaveLength(1));
+    expect(puts[0]).toMatchObject({ name: "Visita a cliente 2" });
+    await waitFor(() => expect(screen.getByRole("button", { name: "Reactivar" })).not.toHaveAttribute("aria-disabled"));
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("en el teléfono la ⓘ de la barra abre «De baja» con el nombre y la versión, y el ⋮ lleva Reactivar, Copiar y Borrar, que dice su motivo con un toque (211)", async () => {
+    serveDeactivated(() => deactivatedForm({ hasRecords: true, retirement: { state: "Deprecated", deprecatedAtUtc: "2026-10-12T21:45:00Z" } }));
+    const restore = asPhone();
+    try {
+      const { user, container } = mountForms(formDesigner, "/org/formularios/f-visita");
+      expect(await screen.findByText("De baja · versión 2")).toBeVisible();
+      expect(screen.queryByRole("button", { name: "Así lo ve quien lo recibe" })).not.toBeInTheDocument();
+      const dialog = await openDetails(user, "De baja");
+      expect(within(dialog).getByText("Visita a cliente · versión 2")).toBeVisible();
+      expect(within(dialog).getByText("Deprecados el 12/10/2026, 18:45.")).toBeVisible();
+      await user.keyboard("{Escape}");
+      await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+
+      await user.click(screen.getByRole("button", { name: "Acciones de Visita a cliente" }));
+      const sheet = await screen.findByRole("dialog", { name: "Visita a cliente" });
+      expect(within(sheet).getAllByRole("menuitem")).toHaveLength(3);
+      expect(within(sheet).getByRole("menuitem", { name: "Reactivar" })).not.toHaveAttribute("aria-disabled");
+      expect(within(sheet).getByRole("menuitem", { name: "Copiar" })).not.toHaveAttribute("aria-disabled");
+      const remove = within(sheet).getByRole("menuitem", { name: "Borrar" });
+      expect(remove).toHaveAttribute("aria-disabled", "true");
+      await user.click(remove);
+      expect(await screen.findByRole("tooltip")).toHaveTextContent("Tiene respuestas y no se puede borrar.");
+      expect(await axe(container)).toHaveNoViolations();
+    } finally {
+      restore();
+    }
+  });
+
+  it("«Reactivar» del ⋮ de la lista llega con ?reactivate=1 y abre acá su diálogo, una sola vez (131)", async () => {
+    serveDeactivated(() => deactivatedForm());
+    server.use(
+      http.post("/api/organization/forms/f-visita/publication-checks", () => HttpResponse.json({
+        contentHash: "hash-v3", canPublish: true, nextVersionNumber: 3, hasConnectedNumber: true, hasAccountWithoutFlow: false,
+        issues: [], changes: [], warnings: [], nextRecordNumber: "VIS-000013",
+      })),
+    );
+    const { router } = mountForms(formDesigner, "/org/formularios/f-visita?reactivate=1");
+    expect(await screen.findByRole("dialog", { name: "Reactivar «Visita a cliente»" })).toBeVisible();
+    await waitFor(() => expect(router.state.location.search).toBe(""));
+  });
+
+  it("borrar desde el ⋮ vuelve a la lista sin preguntar y vuelve a leer los formularios que ofrece «Enviar formulario» (lección 3)", async () => {
+    serveDeactivated(() => deactivatedForm(), () => ({ openSends: 0, recordCount: 0, retirement: { state: "Pending" } }));
+    let deleted = false;
+    server.use(
+      http.delete("/api/organization/forms/f-visita", () => {
+        deleted = true;
+        return new HttpResponse(null, { status: 204 });
+      }),
+      http.get("/api/organization/forms", () => HttpResponse.json({ items: [], page: 1, pageSize: 20, totalCount: 0, totalPages: 1, hasPrevious: false, hasNext: false })),
+    );
+
+    const { user, client, router } = mountForms(formDesigner, "/org/formularios/f-visita");
+    client.setQueryData(offeredKey, { forms: [] });
+    (await screen.findByRole("button", { name: "Acciones de Visita a cliente" })).focus();
+    await user.keyboard("{Enter}");
+    await user.click(await screen.findByRole("menuitem", { name: "Borrar" }));
+    const confirm = await screen.findByRole("dialog", { name: "¿Borrar «Visita a cliente»?" });
+    await waitFor(() => expect(within(confirm).getByRole("button", { name: "Borrar" })).not.toHaveAttribute("aria-disabled"));
+    await user.click(within(confirm).getByRole("button", { name: "Borrar" }));
+    await waitFor(() => expect(router.state.location.pathname).toBe("/org/formularios"));
+    expect(deleted).toBe(true);
+    expect(client.getQueryState(offeredKey)?.isInvalidated).toBe(true);
   });
 });

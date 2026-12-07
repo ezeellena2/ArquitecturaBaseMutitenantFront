@@ -704,7 +704,13 @@ describe("Formularios: el ciclo de vida en la lista (E17)", () => {
       publication: { state: "Publishing", versionNumber: 3 },
     });
     serve(() => [...lifecycleFixture, reactivating]);
-    server.use(http.get("/api/organization/forms/f-relevamiento", () => HttpResponse.json(detail)));
+    server.use(
+      http.get("/api/organization/forms/f-relevamiento", () => HttpResponse.json(detail)),
+      http.post("/api/organization/forms/f-relevamiento/publication-checks", () => HttpResponse.json({
+        contentHash: "hash-v3", canPublish: true, nextVersionNumber: 3, hasConnectedNumber: true, hasAccountWithoutFlow: false,
+        issues: [], changes: [], warnings: [], nextRecordNumber: "REL-000013",
+      })),
+    );
     const { router, user } = mountForms(formDesigner, listPath);
     await screen.findByRole("link", { name: "Relevamiento de obra" });
 
@@ -722,8 +728,10 @@ describe("Formularios: el ciclo de vida en la lista (E17)", () => {
     await openRowMenu(user, "Relevamiento de obra");
     await user.click(screen.getByRole("menuitem", { name: "Reactivar" }));
     await waitFor(() => expect(router.state.location.pathname).toBe(`${listPath}/f-relevamiento`));
-    expect(router.state.location.search).toBe("?reactivate=1");
-    expect(await screen.findByRole("textbox", { name: /^Nombre/ })).toHaveValue("Relevamiento de obra");
+    // El editor abre ahí «Reactivar «…»» (E17 · F5) y saca el pedido de la dirección, para que volver no lo repita.
+    expect(await screen.findByRole("dialog", { name: "Reactivar «Relevamiento de obra»" })).toBeVisible();
+    await waitFor(() => expect(router.state.location.search).toBe(""));
+    expect(screen.getByRole("textbox", { name: /^Nombre/, hidden: true })).toHaveValue("Relevamiento de obra");
   });
 
   it("en el teléfono el ⋮ de la tarjeta abre la hoja: Borrar apagado, sin texto debajo, dice su motivo con un toque (211)", async () => {

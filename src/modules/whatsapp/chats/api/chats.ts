@@ -1,6 +1,6 @@
 import { api } from "@/shared/api/httpClient";
 import type { PageSize } from "@/shared/api/pageSizes";
-import type { ResourceOptions } from "@/shared/api/resourceOptions";
+import { offeredFormsQueryPart, type ResourceOptions } from "@/shared/api/resourceOptions";
 import { toSearch } from "@/shared/api/toSearch";
 import type { PagedRequest } from "@/shared/api/types";
 import type { inboxPermission } from "../../access";
@@ -99,8 +99,10 @@ export function sendTemplate(scope: ChatsScope, id: string, request: SendWhatsAp
 
 export const sendableFormsPageSize = 20 as const;
 
+/** Dentro del chat, que la sigue releyendo con lo suyo, y marcada como formularios ofrecidos: Formularios la vuelve a leer al
+ * dar de baja, borrar, copiar o reactivar uno (E17), así «Enviar formulario» no ofrece uno que ya no se puede mandar. */
 export const sendableFormsQueryRoot = (scope: OrganizationChatsScope, id: string) =>
-  [...chatsScopeQueryRoot(scope), "forms", id] as const;
+  [...chatsScopeQueryRoot(scope), offeredFormsQueryPart, id] as const;
 export const sendableFormsQueryKey = (scope: OrganizationChatsScope, id: string, query: SendableFormsQuery = {}) =>
   [...sendableFormsQueryRoot(scope, id), query] as const;
 

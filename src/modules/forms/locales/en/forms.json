@@ -82,6 +82,24 @@
       "records": "Responses",
       "dashboard": "Dashboard",
       "design": "Design"
+    },
+    "deactivation": {
+      "details": "Who deactivated it, when and what happens on WhatsApp",
+      "title": "{{name}} · deactivated",
+      "titlePhone": "Deactivated",
+      "subtitlePhone": "{{name}} · version {{n}}",
+      "by": "Deactivated by {{name}} on {{at}}.",
+      "whatsApp": "On WhatsApp",
+      "pending_one": "They're deprecated when the open send expires.",
+      "pending_other": "They're deprecated when the {{n}} open sends expire.",
+      "lastExpires_one": "It expires on {{date}} at {{time}}.",
+      "lastExpires_other": "The last one expires on {{date}} at {{time}}.",
+      "deprecated": "Already deprecated.",
+      "deprecatedAt": "Deprecated on {{at}}.",
+      "uncertain": "Unconfirmed on WhatsApp",
+      "uncertainHelp": "We keep checking without asking again.",
+      "needsAttention": "Couldn't deprecate on WhatsApp",
+      "needsAttentionHelp": "WhatsApp rejected it after four attempts. Nothing about the form is blocked."
     }
   },
   "records": {
@@ -628,6 +646,7 @@
       "title": "Discard the publication of version {{n}}?",
       "descriptionWithActive": "It stays unpublished and version {{active}} remains active on WhatsApp.",
       "descriptionWithoutActive": "It stays unpublished on WhatsApp.",
+      "descriptionDeactivated": "The form stays deactivated and its WhatsApp Flows are retired.",
       "confirm": "Discard publication"
     },
     "resolveDialog": {

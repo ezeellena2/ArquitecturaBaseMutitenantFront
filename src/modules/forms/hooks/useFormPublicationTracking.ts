@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage, isPermissionLossError } from "@/shared/api/errorMessage";
+import { invalidateOfferedForms } from "@/shared/api/resourceOptions";
 import { retryWhileInProgress } from "@/shared/api/useIdempotentMutation";
 import { useFormat } from "@/shared/format/useFormat";
 import { toastError, toastSuccess } from "@/shared/ui/sonner";
@@ -10,6 +11,7 @@ import {
   createFormPublication,
   fetchForm,
   fetchFormPublication,
+  formFilterCountsQueryKey,
   formPublicationQueryKey,
   formQueryKey,
   formsDefinitionsQueryRoot,
@@ -54,8 +56,12 @@ export function useFormPublicationTracking(saved: FormDetailResponse, canAct: ()
   // Un intento sin respuesta vale para el contenido que se comprobó: si lo guardado cambió, ya no se repite.
   const unansweredAttempt = pending && pending.formVersion === saved.version ? pending.attempt : null;
 
+  // Publicar o reactivar (E17) cambia la lista, el resumen de «Estado» y lo que ofrece «Enviar formulario» en un chat.
   const listChanged = () => {
     void queryClient.invalidateQueries({ queryKey: [...formsDefinitionsQueryRoot, "list"] });
+    void queryClient.invalidateQueries({ queryKey: formFilterCountsQueryKey });
+    void queryClient.invalidateQueries({ queryKey: [...formsDefinitionsQueryRoot, "overview"] });
+    void invalidateOfferedForms(queryClient);
   };
   // Lo que se relee acá no cambia el borrador ni su versión en la caché: con otra versión trae solo la publicación.
   const putInCache = (fresh: FormDetailResponse) => putFormReadInCache(queryClient, fresh);

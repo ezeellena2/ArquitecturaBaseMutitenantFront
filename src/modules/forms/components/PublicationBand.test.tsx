@@ -2,6 +2,7 @@ import { screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
+import { offeredFormsQueryPart } from "@/shared/api/resourceOptions";
 import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
 import { formQueryKey } from "../api/forms";
@@ -695,6 +696,104 @@ describe("PublicationBand + cierre de publicación en FormEditorPage (E14 · F5)
       noPermPhone.unmount();
     } finally {
       restorePhone();
+    }
+  });
+});
+
+describe("Reactivar un dado de baja desde la banda (E17 · F5)", () => {
+  const deactivation = { byName: "Ana Gómez", atUtc: "2026-10-09T13:12:00Z" } as const;
+  const reactivatingForm = (publication: FormPublicationResponse | null) => makeForm({
+    activeVersion: { id: "v2", number: 2, publishedAtUtc: "2026-09-20T12:00:00Z" },
+    deactivated: deactivation,
+    retirement: { state: "Deprecated", deprecatedAtUtc: "2026-10-12T21:45:00Z" },
+    publication,
+  });
+
+  it("al reactivar, la etiqueta dice el estado de la publicación con sus acciones, la ⓘ sigue diciendo quién lo dio de baja y «Reactivar» apagado dice su motivo (175 y 186)", async () => {
+    let currentForm = reactivatingForm(null);
+    server.use(
+      http.get("/api/organization/forms/f-visita", () => HttpResponse.json(currentForm)),
+      http.get("/api/organization/forms/f-visita/publications/pub-3", () =>
+        HttpResponse.json<FormPublicationResponse>({ id: "pub-3", state: "Publishing", versionNumber: 3 })),
+    );
+
+    const cases: readonly [FormPublicationResponse["state"], string, string | null, readonly string[]][] = [
+      ["Publishing", "Publicando la versión 3", "Ya hay una publicación en curso para este formulario.", []],
+      ["Unconfirmed", "Sin confirmar · versión 3", "Todavía no sabemos si WhatsApp recibió la versión 3.", ["Consultar publicación", "Descartar esta publicación"]],
+      ["NeedsReview", "Necesita revisión · versión 3", "Esta publicación necesita revisión: decinos si salió.", ["Consultar publicación", "No salió", "Salió"]],
+      ["Failed", "No se pudo publicar la versión 3", null, []],
+    ];
+    for (const [state, label, reason, actions] of cases) {
+      currentForm = reactivatingForm({ id: "pub-3", state, versionNumber: 3 });
+      const { user, unmount } = mountForms(formPublisher, "/org/formularios/f-visita");
+      expect(await screen.findByText(label)).toBeVisible();
+      expect(screen.queryByText("De baja · versión 2")).not.toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Quién lo dio de baja, cuándo y qué pasa en WhatsApp" })).toBeVisible();
+      const reactivate = screen.getByRole("button", { name: "Reactivar" });
+      if (reason) {
+        expect(reactivate).toHaveAttribute("aria-disabled", "true");
+        expect(reactivate).toHaveAccessibleDescription(reason);
+      } else {
+        expect(reactivate).not.toHaveAttribute("aria-disabled");
+      }
+      for (const action of actions) expect(screen.getByRole("button", { name: action })).toBeVisible();
+      if (state === "Publishing") {
+        await user.click(screen.getByRole("button", { name: "Quién lo dio de baja, cuándo y qué pasa en WhatsApp" }));
+        const dialog = await screen.findByRole("dialog", { name: "Visita a cliente · dado de baja" });
+        expect(within(dialog).getByText("Lo dio de baja Ana Gómez el 09/10/2026, 10:12.")).toBeVisible();
+      }
+      unmount();
+    }
+
+    // Con la versión confirmada, el back limpia la baja: «Publicado · versión 3» y vuelve «Publicar en WhatsApp».
+    currentForm = makeForm({
+      activeVersion: { id: "v3", number: 3, publishedAtUtc: "2026-10-13T12:00:00Z" },
+      publication: { id: "pub-3", state: "Published", versionNumber: 3 },
+    });
+    mountForms(formPublisher, "/org/formularios/f-visita");
+    expect(await screen.findByText("Publicado · versión 3")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Publicar en WhatsApp" })).toBeVisible();
+  });
+
+  it("«Descartar esta publicación» al reactivar confirma con su texto: sigue de baja y se retiran sus Flows; después vuelve «De baja» y se invalidan los formularios ofrecidos (225, lección 3)", async () => {
+    let currentForm = reactivatingForm({ id: "pub-3", state: "Unconfirmed", versionNumber: 3 });
+    server.use(
+      http.get("/api/organization/forms/f-visita", () => HttpResponse.json(currentForm)),
+      http.post("/api/organization/forms/f-visita/publications/pub-3/discard", () => {
+        currentForm = reactivatingForm(null);
+        return HttpResponse.json<FormPublicationResponse>({ id: "pub-3", state: "Failed", versionNumber: 3 });
+      }),
+    );
+    const offeredKey = ["whatsapp", "chats", "internal", offeredFormsQueryPart, "c-tomas", {}] as const;
+
+    const { user, container, client } = mountForms(formPublisher, "/org/formularios/f-visita");
+    client.setQueryData(offeredKey, { forms: [] });
+    await user.click(await screen.findByRole("button", { name: "Descartar esta publicación" }));
+    const confirm = await screen.findByRole("dialog", { name: "¿Descartar la publicación de la versión 3?" });
+    expect(within(confirm).getByText("El formulario sigue de baja y se retiran sus Flows de WhatsApp.")).toBeVisible();
+    expect(await axe(container)).toHaveNoViolations();
+    await user.click(within(confirm).getByRole("button", { name: "Descartar publicación" }));
+
+    expect(await screen.findByText("De baja · versión 2")).toBeVisible();
+    expect(toastMocks.success).toHaveBeenCalledWith("Descartamos la publicación de la versión 3.");
+    expect(screen.getByRole("button", { name: "Reactivar" })).not.toHaveAttribute("aria-disabled");
+    expect(client.getQueryState(offeredKey)?.isInvalidated).toBe(true);
+  });
+
+  it("en el teléfono, reactivando sin confirmar, el pie lleva «Consultar publicación», «Descartar esta publicación» y «Reactivar» apagado (M-FRM-Editor-Baja)", async () => {
+    server.use(
+      http.get("/api/organization/forms/f-visita", () =>
+        HttpResponse.json(reactivatingForm({ id: "pub-3", state: "Unconfirmed", versionNumber: 3 }))),
+    );
+    const restore = asPhone();
+    try {
+      mountForms(formPublisher, "/org/formularios/f-visita");
+      expect(await screen.findByText("Sin confirmar · versión 3")).toBeVisible();
+      expect(screen.getByRole("button", { name: "Consultar publicación" })).toBeVisible();
+      expect(screen.getByRole("button", { name: "Descartar esta publicación" })).toBeVisible();
+      expect(screen.getAllByRole("button", { name: "Reactivar" })[0]).toHaveAttribute("aria-disabled", "true");
+    } finally {
+      restore();
     }
   });
 });

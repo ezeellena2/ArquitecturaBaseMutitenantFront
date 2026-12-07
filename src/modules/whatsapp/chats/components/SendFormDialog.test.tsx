@@ -2,6 +2,7 @@ import { screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
+import { invalidateOfferedForms } from "@/shared/api/resourceOptions";
 import type { MeResponse } from "@/shared/api/types";
 import { server } from "@/test/mocks/server";
 import { pickerName } from "@/test/picker";
@@ -571,6 +572,28 @@ describe("Enviar formulario y lastForm en Chats (E14 · F8)", () => {
     await user.click(submit());
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(sent).toEqual(["v-visita-3", "v-visita-4"]);
+  });
+
+  it("cuando Formularios da de baja, borra, copia o reactiva uno, vuelve a leer los formularios ofrecidos y no ofrece el dado de baja (E17 · F5)", async () => {
+    let offered = [sendableForm({ definitionId: "f-entrega", versionId: "v-ent-1", versionNumber: 1, name: "Entrega de pedido", prefix: "ENT" }), sendableForm()];
+    let reads = 0;
+    setupOrgChat(chatRow(), { forms: () => { reads += 1; return formsPayload(offered); } });
+
+    const { user, client } = mountWhatsApp(ownerWithForms, "/org/whatsapp/chats?inbox=internal");
+    await user.click(await screen.findByRole("button", { name: "Enviar formulario" }));
+    const dialog = await screen.findByRole("dialog", { name: "Enviar un formulario a Tomás Acosta" });
+    await openPicker(user, "Formulario", dialog);
+    expect(await screen.findByRole("option", { name: "Visita a cliente" })).toBeVisible();
+    await user.click(screen.getByRole("option", { name: "Entrega de pedido" }));
+
+    // Otra persona da de baja «Visita a cliente» desde Formularios: la lista ofrecida vale 30 s, pero se vuelve a leer ya.
+    offered = [offered[0]!];
+    const before = reads;
+    await invalidateOfferedForms(client);
+    await waitFor(() => expect(reads).toBeGreaterThan(before));
+    await openPicker(user, "Formulario", dialog);
+    expect(await screen.findByRole("option", { name: "Entrega de pedido" })).toBeVisible();
+    expect(screen.queryByRole("option", { name: "Visita a cliente" })).not.toBeInTheDocument();
   });
 
   it("si el formulario deja de estar disponible, la versión que quedó guardada de otra búsqueda no vuelve a habilitar el envío", async () => {

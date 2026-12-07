@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useRef, useState, type ReactNode } from "react";
+import { Copy, RotateCcw, Trash2 } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams, useSearchParams } from "react-router";
 import { useCurrentUser } from "@/auth/useCurrentUser";
@@ -19,7 +20,7 @@ import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { FormField } from "@/shared/ui/FormField";
 import { FormSkeleton } from "@/shared/ui/FormSkeleton";
-import { AlertTriangleIcon, EyeIcon } from "@/shared/ui/icons";
+import { AlertTriangleIcon, EyeIcon, InfoIcon } from "@/shared/ui/icons";
 import { InfoTip } from "@/shared/ui/InfoTip";
 import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
 import { NotFoundPage } from "@/shared/ui/NotFoundPage";
@@ -32,13 +33,16 @@ import { homeOf } from "@/tenancy/access";
 import { createForm, fetchForm, formQueryKey, formsDefinitionsQueryRoot } from "../api/forms";
 import { fetchFormRecordFacets, formRecordFacetsQueryKey } from "../api/records";
 import type { CreateFormRequest, FormAudience, FormDetailResponse } from "../api/types";
+import { formReactivateParam } from "../columns";
 import { MaxLengthInput } from "../components/catalog/CatalogCells";
 import { CatalogQuestionFields } from "../components/CatalogQuestionFields";
+import { CopyFormDialog } from "../components/CopyFormDialog";
 import { FormConflictDialog } from "../components/FormConflictDialog";
 import { FormPreviewDialog, FormPreviewPhone } from "../components/FormPreviewPhone";
 import { FormWhatsAppStatus } from "../components/FormWhatsAppStatus";
+import { RemoveFormDialog } from "../components/LifecycleDialogs";
 import { OfficialPreviewDialog } from "../components/OfficialPreviewDialog";
-import { PublicationBand, PublicationStatusHeader } from "../components/PublicationBand";
+import { DeactivationDetailsDialog, PublicationBand, PublicationStatusHeader } from "../components/PublicationBand";
 import { PublishDialog } from "../components/PublishDialog";
 import { QuestionEditor, type CatalogQuestionSlotProps } from "../components/QuestionEditor";
 import { formErrorField, formFieldErrors, isShownInFormField, type FormFieldError } from "../errors";
@@ -53,7 +57,8 @@ import {
   type FormEditorItem,
 } from "../lib/formDraft";
 import { formLimits } from "../lib/formLimits";
-import { groupChannelIssuesByItemKey } from "../lib/formPublication";
+import { removeDisabledReason } from "../lib/formLifecycle";
+import { formPublishDisabledReason, groupChannelIssuesByItemKey } from "../lib/formPublication";
 import { cachedFormSummary, createFormTabs, formTabPath, type FormTabKey } from "../lib/formTabs";
 import { canReadFormRecords, canReadForms, formsPath } from "../registration";
 
@@ -202,6 +207,18 @@ function PreviewBarTool({ onOpen }: { onOpen: () => void }) {
     <AppBarTools>
       <AppIconButton label={t("forms:catalog.preview.title")} onClick={onOpen}>
         <EyeIcon />
+      </AppIconButton>
+    </AppBarTools>
+  );
+}
+
+/** M-FRM-Editor-Baja: en un dado de baja, la ⓘ de la barra abre quién lo dio de baja, cuándo y qué pasa en WhatsApp. */
+function DeactivationBarTool({ onOpen }: { onOpen: () => void }) {
+  const { t } = useTranslation("forms");
+  return (
+    <AppBarTools>
+      <AppIconButton label={t("forms:form.deactivation.details")} onClick={onOpen}>
+        <InfoIcon />
       </AppIconButton>
     </AppBarTools>
   );
@@ -458,23 +475,46 @@ function LoadedFormEditor({
   const queryClient = useQueryClient();
   const { data: me } = useCurrentUser();
   const catalogConfig = useDefaultCatalogIntegration(catalogIntegration);
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const editor = useSavedFormDraft(saved, searchParams.get("question"));
   const publication = useFormPublicationTracking(saved, editor.edit.canAct);
   const { draft, edit, validation, saveError } = editor;
 
+  const editable = saved.canManage;
+  const hasActiveVersion = saved.activeVersion !== null && saved.activeVersion !== undefined;
+  const deactivated = saved.deactivated != null;
+  // Reactivar es publicar (E17, 175): «Reactivar» apagado dice el mismo motivo que «Publicar en WhatsApp».
+  const reactivateReason = formPublishDisabledReason(
+    saved,
+    { isDirty: editor.isDirty, saving: editor.saving, unansweredAttempt: publication.unansweredAttempt },
+    t,
+    format.formatInteger,
+  );
+
   const [tab, setTab] = useState<FormTabKey>("design");
   const [discardOpen, setDiscardOpen] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
-  const [publishOpen, setPublishOpen] = useState(false);
+  // «Reactivar» del ⋮ de la lista (131) llega con `?reactivate=1` y abre acá su diálogo, si se puede reactivar.
+  const [publishOpen, setPublishOpen] = useState(
+    () => deactivated && searchParams.get(formReactivateParam) === "1" && reactivateReason === undefined,
+  );
   const [officialPreviewOpen, setOfficialPreviewOpen] = useState(false);
+  const [deactivationOpen, setDeactivationOpen] = useState(false);
+  const [lifecycleAction, setLifecycleAction] = useState<EditorLifecycleAction | null>(null);
   const officialPreviewTriggerRef = useRef<HTMLElement | null>(null);
 
   useBreadcrumbLeaf(saved.name);
 
-  const editable = saved.canManage;
-  const hasActiveVersion = saved.activeVersion !== null && saved.activeVersion !== undefined;
+  // El pedido de abrir «Reactivar» vale una vez: se saca de la dirección para que volver o recargar no lo repita.
+  useEffect(() => {
+    if (!searchParams.has(formReactivateParam)) return;
+    setSearchParams((previous) => {
+      const next = new URLSearchParams(previous);
+      next.delete(formReactivateParam);
+      return next;
+    }, { replace: true });
+  }, [searchParams, setSearchParams]);
 
   const openItem = (matches: (item: FormEditorItem) => boolean) => {
     setTab("design");
@@ -517,8 +557,38 @@ function LoadedFormEditor({
       />
     ) : undefined;
 
-  const phoneMoreActions =
-    phone && hasActiveVersion
+  const openLifecycle = (kind: EditorLifecycleAction["kind"]) => (trigger: HTMLButtonElement | null) =>
+    setLifecycleAction({ kind, trigger });
+
+  // FRM-Editor-Baja y M-FRM-Editor-Baja: el ⋮ de un dado de baja lleva Copiar y, separado, Borrar, apagado con su motivo
+  // (132 y 211); en el teléfono, primero «Reactivar». Sin el permiso, la opción no se dibuja.
+  const moreActions = deactivated
+    ? {
+        label: t("forms:form.moreActions", { name: saved.name }),
+        items: [
+          {
+            label: t("forms:forms.actions.reactivate"),
+            icon: RotateCcw,
+            hidden: !phone || !saved.canPublish,
+            disabledReason: reactivateReason,
+            onSelect: () => setPublishOpen(true),
+          },
+          { label: t("forms:forms.actions.copy"), icon: Copy, hidden: !editable, onSelect: openLifecycle("copy") },
+          {
+            label: t("forms:forms.actions.remove"),
+            icon: Trash2,
+            destructive: true,
+            hidden: !editable,
+            disabledReason: removeDisabledReason(
+              { activeVersionNumber: saved.activeVersion?.number ?? null, hasRecords: saved.hasRecords, publication: saved.publication ?? null },
+              t,
+              format.formatInteger,
+            ),
+            onSelect: openLifecycle("remove"),
+          },
+        ],
+      }
+    : phone && hasActiveVersion
       ? {
           label: t("forms:form.moreActions", { name: saved.name }),
           items: [
@@ -535,7 +605,8 @@ function LoadedFormEditor({
 
   const designContent = (
     <>
-      {phone ? <PreviewBarTool onOpen={() => setPreviewOpen(true)} /> : null}
+      {phone && deactivated ? <DeactivationBarTool onOpen={() => setDeactivationOpen(true)} /> : null}
+      {phone && !deactivated ? <PreviewBarTool onOpen={() => setPreviewOpen(true)} /> : null}
       {edit.formError}
       <FormDesignColumns phone={phone} draft={draft}>
         <FormMetadataSection
@@ -591,7 +662,7 @@ function LoadedFormEditor({
       <Page
         title={saved.name}
         backTo={back}
-        status={<PublicationStatusHeader form={saved} phone={phone} />}
+        status={<PublicationStatusHeader form={saved} phone={phone} onOpenDeactivation={() => setDeactivationOpen(true)} />}
         banner={
           <>
             {editor.hasSideBySideConflict ? (
@@ -601,7 +672,7 @@ function LoadedFormEditor({
           </>
         }
         actions={actionsNode}
-        moreActions={phoneMoreActions}
+        moreActions={moreActions}
         tabs={createFormTabs(
           t,
           tab,
@@ -658,8 +729,32 @@ function LoadedFormEditor({
         />
       ) : null}
       {phone ? <FormPreviewDialog draft={draft} open={previewOpen} onOpenChange={setPreviewOpen} /> : null}
+      <DeactivationDetailsDialog form={saved} open={deactivationOpen} onOpenChange={setDeactivationOpen} />
+      {lifecycleAction?.kind === "copy" ? (
+        <CopyFormDialog form={saved} returnFocusTo={lifecycleAction.trigger} onClose={() => setLifecycleAction(null)} />
+      ) : null}
+      {lifecycleAction?.kind === "remove" ? (
+        <RemoveFormDialog
+          form={{ id: saved.id, name: saved.name, prefix: saved.prefix, activeVersionNumber: saved.activeVersion?.number ?? null }}
+          version={saved.version}
+          returnFocusTo={lifecycleAction.trigger}
+          onClose={() => setLifecycleAction(null)}
+          onRemoved={() => {
+            // Borrado, no hay nada que guardar: vuelve a la lista sin preguntar por lo que quedó escrito.
+            edit.allowNextNavigation();
+            void navigate(formsPath, { replace: true });
+          }}
+        />
+      ) : null}
     </>
   );
+}
+
+/** Lo elegido en el ⋮ de un dado de baja que se abre sobre el formulario (FRM-Editor-Baja): Copiar o Borrar. */
+interface EditorLifecycleAction {
+  readonly kind: "copy" | "remove";
+  /** El ⋮ de la banda, que recupera el foco cuando se cierra el diálogo. */
+  readonly trigger: HTMLButtonElement | null;
 }
 
 /** Editor de un formulario en `/org/formularios/nuevo` y `/org/formularios/:id` (E14 F3). */

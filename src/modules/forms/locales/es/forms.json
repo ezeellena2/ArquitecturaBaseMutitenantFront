@@ -82,6 +82,24 @@
       "records": "Respuestas",
       "dashboard": "Tablero",
       "design": "Diseño"
+    },
+    "deactivation": {
+      "details": "Quién lo dio de baja, cuándo y qué pasa en WhatsApp",
+      "title": "{{name}} · dado de baja",
+      "titlePhone": "De baja",
+      "subtitlePhone": "{{name}} · versión {{n}}",
+      "by": "Lo dio de baja {{name}} el {{at}}.",
+      "whatsApp": "En WhatsApp",
+      "pending_one": "Se deprecan cuando venza el envío abierto.",
+      "pending_other": "Se deprecan cuando venzan los {{n}} envíos abiertos.",
+      "lastExpires_one": "Vence el {{date}} a las {{time}}.",
+      "lastExpires_other": "El último vence el {{date}} a las {{time}}.",
+      "deprecated": "Ya deprecados.",
+      "deprecatedAt": "Deprecados el {{at}}.",
+      "uncertain": "Sin confirmar en WhatsApp",
+      "uncertainHelp": "Lo seguimos consultando, sin pedirlo de nuevo.",
+      "needsAttention": "No se pudo deprecar en WhatsApp",
+      "needsAttentionHelp": "WhatsApp lo rechazó después de cuatro intentos. No frena nada del formulario."
     }
   },
   "records": {
@@ -628,6 +646,7 @@
       "title": "¿Descartar la publicación de la versión {{n}}?",
       "descriptionWithActive": "Queda como no publicada y en WhatsApp sigue la versión {{active}}.",
       "descriptionWithoutActive": "Queda como no publicada en WhatsApp.",
+      "descriptionDeactivated": "El formulario sigue de baja y se retiran sus Flows de WhatsApp.",
       "confirm": "Descartar publicación"
     },
     "resolveDialog": {

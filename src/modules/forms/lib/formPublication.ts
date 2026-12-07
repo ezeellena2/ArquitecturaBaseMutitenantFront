@@ -346,3 +346,29 @@ export function publishDisabledReason({
   }
   return undefined;
 }
+
+/**
+ * El motivo de «Publicar en WhatsApp», o de «Reactivar» en un dado de baja (E17, 175), apagado en la ficha: lo de la ficha
+ * más lo que sabe el editor de su borrador y de un intento sin respuesta. Lo usan la banda y el ⋮ del teléfono.
+ */
+export function formPublishDisabledReason(
+  form: Pick<FormDetailResponse, "canPublish" | "publication" | "hasConnectedNumber">,
+  editor: {
+    readonly isDirty: boolean;
+    readonly saving: boolean;
+    readonly unansweredAttempt: UnansweredPublicationAttempt | null;
+  },
+  t: TFunction,
+  formatInteger: (value: number) => string,
+): string | undefined {
+  return publishDisabledReason({
+    canPublish: form.canPublish,
+    unansweredVersion: editor.unansweredAttempt?.versionNumber ?? null,
+    publication: form.publication,
+    isDirty: editor.isDirty,
+    saving: editor.saving,
+    hasConnectedNumber: form.hasConnectedNumber,
+    t,
+    formatInteger,
+  });
+}

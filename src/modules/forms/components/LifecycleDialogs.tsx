@@ -4,6 +4,7 @@ import { useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage, isNotFoundError, isPermissionLossError, isStateConflict } from "@/shared/api/errorMessage";
+import { invalidateOfferedForms } from "@/shared/api/resourceOptions";
 import { useFormat, type FormatState } from "@/shared/format/useFormat";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import { Button } from "@/shared/ui/button";
@@ -17,8 +18,7 @@ import {
   deactivateForm,
   deleteForm,
   fetchForm,
-  fetchFormLifecycle,
-  formLifecycleQueryKey,
+  formLifecycleQuery,
   formQueryKey,
   formsDefinitionsQueryRoot,
 } from "../api/forms";
@@ -70,6 +70,8 @@ function useLifecycleAction({ formId, run, landed, conflictCodes, keepDetail, ch
   const mutation = useMutation({ mutationFn: run, meta: { handlesError: true } });
 
   const changed = () => {
+    // «Enviar formulario» de un chat deja de ofrecer el dado de baja o el borrado (E17, lección 3).
+    void invalidateOfferedForms(queryClient);
     if (keepDetail) {
       void queryClient.invalidateQueries({ queryKey: formsDefinitionsQueryRoot });
       return;
@@ -136,15 +138,7 @@ function useLifecycleAction({ formId, run, landed, conflictCodes, keepDetail, ch
 
 /** Lo que muestran los diálogos, leído al abrirlos y nunca de la caché (contrato de `GET /{id}/lifecycle`). */
 function useLifecycleRead(formId: string) {
-  return useQuery({
-    queryKey: formLifecycleQueryKey(formId),
-    queryFn: ({ signal }) => fetchFormLifecycle(formId, signal),
-    staleTime: 0,
-    gcTime: 0,
-    retry: false,
-    refetchOnWindowFocus: false,
-    meta: { silent: true },
-  });
+  return useQuery(formLifecycleQuery(formId));
 }
 
 interface LifecycleLine {

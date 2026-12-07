@@ -1,3 +1,4 @@
+import type { QueryClient } from "@tanstack/react-query";
 import type { PagedResultOfRoleResponse, PagedResultOfCompanyResponse } from "@/shared/api/types";
 import { api } from "./httpClient";
 import type { PageSize } from "./pageSizes";
@@ -25,6 +26,18 @@ export const companiesQueryRoot = ["companies"] as const;
 export const usersQueryRoot = ["organization-users"] as const;
 /** La auditoría de Plataforma: la ficha de una cuenta la vuelve a leer después de una acción que deja un evento. */
 export const platformAuditQueryRoot = ["platform-audit"] as const;
+
+/**
+ * La parte de la clave que marca los formularios que otro módulo ofrece para mandar («Enviar formulario» de un chat de
+ * WhatsApp, E14). Va dentro de la clave de ese módulo, así lo sigue releyendo lo suyo (el chat), y Formularios los vuelve a
+ * leer al dar de baja, borrar, copiar o reactivar uno (E17) sin conocer esa clave.
+ */
+export const offeredFormsQueryPart = "offered-forms";
+
+/** Vuelve a leer los formularios ofrecidos de todos los chats (la lista cacheada vale 30 s: si no, ofrecería uno dado de baja). */
+export function invalidateOfferedForms(client: QueryClient): Promise<void> {
+  return client.invalidateQueries({ predicate: (query) => query.queryKey.includes(offeredFormsQueryPart) });
+}
 export const companyQueryKey = (companyId: string) => [...companiesQueryRoot, "detail", companyId] as const;
 
 export function fetchCompany(companyId: string, signal?: AbortSignal): Promise<CompanyResponse> {
