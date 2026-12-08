@@ -21,7 +21,7 @@
       "y": 0,
       "w": 1440,
       "h": 2060,
-      "title": "Configuración de la plataforma · la vigencia de la cola de salida y el plazo de los comentarios de las integraciones · para aprobar",
+      "title": "Configuración de la plataforma · la vigencia de la cola de salida y el plazo de los comentarios de las integraciones",
       "page": "propuesta-mcp",
       "is_interactive": true
     },
@@ -30,7 +30,7 @@
       "y": 0,
       "w": 390,
       "h": 844,
-      "title": "Configuración de la plataforma · la vigencia de la cola de salida · teléfono · para aprobar",
+      "title": "Configuración de la plataforma · la vigencia de la cola de salida · teléfono",
       "page": "propuesta-mcp",
       "is_interactive": true
     },
@@ -39,7 +39,7 @@
       "y": 2220,
       "w": 1440,
       "h": 900,
-      "title": "Configuración · Integraciones · /org/configuracion · para aprobar",
+      "title": "Configuración · Integraciones · /org/configuracion",
       "page": "propuesta-mcp",
       "is_interactive": true
     },
@@ -48,7 +48,7 @@
       "y": 2220,
       "w": 390,
       "h": 844,
-      "title": "Integraciones · teléfono · para aprobar",
+      "title": "Integraciones · teléfono",
       "page": "propuesta-mcp",
       "is_interactive": true
     },
@@ -57,7 +57,7 @@
       "y": 2220,
       "w": 1440,
       "h": 900,
-      "title": "Nueva integración · /org/configuracion/integraciones/nueva · para aprobar",
+      "title": "Nueva integración · /org/configuracion/integraciones/nueva",
       "page": "propuesta-mcp",
       "is_interactive": true
     },
@@ -66,7 +66,7 @@
       "y": 2220,
       "w": 390,
       "h": 844,
-      "title": "Nueva integración · teléfono · para aprobar",
+      "title": "Nueva integración · teléfono",
       "page": "propuesta-mcp",
       "is_interactive": true
     },
@@ -75,7 +75,7 @@
       "y": 2220,
       "w": 1440,
       "h": 900,
-      "title": "El secreto de una integración, una sola vez · /org/configuracion · para aprobar",
+      "title": "El secreto de una integración, una sola vez · /org/configuracion",
       "page": "propuesta-mcp",
       "is_interactive": true
     },
@@ -84,7 +84,7 @@
       "y": 2220,
       "w": 390,
       "h": 844,
-      "title": "El secreto de una integración · teléfono · para aprobar",
+      "title": "El secreto de una integración · teléfono",
       "page": "propuesta-mcp",
       "is_interactive": true
     },
@@ -93,7 +93,7 @@
       "y": 2220,
       "w": 1440,
       "h": 900,
-      "title": "Rotar el secreto de una integración · /org/configuracion · para aprobar",
+      "title": "Rotar el secreto de una integración · /org/configuracion",
       "page": "propuesta-mcp",
       "is_interactive": true
     },
@@ -102,7 +102,7 @@
       "y": 2220,
       "w": 390,
       "h": 844,
-      "title": "Rotar el secreto · teléfono · para aprobar",
+      "title": "Rotar el secreto · teléfono",
       "page": "propuesta-mcp",
       "is_interactive": true
     },
@@ -111,7 +111,7 @@
       "y": 2220,
       "w": 1440,
       "h": 900,
-      "title": "Dar de baja una integración · /org/configuracion · para aprobar",
+      "title": "Dar de baja una integración · /org/configuracion",
       "page": "propuesta-mcp",
       "is_interactive": true
     },
@@ -120,7 +120,7 @@
       "y": 2220,
       "w": 390,
       "h": 844,
-      "title": "Dar de baja una integración · teléfono · para aprobar",
+      "title": "Dar de baja una integración · teléfono",
       "page": "propuesta-mcp",
       "is_interactive": true
     },
@@ -129,7 +129,7 @@
       "y": 2220,
       "w": 1440,
       "h": 1150,
-      "title": "Ficha de una integración · los comentarios del agente · /org/configuracion/integraciones/:id · para aprobar",
+      "title": "Ficha de una integración · los comentarios del agente · /org/configuracion/integraciones/:id",
       "page": "propuesta-mcp",
       "is_interactive": true
     },
@@ -138,7 +138,7 @@
       "y": 2220,
       "w": 390,
       "h": 844,
-      "title": "Ficha de una integración · teléfono · para aprobar",
+      "title": "Ficha de una integración · teléfono",
       "page": "propuesta-mcp",
       "is_interactive": true
     },
@@ -147,7 +147,7 @@
       "y": 3530,
       "w": 1440,
       "h": 900,
-      "title": "Configuración · Conexiones MCP · /org/configuracion · para aprobar",
+      "title": "Configuración · Conexiones MCP · /org/configuracion",
       "page": "propuesta-mcp",
       "is_interactive": true
     },
@@ -156,7 +156,7 @@
       "y": 3530,
       "w": 390,
       "h": 844,
-      "title": "Conexiones MCP · teléfono · para aprobar",
+      "title": "Conexiones MCP · teléfono",
       "page": "propuesta-mcp",
       "is_interactive": true
     },
@@ -165,7 +165,7 @@
       "y": 3530,
       "w": 1440,
       "h": 900,
-      "title": "Nueva conexión MCP y edición · /org/configuracion/conexiones-mcp · para aprobar",
+      "title": "Nueva conexión MCP y edición · /org/configuracion/conexiones-mcp",
       "page": "propuesta-mcp",
       "is_interactive": true
     },
@@ -174,7 +174,7 @@
       "y": 3530,
       "w": 390,
       "h": 844,
-      "title": "Nueva conexión MCP y edición · teléfono · para aprobar",
+      "title": "Nueva conexión MCP y edición · teléfono",
       "page": "propuesta-mcp",
       "is_interactive": true
     },
@@ -183,7 +183,7 @@
       "y": 3530,
       "w": 1440,
       "h": 900,
-      "title": "Probar y aprobar herramientas · /org/configuracion/conexiones-mcp/:id/herramientas · para aprobar",
+      "title": "Probar y aprobar herramientas · /org/configuracion/conexiones-mcp/:id/herramientas",
       "page": "propuesta-mcp",
       "is_interactive": true
     },
@@ -192,7 +192,7 @@
       "y": 3530,
       "w": 390,
       "h": 844,
-      "title": "Probar y aprobar herramientas · teléfono · para aprobar",
+      "title": "Probar y aprobar herramientas · teléfono",
       "page": "propuesta-mcp",
       "is_interactive": true
     },
@@ -201,7 +201,7 @@
       "y": 4590,
       "w": 1440,
       "h": 900,
-      "title": "Ficha de una organización · Vigencias e integraciones MCP · para aprobar",
+      "title": "Ficha de una organización · Vigencias e integraciones MCP",
       "page": "propuesta-mcp",
       "is_interactive": true
     },
@@ -210,7 +210,7 @@
       "y": 4590,
       "w": 390,
       "h": 844,
-      "title": "Ficha de una organización · teléfono · Vigencias e integraciones MCP · para aprobar",
+      "title": "Ficha de una organización · teléfono · Vigencias e integraciones MCP",
       "page": "propuesta-mcp",
       "is_interactive": true
     },
@@ -219,7 +219,7 @@
       "y": 4590,
       "w": 1440,
       "h": 900,
-      "title": "Avisos · la campana · Vigencias e integraciones MCP · para aprobar",
+      "title": "Avisos · la campana · Vigencias e integraciones MCP",
       "page": "propuesta-mcp",
       "is_interactive": true
     },
@@ -228,7 +228,7 @@
       "y": 4590,
       "w": 390,
       "h": 844,
-      "title": "Avisos · la campana · teléfono · Vigencias e integraciones MCP · para aprobar",
+      "title": "Avisos · la campana · teléfono · Vigencias e integraciones MCP",
       "page": "propuesta-mcp",
       "is_interactive": true
     },
@@ -237,7 +237,7 @@
       "y": 5650,
       "w": 1440,
       "h": 900,
-      "title": "Editar un rol · /org/roles/:id · Vigencias e integraciones MCP · para aprobar",
+      "title": "Editar un rol · /org/roles/:id · Vigencias e integraciones MCP",
       "page": "propuesta-mcp",
       "is_interactive": true
     },
@@ -246,7 +246,7 @@
       "y": 5650,
       "w": 390,
       "h": 844,
-      "title": "Editar un rol · teléfono · Vigencias e integraciones MCP · para aprobar",
+      "title": "Editar un rol · teléfono · Vigencias e integraciones MCP",
       "page": "propuesta-mcp",
       "is_interactive": true
     },
@@ -255,7 +255,7 @@
       "y": 5650,
       "w": 1440,
       "h": 900,
-      "title": "Cuenta en la plataforma · Vigencias e integraciones MCP · para aprobar",
+      "title": "Cuenta en la plataforma · Vigencias e integraciones MCP",
       "page": "propuesta-mcp",
       "is_interactive": true
     },
@@ -264,7 +264,7 @@
       "y": 5650,
       "w": 390,
       "h": 844,
-      "title": "Ficha de una cuenta · teléfono · Vigencias e integraciones MCP · para aprobar",
+      "title": "Ficha de una cuenta · teléfono · Vigencias e integraciones MCP",
       "page": "propuesta-mcp",
       "is_interactive": true
     }
@@ -303,7 +303,7 @@
     "propuesta-mcp": {
       "color": "blue",
       "page": "propuesta-mcp",
-      "text": "Propuesta · Vigencias e integraciones MCP, para aprobar (2026-12-08). Cada pantalla de la compu tiene su teléfono al lado y sus estados en el Tweak. Está aparte porque el lienzo principal no admite más archivos: al aprobarse, pasa a los tableros de siempre.\n\n1. Configuración de Plataforma (fila de arriba, KAN-475). La zona «Vigencia máxima de la cola de salida», con la regla de siempre (motivo, «Confirmá que sos vos», 409 y solo lectura): bot 15 minutos; chat y plantillas 24 horas (vence antes si se cierra la ventana de 24 horas de Meta); difusiones 24 horas desde el envío programado; avisos de cuenta y alertas 24 horas; avisos legales de baja o cierre 72 horas. Los códigos de ingreso, las invitaciones y los Flows no entran. En «Privacidad y retención», los comentarios de las integraciones: 90 días.\n\n2. Integraciones (segunda fila, `integrations.manage`, módulo `integrations`). En Configuración de la organización, la zona con cada credencial (Activa, Vencida, De baja), el alta (roles sin el Dueño y vencimiento de 30, 90, 180 o 365 días), el secreto `abmi_…` una sola vez con la dirección y el encabezado, rotar, dar de baja y la ficha con los comentarios del agente.\n\n3. Conexiones MCP (tercera fila, `mcp.manage`, módulo `mcp-client`). Los servidores MCP de afuera que consulta el asistente: la lista (Activa, Pausada, Esquema cambiado, No responde), el alta y la edición con la credencial que no se vuelve a ver, y «Probar y aprobar herramientas» (solo las de lectura; prueba exitosa, sin conexión, dirección no permitida y esquema cambiado).\n\n4. Plataforma y avisos (cuarta fila). En la ficha de la organización, las pestañas «Integraciones» (crear, rotar y dar de baja, con motivo; el secreto una vez; el módulo apagado) y «Conexiones MCP» (agregar o editar a pedido, pausar, reactivar y borrar, con motivo), y las dos filas en Módulos. La campana avisa siete días antes de que venza una integración.\n\n5. Los permisos (fila de abajo). «Integraciones» y «Conexiones MCP» en los roles de la organización, e «Integraciones» (ver y administrar) en los permisos de un operador.",
+      "text": "Propuesta · Vigencias e integraciones MCP, aprobada por el usuario el 2026-12-08. Cada pantalla de la compu tiene su teléfono al lado y sus estados en el Tweak. Está aparte porque el lienzo principal no admite más archivos: al aprobarse, pasa a los tableros de siempre.\n\n1. Configuración de Plataforma (fila de arriba, KAN-475). La zona «Vigencia máxima de la cola de salida», con la regla de siempre (motivo, «Confirmá que sos vos», 409 y solo lectura): bot 15 minutos; chat y plantillas 24 horas (vence antes si se cierra la ventana de 24 horas de Meta); difusiones 24 horas desde el envío programado; avisos de cuenta y alertas 24 horas; avisos legales de baja o cierre 72 horas. Los códigos de ingreso, las invitaciones y los Flows no entran. En «Privacidad y retención», los comentarios de las integraciones: 90 días.\n\n2. Integraciones (segunda fila, `integrations.manage`, módulo `integrations`). En Configuración de la organización, la zona con cada credencial (Activa, Vencida, De baja), el alta (roles sin el Dueño y vencimiento de 30, 90, 180 o 365 días), el secreto `abmi_…` una sola vez con la dirección y el encabezado, rotar, dar de baja y la ficha con los comentarios del agente.\n\n3. Conexiones MCP (tercera fila, `mcp.manage`, módulo `mcp-client`). Los servidores MCP de afuera que consulta el asistente: la lista (Activa, Pausada, Esquema cambiado, No responde), el alta y la edición con la credencial que no se vuelve a ver, y «Probar y aprobar herramientas» (solo las de lectura; prueba exitosa, sin conexión, dirección no permitida y esquema cambiado).\n\n4. Plataforma y avisos (cuarta fila). En la ficha de la organización, las pestañas «Integraciones» (crear, rotar y dar de baja, con motivo; el secreto una vez; el módulo apagado) y «Conexiones MCP» (agregar o editar a pedido, pausar, reactivar y borrar, con motivo), y las dos filas en Módulos. La campana avisa siete días antes de que venza una integración.\n\n5. Los permisos (fila de abajo). «Integraciones» y «Conexiones MCP» en los roles de la organización, e «Integraciones» (ver y administrar) en los permisos de un operador.",
       "w": 620,
       "x": 0,
       "y": 0
