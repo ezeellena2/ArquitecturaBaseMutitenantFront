@@ -1,0 +1,201 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-08T20:00:00Z"
+  },
+  "title": "Propuesta · Bases externas",
+  "launch": {
+    "view": "canvas",
+    "page": "propuesta-bx"
+  },
+  "pages": [
+    {
+      "id": "propuesta-bx",
+      "name": "Propuesta · Bases externas"
+    }
+  ],
+  "boards": {
+    "BX-Configuracion.dc.html": {
+      "x": 700,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Configuración · Bases externas · /org/configuracion · para aprobar",
+      "page": "propuesta-bx",
+      "is_interactive": true
+    },
+    "M-BX-Configuracion.dc.html": {
+      "x": 2220,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Bases externas · teléfono · para aprobar",
+      "page": "propuesta-bx",
+      "is_interactive": true
+    },
+    "BX-Conexion.dc.html": {
+      "x": 2770,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Nueva conexión y edición · los dos modos · /org/configuracion/bases-externas · para aprobar",
+      "page": "propuesta-bx",
+      "is_interactive": true
+    },
+    "M-BX-Conexion.dc.html": {
+      "x": 4290,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Nueva conexión y edición · teléfono · para aprobar",
+      "page": "propuesta-bx",
+      "is_interactive": true
+    },
+    "BX-Probar.dc.html": {
+      "x": 4840,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Probar conexión · cada resultado · /org/configuracion/bases-externas/:id · para aprobar",
+      "page": "propuesta-bx",
+      "is_interactive": true
+    },
+    "M-BX-Probar.dc.html": {
+      "x": 6360,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Probar conexión · teléfono · para aprobar",
+      "page": "propuesta-bx",
+      "is_interactive": true
+    },
+    "Organizacion-BX.dc.html": {
+      "x": 700,
+      "y": 1060,
+      "w": 1440,
+      "h": 900,
+      "title": "Ficha de una organización · Bases externas · para aprobar",
+      "page": "propuesta-bx",
+      "is_interactive": true
+    },
+    "M-Organizacion-BX.dc.html": {
+      "x": 2220,
+      "y": 1060,
+      "w": 390,
+      "h": 844,
+      "title": "Ficha de una organización · teléfono · Bases externas · para aprobar",
+      "page": "propuesta-bx",
+      "is_interactive": true
+    },
+    "Plat-BX-Consulta.dc.html": {
+      "x": 2770,
+      "y": 1060,
+      "w": 1440,
+      "h": 1100,
+      "title": "Una consulta de una organización · /plataforma/organizaciones/:id/consultas · para aprobar",
+      "page": "propuesta-bx",
+      "is_interactive": true
+    },
+    "M-Plat-BX-Consulta.dc.html": {
+      "x": 4290,
+      "y": 1060,
+      "w": 390,
+      "h": 844,
+      "title": "Una consulta de una organización · teléfono · para aprobar",
+      "page": "propuesta-bx",
+      "is_interactive": true
+    },
+    "Config-Plat-BX.dc.html": {
+      "x": 4840,
+      "y": 1060,
+      "w": 1440,
+      "h": 1100,
+      "title": "Configuración de la plataforma · las cuentas de Cloudflare · para aprobar",
+      "page": "propuesta-bx",
+      "is_interactive": true
+    },
+    "M-Config-Plat-BX.dc.html": {
+      "x": 6360,
+      "y": 1060,
+      "w": 390,
+      "h": 844,
+      "title": "Cuentas de Cloudflare · teléfono · para aprobar",
+      "page": "propuesta-bx",
+      "is_interactive": true
+    },
+    "Rol-BX.dc.html": {
+      "x": 700,
+      "y": 2320,
+      "w": 1440,
+      "h": 900,
+      "title": "Editar un rol · /org/roles/:id · Bases externas · para aprobar",
+      "page": "propuesta-bx",
+      "is_interactive": true
+    },
+    "M-Rol-BX.dc.html": {
+      "x": 2220,
+      "y": 2320,
+      "w": 390,
+      "h": 844,
+      "title": "Editar un rol · teléfono · Bases externas · para aprobar",
+      "page": "propuesta-bx",
+      "is_interactive": true
+    },
+    "Cuenta-Plat-BX.dc.html": {
+      "x": 2770,
+      "y": 2320,
+      "w": 1440,
+      "h": 900,
+      "title": "Cuenta en la plataforma · Bases externas · para aprobar",
+      "page": "propuesta-bx",
+      "is_interactive": true
+    },
+    "M-Cuenta-Plat-BX.dc.html": {
+      "x": 4290,
+      "y": 2320,
+      "w": 390,
+      "h": 844,
+      "title": "Ficha de una cuenta · teléfono · Bases externas · para aprobar",
+      "page": "propuesta-bx",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "BX-Configuracion.dc.html",
+    "M-BX-Configuracion.dc.html",
+    "BX-Conexion.dc.html",
+    "M-BX-Conexion.dc.html",
+    "BX-Probar.dc.html",
+    "M-BX-Probar.dc.html",
+    "Organizacion-BX.dc.html",
+    "M-Organizacion-BX.dc.html",
+    "Plat-BX-Consulta.dc.html",
+    "M-Plat-BX-Consulta.dc.html",
+    "Config-Plat-BX.dc.html",
+    "M-Config-Plat-BX.dc.html",
+    "Rol-BX.dc.html",
+    "M-Rol-BX.dc.html",
+    "Cuenta-Plat-BX.dc.html",
+    "M-Cuenta-Plat-BX.dc.html"
+  ],
+  "notes": {
+    "propuesta-bx": {
+      "color": "blue",
+      "page": "propuesta-bx",
+      "text": "Propuesta · Bases externas, para aprobar (2026-12-08). Todas las pantallas del módulo `external-databases`: una organización conecta bases SQL Server de solo lectura por un túnel de Cloudflare, y los catálogos y el asistente las leen con las consultas que declara Plataforma. Cada pantalla de la compu tiene su teléfono al lado y sus estados en el Tweak. Está aparte porque el lienzo principal no admite más archivos: al aprobarse, pasa a los tableros de siempre.\n\n1. La organización (fila de arriba, `externaldatabases.manage`). En Configuración, la zona «Bases externas» con cada conexión y su estado (Activa, Pendiente de instalar, Pausada, Suspendida por Plataforma, No responde, Llave vencida) y su ⋮; en el teléfono, su pantalla. El alta y la edición, con los dos modos: «Túnel propio» (lo que hace falta, sus datos y sus errores) y «Túnel de la plataforma» (apagado con su motivo si Plataforma no lo habilitó; «Crear túnel» y el comando que se ve una vez, y qué hacer si ya hay otro servicio Cloudflared). Los secretos guardados no se vuelven a ver: se reemplazan. «Probar conexión» con cada resultado.\n\n2. Plataforma (fila del medio). En la ficha de la organización, las pestañas «Bases externas» (habilitar el túnel de la plataforma y las conexiones a pedido: agregar, editar, suspender, reactivar y dar de baja) y «Consultas» (las consultas SELECT declaradas); todo pide motivo y queda en el historial de la organización. Una consulta, con su SQL revisado, sus parámetros, dónde se ofrece y su prueba. En Configuración, las cuentas de Cloudflare con sus llaves en uso (de 50 por cuenta).\n\n3. Los permisos (fila de abajo). «Bases externas» en los roles de la organización y en los permisos de un operador («Administrar bases externas» y «Declarar consultas»), y la fila del módulo en Módulos de la ficha.",
+      "w": 620,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "designSystems": [
+    {
+      "artifact": "https://claude.ai/artifact/Ew763kqorVHSYeUqE8CZ7h",
+      "copiedAt": "2026-09-27T13:30:00Z",
+      "namespace": "ab",
+      "title": "ArquitecturaBase UI",
+      "version": "1790467290-9622"
+    }
+  ]
+}
