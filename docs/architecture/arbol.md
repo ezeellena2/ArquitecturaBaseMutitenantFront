@@ -167,7 +167,6 @@ El árbol ubica responsabilidades. Solo enumera archivos que sirven como modelo 
     │       ├── contacts/  /org/whatsapp/contactos: lista, ficha e importación
     │       │   ├── api/
     │       │   ├── components/
-    │       │   ├── lib/
     │       │   ├── pages/
     │       │   └── test/  datos de prueba de Contactos
     │       ├── lib/  cantidades en los textos, comunes a las áreas
