@@ -99,8 +99,9 @@ export async function enableModule(platformPage, base, tenantId, moduleName, rea
   await enable.click();
   const dialog = platformPage.getByRole("dialog").filter({ has: platformPage.getByRole("textbox", { name: /Motivo/u }) });
   await dialog.getByRole("textbox", { name: /Motivo/u }).fill(reason);
-  const feature = moduleName === formsModuleName ? "forms" : moduleName === "WhatsApp" ? "whatsapp" : null;
-  assert.ok(feature, "El módulo es Formularios o WhatsApp.");
+  const moduleKeys = { [formsModuleName]: "forms", WhatsApp: "whatsapp", Integraciones: "integrations" };
+  const feature = moduleKeys[moduleName];
+  assert.ok(feature, "Módulo sin clave registrada para el recorrido.");
   const matcher = apiResponse("PUT", `/api/platform/tenants/${tenantId}/features/${feature}`);
   // La confirmación va a mano: la que se hace sola (completeOperatorFactor) corre recién en la acción siguiente.
   await stopConfirmingRecentAuthentication(platformPage);

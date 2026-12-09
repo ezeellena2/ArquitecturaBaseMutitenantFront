@@ -23,6 +23,7 @@ import { datosPersonasDefinitions, datosPersonasManualChecks, runDatosPersonasJo
 import { respuestasDefinitions, respuestasManualChecks, runRespuestasJourney } from "./recorrido-usuario-respuestas.mjs";
 import { cicloDeVidaDefinitions, cicloDeVidaManualChecks, runCicloDeVidaJourney } from "./recorrido-usuario-ciclo-de-vida.mjs";
 import { reportesDefinitions, reportesManualChecks, runReportesJourney } from "./recorrido-usuario-reportes.mjs";
+import { mcpDefinitions, runMcpJourney } from "./recorrido-usuario-mcp.mjs";
 import { runAssistantJourney } from "./assistant-real-ui.mjs";
 import { completeOperatorFactor } from "./platform-factor-real.mjs";
 
@@ -49,7 +50,7 @@ export function safeDiagnostic(message) {
   // eslint-disable-next-line no-control-regex -- ESC es intencional para quitar el formato ANSI del diagnóstico.
   return String(message).replace(/\u001b\[[0-9;]*m/g, "").replace(/https?:\/\/[^\s"'<>]+/g, (url) => {
     try { const value = new URL(url); return `${value.origin}${value.pathname}`; } catch { return "[URL]"; }
-  }).replace(/\b\d{6}\b/g, "[código]").replace(/[A-Za-z0-9_.-]{80,}/g, "[dato omitido]").slice(0, 800);
+  }).replace(/\babmi_[A-Za-z0-9_-]+/gu, "[secreto]").replace(/\b\d{6}\b/g, "[código]").replace(/[A-Za-z0-9_.-]{80,}/g, "[dato omitido]").slice(0, 800);
 }
 
 export function journeyFailure(activeStep, errors) {
@@ -187,6 +188,8 @@ export const stageJourneys = Object.freeze([
   // órdenes del asistente del preparador. Prende WhatsApp por su cuenta, así corre sola o detrás de la E17.
   Object.freeze({ claves: Object.freeze(["catalogo-y-reportes"]), title: "Catálogo de capacidades y reportes",
     definitions: reportesDefinitions, manual: reportesManualChecks, run: runReportesJourney }),
+  Object.freeze({ claves: Object.freeze(["mcp"]), title: "Integraciones MCP",
+    definitions: mcpDefinitions, manual: [], run: runMcpJourney }),
 ]);
 export function stageJourneyOf(clave) {
   return stageJourneys.find((journey) => journey.claves.includes(clave)) ?? null;
@@ -751,7 +754,7 @@ export async function main({ build = true, widths: selectedWidths = widths, stag
           await page.screenshot({ path: path.join(output, image), fullPage: true,
             animations: "disabled",
             // E9: tampoco salen el QR del alta, la clave del autenticador ni los códigos de recuperación.
-            maskColor: "#d9d4ca", mask: [page.locator('input[autocomplete="one-time-code"], [role="group"][aria-label="Código"] input'), ...factorSecretMasks(page)] });
+            maskColor: "#d9d4ca", mask: [page.locator('input[autocomplete="one-time-code"], [role="group"][aria-label="Código"] input'), ...factorSecretMasks(page), page.locator('[role="dialog"] code').filter({ hasText: /abmi_/u })] });
           if (id === "12") result.extraImage = `${id}-plataforma-${width}.png`;
           return image;
         } });

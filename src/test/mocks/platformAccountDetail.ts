@@ -1,5 +1,5 @@
 import type { ApiSchemas } from "@/shared/api/types";
-import { platformPermissionsFixture } from "./platformPermissions";
+import { platformPermissionsFixture } from "./platformPermissions.ts";
 
 type Detail = ApiSchemas["PlatformAccountDetailResponse"];
 type Event = ApiSchemas["PlatformAuditEventResponse"];

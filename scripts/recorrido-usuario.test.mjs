@@ -81,6 +81,11 @@ test("el recorrido de una etapa corre solo sus pasos, con la clave de sus commit
   assert.equal(reportes.manual, reportesManualChecks);
   assert.equal(reportes.run, runReportesJourney);
   assert.notEqual(reportes, ciclo);
+  assert.deepEqual(parseJourneyArguments(["--no-build", "--width=390", "--etapa=mcp"]),
+    { build: false, widths: [390], stage: "mcp" });
+  const { mcpDefinitions, runMcpJourney } = await import("./recorrido-usuario-mcp.mjs");
+  assert.equal(stageJourneyOf("mcp").definitions, mcpDefinitions);
+  assert.equal(stageJourneyOf("mcp").run, runMcpJourney);
 });
 
 test("el índice de una corrida móvil cuenta sólo sus 55 pasos y no inventa desktop pendiente", () => {
