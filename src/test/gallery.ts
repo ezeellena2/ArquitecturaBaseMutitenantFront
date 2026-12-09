@@ -11,14 +11,14 @@ export interface GalleryApiResponse {
   afterResponse?: { method: "POST" | "PUT" | "DELETE"; path: string };
 }
 export type GalleryAction = { type: "click" | "press" | "fill" | "otp" | "scroll";
-  role?: "button" | "checkbox" | "textbox" | "menuitem" | "menuitemcheckbox" | "combobox" | "option" | "link" | "tab";
+  role?: "button" | "checkbox" | "textbox" | "menuitem" | "menuitemcheckbox" | "combobox" | "option" | "link" | "tab" | "heading";
   name?: string; label?: string; exact?: boolean; key?: string; value?: string; within?: { role: "dialog" | "alertdialog"; name: string };
   /** Cuál de los que se llaman igual, desde 0: Roles tiene tres «Solo lectura», uno por empresa. */
   nth?: number;
   /** `scroll`: dónde queda el control, como lo muestra el tablero. */
   block?: "start" | "center" };
-/** Un paso sobre el tablero antes de fotografiarlo (capturar-etapa.mjs, runBoardActions): un clic por selector CSS. */
-export type GalleryBoardAction = { type: "click"; selector: string };
+/** Un paso sobre el tablero antes de fotografiarlo (capturar-etapa.mjs, runBoardActions). */
+export type GalleryBoardAction = { type: "click"; selector: string } | { type: "scroll"; selector: string; block?: "start" | "center" };
 export interface GalleryApp {
   path: string; captureMode: "harness"; site: "main"; userFixture: CurrentUserFixture | "anonymous";
   responses: GalleryApiResponse[]; actions: GalleryAction[]; readySelector: string; readyText?: string; readyTexts?: string[]; now: string;

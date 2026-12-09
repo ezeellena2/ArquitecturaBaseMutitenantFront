@@ -1,0 +1,4285 @@
+{
+  "version": 1,
+  "stage": "vigencias-outbox",
+  "issuer": "http://localtest.me:5192",
+  "evidence": "KAN-475. Zona de vigencias máximas de la cola de salida y guardado de Configuración de Plataforma, contra Config-Plat-MCP y su móvil aprobados.",
+  "cases": [
+    {
+      "id": "config-plat-mcp-sin-cambios",
+      "group": "vigencias",
+      "board": "Config-Plat-MCP",
+      "state": "Sin cambios",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Sin cambios"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Sin cambios",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fconfiguracion",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-operator",
+        "now": "2026-12-08T16:00:00Z",
+        "actions": [
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          }
+        ],
+        "readySelector": "main",
+        "readyText": "Vigencia máxima de la cola de salida",
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "consumerSignup": "Open",
+              "businessSignup": "RequiresApproval",
+              "maxOwnedOrganizations": 3,
+              "salesEmail": "ventas@ejemplo.com",
+              "supportEmail": "soporte@ejemplo.com",
+              "version": 1,
+              "loginAuditRetentionMonths": 12,
+              "loginCodeRetentionDays": 30,
+              "closedInvitationRetentionDays": 30,
+              "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
+              "appName": "ArquitecturaBase",
+              "senderName": "ArquitecturaBase",
+              "emailLogoUrl": null,
+              "senderAddress": "no-responder@arquitecturabase.ejemplo.com",
+              "rateLimits": {
+                "ip": {
+                  "permitLimit": 300,
+                  "windowSeconds": 60
+                },
+                "publicIp": {
+                  "permitLimit": 60,
+                  "windowSeconds": 60
+                },
+                "identity": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "tenant": {
+                  "permitLimit": 600,
+                  "windowSeconds": 60
+                },
+                "loginCode": {
+                  "permitLimit": 20,
+                  "windowSeconds": 900
+                },
+                "loginVerify": {
+                  "permitLimit": 30,
+                  "windowSeconds": 900
+                },
+                "invitationPreview": {
+                  "permitLimit": 60,
+                  "windowSeconds": 900
+                },
+                "invitationAccept": {
+                  "permitLimit": 10,
+                  "windowSeconds": 900
+                },
+                "assistantQuickQuery": {
+                  "permitLimit": 20,
+                  "windowSeconds": 60
+                },
+                "assistantConversation": {
+                  "permitLimit": 10,
+                  "windowSeconds": 60
+                },
+                "assistantNewKey": {
+                  "permitLimit": 3,
+                  "windowSeconds": 900
+                },
+                "whatsAppWebhook": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "integrationCall": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/settings",
+            "status": 200,
+            "body": {
+              "allowedCountries": [
+                "AR"
+              ],
+              "chatRetentionDays": 90,
+              "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
+              "version": 1
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "version": 2
+            }
+          }
+        ]
+      },
+      "boardActions": [
+        {
+          "type": "scroll",
+          "selector": ".hoja[aria-label=\"Vigencia máxima de la cola de salida\"] > h2",
+          "block": "start"
+        }
+      ]
+    },
+    {
+      "id": "config-plat-mcp-la-i-de-chat-y-plantillas",
+      "group": "vigencias",
+      "board": "Config-Plat-MCP",
+      "state": "La (i) de chat y plantillas",
+      "stateKey": "estado",
+      "props": {
+        "estado": "La (i) de chat y plantillas"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "La (i) de chat y plantillas",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fconfiguracion",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-operator",
+        "now": "2026-12-08T16:00:00Z",
+        "actions": [
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          },
+          {
+            "type": "press",
+            "role": "button",
+            "name": "Más información sobre Mensajes de chat y plantillas",
+            "exact": true,
+            "key": "Enter"
+          }
+        ],
+        "readySelector": "[role=tooltip]",
+        "readyText": "Si la ventana de 24 horas de Meta cierra antes",
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "consumerSignup": "Open",
+              "businessSignup": "RequiresApproval",
+              "maxOwnedOrganizations": 3,
+              "salesEmail": "ventas@ejemplo.com",
+              "supportEmail": "soporte@ejemplo.com",
+              "version": 1,
+              "loginAuditRetentionMonths": 12,
+              "loginCodeRetentionDays": 30,
+              "closedInvitationRetentionDays": 30,
+              "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
+              "appName": "ArquitecturaBase",
+              "senderName": "ArquitecturaBase",
+              "emailLogoUrl": null,
+              "senderAddress": "no-responder@arquitecturabase.ejemplo.com",
+              "rateLimits": {
+                "ip": {
+                  "permitLimit": 300,
+                  "windowSeconds": 60
+                },
+                "publicIp": {
+                  "permitLimit": 60,
+                  "windowSeconds": 60
+                },
+                "identity": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "tenant": {
+                  "permitLimit": 600,
+                  "windowSeconds": 60
+                },
+                "loginCode": {
+                  "permitLimit": 20,
+                  "windowSeconds": 900
+                },
+                "loginVerify": {
+                  "permitLimit": 30,
+                  "windowSeconds": 900
+                },
+                "invitationPreview": {
+                  "permitLimit": 60,
+                  "windowSeconds": 900
+                },
+                "invitationAccept": {
+                  "permitLimit": 10,
+                  "windowSeconds": 900
+                },
+                "assistantQuickQuery": {
+                  "permitLimit": 20,
+                  "windowSeconds": 60
+                },
+                "assistantConversation": {
+                  "permitLimit": 10,
+                  "windowSeconds": 60
+                },
+                "assistantNewKey": {
+                  "permitLimit": 3,
+                  "windowSeconds": 900
+                },
+                "whatsAppWebhook": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "integrationCall": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/settings",
+            "status": 200,
+            "body": {
+              "allowedCountries": [
+                "AR"
+              ],
+              "chatRetentionDays": 90,
+              "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
+              "version": 1
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "version": 2
+            }
+          }
+        ]
+      },
+      "boardActions": [
+        {
+          "type": "scroll",
+          "selector": ".hoja[aria-label=\"Vigencia máxima de la cola de salida\"] > h2",
+          "block": "start"
+        }
+      ]
+    },
+    {
+      "id": "config-plat-mcp-con-cambios",
+      "group": "vigencias",
+      "board": "Config-Plat-MCP",
+      "state": "Con cambios",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Con cambios"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Con cambios",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fconfiguracion",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-operator",
+        "now": "2026-12-08T16:00:00Z",
+        "actions": [
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Respuestas automáticas del bot",
+            "value": "10",
+            "exact": true
+          }
+        ],
+        "readySelector": "main",
+        "readyText": "Vigencia máxima de la cola de salida",
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "consumerSignup": "Open",
+              "businessSignup": "RequiresApproval",
+              "maxOwnedOrganizations": 3,
+              "salesEmail": "ventas@ejemplo.com",
+              "supportEmail": "soporte@ejemplo.com",
+              "version": 1,
+              "loginAuditRetentionMonths": 12,
+              "loginCodeRetentionDays": 30,
+              "closedInvitationRetentionDays": 30,
+              "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
+              "appName": "ArquitecturaBase",
+              "senderName": "ArquitecturaBase",
+              "emailLogoUrl": null,
+              "senderAddress": "no-responder@arquitecturabase.ejemplo.com",
+              "rateLimits": {
+                "ip": {
+                  "permitLimit": 300,
+                  "windowSeconds": 60
+                },
+                "publicIp": {
+                  "permitLimit": 60,
+                  "windowSeconds": 60
+                },
+                "identity": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "tenant": {
+                  "permitLimit": 600,
+                  "windowSeconds": 60
+                },
+                "loginCode": {
+                  "permitLimit": 20,
+                  "windowSeconds": 900
+                },
+                "loginVerify": {
+                  "permitLimit": 30,
+                  "windowSeconds": 900
+                },
+                "invitationPreview": {
+                  "permitLimit": 60,
+                  "windowSeconds": 900
+                },
+                "invitationAccept": {
+                  "permitLimit": 10,
+                  "windowSeconds": 900
+                },
+                "assistantQuickQuery": {
+                  "permitLimit": 20,
+                  "windowSeconds": 60
+                },
+                "assistantConversation": {
+                  "permitLimit": 10,
+                  "windowSeconds": 60
+                },
+                "assistantNewKey": {
+                  "permitLimit": 3,
+                  "windowSeconds": 900
+                },
+                "whatsAppWebhook": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "integrationCall": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/settings",
+            "status": 200,
+            "body": {
+              "allowedCountries": [
+                "AR"
+              ],
+              "chatRetentionDays": 90,
+              "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
+              "version": 1
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "version": 2
+            }
+          }
+        ]
+      },
+      "boardActions": [
+        {
+          "type": "scroll",
+          "selector": ".hoja[aria-label=\"Vigencia máxima de la cola de salida\"] > h2",
+          "block": "start"
+        }
+      ]
+    },
+    {
+      "id": "config-plat-mcp-un-plazo-fuera-de-rango",
+      "group": "vigencias",
+      "board": "Config-Plat-MCP",
+      "state": "Un plazo fuera de rango",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Un plazo fuera de rango"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Un plazo fuera de rango",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fconfiguracion",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-operator",
+        "now": "2026-12-08T16:00:00Z",
+        "actions": [
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Respuestas automáticas del bot",
+            "value": "0",
+            "exact": true
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Avisos legales obligatorios de baja o cierre",
+            "value": "12",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Guardar cambios",
+            "exact": true
+          },
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          }
+        ],
+        "readySelector": "main",
+        "readyText": "Tiene que ser de 1 a 60.",
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "consumerSignup": "Open",
+              "businessSignup": "RequiresApproval",
+              "maxOwnedOrganizations": 3,
+              "salesEmail": "ventas@ejemplo.com",
+              "supportEmail": "soporte@ejemplo.com",
+              "version": 1,
+              "loginAuditRetentionMonths": 12,
+              "loginCodeRetentionDays": 30,
+              "closedInvitationRetentionDays": 30,
+              "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
+              "appName": "ArquitecturaBase",
+              "senderName": "ArquitecturaBase",
+              "emailLogoUrl": null,
+              "senderAddress": "no-responder@arquitecturabase.ejemplo.com",
+              "rateLimits": {
+                "ip": {
+                  "permitLimit": 300,
+                  "windowSeconds": 60
+                },
+                "publicIp": {
+                  "permitLimit": 60,
+                  "windowSeconds": 60
+                },
+                "identity": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "tenant": {
+                  "permitLimit": 600,
+                  "windowSeconds": 60
+                },
+                "loginCode": {
+                  "permitLimit": 20,
+                  "windowSeconds": 900
+                },
+                "loginVerify": {
+                  "permitLimit": 30,
+                  "windowSeconds": 900
+                },
+                "invitationPreview": {
+                  "permitLimit": 60,
+                  "windowSeconds": 900
+                },
+                "invitationAccept": {
+                  "permitLimit": 10,
+                  "windowSeconds": 900
+                },
+                "assistantQuickQuery": {
+                  "permitLimit": 20,
+                  "windowSeconds": 60
+                },
+                "assistantConversation": {
+                  "permitLimit": 10,
+                  "windowSeconds": 60
+                },
+                "assistantNewKey": {
+                  "permitLimit": 3,
+                  "windowSeconds": 900
+                },
+                "whatsAppWebhook": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "integrationCall": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/settings",
+            "status": 200,
+            "body": {
+              "allowedCountries": [
+                "AR"
+              ],
+              "chatRetentionDays": 90,
+              "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
+              "version": 1
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "version": 2
+            }
+          }
+        ]
+      },
+      "boardActions": [
+        {
+          "type": "scroll",
+          "selector": ".hoja[aria-label=\"Vigencia máxima de la cola de salida\"] > h2",
+          "block": "start"
+        }
+      ]
+    },
+    {
+      "id": "config-plat-mcp-guardar-motivo",
+      "group": "vigencias",
+      "board": "Config-Plat-MCP",
+      "state": "Guardar: motivo",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Guardar: motivo"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Guardar: motivo",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fconfiguracion",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-operator",
+        "now": "2026-12-08T16:00:00Z",
+        "actions": [
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Respuestas automáticas del bot",
+            "value": "10",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Guardar cambios",
+            "exact": true
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Motivo",
+            "value": "Las respuestas del bot que salen tarde confunden: se descartan a los 10 minutos.",
+            "exact": true,
+            "within": {
+              "role": "dialog",
+              "name": "¿Guardar la configuración?"
+            }
+          }
+        ],
+        "readySelector": "[role=dialog]",
+        "readyText": "¿Guardar la configuración?",
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "consumerSignup": "Open",
+              "businessSignup": "RequiresApproval",
+              "maxOwnedOrganizations": 3,
+              "salesEmail": "ventas@ejemplo.com",
+              "supportEmail": "soporte@ejemplo.com",
+              "version": 1,
+              "loginAuditRetentionMonths": 12,
+              "loginCodeRetentionDays": 30,
+              "closedInvitationRetentionDays": 30,
+              "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
+              "appName": "ArquitecturaBase",
+              "senderName": "ArquitecturaBase",
+              "emailLogoUrl": null,
+              "senderAddress": "no-responder@arquitecturabase.ejemplo.com",
+              "rateLimits": {
+                "ip": {
+                  "permitLimit": 300,
+                  "windowSeconds": 60
+                },
+                "publicIp": {
+                  "permitLimit": 60,
+                  "windowSeconds": 60
+                },
+                "identity": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "tenant": {
+                  "permitLimit": 600,
+                  "windowSeconds": 60
+                },
+                "loginCode": {
+                  "permitLimit": 20,
+                  "windowSeconds": 900
+                },
+                "loginVerify": {
+                  "permitLimit": 30,
+                  "windowSeconds": 900
+                },
+                "invitationPreview": {
+                  "permitLimit": 60,
+                  "windowSeconds": 900
+                },
+                "invitationAccept": {
+                  "permitLimit": 10,
+                  "windowSeconds": 900
+                },
+                "assistantQuickQuery": {
+                  "permitLimit": 20,
+                  "windowSeconds": 60
+                },
+                "assistantConversation": {
+                  "permitLimit": 10,
+                  "windowSeconds": 60
+                },
+                "assistantNewKey": {
+                  "permitLimit": 3,
+                  "windowSeconds": 900
+                },
+                "whatsAppWebhook": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "integrationCall": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/settings",
+            "status": 200,
+            "body": {
+              "allowedCountries": [
+                "AR"
+              ],
+              "chatRetentionDays": 90,
+              "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
+              "version": 1
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "version": 2
+            }
+          }
+        ]
+      },
+      "boardActions": [
+        {
+          "type": "scroll",
+          "selector": "[role=alertdialog]",
+          "block": "center"
+        }
+      ]
+    },
+    {
+      "id": "config-plat-mcp-guardar-confirma-que-sos-vos",
+      "group": "vigencias",
+      "board": "Config-Plat-MCP",
+      "state": "Guardar: confirmá que sos vos",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Guardar: confirmá que sos vos"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Guardar: confirmá que sos vos",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fconfiguracion",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-operator",
+        "now": "2026-12-08T16:00:00Z",
+        "actions": [
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Respuestas automáticas del bot",
+            "value": "10",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Guardar cambios",
+            "exact": true
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Motivo",
+            "value": "Las respuestas del bot que salen tarde confunden: se descartan a los 10 minutos.",
+            "exact": true,
+            "within": {
+              "role": "dialog",
+              "name": "¿Guardar la configuración?"
+            }
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Guardar",
+            "exact": true,
+            "within": {
+              "role": "dialog",
+              "name": "¿Guardar la configuración?"
+            }
+          }
+        ],
+        "readySelector": "[role=dialog]",
+        "readyText": "Confirmá que sos vos",
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "consumerSignup": "Open",
+              "businessSignup": "RequiresApproval",
+              "maxOwnedOrganizations": 3,
+              "salesEmail": "ventas@ejemplo.com",
+              "supportEmail": "soporte@ejemplo.com",
+              "version": 1,
+              "loginAuditRetentionMonths": 12,
+              "loginCodeRetentionDays": 30,
+              "closedInvitationRetentionDays": 30,
+              "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
+              "appName": "ArquitecturaBase",
+              "senderName": "ArquitecturaBase",
+              "emailLogoUrl": null,
+              "senderAddress": "no-responder@arquitecturabase.ejemplo.com",
+              "rateLimits": {
+                "ip": {
+                  "permitLimit": 300,
+                  "windowSeconds": 60
+                },
+                "publicIp": {
+                  "permitLimit": 60,
+                  "windowSeconds": 60
+                },
+                "identity": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "tenant": {
+                  "permitLimit": 600,
+                  "windowSeconds": 60
+                },
+                "loginCode": {
+                  "permitLimit": 20,
+                  "windowSeconds": 900
+                },
+                "loginVerify": {
+                  "permitLimit": 30,
+                  "windowSeconds": 900
+                },
+                "invitationPreview": {
+                  "permitLimit": 60,
+                  "windowSeconds": 900
+                },
+                "invitationAccept": {
+                  "permitLimit": 10,
+                  "windowSeconds": 900
+                },
+                "assistantQuickQuery": {
+                  "permitLimit": 20,
+                  "windowSeconds": 60
+                },
+                "assistantConversation": {
+                  "permitLimit": 10,
+                  "windowSeconds": 60
+                },
+                "assistantNewKey": {
+                  "permitLimit": 3,
+                  "windowSeconds": 900
+                },
+                "whatsAppWebhook": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "integrationCall": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/settings",
+            "status": 200,
+            "body": {
+              "allowedCountries": [
+                "AR"
+              ],
+              "chatRetentionDays": 90,
+              "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
+              "version": 1
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/api/platform/settings",
+            "status": 403,
+            "body": {
+              "code": "Auth.Platform.ReauthenticationRequired",
+              "traceId": "capture-outbox-proof"
+            }
+          }
+        ]
+      },
+      "boardActions": [
+        {
+          "type": "scroll",
+          "selector": "[aria-modal=true][role=dialog]",
+          "block": "center"
+        }
+      ]
+    },
+    {
+      "id": "config-plat-mcp-otra-persona-cambio-la-configuracion",
+      "group": "vigencias",
+      "board": "Config-Plat-MCP",
+      "state": "Otra persona cambió la configuración",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Otra persona cambió la configuración"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Otra persona cambió la configuración",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fconfiguracion",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-operator",
+        "now": "2026-12-08T16:00:00Z",
+        "actions": [
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Respuestas automáticas del bot",
+            "value": "10",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Guardar cambios",
+            "exact": true
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Motivo",
+            "value": "Las respuestas del bot que salen tarde confunden: se descartan a los 10 minutos.",
+            "exact": true,
+            "within": {
+              "role": "dialog",
+              "name": "¿Guardar la configuración?"
+            }
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Guardar",
+            "exact": true,
+            "within": {
+              "role": "dialog",
+              "name": "¿Guardar la configuración?"
+            }
+          },
+          {
+            "type": "scroll",
+            "role": "button",
+            "name": "Ver lo nuevo",
+            "exact": true,
+            "block": "center"
+          }
+        ],
+        "readySelector": "main",
+        "readyText": "Otra persona cambió esto mientras lo editabas.",
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "consumerSignup": "Open",
+              "businessSignup": "RequiresApproval",
+              "maxOwnedOrganizations": 3,
+              "salesEmail": "ventas@ejemplo.com",
+              "supportEmail": "soporte@ejemplo.com",
+              "version": 1,
+              "loginAuditRetentionMonths": 12,
+              "loginCodeRetentionDays": 30,
+              "closedInvitationRetentionDays": 30,
+              "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
+              "appName": "ArquitecturaBase",
+              "senderName": "ArquitecturaBase",
+              "emailLogoUrl": null,
+              "senderAddress": "no-responder@arquitecturabase.ejemplo.com",
+              "rateLimits": {
+                "ip": {
+                  "permitLimit": 300,
+                  "windowSeconds": 60
+                },
+                "publicIp": {
+                  "permitLimit": 60,
+                  "windowSeconds": 60
+                },
+                "identity": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "tenant": {
+                  "permitLimit": 600,
+                  "windowSeconds": 60
+                },
+                "loginCode": {
+                  "permitLimit": 20,
+                  "windowSeconds": 900
+                },
+                "loginVerify": {
+                  "permitLimit": 30,
+                  "windowSeconds": 900
+                },
+                "invitationPreview": {
+                  "permitLimit": 60,
+                  "windowSeconds": 900
+                },
+                "invitationAccept": {
+                  "permitLimit": 10,
+                  "windowSeconds": 900
+                },
+                "assistantQuickQuery": {
+                  "permitLimit": 20,
+                  "windowSeconds": 60
+                },
+                "assistantConversation": {
+                  "permitLimit": 10,
+                  "windowSeconds": 60
+                },
+                "assistantNewKey": {
+                  "permitLimit": 3,
+                  "windowSeconds": 900
+                },
+                "whatsAppWebhook": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "integrationCall": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/settings",
+            "status": 200,
+            "body": {
+              "allowedCountries": [
+                "AR"
+              ],
+              "chatRetentionDays": 90,
+              "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
+              "version": 1
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/api/platform/settings",
+            "status": 409,
+            "body": {
+              "type": "about:blank",
+              "title": "Conflicto",
+              "status": 409,
+              "code": "General.ConcurrencyConflict",
+              "traceId": "capture-settings-conflict"
+            }
+          }
+        ]
+      },
+      "boardActions": [
+        {
+          "type": "scroll",
+          "selector": ".w-cartel",
+          "block": "center"
+        }
+      ]
+    },
+    {
+      "id": "config-plat-mcp-solo-lectura",
+      "group": "vigencias",
+      "board": "Config-Plat-MCP",
+      "state": "Solo lectura",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Solo lectura"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Solo lectura",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fconfiguracion",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-operator",
+        "now": "2026-12-08T16:00:00Z",
+        "actions": [
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          }
+        ],
+        "readySelector": "main",
+        "readyText": "Vigencia máxima de la cola de salida",
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "martin-sosa",
+              "displayName": "Martín Sosa",
+              "firstName": "Ana",
+              "lastName": null,
+              "email": "martin.sosa@arquitecturabase.ejemplo.com",
+              "access": "platform",
+              "activeTenantId": null,
+              "hasPersonalSpace": false,
+              "organizations": [],
+              "effectivePermissions": {
+                "platform": [
+                  "platform.settings.read"
+                ],
+                "organization": [],
+                "companies": {}
+              },
+              "features": [],
+              "permissions": [],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": null,
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "consumerSignup": "Open",
+              "businessSignup": "RequiresApproval",
+              "maxOwnedOrganizations": 3,
+              "salesEmail": "ventas@ejemplo.com",
+              "supportEmail": "soporte@ejemplo.com",
+              "version": 1,
+              "loginAuditRetentionMonths": 12,
+              "loginCodeRetentionDays": 30,
+              "closedInvitationRetentionDays": 30,
+              "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
+              "appName": "ArquitecturaBase",
+              "senderName": "ArquitecturaBase",
+              "emailLogoUrl": null,
+              "senderAddress": "no-responder@arquitecturabase.ejemplo.com",
+              "rateLimits": {
+                "ip": {
+                  "permitLimit": 300,
+                  "windowSeconds": 60
+                },
+                "publicIp": {
+                  "permitLimit": 60,
+                  "windowSeconds": 60
+                },
+                "identity": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "tenant": {
+                  "permitLimit": 600,
+                  "windowSeconds": 60
+                },
+                "loginCode": {
+                  "permitLimit": 20,
+                  "windowSeconds": 900
+                },
+                "loginVerify": {
+                  "permitLimit": 30,
+                  "windowSeconds": 900
+                },
+                "invitationPreview": {
+                  "permitLimit": 60,
+                  "windowSeconds": 900
+                },
+                "invitationAccept": {
+                  "permitLimit": 10,
+                  "windowSeconds": 900
+                },
+                "assistantQuickQuery": {
+                  "permitLimit": 20,
+                  "windowSeconds": 60
+                },
+                "assistantConversation": {
+                  "permitLimit": 10,
+                  "windowSeconds": 60
+                },
+                "assistantNewKey": {
+                  "permitLimit": 3,
+                  "windowSeconds": 900
+                },
+                "whatsAppWebhook": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "integrationCall": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/settings",
+            "status": 200,
+            "body": {
+              "allowedCountries": [
+                "AR"
+              ],
+              "chatRetentionDays": 90,
+              "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
+              "version": 1
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "version": 2
+            }
+          }
+        ]
+      },
+      "boardActions": [
+        {
+          "type": "scroll",
+          "selector": ".hoja[aria-label=\"Vigencia máxima de la cola de salida\"] > h2",
+          "block": "start"
+        }
+      ]
+    },
+    {
+      "id": "config-plat-mcp-guardado-el-aviso",
+      "group": "vigencias",
+      "board": "Config-Plat-MCP",
+      "state": "Guardado: el aviso",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Guardado: el aviso"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Guardado: el aviso",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fconfiguracion",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-operator",
+        "now": "2026-12-08T16:00:00Z",
+        "actions": [
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Respuestas automáticas del bot",
+            "value": "10",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Guardar cambios",
+            "exact": true
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Motivo",
+            "value": "Las respuestas del bot que salen tarde confunden: se descartan a los 10 minutos.",
+            "exact": true,
+            "within": {
+              "role": "dialog",
+              "name": "¿Guardar la configuración?"
+            }
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Guardar",
+            "exact": true,
+            "within": {
+              "role": "dialog",
+              "name": "¿Guardar la configuración?"
+            }
+          }
+        ],
+        "readySelector": "main",
+        "readyText": "Guardamos la configuración.",
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "afterResponse": {
+              "method": "PUT",
+              "path": "/api/platform/settings"
+            },
+            "body": {
+              "consumerSignup": "Open",
+              "businessSignup": "RequiresApproval",
+              "maxOwnedOrganizations": 3,
+              "salesEmail": "ventas@ejemplo.com",
+              "supportEmail": "soporte@ejemplo.com",
+              "version": 2,
+              "loginAuditRetentionMonths": 12,
+              "loginCodeRetentionDays": 30,
+              "closedInvitationRetentionDays": 30,
+              "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 10,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
+              "appName": "ArquitecturaBase",
+              "senderName": "ArquitecturaBase",
+              "emailLogoUrl": null,
+              "senderAddress": "no-responder@arquitecturabase.ejemplo.com",
+              "rateLimits": {
+                "ip": {
+                  "permitLimit": 300,
+                  "windowSeconds": 60
+                },
+                "publicIp": {
+                  "permitLimit": 60,
+                  "windowSeconds": 60
+                },
+                "identity": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "tenant": {
+                  "permitLimit": 600,
+                  "windowSeconds": 60
+                },
+                "loginCode": {
+                  "permitLimit": 20,
+                  "windowSeconds": 900
+                },
+                "loginVerify": {
+                  "permitLimit": 30,
+                  "windowSeconds": 900
+                },
+                "invitationPreview": {
+                  "permitLimit": 60,
+                  "windowSeconds": 900
+                },
+                "invitationAccept": {
+                  "permitLimit": 10,
+                  "windowSeconds": 900
+                },
+                "assistantQuickQuery": {
+                  "permitLimit": 20,
+                  "windowSeconds": 60
+                },
+                "assistantConversation": {
+                  "permitLimit": 10,
+                  "windowSeconds": 60
+                },
+                "assistantNewKey": {
+                  "permitLimit": 3,
+                  "windowSeconds": 900
+                },
+                "whatsAppWebhook": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "integrationCall": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "consumerSignup": "Open",
+              "businessSignup": "RequiresApproval",
+              "maxOwnedOrganizations": 3,
+              "salesEmail": "ventas@ejemplo.com",
+              "supportEmail": "soporte@ejemplo.com",
+              "version": 1,
+              "loginAuditRetentionMonths": 12,
+              "loginCodeRetentionDays": 30,
+              "closedInvitationRetentionDays": 30,
+              "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
+              "appName": "ArquitecturaBase",
+              "senderName": "ArquitecturaBase",
+              "emailLogoUrl": null,
+              "senderAddress": "no-responder@arquitecturabase.ejemplo.com",
+              "rateLimits": {
+                "ip": {
+                  "permitLimit": 300,
+                  "windowSeconds": 60
+                },
+                "publicIp": {
+                  "permitLimit": 60,
+                  "windowSeconds": 60
+                },
+                "identity": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "tenant": {
+                  "permitLimit": 600,
+                  "windowSeconds": 60
+                },
+                "loginCode": {
+                  "permitLimit": 20,
+                  "windowSeconds": 900
+                },
+                "loginVerify": {
+                  "permitLimit": 30,
+                  "windowSeconds": 900
+                },
+                "invitationPreview": {
+                  "permitLimit": 60,
+                  "windowSeconds": 900
+                },
+                "invitationAccept": {
+                  "permitLimit": 10,
+                  "windowSeconds": 900
+                },
+                "assistantQuickQuery": {
+                  "permitLimit": 20,
+                  "windowSeconds": 60
+                },
+                "assistantConversation": {
+                  "permitLimit": 10,
+                  "windowSeconds": 60
+                },
+                "assistantNewKey": {
+                  "permitLimit": 3,
+                  "windowSeconds": 900
+                },
+                "whatsAppWebhook": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "integrationCall": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/settings",
+            "status": 200,
+            "body": {
+              "allowedCountries": [
+                "AR"
+              ],
+              "chatRetentionDays": 90,
+              "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
+              "version": 1
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "version": 2
+            }
+          }
+        ]
+      },
+      "boardActions": [
+        {
+          "type": "scroll",
+          "selector": ".hoja[aria-label=\"Vigencia máxima de la cola de salida\"] > h2",
+          "block": "start"
+        }
+      ]
+    },
+    {
+      "id": "m-config-plat-mcp-sin-cambios",
+      "group": "vigencias",
+      "board": "M-Config-Plat-MCP",
+      "state": "Sin cambios",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Sin cambios"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "Sin cambios",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fconfiguracion",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-operator",
+        "now": "2026-12-08T16:00:00Z",
+        "actions": [
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          }
+        ],
+        "readySelector": "main",
+        "readyText": "Vigencia máxima de la cola de salida",
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "consumerSignup": "Open",
+              "businessSignup": "RequiresApproval",
+              "maxOwnedOrganizations": 3,
+              "salesEmail": "ventas@ejemplo.com",
+              "supportEmail": "soporte@ejemplo.com",
+              "version": 1,
+              "loginAuditRetentionMonths": 12,
+              "loginCodeRetentionDays": 30,
+              "closedInvitationRetentionDays": 30,
+              "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
+              "appName": "ArquitecturaBase",
+              "senderName": "ArquitecturaBase",
+              "emailLogoUrl": null,
+              "senderAddress": "no-responder@arquitecturabase.ejemplo.com",
+              "rateLimits": {
+                "ip": {
+                  "permitLimit": 300,
+                  "windowSeconds": 60
+                },
+                "publicIp": {
+                  "permitLimit": 60,
+                  "windowSeconds": 60
+                },
+                "identity": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "tenant": {
+                  "permitLimit": 600,
+                  "windowSeconds": 60
+                },
+                "loginCode": {
+                  "permitLimit": 20,
+                  "windowSeconds": 900
+                },
+                "loginVerify": {
+                  "permitLimit": 30,
+                  "windowSeconds": 900
+                },
+                "invitationPreview": {
+                  "permitLimit": 60,
+                  "windowSeconds": 900
+                },
+                "invitationAccept": {
+                  "permitLimit": 10,
+                  "windowSeconds": 900
+                },
+                "assistantQuickQuery": {
+                  "permitLimit": 20,
+                  "windowSeconds": 60
+                },
+                "assistantConversation": {
+                  "permitLimit": 10,
+                  "windowSeconds": 60
+                },
+                "assistantNewKey": {
+                  "permitLimit": 3,
+                  "windowSeconds": 900
+                },
+                "whatsAppWebhook": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "integrationCall": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/settings",
+            "status": 200,
+            "body": {
+              "allowedCountries": [
+                "AR"
+              ],
+              "chatRetentionDays": 90,
+              "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
+              "version": 1
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "version": 2
+            }
+          }
+        ]
+      },
+      "boardActions": [
+        {
+          "type": "scroll",
+          "selector": ".ap-sec:has-text(\"Vigencia máxima de la cola de salida\")",
+          "block": "start"
+        }
+      ]
+    },
+    {
+      "id": "m-config-plat-mcp-la-i-de-chat-y-plantillas",
+      "group": "vigencias",
+      "board": "M-Config-Plat-MCP",
+      "state": "La (i) de chat y plantillas",
+      "stateKey": "estado",
+      "props": {
+        "estado": "La (i) de chat y plantillas"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "La (i) de chat y plantillas",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fconfiguracion",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-operator",
+        "now": "2026-12-08T16:00:00Z",
+        "actions": [
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          },
+          {
+            "type": "press",
+            "role": "button",
+            "name": "Más información sobre Mensajes de chat y plantillas",
+            "exact": true,
+            "key": "Enter"
+          }
+        ],
+        "readySelector": "[role=tooltip]",
+        "readyText": "Si la ventana de 24 horas de Meta cierra antes",
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "consumerSignup": "Open",
+              "businessSignup": "RequiresApproval",
+              "maxOwnedOrganizations": 3,
+              "salesEmail": "ventas@ejemplo.com",
+              "supportEmail": "soporte@ejemplo.com",
+              "version": 1,
+              "loginAuditRetentionMonths": 12,
+              "loginCodeRetentionDays": 30,
+              "closedInvitationRetentionDays": 30,
+              "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
+              "appName": "ArquitecturaBase",
+              "senderName": "ArquitecturaBase",
+              "emailLogoUrl": null,
+              "senderAddress": "no-responder@arquitecturabase.ejemplo.com",
+              "rateLimits": {
+                "ip": {
+                  "permitLimit": 300,
+                  "windowSeconds": 60
+                },
+                "publicIp": {
+                  "permitLimit": 60,
+                  "windowSeconds": 60
+                },
+                "identity": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "tenant": {
+                  "permitLimit": 600,
+                  "windowSeconds": 60
+                },
+                "loginCode": {
+                  "permitLimit": 20,
+                  "windowSeconds": 900
+                },
+                "loginVerify": {
+                  "permitLimit": 30,
+                  "windowSeconds": 900
+                },
+                "invitationPreview": {
+                  "permitLimit": 60,
+                  "windowSeconds": 900
+                },
+                "invitationAccept": {
+                  "permitLimit": 10,
+                  "windowSeconds": 900
+                },
+                "assistantQuickQuery": {
+                  "permitLimit": 20,
+                  "windowSeconds": 60
+                },
+                "assistantConversation": {
+                  "permitLimit": 10,
+                  "windowSeconds": 60
+                },
+                "assistantNewKey": {
+                  "permitLimit": 3,
+                  "windowSeconds": 900
+                },
+                "whatsAppWebhook": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "integrationCall": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/settings",
+            "status": 200,
+            "body": {
+              "allowedCountries": [
+                "AR"
+              ],
+              "chatRetentionDays": 90,
+              "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
+              "version": 1
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "version": 2
+            }
+          }
+        ]
+      },
+      "boardActions": [
+        {
+          "type": "scroll",
+          "selector": ".ap-sec:has-text(\"Vigencia máxima de la cola de salida\")",
+          "block": "start"
+        }
+      ]
+    },
+    {
+      "id": "m-config-plat-mcp-con-cambios",
+      "group": "vigencias",
+      "board": "M-Config-Plat-MCP",
+      "state": "Con cambios",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Con cambios"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "Con cambios",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fconfiguracion",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-operator",
+        "now": "2026-12-08T16:00:00Z",
+        "actions": [
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Respuestas automáticas del bot",
+            "value": "10",
+            "exact": true
+          }
+        ],
+        "readySelector": "main",
+        "readyText": "Vigencia máxima de la cola de salida",
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "consumerSignup": "Open",
+              "businessSignup": "RequiresApproval",
+              "maxOwnedOrganizations": 3,
+              "salesEmail": "ventas@ejemplo.com",
+              "supportEmail": "soporte@ejemplo.com",
+              "version": 1,
+              "loginAuditRetentionMonths": 12,
+              "loginCodeRetentionDays": 30,
+              "closedInvitationRetentionDays": 30,
+              "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
+              "appName": "ArquitecturaBase",
+              "senderName": "ArquitecturaBase",
+              "emailLogoUrl": null,
+              "senderAddress": "no-responder@arquitecturabase.ejemplo.com",
+              "rateLimits": {
+                "ip": {
+                  "permitLimit": 300,
+                  "windowSeconds": 60
+                },
+                "publicIp": {
+                  "permitLimit": 60,
+                  "windowSeconds": 60
+                },
+                "identity": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "tenant": {
+                  "permitLimit": 600,
+                  "windowSeconds": 60
+                },
+                "loginCode": {
+                  "permitLimit": 20,
+                  "windowSeconds": 900
+                },
+                "loginVerify": {
+                  "permitLimit": 30,
+                  "windowSeconds": 900
+                },
+                "invitationPreview": {
+                  "permitLimit": 60,
+                  "windowSeconds": 900
+                },
+                "invitationAccept": {
+                  "permitLimit": 10,
+                  "windowSeconds": 900
+                },
+                "assistantQuickQuery": {
+                  "permitLimit": 20,
+                  "windowSeconds": 60
+                },
+                "assistantConversation": {
+                  "permitLimit": 10,
+                  "windowSeconds": 60
+                },
+                "assistantNewKey": {
+                  "permitLimit": 3,
+                  "windowSeconds": 900
+                },
+                "whatsAppWebhook": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "integrationCall": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/settings",
+            "status": 200,
+            "body": {
+              "allowedCountries": [
+                "AR"
+              ],
+              "chatRetentionDays": 90,
+              "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
+              "version": 1
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "version": 2
+            }
+          }
+        ]
+      },
+      "boardActions": [
+        {
+          "type": "scroll",
+          "selector": ".ap-sec:has-text(\"Vigencia máxima de la cola de salida\")",
+          "block": "start"
+        }
+      ]
+    },
+    {
+      "id": "m-config-plat-mcp-un-plazo-fuera-de-rango",
+      "group": "vigencias",
+      "board": "M-Config-Plat-MCP",
+      "state": "Un plazo fuera de rango",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Un plazo fuera de rango"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "Un plazo fuera de rango",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fconfiguracion",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-operator",
+        "now": "2026-12-08T16:00:00Z",
+        "actions": [
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Respuestas automáticas del bot",
+            "value": "0",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Guardar cambios",
+            "exact": true
+          },
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          }
+        ],
+        "readySelector": "main",
+        "readyText": "Tiene que ser de 1 a 60.",
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "consumerSignup": "Open",
+              "businessSignup": "RequiresApproval",
+              "maxOwnedOrganizations": 3,
+              "salesEmail": "ventas@ejemplo.com",
+              "supportEmail": "soporte@ejemplo.com",
+              "version": 1,
+              "loginAuditRetentionMonths": 12,
+              "loginCodeRetentionDays": 30,
+              "closedInvitationRetentionDays": 30,
+              "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
+              "appName": "ArquitecturaBase",
+              "senderName": "ArquitecturaBase",
+              "emailLogoUrl": null,
+              "senderAddress": "no-responder@arquitecturabase.ejemplo.com",
+              "rateLimits": {
+                "ip": {
+                  "permitLimit": 300,
+                  "windowSeconds": 60
+                },
+                "publicIp": {
+                  "permitLimit": 60,
+                  "windowSeconds": 60
+                },
+                "identity": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "tenant": {
+                  "permitLimit": 600,
+                  "windowSeconds": 60
+                },
+                "loginCode": {
+                  "permitLimit": 20,
+                  "windowSeconds": 900
+                },
+                "loginVerify": {
+                  "permitLimit": 30,
+                  "windowSeconds": 900
+                },
+                "invitationPreview": {
+                  "permitLimit": 60,
+                  "windowSeconds": 900
+                },
+                "invitationAccept": {
+                  "permitLimit": 10,
+                  "windowSeconds": 900
+                },
+                "assistantQuickQuery": {
+                  "permitLimit": 20,
+                  "windowSeconds": 60
+                },
+                "assistantConversation": {
+                  "permitLimit": 10,
+                  "windowSeconds": 60
+                },
+                "assistantNewKey": {
+                  "permitLimit": 3,
+                  "windowSeconds": 900
+                },
+                "whatsAppWebhook": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "integrationCall": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/settings",
+            "status": 200,
+            "body": {
+              "allowedCountries": [
+                "AR"
+              ],
+              "chatRetentionDays": 90,
+              "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
+              "version": 1
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "version": 2
+            }
+          }
+        ]
+      },
+      "boardActions": [
+        {
+          "type": "scroll",
+          "selector": ".ap-sec:has-text(\"Vigencia máxima de la cola de salida\")",
+          "block": "start"
+        }
+      ]
+    },
+    {
+      "id": "m-config-plat-mcp-guardar-motivo",
+      "group": "vigencias",
+      "board": "M-Config-Plat-MCP",
+      "state": "Guardar: motivo",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Guardar: motivo"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "Guardar: motivo",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fconfiguracion",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-operator",
+        "now": "2026-12-08T16:00:00Z",
+        "actions": [
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Respuestas automáticas del bot",
+            "value": "10",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Guardar cambios",
+            "exact": true
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Motivo",
+            "value": "Las respuestas del bot que salen tarde confunden: se descartan a los 10 minutos.",
+            "exact": true,
+            "within": {
+              "role": "dialog",
+              "name": "¿Guardar la configuración?"
+            }
+          }
+        ],
+        "readySelector": "[role=dialog]",
+        "readyText": "¿Guardar la configuración?",
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "consumerSignup": "Open",
+              "businessSignup": "RequiresApproval",
+              "maxOwnedOrganizations": 3,
+              "salesEmail": "ventas@ejemplo.com",
+              "supportEmail": "soporte@ejemplo.com",
+              "version": 1,
+              "loginAuditRetentionMonths": 12,
+              "loginCodeRetentionDays": 30,
+              "closedInvitationRetentionDays": 30,
+              "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
+              "appName": "ArquitecturaBase",
+              "senderName": "ArquitecturaBase",
+              "emailLogoUrl": null,
+              "senderAddress": "no-responder@arquitecturabase.ejemplo.com",
+              "rateLimits": {
+                "ip": {
+                  "permitLimit": 300,
+                  "windowSeconds": 60
+                },
+                "publicIp": {
+                  "permitLimit": 60,
+                  "windowSeconds": 60
+                },
+                "identity": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "tenant": {
+                  "permitLimit": 600,
+                  "windowSeconds": 60
+                },
+                "loginCode": {
+                  "permitLimit": 20,
+                  "windowSeconds": 900
+                },
+                "loginVerify": {
+                  "permitLimit": 30,
+                  "windowSeconds": 900
+                },
+                "invitationPreview": {
+                  "permitLimit": 60,
+                  "windowSeconds": 900
+                },
+                "invitationAccept": {
+                  "permitLimit": 10,
+                  "windowSeconds": 900
+                },
+                "assistantQuickQuery": {
+                  "permitLimit": 20,
+                  "windowSeconds": 60
+                },
+                "assistantConversation": {
+                  "permitLimit": 10,
+                  "windowSeconds": 60
+                },
+                "assistantNewKey": {
+                  "permitLimit": 3,
+                  "windowSeconds": 900
+                },
+                "whatsAppWebhook": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "integrationCall": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/settings",
+            "status": 200,
+            "body": {
+              "allowedCountries": [
+                "AR"
+              ],
+              "chatRetentionDays": 90,
+              "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
+              "version": 1
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "version": 2
+            }
+          }
+        ]
+      },
+      "boardActions": []
+    },
+    {
+      "id": "m-config-plat-mcp-guardar-confirma-que-sos-vos",
+      "group": "vigencias",
+      "board": "M-Config-Plat-MCP",
+      "state": "Guardar: confirmá que sos vos",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Guardar: confirmá que sos vos"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "Guardar: confirmá que sos vos",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fconfiguracion",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-operator",
+        "now": "2026-12-08T16:00:00Z",
+        "actions": [
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Respuestas automáticas del bot",
+            "value": "10",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Guardar cambios",
+            "exact": true
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Motivo",
+            "value": "Las respuestas del bot que salen tarde confunden: se descartan a los 10 minutos.",
+            "exact": true,
+            "within": {
+              "role": "dialog",
+              "name": "¿Guardar la configuración?"
+            }
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Guardar",
+            "exact": true,
+            "within": {
+              "role": "dialog",
+              "name": "¿Guardar la configuración?"
+            }
+          }
+        ],
+        "readySelector": "[role=dialog]",
+        "readyText": "Confirmá que sos vos",
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "consumerSignup": "Open",
+              "businessSignup": "RequiresApproval",
+              "maxOwnedOrganizations": 3,
+              "salesEmail": "ventas@ejemplo.com",
+              "supportEmail": "soporte@ejemplo.com",
+              "version": 1,
+              "loginAuditRetentionMonths": 12,
+              "loginCodeRetentionDays": 30,
+              "closedInvitationRetentionDays": 30,
+              "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
+              "appName": "ArquitecturaBase",
+              "senderName": "ArquitecturaBase",
+              "emailLogoUrl": null,
+              "senderAddress": "no-responder@arquitecturabase.ejemplo.com",
+              "rateLimits": {
+                "ip": {
+                  "permitLimit": 300,
+                  "windowSeconds": 60
+                },
+                "publicIp": {
+                  "permitLimit": 60,
+                  "windowSeconds": 60
+                },
+                "identity": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "tenant": {
+                  "permitLimit": 600,
+                  "windowSeconds": 60
+                },
+                "loginCode": {
+                  "permitLimit": 20,
+                  "windowSeconds": 900
+                },
+                "loginVerify": {
+                  "permitLimit": 30,
+                  "windowSeconds": 900
+                },
+                "invitationPreview": {
+                  "permitLimit": 60,
+                  "windowSeconds": 900
+                },
+                "invitationAccept": {
+                  "permitLimit": 10,
+                  "windowSeconds": 900
+                },
+                "assistantQuickQuery": {
+                  "permitLimit": 20,
+                  "windowSeconds": 60
+                },
+                "assistantConversation": {
+                  "permitLimit": 10,
+                  "windowSeconds": 60
+                },
+                "assistantNewKey": {
+                  "permitLimit": 3,
+                  "windowSeconds": 900
+                },
+                "whatsAppWebhook": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "integrationCall": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/settings",
+            "status": 200,
+            "body": {
+              "allowedCountries": [
+                "AR"
+              ],
+              "chatRetentionDays": 90,
+              "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
+              "version": 1
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/api/platform/settings",
+            "status": 403,
+            "body": {
+              "code": "Auth.Platform.ReauthenticationRequired",
+              "traceId": "capture-outbox-proof"
+            }
+          }
+        ]
+      },
+      "boardActions": []
+    },
+    {
+      "id": "m-config-plat-mcp-otra-persona-cambio-la-configuracion",
+      "group": "vigencias",
+      "board": "M-Config-Plat-MCP",
+      "state": "Otra persona cambió la configuración",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Otra persona cambió la configuración"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "Otra persona cambió la configuración",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fconfiguracion",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-operator",
+        "now": "2026-12-08T16:00:00Z",
+        "actions": [
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Respuestas automáticas del bot",
+            "value": "10",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Guardar cambios",
+            "exact": true
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Motivo",
+            "value": "Las respuestas del bot que salen tarde confunden: se descartan a los 10 minutos.",
+            "exact": true,
+            "within": {
+              "role": "dialog",
+              "name": "¿Guardar la configuración?"
+            }
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Guardar",
+            "exact": true,
+            "within": {
+              "role": "dialog",
+              "name": "¿Guardar la configuración?"
+            }
+          },
+          {
+            "type": "scroll",
+            "role": "button",
+            "name": "Ver lo nuevo",
+            "exact": true,
+            "block": "center"
+          }
+        ],
+        "readySelector": "main",
+        "readyText": "Otra persona cambió esto mientras lo editabas.",
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "consumerSignup": "Open",
+              "businessSignup": "RequiresApproval",
+              "maxOwnedOrganizations": 3,
+              "salesEmail": "ventas@ejemplo.com",
+              "supportEmail": "soporte@ejemplo.com",
+              "version": 1,
+              "loginAuditRetentionMonths": 12,
+              "loginCodeRetentionDays": 30,
+              "closedInvitationRetentionDays": 30,
+              "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
+              "appName": "ArquitecturaBase",
+              "senderName": "ArquitecturaBase",
+              "emailLogoUrl": null,
+              "senderAddress": "no-responder@arquitecturabase.ejemplo.com",
+              "rateLimits": {
+                "ip": {
+                  "permitLimit": 300,
+                  "windowSeconds": 60
+                },
+                "publicIp": {
+                  "permitLimit": 60,
+                  "windowSeconds": 60
+                },
+                "identity": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "tenant": {
+                  "permitLimit": 600,
+                  "windowSeconds": 60
+                },
+                "loginCode": {
+                  "permitLimit": 20,
+                  "windowSeconds": 900
+                },
+                "loginVerify": {
+                  "permitLimit": 30,
+                  "windowSeconds": 900
+                },
+                "invitationPreview": {
+                  "permitLimit": 60,
+                  "windowSeconds": 900
+                },
+                "invitationAccept": {
+                  "permitLimit": 10,
+                  "windowSeconds": 900
+                },
+                "assistantQuickQuery": {
+                  "permitLimit": 20,
+                  "windowSeconds": 60
+                },
+                "assistantConversation": {
+                  "permitLimit": 10,
+                  "windowSeconds": 60
+                },
+                "assistantNewKey": {
+                  "permitLimit": 3,
+                  "windowSeconds": 900
+                },
+                "whatsAppWebhook": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "integrationCall": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/settings",
+            "status": 200,
+            "body": {
+              "allowedCountries": [
+                "AR"
+              ],
+              "chatRetentionDays": 90,
+              "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
+              "version": 1
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/api/platform/settings",
+            "status": 409,
+            "body": {
+              "type": "about:blank",
+              "title": "Conflicto",
+              "status": 409,
+              "code": "General.ConcurrencyConflict",
+              "traceId": "capture-settings-conflict"
+            }
+          }
+        ]
+      },
+      "boardActions": []
+    },
+    {
+      "id": "m-config-plat-mcp-solo-lectura",
+      "group": "vigencias",
+      "board": "M-Config-Plat-MCP",
+      "state": "Solo lectura",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Solo lectura"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "Solo lectura",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fconfiguracion",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-operator",
+        "now": "2026-12-08T16:00:00Z",
+        "actions": [
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          }
+        ],
+        "readySelector": "main",
+        "readyText": "Vigencia máxima de la cola de salida",
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "martin-sosa",
+              "displayName": "Martín Sosa",
+              "firstName": "Ana",
+              "lastName": null,
+              "email": "martin.sosa@arquitecturabase.ejemplo.com",
+              "access": "platform",
+              "activeTenantId": null,
+              "hasPersonalSpace": false,
+              "organizations": [],
+              "effectivePermissions": {
+                "platform": [
+                  "platform.settings.read"
+                ],
+                "organization": [],
+                "companies": {}
+              },
+              "features": [],
+              "permissions": [],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": null,
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "consumerSignup": "Open",
+              "businessSignup": "RequiresApproval",
+              "maxOwnedOrganizations": 3,
+              "salesEmail": "ventas@ejemplo.com",
+              "supportEmail": "soporte@ejemplo.com",
+              "version": 1,
+              "loginAuditRetentionMonths": 12,
+              "loginCodeRetentionDays": 30,
+              "closedInvitationRetentionDays": 30,
+              "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
+              "appName": "ArquitecturaBase",
+              "senderName": "ArquitecturaBase",
+              "emailLogoUrl": null,
+              "senderAddress": "no-responder@arquitecturabase.ejemplo.com",
+              "rateLimits": {
+                "ip": {
+                  "permitLimit": 300,
+                  "windowSeconds": 60
+                },
+                "publicIp": {
+                  "permitLimit": 60,
+                  "windowSeconds": 60
+                },
+                "identity": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "tenant": {
+                  "permitLimit": 600,
+                  "windowSeconds": 60
+                },
+                "loginCode": {
+                  "permitLimit": 20,
+                  "windowSeconds": 900
+                },
+                "loginVerify": {
+                  "permitLimit": 30,
+                  "windowSeconds": 900
+                },
+                "invitationPreview": {
+                  "permitLimit": 60,
+                  "windowSeconds": 900
+                },
+                "invitationAccept": {
+                  "permitLimit": 10,
+                  "windowSeconds": 900
+                },
+                "assistantQuickQuery": {
+                  "permitLimit": 20,
+                  "windowSeconds": 60
+                },
+                "assistantConversation": {
+                  "permitLimit": 10,
+                  "windowSeconds": 60
+                },
+                "assistantNewKey": {
+                  "permitLimit": 3,
+                  "windowSeconds": 900
+                },
+                "whatsAppWebhook": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "integrationCall": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/settings",
+            "status": 200,
+            "body": {
+              "allowedCountries": [
+                "AR"
+              ],
+              "chatRetentionDays": 90,
+              "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
+              "version": 1
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "version": 2
+            }
+          }
+        ]
+      },
+      "boardActions": [
+        {
+          "type": "scroll",
+          "selector": ".ap-sec:has-text(\"Vigencia máxima de la cola de salida\")",
+          "block": "start"
+        }
+      ]
+    },
+    {
+      "id": "m-config-plat-mcp-sin-cambios-320",
+      "group": "vigencias",
+      "board": "M-Config-Plat-MCP",
+      "state": "Sin cambios",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Sin cambios"
+      },
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "Sin cambios",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fconfiguracion",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-operator",
+        "now": "2026-12-08T16:00:00Z",
+        "actions": [
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          }
+        ],
+        "readySelector": "main",
+        "readyText": "Vigencia máxima de la cola de salida",
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "consumerSignup": "Open",
+              "businessSignup": "RequiresApproval",
+              "maxOwnedOrganizations": 3,
+              "salesEmail": "ventas@ejemplo.com",
+              "supportEmail": "soporte@ejemplo.com",
+              "version": 1,
+              "loginAuditRetentionMonths": 12,
+              "loginCodeRetentionDays": 30,
+              "closedInvitationRetentionDays": 30,
+              "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
+              "appName": "ArquitecturaBase",
+              "senderName": "ArquitecturaBase",
+              "emailLogoUrl": null,
+              "senderAddress": "no-responder@arquitecturabase.ejemplo.com",
+              "rateLimits": {
+                "ip": {
+                  "permitLimit": 300,
+                  "windowSeconds": 60
+                },
+                "publicIp": {
+                  "permitLimit": 60,
+                  "windowSeconds": 60
+                },
+                "identity": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "tenant": {
+                  "permitLimit": 600,
+                  "windowSeconds": 60
+                },
+                "loginCode": {
+                  "permitLimit": 20,
+                  "windowSeconds": 900
+                },
+                "loginVerify": {
+                  "permitLimit": 30,
+                  "windowSeconds": 900
+                },
+                "invitationPreview": {
+                  "permitLimit": 60,
+                  "windowSeconds": 900
+                },
+                "invitationAccept": {
+                  "permitLimit": 10,
+                  "windowSeconds": 900
+                },
+                "assistantQuickQuery": {
+                  "permitLimit": 20,
+                  "windowSeconds": 60
+                },
+                "assistantConversation": {
+                  "permitLimit": 10,
+                  "windowSeconds": 60
+                },
+                "assistantNewKey": {
+                  "permitLimit": 3,
+                  "windowSeconds": 900
+                },
+                "whatsAppWebhook": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "integrationCall": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/settings",
+            "status": 200,
+            "body": {
+              "allowedCountries": [
+                "AR"
+              ],
+              "chatRetentionDays": 90,
+              "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
+              "version": 1
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "version": 2
+            }
+          }
+        ]
+      },
+      "boardActions": [
+        {
+          "type": "scroll",
+          "selector": ".ap-sec:has-text(\"Vigencia máxima de la cola de salida\")",
+          "block": "start"
+        }
+      ]
+    },
+    {
+      "id": "m-config-plat-mcp-la-i-de-chat-y-plantillas-320",
+      "group": "vigencias",
+      "board": "M-Config-Plat-MCP",
+      "state": "La (i) de chat y plantillas",
+      "stateKey": "estado",
+      "props": {
+        "estado": "La (i) de chat y plantillas"
+      },
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "La (i) de chat y plantillas",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fconfiguracion",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-operator",
+        "now": "2026-12-08T16:00:00Z",
+        "actions": [
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          },
+          {
+            "type": "press",
+            "role": "button",
+            "name": "Más información sobre Mensajes de chat y plantillas",
+            "exact": true,
+            "key": "Enter"
+          }
+        ],
+        "readySelector": "[role=tooltip]",
+        "readyText": "Si la ventana de 24 horas de Meta cierra antes",
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "consumerSignup": "Open",
+              "businessSignup": "RequiresApproval",
+              "maxOwnedOrganizations": 3,
+              "salesEmail": "ventas@ejemplo.com",
+              "supportEmail": "soporte@ejemplo.com",
+              "version": 1,
+              "loginAuditRetentionMonths": 12,
+              "loginCodeRetentionDays": 30,
+              "closedInvitationRetentionDays": 30,
+              "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
+              "appName": "ArquitecturaBase",
+              "senderName": "ArquitecturaBase",
+              "emailLogoUrl": null,
+              "senderAddress": "no-responder@arquitecturabase.ejemplo.com",
+              "rateLimits": {
+                "ip": {
+                  "permitLimit": 300,
+                  "windowSeconds": 60
+                },
+                "publicIp": {
+                  "permitLimit": 60,
+                  "windowSeconds": 60
+                },
+                "identity": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "tenant": {
+                  "permitLimit": 600,
+                  "windowSeconds": 60
+                },
+                "loginCode": {
+                  "permitLimit": 20,
+                  "windowSeconds": 900
+                },
+                "loginVerify": {
+                  "permitLimit": 30,
+                  "windowSeconds": 900
+                },
+                "invitationPreview": {
+                  "permitLimit": 60,
+                  "windowSeconds": 900
+                },
+                "invitationAccept": {
+                  "permitLimit": 10,
+                  "windowSeconds": 900
+                },
+                "assistantQuickQuery": {
+                  "permitLimit": 20,
+                  "windowSeconds": 60
+                },
+                "assistantConversation": {
+                  "permitLimit": 10,
+                  "windowSeconds": 60
+                },
+                "assistantNewKey": {
+                  "permitLimit": 3,
+                  "windowSeconds": 900
+                },
+                "whatsAppWebhook": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "integrationCall": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/settings",
+            "status": 200,
+            "body": {
+              "allowedCountries": [
+                "AR"
+              ],
+              "chatRetentionDays": 90,
+              "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
+              "version": 1
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "version": 2
+            }
+          }
+        ]
+      },
+      "boardActions": [
+        {
+          "type": "scroll",
+          "selector": ".ap-sec:has-text(\"Vigencia máxima de la cola de salida\")",
+          "block": "start"
+        }
+      ]
+    },
+    {
+      "id": "m-config-plat-mcp-con-cambios-320",
+      "group": "vigencias",
+      "board": "M-Config-Plat-MCP",
+      "state": "Con cambios",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Con cambios"
+      },
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "Con cambios",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fconfiguracion",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-operator",
+        "now": "2026-12-08T16:00:00Z",
+        "actions": [
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Respuestas automáticas del bot",
+            "value": "10",
+            "exact": true
+          }
+        ],
+        "readySelector": "main",
+        "readyText": "Vigencia máxima de la cola de salida",
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "consumerSignup": "Open",
+              "businessSignup": "RequiresApproval",
+              "maxOwnedOrganizations": 3,
+              "salesEmail": "ventas@ejemplo.com",
+              "supportEmail": "soporte@ejemplo.com",
+              "version": 1,
+              "loginAuditRetentionMonths": 12,
+              "loginCodeRetentionDays": 30,
+              "closedInvitationRetentionDays": 30,
+              "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
+              "appName": "ArquitecturaBase",
+              "senderName": "ArquitecturaBase",
+              "emailLogoUrl": null,
+              "senderAddress": "no-responder@arquitecturabase.ejemplo.com",
+              "rateLimits": {
+                "ip": {
+                  "permitLimit": 300,
+                  "windowSeconds": 60
+                },
+                "publicIp": {
+                  "permitLimit": 60,
+                  "windowSeconds": 60
+                },
+                "identity": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "tenant": {
+                  "permitLimit": 600,
+                  "windowSeconds": 60
+                },
+                "loginCode": {
+                  "permitLimit": 20,
+                  "windowSeconds": 900
+                },
+                "loginVerify": {
+                  "permitLimit": 30,
+                  "windowSeconds": 900
+                },
+                "invitationPreview": {
+                  "permitLimit": 60,
+                  "windowSeconds": 900
+                },
+                "invitationAccept": {
+                  "permitLimit": 10,
+                  "windowSeconds": 900
+                },
+                "assistantQuickQuery": {
+                  "permitLimit": 20,
+                  "windowSeconds": 60
+                },
+                "assistantConversation": {
+                  "permitLimit": 10,
+                  "windowSeconds": 60
+                },
+                "assistantNewKey": {
+                  "permitLimit": 3,
+                  "windowSeconds": 900
+                },
+                "whatsAppWebhook": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "integrationCall": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/settings",
+            "status": 200,
+            "body": {
+              "allowedCountries": [
+                "AR"
+              ],
+              "chatRetentionDays": 90,
+              "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
+              "version": 1
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "version": 2
+            }
+          }
+        ]
+      },
+      "boardActions": [
+        {
+          "type": "scroll",
+          "selector": ".ap-sec:has-text(\"Vigencia máxima de la cola de salida\")",
+          "block": "start"
+        }
+      ]
+    },
+    {
+      "id": "m-config-plat-mcp-un-plazo-fuera-de-rango-320",
+      "group": "vigencias",
+      "board": "M-Config-Plat-MCP",
+      "state": "Un plazo fuera de rango",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Un plazo fuera de rango"
+      },
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "Un plazo fuera de rango",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fconfiguracion",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-operator",
+        "now": "2026-12-08T16:00:00Z",
+        "actions": [
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Respuestas automáticas del bot",
+            "value": "0",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Guardar cambios",
+            "exact": true
+          },
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          }
+        ],
+        "readySelector": "main",
+        "readyText": "Tiene que ser de 1 a 60.",
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "consumerSignup": "Open",
+              "businessSignup": "RequiresApproval",
+              "maxOwnedOrganizations": 3,
+              "salesEmail": "ventas@ejemplo.com",
+              "supportEmail": "soporte@ejemplo.com",
+              "version": 1,
+              "loginAuditRetentionMonths": 12,
+              "loginCodeRetentionDays": 30,
+              "closedInvitationRetentionDays": 30,
+              "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
+              "appName": "ArquitecturaBase",
+              "senderName": "ArquitecturaBase",
+              "emailLogoUrl": null,
+              "senderAddress": "no-responder@arquitecturabase.ejemplo.com",
+              "rateLimits": {
+                "ip": {
+                  "permitLimit": 300,
+                  "windowSeconds": 60
+                },
+                "publicIp": {
+                  "permitLimit": 60,
+                  "windowSeconds": 60
+                },
+                "identity": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "tenant": {
+                  "permitLimit": 600,
+                  "windowSeconds": 60
+                },
+                "loginCode": {
+                  "permitLimit": 20,
+                  "windowSeconds": 900
+                },
+                "loginVerify": {
+                  "permitLimit": 30,
+                  "windowSeconds": 900
+                },
+                "invitationPreview": {
+                  "permitLimit": 60,
+                  "windowSeconds": 900
+                },
+                "invitationAccept": {
+                  "permitLimit": 10,
+                  "windowSeconds": 900
+                },
+                "assistantQuickQuery": {
+                  "permitLimit": 20,
+                  "windowSeconds": 60
+                },
+                "assistantConversation": {
+                  "permitLimit": 10,
+                  "windowSeconds": 60
+                },
+                "assistantNewKey": {
+                  "permitLimit": 3,
+                  "windowSeconds": 900
+                },
+                "whatsAppWebhook": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "integrationCall": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/settings",
+            "status": 200,
+            "body": {
+              "allowedCountries": [
+                "AR"
+              ],
+              "chatRetentionDays": 90,
+              "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
+              "version": 1
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "version": 2
+            }
+          }
+        ]
+      },
+      "boardActions": [
+        {
+          "type": "scroll",
+          "selector": ".ap-sec:has-text(\"Vigencia máxima de la cola de salida\")",
+          "block": "start"
+        }
+      ]
+    },
+    {
+      "id": "m-config-plat-mcp-guardar-motivo-320",
+      "group": "vigencias",
+      "board": "M-Config-Plat-MCP",
+      "state": "Guardar: motivo",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Guardar: motivo"
+      },
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "Guardar: motivo",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fconfiguracion",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-operator",
+        "now": "2026-12-08T16:00:00Z",
+        "actions": [
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Respuestas automáticas del bot",
+            "value": "10",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Guardar cambios",
+            "exact": true
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Motivo",
+            "value": "Las respuestas del bot que salen tarde confunden: se descartan a los 10 minutos.",
+            "exact": true,
+            "within": {
+              "role": "dialog",
+              "name": "¿Guardar la configuración?"
+            }
+          }
+        ],
+        "readySelector": "[role=dialog]",
+        "readyText": "¿Guardar la configuración?",
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "consumerSignup": "Open",
+              "businessSignup": "RequiresApproval",
+              "maxOwnedOrganizations": 3,
+              "salesEmail": "ventas@ejemplo.com",
+              "supportEmail": "soporte@ejemplo.com",
+              "version": 1,
+              "loginAuditRetentionMonths": 12,
+              "loginCodeRetentionDays": 30,
+              "closedInvitationRetentionDays": 30,
+              "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
+              "appName": "ArquitecturaBase",
+              "senderName": "ArquitecturaBase",
+              "emailLogoUrl": null,
+              "senderAddress": "no-responder@arquitecturabase.ejemplo.com",
+              "rateLimits": {
+                "ip": {
+                  "permitLimit": 300,
+                  "windowSeconds": 60
+                },
+                "publicIp": {
+                  "permitLimit": 60,
+                  "windowSeconds": 60
+                },
+                "identity": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "tenant": {
+                  "permitLimit": 600,
+                  "windowSeconds": 60
+                },
+                "loginCode": {
+                  "permitLimit": 20,
+                  "windowSeconds": 900
+                },
+                "loginVerify": {
+                  "permitLimit": 30,
+                  "windowSeconds": 900
+                },
+                "invitationPreview": {
+                  "permitLimit": 60,
+                  "windowSeconds": 900
+                },
+                "invitationAccept": {
+                  "permitLimit": 10,
+                  "windowSeconds": 900
+                },
+                "assistantQuickQuery": {
+                  "permitLimit": 20,
+                  "windowSeconds": 60
+                },
+                "assistantConversation": {
+                  "permitLimit": 10,
+                  "windowSeconds": 60
+                },
+                "assistantNewKey": {
+                  "permitLimit": 3,
+                  "windowSeconds": 900
+                },
+                "whatsAppWebhook": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "integrationCall": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/settings",
+            "status": 200,
+            "body": {
+              "allowedCountries": [
+                "AR"
+              ],
+              "chatRetentionDays": 90,
+              "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
+              "version": 1
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "version": 2
+            }
+          }
+        ]
+      },
+      "boardActions": []
+    },
+    {
+      "id": "m-config-plat-mcp-guardar-confirma-que-sos-vos-320",
+      "group": "vigencias",
+      "board": "M-Config-Plat-MCP",
+      "state": "Guardar: confirmá que sos vos",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Guardar: confirmá que sos vos"
+      },
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "Guardar: confirmá que sos vos",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fconfiguracion",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-operator",
+        "now": "2026-12-08T16:00:00Z",
+        "actions": [
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Respuestas automáticas del bot",
+            "value": "10",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Guardar cambios",
+            "exact": true
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Motivo",
+            "value": "Las respuestas del bot que salen tarde confunden: se descartan a los 10 minutos.",
+            "exact": true,
+            "within": {
+              "role": "dialog",
+              "name": "¿Guardar la configuración?"
+            }
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Guardar",
+            "exact": true,
+            "within": {
+              "role": "dialog",
+              "name": "¿Guardar la configuración?"
+            }
+          }
+        ],
+        "readySelector": "[role=dialog]",
+        "readyText": "Confirmá que sos vos",
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "consumerSignup": "Open",
+              "businessSignup": "RequiresApproval",
+              "maxOwnedOrganizations": 3,
+              "salesEmail": "ventas@ejemplo.com",
+              "supportEmail": "soporte@ejemplo.com",
+              "version": 1,
+              "loginAuditRetentionMonths": 12,
+              "loginCodeRetentionDays": 30,
+              "closedInvitationRetentionDays": 30,
+              "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
+              "appName": "ArquitecturaBase",
+              "senderName": "ArquitecturaBase",
+              "emailLogoUrl": null,
+              "senderAddress": "no-responder@arquitecturabase.ejemplo.com",
+              "rateLimits": {
+                "ip": {
+                  "permitLimit": 300,
+                  "windowSeconds": 60
+                },
+                "publicIp": {
+                  "permitLimit": 60,
+                  "windowSeconds": 60
+                },
+                "identity": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "tenant": {
+                  "permitLimit": 600,
+                  "windowSeconds": 60
+                },
+                "loginCode": {
+                  "permitLimit": 20,
+                  "windowSeconds": 900
+                },
+                "loginVerify": {
+                  "permitLimit": 30,
+                  "windowSeconds": 900
+                },
+                "invitationPreview": {
+                  "permitLimit": 60,
+                  "windowSeconds": 900
+                },
+                "invitationAccept": {
+                  "permitLimit": 10,
+                  "windowSeconds": 900
+                },
+                "assistantQuickQuery": {
+                  "permitLimit": 20,
+                  "windowSeconds": 60
+                },
+                "assistantConversation": {
+                  "permitLimit": 10,
+                  "windowSeconds": 60
+                },
+                "assistantNewKey": {
+                  "permitLimit": 3,
+                  "windowSeconds": 900
+                },
+                "whatsAppWebhook": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "integrationCall": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/settings",
+            "status": 200,
+            "body": {
+              "allowedCountries": [
+                "AR"
+              ],
+              "chatRetentionDays": 90,
+              "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
+              "version": 1
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/api/platform/settings",
+            "status": 403,
+            "body": {
+              "code": "Auth.Platform.ReauthenticationRequired",
+              "traceId": "capture-outbox-proof"
+            }
+          }
+        ]
+      },
+      "boardActions": []
+    },
+    {
+      "id": "m-config-plat-mcp-otra-persona-cambio-la-configuracion-320",
+      "group": "vigencias",
+      "board": "M-Config-Plat-MCP",
+      "state": "Otra persona cambió la configuración",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Otra persona cambió la configuración"
+      },
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "Otra persona cambió la configuración",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fconfiguracion",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-operator",
+        "now": "2026-12-08T16:00:00Z",
+        "actions": [
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Respuestas automáticas del bot",
+            "value": "10",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Guardar cambios",
+            "exact": true
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Motivo",
+            "value": "Las respuestas del bot que salen tarde confunden: se descartan a los 10 minutos.",
+            "exact": true,
+            "within": {
+              "role": "dialog",
+              "name": "¿Guardar la configuración?"
+            }
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Guardar",
+            "exact": true,
+            "within": {
+              "role": "dialog",
+              "name": "¿Guardar la configuración?"
+            }
+          },
+          {
+            "type": "scroll",
+            "role": "button",
+            "name": "Ver lo nuevo",
+            "exact": true,
+            "block": "center"
+          }
+        ],
+        "readySelector": "main",
+        "readyText": "Otra persona cambió esto mientras lo editabas.",
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "consumerSignup": "Open",
+              "businessSignup": "RequiresApproval",
+              "maxOwnedOrganizations": 3,
+              "salesEmail": "ventas@ejemplo.com",
+              "supportEmail": "soporte@ejemplo.com",
+              "version": 1,
+              "loginAuditRetentionMonths": 12,
+              "loginCodeRetentionDays": 30,
+              "closedInvitationRetentionDays": 30,
+              "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
+              "appName": "ArquitecturaBase",
+              "senderName": "ArquitecturaBase",
+              "emailLogoUrl": null,
+              "senderAddress": "no-responder@arquitecturabase.ejemplo.com",
+              "rateLimits": {
+                "ip": {
+                  "permitLimit": 300,
+                  "windowSeconds": 60
+                },
+                "publicIp": {
+                  "permitLimit": 60,
+                  "windowSeconds": 60
+                },
+                "identity": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "tenant": {
+                  "permitLimit": 600,
+                  "windowSeconds": 60
+                },
+                "loginCode": {
+                  "permitLimit": 20,
+                  "windowSeconds": 900
+                },
+                "loginVerify": {
+                  "permitLimit": 30,
+                  "windowSeconds": 900
+                },
+                "invitationPreview": {
+                  "permitLimit": 60,
+                  "windowSeconds": 900
+                },
+                "invitationAccept": {
+                  "permitLimit": 10,
+                  "windowSeconds": 900
+                },
+                "assistantQuickQuery": {
+                  "permitLimit": 20,
+                  "windowSeconds": 60
+                },
+                "assistantConversation": {
+                  "permitLimit": 10,
+                  "windowSeconds": 60
+                },
+                "assistantNewKey": {
+                  "permitLimit": 3,
+                  "windowSeconds": 900
+                },
+                "whatsAppWebhook": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "integrationCall": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/settings",
+            "status": 200,
+            "body": {
+              "allowedCountries": [
+                "AR"
+              ],
+              "chatRetentionDays": 90,
+              "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
+              "version": 1
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/api/platform/settings",
+            "status": 409,
+            "body": {
+              "type": "about:blank",
+              "title": "Conflicto",
+              "status": 409,
+              "code": "General.ConcurrencyConflict",
+              "traceId": "capture-settings-conflict"
+            }
+          }
+        ]
+      },
+      "boardActions": []
+    },
+    {
+      "id": "m-config-plat-mcp-solo-lectura-320",
+      "group": "vigencias",
+      "board": "M-Config-Plat-MCP",
+      "state": "Solo lectura",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Solo lectura"
+      },
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "Solo lectura",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-operator&route=%2Fplataforma%2Fconfiguracion",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-operator",
+        "now": "2026-12-08T16:00:00Z",
+        "actions": [
+          {
+            "type": "scroll",
+            "role": "heading",
+            "name": "Vigencia máxima de la cola de salida",
+            "exact": true,
+            "block": "start"
+          }
+        ],
+        "readySelector": "main",
+        "readyText": "Vigencia máxima de la cola de salida",
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "martin-sosa",
+              "displayName": "Martín Sosa",
+              "firstName": "Ana",
+              "lastName": null,
+              "email": "martin.sosa@arquitecturabase.ejemplo.com",
+              "access": "platform",
+              "activeTenantId": null,
+              "hasPersonalSpace": false,
+              "organizations": [],
+              "effectivePermissions": {
+                "platform": [
+                  "platform.settings.read"
+                ],
+                "organization": [],
+                "companies": {}
+              },
+              "features": [],
+              "permissions": [],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": null,
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "consumerSignup": "Open",
+              "businessSignup": "RequiresApproval",
+              "maxOwnedOrganizations": 3,
+              "salesEmail": "ventas@ejemplo.com",
+              "supportEmail": "soporte@ejemplo.com",
+              "version": 1,
+              "loginAuditRetentionMonths": 12,
+              "loginCodeRetentionDays": 30,
+              "closedInvitationRetentionDays": 30,
+              "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
+              "appName": "ArquitecturaBase",
+              "senderName": "ArquitecturaBase",
+              "emailLogoUrl": null,
+              "senderAddress": "no-responder@arquitecturabase.ejemplo.com",
+              "rateLimits": {
+                "ip": {
+                  "permitLimit": 300,
+                  "windowSeconds": 60
+                },
+                "publicIp": {
+                  "permitLimit": 60,
+                  "windowSeconds": 60
+                },
+                "identity": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "tenant": {
+                  "permitLimit": 600,
+                  "windowSeconds": 60
+                },
+                "loginCode": {
+                  "permitLimit": 20,
+                  "windowSeconds": 900
+                },
+                "loginVerify": {
+                  "permitLimit": 30,
+                  "windowSeconds": 900
+                },
+                "invitationPreview": {
+                  "permitLimit": 60,
+                  "windowSeconds": 900
+                },
+                "invitationAccept": {
+                  "permitLimit": 10,
+                  "windowSeconds": 900
+                },
+                "assistantQuickQuery": {
+                  "permitLimit": 20,
+                  "windowSeconds": 60
+                },
+                "assistantConversation": {
+                  "permitLimit": 10,
+                  "windowSeconds": 60
+                },
+                "assistantNewKey": {
+                  "permitLimit": 3,
+                  "windowSeconds": 900
+                },
+                "whatsAppWebhook": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                },
+                "integrationCall": {
+                  "permitLimit": 120,
+                  "windowSeconds": 60
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/whatsapp/settings",
+            "status": 200,
+            "body": {
+              "allowedCountries": [
+                "AR"
+              ],
+              "chatRetentionDays": 90,
+              "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
+              "version": 1
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/api/platform/settings",
+            "status": 200,
+            "body": {
+              "version": 2
+            }
+          }
+        ]
+      },
+      "boardActions": [
+        {
+          "type": "scroll",
+          "selector": ".ap-sec:has-text(\"Vigencia máxima de la cola de salida\")",
+          "block": "start"
+        }
+      ]
+    }
+  ],
+  "pending": []
+}

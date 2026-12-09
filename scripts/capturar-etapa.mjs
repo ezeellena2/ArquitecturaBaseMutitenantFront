@@ -254,10 +254,14 @@ export async function installApiMocks(context, responses = [], userFixture, open
 const codeMask = 'input[inputmode="numeric"][aria-label^="Código"] { -webkit-text-security: disc; }';
 const fontFace = '@font-face { font-family: Inter; src: url("/_fonts/inter-latin-wght-normal.woff2") format("woff2"); font-style: normal; font-weight: 100 900; font-display: swap; }';
 
-// Las acciones de la vista en vivo (un clic por selector CSS o `text=`) más escribir en un campo (por su nombre o, si no
-// es un textbox, como un buscador, por su selector) y marcar una opción.
+// Acciones sobre la vista en vivo, incluido desplazar un tablero largo hasta la parte que cambia en la etapa.
 export async function runBoardActions(page, actions = []) {
   for (const action of actions) {
+    if (action.type === "scroll") {
+      await page.locator(action.selector).filter({ visible: true }).first()
+        .evaluate((element, block) => element.scrollIntoView({ block }), action.block ?? "center");
+      continue;
+    }
     if (action.role && (action.type === "fill" || action.type === "click")) {
       const target = page.getByRole(action.role, { name: action.name, exact: true });
       if (action.type === "fill") {
