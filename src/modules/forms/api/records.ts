@@ -1,5 +1,6 @@
 import { validationConstraints } from "@/shared/api/generated/validation";
 import { api } from "@/shared/api/httpClient";
+import { formRecordPath as recordPath, formRecordsPath as recordsPath, organizationFormPath as formPath } from "@/shared/api/recordFiles";
 import type { ResourceOptions } from "@/shared/api/resourceOptions";
 import { contentDispositionFileName } from "@/shared/lib/saveFile";
 import { formsQueryRoot } from "./catalogs";
@@ -23,7 +24,8 @@ import type {
   UpdateFormDashboardSettingsRequest,
 } from "./types";
 
-const base = "/api/organization/forms";
+export { fetchFormRecordFile } from "@/shared/api/recordFiles";
+
 const spreadsheetAccept = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/problem+json, application/json";
 
 /** Las respuestas, sus facetas, el detalle y el tablero cuelgan de esta subraíz en memoria bajo `formsQueryRoot`. */
@@ -44,10 +46,6 @@ export const formDashboardQueryKey = (formId: string, request: FormDashboardRequ
   [...formRecordsByFormQueryRoot(formId), "dashboard", request] as const;
 export const formDashboardSettingsQueryKey = (formId: string) =>
   [...formRecordsByFormQueryRoot(formId), "dashboard-settings"] as const;
-
-const formPath = (id: string) => `${base}/${encodeURIComponent(id)}`;
-const recordsPath = (id: string) => `${formPath(id)}/records`;
-const recordPath = (id: string, recordId: string) => `${recordsPath(id)}/${encodeURIComponent(recordId)}`;
 
 /** Columnas dinámicas y subcolumnas selladas de la planilla de respuestas (E15, precisión 1). */
 export function fetchFormRecordColumns(id: string, signal?: AbortSignal): Promise<FormRecordColumnsResponse> {
@@ -88,19 +86,6 @@ export function fetchFormRecord(
   signal?: AbortSignal,
 ): Promise<FormRecordDetailResponse> {
   return api.get(recordPath(id, recordId), { signal });
-}
-
-export function fetchFormRecordFile(
-  id: string,
-  recordId: string,
-  fileId: string,
-  variant: "thumbnail" | "content",
-  signal?: AbortSignal,
-): Promise<Response> {
-  return api.response(`${recordPath(id, recordId)}/files/${encodeURIComponent(fileId)}/${variant}`, {
-    method: "GET", signal, cache: "no-store",
-    headers: { Accept: variant === "thumbnail" ? "image/jpeg" : "*/*" },
-  });
 }
 
 /** Respuesta anterior, siguiente y posición bajo los filtros y el orden activos (E15, precisión 4). */

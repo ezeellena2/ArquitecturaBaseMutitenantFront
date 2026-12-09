@@ -12,6 +12,7 @@ import type {
   WhatsAppFormValueResponse,
 } from "../../api/types";
 import { countOf } from "../../lib/values";
+import { FormResponseFiles, type FormResponseFile } from "./FormResponseFiles";
 import { UncertainFooter, type MessageReview, type ThreadPerspective } from "./MessageThread";
 
 const collapsedAnswersLimit = 3;
@@ -23,7 +24,8 @@ function formatAnswerValue(
   noAnswerLabel: string,
 ): { node: ReactNode; answered: boolean } {
   const raw = item.value;
-  if (raw === null || raw === undefined || raw === "" || (Array.isArray(raw) && raw.length === 0)) {
+  if (item.type === "Photo" || item.type === "Document"
+    || raw === null || raw === undefined || raw === "" || (Array.isArray(raw) && raw.length === 0)) {
     return { node: <span className="text-[var(--t3)] italic">{noAnswerLabel}</span>, answered: false };
   }
   if (Array.isArray(raw)) {
@@ -84,6 +86,8 @@ function buildValueGridItems(
 }
 
 const outboundFormStates = new Set(["Waiting", "Answered", "Unanswered"]);
+const downloadFailedCode = "Forms.Record.FileDownloadFailed";
+const fileRejectedCode = "Forms.Record.FileRejected";
 
 export function FormMessageCard({
   message,
@@ -272,7 +276,20 @@ function FormResponseBubble({
     ? t("chats.formCard.ownResponseSubtitle")
     : t("chats.formCard.responseSubtitle");
 
-  const values = form.values ?? [];
+  const filesByField = new Map<string, FormResponseFile[]>();
+  const formId = form.formId;
+  const recordId = form.recordId;
+  if (!own && form.state === "Saved" && form.canReadValues && formId && recordId) {
+    for (const file of form.files ?? []) {
+      const group = filesByField.get(file.fieldId);
+      if (group) group.push(file);
+      else filesByField.set(file.fieldId, [file]);
+    }
+  }
+
+  const allValues = form.values ?? [];
+  const values = allValues.filter((value) => !filesByField.has(value.fieldId)
+    && (!own || (value.type !== "Photo" && value.type !== "Document")));
   const hasMore = values.length > collapsedAnswersLimit;
   const visibleValues = !phone && expanded ? values : values.slice(0, collapsedAnswersLimit);
 
@@ -284,11 +301,31 @@ function FormResponseBubble({
   };
 
   const visibleItems = buildValueGridItems(visibleValues, format, labelFactory);
+  if (formId && recordId && filesByField.size > 0) {
+    const labels = new Map(allValues.map(({ fieldId, label }) => [fieldId, label]));
+    for (const [fieldId, files] of filesByField) {
+      const label = labels.get(fieldId) ?? t("chats.formCard.files");
+      visibleItems.push({
+        key: fieldId,
+        label,
+        value: <FormResponseFiles files={files} formId={formId} recordId={recordId} createdAtUtc={message.createdAtUtc} title={label} />,
+      });
+    }
+  }
   const allItems = phone && sheetOpen ? buildValueGridItems(values, format, labelFactory) : [];
 
   const isOptionWithdrawn = form.errorCode === "Forms.Record.OptionWithdrawn";
   const isLate = form.state === "Late" || form.errorCode === "WhatsApp.Flow.SessionExpired";
+  const fileRejection = !own && form.errorCode === downloadFailedCode ? "downloadFailed"
+    : !own && form.errorCode === fileRejectedCode ? "fileRejected" : null;
+  const fileField = form.canReadValues ? form.errorFieldLabel : null;
   const messageUnavailable = form.state === "Saved" && Boolean(form.errorCode);
+  const isReceivingFiles = !own && form.state === "Receiving";
+  const receivingLabel = form.retrying
+    ? t("chats.formCard.retrying")
+    : form.canReadValues && form.fileCount != null && form.fileCount > 0 && contactName
+      ? t("chats.formCard.receivingCount", { name: contactName, ...countOf(format, form.fileCount) })
+      : t("chats.formCard.receiving");
 
   const sheetSubtitle = [
     form.displayNumber,
@@ -372,10 +409,10 @@ function FormResponseBubble({
               </div>
             ) : null}
           </>
-        ) : form.state === "Saving" ? (
-          <div className="flex items-start gap-2 px-3 py-2.5 text-[var(--t2)]">
+        ) : form.state === "Saving" || form.state === "Receiving" ? (
+          <div role="status" className="flex items-start gap-2 px-3 py-2.5 text-[var(--t2)]">
             <Clock aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[var(--t3)]" />
-            <span>{t("chats.formCard.saving")}</span>
+            <span>{isReceivingFiles ? receivingLabel : t("chats.formCard.saving")}</span>
           </div>
         ) : form.state === "Unrecognized" ? (
           <div className="flex items-start gap-2 px-3 py-2.5 text-[var(--t2)]">
@@ -387,7 +424,11 @@ function FormResponseBubble({
             <div className="flex min-w-0 flex-1 items-start gap-2">
               <CircleAlert aria-hidden="true" className="mt-0.5 size-4.5 shrink-0" />
               <span>
-                {isOptionWithdrawn
+                {fileRejection
+                  ? fileField
+                    ? t(`chats.formCard.${fileRejection}WithField`, { field: fileField })
+                    : t(`chats.formCard.${fileRejection}`)
+                  : isOptionWithdrawn
                   ? form.errorFieldLabel
                     ? t("chats.formCard.optionWithdrawnWithField", { field: form.errorFieldLabel })
                     : t("chats.formCard.optionWithdrawn")
@@ -396,7 +437,7 @@ function FormResponseBubble({
                     : t("chats.formCard.notSaved")}
               </span>
             </div>
-            {isOptionWithdrawn && onResendForm ? (
+            {(isOptionWithdrawn || fileRejection) && onResendForm ? (
               <Button type="button" variant="outline" size="sm" onClick={onResendForm}>
                 {t("chats.formCard.resend")}
               </Button>

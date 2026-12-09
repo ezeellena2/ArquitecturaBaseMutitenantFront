@@ -5,6 +5,7 @@ import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { useBlobDownload } from "@/shared/hooks/useBlobDownload";
 import type { PrivateFileSource } from "@/shared/hooks/usePrivateFile";
 import { contentDispositionFileName } from "@/shared/lib/saveFile";
+import { cn } from "@/shared/lib/utils";
 import { Button } from "./button";
 import { IconButton } from "./IconButton";
 
@@ -38,11 +39,13 @@ export function FileDownloadLink({ source, fileName, appearance = "link", childr
   };
   const label = t("files.downloadNamed", { name: fileName });
   const icon = <Download aria-hidden="true" />;
+  const customContent = children != null && appearance !== "icon";
   return (
-    <span className="inline-flex flex-col items-start gap-1">
+    <span className={cn("inline-flex flex-col items-start gap-1", customContent && "max-w-full")}>
       {appearance === "icon" ?
         <IconButton label={label} pending={download.isPending} onClick={start}>{icon}</IconButton> :
         <Button type="button" variant={appearance === "link" ? "link" : "outline"} aria-label={label}
+          className={customContent ? "min-w-0 max-w-full whitespace-normal text-start" : undefined}
           disabled={download.isPending} aria-busy={download.isPending} onClick={start}>
           {children ?? <>{icon}{t("files.download")}</>}
         </Button>}

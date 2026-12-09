@@ -1,5 +1,6 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { http, HttpResponse } from "msw";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
@@ -68,7 +69,97 @@ function mountFormThread(
   return { ...result, user: userEvent.setup() };
 }
 
+const fileAnswer: WhatsAppChatMessageFormResponse = {
+  state: "Saved", canReadValues: true, formId: "f-1", recordId: "r-1", displayNumber: "VIS-000126",
+  values: [
+    { fieldId: "photo", label: "Fotos de la visita", type: "Photo", value: null },
+    { fieldId: "doc", label: "Remito firmado", type: "Document", value: null },
+  ],
+  files: [
+    ...[1, 2, 3, 4, 5].map((n) => ({
+      id: `photo-${n}`, fieldId: "photo", name: `visita-${n}.jpg`, kind: "Image" as const, mediaType: "image/jpeg",
+      size: 1200, hasThumbnail: false,
+    })),
+    { id: "remito", fieldId: "doc", name: "remito-0810.pdf", kind: "Document", mediaType: "application/pdf", size: 1200000, hasThumbnail: false },
+  ],
+};
+
 describe("FormMessageCard en MessageThread (E14 · F8)", () => {
+  it("muestra la descarga de la respuesta y cuántos archivos espera el equipo autorizado", async () => {
+    const { container } = mountFormThread([formMessage({
+      formName: "Visita a cliente", state: "Receiving", canReadValues: true, fileCount: 3,
+    })]);
+
+    const label = await screen.findByText("Tomás Acosta envió el formulario con 3 archivos. Los estamos bajando de WhatsApp y guardando…");
+    expect(label.closest('[role="status"]')).toBeVisible();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("muestra los reintentos de descarga recibidos del back sin ofrecer volver a mandar", async () => {
+    mountFormThread([formMessage({
+      formName: "Visita a cliente", state: "Receiving", canReadValues: true, fileCount: 3, retrying: true,
+    })], { onResendForm: vi.fn() });
+
+    expect(await screen.findByText("Seguimos intentando bajar los archivos de WhatsApp. No hace falta hacer nada.")).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Mandar de nuevo" })).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ["Forms.Record.FileDownloadFailed", "Fotos de la visita", "No pudimos bajar «Fotos de la visita» de WhatsApp."],
+    ["Forms.Record.FileRejected", "Remito firmado", "El archivo de «Remito firmado» no es un PDF, Excel, Word ni imagen válido."],
+  ])("explica el rechazo %s y permite volver a mandar el formulario", async (errorCode, field, reason) => {
+    const resend = vi.fn();
+    const { user } = mountFormThread([formMessage({
+      state: "Rejected", canReadValues: true, errorCode, errorFieldLabel: field,
+    })], { phone: true, onResendForm: resend });
+
+    expect(await screen.findByText(`${reason} No se guardó la respuesta.`)).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Mandar de nuevo" }));
+    expect(resend).toHaveBeenCalledOnce();
+  });
+
+  it("agrupa archivos por pregunta, abre todas las fotos y cierra si el servidor quita el permiso", async () => {
+    const requested = vi.fn();
+    server.use(http.get("/api/organization/forms/f-1/records/r-1/files/:fileId/content", ({ params }) => {
+      requested(params.fileId);
+      return HttpResponse.json({ code: "Auth.Forbidden" }, { status: 403 });
+    }));
+    const { container, user } = mountFormThread([formMessage(fileAnswer)], { phone: true });
+
+    const more = await screen.findByRole("button", { name: "Ver las 5 fotos" });
+    expect(more).toHaveTextContent("+1");
+    expect(screen.getByRole("button", { name: "Ver la foto 4 de 5" })).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Ver la foto 5 de 5" })).not.toBeInTheDocument();
+    expect(screen.getByText("Fotos de la visita")).toBeVisible();
+    expect(screen.getByText("Remito firmado")).toBeVisible();
+    const download = screen.getByRole("button", { name: "Descargar remito-0810.pdf" });
+    expect(download).toHaveTextContent("remito-0810.pdf");
+    expect(download).toHaveClass("max-w-full", "whitespace-normal");
+    expect(requested).not.toHaveBeenCalled();
+    expect(await axe(container)).toHaveNoViolations();
+
+    await user.click(more);
+    await waitFor(() => expect(requested).toHaveBeenCalledWith("photo-1"));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(more).toHaveFocus();
+  });
+
+  it("omite los archivos de una respuesta tanto sin permiso como en Personal", async () => {
+    const unauthorized = mountFormThread([formMessage({ ...fileAnswer, canReadValues: false })]);
+    expect(await screen.findByText("No tenés permiso para ver las respuestas de este formulario.")).toBeVisible();
+    expect(screen.queryByText("remito-0810.pdf")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Ver las 5 fotos" })).not.toBeInTheDocument();
+    unauthorized.unmount();
+
+    mountFormThread([formMessage({
+      ...fileAnswer,
+      values: [{ fieldId: "doc", label: "Remito firmado", type: "Document", value: "remito-0810.pdf" }],
+    })], { perspective: { kind: "person", organizationName: "La organización" } });
+    expect(await screen.findByText("Tu respuesta")).toBeVisible();
+    expect(screen.queryByText("remito-0810.pdf")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Ver las 5 fotos" })).not.toBeInTheDocument();
+  });
+
   it("dibuja el envío en cola, leído, vencido sin respuesta y fallido con motivo sin reintento", async () => {
     const { container } = mountFormThread([
       formMessage(
