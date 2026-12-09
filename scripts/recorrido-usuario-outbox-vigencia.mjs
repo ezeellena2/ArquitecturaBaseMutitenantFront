@@ -78,7 +78,13 @@ export async function runOutboxValidityJourney({ platformPage: page, base, width
     const rejected = await confirmSave(page, "Guardado de una revisión anterior", 409);
     const problem = await rejected.json();
     assert.equal(problem.code, "General.ConcurrencyConflict");
-    await page.getByRole("button", { name: "Ver lo nuevo", exact: true }).click();
+    const seeNew = page.getByRole("button", { name: "Ver lo nuevo", exact: true });
+    await page.waitForFunction((button) => {
+      const bounds = button.getBoundingClientRect();
+      const visible = document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+      return visible?.closest("button") === button;
+    }, await seeNew.elementHandle(), { timeout: 5_000 });
+    await seeNew.click();
     await editor[0].and(page.locator('input[value="30"]')).waitFor();
     assert.equal(await editor[0].inputValue(), "30");
     return "El guardado obsoleto dio 409 y la recarga recuperó el plazo de 30 minutos.";
