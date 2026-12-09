@@ -7,10 +7,11 @@ import { platformSettingsCaptureResponses, platformSettingsFixture } from "../sr
 const settingsPath = "/api/platform/settings";
 const zone = "Vigencia máxima de la cola de salida";
 const bot = "Respuestas automáticas del bot";
+const chat = "Mensajes de chat y plantillas";
 const legal = "Avisos legales obligatorios de baja o cierre";
 const reasonDialog = "¿Guardar la configuración?";
 const proofDialog = "Confirmá que sos vos";
-const reason = "Las respuestas del bot que salen tarde confunden: se descartan a los 10 minutos.";
+const reasonStart = "Las respuestas del bot que salen tarde confunden";
 const defaults = {
   botAutoReplyMinutes: 15,
   chatAndTemplatesHours: 24,
@@ -21,11 +22,8 @@ const defaults = {
 const boardZoneSelector = (phone) => phone
   ? `.ap-sec:has-text("${zone}")`
   : `.hoja[aria-label="${zone}"] > h2`;
-const scrollToZone = scroll(zone, "heading", "start");
-const changed = [scrollToZone, fill(bot, "10")];
+const scrollToZone = (phone) => phone ? scroll(chat, "textbox", "center") : scroll(zone, "heading", "start");
 const dialog = { role: "dialog", name: reasonDialog };
-const withReason = [...changed, click("Guardar cambios"), fill("Motivo", reason, dialog)];
-const save = [...withReason, click("Guardar", "button", dialog)];
 const initial = { ...platformSettingsFixture, outboxValidity: defaults };
 const responsesWith = (options = {}) => {
   const existing = platformSettingsCaptureResponses(options);
@@ -45,7 +43,7 @@ const saved = [{ method: "GET", path: settingsPath, status: 200,
 }, ...responsesWith()];
 
 function makeCase(board, state, {
-  actions = [scrollToZone], responses = responsesWith(), readyText = zone,
+  actions = [scrollToZone(board.startsWith("M-"))], responses = responsesWith(), readyText = zone,
   readySelector = "main", boardAnchor = boardZoneSelector(board.startsWith("M-")), boardBlock = "start",
 } = {}) {
   const app = galleryApp("visual-operator", "/plataforma/configuracion", responses, {
@@ -58,16 +56,21 @@ function makeCase(board, state, {
 
 function states(board) {
   const phone = board.startsWith("M-");
-  const invalid = [scrollToZone, fill(bot, "0"), ...(phone ? [] : [fill(legal, "12")]), click("Guardar cambios"), scrollToZone];
+  const anchor = scrollToZone(phone);
+  const changed = [anchor, fill(bot, "10")];
+  const reason = phone ? `${reasonStart}.` : `${reasonStart}: se descartan a los 10 minutos.`;
+  const withReason = [...changed, click("Guardar cambios"), fill("Motivo", reason, dialog)];
+  const save = [...withReason, click("Guardar", "button", dialog)];
+  const invalid = [anchor, fill(bot, "0"), ...(phone ? [] : [fill(legal, "12")]), click("Guardar cambios"), anchor];
   return [
     makeCase(board, "Sin cambios"),
     makeCase(board, "La (i) de chat y plantillas", {
-      actions: [scrollToZone, press("Más información sobre Mensajes de chat y plantillas")],
+      actions: [anchor, press(`Más información sobre ${chat}`)],
       readySelector: "[role=tooltip]", readyText: "Si la ventana de 24 horas de Meta cierra antes",
     }),
     makeCase(board, "Con cambios", { actions: changed }),
     makeCase(board, "Un plazo fuera de rango", { actions: invalid, readyText: "Tiene que ser de 1 a 60." }),
-    makeCase(board, "Guardar: motivo", { actions: withReason, readyText: reasonDialog, readySelector: "[role=dialog]",
+    makeCase(board, "Guardar: motivo", { actions: [...withReason, click(reasonDialog, "heading", dialog)], readyText: reasonDialog, readySelector: "[role=dialog]",
       boardAnchor: phone ? null : "[role=alertdialog]", boardBlock: "center" }),
     makeCase(board, "Guardar: confirmá que sos vos", { actions: save, responses: proofRequired,
       readyText: proofDialog, readySelector: "[role=dialog]", boardAnchor: phone ? null : "[aria-modal=true][role=dialog]", boardBlock: "center" }),

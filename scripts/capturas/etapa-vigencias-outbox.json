@@ -685,6 +685,16 @@
               "role": "dialog",
               "name": "¿Guardar la configuración?"
             }
+          },
+          {
+            "type": "click",
+            "role": "heading",
+            "name": "¿Guardar la configuración?",
+            "exact": true,
+            "within": {
+              "role": "dialog",
+              "name": "¿Guardar la configuración?"
+            }
           }
         ],
         "readySelector": "[role=dialog]",
@@ -1648,10 +1658,10 @@
         "actions": [
           {
             "type": "scroll",
-            "role": "heading",
-            "name": "Vigencia máxima de la cola de salida",
+            "role": "textbox",
+            "name": "Mensajes de chat y plantillas",
             "exact": true,
-            "block": "start"
+            "block": "center"
           }
         ],
         "readySelector": "main",
@@ -1795,10 +1805,10 @@
         "actions": [
           {
             "type": "scroll",
-            "role": "heading",
-            "name": "Vigencia máxima de la cola de salida",
+            "role": "textbox",
+            "name": "Mensajes de chat y plantillas",
             "exact": true,
-            "block": "start"
+            "block": "center"
           },
           {
             "type": "press",
@@ -1949,10 +1959,10 @@
         "actions": [
           {
             "type": "scroll",
-            "role": "heading",
-            "name": "Vigencia máxima de la cola de salida",
+            "role": "textbox",
+            "name": "Mensajes de chat y plantillas",
             "exact": true,
-            "block": "start"
+            "block": "center"
           },
           {
             "type": "fill",
@@ -2103,10 +2113,10 @@
         "actions": [
           {
             "type": "scroll",
-            "role": "heading",
-            "name": "Vigencia máxima de la cola de salida",
+            "role": "textbox",
+            "name": "Mensajes de chat y plantillas",
             "exact": true,
-            "block": "start"
+            "block": "center"
           },
           {
             "type": "fill",
@@ -2123,10 +2133,10 @@
           },
           {
             "type": "scroll",
-            "role": "heading",
-            "name": "Vigencia máxima de la cola de salida",
+            "role": "textbox",
+            "name": "Mensajes de chat y plantillas",
             "exact": true,
-            "block": "start"
+            "block": "center"
           }
         ],
         "readySelector": "main",
@@ -2270,10 +2280,10 @@
         "actions": [
           {
             "type": "scroll",
-            "role": "heading",
-            "name": "Vigencia máxima de la cola de salida",
+            "role": "textbox",
+            "name": "Mensajes de chat y plantillas",
             "exact": true,
-            "block": "start"
+            "block": "center"
           },
           {
             "type": "fill",
@@ -2292,7 +2302,17 @@
             "type": "fill",
             "role": "textbox",
             "name": "Motivo",
-            "value": "Las respuestas del bot que salen tarde confunden: se descartan a los 10 minutos.",
+            "value": "Las respuestas del bot que salen tarde confunden.",
+            "exact": true,
+            "within": {
+              "role": "dialog",
+              "name": "¿Guardar la configuración?"
+            }
+          },
+          {
+            "type": "click",
+            "role": "heading",
+            "name": "¿Guardar la configuración?",
             "exact": true,
             "within": {
               "role": "dialog",
@@ -2435,10 +2455,10 @@
         "actions": [
           {
             "type": "scroll",
-            "role": "heading",
-            "name": "Vigencia máxima de la cola de salida",
+            "role": "textbox",
+            "name": "Mensajes de chat y plantillas",
             "exact": true,
-            "block": "start"
+            "block": "center"
           },
           {
             "type": "fill",
@@ -2457,7 +2477,7 @@
             "type": "fill",
             "role": "textbox",
             "name": "Motivo",
-            "value": "Las respuestas del bot que salen tarde confunden: se descartan a los 10 minutos.",
+            "value": "Las respuestas del bot que salen tarde confunden.",
             "exact": true,
             "within": {
               "role": "dialog",
@@ -2611,10 +2631,10 @@
         "actions": [
           {
             "type": "scroll",
-            "role": "heading",
-            "name": "Vigencia máxima de la cola de salida",
+            "role": "textbox",
+            "name": "Mensajes de chat y plantillas",
             "exact": true,
-            "block": "start"
+            "block": "center"
           },
           {
             "type": "fill",
@@ -2633,7 +2653,7 @@
             "type": "fill",
             "role": "textbox",
             "name": "Motivo",
-            "value": "Las respuestas del bot que salen tarde confunden: se descartan a los 10 minutos.",
+            "value": "Las respuestas del bot que salen tarde confunden.",
             "exact": true,
             "within": {
               "role": "dialog",
@@ -2797,10 +2817,10 @@
         "actions": [
           {
             "type": "scroll",
-            "role": "heading",
-            "name": "Vigencia máxima de la cola de salida",
+            "role": "textbox",
+            "name": "Mensajes de chat y plantillas",
             "exact": true,
-            "block": "start"
+            "block": "center"
           }
         ],
         "readySelector": "main",
@@ -2976,10 +2996,10 @@
         "actions": [
           {
             "type": "scroll",
-            "role": "heading",
-            "name": "Vigencia máxima de la cola de salida",
+            "role": "textbox",
+            "name": "Mensajes de chat y plantillas",
             "exact": true,
-            "block": "start"
+            "block": "center"
           }
         ],
         "readySelector": "main",
@@ -3123,10 +3143,10 @@
         "actions": [
           {
             "type": "scroll",
-            "role": "heading",
-            "name": "Vigencia máxima de la cola de salida",
+            "role": "textbox",
+            "name": "Mensajes de chat y plantillas",
             "exact": true,
-            "block": "start"
+            "block": "center"
           },
           {
             "type": "press",
@@ -3277,10 +3297,10 @@
         "actions": [
           {
             "type": "scroll",
-            "role": "heading",
-            "name": "Vigencia máxima de la cola de salida",
+            "role": "textbox",
+            "name": "Mensajes de chat y plantillas",
             "exact": true,
-            "block": "start"
+            "block": "center"
           },
           {
             "type": "fill",
@@ -3431,10 +3451,10 @@
         "actions": [
           {
             "type": "scroll",
-            "role": "heading",
-            "name": "Vigencia máxima de la cola de salida",
+            "role": "textbox",
+            "name": "Mensajes de chat y plantillas",
             "exact": true,
-            "block": "start"
+            "block": "center"
           },
           {
             "type": "fill",
@@ -3451,10 +3471,10 @@
           },
           {
             "type": "scroll",
-            "role": "heading",
-            "name": "Vigencia máxima de la cola de salida",
+            "role": "textbox",
+            "name": "Mensajes de chat y plantillas",
             "exact": true,
-            "block": "start"
+            "block": "center"
           }
         ],
         "readySelector": "main",
@@ -3598,10 +3618,10 @@
         "actions": [
           {
             "type": "scroll",
-            "role": "heading",
-            "name": "Vigencia máxima de la cola de salida",
+            "role": "textbox",
+            "name": "Mensajes de chat y plantillas",
             "exact": true,
-            "block": "start"
+            "block": "center"
           },
           {
             "type": "fill",
@@ -3620,7 +3640,17 @@
             "type": "fill",
             "role": "textbox",
             "name": "Motivo",
-            "value": "Las respuestas del bot que salen tarde confunden: se descartan a los 10 minutos.",
+            "value": "Las respuestas del bot que salen tarde confunden.",
+            "exact": true,
+            "within": {
+              "role": "dialog",
+              "name": "¿Guardar la configuración?"
+            }
+          },
+          {
+            "type": "click",
+            "role": "heading",
+            "name": "¿Guardar la configuración?",
             "exact": true,
             "within": {
               "role": "dialog",
@@ -3763,10 +3793,10 @@
         "actions": [
           {
             "type": "scroll",
-            "role": "heading",
-            "name": "Vigencia máxima de la cola de salida",
+            "role": "textbox",
+            "name": "Mensajes de chat y plantillas",
             "exact": true,
-            "block": "start"
+            "block": "center"
           },
           {
             "type": "fill",
@@ -3785,7 +3815,7 @@
             "type": "fill",
             "role": "textbox",
             "name": "Motivo",
-            "value": "Las respuestas del bot que salen tarde confunden: se descartan a los 10 minutos.",
+            "value": "Las respuestas del bot que salen tarde confunden.",
             "exact": true,
             "within": {
               "role": "dialog",
@@ -3939,10 +3969,10 @@
         "actions": [
           {
             "type": "scroll",
-            "role": "heading",
-            "name": "Vigencia máxima de la cola de salida",
+            "role": "textbox",
+            "name": "Mensajes de chat y plantillas",
             "exact": true,
-            "block": "start"
+            "block": "center"
           },
           {
             "type": "fill",
@@ -3961,7 +3991,7 @@
             "type": "fill",
             "role": "textbox",
             "name": "Motivo",
-            "value": "Las respuestas del bot que salen tarde confunden: se descartan a los 10 minutos.",
+            "value": "Las respuestas del bot que salen tarde confunden.",
             "exact": true,
             "within": {
               "role": "dialog",
@@ -4125,10 +4155,10 @@
         "actions": [
           {
             "type": "scroll",
-            "role": "heading",
-            "name": "Vigencia máxima de la cola de salida",
+            "role": "textbox",
+            "name": "Mensajes de chat y plantillas",
             "exact": true,
-            "block": "start"
+            "block": "center"
           }
         ],
         "readySelector": "main",
