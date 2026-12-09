@@ -153,15 +153,27 @@ describe("catálogo y configuración de plataforma", () => {
     await waitFor(() => expect(effort).toHaveAccessibleName("Esfuerzo Alto"));
     await app.user.click(screen.getByRole("button", { name: "Guardar cambios" })); await waitFor(() => expect(body?.effort).toBe("high"));
   });
-  it("carga todas las páginas para la selección y guarda modelo/esfuerzo/ids del catálogo", async () => {
+  it("recupera por ID el modelo guardado fuera de la primera página y conserva la selección al guardar", async () => {
     const settings = platformSettings(); settings.defaultModelId = secondModel.id; settings.allowedModelIds = [secondModel.id]; settingsHandlers(undefined, settings);
-    const pages: number[] = []; let body: UpdatePlatformAssistantSettingsRequest | undefined;
-    const firstPage: AssistantModelPriceResponse[] = Array.from({ length: 100 }, (_, index) => ({ ...firstModel, id: `10000000-0000-4000-8000-${String(index).padStart(12, "0")}`, name: `Modelo ${index}` }));
-    server.use(http.get("/api/platform/assistant/models", ({ request }) => { const page = Number(new URL(request.url).searchParams.get("page")); pages.push(page); return HttpResponse.json({ items: page === 1 ? firstPage : [secondModel], page, pageSize: 100, totalCount: 101 }); }),
+    const reads: { page: number; pageSize: number; search: string | null }[] = [];
+    let body: UpdatePlatformAssistantSettingsRequest | undefined;
+    const firstPage: AssistantModelPriceResponse[] = Array.from({ length: 10 }, (_, index) => ({ ...firstModel, id: `10000000-0000-4000-8000-${String(index).padStart(12, "0")}`, name: `Modelo ${index}` }));
+    server.use(http.get("/api/platform/assistant/models", ({ request }) => {
+      const query = new URL(request.url).searchParams;
+      const page = Number(query.get("page"));
+      const pageSize = Number(query.get("pageSize"));
+      const search = query.get("search");
+      reads.push({ page, pageSize, search });
+      if (search === secondModel.id) return HttpResponse.json({ items: [secondModel], page, pageSize, totalCount: 1, hasNext: false });
+      return HttpResponse.json({ items: page === 1 ? firstPage : [], page, pageSize, totalCount: 101, hasNext: page === 1 });
+    }),
       http.put("/api/platform/assistant/settings", async ({ request }) => { body = await request.json() as UpdatePlatformAssistantSettingsRequest; return HttpResponse.json({ version: 21 }); }));
     const app = mountSettings(platformManager);
     await waitFor(() => expect(screen.getByRole("button", { name: pickerName("Modelo por defecto") })).toHaveTextContent(secondModel.name));
-    expect(pages).toEqual([1, 2]);
+    expect(reads).toEqual([
+      { page: 1, pageSize: 10, search: null },
+      { page: 1, pageSize: 10, search: secondModel.id },
+    ]);
     fireEvent.change(screen.getByRole("textbox", { name: "Consultas por persona por día" }), { target: { value: "51" } });
     await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
     await waitFor(() => expect(body).toBeDefined());
