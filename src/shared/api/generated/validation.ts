@@ -462,6 +462,12 @@ export const validationConstraints = {
     }
   },
   "CreateIntegrationCredentialHttpRequest": {
+    "name": {
+      "maxLength": 80
+    },
+    "description": {
+      "maxLength": 500
+    },
     "expiresInDays": {
       "minimum": -2147483648,
       "maximum": 2147483647
@@ -2884,6 +2890,14 @@ export const validationConstraints = {
       "maxLength": 80
     }
   },
+  "UpdateIntegrationCredentialHttpRequest": {
+    "name": {
+      "maxLength": 80
+    },
+    "description": {
+      "maxLength": 500
+    }
+  },
   "UpdateMeHttpRequest": {
     "firstName": {
       "maxLength": 100
@@ -2965,8 +2979,8 @@ export const validationConstraints = {
       "maxLength": 60
     },
     "integrationFeedbackRetentionDays": {
-      "minimum": -2147483648,
-      "maximum": 2147483647
+      "minimum": 1,
+      "maximum": 3650
     }
   },
   "UpdatePlatformWhatsAppBotHttpRequest": {
