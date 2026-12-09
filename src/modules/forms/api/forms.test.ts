@@ -172,6 +172,7 @@ const formDetailSchema = z.strictObject({
   deactivated: deactivatedSchema.nullable().optional(),
   hasRecords: z.boolean(),
   retirement: retirementSchema.nullable().optional(),
+  maxFileMiB: z.number().int().min(1).max(25).nullable().optional(),
 }) satisfies z.ZodType<FormDetailResponse>;
 
 const publicationCheckSchema = z.strictObject({
@@ -206,6 +207,7 @@ const lifecycleSchema = z.strictObject({
   openSends: z.number().int().nonnegative(),
   lastExpiresAtUtc: utc.nullable().optional(),
   recordCount: z.number().int().nonnegative().nullable().optional(),
+  hasFiles: z.boolean().nullable().optional(),
   retirement: retirementSchema.nullable().optional(),
 }) satisfies z.ZodType<FormLifecycleResponse>;
 

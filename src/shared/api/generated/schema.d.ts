@@ -2475,6 +2475,391 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/organization/whatsapp/customers/conversations/{id}/attachments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Atención por WhatsApp (ADR 0038). La organización sale del token y el número de Meta; nunca del cuerpo. Acepta un archivo de la conversación y un texto opcional. Devuelve el identificador del mensaje aceptado. */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /** @description UUID por operación. Reusar la misma key y cuerpo para reintentar; otra key representa otra operación. */
+                    "Idempotency-Key": string;
+                };
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "multipart/form-data": {
+                        /** Format: binary */
+                        file: string;
+                        text?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Accepted */
+                202: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["WhatsAppChatAttachmentAcceptedResponse"];
+                    };
+                };
+                /** @description Bad Request; Request.IdempotencyKeyRequired; WhatsApp.Chat.FileTooLarge; WhatsApp.Chat.FileUnsupported; WhatsApp.Chat.UploadTimedOut */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; WhatsApp.Conversation.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; Request.InProgress; WhatsApp.Conversation.TakenByOther; WhatsApp.Conversation.ReadOnly; WhatsApp.Conversation.WindowClosed; WhatsApp.Conversation.ReconnectRequired; WhatsApp.Conversation.PaymentRequired */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Payload Too Large */
+                413: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unsupported Media Type */
+                415: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unprocessable Entity; Request.IdempotencyKeyReused */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Too Many Requests; WhatsApp.Chat.UploadBusy; WhatsApp.Chat.UploadQueueFull; Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/whatsapp/customers/conversations/{id}/files/{fileId}/thumbnail": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Atención por WhatsApp (ADR 0038). La organización sale del token y el número de Meta; nunca del cuerpo. Miniatura JPEG en línea del archivo del mensaje. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    fileId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        /** @description inline o attachment según el uso, con nombre de archivo UTF-8 (filename*). */
+                        "Content-Disposition"?: string;
+                        /** @description El navegador no guarda los bytes privados. */
+                        "Cache-Control"?: "no-store";
+                        /** @description El navegador respeta el tipo comprobado. */
+                        "X-Content-Type-Options"?: "nosniff";
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "image/jpeg": string;
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; WhatsApp.Conversation.NotFound; WhatsApp.Chat.FileNotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/whatsapp/customers/conversations/{id}/files/{fileId}/content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Atención por WhatsApp (ADR 0038). La organización sale del token y el número de Meta; nunca del cuerpo. Original del archivo: foto, audio y video en línea, otros documentos como adjunto. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Rango de bytes para audio o video. */
+                    Range?: string;
+                };
+                path: {
+                    id: string;
+                    fileId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        /** @description inline o attachment según el uso, con nombre de archivo UTF-8 (filename*). */
+                        "Content-Disposition"?: string;
+                        /** @description El navegador no guarda los bytes privados. */
+                        "Cache-Control"?: "no-store";
+                        /** @description El navegador respeta el tipo comprobado. */
+                        "X-Content-Type-Options"?: "nosniff";
+                        /** @description Los originales de audio y video admiten rangos en bytes. */
+                        "Accept-Ranges"?: "bytes";
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/octet-stream": string;
+                    };
+                };
+                /** @description Partial Content */
+                206: {
+                    headers: {
+                        /** @description inline o attachment según el uso, con nombre de archivo UTF-8 (filename*). */
+                        "Content-Disposition"?: string;
+                        /** @description El navegador no guarda los bytes privados. */
+                        "Cache-Control"?: "no-store";
+                        /** @description El navegador respeta el tipo comprobado. */
+                        "X-Content-Type-Options"?: "nosniff";
+                        /** @description Los originales de audio y video admiten rangos en bytes. */
+                        "Accept-Ranges"?: "bytes";
+                        /** @description Rango de bytes devuelto del archivo. */
+                        "Content-Range"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/octet-stream": string;
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; WhatsApp.Conversation.NotFound; WhatsApp.Chat.FileNotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Range Not Satisfiable */
+                416: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/organization/whatsapp/customers/conversations/{id}/notes": {
         parameters: {
             query?: never;
@@ -3956,6 +4341,391 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/organization/whatsapp/internal/conversations/{id}/attachments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Atención por WhatsApp (ADR 0038). La organización sale del token y el número de Meta; nunca del cuerpo. Acepta un archivo de la conversación y un texto opcional. Devuelve el identificador del mensaje aceptado. */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /** @description UUID por operación. Reusar la misma key y cuerpo para reintentar; otra key representa otra operación. */
+                    "Idempotency-Key": string;
+                };
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "multipart/form-data": {
+                        /** Format: binary */
+                        file: string;
+                        text?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Accepted */
+                202: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["WhatsAppChatAttachmentAcceptedResponse"];
+                    };
+                };
+                /** @description Bad Request; Request.IdempotencyKeyRequired; WhatsApp.Chat.FileTooLarge; WhatsApp.Chat.FileUnsupported; WhatsApp.Chat.UploadTimedOut */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; WhatsApp.Conversation.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; Request.InProgress; WhatsApp.Conversation.TakenByOther; WhatsApp.Conversation.ReadOnly; WhatsApp.Conversation.WindowClosed; WhatsApp.Conversation.ReconnectRequired; WhatsApp.Conversation.PaymentRequired */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Payload Too Large */
+                413: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unsupported Media Type */
+                415: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unprocessable Entity; Request.IdempotencyKeyReused */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Too Many Requests; WhatsApp.Chat.UploadBusy; WhatsApp.Chat.UploadQueueFull; Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/whatsapp/internal/conversations/{id}/files/{fileId}/thumbnail": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Atención por WhatsApp (ADR 0038). La organización sale del token y el número de Meta; nunca del cuerpo. Miniatura JPEG en línea del archivo del mensaje. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    fileId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        /** @description inline o attachment según el uso, con nombre de archivo UTF-8 (filename*). */
+                        "Content-Disposition"?: string;
+                        /** @description El navegador no guarda los bytes privados. */
+                        "Cache-Control"?: "no-store";
+                        /** @description El navegador respeta el tipo comprobado. */
+                        "X-Content-Type-Options"?: "nosniff";
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "image/jpeg": string;
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; WhatsApp.Conversation.NotFound; WhatsApp.Chat.FileNotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/whatsapp/internal/conversations/{id}/files/{fileId}/content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Atención por WhatsApp (ADR 0038). La organización sale del token y el número de Meta; nunca del cuerpo. Original del archivo: foto, audio y video en línea, otros documentos como adjunto. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Rango de bytes para audio o video. */
+                    Range?: string;
+                };
+                path: {
+                    id: string;
+                    fileId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        /** @description inline o attachment según el uso, con nombre de archivo UTF-8 (filename*). */
+                        "Content-Disposition"?: string;
+                        /** @description El navegador no guarda los bytes privados. */
+                        "Cache-Control"?: "no-store";
+                        /** @description El navegador respeta el tipo comprobado. */
+                        "X-Content-Type-Options"?: "nosniff";
+                        /** @description Los originales de audio y video admiten rangos en bytes. */
+                        "Accept-Ranges"?: "bytes";
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/octet-stream": string;
+                    };
+                };
+                /** @description Partial Content */
+                206: {
+                    headers: {
+                        /** @description inline o attachment según el uso, con nombre de archivo UTF-8 (filename*). */
+                        "Content-Disposition"?: string;
+                        /** @description El navegador no guarda los bytes privados. */
+                        "Cache-Control"?: "no-store";
+                        /** @description El navegador respeta el tipo comprobado. */
+                        "X-Content-Type-Options"?: "nosniff";
+                        /** @description Los originales de audio y video admiten rangos en bytes. */
+                        "Accept-Ranges"?: "bytes";
+                        /** @description Rango de bytes devuelto del archivo. */
+                        "Content-Range"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/octet-stream": string;
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; WhatsApp.Conversation.NotFound; WhatsApp.Chat.FileNotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Range Not Satisfiable */
+                416: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/organization/whatsapp/internal/conversations/{id}/notes": {
         parameters: {
             query?: never;
@@ -5224,6 +5994,391 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/whatsapp/conversations/{id}/attachments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Atención por WhatsApp (ADR 0038). La organización sale del token y el número de Meta; nunca del cuerpo. Acepta un archivo de la conversación y un texto opcional. Devuelve el identificador del mensaje aceptado. */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /** @description UUID por operación. Reusar la misma key y cuerpo para reintentar; otra key representa otra operación. */
+                    "Idempotency-Key": string;
+                };
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "multipart/form-data": {
+                        /** Format: binary */
+                        file: string;
+                        text?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Accepted */
+                202: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["WhatsAppChatAttachmentAcceptedResponse"];
+                    };
+                };
+                /** @description Bad Request; Request.IdempotencyKeyRequired; WhatsApp.Chat.FileTooLarge; WhatsApp.Chat.FileUnsupported; WhatsApp.Chat.UploadTimedOut */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; WhatsApp.Conversation.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; Request.InProgress; WhatsApp.Conversation.TakenByOther; WhatsApp.Conversation.ReadOnly; WhatsApp.Conversation.WindowClosed; WhatsApp.Conversation.ReconnectRequired; WhatsApp.Conversation.PaymentRequired */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Payload Too Large */
+                413: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unsupported Media Type */
+                415: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unprocessable Entity; Request.IdempotencyKeyReused */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Too Many Requests; WhatsApp.Chat.UploadBusy; WhatsApp.Chat.UploadQueueFull; Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/whatsapp/conversations/{id}/files/{fileId}/thumbnail": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Atención por WhatsApp (ADR 0038). La organización sale del token y el número de Meta; nunca del cuerpo. Miniatura JPEG en línea del archivo del mensaje. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    fileId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        /** @description inline o attachment según el uso, con nombre de archivo UTF-8 (filename*). */
+                        "Content-Disposition"?: string;
+                        /** @description El navegador no guarda los bytes privados. */
+                        "Cache-Control"?: "no-store";
+                        /** @description El navegador respeta el tipo comprobado. */
+                        "X-Content-Type-Options"?: "nosniff";
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "image/jpeg": string;
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; WhatsApp.Conversation.NotFound; WhatsApp.Chat.FileNotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/whatsapp/conversations/{id}/files/{fileId}/content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Atención por WhatsApp (ADR 0038). La organización sale del token y el número de Meta; nunca del cuerpo. Original del archivo: foto, audio y video en línea, otros documentos como adjunto. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Rango de bytes para audio o video. */
+                    Range?: string;
+                };
+                path: {
+                    id: string;
+                    fileId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        /** @description inline o attachment según el uso, con nombre de archivo UTF-8 (filename*). */
+                        "Content-Disposition"?: string;
+                        /** @description El navegador no guarda los bytes privados. */
+                        "Cache-Control"?: "no-store";
+                        /** @description El navegador respeta el tipo comprobado. */
+                        "X-Content-Type-Options"?: "nosniff";
+                        /** @description Los originales de audio y video admiten rangos en bytes. */
+                        "Accept-Ranges"?: "bytes";
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/octet-stream": string;
+                    };
+                };
+                /** @description Partial Content */
+                206: {
+                    headers: {
+                        /** @description inline o attachment según el uso, con nombre de archivo UTF-8 (filename*). */
+                        "Content-Disposition"?: string;
+                        /** @description El navegador no guarda los bytes privados. */
+                        "Cache-Control"?: "no-store";
+                        /** @description El navegador respeta el tipo comprobado. */
+                        "X-Content-Type-Options"?: "nosniff";
+                        /** @description Los originales de audio y video admiten rangos en bytes. */
+                        "Accept-Ranges"?: "bytes";
+                        /** @description Rango de bytes devuelto del archivo. */
+                        "Content-Range"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/octet-stream": string;
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; WhatsApp.Conversation.NotFound; WhatsApp.Chat.FileNotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Range Not Satisfiable */
+                416: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -15548,6 +16703,210 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/organization/forms/{id}/records/{recordId}/files/{fileId}/thumbnail": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Miniatura JPEG en línea de un archivo de una respuesta. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    recordId: string;
+                    fileId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        /** @description inline o attachment según el uso, con nombre de archivo UTF-8 (filename*). */
+                        "Content-Disposition"?: string;
+                        /** @description El navegador no guarda los bytes privados. */
+                        "Cache-Control"?: "no-store";
+                        /** @description El navegador respeta el tipo comprobado. */
+                        "X-Content-Type-Options"?: "nosniff";
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "image/jpeg": string;
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Record.FileNotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/{id}/records/{recordId}/files/{fileId}/content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Original de un archivo de una respuesta, en línea si es foto y como adjunto si es documento. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    recordId: string;
+                    fileId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        /** @description inline o attachment según el uso, con nombre de archivo UTF-8 (filename*). */
+                        "Content-Disposition"?: string;
+                        /** @description El navegador no guarda los bytes privados. */
+                        "Cache-Control"?: "no-store";
+                        /** @description El navegador respeta el tipo comprobado. */
+                        "X-Content-Type-Options"?: "nosniff";
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/octet-stream": string;
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Record.FileNotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/organization/forms/{id}/records/{recordId}/navigation": {
         parameters: {
             query?: never;
@@ -16754,6 +18113,15 @@ export interface paths {
                         "application/json": components["schemas"]["PublicationCheckResponse"];
                     };
                 };
+                /** @description Forms.Draft.TooManyFiles */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
                 /** @description Unauthorized; Http.Unauthorized */
                 401: {
                     headers: {
@@ -16794,6 +18162,15 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Service Unavailable; Forms.Publication.FilesUnavailable */
+                503: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -16848,7 +18225,7 @@ export interface paths {
                         "application/json": components["schemas"]["FormPublicationAcceptedResponse"];
                     };
                 };
-                /** @description Bad Request; Validation.Failed; Request.IdempotencyKeyRequired; Forms.Publication.Incomplete; Forms.Publication.ChannelIssues; Forms.Draft.QuestionInvalid; Forms.Draft.CatalogUnavailable; Forms.Draft.CatalogTooLarge; Forms.Draft.CatalogPresentationInvalid; Forms.Draft.RecipientFilterInvalid; Forms.Draft.RecipientFilterForCustomers */
+                /** @description Bad Request; Validation.Failed; Request.IdempotencyKeyRequired; Forms.Draft.TooManyFiles; Forms.Publication.Incomplete; Forms.Publication.ChannelIssues; Forms.Draft.QuestionInvalid; Forms.Draft.CatalogUnavailable; Forms.Draft.CatalogTooLarge; Forms.Draft.CatalogPresentationInvalid; Forms.Draft.RecipientFilterInvalid; Forms.Draft.RecipientFilterForCustomers */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -16922,7 +18299,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Service Unavailable; Forms.Publication.ChannelUnavailable */
+                /** @description Service Unavailable; Forms.Publication.FilesUnavailable; Forms.Publication.ChannelUnavailable */
                 503: {
                     headers: {
                         [name: string]: unknown;
@@ -17804,6 +19181,390 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Devuelve el máximo por archivo en MiB y su versión. Sin fila, versión 0. En la organización también devuelve el máximo de Plataforma. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormOrganizationSettingsResponse"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Guarda maxFileMiB con la versión leída y devuelve la versión nueva. Un cambio concurrente devuelve 409. */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateFormSettingsHttpRequest"];
+                    "text/json": components["schemas"]["UpdateFormSettingsHttpRequest"];
+                    "application/*+json": components["schemas"]["UpdateFormSettingsHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VersionResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed; Forms.Settings.Invalid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; General.ConcurrencyConflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/forms/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Configuración de Formularios de Plataforma. Devuelve el máximo por archivo en MiB y su versión. Sin fila, versión 0. En la organización también devuelve el máximo de Plataforma. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormPlatformSettingsResponse"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        /** @description Configuración de Formularios de Plataforma. Guarda maxFileMiB con la versión leída y devuelve la versión nueva. Un cambio concurrente devuelve 409. */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateFormSettingsHttpRequest"];
+                    "text/json": components["schemas"]["UpdateFormSettingsHttpRequest"];
+                    "application/*+json": components["schemas"]["UpdateFormSettingsHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VersionResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed; Forms.Settings.Invalid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired; Auth.Platform.ReauthenticationRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; General.ConcurrencyConflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -39572,6 +41333,8 @@ export interface components {
             deactivated?: null | components["schemas"]["FormDeactivatedResponse"];
             hasRecords: boolean;
             retirement?: null | components["schemas"]["FormRetirementResponse"];
+            /** Format: int32 */
+            maxFileMiB?: null | number;
         };
         /** @description Guardar el borrador: la versión nueva y las preguntas y los títulos con las identidades emitidas en el mismo orden. */
         FormDraftUpdatedResponse: {
@@ -39610,6 +41373,7 @@ export interface components {
             /** Format: int32 */
             recordCount?: null | number;
             retirement?: null | components["schemas"]["FormRetirementResponse"];
+            hasFiles?: null | boolean;
         };
         /**
          * @description La pestaña «Datos» de una persona (E16): los datos activos de la organización, sus valores por la identidad del dato y la
@@ -39622,6 +41386,15 @@ export interface components {
             };
             /** Format: uint32 */
             version?: null | number;
+        };
+        /** @description El tope guardado por la organización y el que aplica Plataforma. */
+        FormOrganizationSettingsResponse: {
+            /** Format: int32 */
+            maxFileMiB: number;
+            /** Format: int32 */
+            platformMaxFileMiB: number;
+            /** Format: uint32 */
+            version: number;
         };
         /**
          * @description Una fila de `GET /api/organization/forms/overview` para quien tiene `formrecords.read` sin `forms.read` (E15, 79):
@@ -39730,6 +41503,15 @@ export interface components {
             };
             /** Format: uint32 */
             version?: null | number;
+        };
+        /** @enum {null|string} */
+        FormPhotoSource: "CameraOrGallery" | "CameraOnly" | null;
+        /** @description El tope de archivo guardado en Plataforma. */
+        FormPlatformSettingsResponse: {
+            /** Format: int32 */
+            maxFileMiB: number;
+            /** Format: uint32 */
+            version: number;
         };
         /** @description El enlace interactivo temporal de la vista oficial de Meta (E14, §5 y decisión 176). */
         FormPreviewLinkResponse: {
@@ -39840,6 +41622,11 @@ export interface components {
             presentation?: null | components["schemas"]["FormCatalogPresentationHttpInput"];
             options?: null | components["schemas"]["FormChoiceHttpInput"][];
             recipientFilters?: null | components["schemas"]["FormRecipientFilterHttpInput"][];
+            photoSource?: null | components["schemas"]["FormPhotoSource"];
+            /** Format: int32 */
+            minFiles?: null | number;
+            /** Format: int32 */
+            maxFiles?: null | number;
         };
         /**
          * @description Una pregunta del borrador (E14, §3 y §5). En «Elegir una» y «Elegir varias» con Guid? FormQuestionResponse.CatalogId, IReadOnlyList&lt;FormChoiceResponse&gt; FormQuestionResponse.Options
@@ -39866,12 +41653,17 @@ export interface components {
             presentation?: null | components["schemas"]["FormCatalogPresentationDetail"];
             options: components["schemas"]["FormChoiceResponse"][];
             recipientFilters?: null | components["schemas"]["FormRecipientFilterResponse"][];
+            photoSource?: null | components["schemas"]["FormPhotoSource"];
+            /** Format: int32 */
+            minFiles?: null | number;
+            /** Format: int32 */
+            maxFiles?: null | number;
         };
         /**
          * @description Los tipos de pregunta de un formulario (E14, §4).
          * @enum {string}
          */
-        FormQuestionType: "ShortText" | "LongText" | "Number" | "Date" | "YesNo" | "Choice" | "MultiChoice";
+        FormQuestionType: "ShortText" | "LongText" | "Number" | "Date" | "YesNo" | "Choice" | "MultiChoice" | "Photo" | "Document";
         /**
          * @description Un filtro por destinatario (E16): el campo con papel «Filtro» y, con `fixed`, su `value` (el valor canónico del
          *     campo; en uno «De un catálogo», la identidad de la opción) o, con `recipient`, el dato de la persona (`personDataId`).
@@ -40130,7 +41922,7 @@ export interface components {
          * @description Valor tipado de una pregunta en una respuesta (E15, precisión 5): en `values`, ausente significa que la pregunta no existía
          *     en esa versión y `null` que quedó «Sin respuesta».
          */
-        FormRecordValueResponse: components["schemas"]["FormRecordValueResponseFormRecordTextValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordNumberValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordDateValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordBoolValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordChoicesValueResponse"];
+        FormRecordValueResponse: components["schemas"]["FormRecordValueResponseFormRecordTextValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordNumberValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordDateValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordBoolValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordChoicesValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordFilesValueResponse"];
         /** @description Valor booleano («Sí o no») de una respuesta. */
         FormRecordValueResponseFormRecordBoolValueResponse: {
             /** @enum {string} */
@@ -40149,6 +41941,12 @@ export interface components {
             kind?: "date";
             /** Format: date */
             date: string;
+        };
+        /** @description Archivos de una pregunta, en el orden de la respuesta. */
+        FormRecordValueResponseFormRecordFilesValueResponse: {
+            /** @enum {string} */
+            kind?: "files";
+            files: components["schemas"]["StructuredRecordFileResponse"][];
         };
         /** @description Valor numérico de una respuesta como texto decimal canónico. */
         FormRecordValueResponseFormRecordNumberValueResponse: {
@@ -41281,6 +43079,20 @@ export interface components {
             hasNext?: boolean;
         };
         /** @description Representa una página y el total de resultados para que el consumidor pueda mostrar navegación anterior y siguiente. */
+        PagedResultOfPersonalWhatsAppChatMessageResponse: {
+            items: components["schemas"]["PersonalWhatsAppChatMessageResponse"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            totalCount: number;
+            /** Format: int32 */
+            totalPages?: number;
+            hasPrevious?: boolean;
+            hasNext?: boolean;
+        };
+        /** @description Representa una página y el total de resultados para que el consumidor pueda mostrar navegación anterior y siguiente. */
         PagedResultOfPersonalWhatsAppConversationResponse: {
             items: components["schemas"]["PersonalWhatsAppConversationResponse"][];
             /** Format: int32 */
@@ -41670,9 +43482,56 @@ export interface components {
             includes: string[];
             grantable: boolean;
         };
+        /**
+         * @description La tarjeta de un formulario en el hilo del chat (E14, K1): al salir (`Waiting`, `Answered` o `Unanswered`) y al
+         *     llegar (`Saving`, `Receiving`, `Saved`, `Rejected`, `Late` o `Unrecognized`). Sin `formrecords.read`,
+         *     bool WhatsAppChatMessageFormResponse.CanReadValues es `false` y IReadOnlyList&lt;WhatsAppFormValueResponse&gt;? WhatsAppChatMessageFormResponse.Values va en `null`.
+         */
+        PersonalWhatsAppChatMessageFormResponse: {
+            /** Format: uuid */
+            sessionId?: null | string;
+            formName?: null | string;
+            /** Format: int32 */
+            versionNumber?: null | number;
+            state: components["schemas"]["WhatsAppMessageFormState"];
+            errorCode?: null | string;
+            errorFieldLabel?: null | string;
+            displayNumber?: null | string;
+            values?: null | components["schemas"]["WhatsAppFormValueResponse"][];
+            canReadValues: boolean;
+        };
+        /**
+         * @description Un mensaje de la conversación. Las notas nunca salen a Meta. En las bandejas, los archivos se describen
+         *     por separado del contenido del mensaje. Un
+         *     mensaje saliente sin author es la respuesta automática del bot, salvo que tenga SentFromPhone.
+         */
+        PersonalWhatsAppChatMessageResponse: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["WhatsAppChatMessageKind"];
+            direction: components["schemas"]["WhatsAppMessageDirection"];
+            author?: null | string;
+            text?: null | string;
+            mediaKind?: null | components["schemas"]["WhatsAppMediaKind"];
+            status: components["schemas"]["WhatsAppChatMessageStatus"];
+            /** @description El texto del motivo de «No se pudo enviar», en la cultura pedida. El código guardado es uno de: WhatsApp.Send.NotAllowed, WhatsApp.Send.WindowClosed, WhatsApp.Send.Undeliverable, WhatsApp.Send.RateLimited, WhatsApp.Send.MarketingLimit, WhatsApp.Send.TokenInvalid, WhatsApp.Send.PermissionMissing, WhatsApp.Send.Unavailable, WhatsApp.Send.Rejected, WhatsApp.Send.ReadOnly, WhatsApp.Send.PaymentRequired, WhatsApp.Send.FailedAfterAccepted. */
+            failureReason?: null | string;
+            /** Format: date-time */
+            createdAtUtc: string;
+            /** @description Quién marcó como revisado el mensaje «Sin confirmar»; null sin revisión. */
+            reviewedByName?: null | string;
+            /**
+             * Format: date-time
+             * @description Cuándo se marcó como revisado; null sin revisión.
+             */
+            reviewedAtUtc?: null | string;
+            /** @description true en un mensaje saliente que la organización mandó desde la app WhatsApp Business del celular, en coexistencia; false en los demás. Un saliente sin author y sin sentFromPhone es la respuesta del bot. Puede faltar en una versión anterior: se lee como false. */
+            sentFromPhone?: boolean;
+            form?: null | components["schemas"]["PersonalWhatsAppChatMessageFormResponse"];
+        };
         PersonalWhatsAppConversationDetailResponse: {
             conversation: components["schemas"]["PersonalWhatsAppConversationResponse"];
-            messages: components["schemas"]["PagedResultOfWhatsAppChatMessageResponse"];
+            messages: components["schemas"]["PagedResultOfPersonalWhatsAppChatMessageResponse"];
         };
         /** @description Una conversación vinculada, como la ve la persona: solo desde que la vinculó (D5). */
         PersonalWhatsAppConversationResponse: {
@@ -42589,6 +44448,21 @@ export interface components {
             phone: components["schemas"]["PhoneInputHttpRequest"];
         });
         StopAssistantTurnHttpRequest: Record<string, never>;
+        /** @enum {string} */
+        StructuredRecordFileKind: "Image" | "Document";
+        /** @description Metadatos visibles de un archivo de una respuesta; la Api sirve los bytes por separado. */
+        StructuredRecordFileResponse: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            fieldId: string;
+            name: string;
+            kind: components["schemas"]["StructuredRecordFileKind"];
+            mediaType: string;
+            /** Format: int64 */
+            size: number;
+            hasThumbnail: boolean;
+        };
         /** @description Exactamente uno de email/phone. Sin channel se conserva correo; email exige channel=email o ausente. Phone exige canal registrado de tipo Phone. País ISO desde referencias; número se interpreta como celular y se normaliza a E.164. */
         SubmitAccountRecoveryHttpRequest: ({
             email?: null | string;
@@ -42763,6 +44637,13 @@ export interface components {
             /** Format: uint32 */
             version?: null | number;
             confirmValueRemoval?: null | boolean;
+        };
+        /** @description Editar el máximo por archivo con la versión leída. */
+        UpdateFormSettingsHttpRequest: {
+            /** Format: int32 */
+            maxFileMiB: number;
+            /** Format: uint32 */
+            version: number;
         };
         UpdateIntegrationCredentialHttpRequest: {
             name?: null | string;
@@ -43219,9 +45100,30 @@ export interface components {
         };
         /** @enum {string} */
         WhatsAppBroadcastStatus: "Scheduled" | "Sending" | "Paused" | "Sent" | "Cancelled";
+        /** @description Identidad del mensaje aceptado para envío. */
+        WhatsAppChatAttachmentAcceptedResponse: {
+            /** Format: uuid */
+            messageId: string;
+        };
+        /** @enum {string} */
+        WhatsAppChatFileKind: "Image" | "Audio" | "Video" | "Document";
+        /** @description Metadatos de un único archivo del chat. En espera o sin descarga todavía no tiene nombre o tamaño verificado. */
+        WhatsAppChatFileResponse: {
+            /** Format: uuid */
+            id: string;
+            name?: null | string;
+            kind: components["schemas"]["WhatsAppChatFileKind"];
+            mediaType?: null | string;
+            /** Format: int64 */
+            size?: null | number;
+            state: components["schemas"]["WhatsAppChatFileState"];
+            hasThumbnail: boolean;
+        };
+        /** @enum {string} */
+        WhatsAppChatFileState: "Pending" | "Stored" | "Failed" | "Skipped";
         /**
          * @description La tarjeta de un formulario en el hilo del chat (E14, K1): al salir (`Waiting`, `Answered` o `Unanswered`) y al
-         *     llegar (`Saving`, `Saved`, `Rejected`, `Late` o `Unrecognized`). Sin `formrecords.read`,
+         *     llegar (`Saving`, `Receiving`, `Saved`, `Rejected`, `Late` o `Unrecognized`). Sin `formrecords.read`,
          *     bool WhatsAppChatMessageFormResponse.CanReadValues es `false` y IReadOnlyList&lt;WhatsAppFormValueResponse&gt;? WhatsAppChatMessageFormResponse.Values va en `null`.
          */
         WhatsAppChatMessageFormResponse: {
@@ -43236,11 +45138,19 @@ export interface components {
             displayNumber?: null | string;
             values?: null | components["schemas"]["WhatsAppFormValueResponse"][];
             canReadValues: boolean;
+            /** Format: uuid */
+            formId?: null | string;
+            /** Format: uuid */
+            recordId?: null | string;
+            files?: null | components["schemas"]["StructuredRecordFileResponse"][];
+            /** Format: int32 */
+            fileCount?: null | number;
         };
         /** @enum {string} */
         WhatsAppChatMessageKind: "Text" | "Template" | "Note" | "Event" | "Media" | "Form";
         /**
-         * @description Un mensaje de la conversación. Las notas nunca salen a Meta; los archivos se informan sin descarga hasta la E14. Un
+         * @description Un mensaje de la conversación. Las notas nunca salen a Meta. En las bandejas, los archivos se describen
+         *     por separado del contenido del mensaje. Un
          *     mensaje saliente sin author es la respuesta automática del bot, salvo que tenga SentFromPhone.
          */
         WhatsAppChatMessageResponse: {
@@ -43266,6 +45176,7 @@ export interface components {
             /** @description true en un mensaje saliente que la organización mandó desde la app WhatsApp Business del celular, en coexistencia; false en los demás. Un saliente sin author y sin sentFromPhone es la respuesta del bot. Puede faltar en una versión anterior: se lee como false. */
             sentFromPhone?: boolean;
             form?: null | components["schemas"]["WhatsAppChatMessageFormResponse"];
+            file?: null | components["schemas"]["WhatsAppChatFileResponse"];
         };
         /**
          * @description `Uncertain` («Sin confirmar», ADR 0066) se deriva al leer, desde la cola: no se guarda.
@@ -43477,7 +45388,7 @@ export interface components {
          * @description El estado de un mensaje de formulario en la conversación: al salir (`Waiting`, `Answered`, `Unanswered`) y al recibir (`Saving`, `Saved`, `Rejected`, `Late`, `Unrecognized`) (E14, K1).
          * @enum {string}
          */
-        WhatsAppMessageFormState: "Waiting" | "Answered" | "Unanswered" | "Saving" | "Saved" | "Rejected" | "Late" | "Unrecognized";
+        WhatsAppMessageFormState: "Waiting" | "Answered" | "Unanswered" | "Saving" | "Saved" | "Rejected" | "Late" | "Unrecognized" | "Receiving";
         /** @description La lista de números, los totales por atención pendiente y los datos del alta. */
         WhatsAppNumberListResponse: {
             numbers: components["schemas"]["PagedResultOfWhatsAppNumberResponse"];

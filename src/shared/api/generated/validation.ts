@@ -908,6 +908,10 @@ export const validationConstraints = {
     },
     "titles": {
       "maxItems": 50
+    },
+    "maxFileMiB": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "FormDraftUpdatedResponse": {
@@ -943,6 +947,16 @@ export const validationConstraints = {
       "maxItems": 20
     }
   },
+  "FormOrganizationSettingsResponse": {
+    "maxFileMiB": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "platformMaxFileMiB": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "FormOverviewResponse": {
     "recordCount": {
       "minimum": -2147483648,
@@ -970,6 +984,12 @@ export const validationConstraints = {
       "maximum": 2147483647
     },
     "valueCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormPlatformSettingsResponse": {
+    "maxFileMiB": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }
@@ -1035,6 +1055,14 @@ export const validationConstraints = {
     },
     "recipientFilters": {
       "maxItems": 20
+    },
+    "minFiles": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "maxFiles": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "FormQuestionResponse": {
@@ -1059,6 +1087,14 @@ export const validationConstraints = {
     },
     "recipientFilters": {
       "maxItems": 20
+    },
+    "minFiles": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "maxFiles": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "FormRecipientFilterHttpInput": {
@@ -1196,6 +1232,11 @@ export const validationConstraints = {
   "FormRecordValueResponseFormRecordChoicesValueResponse": {
     "choices": {
       "maxItems": 20
+    }
+  },
+  "FormRecordValueResponseFormRecordFilesValueResponse": {
+    "files": {
+      "maxItems": 10
     }
   },
   "FormRecordVersionQuestionResponse": {
@@ -2031,6 +2072,24 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "PagedResultOfPersonalWhatsAppChatMessageResponse": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "PagedResultOfPersonalWhatsAppConversationResponse": {
     "page": {
       "minimum": -2147483648,
@@ -2458,6 +2517,15 @@ export const validationConstraints = {
     "version": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    }
+  },
+  "PersonalWhatsAppChatMessageFormResponse": {
+    "versionNumber": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "values": {
+      "maxItems": 40
     }
   },
   "PlatformAccountActionHttpRequest": {
@@ -2934,6 +3002,16 @@ export const validationConstraints = {
       "maxLength": 80
     }
   },
+  "UpdateFormSettingsHttpRequest": {
+    "maxFileMiB": {
+      "minimum": 1,
+      "maximum": 25
+    },
+    "version": {
+      "minimum": 0,
+      "maximum": 4294967295
+    }
+  },
   "UpdateIntegrationCredentialHttpRequest": {
     "name": {
       "maxLength": 80
@@ -3236,6 +3314,13 @@ export const validationConstraints = {
     },
     "values": {
       "maxItems": 40
+    },
+    "files": {
+      "maxItems": 10
+    },
+    "fileCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "WhatsAppContactConversationResponse": {
@@ -3631,6 +3716,11 @@ export const schemaEnumValues = {
       "date"
     ]
   },
+  "FormRecordValueResponseFormRecordFilesValueResponse": {
+    "kind": [
+      "files"
+    ]
+  },
   "FormRecordValueResponseFormRecordNumberValueResponse": {
     "kind": [
       "number"
@@ -3943,6 +4033,11 @@ export const schemaEnums = {
     "Text",
     "Catalog"
   ],
+  "FormPhotoSource": [
+    "CameraOrGallery",
+    "CameraOnly",
+    null
+  ],
   "FormPublicationChangeKind": [
     "Added",
     "Changed",
@@ -3976,7 +4071,9 @@ export const schemaEnums = {
     "Date",
     "YesNo",
     "Choice",
-    "MultiChoice"
+    "MultiChoice",
+    "Photo",
+    "Document"
   ],
   "FormRecipientFilterMode": [
     "fixed",
@@ -4129,6 +4226,10 @@ export const schemaEnums = {
     "Company",
     null
   ],
+  "StructuredRecordFileKind": [
+    "Image",
+    "Document"
+  ],
   "TenantDomainStatus": [
     "Pending",
     "Verified",
@@ -4185,6 +4286,18 @@ export const schemaEnums = {
     "Paused",
     "Sent",
     "Cancelled"
+  ],
+  "WhatsAppChatFileKind": [
+    "Image",
+    "Audio",
+    "Video",
+    "Document"
+  ],
+  "WhatsAppChatFileState": [
+    "Pending",
+    "Stored",
+    "Failed",
+    "Skipped"
   ],
   "WhatsAppChatMessageKind": [
     "Text",
@@ -4267,7 +4380,8 @@ export const schemaEnums = {
     "Saved",
     "Rejected",
     "Late",
-    "Unrecognized"
+    "Unrecognized",
+    "Receiving"
   ],
   "WhatsAppNumberStatus": [
     "Connected",
