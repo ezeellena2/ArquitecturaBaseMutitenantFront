@@ -15,7 +15,12 @@ interface ReceiveOptions {
   allowNotModified?: boolean;
   cookieOnly?: boolean;
   withTimeout?: boolean;
+  onUploadProgress?: UploadProgress;
 }
+
+/** Fracción del cuerpo enviado, o null cuando el navegador no conoce el tamaño. */
+export type UploadProgress = (fraction: number | null) => void;
+type FormRequestInit = RequestInit & { onUploadProgress?: UploadProgress };
 
 /** Tiempo máximo predeterminado para pedidos JSON comunes; se excluye en SSE (`api.response`) y subidas (`api.postForm`). */
 export const defaultRequestTimeoutMs = 30_000;
@@ -112,6 +117,7 @@ async function send(
   token: string | undefined,
   cookieOnly = false,
   timeoutMs?: number,
+  onUploadProgress?: UploadProgress,
 ): Promise<Response> {
   init.signal?.throwIfAborted();
   const headers = new Headers(init.headers);
@@ -138,7 +144,9 @@ async function send(
   }
 
   if (timeoutMs === undefined || !Number.isFinite(timeoutMs) || timeoutMs <= 0) {
-    const response = await fetch(path, { ...init, headers });
+    const response = onUploadProgress && init.body instanceof FormData
+      ? await sendFormWithProgress(path, init.body, headers, init.signal, onUploadProgress)
+      : await fetch(path, { ...init, headers });
     synchronizeServerClock(response.headers.get("date"));
     return response;
   }
@@ -172,6 +180,50 @@ async function send(
 // respuesta ya leída (con el mismo estado y los mismos encabezados). Un 204, 205 o 304 no lleva cuerpo por HTTP, aunque
 // Chrome lo entregue con `body` vacío y no nulo; rearmarlo con cuerpo tira un TypeError, así que sigue tal cual.
 const nullBodyStatuses = new Set([204, 205, 304]);
+
+// Solo cambia el transporte del multipart: la renovación de sesión y ProblemDetails siguen en receive.
+function sendFormWithProgress(
+  path: string, body: FormData, headers: Headers, signal: AbortSignal | null | undefined, progress: UploadProgress,
+): Promise<Response> {
+  const target = new URL(path, location.href);
+  if (target.origin !== location.origin || !target.pathname.startsWith("/api/")) throw new TypeError("Expected a same-origin API path");
+  signal?.throwIfAborted();
+
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    const abort = () => xhr.abort();
+    xhr.upload.addEventListener("progress", (event) => {
+      progress(event.lengthComputable && event.total > 0 ? event.loaded / event.total : null);
+    });
+    xhr.addEventListener("load", () => {
+      try {
+        const receivedHeaders = new Headers();
+        for (const line of xhr.getAllResponseHeaders().split(/\r?\n/)) {
+          const colon = line.indexOf(":");
+          if (colon > 0) receivedHeaders.append(line.slice(0, colon), line.slice(colon + 1).trim());
+        }
+        const receivedBody = nullBodyStatuses.has(xhr.status) ? null : xhr.responseText;
+        resolve(new Response(receivedBody, { status: xhr.status, statusText: xhr.statusText, headers: receivedHeaders }));
+      } catch (error) {
+        reject(error);
+      }
+    }, { once: true });
+    xhr.addEventListener("error", () => reject(ApiError.network()), { once: true });
+    xhr.addEventListener("abort", () => reject(signal?.reason ?? new DOMException("", "AbortError")), { once: true });
+    xhr.addEventListener("loadend", () => signal?.removeEventListener("abort", abort), { once: true });
+
+    xhr.open("POST", target.href);
+    headers.forEach((value, name) => xhr.setRequestHeader(name, value));
+    signal?.addEventListener("abort", abort, { once: true });
+    try {
+      xhr.send(body);
+    } catch (error) {
+      signal?.removeEventListener("abort", abort);
+      reject(error);
+    }
+  });
+}
+
 async function readWithin(response: Response, signal: AbortSignal): Promise<Response> {
   if (response.body === null || nullBodyStatuses.has(response.status)) return response;
   signal.throwIfAborted();
@@ -182,7 +234,7 @@ async function readWithin(response: Response, signal: AbortSignal): Promise<Resp
 async function receive(
   path: string,
   init: RequestInit,
-  { allowNotModified = false, cookieOnly = false, withTimeout = true }: ReceiveOptions = {},
+  { allowNotModified = false, cookieOnly = false, withTimeout = true, onUploadProgress }: ReceiveOptions = {},
 ): Promise<Response> {
   init.signal?.throwIfAborted();
   let response: Response;
@@ -190,7 +242,7 @@ async function receive(
   const timeoutMs = withTimeout ? (options.requestTimeoutMs ?? defaultRequestTimeoutMs) : undefined;
 
   try {
-    response = await send(path, init, token, cookieOnly, timeoutMs);
+    response = await send(path, init, token, cookieOnly, timeoutMs, onUploadProgress);
   } catch (error) {
     throwTransportError(error, init.signal);
   }
@@ -210,7 +262,7 @@ async function receive(
     if (renewedToken) {
       if (notifiedExpiredToken !== renewedToken) {
         try {
-          response = await send(path, init, renewedToken, cookieOnly, timeoutMs);
+          response = await send(path, init, renewedToken, cookieOnly, timeoutMs, onUploadProgress);
         } catch (error) {
           throwTransportError(error, init.signal);
         }
@@ -288,8 +340,8 @@ export const api = {
   getWithMetadata,
   post: <T>(path: string, body?: unknown, init?: RequestInit) =>
     request<T>(path, { ...init, method: "POST", body: body === undefined ? undefined : JSON.stringify(body) }),
-  postForm: <T>(path: string, body: FormData, init?: RequestInit) =>
-    request<T>(path, { ...init, method: "POST", body }, { withTimeout: false }),
+  postForm: <T>(path: string, body: FormData, { onUploadProgress, ...init }: FormRequestInit = {}) =>
+    request<T>(path, { ...init, method: "POST", body }, { withTimeout: false, onUploadProgress }),
   // Solo con la cookie, sin token: un 401 de una cookie propia (el desafío del segundo factor) no renueva ni cierra la
   // sesión que tenga abierta el navegador.
   getCookie: <T>(path: string, init?: RequestInit) =>

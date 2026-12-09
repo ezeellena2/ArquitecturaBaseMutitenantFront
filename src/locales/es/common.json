@@ -39,6 +39,17 @@
     "empty": "No hay nada para mostrar",
     "error": "Algo salió mal"
   },
+  "files": {
+    "viewer": "Fotos",
+    "position": "{{current}} de {{total}}",
+    "previous": "Foto anterior",
+    "next": "Foto siguiente",
+    "show": "Ver {{name}}",
+    "download": "Descargar",
+    "downloadNamed": "Descargar {{name}}",
+    "size": "Tamaño",
+    "date": "Fecha"
+  },
   "fields": {
     "month": "Mes",
     "chooseMonth": "Elegí un mes",

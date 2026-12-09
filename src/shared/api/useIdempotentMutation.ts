@@ -37,7 +37,12 @@ export async function retryWhileInProgress<T>(send: () => Promise<T>, signal: Ab
 // `gcTime: 0` saca la mutación de la caché apenas nadie la mira: lo mandado no queda guardado al cerrar el diálogo.
 export function useIdempotentMutation<TData, TVariables>(
   fn: (variables: TVariables, idempotencyKey: string) => Promise<TData>,
-  options?: { meta?: MutationMeta; sameOperation?: (previous: TVariables, next: TVariables) => boolean; gcTime?: number },
+  options?: {
+    meta?: MutationMeta;
+    sameOperation?: (previous: TVariables, next: TVariables) => boolean;
+    gcTime?: number;
+    signal?: (variables: TVariables) => AbortSignal;
+  },
 ) {
   const keyRef = useRef<string | null>(null);
   const operationRef = useRef<{ variables: TVariables } | null>(null);
@@ -63,8 +68,9 @@ export function useIdempotentMutation<TData, TVariables>(
       }
       // Capturamos la clave por envío: otro pedido que termine mientras esperamos no la cambia.
       const key = keyRef.current!;
-      const signal = lifetimeRef.current?.signal;
-      if (!signal) throw new DOMException("", "AbortError");
+      const lifetime = lifetimeRef.current?.signal;
+      if (!lifetime) throw new DOMException("", "AbortError");
+      const signal = options?.signal ? AbortSignal.any([lifetime, options.signal(variables)]) : lifetime;
       try {
         const result = await retryWhileInProgress(() => fn(variables, key), signal);
         if (keyRef.current === key) {

@@ -1,5 +1,5 @@
 import type { paths } from "@/shared/api/generated/schema";
-import { api } from "@/shared/api/httpClient";
+import { api, type UploadProgress } from "@/shared/api/httpClient";
 import type { PageSize } from "@/shared/api/pageSizes";
 import { offeredFormsQueryPart, type ResourceOptions } from "@/shared/api/resourceOptions";
 import { toSearch } from "@/shared/api/toSearch";
@@ -90,11 +90,12 @@ export function sendChatAttachment(
   request: SendChatAttachmentInput,
   key: string,
   signal?: AbortSignal,
+  onUploadProgress?: UploadProgress,
 ): Promise<WhatsAppChatAttachmentAcceptedResponse> {
   const form = new FormData();
   form.append("file", request.file);
   if (request.text !== undefined) form.append("text", request.text);
-  return api.postForm(`${conversationPath(scope, id)}/attachments`, form, { ...idempotent(key), signal });
+  return api.postForm(`${conversationPath(scope, id)}/attachments`, form, { ...idempotent(key), signal, onUploadProgress });
 }
 
 export function fetchChatFile(

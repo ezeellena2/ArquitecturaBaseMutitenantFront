@@ -9,6 +9,12 @@ export interface SaveFileOptions {
   readonly signal?: AbortSignal;
 }
 
+/** Prestá una URL en memoria hasta que el navegador deje de usar el Blob. */
+export function openBlobUrl(blob: Blob) {
+  const url = URL.createObjectURL(blob);
+  return { url, release: () => URL.revokeObjectURL(url) };
+}
+
 function decodeRfc5987(value: string): string | null {
   try {
     return decodeURIComponent(value);
@@ -39,7 +45,7 @@ export function contentDispositionFileName(disposition: string | null | undefine
 /// leen después del clic, o antes si la señal se aborta o el clic falla.
 export function saveBlobAs(blob: Blob, name: string, { signal }: SaveFileOptions = {}): void {
   signal?.throwIfAborted();
-  const url = URL.createObjectURL(blob);
+  const preview = openBlobUrl(blob);
   const anchor = document.createElement("a");
   let timer: ReturnType<typeof setTimeout> | undefined;
   let released = false;
@@ -49,10 +55,10 @@ export function saveBlobAs(blob: Blob, name: string, { signal }: SaveFileOptions
     released = true;
     clearTimeout(timer);
     signal?.removeEventListener("abort", release);
-    URL.revokeObjectURL(url);
+    preview.release();
   };
   try {
-    anchor.href = url;
+    anchor.href = preview.url;
     anchor.download = sanitizeFileName(name);
     document.body.append(anchor);
     signal?.addEventListener("abort", release, { once: true });
