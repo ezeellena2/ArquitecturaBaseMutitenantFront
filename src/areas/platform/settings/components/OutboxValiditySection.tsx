@@ -31,7 +31,8 @@ export function OutboxValiditySection({ control, canManage, serverSupportsOutbox
   const available = hasSavedValues && serverSupportsOutbox;
   const disabledReason = canManage && !available ? t("outboxValidity.unavailable") : undefined;
   return <Section title={t("outboxValidity.title")} help={t("outboxValidity.help")} phone="inset">
-    <SectionFields className="grid gap-3.5 lg:grid-cols-2 lg:gap-x-5">
+    {/* El tablero conserva la tarjeta a todo el ancho y agrupa los campos en dos columnas angostas a la izquierda. */}
+    <SectionFields className="grid gap-3.5 [&_input]:w-30 lg:max-w-159 lg:grid-cols-2 lg:gap-x-4.5 lg:pointer-fine:[&_input]:w-36.5">
       {outboxValidityFields.map((name) => {
         const props = { name, disabled: !canManage || !available, disabledReason, error: errors?.[name]?.message };
         return hasSavedValues

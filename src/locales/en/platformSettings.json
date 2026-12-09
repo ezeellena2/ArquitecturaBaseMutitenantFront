@@ -28,6 +28,7 @@
     "title": "Maximum outbox lifetime",
     "help": "Messages that miss their deadline are marked as unsent and are no longer sent. Sign-in codes, invitations, and WhatsApp forms have their own expiration times.",
     "confirmDescription": "This changes how long the outbox waits before discarding a message and how long integration feedback is kept. Messages already sent are unaffected.",
+    "confirmDescriptionPhone": "This changes how long the outbox waits before discarding a message. Messages already sent are unaffected.",
     "unavailable": "Reopen Settings to update these lifetimes.",
     "fields": {
       "botAutoReplyMinutes": "Automatic bot replies",

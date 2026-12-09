@@ -62,6 +62,10 @@ describe("Vigencia máxima de la cola de salida (KAN-475)", { timeout: 15_000 },
       expect(period(broadcasts)).toHaveAccessibleDescription("De 1 a 72 horas, contadas desde la hora programada de salida.");
       expect(group).toHaveAccessibleDescription(/Los códigos de ingreso, las invitaciones y los formularios por WhatsApp tienen su propio vencimiento/);
       expect(await axe(container)).toHaveNoViolations();
+      edit(bot, "10");
+      await userEvent.setup().click(screen.getByRole("button", { name: "Guardar cambios" }));
+      const dialog = await screen.findByRole("dialog", { name: "¿Guardar la configuración?" });
+      expect(dialog).toHaveAccessibleDescription("Cambia cuánto espera la cola de salida antes de descartar un mensaje. Lo que ya salió no cambia.");
     } finally { restore(); }
   });
 

@@ -291,13 +291,18 @@ function RetentionInput({ field, control, error, onChange }: { field: RetentionF
 function SettingsReasonConfirmation({ confirmation, current, onClose, execute }: { confirmation: SettingsConfirmation; current: () => boolean; onClose: () => void;
   execute: (reason: ReasonDialogValues, reasonCurrent: () => boolean) => Promise<VersionResponse> }) {
   const { t } = useTranslation(["platformSettings", "common"]);
+  const { phone } = useAppChrome();
+  const outboxDescriptionKey = phone
+    ? "platformSettings:outboxValidity.confirmDescriptionPhone"
+    : "platformSettings:outboxValidity.confirmDescription";
+  const descriptionKey = confirmation.includesOutboxValidity ? outboxDescriptionKey : "platformSettings:confirmDescription";
   const active = useMountedRef(); const revision = useRef(0); const [reasonRevision, setReasonRevision] = useState(0);
   const reasonValue = useRef(""); const submittedRevision = useRef<number | null>(null); const submission = useRef(0);
   const resource = useResourceAction<ReasonDialogValues>();
   return <div onSubmitCapture={() => { submittedRevision.current = revision.current; submission.current++; }} onChangeCapture={(event) => {
     if (event.target instanceof HTMLTextAreaElement && event.target.name === "reason") { reasonValue.current = event.target.value.trim(); revision.current++; setReasonRevision(revision.current); }
   }}>
-    <ReasonDialog title={t("platformSettings:confirmTitle")} description={t(confirmation.includesOutboxValidity ? "platformSettings:outboxValidity.confirmDescription" : "platformSettings:confirmDescription")} confirmLabel={t("platformSettings:confirm")} pendingLabel={t("platformSettings:saving")}
+    <ReasonDialog title={t("platformSettings:confirmTitle")} description={t(descriptionKey)} confirmLabel={t("platformSettings:confirm")} pendingLabel={t("platformSettings:saving")}
       queryRoot={platformSettingsKey} meta={resource.meta} onClose={onClose} mutationFn={async (values) => {
         const sentRevision = submittedRevision.current; const sentSubmission = submission.current;
         const valid = () => active.current && current() && reasonRevision === revision.current && sentRevision === revision.current && sentSubmission === submission.current && values.reason === reasonValue.current;

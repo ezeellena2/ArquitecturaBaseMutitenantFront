@@ -28,6 +28,7 @@
     "title": "Vigencia máxima de la cola de salida",
     "help": "Lo que no sale dentro de su plazo no se manda más y queda como no enviado. Los códigos de ingreso, las invitaciones y los formularios por WhatsApp tienen su propio vencimiento.",
     "confirmDescription": "Cambia cuánto espera la cola de salida antes de descartar un mensaje y cuánto se guardan los comentarios de las integraciones. Lo que ya salió no cambia.",
+    "confirmDescriptionPhone": "Cambia cuánto espera la cola de salida antes de descartar un mensaje. Lo que ya salió no cambia.",
     "unavailable": "Volvé a abrir Configuración para actualizar estas vigencias.",
     "fields": {
       "botAutoReplyMinutes": "Respuestas automáticas del bot",
