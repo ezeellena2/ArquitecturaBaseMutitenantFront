@@ -36,6 +36,7 @@ const appHostDirectory = fileURLToPath(new URL("../../ArquitecturaBaseMutitenant
 const appHostProject = path.join(appHostDirectory, "ArquitecturaBaseMultitenant.AppHost.csproj");
 const execFileAsync = promisify(execFile);
 let pickupDirectory;
+const liveNoticesCase = "SSE-PRE-E18:";
 const operatorEmails = Object.fromEntries(["a2", "5a", "a1", "a3", "a8", "a9", "5b", "5c", "5d"]
   .map((key) => [key, `e2e-${key}-operator@example.test`]));
 
@@ -694,8 +695,8 @@ test("registro real y puerta empresa usan un PostgreSQL aislado, front, Api y pi
       await waitForAlive(context.request);
 
       const onlyCase = process.env.MT_E2E_ONLY_CASE;
-      const focusedAccessCases = onlyCase && onlyCase.split(",").every((term) => ["A1:", "A8:"].includes(term.trim()));
-      // A1/A8 necesitan la cuenta real ya creada por RealE2ESetup, sin repetir el recorrido inicial aprobado.
+      const focusedAccessCases = onlyCase && onlyCase.split(",").every((term) => ["A1:", "A8:", liveNoticesCase].includes(term.trim()));
+      // Los recorridos de acceso dirigidos usan la cuenta que ya creó RealE2ESetup.
       const signupEmail = focusedAccessCases ? businessEmail : `e2e-${randomUUID()}@example.test`;
       if (!focusedAccessCases) {
       await page.goto(new URL("/registro", baseUrl).href);
@@ -740,6 +741,69 @@ test("registro real y puerta empresa usan un PostgreSQL aislado, front, Api y pi
       let e2eCompanyId;
       await preparePlatform(readyFile);
       const accountCases = [
+        [`${liveNoticesCase} las tres puertas abren avisos y una pestaña cierra su stream al cambiar de acceso`, async (accountPage, setStage) => {
+          const live = (page, pathname) => page.waitForResponse((response) =>
+            new URL(response.url()).pathname === pathname
+            && response.status() === 200
+            && response.headers()["content-type"]?.startsWith("text/event-stream"), { timeout: 20_000 });
+          const opened = async (response, cookie = false) => {
+            const request = response.request();
+            assert.equal(new URL(request.url()).search, "", "El stream abre con la URL sin parámetros.");
+            const cacheDirectives = (response.headers()["cache-control"] ?? "").toLowerCase().split(",").map((part) => part.trim());
+            assert.ok(cacheDirectives.includes("no-store"), "La respuesta SSE incluye la directiva no-store.");
+            if (cookie) {
+              assert.ok((await request.headerValue("cookie"))?.includes(".AspNetCore.Identity.Platform="),
+                "El navegador envía la cookie de Plataforma.");
+            } else {
+              assert.ok((await request.headerValue("authorization"))?.startsWith("Bearer "),
+                "El navegador envía la autorización por encabezado.");
+            }
+            return request;
+          };
+          const closed = (page, previous) => page.waitForEvent("requestfailed", {
+            predicate: (request) => request === previous, timeout: 15_000,
+          });
+          const path = "/api/live-notices";
+          await accountPage.setViewportSize({ width: 1440, height: 900 });
+          setStage("abre los avisos como Empresa con la API y el login reales");
+          const [business] = await Promise.all([live(accountPage, path), loginThroughUi(accountPage, businessEmail, "business", setStage)]);
+          const businessRequest = await opened(business);
+
+          setStage("cambia a Persona en la misma pestaña y cancela la conexión de Empresa");
+          await expectProfile(accountPage, "Empresa E2E", "selector de perfil de Empresa");
+          await accountPage.getByRole("button", { name: /, Empresa E2E$/ }).click();
+          const [personal] = await Promise.all([
+            live(accountPage, path), closed(accountPage, businessRequest),
+            accountPage.getByRole("menuitemradio", { name: /Personal/ }).click(),
+          ]);
+          await expectPath(accountPage, "/", "perfil Persona");
+          const personalRequest = await opened(personal);
+
+          setStage("vuelve a Empresa desde Más a 390 px y cancela la conexión de Persona");
+          await accountPage.setViewportSize({ width: 390, height: 844 });
+          await accountPage.getByRole("navigation", { name: "Secciones" }).getByRole("link", { name: "Más" }).click();
+          await expectPath(accountPage, "/mas", "perfiles del teléfono");
+          const profiles = accountPage.getByRole("list", { name: "Perfiles", exact: true });
+          const [mobileBusiness] = await Promise.all([
+            live(accountPage, path), closed(accountPage, personalRequest),
+            profiles.getByRole("button", { name: /Empresa E2E/ }).click(),
+          ]);
+          await expectPath(accountPage, "/org", "vuelta a Empresa desde el teléfono");
+          await opened(mobileBusiness);
+
+          const platform = await accountPage.context().newPage();
+          try {
+            setStage("abre los avisos de Plataforma con su cookie de operador");
+            await platform.setViewportSize({ width: 1440, height: 900 });
+            const [platformResponse] = await Promise.all([
+              live(platform, "/api/platform/live-notices"),
+              loginThroughUi(platform, operatorEmails.a2, "platform", setStage),
+            ]);
+            await opened(platformResponse, true);
+          } finally {
+            await platform.close();
+          }
+        }],
         ["A8: sesiones antiguas abren ambas puertas y conservan Plataforma a 1440 y 390", async (platformPage, setStage) => {
           const person = await registerBusinessByEmail(platformPage, readyFile, setStage);
           setStage("sale de la organización recién registrada para probar el operador antiguo");
@@ -2421,7 +2485,8 @@ test("registro real y puerta empresa usan un PostgreSQL aislado, front, Api y pi
       ];
       const selectedAccountCases = onlyCase
         ? accountCases.filter(([name]) => onlyCase.split(",").some((term) => name.includes(term.trim())))
-        : accountCases;
+        // SSE comparte las cuentas sintéticas del recorrido general y se ejecuta aparte para respetar el plazo entre códigos.
+        : accountCases.filter(([name]) => !name.startsWith(liveNoticesCase));
       assert.ok(selectedAccountCases.length > 0 || onlyCase.includes("390"), "MT_E2E_ONLY_CASE debe coincidir con un recorrido de cuenta existente.");
       for (const [name, journey] of selectedAccountCases) {
         let caseFinished;
