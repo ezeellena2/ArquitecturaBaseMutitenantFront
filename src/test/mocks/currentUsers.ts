@@ -65,10 +65,11 @@ export const businessCompanyAdmin: MeResponse = {
 /** Solo ve Configuración: los datos se leen como texto, sin campos grises. */
 export const businessSettingsReader: MeResponse = withPermissions(businessUser, ["settings.read"]);
 
-/// Operador exclusivo de Plataforma: sin perfiles, con los nueve permisos individuales.
+/// Operador exclusivo de Plataforma: sin perfiles, con los permisos individuales del núcleo.
 const operatorPermissions: readonly PlatformPermission[] = [
   "platform.tenants.read", "platform.tenants.manage", "platform.accounts.read", "platform.accounts.manage",
-  "platform.recoveries.manage", "platform.legal.manage", "platform.operators.manage", "platform.audit.read", "platform.settings.manage",
+  "platform.recoveries.manage", "platform.legal.manage", "platform.operators.manage", "platform.audit.read",
+  "platform.settings.read", "platform.settings.manage",
 ];
 
 export const platformOperator: MeResponse = {

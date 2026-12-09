@@ -34,7 +34,9 @@ describe("Configuración de Plataforma: las reglas en pantalla", { timeout: 15_0
     const privacy = screen.getByRole("region", { name: "Privacidad y retención" });
     expect(within(privacy).getByRole("textbox", { name: "Datos de los ingresos" })).toHaveValue("12"); expect(within(privacy).getByText("meses")).toBeVisible();
     expect(within(privacy).getByRole("textbox", { name: "Códigos y enlaces" })).toHaveValue("30");
-    expect(within(privacy).getByRole("textbox", { name: "Invitaciones cerradas" })).toHaveValue("30"); expect(within(privacy).getAllByText("días")).toHaveLength(2);
+    expect(within(privacy).getByRole("textbox", { name: "Invitaciones cerradas" })).toHaveValue("30");
+    expect(within(privacy).getByRole("textbox", { name: "Comentarios de integraciones MCP" })).toHaveValue("90");
+    expect(within(privacy).getAllByText("días")).toHaveLength(3);
     expect(screen.getByRole("textbox", { name: "Datos de los ingresos" })).toHaveAccessibleDescription("De 1 a 120 meses. Pasado el plazo se borra la dirección IP y el navegador de cada ingreso.");
     expect(screen.getByRole("textbox", { name: "Invitaciones cerradas" })).toHaveAccessibleDescription("De 7 a 3.650 días. Una invitación aceptada, revocada o vencida.");
     expect(screen.getByRole("textbox", { name: "Nombre de la aplicación" })).toHaveAccessibleDescription("Hasta 60 caracteres. Va en los correos, los mensajes del bot de WhatsApp y la pestaña del navegador.");

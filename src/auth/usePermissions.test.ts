@@ -75,7 +75,7 @@ describe("códigos de permiso", () => {
   it.skipIf(!available)("núcleo y contributors de Plataforma cubren el catálogo completo del back", () => {
     const source = readFileSync(path.join(path.dirname(catalog), "PlatformPermissions.cs"), "utf8");
     const codes = [...source.matchAll(/const string \w+ = "([^"]+)";/g)].map((match) => match[1]);
-    expect(platformPermissions).toHaveLength(9);
+    expect(platformPermissions).toHaveLength(10);
     const contributed = moduleComposition.flatMap((module) => module.permissions?.platform ?? []);
     expect([...platformPermissions, ...contributed].sort()).toEqual(codes.sort());
     expect(contributed.every((code) => code.startsWith("platform."))).toBe(true);
