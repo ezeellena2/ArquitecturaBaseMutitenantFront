@@ -20,7 +20,7 @@ export const platformPermissions = [
   "platform.tenants.read", "platform.tenants.manage",
   "platform.accounts.read", "platform.accounts.manage",
   "platform.recoveries.manage", "platform.legal.manage", "platform.operators.manage",
-  "platform.audit.read", "platform.settings.manage",
+  "platform.audit.read", "platform.settings.read", "platform.settings.manage",
 ] as const;
 
 export type OrganizationPermission = (typeof organizationPermissions)[number];
@@ -48,7 +48,8 @@ export function permissionsOf(me: Pick<MeResponse, "effectivePermissions" | "fea
   const companies = me?.effectivePermissions.companies ?? {};
   const features: readonly string[] = me?.features ?? [];
   return {
-    canPlatform: (permission) => platform.includes(permission),
+    canPlatform: (permission) => platform.includes(permission)
+      || (permission === "platform.settings.read" && platform.includes("platform.settings.manage")),
     can: (permission) => organization.includes(permission),
     canInCompany: (companyId, permission) => (companies[companyId] ?? organization).includes(permission),
     hasFeature: (feature) => features.includes(feature),

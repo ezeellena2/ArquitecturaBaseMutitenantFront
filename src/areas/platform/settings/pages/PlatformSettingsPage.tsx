@@ -53,20 +53,20 @@ function settingsFormSchema(t: TFunction, format: FormatState) {
   return z.object({ consumerSignup: z.enum(["Open", "Closed"]), businessSignup: z.enum(["Open", "RequiresApproval", "Closed"]),
     maxOwnedOrganizations: z.number().nullable().refine((value) => value !== null && Number.isInteger(value) && value >= validationConstraints.UpdatePlatformSettingsHttpRequest.maxOwnedOrganizations.minimum && value <= validationConstraints.UpdatePlatformSettingsHttpRequest.maxOwnedOrganizations.maximum, t("platformSettings:validation.range")), salesEmail: email, supportEmail: email,
     appName: name, senderName: name, emailLogoUrl: z.string().refine((value) => value.trim() === "" || isEmailLogoUrl(value), t("platformSettings:validation.logo")),
-    loginAuditRetentionMonths: within("loginAuditRetentionMonths"), loginCodeRetentionDays: within("loginCodeRetentionDays"), closedInvitationRetentionDays: within("closedInvitationRetentionDays"),
+    loginAuditRetentionMonths: within("loginAuditRetentionMonths"), loginCodeRetentionDays: within("loginCodeRetentionDays"), closedInvitationRetentionDays: within("closedInvitationRetentionDays"), integrationFeedbackRetentionDays: within("integrationFeedbackRetentionDays"),
     rateLimits: z.object({ ip: quota, publicIp: quota, identity: quota, tenant: quota, loginCode: quota, loginVerify: quota, invitationPreview: quota, invitationAccept: quota,
-      assistantQuickQuery: quota, assistantConversation: quota, assistantNewKey: quota, whatsAppWebhook: quota }) });
+      assistantQuickQuery: quota, assistantConversation: quota, assistantNewKey: quota, whatsAppWebhook: quota, integrationCall: quota }) });
 }
 export type SettingsForm = z.infer<ReturnType<typeof settingsFormSchema>>;
 type SettingsConfirmation = { values: SettingsForm; version: number; draft: number; read: PlatformSettingsResponse };
 type SettingsField = keyof SettingsForm | `rateLimits.${(typeof rateLimitProfiles)[number]["key"]}.${"permitLimit" | "amount"}`;
 const serverFields: Record<string, SettingsField> = { consumerSignup: "consumerSignup", businessSignup: "businessSignup", maxOwnedOrganizations: "maxOwnedOrganizations", salesEmail: "salesEmail", supportEmail: "supportEmail",
-  appName: "appName", senderName: "senderName", emailLogoUrl: "emailLogoUrl", loginAuditRetentionMonths: "loginAuditRetentionMonths", loginCodeRetentionDays: "loginCodeRetentionDays", closedInvitationRetentionDays: "closedInvitationRetentionDays",
+  appName: "appName", senderName: "senderName", emailLogoUrl: "emailLogoUrl", loginAuditRetentionMonths: "loginAuditRetentionMonths", loginCodeRetentionDays: "loginCodeRetentionDays", closedInvitationRetentionDays: "closedInvitationRetentionDays", integrationFeedbackRetentionDays: "integrationFeedbackRetentionDays",
   ...Object.fromEntries(rateLimitProfiles.flatMap(({ key }) => [[`rateLimits.${key}.permitLimit`, `rateLimits.${key}.permitLimit`], [`rateLimits.${key}.windowSeconds`, `rateLimits.${key}.amount`]])) };
 function valuesFromSettings(settings: PlatformSettingsResponse): SettingsForm {
   return { consumerSignup: settings.consumerSignup, businessSignup: settings.businessSignup, maxOwnedOrganizations: settings.maxOwnedOrganizations,
     salesEmail: settings.salesEmail ?? null, supportEmail: settings.supportEmail ?? null, appName: settings.appName, senderName: settings.senderName, emailLogoUrl: settings.emailLogoUrl ?? "",
-    loginAuditRetentionMonths: settings.loginAuditRetentionMonths, loginCodeRetentionDays: settings.loginCodeRetentionDays, closedInvitationRetentionDays: settings.closedInvitationRetentionDays, rateLimits: draftsOf(settings.rateLimits) };
+    loginAuditRetentionMonths: settings.loginAuditRetentionMonths, loginCodeRetentionDays: settings.loginCodeRetentionDays, closedInvitationRetentionDays: settings.closedInvitationRetentionDays, integrationFeedbackRetentionDays: settings.integrationFeedbackRetentionDays ?? 90, rateLimits: draftsOf(settings.rateLimits) };
 }
 function sameValues(left: SettingsForm, right: SettingsForm) {
   return left.consumerSignup === right.consumerSignup && left.businessSignup === right.businessSignup && left.maxOwnedOrganizations === right.maxOwnedOrganizations && left.salesEmail === right.salesEmail && left.supportEmail === right.supportEmail
@@ -163,13 +163,13 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
       const { rateLimits, ...fields } = sent.values;
       // El nombre, el remitente y el logo van sin espacios a los lados; el logo vacío lo quita (273).
       const rest = { ...fields, appName: fields.appName.trim(), senderName: fields.senderName.trim(), emailLogoUrl: fields.emailLogoUrl.trim() };
-      // Van los doce límites completos: el contrato no admite unos sí y otros no.
+      // La pantalla envía todos los perfiles junto con la versión de configuración.
       const response = await updatePlatformSettings({ ...rest, rateLimits: rateLimitsInput(rateLimits), version: sent.version, reason: reason.reason });
       if (!valid()) throw new DOMException("", "AbortError");
       // La escritura propia cambia la base antes de cualquier invalidación/GET; una lectura vieja nunca la reemplaza.
       wrote(sent.version, response.version, undefined); form.reset(sent.values);
       ownRead.current = { previous: sent.read, saved: { ...sent.read, ...rest, maxOwnedOrganizations: sent.values.maxOwnedOrganizations, emailLogoUrl: rest.emailLogoUrl || null,
-        loginAuditRetentionMonths: sent.values.loginAuditRetentionMonths!, loginCodeRetentionDays: sent.values.loginCodeRetentionDays!, closedInvitationRetentionDays: sent.values.closedInvitationRetentionDays!,
+        loginAuditRetentionMonths: sent.values.loginAuditRetentionMonths!, loginCodeRetentionDays: sent.values.loginCodeRetentionDays!, closedInvitationRetentionDays: sent.values.closedInvitationRetentionDays!, integrationFeedbackRetentionDays: sent.values.integrationFeedbackRetentionDays!,
         rateLimits: rateLimitsInput(rateLimits), version: response.version } };
       const pendingParts = dirtyParts().length > 0;
       setFailure(undefined); if (!pendingParts) toastSuccess(t("platformSettings:saved")); abandon();
@@ -194,9 +194,11 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
   return <>
     <Page title={t("platformSettings:title")} phoneSubtitle={t("platformSettings:administration")}
       backTo={phone ? { to: "/plataforma/mas", label: t("platformSettings:back") } : undefined} banner={edit.banner}
-      actions={<><Button type="button" variant="outline" onClick={discard}>{t("platformSettings:discard")}</Button><Button type="submit" form="platform-settings-editor" disabled={!isDirty} pending={visiblyBusy} pendingLabel={t("platformSettings:saving")}>{t("platformSettings:save")}</Button></>}>
+      actions={canManage ? <><Button type="button" variant="outline" onClick={discard}>{t("platformSettings:discard")}</Button><Button type="submit" form="platform-settings-editor" disabled={!isDirty} pending={visiblyBusy} pendingLabel={t("platformSettings:saving")}>{t("platformSettings:save")}</Button></> : undefined}>
       {loadError ? <FormError message={apiErrorMessage(loadError, t)} /> : null}{edit.formError}
+      {canManage ? null : <p role="status" className="text-sm text-[var(--t2)]">{t("platformSettings:readOnly")}</p>}
       <form id="platform-settings-editor" noValidate aria-label={t("platformSettings:title")} onSubmit={(event) => { void submit(event); }} className="flex flex-col gap-3.5">
+        <fieldset disabled={!canManage} className="m-0 flex min-w-0 flex-col gap-3.5 border-0 p-0">
         <Section title={t("platformSettings:signupTitle")} phone="inset"><SectionFields className="grid gap-3.5 lg:grid-cols-2 lg:gap-x-5">
           <FormField label={t("platformSettings:fields.consumerSignup")} error={errors.consumerSignup?.message}>
             <Picker value={consumer.field.value} onChange={(value) => { if (value === consumer.field.value) return; changed("consumerSignup"); consumer.field.onChange(value); }}
@@ -237,6 +239,7 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
         </SectionFields></Section>
         {partsAt("section")}
         <RateLimitsSection control={form.control} errors={errors.rateLimits} onChange={(profile) => { abandon(); form.clearErrors(`rateLimits.${profile}`); setFailure(undefined); }} />
+        </fieldset>
       </form>
     </Page>
     {confirmation && !edit.isBlocked ? <SettingsReasonConfirmation confirmation={confirmation} current={() => current(confirmation)}

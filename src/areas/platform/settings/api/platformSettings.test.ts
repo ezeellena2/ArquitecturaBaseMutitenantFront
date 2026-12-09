@@ -30,7 +30,7 @@ describe("API de Configuración de Plataforma", () => {
       paths: Record<string, Record<string, { responses: Record<string, unknown> }>>;
       components: { schemas: Record<string, { properties: Record<string, unknown> }> };
     };
-    expect(Object.keys(contract.components.schemas.UpdatePlatformSettingsHttpRequest.properties).sort()).toEqual(["appName", "businessSignup", "closedInvitationRetentionDays", "consumerSignup", "emailLogoUrl", "loginAuditRetentionMonths",
+    expect(Object.keys(contract.components.schemas.UpdatePlatformSettingsHttpRequest.properties).sort()).toEqual(["appName", "businessSignup", "closedInvitationRetentionDays", "consumerSignup", "emailLogoUrl", "integrationFeedbackRetentionDays", "loginAuditRetentionMonths",
       "loginCodeRetentionDays", "maxOwnedOrganizations", "rateLimits", "reason", "salesEmail", "senderName", "supportEmail", "version"]);
     expect(Object.keys(contract.paths["/api/platform/settings"]).sort()).toEqual(["get", "put"]);
     expect(contract.paths["/api/platform/settings"].put.responses).toHaveProperty("200");

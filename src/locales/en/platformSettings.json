@@ -13,14 +13,15 @@
   "saved": "Settings saved.",
   "fields": { "consumerSignup": "Consumer signups", "businessSignup": "Organization creation", "maxOwnedOrganizations": "Organizations owned per person", "salesEmail": "Sales email", "supportEmail": "Support email",
     "appName": "App name", "senderName": "Sender name", "emailLogoUrl": "Email logo",
-    "loginAuditRetentionMonths": "Sign-in data", "loginCodeRetentionDays": "Codes and links", "closedInvitationRetentionDays": "Closed invitations" },
+    "loginAuditRetentionMonths": "Sign-in data", "loginCodeRetentionDays": "Codes and links", "closedInvitationRetentionDays": "Closed invitations", "integrationFeedbackRetentionDays": "MCP integration feedback" },
   "help": {
     "appName": "Up to {{max}} characters. Used in emails, WhatsApp bot messages and the browser tab.",
     "senderName": "Up to {{max}} characters. The name emails arrive from.",
     "emailLogoUrl": "Empty, or an address that starts with https://.",
     "loginAuditRetentionMonths": "From {{min}} to {{max}} months. After that, the IP address and browser of each sign-in are deleted.",
     "loginCodeRetentionDays": "From {{min}} to {{max}} days.",
-    "closedInvitationRetentionDays": "From {{min}} to {{max}} days. An accepted, revoked or expired invitation."
+    "closedInvitationRetentionDays": "From {{min}} to {{max}} days. An accepted, revoked or expired invitation.",
+    "integrationFeedbackRetentionDays": "From {{min}} to {{max}} days. Feedback from external agents is deleted after this period."
   },
   "units": { "months_one": "month", "months_other": "months", "days_one": "day", "days_other": "days" },
   "preview": {
@@ -48,6 +49,7 @@
   "confirmDescription": "It changes how new people and organizations get in, and the usage limits. What already exists doesn't change.",
   "confirm": "Save",
   "reauthPurpose": "To save the settings",
+  "readOnly": "Read only",
   "rateLimits": {
     "title": "Usage limits",
     "columns": {
@@ -59,7 +61,8 @@
       "service": "Whole service",
       "login": "Sign-in",
       "assistant": "Assistant",
-      "whatsapp": "WhatsApp"
+      "whatsapp": "WhatsApp",
+      "integrations": "Integrations"
     },
     "profiles": {
       "ip": "Per IP address",
@@ -73,7 +76,8 @@
       "assistantQuickQuery": "Quick queries",
       "assistantConversation": "Conversations",
       "assistantNewKey": "Test a new key",
-      "whatsAppWebhook": "Meta notifications"
+      "whatsAppWebhook": "Meta notifications",
+      "integrationCall": "Requests per MCP credential"
     },
     "every": "every",
     "requestsOf": "Requests · {{name}}",

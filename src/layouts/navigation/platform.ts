@@ -12,7 +12,7 @@ export const platformRoutes = {
   legal: { path: "/plataforma/legales", platformPermission: "platform.legal.manage", labelKey: "navigation.legalDocuments", icon: DocumentIcon },
   newLegal: { path: "/plataforma/legales/nueva", platformPermission: "platform.legal.manage" },
   audit: { path: "/plataforma/auditoria", platformPermission: "platform.audit.read", labelKey: "navigation.audit", icon: ClipboardIcon },
-  settings: { path: "/plataforma/configuracion", platformPermission: "platform.settings.manage", labelKey: "navigation.settings", icon: SlidersHorizontalIcon },
+  settings: { path: "/plataforma/configuracion", platformPermission: "platform.settings.read", labelKey: "navigation.settings", icon: SlidersHorizontalIcon },
 } as const satisfies Record<string, AppRoute>;
 
 /** El alias funciona también sin módulos, sin cambiar el inicio histórico. */

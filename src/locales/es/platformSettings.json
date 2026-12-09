@@ -13,14 +13,15 @@
   "saved": "Guardamos la configuración.",
   "fields": { "consumerSignup": "Registro de personas", "businessSignup": "Alta de organizaciones", "maxOwnedOrganizations": "Organizaciones propias por persona", "salesEmail": "Correo de ventas", "supportEmail": "Correo de soporte",
     "appName": "Nombre de la aplicación", "senderName": "Nombre del remitente", "emailLogoUrl": "Logo de los correos",
-    "loginAuditRetentionMonths": "Datos de los ingresos", "loginCodeRetentionDays": "Códigos y enlaces", "closedInvitationRetentionDays": "Invitaciones cerradas" },
+    "loginAuditRetentionMonths": "Datos de los ingresos", "loginCodeRetentionDays": "Códigos y enlaces", "closedInvitationRetentionDays": "Invitaciones cerradas", "integrationFeedbackRetentionDays": "Comentarios de integraciones MCP" },
   "help": {
     "appName": "Hasta {{max}} caracteres. Va en los correos, los mensajes del bot de WhatsApp y la pestaña del navegador.",
     "senderName": "Hasta {{max}} caracteres. Es el nombre con el que llegan los correos.",
     "emailLogoUrl": "Vacío, o una dirección que empieza con https://.",
     "loginAuditRetentionMonths": "De {{min}} a {{max}} meses. Pasado el plazo se borra la dirección IP y el navegador de cada ingreso.",
     "loginCodeRetentionDays": "De {{min}} a {{max}} días.",
-    "closedInvitationRetentionDays": "De {{min}} a {{max}} días. Una invitación aceptada, revocada o vencida."
+    "closedInvitationRetentionDays": "De {{min}} a {{max}} días. Una invitación aceptada, revocada o vencida.",
+    "integrationFeedbackRetentionDays": "De {{min}} a {{max}} días. Después se borran los comentarios enviados por los agentes externos."
   },
   "units": { "months_one": "mes", "months_other": "meses", "days_one": "día", "days_other": "días" },
   "preview": {
@@ -48,6 +49,7 @@
   "confirmDescription": "Cambia cómo entran las personas y las organizaciones nuevas, y los límites de uso. Lo que ya existe no cambia.",
   "confirm": "Guardar",
   "reauthPurpose": "Para guardar la configuración",
+  "readOnly": "Solo lectura",
   "rateLimits": {
     "title": "Límites de uso",
     "columns": {
@@ -59,7 +61,8 @@
       "service": "Para todo el servicio",
       "login": "Ingreso",
       "assistant": "Asistente",
-      "whatsapp": "WhatsApp"
+      "whatsapp": "WhatsApp",
+      "integrations": "Integraciones"
     },
     "profiles": {
       "ip": "Por dirección IP",
@@ -73,7 +76,8 @@
       "assistantQuickQuery": "Consultas fijas",
       "assistantConversation": "Conversaciones",
       "assistantNewKey": "Probar una clave nueva",
-      "whatsAppWebhook": "Avisos de Meta"
+      "whatsAppWebhook": "Avisos de Meta",
+      "integrationCall": "Pedidos por credencial MCP"
     },
     "every": "cada",
     "requestsOf": "Pedidos · {{name}}",

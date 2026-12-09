@@ -12,10 +12,18 @@ import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
 beforeAll(async () => { await import("./PlatformSettingsPage"); });
 beforeEach(async () => { await configureI18n(referenceDataFixture().cultures); await changeCulture("es-AR"); });
 describe("Ruta real de Configuración", () => {
-  it("sin settings.manage no consulta GET ni PUT", async () => {
+  it("sin settings.read no consulta GET ni PUT", async () => {
     let calls = 0; server.use(http.get("/api/platform/settings", () => { calls++; return HttpResponse.json(platformSettingsFixture); }), http.put("/api/platform/settings", () => { calls++; return HttpResponse.json({ version: 2 }); }));
     renderRouteWithProviders("/plataforma/configuracion", { as: "platform-operator-reader" });
     expect(await screen.findByText("No tenés permiso.")).toBeVisible(); expect(calls).toBe(0);
+  });
+  it("permite leer la retención con settings.read y deshabilita el formulario", async () => {
+    server.use(http.get("/api/platform/settings", () => HttpResponse.json(platformSettingsFixture)));
+    const me = { ...platformOperator, effectivePermissions: { ...platformOperator.effectivePermissions, platform: ["platform.settings.read"] } };
+    renderRouteWithProviders("/plataforma/configuracion", { as: "platform-operator", me });
+    expect(await screen.findByText("Solo lectura")).toBeVisible();
+    expect(screen.getByRole("textbox", { name: "Comentarios de integraciones MCP" })).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Guardar cambios" })).not.toBeInTheDocument();
   });
   it("403 principal reemplaza pantalla por Sin permiso", async () => {
     server.use(http.get("/api/platform/settings", () => HttpResponse.json({ code: "Authorization.Forbidden", detail: "No autorizado" }, { status: 403 })));

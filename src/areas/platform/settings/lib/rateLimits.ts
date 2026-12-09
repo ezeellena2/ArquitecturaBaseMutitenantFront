@@ -1,7 +1,7 @@
 import { validationConstraints } from "@/shared/api/generated/validation";
 import type { ApiSchemas } from "@/shared/api/types";
 
-// Los límites de uso de Plataforma (E9, Config-Plat «Límites de uso»): los doce perfiles cerrados de `rateLimits`, en el orden
+// Los límites de uso de Plataforma (E9, Config-Plat «Límites de uso»): los trece perfiles cerrados de `rateLimits`, en el orden
 // y los grupos del tablero. La pantalla edita pedidos y «cada» con su unidad; el contrato guarda la ventana en segundos.
 
 export const rateLimitProfiles = [
@@ -9,6 +9,7 @@ export const rateLimitProfiles = [
   { key: "loginCode", group: "login" }, { key: "loginVerify" }, { key: "invitationPreview" }, { key: "invitationAccept" },
   { key: "assistantQuickQuery", group: "assistant" }, { key: "assistantConversation" }, { key: "assistantNewKey" },
   { key: "whatsAppWebhook", group: "whatsapp" },
+  { key: "integrationCall", group: "integrations" },
 ] as const satisfies readonly { key: keyof ApiSchemas["PlatformRateLimitsInput"]; group?: string }[];
 
 export type RateLimitProfile = (typeof rateLimitProfiles)[number]["key"];
@@ -26,7 +27,7 @@ export function draftOf(quota: ApiSchemas["RateLimitQuotaResponse"]): RateLimitD
 }
 
 export function draftsOf(limits: ApiSchemas["PlatformRateLimitsResponse"]): RateLimitsDraft {
-  return Object.fromEntries(rateLimitProfiles.map(({ key }) => [key, draftOf(limits[key])])) as RateLimitsDraft;
+  return Object.fromEntries(rateLimitProfiles.map(({ key }) => [key, draftOf(limits[key] ?? { permitLimit: 120, windowSeconds: 60 })])) as RateLimitsDraft;
 }
 
 export const windowSecondsOf = (draft: RateLimitDraft): number | null => draft.amount === null ? null : draft.amount * unitSeconds[draft.unit];
@@ -39,9 +40,9 @@ export function validWindow(draft: RateLimitDraft): boolean {
     && seconds >= rateLimitBounds.windowSeconds.minimum && seconds <= rateLimitBounds.windowSeconds.maximum;
 }
 
-/** Los doce perfiles completos para el PUT; solo se llama con un borrador válido. */
-export function rateLimitsInput(drafts: RateLimitsDraft): ApiSchemas["PlatformRateLimitsInput"] {
-  return Object.fromEntries(rateLimitProfiles.map(({ key }) => [key, { permitLimit: drafts[key].permitLimit ?? 0, windowSeconds: windowSecondsOf(drafts[key]) ?? 0 }])) as ApiSchemas["PlatformRateLimitsInput"];
+/** Los trece perfiles completos para el PUT; solo se llama con un borrador válido. */
+export function rateLimitsInput(drafts: RateLimitsDraft): ApiSchemas["PlatformRateLimitsResponse"] {
+  return Object.fromEntries(rateLimitProfiles.map(({ key }) => [key, { permitLimit: drafts[key].permitLimit ?? 0, windowSeconds: windowSecondsOf(drafts[key]) ?? 0 }])) as ApiSchemas["PlatformRateLimitsResponse"];
 }
 
 export function sameRateLimits(left: RateLimitsDraft, right: RateLimitsDraft): boolean {

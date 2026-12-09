@@ -202,7 +202,7 @@ describe("las rutas del marco de Plataforma", () => {
       "/plataforma/legales": "platform.legal.manage",
       "/plataforma/legales/nueva": "platform.legal.manage",
       "/plataforma/auditoria": "platform.audit.read",
-      "/plataforma/configuracion": "platform.settings.manage",
+      "/plataforma/configuracion": "platform.settings.read",
     });
   });
   it("el inicio real sin permisos muestra Sin permiso dentro del marco", async () => {

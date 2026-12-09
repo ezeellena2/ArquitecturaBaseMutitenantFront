@@ -163,7 +163,7 @@ describe("contratos de Plataforma entre back y front", () => {
     ["PublishLegalDocumentHttpRequest", ["kind", "effectiveOn", "contents"]],
     ["LegalDocumentContentHttpRequest", ["culture", "text"]],
     ["UpdatePlatformSettingsHttpRequest", ["consumerSignup", "businessSignup", "maxOwnedOrganizations", "salesEmail", "supportEmail", "version", "reason", "rateLimits",
-      "loginAuditRetentionMonths", "loginCodeRetentionDays", "closedInvitationRetentionDays", "appName", "senderName", "emailLogoUrl"]],
+      "loginAuditRetentionMonths", "loginCodeRetentionDays", "closedInvitationRetentionDays", "integrationFeedbackRetentionDays", "appName", "senderName", "emailLogoUrl"]],
     ["RequestRecoveryCodeHttpRequest", ["email", "phone", "channel", "nonce"]],
     ["VerifyRecoveryCodeHttpRequest", ["email", "phone", "channel", "nonce", "code"]],
     ["SubmitAccountRecoveryHttpRequest", ["email", "phone", "channel", "nonce", "previousEmail", "previousPhone"]],

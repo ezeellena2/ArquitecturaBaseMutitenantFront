@@ -11,7 +11,7 @@ import type { SettingsForm } from "../pages/PlatformSettingsPage";
 const units: readonly RateLimitUnit[] = ["s", "m", "h"];
 
 /// «Límites de uso» (tableros Config-Plat y M-Config-Plat, Etapa 9): una sección más de Configuración, con el mismo
-/// «Guardar cambios» y motivo. Los doce perfiles agrupados como el tablero, cada uno con pedidos y «cada» con su unidad;
+/// «Guardar cambios» y motivo. Los trece perfiles agrupados como el tablero, cada uno con pedidos y «cada» con su unidad;
 /// en el teléfono, una fila «N cada M minutos» por perfil.
 export function RateLimitsSection({ control, errors, onChange }: {
   control: Control<SettingsForm>; errors?: FieldErrors<SettingsForm>["rateLimits"]; onChange: (profile: RateLimitProfile) => void;

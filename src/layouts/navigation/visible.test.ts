@@ -44,10 +44,12 @@ describe("visibleNavigation", () => {
       const shown = visibleNavigation(platformNavigation, permissionsOf({ features: [], effectivePermissions: {
         platform: [permission], organization: [], companies: {},
       } }));
+      const allowed = (link: AppRoute) => link.platformPermission === permission
+        || (link === platformRoutes.settings && permission === "platform.settings.manage");
       const visible = [...(shown.management?.links ?? []), ...(shown.administration?.links ?? [])];
-      expect(visible).toEqual(links.filter((link) => link.platformPermission === permission));
-      expect(Boolean(shown.management)).toBe(links.some((link) => platformNavigation.management?.links.includes(link) && link.platformPermission === permission));
-      expect(Boolean(shown.administration)).toBe(links.some((link) => platformNavigation.administration?.links.includes(link) && link.platformPermission === permission));
+      expect(visible).toEqual(links.filter(allowed));
+      expect(Boolean(shown.management)).toBe(links.some((link) => platformNavigation.management?.links.includes(link) && allowed(link)));
+      expect(Boolean(shown.administration)).toBe(links.some((link) => platformNavigation.administration?.links.includes(link) && allowed(link)));
     }
     const empty = visibleNavigation(platformNavigation, session(["audit.read", "settings.manage"]));
     expect(empty.management).toBeNull();

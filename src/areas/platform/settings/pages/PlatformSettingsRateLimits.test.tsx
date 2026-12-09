@@ -10,7 +10,7 @@ import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
 
-// F4 (Etapa 9, tableros Config-Plat y M-Config-Plat): los doce límites de uso como una sección más de Configuración, con el
+// F4 (Etapa 9, tableros Config-Plat y M-Config-Plat): los trece límites de uso como una sección más de Configuración, con el
 // mismo «Guardar cambios», motivo y versión; pedidos y «cada» con su unidad, de 1 a 1.000.000 y de 1 segundo a 24 horas.
 let bodies: Record<string, unknown>[];
 beforeAll(async () => { await import("./PlatformSettingsPage"); });
@@ -22,14 +22,14 @@ beforeEach(async () => {
 const field = (name: string) => screen.getByRole("textbox", { name });
 const type = (name: string, value: string) => fireEvent.change(field(name), { target: { value } });
 
-// Límite de 15 s: desde F4 la pantalla tiene los doce límites de uso con sus campos; sola tarda unos 2 s por test y con
+// Límite de 15 s: desde F4 la pantalla tiene los trece límites de uso con sus campos; sola tarda unos 2 s por test y con
 // toda la suite se acerca a los 5 s por defecto.
 describe("Límites de uso", { timeout: 15_000 }, () => {
-  it("muestra los doce perfiles agrupados con sus valores de arranque", async () => {
+  it("muestra los trece perfiles agrupados con sus valores de arranque", async () => {
     const { container } = renderRouteWithProviders("/plataforma/configuracion", { as: "platform-operator" });
     const group = await screen.findByRole("group", { name: "Límites de uso" });
-    expect(within(group).getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)).toEqual(["Para todo el servicio", "Ingreso", "Asistente", "WhatsApp"]);
-    expect(within(group).getAllByRole("textbox", { name: /^Pedidos · / })).toHaveLength(12);
+    expect(within(group).getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)).toEqual(["Para todo el servicio", "Ingreso", "Asistente", "WhatsApp", "Integraciones"]);
+    expect(within(group).getAllByRole("textbox", { name: /^Pedidos · / })).toHaveLength(13);
     expect(field("Pedidos · Por dirección IP")).toHaveValue("300");
     expect(field("Cada · Por dirección IP")).toHaveValue("1");
     expect(screen.getByRole("button", { name: /^Unidad · Por dirección IP( |$)/ })).toHaveTextContent("minuto");
@@ -40,7 +40,7 @@ describe("Límites de uso", { timeout: 15_000 }, () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
-  it("guardar manda los doce límites, con la ventana en segundos, la versión y el motivo", async () => {
+  it("guardar manda los trece límites, con la ventana en segundos, la versión y el motivo", async () => {
     const user = userEvent.setup(); renderRouteWithProviders("/plataforma/configuracion", { as: "platform-operator" });
     await screen.findByRole("group", { name: "Límites de uso" });
     expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeDisabled();
@@ -83,7 +83,7 @@ describe("Límites de uso", { timeout: 15_000 }, () => {
     asPhone();
     renderRouteWithProviders("/plataforma/configuracion", { as: "platform-operator" });
     const group = await screen.findByRole("group", { name: "Límites de uso" });
-    expect(within(group).getAllByText("cada")).toHaveLength(12);
+    expect(within(group).getAllByText("cada")).toHaveLength(13);
     expect(within(group).getByText("Avisos de Meta")).toBeVisible();
     expect(field("Pedidos · Avisos de Meta")).toHaveValue("120");
   });
