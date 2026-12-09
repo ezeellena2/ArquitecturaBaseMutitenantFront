@@ -1,7 +1,7 @@
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
-import { beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { changeCulture, configureI18n } from "@/shared/i18n";
 import { platformOperator } from "@/test/mocks/currentUsers";
@@ -138,16 +138,32 @@ describe("Vigencia máxima de la cola de salida (KAN-475)", { timeout: 15_000 },
     expect(calls).toBe(1);
   });
 
-  it("conserva lo escrito al recibir un 409", async () => {
-    server.use(http.put(endpoint, () => HttpResponse.json({ code: "General.ConcurrencyConflict" }, { status: 409 })));
-    const user = userEvent.setup();
-    renderRouteWithProviders(route, { as: "platform-operator" });
-    await screen.findByRole("region", { name: section });
-    edit(bot, "30");
-    await confirm(user);
-    expect(await screen.findByText("Otra persona cambió esto mientras lo editabas.")).toBeVisible();
-    await user.click(screen.getByRole("button", { name: "Seguir editando" }));
-    expect(period(bot)).toHaveValue("30");
+  it.each([["teléfono", true], ["escritorio", false]] as const)("%s: el conflicto de vigencia conserva lo escrito", async (_, phone) => {
+    const restore = phone ? asPhone() : undefined;
+    const scroll = vi.spyOn(Element.prototype, "scrollIntoView");
+    try {
+      server.use(http.put(endpoint, () => HttpResponse.json({ code: "General.ConcurrencyConflict" }, { status: 409 })));
+      const user = userEvent.setup();
+      renderRouteWithProviders(route, { as: "platform-operator" });
+      await screen.findByRole("region", { name: section });
+      edit(bot, "30");
+      expect(scroll).not.toHaveBeenCalled();
+      await confirm(user);
+      const message = await screen.findByText("Otra persona cambió esto mientras lo editabas.");
+      expect(message).toBeVisible();
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      if (phone) {
+        expect(scroll).toHaveBeenCalledExactlyOnceWith({ block: "center" });
+        expect(scroll.mock.contexts).toEqual([message.closest('[role="alert"]')]);
+      } else {
+        expect(scroll).not.toHaveBeenCalled();
+      }
+      await user.click(screen.getByRole("button", { name: "Seguir editando" }));
+      expect(period(bot)).toHaveValue("30");
+    } finally {
+      scroll.mockRestore();
+      restore?.();
+    }
   });
 
   it("al descartar también recupera la vigencia cuando el borrador no es un número", async () => {

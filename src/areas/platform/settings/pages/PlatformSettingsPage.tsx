@@ -82,6 +82,11 @@ function sameRead(left: PlatformSettingsResponse, right: PlatformSettingsRespons
   return left.version === right.version && sameValues(valuesFromSettings(left), valuesFromSettings(right));
 }
 
+function revealOutboxConflict(container: HTMLDivElement | null) {
+  // En el teléfono, el botón fijo permite guardar desde el final y el aviso queda arriba en el contenido.
+  container?.querySelector('[role="alert"]')?.scrollIntoView({ block: "center" });
+}
+
 export function PlatformSettingsPage() {
   const { t } = useTranslation(["platformSettings", "common"]);
   const settings = useQuery({ queryKey: platformSettingsKey, queryFn: fetchPlatformSettings, meta: { silent: true, blocksView: true } });
@@ -100,7 +105,7 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
   const { form, version, resetTo, wrote } = useEditForm({ read: settings, toValues: valuesFromSettings, resolver: zodResolver(schema) });
   const consumer = useController({ control: form.control, name: "consumerSignup" }); const business = useController({ control: form.control, name: "businessSignup" });
   const count = useController({ control: form.control, name: "maxOwnedOrganizations" }); const sales = useController({ control: form.control, name: "salesEmail" }); const support = useController({ control: form.control, name: "supportEmail" });
-  const [failure, setFailure] = useState<unknown>(); const [confirmation, setConfirmation] = useState<SettingsConfirmation | null>(null); const [busy, setBusy] = useState(false);
+  const [failure, setFailure] = useState<{ error: unknown; revealOutboxConflict?: boolean }>(); const [confirmation, setConfirmation] = useState<SettingsConfirmation | null>(null); const [busy, setBusy] = useState(false);
   // Mientras espera «Confirmá que sos vos», «Guardar cambios» se ve como antes (tablero Config-Plat).
   const visiblyBusy = useVisiblePending(busy);
   const [outboxFieldsKey, setOutboxFieldsKey] = useState(0);
@@ -136,7 +141,7 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
   };
   const coreDirty = canManage && form.formState.isDirty;
   const isDirty = coreDirty || (canManage && Object.values(handles).some((part) => part.isDirty));
-  const edit = useEditPage({ isDirty, error: failure, onNavigationAttempt: abandon, onSeeNew: () => { void seeNew(); }, onContinueEditing: () => { abandon(); setFailure(undefined); } });
+  const edit = useEditPage({ isDirty, error: failure?.error, onNavigationAttempt: abandon, onSeeNew: () => { void seeNew(); }, onContinueEditing: () => { abandon(); setFailure(undefined); } });
 
   function changed(field: SettingsField) { abandon(); form.clearErrors(field); setFailure(undefined); }
   function discard() {
@@ -153,7 +158,7 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
     try {
       for (const part of dirtyParts()) if (!(await part.save())) return;
       if (active.current) toastSuccess(t("platformSettings:saved"));
-    } catch (error) { if (active.current) setFailure(error); }
+    } catch (error) { if (active.current) setFailure({ error }); }
     finally { if (active.current) setBusy(false); }
   }
   const outboxChanges = form.formState.dirtyFields.outboxValidity;
@@ -204,7 +209,10 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
     } catch (error) {
       if (!valid()) throw new DOMException("", "AbortError");
       setBusy(false);
-      if (isConcurrencyConflict(error)) { abandon(); setFailure(error); }
+      if (isConcurrencyConflict(error)) {
+        abandon();
+        setFailure({ error, revealOutboxConflict: sent.includesOutboxValidity });
+      }
       else if (error instanceof ApiError && applyApiErrorToForm(error, form.setError, serverFields)) abandon();
       throw error;
     }
@@ -217,7 +225,8 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
     .map((part) => <Suspense key={part.key} fallback={null}><part.Part register={registers.get(part.key) ?? (() => {})} onChange={partChanged} /></Suspense>);
   return <>
     <Page title={t("platformSettings:title")} phoneSubtitle={t("platformSettings:administration")}
-      backTo={phone ? { to: "/plataforma/mas", label: t("platformSettings:back") } : undefined} banner={edit.banner}
+      backTo={phone ? { to: "/plataforma/mas", label: t("platformSettings:back") } : undefined}
+      banner={phone && failure?.revealOutboxConflict ? <div className="contents" ref={revealOutboxConflict}>{edit.banner}</div> : edit.banner}
       actions={canManage ? <><Button type="button" variant="outline" onClick={discard}>{t("platformSettings:discard")}</Button><Button type="submit" form="platform-settings-editor" disabled={!isDirty} pending={visiblyBusy} pendingLabel={t("platformSettings:saving")}>{t("platformSettings:save")}</Button></> : undefined}>
       {loadError ? <FormError message={apiErrorMessage(loadError, t)} /> : null}{edit.formError}
       {canManage ? null : <p role="status" className="text-sm text-[var(--t2)]">{t("platformSettings:readOnly")}</p>}
