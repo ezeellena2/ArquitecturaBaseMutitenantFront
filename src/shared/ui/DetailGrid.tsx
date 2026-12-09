@@ -6,27 +6,38 @@ export interface DetailGridItem {
   label: ReactNode;
   value: ReactNode;
   valueClassName?: string;
+  /** En la variante apilada, comparte el renglón con otro dato compacto. */
+  compact?: boolean;
 }
 
 /**
  * La única pieza de datos de etiqueta y valor («Criterio · Tablas», decisión 291): una tabla de dos columnas con la columna
  * izquierda tintada (`1fr/2fr` en la compu, `2fr/3fr` en el teléfono). Con `flush` va de borde a borde dentro de una caja,
- * sección o tarjeta. Quien la usa entrega los rótulos traducidos y los datos ya formateados.
+ * sección o tarjeta. La variante apilada conserva la semántica de etiqueta y valor en las filas móviles de Integraciones.
+ * Quien la usa entrega los rótulos traducidos y los datos ya formateados.
  */
 export function DetailGrid({
   items,
   flush = false,
   phone = false,
+  layout = "table",
   className,
   "aria-label": ariaLabel,
 }: {
   items: readonly DetailGridItem[];
   flush?: boolean;
   phone?: boolean;
+  layout?: "table" | "stacked";
   className?: string;
   "aria-label"?: string;
 }) {
   if (items.length === 0) return null;
+  if (layout === "stacked") return <dl aria-label={ariaLabel} className={cn("m-0 grid grid-cols-2 gap-x-3 gap-y-2.5", className)}>
+    {items.map(({ key, label, value, valueClassName, compact }) => <div key={key} className={cn("min-w-0", !compact && "col-span-2")}>
+      <dt className="text-[0.8125rem] text-[var(--t2)]">{label}</dt>
+      <dd className={cn("min-w-0 text-[0.9375rem] leading-[1.3] [overflow-wrap:anywhere]", valueClassName)}>{value}</dd>
+    </div>)}
+  </dl>;
   const padding = phone ? "px-2 py-1.5" : "px-3 py-2 max-md:px-2 max-md:py-1.5";
   return <dl
     aria-label={ariaLabel}

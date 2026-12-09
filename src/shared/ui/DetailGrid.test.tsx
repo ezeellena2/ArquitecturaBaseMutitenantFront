@@ -36,6 +36,18 @@ describe("DetailGrid (Criterio-Tablas, 291)", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
+  it("apila los rótulos de la fila móvil y deja compartir el renglón a los valores compactos", async () => {
+    const { container } = render(<DetailGrid layout="stacked" items={[items[0]!, { ...items[1]!, compact: true }]} />);
+    expect(container.querySelector("dl")).toHaveClass("grid-cols-2");
+    const label = screen.getByText("Quién");
+    const value = screen.getByText("Martín · m***@correo.com");
+    expect(label.tagName).toBe("DT");
+    expect(label.nextElementSibling).toBe(value);
+    expect(label.parentElement).toHaveClass("col-span-2");
+    expect(screen.getByText("Nombre").parentElement).not.toHaveClass("col-span-2");
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
   it("sin filas no dibuja un <dl> vacío", () => {
     const { container } = render(<DetailGrid items={[]} />);
     expect(container.querySelector("dl")).toBeNull();

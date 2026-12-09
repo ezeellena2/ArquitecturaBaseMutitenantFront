@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { cn } from "@/shared/lib/utils";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
 
 interface IntegrationStackedField {
   label: string;
@@ -22,11 +23,6 @@ export function IntegrationStackedRow({ title, fields, actions, to }: {
         : <span className={titleClass}>{title}</span>}
       {actions ? <span className="relative z-10 -my-2 -mr-2 inline-flex">{actions}</span> : null}
     </div>
-    <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-2.5">
-      {fields.map(({ label, value, compact }) => <div key={label} className={cn("min-w-0", !compact && "col-span-2")}>
-        <dt className="text-[0.8125rem] text-[var(--t2)]">{label}</dt>
-        <dd className="min-w-0 text-[0.9375rem] leading-[1.3] [overflow-wrap:anywhere]">{value}</dd>
-      </div>)}
-    </dl>
+    <DetailGrid layout="stacked" className="mt-2" items={fields.map((field) => ({ ...field, key: field.label }))} />
   </li>;
 }

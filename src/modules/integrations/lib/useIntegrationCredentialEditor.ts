@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage, isPermissionLossError } from "@/shared/api/errorMessage";
-import { useRetryAfterCountdown } from "@/shared/api/useRetryAfterCountdown";
+import type { useRetryAfterCountdown } from "@/shared/api/useRetryAfterCountdown";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
 import { applyApiErrorToForm } from "@/shared/api/formErrors";
 import { useEditForm } from "@/shared/hooks/useEditForm";
@@ -18,15 +18,15 @@ interface EditorOptions {
   scope?: IntegrationScope;
   onSecret: (credential: IntegrationCredentialCreated) => void;
   onSaved?: (credential: IntegrationCredentialDetail) => void;
+  limit: ReturnType<typeof useRetryAfterCountdown>;
 }
 
 const serverFields = { name: "name", description: "description", roles: "roles", expiresInDays: "expiresInDays", reason: "reason" } as const;
 
-export function useIntegrationCredentialEditor({ credential, scope, onSaved, onSecret }: EditorOptions) {
+export function useIntegrationCredentialEditor({ credential, scope, onSaved, onSecret, limit }: EditorOptions) {
   const { t } = useTranslation("integrations");
   const client = useQueryClient();
   const mounted = useMountedRef();
-  const limit = useRetryAfterCountdown();
   const [failure, setFailure] = useState<unknown>();
   const { form, version, resetTo } = useEditForm({ read: credential, toValues: credentialFormValues, resolver: zodResolver(credentialSchema(t, Boolean(scope))) });
   const create = useIssueIntegrationCredential(({ reason, ...request }: { name: string; description?: string; roles: ReturnType<typeof credentialFormValues>["roles"]; expiresInDays: number; reason?: string }, key) =>
@@ -65,7 +65,7 @@ export function useIntegrationCredentialEditor({ credential, scope, onSaved, onS
       setFailure(error);
     }
   });
-  return { form, submit, pending, limit, failure, resetTo, clearFailure: () => setFailure(undefined),
+  return { form, submit, pending, failure, resetTo, clearFailure: () => setFailure(undefined),
     errorMessage: (error: unknown) => error === undefined ? null : apiErrorMessage(error, t) };
 }
 

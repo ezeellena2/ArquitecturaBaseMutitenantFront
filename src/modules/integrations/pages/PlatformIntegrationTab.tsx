@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { platformAuditQueryRoot } from "@/shared/api/resourceOptions";
+import { useRetryAfterCountdown } from "@/shared/api/useRetryAfterCountdown";
 import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import type { ModulePlatformOrganizationTabProps } from "@/shared/modules/types";
@@ -87,7 +88,8 @@ function PlatformCreateDialog({ scope, onClose, onSecret }: {
   const { t } = useTranslation(["integrations", "common"]);
   const restore = useRestoreFocusOnClose();
   const formId = useId();
-  const editor = useIntegrationCredentialEditor({ scope, onSecret });
+  const limit = useRetryAfterCountdown();
+  const editor = useIntegrationCredentialEditor({ scope, onSecret, limit });
   return <Dialog open onOpenChange={(open) => { if (!open && !editor.pending) onClose(); }}>
     <DialogContent onCloseAutoFocus={restore} showCloseButton={!editor.pending}>
       <DialogHeader><DialogTitle>{t("platform.createTitle")}</DialogTitle></DialogHeader>
@@ -98,7 +100,7 @@ function PlatformCreateDialog({ scope, onClose, onSecret }: {
       </DialogBody>
       <DialogFooter>
         <Button type="button" variant="outline" disabled={editor.pending} onClick={onClose}>{t("common:actions.cancel")}</Button>
-        <Button type="submit" form={formId} disabled={editor.limit.isRunning} pending={editor.pending}>{editor.limit.label ?? t("form.create")}</Button>
+        <Button type="submit" form={formId} disabled={limit.isRunning} pending={editor.pending}>{limit.label ?? t("form.create")}</Button>
       </DialogFooter>
     </DialogContent>
   </Dialog>;

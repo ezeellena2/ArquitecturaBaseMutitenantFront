@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router";
 import { isNotFoundError } from "@/shared/api/errorMessage";
+import { useRetryAfterCountdown } from "@/shared/api/useRetryAfterCountdown";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
 import { useEditPage } from "@/shared/hooks/useEditPage";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
@@ -18,6 +19,7 @@ import { PageLoading } from "@/shared/ui/PageLoading";
 import { Section } from "@/shared/ui/Section";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { daysUntil } from "@/shared/time/serverClock";
+import { homeOf } from "@/tenancy/access";
 import { credentialKey, credentialsKey, fetchIntegrationCredential, type IntegrationCredentialCreated, type IntegrationCredentialDetail } from "../api/credentials";
 import { IntegrationCredentialActions } from "../components/IntegrationCredentialActions";
 import { useCredentialRowActions, type CredentialAction } from "../lib/useCredentialRowActions";
@@ -43,7 +45,8 @@ export function IntegrationCreatePage() {
   const navigate = useNavigate();
   const back = useIntegrationBack();
   const { phone } = useAppChrome();
-  const editor = useIntegrationCredentialEditor({ onSecret: setSecret });
+  const limit = useRetryAfterCountdown();
+  const editor = useIntegrationCredentialEditor({ onSecret: setSecret, limit });
   useBreadcrumbLeaf(t(secret ? "settings:title" : "create"));
   const edit = useEditPage({ isDirty: !secret && editor.form.formState.isDirty, error: editor.failure, errorMessage: editor.errorMessage,
     onSeeNew: editor.clearFailure, onContinueEditing: editor.clearFailure });
@@ -56,7 +59,7 @@ export function IntegrationCreatePage() {
   return <>
     <Page title={t("create")} phoneSubtitle={t("title")} backTo={back} banner={edit.banner}
       actions={<><Button variant="outline" disabled={editor.pending} onClick={cancel}>{t("common:actions.cancel")}</Button>
-        <Button type="submit" form={formId} pending={editor.pending} disabled={editor.limit.isRunning}>{editor.limit.label ?? t("form.create")}</Button></>}>
+        <Button type="submit" form={formId} pending={editor.pending} disabled={limit.isRunning}>{limit.label ?? t("form.create")}</Button></>}>
       {edit.formError}
       <IntegrationCredentialEditor editor={editor} formId={formId} />
     </Page>
@@ -73,7 +76,7 @@ export function IntegrationDetailPage() {
   const back = useIntegrationBack();
   if (read.isPending) return <PageLoading />;
   if (!read.data) return isNotFoundError(read.error)
-    ? <NotFoundPage homePath="/org" screen={t("title")} back={back} />
+    ? <NotFoundPage homePath={homeOf("business")} screen={t("title")} back={back} />
     : <LoadErrorPage onRetry={() => { void read.refetch(); }} screen={t("title")} back={back} />;
   return <IntegrationDetail key={read.data.id} credential={read.data} reload={async () => (await read.refetch()).data} />;
 }
@@ -85,10 +88,11 @@ function IntegrationDetail({ credential, reload }: { credential: IntegrationCred
   const [action, setAction] = useState<CredentialAction | null>(null);
   const back = useIntegrationBack();
   const rowActions = useCredentialRowActions(setAction);
-  const editor = useIntegrationCredentialEditor({ credential, onSecret: (value) => setSecret({ credential: value }),
+  const limit = useRetryAfterCountdown();
+  const editor = useIntegrationCredentialEditor({ credential, limit, onSecret: (value) => setSecret({ credential: value }),
     onSaved: () => toastSuccess(t("form.saved")) });
-  const dirty = editor.form.formState.isDirty;
-  const edit = useEditPage({ isDirty: dirty, error: editor.failure, errorMessage: editor.errorMessage, onContinueEditing: editor.clearFailure,
+  const { isDirty } = editor.form.formState;
+  const edit = useEditPage({ isDirty, error: editor.failure, errorMessage: editor.errorMessage, onContinueEditing: editor.clearFailure,
     conflict: { message: t("form.conflict"), seeNew: t("form.review") },
     onSeeNew: () => { void reload().then((fresh) => { if (fresh) { editor.resetTo(fresh); editor.clearFailure(); } }); },
   });
@@ -99,7 +103,7 @@ function IntegrationDetail({ credential, reload }: { credential: IntegrationCred
     // Si el formulario está limpio, una acción propia puede avanzar su versión sin pedir que se descarten datos;
     // si está sucio, conserva su base y el próximo guardado revisa la concurrencia.
     void client.invalidateQueries({ queryKey: credentialsKey() });
-    if (!dirty) void reload().then((fresh) => { if (fresh) editor.resetTo(fresh); });
+    if (!isDirty) void reload().then((fresh) => { if (fresh) editor.resetTo(fresh); });
   }
   const fields = <IntegrationCredentialEditor editor={editor} credential={credential} formId={formId} />;
   const data = <IntegrationMetadata credential={credential} phone={phone} />;
@@ -109,8 +113,8 @@ function IntegrationDetail({ credential, reload }: { credential: IntegrationCred
       status={<StatusBadge tones={integrationStatusTones} value={credential.status} />}
       moreActions={revoked ? undefined : { label: t("rowActions", { name: credential.name }), items: rowActions(credential) }}
       actions={revoked ? undefined : <>
-        <Button type="button" variant="outline" disabled={!dirty || !canChange} onClick={() => { editor.resetTo(credential); editor.clearFailure(); }}>{t("form.discard")}</Button>
-        <Button type="submit" form={formId} disabled={!dirty || revoked || editor.limit.isRunning} pending={editor.pending}>{editor.limit.label ?? t("form.save")}</Button>
+        <Button type="button" variant="outline" disabled={!isDirty || !canChange} onClick={() => { editor.resetTo(credential); editor.clearFailure(); }}>{t("form.discard")}</Button>
+        <Button type="submit" form={formId} disabled={!isDirty || limit.isRunning} pending={editor.pending}>{limit.label ?? t("form.save")}</Button>
       </>}>
       <div className="flex flex-col gap-3.5 md:gap-4">
         {edit.formError}

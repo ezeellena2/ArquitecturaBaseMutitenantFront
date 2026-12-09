@@ -86,7 +86,7 @@ export function IntegrationCredentialActions({ action, scope, onClose, onSecret,
         </DialogBody>
         <DialogFooter>
           <Button ref={cancel} type="button" variant="outline" disabled={pending} onClick={dialog.close}>{t("common:actions.cancel")}</Button>
-          <Button type="submit" variant={rotating ? "default" : "destructive"} disabled={conflict || limit.isRunning} pending={pending}>{limit.label ?? t(`${kind}.confirm`)}</Button>
+          <Button type="submit" variant={rotating ? "default" : "destructive"} disabled={limit.isRunning} disabledReason={conflict ? message ?? undefined : undefined} pending={pending}>{limit.label ?? t(`${kind}.confirm`)}</Button>
         </DialogFooter>
       </form>
     </DialogContent>
