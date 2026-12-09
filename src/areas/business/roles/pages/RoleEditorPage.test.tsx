@@ -46,6 +46,20 @@ beforeEach(async () => {
 });
 
 describe("RoleEditorPage", () => {
+  it("permite administrar integraciones desde un rol de la organización", async () => {
+    const user = userEvent.setup();
+    server.use(http.get("/api/roles/role-custom", () => HttpResponse.json({ ...role, permissions: ["integrations.manage"] })),
+      http.get("/api/permissions", () => HttpResponse.json([...permissionGroups, {
+        area: "integrations", name: "Integraciones", permissions: [{
+          code: "integrations.manage", name: "Administrar integraciones", description: "Crear y rotar credenciales.", includes: [], grantable: true,
+        }],
+      }])));
+    renderRouteWithProviders("/org/roles/role-custom", { as: "business-role-manager" });
+    const area = await screen.findByRole("button", { name: "Abrir o cerrar Integraciones" });
+    if (area.getAttribute("aria-expanded") === "false") await user.click(area);
+    expect(screen.getByRole("checkbox", { name: "Administrar integraciones" })).toBeChecked();
+  });
+
   // Límite de 10 s: escribe el nombre y la descripción con user-event y marca permisos; con toda la suite tarda unos 4 s.
   it("crea un rol organizacional con una escritura idempotente y los permisos elegidos", async () => {
     const user = userEvent.setup();

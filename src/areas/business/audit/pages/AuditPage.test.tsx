@@ -22,6 +22,24 @@ async function openMenu(user: ReturnType<typeof userEvent.setup>, name: string) 
 }
 
 describe("AuditPage", () => {
+  it("identifica a la integración en la fila, el detalle y el filtro de auditoría", async () => {
+    const requests: URLSearchParams[] = [];
+    const actor = { actorId: "credential-1", actorKind: "Integration", actorText: "Integración BI de ventas", displayName: "BI de ventas" };
+    server.use(http.get("/api/organization/audit", ({ request }) => {
+      requests.push(new URL(request.url).searchParams);
+      return HttpResponse.json({ items: [{ ...actor, id: "action-1", action: "RoleCreated", actionText: "Creó un rol",
+        occurredAtUtc: "2026-12-09T15:00:00Z", whereText: "Organización", actorDisplayName: actor.displayName, changes: [] }], hasMore: false });
+    }), http.get("/api/organization/audit/actors/paged", () => HttpResponse.json(pagedOptions([actor]))));
+    const user = userEvent.setup();
+    renderRouteWithProviders("/org/auditoria", { as: "business-e6-admin" });
+    expect(await screen.findByText("Integración BI de ventas")).toBeVisible();
+    await openMenu(user, "Quién: todos");
+    await user.click(await screen.findByRole("option", { name: "Integración BI de ventas" }));
+    await waitFor(() => expect(requests.at(-1)?.get("actorId")).toBe(actor.actorId));
+    await user.click(screen.getByRole("button", { name: "Ver el detalle de Creó un rol" }));
+    expect(await screen.findByRole("dialog")).toHaveTextContent("Integración BI de ventas");
+  });
+
   it("busca y elige la persona 101 sin cambiar la búsqueda del historial", async () => {
     const requests: URL[] = [];
     const person = { actorId: "actor-101", actorKind: "User", actorText: "Persona", displayName: "Persona 101" };

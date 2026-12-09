@@ -95,6 +95,10 @@
       "name": "View the audit",
       "description": "Security events across the service."
     },
+    "platform.settings.read": {
+      "name": "View settings",
+      "description": "View the current Platform settings."
+    },
     "platform.settings.manage": {
       "name": "Change settings",
       "description": "Personal registration and organization creation."

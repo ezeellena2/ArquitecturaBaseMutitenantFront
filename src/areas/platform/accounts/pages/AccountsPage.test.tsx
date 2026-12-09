@@ -240,13 +240,13 @@ describe("Cuentas de Plataforma", () => {
     expect(document.querySelector("[data-sonner-toast]")).toBeNull(); expect(posts).toBe(1);
   });
   // Cuentas-Base2 (260): los permisos en áreas plegables, todas cerradas al empezar; qué permite cada uno es su descripción.
-  it("invitar tiene los catorce permisos en áreas, con su descripción, y reintenta red con igual clave y aviso", async () => {
+  it("invitar tiene los diecisiete permisos en áreas, con su descripción, y reintenta red con igual clave y aviso", async () => {
     const user = userEvent.setup(); const keys: (string | null)[] = []; const bodies: unknown[] = [];
     server.use(http.post("/api/platform/operators/invitations", async ({ request }) => { keys.push(request.headers.get("Idempotency-Key")); bodies.push(await request.json()); return keys.length === 1 ? HttpResponse.error() : HttpResponse.json({ id: "new", expiresAtUtc: "2026-10-04T12:00:00Z" }, { status: 201 }); }));
     renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator" }); await user.click(await screen.findByRole("button", { name: "Invitar operador" }));
     await user.type(screen.getByRole("textbox", { name: "Correo" }), "new@example.com");
     const areas = await screen.findAllByRole("button", { name: /^Abrir o cerrar / });
-    expect(areas).toHaveLength(9); for (const area of areas) expect(area).toHaveAttribute("aria-expanded", "false");
+    expect(areas).toHaveLength(10); for (const area of areas) expect(area).toHaveAttribute("aria-expanded", "false");
     await user.click(screen.getByRole("button", { name: "Abrir o cerrar Cuentas" })); await user.click(screen.getByRole("button", { name: "Abrir o cerrar WhatsApp" }));
     expect(screen.getByRole("checkbox", { name: "Ver cuentas" })).toHaveAccessibleDescription("Buscar cuentas y ver su ficha.");
     await user.click(screen.getByRole("checkbox", { name: "Ver cuentas" })); await user.click(screen.getByRole("checkbox", { name: "Atender consultas" }));
@@ -487,7 +487,7 @@ describe("Cuentas de Plataforma", () => {
     await user.click(screen.getByRole("button", { name: "Cancelar" })); await user.click(screen.getByRole("button", { name: "Invitar operador" }));
     await act(async () => { fireEvent.click(oldRetry); }); expect(requests).toHaveLength(2); expect(screen.getByRole("dialog")).toBeVisible(); expect(screen.getByRole("textbox", { name: "Correo" })).toHaveValue("");
     await user.type(screen.getByRole("textbox", { name: "Correo" }), "b@example.com"); await user.click(screen.getByRole("button", { name: "Invitar" })); await waitFor(() => expect(requests).toHaveLength(3)); expect(requests[2].key).not.toBe(requests[1].key);
-  // Límite de 10 s: escribe tres correos letra por letra con las nueve áreas de permisos en el diálogo (260); solo tarda
+  // Límite de 10 s: escribe tres correos letra por letra con las diez áreas de permisos en el diálogo (260); solo tarda
   // unos 2 s, pero con la suite entera pasaba los 5.
   }, 10_000);
   it("un POST de invitar cancelado no avisa ni cierra una nueva invitación", async () => {
@@ -520,14 +520,14 @@ describe("Cuentas de Plataforma", () => {
     await act(async () => { queryClient.setQueryData(currentUserQueryKey, { ...platformOperator, effectivePermissions: { platform: ["platform.accounts.read"], organization: [], companies: {} } }); }); await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     await act(async () => { queryClient.setQueryData(currentUserQueryKey, platformOperator); }); await screen.findByRole("button", { name: "Invitar operador" }); expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
-  it("invitar a390 mantiene formulario y catorce descripciones accesibles", async () => {
+  it("invitar a390 mantiene formulario y diecisiete descripciones accesibles", async () => {
     asPhone(); const user = userEvent.setup(); renderRouteWithProviders("/plataforma/cuentas", { as: "platform-operator" }); await user.click(await screen.findByRole("button", { name: "Invitar operador" }));
     const areas = await screen.findAllByRole("button", { name: /^Abrir o cerrar / }); expect(await axe(document.body)).toHaveNoViolations();
     for (const area of areas) await user.click(area);
     const permissions = screen.getAllByRole("checkbox").filter((box) => !box.getAttribute("aria-label")?.startsWith("Todos los permisos de"));
-    expect(permissions).toHaveLength(14); for (const permission of permissions) expect(permission).not.toHaveAccessibleDescription("");
+    expect(permissions).toHaveLength(17); for (const permission of permissions) expect(permission).not.toHaveAccessibleDescription("");
     expect(await axe(screen.getByRole("dialog"))).toHaveNoViolations();
-  // Límite de 10 s: abre las nueve áreas y corre axe dos veces; solo tarda unos 1,5 s.
+  // Límite de 10 s: abre las diez áreas y corre axe dos veces; solo tarda unos 1,5 s.
   }, 10_000);
   it("dejar de estar invitada retira para siempre Retry viejo aunque la fila vuelva a Invited", async () => {
     const user = userEvent.setup(); let state: Account["state"] = "Invited"; let calls = 0;

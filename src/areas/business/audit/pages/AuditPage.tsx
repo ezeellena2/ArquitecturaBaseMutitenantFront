@@ -21,6 +21,10 @@ import { DateText } from "@/shared/ui/format/DateText";
 import type { OrganizationAuditEntryResponse } from "@/shared/api/types";
 import { auditActorKinds, auditQueryRoot, fetchAudit, auditActorOptions } from "../api/audit";
 
+function actorLabel(kind: string, text: string, displayName?: string | null) {
+  return kind === "Integration" ? text : displayName ?? text;
+}
+
 const auditFilterKeys = ["period", "category", "actorId", "actorKind"] as const;
 
 
@@ -46,6 +50,7 @@ export function AuditPage() {
   const [selected, setSelected] = useState<OrganizationAuditEntryResponse | null>(null);
   const { phone } = useAppChrome();
 
+  const selectedActor = actors.knownItems.find((actor) => (actor.actorId ?? actor.actorKind) === (actorId ?? actorKind));
   const columns: Column<OrganizationAuditEntryResponse>[] = [
     { id: "occurredAtUtc", header: t("audit:columns.when"), type: "custom", mobile: "status", className: "w-40.5 max-md:w-[25%]", cell: (row) => <div className="whitespace-normal text-left"><DateText value={row.occurredAtUtc} kind="dateTime" className="whitespace-normal" /></div> },
     {
@@ -58,7 +63,7 @@ export function AuditPage() {
     // Columnas del tablero: 140px, 2.4fr, 1.4fr y 1.2fr, más los márgenes de cada celda; «Qué pasó» se lleva el resto. Con
     // «Quién» en el 21 %, «Dónde» y «Quién» arrancan donde el tablero (1013 y 1227 a 1440).
     { id: "where", header: t("audit:columns.where"), type: "text", className: "w-[23%]", value: (row) => row.whereText },
-    { id: "actor", header: t("audit:columns.who"), type: "text", className: "w-[21%]", value: (row) => row.actorDisplayName ?? row.actorText },
+    { id: "actor", header: t("audit:columns.who"), type: "text", className: "w-[21%]", value: (row) => actorLabel(row.actorKind, row.actorText, row.actorDisplayName) },
   ];
   const periodValue = period;
   // Como el tablero: cualquier filtro distinto de «Últimos 30 días» sin búsqueda ni tema ni persona cuenta.
@@ -93,9 +98,10 @@ export function AuditPage() {
               options: [{ value: "all", label: t("audit:filters.allCategories") }, ...auditCategories.map((value) => ({ value, label: t(`audit:categories.${value}`) }))],
             },
             {
-              // Tablero Auditoria-Org: las personas, «Sistema» y «Plataforma», en el orden del back. Una persona va por su id;
-              // el sistema y la plataforma, que no tienen, por su tipo. Los dos viajan en un solo cambio de la URL.
-              key: "actor", label: t("audit:filters.actor"), menuLabel: t("audit:filters.actorMenu"), remote: actors.remote, onOpenChange: setActorsOpen, selectedLabel: actors.knownItems.find((actor) => (actor.actorId ?? actor.actorKind) === (actorId ?? actorKind))?.displayName ?? actors.knownItems.find((actor) => (actor.actorId ?? actor.actorKind) === (actorId ?? actorKind))?.actorText,
+              // Las personas y credenciales se eligen por id. Los actores sin id se eligen por tipo. Los dos filtros
+              // viajan en un solo cambio de la URL.
+              key: "actor", label: t("audit:filters.actor"), menuLabel: t("audit:filters.actorMenu"), remote: actors.remote, onOpenChange: setActorsOpen, selectedLabel: selectedActor
+                ? actorLabel(selectedActor.actorKind, selectedActor.actorText, selectedActor.displayName) : undefined,
               value: actorKind ?? actorId ?? "", active: actorId !== undefined || actorKind !== undefined,
               onChange: (value) => {
                 const kind = auditActorKinds.find((item) => item === value);
@@ -103,7 +109,7 @@ export function AuditPage() {
               },
               options: [{ value: "all", label: t("audit:filters.allActors") }, ...actors.items.flatMap((actor) => {
                 const value = actor.actorId ?? auditActorKinds.find((kind) => kind === actor.actorKind);
-                return value ? [{ value, label: actor.displayName ?? actor.actorText }] : [];
+                return value ? [{ value, label: actorLabel(actor.actorKind, actor.actorText, actor.displayName) }] : [];
               })],
             },
           ]}
@@ -116,7 +122,7 @@ export function AuditPage() {
           mobileRow={(row) => <ListCard key={row.id} title={row.actionText} onClick={() => setSelected(row)} fields={[
             { label: t("audit:columns.when"), value: <DateText value={row.occurredAtUtc} kind="dateTime" />, wide: true },
             { label: t("audit:columns.where"), value: row.whereText || <EmptyValue /> },
-            { label: t("audit:columns.who"), value: row.actorDisplayName ?? row.actorText },
+            { label: t("audit:columns.who"), value: actorLabel(row.actorKind, row.actorText, row.actorDisplayName) },
           ]} />}
           list={audit}
           openRowKey={selected?.id ?? null}
@@ -136,8 +142,8 @@ export function AuditPage() {
         {selected ? <DialogBody><DetailGrid phone={phone} items={[
           ...(phone ? [{ key: "when", label: t("audit:columns.when"), value: <DateText value={selected.occurredAtUtc} kind="dateTime" /> }] : []),
           { key: "who", label: t("audit:columns.who"), value: phone
-            ? <>{selected.actorDisplayName ?? selected.actorText}{selected.actorEmail ? <span className="block break-words text-[0.875rem] font-normal text-[var(--t2)]">{selected.actorEmail}</span> : null}</>
-            : [selected.actorDisplayName ?? selected.actorText, selected.actorEmail].filter(Boolean).join(" · ") },
+            ? <>{actorLabel(selected.actorKind, selected.actorText, selected.actorDisplayName)}{selected.actorEmail ? <span className="block break-words text-[0.875rem] font-normal text-[var(--t2)]">{selected.actorEmail}</span> : null}</>
+            : [actorLabel(selected.actorKind, selected.actorText, selected.actorDisplayName), selected.actorEmail].filter(Boolean).join(" · ") },
           { key: "where", label: t("audit:columns.where"), value: selected.whereText },
           ...selected.changes.map((change) => ({ key: `change:${change.field}`, label: change.field,
             value: <>{change.oldValue ? <><span className="text-[var(--t3)] line-through">{change.oldValue}</span>{" → "}</> : null}{change.newValue ?? t("audit:noValue")}</> })),

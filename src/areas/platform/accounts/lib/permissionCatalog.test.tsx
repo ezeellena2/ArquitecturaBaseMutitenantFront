@@ -16,15 +16,16 @@ import { platformPermissionCatalog, platformPermissionGroups } from "./permissio
 beforeEach(async () => {
   await configureI18n(referenceDataFixture().cultures);
   await changeCulture("es-AR");
+  await i18n.loadNamespaces("integrations");
 });
 
 // R03 (ADR 0048): los permisos de un operador son los del núcleo y los de los módulos instalados, con los textos del módulo.
 describe("catálogo de permisos de un operador", () => {
-  it("con los módulos instalados son catorce, en el orden de Cuenta-Plat", () => {
+  it("con los módulos instalados son diecisiete, en el orden de Cuenta-Plat", () => {
     const codes = platformPermissionCatalog(moduleComposition).map((permission) => permission.code);
-    expect(codes).toHaveLength(14);
-    expect(codes.slice(0, 8)).toEqual(platformPermissions.filter((code) => code !== "platform.settings.manage"));
-    expect(codes.at(-1)).toBe("platform.settings.manage");
+    expect(codes).toHaveLength(17);
+    expect(codes.slice(0, 8)).toEqual(platformPermissions.filter((code) => !code.startsWith("platform.settings.")));
+    expect(codes.slice(-2)).toEqual(["platform.settings.read", "platform.settings.manage"]);
     expect(codes).toEqual(expect.arrayContaining(["platform.whatsapp.manage", "platform.whatsapp.attend", "platform.assistant.use", "platform.assistant.configure", "platform.assistant.read"]));
   });
 
@@ -45,10 +46,17 @@ describe("catálogo de permisos de un operador", () => {
   // lo que incluye cada permiso y si quien pide lo puede dar.
   it("arma las áreas de un operador con lo incluido y lo que se puede dar", () => {
     const groups = platformPermissionGroups(platformPermissionCatalog(moduleComposition), platformPermissionsFixture(["platform.settings.manage"]), i18n.t);
-    expect(groups.map((group) => group.name)).toEqual(["Organizaciones", "Cuentas", "Recuperaciones", "Documentos legales", "Operadores", "Auditoría", "WhatsApp", "Asistente", "Configuración"]);
+    expect(groups.map((group) => group.name)).toEqual(["Organizaciones", "Cuentas", "Recuperaciones", "Documentos legales", "Operadores", "Auditoría", "WhatsApp", "Asistente", "Integraciones", "Configuración"]);
     const accounts = groups.find((group) => group.area === "platform.accounts")!;
     expect(accounts.permissions.map((permission) => [permission.name, permission.includes])).toEqual([["Ver cuentas", []], ["Administrar cuentas", ["platform.accounts.read"]]]);
-    expect(groups.at(-1)!.permissions[0]).toMatchObject({ code: "platform.settings.manage", grantable: false });
+    const integrations = groups.find((group) => group.area === "platform.integrations");
+    expect(integrations?.permissions.map(({ code, includes }) => ({ code, includes }))).toEqual([
+      { code: "platform.integrations.read", includes: [] }, { code: "platform.integrations.manage", includes: ["platform.integrations.read"] },
+    ]);
+    expect(groups.at(-1)?.permissions).toMatchObject([
+      { code: "platform.settings.read", grantable: true },
+      { code: "platform.settings.manage", includes: ["platform.settings.read"], grantable: false },
+    ]);
     // Sin la respuesta del back, nada incluye nada y el back decide al guardar.
     expect(platformPermissionGroups(platformPermissionCatalog(moduleComposition), undefined, i18n.t)[1].permissions[1]).toMatchObject({ includes: [], grantable: true });
   });

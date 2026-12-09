@@ -17,7 +17,7 @@ export interface PlatformPermissionEntry {
   areaKey: string;
 }
 
-const settings = "platform.settings.manage";
+const settingsArea = "platform.settings";
 /// El área de un permiso: su código hasta el último punto (`platform.accounts.read` es de `platform.accounts`), como la
 /// arma el back (260).
 export const permissionArea = (code: string) => code.slice(0, code.lastIndexOf("."));
@@ -32,7 +32,8 @@ export function platformPermissionCatalog(modules: readonly ModuleRegistration[]
   const contributed = modules.flatMap((module) => (module.permissions?.platform ?? []).map((code) =>
     ({ code, nameKey: `${module.id}:platformPermissions.${code}.name`, descriptionKey: `${module.id}:platformPermissions.${code}.description`,
       areaKey: `${module.id}:platformPermissionArea` })));
-  return [...platformPermissions.filter((code) => code !== settings).map(core), ...contributed, core(settings)];
+  const settings = (code: string) => permissionArea(code) === settingsArea;
+  return [...platformPermissions.filter((code) => !settings(code)).map(core), ...contributed, ...platformPermissions.filter(settings).map(core)];
 }
 
 export function usePlatformPermissionCatalog(): readonly PlatformPermissionEntry[] {

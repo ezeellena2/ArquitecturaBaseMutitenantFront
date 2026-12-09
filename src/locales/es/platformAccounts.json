@@ -95,6 +95,10 @@
       "name": "Ver la auditoría",
       "description": "Los eventos de seguridad de todo el servicio."
     },
+    "platform.settings.read": {
+      "name": "Ver la configuración",
+      "description": "Consultar los valores actuales de la configuración de Plataforma."
+    },
     "platform.settings.manage": {
       "name": "Cambiar la configuración",
       "description": "Registro de personas y alta de organizaciones."

@@ -3,8 +3,8 @@ import type { OrganizationAuditActorResponse, OrganizationAuditCursorResponse, P
 import { optionPage, type ResourceOptions } from "@/shared/api/resourceOptions";
 import { toSearch } from "@/shared/api/toSearch";
 
-/// «Quién» sin persona (tablero Auditoria-Org): el sistema y la plataforma no tienen id y se filtran por su tipo.
-export const auditActorKinds = ["System", "PlatformOperator"] as const;
+/// Los tipos de actor siguen disponibles aun cuando una entrada histórica no traiga su identificador.
+export const auditActorKinds = ["System", "PlatformOperator", "Integration"] as const;
 export type AuditActorKind = (typeof auditActorKinds)[number];
 
 export interface AuditQuery {
