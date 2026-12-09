@@ -29,6 +29,7 @@
 - **Módulos:** una query de un módulo apagado no se dispara; `usePermissions().hasFeature("reportes")` lo dice ([accesos-y-permisos](accesos-y-permisos.md)).
 - **El front no calcula dinero ni reglas de negocio:** muestra lo que llega y los totales vienen del back. Una sola excepción: la vista previa en gris de un cálculo de formulario mientras se carga (decisión 234 del back), que evalúa la fórmula que trae la carga con el mismo redondeo al par (232); al enviar, vale el que devuelve el back.
 - Al cambiar de acceso u organización, `queryClient.clear()` (lo hace `useSwitchAccess`).
+- **Avisos en vivo y selectores diferidos (KAN-473, KAN-474).** El cliente de avisos abre `GET /api/live-notices` en Persona y Empresa con `fetch` y bearer en memoria. Plataforma abre `GET /api/platform/live-notices` con su cookie. La campana y las pantallas invalidan las consultas activas al conectarse, al reconectar y al recibir un aviso de su tema. Sin Redis, el servidor pide relectura con `event: resync` cada 30 s. Los selectores remotos reciben `open` y buscan o paginan cuando se los abre. [ADR 0078](../../../ArquitecturaBaseMutitenant/docs/decisions/0078-avisos-en-vivo-por-sse.md)
 - **Mientras carga** (traspaso 9): lo que carga no mueve lo que ya se ve. Un bloque de carga ocupa el lugar y la medida de lo que reemplaza, un dato que se suma a algo visible carga en su mismo renglón, y el bloque se distingue de su superficie con un tinte del color del texto. Una escena visual compara la geometría mientras carga.
   - **La primera carga** (160, ES1-A a ES3 de ArquitecturaBase): un listado que carga por primera vez dibuja su encabezado de siempre y el aro en el alto de ocho filas, sin filas esqueleto, así al llegar las filas no cambia de alto. Una página que espera su ruta o sus permisos muestra su banda con su alto y su borde, el título como bloque de carga y tres barras en el cuerpo. Un ajuste dibuja sus zonas (el título, el rótulo y el control de cada campo), sin los botones de la banda. Cambia «la primera carga conserva su aro».
   - No cambian el aro dentro de un botón (`pending`), una tabla que vuelve a leer (115), el menú ni los chats.
@@ -39,14 +40,14 @@
 - Interfaces escritas a mano para lo que existe en `generated/`. Única excepción: `NeutralAssistantProposalContracts` en `shared/api/types.ts`, el respaldo del puerto neutral de [ADR 0068](../../../ArquitecturaBaseMutitenant/docs/decisions/0068-acciones-del-asistente.md) que el núcleo conserva al quitar el Asistente; mientras el módulo está instalado, un test de paridad del módulo exige que sea igual al schema generado (KAN-58).
 - Arrays de monedas, países, zonas, culturas o tipos fiscales en el front; solo se consumen del catálogo.
 - Guardar datos del servidor en `useState` o en localStorage.
-- Tokens fuera de memoria.
+- Tokens fuera de memoria, `EventSource` con token en URL, `refetchInterval` para simular tiempo real o `for (page++)` para bajar todas las páginas (E18).
 
 ## Copiá de
 - `src/areas/business/roles/api/roles.ts` (E4)
 - `src/areas/public/auth/pages/RecoverAccountPage.tsx` y `src/areas/platform/tenants/tabs/OrganizationDomainTab.tsx` (E5): nonce sólo en memoria y comparación del cuerpo/recorrido; acción directa con dueño por recurso y reintentos nativos.
 
 ## Lo verifica
-- `platform-contract.test.ts` (E5)
+- `platform-contract.test.ts` (E5), `datos-y-api-guard.test.ts` y `liveNotices.test.ts` (Parte 3)
 
 ## Detalle
 [frontend.md §4, "Datos y API"](../architecture/frontend.md#datos-y-api)
