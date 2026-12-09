@@ -282,6 +282,8 @@ async function getWithMetadata<T>(path: string, init: RequestInit = {}) {
 export const api = {
   // SSE y binarios reciben la misma autenticación/errores sin consumir el cuerpo ni cortar por tiempo.
   response: (path: string, init: RequestInit = {}) => receive(path, init, { withTimeout: false }),
+  cookieResponse: (path: string, init: RequestInit = {}) =>
+    receive(path, { ...init, credentials: "include" }, { cookieOnly: true, withTimeout: false }),
   get: <T>(path: string, init?: RequestInit) => request<T>(path, { ...init, method: "GET" }),
   getWithMetadata,
   post: <T>(path: string, body?: unknown, init?: RequestInit) =>

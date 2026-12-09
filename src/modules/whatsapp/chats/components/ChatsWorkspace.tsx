@@ -18,7 +18,7 @@ import { Page, SublineSeparator } from "@/shared/ui/Page";
 import { SegmentedControl } from "@/shared/ui/SegmentedControl";
 import { inboxPermission } from "../../access";
 import type { WhatsAppConversationFilter, WhatsAppConversationRowResponse, WhatsAppUntakenResponse } from "../../api/types";
-import { inboxRefetchInterval, platformUntakenQueryKey, untakenQueryKey } from "../../api/untaken";
+import { platformUntakenQueryKey, untakenQueryKey } from "../../api/untaken";
 import { countOf } from "../../lib/values";
 import { conversationsQueryKey, fetchConversations, inboxTeamOptions, type ChatsScope, type ConversationsQuery, type InboxKey } from "../api/chats";
 import { chatTime, isUntaken, phoneLabel, rowAssignment } from "../lib/conversation";
@@ -77,8 +77,6 @@ export function ChatsWorkspace({ me, variant }: { me: MeResponse; variant: Chats
     selectItems: (data) => data.conversations.items,
     hasNext: (data) => data.conversations.hasNext === true,
     enabled: listVisible,
-    refetchInterval: inboxRefetchInterval,
-    refetchIntervalInBackground: false,
     // Al cambiar de bandeja no se muestran las filas de la otra mientras llegan las nuevas.
     placeholderData: (previous, previousQuery) => previousQuery?.queryKey[2] === listScopeKey ? keepPreviousData(previous) : undefined,
     meta: { silent: true, blocksView: true },
@@ -94,7 +92,7 @@ export function ChatsWorkspace({ me, variant }: { me: MeResponse; variant: Chats
   const data = list.firstPage;
   const counts = data?.counts;
   const client = useQueryClient();
-  // Sincroniza el contador del menú con la bandeja ya cargada para evitar el sondeo duplicado (KAN-30).
+  // Sincroniza el contador del menú con la bandeja ya cargada para evitar otra consulta del mismo contador (KAN-30).
   useEffect(() => {
     if (!counts || list.isPlaceholderData) return;
     if (platform) {

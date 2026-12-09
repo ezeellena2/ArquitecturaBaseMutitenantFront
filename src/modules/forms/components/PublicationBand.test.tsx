@@ -1,4 +1,5 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { invalidateLiveNotices } from "@/shared/api/liveNotices";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
@@ -126,9 +127,9 @@ beforeEach(() => {
 });
 
 describe("PublicationBand + cierre de publicación en FormEditorPage (E14 · F5)", () => {
-  it("sigue la publicación con polling, ante un corte ofrece «Consultar publicación» («Consultando…», nunca «Reintentar») y avisa «Publicamos la versión N.» solo en el editor donde empezó", async () => {
+  it("sigue la publicación con avisos en vivo, ante un corte ofrece «Consultar publicación» («Consultando…», nunca «Reintentar») y avisa «Publicamos la versión N.» solo en el editor donde empezó", async () => {
     let currentForm = makeForm();
-    let pollCalls = 0;
+    let publicationReads = 0;
     let releaseManualCheck!: () => void;
     const manualCheckGate = new Promise<void>((resolve) => {
       releaseManualCheck = resolve;
@@ -137,12 +138,13 @@ describe("PublicationBand + cierre de publicación en FormEditorPage (E14 · F5)
     server.use(
       http.get("/api/organization/forms/f-visita", () => HttpResponse.json(currentForm)),
       http.post("/api/organization/forms/f-visita/publication-checks", () => HttpResponse.json(readyCheck)),
-      http.post("/api/organization/forms/f-visita/publications", () =>
-        HttpResponse.json({ publicationId: "pub-4", state: "Accepted" }, { status: 202 }),
-      ),
+      http.post("/api/organization/forms/f-visita/publications", () => {
+        currentForm = makeForm({ publication: { id: "pub-4", state: "Publishing", versionNumber: 4 } });
+        return HttpResponse.json({ publicationId: "pub-4", state: "Accepted" }, { status: 202 });
+      }),
       http.get("/api/organization/forms/f-visita/publications/pub-4", () => {
-        pollCalls += 1;
-        if (pollCalls === 1) {
+        publicationReads += 1;
+        if (publicationReads === 1) {
           return HttpResponse.json<FormPublicationResponse>({
             id: "pub-4",
             state: "Publishing",
@@ -165,7 +167,7 @@ describe("PublicationBand + cierre de publicación en FormEditorPage (E14 · F5)
       }),
     );
 
-    const { user, container, unmount } = mountForms(formPublisher, "/org/formularios/f-visita");
+    const { user, container, unmount, client } = mountForms(formPublisher, "/org/formularios/f-visita");
     await screen.findByRole("heading", { level: 1, name: "Visita a cliente" });
 
     await user.click(screen.getByRole("button", { name: "Publicar en WhatsApp" }));
@@ -177,7 +179,10 @@ describe("PublicationBand + cierre de publicación en FormEditorPage (E14 · F5)
     const disabledPublish = screen.getByRole("button", { name: "Publicar en WhatsApp" });
     expect(disabledPublish).toHaveAttribute("aria-disabled", "true");
 
-    // Cuando el polling se corta, avisa y muestra «Consultar publicación», nunca «Reintentar».
+    await waitFor(() => expect(publicationReads).toBe(1));
+    await act(() => invalidateLiveNotices(client, { access: "business", tenantId: formPublisher.activeTenantId ?? null, userId: formPublisher.id }, "forms"));
+
+    // Si falla una lectura, muestra «Consultar publicación».
     await waitFor(
       () => expect(toastMocks.error).toHaveBeenCalledWith("No pudimos actualizar el estado de la publicación."),
       { timeout: 3_000 },
@@ -244,7 +249,7 @@ describe("PublicationBand + cierre de publicación en FormEditorPage (E14 · F5)
       }),
     );
 
-    const { user } = mountForms(formPublisher, "/org/formularios/f-visita");
+    const { user, client } = mountForms(formPublisher, "/org/formularios/f-visita");
     const nameInput = await screen.findByRole("textbox", { name: /^Nombre/ });
     await user.click(screen.getByRole("button", { name: "Publicar en WhatsApp" }));
     const dlg = await screen.findByRole("dialog", { name: "Publicar la versión 4 en WhatsApp" });
@@ -262,7 +267,8 @@ describe("PublicationBand + cierre de publicación en FormEditorPage (E14 · F5)
       activeVersion: { id: "v4", number: 4, publishedAtUtc: "2026-09-27T13:45:00Z" },
       publication: { id: "pub-4", state: "Published", versionNumber: 4 },
     });
-    expect(await screen.findByText("Publicado · versión 4", undefined, { timeout: 4_000 })).toBeVisible();
+    await act(() => invalidateLiveNotices(client, { access: "business", tenantId: formPublisher.activeTenantId ?? null, userId: formPublisher.id }, "forms"));
+    expect(await screen.findByText("Publicado · versión 4")).toBeVisible();
     expect(nameInput).toHaveValue("Visita de Ana");
 
     await user.click(screen.getByRole("button", { name: "Guardar cambios" }));

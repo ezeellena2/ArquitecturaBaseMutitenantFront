@@ -4,12 +4,6 @@ import type { WhatsAppPlatformUntakenResponse, WhatsAppUntakenResponse } from ".
 /** La raíz de todas las consultas del módulo: cada área cuelga la suya (`[...whatsappQueryRoot, "chats", …]`). */
 export const whatsappQueryRoot = ["whatsapp"] as const;
 
-/** Decisión técnica 12: las bandejas se releen cada 10 s; la conversación abierta, cada 5 s. */
-export const inboxRefetchInterval = 10_000;
-export const conversationRefetchInterval = 5_000;
-/** El contador del menú se sondea cada 30 s (KAN-30); dentro de Chats, solo si la persona ve las dos bandejas (`UntakenBadge`). */
-export const untakenRefetchInterval = 30_000;
-
 /** CC09: los sin tomar de cada bandeja que la persona puede ver; `null` en la que no puede. */
 export const untakenQueryKey = [...whatsappQueryRoot, "untaken"] as const;
 export const fetchUntaken = (signal?: AbortSignal) => api.get<WhatsAppUntakenResponse>("/api/organization/whatsapp/untaken", { signal });

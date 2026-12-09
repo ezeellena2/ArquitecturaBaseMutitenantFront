@@ -19,19 +19,18 @@ import {
 import type { FormDetailResponse, FormPublicationResponse, FormPublicationState } from "../api/types";
 import {
   isPublicationInProgress,
-  publicationPollDelayMs,
   type UnansweredPublicationAttempt,
 } from "../lib/formPublication";
 import { fetchFormRead, putFormReadInCache } from "../lib/formDetailCache";
 
-interface PollHandlers {
+interface TrackingHandlers {
   readonly onSuccess: (pub: FormPublicationResponse, freshForm: FormDetailResponse | null) => void;
   readonly onFailure: (err: unknown) => void;
 }
 
 /**
- * La publicación de un formulario desde su editor (E14 F5): la sigue mientras está en curso, cada vez más espaciado
- * (`publicationPollDelayMs`), avisa «Publicamos la versión N.» solo en el editor donde empezó, y ante un corte de red
+ * La publicación de un formulario desde su editor (E14 F5): la sigue con avisos en vivo mientras está en curso,
+ * avisa «Publicamos la versión N.» solo en el editor donde empezó, y ante un corte de red
  * ofrece repetir el mismo intento, con la misma clave, mientras lo guardado sea lo que se comprobó. Todo lo que lee del
  * servidor va a la caché de la ficha, que es la única copia.
  */
@@ -94,12 +93,16 @@ export function useFormPublicationTracking(saved: FormDetailResponse, canAct: ()
     }
   };
 
-  const activePollPubId =
+  useEffect(() => {
+    if (saved.publication && canAct()) notifyOriginatingOutcome(saved.publication);
+  });
+
+  const trackedPublicationId =
     saved.publication && isPublicationInProgress(saved.publication.state) && !pollingCut ? saved.publication.id : null;
 
-  const pollHandlersRef = useRef<PollHandlers>({ onSuccess: () => {}, onFailure: () => {} });
+  const trackingHandlersRef = useRef<TrackingHandlers>({ onSuccess: () => {}, onFailure: () => {} });
   useEffect(() => {
-    pollHandlersRef.current = {
+    trackingHandlersRef.current = {
       onSuccess: (pub, freshForm) => {
         const current = saved.publication;
         if (!canAct() || current?.id !== pub.id) return;
@@ -116,7 +119,7 @@ export function useFormPublicationTracking(saved: FormDetailResponse, canAct: ()
         notifyOriginatingOutcome(pub);
       },
       onFailure: (err) => {
-        if (!canAct() || activePollPubId === null || isPermissionLossError(err)) return;
+        if (!canAct() || trackedPublicationId === null || isPermissionLossError(err)) return;
         setPollingCut(true);
         toastError(t("forms:publication.toasts.pollingCut"));
       },
@@ -124,22 +127,21 @@ export function useFormPublicationTracking(saved: FormDetailResponse, canAct: ()
   });
 
   useQuery({
-    queryKey: activePollPubId
-      ? formPublicationQueryKey(saved.id, activePollPubId)
+    queryKey: trackedPublicationId
+      ? formPublicationQueryKey(saved.id, trackedPublicationId)
       : ([...formsDefinitionsQueryRoot, "detail", saved.id, "publications", "idle"] as const),
     queryFn: async ({ signal }) => {
       try {
-        const pub = await fetchFormPublication(saved.id, activePollPubId!, signal);
+        const pub = await fetchFormPublication(saved.id, trackedPublicationId!, signal);
         const freshForm = pub.state === "Published" ? await fetchForm(saved.id, signal) : null;
-        if (!signal.aborted) pollHandlersRef.current.onSuccess(pub, freshForm);
+        if (!signal.aborted) trackingHandlersRef.current.onSuccess(pub, freshForm);
         return pub;
       } catch (err) {
-        if (!signal.aborted) pollHandlersRef.current.onFailure(err);
+        if (!signal.aborted) trackingHandlersRef.current.onFailure(err);
         throw err;
       }
     },
-    enabled: activePollPubId !== null,
-    refetchInterval: (query) => publicationPollDelayMs(query.state.dataUpdateCount),
+    enabled: trackedPublicationId !== null,
     retry: false,
     staleTime: 0,
     gcTime: 0,

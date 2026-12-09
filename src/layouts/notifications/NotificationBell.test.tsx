@@ -93,6 +93,29 @@ describe("la campana en la compu", () => {
     expect(await axe(document.body)).toHaveNoViolations();
   });
 
+  it.each([
+    ["business-admin", "/org", "/api/live-notices", loginMethod],
+    ["platform-operator", "/plataforma", "/api/platform/live-notices", organization],
+  ] as const)("en %s un aviso SSE actualiza el número sin abrir la campana", async (as, path, endpoint, item) => {
+    let writer!: ReadableStreamDefaultController<Uint8Array>;
+    let opened = false;
+    let unread = false;
+    const body = new ReadableStream<Uint8Array>({ start: (controller) => { writer = controller; } });
+    server.use(
+      http.get(endpoint, () => {
+        opened = true;
+        return new HttpResponse(body, { headers: { "content-type": "text/event-stream" } });
+      }),
+      http.get("/api/notifications", () => HttpResponse.json(unread ? { items: [item], unread: 1 } : { items: [], unread: 0 })),
+    );
+    renderFrame(as, path);
+    await screen.findByRole("button", { name: "Avisos" });
+    await waitFor(() => expect(opened).toBe(true));
+    unread = true;
+    writer.enqueue(new TextEncoder().encode('event: notice\ndata: {"topic":"notifications","id":"opaque"}\n\n'));
+    expect(await screen.findByRole("button", { name: "Avisos: 1" })).toBeVisible();
+  });
+
   it("tocar un aviso sin leer lo marca leído, lleva a su link y baja el número; uno leído solo lleva", async () => {
     const marked = serveNotifications(organization, { ...recovery, read: true });
     const user = userEvent.setup();

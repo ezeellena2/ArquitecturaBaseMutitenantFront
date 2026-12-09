@@ -1,9 +1,10 @@
+import { notificationsQueryKey } from "@/shared/api/queryKeys";
 import type { QueryClient } from "@tanstack/react-query";
 import { api } from "@/shared/api/httpClient";
 import type { NotificationListResponse } from "@/shared/api/types";
 
 /** La campana de quien mira. Al cambiar de acceso u organización, `queryClient.clear()` la vacía (useSwitchAccess). */
-export const notificationsQueryKey = ["notifications"] as const;
+export { notificationsQueryKey };
 
 /**
  * La campana vuelve a leerse: la llama cada acción que resuelve, o descubre resuelta, la fuente de un aviso (aprobar una

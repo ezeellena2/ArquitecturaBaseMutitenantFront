@@ -1,5 +1,6 @@
+import { invalidateLiveNotices } from "@/shared/api/liveNotices";
 import { act, renderHook, waitFor } from "@testing-library/react";
-import { focusManager, QueryClient, QueryClientProvider, QueryObserver } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider, QueryObserver } from "@tanstack/react-query";
 import { HttpResponse, http } from "msw";
 import { StrictMode, type PropsWithChildren } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -7,7 +8,7 @@ import { server } from "@/test/mocks/server";
 import { resetHttpClient } from "@/shared/api/httpClient";
 import type { AssistantConversationResponse, AssistantMessageResponse, AssistantStateResponse, AssistantTurnResultResponse } from "@/modules/assistant/api/types";
 import { assistantConversationQueryKey, assistantPath, type AssistantScope } from "../api/assistant";
-import { assistantPollBackoffMs, waitForAssistantTerminal } from "./assistantLifetime";
+import { waitForAssistantTerminal } from "./assistantLifetime";
 import { useAssistantRuntime } from "./useAssistantRuntime";
 
 const scope: AssistantScope = { access: "business", tenantId: "org", userId: "user" };
@@ -55,7 +56,7 @@ function stream() {
   return { body, event: (event: string, data: unknown) => controller.enqueue(new TextEncoder().encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`)), close: () => controller.close() };
 }
 const start = { turnId: "turn", userMessageId: "u", assistantMessageId: "a", conversationVersion: 4 };
-afterEach(() => { focusManager.setFocused(undefined); vi.useRealTimers(); resetHttpClient(); });
+afterEach(() => { vi.useRealTimers(); resetHttpClient(); });
 
 describe("páginas cronológicas del runtime", () => {
   it("notifica la admisión al recibir 2xx antes de start y no la repite al reconciliar", async () => {
@@ -267,29 +268,27 @@ describe("Assistant runtime HTTP + Query + SDK", () => {
     hook.unmount();
   });
 
-  it("admitted sin assistant sigue polling hasta activeTurnId null sin inventar mensajes", async () => {
+  it("admitted sin assistant se actualiza con avisos hasta activeTurnId null sin inventar mensajes", async () => {
     const initial = { ...conversation(), activeTurnId: "durable-turn" };
     const hook = setup(state, false, initial);
     await waitFor(() => expect(hook.result.current.detail.data).toEqual(initial));
     vi.useFakeTimers();
-    // Reprograma el observer bajo el reloj falso después de la carga HTTP inicial.
-    await act(async () => { await hook.result.current.detail.refetch(); });
     let reads = 0;
     server.use(http.get("/api/organization/assistant/conversations/chat", () => {
       reads++;
       return HttpResponse.json(reads === 1 ? initial : conversation([message("u", "user"), terminal.message]));
     }));
-    await act(async () => { await vi.advanceTimersByTimeAsync(1_000); });
+    await act(() => invalidateLiveNotices(hook.client, scope, "assistant"));
     await act(async () => { await vi.advanceTimersByTimeAsync(10); });
     expect(reads).toBe(1);
     expect(hook.result.current.canStop).toBe(true);
     expect(hook.result.current.canSend).toBe(false);
     expect(hook.result.current.isPending).toBe(true);
     expect(hook.result.current.runtime.thread.getState().messages.map((item) => item.id)).toEqual([]);
-    // Backoff creciente (KAN-30): el segundo sondeo espera 2 s, no 1 s.
-    await act(async () => { await vi.advanceTimersByTimeAsync(1_000); });
+    await act(async () => { await vi.advanceTimersByTimeAsync(15_000); });
     expect(reads).toBe(1);
-    await act(async () => { await vi.advanceTimersByTimeAsync(1_010); });
+    await act(() => invalidateLiveNotices(hook.client, scope, "assistant"));
+    await act(async () => { await vi.advanceTimersByTimeAsync(10); });
     expect(reads).toBe(2);
     expect(hook.result.current.canStop).toBe(false);
     expect(hook.result.current.isPending).toBe(false);
@@ -299,7 +298,7 @@ describe("Assistant runtime HTTP + Query + SDK", () => {
     hook.unmount();
   });
 
-  it("Stop fallido al reabrir conserva pending/polling y Retry conserva la clave", async () => {
+  it("Stop fallido al reabrir conserva el turno pendiente y Retry conserva la clave", async () => {
     const initial = { ...conversation([message("a", "assistant", "Generating", "Parcial")]), activeTurnId: "durable-turn" };
     const hook = setup(state, false, initial);
     const keys: Array<string | null> = [];
@@ -320,7 +319,8 @@ describe("Assistant runtime HTTP + Query + SDK", () => {
     await act(async () => { await hook.result.current.detail.refetch(); });
     let reads = 0;
     server.use(http.get("/api/organization/assistant/conversations/chat", () => { reads++; return HttpResponse.json(initial); }));
-    await act(async () => { await vi.advanceTimersByTimeAsync(1_000); });
+    await act(() => invalidateLiveNotices(hook.client, scope, "assistant"));
+    await act(async () => { await vi.advanceTimersByTimeAsync(10); });
     expect(reads).toBe(1);
     vi.useRealTimers();
     server.use(http.get("/api/organization/assistant/conversations/chat", () => HttpResponse.json(conversation([message("a", "assistant", "Stopped", "Parcial")]))));
@@ -1019,7 +1019,7 @@ describe("Assistant runtime HTTP + Query + SDK", () => {
     server.use(http.get("/api/organization/assistant/conversations/chat", () => {
       reads++; return HttpResponse.json(conversation([message("u", "user"), terminal.message]));
     }));
-    await act(async () => { await vi.advanceTimersByTimeAsync(1_010); });
+    await act(() => invalidateLiveNotices(hook.client, scope, "assistant"));
     await act(async () => { await vi.advanceTimersByTimeAsync(10); });
     expect(reads).toBe(1);
     vi.useRealTimers();
@@ -1097,8 +1097,8 @@ describe("Assistant runtime HTTP + Query + SDK", () => {
   });
 });
 
-describe("sondeo incremental y espera creciente del runtime (KAN-30)", () => {
-  it("en una conversación de 3 páginas pide las páginas cerradas una sola vez durante los ticks del sondeo", async () => {
+describe("actualización incremental del runtime por SSE", () => {
+  it("en una conversación de 3 páginas pide las páginas cerradas una sola vez durante los avisos", async () => {
     const page0Items = Array.from({ length: 50 }, (_, i) => message(`p0-${i}`, i % 2 ? "assistant" : "user"));
     const page1Items = Array.from({ length: 50 }, (_, i) => message(`p1-${i}`, i % 2 ? "assistant" : "user"));
     let tailStep = 0;
@@ -1154,35 +1154,35 @@ describe("sondeo incremental y espera creciente del runtime (KAN-30)", () => {
     expect(requestedCursors.filter((cursor) => cursor === "page-2")).toHaveLength(1);
     expect(requestedCursors.at(-1)).toBe("page-3");
 
-    // Tick 1 (+1 s): sigue en page-3.
+    // Primer aviso: sigue en page-3.
     tailStep = 1;
-    await act(async () => { await vi.advanceTimersByTimeAsync(assistantPollBackoffMs[0] + 10); });
+    await act(() => invalidateLiveNotices(hook.client, scope, "assistant"));
     await act(async () => { await vi.advanceTimersByTimeAsync(10); });
     expect(hook.result.current.messages.at(-1)?.text).toBe("Parcial 1");
     expect(requestedCursors.filter((cursor) => cursor === "root")).toHaveLength(1);
     expect(requestedCursors.filter((cursor) => cursor === "page-2")).toHaveLength(1);
 
-    // Tick 2 (+2 s): page-3 cierra y abre page-4; en 1 s todavía no dispara.
+    // Segundo aviso: page-3 cierra y abre page-4; en 1 s todavía no dispara.
     tailStep = 2;
     const beforeTick2 = requestedCursors.length;
     await act(async () => { await vi.advanceTimersByTimeAsync(1_000); });
     expect(requestedCursors).toHaveLength(beforeTick2);
-    await act(async () => { await vi.advanceTimersByTimeAsync(1_010); });
+    await act(() => invalidateLiveNotices(hook.client, scope, "assistant"));
     await act(async () => { await vi.advanceTimersByTimeAsync(10); });
     expect(hook.result.current.messages).toHaveLength(151);
     expect(hook.result.current.messages.at(-1)?.id).toBe("p3-0");
     const page3ReadsAfterClose = requestedCursors.filter((cursor) => cursor === "page-3").length;
 
-    // Tick 3 (+3 s): page-3 ya quedó cerrada y solo pide page-4.
+    // Tercer aviso: page-3 ya quedó cerrada y solo pide page-4.
     tailStep = 3;
-    await act(async () => { await vi.advanceTimersByTimeAsync(assistantPollBackoffMs[2] + 10); });
+    await act(() => invalidateLiveNotices(hook.client, scope, "assistant"));
     await act(async () => { await vi.advanceTimersByTimeAsync(10); });
     expect(requestedCursors.filter((cursor) => cursor === "page-3")).toHaveLength(page3ReadsAfterClose);
     expect(requestedCursors.at(-1)).toBe("page-4");
 
-    // Tick 4 (+5 s): termina y deja de sondear.
+    // Cuarto aviso: termina.
     tailStep = 4;
-    await act(async () => { await vi.advanceTimersByTimeAsync(assistantPollBackoffMs[3] + 10); });
+    await act(() => invalidateLiveNotices(hook.client, scope, "assistant"));
     await act(async () => { await vi.advanceTimersByTimeAsync(10); });
     expect(hook.result.current.isPending).toBe(false);
     expect(hook.result.current.detail.data?.activeTurnId).toBeNull();
@@ -1199,53 +1199,7 @@ describe("sondeo incremental y espera creciente del runtime (KAN-30)", () => {
     hook.unmount();
   });
 
-  it("aplica backoff 1 s → 2 s → 3 s → 5 s tope y no sondea con la pestaña en segundo plano", async () => {
-    const pending = { ...conversation([message("u", "user"), message("a", "assistant", "Generating", "")]), activeTurnId: "durable-turn" };
-    const hook = setup(state, false, pending);
-    await waitFor(() => expect(hook.result.current.isPending).toBe(true));
-
-    vi.useFakeTimers();
-    await act(async () => { await hook.result.current.detail.refetch(); });
-    let reads = 0;
-    server.use(http.get("/api/organization/assistant/conversations/chat", () => {
-      reads++;
-      return HttpResponse.json(pending);
-    }));
-
-    // 1 s → 2 s → 3 s → 5 s → 5 s (tope).
-    await act(async () => { await vi.advanceTimersByTimeAsync(900); });
-    expect(reads).toBe(0);
-    await act(async () => { await vi.advanceTimersByTimeAsync(110); });
-    expect(reads).toBe(1);
-
-    await act(async () => { await vi.advanceTimersByTimeAsync(1_900); });
-    expect(reads).toBe(1);
-    await act(async () => { await vi.advanceTimersByTimeAsync(110); });
-    expect(reads).toBe(2);
-
-    await act(async () => { await vi.advanceTimersByTimeAsync(2_900); });
-    expect(reads).toBe(2);
-    await act(async () => { await vi.advanceTimersByTimeAsync(110); });
-    expect(reads).toBe(3);
-
-    await act(async () => { await vi.advanceTimersByTimeAsync(4_900); });
-    expect(reads).toBe(3);
-    await act(async () => { await vi.advanceTimersByTimeAsync(110); });
-    expect(reads).toBe(4);
-
-    await act(async () => { await vi.advanceTimersByTimeAsync(4_900); });
-    expect(reads).toBe(4);
-    await act(async () => { await vi.advanceTimersByTimeAsync(110); });
-    expect(reads).toBe(5);
-
-    // Con la pestaña inactiva (refetchIntervalInBackground: false), no dispara ningún pedido.
-    focusManager.setFocused(false);
-    await act(async () => { await vi.advanceTimersByTimeAsync(20_000); });
-    expect(reads).toBe(5);
-    hook.unmount();
-  });
-
-  it("waitForAssistantTerminal aplica backoff creciente y no sondea en segundo plano", async () => {
+  it("waitForAssistantTerminal no hace pedidos en reposo y termina al recibir un aviso", async () => {
     vi.useFakeTimers();
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     const controller = new AbortController();
@@ -1267,27 +1221,12 @@ describe("sondeo incremental y espera creciente del runtime (KAN-30)", () => {
     await vi.advanceTimersByTimeAsync(0);
     expect(reads).toBe(1);
 
-    // Primer reintento a 1 s.
-    await vi.advanceTimersByTimeAsync(900);
+    await vi.advanceTimersByTimeAsync(30_000);
     expect(reads).toBe(1);
-    await vi.advanceTimersByTimeAsync(110);
-    expect(reads).toBe(2);
 
-    // Segundo reintento a 2 s.
-    await vi.advanceTimersByTimeAsync(1_900);
-    expect(reads).toBe(2);
-    await vi.advanceTimersByTimeAsync(110);
-    expect(reads).toBe(3);
-
-    // Pestaña en segundo plano: no sondea aunque pasen 15 s.
-    focusManager.setFocused(false);
-    await vi.advanceTimersByTimeAsync(15_000);
-    expect(reads).toBe(3);
-
-    // Al volver a foco y completar, resuelve con el estado terminal.
     done = true;
-    focusManager.setFocused(true);
-    await vi.advanceTimersByTimeAsync(assistantPollBackoffMs[2] + 100);
+    await invalidateLiveNotices(client, scope, "assistant");
+    expect(reads).toBe(2);
     await expect(promise).resolves.toEqual(complete);
   });
 

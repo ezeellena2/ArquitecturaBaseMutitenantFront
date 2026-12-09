@@ -1,3 +1,4 @@
+import { SseFrames } from "@/shared/api/sse";
 import { assistantAttachmentTypes } from "../lib/assistantFiles";
 import { validationConstraints } from "@/shared/api/generated/validation";
 import { z } from "zod";
@@ -88,37 +89,6 @@ function parseEvent(event: string, text: string): AssistantStreamHttpResponse | 
 }
 
 // El wire usa event: nombre + data: payload JSON, nunca el sobre generated completo.
-class SseFrames {
-  private buffer = "";
-  private event = "";
-  private data: string[] = [];
-
-  *push(text: string, eof = false): Generator<AssistantStreamHttpResponse> {
-    this.buffer += text;
-    while (true) {
-      const index = this.buffer.search(/[\r\n]/u);
-      if (index < 0 || (!eof && this.buffer[index] === "\r" && index === this.buffer.length - 1)) return;
-      const line = this.buffer.slice(0, index);
-      const separatorLength = this.buffer[index] === "\r" && this.buffer[index + 1] === "\n" ? 2 : 1;
-      this.buffer = this.buffer.slice(index + separatorLength);
-      if (line === "") {
-        const event = this.event;
-        const data = this.data;
-        this.event = "";
-        this.data = [];
-        const parsed = data.length > 0 ? parseEvent(event, data.join("\n")) : null;
-        if (parsed) yield parsed;
-      } else if (!line.startsWith(":")) {
-        const colon = line.indexOf(":");
-        const field = colon < 0 ? line : line.slice(0, colon);
-        const value = colon < 0 ? "" : line.slice(colon + 1).replace(/^ /u, "");
-        if (field === "event") this.event = value;
-        if (field === "data") this.data.push(value);
-      }
-    }
-  }
-}
-
 /** EOF sin terminal exige releer el turno durable. AbortError conserva la cancelación local. */
 export async function* decodeAssistantStream(response: Response, signal?: AbortSignal): AsyncGenerator<AssistantStreamHttpResponse, void> {
   signal?.throwIfAborted();
@@ -145,7 +115,9 @@ export async function* decodeAssistantStream(response: Response, signal?: AbortS
           return;
         }
       } else {
-        for (const event of frames.push(text, chunk.done)) {
+        for (const frame of frames.push(text, chunk.done)) {
+          const event = parseEvent(frame.event, frame.data);
+          if (!event) continue;
           signal?.throwIfAborted();
           yield event;
           if (event.event === "done" || event.event === "error") return;

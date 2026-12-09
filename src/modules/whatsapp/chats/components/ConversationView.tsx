@@ -22,7 +22,7 @@ import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
 import { Page } from "@/shared/ui/Page";
 import { toastError } from "@/shared/ui/sonner";
 import type { WhatsAppChatMessageResponse } from "../../api/types";
-import { conversationRefetchInterval, platformUntakenQueryKey, untakenQueryKey } from "../../api/untaken";
+import { platformUntakenQueryKey, untakenQueryKey } from "../../api/untaken";
 import {
   addNote,
   chatsScopeQueryRoot,
@@ -89,8 +89,6 @@ export function ConversationView({ scope, id, links, back, phone }: {
     queryFn: (page, pageSize, signal) => fetchConversation(scope, id, { page, pageSize }, signal),
     selectItems: (data) => data.messages.items,
     hasNext: (data) => data.messages.hasNext === true,
-    refetchInterval: conversationRefetchInterval,
-    refetchIntervalInBackground: false,
     meta: { silent: true },
   });
 

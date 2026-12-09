@@ -30,18 +30,6 @@ const frozenRandomUuidFiles = new Set([
   "modules/forms/lib/catalogFields.ts",
 ]);
 
-// Techo congelado <= 7 de consultas con refetchInterval (baja a 0 en la Parte 3 con SSE /api/live-notices, KAN-474).
-const frozenRefetchIntervalCeiling = 7;
-const frozenRefetchIntervalFiles = new Set([
-  "modules/assistant/runtime/assistantLifetime.ts",
-  "modules/assistant/runtime/useAssistantRuntime.ts",
-  "modules/forms/hooks/useFormPublicationTracking.ts",
-  "modules/whatsapp/chats/components/ChatsWorkspace.tsx",
-  "modules/whatsapp/chats/components/ConversationView.tsx",
-  "modules/whatsapp/components/UntakenBadge.tsx",
-  "modules/whatsapp/personal/pages/MessagesPage.tsx",
-]);
-
 function productionFiles(directory: string): string[] {
   if (!existsSync(directory)) return [];
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -146,13 +134,12 @@ describe("guardas estáticas de datos y API (docs/rules/datos-y-api.md, KAN-459)
     expect(offenders).toEqual([]);
   });
 
-  it("congela refetchInterval en un techo <= 7 archivos hasta su retiro por SSE en la Parte 3", () => {
+  it("prohíbe el sondeo por reloj de consultas (KAN-474)", () => {
     const activeFiles = scanned
       .filter((file) => configuresActiveRefetchInterval(file.source))
       .map((file) => file.relativePath);
 
-    expect(activeFiles.length).toBeLessThanOrEqual(frozenRefetchIntervalCeiling);
-    expect(activeFiles.filter((file) => !frozenRefetchIntervalFiles.has(file))).toEqual([]);
+    expect(activeFiles).toEqual([]);
   });
 
   it("prohíbe la descarga automática de todas las páginas (KAN-473)", () => {

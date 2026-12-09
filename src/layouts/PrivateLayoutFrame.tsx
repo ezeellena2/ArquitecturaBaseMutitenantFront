@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Outlet, useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
+import { useLiveNotices } from "@/auth/useLiveNotices";
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import { accountIdentity } from "@/auth/accountIdentity";
 import { usePermissions } from "@/auth/usePermissions";
@@ -66,6 +67,7 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
   // Imprimir no cambia de rama (KAN-106): cada una dice con sus clases `print:` qué sale en papel.
   const isMobile = useMediaQuery("(max-width: 767px)", { ignorePrint: true });
   const isSigningOut = useIsSigningOut();
+  useLiveNotices(!isSigningOut);
   const { data: user } = useCurrentUser();
   const permissions = usePermissions();
   const shownNavigation = useMemo(() => visibleNavigation(navigation, permissions), [navigation, permissions]);

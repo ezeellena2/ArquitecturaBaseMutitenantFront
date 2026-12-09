@@ -120,7 +120,6 @@ describe("usePagedAccumulation", () => {
       queryFn: (page, pageSize) => fetchPage(page, pageSize),
       selectItems: (data) => data.items,
       hasNext: (data) => data.hasNext,
-      refetchInterval: false,
     }), { wrapper: Wrapper });
 
     await waitFor(() => expect(result.current.items).toHaveLength(50));

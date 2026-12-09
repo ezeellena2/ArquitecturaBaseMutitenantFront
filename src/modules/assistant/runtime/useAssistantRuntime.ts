@@ -8,7 +8,7 @@ import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { parseUtcInstant } from "@/shared/time/parseUtcInstant";
 import { assistantConversationQueryKey, assistantQueryKeyRoot, assistantStateQueryKey, fetchAssistantConversation, fetchAssistantState, sendAssistantMessageResponse, stopAssistantTurn, type AssistantScope } from "../api/assistant";
 import { decodeAssistantStream } from "../api/stream";
-import { AssistantLifetime, assistantPollDelay, isAssistantConversationPending, waitForAssistantTerminal } from "./assistantLifetime";
+import { AssistantLifetime, isAssistantConversationPending, waitForAssistantTerminal } from "./assistantLifetime";
 import { beginAssistantTurn, isAssistantTurnPending, reduceAssistantTurn, type AssistantTurnState } from "./assistantTurnState";
 
 interface ClosedAssistantPages {
@@ -121,7 +121,6 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
   const readerRef = useRef<{ controller: AbortController; operation: SendOperation } | null>(null);
   const lastOperation = useRef<SendOperation | null>(null);
   const flightRef = useRef<SendOperation | null>(null);
-  const pollAttemptRef = useRef(0);
   // Los callbacks de UI no van en variables de MutationCache; vencen con su
   // dueño y sólo sobreviven un error de red para el Retry del mismo POST.
   const admissions = useRef(new Map<string, { lifetime: AssistantLifetime; callback: () => void }>());
@@ -129,7 +128,6 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
   const stopBeforeStart = useRef<{ resolve: () => void; reject: (error: unknown) => void } | null>(null);
   useEffect(() => {
     const ownedAdmissions = admissions.current;
-    pollAttemptRef.current = 0;
     if (enabled) lifetime.attach();
     else lifetime.close();
     return () => {
@@ -152,7 +150,6 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
     lastOperation.current = null;
     flightRef.current = null;
     readerRef.current = null;
-    pollAttemptRef.current = 0;
     stopBeforeStart.current?.reject(new DOMException("", "AbortError"));
     stopBeforeStart.current = null;
   }, [active]);
@@ -303,37 +300,10 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
       const previousDetail = client.getQueryData<AssistantConversationResponse>(detailKey);
       const previousMessages = client.getQueryData<AssistantMessageResponse[]>(messagesKey);
       const wasPending = isDetailPending(previousDetail, previousMessages);
-      const data = await readDetail(conversationId!, signal, lifetime, identity, wasPending);
-      const nextMessages = client.getQueryData<AssistantMessageResponse[]>(messagesKey);
-      if (isDetailPending(data, nextMessages)) {
-        pollAttemptRef.current = wasPending ? pollAttemptRef.current + 1 : 0;
-      } else {
-        pollAttemptRef.current = 0;
-      }
-      return data;
+      return readDetail(conversationId!, signal, lifetime, identity, wasPending);
     },
-    refetchInterval: (query) => {
-      if (reconciliationControllers.current.size > 0) return false;
-      const messages = client.getQueryData<AssistantMessageResponse[]>(messagesKey);
-      if (!isDetailPending(query.state.data, messages)) return false;
-      return assistantPollDelay(pollAttemptRef.current);
-    },
-    refetchIntervalInBackground: false,
     meta: { blocksView: true, silent: true },
   });
-  const exposedDetail = useMemo(() => new Proxy(detail, {
-    get(target, prop) {
-      if (prop === "refetch") {
-        const refetch: typeof target.refetch = (...args) => {
-          pollAttemptRef.current = -1;
-          return target.refetch(...args);
-        };
-        return refetch;
-      }
-      return Reflect.get(target, prop, target);
-    },
-  }), [detail]);
-
   async function reconcile(operation: SendOperation | StopOperation, signal: AbortSignal): Promise<AssistantConversationResponse> {
     const expectedOwner = "operationId" in operation ? operation : operation.localSend;
     const controller = operation.lifetime.controller();
@@ -503,7 +473,6 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
       request: { ...request, attachmentIds: request.attachmentIds ? [...request.attachmentIds] : request.attachmentIds },
     };
     lastOperation.current = operation;
-    pollAttemptRef.current = 0;
     admissions.current.clear();
     if (onAdmitted) admissions.current.set(operation.operationId, { lifetime, callback: onAdmitted });
     for (const controller of reconciliationControllers.current) controller.abort();
@@ -614,7 +583,7 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
     runtime.thread.import({ messages: [] });
   }, [runtime, lifetime, enabled]);
 
-  return { runtime, state, detail: exposedDetail, turn, messages: exposedMessages, canSend,
+  return { runtime, state, detail, turn, messages: exposedMessages, canSend,
     canStop: active && (!!activeTurnId || isAssistantTurnPending(turn) && (!!turn?.start || turn?.phase === "sending")),
     isPending: active && (pendingMutations > 0 || isAssistantTurnPending(turn) || durablePending),
     error: active ? stopError ?? sendError ?? turn?.error ?? null : null,

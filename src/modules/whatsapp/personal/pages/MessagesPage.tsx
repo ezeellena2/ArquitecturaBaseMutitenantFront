@@ -21,7 +21,6 @@ import { LoadMore } from "@/shared/ui/LoadMore";
 import { Page } from "@/shared/ui/Page";
 import { Surface } from "@/shared/ui/Surface";
 import type { PersonalWhatsAppConversationResponse } from "../../api/types";
-import { conversationRefetchInterval } from "../../api/untaken";
 import { OrganizationAvatar } from "../../chats/components/ChatAvatar";
 import { ChatColumns } from "../../chats/components/ConversationView";
 import { ConversationItem } from "../../chats/components/ConversationItem";
@@ -111,8 +110,6 @@ function PersonalConversation({ id, back, phone }: { id: string; back: { to: str
     queryFn: (page, pageSize, signal) => fetchPersonalConversation(id, { page, pageSize }, signal),
     selectItems: (data) => data.messages.items,
     hasNext: (data) => data.messages.hasNext === true,
-    refetchInterval: conversationRefetchInterval,
-    refetchIntervalInBackground: false,
     meta: { silent: true },
   });
   const unlink = useMutation({

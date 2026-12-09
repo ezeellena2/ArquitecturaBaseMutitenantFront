@@ -1,5 +1,6 @@
+import { invalidateLiveNotices } from "@/shared/api/liveNotices";
 import { act, render, screen } from "@testing-library/react";
-import { focusManager, QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HttpResponse, http } from "msw";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -8,9 +9,11 @@ import { resetHttpClient } from "@/shared/api/httpClient";
 import { createQueryClient } from "@/shared/api/queryClient";
 import type { MeResponse } from "@/shared/api/types";
 import { server } from "@/test/mocks/server";
-import { platformUntakenQueryKey, untakenQueryKey, untakenRefetchInterval } from "../api/untaken";
+import { platformUntakenQueryKey, untakenQueryKey } from "../api/untaken";
 import { whatsappMember, whatsappOwner } from "../test/support";
 import { PlatformUntakenBadge, UntakenBadge } from "./UntakenBadge";
+
+const businessScope = { access: "business", tenantId: "org", userId: "member" } as const;
 
 /** El globo en `path`, con la sesión `me` si la hay; el router deja navegar sin desmontarlo, como el menú de la app. */
 function mountBadge(path: string, variant: "organization" | "platform", options: { client?: QueryClient; me?: MeResponse } = {}) {
@@ -30,7 +33,6 @@ function untakenServer(answer: (request: number) => { customers: number | null; 
 }
 
 afterEach(() => {
-  focusManager.setFocused(undefined);
   vi.useRealTimers();
   resetHttpClient();
 });
@@ -46,7 +48,7 @@ describe("UntakenBadge", () => {
     mountBadge(path, "organization", { client, me: whatsappMember("whatsapp.customers") });
 
     expect(screen.getByRole("status")).toHaveTextContent("3");
-    await act(async () => { await vi.advanceTimersByTimeAsync(untakenRefetchInterval * 2); });
+    await act(async () => { await vi.advanceTimersByTimeAsync(60_000); });
     expect(calls.count).toBe(0);
   });
 
@@ -62,28 +64,27 @@ describe("UntakenBadge", () => {
     expect(screen.getByRole("status")).toHaveTextContent("5");
   });
 
-  // KAN-30: viene del Inicio con 5 (2 + 3) y, mientras atiende Clientes, entran 2 chats a Internos: el siguiente sondeo sube a 7.
-  it("con las dos bandejas, dentro de Chats el siguiente sondeo trae lo nuevo de la otra bandeja", async () => {
+  // KAN-30: viene del Inicio con 5 (2 + 3) y, mientras atiende Clientes, entran 2 chats a Internos: el aviso sube el contador a 7.
+  it("con las dos bandejas, dentro de Chats un aviso trae lo nuevo de la otra bandeja", async () => {
     vi.useFakeTimers();
     const calls = untakenServer((request) => ({ customers: 2, internal: request === 1 ? 3 : 5 }));
 
-    const { router } = mountBadge("/org", "organization", { client: createQueryClient(), me: whatsappOwner });
+    const { router, client } = mountBadge("/org", "organization", { client: createQueryClient(), me: whatsappOwner });
     await act(async () => { await vi.advanceTimersByTimeAsync(10); });
     expect(screen.getByRole("status")).toHaveTextContent("5");
 
     await act(async () => { await router.navigate("/org/whatsapp/chats"); });
-    await act(async () => { await vi.advanceTimersByTimeAsync(untakenRefetchInterval); });
+    await act(() => invalidateLiveNotices(client, businessScope, "whatsapp"));
     await act(async () => { await vi.advanceTimersByTimeAsync(10); });
     expect(calls.count).toBe(2);
     expect(screen.getByRole("status")).toHaveTextContent("7");
 
-    // Con la pestaña en segundo plano tampoco sondea dentro de Chats.
-    focusManager.setFocused(false);
-    await act(async () => { await vi.advanceTimersByTimeAsync(untakenRefetchInterval * 2); });
+    // Sin avisos, no hace más pedidos dentro de Chats.
+    await act(async () => { await vi.advanceTimersByTimeAsync(60_000); });
     expect(calls.count).toBe(2);
   });
 
-  it("fuera de la bandeja muestra la suma, espacia el sondeo a 30 s y no sondea en segundo plano", async () => {
+  it("fuera de la bandeja muestra la suma, se actualiza por aviso sin pedidos en reposo", async () => {
     vi.useFakeTimers();
     let requests = 0;
     server.use(http.get("/api/organization/whatsapp/untaken", () => {
@@ -91,24 +92,23 @@ describe("UntakenBadge", () => {
       return HttpResponse.json({ customers: 2, internal: requests });
     }));
 
-    mountBadge("/org/whatsapp/contactos", "organization");
+    const { client } = mountBadge("/org/whatsapp/contactos", "organization");
     await act(async () => { await vi.advanceTimersByTimeAsync(10); });
     expect(requests).toBe(1);
     expect(screen.getByRole("status")).toHaveTextContent("3");
 
-    // A los 10 s todavía no volvió a sondear (se espació a 30 s).
+    // Sin avisos, no repite la lectura.
     await act(async () => { await vi.advanceTimersByTimeAsync(10_000); });
     expect(requests).toBe(1);
 
-    // Al cumplirse los 30 s sondea una vez y actualiza el contador.
-    await act(async () => { await vi.advanceTimersByTimeAsync(untakenRefetchInterval - 10_000); });
+    // Un aviso actualiza el contador.
+    await act(() => invalidateLiveNotices(client, businessScope, "whatsapp"));
     await act(async () => { await vi.advanceTimersByTimeAsync(10); });
     expect(requests).toBe(2);
     expect(screen.getByRole("status")).toHaveTextContent("4");
 
-    // Con la pestaña en segundo plano no sondea.
-    focusManager.setFocused(false);
-    await act(async () => { await vi.advanceTimersByTimeAsync(untakenRefetchInterval * 2); });
+    // En reposo no repite la lectura.
+    await act(async () => { await vi.advanceTimersByTimeAsync(60_000); });
     expect(requests).toBe(2);
   });
 });
@@ -127,11 +127,11 @@ describe("PlatformUntakenBadge", () => {
     mountBadge(path, "platform", { client });
 
     expect(screen.getByRole("status")).toHaveTextContent("4");
-    await act(async () => { await vi.advanceTimersByTimeAsync(untakenRefetchInterval * 2); });
+    await act(async () => { await vi.advanceTimersByTimeAsync(60_000); });
     expect(requests).toBe(0);
   });
 
-  it("fuera de Consultas consulta /api/platform/whatsapp/untaken, espacia el sondeo a 30 s y no sondea en segundo plano", async () => {
+  it("fuera de Consultas consulta /api/platform/whatsapp/untaken, se actualiza por aviso sin pedidos en reposo", async () => {
     vi.useFakeTimers();
     let requests = 0;
     server.use(http.get("/api/platform/whatsapp/untaken", () => {
@@ -139,7 +139,7 @@ describe("PlatformUntakenBadge", () => {
       return HttpResponse.json({ untaken: requests + 1 });
     }));
 
-    mountBadge("/plataforma/whatsapp/bot", "platform");
+    const { client } = mountBadge("/plataforma/whatsapp/bot", "platform");
     await act(async () => { await vi.advanceTimersByTimeAsync(10); });
     expect(requests).toBe(1);
     expect(screen.getByRole("status")).toHaveTextContent("2");
@@ -147,13 +147,12 @@ describe("PlatformUntakenBadge", () => {
     await act(async () => { await vi.advanceTimersByTimeAsync(10_000); });
     expect(requests).toBe(1);
 
-    await act(async () => { await vi.advanceTimersByTimeAsync(untakenRefetchInterval - 10_000); });
+    await act(() => invalidateLiveNotices(client, { access: "platform", tenantId: null, userId: "operator" }, "whatsapp"));
     await act(async () => { await vi.advanceTimersByTimeAsync(10); });
     expect(requests).toBe(2);
     expect(screen.getByRole("status")).toHaveTextContent("3");
 
-    focusManager.setFocused(false);
-    await act(async () => { await vi.advanceTimersByTimeAsync(untakenRefetchInterval * 2); });
+    await act(async () => { await vi.advanceTimersByTimeAsync(60_000); });
     expect(requests).toBe(2);
   });
 });

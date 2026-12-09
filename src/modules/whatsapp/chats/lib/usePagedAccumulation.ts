@@ -32,8 +32,6 @@ interface PagedAccumulationOptions<TData, TItem extends { readonly id: string }>
   readonly selectItems: (data: TData) => readonly TItem[];
   readonly hasNext: (data: TData) => boolean;
   readonly enabled?: boolean;
-  readonly refetchInterval?: number | false;
-  readonly refetchIntervalInBackground?: boolean;
   /** Solo la página 1 puede mostrar datos anteriores mientras cambian los filtros. */
   readonly placeholderData?: UseQueryOptions<TData, Error, TData, QueryKey>["placeholderData"];
   readonly meta?: QueryMeta;
@@ -51,8 +49,6 @@ export function usePagedAccumulation<TData, TItem extends { readonly id: string 
   selectItems,
   hasNext,
   enabled = true,
-  refetchInterval,
-  refetchIntervalInBackground = false,
   placeholderData,
   meta,
 }: PagedAccumulationOptions<TData, TItem>) {
@@ -66,8 +62,6 @@ export function usePagedAccumulation<TData, TItem extends { readonly id: string 
     queryKey: queryKey(1, pageSize),
     queryFn: ({ signal }) => queryFn(1, pageSize, signal),
     enabled,
-    refetchInterval,
-    refetchIntervalInBackground,
     placeholderData,
     meta,
   });
@@ -78,9 +72,7 @@ export function usePagedAccumulation<TData, TItem extends { readonly id: string 
         queryKey: queryKey(page, pageSize),
         queryFn: ({ signal }) => queryFn(page, pageSize, signal),
         enabled,
-        refetchInterval: false,
-        refetchIntervalInBackground,
-        meta,
+        meta: { ...meta, deferLiveRefresh: true },
       };
     }),
   });
@@ -93,7 +85,7 @@ export function usePagedAccumulation<TData, TItem extends { readonly id: string 
   const isLoadingMore = pageCount > 1 && ((last?.data === undefined && (last?.isFetching ?? false)) || (failedExtra?.isFetching ?? false));
   const hasMore = !first.isPlaceholderData && lastWithData !== undefined && hasNext(lastWithData);
 
-  // KAN-124: el sondeo solo relee la página 1. Si entra o sale un ítem de ella (llegó un mensaje nuevo o subió una
+  // KAN-124: el aviso en vivo solo relee la página 1. Si entra o sale un ítem de ella (llegó un mensaje nuevo o subió una
   // conversación de otra página) con más páginas cargadas, releemos las posteriores para que no quede un hueco en el
   // borde. Un cambio de orden dentro de la página 1 no corre el borde: la firma ordena los ids para no releerlas.
   const firstReadyData = first.isPlaceholderData ? undefined : first.data;

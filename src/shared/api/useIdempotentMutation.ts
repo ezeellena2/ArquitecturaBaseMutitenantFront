@@ -1,23 +1,9 @@
+import { waitForDelay } from "@/shared/lib/waitForDelay";
 import { useMutation, type MutationMeta } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
 import { ApiError } from "./ApiError";
 
 const maxInProgressRetries = 30;
-
-function waitForRetry(seconds: number, signal: AbortSignal): Promise<void> {
-  signal.throwIfAborted();
-  return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => {
-      signal.removeEventListener("abort", onAbort);
-      resolve();
-    }, seconds * 1_000);
-    function onAbort() {
-      clearTimeout(timer);
-      reject(signal.reason);
-    }
-    signal.addEventListener("abort", onAbort, { once: true });
-  });
-}
 
 const isInProgress = (error: unknown): error is ApiError => error instanceof ApiError && error.code === "Request.InProgress";
 
@@ -37,7 +23,7 @@ export async function retryWhileInProgress<T>(send: () => Promise<T>, signal: Ab
     } catch (error) {
       if (!isInProgress(error) || retries >= maxInProgressRetries) throw error;
       retries++;
-      await waitForRetry(Math.max(1, error.retryAfterSeconds ?? 1), signal);
+      await waitForDelay(Math.max(1, error.retryAfterSeconds ?? 1), signal);
     }
   }
 }
