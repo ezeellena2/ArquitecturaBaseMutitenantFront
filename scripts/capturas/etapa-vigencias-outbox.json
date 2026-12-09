@@ -1058,13 +1058,6 @@
               "role": "dialog",
               "name": "¿Guardar la configuración?"
             }
-          },
-          {
-            "type": "scroll",
-            "role": "button",
-            "name": "Ver lo nuevo",
-            "exact": true,
-            "block": "center"
           }
         ],
         "readySelector": "main",
@@ -2669,13 +2662,6 @@
               "role": "dialog",
               "name": "¿Guardar la configuración?"
             }
-          },
-          {
-            "type": "scroll",
-            "role": "button",
-            "name": "Ver lo nuevo",
-            "exact": true,
-            "block": "center"
           }
         ],
         "readySelector": "main",
@@ -4007,13 +3993,6 @@
               "role": "dialog",
               "name": "¿Guardar la configuración?"
             }
-          },
-          {
-            "type": "scroll",
-            "role": "button",
-            "name": "Ver lo nuevo",
-            "exact": true,
-            "block": "center"
           }
         ],
         "readySelector": "main",

@@ -74,7 +74,7 @@ function states(board) {
       boardAnchor: phone ? null : "[role=alertdialog]", boardBlock: "center" }),
     makeCase(board, "Guardar: confirmá que sos vos", { actions: save, responses: proofRequired,
       readyText: proofDialog, readySelector: "[role=dialog]", boardAnchor: phone ? null : "[aria-modal=true][role=dialog]", boardBlock: "center" }),
-    makeCase(board, "Otra persona cambió la configuración", { actions: [...save, scroll("Ver lo nuevo", "button", "center")],
+    makeCase(board, "Otra persona cambió la configuración", { actions: save,
       responses: responsesWith({ conflict: true }), readyText: "Otra persona cambió esto mientras lo editabas.",
       boardAnchor: phone ? null : ".w-cartel", boardBlock: "center" }),
     makeCase(board, "Solo lectura", { responses: readOnly }),
