@@ -24,6 +24,7 @@ import { respuestasDefinitions, respuestasManualChecks, runRespuestasJourney } f
 import { cicloDeVidaDefinitions, cicloDeVidaManualChecks, runCicloDeVidaJourney } from "./recorrido-usuario-ciclo-de-vida.mjs";
 import { reportesDefinitions, reportesManualChecks, runReportesJourney } from "./recorrido-usuario-reportes.mjs";
 import { mcpDefinitions, runMcpJourney } from "./recorrido-usuario-mcp.mjs";
+import { outboxValidityDefinitions, runOutboxValidityJourney } from "./recorrido-usuario-outbox-vigencia.mjs";
 import { runAssistantJourney } from "./assistant-real-ui.mjs";
 import { completeOperatorFactor } from "./platform-factor-real.mjs";
 
@@ -190,6 +191,8 @@ export const stageJourneys = Object.freeze([
     definitions: reportesDefinitions, manual: reportesManualChecks, run: runReportesJourney }),
   Object.freeze({ claves: Object.freeze(["mcp"]), title: "Integraciones MCP",
     definitions: mcpDefinitions, manual: [], run: runMcpJourney }),
+  Object.freeze({ claves: Object.freeze(["outbox-vigencia"]), title: "Vigencias de la cola de salida",
+    definitions: outboxValidityDefinitions, manual: [], run: runOutboxValidityJourney }),
 ]);
 export function stageJourneyOf(clave) {
   return stageJourneys.find((journey) => journey.claves.includes(clave)) ?? null;

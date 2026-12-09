@@ -86,6 +86,11 @@ test("el recorrido de una etapa corre solo sus pasos, con la clave de sus commit
   const { mcpDefinitions, runMcpJourney } = await import("./recorrido-usuario-mcp.mjs");
   assert.equal(stageJourneyOf("mcp").definitions, mcpDefinitions);
   assert.equal(stageJourneyOf("mcp").run, runMcpJourney);
+  assert.deepEqual(parseJourneyArguments(["--no-build", "--width=390", "--etapa=outbox-vigencia"]),
+    { build: false, widths: [390], stage: "outbox-vigencia" });
+  const { outboxValidityDefinitions, runOutboxValidityJourney } = await import("./recorrido-usuario-outbox-vigencia.mjs");
+  assert.equal(stageJourneyOf("outbox-vigencia").definitions, outboxValidityDefinitions);
+  assert.equal(stageJourneyOf("outbox-vigencia").run, runOutboxValidityJourney);
 });
 
 test("el índice de una corrida móvil cuenta sólo sus 55 pasos y no inventa desktop pendiente", () => {
