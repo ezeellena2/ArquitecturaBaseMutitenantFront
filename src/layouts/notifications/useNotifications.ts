@@ -2,6 +2,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useContext } from "react";
 import { useTranslation } from "react-i18next";
 import { AuthContext } from "react-oidc-context";
+import { useCurrentUser } from "@/auth/useCurrentUser";
+import { useFormat } from "@/shared/format/useFormat";
 import type { NotificationListResponse } from "@/shared/api/types";
 import type { NotificationTone } from "@/shared/modules/types";
 import { useModuleRegistry } from "@/shared/modules/useModules";
@@ -48,6 +50,8 @@ export function useNotifications({ refetchOnMount = true }: { refetchOnMount?: b
   const auth = useContext(AuthContext);
   const enabled = auth?.isAuthenticated === true;
   const { t } = useTranslation("notifications");
+  const { data: me } = useCurrentUser();
+  const { formatDate } = useFormat();
   const newVersion = useNewVersion();
   const modules = useModuleRegistry();
   const queryClient = useQueryClient();
@@ -77,8 +81,8 @@ export function useNotifications({ refetchOnMount = true }: { refetchOnMount?: b
       unread: true, to: null, open: newVersion.reload }] : []),
     ...(query.data?.items ?? []).flatMap((item): NotificationRow[] => {
       const kind = kinds.find((entry) => entry.kind === item.kind);
-      if (!kind) return [];
-      const { text, tone } = kind.describe(item, t);
+      if (!kind || kind.guard && (!me || kind.guard(me) !== "allowed")) return [];
+      const { text, tone } = kind.describe(item, t, formatDate);
       return [{ key: item.id, text, tone, occurredAtUtc: item.occurredAtUtc, unread: !item.read, to: isAppPath(item.link) ? item.link : null,
         open: () => { if (!item.read) markRead.mutate(item.id); } }];
     }),

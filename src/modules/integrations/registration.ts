@@ -27,6 +27,17 @@ export const integrationsRegistration: ModuleRegistration = {
   permissions: { organization: ["integrations.manage"], platform: ["platform.integrations.read", "platform.integrations.manage"] },
   organizationSettings: { guard: integrationAccess, Content: SettingsSection },
   platformOrganizationTabs: [{ value: "integrations", labelKey: "integrations:title", guard: platformAccess, Content: PlatformTab }],
+  notifications: [{
+    kind: "integrationCredentialExpiring",
+    guard: integrationAccess,
+    describe: ({ params }, t, formatDate) => {
+      const name = typeof params.name === "string" ? params.name : undefined;
+      const expiresAt = typeof params.expiresAtUtc === "string" ? params.expiresAtUtc : undefined;
+      return { tone: "waiting", text: name && expiresAt
+        ? t("integrations:notifications.expiring", { name, date: formatDate(expiresAt) })
+        : t("integrations:notifications.expiringGeneric") };
+    },
+  }],
   routes: [
     { access: "business", path: newCredentialPath, guard: integrationAccess, Page: CreatePage },
     { access: "business", path: integrationDetailRoute, guard: integrationAccess, Page: DetailPage },

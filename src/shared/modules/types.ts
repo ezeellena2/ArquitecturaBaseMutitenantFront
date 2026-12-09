@@ -143,8 +143,10 @@ export type NotificationTone = "waiting" | "failed";
  */
 export interface ModuleNotificationKind {
   kind: string;
-  /** El texto del aviso con sus `params`, en el idioma de quien mira, y su tono. Adónde lleva lo dice el `link` del aviso. */
-  describe: (item: NotificationItem, t: TFunction) => { text: string; tone: NotificationTone };
+  /** Para avisos que sólo siguen visibles mientras el módulo y el permiso están vigentes. */
+  guard?: ModuleGuard;
+  /** El texto y tono del aviso. Su dirección viene del back, igual que la fecha que se muestra. */
+  describe: (item: NotificationItem, t: TFunction, formatDate: (value: string) => string) => { text: string; tone: NotificationTone };
 }
 /** Una pestaña del detalle de la organización, con la lectura y los permisos propios del módulo. */
 export interface ModulePlatformOrganizationTab {
