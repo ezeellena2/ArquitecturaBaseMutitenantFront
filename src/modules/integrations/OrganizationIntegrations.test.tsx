@@ -1,12 +1,13 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { changeCulture, configureI18n } from "@/shared/i18n";
 import { businessE6Admin } from "@/test/mocks/currentUsers";
 import { referenceDataFixture } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
+import { asPhone } from "@/test/utils/phone";
 
 const base = "/api/organization/integrations";
 const secret = "abmi_8cZR6fEs_secret_visible_una_vez";
@@ -29,7 +30,20 @@ beforeEach(async () => {
   await changeCulture("es-AR");
 });
 
+afterEach(() => { vi.unstubAllGlobals(); });
+
 describe("Integraciones de organización", () => {
+  it("en el teléfono abre el listado desde el resumen de Configuración", async () => {
+    asPhone();
+    server.use(http.get(base, ({ request }) => HttpResponse.json(page(new URL(request.url).searchParams.has("status") ? [] : [integration]))));
+    const { router } = view("/org/configuracion");
+    await userEvent.setup().click(await screen.findByRole("link", { name: "Integraciones" }));
+    expect(router.state.location.pathname).toBe("/org/configuracion/integraciones");
+    expect(await screen.findByRole("heading", { name: "Integraciones" })).toBeVisible();
+    expect(await screen.findByRole("button", { name: "Nueva integración" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "BI de ventas" })).toBeVisible();
+  });
+
   it("abre su zona de Configuración con el permiso propio y no lee las preferencias de organización", async () => {
     let coreReads = 0;
     server.use(http.get("/api/organization/settings", () => { coreReads++; return HttpResponse.json({}); }),

@@ -5,6 +5,7 @@ import { useNavigate, useParams } from "react-router";
 import { isNotFoundError } from "@/shared/api/errorMessage";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
 import { useEditPage } from "@/shared/hooks/useEditPage";
+import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Banner } from "@/shared/ui/Banner";
 import { Button } from "@/shared/ui/button";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
@@ -25,26 +26,35 @@ import { useIntegrationCredentialEditor } from "../lib/useIntegrationCredentialE
 import { IntegrationFeedback } from "../components/IntegrationFeedback";
 import { integrationStatusTones } from "../lib/tones";
 import { IntegrationSecretDialog } from "../components/IntegrationSecretDialog";
-import { integrationSettingsPath } from "../paths";
-import { OrganizationIntegrationSettings } from "./OrganizationIntegrationSettings";
+import { integrationListPath, integrationSettingsPath } from "../paths";
+import { OrganizationIntegrationInventory } from "./OrganizationIntegrationSettings";
 
 const formId = "integration-editor";
+
+function useIntegrationBack() {
+  const { phone } = useAppChrome();
+  const { t } = useTranslation(["integrations", "settings"]);
+  return phone ? { to: integrationListPath, label: t("title") } : { to: integrationSettingsPath, label: t("settings:title") };
+}
 
 export function IntegrationCreatePage() {
   const { t } = useTranslation(["integrations", "settings", "common"]);
   const [secret, setSecret] = useState<IntegrationCredentialCreated>();
   const navigate = useNavigate();
+  const back = useIntegrationBack();
+  const { phone } = useAppChrome();
   const editor = useIntegrationCredentialEditor({ onSecret: setSecret });
   useBreadcrumbLeaf(t(secret ? "settings:title" : "create"));
   const edit = useEditPage({ isDirty: !secret && editor.form.formState.isDirty, error: editor.failure, errorMessage: editor.errorMessage,
     onSeeNew: editor.clearFailure, onContinueEditing: editor.clearFailure });
-  const cancel = () => { void navigate(integrationSettingsPath, { replace: true }); };
-  if (secret) return <Page title={t("settings:title")}>
-    <OrganizationIntegrationSettings />
-    <IntegrationSecretDialog credential={secret} onClose={() => { setSecret(undefined); cancel(); }} />
-  </Page>;
+  const cancel = () => { void navigate(back.to, { replace: true }); };
+  if (secret) {
+    const issued = <IntegrationSecretDialog credential={secret} onClose={() => { setSecret(undefined); cancel(); }} />;
+    return phone ? <OrganizationIntegrationInventory standalone>{issued}</OrganizationIntegrationInventory>
+      : <Page title={t("settings:title")}><OrganizationIntegrationInventory />{issued}</Page>;
+  }
   return <>
-    <Page title={t("create")} backTo={{ to: integrationSettingsPath, label: t("settings:title") }} banner={edit.banner}
+    <Page title={t("create")} backTo={back} banner={edit.banner}
       actions={<><Button variant="outline" disabled={editor.pending} onClick={cancel}>{t("common:actions.cancel")}</Button>
         <Button type="submit" form={formId} pending={editor.pending} disabled={editor.limit.isRunning}>{editor.limit.label ?? t("form.create")}</Button></>}>
       {edit.formError}
@@ -60,7 +70,7 @@ export function IntegrationDetailPage() {
   const read = useQuery({ queryKey: credentialKey(id), queryFn: ({ signal }) => fetchIntegrationCredential(id, signal),
     enabled: Boolean(id), meta: { silent: true, blocksView: true } });
   useBreadcrumbLeaf(read.data?.name);
-  const back = { to: integrationSettingsPath, label: t("settings:title") };
+  const back = useIntegrationBack();
   if (read.isPending) return <PageLoading />;
   if (!read.data) return isNotFoundError(read.error)
     ? <NotFoundPage homePath="/org" screen={t("title")} back={back} />
@@ -73,6 +83,7 @@ function IntegrationDetail({ credential, reload }: { credential: IntegrationCred
   const client = useQueryClient();
   const [secret, setSecret] = useState<{ credential: IntegrationCredentialCreated; trigger?: HTMLElement | null }>();
   const [action, setAction] = useState<CredentialAction | null>(null);
+  const back = useIntegrationBack();
   const rowActions = useCredentialRowActions(setAction);
   const editor = useIntegrationCredentialEditor({ credential, onSecret: (value) => setSecret({ credential: value }),
     onSaved: () => toastSuccess(t("form.saved")) });
@@ -90,7 +101,7 @@ function IntegrationDetail({ credential, reload }: { credential: IntegrationCred
     if (!dirty) void reload().then((fresh) => { if (fresh) editor.resetTo(fresh); });
   }
   return <>
-    <Page title={credential.name} backTo={{ to: integrationSettingsPath, label: t("settings:title") }} banner={edit.banner}
+    <Page title={credential.name} backTo={back} banner={edit.banner}
       status={<StatusBadge tones={integrationStatusTones} value={credential.status} />}
       moreActions={revoked ? undefined : { label: t("rowActions", { name: credential.name }), items: rowActions(credential) }}
       actions={revoked ? undefined : <>

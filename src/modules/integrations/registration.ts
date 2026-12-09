@@ -1,6 +1,6 @@
 import { lazy } from "react";
 import type { ModuleGuard, ModuleRegistration } from "@/shared/modules/types";
-import { integrationDetailRoute, newCredentialPath } from "./paths";
+import { integrationDetailRoute, integrationListPath, newCredentialPath } from "./paths";
 
 export const integrationAccess: ModuleGuard = (me) => {
   if (me.access !== "business") return "forbidden";
@@ -14,6 +14,7 @@ const platformAccess: ModuleGuard = (me) => me.access === "platform"
   ? "allowed" : "forbidden";
 
 const SettingsSection = lazy(() => import("./pages/OrganizationIntegrationSettings").then((module) => ({ default: module.OrganizationIntegrationSettings })));
+const ListPage = lazy(() => import("./pages/OrganizationIntegrationSettings").then((module) => ({ default: module.OrganizationIntegrationListPage })));
 const CreatePage = lazy(() => import("./pages/OrganizationIntegrationPages").then((module) => ({ default: module.IntegrationCreatePage })));
 const DetailPage = lazy(() => import("./pages/OrganizationIntegrationPages").then((module) => ({ default: module.IntegrationDetailPage })));
 
@@ -39,6 +40,7 @@ export const integrationsRegistration: ModuleRegistration = {
     },
   }],
   routes: [
+    { access: "business", path: integrationListPath, guard: integrationAccess, Page: ListPage },
     { access: "business", path: newCredentialPath, guard: integrationAccess, Page: CreatePage },
     { access: "business", path: integrationDetailRoute, guard: integrationAccess, Page: DetailPage },
   ],

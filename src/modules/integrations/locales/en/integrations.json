@@ -115,5 +115,9 @@
   "notifications": {
     "expiring": "The “{{name}}” integration expires on {{date}}. Rotate its secret to keep it working.",
     "expiringGeneric": "An integration expires soon. Review its expiration date."
-  }
+  },
+  "mobileCount_one": "{{n}} integration",
+  "mobileCount_other": "{{n}} integrations",
+  "mobileExpiredCount_one": "{{n}} expired",
+  "mobileExpiredCount_other": "{{n}} expired"
 }

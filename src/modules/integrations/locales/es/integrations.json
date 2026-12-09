@@ -115,5 +115,9 @@
   "notifications": {
     "expiring": "La integración «{{name}}» vence el {{date}}. Rotá su secreto para que siga andando.",
     "expiringGeneric": "Una integración vence pronto. Revisá su vencimiento."
-  }
+  },
+  "mobileCount_one": "{{n}} integración",
+  "mobileCount_other": "{{n}} integraciones",
+  "mobileExpiredCount_one": "{{n}} vencida",
+  "mobileExpiredCount_other": "{{n}} vencidas"
 }

@@ -1,5 +1,5 @@
 export const integrationSettingsPath = "/org/configuracion";
-const credentialsPath = `${integrationSettingsPath}/integraciones`;
-export const newCredentialPath = `${credentialsPath}/nueva`;
-export const integrationDetailRoute = `${credentialsPath}/:id`;
-export const integrationDetailPath = (id: string) => `${credentialsPath}/${encodeURIComponent(id)}`;
+export const integrationListPath = `${integrationSettingsPath}/integraciones`;
+export const newCredentialPath = `${integrationListPath}/nueva`;
+export const integrationDetailRoute = `${integrationListPath}/:id`;
+export const integrationDetailPath = (id: string) => `${integrationListPath}/${encodeURIComponent(id)}`;
