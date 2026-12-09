@@ -23,7 +23,27 @@
     "closedInvitationRetentionDays": "From {{min}} to {{max}} days. An accepted, revoked or expired invitation.",
     "integrationFeedbackRetentionDays": "From {{min}} to {{max}} days. Feedback from external agents is deleted after this period."
   },
-  "units": { "months_one": "month", "months_other": "months", "days_one": "day", "days_other": "days" },
+  "units": { "minutes_one": "minute", "minutes_other": "minutes", "hours_one": "hour", "hours_other": "hours", "months_one": "month", "months_other": "months", "days_one": "day", "days_other": "days" },
+  "outboxValidity": {
+    "title": "Maximum outbox lifetime",
+    "help": "Messages that miss their deadline are marked as unsent and are no longer sent. Sign-in codes, invitations, and WhatsApp forms have their own expiration times.",
+    "confirmDescription": "This changes how long the outbox waits before discarding a message and how long integration feedback is kept. Messages already sent are unaffected.",
+    "unavailable": "Reopen Settings to update these lifetimes.",
+    "fields": {
+      "botAutoReplyMinutes": "Automatic bot replies",
+      "chatAndTemplatesHours": "Chat messages and templates",
+      "broadcastsHours": "Broadcasts",
+      "accountNoticesAndAlertsHours": "Account notices and alerts",
+      "mandatoryLegalNoticesHours": "Mandatory legal notices for deletion or closure"
+    },
+    "fieldHelp": {
+      "botAutoReplyMinutes": "From {{min}} to {{max}} minutes. Applies to automatic replies from the bot.",
+      "chatAndTemplatesHours": "From {{min}} to {{max}} hours. If Meta’s 24-hour window closes sooner, the message expires when the window closes.",
+      "broadcastsHours": "From {{min}} to {{max}} hours, starting at the scheduled send time.",
+      "accountNoticesAndAlertsHours": "From {{min}} to {{max}} hours. Applies to account notices and alerts sent by email or WhatsApp.",
+      "mandatoryLegalNoticesHours": "From {{min}} to {{max}} hours. Applies to legally required notices before account deletion or organization closure."
+    }
+  },
   "preview": {
     "title": "How it arrives",
     "label": "How a code email arrives",

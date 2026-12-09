@@ -1383,6 +1383,50 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "OutboxValidityInput": {
+    "botAutoReplyMinutes": {
+      "minimum": 1,
+      "maximum": 60
+    },
+    "chatAndTemplatesHours": {
+      "minimum": 1,
+      "maximum": 72
+    },
+    "broadcastsHours": {
+      "minimum": 1,
+      "maximum": 72
+    },
+    "accountNoticesAndAlertsHours": {
+      "minimum": 1,
+      "maximum": 72
+    },
+    "mandatoryLegalNoticesHours": {
+      "minimum": 24,
+      "maximum": 168
+    }
+  },
+  "OutboxValidityResponse": {
+    "botAutoReplyMinutes": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "chatAndTemplatesHours": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "broadcastsHours": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "accountNoticesAndAlertsHours": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "mandatoryLegalNoticesHours": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "PagedRequest": {
     "page": {
       "minimum": -2147483648,

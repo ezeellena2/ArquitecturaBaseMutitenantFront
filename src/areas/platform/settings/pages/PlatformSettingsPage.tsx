@@ -34,6 +34,8 @@ import { fetchPlatformSettings, platformSettingsKey, updatePlatformSettings } fr
 import { EmailPreview } from "../components/EmailPreview";
 import { emailNameMaxLength, isEmailLogoUrl, retentionBounds, retentionFields, type RetentionField } from "../lib/rules";
 import { RateLimitsSection } from "../components/RateLimitsSection";
+import { OutboxValiditySection } from "../components/OutboxValiditySection";
+import { hasOutboxValidityValues, outboxValidityFields, outboxValiditySchema, sameOutboxValidity, type OutboxValidityField } from "../lib/outboxValidity";
 import { draftsOf, rateLimitBounds, rateLimitProfiles, rateLimitsInput, sameRateLimits, validPermitLimit, validWindow } from "../lib/rateLimits";
 import { useFormat, type FormatState } from "@/shared/format/useFormat";
 import { useRecentAuthenticationPurpose, useVisiblePending } from "@/shared/api/recentAuthentication";
@@ -54,24 +56,27 @@ function settingsFormSchema(t: TFunction, format: FormatState) {
     maxOwnedOrganizations: z.number().nullable().refine((value) => value !== null && Number.isInteger(value) && value >= validationConstraints.UpdatePlatformSettingsHttpRequest.maxOwnedOrganizations.minimum && value <= validationConstraints.UpdatePlatformSettingsHttpRequest.maxOwnedOrganizations.maximum, t("platformSettings:validation.range")), salesEmail: email, supportEmail: email,
     appName: name, senderName: name, emailLogoUrl: z.string().refine((value) => value.trim() === "" || isEmailLogoUrl(value), t("platformSettings:validation.logo")),
     loginAuditRetentionMonths: within("loginAuditRetentionMonths"), loginCodeRetentionDays: within("loginCodeRetentionDays"), closedInvitationRetentionDays: within("closedInvitationRetentionDays"), integrationFeedbackRetentionDays: within("integrationFeedbackRetentionDays"),
+    outboxValidity: outboxValiditySchema(t, format),
     rateLimits: z.object({ ip: quota, publicIp: quota, identity: quota, tenant: quota, loginCode: quota, loginVerify: quota, invitationPreview: quota, invitationAccept: quota,
       assistantQuickQuery: quota, assistantConversation: quota, assistantNewKey: quota, whatsAppWebhook: quota, integrationCall: quota }) });
 }
 export type SettingsForm = z.infer<ReturnType<typeof settingsFormSchema>>;
-type SettingsConfirmation = { values: SettingsForm; version: number; draft: number; read: PlatformSettingsResponse };
-type SettingsField = keyof SettingsForm | `rateLimits.${(typeof rateLimitProfiles)[number]["key"]}.${"permitLimit" | "amount"}`;
+type SettingsConfirmation = { values: SettingsForm; version: number; draft: number; read: PlatformSettingsResponse; includesOutboxValidity: boolean };
+type SettingsField = keyof SettingsForm | `outboxValidity.${OutboxValidityField}` | `rateLimits.${(typeof rateLimitProfiles)[number]["key"]}.${"permitLimit" | "amount"}`;
 const serverFields: Record<string, SettingsField> = { consumerSignup: "consumerSignup", businessSignup: "businessSignup", maxOwnedOrganizations: "maxOwnedOrganizations", salesEmail: "salesEmail", supportEmail: "supportEmail",
   appName: "appName", senderName: "senderName", emailLogoUrl: "emailLogoUrl", loginAuditRetentionMonths: "loginAuditRetentionMonths", loginCodeRetentionDays: "loginCodeRetentionDays", closedInvitationRetentionDays: "closedInvitationRetentionDays", integrationFeedbackRetentionDays: "integrationFeedbackRetentionDays",
+  ...Object.fromEntries(outboxValidityFields.map((field) => [`outboxValidity.${field}`, `outboxValidity.${field}`])),
   ...Object.fromEntries(rateLimitProfiles.flatMap(({ key }) => [[`rateLimits.${key}.permitLimit`, `rateLimits.${key}.permitLimit`], [`rateLimits.${key}.windowSeconds`, `rateLimits.${key}.amount`]])) };
 function valuesFromSettings(settings: PlatformSettingsResponse): SettingsForm {
   return { consumerSignup: settings.consumerSignup, businessSignup: settings.businessSignup, maxOwnedOrganizations: settings.maxOwnedOrganizations,
     salesEmail: settings.salesEmail ?? null, supportEmail: settings.supportEmail ?? null, appName: settings.appName, senderName: settings.senderName, emailLogoUrl: settings.emailLogoUrl ?? "",
-    loginAuditRetentionMonths: settings.loginAuditRetentionMonths, loginCodeRetentionDays: settings.loginCodeRetentionDays, closedInvitationRetentionDays: settings.closedInvitationRetentionDays, integrationFeedbackRetentionDays: settings.integrationFeedbackRetentionDays ?? 90, rateLimits: draftsOf(settings.rateLimits) };
+    loginAuditRetentionMonths: settings.loginAuditRetentionMonths, loginCodeRetentionDays: settings.loginCodeRetentionDays, closedInvitationRetentionDays: settings.closedInvitationRetentionDays, integrationFeedbackRetentionDays: settings.integrationFeedbackRetentionDays ?? 90,
+    outboxValidity: settings.outboxValidity ?? null, rateLimits: draftsOf(settings.rateLimits) };
 }
 function sameValues(left: SettingsForm, right: SettingsForm) {
   return left.consumerSignup === right.consumerSignup && left.businessSignup === right.businessSignup && left.maxOwnedOrganizations === right.maxOwnedOrganizations && left.salesEmail === right.salesEmail && left.supportEmail === right.supportEmail
     && left.appName === right.appName && left.senderName === right.senderName && left.emailLogoUrl === right.emailLogoUrl && retentionFields.every((field) => left[field] === right[field])
-    && sameRateLimits(left.rateLimits, right.rateLimits);
+    && sameOutboxValidity(left.outboxValidity, right.outboxValidity) && sameRateLimits(left.rateLimits, right.rateLimits);
 }
 function sameRead(left: PlatformSettingsResponse, right: PlatformSettingsResponse) {
   return left.version === right.version && sameValues(valuesFromSettings(left), valuesFromSettings(right));
@@ -98,6 +103,7 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
   const [failure, setFailure] = useState<unknown>(); const [confirmation, setConfirmation] = useState<SettingsConfirmation | null>(null); const [busy, setBusy] = useState(false);
   // Mientras espera «Confirmá que sos vos», «Guardar cambios» se ve como antes (tablero Config-Plat).
   const visiblyBusy = useVisiblePending(busy);
+  const [outboxFieldsKey, setOutboxFieldsKey] = useState(0);
   const active = useMountedRef(); const draft = useRef(0); const choice = useRef<SettingsConfirmation | null>(null);
   const ownRead = useRef<{ previous: PlatformSettingsResponse; saved: PlatformSettingsResponse } | null>(null);
   // Las partes de los módulos (Config-Plat-Base2: WhatsApp y las conversaciones del Inicio), cada una con su formulario y su versión.
@@ -112,25 +118,32 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
   function eligible(): boolean { return active.current && edit.canAct()
     && (client.getQueryData<MeResponse>(currentUserQueryKey)?.effectivePermissions.platform.includes("platform.settings.manage") ?? false); }
   const abandon = useCallback(() => { draft.current++; choice.current = null; setConfirmation(null); setBusy(false); }, []);
-  const current = (sent: SettingsConfirmation) => eligible() && choice.current === sent && draft.current === sent.draft && sameValues(sent.values, form.getValues());
+  const serverSupportsOutbox = () => Boolean(client.getQueryData<PlatformSettingsResponse>(platformSettingsKey)?.outboxValidity);
+  const current = (sent: SettingsConfirmation) => eligible() && choice.current === sent && draft.current === sent.draft && sameValues(sent.values, form.getValues())
+    && (!sent.includesOutboxValidity || serverSupportsOutbox());
+  function resetSettings(read: PlatformSettingsResponse) {
+    resetTo(read);
+    // NumberField conserva la entrada que quedó sin parsear hasta que se descarta el borrador.
+    setOutboxFieldsKey(draft.current);
+  }
   const seeNew = async () => {
     if (!eligible()) return;
     abandon(); const readingDraft = draft.current;
     const fresh = await reload();
     if (!eligible() || readingDraft !== draft.current || !fresh) return;
-    ownRead.current = null; resetTo(fresh); setFailure(undefined);
+    ownRead.current = null; resetSettings(fresh); setFailure(undefined);
     await Promise.all(Object.values(parts.current).map((part) => part.reload()));
   };
   const coreDirty = canManage && form.formState.isDirty;
   const isDirty = coreDirty || (canManage && Object.values(handles).some((part) => part.isDirty));
   const edit = useEditPage({ isDirty, error: failure, onNavigationAttempt: abandon, onSeeNew: () => { void seeNew(); }, onContinueEditing: () => { abandon(); setFailure(undefined); } });
 
-  function changed(field: keyof SettingsForm) { abandon(); form.clearErrors(field); setFailure(undefined); }
+  function changed(field: SettingsField) { abandon(); form.clearErrors(field); setFailure(undefined); }
   function discard() {
     abandon(); const own = ownRead.current;
     // La versión es un token opaco: sólo la misma instantánea previa requiere la respuesta propia.
-    if (own && sameRead(settings, own.previous)) resetTo(own.saved);
-    else { ownRead.current = null; resetTo(settings); }
+    if (own && sameRead(settings, own.previous)) resetSettings(own.saved);
+    else { ownRead.current = null; resetSettings(settings); }
     Object.values(parts.current).forEach((part) => part.discard());
     setFailure(undefined);
   }
@@ -143,6 +156,8 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
     } catch (error) { if (active.current) setFailure(error); }
     finally { if (active.current) setBusy(false); }
   }
+  const outboxChanges = form.formState.dirtyFields.outboxValidity;
+  const outboxValidityEdited = typeof outboxChanges === "object" && outboxValidityFields.some((field) => outboxChanges[field]);
   function submit(event: React.FormEvent<HTMLFormElement>) {
     const submittedDraft = draft.current; const coreChanged = coreDirty;
     // Se validan todas: el núcleo y cada parte con cambios marcan sus campos a la vez.
@@ -152,7 +167,12 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
       abandon(); setFailure(undefined);
       // Solo las partes: su guardado no lleva motivo.
       if (!coreChanged) { void saveParts(); return; }
-      const next = { values, version, draft: draft.current, read: { ...settings } }; choice.current = next; setConfirmation(next);
+      if (outboxValidityEdited && !serverSupportsOutbox()) {
+        form.setError("outboxValidity", { type: "server", message: t("platformSettings:outboxValidity.unavailable") });
+        return;
+      }
+      const next = { values, version, draft: draft.current, read: { ...settings }, includesOutboxValidity: outboxValidityEdited };
+      choice.current = next; setConfirmation(next);
     }, () => { void partsValid; })(event);
   }
   async function execute(sent: SettingsConfirmation, reason: ReasonDialogValues, reasonCurrent: () => boolean): Promise<VersionResponse> {
@@ -160,15 +180,19 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
     if (!valid() || sent.values.maxOwnedOrganizations === null || retentionFields.some((field) => sent.values[field] === null)) throw new DOMException("", "AbortError");
     setBusy(true);
     try {
-      const { rateLimits, ...fields } = sent.values;
+      const { rateLimits, outboxValidity: periods, ...fields } = sent.values;
+      const outboxValidity = sent.includesOutboxValidity && hasOutboxValidityValues(periods) ? periods : undefined;
+      if (sent.includesOutboxValidity && !outboxValidity) throw new DOMException("", "AbortError");
+      // Si la zona no cambió, el PUT conserva las vigencias actuales, incluso durante la convivencia de versiones.
+      const outboxUpdate = outboxValidity ? { outboxValidity } : {};
       // El nombre, el remitente y el logo van sin espacios a los lados; el logo vacío lo quita (273).
       const rest = { ...fields, appName: fields.appName.trim(), senderName: fields.senderName.trim(), emailLogoUrl: fields.emailLogoUrl.trim() };
       // La pantalla envía todos los perfiles junto con la versión de configuración.
-      const response = await updatePlatformSettings({ ...rest, rateLimits: rateLimitsInput(rateLimits), version: sent.version, reason: reason.reason });
+      const response = await updatePlatformSettings({ ...rest, ...outboxUpdate, rateLimits: rateLimitsInput(rateLimits), version: sent.version, reason: reason.reason });
       if (!valid()) throw new DOMException("", "AbortError");
       // La escritura propia cambia la base antes de cualquier invalidación/GET; una lectura vieja nunca la reemplaza.
       wrote(sent.version, response.version, undefined); form.reset(sent.values);
-      ownRead.current = { previous: sent.read, saved: { ...sent.read, ...rest, maxOwnedOrganizations: sent.values.maxOwnedOrganizations, emailLogoUrl: rest.emailLogoUrl || null,
+      ownRead.current = { previous: sent.read, saved: { ...sent.read, ...rest, ...outboxUpdate, maxOwnedOrganizations: sent.values.maxOwnedOrganizations, emailLogoUrl: rest.emailLogoUrl || null,
         loginAuditRetentionMonths: sent.values.loginAuditRetentionMonths!, loginCodeRetentionDays: sent.values.loginCodeRetentionDays!, closedInvitationRetentionDays: sent.values.closedInvitationRetentionDays!, integrationFeedbackRetentionDays: sent.values.integrationFeedbackRetentionDays!,
         rateLimits: rateLimitsInput(rateLimits), version: response.version } };
       const pendingParts = dirtyParts().length > 0;
@@ -238,6 +262,11 @@ function SettingsEditor({ settings, loadError, reload }: { settings: PlatformSet
           {partsAt("privacy")}
         </SectionFields></Section>
         {partsAt("section")}
+        </fieldset>
+        <OutboxValiditySection key={outboxFieldsKey} control={form.control} canManage={canManage}
+          serverSupportsOutbox={Boolean(settings.outboxValidity)} errors={errors.outboxValidity}
+          onChange={(field) => changed(`outboxValidity.${field}`)} />
+        <fieldset disabled={!canManage} className="m-0 min-w-0 border-0 p-0">
         <RateLimitsSection control={form.control} errors={errors.rateLimits} onChange={(profile) => { abandon(); form.clearErrors(`rateLimits.${profile}`); setFailure(undefined); }} />
         </fieldset>
       </form>
@@ -268,7 +297,7 @@ function SettingsReasonConfirmation({ confirmation, current, onClose, execute }:
   return <div onSubmitCapture={() => { submittedRevision.current = revision.current; submission.current++; }} onChangeCapture={(event) => {
     if (event.target instanceof HTMLTextAreaElement && event.target.name === "reason") { reasonValue.current = event.target.value.trim(); revision.current++; setReasonRevision(revision.current); }
   }}>
-    <ReasonDialog title={t("platformSettings:confirmTitle")} description={t("platformSettings:confirmDescription")} confirmLabel={t("platformSettings:confirm")} pendingLabel={t("platformSettings:saving")}
+    <ReasonDialog title={t("platformSettings:confirmTitle")} description={t(confirmation.includesOutboxValidity ? "platformSettings:outboxValidity.confirmDescription" : "platformSettings:confirmDescription")} confirmLabel={t("platformSettings:confirm")} pendingLabel={t("platformSettings:saving")}
       queryRoot={platformSettingsKey} meta={resource.meta} onClose={onClose} mutationFn={async (values) => {
         const sentRevision = submittedRevision.current; const sentSubmission = submission.current;
         const valid = () => active.current && current() && reasonRevision === revision.current && sentRevision === revision.current && sentSubmission === submission.current && values.reason === reasonValue.current;

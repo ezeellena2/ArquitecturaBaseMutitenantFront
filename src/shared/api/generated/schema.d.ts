@@ -28551,7 +28551,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description rateLimits (E9): los trece perfiles cerrados de cuotas compartidas, con ventanas fijas UTC y sin cola. Plazos (272): loginAuditRetentionMonths, loginCodeRetentionDays y closedInvitationRetentionDays. Nombre y correos (273): appName y senderName (sin guardar, los de la configuración de arranque), emailLogoUrl (null sin logo) y senderAddress, la dirección del «De» que fija la instalación y no se edita (null sin configurar). */
+        /** @description rateLimits (E9): los trece perfiles cerrados de cuotas compartidas, con ventanas fijas UTC y sin cola. Plazos (272): loginAuditRetentionMonths, loginCodeRetentionDays y closedInvitationRetentionDays. Nombre y correos (273): appName y senderName (sin guardar, los de la configuración de arranque), emailLogoUrl (null sin logo) y senderAddress, la dirección del «De» que fija la instalación y no se edita (null sin configurar). outboxValidity trae las cinco vigencias máximas de los nuevos envíos (270). */
         get: {
             parameters: {
                 query?: never;
@@ -28621,7 +28621,7 @@ export interface paths {
                 };
             };
         };
-        /** @description rateLimits (E9) es opcional: omitirlo conserva las cuotas guardadas y enviarlo exige los doce perfiles previos completos y permite omitir integrationCall si conserva su valor, permitLimit entre 1 y 1.000.000 y windowSeconds entre 1 y 86.400, sin cero para apagar una cuota. Conserva version, reason, la respuesta {version} y el permiso; además pide prueba reciente. Los plazos (272) y appName, senderName y emailLogoUrl (273) son opcionales: si faltan se conserva lo guardado. Fuera de su mínimo o su máximo, 400 de validación en su campo; emailLogoUrl va vacío o con https://. */
+        /** @description rateLimits (E9) es opcional: omitirlo conserva las cuotas guardadas y enviarlo exige los doce perfiles previos completos y permite omitir integrationCall si conserva su valor, permitLimit entre 1 y 1.000.000 y windowSeconds entre 1 y 86.400, sin cero para apagar una cuota. Conserva version, reason, la respuesta {version} y el permiso; además pide prueba reciente. Los plazos (272) y appName, senderName y emailLogoUrl (273) son opcionales: si faltan se conserva lo guardado. Fuera de su mínimo o su máximo, 400 de validación en su campo; emailLogoUrl va vacío o con https://. Si se envía outboxValidity, tienen que venir sus cinco plazos; al omitirlo se conservan los vigentes. */
         put: {
             parameters: {
                 query?: never;
@@ -40781,6 +40781,32 @@ export interface components {
         };
         /** @enum {string} */
         OrganizationUserState: "Active" | "PendingDeletion" | "Invited" | "Expired" | "Inactive";
+        /** @description Cuando llega el grupo, requiere los cinco plazos. Sin grupo se conserva lo guardado. */
+        OutboxValidityInput: {
+            /** Format: int32 */
+            botAutoReplyMinutes: number;
+            /** Format: int32 */
+            chatAndTemplatesHours: number;
+            /** Format: int32 */
+            broadcastsHours: number;
+            /** Format: int32 */
+            accountNoticesAndAlertsHours: number;
+            /** Format: int32 */
+            mandatoryLegalNoticesHours: number;
+        };
+        /** @description Vigencias efectivas en las mismas unidades que edita Plataforma. */
+        OutboxValidityResponse: {
+            /** Format: int32 */
+            botAutoReplyMinutes: number;
+            /** Format: int32 */
+            chatAndTemplatesHours: number;
+            /** Format: int32 */
+            broadcastsHours: number;
+            /** Format: int32 */
+            accountNoticesAndAlertsHours: number;
+            /** Format: int32 */
+            mandatoryLegalNoticesHours: number;
+        };
         PagedRequest: {
             /** Format: int32 */
             page?: number;
@@ -42099,6 +42125,7 @@ export interface components {
             senderAddress?: null | string;
             /** Format: int32 */
             integrationFeedbackRetentionDays: number;
+            outboxValidity: components["schemas"]["OutboxValidityResponse"];
         };
         /** @description Ficha global; su versión pertenece únicamente a Tenants. */
         PlatformTenantDetailResponse: {
@@ -42845,6 +42872,7 @@ export interface components {
             emailLogoUrl?: null | string;
             /** Format: int32 */
             integrationFeedbackRetentionDays?: null | number;
+            outboxValidity?: null | components["schemas"]["OutboxValidityInput"];
         };
         UpdatePlatformWhatsAppBotHttpRequest: {
             welcome?: null | string;

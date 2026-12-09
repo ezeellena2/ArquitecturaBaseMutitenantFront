@@ -25,13 +25,26 @@ describe("API de Configuración de Plataforma", () => {
     const request = { ...platformSettingsFixture, reason: "Revisamos el registro." };
     expect(await updatePlatformSettings(request)).toEqual({ version: 27 }); expect(sent).toEqual(request); expect(key).toBeNull();
   });
-  it.skipIf(!hasBackend)("contrato real con sus campos, version/reason, las cuotas opcionales (E9) y los plazos y el nombre (272 y 273), sin gracia ni POST", () => {
+  it.skipIf(!hasBackend)("contrato real con versión, motivo, cuotas y vigencias opcionales en el PUT", () => {
     const contract = JSON.parse(readFileSync(contractSource, "utf8")) as {
       paths: Record<string, Record<string, { responses: Record<string, unknown> }>>;
-      components: { schemas: Record<string, { properties: Record<string, unknown> }> };
+      components: { schemas: Record<string, { required?: string[]; properties: Record<string, unknown> }> };
     };
     expect(Object.keys(contract.components.schemas.UpdatePlatformSettingsHttpRequest.properties).sort()).toEqual(["appName", "businessSignup", "closedInvitationRetentionDays", "consumerSignup", "emailLogoUrl", "integrationFeedbackRetentionDays", "loginAuditRetentionMonths",
-      "loginCodeRetentionDays", "maxOwnedOrganizations", "rateLimits", "reason", "salesEmail", "senderName", "supportEmail", "version"]);
+      "loginCodeRetentionDays", "maxOwnedOrganizations", "outboxValidity", "rateLimits", "reason", "salesEmail", "senderName", "supportEmail", "version"]);
+    const periods = contract.components.schemas.OutboxValidityInput;
+    expect(periods.required?.sort()).toEqual([
+      "accountNoticesAndAlertsHours", "botAutoReplyMinutes", "broadcastsHours", "chatAndTemplatesHours", "mandatoryLegalNoticesHours",
+    ]);
+    expect(periods.properties).toMatchObject({
+      botAutoReplyMinutes: { minimum: 1, maximum: 60 },
+      chatAndTemplatesHours: { minimum: 1, maximum: 72 },
+      broadcastsHours: { minimum: 1, maximum: 72 },
+      accountNoticesAndAlertsHours: { minimum: 1, maximum: 72 },
+      mandatoryLegalNoticesHours: { minimum: 24, maximum: 168 },
+    });
+    expect(contract.components.schemas.PlatformSettingsResponse.required).toContain("outboxValidity");
+    expect(contract.components.schemas.UpdatePlatformSettingsHttpRequest.required ?? []).not.toContain("outboxValidity");
     expect(Object.keys(contract.paths["/api/platform/settings"]).sort()).toEqual(["get", "put"]);
     expect(contract.paths["/api/platform/settings"].put.responses).toHaveProperty("200");
   });

@@ -23,7 +23,27 @@
     "closedInvitationRetentionDays": "De {{min}} a {{max}} días. Una invitación aceptada, revocada o vencida.",
     "integrationFeedbackRetentionDays": "De {{min}} a {{max}} días. Después se borran los comentarios enviados por los agentes externos."
   },
-  "units": { "months_one": "mes", "months_other": "meses", "days_one": "día", "days_other": "días" },
+  "units": { "minutes_one": "minuto", "minutes_other": "minutos", "hours_one": "hora", "hours_other": "horas", "months_one": "mes", "months_other": "meses", "days_one": "día", "days_other": "días" },
+  "outboxValidity": {
+    "title": "Vigencia máxima de la cola de salida",
+    "help": "Lo que no sale dentro de su plazo no se manda más y queda como no enviado. Los códigos de ingreso, las invitaciones y los formularios por WhatsApp tienen su propio vencimiento.",
+    "confirmDescription": "Cambia cuánto espera la cola de salida antes de descartar un mensaje y cuánto se guardan los comentarios de las integraciones. Lo que ya salió no cambia.",
+    "unavailable": "Volvé a abrir Configuración para actualizar estas vigencias.",
+    "fields": {
+      "botAutoReplyMinutes": "Respuestas automáticas del bot",
+      "chatAndTemplatesHours": "Mensajes de chat y plantillas",
+      "broadcastsHours": "Difusiones",
+      "accountNoticesAndAlertsHours": "Avisos de cuenta y alertas",
+      "mandatoryLegalNoticesHours": "Avisos legales obligatorios de baja o cierre"
+    },
+    "fieldHelp": {
+      "botAutoReplyMinutes": "De {{min}} a {{max}} minutos. Lo que el bot contesta solo.",
+      "chatAndTemplatesHours": "De {{min}} a {{max}} horas. Si la ventana de 24 horas de Meta cierra antes, el mensaje vence con la ventana.",
+      "broadcastsHours": "De {{min}} a {{max}} horas, contadas desde la hora programada de salida.",
+      "accountNoticesAndAlertsHours": "De {{min}} a {{max}} horas. Los avisos de la cuenta y las alertas, por correo o por WhatsApp.",
+      "mandatoryLegalNoticesHours": "De {{min}} a {{max}} horas. Los que la ley obliga a mandar antes de dar de baja una cuenta o cerrar una organización."
+    }
+  },
   "preview": {
     "title": "Así llega",
     "label": "Así llega el correo de un código",
