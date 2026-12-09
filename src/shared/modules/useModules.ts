@@ -66,3 +66,11 @@ export function useModuleOrganizationSettings() {
   const { data: me } = useCurrentUser();
   return organizationSettingsParts(registry, me);
 }
+
+/** Las pestañas que el operador puede abrir por los permisos de cada módulo. */
+export function useModulePlatformOrganizationTabs() {
+  const registry = useModuleRegistry();
+  const { data: me } = useCurrentUser();
+  return me?.access === "platform" ? registry.flatMap((module) =>
+    (module.platformOrganizationTabs ?? []).flatMap((tab) => tab.guard(me) === "allowed" ? [{ ...tab, moduleId: module.id, me }] : [])) : [];
+}

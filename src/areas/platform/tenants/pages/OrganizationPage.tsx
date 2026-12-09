@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState, type ComponentType } from "react";
+import { Suspense, useState, type ComponentType } from "react";
 import { useTranslation } from "react-i18next";
 import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
 import { useParams } from "react-router";
@@ -23,8 +23,9 @@ import { StatusBadge } from "@/shared/ui/format/StatusBadge";
 import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
 import { NotFoundPage } from "@/shared/ui/NotFoundPage";
 import { Page, SublineSeparator } from "@/shared/ui/Page";
+import { FormSkeleton } from "@/shared/ui/FormSkeleton";
 import { homeOf } from "@/tenancy/access";
-import { useModuleHome } from "@/shared/modules/useModules";
+import { useModuleHome, useModulePlatformOrganizationTabs } from "@/shared/modules/useModules";
 import { fetchTenant, fetchTenantDomainsPage, tenantDomainsPageKey, fetchTenantFeatures, fetchTenantPublicPage, retryTenantProvisioning, tenantFeaturesQueryKey, tenantPublicPageQueryKey, tenantQueryKey, tenantsQueryRoot, type TenantAction } from "../api/tenants";
 import { organizationOwners, tenantStatusTones } from "../columns";
 import { OrganizationStateDialog, type OrganizationStateConfirmation } from "../components/OrganizationStateDialog";
@@ -47,6 +48,7 @@ function OrganizationDetail({ id }: { id: string }) {
   const { canPlatform } = usePermissions();
   const { phone } = useAppChrome();
   const moduleHome = useModuleHome("platform");
+  const moduleTabs = useModulePlatformOrganizationTabs();
   const format = useFormat();
   const client = useQueryClient();
   const canManage = canPlatform("platform.tenants.manage");
@@ -115,6 +117,12 @@ function OrganizationDetail({ id }: { id: string }) {
             onConflict={(domain) => setDomainWrites((previous) => { const next = new Map(previous); next.delete(domain); return next; })} /> },
         { value: "publicPage", label: t("platformTenants:publicPage.title"), hidden: !canManage,
           content: <OrganizationPublicPageTab organization={data} query={publicPage} write={publicPageWrite} onWrite={setPublicPageWrite} onConflict={() => setPublicPageWrite(undefined)} /> },
+        ...moduleTabs.map(({ value, labelKey, moduleId, Content, me }) => ({
+          value, label: t(labelKey),
+          content: <Suspense fallback={<FormSkeleton zones={1} />}>
+            <Content me={me} organization={data} feature={features.data?.find((feature) => feature.key === moduleId)} />
+          </Suspense>,
+        })),
       ] }} />
     {confirmation ? <OrganizationStateDialog confirmation={confirmation} onClose={(conflicted) => {
       if (conflicted) { setOwnWrites((previous) => { const next = new Map(previous); next.delete(confirmation.organization.id); return next; }); void invalidateNotifications(client); }

@@ -105,5 +105,11 @@
       "name": "Manage integrations",
       "description": "Create, rotate, and revoke integrations on request with a reason."
     }
+  },
+  "platform": {
+    "create": "Create on request",
+    "createTitle": "Create integration on request",
+    "description": "External systems use these credentials to access {{organization}} data via MCP. Every action requires a reason and is recorded in its history. Only the organization can read its agents' feedback.",
+    "moduleDisabled": "The Integrations module is off in {{organization}}. Its integrations cannot authenticate and you cannot create, rotate, or revoke them. Turn it on under Modules."
   }
 }

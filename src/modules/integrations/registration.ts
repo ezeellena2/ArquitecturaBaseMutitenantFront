@@ -8,6 +8,11 @@ export const integrationAccess: ModuleGuard = (me) => {
   return me.effectivePermissions.organization.includes("integrations.manage") ? "allowed" : "forbidden";
 };
 
+const PlatformTab = lazy(() => import("./pages/PlatformIntegrationTab").then((module) => ({ default: module.PlatformIntegrationTab })));
+const platformAccess: ModuleGuard = (me) => me.access === "platform"
+  && me.effectivePermissions.platform.some((permission) => permission === "platform.integrations.read" || permission === "platform.integrations.manage")
+  ? "allowed" : "forbidden";
+
 const SettingsSection = lazy(() => import("./pages/OrganizationIntegrationSettings").then((module) => ({ default: module.OrganizationIntegrationSettings })));
 const CreatePage = lazy(() => import("./pages/OrganizationIntegrationPages").then((module) => ({ default: module.IntegrationCreatePage })));
 const DetailPage = lazy(() => import("./pages/OrganizationIntegrationPages").then((module) => ({ default: module.IntegrationDetailPage })));
@@ -21,6 +26,7 @@ export const integrationsRegistration: ModuleRegistration = {
   },
   permissions: { organization: ["integrations.manage"], platform: ["platform.integrations.read", "platform.integrations.manage"] },
   organizationSettings: { guard: integrationAccess, Content: SettingsSection },
+  platformOrganizationTabs: [{ value: "integrations", labelKey: "integrations:title", guard: platformAccess, Content: PlatformTab }],
   routes: [
     { access: "business", path: newCredentialPath, guard: integrationAccess, Page: CreatePage },
     { access: "business", path: integrationDetailRoute, guard: integrationAccess, Page: DetailPage },

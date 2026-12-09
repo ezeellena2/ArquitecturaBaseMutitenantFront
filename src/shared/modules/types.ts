@@ -146,6 +146,20 @@ export interface ModuleNotificationKind {
   /** El texto del aviso con sus `params`, en el idioma de quien mira, y su tono. Adónde lleva lo dice el `link` del aviso. */
   describe: (item: NotificationItem, t: TFunction) => { text: string; tone: NotificationTone };
 }
+/** Una pestaña del detalle de la organización, con la lectura y los permisos propios del módulo. */
+export interface ModulePlatformOrganizationTab {
+  value: string;
+  labelKey: string;
+  guard: ModuleGuard;
+  Content: ComponentType<ModulePlatformOrganizationTabProps>;
+}
+
+export interface ModulePlatformOrganizationTabProps {
+  me: MeResponse;
+  organization: PlatformTenantDetailResponse;
+  feature?: PlatformFeatureResponse;
+}
+
 export interface ModuleRegistration {
   id: string;
   /** Textos propios, también enums aportados al namespace compartido: por idioma y namespace, un cargador con `import()`
@@ -176,6 +190,7 @@ export interface ModuleRegistration {
   platformSettings?: readonly ModulePlatformSettingsPart[];
   /** Una zona de Configuración de la organización, visible por su propio permiso. */
   organizationSettings?: { guard: ModuleGuard; Content: ComponentType<ModuleContentProps> };
+  platformOrganizationTabs?: readonly ModulePlatformOrganizationTab[];
   /** Los adaptadores de las acciones del asistente que se confirman en sus pantallas (ADR 0068): los lee `app/assistantActionComposition.ts`. */
   assistantActions?: readonly AssistantActionAdapter[];
 }

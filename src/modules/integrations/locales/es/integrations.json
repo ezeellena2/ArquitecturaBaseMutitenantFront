@@ -105,5 +105,11 @@
       "name": "Administrar integraciones",
       "description": "Crear, rotar y dar de baja integraciones a pedido con un motivo."
     }
+  },
+  "platform": {
+    "create": "Crear a pedido",
+    "createTitle": "Crear integración a pedido",
+    "description": "Los sistemas externos usan estas credenciales para acceder a los datos de {{organization}} por MCP. Cada acción pide un motivo y queda en su historial. Solo la organización puede leer los comentarios de sus agentes.",
+    "moduleDisabled": "El módulo Integraciones está apagado en {{organization}}. Sus integraciones no autentican y no se pueden crear, rotar ni dar de baja. Prendelo en Módulos."
   }
 }
