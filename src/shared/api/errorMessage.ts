@@ -88,6 +88,7 @@ export function apiErrorMessage(error: unknown, t: TFunction): string {
   if (error instanceof ApiError) {
     if (error.isNetworkError) return t("errors:network");
     if (error.code === "Security.RateLimit.Exceeded") return t("errors:rateLimitExceeded");
+    if (error.code === "Outbox.Delivery.Expired") return t("errors:Outbox.Delivery.Expired");
     if (error.status >= 500) return t("errors:server");
     if (error.detail) return error.detail;
     if (error.status === 429) return t("errors:rateLimited");

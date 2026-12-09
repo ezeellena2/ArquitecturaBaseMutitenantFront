@@ -13,11 +13,16 @@ import { mountSettings, platformSettings, settingsHandlers } from "./settingsTes
 
 const operator: MeResponse = { ...platformOperator, moduleCapabilities: [{ key: "assistant", available: true, canConfigure: true, canReadUsage: false }] };
 let sent: unknown[] = [];
+let sentKeys: Array<string | null> = [];
 beforeEach(async () => {
   await configureI18n(referenceDataFixture().cultures); await changeCulture("es-AR");
-  sent = []; settingsHandlers();
+  sent = []; sentKeys = []; settingsHandlers();
   server.use(http.get("/api/platform/settings", () => HttpResponse.json(platformSettingsFixture)),
-    http.put("/api/platform/assistant/settings", async ({ request }) => { sent.push(await request.json()); return HttpResponse.json({ version: 21 }); }));
+    http.put("/api/platform/assistant/settings", async ({ request }) => {
+      sentKeys.push(request.headers.get("Idempotency-Key"));
+      sent.push(await request.json());
+      return HttpResponse.json({ version: 21 });
+    }));
 });
 const field = () => within(screen.getByRole("region", { name: "Privacidad y retención" })).getByRole("textbox", { name: "Conversaciones del Inicio" });
 
@@ -76,5 +81,87 @@ describe("Configuración de Plataforma: las conversaciones del Inicio", { timeou
     await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
     await waitFor(() => expect(sent).toHaveLength(1));
     expect(sent[0]).toMatchObject({ monthlyPersonalBudget: { amount: 120, currency: "USD" }, retentionDays: 21, keyAction: "keep", version: customSettings.version });
+  });
+
+  it("conserva la misma Idempotency-Key ante reintentos de red o 5xx y la renueva tras éxito o cambio de valor (KAN-459)", async () => {
+    let attempt = 0;
+    server.use(http.put("/api/platform/assistant/settings", async ({ request }) => {
+      attempt++;
+      sentKeys.push(request.headers.get("Idempotency-Key"));
+      sent.push(await request.json());
+      if (attempt === 1) return HttpResponse.error();
+      if (attempt === 2) {
+        return HttpResponse.json(
+          { type: "about:blank", title: "Error", status: 503, code: "General.Unexpected", traceId: "tr-503" },
+          { status: 503, headers: { "Content-Type": "application/problem+json" } },
+        );
+      }
+      if (attempt === 4) {
+        return HttpResponse.json(
+          { type: "about:blank", title: "Invalid", status: 400, code: "General.Validation", traceId: "tr-400", errors: { retentionDays: ["Fuera de rango."] } },
+          { status: 400, headers: { "Content-Type": "application/problem+json" } },
+        );
+      }
+      return HttpResponse.json({ version: 21 + attempt });
+    }));
+
+    const { user } = mountSettings(operator, "/plataforma/configuracion");
+    await waitFor(() => expect(field()).toHaveValue("30"));
+
+    // Intento 1 (falla de red), intento 2 (503) e intento 3 (200 OK) con el mismo valor 15: misma Idempotency-Key.
+    fireEvent.change(field(), { target: { value: "15" } }); fireEvent.blur(field());
+    const saveButton = () => screen.getByRole("button", { name: "Guardar cambios" });
+    await user.click(saveButton());
+    await waitFor(() => expect(sentKeys).toHaveLength(1));
+    await waitFor(() => expect(saveButton()).toBeEnabled());
+
+    await user.click(saveButton());
+    await waitFor(() => expect(sentKeys).toHaveLength(2));
+    expect(sentKeys[1]).toBe(sentKeys[0]);
+    await waitFor(() => expect(saveButton()).toBeEnabled());
+
+    await user.click(saveButton());
+    await waitFor(() => expect(sentKeys).toHaveLength(3));
+    expect(sentKeys[2]).toBe(sentKeys[0]);
+    await waitFor(() => expect(saveButton()).toBeDisabled());
+
+    // Tras el 200 OK, una nueva edición usa otra clave; un 400 definitivo también la rota para el intento siguiente.
+    fireEvent.change(field(), { target: { value: "12" } }); fireEvent.blur(field());
+    await user.click(saveButton());
+    await waitFor(() => expect(sentKeys).toHaveLength(4));
+    expect(sentKeys[3]).not.toBe(sentKeys[0]);
+    expect(await screen.findByText("Fuera de rango.")).toBeInTheDocument();
+
+    fireEvent.change(field(), { target: { value: "10" } }); fireEvent.blur(field());
+    await user.click(saveButton());
+    await waitFor(() => expect(sentKeys).toHaveLength(5));
+    expect(sentKeys[4]).not.toBe(sentKeys[3]);
+  });
+
+  it("renueva la Idempotency-Key si cambia el valor después de una falla transitoria (KAN-459)", async () => {
+    let failNext = true;
+    server.use(http.put("/api/platform/assistant/settings", async ({ request }) => {
+      sentKeys.push(request.headers.get("Idempotency-Key"));
+      sent.push(await request.json());
+      if (failNext) {
+        failNext = false;
+        return HttpResponse.error();
+      }
+      return HttpResponse.json({ version: 22 });
+    }));
+
+    const { user } = mountSettings(operator, "/plataforma/configuracion");
+    await waitFor(() => expect(field()).toHaveValue("30"));
+
+    fireEvent.change(field(), { target: { value: "14" } }); fireEvent.blur(field());
+    const saveButton = () => screen.getByRole("button", { name: "Guardar cambios" });
+    await user.click(saveButton());
+    await waitFor(() => expect(sentKeys).toHaveLength(1));
+    await waitFor(() => expect(saveButton()).toBeEnabled());
+
+    fireEvent.change(field(), { target: { value: "18" } }); fireEvent.blur(field());
+    await user.click(saveButton());
+    await waitFor(() => expect(sentKeys).toHaveLength(2));
+    expect(sentKeys[1]).not.toBe(sentKeys[0]);
   });
 });

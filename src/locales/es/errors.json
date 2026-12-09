@@ -42,5 +42,10 @@
     "description": "Se pierde lo que cambiaste acá.",
     "leave": "Salir sin guardar",
     "continueEditing": "Seguir editando"
+  },
+  "Outbox": {
+    "Delivery": {
+      "Expired": "Venció antes de poder enviarse."
+    }
   }
 }

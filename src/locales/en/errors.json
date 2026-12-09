@@ -42,5 +42,10 @@
     "description": "You'll lose the changes you made here.",
     "leave": "Leave without saving",
     "continueEditing": "Keep editing"
+  },
+  "Outbox": {
+    "Delivery": {
+      "Expired": "Expired before it could be sent."
+    }
   }
 }
