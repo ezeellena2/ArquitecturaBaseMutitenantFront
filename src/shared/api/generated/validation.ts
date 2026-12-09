@@ -461,6 +461,18 @@ export const validationConstraints = {
       "maxLength": 40
     }
   },
+  "CreateIntegrationCredentialHttpRequest": {
+    "expiresInDays": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "CreatePlatformIntegrationCredentialHttpRequest": {
+    "expiresInDays": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "CreatePlatformTenantHttpRequest": {
     "name": {
       "maxLength": 120
@@ -1843,6 +1855,78 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "PagedResultOfIntegrationCompanyOption": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfIntegrationCredentialRow": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfIntegrationFeedbackRow": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfIntegrationRoleOption": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "PagedResultOfOrganizationAuditActorResponse": {
     "page": {
       "minimum": -2147483648,
@@ -2440,6 +2524,10 @@ export const validationConstraints = {
     "closedInvitationRetentionDays": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    },
+    "integrationFeedbackRetentionDays": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "PlatformTenantDetailResponse": {
@@ -2634,6 +2722,18 @@ export const validationConstraints = {
       "maximum": 2147483647
     },
     "company": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "RotateIntegrationCredentialHttpRequest": {
+    "expiresInDays": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "RotatePlatformIntegrationCredentialHttpRequest": {
+    "expiresInDays": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }
@@ -2863,6 +2963,10 @@ export const validationConstraints = {
     },
     "senderName": {
       "maxLength": 60
+    },
+    "integrationFeedbackRetentionDays": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "UpdatePlatformWhatsAppBotHttpRequest": {
@@ -3857,6 +3961,22 @@ export const schemaEnums = {
     "Published",
     "Draft",
     "Blocked"
+  ],
+  "IntegrationCredentialCreatorKind": [
+    "user",
+    "platformOperator"
+  ],
+  "IntegrationCredentialStatus": [
+    "active",
+    "expired",
+    "revoked"
+  ],
+  "IntegrationFeedbackKind": [
+    "missing",
+    "unexpected",
+    "error",
+    "unclear",
+    "other"
   ],
   "InvitationDeliveryStatus": [
     "Pending",
