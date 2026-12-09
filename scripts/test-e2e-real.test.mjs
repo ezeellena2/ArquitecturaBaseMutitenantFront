@@ -22,6 +22,7 @@ import { runRespuestasRealE2E } from "./test-e2e-real-respuestas.mjs";
 import { runDatosPersonasRealE2E } from "./test-e2e-real-datos-personas.mjs";
 import { runCicloDeVidaRealE2E } from "./test-e2e-real-ciclo-de-vida.mjs";
 import { runReportesRealE2E } from "./test-e2e-real-reportes.mjs";
+import { runMcpRealE2E } from "./e2e/mcp.mjs";
 import { acceptAssistantNoticeFromHome } from "./assistant-real-ui.mjs";
 import { completeOperatorFactor } from "./platform-factor-real.mjs";
 import { etapa9Cases } from "./test-e2e-real-e9.mjs";
@@ -2737,6 +2738,10 @@ test("Ciclo de vida de la E17 en 1440: dar de baja con un envío abierto y respo
 // canal de prueba de WhatsApp para que haya un chat. La corrida con un modelo real va a mano, con el visto bueno del usuario.
 test("Reportes del asistente en 1440: la Dueña pide los chats por equipo y descarga el Excel y el CSV, una persona sin las bandejas no los tiene en su catálogo y la otra organización recibe 404", { timeout: 1_200_000 }, async () => {
   await runReportesRealE2E({ build: false });
+});
+
+test("MCP KAN-341 con SDK oficial, rotación, baja y aislamiento", { timeout: 1_200_000 }, async () => {
+  await runMcpRealE2E({ build: false });
 });
 
 test("WhatsApp real en 1440 y 390: OTP, recuperación humana, enlaces y baja", { timeout: 1_920_000 }, async (t) => {

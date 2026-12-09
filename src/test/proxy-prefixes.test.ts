@@ -16,7 +16,7 @@ describe("backend proxy prefixes", () => {
     const development = backendProxy("development");
     const production = backendProxy("production");
 
-    for (const prefix of ["/api", "/account", "/connect", "/health", "/alive", "/ops"]) {
+    for (const prefix of ["/api", "/account", "/connect", "/health", "/alive", "/ops", "/mcp"]) {
       expect(development).toHaveProperty(prefix);
       expect(production).toHaveProperty(prefix);
     }

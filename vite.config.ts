@@ -21,6 +21,7 @@ export function backendProxy(mode: string) {
     "/signin-google": backend,
     "/.well-known": backend,
     "/webhooks": backend,
+    "/mcp": backend,
     "/health": backend,
     "/alive": backend,
     "/ops": backend,
