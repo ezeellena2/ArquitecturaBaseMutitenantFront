@@ -10794,10 +10794,10 @@
                   "platform.legal.manage",
                   "platform.operators.manage",
                   "platform.audit.read",
+                  "platform.settings.read",
                   "platform.settings.manage",
                   "platform.integrations.manage",
-                  "platform.integrations.read",
-                  "platform.settings.read"
+                  "platform.integrations.read"
                 ],
                 "organization": [],
                 "companies": {}
@@ -11085,10 +11085,10 @@
                   "platform.legal.manage",
                   "platform.operators.manage",
                   "platform.audit.read",
+                  "platform.settings.read",
                   "platform.settings.manage",
                   "platform.integrations.manage",
-                  "platform.integrations.read",
-                  "platform.settings.read"
+                  "platform.integrations.read"
                 ],
                 "organization": [],
                 "companies": {}
@@ -11376,10 +11376,10 @@
                   "platform.legal.manage",
                   "platform.operators.manage",
                   "platform.audit.read",
+                  "platform.settings.read",
                   "platform.settings.manage",
                   "platform.integrations.manage",
-                  "platform.integrations.read",
-                  "platform.settings.read"
+                  "platform.integrations.read"
                 ],
                 "organization": [],
                 "companies": {}
@@ -11674,10 +11674,10 @@
                   "platform.legal.manage",
                   "platform.operators.manage",
                   "platform.audit.read",
+                  "platform.settings.read",
                   "platform.settings.manage",
                   "platform.integrations.manage",
-                  "platform.integrations.read",
-                  "platform.settings.read"
+                  "platform.integrations.read"
                 ],
                 "organization": [],
                 "companies": {}
@@ -11971,10 +11971,10 @@
                   "platform.legal.manage",
                   "platform.operators.manage",
                   "platform.audit.read",
+                  "platform.settings.read",
                   "platform.settings.manage",
                   "platform.integrations.manage",
-                  "platform.integrations.read",
-                  "platform.settings.read"
+                  "platform.integrations.read"
                 ],
                 "organization": [],
                 "companies": {}
@@ -12268,10 +12268,10 @@
                   "platform.legal.manage",
                   "platform.operators.manage",
                   "platform.audit.read",
+                  "platform.settings.read",
                   "platform.settings.manage",
                   "platform.integrations.manage",
-                  "platform.integrations.read",
-                  "platform.settings.read"
+                  "platform.integrations.read"
                 ],
                 "organization": [],
                 "companies": {}
@@ -12642,10 +12642,10 @@
                   "platform.legal.manage",
                   "platform.operators.manage",
                   "platform.audit.read",
+                  "platform.settings.read",
                   "platform.settings.manage",
                   "platform.integrations.manage",
-                  "platform.integrations.read",
-                  "platform.settings.read"
+                  "platform.integrations.read"
                 ],
                 "organization": [],
                 "companies": {}
@@ -13015,10 +13015,10 @@
                   "platform.legal.manage",
                   "platform.operators.manage",
                   "platform.audit.read",
+                  "platform.settings.read",
                   "platform.settings.manage",
                   "platform.integrations.manage",
-                  "platform.integrations.read",
-                  "platform.settings.read"
+                  "platform.integrations.read"
                 ],
                 "organization": [],
                 "companies": {}
@@ -13388,10 +13388,10 @@
                   "platform.legal.manage",
                   "platform.operators.manage",
                   "platform.audit.read",
+                  "platform.settings.read",
                   "platform.settings.manage",
                   "platform.integrations.manage",
-                  "platform.integrations.read",
-                  "platform.settings.read"
+                  "platform.integrations.read"
                 ],
                 "organization": [],
                 "companies": {}
@@ -13692,10 +13692,10 @@
                   "platform.legal.manage",
                   "platform.operators.manage",
                   "platform.audit.read",
+                  "platform.settings.read",
                   "platform.settings.manage",
                   "platform.integrations.manage",
-                  "platform.integrations.read",
-                  "platform.settings.read"
+                  "platform.integrations.read"
                 ],
                 "organization": [],
                 "companies": {}
@@ -13995,10 +13995,10 @@
                   "platform.legal.manage",
                   "platform.operators.manage",
                   "platform.audit.read",
+                  "platform.settings.read",
                   "platform.settings.manage",
                   "platform.integrations.manage",
-                  "platform.integrations.read",
-                  "platform.settings.read"
+                  "platform.integrations.read"
                 ],
                 "organization": [],
                 "companies": {}
@@ -14298,10 +14298,10 @@
                   "platform.legal.manage",
                   "platform.operators.manage",
                   "platform.audit.read",
+                  "platform.settings.read",
                   "platform.settings.manage",
                   "platform.integrations.manage",
-                  "platform.integrations.read",
-                  "platform.settings.read"
+                  "platform.integrations.read"
                 ],
                 "organization": [],
                 "companies": {}
@@ -14602,10 +14602,10 @@
                   "platform.legal.manage",
                   "platform.operators.manage",
                   "platform.audit.read",
+                  "platform.settings.read",
                   "platform.settings.manage",
                   "platform.integrations.manage",
-                  "platform.integrations.read",
-                  "platform.settings.read"
+                  "platform.integrations.read"
                 ],
                 "organization": [],
                 "companies": {}
@@ -14905,10 +14905,10 @@
                   "platform.legal.manage",
                   "platform.operators.manage",
                   "platform.audit.read",
+                  "platform.settings.read",
                   "platform.settings.manage",
                   "platform.integrations.manage",
-                  "platform.integrations.read",
-                  "platform.settings.read"
+                  "platform.integrations.read"
                 ],
                 "organization": [],
                 "companies": {}
@@ -15208,10 +15208,10 @@
                   "platform.legal.manage",
                   "platform.operators.manage",
                   "platform.audit.read",
+                  "platform.settings.read",
                   "platform.settings.manage",
                   "platform.integrations.manage",
-                  "platform.integrations.read",
-                  "platform.settings.read"
+                  "platform.integrations.read"
                 ],
                 "organization": [],
                 "companies": {}
@@ -15500,10 +15500,10 @@
                   "platform.legal.manage",
                   "platform.operators.manage",
                   "platform.audit.read",
+                  "platform.settings.read",
                   "platform.settings.manage",
                   "platform.integrations.manage",
-                  "platform.integrations.read",
-                  "platform.settings.read"
+                  "platform.integrations.read"
                 ],
                 "organization": [],
                 "companies": {}
@@ -15791,10 +15791,10 @@
                   "platform.legal.manage",
                   "platform.operators.manage",
                   "platform.audit.read",
+                  "platform.settings.read",
                   "platform.settings.manage",
                   "platform.integrations.manage",
-                  "platform.integrations.read",
-                  "platform.settings.read"
+                  "platform.integrations.read"
                 ],
                 "organization": [],
                 "companies": {}
@@ -16082,10 +16082,10 @@
                   "platform.legal.manage",
                   "platform.operators.manage",
                   "platform.audit.read",
+                  "platform.settings.read",
                   "platform.settings.manage",
                   "platform.integrations.manage",
-                  "platform.integrations.read",
-                  "platform.settings.read"
+                  "platform.integrations.read"
                 ],
                 "organization": [],
                 "companies": {}
@@ -16373,10 +16373,10 @@
                   "platform.legal.manage",
                   "platform.operators.manage",
                   "platform.audit.read",
+                  "platform.settings.read",
                   "platform.settings.manage",
                   "platform.integrations.manage",
-                  "platform.integrations.read",
-                  "platform.settings.read"
+                  "platform.integrations.read"
                 ],
                 "organization": [],
                 "companies": {}
@@ -16664,10 +16664,10 @@
                   "platform.legal.manage",
                   "platform.operators.manage",
                   "platform.audit.read",
+                  "platform.settings.read",
                   "platform.settings.manage",
                   "platform.integrations.manage",
-                  "platform.integrations.read",
-                  "platform.settings.read"
+                  "platform.integrations.read"
                 ],
                 "organization": [],
                 "companies": {}
@@ -16955,10 +16955,10 @@
                   "platform.legal.manage",
                   "platform.operators.manage",
                   "platform.audit.read",
+                  "platform.settings.read",
                   "platform.settings.manage",
                   "platform.integrations.manage",
-                  "platform.integrations.read",
-                  "platform.settings.read"
+                  "platform.integrations.read"
                 ],
                 "organization": [],
                 "companies": {}
@@ -17932,10 +17932,10 @@
                   "platform.legal.manage",
                   "platform.operators.manage",
                   "platform.audit.read",
+                  "platform.settings.read",
                   "platform.settings.manage",
                   "platform.integrations.manage",
-                  "platform.integrations.read",
-                  "platform.settings.read"
+                  "platform.integrations.read"
                 ],
                 "organization": [],
                 "companies": {}
@@ -18225,10 +18225,10 @@
                   "platform.legal.manage",
                   "platform.operators.manage",
                   "platform.audit.read",
+                  "platform.settings.read",
                   "platform.settings.manage",
                   "platform.integrations.manage",
-                  "platform.integrations.read",
-                  "platform.settings.read"
+                  "platform.integrations.read"
                 ],
                 "organization": [],
                 "companies": {}
@@ -18518,10 +18518,10 @@
                   "platform.legal.manage",
                   "platform.operators.manage",
                   "platform.audit.read",
+                  "platform.settings.read",
                   "platform.settings.manage",
                   "platform.integrations.manage",
-                  "platform.integrations.read",
-                  "platform.settings.read"
+                  "platform.integrations.read"
                 ],
                 "organization": [],
                 "companies": {}
@@ -18640,6 +18640,13 @@
               "loginCodeRetentionDays": 30,
               "closedInvitationRetentionDays": 30,
               "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
               "appName": "ArquitecturaBase",
               "senderName": "ArquitecturaBase",
               "emailLogoUrl": null,
@@ -18746,10 +18753,10 @@
                   "platform.legal.manage",
                   "platform.operators.manage",
                   "platform.audit.read",
+                  "platform.settings.read",
                   "platform.settings.manage",
                   "platform.integrations.manage",
-                  "platform.integrations.read",
-                  "platform.settings.read"
+                  "platform.integrations.read"
                 ],
                 "organization": [],
                 "companies": {}
@@ -18868,6 +18875,13 @@
               "loginCodeRetentionDays": 30,
               "closedInvitationRetentionDays": 30,
               "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
               "appName": "ArquitecturaBase",
               "senderName": "ArquitecturaBase",
               "emailLogoUrl": null,
@@ -18974,10 +18988,10 @@
                   "platform.legal.manage",
                   "platform.operators.manage",
                   "platform.audit.read",
+                  "platform.settings.read",
                   "platform.settings.manage",
                   "platform.integrations.manage",
-                  "platform.integrations.read",
-                  "platform.settings.read"
+                  "platform.integrations.read"
                 ],
                 "organization": [],
                 "companies": {}
@@ -19096,6 +19110,13 @@
               "loginCodeRetentionDays": 30,
               "closedInvitationRetentionDays": 30,
               "integrationFeedbackRetentionDays": 90,
+              "outboxValidity": {
+                "botAutoReplyMinutes": 15,
+                "chatAndTemplatesHours": 24,
+                "broadcastsHours": 24,
+                "accountNoticesAndAlertsHours": 24,
+                "mandatoryLegalNoticesHours": 72
+              },
               "appName": "ArquitecturaBase",
               "senderName": "ArquitecturaBase",
               "emailLogoUrl": null,
@@ -19202,10 +19223,10 @@
                   "platform.legal.manage",
                   "platform.operators.manage",
                   "platform.audit.read",
+                  "platform.settings.read",
                   "platform.settings.manage",
                   "platform.integrations.manage",
-                  "platform.integrations.read",
-                  "platform.settings.read"
+                  "platform.integrations.read"
                 ],
                 "organization": [],
                 "companies": {}
