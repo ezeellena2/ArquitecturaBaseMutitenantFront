@@ -218,6 +218,9 @@ export async function runMcpRealE2E({ build = false } = {}) {
     await api(page, `/api/roles/${created.id}`, 404);
 
     const detail = `El agente no encontró su filtro de prueba ${tag}`;
+    assert.ok(!listed.includes("form_catalogs_v1"), "La credencial no puede usar el catálogo de Formularios.");
+    await call(client, "submit_feedback_v1", { kind: "missing", tool: "form_catalogs_v1", detail }, "Validation.Failed");
+    await call(client, "submit_feedback_v1", { kind: "missing", tool: "org_users_v1", detail: "" }, "Validation.Failed");
     assert.equal((await call(client, "submit_feedback_v1", { kind: "missing", tool: "org_users_v1", detail })).received, true);
     await page.getByRole("link", { name, exact: true }).click();
     await page.getByRole("heading", { name: "Comentarios del agente", exact: true }).waitFor();
