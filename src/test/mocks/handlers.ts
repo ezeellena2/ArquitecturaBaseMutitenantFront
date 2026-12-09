@@ -1,6 +1,7 @@
 import { http, HttpResponse, type RequestHandler } from "msw";
 import type { ReferenceData } from "@/shared/referenceData/referenceData";
 import type { MeResponse } from "@/shared/api/types";
+import { liveNoticePaths } from "./liveNotices.ts";
 import { platformPermissionsFixture } from "./platformPermissions.ts";
 import { platformWhatsAppSettingsFixture } from "./platformSettings.ts";
 
@@ -58,8 +59,7 @@ export function referenceDataFixture(culture = "es-AR"): ReferenceData {
 }
 
 export const handlers: RequestHandler[] = [
-  http.get("/api/live-notices", () => new HttpResponse(null, { status: 204 })),
-  http.get("/api/platform/live-notices", () => new HttpResponse(null, { status: 204 })),
+  ...liveNoticePaths.map((pathname) => http.get(pathname, () => new HttpResponse(null, { status: 204 }))),
   // La portada anónima consulta el directorio; cada test con empresas reemplaza esta proyección vacía.
   http.get("/api/directory", () => HttpResponse.json({ items: [], page: 1, pageSize: 10, totalCount: 0, totalPages: 0, hasPrevious: false, hasNext: false })),
   http.get("/api/home", () => HttpResponse.json({ organization: null, companies: [], pending: [] })),

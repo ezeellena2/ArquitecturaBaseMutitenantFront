@@ -11,6 +11,7 @@ import { AppProviders } from "@/app/providers";
 import { routes } from "@/app/routes";
 import { createQueryClient } from "@/shared/api/queryClient";
 import { fixtureAuth } from "./mocks/authContext";
+import { isLiveNoticeRead } from "./mocks/liveNotices";
 import { server } from "./mocks/server";
 import { asPhone } from "./utils/phone";
 import type { GalleryApp } from "./gallery";
@@ -43,9 +44,8 @@ function mount(app: GalleryApp) {
       && (!item.afterResponse || completed.has(`${item.afterResponse.method} ${item.afterResponse.path}`))
       && Object.entries(item.query ?? {}).every(([key, value]) => url.searchParams.get(key) === value));
     if (!response) {
-      // Como el arnés: el catálogo de referencia, los métodos de ingreso y la campana sin avisos los sirve el fixture común
-      // si el caso no los pisa.
-      if (url.pathname === "/api/reference-data" || url.pathname === "/api/auth/methods"
+      // Las lecturas comunes del layout pasan al fixture general si el caso no define su respuesta.
+      if (isLiveNoticeRead(request.method, url.pathname) || url.pathname === "/api/reference-data" || url.pathname === "/api/auth/methods"
         || (url.pathname === "/api/notifications" && request.method === "GET")) return undefined;
       missing.push(`${request.method} ${url.pathname}${url.search}`);
       return HttpResponse.json({ code: "Capture.UnmockedRoute" }, { status: 501 });

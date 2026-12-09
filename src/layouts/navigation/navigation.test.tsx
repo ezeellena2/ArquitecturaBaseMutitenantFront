@@ -15,6 +15,7 @@ import type { NavigationConfig } from "./types";
 
 const session = vi.hoisted(() => ({ features: [] as string[] }));
 
+vi.mock("@/auth/useLiveNotices", () => ({ useLiveNotices: vi.fn() }));
 vi.mock("@/tenancy/AccessMenu", () => ({ AccessMenu: () => <button type="button">{"Cuenta"}</button> }));
 vi.mock("@/auth/useCurrentUser", () => ({ useCurrentUser: () => ({ data: {
   displayName: "Ana", email: "ana@example.com", activeTenantId: "empresa-a",

@@ -17,6 +17,7 @@ import { composeNavigation } from "./useNavigation";
 const viewport = vi.hoisted(() => ({ mobile: false }));
 vi.mock("@/shared/hooks/useMediaQuery", () => ({ useMediaQuery: () => viewport.mobile }));
 vi.mock("@/auth/useCurrentUser", () => ({ useCurrentUser: () => ({ data: businessE6Admin }) }));
+vi.mock("@/auth/useLiveNotices", () => ({ useLiveNotices: vi.fn() }));
 vi.mock("@/tenancy/AccessMenu", () => ({ AccessMenu: () => <button type="button">{"Cuenta"}</button> }));
 // La cantidad sale de NumberText, que espera el catálogo: acá basta el número tal cual.
 vi.mock("@/shared/ui/format/NumberText", () => ({ NumberText: ({ value }: { value: number }) => <>{String(value)}</> }));

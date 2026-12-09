@@ -8,6 +8,7 @@ import { visualOperator } from "@/test/mocks/currentUsers";
 import { PlatformLayout } from "./PlatformLayout";
 
 vi.mock("@/auth/useCurrentUser", () => ({ useCurrentUser: () => ({ data: visualOperator }) }));
+vi.mock("@/auth/useLiveNotices", () => ({ useLiveNotices: vi.fn() }));
 vi.mock("@/tenancy/AccessMenu", () => ({ AccessMenu: () => <button type="button">{"Cuenta"}</button> }));
 
 beforeAll(async () => { await configureI18n([{ code: "es-AR", languageCode: "es", fallbackCulture: null, isEnabled: true, isDefault: true }]); });

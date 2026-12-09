@@ -5,6 +5,7 @@ import { existsSync, lstatSync, mkdirSync, readFileSync, statSync, writeFileSync
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { isLiveNoticeRead } from "../src/test/mocks/liveNotices.ts";
 import { startAssistantOpenStream } from "./assistant-open-stream.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const canvas = path.join(root, "docs/design/lienzo");
@@ -233,6 +234,10 @@ export async function installApiMocks(context, responses = [], userFixture, open
     // en sus respuestas.
     if (requestPath === "/api/notifications" && request.method() === "GET") {
       await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ items: [], unread: 0 }) });
+      return;
+    }
+    if (isLiveNoticeRead(request.method(), requestPath)) {
+      await route.fulfill({ status: 204 });
       return;
     }
     await route.fulfill({

@@ -10,6 +10,7 @@ import { routes } from "@/app/routes";
 import { createQueryClient } from "@/shared/api/queryClient";
 import { decodeAssistantStream } from "@/modules/assistant/api/stream";
 import { fixtureAuth } from "@/test/mocks/authContext";
+import { isLiveNoticeRead } from "@/test/mocks/liveNotices";
 import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
 import { galleryImage, galleryPdf, galleryPdfTooLarge, galleryUploadBytes } from "@/modules/assistant/test/galleryUploadFiles";
@@ -38,6 +39,7 @@ function mount(app: GalleryApp) {
     const url = new URL(request.url); calls.push(`${request.method} ${url.pathname}`);
     const response = app.responses.find((item) => item.method === request.method && item.path === url.pathname && (!item.afterResponse || completed.has(`${item.afterResponse.method} ${item.afterResponse.path}`))
       && Object.entries(item.query ?? {}).every(([key, value]) => url.searchParams.get(key) === value));
+    if (!response && isLiveNoticeRead(request.method, url.pathname)) return undefined;
     if (!response) throw new Error(`Fixture sin ruta ${request.method} ${url.pathname}`);
     if (response.openStream) {
       ownStreams.add(requestId);

@@ -5,7 +5,7 @@ import path from "node:path";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { at320, galleryApp, galleryCase } from "../src/test/gallery.ts";
-import { appContextOptions, boardViewport, sideScroll, validateManifest, viewports } from "./capturar-etapa.mjs";
+import { appContextOptions, boardViewport, installApiMocks, sideScroll, validateManifest, viewports } from "./capturar-etapa.mjs";
 
 // Un lienzo de prueba con un tablero de la compu y uno del teléfono, cada uno con su `$preview`, como los del lienzo.
 function canvasWith(boards) {
@@ -18,6 +18,34 @@ function canvasWith(boards) {
 }
 const app = galleryApp("visual-owner", "/org/whatsapp/bot", [], { readySelector: "[role=dialog]", readyText: "Editar opción 1", now: "2026-11-08T12:00:00Z" });
 const manifest = (...cases) => ({ version: 1, stage: "12", issuer: "http://localtest.me:5192", evidence: "prueba", cases, pending: [] });
+
+test("la captura cierra los streams SSE de fondo y conserva las respuestas del caso y los errores de rutas faltantes", async () => {
+  let resolveRoute;
+  const context = { route: async (_pattern, handler) => { resolveRoute = handler; } };
+  const configuredPath = "/api/live-notices";
+  const event = "event: resync\ndata: {}\n\n";
+  const responses = [{ path: configuredPath, method: "GET", status: 200, query: { fixture: "live" },
+    rawBody: event, contentType: "text/event-stream" }];
+  const dispose = await installApiMocks(context, responses);
+  const request = async (apiPath, method = "GET") => {
+    let result;
+    await resolveRoute({
+      request: () => ({ url: () => `http://localtest.me:5192${apiPath}`, method: () => method }),
+      fulfill: async (response) => { result = response; },
+    });
+    return result;
+  };
+
+  try {
+    assert.deepEqual(await request(configuredPath), { status: 204 });
+    assert.deepEqual(await request("/api/platform/live-notices"), { status: 204 });
+    const configured = await request(`${configuredPath}?fixture=live`);
+    assert.equal(configured.status, 200);
+    assert.equal(configured.body, event);
+    assert.equal((await request(configuredPath, "POST")).status, 501);
+    assert.equal((await request("/api/unknown")).status, 501);
+  } finally { dispose(); }
+});
 
 test("un caso del teléfono pasa a 320 con sus datos y pasos, y se compara con el tablero de 390", () => {
   const canvas = canvasWith({ "M-Prueba-Editar": { width: 390, height: 844 }, "Prueba-Editar": { width: 1440, height: 900 } });

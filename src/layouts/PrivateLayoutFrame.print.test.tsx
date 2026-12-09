@@ -9,6 +9,7 @@ import { businessNavigation } from "./navigation/business";
 import { PrivateLayoutFrame } from "./PrivateLayoutFrame";
 
 vi.mock("@/auth/useCurrentUser", () => ({ useCurrentUser: () => ({ data: { displayName: "Ana", email: "ana@example.com", activeTenantId: "empresa-a", organizations: [{ id: "empresa-a", name: "Empresa A" }], features: [], effectivePermissions: { platform: [], organization: [], companies: {} } } }) }));
+vi.mock("@/auth/useLiveNotices", () => ({ useLiveNotices: vi.fn() }));
 vi.mock("@/tenancy/AccessMenu", () => ({ AccessMenu: () => <button type="button">{"Cuenta"}</button> }));
 
 beforeAll(async () => {
