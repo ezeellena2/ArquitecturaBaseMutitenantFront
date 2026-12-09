@@ -68,4 +68,3 @@ export function useIntegrationCredentialEditor({ credential, scope, onSaved, onS
   return { form, submit, pending, failure, resetTo, clearFailure: () => setFailure(undefined),
     errorMessage: (error: unknown) => error === undefined ? null : apiErrorMessage(error, t) };
 }
-

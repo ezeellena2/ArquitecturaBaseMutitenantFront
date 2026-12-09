@@ -17,4 +17,3 @@ export function useCredentialRowActions(select: (action: CredentialAction) => vo
     ];
   };
 }
-
