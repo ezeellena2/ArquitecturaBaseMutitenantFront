@@ -79,6 +79,11 @@ describe("Integraciones de organización", () => {
     await user.click(screen.getByRole("button", { name: "Crear integración" }));
     const dialog = await screen.findByRole("dialog", { name: /copiá el secreto/ });
     expect(within(dialog).getByText(secret, { exact: true })).toBeVisible();
+    const copy = vi.spyOn(navigator.clipboard, "writeText");
+    await user.click(within(dialog).getByRole("button", { name: "Copiar dirección" }));
+    expect(copy).toHaveBeenLastCalledWith(expect.stringMatching(/\/mcp$/));
+    await user.click(within(dialog).getByRole("button", { name: "Copiar encabezado" }));
+    expect(copy).toHaveBeenLastCalledWith("Authorization: Bearer " + secret);
     expect(sent).toEqual([{ name: integration.name, roles: [{ roleId: "company-reader", companyId: "north" }], expiresInDays: 90 }]);
     expect(JSON.stringify(queryClient.getMutationCache().getAll().map((mutation) => mutation.state))).not.toContain(secret);
     expect(JSON.stringify(queryClient.getQueryCache().getAll().map((query) => query.state.data))).not.toContain(secret);

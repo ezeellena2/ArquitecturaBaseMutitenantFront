@@ -30,7 +30,7 @@ async function chooseRole(page, form, role, width) {
 }
 
 async function dismissSecret(page, rotated = false) {
-  const secret = page.getByRole("dialog", { name: rotated ? /^Secreto nuevo de/u : /copiá el secreto/u });
+  const secret = page.getByRole("dialog", { name: rotated ? /^Secreto nuevo de/u : /^Creamos «/u });
   await secret.waitFor();
   assert.ok(await secret.locator("code").first().evaluate((node) => node.textContent.startsWith("abmi_")), "La respuesta presenta el secreto una sola vez.");
   await secret.getByRole("button", { name: "Listo", exact: true }).click();

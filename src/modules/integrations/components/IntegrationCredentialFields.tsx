@@ -9,7 +9,7 @@ import { ReadOnlyField } from "@/shared/ui/ReadOnlyField";
 import { Section, SectionFields } from "@/shared/ui/Section";
 import { Textarea } from "@/shared/ui/textarea";
 import { integrationCompanyOptions, integrationRoleOptions, type IntegrationCredentialDetail, type IntegrationScope } from "../api/credentials";
-import { credentialNameLength, credentialReasonLength, type CredentialFormValues } from "../lib/credentialForm";
+import { credentialDescriptionLength, credentialNameLength, credentialReasonLength, type CredentialFormValues } from "../lib/credentialForm";
 import { IntegrationExpiryPicker } from "./IntegrationExpiryPicker";
 
 const noCompany = "none";
@@ -32,11 +32,13 @@ export function IntegrationCredentialFields({ form, credential, scope, pending }
           : <FormField label={t("columns.name")} required error={errors.name?.message}>
             <Input {...form.register("name")} maxLength={credentialNameLength} disabled={pending} />
           </FormField>}
-        {credential ? null : <IntegrationExpiryPicker value={expiration.field.value} onChange={expiration.field.onChange} disabled={pending} error={errors.expiresInDays?.message} />}
         <div className="md:col-span-2">{readOnly ? <ReadOnlyField label={t("form.description")}>{credential.description}</ReadOnlyField>
           : <FormField label={t("form.description")} help={t("form.descriptionHelp")} error={errors.description?.message}>
-            <Textarea {...form.register("description")} disabled={pending} />
+            <Textarea {...form.register("description")} maxLength={credentialDescriptionLength} disabled={pending} />
           </FormField>}</div>
+        {credential ? null : <div className="md:col-start-2 md:row-start-1">
+          <IntegrationExpiryPicker value={expiration.field.value} onChange={expiration.field.onChange} disabled={pending} error={errors.expiresInDays?.message} />
+        </div>}
       </SectionFields>
     </Section>
     <IntegrationRoleFields form={form} credential={credential} scope={scope} pending={pending} />

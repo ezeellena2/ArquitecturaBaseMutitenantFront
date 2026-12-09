@@ -8613,14 +8613,7 @@
         "now": "2026-12-08T16:00:00Z",
         "readySelector": "main",
         "readyText": "Comentarios del agente",
-        "actions": [
-          {
-            "type": "scroll",
-            "role": "heading",
-            "name": "Comentarios del agente",
-            "exact": true
-          }
-        ],
+        "actions": [],
         "responses": [
           {
             "method": "GET",
@@ -8876,14 +8869,7 @@
         "now": "2026-12-08T16:00:00Z",
         "readySelector": "main",
         "readyText": "Comentarios del agente",
-        "actions": [
-          {
-            "type": "scroll",
-            "role": "heading",
-            "name": "Comentarios del agente",
-            "exact": true
-          }
-        ],
+        "actions": [],
         "responses": [
           {
             "method": "GET",
@@ -9377,14 +9363,7 @@
         "now": "2026-12-08T16:00:00Z",
         "readySelector": "main",
         "readyText": "Comentarios del agente",
-        "actions": [
-          {
-            "type": "scroll",
-            "role": "heading",
-            "name": "Comentarios del agente",
-            "exact": true
-          }
-        ],
+        "actions": [],
         "responses": [
           {
             "method": "GET",
@@ -9615,14 +9594,7 @@
         "now": "2026-12-08T16:00:00Z",
         "readySelector": "main",
         "readyText": "Comentarios del agente",
-        "actions": [
-          {
-            "type": "scroll",
-            "role": "heading",
-            "name": "Comentarios del agente",
-            "exact": true
-          }
-        ],
+        "actions": [],
         "responses": [
           {
             "method": "GET",
@@ -10116,14 +10088,7 @@
         "now": "2026-12-08T16:00:00Z",
         "readySelector": "main",
         "readyText": "Comentarios del agente",
-        "actions": [
-          {
-            "type": "scroll",
-            "role": "heading",
-            "name": "Comentarios del agente",
-            "exact": true
-          }
-        ],
+        "actions": [],
         "responses": [
           {
             "method": "GET",
@@ -10379,14 +10344,7 @@
         "now": "2026-12-08T16:00:00Z",
         "readySelector": "main",
         "readyText": "Comentarios del agente",
-        "actions": [
-          {
-            "type": "scroll",
-            "role": "heading",
-            "name": "Comentarios del agente",
-            "exact": true
-          }
-        ],
+        "actions": [],
         "responses": [
           {
             "method": "GET",
@@ -15366,7 +15324,7 @@
               {
                 "key": "integrations",
                 "enabled": false,
-                "source": "Default",
+                "source": "Plan",
                 "expiresOn": null,
                 "version": 1
               }
@@ -15657,7 +15615,7 @@
               {
                 "key": "integrations",
                 "enabled": false,
-                "source": "Default",
+                "source": "Plan",
                 "expiresOn": null,
                 "version": 1
               }
@@ -15948,7 +15906,7 @@
               {
                 "key": "integrations",
                 "enabled": false,
-                "source": "Default",
+                "source": "Plan",
                 "expiresOn": null,
                 "version": 1
               }
@@ -18076,6 +18034,12 @@
           {
             "type": "click",
             "role": "button",
+            "name": "Acciones de Laura Díaz",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "menuitem",
             "name": "Cambiar permisos",
             "exact": true
           },
@@ -18363,6 +18327,12 @@
           {
             "type": "click",
             "role": "button",
+            "name": "Acciones de Laura Díaz",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "menuitem",
             "name": "Cambiar permisos",
             "exact": true
           },

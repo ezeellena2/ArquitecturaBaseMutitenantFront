@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
@@ -56,7 +56,12 @@ export function OrganizationIntegrationListPage() {
 
 export function OrganizationIntegrationInventory({ standalone = false, children }: { standalone?: boolean; children?: ReactNode }) {
   const { t } = useTranslation(["integrations", "settings"]);
-  const { phone } = useAppChrome();
+  const { phone, hideBottomNav } = useAppChrome();
+  useEffect(() => {
+    if (!phone || !standalone) return;
+    hideBottomNav(true);
+    return () => hideBottomNav(false);
+  }, [hideBottomNav, phone, standalone]);
   const navigate = useNavigate();
   const client = useQueryClient();
   const [action, setAction] = useState<CredentialAction | null>(null);
@@ -76,7 +81,7 @@ export function OrganizationIntegrationInventory({ standalone = false, children 
       {paginationProps && paginationProps.totalPages > 1 ? <Pagination {...paginationProps} label={t("pagination")} /> : null}
     </>;
   return <>
-    {standalone ? <Page title={t("title")} phoneBody="flush" backTo={{ to: integrationSettingsPath, label: t("settings:title") }} fab={create}
+    {standalone ? <Page title={t("title")} phoneBody="flush" phoneSubtitle={t("settings:title")} backTo={{ to: integrationSettingsPath, label: t("settings:title") }} fab={create}
       actions={phone ? undefined : <Button onClick={create.onClick}>{create.label}</Button>}>{list}</Page>
       : <Section title={t("title")} phone="inset" action={create}>{list}</Section>}
     {children}

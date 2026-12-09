@@ -51,7 +51,16 @@
     "copy": "Copy",
     "copied": "Secret copied.",
     "url": "MCP server address",
-    "header": "Header"
+    "header": "Header",
+    "createdTitlePhone": "“{{name}}” is ready",
+    "copyUrl": "Copy address",
+    "copyHeader": "Copy header",
+    "urlHelp": "Enter this address in the MCP client.",
+    "headerHelp": "Send this header with every request to the MCP server.",
+    "urlCopied": "Address copied.",
+    "headerCopied": "Header copied.",
+    "inDays_one": ", in {{n}} day",
+    "inDays_other": ", in {{n}} days"
   },
   "rotate": {
     "action": "Rotate secret",
@@ -77,7 +86,11 @@
     "created": "Created on",
     "revoked": "Revoked on",
     "expired": "This credential expired. Rotate the secret to use it again.",
-    "expiring": "This credential expires soon. Rotate the secret before it expires to keep using it."
+    "expiring": "This credential expires soon. Rotate the secret before it expires to keep using it.",
+    "expiredWithDate": "Expired on {{date}}. Rotate the secret to use it again.",
+    "revokedHelp": "This credential was revoked. Create another integration to reconnect.",
+    "expiringWithDate_one": "Expires in {{n}} day. Rotate the secret before {{date}}.",
+    "expiringWithDate_other": "Expires in {{n}} days. Rotate the secret before {{date}}."
   },
   "feedback": {
     "title": "Agent feedback",
@@ -93,7 +106,8 @@
       "error": "Error",
       "unclear": "Unclear description",
       "other": "Other"
-    }
+    },
+    "help": "The external agent sent these comments using this credential. They expire after the retention period."
   },
   "platformPermissionArea": "Integrations",
   "platformPermissions": {

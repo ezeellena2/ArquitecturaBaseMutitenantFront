@@ -51,7 +51,16 @@
     "copy": "Copiar",
     "copied": "Copiamos el secreto.",
     "url": "Dirección del servidor MCP",
-    "header": "Encabezado"
+    "header": "Encabezado",
+    "createdTitlePhone": "Creamos «{{name}}»",
+    "copyUrl": "Copiar dirección",
+    "copyHeader": "Copiar encabezado",
+    "urlHelp": "Ingresá esta dirección en el cliente MCP.",
+    "headerHelp": "Enviá este encabezado en cada pedido al servidor MCP.",
+    "urlCopied": "Copiamos la dirección.",
+    "headerCopied": "Copiamos el encabezado.",
+    "inDays_one": ", en {{n}} día",
+    "inDays_other": ", en {{n}} días"
   },
   "rotate": {
     "action": "Rotar el secreto",
@@ -77,7 +86,11 @@
     "created": "Creada",
     "revoked": "Dada de baja",
     "expired": "Venció. Rotá el secreto para volver a usarla.",
-    "expiring": "Vence pronto. Rotá el secreto antes de que venza para que siga andando."
+    "expiring": "Vence pronto. Rotá el secreto antes de que venza para que siga andando.",
+    "expiredWithDate": "Venció el {{date}}. Rotá el secreto para volver a usarla.",
+    "revokedHelp": "La credencial fue dada de baja. Para volver a conectar, creá otra integración.",
+    "expiringWithDate_one": "Vence en {{n}} día. Rotá el secreto antes del {{date}}.",
+    "expiringWithDate_other": "Vence en {{n}} días. Rotá el secreto antes del {{date}}."
   },
   "feedback": {
     "title": "Comentarios del agente",
@@ -93,7 +106,8 @@
       "error": "Error",
       "unclear": "Descripción confusa",
       "other": "Otro"
-    }
+    },
+    "help": "Son comentarios que el agente externo envió con esta credencial. Se borran cuando termina el plazo de retención."
   },
   "platformPermissionArea": "Integraciones",
   "platformPermissions": {

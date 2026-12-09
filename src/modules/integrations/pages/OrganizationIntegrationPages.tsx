@@ -54,7 +54,7 @@ export function IntegrationCreatePage() {
       : <Page title={t("settings:title")}><OrganizationIntegrationInventory />{issued}</Page>;
   }
   return <>
-    <Page title={t("create")} backTo={back} banner={edit.banner}
+    <Page title={t("create")} phoneSubtitle={t("title")} backTo={back} banner={edit.banner}
       actions={<><Button variant="outline" disabled={editor.pending} onClick={cancel}>{t("common:actions.cancel")}</Button>
         <Button type="submit" form={formId} pending={editor.pending} disabled={editor.limit.isRunning}>{editor.limit.label ?? t("form.create")}</Button></>}>
       {edit.formError}
@@ -92,6 +92,7 @@ function IntegrationDetail({ credential, reload }: { credential: IntegrationCred
     conflict: { message: t("form.conflict"), seeNew: t("form.review") },
     onSeeNew: () => { void reload().then((fresh) => { if (fresh) { editor.resetTo(fresh); editor.clearFailure(); } }); },
   });
+  const { phone } = useAppChrome();
   const revoked = credential.status === "revoked";
   const canChange = !revoked && !editor.pending;
   function refresh() {
@@ -100,8 +101,11 @@ function IntegrationDetail({ credential, reload }: { credential: IntegrationCred
     void client.invalidateQueries({ queryKey: credentialsKey() });
     if (!dirty) void reload().then((fresh) => { if (fresh) editor.resetTo(fresh); });
   }
+  const fields = <IntegrationCredentialEditor editor={editor} credential={credential} formId={formId} />;
+  const data = <IntegrationMetadata credential={credential} phone={phone} />;
+  const feedback = <IntegrationFeedback id={credential.id} />;
   return <>
-    <Page title={credential.name} backTo={back} banner={edit.banner}
+    <Page title={credential.name} backTo={back} banner={edit.banner} phoneSubtitle={t("title")}
       status={<StatusBadge tones={integrationStatusTones} value={credential.status} />}
       moreActions={revoked ? undefined : { label: t("rowActions", { name: credential.name }), items: rowActions(credential) }}
       actions={revoked ? undefined : <>
@@ -110,9 +114,7 @@ function IntegrationDetail({ credential, reload }: { credential: IntegrationCred
       </>}>
       <div className="flex flex-col gap-3.5 md:gap-4">
         {edit.formError}
-        <IntegrationCredentialEditor editor={editor} credential={credential} formId={formId} />
-        <IntegrationMetadata credential={credential} />
-        <IntegrationFeedback id={credential.id} />
+        {phone ? <>{data}{feedback}{revoked ? null : fields}</> : <>{fields}{data}{feedback}</>}
       </div>
     </Page>
     {edit.leaveDialog}
@@ -123,16 +125,21 @@ function IntegrationDetail({ credential, reload }: { credential: IntegrationCred
   </>;
 }
 
-function IntegrationMetadata({ credential }: { credential: IntegrationCredentialDetail }) {
+function IntegrationMetadata({ credential, phone }: { credential: IntegrationCredentialDetail; phone: boolean }) {
   const { t } = useTranslation("integrations");
   const days = credential.status === "active" ? daysUntil(credential.expiresAtUtc) : undefined;
-  return <Section title={t("metadata.title")} phone="inset">
-    <DetailGrid flush items={[
+  const mobileRoles = credential.roles.map(({ roleName, companyName }) => companyName
+    ? t("roleInCompany", { role: roleName, company: companyName }) : roleName).join(", ");
+  return <Section title={t(phone ? "form.integration" : "metadata.title")} phone="inset">
+    <DetailGrid flush={!phone} phone={phone} className={phone ? "m-4" : undefined} items={[
+      ...(phone ? [{ key: "status", label: t("columns.status"), value: <StatusBadge tones={integrationStatusTones} value={credential.status} /> }] : []),
       { key: "secret", label: t("columns.secret"), value: `…${credential.last4}` },
       { key: "expires", label: t("columns.expires"), value: <DateText value={credential.status === "revoked" ? null : credential.expiresAtUtc} /> },
       { key: "lastUsed", label: t("columns.lastUsed"), value: credential.lastUsedAtUtc ? <DateText value={credential.lastUsedAtUtc} kind="dateTime" /> : t("neverUsed") },
-      { key: "creator", label: t("metadata.creator"), value: credential.createdBy.name },
-      { key: "created", label: t("metadata.created"), value: <DateText value={credential.createdAtUtc} kind="dateTime" /> },
+      ...(phone ? [{ key: "roles", label: t("columns.roles"), value: mobileRoles || t("form.noRoles") }] : [
+        { key: "creator", label: t("metadata.creator"), value: credential.createdBy.name },
+        { key: "created", label: t("metadata.created"), value: <DateText value={credential.createdAtUtc} kind="dateTime" /> },
+      ]),
       ...(credential.revokedAtUtc ? [{ key: "revoked", label: t("metadata.revoked"), value: <DateText value={credential.revokedAtUtc} kind="dateTime" /> }] : []),
     ]} />
     {credential.status === "expired" || days !== undefined && days <= 7 ? <div className="p-3"><Banner tone="warning">

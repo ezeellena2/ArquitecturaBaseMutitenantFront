@@ -58,7 +58,7 @@ const operator = { ...visualOperator, effectivePermissions: { ...visualOperator.
   platform: [...new Set([...visualOperator.effectivePermissions.platform, "platform.tenants.read", "platform.tenants.manage", "platform.integrations.manage", "platform.integrations.read", "platform.accounts.manage", "platform.accounts.read", "platform.operators.manage", "platform.settings.read", "platform.settings.manage"])] } };
 const tenant = { id: "grupo-delta", name: "Grupo Delta", status: "Active", source: "SelfService", createdAtUtc: "2026-01-12T15:00:00Z",
   companyCount: 3, memberCount: 12, version: 4, owners: [{ id: "lucia", displayName: "Lucía Fernández", email: "lucia.fernandez@delta.ejemplo.com", identityStatus: "Active", membershipStatus: "Active" }] };
-const feature = (enabled) => ({ key: "integrations", enabled, source: enabled ? "Manual" : "Default", expiresOn: null, version: 1 });
+const feature = (enabled) => ({ key: "integrations", enabled, source: enabled ? "Manual" : "Plan", expiresOn: null, version: 1 });
 const platformShell = [
   api("GET", "/api/me", operator), api("GET", tenantApi, tenant),
   api("GET", tenantApi + "/history", { items: [], nextCursor: null, hasMore: false }),
@@ -113,7 +113,7 @@ export const gallery = {
       const feedback = state === "Sin comentarios" ? [] : comments;
       return pair("MCP-Integracion-Comentarios", "comentarios", state, { route: listPath + "/" + row.id, readyText: "Comentarios del agente",
         responses: [api("GET", orgApi + "/" + row.id, row), api("GET", orgApi + "/" + row.id + "/feedback", paged(feedback))],
-        actions: [sectionScroll("Comentarios del agente")] });
+        actions: (width) => width === 1440 ? [sectionScroll("Comentarios del agente")] : [] });
     }),
     ...platformTenant("Sin diálogo", "Integraciones", { responses: platformInventory(), actions: tenantSection, readyText: "BI de ventas" }),
     ...platformTenant("Crear a pedido: motivo", "Integraciones: crear a pedido", { responses: platformInventory(),
@@ -151,7 +151,8 @@ const account = platformAccountDetailFixture({ kind: "Operador" });
 const accountCase = { platform: true, route: "/plataforma/cuentas/" + account.id,
   responses: [api("GET", "/api/platform/accounts/" + account.id, account), api("GET", "/api/platform/permissions", platformPermissionsFixture()),
     api("GET", "/api/platform/audit", { items: [], hasMore: false, nextCursor: null })],
-  actions: [click("button", "Cambiar permisos"), click("button", "Abrir o cerrar Integraciones")], readyText: "Ver integraciones" };
+  actions: (width) => [...(width === 1440 ? [click("button", "Cambiar permisos")] : menu(account.displayName, "Cambiar permisos")),
+    click("button", "Abrir o cerrar Integraciones")], readyText: "Ver integraciones" };
 const accountState = "Operador: cambiar permisos";
 gallery.cases.push(...caseOf("Cuenta-Plat-MCP", "operadores", accountState, accountCase, { cuenta: accountState }),
   ...caseOf("M-Cuenta-Plat-MCP", "operadores", accountState, accountCase));
