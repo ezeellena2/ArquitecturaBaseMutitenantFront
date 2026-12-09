@@ -204,8 +204,8 @@ export async function runMcpRealE2E({ build = false } = {}) {
     assert.ok(Array.isArray(report?.rows) && report.rows.length > 0, "El reporte members@1 devuelve filas agregadas.");
 
     const writtenRoleId = await checkWrites(client, env, tag, invitationRole);
-    const organizationAudit = await api(page, "/api/organization/audit", 200);
-    assert.ok(organizationAudit.items.some((entry) => entry.actorKind === "Integration" && entry.actorDisplayName === name),
+    const organizationAudit = await api(page, "/api/organization/audit?actorKind=Integration", 200);
+    assert.ok(organizationAudit.items.some((entry) => entry.actorKind === "Integration" && entry.actorText === `Integración ${name}`),
       "La auditoría de la organización muestra la integración que escribió.");
     const created = await api(page, `/api/roles/${writtenRoleId}`, 200);
     const updated = await call(client, "roles_edit_v1", {
