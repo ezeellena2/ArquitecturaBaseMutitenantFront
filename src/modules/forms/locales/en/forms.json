@@ -393,6 +393,18 @@
         "title": "Change the response type?",
         "description": "This will be a new question. Previous responses keep the original type.",
         "confirm": "Change type"
+      },
+      "files": {
+        "source": "Photo source",
+        "photoCount": "Number of photos",
+        "documentCount": "Number of documents",
+        "minimum": "Minimum",
+        "maximum": "Maximum",
+        "unavailable": "File storage isn't set up yet.",
+        "total": "Up to {{limit}} files per response for the entire form. This form asks for up to {{current}}.",
+        "photoSize": "Up to {{size}} MB per photo, as set in Form settings. {{total}}",
+        "documentSize": "Up to {{size}} MB per document, as set in Form settings. {{total}}",
+        "summary": "{{label}}, up to {{max}}"
       }
     },
     "catalogQuestion": {
@@ -466,7 +478,14 @@
       "chooseUpTo": "Choose up to {{n}}",
       "wholeNumber": "Whole number",
       "decimalNumber_one": "Number, up to {{n}} decimal",
-      "decimalNumber_other": "Number, up to {{n}} decimals"
+      "decimalNumber_other": "Number, up to {{n}} decimals",
+      "attachDocument": "Attach document",
+      "takePhoto": "Take a photo",
+      "addPhoto": "Add photo",
+      "upToFiles": "Up to {{max}}",
+      "page": "Screen {{page}} of {{total}}",
+      "previous": "Back",
+      "next": "Continue"
     },
     "conflict": {
       "banner": "Someone else changed this while you were editing.",
@@ -554,7 +573,12 @@
       "tooManyComponentsLimit": "It exceeds the {{limit}} items WhatsApp allows.",
       "tooManyComponents": "It exceeds the 50 items WhatsApp allows.",
       "responseTooLarge": "The response may exceed the size WhatsApp allows.",
-      "generic": "WhatsApp didn't accept this part of the form."
+      "generic": "WhatsApp didn't accept this part of the form.",
+      "tooManyFilesTitle": "More than 10 files",
+      "tooManyFiles": "WhatsApp accepts 10 files per response.",
+      "noStorageTitle": "Storage unavailable",
+      "noStorage": "File storage isn't set up yet.",
+      "goToQuestions": "Go to questions"
     },
     "warnings": {
       "zone": "Warnings",
@@ -1349,5 +1373,24 @@
     "save": "Save changes",
     "saved": "We saved the person's data.",
     "notSaved": "We couldn't save the data. What you wrote is kept."
+  },
+  "settings": {
+    "title": "Form settings",
+    "answerFiles": "Response files",
+    "maximumFile": "Maximum file size",
+    "platformMaximum": "Platform limit",
+    "platformMaximumHelp": "The platform sets this limit. If it lowers it, the lower value applies and your saved setting stays the same.",
+    "megabytes": "MB",
+    "organizationHelp": "From {{min}} to {{max}} MB, within the platform limit ({{platformMax}} MB). This applies to each photo and document in a response. A published version keeps its limit.",
+    "platformHelp": "From {{min}} to {{max}} MB. If you lower the limit, each organization uses the lower value and keeps its saved setting. A published version keeps its limit.",
+    "loweredByPlatform": "The platform limit of {{max}} MB applies now. If the platform raises it, your saved value applies again.",
+    "loweringPlatform": "Once saved, organizations that set a limit above {{max}} MB will use {{max}} MB and keep their saved setting. Published versions keep their previous limit.",
+    "readOnly": "You don't have permission to change these settings.",
+    "invalid": "Choose a size between {{min}} and {{max}} MB.",
+    "conflict": "Someone changed the form settings while you were editing.",
+    "reload": "Reload",
+    "saved": "Form settings saved.",
+    "discard": "Discard changes",
+    "save": "Save changes"
   }
 }

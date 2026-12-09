@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyQuestionKindChange, keepEditsMadeWhileSaving, type FormDraftState, type FormQuestionDraft } from "./formDraft";
+import { applyQuestionKindChange, keepEditsMadeWhileSaving, toQuestionInput, type FormDraftState, type FormQuestionDraft } from "./formDraft";
 
 const motivo: FormQuestionDraft = {
   localKey: "q1", fieldId: null, kind: "Choice", catalogMultiple: false, label: "Motivo", help: "", required: false,
@@ -76,5 +76,23 @@ describe("keepEditsMadeWhileSaving", () => {
       });
       expect(kept.items[1]).toEqual(saved.items[1]);
     }
+  });
+});
+
+describe("preguntas de archivo", () => {
+  it("envía el origen y el rango de fotos y deriva la obligatoriedad", () => {
+    const photo = applyQuestionKindChange(motivo, "Photo");
+    expect(toQuestionInput({ ...photo, photoSource: "CameraOnly", minFiles: "2", maxFiles: "4" })).toMatchObject({
+      type: "Photo", photoSource: "CameraOnly", minFiles: 2, maxFiles: 4, required: true,
+    });
+    expect(toQuestionInput({ ...photo, minFiles: "0" }).required).toBe(false);
+  });
+
+  it("el documento tiene rango propio y no envía un origen de cámara", () => {
+    const photo = { ...applyQuestionKindChange(motivo, "Photo"), photoSource: "CameraOnly" as const };
+    expect(toQuestionInput(applyQuestionKindChange(photo, "Document"))).toMatchObject({
+      type: "Document", minFiles: 0, maxFiles: 1, required: false,
+    });
+    expect(toQuestionInput(applyQuestionKindChange(photo, "Document")).photoSource).toBeUndefined();
   });
 });

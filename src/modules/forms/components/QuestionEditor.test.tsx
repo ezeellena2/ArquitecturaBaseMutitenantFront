@@ -6,26 +6,26 @@ import { moduleComposition } from "@/app/moduleComposition";
 import { AppProviders } from "@/app/providers";
 import { createQueryClient } from "@/shared/api/queryClient";
 import { AppChromeProvider } from "@/shared/ui/app/AppChrome";
-import { choose } from "@/test/picker";
+import { choose, pickerName } from "@/test/picker";
 import { asPhone, cardData } from "@/test/utils/phone";
 import { QuestionEditor } from "./QuestionEditor";
 import { splitEditorItems, type FormEditorItem } from "../lib/formDraft";
 import { formLimits } from "../lib/formLimits";
 
-function Harness({ initial, editable = true }: { initial: readonly FormEditorItem[]; editable?: boolean }) {
+function Harness({ initial, editable = true, filesAvailable = false }: { initial: readonly FormEditorItem[]; editable?: boolean; filesAvailable?: boolean }) {
   const [items, setItems] = useState<readonly FormEditorItem[]>(initial);
   const split = splitEditorItems(items);
   return (
     <>
-      <QuestionEditor items={items} onChange={setItems} editable={editable} />
+      <QuestionEditor items={items} onChange={setItems} editable={editable} filesAvailable={filesAvailable} maxFileMiB={10} />
       <output data-testid="starts">{JSON.stringify(split.titles.map((title) => ({ text: title.text, start: title.start })))}</output>
     </>
   );
 }
 
-function mountEditor(initial: readonly FormEditorItem[], { editable = true, phone = false } = {}) {
+function mountEditor(initial: readonly FormEditorItem[], { editable = true, phone = false, filesAvailable = false } = {}) {
   const client = createQueryClient({ queries: { retry: false } });
-  const content = <Harness initial={initial} editable={editable} />;
+  const content = <Harness initial={initial} editable={editable} filesAvailable={filesAvailable} />;
   return {
     user: userEvent.setup(),
     ...render(
@@ -208,4 +208,26 @@ describe("QuestionEditor (E14 · F3)", () => {
       restore();
     }
   });
+});
+
+it("mantiene Foto y Documento visibles con motivo cuando falta almacenamiento", async () => {
+  const { user } = mountEditor(savedItems);
+  await user.click(await screen.findByRole("button", { name: "Editar Cliente" }));
+  await user.click(screen.getByRole("button", { name: pickerName("Tipo de respuesta") }));
+  expect(await screen.findByRole("option", { name: /^Foto/ })).toHaveAttribute("aria-disabled", "true");
+  expect(screen.getByRole("option", { name: /^Documento/ })).toHaveAttribute("aria-disabled", "true");
+});
+
+it("elige el origen en la pieza y deriva la obligatoriedad a partir del mínimo", async () => {
+  const { user } = mountEditor([], { filesAvailable: true });
+  await user.click(await screen.findByRole("button", { name: "Agregar pregunta" }));
+  await choose(user, "Tipo de respuesta", "Foto");
+  await choose(user, "De dónde sale la foto", "Solo cámara");
+  expect(screen.getByRole("button", { name: "De dónde sale la foto Solo cámara" })).toBeVisible();
+  const min = screen.getByRole("textbox", { name: /^Mínimo/ });
+  await user.clear(min);
+  await user.type(min, "1");
+  await user.click(screen.getByRole("button", { name: "Listo" }));
+  expect(screen.getByText("Foto, hasta 1")).toBeVisible();
+  expect(screen.getByText("Sí")).toBeVisible();
 });

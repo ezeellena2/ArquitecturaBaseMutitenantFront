@@ -1,9 +1,12 @@
+import { Camera, Paperclip } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useFormat } from "@/shared/format/useFormat";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
+import { Button } from "@/shared/ui/button";
 import { cn } from "@/shared/lib/utils";
 import { Dialog, DialogBody, DialogContent, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
-import { apiTypeOfQuestion, toQuestionInput, type FormDraftState, type FormQuestionDraft } from "../lib/formDraft";
+import { apiTypeOfQuestion, isFileQuestion, toQuestionInput, type FormDraftState, type FormEditorItem, type FormQuestionDraft } from "../lib/formDraft";
 
 function PreviewQuestionItem({ question }: { question: FormQuestionDraft }) {
   const { t } = useTranslation("forms");
@@ -77,6 +80,18 @@ function PreviewQuestionItem({ question }: { question: FormQuestionDraft }) {
       ) : null}
       {type === "ShortText" ? <div className="h-[1.875rem] rounded-[0.5rem] border border-[var(--borde2)]" /> : null}
       {type === "LongText" ? <div className="h-[3.25rem] rounded-[0.5rem] border border-[var(--borde2)]" /> : null}
+      {isFileQuestion(type) ? (
+        <div className="flex flex-col gap-1">
+          <span className="inline-flex items-center gap-1.5 rounded-[0.5rem] border border-[var(--borde2)] px-2.5 py-2">
+            {type === "Photo" ? <Camera aria-hidden="true" size={16} /> : <Paperclip aria-hidden="true" size={16} />}
+            {t(type === "Document" ? "formEditor.preview.attachDocument" : input.photoSource === "CameraOnly"
+              ? "formEditor.preview.takePhoto" : "formEditor.preview.addPhoto")}
+          </span>
+          <span className="text-[0.6875rem] text-[var(--t3)]">
+            {t("formEditor.preview.upToFiles", { max: format.formatInteger(input.maxFiles ?? 1) })}
+          </span>
+        </div>
+      ) : null}
       {question.help.trim() ? <span className="wrap-break-word text-[0.6875rem] text-[var(--t3)]">{question.help.trim()}</span> : null}
     </div>
   );
@@ -84,6 +99,17 @@ function PreviewQuestionItem({ question }: { question: FormQuestionDraft }) {
 
 function PreviewSheet({ draft, framed }: { draft: FormDraftState; framed: boolean }) {
   const { t } = useTranslation("forms");
+  const format = useFormat();
+  const [page, setPage] = useState(0);
+  const regular: FormEditorItem[] = [];
+  const filePages: FormEditorItem[][] = [];
+  for (const item of draft.items) {
+    if (item.itemKind === "question" && isFileQuestion(item.question.kind)) filePages.push([item]);
+    else regular.push(item);
+  }
+  const pages = regular.length || !filePages.length ? [regular, ...filePages] : filePages;
+  const current = Math.min(page, pages.length - 1);
+  const items = pages[current] ?? [];
   const titleText = draft.name.trim() || t("forms:form.newTitle");
   const buttonText = draft.submitLabel.trim() || t("forms:formEditor.defaultSubmitLabel");
 
@@ -98,13 +124,16 @@ function PreviewSheet({ draft, framed }: { draft: FormDraftState; framed: boolea
         <span aria-hidden="true" className="text-[1.125rem] leading-none font-normal text-[var(--t2)]">
           {"×"}
         </span>
-        <span className="min-w-0 wrap-break-word">{titleText}</span>
+        <span className="min-w-0 flex-1 wrap-break-word">{titleText}</span>
+        {pages.length > 1 ? <span className="shrink-0 text-[0.6875rem] text-[var(--t3)]">
+          {t("formEditor.preview.page", { page: format.formatInteger(current + 1), total: format.formatInteger(pages.length) })}
+        </span> : null}
       </div>
       <div className="flex flex-1 flex-col gap-2.5 overflow-y-auto px-3.5 py-2.5">
-        {draft.items.length === 0 ? (
+        {items.length === 0 ? (
           <p className="py-6 text-center text-[0.78125rem] text-[var(--t3)]">{t("forms:formEditor.questions.empty")}</p>
         ) : (
-          draft.items.map((item) =>
+          items.map((item) =>
             item.itemKind === "title" ? (
               <p key={item.title.localKey} className="mt-1 wrap-break-word text-[0.84375rem] font-bold text-[var(--t1)]">
                 {item.title.text.trim() || t("forms:formEditor.questions.untitledSection")}
@@ -115,10 +144,15 @@ function PreviewSheet({ draft, framed }: { draft: FormDraftState; framed: boolea
           )
         )}
       </div>
-      <div className="border-t border-[var(--borde)] px-3.5 pt-2.5 pb-4">
-        <div className="flex min-h-[2.375rem] w-full items-center justify-center rounded-full bg-[var(--ok)] px-3 py-1.5 text-center text-[0.84375rem] font-semibold text-[var(--superficie)]">
+      <div className="flex items-center gap-2 border-t border-[var(--borde)] px-3.5 pt-2.5 pb-4">
+        {current > 0 ? <Button type="button" variant="outline" size="sm" onClick={() => setPage(current - 1)}>
+          {t("formEditor.preview.previous")}
+        </Button> : null}
+        {current < pages.length - 1 ? <Button type="button" className="flex-1" onClick={() => setPage(current + 1)}>
+          {t("formEditor.preview.next")}
+        </Button> : <div className="flex min-h-[2.375rem] w-full items-center justify-center rounded-full bg-[var(--ok)] px-3 py-1.5 text-center text-[0.84375rem] font-semibold text-[var(--superficie)]">
           <span className="min-w-0 wrap-break-word">{buttonText}</span>
-        </div>
+        </div>}
       </div>
     </div>
   );

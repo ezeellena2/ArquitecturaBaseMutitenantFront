@@ -19,6 +19,8 @@ describe("registro de Formularios", () => {
       ["business", "/org/formularios/catalogos"],
       ["business", "/org/formularios/catalogos/nuevo"],
       ["business", "/org/formularios/catalogos/:id"],
+      ["business", "/org/formularios/configuracion"],
+      ["platform", "/plataforma/formularios/configuracion"],
       ["business", "/org/datos-de-las-personas"],
     ]);
     expect(formsRegistration.permissions).toEqual({
@@ -37,6 +39,19 @@ describe("registro de Formularios", () => {
     });
     expect(Object.keys(formsRegistration.resources?.es ?? {})).toEqual(["forms", "enums", "notifications"]);
     expect(Object.keys(formsRegistration.resources?.en ?? {})).toEqual(["forms", "enums", "notifications"]);
+  });
+
+  it("muestra Configuración en Administración con el permiso de su acceso", () => {
+    const organization = route("/org/formularios/configuracion");
+    expect(organization.navigation?.placement).toBe("administration");
+    expect(organization.guard(business("forms.read"))).toBe("allowed");
+    expect(organization.guard(business("formrecords.read"))).toBe("forbidden");
+    expect(organization.guard({ ...business("forms.read"), features: [] })).toBe("unavailable");
+    const platform = route("/plataforma/formularios/configuracion");
+    expect(platform.navigation?.placement).toBe("administration");
+    expect(platform.guard({ ...platformOperator, effectivePermissions: { organization: [], companies: {}, platform: ["platform.settings.read"] } })).toBe("forbidden");
+    expect(platform.guard({ ...platformOperator, effectivePermissions: { organization: [], companies: {}, platform: ["platform.settings.manage"] } })).toBe("allowed");
+    expect(platform.guard(business("forms.manage"))).toBe("forbidden");
   });
 
   it("los listados y fichas piden su permiso de lectura; los nuevos, diseñar/administrar; nunca roles", () => {
@@ -98,10 +113,10 @@ describe("registro de Formularios", () => {
     expect(personData.guard({ ...business(), permissions: ["formpersondata.manage"] })).toBe("forbidden");
   });
 
-  it("Personal y Plataforma no entran, aunque tengan la llave", () => {
+  it("Personal no entra y Plataforma no entra a las rutas de Empresa", () => {
     for (const entry of formsRegistration.routes) {
       expect(entry.guard({ ...consumerWithoutOrganizations, features: ["forms"] })).toBe("forbidden");
-      expect(entry.guard({ ...platformOperator, features: ["forms"] })).toBe("forbidden");
+      if (entry.access === "business") expect(entry.guard({ ...platformOperator, features: ["forms"] })).toBe("forbidden");
     }
   });
 });

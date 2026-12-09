@@ -63,6 +63,13 @@ type PublishRaceView =
       readonly versionNumber: number;
     };
 
+function publicationFileIssue(error: unknown): FormPublicationIssueResponse[] | undefined {
+  if (!(error instanceof ApiError)) return;
+  if (error.code === "Forms.Draft.TooManyFiles" || error.code === "Forms.Publication.FilesUnavailable") {
+    return [{ code: error.code, path: "questions" }];
+  }
+}
+
 function WhatZoneSkeleton() {
   return (
     <div data-slot="publish-check-skeleton" className="flex flex-col gap-2.5 px-3.5 py-3">
@@ -150,7 +157,8 @@ function PublishDialogSession({
   });
 
   const check = checkQuery.data;
-  const effectiveIssues = overrideIssues ?? check?.issues ?? [];
+  const fileCheckIssue = publicationFileIssue(checkQuery.error);
+  const effectiveIssues = overrideIssues ?? fileCheckIssue ?? check?.issues ?? [];
 
   const canReadCatalogs = me.data?.effectivePermissions.organization.includes("formcatalogs.read") ?? false;
   const catalogIdsToName = canReadCatalogs
@@ -416,7 +424,7 @@ function PublishDialogSession({
         return;
       }
 
-      const returnedIssues = formPublicationIssues(caught);
+      const returnedIssues = formPublicationIssues(caught) ?? publicationFileIssue(caught);
       if (returnedIssues && returnedIssues.length > 0) {
         setOverrideIssues(returnedIssues);
         setSubmitting(false);
@@ -494,7 +502,7 @@ function PublishDialogSession({
     );
   }
 
-  if (checkQuery.isError) {
+  if (checkQuery.isError && !fileCheckIssue) {
     return (
       <>
         <DialogHeader>
@@ -569,7 +577,7 @@ function PublishDialogSession({
                     variant="outline"
                     onClick={() => onJumpToQuestion(item.target.kind === "question" ? item.target.fieldId : "")}
                   >
-                    {t("forms:publishDialog.issues.goToQuestion")}
+                    {item.actionLabel ?? t("forms:publishDialog.issues.goToQuestion")}
                   </Button>
                 ) : item.target.kind === "title" ? (
                   <Button

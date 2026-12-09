@@ -739,3 +739,19 @@ describe("Reactivar desde un editor abierto antes de la baja (revisión de la E1
     expect(keys[1]).not.toBe(keys[0]);
   });
 });
+
+it.each([
+  [400, "Forms.Draft.TooManyFiles", "Más de 10 archivos"],
+  [503, "Forms.Publication.FilesUnavailable", "Sin almacenamiento"],
+])("presenta el problema de archivos %s y deshabilita la publicación", async (status, code, message) => {
+  server.use(
+    http.get("/api/organization/forms/f-visita", () => HttpResponse.json(makeForm())),
+    http.post("/api/organization/forms/f-visita/publication-checks", () =>
+      HttpResponse.json({ status, code, title: "Problem" }, { status })),
+  );
+  const { user } = mountForms(formPublisher, "/org/formularios/f-visita");
+  await user.click(await screen.findByRole("button", { name: "Publicar en WhatsApp" }));
+  const dialog = await screen.findByRole("dialog");
+  expect(await within(dialog).findByText(message)).toBeVisible();
+  expect(within(dialog).getByRole("button", { name: "Publicar versión 4" })).toHaveAttribute("aria-disabled", "true");
+});

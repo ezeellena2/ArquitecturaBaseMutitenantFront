@@ -27,4 +27,6 @@ export const formLimits = {
   maxTextLength: 10000,
   /** `FormDraft.MaxDecimals`: decimales admitidos en preguntas numéricas. */
   maxDecimals: 6,
+  /** Límite de archivos de WhatsApp por respuesta (E18). */
+  filesPerResponse: 10,
 } as const;

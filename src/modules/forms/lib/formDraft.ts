@@ -11,6 +11,7 @@ import type {
   FormQuestionInput,
   FormQuestionResponse,
   FormQuestionType,
+  FormPhotoSource,
   FormSectionTitleInput,
   FormSectionTitleResponse,
   UpdateFormDraftRequest,
@@ -26,6 +27,10 @@ import {
 } from "./recipientFilters";
 
 export type FormQuestionKind = FormQuestionType | "Catalog";
+
+export function isFileQuestion(kind: FormQuestionKind): kind is "Photo" | "Document" {
+  return kind === "Photo" || kind === "Document";
+}
 
 export interface FormChoiceDraft {
   readonly localKey: string;
@@ -45,6 +50,9 @@ export interface FormQuestionDraft {
   readonly decimals: string;
   readonly minSelections: string;
   readonly maxSelections: string;
+  readonly photoSource?: FormPhotoSource;
+  readonly minFiles?: string;
+  readonly maxFiles?: string;
   readonly options: readonly FormChoiceDraft[];
   readonly catalogId: string | null;
   readonly catalogName: string | null;
@@ -76,6 +84,8 @@ export interface QuestionLocalErrors {
   readonly decimals?: string;
   readonly minSelections?: string;
   readonly maxSelections?: string;
+  readonly minFiles?: string;
+  readonly maxFiles?: string;
   readonly options?: string;
   readonly catalog?: string;
   readonly presentation?: string;
@@ -127,6 +137,8 @@ export function createEmptyQuestion(kind: FormQuestionKind = "ShortText"): FormQ
     decimals: "0",
     minSelections: "1",
     maxSelections: "3",
+    ...(isFileQuestion(kind) ? { minFiles: "0", maxFiles: "1" } : {}),
+    ...(kind === "Photo" ? { photoSource: "CameraOrGallery" as const } : {}),
     options: kind === "Choice" || kind === "MultiChoice"
       ? [
           { localKey: nextEditorKey("opt"), choiceId: null, label: "" },
@@ -170,11 +182,14 @@ function questionFromResponse(question: FormQuestionResponse): FormQuestionDraft
     catalogMultiple,
     label: question.label,
     help: question.help ?? "",
-    required: question.type === "MultiChoice" ? minVal > 0 : question.required,
+    required: question.type === "MultiChoice" ? minVal > 0
+      : isFileQuestion(question.type) ? (question.minFiles ?? Number(question.required)) > 0 : question.required,
     maxLength: question.maxLength != null ? String(question.maxLength) : "",
     decimals: String(question.decimals ?? 0),
     minSelections: String(minVal),
     maxSelections: String(maxVal),
+    ...(isFileQuestion(question.type) ? { minFiles: String(question.minFiles ?? Number(question.required)), maxFiles: String(question.maxFiles ?? 1) } : {}),
+    ...(question.type === "Photo" ? { photoSource: question.photoSource ?? "CameraOrGallery" } : {}),
     options: question.options.map((opt: FormChoiceResponse) => ({
       localKey: opt.choiceId || nextEditorKey("opt"),
       choiceId: opt.choiceId,
@@ -267,7 +282,10 @@ export function toQuestionInput(question: FormQuestionDraft, format?: FormatStat
   const parsedDecimals = isNumber ? (parseWholeNumber(question.decimals) ?? 0) : null;
   const parsedMin = isMulti ? (parseWholeNumber(question.minSelections) ?? (question.required ? 1 : 0)) : null;
   const parsedMax = isMulti ? (parseWholeNumber(question.maxSelections) ?? 3) : null;
-  const required = isMulti ? (parsedMin ?? 0) > 0 : question.required;
+  const files = isFileQuestion(type);
+  const minFiles = files ? (parseWholeNumber(question.minFiles ?? "0") ?? 0) : undefined;
+  const maxFiles = files ? (parseWholeNumber(question.maxFiles ?? "1") ?? 1) : undefined;
+  const required = files ? (minFiles ?? 0) > 0 : isMulti ? (parsedMin ?? 0) > 0 : question.required;
 
   const options: FormChoiceInput[] = isOwnChoice
     ? question.options.map((opt) => ({
@@ -286,6 +304,8 @@ export function toQuestionInput(question: FormQuestionDraft, format?: FormatStat
     decimals: parsedDecimals,
     minSelections: parsedMin,
     maxSelections: parsedMax,
+    ...(files ? { minFiles, maxFiles } : {}),
+    ...(type === "Photo" ? { photoSource: question.photoSource ?? "CameraOrGallery" } : {}),
     catalogId: isCatalog ? question.catalogId : null,
     presentation: isCatalog && question.presentation
       ? { title: [...question.presentation.title], description: [...question.presentation.description] }
@@ -366,6 +386,9 @@ function sameQuestionContent(sent: FormQuestionInput, saved: FormQuestionRespons
     || sentDecimals !== savedDecimals
     || (sent.minSelections ?? null) !== (saved.minSelections ?? null)
     || (sent.maxSelections ?? null) !== (saved.maxSelections ?? null)
+    || (sent.minFiles ?? null) !== (saved.minFiles ?? null)
+    || (sent.maxFiles ?? null) !== (saved.maxFiles ?? null)
+    || (sent.photoSource ?? null) !== (saved.photoSource ?? null)
     || (sent.catalogId ?? null) !== (saved.catalogId ?? null)
     || !samePresentation(sent.presentation, saved.presentation)
     || !sameRecipientFilters(sent.recipientFilters, saved.recipientFilters)
@@ -591,7 +614,7 @@ export function reconcileDraftWithFresh(draft: FormDraftState, fresh: FormDetail
 
 /** Resumen de la columna «Tipo» (decisión 285: sin catálogo ni sus detalles; con varias muestra «…, hasta N»). */
 export function questionTypeSummary(
-  question: Pick<FormQuestionDraft, "kind" | "catalogMultiple" | "maxSelections">,
+  question: Pick<FormQuestionDraft, "kind" | "catalogMultiple" | "maxSelections" | "maxFiles">,
   t: TFunction,
   formatEnum: (enumName: string, value: string) => string,
   formatInteger: (value: number) => string,
@@ -608,7 +631,10 @@ export function questionTypeSummary(
   if (question.kind === "MultiChoice") {
     return t("forms:formEditor.questions.types.multiUpTo", { n: formatInteger(max) });
   }
-  return formatEnum("FormQuestionType", question.kind);
+  const label = formatEnum("FormQuestionType", question.kind);
+  return isFileQuestion(question.kind) ? t("forms:formEditor.questions.files.summary", {
+    label, max: formatInteger(parseWholeNumber(question.maxFiles ?? "1") ?? 1),
+  }) : label;
 }
 
 /** Cambia el tipo de una pregunta conservando texto, ayuda y obligatoriedad compatibles (decisión 162). */
@@ -623,7 +649,8 @@ export function applyQuestionKindChange(question: FormQuestionDraft, nextKind: F
             { localKey: nextEditorKey("opt"), choiceId: null, label: "" },
           ])
     : [];
-  const nextRequired = nextKind === "MultiChoice" ? true : question.required;
+  const required = isFileQuestion(question.kind) ? (parseWholeNumber(question.minFiles ?? "0") ?? 0) > 0 : question.required;
+  const nextRequired = nextKind === "MultiChoice" || required;
   const nextMin = nextKind === "MultiChoice" ? (nextRequired ? "1" : "0") : "1";
   return {
     ...question,
@@ -635,6 +662,9 @@ export function applyQuestionKindChange(question: FormQuestionDraft, nextKind: F
     decimals: nextKind === "Number" ? question.decimals : "0",
     minSelections: nextMin,
     maxSelections: "3",
+    minFiles: isFileQuestion(nextKind) ? String(Number(required)) : undefined,
+    maxFiles: isFileQuestion(nextKind) ? "1" : undefined,
+    photoSource: nextKind === "Photo" ? "CameraOrGallery" : undefined,
     options: preservedOptions,
     catalogId: null,
     catalogName: null,
@@ -680,6 +710,19 @@ export function validateFormDraft(
       const parsed = parseWholeNumber(q.decimals);
       if (parsed === null || parsed < 0 || parsed > formLimits.maxDecimals) {
         qErr = { ...qErr, decimals: t("forms:formEditor.errors.decimalsRange", { max: formatInteger(formLimits.maxDecimals) }) };
+      }
+    }
+    if (isFileQuestion(q.kind)) {
+      const min = parseWholeNumber(q.minFiles ?? "0");
+      const max = parseWholeNumber(q.maxFiles ?? "1");
+      const cap = formLimits.filesPerResponse;
+      if (min === null || min < 0 || min > cap) {
+        qErr = { ...qErr, minFiles: t("forms:formEditor.errors.minRange", { max: formatInteger(cap) }) };
+      }
+      if (max === null || max < 1 || max > cap) {
+        qErr = { ...qErr, maxFiles: t("forms:formEditor.errors.maxRange", { max: formatInteger(cap) }) };
+      } else if (min !== null && min > max && min <= cap) {
+        qErr = { ...qErr, minFiles: t("forms:formEditor.errors.minGreaterThanMax") };
       }
     }
     if (isMultiChoiceQuestion(q)) {

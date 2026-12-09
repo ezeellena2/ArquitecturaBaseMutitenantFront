@@ -393,6 +393,18 @@
         "title": "¿Cambiar el tipo de respuesta?",
         "description": "Esta será una pregunta nueva. Las respuestas anteriores conservan el tipo original.",
         "confirm": "Cambiar tipo"
+      },
+      "files": {
+        "source": "De dónde sale la foto",
+        "photoCount": "Cuántas fotos",
+        "documentCount": "Cuántos documentos",
+        "minimum": "Mínimo",
+        "maximum": "Máximo",
+        "unavailable": "Falta configurar dónde se guardan los archivos.",
+        "total": "En todo el formulario, hasta {{limit}} archivos por respuesta. Este pide hasta {{current}}.",
+        "photoSize": "Cada foto, hasta {{size}} MB. Lo fija la Configuración de Formularios. {{total}}",
+        "documentSize": "Cada documento, hasta {{size}} MB. Lo fija la Configuración de Formularios. {{total}}",
+        "summary": "{{label}}, hasta {{max}}"
       }
     },
     "catalogQuestion": {
@@ -466,7 +478,14 @@
       "chooseUpTo": "Elegí hasta {{n}}",
       "wholeNumber": "Número entero",
       "decimalNumber_one": "Número, hasta {{n}} decimal",
-      "decimalNumber_other": "Número, hasta {{n}} decimales"
+      "decimalNumber_other": "Número, hasta {{n}} decimales",
+      "attachDocument": "Adjuntar documento",
+      "takePhoto": "Sacar una foto",
+      "addPhoto": "Agregar foto",
+      "upToFiles": "Hasta {{max}}",
+      "page": "Pantalla {{page}} de {{total}}",
+      "previous": "Atrás",
+      "next": "Continuar"
     },
     "conflict": {
       "banner": "Otra persona cambió esto mientras lo editabas.",
@@ -554,7 +573,12 @@
       "tooManyComponentsLimit": "Supera los {{limit}} elementos que admite WhatsApp.",
       "tooManyComponents": "Supera los 50 elementos que admite WhatsApp.",
       "responseTooLarge": "La respuesta puede superar el tamaño que admite WhatsApp.",
-      "generic": "WhatsApp no aceptó esta parte del formulario."
+      "generic": "WhatsApp no aceptó esta parte del formulario.",
+      "tooManyFilesTitle": "Más de 10 archivos",
+      "tooManyFiles": "WhatsApp acepta 10 archivos por respuesta.",
+      "noStorageTitle": "Sin almacenamiento",
+      "noStorage": "Falta configurar dónde se guardan los archivos.",
+      "goToQuestions": "Ir a las preguntas"
     },
     "warnings": {
       "zone": "Avisos",
@@ -1349,5 +1373,24 @@
     "save": "Guardar cambios",
     "saved": "Guardamos los datos de la persona.",
     "notSaved": "No pudimos guardar los datos. Lo escrito se conserva."
+  },
+  "settings": {
+    "title": "Configuración de Formularios",
+    "answerFiles": "Archivos de las respuestas",
+    "maximumFile": "Tamaño máximo de un archivo",
+    "platformMaximum": "Máximo de la plataforma",
+    "platformMaximumHelp": "Lo fija la plataforma. Si lo baja, vale el menor de los dos, sin cambiar lo que guardaste.",
+    "megabytes": "MB",
+    "organizationHelp": "De {{min}} a {{max}} MB, y nunca más que el máximo de la plataforma ({{platformMax}} MB). Es el tope de cada foto y documento de una respuesta. Una versión ya publicada conserva su tope.",
+    "platformHelp": "De {{min}} a {{max}} MB. Si lo bajás, en cada organización vale el menor de los dos, sin cambiar lo que guardó. Una versión ya publicada conserva su tope.",
+    "loweredByPlatform": "Hoy vale {{max}} MB, el máximo de la plataforma. Si la plataforma lo sube, vuelve a valer lo que guardaste.",
+    "loweringPlatform": "Al guardarlo, las organizaciones que guardaron más de {{max}} MB pasan a usar {{max}} MB, sin cambiar lo que guardaron. Lo ya publicado conserva el tope anterior.",
+    "readOnly": "No tenés permiso para cambiar la configuración.",
+    "invalid": "Elegí un tamaño entre {{min}} y {{max}} MB.",
+    "conflict": "Otra persona cambió la configuración de Formularios mientras la editabas.",
+    "reload": "Volver a leer",
+    "saved": "Guardaste la configuración de Formularios.",
+    "discard": "Descartar cambios",
+    "save": "Guardar cambios"
   }
 }

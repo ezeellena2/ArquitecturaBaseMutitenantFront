@@ -8,7 +8,7 @@ import type {
   FormQuestionResponse,
   FormQuestionType,
 } from "../api/types";
-import type { FormEditorItem } from "./formDraft";
+import { isFileQuestion, type FormEditorItem } from "./formDraft";
 
 /**
  * Pedido `POST /{id}/publications` cuya respuesta de red se cortó y aún no apareció al releer `GET /{id}` (§9, 175). Repetirlo
@@ -30,6 +30,7 @@ export interface FormattedPublicationIssue {
   readonly subject: string;
   readonly detail: string;
   readonly target: PublicationIssueTarget;
+  readonly actionLabel?: string;
 }
 
 export interface PublicationIssueFormatContext {
@@ -178,6 +179,23 @@ export function formatPublicationIssue(
   ctx: PublicationIssueFormatContext,
 ): FormattedPublicationIssue {
   const { form, t } = ctx;
+
+  if (issue.code === "Forms.Draft.TooManyFiles") {
+    const firstFileQuestion = form.questions.find((item) => isFileQuestion(item.type));
+    return {
+      subject: t("forms:publishDialog.issues.tooManyFilesTitle"),
+      detail: t("forms:publishDialog.issues.tooManyFiles"),
+      actionLabel: t("forms:publishDialog.issues.goToQuestions"),
+      target: firstFileQuestion ? { kind: "question", fieldId: firstFileQuestion.fieldId } : { kind: "form" },
+    };
+  }
+  if (issue.code === "Forms.Publication.FilesUnavailable") {
+    return {
+      subject: t("forms:publishDialog.issues.noStorageTitle"),
+      detail: t("forms:publishDialog.issues.noStorage"),
+      target: { kind: "form" },
+    };
+  }
 
   if (issue.titleId) {
     const foundTitle = form.titles.find((item) => item.titleId === issue.titleId);

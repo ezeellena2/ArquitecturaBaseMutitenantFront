@@ -11,6 +11,7 @@ import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
+import { NumberField } from "@/shared/ui/fields/NumberField";
 import { FormField } from "@/shared/ui/FormField";
 import { IconButton } from "@/shared/ui/IconButton";
 import { EyeIcon, PencilIcon, TrashIcon } from "@/shared/ui/icons";
@@ -18,7 +19,7 @@ import { InfoTip } from "@/shared/ui/InfoTip";
 import { Input } from "@/shared/ui/input";
 import { Picker } from "@/shared/ui/Picker";
 import { ReadOnlyField } from "@/shared/ui/ReadOnlyField";
-import type { FormQuestionType } from "../api/types";
+import type { FormPhotoSource, FormQuestionType } from "../api/types";
 import type { FormFieldError } from "../errors";
 import { MaxLengthInput } from "./catalog/CatalogCells";
 import { MultiChoiceRangeFields } from "./MultiChoiceRangeFields";
@@ -27,6 +28,7 @@ import {
   createEmptyQuestion,
   createEmptyTitle,
   editorItemKey,
+  isFileQuestion,
   nextEditorKey,
   questionTypeSummary,
   toQuestionInput,
@@ -48,6 +50,8 @@ const ownQuestionKinds: readonly FormQuestionType[] = [
   "YesNo",
   "Choice",
   "MultiChoice",
+  "Photo",
+  "Document",
 ];
 
 export interface CatalogQuestionSlotProps {
@@ -67,6 +71,8 @@ interface QuestionEditorProps {
   readonly channelIssuesByItemKey?: Readonly<Record<string, readonly string[]>>;
   readonly includeCatalogKind?: boolean;
   readonly catalogDisabledReason?: string;
+  readonly filesAvailable?: boolean;
+  readonly maxFileMiB?: number | null;
   readonly renderCatalogFields?: (props: CatalogQuestionSlotProps) => ReactNode;
   readonly openRequest?: { readonly key: string; readonly round: number } | null;
 }
@@ -324,11 +330,64 @@ function OptionsFields({
   );
 }
 
+function FileQuestionFields({ question, editable, maxFileMiB, otherFiles, minError, maxError, onChange }: {
+  question: FormQuestionDraft;
+  editable: boolean;
+  maxFileMiB?: number | null;
+  otherFiles: number;
+  minError?: string;
+  maxError?: string;
+  onChange: (next: FormQuestionDraft) => void;
+}) {
+  const { t } = useTranslation("forms");
+  const format = useFormat();
+  const photo = question.kind === "Photo";
+  const label = t(photo ? "formEditor.questions.files.photoCount" : "formEditor.questions.files.documentCount");
+  const photoSources: readonly FormPhotoSource[] = ["CameraOrGallery", "CameraOnly"];
+  const howManyHelp = t("formEditor.questions.files.total", {
+    limit: format.formatInteger(formLimits.filesPerResponse),
+    current: format.formatInteger(otherFiles + (toQuestionInput(question).maxFiles ?? 0)),
+  });
+  const help = maxFileMiB == null ? howManyHelp : t(photo ? "formEditor.questions.files.photoSize" : "formEditor.questions.files.documentSize", {
+    size: format.formatInteger(maxFileMiB), total: howManyHelp,
+  });
+  const field = (key: "minFiles" | "maxFiles", title: string, error?: string) => {
+    const value = question[key] ?? (key === "minFiles" ? "0" : "1");
+    return editable ? (
+      <FormField label={title} required error={error}>
+        <NumberField value={value === "" ? null : Number(value)}
+          onChange={(value) => onChange({ ...question, [key]: value === null ? "" : String(value) })} />
+      </FormField>
+    ) : <ReadOnlyField label={title}>{value}</ReadOnlyField>;
+  };
+  return (
+    <div className="grid grid-cols-1 items-start gap-3.5 md:grid-cols-2">
+      {photo ? <FormField label={t("formEditor.questions.files.source")} required={editable}>
+        <Picker value={question.photoSource ?? "CameraOrGallery"} disabled={!editable}
+          options={photoSources.map((value) => ({ value, label: format.formatEnum("FormPhotoSource", value) }))}
+          onChange={(value) => onChange({ ...question, photoSource: value as FormPhotoSource })} />
+      </FormField> : null}
+      <fieldset className="flex min-w-0 flex-col gap-2">
+        <legend className="inline-flex items-center gap-1 text-[0.78125rem] font-semibold text-[var(--t2)]">
+          {label}<InfoTip text={help} title={label} />
+        </legend>
+        <div className="grid grid-cols-2 gap-2">
+          {field("minFiles", t("formEditor.questions.files.minimum"), minError)}
+          {field("maxFiles", t("formEditor.questions.files.maximum"), maxError)}
+        </div>
+      </fieldset>
+    </div>
+  );
+}
+
 function QuestionFieldsPanel({
   question,
   editable,
   includeCatalogKind,
   catalogDisabledReason,
+  filesAvailable,
+  maxFileMiB,
+  otherFiles,
   localErrors,
   serverErrors,
   renderCatalogFields,
@@ -339,6 +398,9 @@ function QuestionFieldsPanel({
   editable: boolean;
   includeCatalogKind: boolean;
   catalogDisabledReason?: string;
+  filesAvailable: boolean;
+  maxFileMiB?: number | null;
+  otherFiles: number;
   localErrors?: QuestionLocalErrors;
   serverErrors: readonly FormFieldError[];
   renderCatalogFields?: (props: CatalogQuestionSlotProps) => ReactNode;
@@ -354,6 +416,8 @@ function QuestionFieldsPanel({
     ...ownQuestionKinds.map((kind) => ({
       value: kind,
       label: format.formatEnum("FormQuestionType", kind),
+      disabledReason: isFileQuestion(kind) && !filesAvailable && question.kind !== kind
+        ? t("forms:formEditor.questions.files.unavailable") : undefined,
     })),
     ...(includeCatalogKind || question.kind === "Catalog"
       ? [
@@ -404,6 +468,13 @@ function QuestionFieldsPanel({
           />
         </FormField>
       </div>
+
+      {isFileQuestion(question.kind) ? (
+        <FileQuestionFields question={question} editable={editable} maxFileMiB={maxFileMiB} otherFiles={otherFiles}
+          minError={localErrors?.minFiles ?? serverErrors.find((err) => err.part === "minFiles")?.message}
+          maxError={localErrors?.maxFiles ?? serverErrors.find((err) => err.part === "maxFiles")?.message}
+          onChange={onChange} />
+      ) : null}
 
       {isText ? (
         <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
@@ -494,7 +565,7 @@ function QuestionFieldsPanel({
             {question.help.trim() || <EmptyValue />}
           </ReadOnlyField>
         )}
-        {question.kind !== "MultiChoice" ? (
+        {question.kind !== "MultiChoice" && !isFileQuestion(question.kind) ? (
           <div className="md:pt-5">
             <CheckboxField
               label={t("forms:formEditor.questions.fields.required")}
@@ -574,6 +645,8 @@ export function QuestionEditor({
   channelIssuesByItemKey = {},
   includeCatalogKind = false,
   catalogDisabledReason,
+  filesAvailable = false,
+  maxFileMiB,
   renderCatalogFields,
   openRequest = null,
 }: QuestionEditorProps) {
@@ -620,6 +693,9 @@ export function QuestionEditor({
     : undefined;
 
   const indexed = indexEditorItems(items);
+  const fileCounts = new Map(items.flatMap((item) => item.itemKind === "question" && isFileQuestion(item.question.kind)
+    ? [[item.question.localKey, toQuestionInput(item.question).maxFiles ?? 0] as const] : []));
+  const totalFiles = [...fileCounts.values()].reduce((total, count) => total + count, 0);
 
   const updateItemByKey = (key: string, updater: (current: FormEditorItem) => FormEditorItem) => {
     onChange(items.map((current) => (editorItemKey(current) === key ? updater(current) : current)));
@@ -655,6 +731,7 @@ export function QuestionEditor({
   };
 
   const handleRequestKindChange = (question: FormQuestionDraft, nextKind: FormQuestionKind, inSheet: boolean) => {
+    if (isFileQuestion(nextKind) && !filesAvailable) return;
     if (needsTypeChangeConfirm(question, nextKind)) {
       setPendingTypeChange({ itemKey: question.localKey, nextKind, inSheet });
       return;
@@ -763,6 +840,9 @@ export function QuestionEditor({
                   editable={editable}
                   includeCatalogKind={includeCatalogKind}
                   catalogDisabledReason={catalogDisabledReason}
+                  filesAvailable={filesAvailable}
+                  maxFileMiB={maxFileMiB}
+                  otherFiles={totalFiles - (fileCounts.get(sheetDraft.item.question.localKey) ?? 0)}
                   localErrors={localErrors[sheetDraft.item.question.localKey]}
                   serverErrors={[]}
                   renderCatalogFields={renderCatalogFields}
@@ -1109,6 +1189,9 @@ export function QuestionEditor({
                             editable={editable}
                             includeCatalogKind={includeCatalogKind}
                             catalogDisabledReason={catalogDisabledReason}
+                            filesAvailable={filesAvailable}
+                            maxFileMiB={maxFileMiB}
+                            otherFiles={totalFiles - (fileCounts.get(q.localKey) ?? 0)}
                             localErrors={itemLocalErr}
                             serverErrors={itemServerErrs}
                             renderCatalogFields={renderCatalogFields}

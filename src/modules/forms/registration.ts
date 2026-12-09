@@ -82,6 +82,8 @@ const FormDashboardPage = lazy(() => import("./pages/FormRecordsPage").then((mod
 const CatalogsPage = lazy(() => import("./pages/CatalogsPage").then((module) => ({ default: module.CatalogsPage })));
 const CatalogEditorPage = lazy(() => import("./pages/CatalogEditorPage").then((module) => ({ default: module.CatalogEditorPage })));
 const PersonDataPage = lazy(() => import("./pages/PersonDataPage").then((module) => ({ default: module.PersonDataPage })));
+const OrganizationFormSettingsPage = lazy(() => import("./settings/OrganizationFormSettingsPage").then((module) => ({ default: module.OrganizationFormSettingsPage })));
+const PlatformFormSettingsPage = lazy(() => import("./settings/PlatformFormSettingsPage").then((module) => ({ default: module.PlatformFormSettingsPage })));
 const MemberDataTab = lazy(() => import("./tabs/MemberDataTab").then((module) => ({ default: module.MemberDataTab })));
 const DeactivateFormProposalDialog = lazy(() =>
   import("./components/LifecycleDialogs").then((module) => ({ default: module.DeactivateFormProposalDialog })),
@@ -209,6 +211,21 @@ export const formsRegistration: ModuleRegistration = {
     },
     { access: "business", path: `${catalogsPath}/nuevo`, guard: formsGuard("formcatalogs.manage"), Page: CatalogEditorPage },
     { access: "business", path: `${catalogsPath}/:id`, guard: readCatalogs, Page: CatalogEditorPage },
+    {
+      access: "business",
+      path: `${formsPath}/configuracion`,
+      guard: readForms,
+      Page: OrganizationFormSettingsPage,
+      navigation: { placement: "administration", labelKey: "forms:settings.title", icon: FormsIcon },
+    },
+    {
+      access: "platform",
+      path: "/plataforma/formularios/configuracion",
+      guard: (me) => me.access === "platform" && me.effectivePermissions.platform.includes("platform.settings.manage")
+        ? "allowed" : "forbidden",
+      Page: PlatformFormSettingsPage,
+      navigation: { placement: "administration", labelKey: "forms:settings.title", icon: FormsIcon },
+    },
     // «Datos de las personas» (E16): en Administración, con su permiso y la feature; los valores de cada persona se cargan en su ficha.
     {
       access: "business",

@@ -101,6 +101,7 @@ export type FormPublicationResponse = ApiSchemas["FormPublicationResponse"];
 export type FormPublicationState = ApiSchemas["FormPublicationState"];
 export type FormQuestionInput = ApiSchemas["FormQuestionHttpInput"];
 export type FormQuestionResponse = ApiSchemas["FormQuestionResponse"];
+export type FormPhotoSource = NonNullable<ApiSchemas["FormPhotoSource"]>;
 export type FormQuestionType = ApiSchemas["FormQuestionType"];
 export type FormSectionTitleInput = ApiSchemas["FormSectionTitleHttpInput"];
 export type FormSectionTitleResponse = ApiSchemas["FormSectionTitleResponse"];

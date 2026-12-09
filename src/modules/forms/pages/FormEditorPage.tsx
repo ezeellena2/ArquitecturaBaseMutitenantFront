@@ -31,6 +31,7 @@ import { Section, SectionFields } from "@/shared/ui/Section";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { homeOf } from "@/tenancy/access";
 import { createForm, fetchForm, formQueryKey, formsDefinitionsQueryRoot } from "../api/forms";
+import { fetchOrganizationFormSettings, organizationFormSettingsKey } from "../api/settings";
 import { fetchFormRecordFacets, formRecordFacetsQueryKey } from "../api/records";
 import type { CreateFormRequest, FormAudience, FormDetailResponse } from "../api/types";
 import { formReactivateParam } from "../columns";
@@ -256,6 +257,16 @@ export function NewFormEditor({ catalogIntegration }: { catalogIntegration?: Cat
   const queryClient = useQueryClient();
   const catalogConfig = useDefaultCatalogIntegration(catalogIntegration);
 
+  const { data: me } = useCurrentUser();
+  const filesAvailable = me?.moduleCapabilities?.some((item) => item.key === "form-files" && item.available) ?? false;
+  const fileSettings = useQuery({
+    queryKey: organizationFormSettingsKey,
+    queryFn: ({ signal }) => fetchOrganizationFormSettings(signal),
+    enabled: filesAvailable,
+    meta: { silent: true },
+  }).data;
+  const maxFileMiB = fileSettings && Math.min(fileSettings.maxFileMiB, fileSettings.platformMaxFileMiB);
+
   const defaultSubmit = t("forms:formEditor.defaultSubmitLabel");
   const [draft, setDraft] = useState<FormDraftState>(() => emptyNewFormDraft(defaultSubmit));
   const [submitted, setSubmitted] = useState(false);
@@ -365,6 +376,8 @@ export function NewFormEditor({ catalogIntegration }: { catalogIntegration?: Cat
             />
             <QuestionEditor
               items={draft.items}
+              filesAvailable={filesAvailable}
+              maxFileMiB={maxFileMiB}
               editable
               localErrors={validation.errors.byItemKey}
               serverErrors={serverErrs}
@@ -483,6 +496,7 @@ function LoadedFormEditor({
   const { draft, edit, validation, saveError } = editor;
 
   const editable = saved.canManage;
+  const filesAvailable = me?.moduleCapabilities?.some((item) => item.key === "form-files" && item.available) ?? false;
   const hasActiveVersion = saved.activeVersion !== null && saved.activeVersion !== undefined;
   const deactivated = saved.deactivated != null;
   // Reactivar es publicar (E17, 175): «Reactivar» apagado dice el mismo motivo que «Publicar en WhatsApp».
@@ -631,6 +645,8 @@ function LoadedFormEditor({
         />
         <QuestionEditor
           items={draft.items}
+          filesAvailable={filesAvailable}
+          maxFileMiB={saved.maxFileMiB}
           editable={editable}
           localErrors={validation.errors.byItemKey}
           serverErrors={editor.serverErrors}

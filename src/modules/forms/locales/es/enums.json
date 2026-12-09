@@ -57,7 +57,9 @@
     "Date": "Fecha",
     "YesNo": "Sí o no",
     "Choice": "Elegir una",
-    "MultiChoice": "Elegir varias"
+    "MultiChoice": "Elegir varias",
+    "Photo": "Foto",
+    "Document": "Documento"
   },
   "FormStatus": {
     "Published": "Publicado",
@@ -85,5 +87,9 @@
   "FormPersonDataType": {
     "Text": "Texto",
     "Catalog": "De un catálogo"
+  },
+  "FormPhotoSource": {
+    "CameraOrGallery": "Cámara o galería",
+    "CameraOnly": "Solo cámara"
   }
 }

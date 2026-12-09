@@ -1,10 +1,11 @@
 import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { moduleComposition } from "@/app/moduleComposition";
 import { AppProviders } from "@/app/providers";
 import { createQueryClient } from "@/shared/api/queryClient";
 import { FormPreviewPhone } from "./FormPreviewPhone";
-import type { FormDraftState } from "../lib/formDraft";
+import { createEmptyQuestion, emptyNewFormDraft, type FormDraftState } from "../lib/formDraft";
 
 function mountPreview(draft: FormDraftState) {
   const client = createQueryClient({ queries: { retry: false } });
@@ -106,4 +107,23 @@ describe("FormPreviewPhone (E14 · F3)", () => {
     expect(within(group).getByText("Ruido")).toBeVisible();
     expect(within(group).getByText("Mandar visita")).toBeVisible();
   });
+});
+
+it("separa las preguntas de archivo del formulario común y reserva Enviar para la última", async () => {
+  const user = userEvent.setup();
+  mountPreview({ ...emptyNewFormDraft("Enviar"), items: [
+    { itemKind: "question", question: { ...createEmptyQuestion("ShortText"), label: "Nombre" } },
+    { itemKind: "question", question: { ...createEmptyQuestion("Photo"), label: "Comprobante", photoSource: "CameraOnly", maxFiles: "2" } },
+    { itemKind: "question", question: { ...createEmptyQuestion("Document"), label: "Factura" } },
+  ] });
+  await screen.findByText("Pantalla 1 de 3");
+  expect(screen.queryByText("Comprobante (opcional)")).toBeNull();
+  await user.click(screen.getByRole("button", { name: "Continuar" }));
+  expect(screen.getByText("Sacar una foto")).toBeVisible();
+  expect(screen.getByText("Hasta 2")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Continuar" }));
+  expect(screen.getByText("Adjuntar documento")).toBeVisible();
+  expect(screen.getByText("Enviar")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Atrás" }));
+  expect(screen.getByText("Pantalla 2 de 3")).toBeVisible();
 });
