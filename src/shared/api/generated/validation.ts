@@ -4351,7 +4351,9 @@ export const schemaEnums = {
     "Date",
     "YesNo",
     "Choice",
-    "MultiChoice"
+    "MultiChoice",
+    "Photo",
+    "Document"
   ],
   "WhatsAppInbox": [
     "Customers",

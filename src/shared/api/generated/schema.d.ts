@@ -45145,6 +45145,8 @@ export interface components {
             files?: null | components["schemas"]["StructuredRecordFileResponse"][];
             /** Format: int32 */
             fileCount?: null | number;
+            /** @description Solo en las bandejas, `true` durante `Receiving` si la descarga espera un reintento programado. En los demás estados se omite. */
+            retrying?: boolean;
         };
         /** @enum {string} */
         WhatsAppChatMessageKind: "Text" | "Template" | "Note" | "Event" | "Media" | "Form";
@@ -45350,7 +45352,7 @@ export interface components {
          * @description El tipo de cada valor de una tarjeta de respuesta en el chat, sin acoplar WhatsApp al módulo de Formularios (E14, §5).
          * @enum {string}
          */
-        WhatsAppFormValueType: "ShortText" | "LongText" | "Number" | "Date" | "YesNo" | "Choice" | "MultiChoice";
+        WhatsAppFormValueType: "ShortText" | "LongText" | "Number" | "Date" | "YesNo" | "Choice" | "MultiChoice" | "Photo" | "Document";
         /** @description Lo que haría la importación, sin guardar: filas nuevas, actualizadas, rechazadas y las que aceptan promociones. */
         WhatsAppImportPreviewResponse: {
             /** Format: int32 */
