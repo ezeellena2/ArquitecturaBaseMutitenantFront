@@ -7,6 +7,8 @@ import type { ModuleBadge } from "@/shared/modules/types";
 export interface AppRoute {
   path: string;
   permission?: OrganizationPermission;
+  /** La Configuración recibe zonas con permisos propios de los módulos. */
+  moduleOrganizationSettings?: boolean;
   platformPermission?: PlatformPermission;
   /**
    * La alternativa de una ruta de una empresa (`:companyId`): también se abre con este permiso en esa empresa, como

@@ -1,0 +1,28 @@
+import { lazy } from "react";
+import type { ModuleGuard, ModuleRegistration } from "@/shared/modules/types";
+import { integrationDetailRoute, newCredentialPath } from "./paths";
+
+export const integrationAccess: ModuleGuard = (me) => {
+  if (me.access !== "business") return "forbidden";
+  if (!me.features.includes("integrations")) return "unavailable";
+  return me.effectivePermissions.organization.includes("integrations.manage") ? "allowed" : "forbidden";
+};
+
+const SettingsSection = lazy(() => import("./pages/OrganizationIntegrationSettings").then((module) => ({ default: module.OrganizationIntegrationSettings })));
+const CreatePage = lazy(() => import("./pages/OrganizationIntegrationPages").then((module) => ({ default: module.IntegrationCreatePage })));
+const DetailPage = lazy(() => import("./pages/OrganizationIntegrationPages").then((module) => ({ default: module.IntegrationDetailPage })));
+
+export const integrationsRegistration: ModuleRegistration = {
+  id: "integrations",
+  nameKey: "integrations:title",
+  resources: {
+    es: { integrations: () => import("./locales/es/integrations.json").then((module) => module.default), enums: () => import("./locales/es/enums.json").then((module) => module.default) },
+    en: { integrations: () => import("./locales/en/integrations.json").then((module) => module.default), enums: () => import("./locales/en/enums.json").then((module) => module.default) },
+  },
+  permissions: { organization: ["integrations.manage"], platform: ["platform.integrations.read", "platform.integrations.manage"] },
+  organizationSettings: { guard: integrationAccess, Content: SettingsSection },
+  routes: [
+    { access: "business", path: newCredentialPath, guard: integrationAccess, Page: CreatePage },
+    { access: "business", path: integrationDetailRoute, guard: integrationAccess, Page: DetailPage },
+  ],
+};

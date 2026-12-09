@@ -1,0 +1,7 @@
+{
+  "IntegrationCredentialStatus": {
+    "active": "Activa",
+    "expired": "Vencida",
+    "revoked": "De baja"
+  }
+}

@@ -2,7 +2,7 @@ import { validationConstraints } from "@/shared/api/generated/validation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Globe, Trash2 } from "lucide-react";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useController } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
@@ -50,6 +50,8 @@ import {
 } from "../api/settings";
 import { AddDomainDialog } from "../components/AddDomainDialog";
 import { activeOrganization } from "@/tenancy/access";
+import type { ReactNode } from "react";
+import { useModuleOrganizationSettings } from "@/shared/modules/useModules";
 
 /// Los datos de la organización no tienen reglas propias en la pantalla: lo que el back rechaza de un dato va debajo de
 /// ese dato, y lo demás, en la franja.
@@ -67,21 +69,33 @@ function valuesFromSettings(settings: OrganizationSettingsResponse): SettingsFor
 }
 
 export function SettingsPage() {
+  const { t } = useTranslation("settings");
+  const { can } = usePermissions();
+  const parts = useModuleOrganizationSettings();
+  const zones = parts.map(({ id, me, Content }) => <Suspense key={id} fallback={<FormSkeleton zones={1} />}>
+    <Content key={me.activeTenantId + ":" + me.id} me={me} />
+  </Suspense>);
+  return can("settings.read") ? <OrganizationSettingsRead>{zones}</OrganizationSettingsRead>
+    : <Page title={t("title")}><div className="flex flex-col gap-4 max-md:gap-3.5">{zones}</div></Page>;
+}
+
+function OrganizationSettingsRead({ children }: { children: ReactNode }) {
   const { t } = useTranslation(["settings", "common"]);
   const settings = useQuery({ queryKey: organizationSettingsKey, queryFn: fetchOrganizationSettings, meta: { silent: true, blocksView: true } });
 
   // «Criterio · Avisos» (Pantalla de error): la configuración no cargó y no hay nada que mostrar.
   if (settings.isError && !settings.data) return <LoadErrorPage onRetry={() => { void settings.refetch(); }} />;
   if (!settings.data) return <Page title={t("settings:title")}><FormSkeleton zones={3} /></Page>;
-  return <SettingsEditor settings={settings.data} loadError={settings.error} reload={async () => (await settings.refetch()).data} />;
+  return <SettingsEditor settings={settings.data} loadError={settings.error} reload={async () => (await settings.refetch()).data}>{children}</SettingsEditor>;
 }
 
 /// Configuración (tableros Configuracion y M-Configuracion), como el editor de Roles: los datos con React Hook Form y zod,
 /// la versión de `useEditForm`, y el 409, la franja y «¿Salir sin guardar?» de `useEditPage`. Los dominios se guardan al
 /// momento, desde sus diálogos.
-function SettingsEditor({ settings, loadError, reload }: {
+function SettingsEditor({ settings, loadError, reload, children }: {
   settings: OrganizationSettingsResponse;
   loadError: unknown;
+  children: ReactNode;
   reload: () => Promise<OrganizationSettingsResponse | undefined>;
 }) {
   const { t } = useTranslation(["settings", "common"]);
@@ -243,6 +257,7 @@ function SettingsEditor({ settings, loadError, reload }: {
               </ListItem>)}</List>}
           {domainPagination ? <Pagination {...domainPagination} /> : null}
         </Section>
+        {children}
       </div>
     </Page>
 

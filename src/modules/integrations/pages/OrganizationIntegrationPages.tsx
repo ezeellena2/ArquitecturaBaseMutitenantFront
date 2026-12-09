@@ -1,0 +1,131 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useNavigate, useParams } from "react-router";
+import { isNotFoundError } from "@/shared/api/errorMessage";
+import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
+import { useEditPage } from "@/shared/hooks/useEditPage";
+import { Banner } from "@/shared/ui/Banner";
+import { Button } from "@/shared/ui/button";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
+import { DateText } from "@/shared/ui/format/DateText";
+import { StatusBadge } from "@/shared/ui/format/StatusBadge";
+import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
+import { NotFoundPage } from "@/shared/ui/NotFoundPage";
+import { Page } from "@/shared/ui/Page";
+import { PageLoading } from "@/shared/ui/PageLoading";
+import { Section } from "@/shared/ui/Section";
+import { toastSuccess } from "@/shared/ui/sonner";
+import { daysUntil } from "@/shared/time/serverClock";
+import { credentialKey, credentialsKey, fetchIntegrationCredential, type IntegrationCredentialCreated, type IntegrationCredentialDetail } from "../api/credentials";
+import { IntegrationCredentialActions } from "../components/IntegrationCredentialActions";
+import { useCredentialRowActions, type CredentialAction } from "../lib/useCredentialRowActions";
+import { IntegrationCredentialEditor } from "../components/IntegrationCredentialEditor";
+import { useIntegrationCredentialEditor } from "../lib/useIntegrationCredentialEditor";
+import { IntegrationFeedback } from "../components/IntegrationFeedback";
+import { integrationStatusTones } from "../lib/tones";
+import { IntegrationSecretDialog } from "../components/IntegrationSecretDialog";
+import { integrationSettingsPath } from "../paths";
+import { OrganizationIntegrationSettings } from "./OrganizationIntegrationSettings";
+
+const formId = "integration-editor";
+
+export function IntegrationCreatePage() {
+  const { t } = useTranslation(["integrations", "settings", "common"]);
+  const [secret, setSecret] = useState<IntegrationCredentialCreated>();
+  const navigate = useNavigate();
+  const editor = useIntegrationCredentialEditor({ onSecret: setSecret });
+  useBreadcrumbLeaf(t(secret ? "settings:title" : "create"));
+  const edit = useEditPage({ isDirty: !secret && editor.form.formState.isDirty, error: editor.failure, errorMessage: editor.errorMessage,
+    onSeeNew: editor.clearFailure, onContinueEditing: editor.clearFailure });
+  const cancel = () => { void navigate(integrationSettingsPath, { replace: true }); };
+  if (secret) return <Page title={t("settings:title")}>
+    <OrganizationIntegrationSettings />
+    <IntegrationSecretDialog credential={secret} onClose={() => { setSecret(undefined); cancel(); }} />
+  </Page>;
+  return <>
+    <Page title={t("create")} backTo={{ to: integrationSettingsPath, label: t("settings:title") }} banner={edit.banner}
+      actions={<><Button variant="outline" disabled={editor.pending} onClick={cancel}>{t("common:actions.cancel")}</Button>
+        <Button type="submit" form={formId} pending={editor.pending} disabled={editor.limit.isRunning}>{editor.limit.label ?? t("form.create")}</Button></>}>
+      {edit.formError}
+      <IntegrationCredentialEditor editor={editor} formId={formId} />
+    </Page>
+    {edit.leaveDialog}
+  </>;
+}
+
+export function IntegrationDetailPage() {
+  const { id = "" } = useParams();
+  const { t } = useTranslation(["integrations", "settings"]);
+  const read = useQuery({ queryKey: credentialKey(id), queryFn: ({ signal }) => fetchIntegrationCredential(id, signal),
+    enabled: Boolean(id), meta: { silent: true, blocksView: true } });
+  useBreadcrumbLeaf(read.data?.name);
+  const back = { to: integrationSettingsPath, label: t("settings:title") };
+  if (read.isPending) return <PageLoading />;
+  if (!read.data) return isNotFoundError(read.error)
+    ? <NotFoundPage homePath="/org" screen={t("title")} back={back} />
+    : <LoadErrorPage onRetry={() => { void read.refetch(); }} screen={t("title")} back={back} />;
+  return <IntegrationDetail key={read.data.id} credential={read.data} reload={async () => (await read.refetch()).data} />;
+}
+
+function IntegrationDetail({ credential, reload }: { credential: IntegrationCredentialDetail; reload: () => Promise<IntegrationCredentialDetail | undefined> }) {
+  const { t } = useTranslation(["integrations", "settings"]);
+  const client = useQueryClient();
+  const [secret, setSecret] = useState<{ credential: IntegrationCredentialCreated; trigger?: HTMLElement | null }>();
+  const [action, setAction] = useState<CredentialAction | null>(null);
+  const rowActions = useCredentialRowActions(setAction);
+  const editor = useIntegrationCredentialEditor({ credential, onSecret: (value) => setSecret({ credential: value }),
+    onSaved: () => toastSuccess(t("form.saved")) });
+  const dirty = editor.form.formState.isDirty;
+  const edit = useEditPage({ isDirty: dirty, error: editor.failure, errorMessage: editor.errorMessage, onContinueEditing: editor.clearFailure,
+    conflict: { message: t("form.conflict"), seeNew: t("form.review") },
+    onSeeNew: () => { void reload().then((fresh) => { if (fresh) { editor.resetTo(fresh); editor.clearFailure(); } }); },
+  });
+  const revoked = credential.status === "revoked";
+  const canChange = !revoked && !editor.pending;
+  function refresh() {
+    // Si el formulario está limpio, una acción propia puede avanzar su versión sin pedir que se descarten datos;
+    // si está sucio, conserva su base y el próximo guardado revisa la concurrencia.
+    void client.invalidateQueries({ queryKey: credentialsKey() });
+    if (!dirty) void reload().then((fresh) => { if (fresh) editor.resetTo(fresh); });
+  }
+  return <>
+    <Page title={credential.name} backTo={{ to: integrationSettingsPath, label: t("settings:title") }} banner={edit.banner}
+      status={<StatusBadge tones={integrationStatusTones} value={credential.status} />}
+      moreActions={revoked ? undefined : { label: t("rowActions", { name: credential.name }), items: rowActions(credential) }}
+      actions={revoked ? undefined : <>
+        <Button type="button" variant="outline" disabled={!dirty || !canChange} onClick={() => { editor.resetTo(credential); editor.clearFailure(); }}>{t("form.discard")}</Button>
+        <Button type="submit" form={formId} disabled={!dirty || revoked || editor.limit.isRunning} pending={editor.pending}>{editor.limit.label ?? t("form.save")}</Button>
+      </>}>
+      <div className="flex flex-col gap-3.5 md:gap-4">
+        {edit.formError}
+        <IntegrationCredentialEditor editor={editor} credential={credential} formId={formId} />
+        <IntegrationMetadata credential={credential} />
+        <IntegrationFeedback id={credential.id} />
+      </div>
+    </Page>
+    {edit.leaveDialog}
+    {action ? <IntegrationCredentialActions action={action} onClose={() => setAction(null)}
+      onSecret={(value) => { setSecret({ credential: value, trigger: action.trigger }); refresh(); }}
+      onRevoked={() => { toastSuccess(t("revoke.removed", { name: credential.name })); refresh(); }} /> : null}
+    {secret ? <IntegrationSecretDialog credential={secret.credential} rotated onClose={() => setSecret(undefined)} returnFocusTo={secret.trigger} /> : null}
+  </>;
+}
+
+function IntegrationMetadata({ credential }: { credential: IntegrationCredentialDetail }) {
+  const { t } = useTranslation("integrations");
+  const days = credential.status === "active" ? daysUntil(credential.expiresAtUtc) : undefined;
+  return <Section title={t("metadata.title")} phone="inset">
+    <DetailGrid flush items={[
+      { key: "secret", label: t("columns.secret"), value: `…${credential.last4}` },
+      { key: "expires", label: t("columns.expires"), value: <DateText value={credential.status === "revoked" ? null : credential.expiresAtUtc} /> },
+      { key: "lastUsed", label: t("columns.lastUsed"), value: credential.lastUsedAtUtc ? <DateText value={credential.lastUsedAtUtc} kind="dateTime" /> : t("neverUsed") },
+      { key: "creator", label: t("metadata.creator"), value: credential.createdBy.name },
+      { key: "created", label: t("metadata.created"), value: <DateText value={credential.createdAtUtc} kind="dateTime" /> },
+      ...(credential.revokedAtUtc ? [{ key: "revoked", label: t("metadata.revoked"), value: <DateText value={credential.revokedAtUtc} kind="dateTime" /> }] : []),
+    ]} />
+    {credential.status === "expired" || days !== undefined && days <= 7 ? <div className="p-3"><Banner tone="warning">
+      {t(credential.status === "expired" ? "metadata.expired" : "metadata.expiring")}
+    </Banner></div> : null}
+  </Section>;
+}

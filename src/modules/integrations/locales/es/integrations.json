@@ -1,0 +1,109 @@
+{
+  "title": "Integraciones",
+  "create": "Nueva integración",
+  "empty": "Todavía no hay integraciones.",
+  "pagination": "Paginación de integraciones",
+  "rowActions": "Acciones de {{name}}",
+  "roleInCompany": "{{role}} en {{company}}",
+  "neverUsed": "Nunca",
+  "columns": {
+    "name": "Nombre",
+    "roles": "Roles",
+    "secret": "Secreto",
+    "status": "Estado",
+    "expires": "Vence",
+    "lastUsed": "Último uso",
+    "actions": "Acciones"
+  },
+  "form": {
+    "integration": "Integración",
+    "expiration": "Vence en",
+    "expirationHelp": "Al vencer deja de andar. Siete días antes, la campana avisa a quienes administran integraciones.",
+    "days": "{{days}} días",
+    "expiresOn": "Vence el {{date}}",
+    "description": "Descripción",
+    "descriptionHelp": "Para qué usa sus datos la integración. Solo la ve tu organización y Plataforma si la administra a pedido.",
+    "organizationRoles": "Roles de la organización",
+    "company": "Empresa",
+    "companyRoles": "Roles en la empresa",
+    "rolesHelp": "Los permisos de la integración salen de sus roles. Solo podés dar roles cuyos permisos tenés y nunca el rol Dueño.",
+    "noRoles": "Sin roles",
+    "noCompany": "Ninguna",
+    "chooseCompany": "Elegí una empresa primero",
+    "create": "Crear integración",
+    "discard": "Descartar cambios",
+    "save": "Guardar cambios",
+    "saved": "Guardamos los cambios.",
+    "conflict": "Otra persona cambió esta integración mientras la editabas. Revisá los valores actuales.",
+    "review": "Revisar valores actuales",
+    "nameRequired": "Escribí un nombre.",
+    "rolesRequired": "Elegí al menos un rol.",
+    "nameTaken": "Ya hay una integración activa con ese nombre.",
+    "ownerNotAllowed": "Una integración no puede tener el rol Dueño.",
+    "reason": "Motivo",
+    "reasonRequired": "Escribí el motivo."
+  },
+  "secret": {
+    "createdTitle": "Creamos «{{name}}»: copiá el secreto",
+    "rotatedTitle": "Secreto nuevo de «{{name}}»",
+    "createdNotice": "Copialo ahora: no lo vas a volver a ver. Si lo perdés, rotá el secreto para generar otro.",
+    "rotatedNotice": "El secreto anterior ya no anda. Copiá este ahora: no lo vas a volver a ver.",
+    "copy": "Copiar",
+    "copied": "Copiamos el secreto.",
+    "url": "Dirección del servidor MCP",
+    "header": "Encabezado"
+  },
+  "rotate": {
+    "action": "Rotar el secreto",
+    "onRequest": "Rotar el secreto a pedido",
+    "title": "¿Rotar el secreto de «{{name}}»?",
+    "notice": "El secreto de ahora deja de andar en el acto: el sistema que la usa tiene que cargar el nuevo.",
+    "confirm": "Rotar secreto",
+    "conflict": "Otra persona cambió «{{name}}» mientras la rotabas. Revisala y probá de nuevo."
+  },
+  "revoke": {
+    "action": "Dar de baja",
+    "onRequest": "Dar de baja a pedido",
+    "title": "¿Dar de baja «{{name}}»?",
+    "notice": "Deja de andar en el acto y no se puede reactivar: para volver a conectar ese sistema, creá otra integración. Sus comentarios quedan hasta que se borren solos.",
+    "confirm": "Dar de baja",
+    "conflict": "Otra persona cambió «{{name}}». Revisala y probá de nuevo.",
+    "alreadyRevoked": "Otra persona ya dio de baja «{{name}}».",
+    "removed": "Dimos de baja «{{name}}»."
+  },
+  "metadata": {
+    "title": "Datos de la credencial",
+    "creator": "La creó",
+    "created": "Creada",
+    "revoked": "Dada de baja",
+    "expired": "Venció. Rotá el secreto para volver a usarla.",
+    "expiring": "Vence pronto. Rotá el secreto antes de que venza para que siga andando."
+  },
+  "feedback": {
+    "title": "Comentarios del agente",
+    "kind": "Tipo",
+    "tool": "Herramienta",
+    "detail": "Detalle",
+    "date": "Fecha",
+    "empty": "Todavía no hay comentarios.",
+    "pagination": "Paginación de comentarios",
+    "kinds": {
+      "missing": "Le faltó algo",
+      "unexpected": "Resultado inesperado",
+      "error": "Error",
+      "unclear": "Descripción confusa",
+      "other": "Otro"
+    }
+  },
+  "platformPermissionArea": "Integraciones",
+  "platformPermissions": {
+    "platform.integrations.read": {
+      "name": "Ver integraciones",
+      "description": "Ver las integraciones de una organización."
+    },
+    "platform.integrations.manage": {
+      "name": "Administrar integraciones",
+      "description": "Crear, rotar y dar de baja integraciones a pedido con un motivo."
+    }
+  }
+}

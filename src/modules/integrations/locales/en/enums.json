@@ -1,0 +1,7 @@
+{
+  "IntegrationCredentialStatus": {
+    "active": "Active",
+    "expired": "Expired",
+    "revoked": "Revoked"
+  }
+}

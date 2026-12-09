@@ -2,6 +2,7 @@ import { createContext, useContext, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import type { Access } from "@/tenancy/access";
+import type { MeResponse } from "@/shared/api/types";
 import type { ModuleRegistration } from "./types";
 
 export const ModuleRegistryContext = createContext<readonly ModuleRegistration[]>([]);
@@ -52,4 +53,16 @@ export function useModuleBusinessHome() {
     cards: registry.flatMap((module) => module.businessHome?.cards ?? []),
     pending: registry.flatMap((module) => module.businessHome?.pending ?? []),
   };
+}
+
+/** Los módulos aportan zonas que se pueden administrar aunque el usuario no vea los datos generales. */
+export function organizationSettingsParts(registry: readonly ModuleRegistration[], me: MeResponse | undefined) {
+  return me?.access === "business" ? registry.flatMap(({ id, organizationSettings }) =>
+    organizationSettings?.guard(me) === "allowed" ? [{ id, Content: organizationSettings.Content, me }] : []) : [];
+}
+
+export function useModuleOrganizationSettings() {
+  const registry = useModuleRegistry();
+  const { data: me } = useCurrentUser();
+  return organizationSettingsParts(registry, me);
 }

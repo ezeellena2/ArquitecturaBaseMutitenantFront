@@ -1,5 +1,6 @@
 import { parseUtcInstant } from "./parseUtcInstant";
 
+const dayMs = 86_400_000;
 let anchor: { serverMs: number; elapsedMs: number } | undefined;
 
 /** Duraciones locales: independientes de los ajustes de fecha del dispositivo. */
@@ -24,9 +25,12 @@ export function now(): number {
 /** Ahora, en UTC con `Z`, del mismo reloj: la fecha de lo que anuncia el front por su cuenta (la versión nueva). */
 export function nowUtc(): string { return new Date(now()).toISOString(); }
 
+/** Vencimiento estimado cuando la persona elige un plazo en días. */
+export function utcAfterDays(days: number): string { return new Date(now() + days * dayMs).toISOString(); }
+
 export function isPast(utcInstant: string): boolean { return parseUtcInstant(utcInstant).getTime() <= now(); }
 
 /** «En N días», redondeado como el tablero de invitación; el último medio día dice «Hoy». */
 export function daysUntil(utcInstant: string): number {
-  return Math.max(0, Math.round((parseUtcInstant(utcInstant).getTime() - now()) / 86_400_000));
+  return Math.max(0, Math.round((parseUtcInstant(utcInstant).getTime() - now()) / dayMs));
 }

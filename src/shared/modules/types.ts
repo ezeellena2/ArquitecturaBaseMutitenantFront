@@ -174,6 +174,8 @@ export interface ModuleRegistration {
   notifications?: readonly ModuleNotificationKind[];
   /** Lo que el módulo suma a Plataforma › Configuración (Config-Plat-Base2): sus plazos y sus reglas. */
   platformSettings?: readonly ModulePlatformSettingsPart[];
+  /** Una zona de Configuración de la organización, visible por su propio permiso. */
+  organizationSettings?: { guard: ModuleGuard; Content: ComponentType<ModuleContentProps> };
   /** Los adaptadores de las acciones del asistente que se confirman en sus pantallas (ADR 0068): los lee `app/assistantActionComposition.ts`. */
   assistantActions?: readonly AssistantActionAdapter[];
 }

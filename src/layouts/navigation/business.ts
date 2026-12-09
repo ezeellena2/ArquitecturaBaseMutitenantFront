@@ -15,7 +15,7 @@ export const businessRoutes = {
   companies: { path: "/org/empresas", permission: "companies.read", labelKey: "navigation.companies", icon: BuildingIcon },
   // B4: la ficha de una empresa también la abre quien ve los miembros de esa empresa (el Administrador de empresa).
   company: { path: "/org/empresas/:companyId", permission: "companies.read", companyPermission: "company.members.read" },
-  settings: { path: "/org/configuracion", permission: "settings.read", labelKey: "navigation.settings", icon: SlidersHorizontalIcon },
+  settings: { path: "/org/configuracion", permission: "settings.read", moduleOrganizationSettings: true, labelKey: "navigation.settings", icon: SlidersHorizontalIcon },
   publicPage: { path: "/org/pagina", permission: "publicpage.manage", labelKey: "navigation.publicPage", icon: GlobeIcon },
   audit: { path: "/org/auditoria", permission: "audit.read", labelKey: "navigation.audit", icon: ClipboardIcon, afterModuleGroups: true },
 } as const satisfies Record<string, AppRoute>;

@@ -1,7 +1,7 @@
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import { usePermissions, type Permissions } from "@/auth/usePermissions";
 import type { MeResponse } from "@/shared/api/types";
-import { useModuleRegistry } from "@/shared/modules/useModules";
+import { organizationSettingsParts, useModuleRegistry } from "@/shared/modules/useModules";
 import type { ModuleRegistration } from "@/shared/modules/types";
 import { AppHomeIcon, ShieldCheckIcon } from "@/shared/ui/icons";
 import type { Access } from "@/tenancy/access";
@@ -16,7 +16,11 @@ import { canOpen, visibleNavigation } from "./visible";
  * módulos concretos. En el teléfono, la barra lleva el Inicio, las secciones solo del teléfono (el Asistente), las del
  * núcleo y, al final, las opciones de menú y de panel de los módulos (M-WA-Chats, M-Mas-Plat y M-WA-Mensajes).
  */
-export function composeNavigation(base: NavigationConfig, access: Access, me: MeResponse | undefined, permissions: Permissions, modules: readonly ModuleRegistration[]): NavigationConfig {
+export function composeNavigation(config: NavigationConfig, access: Access, me: MeResponse | undefined, permissions: Permissions, modules: readonly ModuleRegistration[]): NavigationConfig {
+  const settingsAvailable = access === "business" && organizationSettingsParts(modules, me).length > 0;
+  const panel = config.administration;
+  const base = settingsAvailable && panel ? { ...config, administration: { ...panel, links: panel.links.map((link) =>
+    link.moduleOrganizationSettings ? { ...link, permission: undefined } : link) } } : config;
   const visible = visibleNavigation(base, permissions);
   const contributions = me?.access === access ? modules.flatMap((module) => module.routes)
     .flatMap((route) => {

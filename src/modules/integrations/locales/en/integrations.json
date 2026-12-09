@@ -1,0 +1,109 @@
+{
+  "title": "Integrations",
+  "create": "New integration",
+  "empty": "There are no integrations yet.",
+  "pagination": "Integration pages",
+  "rowActions": "Actions for {{name}}",
+  "roleInCompany": "{{role}} at {{company}}",
+  "neverUsed": "Never",
+  "columns": {
+    "name": "Name",
+    "roles": "Roles",
+    "secret": "Secret",
+    "status": "Status",
+    "expires": "Expires",
+    "lastUsed": "Last used",
+    "actions": "Actions"
+  },
+  "form": {
+    "integration": "Integration",
+    "expiration": "Expires in",
+    "expirationHelp": "The credential stops working when it expires. Seven days before, the notification bell alerts whoever manages integrations.",
+    "days": "{{days}} days",
+    "expiresOn": "Expires on {{date}}",
+    "description": "Description",
+    "descriptionHelp": "What the integration uses the data for. Only your organization and Platform when managing it on request can see it.",
+    "organizationRoles": "Organization roles",
+    "company": "Company",
+    "companyRoles": "Roles in the company",
+    "rolesHelp": "The integration gets its permissions from its roles. You can only assign roles whose permissions you have, and you can never assign Owner.",
+    "noRoles": "No roles",
+    "noCompany": "None",
+    "chooseCompany": "Choose a company first",
+    "create": "Create integration",
+    "discard": "Discard changes",
+    "save": "Save changes",
+    "saved": "Changes saved.",
+    "conflict": "Someone else changed this integration while you were editing it. Review the current values.",
+    "review": "Review current values",
+    "nameRequired": "Enter a name.",
+    "rolesRequired": "Choose at least one role.",
+    "nameTaken": "An active integration already has this name.",
+    "ownerNotAllowed": "An integration cannot have the Owner role.",
+    "reason": "Reason",
+    "reasonRequired": "Enter a reason."
+  },
+  "secret": {
+    "createdTitle": "“{{name}}” is ready: copy the secret",
+    "rotatedTitle": "New secret for “{{name}}”",
+    "createdNotice": "Copy it now: you won't see it again. If you lose it, rotate the secret to generate another one.",
+    "rotatedNotice": "The previous secret no longer works. Copy this one now: you won't see it again.",
+    "copy": "Copy",
+    "copied": "Secret copied.",
+    "url": "MCP server address",
+    "header": "Header"
+  },
+  "rotate": {
+    "action": "Rotate secret",
+    "onRequest": "Rotate secret on request",
+    "title": "Rotate the secret for “{{name}}”?",
+    "notice": "The current secret stops working immediately. The system using it must switch to the new secret.",
+    "confirm": "Rotate secret",
+    "conflict": "Someone else changed “{{name}}” while you were rotating it. Review it and try again."
+  },
+  "revoke": {
+    "action": "Revoke",
+    "onRequest": "Revoke on request",
+    "title": "Revoke “{{name}}”?",
+    "notice": "The integration stops working immediately and cannot be reactivated. Create another integration to reconnect the system. Its comments remain until they expire.",
+    "confirm": "Revoke",
+    "conflict": "Someone else changed “{{name}}”. Review it and try again.",
+    "alreadyRevoked": "Someone else already revoked “{{name}}”.",
+    "removed": "“{{name}}” was revoked."
+  },
+  "metadata": {
+    "title": "Credential details",
+    "creator": "Created by",
+    "created": "Created on",
+    "revoked": "Revoked on",
+    "expired": "This credential expired. Rotate the secret to use it again.",
+    "expiring": "This credential expires soon. Rotate the secret before it expires to keep using it."
+  },
+  "feedback": {
+    "title": "Agent feedback",
+    "kind": "Type",
+    "tool": "Tool",
+    "detail": "Details",
+    "date": "Date",
+    "empty": "There is no feedback yet.",
+    "pagination": "Feedback pages",
+    "kinds": {
+      "missing": "Missing functionality",
+      "unexpected": "Unexpected result",
+      "error": "Error",
+      "unclear": "Unclear description",
+      "other": "Other"
+    }
+  },
+  "platformPermissionArea": "Integrations",
+  "platformPermissions": {
+    "platform.integrations.read": {
+      "name": "View integrations",
+      "description": "View an organization's integrations."
+    },
+    "platform.integrations.manage": {
+      "name": "Manage integrations",
+      "description": "Create, rotate, and revoke integrations on request with a reason."
+    }
+  }
+}
