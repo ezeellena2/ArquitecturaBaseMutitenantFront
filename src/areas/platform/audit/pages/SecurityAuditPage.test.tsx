@@ -163,6 +163,9 @@ describe("SecurityAuditPage", () => {
     expect(await screen.findByText("Reactivó la cuenta")).toBeVisible();
     expect(screen.getByText("Suspendió la cuenta")).toBeVisible();
     expect(Object.fromEntries(requests.at(-1)!)).toEqual({ period: "7", type: "accounts", tenantId: "org-1", accountId: "account-1", search: "Ana", after: "AQopaque/+==", limit: "25" });
+    expect(options).toEqual([]);
+    await openMenu(user, "Organización: todas");
+    expect(await screen.findByRole("option", { name: "Grupo Delta" })).toBeVisible();
     expect(Object.fromEntries(options[0])).toEqual({ period: "7", type: "accounts", accountId: "account-1", auditSearch: "Ana", page: "1", pageSize: "10", sort: "name" });
     expect(screen.queryByRole("button", { name: "Cargar más" })).not.toBeInTheDocument();
   });

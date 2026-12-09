@@ -85,7 +85,8 @@ export function ChatsWorkspace({ me, variant }: { me: MeResponse; variant: Chats
   });
 
   // El filtro «Equipo» (CC14): los equipos de esta bandeja, para quien la atiende.
-  const teams = useResourceOptions(inboxTeamOptions(scope), listVisible);
+  const [teamsOpen, setTeamsOpen] = useState(false);
+  const teams = useResourceOptions(inboxTeamOptions(scope), listVisible && teamsOpen);
   const links: ConversationLinks = platform
     ? me.effectivePermissions.platform.includes("platform.accounts.read") ? { account: (id) => `/plataforma/cuentas/${encodeURIComponent(id)}` } : {}
     : organization.includes(inboxPermission.customers) ? { contact: (id) => `/org/whatsapp/contactos/${encodeURIComponent(id)}` } : {};
@@ -139,7 +140,7 @@ export function ChatsWorkspace({ me, variant }: { me: MeResponse; variant: Chats
   const filterBar: readonly FilterBarFilter[] = [
     {
       key: "teamId", label: t("chats.filters.team"), menuLabel: t("chats.filters.teamMenu"), value: teamId ?? "", active: teamId !== undefined,
-      remote: teams.remote, selectedLabel: teams.knownItems.find((team) => team.id === teamId)?.name,
+      remote: teams.remote, onOpenChange: setTeamsOpen, selectedLabel: teams.knownItems.find((team) => team.id === teamId)?.name,
       onChange: (value: string) => filters.setFilter("teamId", value === "all" ? undefined : value),
       options: [{ value: "all", label: t("chats.filters.allTeams") }, ...teams.items.map((team) => ({ value: team.id, label: team.name }))],
     },

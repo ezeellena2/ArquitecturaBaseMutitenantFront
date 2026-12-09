@@ -32,6 +32,7 @@ export interface FormRecordsDataInput {
   readonly activeTab: "records" | "dashboard";
   /** Con «Filtros» abierto se piden también las facetas de «Cargó» y de las preguntas de opciones. */
   readonly filtersMenuOpen: boolean;
+  readonly companyOptionsOpen: boolean;
 }
 
 /**
@@ -44,7 +45,7 @@ export interface FormRecordsDataInput {
  *   quedan las últimas que llegaron (`previousPage`). Se recuerda qué pedido fue, no sus filas: se leen de la caché, donde
  *   las alcanzan la relectura y la purga de un 403.
  */
-export function useFormRecordsData({ scopeKey, formId, view, activeTab, filtersMenuOpen }: FormRecordsDataInput) {
+export function useFormRecordsData({ scopeKey, formId, view, activeTab, filtersMenuOpen, companyOptionsOpen }: FormRecordsDataInput) {
   const { t } = useTranslation(["forms", "common"]);
   const queryClient = useQueryClient();
 
@@ -93,7 +94,7 @@ export function useFormRecordsData({ scopeKey, formId, view, activeTab, filtersM
   const companyFacet = facetsMap.get("company");
   const companyRemote = Boolean(companyFacet?.hasMore) || (facetsQuery.isError && !companyFacet);
   const companyResource = useMemo(() => facetResourceOptions(formId, "company", view.apiFilters), [formId, view.apiFilters]);
-  const companyOptions = useResourceOptions(companyResource, published && companyRemote);
+  const companyOptions = useResourceOptions(companyResource, published && companyRemote && companyOptionsOpen);
 
   const apiSort = useMemo(() => toApiRecordSort(view.sort, dynamicColumns), [view.sort, dynamicColumns]);
   const searchRequest = useMemo<SearchFormRecordsRequest>(

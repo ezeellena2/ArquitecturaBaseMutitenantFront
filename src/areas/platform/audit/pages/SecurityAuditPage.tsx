@@ -38,7 +38,8 @@ export function SecurityAuditPage() {
     { meta: { silent: true, blocksView: true } });
   // Las opciones cruzan los otros filtros y nunca su propio tenantId, cursor o límite.
   const organizationQuery = { period, type, accountId, search: search || undefined };
-  const organizations = useResourceOptions(auditOrganizationOptions(organizationQuery));
+  const [organizationsOpen, setOrganizationsOpen] = useState(false);
+  const organizations = useResourceOptions(auditOrganizationOptions(organizationQuery), organizationsOpen);
   const scope = JSON.stringify({ period, type, tenantId, accountId, search: pagination.search });
   const [selection, setSelection] = useState<{ scope: string; event: PlatformAuditEventResponse } | null>(null);
   // La selección pertenece a los filtros que la abrieron, incluso durante el debounce.
@@ -78,7 +79,7 @@ export function SecurityAuditPage() {
             { key: "type", label: t("filters.type"), menuLabel: t("filters.typeMenu"), value: type ?? "", active: type !== undefined,
               onChange: (value) => filters.setFilter("type", value === "all" ? undefined : value),
               options: [{ value: "all", label: t("filters.allTypes") }, ...eventTypes.map((value) => ({ value, label: t(`types.${value}`) }))] },
-            { key: "organization", label: t("filters.organization"), menuLabel: t("filters.organizationMenu"), remote: organizations.remote, selectedLabel: organizations.knownItems.find((item) => item.id === tenantId)?.name, value: tenantId ?? "", active: tenantId !== undefined,
+            { key: "organization", label: t("filters.organization"), menuLabel: t("filters.organizationMenu"), remote: organizations.remote, onOpenChange: setOrganizationsOpen, selectedLabel: organizations.knownItems.find((item) => item.id === tenantId)?.name, value: tenantId ?? "", active: tenantId !== undefined,
               onChange: (value) => filters.setFilter("tenantId", value === "all" ? undefined : value),
               options: [{ value: "all", label: t("filters.allOrganizations") }, ...organizations.items.map((organization) => ({ value: organization.id, label: organization.name }))] },
           ]} clearLabel={t("common:actions.clear")} onClear={filters.clear} />

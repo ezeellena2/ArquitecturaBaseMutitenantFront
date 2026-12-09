@@ -1,4 +1,6 @@
+import type { QueryClient } from "@tanstack/react-query";
 import { api } from "@/shared/api/httpClient";
+import { optionPage, type ResourceOptions } from "@/shared/api/resourceOptions";
 import type { VersionResponse } from "@/shared/api/types";
 import type { AssistantCreatedModelResponse, AssistantModelListQuery, AssistantModelPricePageResponse, AssistantModelPriceResponse, CreateAssistantModelRequest, UpdateAssistantModelRequest } from "@/modules/assistant/api/types";
 import { assistantQueryKeyRoot, withAssistantQuery, type AssistantScope } from "./assistant";
@@ -9,14 +11,36 @@ export const assistantModelsKey = (scope: AssistantScope, query: AssistantModelL
 export async function fetchAssistantModels(query: AssistantModelListQuery, signal?: AbortSignal) {
   return api.get<AssistantModelPricePageResponse>(withAssistantQuery(path, query), { signal });
 }
-/** La selección incluye todas las páginas; los inactivos permiten identificar una selección guardada inválida. */
-export async function fetchAssistantModelOptions(signal?: AbortSignal): Promise<AssistantModelPriceResponse[]> {
-  const items: AssistantModelPriceResponse[] = [];
-  for (let page = 1; ; page++) {
-    const response = await fetchAssistantModels({ page, pageSize: 100 }, signal);
-    items.push(...response.items);
-    if (items.length >= response.totalCount || response.items.length === 0) return items;
+export function assistantModelOptions(scope: AssistantScope): ResourceOptions<AssistantModelPriceResponse, AssistantModelPricePageResponse> {
+  const root = assistantModelsRoot(scope);
+  return {
+    queryKeyRoot: [...root, "options"],
+    lookupKeyRoot: root,
+    id: (model) => model.id,
+    queryFn: ({ page, pageSize, search }, signal) => fetchAssistantModels({ page, pageSize, search: search ?? undefined }, signal),
+  };
+}
+
+/** Resuelve solo los IDs guardados ausentes de la página inicial, con una lectura por vez. */
+export async function fetchSavedAssistantModels(
+  client: QueryClient, scope: AssistantScope, ids: readonly string[], firstPage: readonly AssistantModelPriceResponse[], signal: AbortSignal,
+): Promise<AssistantModelPriceResponse[]> {
+  const known = new Set(firstPage.map((model) => model.id));
+  const selected: AssistantModelPriceResponse[] = [];
+  for (const id of ids) {
+    signal.throwIfAborted();
+    if (known.has(id)) continue;
+    const request = { page: 1, pageSize: optionPage.pageSize, search: id };
+    const page = await client.fetchQuery({
+      queryKey: assistantModelsKey(scope, request),
+      queryFn: ({ signal: querySignal }) => fetchAssistantModels(request, querySignal),
+      staleTime: 30_000,
+    });
+    const model = page.items.find((item) => item.id === id);
+    if (model) selected.push(model);
   }
+  signal.throwIfAborted();
+  return selected;
 }
 export function createAssistantModel(body: CreateAssistantModelRequest, key: string, signal: AbortSignal) {
   return api.post<AssistantCreatedModelResponse>(path, body, { signal, headers: { "Idempotency-Key": key } });

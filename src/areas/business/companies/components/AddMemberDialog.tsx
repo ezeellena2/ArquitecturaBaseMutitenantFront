@@ -9,7 +9,6 @@ import { z } from "zod";
 import { ApiError } from "@/shared/api/ApiError";
 import { rateLimitedActionMessage } from "@/shared/api/errorMessage";
 import { applyApiErrorToForm } from "@/shared/api/formErrors";
-import type { RoleResponse } from "@/shared/api/types";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { useRetryAfterCountdown } from "@/shared/api/useRetryAfterCountdown";
 import { useResourceAction } from "@/shared/hooks/useResourceAction";
@@ -48,12 +47,10 @@ type AddMemberOperation = { memberId: string; roleIds: string[]; name: string };
  * al cambiar la persona o sus roles, como en los otros diálogos de Empresa. Se monta solo mientras está abierto y, al
  * cerrar, le devuelve el foco al botón que lo abrió.
  */
-export function AddMemberDialog({ companyId, companyName, roles, onClose }: {
+export function AddMemberDialog({ companyId, companyName, onClose }: {
   companyId: string;
   /** El nombre de la empresa: el motivo de un rol que quien edita no puede dar ahí (269). */
   companyName: string;
-  /** Los roles que se asignan en esta empresa: los de cada empresa y los propios. */
-  roles: readonly RoleResponse[];
   onClose: () => void;
 }) {
   const { t } = useTranslation(["companies", "common"]);
@@ -107,7 +104,7 @@ export function AddMemberDialog({ companyId, companyName, roles, onClose }: {
                 description: candidate.maskedEmailAddress === candidate.displayName ? undefined : candidate.maskedEmailAddress ?? t("companies:addMember.withoutEmail") }))} />
           </FormField>
           <FormField label={t("companies:addMember.roles")} error={form.formState.errors.roleIds?.message}>
-            <CompanyRolesPicker companyId={companyId} companyName={companyName} known={roles} value={roleIds.field.value} onChange={(next) => { roleIds.field.onChange(next); clear(); }} />
+            <CompanyRolesPicker companyId={companyId} companyName={companyName} known={[]} value={roleIds.field.value} onChange={(next) => { roleIds.field.onChange(next); clear(); }} />
           </FormField>
           {/* «Criterio · Diálogos»: el error general, también el 409, en la franja arriba de los botones. */}
           <FormError message={rateLimitedActionMessage(failure, t)} />

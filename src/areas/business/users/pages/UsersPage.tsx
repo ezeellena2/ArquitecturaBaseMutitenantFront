@@ -93,7 +93,8 @@ export function UsersPage() {
   // El resumen cuenta todo lo de la lista: los conteos se piden una vez, sin la búsqueda ni los filtros, porque los filtros
   // no llevan cantidades (143).
   const counts = useQuery({ queryKey: userCountsQueryKey({}), queryFn: () => fetchUserCounts({}), meta: { silent: true } });
-  const companies = useResourceOptions(companyOptions, canFilterByCompany);
+  const [companiesOpen, setCompaniesOpen] = useState(false);
+  const companies = useResourceOptions(companyOptions, canFilterByCompany && companiesOpen);
   // Las opciones del filtro «Empresa»: «Todas», cada empresa activa y «Sin empresa», sin cantidades (143).
   const companyCountTargets = ["all", ...(companies.data?.items ?? []).filter((company) => company.status === "Active").map((company) => company.id), withoutCompanyValue];
   const [inviteOpen, setInviteOpen] = useState(false);
@@ -159,7 +160,7 @@ export function UsersPage() {
           onSearchChange={pagination.setSearch}
           filters={[
             { key: "state", label: t("users:filters.state"), menuLabel: t("users:filters.stateMenu"), value: currentState, active: state !== undefined, onChange: (value) => filters.setFilter("state", value === "all" ? undefined : value), options: userStates.map((value) => ({ value: value ?? "all", label: t(`users:filters.states.${value ?? "all"}`) })) },
-            ...(canFilterByCompany ? [{ key: "companyId", label: t("users:filters.company"), menuLabel: t("users:filters.companyMenu"), remote: companies.remote, selectedLabel: companies.knownItems.find((item) => item.id === companyFilter)?.name, value: companyFilter ?? "", active: companyFilter !== undefined, onChange: (value: string) => filters.setFilter("companyId", value === "all" ? undefined : value), options: [
+            ...(canFilterByCompany ? [{ key: "companyId", label: t("users:filters.company"), menuLabel: t("users:filters.companyMenu"), remote: companies.remote, onOpenChange: setCompaniesOpen, selectedLabel: companies.knownItems.find((item) => item.id === companyFilter)?.name, value: companyFilter ?? "", active: companyFilter !== undefined, onChange: (value: string) => filters.setFilter("companyId", value === "all" ? undefined : value), options: [
               ...companyCountTargets.map((target) => ({ value: target, label: target === "all" ? t("users:filters.allCompanies") : target === withoutCompanyValue ? t("users:filters.withoutCompany") : companies.data?.items.find((item) => item.id === target)?.name ?? target })),
             ] }] : []),
           ]}

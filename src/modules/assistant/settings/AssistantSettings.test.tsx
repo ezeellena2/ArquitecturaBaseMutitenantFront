@@ -8,7 +8,7 @@ import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
 import { assistantStateQueryKey } from "../api/assistant";
 import { assistantSettingsKey } from "../api/settings";
-import { businessManager, firstModel, mountSettings, organizationSettings, platformManager, secondModel, settingsHandlers } from "./settingsTestSupport";
+import { businessManager, firstModel, mountSettings, organizationSettings, platformManager, platformSettings, secondModel, settingsHandlers } from "./settingsTestSupport";
 import { choose, pickerName } from "@/test/picker";
 
 beforeAll(async () => { await import("./OrganizationAssistantSettingsPage"); await import("./PlatformAssistantSettingsPage"); });
@@ -480,6 +480,26 @@ describe("el editor al intentar salir", () => {
     await waitFor(() => expect(app.router.state.location.pathname).toBe("/plataforma/organizaciones"));
     expect(app.client.getMutationCache().getAll()).toHaveLength(0); expect(bodies).toHaveLength(0);
   });
+  it("resuelve el modelo guardado fuera de la primera página y conserva ambos IDs al guardar", async () => {
+    const requests: URLSearchParams[] = [];
+    const bodies = platformSaves();
+    settingsHandlers(organizationSettings(), { ...platformSettings(), defaultModelId: secondModel.id, allowedModelIds: [firstModel.id, secondModel.id] });
+    server.use(http.get("/api/platform/assistant/models", ({ request }) => {
+      const params = new URL(request.url).searchParams;
+      requests.push(params);
+      const search = params.get("search");
+      const page = Number(params.get("page"));
+      return HttpResponse.json({ items: search === secondModel.id ? [secondModel] : page === 1 ? [firstModel] : [],
+        page, pageSize: 10, totalCount: search ? 1 : 101, hasNext: !search && page === 1 });
+    }));
+    const app = mountSettings(platformManager, platformPath);
+    await waitFor(() => expect(screen.getByRole("button", { name: pickerName("Modelo por defecto") })).toHaveTextContent(secondModel.name));
+    expect(requests.map((params) => [params.get("page"), params.get("search")])).toEqual([["1", null], ["1", secondModel.id]]);
+    fireEvent.change(screen.getByRole("textbox", { name: "Consultas por persona por día" }), { target: { value: "77" } });
+    await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(bodies[0]).toMatchObject({ defaultModelId: secondModel.id, allowedModelIds: [firstModel.id, secondModel.id] }));
+  });
+
   it("«Salir sin guardar» hacia el catálogo deja guardar un modelo y, de vuelta en General, la configuración", async () => {
     const bodies = platformSaves(); const models: UpdateAssistantModelRequest[] = [];
     server.use(http.put(`/api/platform/assistant/models/${firstModel.id}`, async ({ request }) => { models.push(await request.json() as UpdateAssistantModelRequest); return HttpResponse.json({ version: 4 }); }));

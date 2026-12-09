@@ -66,7 +66,8 @@ export function RolesPage() {
     queryKey: rolesQueryKey, queryFn: fetchRoles, meta: { silent: true, blocksView: true },
   });
   const vale = filters.values.vale;
-  const companies = useResourceOptions(companyOptions, can("companies.read"));
+  const [companiesOpen, setCompaniesOpen] = useState(false);
+  const companies = useResourceOptions(companyOptions, can("companies.read") && companiesOpen);
   const activeCompanies = (companies.data?.items ?? []).filter((company) => company.status === "Active");
   // El resumen cuenta todo lo de la lista: los conteos se piden una vez, sin la búsqueda ni los filtros, porque los filtros
   // no llevan cantidades (143).
@@ -150,7 +151,7 @@ export function RolesPage() {
             label: t("roles:filters.scope"),
             menuLabel: t("roles:filters.scopeMenu"),
             value: filterValue,
-            active: vale !== undefined, remote: companies.remote, selectedLabel: companies.knownItems.find((item) => item.id === vale)?.name,
+            active: vale !== undefined, remote: companies.remote, onOpenChange: setCompaniesOpen, selectedLabel: companies.knownItems.find((item) => item.id === vale)?.name,
             onChange: (value) => filters.setFilter("vale", value === "all" ? undefined : value),
             options: [
               { value: "all", label: t("roles:filters.allScopes") },

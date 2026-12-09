@@ -1,4 +1,5 @@
 import { screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
@@ -119,8 +120,12 @@ describe("Chats de la organización", () => {
     expect(screen.getByText(/Empleado/)).toBeVisible();
     expect(screen.queryByRole("group", { name: "Bandeja" })).not.toBeInTheDocument();
     // CC14: el filtro «Equipo» lo ve quien atiende la bandeja, con los equipos de esa bandeja.
-    expect(screen.getByRole("button", { name: /Equipo: todos/ })).toBeVisible();
-    expect(new Set(requested)).toEqual(new Set(["internal", "internal/inbox-teams"]));
+    const teams = screen.getByRole("button", { name: /Equipo: todos/ });
+    expect(teams).toBeVisible();
+    expect(new Set(requested)).toEqual(new Set(["internal"]));
+    teams.focus();
+    await userEvent.setup().keyboard("{Enter}");
+    await waitFor(() => expect(new Set(requested)).toEqual(new Set(["internal", "internal/inbox-teams"])));
     // Sin «Atender clientes» no hay ficha de contacto que abrir.
     expect(screen.queryByRole("button", { name: "Acciones de Martina López" })).not.toBeInTheDocument();
   });

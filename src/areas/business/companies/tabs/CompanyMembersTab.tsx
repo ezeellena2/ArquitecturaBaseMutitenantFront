@@ -9,7 +9,7 @@ import { useNavigate } from "react-router";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { usePermissions } from "@/auth/usePermissions";
 import { apiErrorMessage, toastActionError } from "@/shared/api/errorMessage";
-import type { CompanyMemberResponse, CompanyResponse, RoleResponse } from "@/shared/api/types";
+import type { CompanyMemberResponse, CompanyResponse } from "@/shared/api/types";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
@@ -69,11 +69,9 @@ interface MemberTarget {
  * la tabla (las filas en el teléfono) y el ⋮ de cada miembro. Es dueña de sus diálogos: los roles de un miembro y las
  * confirmaciones para quitarlo o para revocar su invitación.
  */
-export function CompanyMembersTab({ company, list, roles }: {
+export function CompanyMembersTab({ company, list }: {
   company: CompanyResponse;
   list: CompanyMembersList;
-  /** Los roles que se asignan en esta empresa: las opciones del filtro «Rol» y del diálogo de roles. */
-  roles: readonly RoleResponse[];
 }) {
   const { t } = useTranslation(["companies", "common"]);
   const navigate = useNavigate();
@@ -81,7 +79,8 @@ export function CompanyMembersTab({ company, list, roles }: {
   const { can, canInCompany } = usePermissions();
   const canReadMembers = canInCompany(company.id, "company.members.read");
   const canManageMembers = canInCompany(company.id, "company.members.manage");
-  const roleOptions = useResourceOptions(companyRoleOptions(company.id, canReadMembers), canReadMembers);
+  const [roleOptionsOpen, setRoleOptionsOpen] = useState(false);
+  const roleOptions = useResourceOptions(companyRoleOptions(company.id, canReadMembers), canReadMembers && roleOptionsOpen);
   // La ficha de Usuario pide `users.read` de la organización: sin ese permiso, «Ver usuario» no se ofrece (B4).
   const canViewUsers = can("users.read");
   const { filters, pagination, query, result: members, paginationProps } = list;
@@ -143,7 +142,7 @@ export function CompanyMembersTab({ company, list, roles }: {
   return <>
     <FilterBar sort={{ columns: columns, value: pagination.sort, onChange: pagination.setSort }} phoneTools="none" label={t("companies:detail.filters.label")} searchLabel={t("companies:detail.filters.search")} searchValue={pagination.search ?? ""} onSearchChange={pagination.setSearch}
       filters={[
-        { key: "roleId", label: t("companies:detail.filters.role"), menuLabel: t("companies:detail.filters.roleMenu"), remote: roleOptions.remote, selectedLabel: roleOptions.knownItems.find((role) => role.id === roleId)?.name, value: filters.values.roleId ?? "", active: filters.values.roleId !== undefined,
+        { key: "roleId", label: t("companies:detail.filters.role"), menuLabel: t("companies:detail.filters.roleMenu"), remote: roleOptions.remote, onOpenChange: setRoleOptionsOpen, selectedLabel: roleOptions.knownItems.find((role) => role.id === roleId)?.name, value: filters.values.roleId ?? "", active: filters.values.roleId !== undefined,
           onChange: (value) => filters.setFilter("roleId", value === "all" ? undefined : value),
           options: [{ value: "all", label: t("companies:detail.filters.allRoles") }, { value: "none", label: t("companies:detail.filters.withoutRoles") }, ...roleOptions.items.map((role) => ({ value: role.id, label: role.name }))] },
         { key: "state", label: t("companies:detail.filters.state"), menuLabel: t("companies:detail.filters.stateMenu"), value: state ?? "", active: state !== undefined,
@@ -162,7 +161,7 @@ export function CompanyMembersTab({ company, list, roles }: {
       {paginationProps ? <Pagination {...paginationProps} /> : null}
     </Surface>
 
-    {rolesTarget ? <MemberRolesDialog companyId={company.id} companyName={company.name} member={rolesTarget.member} roles={roles} returnFocusTo={rolesTarget.trigger}
+    {rolesTarget ? <MemberRolesDialog companyId={company.id} companyName={company.name} member={rolesTarget.member} returnFocusTo={rolesTarget.trigger}
       onClose={() => setRolesTarget(null)} /> : null}
     {removeTarget ? <ConfirmDialog open onOpenChange={(open) => { if (!open) setRemoveTarget(null); }}
       title={t("companies:confirm.removeMember", { name: removeTarget.member.displayName })}

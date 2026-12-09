@@ -34,6 +34,7 @@ export interface FilterBarFilter {
   options: readonly FilterOption[];
   onChange: (value: string) => void;
   remote?: RemoteOptions;
+  onOpenChange?: (open: boolean) => void;
   selectedLabel?: string;
 }
 
@@ -112,7 +113,7 @@ function pickerOf(filter: FilterBarFilter) {
   const [first, ...rest] = filter.options;
   const checked = checkedOf(filter);
   return {
-    first, options: rest, value: checked, remote: filter.remote,
+    first, options: rest, value: checked, remote: filter.remote, onOpenChange: filter.onOpenChange,
     selectedOptions: filter.selectedLabel && !selected && filter.value ? [{ value: filter.value, label: filter.selectedLabel }] : [],
     onChange: (value: string) => { if (value !== checked) filter.onChange(value); },
   };

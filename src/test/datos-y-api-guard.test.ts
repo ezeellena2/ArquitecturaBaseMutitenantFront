@@ -42,10 +42,6 @@ const frozenRefetchIntervalFiles = new Set([
   "modules/whatsapp/personal/pages/MessagesPage.tsx",
 ]);
 
-// Única excepción congelada <= 1 de bucle de descarga completa de páginas (baja a 0 en la Parte 3, KAN-473).
-const frozenPageLoopCeiling = 1;
-const frozenPageLoopFile = "modules/assistant/api/models.ts";
-
 function productionFiles(directory: string): string[] {
   if (!existsSync(directory)) return [];
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -159,13 +155,12 @@ describe("guardas estáticas de datos y API (docs/rules/datos-y-api.md, KAN-459)
     expect(activeFiles.filter((file) => !frozenRefetchIntervalFiles.has(file))).toEqual([]);
   });
 
-  it("congela los bucles de descarga completa de páginas en <= 1 (models.ts) hasta la Parte 3", () => {
+  it("prohíbe la descarga automática de todas las páginas (KAN-473)", () => {
     const loopFiles = scanned
       .filter((file) => hasFullPageDownloadLoop(file.relativePath, file.source))
       .map((file) => file.relativePath);
 
-    expect(loopFiles.length).toBeLessThanOrEqual(frozenPageLoopCeiling);
-    expect(loopFiles.filter((file) => file !== frozenPageLoopFile)).toEqual([]);
+    expect(loopFiles).toEqual([]);
   });
 
   it("controles negativos: cada detector rechaza violaciones sintéticas y respeta comentarios o ubicaciones válidas", () => {

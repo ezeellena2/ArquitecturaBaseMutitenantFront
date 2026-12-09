@@ -41,7 +41,8 @@ export function AuditPage() {
   const audit = useCursorList([...auditQueryRoot, baseQuery],
     (after) => fetchAudit({ ...baseQuery, after: after ?? undefined, limit: 25 }),
     { meta: { silent: true, blocksView: true } });
-  const actors = useResourceOptions(auditActorOptions({ period, category, search: search || undefined }));
+  const [actorsOpen, setActorsOpen] = useState(false);
+  const actors = useResourceOptions(auditActorOptions({ period, category, search: search || undefined }), actorsOpen);
   const [selected, setSelected] = useState<OrganizationAuditEntryResponse | null>(null);
   const { phone } = useAppChrome();
 
@@ -94,7 +95,7 @@ export function AuditPage() {
             {
               // Tablero Auditoria-Org: las personas, «Sistema» y «Plataforma», en el orden del back. Una persona va por su id;
               // el sistema y la plataforma, que no tienen, por su tipo. Los dos viajan en un solo cambio de la URL.
-              key: "actor", label: t("audit:filters.actor"), menuLabel: t("audit:filters.actorMenu"), remote: actors.remote, selectedLabel: actors.knownItems.find((actor) => (actor.actorId ?? actor.actorKind) === (actorId ?? actorKind))?.displayName ?? actors.knownItems.find((actor) => (actor.actorId ?? actor.actorKind) === (actorId ?? actorKind))?.actorText,
+              key: "actor", label: t("audit:filters.actor"), menuLabel: t("audit:filters.actorMenu"), remote: actors.remote, onOpenChange: setActorsOpen, selectedLabel: actors.knownItems.find((actor) => (actor.actorId ?? actor.actorKind) === (actorId ?? actorKind))?.displayName ?? actors.knownItems.find((actor) => (actor.actorId ?? actor.actorKind) === (actorId ?? actorKind))?.actorText,
               value: actorKind ?? actorId ?? "", active: actorId !== undefined || actorKind !== undefined,
               onChange: (value) => {
                 const kind = auditActorKinds.find((item) => item === value);

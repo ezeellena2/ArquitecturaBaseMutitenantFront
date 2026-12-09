@@ -7,7 +7,7 @@ import { z } from "zod";
 import { ApiError } from "@/shared/api/ApiError";
 import { actionErrorMessage } from "@/shared/api/errorMessage";
 import { applyApiErrorToForm } from "@/shared/api/formErrors";
-import type { CompanyMemberResponse, RoleResponse, UpdateCompanyMemberRolesRequest } from "@/shared/api/types";
+import type { CompanyMemberResponse, UpdateCompanyMemberRolesRequest } from "@/shared/api/types";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import { orderLike } from "@/shared/lib/orderLike";
 import { Button } from "@/shared/ui/button";
@@ -34,13 +34,11 @@ const serverFields: Record<string, keyof MemberRolesForm> = { roleIds: "roleIds"
  * Se monta solo mientras está abierto y, al cerrar, le devuelve el foco al ⋮ de la fila (`returnFocusTo`), porque la
  * opción se fue con el menú.
  */
-export function MemberRolesDialog({ companyId, companyName, member, roles, onClose, returnFocusTo }: {
+export function MemberRolesDialog({ companyId, companyName, member, onClose, returnFocusTo }: {
   companyId: string;
   /** El nombre de la empresa: el motivo de un rol que quien edita no puede dar ahí (269). */
   companyName: string;
   member: CompanyMemberResponse;
-  /** Los roles que se asignan en esta empresa: los de cada empresa y los propios. */
-  roles: readonly RoleResponse[];
   onClose: () => void;
   returnFocusTo?: HTMLElement | null;
 }) {
@@ -78,7 +76,7 @@ export function MemberRolesDialog({ companyId, companyName, member, roles, onClo
       <form noValidate onSubmit={(event) => { void submit(event); }} className="flex min-h-0 flex-col">
         <DialogBody>
           <FormField label={t("companies:editMemberRoles.roles")} error={form.formState.errors.roleIds?.message}>
-            <CompanyRolesPicker companyId={companyId} companyName={companyName} known={[...roles, ...member.roles]} value={roleIds.field.value}
+            <CompanyRolesPicker companyId={companyId} companyName={companyName} known={member.roles} value={roleIds.field.value}
               onChange={(next) => { roleIds.field.onChange(orderLike(form.formState.defaultValues?.roleIds, next)); clear(); }} />
           </FormField>
           {/* Tablero Empresa (v97): el error, una sola vez, en la franja con su ícono arriba de los botones. */}

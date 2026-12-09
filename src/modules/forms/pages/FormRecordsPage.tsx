@@ -73,10 +73,11 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
   const cached = cachedFormSummary(queryClient, id);
 
   const [filtersMenuOpen, setFiltersMenuOpen] = useState(false);
+  const [companyOptionsOpen, setCompanyOptionsOpen] = useState(false);
   // «Exportar a Excel» abierto, con a quién vuelve el foco: el ⋮ de la banda en el teléfono, que se va con su hoja.
   const [exportOpener, setExportOpener] = useState<{ readonly returnFocusTo: HTMLElement | null } | null>(null);
 
-  const data = useFormRecordsData({ scopeKey, formId: id, view, activeTab, filtersMenuOpen });
+  const data = useFormRecordsData({ scopeKey, formId: id, view, activeTab, filtersMenuOpen, companyOptionsOpen });
   const { columnsQuery, dynamicColumns, activeVersionNumber, facetsMap, searchQuery, settledPage } = data;
 
   useBreadcrumbLeaf(data.forbiddenError ? undefined : columnsQuery.data?.formName ?? cached.name);
@@ -133,13 +134,13 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
   };
 
   const companyOptions = data.companyOptions;
-  const companyFilter = buildRecordCompanyFilter({
+  const companyFilter = { ...buildRecordCompanyFilter({
     options: data.companyRemote ? companyOptions.items : (data.companyFacet?.options ?? []),
     knownOptions: companyOptions.knownItems,
     remote: data.companyRemote ? companyOptions.remote : undefined,
     view,
     t,
-  });
+  }), onOpenChange: setCompanyOptionsOpen };
   const chips = buildRecordFilterChips({ columns: dynamicColumns, view, facetsMap, format, t });
   const filterBar = ({ trailing, sort }: { readonly trailing?: ReactNode; readonly sort?: FilterBarSort }) => (
     <RecordsFilterBar

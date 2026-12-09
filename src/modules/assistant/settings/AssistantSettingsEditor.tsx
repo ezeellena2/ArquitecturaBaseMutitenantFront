@@ -16,6 +16,7 @@ import type { AssistantModelPriceResponse, UpdateOrganizationAssistantSettingsRe
 import { useFormat } from "@/shared/format/useFormat";
 import { useEditForm } from "@/shared/hooks/useEditForm";
 import { useEditPage } from "@/shared/hooks/useEditPage";
+import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
 import { leavesEditor } from "@/shared/hooks/useUnsavedChangesGuard";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Button } from "@/shared/ui/button";
@@ -36,7 +37,7 @@ import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import { Section, SectionFields } from "@/shared/ui/Section";
 import { StatusDot } from "@/shared/ui/StatusDot";
 import { activeOrganization } from "@/tenancy/access";
-import { assistantModelsRoot, fetchAssistantModelOptions } from "../api/models";
+import { assistantModelOptions, assistantModelsRoot, fetchSavedAssistantModels } from "../api/models";
 import { assistantStateQueryKey } from "../api/assistant";
 import { assistantSettingsKey, updateAssistantSettings } from "../api/settings";
 import { ModelCatalog } from "./ModelCatalog";
@@ -68,12 +69,23 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
   const [navigationOwner, setNavigationOwner] = useState(() => new AbortController());
   const [params] = useSearchParams();
   const updateQuery = useQueryUpdate(); const tab = platform && params.get("tab") === "catalog" ? "catalog" : "general";
-  const catalog = useQuery({ queryKey: [...assistantModelsRoot(scope), "options"], queryFn: ({ signal }) => fetchAssistantModelOptions(signal), enabled: platform, meta: { silent: true } });
+  const catalog = useResourceOptions(assistantModelOptions(scope), platform);
+  const savedModelIds = platform ? [...new Set([settings.defaultModelId, ...settings.allowedModelIds])].filter(Boolean).sort() : [];
+  const hydrateSelection = platform && catalog.data !== undefined && savedModelIds.length !== 0;
+  const savedModels = useQuery({
+    queryKey: [...assistantModelsRoot(scope), "saved-models", savedModelIds],
+    queryFn: ({ signal }) => fetchSavedAssistantModels(client, scope, savedModelIds, catalog.items, signal),
+    enabled: hydrateSelection,
+    meta: { silent: true },
+  });
+  const catalogError = catalog.error ?? savedModels.error;
   const schema = useMemo(() => settingsSchema(t, platform), [t, platform]);
   const { form, version, wrote, resetTo } = useEditForm({ read: settings, toValues: settingsValues, resolver: zodResolver(schema) });
   const values = useWatch({ control: form.control });
   const ownKey = !platform && values.mode === "OwnKey";
-  const models = platform ? catalog.data ?? [] : ownKey ? settings.ownKeyModels : settings.platformKeyModels;
+  const models = platform
+    ? [...new Map([...catalog.knownItems, ...(savedModels.data ?? []), ...catalog.items].map((model) => [model.id, model])).values()]
+    : ownKey ? settings.ownKeyModels : settings.platformKeyModels;
   const billingCurrency = platform ? settings.monthlyOrganizationBudget.currency : settings.monthlyBudget?.currency ?? models[0]?.inputPricePerMillion.currency;
   const [failure, setFailure] = useState<unknown>();
   const [changingKey, setChangingKey] = useState(false);
@@ -215,6 +227,11 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
       sendSettings({ request, values: sent, read: ownSaved && ownSaved.version === version ? ownSaved : settings });
     })(event);
   }
+  const allowedModelOption = (model: AssistantModelPriceResponse): PickerOption => ({
+    value: model.id,
+    label: model.isActive ? model.name : `${model.name} · ${t("assistant:settings.unavailableModel")}`,
+    description: <Trans i18nKey="assistant:settings.modelPriceDescription" components={{ inputPrice: <MoneyText value={model.inputPricePerMillion} />, outputPrice: <MoneyText value={model.outputPricePerMillion} /> }} />,
+  });
   const errors = form.formState.errors;
   // El tope que fija la plataforma, apagado como MoneyField: la moneda adelante y el monto con los decimales de esa moneda.
   const budget = "monthlyBudget" in settings ? settings.monthlyBudget ?? null : null;
@@ -251,18 +268,25 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
         {keyIssue && !inputKey ? <p role="alert" className="mt-1.5 text-[0.78125rem] text-[var(--peligro)]">{t(`assistant:settings.issues.${keyIssue}`)}</p> : null}
       </div> : null}
       <FormField label={t(platform ? "assistant:settings.defaultModel" : "assistant:settings.model")} error={errors.modelId?.message ?? modelIssue}>
-        <ModelSelect models={models} value={values.modelId ?? ""} onChange={(value) => { changed("modelId"); form.setValue("modelId", value, { shouldDirty: true }); }} />
+        <ModelSelect models={platform ? catalog.items : models} selected={models.find((model) => model.id === values.modelId)} remote={platform ? catalog.remote : undefined}
+          value={values.modelId ?? ""} onChange={(value) => { changed("modelId"); form.setValue("modelId", value, { shouldDirty: true }); }} />
       </FormField>
       {platform ? <>
         <FormField label={t("assistant:settings.effort")} error={errors.effort?.message}><Picker value={values.effort ?? null}
           options={(["low", "medium", "high"] as const).map((effort) => ({ value: effort, label: t(`enums:AssistantEffort.${effort}`) }))}
           onChange={(value) => { if (value === values.effort) return; changed("effort"); form.setValue("effort", value as SettingsValues["effort"], { shouldDirty: true }); }} /></FormField>
-        <div className="md:col-span-2"><FormField label={t("assistant:settings.allowedModels")} error={errors.allowedModelIds?.message}><Picker multiple
-          options={models.filter((model) => model.isActive || values.allowedModelIds?.includes(model.id)).map((model): PickerOption => ({ value: model.id, label: model.isActive ? model.name : `${model.name} · ${t("assistant:settings.unavailableModel")}`,
-            description: <Trans i18nKey="assistant:settings.modelPriceDescription" components={{ inputPrice: <MoneyText value={model.inputPricePerMillion} />, outputPrice: <MoneyText value={model.outputPricePerMillion} /> }} />,
-          })).concat((values.allowedModelIds ?? []).filter((id) => !models.some((model) => model.id === id)).map((id) => ({ value: id, label: `${id} · ${t("assistant:settings.unavailableModel")}` })))}
+        <div className="md:col-span-2"><FormField label={t("assistant:settings.allowedModels")} error={errors.allowedModelIds?.message}><Picker multiple remote={catalog.remote}
+          options={catalog.items.filter((model) => model.isActive || values.allowedModelIds?.includes(model.id)).map(allowedModelOption)}
+          selectedOptions={(values.allowedModelIds ?? []).map((id) => {
+            const model = models.find((item) => item.id === id);
+            return model ? allowedModelOption(model) : { value: id, label: `${id} · ${t("assistant:settings.unavailableModel")}` };
+          })}
           value={values.allowedModelIds ?? []} placeholder={t("assistant:settings.noModels")} onChange={(ids) => { changed("allowedModelIds"); form.setValue("allowedModelIds", ids, { shouldDirty: true }); }} /></FormField></div>
-        {catalog.isLoading ? <p role="status">{t("assistant:loading")}</p> : null}{catalog.isError ? <><FormError message={apiErrorMessage(catalog.error, t)} /><Button type="button" variant="outline" onClick={() => { void catalog.refetch(); }}>{t("assistant:retry")}</Button></> : null}
+        {catalog.isFetching || hydrateSelection && savedModels.isPending ? <p role="status">{t("assistant:loading")}</p> : null}
+        {catalogError ? <><FormError message={apiErrorMessage(catalogError, t)} /><Button type="button" variant="outline" onClick={() => {
+          if (catalog.isError) void catalog.refetch();
+          if (savedModels.isError) void savedModels.refetch();
+        }}>{t("assistant:retry")}</Button></> : null}
       </> : null}
     </SectionFields></Section>
     <Section title={t("assistant:settings.limits")} phone="inset"><SectionFields className="grid gap-3.5 md:grid-cols-2 md:gap-x-5">
@@ -292,7 +316,7 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
       banner={edit.banner} actions={actions} phoneBody={tab === "catalog" ? "flush" : "padded"}
       tabs={platform ? { label: t("assistant:settings.title"), value: tab, onValueChange: (value) => updateQuery({ tab: value }), items: [
         { value: "general", label: t("assistant:settings.general"), content: general },
-        { value: "catalog", label: t("assistant:settings.catalog"), count: catalog.data ? <NumberText value={catalog.data.length} /> : undefined, content: <ModelCatalog scope={scope} onEdit={(model, trigger) => setModelDialog({ model, trigger })} onAdd={(trigger) => setModelDialog({ trigger })} /> },
+        { value: "catalog", label: t("assistant:settings.catalog"), count: catalog.data ? <NumberText value={catalog.data.totalCount} /> : undefined, content: <ModelCatalog scope={scope} onEdit={(model, trigger) => setModelDialog({ model, trigger })} onAdd={(trigger) => setModelDialog({ trigger })} /> },
       ] } : undefined}>{general}</Page>
     {edit.leaveDialog}
     {addEmailOpen ? <AddLoginMethodDialog open onOpenChange={setAddEmailOpen} onComplete={() => { void client.invalidateQueries({ queryKey: settingsKey }); }} /> : null}

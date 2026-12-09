@@ -178,7 +178,7 @@ function UserDetail({ memberId, member, reload }: { memberId: string; member: Or
   // La ficha es la de quien está mirando («Lucía (vos)» en el tablero Usuario): los errores de la última Dueña lo dicen.
   const self = Boolean(member.userId && member.userId === currentUser?.id);
   const orgOptions = useResourceOptions(roleOptions("Organization"), canManage);
-  const companyRoleQuery = useResourceOptions(roleOptions("Company"), canManage);
+  const companyRoleQuery = useResourceOptions(roleOptions("Company"), canManage && companyDialog !== null);
   const companies = useResourceOptions(companyOptions, canManage);
   const assignedCompanies = useQueries({ queries: member.companies.map((assignment) => ({
     ...companyQuery(assignment.companyId),

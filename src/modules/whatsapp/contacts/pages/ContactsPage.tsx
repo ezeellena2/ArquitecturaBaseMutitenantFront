@@ -45,7 +45,8 @@ export function ContactsPage(_props: ModuleContentProps) {
     toQuery: (page, values): ContactsQuery => ({ ...page, tag: values.tag && values.tag.length <= tagMaxLength ? values.tag : undefined, consent: consents.find((consent) => consent !== undefined && consent === values.consent) }),
     queryKey: contactsQueryKey, queryFn: (contactsQuery) => fetchContacts(contactsQuery), meta: { silent: true, blocksView: true },
   });
-  const tags = useResourceOptions(contactTagOptions);
+  const [tagsOpen, setTagsOpen] = useState(false);
+  const tags = useResourceOptions(contactTagOptions, tagsOpen);
   const [dialog, setDialog] = useState<ContactDialog | null>(null);
   const filtered = Boolean(query.tag || query.consent || pagination.search);
   const summary = contacts.data?.summary;
@@ -73,7 +74,7 @@ export function ContactsPage(_props: ModuleContentProps) {
         <FilterBar sort={{ columns, value: pagination.sort, onChange: pagination.setSort }} screen={t("whatsapp:contacts.title")} label={t("whatsapp:contacts.filters.label")} searchLabel={t("whatsapp:contacts.filters.search")}
           searchValue={pagination.search ?? ""} onSearchChange={pagination.setSearch}
           filters={[
-            { key: "tag", label: t("whatsapp:contacts.filters.tag"), menuLabel: t("whatsapp:contacts.filters.tagMenu"), remote: tags.remote,
+            { key: "tag", label: t("whatsapp:contacts.filters.tag"), menuLabel: t("whatsapp:contacts.filters.tagMenu"), remote: tags.remote, onOpenChange: setTagsOpen,
               selectedLabel: query.tag, value: query.tag ?? "", active: query.tag !== undefined,
               onChange: (value) => filters.setFilter("tag", value === allValue ? undefined : value),
               options: [{ value: allValue, label: t("whatsapp:contacts.filters.allTags") }, ...tags.items.map((tag) => ({ value: tag, label: tag }))] },

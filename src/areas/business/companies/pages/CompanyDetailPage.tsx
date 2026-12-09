@@ -119,12 +119,12 @@ export function CompanyDetailPage() {
       // de la organización (el Administrador de empresa) ve un solo grupo, Miembros, y la ficha va sin la barra (Page).
       tabs={{ label: t("companies:detail.tabsLabel"), value: tab, onValueChange: (value) => setTab(value as CompanyTab), items: [
         { value: "members", label: t("companies:detail.members"), count: members.result.data?.totalCount ?? data.memberCount, hidden: !canReadMembers,
-          className: "flex flex-col gap-3 md:gap-4", content: <CompanyMembersTab company={data} list={members} roles={roles.assignable} /> },
+          className: "flex flex-col gap-3 md:gap-4", content: <CompanyMembersTab company={data} list={members} /> },
         { value: "roles", label: t("companies:detail.roles"), count: roles.ownCount, hidden: !canReadRoles, content: <CompanyRolesTab roles={roles} /> },
       ] }} />
 
     {/* Cada diálogo se monta solo mientras está abierto, es dueño de su borrador y de su error y devuelve el foco. */}
-    {dialog?.kind === "addMember" ? <AddMemberDialog companyId={id} companyName={data.name} roles={roles.assignable} onClose={closeDialog} /> : null}
+    {dialog?.kind === "addMember" ? <AddMemberDialog companyId={id} companyName={data.name} onClose={closeDialog} /> : null}
     {dialog?.kind === "edit" ? <CompanyDialog company={data} inDetail returnFocusTo={dialog.returnFocusTo} onClose={closeDialog} /> : null}
     {dialog?.kind === "deactivate" ? <ConfirmDialog open onOpenChange={(open) => { if (!open) closeDialog(); }}
       title={t("companies:confirm.deactivate", { name: dialog.change.name })}
