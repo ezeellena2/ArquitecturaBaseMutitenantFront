@@ -198,7 +198,8 @@ export async function runMcpRealE2E({ build = false } = {}) {
     for (const tool of ["org_users_v1", "roles_create_v1", "roles_edit_v1", "roles_remove_v1", "members_v1", "submit_feedback_v1"])
       assert.ok(listed.includes(tool), `Falta la herramienta habilitada ${tool}.`);
     assert.deepEqual((await client.listResources()).resources, []);
-    await call(client, "org_users_v1");
+    const users = await call(client, "org_users_v1", { page: 1, pageSize: 10 });
+    assert.ok(users?.value?.items?.length > 0, "El cliente puede leer a los usuarios de su organización.");
     const report = await call(client, "members_v1", { metrics: [{ key: "count" }] });
     assert.ok(Array.isArray(report?.rows) && report.rows.length > 0, "El reporte members@1 devuelve filas agregadas.");
 
