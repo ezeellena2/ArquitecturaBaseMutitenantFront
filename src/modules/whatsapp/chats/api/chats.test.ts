@@ -1,7 +1,10 @@
+import { File as FetchFile } from "node:buffer";
 import { http, HttpResponse } from "msw";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { configureHttpClient, resetHttpClient } from "@/shared/api/httpClient";
 import { server } from "@/test/mocks/server";
-import { fetchSendableForms, sendForm, sendableFormOptions } from "./chats";
+import { fetchChatFile, fetchSendableForms, sendChatAttachment, sendForm, sendableFormOptions } from "./chats";
+import type { ChatsScope } from "./chats";
 
 describe("Contrato HTTP de formularios en conversaciones de WhatsApp (E14 · F1)", () => {
   it("consulta formularios enviables solo en bandejas de organización (customers e internal), con página y búsqueda", async () => {
@@ -62,5 +65,53 @@ describe("Contrato HTTP de formularios en conversaciones de WhatsApp (E14 · F1)
     expect(headers?.get("Idempotency-Key")).toBe("idem-send-form-1");
     expect(body).toEqual({ definitionId: "f-1", versionId: "v-1", text: null });
     expect(result).toEqual({ sessionId: "s-1", messageId: "m-1" });
+  });
+});
+
+describe("Adjuntos de la conversación (E18 · F1)", () => {
+  afterEach(() => { resetHttpClient(); vi.unstubAllGlobals(); });
+
+  it("manda multipart con la misma clave de idempotencia al renovar la sesión", async () => {
+    vi.stubGlobal("File", FetchFile);
+    const fixture = await new Request("http://localhost/form", {
+      method: "POST", headers: { "content-type": "multipart/form-data; boundary=fixture" },
+      body: '--fixture\r\nContent-Disposition: form-data; name="file"; filename="photo.jpg"\r\nContent-Type: image/jpeg\r\n\r\nbytes\r\n--fixture--\r\n',
+    }).formData();
+    vi.stubGlobal("FormData", fixture.constructor);
+    const file = fixture.get("file");
+    if (!file || typeof file === "string") throw new Error("Missing fixture file");
+
+    const attempts: unknown[] = [];
+    server.use(http.post("/api/organization/whatsapp/customers/conversations/ch%2Fat/attachments", async ({ request }) => {
+      const form = await request.formData();
+      const uploaded = form.get("file");
+      if (!uploaded || typeof uploaded === "string") throw new Error("Missing upload");
+      attempts.push({
+        bearer: request.headers.get("authorization"), key: request.headers.get("idempotency-key"),
+        name: uploaded.name, text: form.get("text"), bytes: await uploaded.text(),
+      });
+      return attempts.length === 1 ? HttpResponse.json({ code: "Http.Unauthorized" }, { status: 401 })
+        : HttpResponse.json({ messageId: "77df3efa-31e2-4dc3-89f7-629bc035b88a" }, { status: 202 });
+    }));
+    configureHttpClient({ getAccessToken: () => "old", renewAccessToken: async () => "new" });
+    await expect(sendChatAttachment({ kind: "organization", inbox: "customers" }, "ch/at", { file, text: "Listo" }, "idem-1"))
+      .resolves.toEqual({ messageId: "77df3efa-31e2-4dc3-89f7-629bc035b88a" });
+    expect(attempts).toEqual(["old", "new"].map((token) => ({
+      bearer: `Bearer ${token}`, key: "idem-1", name: "photo.jpg", text: "Listo", bytes: "bytes",
+    })));
+  });
+
+  it.each([
+    [{ kind: "organization", inbox: "customers" }, "/api/organization/whatsapp/customers/conversations"],
+    [{ kind: "organization", inbox: "internal" }, "/api/organization/whatsapp/internal/conversations"],
+    [{ kind: "platform" }, "/api/platform/whatsapp/conversations"],
+  ] satisfies [ChatsScope, string][])("pide el binario privado en el alcance %j", async (scope, base) => {
+    server.use(http.get(`${base}/ch%2Fat/files/a%2Fb/content`, ({ request }) => {
+      expect(request.cache).toBe("no-store");
+      expect(new URL(request.url).search).toBe("");
+      return new HttpResponse("archivo");
+    }));
+    const response = await fetchChatFile(scope, "ch/at", "a/b", "content");
+    expect(await response.text()).toBe("archivo");
   });
 });

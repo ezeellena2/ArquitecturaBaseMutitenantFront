@@ -90,6 +90,19 @@ export function fetchFormRecord(
   return api.get(recordPath(id, recordId), { signal });
 }
 
+export function fetchFormRecordFile(
+  id: string,
+  recordId: string,
+  fileId: string,
+  variant: "thumbnail" | "content",
+  signal?: AbortSignal,
+): Promise<Response> {
+  return api.response(`${recordPath(id, recordId)}/files/${encodeURIComponent(fileId)}/${variant}`, {
+    method: "GET", signal, cache: "no-store",
+    headers: { Accept: variant === "thumbnail" ? "image/jpeg" : "*/*" },
+  });
+}
+
 /** Respuesta anterior, siguiente y posición bajo los filtros y el orden activos (E15, precisión 4). */
 export function fetchFormRecordNavigation(
   id: string,

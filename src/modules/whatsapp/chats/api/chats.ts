@@ -1,3 +1,4 @@
+import type { paths } from "@/shared/api/generated/schema";
 import { api } from "@/shared/api/httpClient";
 import type { PageSize } from "@/shared/api/pageSizes";
 import { offeredFormsQueryPart, type ResourceOptions } from "@/shared/api/resourceOptions";
@@ -15,6 +16,7 @@ import type {
   SendWhatsAppMessageRequest,
   SendWhatsAppTemplateRequest,
   TransferWhatsAppConversationRequest,
+  WhatsAppChatAttachmentAcceptedResponse,
   WhatsAppReferenceResponse,
   WhatsAppChatMessageResponse,
   WhatsAppConversationFilter,
@@ -77,6 +79,35 @@ export function takeConversation(scope: ChatsScope, id: string) {
 /** Toma el chat si estaba sin tomar (B4); si otra persona lo tomó, 409 `TakenByOther` y el mensaje no sale. */
 export function sendMessage(scope: ChatsScope, id: string, request: SendWhatsAppMessageRequest, key: string) {
   return api.post<WhatsAppChatMessageResponse>(`${conversationPath(scope, id)}/messages`, request, idempotent(key));
+}
+
+type AttachmentUpload = paths["/api/platform/whatsapp/conversations/{id}/attachments"]["post"]["requestBody"]["content"]["multipart/form-data"];
+export type SendChatAttachmentInput = Omit<AttachmentUpload, "file"> & { file: File };
+
+export function sendChatAttachment(
+  scope: ChatsScope,
+  id: string,
+  request: SendChatAttachmentInput,
+  key: string,
+  signal?: AbortSignal,
+): Promise<WhatsAppChatAttachmentAcceptedResponse> {
+  const form = new FormData();
+  form.append("file", request.file);
+  if (request.text !== undefined) form.append("text", request.text);
+  return api.postForm(`${conversationPath(scope, id)}/attachments`, form, { ...idempotent(key), signal });
+}
+
+export function fetchChatFile(
+  scope: ChatsScope,
+  id: string,
+  fileId: string,
+  variant: "thumbnail" | "content",
+  signal?: AbortSignal,
+): Promise<Response> {
+  return api.response(`${conversationPath(scope, id)}/files/${encodeURIComponent(fileId)}/${variant}`, {
+    method: "GET", signal, cache: "no-store",
+    headers: { Accept: variant === "thumbnail" ? "image/jpeg" : "*/*" },
+  });
 }
 
 /** Las notas nunca salen a Meta: las ve solo el equipo. */

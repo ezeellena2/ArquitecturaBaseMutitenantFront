@@ -10,6 +10,7 @@ import {
   fetchFormDashboard,
   fetchFormDashboardSettings,
   fetchFormRecord,
+  fetchFormRecordFile,
   fetchFormRecordColumns,
   fetchFormRecordFacetOptions,
   fetchFormRecordFacets,
@@ -35,6 +36,7 @@ import type {
   FormRecordChoiceResponse,
   FormRecordColumnsResponse,
   FormRecordDetailResponse,
+  FormRecordFile,
   FormRecordFacetsResponse,
   FormRecordNavigationResponse,
   FormRecordValueResponse,
@@ -45,7 +47,7 @@ import type {
 const base = "/api/organization/forms";
 const contractsRoot = path.resolve(import.meta.dirname, "../../../../../ArquitecturaBaseMutitenant/docs/contracts");
 
-const questionTypeSchema = z.enum(["ShortText", "LongText", "Number", "Date", "YesNo", "Choice", "MultiChoice"]);
+const questionTypeSchema = z.enum(["ShortText", "LongText", "Number", "Date", "YesNo", "Choice", "MultiChoice", "Photo", "Document"]);
 const catalogFieldTypeSchema = z.enum(["Text", "WholeNumber", "DecimalNumber", "Date", "YesNo", "Catalog"]);
 const respondentKindSchema = z.enum(["Member", "Contact"]);
 // El papel de un campo de catálogo (E16): ausente es `Data`.
@@ -95,12 +97,23 @@ const choiceSchema: z.ZodType<FormRecordChoiceResponse> = z.strictObject({
   fields: z.array(choiceFieldSchema),
 });
 
+const recordFileSchema = z.strictObject({
+  id: z.guid(),
+  fieldId: z.guid(),
+  name: z.string(),
+  kind: z.enum(["Image", "Document"]),
+  mediaType: z.string(),
+  size: z.number().int().nonnegative(),
+  hasThumbnail: z.boolean(),
+}) satisfies z.ZodType<FormRecordFile>;
+
 const recordValueSchema: z.ZodType<FormRecordValueResponse> = z.union([
   z.strictObject({ kind: z.literal("text").optional(), text: z.string() }),
   z.strictObject({ kind: z.literal("number").optional(), number: z.string() }),
   z.strictObject({ kind: z.literal("date").optional(), date: z.iso.date() }),
   z.strictObject({ kind: z.literal("bool").optional(), bool: z.boolean() }),
   z.strictObject({ kind: z.literal("choices").optional(), choices: z.array(choiceSchema) }),
+  z.strictObject({ kind: z.literal("files"), files: z.array(recordFileSchema) }),
 ]);
 
 const respondentSchema = z.strictObject({
@@ -259,6 +272,29 @@ const responseSchemasByRoute: Readonly<Record<string, z.ZodType>> = {
 };
 
 describe("Contrato HTTP y cliente de Respuestas (E15 · F1)", () => {
+  it("valida una celda de archivos sin aceptar claves de almacenamiento", () => {
+    const file = {
+      id: "52db537f-ac60-4df5-a545-79425d95ce7c",
+      fieldId: "ad50cd43-a38b-4629-9e56-3bc7f77ee4d8",
+      name: "fachada.jpg",
+      kind: "Image",
+      mediaType: "image/jpeg",
+      size: 8096,
+      hasThumbnail: true,
+    };
+    expect(recordValueSchema.parse({ kind: "files", files: [file] })).toEqual({ kind: "files", files: [file] });
+    expect(recordValueSchema.safeParse({ kind: "files", files: [{ ...file, storageKey: "private" }] }).success).toBe(false);
+  });
+
+  it("pide la miniatura sin caché, sin nombres de archivo y codifica cada identificador", async () => {
+    server.use(http.get("/api/organization/forms/f%2F1/records/r%2F2/files/a%2F3/thumbnail", ({ request }) => {
+      expect(request.cache).toBe("no-store");
+      expect(request.headers.get("accept")).toBe("image/jpeg");
+      return new HttpResponse("miniatura", { headers: { "content-type": "image/jpeg" } });
+    }));
+    const response = await fetchFormRecordFile("f/1", "r/2", "a/3", "thumbnail");
+    expect(await response.text()).toBe("miniatura");
+  });
   it("arma las claves bajo formRecordsQueryRoot por formulario sin chocar con definiciones ni catálogos", () => {
     const searchReq = { page: 1, pageSize: 10 as const, sort: "-submittedAtUtc", filters: { search: "motor" } };
     const facetsReq = { dimensions: ["company", "version"], filters: { search: "motor" } };
