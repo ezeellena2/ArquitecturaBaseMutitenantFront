@@ -7,7 +7,7 @@ import type {
   FormRecordValueResponse,
   FormRecordVersionQuestionResponse,
 } from "../api/types";
-import { formatChannel, formatRespondentCell, formatRespondentName, sealedFieldValues } from "./values";
+import { formatChannel, formatRespondentCell, formatRespondentName, isFileQuestion, sealedFieldValues } from "./values";
 
 export type RecordZoneColumns = 1 | 2 | 3;
 
@@ -54,7 +54,7 @@ export function columnsForZoneWidth(widthPx: number, rootFontSizePx = 16): Recor
 
 /** Ocupan el renglón entero el texto largo y el corto de más de 80 o sin largo máximo (tabla de la parte, 269). */
 export function isQuestionFullRow(question: Pick<FormRecordVersionQuestionResponse, "type" | "maxLength">): boolean {
-  if (question.type === "LongText") return true;
+  if (question.type === "LongText" || isFileQuestion(question.type)) return true;
   return question.type === "ShortText" && (question.maxLength == null || question.maxLength > 80);
 }
 
@@ -63,6 +63,7 @@ export function isQuestionAnswered(value: FormRecordValueResponse | null | undef
   if (value == null) return false;
   if ("text" in value) return value.text !== "";
   if ("choices" in value) return value.choices.length > 0;
+  if ("files" in value) return value.files.length > 0;
   return true;
 }
 
@@ -100,6 +101,7 @@ function zoneOf(id: string, title: string, questions: readonly FormRecordVersion
 export function buildRecordZones(
   detail: Pick<FormRecordDetailResponse, "questions" | "titles" | "values">,
   firstZoneTitle: string,
+  filesZoneTitle: string,
 ): RecordFormZone[] {
   const total = detail.questions.length;
   const titles = detail.titles
@@ -108,11 +110,14 @@ export function buildRecordZones(
 
   const zones: RecordFormZone[] = [];
   const firstStart = titles[0]?.start ?? total;
-  if (firstStart > 0) zones.push(zoneOf("datos", firstZoneTitle, detail.questions.slice(0, firstStart), detail.values));
+  const firstQuestions = detail.questions.slice(0, firstStart).filter((question) => !isFileQuestion(question.type));
+  if (firstQuestions.length > 0) zones.push(zoneOf("datos", firstZoneTitle, firstQuestions, detail.values));
   titles.forEach(({ title, start }, index) => {
-    const questions = detail.questions.slice(start, titles[index + 1]?.start ?? total);
+    const questions = detail.questions.slice(start, titles[index + 1]?.start ?? total).filter((question) => !isFileQuestion(question.type));
     if (questions.length > 0) zones.push(zoneOf(title.titleId, title.text, questions, detail.values));
   });
+  const fileQuestions = detail.questions.filter((question) => isFileQuestion(question.type));
+  if (fileQuestions.length > 0) zones.push(zoneOf("files", filesZoneTitle, fileQuestions, detail.values));
   return zones;
 }
 

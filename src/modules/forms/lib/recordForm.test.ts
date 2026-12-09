@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { FormRecordDetailResponse } from "../api/types";
-import { buildRecordZones, columnsForZoneWidth, packZoneRows } from "./recordForm";
+import { buildRecordZones, columnsForZoneWidth, isQuestionAnswered, packZoneRows } from "./recordForm";
 
 const qClient = "00000000-0000-4000-8000-000000000101";
 const qDate = "00000000-0000-4000-8000-000000000102";
@@ -64,6 +64,26 @@ const detailFixture: Pick<FormRecordDetailResponse, "questions" | "titles" | "va
 };
 
 describe("recordForm · forma de solo lectura (263, 266 y 269)", () => {
+  it("lleva las preguntas de archivo al final y cuenta únicamente las que tienen archivos", () => {
+    const photo = { fieldId: "photo", type: "Photo", label: "Fotos de la visita" } as const;
+    const document = { fieldId: "doc", type: "Document", label: "Remito firmado" } as const;
+    const photoValue = { kind: "files", files: [
+      { id: "file", fieldId: photo.fieldId, name: "visita.jpg", kind: "Image", mediaType: "image/jpeg", size: 10, hasThumbnail: true },
+    ] } as const;
+    const zones = buildRecordZones({
+      questions: [photo, ...detailFixture.questions, document],
+      titles: [{ ...detailFixture.titles[0]!, start: 3 }],
+      values: { ...detailFixture.values, [photo.fieldId]: { ...photoValue, files: [...photoValue.files] } },
+    }, "Datos", "Fotos y documentos");
+
+    expect(zones.map((zone) => zone.title)).toEqual(["Datos", "Resultado de la visita", "Fotos y documentos"]);
+    const files = zones.at(-1);
+    expect(files).toMatchObject({ answeredCount: 1, totalCount: 2 });
+    expect(packZoneRows(files?.groups ?? [], 3).map((row) => row.map((item) => item.label)))
+      .toEqual([["Fotos de la visita"], ["Remito firmado"]]);
+    expect(isQuestionAnswered({ kind: "files", files: [] })).toBe(false);
+  });
+
   it("calcula 3 columnas desde 46 rem, 2 desde 30 rem y 1 por debajo según el ancho de la zona", () => {
     expect(columnsForZoneWidth(736, 16)).toBe(3); // 46 rem exactos
     expect(columnsForZoneWidth(552, 12)).toBe(3); // 46 rem con raíz al 75 % (12 px)
@@ -73,7 +93,7 @@ describe("recordForm · forma de solo lectura (263, 266 y 269)", () => {
   });
 
   it("arma «Datos» antes del primer título, cuenta «N de M respondidas» (0 y false cuentan) y omite campos de catálogo no sellados", () => {
-    const zones = buildRecordZones(detailFixture, "Datos");
+    const zones = buildRecordZones(detailFixture, "Datos", "Fotos y documentos");
     expect(zones).toHaveLength(2);
     expect(zones[0]?.title).toBe("Datos");
     expect(zones[0]?.answeredCount).toBe(2);
@@ -94,7 +114,7 @@ describe("recordForm · forma de solo lectura (263, 266 y 269)", () => {
   });
 
   it("mantiene una pregunta en el mismo renglón que sus datos sellados si entran juntos, o empieza otro sin reordenar al autor", () => {
-    const zones = buildRecordZones(detailFixture, "Datos");
+    const zones = buildRecordZones(detailFixture, "Datos", "Fotos y documentos");
     const second = zones[1]!;
 
     // Con 3 columnas: [¿Se concretó?, Monto] quedan en el renglón 1 porque Proveedor + 2 campos (3 ítems) no entra en el lugar libre;

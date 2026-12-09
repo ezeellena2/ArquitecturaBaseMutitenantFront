@@ -8,8 +8,9 @@ import { RecordForm } from "./RecordForm";
 
 const q = (n: number) => `00000000-0000-4000-8000-0000000001${String(n).padStart(2, "0")}`;
 
-const detail: Pick<FormRecordDetailResponse, "id" | "questions" | "titles" | "values"> = {
+const detail: Pick<FormRecordDetailResponse, "id" | "questions" | "titles" | "values" | "submittedAtUtc"> = {
   id: "00000000-0000-4000-8000-000000000301",
+  submittedAtUtc: "2026-10-13T18:30:00Z",
   questions: [
     { fieldId: q(1), type: "Number", label: "Monto estimado", maxLength: null, decimals: 2, catalogFields: null },
     { fieldId: q(2), type: "Number", label: "Bultos", maxLength: null, decimals: 0, catalogFields: null },
@@ -38,7 +39,7 @@ function fieldValue(label: string): HTMLElement {
 
 describe("RecordForm · cada pregunta es su control de solo lectura (205, 263 y 266)", () => {
   it("formatea número y fecha angostos, distingue cero y «No» de una pregunta sin respuesta y muestra el texto largo entero", async () => {
-    const { container } = renderWithProviders(<RecordForm detail={detail} />);
+    const { container } = renderWithProviders(<RecordForm detail={detail} formId="form" scopeKey="scope" />);
 
     const zone = await screen.findByRole("region", { name: "Datos" });
     // Los formatos llegan con los datos de referencia: hasta entonces, el número muestra su espera.

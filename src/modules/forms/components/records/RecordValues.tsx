@@ -7,6 +7,7 @@ import { Picker } from "@/shared/ui/Picker";
 import { ReadOnlyField } from "@/shared/ui/ReadOnlyField";
 import type { RecordFormItem } from "../../lib/recordForm";
 import { formatSealedFieldValues, padCanonicalDecimal } from "../../lib/values";
+import { RecordDocuments, RecordPhotos, type RecordFileLocation } from "./RecordFiles";
 
 /**
  * El control de solo lectura de una pregunta, o de un dato sellado de una opción de catálogo (174, 205, 262, 263 y 266):
@@ -14,7 +15,7 @@ import { formatSealedFieldValues, padCanonicalDecimal } from "../../lib/values";
  * varias enteras); el número y la fecha, angostos; el texto largo, entero; y cada dato del catálogo, su campo con el valor
  * en gris, porque sale del catálogo. Una pregunta sin respuesta deja su control vacío.
  */
-export function RecordValueField({ item }: { readonly item: RecordFormItem }) {
+export function RecordValueField({ item, location }: { readonly item: RecordFormItem; readonly location: RecordFileLocation }) {
   const { t } = useTranslation(["forms", "format"]);
   const format = useFormat();
 
@@ -24,6 +25,18 @@ export function RecordValueField({ item }: { readonly item: RecordFormItem }) {
 
   const { question, value } = item;
   switch (question.type) {
+    case "Photo":
+    case "Document": {
+      const files = value && "files" in value ? value.files : [];
+      return (
+        <ReadOnlyField label={item.label}>
+          {files.length === 0 ? null : question.type === "Photo"
+            ? <RecordPhotos location={location} files={files} />
+            : <RecordDocuments location={location} files={files} />}
+        </ReadOnlyField>
+      );
+    }
+
     case "YesNo":
       return (
         <FormField label={item.label}>

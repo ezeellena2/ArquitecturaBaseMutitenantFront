@@ -167,7 +167,9 @@ function deactivationSummary(lifecycle: FormLifecycleResponse, t: TFunction, for
   ];
   const kept: LifecycleLine[] = [];
   if (lifecycle.recordCount != null) {
-    kept.push({ key: "records", label: t("forms:lifecycle.deactivate.records"), value: format.formatInteger(lifecycle.recordCount) });
+    const n = format.formatInteger(lifecycle.recordCount);
+    kept.push({ key: "records", label: t("forms:lifecycle.deactivate.records"),
+      value: lifecycle.hasFiles ? t("forms:lifecycle.deactivate.recordsWithFiles", { n }) : n });
   }
   if (lifecycle.openSends > 0) {
     kept.push({

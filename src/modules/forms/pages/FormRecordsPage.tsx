@@ -30,6 +30,7 @@ import {
   selectedFilterLabel,
 } from "../lib/recordFilterChips";
 import { recordFullHref, recordLinkState, recordScopeKey } from "../lib/recordFilters";
+import { isFileQuestion } from "../lib/values";
 import { canReadFormRecords, canReadForms, formsPath } from "../registration";
 
 export function FormRecordsPage({ me }: ModuleContentProps) {
@@ -243,6 +244,7 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
           request={{ ...data.apiSort, ...(view.apiFilters ? { filters: view.apiFilters } : {}) }}
           visibleKeys={exportVisibleKeys}
           hasHiddenColumns={exportVisibleKeys.length < columnChoices.length}
+          fileColumnKeys={dynamicColumns.filter((column) => isFileQuestion(column.type)).map((column) => column.key)}
           returnFocusTo={exportOpener.returnFocusTo}
           onClose={() => setExportOpener(null)}
         />

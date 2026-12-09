@@ -15,6 +15,7 @@ import { fetchFormRecordColumns, formRecordColumnsQueryKey } from "../api/record
 import type { FormRecordColumnResponse } from "../api/types";
 import { RecordActivitySection } from "../components/records/RecordActivity";
 import { RecordForm, RecordLoadingBars } from "../components/records/RecordForm";
+import { RecordDownloadMenu } from "../components/records/RecordFiles";
 import { RecordNavButtons, RecordNavError } from "../components/records/RecordNavigation";
 import { clearFormRecordState, rememberRecordReturn, useFormRecordViewState } from "../hooks/useFormRecordViewState";
 import { useRecordReading } from "../hooks/useRecordReading";
@@ -138,6 +139,14 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   const conversation = chatHref
     ? <Button variant="outline" asChild className={phone ? "ml-auto h-10" : undefined}><Link to={chatHref}>{t("forms:recordDetail.openConversation")}</Link></Button>
     : null;
+  const documentFiles = detail?.questions.flatMap((question) => {
+    const value = detail.values[question.fieldId];
+    return question.type === "Document" && value && "files" in value ? value.files : [];
+  }) ?? [];
+  const download = detail && documentFiles.length > 0
+    ? <RecordDownloadMenu key={detail.id} files={documentFiles}
+        location={{ scopeKey, formId, recordId: detail.id, submittedAtUtc: detail.submittedAtUtc }} />
+    : null;
   // Sin las columnas no se puede ubicar la respuesta: el aviso de ↑ ↓ las vuelve a pedir. Un 403 o un 404 ya cambiaron la
   // pantalla más arriba.
   const columnsError = detail && columnsQuery.data === undefined ? columnsQuery.error : null;
@@ -150,10 +159,10 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   let body: ReactNode;
   if (detail) {
     body = phone ? <>
-      <div className="flex flex-col gap-2.5 px-4 pt-3"><RecordForm detail={detail} /></div>
+      <div className="flex flex-col gap-2.5 px-4 pt-3"><RecordForm detail={detail} formId={formId} scopeKey={scopeKey} /></div>
       <div className="px-4 pt-5 pb-6"><RecordActivitySection detail={detail} /></div>
     </> : <>
-      <RecordForm detail={detail} />
+      <RecordForm detail={detail} formId={formId} scopeKey={scopeKey} />
       <RecordActivitySection detail={detail} />
     </>;
   } else if (reading.loadError) {
@@ -177,6 +186,7 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
             {positionText ? <span className="mr-1 text-[0.875rem] whitespace-nowrap text-[var(--t2)] tabular-nums">{positionText}</span> : null}
             {arrows}
             {conversation}
+            {download}
           </div>
         </div>
         {body}
@@ -192,6 +202,7 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
       backTo={back}
       actions={<>
         {conversation}
+        {download}
         {positionText ? <span className="px-1 text-[0.8125rem] whitespace-nowrap text-[var(--t2)] tabular-nums">{positionText}</span> : null}
         <span className="flex items-center gap-1">{arrows}</span>
       </>}

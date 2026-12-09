@@ -13,6 +13,7 @@ import { DetailGrid, type DetailGridItem } from "@/shared/ui/DetailGrid";
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
 import { FilterChip } from "@/shared/ui/FilterChip";
 import { FormField } from "@/shared/ui/FormField";
+import { InfoTip } from "@/shared/ui/InfoTip";
 import { Picker } from "@/shared/ui/Picker";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { toastError, toastSuccess } from "@/shared/ui/sonner";
@@ -40,6 +41,7 @@ export interface ExportDialogProps {
   /** Las claves de las columnas que se ven en «Columnas» (precisión 1), para «Solo las visibles». */
   readonly visibleKeys: readonly string[];
   readonly hasHiddenColumns: boolean;
+  readonly fileColumnKeys?: readonly string[];
   /** A quién vuelve el foco si lo que abrió el diálogo se fue: el ⋮ de la banda en el teléfono. */
   readonly returnFocusTo?: HTMLElement | null;
   readonly onClose: () => void;
@@ -60,6 +62,7 @@ export function ExportDialog({
   request,
   visibleKeys,
   hasHiddenColumns,
+  fileColumnKeys = [],
   returnFocusTo,
   onClose,
 }: ExportDialogProps) {
@@ -129,7 +132,15 @@ export function ExportDialog({
     { key: "records", label: t("forms:records.export.records"), value: countValue, valueClassName: "tabular-nums" },
     { key: "filters", label: t("forms:records.export.filters"), value: filtersValue },
   ];
-  const fileItem: DetailGridItem = { key: "file", label: t("forms:records.export.file"), value: fileName };
+  const fileLabel = t("forms:records.export.file");
+  const showsFileColumns = fileColumnKeys.some((key) => columns === "All" || visibleKeys.includes(key));
+  const fileItem: DetailGridItem = {
+    key: "file",
+    label: showsFileColumns ? <span className="inline-flex items-center gap-1">{fileLabel}
+      <InfoTip title={fileLabel} text={t("forms:records.export.fileColumnsHelp")} />
+    </span> : fileLabel,
+    value: fileName,
+  };
 
   return (
     <Dialog

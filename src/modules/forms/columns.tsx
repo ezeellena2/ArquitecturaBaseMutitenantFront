@@ -7,6 +7,7 @@ import { isColumnVisible, type ColumnChoice } from "@/shared/hooks/useHiddenColu
 import { ListCard, type ListCardField } from "@/shared/ui/app/ListRow";
 import type { Column } from "@/shared/ui/DataTable";
 import { DateText } from "@/shared/ui/format/DateText";
+import { DocumentIcon } from "@/shared/ui/icons";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { NumberText } from "@/shared/ui/format/NumberText";
 import type { SortableColumn } from "@/shared/ui/tableSort";
@@ -20,6 +21,7 @@ import type {
 } from "./api/types";
 import { CatalogStatusText, SourceText, ValueTypeText } from "./components/catalog/CatalogCells";
 import { FormWhatsAppStatus } from "./components/FormWhatsAppStatus";
+import { RecordPhotos } from "./components/records/RecordFiles";
 import { quickViewHref, recordFullHref, recordLinkState } from "./lib/recordFilters";
 import {
   columnHeaderLabel,
@@ -29,6 +31,7 @@ import {
   formatCustomerCell,
   formatRecordCell,
   formatRespondentCell,
+  isFileQuestion,
 } from "./lib/values";
 import { catalogsPath, formRecordQuickViewPath, formRecordsPath, formsPath } from "./registration";
 
@@ -307,6 +310,7 @@ export function visibleRecordQuestionColumns(columns: readonly FormRecordColumnR
  */
 export function createFormRecordColumns(input: {
   readonly formId: string;
+  readonly scopeKey: string;
   readonly currentSearch: string;
   readonly columns: readonly FormRecordColumnResponse[];
   readonly columnDiff: readonly string[];
@@ -314,7 +318,7 @@ export function createFormRecordColumns(input: {
   readonly format: FormatState;
   readonly t: TFunction;
 }): Column<FormRecordRowResponse>[] {
-  const { formId, currentSearch, columns, columnDiff, hasCustomerOnPage, format, t } = input;
+  const { formId, scopeKey, currentSearch, columns, columnDiff, hasCustomerOnPage, format, t } = input;
   const isFixedVisible = (key: string) => isColumnVisible({ id: key, defaultVisible: true }, columnDiff);
   return [
     {
@@ -394,10 +398,19 @@ export function createFormRecordColumns(input: {
         : col.type === "Number" || col.type === "Date" || col.type === "YesNo"
           ? "8rem"
           : "10rem",
-      sortable: col.sortable,
+      sortable: col.sortable && !isFileQuestion(col.type),
       sortAs: columnSortKind(col),
       className: col.type === "Number" && !col.catalogField ? "text-right tabular-nums" : undefined,
-      cell: (row) => formatRecordCell(row, col, format, t),
+      cell: (row) => {
+        const value = row.values[col.fieldId];
+        const text = formatRecordCell(row, col, format, t);
+        if (!value || !("files" in value) || value.files.length === 0) return text;
+        if (col.type === "Photo") {
+          return <RecordPhotos compact files={value.files}
+            location={{ formId, scopeKey, recordId: row.id, submittedAtUtc: row.submittedAtUtc }} />;
+        }
+        return <span className="inline-flex items-center gap-2"><DocumentIcon aria-hidden="true" className="size-4 text-[var(--t2)]" />{text}</span>;
+      },
     })),
   ];
 }
@@ -422,7 +435,7 @@ export function formRecordSortColumns(input: {
       : []),
     { id: "channel", header: t("forms:records.columns.channel"), type: "custom", sortable: true },
     ...columns
-      .filter((col) => col.sortable)
+      .filter((col) => col.sortable && !isFileQuestion(col.type))
       .map((col) => ({ id: col.key, header: columnHeaderLabel(col), type: "custom", sortable: true, sortAs: columnSortKind(col) })),
   ];
   return [...tableColumns, ...hidden.filter((col) => !tableColumns.some((shown) => shown.id === col.id))];

@@ -12,7 +12,7 @@ import type {
   SearchFormRecordsRequest,
 } from "../api/types";
 import { formRecordFullPath, formRecordsPath } from "../registration";
-import { formatRespondentName } from "./values";
+import { formatRespondentName, isFileQuestion } from "./values";
 
 /**
  * La lógica pura de los filtros, el orden y los enlaces de las respuestas (E15): sin estado, sin pedidos y sin hooks. El
@@ -131,7 +131,7 @@ export function toApiRecordSort(
     return { sort: `${prefix}${fieldKey}` };
   }
 
-  const matched = columns.find((column) => column.key === fieldKey && column.sortable);
+  const matched = columns.find((column) => column.key === fieldKey && column.sortable && !isFileQuestion(column.type));
   if (!matched) {
     return { sort: defaultRecordSort };
   }

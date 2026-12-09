@@ -9,6 +9,7 @@ import { formRecordsByFormQueryRoot, formRecordsSearchQueryKey } from "../api/re
 import type {
   FormDetailResponse,
   FormRecordColumnsResponse,
+  FormRecordFile,
   PagedResultOfFormRecordRowResponse,
    SearchFormRecordsRequest,
 } from "../api/types";
@@ -158,6 +159,54 @@ beforeEach(() => {
 });
 
 describe("FormRecordsPage (E15 · F3)", () => {
+  it("muestra una sola miniatura y la cantidad, oculta los nombres de documentos y cierra el visor ante un 403", async () => {
+    const photoField = "photo-field";
+    const docField = "document-field";
+    const files: FormRecordFile[] = [
+      { id: "first-photo", fieldId: photoField, name: "fachada.jpg", kind: "Image", mediaType: "image/jpeg", size: 20, hasThumbnail: true },
+      { id: "second-photo", fieldId: photoField, name: "local.jpg", kind: "Image", mediaType: "image/jpeg", size: 30, hasThumbnail: true },
+    ];
+    const page = makeRows(true);
+    Object.assign(page.items[0]!.values, {
+      [photoField]: { kind: "files", files },
+      [docField]: { kind: "files", files: [
+        { id: "document", fieldId: docField, name: "remito-privado.pdf", kind: "Document", mediaType: "application/pdf", size: 40, hasThumbnail: false },
+      ] },
+    });
+    const thumbnails: string[] = [];
+    const originals: string[] = [];
+    server.use(
+      http.get(`/api/organization/forms/${formId}/records/columns`, () => HttpResponse.json({
+        ...columnsResponse,
+        columns: [...columnsResponse.columns,
+          { key: `field:${photoField}`, fieldId: photoField, label: "Fotos de la visita", type: "Photo", retired: false, sortable: true },
+          { key: `field:${docField}`, fieldId: docField, label: "Remito firmado", type: "Document", retired: false, sortable: true }],
+      })),
+      http.post(`/api/organization/forms/${formId}/records/search`, () => HttpResponse.json(page)),
+      http.get(`/api/organization/forms/${formId}/records/${rec1}/files/:fileId/thumbnail`, ({ params }) => {
+        thumbnails.push(String(params.fileId));
+        return new HttpResponse(null, { status: 404 });
+      }),
+      http.get(`/api/organization/forms/${formId}/records/${rec1}/files/:fileId/content`, ({ params }) => {
+        originals.push(String(params.fileId));
+        return HttpResponse.json({ status: 403, code: "Auth.Forbidden" }, { status: 403 });
+      }),
+    );
+    const { user } = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
+    expect(await screen.findByText("2 fotos")).toBeVisible();
+    expect(screen.getByText("1 documento")).toBeVisible();
+    expect(screen.queryByText("remito-privado.pdf")).not.toBeInTheDocument();
+    const headers = ["Fotos de la visita", "Remito firmado"];
+    for (const name of headers) {
+      expect(within(screen.getByRole("columnheader", { name })).queryByRole("button")).not.toBeInTheDocument();
+    }
+    expect(originals).toEqual([]);
+    await waitFor(() => expect(thumbnails).toEqual(["first-photo"]));
+    await user.click(screen.getByRole("button", { name: "Ver las fotos" }));
+    await waitFor(() => expect(originals).toEqual(["first-photo"]));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Fotos" })).not.toBeInTheDocument());
+  });
+
   it("renderiza columnas fijas con N° pinned, «Es cliente» condicional (206), valores «—» / «Sin respuesta» / 0 / false / varias / subcolumnas y columnas retiradas ocultas por defecto", async () => {
     server.use(
       http.post(`/api/organization/forms/${formId}/records/search`, () => HttpResponse.json(makeRows(true))),

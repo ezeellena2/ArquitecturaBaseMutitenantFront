@@ -1,6 +1,6 @@
 import { act, screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
@@ -141,6 +141,42 @@ beforeEach(() => {
 });
 
 describe("La pantalla completa de una respuesta (E15 · F6 · KAN-362)", () => {
+  it("descarga el documento elegido por su identificador y respeta el nombre del servidor", async () => {
+    setupHandlers();
+    const requests: string[] = [];
+    const downloads: string[] = [];
+    const record = detail({
+      questions: [{ fieldId: "signed", label: "Remito firmado", type: "Document" }],
+      values: { signed: { kind: "files", files: [
+        { id: "document", fieldId: "signed", name: "remito.pdf", kind: "Document", mediaType: "application/pdf", size: 40, hasThumbnail: false },
+      ] } },
+    });
+    server.use(
+      http.get(`/api/organization/forms/${formId}/records/${rec2}`, () => HttpResponse.json(record)),
+      http.get(`/api/organization/forms/${formId}/records/${rec2}/files/:fileId/content`, ({ request, params }) => {
+        requests.push(`${String(params.fileId)}${new URL(request.url).search}`);
+        return new HttpResponse("pdf", { headers: { "Content-Disposition": "attachment; filename*=UTF-8''remito%20firmado.pdf" } });
+      }),
+    );
+    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (this: HTMLAnchorElement) {
+      downloads.push(this.download);
+    });
+    const objectUrl = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:record-file");
+    const revoke = vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+    try {
+      const { user } = mountForms(reader, fullPath(rec2));
+      await user.click(await screen.findByRole("button", { name: "Descargar" }));
+      expect(requests).toEqual([]);
+      await user.click(await screen.findByRole("menuitem", { name: /remito\.pdf/ }));
+      await waitFor(() => expect(downloads).toEqual(["remito firmado.pdf"]));
+      expect(requests).toEqual(["document"]);
+    } finally {
+      click.mockRestore();
+      objectUrl.mockRestore();
+      revoke.mockRestore();
+    }
+  });
+
   it("una entrada directa arranca sin los filtros privados que quedaron en memoria y sin lo que no es público de la dirección", async () => {
     const navCalls: Array<{ recordId: string; body: FormRecordNavigationRequest }> = [];
     setupHandlers({ onNavigation: (recordId, body) => navCalls.push({ recordId, body }) });

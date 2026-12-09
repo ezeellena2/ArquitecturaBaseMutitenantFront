@@ -7,6 +7,7 @@ import { loadingBlock } from "@/shared/ui/PageLoading";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/shared/ui/tooltip";
 import type { FormRecordDetailResponse } from "../../api/types";
 import { buildRecordZones, columnsForZoneWidth, packZoneRows, type RecordFormZone, type RecordZoneColumns } from "../../lib/recordForm";
+import type { RecordFileLocation } from "./RecordFiles";
 import { RecordValueField } from "./RecordValues";
 
 /** Mientras carga (tableros FRM-Respuesta y FRM-Respuesta-Completa, .esq): renglones de carga en lugar de las zonas. */
@@ -48,7 +49,7 @@ function useZoneColumns(ref: RefObject<HTMLElement | null>): RecordZoneColumns {
  * dice cuántas se respondieron («4 de 5 respondidas»). Arranca abierta. Los renglones se arman con las columnas en uso,
  * con una línea entre renglones.
  */
-function RecordZone({ zone }: { readonly zone: RecordFormZone }) {
+function RecordZone({ zone, location }: { readonly zone: RecordFormZone; readonly location: RecordFileLocation }) {
   const { t } = useTranslation("forms");
   const format = useFormat();
   const headingId = useId();
@@ -86,7 +87,7 @@ function RecordZone({ zone }: { readonly zone: RecordFormZone }) {
           className={cn("grid items-start gap-4 px-4 py-3", index > 0 && "border-t border-[var(--borde)]",
             columns === 3 ? "grid-cols-3" : columns === 2 ? "grid-cols-2" : "grid-cols-1")}>
           {row.map((item) => (
-            <div key={item.key} className={cn("min-w-0", item.fullRow && "col-span-full")}><RecordValueField item={item} /></div>
+            <div key={item.key} className={cn("min-w-0", item.fullRow && "col-span-full")}><RecordValueField item={item} location={location} /></div>
           ))}
         </div>
       )) : null}
@@ -98,14 +99,20 @@ function RecordZone({ zone }: { readonly zone: RecordFormZone }) {
  * La respuesta leída como el formulario (263, 266 y 269), en la versión con que se cargó: sus zonas, las preguntas en el
  * orden del autor y cada una su control de solo lectura. La usan la vista rápida y la pantalla completa.
  */
-export function RecordForm({ detail }: { readonly detail: Pick<FormRecordDetailResponse, "id" | "questions" | "titles" | "values"> }) {
+export function RecordForm({ detail, formId, scopeKey }: {
+  readonly detail: Pick<FormRecordDetailResponse, "id" | "questions" | "titles" | "values" | "submittedAtUtc">;
+  readonly formId: string;
+  readonly scopeKey: string;
+}) {
   const { t } = useTranslation("forms");
   const firstZoneTitle = t("forms:recordDetail.defaultZone");
-  const zones = useMemo(() => buildRecordZones(detail, firstZoneTitle), [detail, firstZoneTitle]);
+  const filesZoneTitle = t("forms:recordDetail.filesZone");
+  const zones = useMemo(() => buildRecordZones(detail, firstZoneTitle, filesZoneTitle), [detail, firstZoneTitle, filesZoneTitle]);
+  const location = { scopeKey, formId, recordId: detail.id, submittedAtUtc: detail.submittedAtUtc };
 
   return (
     <div className="flex flex-col gap-2.5">
-      {zones.map((zone) => <RecordZone key={`${detail.id}:${zone.id}`} zone={zone} />)}
+      {zones.map((zone) => <RecordZone key={`${detail.id}:${zone.id}`} zone={zone} location={location} />)}
     </div>
   );
 }

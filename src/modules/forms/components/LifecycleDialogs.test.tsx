@@ -106,7 +106,7 @@ describe("Dar de baja (FRM-Dar-De-Baja, 213)", () => {
     const read = gate();
     server.use(http.get("/api/organization/forms/f-visita/lifecycle", async () => {
       await read.opened;
-      return HttpResponse.json(lifecycle({ openSends: 2, lastExpiresAtUtc: "2026-10-25T21:40:00Z", recordCount: 24 }));
+      return HttpResponse.json(lifecycle({ openSends: 2, lastExpiresAtUtc: "2026-10-25T21:40:00Z", recordCount: 24, hasFiles: true }));
     }));
     const { container, user } = mountForms(formDesigner, listPath);
     await openFromMenu(user, "Visita a cliente", "Dar de baja");
@@ -122,7 +122,7 @@ describe("Dar de baja (FRM-Dar-De-Baja, 213)", () => {
     expect(within(stops).getByText("No se manda más")).toBeVisible();
     const kept = within(dialog).getByRole("region", { name: "Se conserva" });
     expect(within(kept).getByText("Respuestas")).toBeVisible();
-    expect(within(kept).getByText("24")).toBeVisible();
+    expect(within(kept).getByText("24, con sus fotos y documentos")).toBeVisible();
     expect(within(kept).getByText("2, se pueden responder hasta que vencen")).toBeVisible();
     expect(within(dialog).getByRole("status")).toHaveTextContent(
       "En WhatsApp no se deshace. El último envío abierto vence el 25/10/2026, 18:40; después se deprecan sus Flows. Para volver a usarlo, se reactiva con una versión nueva.",

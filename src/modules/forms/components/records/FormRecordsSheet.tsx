@@ -14,6 +14,7 @@ import { Surface } from "@/shared/ui/Surface";
 import { createFormRecordColumns, formRecordPhoneRow, formRecordSortColumns, visibleRecordQuestionColumns } from "../../columns";
 import type { FormRecordsData } from "../../hooks/useFormRecordsData";
 import type { FormRecordViewState } from "../../hooks/useFormRecordViewState";
+import { isFileQuestion } from "../../lib/values";
 import { formRecordFullPath } from "../../registration";
 import { QuickView } from "./QuickView";
 
@@ -59,6 +60,7 @@ export function FormRecordsSheet({ formId, scopeKey, view, data, columnChoices, 
 
   const tableColumns = createFormRecordColumns({
     formId,
+    scopeKey,
     currentSearch: location.search,
     columns: dynamicColumns,
     columnDiff: view.columnDiff,
@@ -67,7 +69,8 @@ export function FormRecordsSheet({ formId, scopeKey, view, data, columnChoices, 
     t,
   });
   const sortColumns = formRecordSortColumns({ tableColumns, columns: dynamicColumns, sort: view.sort, t });
-  const firstQuestion = visibleRecordQuestionColumns(dynamicColumns, view.columnDiff).find((col) => !col.catalogField && !col.retired);
+  const firstQuestion = visibleRecordQuestionColumns(dynamicColumns, view.columnDiff)
+    .find((col) => !col.catalogField && !col.retired && !isFileQuestion(col.type));
 
   const searchOnlyActive = view.search.trim().length > 0 && !view.hasActiveNonSearchFilters;
   const emptyTitle = emptyForm

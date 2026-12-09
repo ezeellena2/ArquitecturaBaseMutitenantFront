@@ -167,6 +167,19 @@ async function openExport(user: ReturnType<typeof mountForms>["user"]) {
 }
 
 describe("Exportar respuestas a Excel (E15 · F7)", () => {
+  it("explica en la ayuda de Archivo que el Excel incluye cantidad y nombres sin los archivos", async () => {
+    server.use(http.get(`/api/organization/forms/${formId}/records/columns`, () => HttpResponse.json({
+      ...columnsResponse,
+      columns: [...columnsResponse.columns,
+        { key: "field:fotos", fieldId: "fotos", label: "Fotos", type: "Photo", retired: false, sortable: false }],
+    })));
+    const { user } = mountForms(exporter, pagePath);
+    const dialog = await openExport(user);
+    expect(within(dialog).getByRole("button", { name: "Más información sobre Archivo" })).toHaveAccessibleDescription(
+      "De las fotos y los documentos van la cantidad y los nombres, sin los archivos.",
+    );
+  });
+
   it("dice qué exporta con los chips de la planilla, apaga «Solo las visibles» sin columnas ocultas, manda lo privado solo en el cuerpo y baja el archivo", async () => {
     const calls = serveExport(() => excel("Visita a cliente-2026-10-15.xlsx"));
     const { router, user } = mountForms(exporter, `${pagePath}?versions=3`);

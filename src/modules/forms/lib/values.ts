@@ -1,5 +1,6 @@
 import { createElement, type ReactNode } from "react";
 import type { TFunction } from "i18next";
+import { countOf } from "@/shared/format/countOf";
 import type { FormatState } from "@/shared/format/useFormat";
 import { BooleanText } from "@/shared/ui/format/BooleanText";
 import { DateText } from "@/shared/ui/format/DateText";
@@ -14,6 +15,14 @@ import type {
   FormRecordValueResponse,
   FormRespondentKind,
 } from "../api/types";
+
+export function isFileQuestion(type: FormRecordColumnResponse["type"]): boolean {
+  return type === "Photo" || type === "Document";
+}
+
+export function recordFileCount(type: FormRecordColumnResponse["type"], count: number, format: FormatState, t: TFunction): string {
+  return t(type === "Photo" ? "forms:records.files.photos" : "forms:records.files.documents", countOf(format, count));
+}
 
 /** Completa con ceros la parte fraccionaria de un decimal canónico según `decimals`, sin pasar por `Number`. */
 export function padCanonicalDecimal(canonical: string, decimals: number | null | undefined): string {
@@ -211,6 +220,10 @@ export function formatRecordCell(
       return createElement(EmptyValue);
     }
     return value.choices.map((choice) => choice.label).join(", ");
+  }
+
+  if ("files" in value && value.files.length > 0) {
+    return recordFileCount(column.type, value.files.length, format, t);
   }
 
   return createElement(EmptyValue);
