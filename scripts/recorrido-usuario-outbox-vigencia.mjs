@@ -85,6 +85,9 @@ export async function runOutboxValidityJourney({ platformPage: page, base, width
       return visible?.closest("button") === button;
     }, await seeNew.elementHandle(), { timeout: 5_000 });
     await seeNew.click();
+    const discard = page.getByRole("dialog", { name: "¿Salir sin guardar?", exact: true });
+    await discard.getByRole("button", { name: "Salir sin guardar", exact: true }).click();
+    await discard.waitFor({ state: "hidden" });
     await editor[0].and(page.locator('input[value="30"]')).waitFor();
     assert.equal(await editor[0].inputValue(), "30");
     return "El guardado obsoleto dio 409 y la recarga recuperó el plazo de 30 minutos.";
