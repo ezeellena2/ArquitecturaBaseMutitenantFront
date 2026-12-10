@@ -7,6 +7,7 @@ import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
 import { Picker, type PickerOption } from "@/shared/ui/Picker";
 import {
   activeCatalogItemOptions, catalogItemsQueryKey, catalogQueryKey, fetchCatalog, fetchCatalogItems,
+  fetchSelectedCatalogContacts, fetchSelectedCatalogMembers,
   sampleContactOptions, sampleMemberOptions,
 } from "../../api/catalogs";
 import { catalogRestrictedMessage } from "../../lib/catalogStatus";
@@ -51,11 +52,23 @@ export function LogicChoicePicker(props: Props) {
   if (fromContacts) for (const contact of contacts.knownItems) known.set(contact.contactId, contact.name);
   if (origin === "Manual") for (const item of manual.knownItems) known.set(item.id, item.text);
   const missingSelected = values.filter((value) => !known.has(value));
-  const selectedQuery = { ids: [...missingSelected].sort(), pageSize: 20 as const };
+  const selectedQuery = { ids: [...missingSelected].sort(), pageSize: 100 as const };
   const selected = useQuery({
     queryKey: catalogItemsQueryKey(catalogId, selectedQuery),
     queryFn: ({ signal }) => fetchCatalogItems(catalogId, selectedQuery, signal),
     enabled: origin === "Manual" && missingSelected.length > 0,
+    meta: { silent: true },
+  });
+  const memberNames = useQuery({
+    queryKey: [...sampleMemberOptions.queryKeyRoot, selectedQuery],
+    queryFn: ({ signal }) => fetchSelectedCatalogMembers(selectedQuery.ids, signal),
+    enabled: fromMembers && missingSelected.length > 0,
+    meta: { silent: true },
+  });
+  const contactNames = useQuery({
+    queryKey: [...sampleContactOptions.queryKeyRoot, selectedQuery],
+    queryFn: ({ signal }) => fetchSelectedCatalogContacts(selectedQuery.ids, signal),
+    enabled: fromContacts && missingSelected.length > 0,
     meta: { silent: true },
   });
   if (origin === "Manual") for (const item of selected.data?.items ?? []) known.set(item.id, item.text);
@@ -69,7 +82,7 @@ export function LogicChoicePicker(props: Props) {
   const selectedOptions = values.flatMap((value): PickerOption[] => {
     if (options.some((option) => option.value === value)) return [];
     const knownLabel = known.get(value);
-    const fallback = selected.isFetching || catalog.isFetching ? "loadingOption"
+    const fallback = selected.isFetching || catalog.isFetching || memberNames.isFetching || contactNames.isFetching ? "loadingOption"
       : catalogId && origin !== "Manual" ? "selectedOption" : "missingOption";
     return [{ value, label: knownLabel ?? t(`formEditor.logic.${fallback}`) }];
   });
@@ -79,7 +92,7 @@ export function LogicChoicePicker(props: Props) {
     "aria-invalid": props["aria-invalid"],
     "aria-describedby": props["aria-describedby"],
     remote: origin === "Manual" ? manual.remote : fromMembers ? members.remote : fromContacts ? contacts.remote : undefined,
-    emptyReason: fromContacts ? catalogRestrictedMessage(contacts.data?.restrictedReason, t) : undefined,
+    emptyReason: fromContacts ? catalogRestrictedMessage(contacts.data?.restrictedReason ?? contactNames.data?.restrictedReason, t) : undefined,
     onOpenChange: setOpen,
   };
   return multiple

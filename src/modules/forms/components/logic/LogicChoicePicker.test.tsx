@@ -60,4 +60,20 @@ describe("valores de condiciones en catálogos dinámicos", () => {
     await user.keyboard("{Escape}");
     expect(await screen.findByRole("button", { name: /Valor Opción seleccionada/ })).toBeVisible();
   });
+
+  it("recupera por id la etiqueta guardada aunque esté fuera de la primera página", async () => {
+    const id = "00000000-0000-4000-8000-000000000101";
+    const requested = vi.fn();
+    server.use(
+      http.get(`${root}/catalog`, () => HttpResponse.json({ source: "Members" })),
+      http.get(`${root}/sample-members`, ({ request }) => {
+        const params = new URL(request.url).searchParams;
+        requested(params.getAll("ids"));
+        return HttpResponse.json(pagedOptions([{ memberId: id, name: "Rocío", roles: [], companies: [] }]));
+      }),
+    );
+    mountPicker([id]);
+    expect(await screen.findByRole("button", { name: /Valor Rocío/ })).toBeVisible();
+    expect(requested).toHaveBeenCalledExactlyOnceWith([id]);
+  });
 });

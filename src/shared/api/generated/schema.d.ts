@@ -14771,10 +14771,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Catálogos de Formularios (E12). La organización sale del token; un catálogo ajeno o con forms apagada es 404. Personas de ejemplo de la organización, sin correo, con los nombres de sus empresas y sus roles (vacíos sin users.read, KAN-159). */
+        /** @description Catálogos de Formularios (E12). La organización sale del token; un catálogo ajeno o con forms apagada es 404. Personas de ejemplo de la organización, sin correo, con los nombres de sus empresas y sus roles (vacíos sin users.read, KAN-159). Con ids repetido (hasta 100), solo lista esas personas. */
         get: {
             parameters: {
                 query?: {
+                    Ids?: string[];
                     Page?: number;
                     PageSize?: 10 | 20 | 50 | 100;
                     Search?: string;
@@ -14868,10 +14869,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Catálogos de Formularios (E12). La organización sale del token; un catálogo ajeno o con forms apagada es 404. Clientes de ejemplo de Clientes, sin teléfono (C12). Sin whatsapp.customers, devuelve página vacía y restrictedReason en lugar de 403 (KAN-158). */
+        /** @description Catálogos de Formularios (E12). La organización sale del token; un catálogo ajeno o con forms apagada es 404. Clientes de ejemplo de Clientes, sin teléfono (C12). Con ids repetido (hasta 100), solo lista esos clientes. Sin whatsapp.customers, devuelve página vacía y restrictedReason en lugar de 403 (KAN-158). */
         get: {
             parameters: {
                 query?: {
+                    Ids?: string[];
                     Page?: number;
                     PageSize?: 10 | 20 | 50 | 100;
                     Search?: string;

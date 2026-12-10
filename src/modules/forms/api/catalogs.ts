@@ -27,6 +27,7 @@ import type {
   FormCatalogUpdatedResponse,
   FormCatalogValueType,
   PagedResultOfFormCatalogItemRow,
+  PagedResultOfFormCatalogSampleMemberRow,
   PagedResultOfFormCatalogRow,
   UpdateFormCatalogRequest,
 } from "./types";
@@ -187,3 +188,12 @@ export const contactTagOptions = lookup<FormCatalogTagRow>("sources/contacts/tag
 /** La persona y el cliente de ejemplo de la vista previa. */
 export const sampleMemberOptions = lookup<FormCatalogSampleMemberRow>("sample-members", "sample-members", (member) => member.memberId);
 export const sampleContactOptions = lookup<FormCatalogSampleContactRow, FormCatalogSampleContactsResponse>("sample-contacts", "sample-contacts", (contact) => contact.contactId);
+
+/** Recupera solo las identidades elegidas en una condición, también si estaban en otra página. */
+export function fetchSelectedCatalogMembers(ids: readonly string[], signal?: AbortSignal): Promise<PagedResultOfFormCatalogSampleMemberRow> {
+  return api.get(`${base}/sample-members?${toSearch({ ids, pageSize: 100 })}`, { signal });
+}
+
+export function fetchSelectedCatalogContacts(ids: readonly string[], signal?: AbortSignal): Promise<FormCatalogSampleContactsResponse> {
+  return api.get(`${base}/sample-contacts?${toSearch({ ids, pageSize: 100 })}`, { signal });
+}
