@@ -1,7 +1,7 @@
 import { useCallback, useEffect, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiError } from "@/shared/api/ApiError";
-import { apiErrorMessage } from "@/shared/api/errorMessage";
+import { apiErrorMessage, isNotFoundError } from "@/shared/api/errorMessage";
 import { usePrivateFile, type PrivateFileSource } from "@/shared/hooks/usePrivateFile";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import { Button } from "./button";
@@ -32,11 +32,20 @@ interface PhotoViewerProps {
   readonly title?: string;
 }
 
+function isForbidden(error: unknown) {
+  return error instanceof ApiError && error.status === 403;
+}
+
+function isOriginalUnavailable(error: unknown) {
+  // La API puede ocultar una pérdida de acceso como si el archivo no existiera.
+  return isForbidden(error) || isNotFoundError(error);
+}
+
 function PrivatePhoto({ photo, onError }: { photo: ViewerPhoto; onError: (error: unknown) => void }) {
   const { t } = useTranslation();
   const { available, elementRef, error, retry } = usePrivateFile(photo.content, { recheckOnFocus: true });
   useEffect(() => { if (error) onError(error); }, [error, onError]);
-  if (error instanceof ApiError && error.status === 403) return null;
+  if (isOriginalUnavailable(error)) return null;
   if (error) return (
     <div className="flex flex-col items-center gap-3 px-12 text-center text-[var(--superficie)]">
       <p role="alert">{apiErrorMessage(error, t)}</p>
@@ -55,7 +64,10 @@ export function PhotoViewer({ photos, selectedId, onSelect, onClose, returnFocus
   const photo = photos[index];
   const restoreFocus = useRestoreFocusOnClose(!!photo, returnFocusTo);
   const closeIfForbidden = useCallback((error: unknown) => {
-    if (error instanceof ApiError && error.status === 403) onClose();
+    if (isForbidden(error)) onClose();
+  }, [onClose]);
+  const closeIfOriginalUnavailable = useCallback((error: unknown) => {
+    if (isOriginalUnavailable(error)) onClose();
   }, [onClose]);
   if (!photo) return null;
 
@@ -90,7 +102,7 @@ export function PhotoViewer({ photos, selectedId, onSelect, onClose, returnFocus
           </DialogClose>
         </DialogHeader>
         <div className="relative flex min-h-32 items-center justify-center px-4 py-3 md:h-[min(29.375rem,58dvh)] md:bg-[var(--visor-foto)] md:px-16">
-          <PrivatePhoto key={photo.id} photo={photo} onError={closeIfForbidden} />
+          <PrivatePhoto key={photo.id} photo={photo} onError={closeIfOriginalUnavailable} />
           {photos.length > 1 && <>
             <IconButton label={t("files.previous")} disabled={index === 0} onClick={() => step(-1)}
               className="absolute left-4 size-10 rounded-full bg-[var(--superficie)] text-[var(--t1)] max-md:hidden">
@@ -122,7 +134,7 @@ export function PhotoViewer({ photos, selectedId, onSelect, onClose, returnFocus
             </dl>
           </div>
           <FileDownloadLink key={photo.id} source={photo.content} fileName={photo.name}
-            appearance="button" onError={closeIfForbidden} />
+            appearance="button" onError={closeIfOriginalUnavailable} />
         </div>
       </DialogContent>
     </Dialog>

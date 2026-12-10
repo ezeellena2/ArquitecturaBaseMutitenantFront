@@ -2,7 +2,7 @@
   "version": 1,
   "stage": "18",
   "issuer": "http://localtest.me:5192",
-  "evidence": "E18 · Fotos y documentos. Formularios y adjuntos en Chats contra los tableros aprobados. La sesión, la API y los archivos provienen de datos de prueba del arnés visual. El caso Sin permiso captura el cierre del visor cuando el original responde 403.",
+  "evidence": "E18 · Fotos y documentos. Formularios y adjuntos en Chats contra los tableros aprobados. La sesión, la API y los archivos provienen de datos de prueba del arnés visual. El caso Sin permiso captura el cierre del visor cuando la API oculta la revocación como 404.",
   "cases": [
     {
       "id": "frm-editor-18-pregunta-de-foto",
@@ -58021,10 +58021,10 @@
           {
             "method": "GET",
             "path": "/api/organization/forms/f-visita/records/00000000-0000-4000-8000-000000300126/files/foto-1/content",
-            "status": 403,
+            "status": 404,
             "body": {
-              "status": 403,
-              "code": "Auth.Forbidden",
+              "status": 404,
+              "code": "Forms.Record.FileNotFound",
               "title": "Problem",
               "traceId": "galeria-e18"
             }
@@ -59279,10 +59279,10 @@
           {
             "method": "GET",
             "path": "/api/organization/forms/f-visita/records/00000000-0000-4000-8000-000000300126/files/foto-1/content",
-            "status": 403,
+            "status": 404,
             "body": {
-              "status": 403,
-              "code": "Auth.Forbidden",
+              "status": 404,
+              "code": "Forms.Record.FileNotFound",
               "title": "Problem",
               "traceId": "galeria-e18"
             }
@@ -59705,10 +59705,10 @@
           {
             "method": "GET",
             "path": "/api/organization/forms/f-visita/records/00000000-0000-4000-8000-000000300126/files/foto-1/content",
-            "status": 403,
+            "status": 404,
             "body": {
-              "status": 403,
-              "code": "Auth.Forbidden",
+              "status": 404,
+              "code": "Forms.Record.FileNotFound",
               "title": "Problem",
               "traceId": "galeria-e18"
             }

@@ -352,7 +352,7 @@ function viewerStates(phone) {
       }),
     ] : []),
     base("Sin permiso", {
-      responses: formMocks(savedForm(2), [problem("GET", recordFileApi(photoFiles[0].id, "content"), 403, "Auth.Forbidden"), ...recordMediaFor(2)]),
+      responses: formMocks(savedForm(2), [problem("GET", recordFileApi(photoFiles[0].id, "content"), 404, "Forms.Record.FileNotFound"), ...recordMediaFor(2)]),
       readySelector: "body:not(:has([role=dialog])) main", readyTexts: [photoLabel],
     }),
   ];
@@ -469,7 +469,7 @@ export function buildGallery() {
   }
   return {
     version: 1, stage: "18", issuer: "http://localtest.me:5192",
-    evidence: "E18 · Fotos y documentos. Formularios y adjuntos en Chats contra los tableros aprobados. La sesión, la API y los archivos provienen de datos de prueba del arnés visual. El caso Sin permiso captura el cierre del visor cuando el original responde 403.",
+    evidence: "E18 · Fotos y documentos. Formularios y adjuntos en Chats contra los tableros aprobados. La sesión, la API y los archivos provienen de datos de prueba del arnés visual. El caso Sin permiso captura el cierre del visor cuando la API oculta la revocación como 404.",
     cases, pending: [],
   };
 }

@@ -1,3 +1,4 @@
+import { focusManager } from "@tanstack/react-query";
 import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
@@ -29,7 +30,7 @@ beforeEach(() => {
   vi.spyOn(URL, "createObjectURL").mockImplementation(() => `blob:private-${next++}`);
   vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
 });
-afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+afterEach(() => { focusManager.setFocused(undefined); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 function Album({ photos }: { photos: ViewerPhoto[] }) {
   const [selectedId, select] = useState<string | null>(null);
@@ -76,16 +77,22 @@ describe("Archivos privados", () => {
     expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:private-2");
   });
 
-  it("cierra y libera el original si el servidor retira el permiso durante el visor", async () => {
+  it.each([
+    [403, "Auth.Forbidden"],
+    [404, "WhatsApp.Chat.FileNotFound"],
+    [404, "Forms.Record.FileNotFound"],
+  ])("revalida al volver a la pestaña y cierra el visor ante %i %s", async (status, code) => {
     const initial = photo("1");
     const load = vi.fn(initial.content.load).mockResolvedValueOnce(new Response("image"))
-      .mockRejectedValueOnce(new ApiError(403, { code: "Auth.Forbidden" }));
+      .mockRejectedValueOnce(new ApiError(status, { code }));
     const { queryClient } = renderWithProviders(<Album photos={[{ ...initial, content: { ...initial.content, load } }]} />);
+    queryClient.setQueryDefaults(initial.content.queryKey, { staleTime: 30_000 });
     const opener = screen.getByRole("button", { name: "Abrir fotos" });
     await userEvent.click(opener);
     await screen.findByRole("img", { name: "foto-1.jpg" });
-    await act(() => queryClient.invalidateQueries({ queryKey: initial.content.queryKey }));
+    await act(async () => { focusManager.setFocused(false); focusManager.setFocused(true); });
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(load).toHaveBeenCalledTimes(2);
     expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:private-1");
     await waitFor(() => expect(opener).toHaveFocus());
   });

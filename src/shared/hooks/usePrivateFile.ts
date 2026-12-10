@@ -22,7 +22,7 @@ export function usePrivateFile<Element extends HTMLImageElement | HTMLMediaEleme
     },
     gcTime: 0,
     retry: false,
-    refetchOnWindowFocus: recheckOnFocus,
+    refetchOnWindowFocus: recheckOnFocus ? "always" : false,
     refetchOnReconnect: recheckOnFocus,
     meta: { silent: true, deferLiveRefresh: true },
   });

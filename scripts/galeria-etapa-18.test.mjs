@@ -53,7 +53,8 @@ test("los estados de publicación y del visor reproducen sus respuestas API espe
   const denied = byState("M-WA-Chats-Visor", "Sin permiso").app;
   const nextPhoto = byState("WA-Chats-Visor", "Foto 2 de 2").app;
   const forbiddenOriginal = denied.responses.find((response) => response.path.endsWith("/foto-1/content"));
-  assert.equal(forbiddenOriginal.status, 403);
+  assert.equal(forbiddenOriginal.status, 404);
+  assert.equal(forbiddenOriginal.body.code, "Forms.Record.FileNotFound");
   assert.ok(denied.readySelector.includes("not(:has([role=dialog]))"));
   assert.equal(nextPhoto.actions.at(-1).name, "Foto siguiente");
   const original = nextPhoto.responses.find((response) => response.path.endsWith("/foto-2/content"));
