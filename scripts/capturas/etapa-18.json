@@ -1,7 +1,7 @@
 {
   "version": 1,
   "stage": "18",
-  "issuer": "http://localtest.me:5192",
+  "issuer": "http://127.0.0.1:5192",
   "evidence": "E18 · Fotos y documentos. Formularios y adjuntos en Chats contra los tableros aprobados. La sesión, la API y los archivos provienen de datos de prueba del arnés visual. El caso Sin permiso captura el cierre del visor cuando la API oculta la revocación como 404.",
   "cases": [
     {
@@ -218,7 +218,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -261,7 +261,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -694,7 +695,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -737,7 +738,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -1171,7 +1173,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -1214,7 +1216,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -1642,7 +1645,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -1685,7 +1688,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -1934,11 +1938,11 @@
             "exact": false
           },
           {
-            "type": "press",
+            "type": "click",
             "role": "option",
             "name": "Foto",
             "exact": true,
-            "key": "Enter"
+            "force": true
           }
         ],
         "readySelector": "[role=tooltip]",
@@ -2125,7 +2129,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -2168,7 +2172,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -2596,7 +2601,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -2639,7 +2644,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -3067,7 +3073,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -3110,7 +3116,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -3543,7 +3550,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -3586,7 +3593,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -4019,7 +4027,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -4062,7 +4070,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -4496,7 +4505,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -4539,7 +4548,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -4973,7 +4983,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -5016,7 +5026,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -8723,7 +8734,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -8766,7 +8777,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -9204,7 +9216,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -9247,7 +9259,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -10220,7 +10233,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -10263,7 +10276,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -11849,7 +11863,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -11892,7 +11906,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -13478,7 +13493,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -13521,7 +13536,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -15107,7 +15123,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -15150,7 +15166,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -16737,7 +16754,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -16780,7 +16797,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -18359,7 +18377,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -18402,7 +18420,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -19981,7 +20000,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -20024,7 +20043,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -21610,7 +21630,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -21653,7 +21673,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -23239,7 +23260,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -23282,7 +23303,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -24874,7 +24896,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -24917,7 +24939,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -26509,7 +26532,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -26552,7 +26575,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -28138,7 +28162,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -28181,7 +28205,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -29767,7 +29792,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -29810,7 +29835,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -31403,7 +31429,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -31446,7 +31472,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -33039,7 +33066,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -33082,7 +33109,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -34681,7 +34709,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -34724,7 +34752,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -36323,7 +36352,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -36366,7 +36395,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -37955,7 +37985,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -37998,7 +38028,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -39584,7 +39615,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -39627,7 +39658,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -41213,7 +41245,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -41256,7 +41288,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -42842,7 +42875,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -42885,7 +42918,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -44474,7 +44508,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -44517,7 +44551,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -45120,7 +45155,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -45163,7 +45198,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -45765,7 +45801,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -45808,7 +45844,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -46413,7 +46450,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -46456,7 +46493,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -47061,7 +47099,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -47104,7 +47142,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -47707,7 +47746,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -47750,7 +47789,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -48353,7 +48393,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -48396,7 +48436,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -48998,7 +49039,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -49041,7 +49082,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -49643,7 +49685,7 @@
                   "type": "Photo",
                   "label": "Fotos de la visita",
                   "help": null,
-                  "required": false,
+                  "required": true,
                   "maxLength": null,
                   "decimals": null,
                   "minSelections": null,
@@ -49686,7 +49728,8 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-10-08T17:20:00Z",
               "modifiedBy": "Lucía Fernández",
-              "version": 4
+              "version": 4,
+              "maxFileMiB": 10
             }
           },
           {
@@ -50353,6 +50396,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/internal/conversations/c-tomas/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -50754,6 +50815,24 @@
                 "page": 1,
                 "pageSize": 10,
                 "totalCount": 2,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/internal/conversations/c-tomas/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -51258,6 +51337,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/internal/conversations/c-tomas/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -51568,6 +51665,24 @@
                 "page": 1,
                 "pageSize": 10,
                 "totalCount": 2,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/internal/conversations/c-tomas/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -51895,6 +52010,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/internal/conversations/c-tomas/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -52206,6 +52339,24 @@
                 "page": 1,
                 "pageSize": 10,
                 "totalCount": 2,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/internal/conversations/c-tomas/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -52531,6 +52682,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/internal/conversations/c-tomas/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -52840,6 +53009,24 @@
                 "page": 1,
                 "pageSize": 10,
                 "totalCount": 2,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/internal/conversations/c-tomas/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -53257,6 +53444,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/internal/conversations/c-tomas/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -53658,6 +53863,24 @@
                 "page": 1,
                 "pageSize": 10,
                 "totalCount": 2,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/internal/conversations/c-tomas/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -54162,6 +54385,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/internal/conversations/c-tomas/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -54658,6 +54899,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/internal/conversations/c-tomas/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -54976,6 +55235,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/internal/conversations/c-tomas/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -55286,6 +55563,24 @@
                 "page": 1,
                 "pageSize": 10,
                 "totalCount": 2,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/internal/conversations/c-tomas/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -55613,6 +55908,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/internal/conversations/c-tomas/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -55924,6 +56237,24 @@
                 "page": 1,
                 "pageSize": 10,
                 "totalCount": 2,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/internal/conversations/c-tomas/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -56251,6 +56582,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/internal/conversations/c-tomas/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -56562,6 +56911,24 @@
                 "page": 1,
                 "pageSize": 10,
                 "totalCount": 2,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/internal/conversations/c-tomas/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -56978,6 +57345,24 @@
                 "page": 1,
                 "pageSize": 10,
                 "totalCount": 2,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/internal/conversations/c-tomas/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -57408,6 +57793,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/internal/conversations/c-tomas/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -57816,6 +58219,24 @@
                 "page": 1,
                 "pageSize": 10,
                 "totalCount": 2,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/internal/conversations/c-tomas/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -58254,6 +58675,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/internal/conversations/c-tomas/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -58670,6 +59109,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/internal/conversations/c-tomas/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -59078,6 +59535,24 @@
                 "page": 1,
                 "pageSize": 10,
                 "totalCount": 2,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/internal/conversations/c-tomas/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -59512,6 +59987,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/internal/conversations/c-tomas/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -59930,6 +60423,24 @@
                 "page": 1,
                 "pageSize": 10,
                 "totalCount": 2,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/internal/conversations/c-tomas/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -60416,6 +60927,24 @@
                 "page": 1,
                 "pageSize": 10,
                 "totalCount": 5,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -60915,6 +61444,24 @@
                 "page": 1,
                 "pageSize": 10,
                 "totalCount": 5,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -61428,6 +61975,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -61918,6 +62483,24 @@
                 "page": 1,
                 "pageSize": 10,
                 "totalCount": 5,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -62423,6 +63006,24 @@
                 "page": 1,
                 "pageSize": 10,
                 "totalCount": 5,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -62940,6 +63541,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -63438,6 +64057,24 @@
                 "page": 1,
                 "pageSize": 10,
                 "totalCount": 6,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -63958,6 +64595,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -64457,6 +65112,24 @@
                 "page": 1,
                 "pageSize": 10,
                 "totalCount": 6,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -64970,6 +65643,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -65446,6 +66137,24 @@
                 "page": 1,
                 "pageSize": 10,
                 "totalCount": 5,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -65959,6 +66668,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -66445,6 +67172,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -66923,6 +67668,24 @@
                 "page": 1,
                 "pageSize": 10,
                 "totalCount": 5,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -67430,6 +68193,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -67921,6 +68702,24 @@
                 "page": 1,
                 "pageSize": 10,
                 "totalCount": 5,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -68434,6 +69233,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -68935,6 +69752,24 @@
                 "page": 1,
                 "pageSize": 10,
                 "totalCount": 5,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -69453,6 +70288,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -69951,6 +70804,24 @@
                 "page": 1,
                 "pageSize": 10,
                 "totalCount": 6,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -70471,6 +71342,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -70975,6 +71864,24 @@
                 "page": 1,
                 "pageSize": 10,
                 "totalCount": 6,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -71490,6 +72397,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -71989,6 +72914,24 @@
                 "page": 1,
                 "pageSize": 10,
                 "totalCount": 6,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -72502,6 +73445,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -73007,6 +73968,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -73491,6 +74470,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -73967,6 +74964,24 @@
                 "page": 1,
                 "pageSize": 10,
                 "totalCount": 5,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -74480,6 +75495,24 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/whatsapp/customers/inbox-teams",
             "status": 200,
             "body": {
@@ -74977,6 +76010,24 @@
                 "page": 1,
                 "pageSize": 10,
                 "totalCount": 6,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/c-martina/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "culture": "es-AR",
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false

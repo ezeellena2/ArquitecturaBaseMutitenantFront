@@ -88,11 +88,12 @@ const editorQuestions = [
   question("q-cliente", "ShortText", "Cliente", { required: true }),
   question("q-fecha", "Date", "Fecha de la visita", { required: true }),
   question("q-observaciones", "LongText", "Observaciones"),
-  question(formsEditorPhoto, "Photo", photoLabel, { minFiles: 1, maxFiles: 3, photoSource: "CameraOrGallery" }),
+  question(formsEditorPhoto, "Photo", photoLabel, { required: true, minFiles: 1, maxFiles: 3, photoSource: "CameraOrGallery" }),
   question(formsEditorDocument, "Document", documentLabel, { minFiles: 0, maxFiles: 2 }),
 ];
 const definition = {
   ...visits.detail, questions: editorQuestions, titles: [], canManage: true, canPublish: true, hasConnectedNumber: true,
+  maxFileMiB: initialSettings.maxFileMiB,
 };
 const editorApi = (extra = []) => [
   get(formApi, definition), get(orgSettingsApi, initialSettings),
@@ -119,7 +120,7 @@ function editorStates(phone) {
       base("Pregunta de documento", { actions: [editQuestion(documentLabel)], readyTexts: [documentLabel, "Cuántos documentos"] }),
       base("Sin almacenamiento", {
         me: { ...formFilesOwner, moduleCapabilities: [{ key: "form-files", available: false }] },
-        actions: [editQuestion("Cliente"), withRole("Tipo de respuesta", "button"), press("Foto", "option")],
+        actions: [editQuestion("Cliente"), withRole("Tipo de respuesta", "button"), { ...click("Foto", "option"), force: true }],
         readySelector: tooltip, readyTexts: ["Falta configurar dónde se guardan los archivos."],
       }),
     ] : []),
@@ -294,6 +295,7 @@ const chatMocks = (row, messages, extra = []) => {
     ...extra,
     get(ownInbox, { conversations: paged(replies), counts }),
     get(ownInbox + "/" + row.id, { conversation: row, messages: paged([...messages].reverse()) }),
+    get(ownInbox + "/" + row.id + "/forms", { available: true, culture: "es-AR", forms: paged([]) }),
     get(waApi + "/customers/inbox-teams", paged([team])),
     get(waApi + "/internal/inbox-teams", paged([internalTeam])),
   ];
@@ -468,7 +470,7 @@ export function buildGallery() {
     }
   }
   return {
-    version: 1, stage: "18", issuer: "http://localtest.me:5192",
+    version: 1, stage: "18", issuer: "http://127.0.0.1:5192",
     evidence: "E18 · Fotos y documentos. Formularios y adjuntos en Chats contra los tableros aprobados. La sesión, la API y los archivos provienen de datos de prueba del arnés visual. El caso Sin permiso captura el cierre del visor cuando la API oculta la revocación como 404.",
     cases, pending: [],
   };
