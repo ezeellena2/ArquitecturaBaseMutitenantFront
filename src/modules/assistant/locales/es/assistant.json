@@ -553,6 +553,20 @@
           "target": "Formulario",
           "noPermission": "Ya no tenés el permiso «Diseñar formularios».",
           "noTarget": "El formulario ya no está en la organización."
+        },
+        "settings": {
+          "edit": {
+            "name": "Cambio del tamaño máximo de un archivo",
+            "open": "Revisar configuración",
+            "applied": "Configuración guardada",
+            "appliedLink": "Ver configuración",
+            "target": "Configuración de Formularios",
+            "noPermission": "Ya no tenés el permiso «Diseñar formularios».",
+            "noTarget": "La configuración de Formularios ya no está disponible.",
+            "fields": {
+              "maxFileMiB": "Tamaño máximo de un archivo"
+            }
+          }
         }
       },
       "catalogoptions": {

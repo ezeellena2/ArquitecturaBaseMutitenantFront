@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { assistantActionComposition } from "@/app/assistantActionComposition";
 import { assistantActions, type AssistantActionContract } from "@/shared/api/generated/assistant-actions";
-import { assistantActionKey, type AssistantActionAdapter } from "./registry";
+import { assistantActionKey, findAssistantActionAdapter, withAssistantProposal, type AssistantActionAdapter } from "./registry";
 
 // ADR 0068: el front comprueba un adaptador por acción del contrato. Lee las acciones de los tipos que genera
 // `npm run contracts` desde `assistant-actions.json` y los adaptadores que compone la app: una acción sin adaptador no se
@@ -35,5 +35,14 @@ describe("la cobertura de las acciones del asistente", () => {
   it("cada acción de assistant-actions.json tiene un adaptador, y uno solo", () => {
     expect(assistantActions.length).toBeGreaterThan(0);
     expect(coverageProblems(assistantActions, assistantActionComposition)).toEqual([]);
+  });
+
+  it("lleva la propuesta de Formularios a la pantalla de revisión", () => {
+    const proposal = { id: "propuesta-formularios", target: { id: "organizacion-de-prueba" } };
+    const adapter = findAssistantActionAdapter(assistantActionComposition, "forms.settings.edit", 1);
+    expect(adapter?.Dialog).toBeUndefined();
+    expect(withAssistantProposal(adapter?.href(proposal) ?? "", proposal.id))
+      .toBe("/org/formularios/configuracion?proposal=propuesta-formularios");
+    expect(adapter?.appliedHref?.(proposal)).toBe("/org/formularios/configuracion");
   });
 });

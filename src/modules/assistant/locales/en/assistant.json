@@ -553,6 +553,20 @@
           "target": "Form",
           "noPermission": "You no longer have the “Design forms” permission.",
           "noTarget": "The form is no longer in the organization."
+        },
+        "settings": {
+          "edit": {
+            "name": "Maximum file size change",
+            "open": "Review settings",
+            "applied": "Settings saved",
+            "appliedLink": "View settings",
+            "target": "Form settings",
+            "noPermission": "You no longer have the “Design forms” permission.",
+            "noTarget": "Form settings are no longer available.",
+            "fields": {
+              "maxFileMiB": "Maximum file size"
+            }
+          }
         }
       },
       "catalogoptions": {

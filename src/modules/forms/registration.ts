@@ -59,6 +59,7 @@ export const formsPanel: ModuleNavigationPanel = { labelKey: "forms:nav.manageme
 
 /** El listado de formularios y adonde vuelve cada ficha. */
 export const formsPath = "/org/formularios";
+const organizationFormSettingsPath = `${formsPath}/configuracion`;
 /** La planilla de respuestas de un formulario publicado (E15). */
 export const formRecordsPath = (id: string) => `${formsPath}/${encodeURIComponent(id)}/respuestas`;
 /** La planilla con la vista rápida de una respuesta abierta (E15). */
@@ -113,7 +114,8 @@ export const formsUserDetailTabs: readonly ModuleUserDetailTab[] = [
  * guardar: cambiar las opciones de un catálogo a mano, en su editor; crear y cambiar un dato de las personas, en su diálogo de
  * «Datos de las personas», que con `?proposal=<id>` abre sobre el dato que nombra (E16); cargar los datos de una persona, en
  * la pestaña «Datos» de su ficha, que la ficha abre sola; dar de baja un formulario, en su diálogo sobre el Inicio, y
- * borrarlo, en la confirmación de la lista, que con `?proposal=<id>` abre sobre el formulario que nombra (E17).
+ * borrarlo, en la confirmación de la lista, que con `?proposal=<id>` abre sobre el formulario que nombra (E17); cambiar el
+ * tamaño máximo de un archivo, en Configuración de Formularios (E18).
  */
 export const formsAssistantActions: readonly AssistantActionAdapter[] = [
   {
@@ -148,6 +150,11 @@ export const formsAssistantActions: readonly AssistantActionAdapter[] = [
     // Borrado, el formulario ya no se ve: la tarjeta aplicada va sin enlace.
     action: "forms.remove@1",
     href: () => formsPath,
+  },
+  {
+    action: "forms.settings.edit@1",
+    href: () => organizationFormSettingsPath,
+    appliedHref: () => organizationFormSettingsPath,
   },
 ];
 
@@ -213,7 +220,7 @@ export const formsRegistration: ModuleRegistration = {
     { access: "business", path: `${catalogsPath}/:id`, guard: readCatalogs, Page: CatalogEditorPage },
     {
       access: "business",
-      path: `${formsPath}/configuracion`,
+      path: organizationFormSettingsPath,
       guard: readForms,
       Page: OrganizationFormSettingsPage,
       navigation: { placement: "administration", labelKey: "forms:settings.title", icon: FormsIcon },
