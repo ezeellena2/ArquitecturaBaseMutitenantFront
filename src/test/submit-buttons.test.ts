@@ -16,6 +16,7 @@ const allowed: ReadonlyArray<readonly [RegExp, string, string?]> = [
   [/^blocked$/, "un bloqueo de negocio conocido antes de confirmar, explicado en la franja (ReasonDialog)", "shared/platform/ReasonDialog.tsx"],
   [/^unavailable$/, "disponibilidad externa del asistente, independiente del texto y los adjuntos", "modules/assistant/components/AttachmentComposer.tsx"],
   [/^copyUnavailable$/, "la propuesta de «Copiar» que se lee al abrir, o el original que ya no existe (404, dicho en la franja)", "modules/forms/components/CopyFormDialog.tsx"],
+  [/^exceedsLimit$/, "el adjunto elegido supera el límite de su tipo, informado en la franja (E18)", "modules/whatsapp/chats/components/SendAttachmentDialog.tsx"],
   [/^isPending$/, "la sesión que se está leyendo"],
   [/^!(?:csrf|antiforgery\.data)\?\.requestToken$/, "la protección del envío que se está cargando"],
 ];
@@ -186,6 +187,15 @@ describe("botones de envío («Criterio · Botones»)", () => {
     expect(violations(source, "modules/forms/components/CopyFormDialog.tsx")).toEqual([]);
     expect(violations(source, "modules/forms/components/RenameFormDialog.tsx")).toEqual(["copyUnavailable"]);
     expect(violations('<Button type="submit" disabled={copyUnavailable || !name}>Copiar</Button>', "modules/forms/components/CopyFormDialog.tsx")).toEqual(["copyUnavailable || !name"]);
+  });
+
+  it("admite sólo el tope del adjunto elegido y el Retry-After en su diálogo (E18)", () => {
+    const dialog = "modules/whatsapp/chats/components/SendAttachmentDialog.tsx";
+    const aboveLimit = retryForm("exceedsLimit || retry.isRunning");
+    expect(violations(aboveLimit, dialog)).toEqual([]);
+    expect(violations(aboveLimit, "modules/assistant/components/AttachmentComposer.tsx")).toEqual(["exceedsLimit || retry.isRunning"]);
+    expect(violations(retryForm("exceedsLimit || !file"), dialog)).toEqual(["exceedsLimit || !file"]);
+    expect(violations(retryForm("!exceedsLimit"), dialog)).toEqual(["!exceedsLimit"]);
   });
 
   it.each(["unavailable || !text", "unavailable || pending", "!isValid", "!text", "!unavailable", "unavailable && !text", "unavailable || !form.formState.isValid"])("rechaza validación o espera añadida a disponibilidad: %s", (disabled) => {
