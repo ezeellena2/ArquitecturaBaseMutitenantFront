@@ -403,6 +403,45 @@ function FileQuestionFields({ question, editable, maxFileMiB, otherFiles, minErr
   );
 }
 
+function RowsBlockSheetFields({ question, itemQuestions, editable, error, onChange }: {
+  question: FormQuestionDraft;
+  itemQuestions: readonly FormQuestionDraft[];
+  editable: boolean;
+  error?: string;
+  onChange: (question: FormQuestionDraft) => void;
+}) {
+  const { t } = useTranslation("forms");
+  const format = useFormat();
+  const name = t("formEditor.fields.name");
+  const help = t("formEditor.questions.fields.help");
+
+  return <>
+    {editable ? <FormField label={name} required>
+      <MaxLengthInput value={question.label} maxLength={formLimits.questionLabel} autoComplete="off"
+        onChange={(event) => onChange({ ...question, label: event.target.value })} />
+    </FormField> : <ReadOnlyField label={name}>{question.label || <EmptyValue />}</ReadOnlyField>}
+    {editable ? <FormField label={help}>
+      <MaxLengthInput value={question.help} maxLength={formLimits.questionHelp}
+        placeholder={t("formEditor.questions.fields.helpPlaceholder")}
+        onChange={(event) => onChange({ ...question, help: event.target.value })} />
+    </FormField> : <ReadOnlyField label={help}>{question.help || <EmptyValue />}</ReadOnlyField>}
+    {question.rows ? <RowsBlockEditor rows={question.rows} editable={editable} inSheet error={error}
+      onChange={(rows) => onChange({ ...question, rows })} /> : null}
+    {itemQuestions.length > 0 ? <div className="flex flex-col gap-3">
+      <h3 className="text-[0.8125rem] font-semibold text-[var(--t2)]">{t("formEditor.rows.childQuestions")}</h3>
+      {itemQuestions.map((child) => <div key={child.localKey} className="flex min-w-0 flex-col gap-1 border-t border-[var(--borde)] pt-2">
+        <p className="wrap-break-word">{itemDisplayName({ itemKind: "question", question: child }, t)}</p>
+        <DetailGrid phone items={[
+          { key: "type", label: t("formEditor.questions.columns.type"),
+            value: questionTypeSummary(child, t, format.formatEnum, format.formatInteger) },
+          { key: "required", label: t("formEditor.questions.columns.required"),
+            value: child.kind === "Calculation" ? <EmptyValue /> : format.formatBoolean(child.required) },
+        ]} />
+      </div>)}
+    </div> : null}
+  </>;
+}
+
 function QuestionFieldsPanel({
   question,
   logicSources,
@@ -748,6 +787,8 @@ export function QuestionEditor({
   const effectiveOpenKey = openKey;
 
   const block = rowsBlock(items);
+  const blockInSheet = sheetDraft?.item.itemKind === "question" && sheetDraft.item.question.kind === "Rows"
+    ? sheetDraft.item.question : null;
   const questionCount = items.filter((item) => item.itemKind === "question" && item.question.kind !== "Rows").length;
   const titleCount = items.filter((item) => item.itemKind === "title").length;
   const blockName = t("formEditor.rows.defaultName");
@@ -937,7 +978,7 @@ export function QuestionEditor({
           <DialogContent aria-describedby={undefined} onCloseAutoFocus={restoreSheetFocus}>
             <DialogHeader>
               <DialogTitle>
-                {sheetDraft.item.itemKind === "title"
+                {blockInSheet ? block?.label.trim() || blockName : sheetDraft.item.itemKind === "title"
                   ? t("forms:formEditor.questions.sheet.editTitle")
                   : editable
                     ? t("forms:formEditor.questions.sheet.editQuestion")
@@ -945,7 +986,13 @@ export function QuestionEditor({
               </DialogTitle>
             </DialogHeader>
             <DialogBody className="flex flex-col gap-3.5">
-              {sheetDraft.item.itemKind === "title" ? (
+              {blockInSheet ? <RowsBlockSheetFields
+                question={blockInSheet}
+                itemQuestions={rowsChildren(items, blockInSheet)}
+                editable={editable}
+                error={localErrors[blockInSheet.localKey]?.rows}
+                onChange={(question) => setSheetDraft({ ...sheetDraft, item: { itemKind: "question", question } })}
+              /> : sheetDraft.item.itemKind === "title" ? (
                 <TitleFieldsPanel
                   title={sheetDraft.item.title}
                   editable={editable}
@@ -975,7 +1022,11 @@ export function QuestionEditor({
               )}
             </DialogBody>
             <DialogFooter>
-              {editable ? (
+              {blockInSheet ? (
+                <Button type="button" className="w-full" onClick={editable ? commitSheet : () => setSheetDraft(null)}>
+                  {t("formEditor.questions.actions.done")}
+                </Button>
+              ) : editable ? (
                 <>
                   <Button type="button" variant="outline" onClick={() => setSheetDraft(null)}>
                     {t("common:actions.cancel")}

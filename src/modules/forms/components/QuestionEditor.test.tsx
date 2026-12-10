@@ -14,6 +14,7 @@ import { asPhone, cardData } from "@/test/utils/phone";
 import { QuestionEditor } from "./QuestionEditor";
 import { createEmptyQuestion, splitEditorItems, type FormEditorItem } from "../lib/formDraft";
 import { formLimits } from "../lib/formLimits";
+import { appendRowsQuestion, createRowsBlock } from "../lib/rows";
 
 function Harness({ initial, editable = true, filesAvailable = false }: { initial: readonly FormEditorItem[]; editable?: boolean; filesAvailable?: boolean }) {
   const [items, setItems] = useState<readonly FormEditorItem[]>(initial);
@@ -92,6 +93,30 @@ const savedItems: readonly FormEditorItem[] = [
 ];
 
 describe("QuestionEditor (E14 · F3)", () => {
+  it("edita el bloque móvil en una hoja con las preguntas de sus ítems y vuelve al bloque al terminar", async () => {
+    const block = createRowsBlock("Productos");
+    const initial = appendRowsQuestion(
+      [{ itemKind: "question", question: block }, ...savedItems],
+      block,
+      { ...createEmptyQuestion("Number"), label: "Cantidad", required: true },
+    );
+    const { user } = mountEditor(initial, { phone: true });
+
+    const trigger = screen.getByRole("button", { name: "Editar Productos" });
+    await user.click(trigger);
+    const sheet = within(screen.getByRole("dialog", { name: "Productos" }));
+    expect(sheet.getByRole("textbox", { name: /^Nombre/ })).toHaveValue("Productos");
+    expect(sheet.getByRole("textbox", { name: "Mínimo" })).toHaveValue("1");
+    expect(sheet.getByRole("heading", { name: "Preguntas de cada ítem" })).toBeVisible();
+    expect(sheet.getByText("Cantidad")).toBeVisible();
+    expect(sheet.getByText("Número")).toBeVisible();
+    expect(sheet.queryByText("Cliente")).not.toBeInTheDocument();
+    expect(sheet.queryByRole("button", { name: "Cancelar" })).not.toBeInTheDocument();
+
+    await user.click(sheet.getByRole("button", { name: "Listo" }));
+    expect(trigger).toHaveFocus();
+  });
+
   it("abre una pregunta en el lugar en escritorio con sus cuatro columnas de datos (263, 285), pide confirmación al cambiar el tipo de una guardada y al quitarla, y calcula start en los títulos (88)", async () => {
     const { user } = mountEditor(savedItems);
 
