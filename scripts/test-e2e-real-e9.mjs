@@ -1,15 +1,16 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { caseDelay as delay, newCaseContext } from "./test-e2e-real-case.mjs";
 import { fillOtp } from "./test-e2e-real-ui.mjs";
 import { completeOperatorFactor, confirmRecentAuthentication, factorKeeper } from "./platform-factor-real.mjs";
 import { pickerButton } from "./e2e-pieza.mjs";
+import { createPrivateCommand } from "./recorrido-usuario-entorno.mjs";
 
 // E9 en el E2E real (pedido del Coordinador de la 9 para I1): el segundo factor, «Confirmá que sos vos», restablecer el
-// autenticador, las dos cookies, los 14 permisos, Auditoría y un límite de uso. Cada caso usa su operador del entorno
+// autenticador, las dos cookies, el catálogo de permisos, Auditoría y un límite de uso. Cada caso usa su operador del entorno
 // aislado (e9a confirma y restablece, e9b es el restablecido, e9r usa códigos de recuperación y e9l se bloquea) para no
 // cruzar cuotas ni bloqueos. Nada de correos, códigos ni claves en logs o capturas: los códigos viven en `factorKeeper`.
 
@@ -39,20 +40,9 @@ const rateLimitText = "Hiciste muchos pedidos seguidos. Esperá un momento.";
 
 /** Vence la prueba reciente de las sesiones vigentes de un operador (comando .recent-proof.json del preparador). */
 export async function expireRecentProof(readyFile, email) {
-  const commandFile = readyFile.replace(/\.ready$/u, ".recent-proof.json");
-  // Para repetirlo se borran los dos archivos y se escribe de nuevo.
-  await rm(commandFile, { force: true });
-  await rm(`${commandFile}.done`, { force: true });
-  await writeFile(commandFile, JSON.stringify({ kind: "expire", email }), { flag: "wx" });
-  for (let attempt = 0; attempt < 120; attempt++) {
-    try {
-      const done = JSON.parse(await readFile(`${commandFile}.done`, "utf8"));
-      assert.ok(done.expired >= 1, "El preparador debe vencer al menos una sesión del operador.");
-      return;
-    } catch (error) { if (error?.code !== "ENOENT" && !(error instanceof SyntaxError)) throw error; }
-    await delay(250);
-  }
-  throw new Error("El preparador no venció la prueba reciente del operador.");
+  const command = createPrivateCommand(readyFile);
+  const done = await command("recent-proof", { kind: "expire", email });
+  assert.ok(done?.expired >= 1, "El preparador debe vencer al menos una sesión del operador.");
 }
 
 /** Las respuestas de la Api que le interesan al caso: método, ruta, estado e Idempotency-Key, sin cuerpos. */
@@ -432,7 +422,7 @@ export function etapa9Cases(env) {
         await env.expectProfile(page, "Personal", "la persona después de recargar Plataforma");
       } finally { await platform.close(); }
     }],
-    ["E9-7: invitar un operador ofrece los 14 permisos, también los de los módulos", async (page, setStage) => {
+    ["E9-7: invitar un operador ofrece el catálogo vigente, incluidos los permisos de módulos", async (page, setStage) => {
       setStage("e9a abre «Invitar operador»");
       await env.loginThroughUi(page, e9.a, "platform", setStage);
       await env.platformNavigate(page, "Gestión", "Cuentas");
@@ -440,8 +430,9 @@ export function etapa9Cases(env) {
       const dialog = page.getByRole("dialog", { name: "Invitar operador", exact: true });
       // Cuentas-Base2 (260): los permisos en áreas plegables; con todas abiertas, una casilla por permiso.
       const permissions = platformPermissionTable(dialog);
-      assert.equal(await (await permissionChoices(permissions)).count(), 14, "El catálogo de Plataforma tiene 14 permisos.");
-      for (const name of ["Ver organizaciones", "Administrar operadores", "Usar el asistente de Plataforma", "Administrar el WhatsApp de Plataforma", "Cambiar la configuración"]) {
+      assert.equal(await (await permissionChoices(permissions)).count(), 17, "El catálogo de Plataforma tiene 17 permisos.");
+      for (const name of ["Ver organizaciones", "Administrar operadores", "Usar el asistente de Plataforma", "Administrar el WhatsApp de Plataforma",
+        "Cambiar la configuración", "Ver la configuración", "Ver integraciones", "Administrar integraciones"]) {
         assert.equal(await permissions.getByRole("checkbox", { name, exact: true }).count(), 1, `Falta el permiso «${name}».`);
       }
       await dialog.getByRole("button", { name: "Cancelar", exact: true }).click();
