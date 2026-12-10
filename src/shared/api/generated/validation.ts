@@ -563,6 +563,9 @@ export const validationConstraints = {
     }
   },
   "FormCalculation": {
+    "tokens": {
+      "maxItems": 16384
+    },
     "currency": {
       "minLength": 3,
       "maxLength": 3
@@ -954,6 +957,11 @@ export const validationConstraints = {
     "recordCount": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    }
+  },
+  "FormLogicCondition": {
+    "values": {
+      "maxItems": 100
     }
   },
   "FormMemberPersonDataResponse": {

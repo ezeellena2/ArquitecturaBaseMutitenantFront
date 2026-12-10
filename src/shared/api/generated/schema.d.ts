@@ -40545,6 +40545,7 @@ export interface components {
          */
         FormAudience: "Employees" | "Customers" | "Both";
         FormCalculation: {
+            /** @description Piezas de la fórmula. El máximo se deriva del tamaño permitido al guardar el borrador. */
             tokens: components["schemas"]["FormFormulaToken"][];
             currency?: string;
             /** Format: int32 */
@@ -41710,6 +41711,7 @@ export interface components {
             decimals?: null | number;
             catalogField?: null | components["schemas"]["FormRecordCatalogFieldResponse"];
             currency?: string;
+            /** @description Columnas del bloque de ítems de este formulario. Incluye preguntas activas, retiradas y sus subcolumnas selladas hasta la versión activa. */
             questions?: components["schemas"]["FormRecordColumnResponse"][];
         };
         /**
