@@ -143,6 +143,7 @@ El árbol ubica responsabilidades. Solo enumera archivos que sirven como modelo 
     │   │   │   ├── en/
     │   │   │   └── es/
     │   │   ├── pages/
+    │   │   ├── settings/  Configuración de Formularios de Organización y Plataforma
     │   │   ├── tabs/  la pestaña «Datos» que el registro suma a la ficha de un usuario (E16)
     │   │   └── test/
     │   └── whatsapp/  una carpeta por área, cada una con su routes.ts; registration.ts las compone
