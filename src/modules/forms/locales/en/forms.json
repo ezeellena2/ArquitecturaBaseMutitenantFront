@@ -1386,6 +1386,7 @@
     "loweredByPlatform": "The platform limit of {{max}} MB applies now. If the platform raises it, your saved value applies again.",
     "loweringPlatform": "Once saved, organizations that set a limit above {{max}} MB will use {{max}} MB and keep their saved setting. Published versions keep their previous limit.",
     "readOnly": "You don't have permission to change these settings.",
+    "changedSinceProposal": "The form settings changed since the proposal.",
     "invalid": "Choose a size between {{min}} and {{max}} MB.",
     "conflict": "Someone changed the form settings while you were editing.",
     "reload": "Reload",

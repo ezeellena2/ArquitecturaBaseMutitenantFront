@@ -1386,6 +1386,7 @@
     "loweredByPlatform": "Hoy vale {{max}} MB, el máximo de la plataforma. Si la plataforma lo sube, vuelve a valer lo que guardaste.",
     "loweringPlatform": "Al guardarlo, las organizaciones que guardaron más de {{max}} MB pasan a usar {{max}} MB, sin cambiar lo que guardaron. Lo ya publicado conserva el tope anterior.",
     "readOnly": "No tenés permiso para cambiar la configuración.",
+    "changedSinceProposal": "La configuración de Formularios cambió desde la propuesta.",
     "invalid": "Elegí un tamaño entre {{min}} y {{max}} MB.",
     "conflict": "Otra persona cambió la configuración de Formularios mientras la editabas.",
     "reload": "Volver a leer",

@@ -11,6 +11,7 @@ import {
 import { useFormat } from "@/shared/format/useFormat";
 import { useEditForm } from "@/shared/hooks/useEditForm";
 import { useEditPage } from "@/shared/hooks/useEditPage";
+import { Banner } from "@/shared/ui/Banner";
 import { Button } from "@/shared/ui/button";
 import { NumberField } from "@/shared/ui/fields/NumberField";
 import { FormField } from "@/shared/ui/FormField";
@@ -97,6 +98,8 @@ function SettingsEditor({ settings, canEdit, platform, refresh, proposal }: Edit
     setFieldRevision((revision) => revision + 1);
   });
   const activeProposal = proposal?.proposalId === loadedProposalId ? proposal : undefined;
+  const proposalRevision = activeProposal?.proposal.baseVersion;
+  const changedSinceProposal = proposalRevision != null && proposalRevision !== version;
   const review = useAssistantProposalFieldReview();
   const value = form.watch("maxFileMiB");
   const proposedReview = activeProposal && value === activeProposal.formValues ? review([activeProposal.doubtOf("maxFileMiB")]) : undefined;
@@ -169,6 +172,7 @@ function SettingsEditor({ settings, canEdit, platform, refresh, proposal }: Edit
     <Page title={t("forms:settings.title")} titleAside={activeProposal ? <AssistantProposalMark /> : undefined}
       actions={actions} banner={edit.banner}>
       {edit.formError}
+      {changedSinceProposal ? <Banner tone="warning">{t("forms:settings.changedSinceProposal")}</Banner> : null}
       <form id="forms-file-settings" noValidate onSubmit={(event) => { void submit(event); }}>
         <Section title={t("forms:settings.answerFiles")} phone="inset">
           <SectionFields className="grid items-start gap-3.5 md:grid-cols-2">

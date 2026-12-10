@@ -39,13 +39,13 @@ describe("Configuración de Formularios (E18)", () => {
     expect(put).not.toHaveBeenCalled();
   });
 
-  it("carga lo propuesto sin guardar y aplica la edición revisada con la versión respondida", async () => {
+  it("avisa si la configuración cambió desde la propuesta y guarda la edición revisada con la versión vigente", async () => {
     let read = { maxFileMiB: 12, platformMaxFileMiB: 15, version: 8 };
     const put = vi.fn();
     const applied = vi.fn();
     server.use(
       http.get(orgApi, () => HttpResponse.json(read)),
-      http.get(proposalApi, () => HttpResponse.json(proposal)),
+      http.get(proposalApi, () => HttpResponse.json({ ...proposal, baseVersion: 7 })),
       http.put(orgApi, async ({ request }) => {
         put(await request.json());
         read = { ...read, maxFileMiB: 14, version: 9 };
@@ -60,6 +60,7 @@ describe("Configuración de Formularios (E18)", () => {
     await waitFor(() => expect(screen.getByRole("textbox", { name: settingsLabel })).toHaveValue("13"));
     const field = await screen.findByRole("textbox", { name: settingsLabel });
     expect(screen.getByText("Propuesta del asistente")).toBeVisible();
+    expect(screen.getByText("La configuración de Formularios cambió desde la propuesta.")).toBeVisible();
     expect(put).not.toHaveBeenCalled();
     expect(applied).not.toHaveBeenCalled();
 
