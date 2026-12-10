@@ -98,10 +98,31 @@ export function createPrivateCommand(readyFile, { wait = (file) => waitFile(file
 // persona, el turno del bot y lo que salió. El escenario va hasta 40 porque el PhoneNumberId lo lleva y tiene tope 60.
 // E14: `orgDeliver` despacha lo pendiente del chat y devuelve el último formulario enviado; `orgFormReply` lo responde
 // con las respuestas por pregunta (su id o `field_<id>`), como lo manda WhatsApp.
-const organizationOrders = { orgNumber: ["tenantId"], orgInbound: ["text", "reply"], orgProcess: [], orgOutbound: [], orgDeliver: [], orgFormReply: ["answers", "flowIndex"] };
+const organizationOrders = {
+  orgNumber: ["tenantId"], orgInbound: ["text", "reply"], orgProcess: [], orgOutbound: [], orgDeliver: [],
+  orgFormReply: ["answers", "flowIndex", "files"], orgInboundPhoto: [], orgLostFormReply: [],
+};
 const botButtons = ["bot.link", "bot.promotions.yes", "bot.promotions.no", "bot.unsubscribe"];
 
 const formFieldKey = /^(?:field_[0-9a-f]{32}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i;
+const formFileFieldKey = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const formFileFixtures = new Set(["photo", "photoAlt", "document", "badPhotoHash", "unavailablePhoto"]);
+const maxFormFiles = 10;
+const fieldIdentity = (key) => key.replace(/^field_/i, "").replaceAll("-", "").toLowerCase();
+
+// B14 recibe solo alias de la fixture; una pregunta de archivo no puede viajar también como respuesta escalar.
+function validFormFiles(files, answers) {
+  if (files === undefined) return true;
+  if (files === null || typeof files !== "object" || Array.isArray(files)) return false;
+  const answersByIdentity = new Set(Object.keys(answers).map(fieldIdentity));
+  const fields = Object.entries(files);
+  const fieldIds = new Set(fields.map(([fieldId]) => fieldIdentity(fieldId)));
+  return fields.length <= maxFormFiles && fieldIds.size === fields.length && fields.every(([fieldId, items]) =>
+    formFileFieldKey.test(fieldId) && fieldIdentity(fieldId) !== "0".repeat(32) && !answersByIdentity.has(fieldIdentity(fieldId))
+    && Array.isArray(items) && items.length > 0 && items.length <= maxFormFiles && items.every((item) => formFileFixtures.has(item)))
+    && fields.reduce((total, [, items]) => total + items.length, 0) <= maxFormFiles;
+}
+
 
 // Las respuestas de un formulario: hasta 40 preguntas, y cada valor vacío, un texto o las opciones elegidas (hasta 20).
 function formAnswer(value) {
@@ -115,10 +136,11 @@ function organizationOrder(kind, scenario, extra) {
   assert.ok(scenario.length <= 40, "El escenario de una organización va hasta 40 caracteres.");
   if (kind === "orgNumber") assert.ok(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(extra.tenantId ?? ""), "La organización no es válida.");
   if (kind === "orgFormReply") {
-    const { answers, flowIndex } = extra;
+    const { answers, flowIndex, files } = extra;
     assert.ok(answers !== null && typeof answers === "object" && !Array.isArray(answers) && Object.keys(answers).length <= 40
       && Object.entries(answers).every(([key, value]) => formFieldKey.test(key) && formAnswer(value)), "Las respuestas van por pregunta, con un texto o las opciones elegidas.");
     assert.ok(flowIndex === undefined || (Number.isInteger(flowIndex) && flowIndex >= 0 && flowIndex <= 100), "El formulario a responder es uno de los enviados.");
+    assert.ok(validFormFiles(files, answers), "Los archivos van por pregunta y usan hasta diez alias de la fixture, sin repetir preguntas de las respuestas.");
   }
   if (kind !== "orgInbound") return;
   const { text, reply } = extra;

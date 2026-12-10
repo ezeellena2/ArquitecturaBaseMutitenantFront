@@ -21,6 +21,7 @@ import { runFormulariosRealE2E } from "./test-e2e-real-formularios.mjs";
 import { runRespuestasRealE2E } from "./test-e2e-real-respuestas.mjs";
 import { runDatosPersonasRealE2E } from "./test-e2e-real-datos-personas.mjs";
 import { runCicloDeVidaRealE2E } from "./test-e2e-real-ciclo-de-vida.mjs";
+import { runFotosYDocumentosRealE2E } from "./test-e2e-real-fotos-y-documentos.mjs";
 import { runReportesRealE2E } from "./test-e2e-real-reportes.mjs";
 import { runMcpRealE2E } from "./e2e/mcp.mjs";
 import { acceptAssistantNoticeFromHome } from "./assistant-real-ui.mjs";
@@ -2732,6 +2733,10 @@ test("Datos de las personas de la E16 en 1440: «Zona» de un catálogo, cargada
 // publicar la copia»). La prueba con Meta va en la I1 de la etapa 10.
 test("Ciclo de vida de la E17 en 1440: dar de baja con un envío abierto y responderlo, reactivar con la versión 2 y la numeración siguiente, borrar un borrador y un publicado sin respuestas, y copiar uno con catálogo y filtro y publicar la copia", { timeout: 1_800_000 }, async () => {
   await runCicloDeVidaRealE2E({ build: false });
+});
+
+test("Fotos y documentos E18 en 1440: configuración, respuesta con archivos, rechazo y reenvío, pérdida 131052 y adjuntos del chat", { timeout: 1_800_000 }, async () => {
+  await runFotosYDocumentosRealE2E({ build: false });
 });
 
 // Catálogo de capacidades y reportes (verificación, KAN-335): con el modelo falso, que pide el reporte y dice su catálogo, y el

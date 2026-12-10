@@ -39,6 +39,7 @@ export const chatsApiOf = (inbox = "customers") => {
 /** Los tipos de respuesta como los nombra «Tipo de respuesta» (enums FormQuestionType y el del catálogo). */
 export const questionTypeLabels = { ShortText: "Texto corto", LongText: "Texto largo", Number: "Número", Date: "Fecha", YesNo: "Sí o no",
   Choice: "Elegir una", MultiChoice: "Elegir varias", Catalog: "Elegir de un catálogo" };
+const editorQuestionTypeLabels = { ...questionTypeLabels, Photo: "Foto", Document: "Documento" };
 export const audienceLabels = { Employees: "Empleados", Customers: "Clientes", Both: "Empleados y clientes" };
 /** Los clientes que escriben: uno por ancho del recorrido y otro para el E2E, todos de la fixture y sin usar en otros pasos. */
 export const formulariosPhones = { e2e: "+5491134567840", 1440: "+5491134567841", 390: "+5491134567842" };
@@ -180,12 +181,12 @@ async function fillQuestion(page, scope, question) {
 
 /** «Agregar pregunta» con su texto, su tipo y lo que el tipo pide; «Listo» la deja en el borrador, sin guardar. */
 export async function addQuestion(page, question, { phone = false } = {}) {
-  assert.ok(question?.label && question.type in questionTypeLabels, "Una pregunta con su texto y un tipo de la pantalla.");
+  assert.ok(question?.label && question.type in editorQuestionTypeLabels, "Una pregunta con su texto y un tipo de la pantalla.");
   const section = questionsSection(page);
   await visibleFirst(section.getByRole("button", { name: "Agregar pregunta", exact: true })).click();
   const scope = phone ? page.getByRole("dialog", { name: "Editar pregunta", exact: true }) : section;
   await scope.getByRole("textbox", { name: fieldName("Pregunta") }).fill(question.label);
-  if (question.type !== "ShortText") await pick(page, scope, "Tipo de respuesta", questionTypeLabels[question.type]);
+  if (question.type !== "ShortText") await pick(page, scope, "Tipo de respuesta", editorQuestionTypeLabels[question.type]);
   await fillQuestion(page, scope, question);
   await closeItem(scope, phone, "Pregunta");
 }

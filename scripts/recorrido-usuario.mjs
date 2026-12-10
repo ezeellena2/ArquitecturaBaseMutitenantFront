@@ -22,6 +22,7 @@ import { formulariosDefinitions, formulariosManualChecks, runFormulariosJourney 
 import { datosPersonasDefinitions, datosPersonasManualChecks, runDatosPersonasJourney } from "./recorrido-usuario-datos-personas.mjs";
 import { respuestasDefinitions, respuestasManualChecks, runRespuestasJourney } from "./recorrido-usuario-respuestas.mjs";
 import { cicloDeVidaDefinitions, cicloDeVidaManualChecks, runCicloDeVidaJourney } from "./recorrido-usuario-ciclo-de-vida.mjs";
+import { fotosYDocumentosDefinitions, fotosYDocumentosManualChecks, runFotosYDocumentosJourney } from "./recorrido-usuario-fotos-y-documentos.mjs";
 import { reportesDefinitions, reportesManualChecks, runReportesJourney } from "./recorrido-usuario-reportes.mjs";
 import { mcpDefinitions, runMcpJourney } from "./recorrido-usuario-mcp.mjs";
 import { outboxValidityDefinitions, runOutboxValidityJourney } from "./recorrido-usuario-outbox-vigencia.mjs";
@@ -185,6 +186,8 @@ export const stageJourneys = Object.freeze([
   // catálogo, así corre sola o detrás de la E16.
   Object.freeze({ claves: Object.freeze(["17-ciclo-de-vida"]), title: "17 · Ciclo de vida y copiar",
     definitions: cicloDeVidaDefinitions, manual: cicloDeVidaManualChecks, run: runCicloDeVidaJourney }),
+  Object.freeze({ claves: Object.freeze(["18-fotos-y-documentos"]), title: "18 · Fotos y documentos",
+    definitions: fotosYDocumentosDefinitions, manual: fotosYDocumentosManualChecks, run: runFotosYDocumentosJourney }),
   // Los reportes del asistente (KAN-335) también: su número y su cliente, que escribe para que haya un chat que contar, y las
   // órdenes del asistente del preparador. Prende WhatsApp por su cuenta, así corre sola o detrás de la E17.
   Object.freeze({ claves: Object.freeze(["catalogo-y-reportes"]), title: "Catálogo de capacidades y reportes",
@@ -693,6 +696,7 @@ async function runWidth({ width, context, env, record, output, signal, journey =
   await runRespuestasJourney({ page, platformPage, width, env, base: baseUrl, record, signOut, login, owner: businessEmail, organization, operator });
   await runDatosPersonasJourney({ page, platformPage, width, env, base: baseUrl, record, signOut, login, owner: businessEmail, organization, operator });
   await runCicloDeVidaJourney({ page, platformPage, width, env, base: baseUrl, record, signOut, login, owner: businessEmail, organization, operator });
+  await runFotosYDocumentosJourney({ page, platformPage, width, env, base: baseUrl, record, signOut, login, owner: businessEmail, organization, operator });
   // Reportes del asistente (catalogo-y-reportes, verificación): la Dueña pide los chats por equipo y descarga el Excel y el CSV.
   await runReportesJourney({ page, platformPage, width, env, base: baseUrl, record, signOut, login, owner: businessEmail, organization, operator });
   // Salida real de la sesión de Plataforma, sin tocar cookies a mano entre recorridos.
@@ -708,13 +712,13 @@ export async function main({ build = true, widths: selectedWidths = widths, stag
   const date = journeyDate();
   const output = path.join(root, "docs/design/capturas/recorrido", journey ? `${date}-${stage}` : date);
   await mkdir(output, { recursive: true });
-  const steps = journey ? journey.definitions.map(({ id, title, expected }) => ({ id, title, expected })) : definitions.map(([id, title, expected]) => ({ id, title, expected }));
+  const steps = journey ? [...journey.definitions] : definitions.map(([id, title, expected]) => ({ id, title, expected }));
   if (!journey) {
     steps.splice(29, 0, ...e8Definitions);
-    steps.push(...await loadAssistantJourneyDefinitions(), ...e11Definitions, ...e9Definitions, ...base12Definitions, ...base12bDefinitions, ...accionesDefinitions, ...formsDefinitions, ...formulariosDefinitions, ...respuestasDefinitions, ...datosPersonasDefinitions, ...cicloDeVidaDefinitions, ...reportesDefinitions);
+    steps.push(...await loadAssistantJourneyDefinitions(), ...e11Definitions, ...e9Definitions, ...base12Definitions, ...base12bDefinitions, ...accionesDefinitions, ...formsDefinitions, ...formulariosDefinitions, ...respuestasDefinitions, ...datosPersonasDefinitions, ...cicloDeVidaDefinitions, ...fotosYDocumentosDefinitions, ...reportesDefinitions);
   }
-  const report = { date, stage: journey ? journey.title : "Etapas 7, 8, 8b, 11, 9 y base de la 12, con su segunda parte, acciones del asistente, 12 · Catálogos, 13 · Campos de los catálogos, 14 · Formularios, 15 · Respuestas, 16 · Datos de las personas y filtros, 17 · Ciclo de vida y copiar y el catálogo de capacidades y reportes", widths: selectedWidths, sourceRevision: e8SourceRevision,
-    manual: journey ? [...journey.manual] : [...e8ManualChecks, "Anthropic real: cargar la clave y probar el proveedor externo.", ...e11ManualChecks, ...e9ManualChecks, ...base12ManualChecks, ...base12bManualChecks, ...accionesManualChecks, ...formsManualChecks, ...formulariosManualChecks, ...respuestasManualChecks, ...datosPersonasManualChecks, ...cicloDeVidaManualChecks, ...reportesManualChecks], startedAtUtc: new Date(started).toISOString(), finished: false, cleanup: "pendiente", steps: steps.map((step) => ({ ...step, results: selectedWidths.map((width) => ({ width, status: "pending", actual: "Pendiente" })) })) };
+  const report = { date, stage: journey ? journey.title : "Etapas 7, 8, 8b, 11, 9 y base de la 12, con su segunda parte, acciones del asistente, 12 · Catálogos, 13 · Campos de los catálogos, 14 · Formularios, 15 · Respuestas, 16 · Datos de las personas y filtros, 17 · Ciclo de vida y copiar, 18 · Fotos y documentos y el catálogo de capacidades y reportes", widths: selectedWidths, sourceRevision: e8SourceRevision,
+    manual: journey ? [...journey.manual] : [...e8ManualChecks, "Anthropic real: cargar la clave y probar el proveedor externo.", ...e11ManualChecks, ...e9ManualChecks, ...base12ManualChecks, ...base12bManualChecks, ...accionesManualChecks, ...formsManualChecks, ...formulariosManualChecks, ...respuestasManualChecks, ...datosPersonasManualChecks, ...cicloDeVidaManualChecks, ...fotosYDocumentosManualChecks, ...reportesManualChecks], startedAtUtc: new Date(started).toISOString(), finished: false, cleanup: "pendiente", steps: steps.map((step) => ({ ...step, results: selectedWidths.map((width) => ({ width, status: "pending", actual: "Pendiente" })) })) };
   const persist = async () => {
     await writeFile(path.join(output, "resultados.json"), `${JSON.stringify(report, null, 2)}\n`);
     await writeFile(path.join(output, "index.html"), renderIndex(report));

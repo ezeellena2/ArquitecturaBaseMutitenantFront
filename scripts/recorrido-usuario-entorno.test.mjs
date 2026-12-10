@@ -216,3 +216,35 @@ test("las órdenes de la E14 entregan el formulario y lo responden solo con resp
   ]) await assert.rejects(org(kind, extra), error, `${kind} ${JSON.stringify(extra).slice(0, 60)}`);
   assert.equal(calls.length, sent);
 });
+
+test("el control privado de E18 admite los medios de la fixture, el inbound de foto y la pérdida de formulario", async () => {
+  const sent = [];
+  const control = environment.createWhatsAppControl(async (suffix, request) => {
+    assert.equal(suffix, "whatsapp");
+    sent.push(request);
+    return { ok: true };
+  });
+  const scenario = "walkthrough-e18-1440";
+  const phone = "+5491134567824";
+  const fieldId = "4c43ea1c-56b6-4d80-889c-63371d65d6f0";
+  const otherId = "03ca36a5-e982-43f7-af7c-d8aeb9b54d01";
+  const org = await control.begin(scenario, phone);
+  const files = { [fieldId]: ["photo", "photoAlt"], [otherId]: ["document"] };
+  await org("orgFormReply", { answers: {}, files, flowIndex: 0 });
+  await org("orgInboundPhoto");
+  await org("orgLostFormReply");
+  assert.deepEqual(sent.slice(1), [
+    { kind: "orgFormReply", scenario, phone, answers: {}, files, flowIndex: 0 },
+    { kind: "orgInboundPhoto", scenario, phone },
+    { kind: "orgLostFormReply", scenario, phone },
+  ]);
+  for (const files of [
+    null, [], { invalid: ["photo"] }, { "00000000-0000-0000-0000-000000000000": ["photo"] },
+    { [fieldId]: [] }, { [fieldId]: ["otro.png"] }, { [fieldId]: ["C:/foto.png"] }, { [fieldId]: [{ alias: "photo" }] },
+    { [fieldId]: Array(6).fill("photo"), [otherId]: Array(5).fill("photoAlt") },
+  ]) await assert.rejects(org("orgFormReply", { answers: {}, files }), /alias de la fixture/u);
+  await assert.rejects(org("orgFormReply", { answers: { ["field_" + fieldId.replaceAll("-", "")]: null }, files }), /sin repetir preguntas/u);
+  await assert.rejects(org("orgInboundPhoto", { files }), /parámetros/u);
+  await assert.rejects(org("orgLostFormReply", { flowIndex: 1 }), /parámetros/u);
+  assert.equal(sent.length, 4);
+});
