@@ -88,12 +88,19 @@ async function imageLoaded(image) {
 }
 
 async function recordPdf(page, button, path, file) {
-  const [download, response] = await Promise.all([page.waitForEvent("download"), page.waitForResponse(apiResponse("GET", path)), button.click()]);
-  assert.equal(response.status(), 200, "La descarga privada del documento respondió 200.");
+  await button.waitFor();
+  const downloadStarted = page.waitForEvent("download", { timeout: 35_000 });
+  const [, download] = await Promise.all([
+    act(page, apiResponse("GET", path), () => button.click(), { status: 200 }),
+    downloadStarted,
+  ]);
   assert.equal(download.suggestedFilename(), file.name, "El navegador conserva el nombre del documento.");
   const bytes = await readFile(await download.path());
   assert.equal(bytes.length, file.size, "La descarga conserva el tamaño registrado.");
-  assert.deepEqual(bytes, await response.body(), "El PDF descargado coincide byte a byte con el contenido de la respuesta.");
+  // Chromium puede omitir el cuerpo de esta descarga en Playwright. Leerlo por el cliente autenticado verifica el contenido.
+  const expected = await assistantApi(page, { route: path });
+  assert.equal(expected.status, 200, "La lectura privada de control respondió 200.");
+  assert.ok(bytes.equals(Buffer.from(expected.bytes)), "El PDF descargado coincide byte a byte con el archivo de la API.");
   assert.equal(bytes.subarray(0, 5).toString("ascii"), "%PDF-");
   assert.match(bytes.subarray(-32).toString("ascii"), /%%EOF\s*$/u);
   return bytes;

@@ -350,12 +350,16 @@ export async function conversationOf(page, phone, { inbox = "customers" } = {}) 
 export async function openChat(page, base, conversationId, { inbox = "customers" } = {}) {
   const detailPath = `${chatsApiOf(inbox)}/${conversationId}`;
   const route = `/org/whatsapp/chats/${conversationId}${inbox === "internal" ? "?inbox=internal" : ""}`;
-  const [detail, forms] = await Promise.all([page.waitForResponse(apiResponse("GET", detailPath)),
-    page.waitForResponse(apiResponse("GET", `${detailPath}/forms`)), page.goto(new URL(route, base).href)]);
-  assert.equal(detail.status(), 200, `El chat respondió ${detail.status()}.`);
-  assert.equal(forms.status(), 200, `Los formularios del chat respondieron ${forms.status()}.`);
+  await page.goto(new URL(route, base).href);
   await chatLog(page).waitFor();
-  return { detail: await detail.json(), forms: await forms.json() };
+  // Un aviso en vivo puede haber solicitado los mismos recursos en el documento anterior.
+  const [detail, forms] = await Promise.all([
+    assistantApi(page, { route: detailPath }),
+    assistantApi(page, { route: `${detailPath}/forms` }),
+  ]);
+  assert.equal(detail.status, 200, `El chat respondió ${detail.status}.`);
+  assert.equal(forms.status, 200, `Los formularios del chat respondieron ${forms.status}.`);
+  return { detail: detail.body, forms: forms.body };
 }
 
 export const chatLog = (page) => page.getByRole("log", { name: /^Mensajes con /u });
