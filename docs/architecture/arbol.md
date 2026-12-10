@@ -135,6 +135,7 @@ El árbol ubica responsabilidades. Solo enumera archivos que sirven como modelo 
     │   │   ├── api/
     │   │   ├── components/
     │   │   │   ├── catalog/  el editor de un catálogo: opciones, importar, filtros y vista previa
+    │   │   │   ├── logic/  los editores de condiciones, fórmulas y bloques de ítems (E19)
     │   │   │   ├── personData/  «Datos de las personas» (E16): las columnas de sus tablas y el diálogo del dato
     │   │   │   └── records/  las respuestas (E15): tablero, filtros, vista rápida, ficha, carga y exportación
     │   │   ├── hooks/
