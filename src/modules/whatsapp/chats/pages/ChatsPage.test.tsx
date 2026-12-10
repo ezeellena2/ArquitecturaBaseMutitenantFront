@@ -128,6 +128,32 @@ describe("Chats de la organización", () => {
     expect(screen.queryByRole("dialog", { name: /Mandar un archivo/ })).not.toBeInTheDocument();
   });
 
+  it.each([["frente.jpg", "image/jpeg"], ["frente.png", "image/png"]])(
+    "muestra la foto %s al abrir el diálogo y libera su vista previa al cancelar",
+    async (name, type) => {
+      inbox(row());
+      const previewUrl = "blob:chat-attachment-preview";
+      const createPreview = vi.spyOn(URL, "createObjectURL").mockReturnValue(previewUrl);
+      const releasePreview = vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+      try {
+        const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/chats");
+        await screen.findByRole("button", { name: "Adjuntar un archivo" });
+        const file = new File(["foto de prueba"], name, { type });
+        await user.upload(screen.getByLabelText("Adjuntar un archivo", { selector: "input" }), file);
+        const dialog = await screen.findByRole("dialog", { name: "Mandar un archivo a Martina López" });
+        expect(within(dialog).getByAltText("")).toHaveAttribute("src", previewUrl);
+        expect(createPreview).toHaveBeenCalledWith(file);
+        await user.type(within(dialog).getByRole("textbox", { name: "Texto" }), "Así quedó el frente.");
+        expect(createPreview).toHaveBeenCalledTimes(1);
+        await user.click(within(dialog).getByRole("button", { name: "Cancelar" }));
+        expect(releasePreview).toHaveBeenCalledExactlyOnceWith(previewUrl);
+      } finally {
+        createPreview.mockRestore();
+        releasePreview.mockRestore();
+      }
+    },
+  );
+
   it("acepta el límite decimal de 5 MB y frena un byte adicional antes de subir", async () => {
     inbox(row());
     const post = vi.fn(() => HttpResponse.json({ messageId: "unexpected" }, { status: 202 }));

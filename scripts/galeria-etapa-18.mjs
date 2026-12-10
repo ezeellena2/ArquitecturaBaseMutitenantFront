@@ -399,8 +399,8 @@ function chatAttachmentStates(phone) {
     base("Lo que llega", { readyTexts: ["Audio", "Video", priceList.name] }),
     base("Antes de mandar", { actions: [choosePdf], readySelector: dialog, readyTexts: [dialogTitle, budget.name] }),
     ...(!phone ? [
-      base("Una foto, con un texto", { actions: [choosePhoto(storefront.size), fill("Texto", "Así quedó el frente.")], readySelector: dialog, readyTexts: [storefront.name] }),
-      base("Demasiado grande", { actions: [choosePhoto(5_800_000)], readySelector: dialog, readyTexts: ["Una foto puede pesar hasta 5 MB."] }),
+      base("Una foto, con un texto", { actions: [choosePhoto(storefront.size), fill("Texto", "Así quedó el frente.")], readySelector: previewDialog, readyTexts: [storefront.name] }),
+      base("Demasiado grande", { actions: [choosePhoto(5_800_000)], readySelector: previewDialog, readyTexts: ["Una foto puede pesar hasta 5 MB."] }),
     ] : []),
     base("Enviando", {
       actions: [choosePdf, click("Enviar", "button", { role: "dialog", name: dialogTitle })],

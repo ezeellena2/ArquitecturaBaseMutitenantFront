@@ -61552,7 +61552,7 @@
             "exact": true
           }
         ],
-        "readySelector": "[role=dialog]",
+        "readySelector": "[role=dialog] img[src^='blob:']",
         "readyTexts": [
           "frente-del-local.jpg"
         ],
@@ -62068,7 +62068,7 @@
             ]
           }
         ],
-        "readySelector": "[role=dialog]",
+        "readySelector": "[role=dialog] img[src^='blob:']",
         "readyTexts": [
           "Una foto puede pesar hasta 5 MB."
         ],

@@ -1,5 +1,5 @@
 import { File, Image, Mic, Video } from "lucide-react";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { useRetryAfterCountdown } from "@/shared/api/useRetryAfterCountdown";
@@ -37,21 +37,19 @@ export function SendAttachmentDialog({ scope, conversationId, name, phone, file,
   const retry = useRetryAfterCountdown();
   const restoreFocus = useRestoreFocusOnClose(true, returnFocusTo);
   const [text, setText] = useState("");
-  const previewRef = useRef<HTMLImageElement>(null);
   const kind = chatAttachmentKind(file);
   const limit = maximumChatAttachmentBytes[kind];
   const exceedsLimit = file.size > limit;
   const previewable = file.type === "image/jpeg" || file.type === "image/png";
-  useEffect(() => {
-    const image = previewRef.current;
-    if (!previewable || !image) return;
+  const previewRef = useCallback((image: HTMLImageElement | null) => {
+    if (!image) return;
     const preview = openBlobUrl(file);
     image.src = preview.url;
     return () => {
       image.removeAttribute("src");
       preview.release();
     };
-  }, [file, previewable]);
+  }, [file]);
 
   const upload = useFileUpload<SendChatAttachmentInput, Awaited<ReturnType<typeof sendChatAttachment>>>({
     maximumBytes: () => limit,
