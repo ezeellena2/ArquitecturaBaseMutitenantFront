@@ -43,6 +43,7 @@ const noIssues: FormCatalogPresentationIssues = { count: 0, examples: [] };
 export interface CatalogQuestionFieldsProps {
   readonly question: FormQuestionDraft;
   readonly editable: boolean;
+  readonly inRows?: boolean;
   readonly canReadCatalogs?: boolean;
   readonly localErrors?: QuestionLocalErrors;
   readonly serverErrors: readonly FormFieldError[];
@@ -61,6 +62,7 @@ type PickedCatalog = Parameters<CatalogComboProps["onChange"]>[0];
 export function CatalogQuestionFields({
   question,
   editable,
+  inRows = Boolean(question.rowsOf),
   canReadCatalogs: canReadProp,
   localErrors,
   serverErrors,
@@ -237,8 +239,9 @@ export function CatalogQuestionFields({
         <CheckboxField
           label={t("forms:formEditor.catalogQuestion.allowMultiple")}
           help={t("forms:formEditor.catalogQuestion.allowMultipleHelp")}
-          checked={question.catalogMultiple}
-          disabled={!editable}
+          checked={question.catalogMultiple && !inRows}
+          disabled={!editable || inRows}
+          disabledReason={inRows ? t("formEditor.rows.singleOnly") : undefined}
           onCheckedChange={(checked) => {
             onChange({
               ...question,
@@ -249,7 +252,7 @@ export function CatalogQuestionFields({
             });
           }}
         />
-        {question.catalogMultiple ? (
+        {question.catalogMultiple && !inRows ? (
           <MultiChoiceRangeFields
             question={question}
             editable={editable}

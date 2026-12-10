@@ -30,7 +30,7 @@ import { ReadOnlyField } from "@/shared/ui/ReadOnlyField";
 import { Section, SectionFields } from "@/shared/ui/Section";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { homeOf } from "@/tenancy/access";
-import { createForm, fetchForm, formQueryKey, formsDefinitionsQueryRoot } from "../api/forms";
+import { checkFormPublication, createForm, fetchForm, formPublicationCheckQueryKey, formQueryKey, formsDefinitionsQueryRoot } from "../api/forms";
 import { fetchOrganizationFormSettings, organizationFormSettingsKey } from "../api/settings";
 import { fetchFormRecordFacets, formRecordFacetsQueryKey } from "../api/records";
 import type { CreateFormRequest, FormAudience, FormDetailResponse } from "../api/types";
@@ -626,6 +626,13 @@ function LoadedFormEditor({
         }
       : undefined;
 
+  // El diálogo dispara el chequeo; el editor solo muestra el último conteo que devolvió ese pedido.
+  const componentCount = useQuery({
+    queryKey: formPublicationCheckQueryKey(saved.id),
+    queryFn: ({ signal }) => checkFormPublication(saved.id, signal),
+    enabled: false,
+    select: (check) => check.componentCount,
+  }).data;
   const designContent = (
     <>
       {phone && deactivated ? <DeactivationBarTool onOpen={() => setDeactivationOpen(true)} /> : null}
@@ -650,6 +657,7 @@ function LoadedFormEditor({
           editable={editable}
           localErrors={validation.errors.byItemKey}
           serverErrors={editor.serverErrors}
+          componentCount={componentCount}
           channelIssuesByItemKey={channelIssuesByItemKey}
           includeCatalogKind={catalogConfig.includeCatalogKind}
           catalogDisabledReason={catalogConfig.catalogDisabledReason}

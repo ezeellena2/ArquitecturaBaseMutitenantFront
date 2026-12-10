@@ -46,6 +46,7 @@ export const formsQueryKey = (query: FormsQuery) => [...formsDefinitionsQueryRoo
 export const formsOverviewQueryKey = (query: FormsOverviewQuery) => [...formsDefinitionsQueryRoot, "overview", query] as const;
 export const formFilterCountsQueryKey = [...formsDefinitionsQueryRoot, "filter-counts"] as const;
 export const formQueryKey = (id: string) => [...formsDefinitionsQueryRoot, "detail", id] as const;
+export const formPublicationCheckQueryKey = (id: string) => [...formQueryKey(id), "publication-check"] as const;
 export const formPublicationQueryKey = (id: string, publicationId: string) =>
   [...formsDefinitionsQueryRoot, "detail", id, "publications", publicationId] as const;
 export const formPreviewQueryKey = (id: string, versionId: string) =>

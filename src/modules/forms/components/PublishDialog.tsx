@@ -18,10 +18,10 @@ import { Skeleton } from "@/shared/ui/skeleton";
 import { catalogQueryKey, fetchCatalog } from "../api/catalogs";
 import {
   checkFormPublication,
+  formPublicationCheckQueryKey,
   createFormPublication,
   fetchForm,
   fetchFormPublication,
-  formsDefinitionsQueryRoot,
 } from "../api/forms";
 import type {
   FormDetailResponse,
@@ -145,7 +145,7 @@ function PublishDialogSession({
     return () => controller.abort();
   }, []);
 
-  const checkQueryKey = [...formsDefinitionsQueryRoot, "detail", form.id, "publication-check"] as const;
+  const checkQueryKey = formPublicationCheckQueryKey(form.id);
   const checkQuery = useQuery({
     queryKey: checkQueryKey,
     queryFn: ({ signal }) => checkFormPublication(form.id, signal),

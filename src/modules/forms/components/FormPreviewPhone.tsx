@@ -13,6 +13,8 @@ import { Textarea } from "@/shared/ui/textarea";
 import { evaluateVisibility, shareConditions, type ConditionAnswer } from "../lib/conditions";
 import { apiTypeOfQuestion, isFileQuestion, toQuestionInput, type FormDraftState, type FormEditorItem, type FormQuestionDraft } from "../lib/formDraft";
 import { questionReferenceId } from "../lib/formDraftLogic";
+import { formLimits } from "../lib/formLimits";
+import { rowsBlock } from "../lib/rows";
 import { LogicChoicePicker } from "./logic/LogicChoicePicker";
 import { LogicNumberInput } from "./logic/LogicNumberInput";
 
@@ -161,25 +163,83 @@ function previewItems(items: readonly FormEditorItem[], visibility: ReadonlySet<
   });
 }
 
+type PreviewPage =
+  | { kind: "questions"; items: readonly FormEditorItem[] }
+  | { kind: "intro" | "closing"; items: readonly FormEditorItem[]; label: string }
+  | { kind: "row"; items: readonly FormEditorItem[]; label: string; index: number; askAnother: boolean };
+
+function makePreviewPages(items: readonly FormEditorItem[], block: FormQuestionDraft | undefined): PreviewPage[] {
+  if (!block) {
+    const regular: FormEditorItem[] = [];
+    const files: PreviewPage[] = [];
+    for (const item of items) {
+      if (item.itemKind === "question" && isFileQuestion(item.question.kind)) files.push({ kind: "questions", items: [item] });
+      else regular.push(item);
+    }
+    return regular.length || !files.length ? [{ kind: "questions", items: regular }, ...files] : files;
+  }
+
+  const pages: PreviewPage[] = [];
+  let group: FormEditorItem[] = [];
+  const flush = () => {
+    if (group.length) pages.push({ kind: "questions", items: group });
+    group = [];
+  };
+  const id = questionReferenceId(block);
+  const rowItems = items.filter((item) => item.itemKind === "question" && item.question.rowsOf === id);
+  const rootItems = items.filter((item) => !(item.itemKind === "question" && item.question.rowsOf));
+  for (const item of rootItems) {
+    if (item.itemKind === "question" && item.question.kind === "Rows") {
+      flush();
+      const label = block.label;
+      const min = block.rows?.minRows ?? 1;
+      const max = Math.max(1, Math.min(formLimits.whatsappRows, block.rows?.maxRows ?? 1));
+      if (min === 0) pages.push({ kind: "intro", items: [], label });
+      for (let index = 1; index <= max; index += 1) {
+        pages.push({ kind: "row", items: rowItems, label, index, askAnother: index >= min && index < max });
+      }
+    } else if (item.itemKind === "question" && isFileQuestion(item.question.kind)) {
+      flush();
+      pages.push({ kind: "questions", items: [item] });
+    } else group.push(item);
+  }
+  flush();
+  if (pages.at(-1)?.kind === "row") pages.push({ kind: "closing", items: [], label: "" });
+  return pages;
+}
+
 function PreviewSheet({ draft, framed }: { draft: FormDraftState; framed: boolean }) {
   const { t } = useTranslation("forms");
   const format = useFormat();
   const [page, setPage] = useState(0);
   const [answers, setAnswers] = useState<ReadonlyMap<string, ConditionAnswer>>(() => new Map());
+  const [trail, setTrail] = useState<readonly number[]>([]);
+  const [branchAnswers, setBranchAnswers] = useState<ReadonlyMap<number, boolean>>(() => new Map());
   const questions = draft.items.flatMap((item) => item.itemKind === "question" ? [item.question] : []);
   const interactive = new Set(questions.flatMap((question) => (question.visibleIf ?? []).map((condition) => condition.fieldId)));
   const visible = evaluateVisibility(questions, answers);
-  const regular: FormEditorItem[] = [];
-  const filePages: FormEditorItem[][] = [];
-  for (const item of previewItems(draft.items, visible)) {
-    if (item.itemKind === "question" && isFileQuestion(item.question.kind)) filePages.push([item]);
-    else regular.push(item);
-  }
-  const pages = regular.length || !filePages.length ? [regular, ...filePages] : filePages;
+  const pages = makePreviewPages(previewItems(draft.items, visible), rowsBlock(draft.items));
   const current = Math.min(page, pages.length - 1);
-  const items = pages[current] ?? [];
+  const view = pages[current];
+  const items = view?.items ?? [];
   const titleText = draft.name.trim() || t("forms:form.newTitle");
   const buttonText = draft.submitLabel.trim() || t("forms:formEditor.defaultSubmitLabel");
+  const title = view?.kind === "row" ? t("formEditor.rows.pageTitle", { name: view.label, n: format.formatInteger(view.index) })
+    : view?.kind === "intro" ? view.label : titleText;
+  const branching = view?.kind === "intro" || (view?.kind === "row" && view.askAnother);
+  const branchAnswer = branchAnswers.get(current);
+  const goNext = () => {
+    const target = branching && branchAnswer === false
+      ? pages.findIndex((next, index) => index > current && next.kind !== "row") : current + 1;
+    if (target >= 0 && target < pages.length) {
+      setTrail([...trail, current]);
+      setPage(target);
+    }
+  };
+  const goBack = () => {
+    setPage(trail.at(-1) ?? current - 1);
+    setTrail(trail.slice(0, -1));
+  };
 
   return (
     <div
@@ -192,13 +252,16 @@ function PreviewSheet({ draft, framed }: { draft: FormDraftState; framed: boolea
         <span aria-hidden="true" className="text-[1.125rem] leading-none font-normal text-[var(--t2)]">
           {"×"}
         </span>
-        <span className="min-w-0 flex-1 wrap-break-word">{titleText}</span>
+        <span className="min-w-0 flex-1 wrap-break-word">{title}</span>
         {pages.length > 1 ? <span className="shrink-0 text-[0.6875rem] text-[var(--t3)]">
           {t("formEditor.preview.page", { page: format.formatInteger(current + 1), total: format.formatInteger(pages.length) })}
         </span> : null}
       </div>
       <div className="flex flex-1 flex-col gap-2.5 overflow-y-auto px-3.5 py-2.5">
-        {items.length === 0 ? (
+        {view?.kind === "closing" ? <p className="text-[0.78125rem] text-[var(--t2)]">
+          {t("formEditor.rows.finish", { button: buttonText })}
+        </p> : null}
+        {items.length === 0 && view?.kind === "questions" ? (
           <p className="py-6 text-center text-[0.78125rem] text-[var(--t3)]">{t("forms:formEditor.questions.empty")}</p>
         ) : (
           items.map((item) =>
@@ -218,12 +281,19 @@ function PreviewSheet({ draft, framed }: { draft: FormDraftState; framed: boolea
             ),
           )
         )}
+        {branching ? <fieldset className="flex flex-wrap gap-2 text-[0.78125rem]">
+          <legend className="font-semibold">{t(view.kind === "intro" ? "formEditor.rows.firstItem" : "formEditor.rows.anotherItem")}</legend>
+          {[true, false].map((option) => <Button key={String(option)} type="button" size="sm" variant={option === branchAnswer ? "default" : "outline"}
+            aria-pressed={option === branchAnswer} onClick={() => setBranchAnswers((currentAnswers) => new Map(currentAnswers).set(current, option))}>
+            {format.formatBoolean(option)}
+          </Button>)}
+        </fieldset> : null}
       </div>
       <div className="flex items-center gap-2 border-t border-[var(--borde)] px-3.5 pt-2.5 pb-4">
-        {current > 0 ? <Button type="button" variant="outline" size="sm" onClick={() => setPage(current - 1)}>
+        {current > 0 ? <Button type="button" variant="outline" size="sm" onClick={goBack}>
           {t("formEditor.preview.previous")}
         </Button> : null}
-        {current < pages.length - 1 ? <Button type="button" className="flex-1" onClick={() => setPage(current + 1)}>
+        {current < pages.length - 1 ? <Button type="button" className="flex-1" disabled={branching && branchAnswer === undefined} onClick={goNext}>
           {t("formEditor.preview.next")}
         </Button> : <div className="flex min-h-[2.375rem] w-full items-center justify-center rounded-full bg-[var(--ok)] px-3 py-1.5 text-center text-[0.84375rem] font-semibold text-[var(--superficie)]">
           <span className="min-w-0 wrap-break-word">{buttonText}</span>

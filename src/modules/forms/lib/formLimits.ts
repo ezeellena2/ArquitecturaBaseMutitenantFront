@@ -17,11 +17,16 @@ export const formLimits = {
   questionLabel: question.label.maxLength,
   questionHelp: question.help.maxLength,
   choiceLabel: choice.label.maxLength,
-  questions: update.questions.maxItems,
+  /** El contrato reserva una entrada adicional para el encabezado del bloque. */
+  questions: update.questions.maxItems - 1,
   /** `FormDraft.MaxTitles` en el dominio del back. */
   titles: 40,
   choiceOptions: question.options.maxItems,
   conditions: question.visibleIf.maxItems,
+  rowsMin: validationConstraints.FormRowsRange.minRows.minimum,
+  rowsMax: validationConstraints.FormRowsRange.maxRows.maximum,
+  /** Tope conocido del canal publicado en el perfil E19 (178). */
+  whatsappRows: 10,
   /** `FormDraft.MaxMultiChoiceOptions`: WhatsApp muestra hasta 20 casillas en una pregunta de varias. */
   multiChoiceOptions: 20,
   /** `FormsTextLimits.RecordTextValue`: largo máximo configurable en preguntas de texto. */

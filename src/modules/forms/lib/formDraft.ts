@@ -101,6 +101,7 @@ export interface QuestionLocalErrors {
   readonly options?: string;
   readonly catalog?: string;
   readonly calculation?: string;
+  readonly rows?: string;
   readonly presentation?: string;
   /** Lo que le falta a cada filtro de la pregunta, por su clave local (O16). */
   readonly recipientFilters?: Readonly<Record<string, RecipientFilterErrors>>;
@@ -232,30 +233,33 @@ function titleFromResponse(title: FormSectionTitleResponse): FormTitleDraft {
 }
 
 /**
- * Combina `questions` y `titles` en una única lista visual según `title.start` (la pregunta de índice 0-based antes de la cual
- * aparece cada título; `start === questions.length` queda al final).
+ * Combina `questions` y `titles` según `title.start`, la posición entre preguntas principales. Las preguntas de un bloque
+ * siguen a su encabezado y no ocupan otra posición para un título.
  */
 export function draftFromFormDetail(detail: FormDetailResponse): FormDraftState {
   const byStart = new Map<number, FormSectionTitleResponse[]>();
+  const topLevelCount = detail.questions.filter((question) => !question.rowsOf).length;
   for (const title of detail.titles) {
-    const clamped = Math.max(0, Math.min(detail.questions.length, title.start));
+    const clamped = Math.max(0, Math.min(topLevelCount, title.start));
     const bucket = byStart.get(clamped);
     if (bucket) bucket.push(title);
     else byStart.set(clamped, [title]);
   }
   const items: FormEditorItem[] = [];
-  for (let index = 0; index <= detail.questions.length; index += 1) {
-    const before = byStart.get(index);
-    if (before) {
-      for (const title of before) {
-        items.push({ itemKind: "title", title: titleFromResponse(title) });
-      }
+  let position = 0;
+  const appendTitles = () => {
+    for (const title of byStart.get(position) ?? []) {
+      items.push({ itemKind: "title", title: titleFromResponse(title) });
     }
-    const question = detail.questions[index];
-    if (question) {
-      items.push({ itemKind: "question", question: questionFromResponse(question) });
+  };
+  for (const question of detail.questions) {
+    if (!question.rowsOf) {
+      appendTitles();
+      position += 1;
     }
+    items.push({ itemKind: "question", question: questionFromResponse(question) });
   }
+  appendTitles();
   return {
     name: detail.name,
     prefix: detail.prefix,
@@ -271,11 +275,13 @@ export function splitEditorItems(items: readonly FormEditorItem[]): {
 } {
   const questions: FormQuestionDraft[] = [];
   const titles: Array<FormTitleDraft & { start: number }> = [];
+  let position = 0;
   for (const item of items) {
     if (item.itemKind === "question") {
       questions.push(item.question);
+      if (!item.question.rowsOf) position += 1;
     } else {
-      titles.push({ ...item.title, start: questions.length });
+      titles.push({ ...item.title, start: position });
     }
   }
   return { questions, titles };
@@ -304,7 +310,9 @@ export function toQuestionInput(question: FormQuestionDraft, format?: FormatStat
   const files = isFileQuestion(type);
   const minFiles = files ? (parseWholeNumber(question.minFiles ?? "0") ?? 0) : undefined;
   const maxFiles = files ? (parseWholeNumber(question.maxFiles ?? "1") ?? 1) : undefined;
-  const required = type === "Calculation" ? false : files ? (minFiles ?? 0) > 0 : isMulti ? (parsedMin ?? 0) > 0 : question.required;
+  const required = type === "Calculation" ? false
+    : type === "Rows" ? (question.rows?.minRows ?? 0) > 0
+      : files ? (minFiles ?? 0) > 0 : isMulti ? (parsedMin ?? 0) > 0 : question.required;
 
   const options: FormChoiceInput[] = isOwnChoice
     ? question.options.map((opt) => ({
@@ -745,6 +753,14 @@ export function validateFormDraft(
         qErr = { ...qErr, calculation: t("forms:formEditor.calculation.chooseCurrency") };
       } else if (q.calculation && compileFormula(q.calculation.tokens).state === "invalid") {
         qErr = { ...qErr, calculation: t("forms:formEditor.calculation.invalidFormula") };
+      }
+    }
+    if (q.kind === "Rows") {
+      const min = q.rows?.minRows ?? -1;
+      const max = q.rows?.maxRows ?? -1;
+      if (!Number.isInteger(min) || !Number.isInteger(max)
+        || min < formLimits.rowsMin || min > max || max < 1 || max > formLimits.rowsMax) {
+        qErr = { ...qErr, rows: t("forms:formEditor.rows.range") };
       }
     }
     if (isFileQuestion(q.kind)) {

@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUp, Plus } from "lucide-react";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useFormat } from "@/shared/format/useFormat";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
@@ -44,6 +44,11 @@ import { formLimits } from "../lib/formLimits";
 import { canHaveConditions, conditionSources, hasBrokenConditions } from "../lib/conditions";
 import { ConditionsEditor } from "./logic/ConditionsEditor";
 import { CalculationEditor } from "./logic/CalculationEditor";
+import { RowsBlockEditor } from "./logic/RowsBlockEditor";
+import {
+  appendRowsQuestion, canEnterRows, canMoveEditorItem, createRowsBlock, moveEditorItem,
+  removeEditorItem, rowsBlock, rowsChildren, setBlockMembership,
+} from "../lib/rows";
 
 const ownQuestionKinds: readonly FormQuestionType[] = [
   "ShortText",
@@ -61,6 +66,7 @@ const ownQuestionKinds: readonly FormQuestionType[] = [
 export interface CatalogQuestionSlotProps {
   readonly question: FormQuestionDraft;
   readonly editable: boolean;
+  readonly inRows?: boolean;
   readonly localErrors?: QuestionLocalErrors;
   readonly serverErrors: readonly FormFieldError[];
   readonly onChange: (next: FormQuestionDraft) => void;
@@ -79,6 +85,7 @@ interface QuestionEditorProps {
   readonly maxFileMiB?: number | null;
   readonly renderCatalogFields?: (props: CatalogQuestionSlotProps) => ReactNode;
   readonly openRequest?: { readonly key: string; readonly round: number } | null;
+  readonly componentCount?: number;
 }
 
 interface PendingTypeChange {
@@ -97,16 +104,25 @@ function itemDisplayName(item: FormEditorItem, t: (key: string) => string): stri
 function indexEditorItems(items: readonly FormEditorItem[]) {
   let qCount = 0;
   let tCount = 0;
+  let mainCount = 0;
+  let childCount = 0;
   return items.map((item, listIndex) => {
     if (item.itemKind === "question") {
       const qIdx = qCount;
       qCount += 1;
-      return { item, listIndex, questionNumber: qIdx + 1, qIdx, tIdx: -1 };
+      if (item.question.rowsOf) childCount += 1;
+      else { mainCount += 1; childCount = 0; }
+      return { item, listIndex, questionNumber: mainCount, childNumber: childCount, qIdx, tIdx: -1 };
     }
     const tIdx = tCount;
     tCount += 1;
-    return { item, listIndex, questionNumber: null, qIdx: -1, tIdx };
+    return { item, listIndex, questionNumber: null, childNumber: 0, qIdx: -1, tIdx };
   });
+}
+
+function displayedQuestionNumber(number: number | null, child: number, format: (value: number) => string): string {
+  if (number === null) return "";
+  return child ? `${format(number)}.${format(child)}` : format(number);
 }
 
 function resolveRowIssueView(
@@ -389,6 +405,7 @@ function QuestionFieldsPanel({
   question,
   logicSources,
   items,
+  inRows,
   editable,
   includeCatalogKind,
   catalogDisabledReason,
@@ -400,10 +417,12 @@ function QuestionFieldsPanel({
   renderCatalogFields,
   onChange,
   onRequestKindChange,
+  onRequestRowsChange,
 }: {
   question: FormQuestionDraft;
   logicSources: readonly FormQuestionDraft[];
   items: readonly FormEditorItem[];
+  inRows: boolean;
   editable: boolean;
   includeCatalogKind: boolean;
   catalogDisabledReason?: string;
@@ -415,6 +434,7 @@ function QuestionFieldsPanel({
   renderCatalogFields?: (props: CatalogQuestionSlotProps) => ReactNode;
   onChange: (next: FormQuestionDraft) => void;
   onRequestKindChange: (nextKind: FormQuestionKind) => void;
+  onRequestRowsChange: (next: boolean) => void;
 }) {
   const { t } = useTranslation("forms");
   const format = useFormat();
@@ -425,8 +445,10 @@ function QuestionFieldsPanel({
     ...ownQuestionKinds.map((kind) => ({
       value: kind,
       label: format.formatEnum("FormQuestionType", kind),
-      disabledReason: isFileQuestion(kind) && !filesAvailable && question.kind !== kind
-        ? t("forms:formEditor.questions.files.unavailable") : undefined,
+      disabledReason: inRows && kind === "MultiChoice" ? t("formEditor.rows.singleOnly")
+        : inRows && isFileQuestion(kind) ? t("formEditor.rows.notRepeatable")
+          : isFileQuestion(kind) && !filesAvailable && question.kind !== kind
+            ? t("forms:formEditor.questions.files.unavailable") : undefined,
     })),
     ...(includeCatalogKind || question.kind === "Catalog"
       ? [
@@ -465,7 +487,9 @@ function QuestionFieldsPanel({
             {question.label.trim() || <EmptyValue />}
           </ReadOnlyField>
         )}
-        <FormField label={t("forms:formEditor.questions.fields.type")} required={editable}>
+        {question.kind === "Rows" ? (
+          <ReadOnlyField label={t("forms:formEditor.questions.fields.type")}>{t("formEditor.rows.defaultName")}</ReadOnlyField>
+        ) : <FormField label={t("forms:formEditor.questions.fields.type")} required={editable}>
           <Picker
             value={question.kind}
             disabled={!editable}
@@ -475,8 +499,14 @@ function QuestionFieldsPanel({
               if (nextKind !== question.kind) onRequestKindChange(nextKind);
             }}
           />
-        </FormField>
+        </FormField>}
       </div>
+
+      {question.kind === "Rows" && question.rows ? (
+        <RowsBlockEditor rows={question.rows} editable={editable}
+          error={localErrors?.rows ?? serverErrors.find((err) => err.part === "rows")?.message}
+          onChange={(rows) => onChange({ ...question, rows })} />
+      ) : null}
 
       {question.kind === "Calculation" ? (
         <CalculationEditor question={question} items={items} editable={editable}
@@ -568,10 +598,10 @@ function QuestionFieldsPanel({
       ) : null}
 
       {question.kind === "Catalog" && renderCatalogFields
-        ? renderCatalogFields({ question, editable, localErrors, serverErrors, onChange })
+        ? renderCatalogFields({ question, editable, inRows, localErrors, serverErrors, onChange })
         : null}
 
-      {canHaveConditions(question) && (editable || question.visibleIf?.length) ? (
+      {!inRows && canHaveConditions(question) && (editable || question.visibleIf?.length) ? (
         <ConditionsEditor sources={logicSources} conditions={question.visibleIf ?? []} editable={editable}
           error={serverErrors.find((err) => err.part === "visibleIf")?.message}
           onChange={(visibleIf) => onChange({ ...question, visibleIf: visibleIf.length ? visibleIf : undefined })} />
@@ -592,7 +622,7 @@ function QuestionFieldsPanel({
             {question.help.trim() || <EmptyValue />}
           </ReadOnlyField>
         )}
-        {question.kind !== "MultiChoice" && !isFileQuestion(question.kind) ? (
+        {question.kind !== "Rows" && question.kind !== "MultiChoice" && !isFileQuestion(question.kind) ? (
           <div className="md:pt-5">
             <CheckboxField
               label={t("forms:formEditor.questions.fields.required")}
@@ -614,6 +644,9 @@ function QuestionFieldsPanel({
           </div>
         ) : null}
       </div> : null}
+      {canEnterRows(question) ? <CheckboxField label={t("formEditor.rows.repeat")}
+        help={t("formEditor.rows.repeatHelp")} checked={inRows} disabled={!editable}
+        onCheckedChange={onRequestRowsChange} /> : null}
     </div>
   );
 }
@@ -676,6 +709,7 @@ export function QuestionEditor({
   maxFileMiB,
   renderCatalogFields,
   openRequest = null,
+  componentCount,
 }: QuestionEditorProps) {
   const { t } = useTranslation(["forms", "common"]);
   const format = useFormat();
@@ -686,9 +720,10 @@ export function QuestionEditor({
   const [openKey, setOpenKey] = useState<string | null>(null);
   const [seenRound, setSeenRound] = useState(0);
   // `opened`: la pregunta o el título como estaba al abrir la hoja, para aplicar lo editado sobre el de ahora al tocar «Listo».
-  const [sheetDraft, setSheetDraft] = useState<{ item: FormEditorItem; isNew: boolean; opened?: FormEditorItem } | null>(null);
+  const [sheetDraft, setSheetDraft] = useState<{ item: FormEditorItem; isNew: boolean; opened?: FormEditorItem; rows?: boolean } | null>(null);
   const [removingQuestionKey, setRemovingQuestionKey] = useState<string | null>(null);
   const [pendingTypeChange, setPendingTypeChange] = useState<PendingTypeChange | null>(null);
+  const [pendingRowsMove, setPendingRowsMove] = useState<{ question: FormQuestionDraft; inSheet: boolean } | null>(null);
   const restoreSheetFocus = useRestoreFocusOnClose(sheetDraft !== null);
 
   if (openRequest && openRequest.round !== seenRound) {
@@ -710,8 +745,14 @@ export function QuestionEditor({
 
   const effectiveOpenKey = openKey;
 
-  const questionCount = items.filter((item) => item.itemKind === "question").length;
-  const titleCount = items.length - questionCount;
+  const block = rowsBlock(items);
+  const questionCount = items.filter((item) => item.itemKind === "question" && item.question.kind !== "Rows").length;
+  const titleCount = items.filter((item) => item.itemKind === "title").length;
+  const blockName = t("formEditor.rows.defaultName");
+  const existingBlockReason = block ? t("formEditor.rows.alreadyAdded") : undefined;
+  const componentLimit = typeof componentCount === "number" && componentCount >= 45
+    ? t("formEditor.rows.componentCount", { count: format.formatInteger(componentCount), max: format.formatInteger(50) })
+    : null;
   const maxQuestionsReason = questionCount >= formLimits.questions
     ? t("forms:formEditor.questions.maxQuestions", { max: format.formatInteger(formLimits.questions) })
     : undefined;
@@ -728,23 +769,38 @@ export function QuestionEditor({
     onChange(items.map((current) => (editorItemKey(current) === key ? updater(current) : current)));
   };
 
-  const moveItem = (listIndex: number, delta: -1 | 1) => {
-    const target = listIndex + delta;
-    if (target < 0 || target >= items.length) return;
-    const next = [...items];
-    const [moved] = next.splice(listIndex, 1);
-    if (moved) next.splice(target, 0, moved);
-    onChange(next);
-  };
+  const moveItem = (listIndex: number, delta: -1 | 1) => onChange(moveEditorItem(items, listIndex, delta));
 
-  const addQuestion = () => {
+  const addQuestion = (inside?: FormQuestionDraft) => {
     const created: FormEditorItem = { itemKind: "question", question: createEmptyQuestion("ShortText") };
     if (phone) {
-      setSheetDraft({ item: created, isNew: true });
+      setSheetDraft({ item: created, isNew: true, rows: inside ? true : undefined });
       return;
     }
-    onChange([...items, created]);
+    onChange(inside ? appendRowsQuestion(items, inside, created.question) : [...items, created]);
     setOpenKey(created.question.localKey);
+  };
+
+  const addBlock = () => {
+    if (block) return;
+    const question = createRowsBlock(blockName);
+    const item: FormEditorItem = { itemKind: "question", question };
+    if (phone) setSheetDraft({ item, isNew: true });
+    else {
+      onChange([...items, item]);
+      setOpenKey(question.localKey);
+    }
+  };
+
+  const changeRows = (question: FormQuestionDraft, next: boolean, inSheet: boolean) => {
+    if (inSheet) setSheetDraft((current) => current && { ...current, rows: next });
+    else onChange(setBlockMembership(items, question, next, blockName));
+  };
+
+  const requestRowsChange = (question: FormQuestionDraft, next: boolean, inSheet: boolean) => {
+    if (next && !question.rowsOf && (question.visibleIf?.length || question.catalogMultiple)) {
+      setPendingRowsMove({ question, inSheet });
+    } else changeRows(question, next, inSheet);
   };
 
   const addTitle = () => {
@@ -759,6 +815,7 @@ export function QuestionEditor({
 
   const handleRequestKindChange = (question: FormQuestionDraft, nextKind: FormQuestionKind, inSheet: boolean) => {
     if (isFileQuestion(nextKind) && !filesAvailable) return;
+    if ((question.rowsOf || (inSheet && sheetDraft?.rows)) && (isFileQuestion(nextKind) || nextKind === "MultiChoice")) return;
     if (needsTypeChangeConfirm(question, nextKind)) {
       setPendingTypeChange({ itemKey: question.localKey, nextKind, inSheet });
       return;
@@ -796,14 +853,17 @@ export function QuestionEditor({
 
   const confirmRemoveQuestion = () => {
     if (!removingQuestionKey) return;
-    onChange(items.filter((item) => editorItemKey(item) !== removingQuestionKey));
+    onChange(removeEditorItem(items, removingQuestionKey));
     if (openKey === removingQuestionKey) setOpenKey(null);
     setRemovingQuestionKey(null);
   };
 
   const commitSheet = () => {
     if (!sheetDraft) return;
-    if (sheetDraft.isNew) {
+    if (sheetDraft.item.itemKind === "question" && sheetDraft.rows !== undefined
+      && sheetDraft.rows !== Boolean(sheetDraft.item.question.rowsOf)) {
+      onChange(setBlockMembership(items, sheetDraft.item.question, sheetDraft.rows, blockName));
+    } else if (sheetDraft.isNew) {
       onChange([...items, sheetDraft.item]);
     } else {
       // Sobre el de ahora, no sobre la copia de cuando se abrió: un guardado pudo asignarle ids mientras tanto.
@@ -813,6 +873,15 @@ export function QuestionEditor({
   };
 
   const listTopError = serverErrors.find((err) => err.list === null && err.field === "questions")?.message;
+  const removingBlock = block && removingQuestionKey === block.localKey;
+  const rowsHeading = (question: FormQuestionDraft, key: string) => (
+    <li key={`${key}-rows`} className="ml-5 flex items-center justify-between gap-2 border-y border-l border-[var(--borde)] bg-[var(--s2)] px-3 py-2">
+      <span className="text-[0.8125rem] font-semibold">{t("formEditor.rows.childQuestions")}</span>
+      {editable ? <Button type="button" variant="outline" size="sm" disabledReason={maxQuestionsReason} onClick={() => addQuestion(question)}>
+        <Plus aria-hidden="true" className="size-3.5" />{t("forms:formEditor.questions.addQuestion")}
+      </Button> : null}
+    </li>
+  );
 
   const dialogs = (
     <>
@@ -821,9 +890,13 @@ export function QuestionEditor({
         onOpenChange={(open) => {
           if (!open) setRemovingQuestionKey(null);
         }}
-        title={t("forms:formEditor.questions.removeDialog.title")}
-        description={t("forms:formEditor.questions.removeDialog.description")}
-        confirmLabel={t("forms:formEditor.questions.removeDialog.confirm")}
+        title={t(removingBlock ? "formEditor.rows.removeTitle" : "forms:formEditor.questions.removeDialog.title")}
+        description={removingBlock
+          ? t("formEditor.rows.removeDescription", {
+            name: block.label || blockName, count: rowsChildren(items, block).length,
+            n: format.formatInteger(rowsChildren(items, block).length),
+          }) : t("forms:formEditor.questions.removeDialog.description")}
+        confirmLabel={t(removingBlock ? "formEditor.rows.remove" : "forms:formEditor.questions.removeDialog.confirm")}
         destructive
         onConfirm={confirmRemoveQuestion}
       />
@@ -837,7 +910,21 @@ export function QuestionEditor({
         confirmLabel={t("forms:formEditor.questions.changeTypeDialog.confirm")}
         onConfirm={confirmTypeChange}
       />
-      {phone && sheetDraft ? (
+      <ConfirmDialog
+        open={pendingRowsMove !== null}
+        onOpenChange={(open) => { if (!open) setPendingRowsMove(null); }}
+        title={t("formEditor.rows.moveTitle", { name: pendingRowsMove?.question.label || t("forms:formEditor.questions.untitled") })}
+        description={[
+          pendingRowsMove?.question.visibleIf?.length ? t("formEditor.rows.moveDropsConditions") : null,
+          pendingRowsMove?.question.catalogMultiple ? t("formEditor.rows.moveSingle") : null,
+        ].filter(Boolean).join(" ")}
+        confirmLabel={t("formEditor.rows.move")}
+        onConfirm={() => {
+          if (pendingRowsMove) changeRows(pendingRowsMove.question, true, pendingRowsMove.inSheet);
+          setPendingRowsMove(null);
+        }}
+      />
+      {phone && sheetDraft && !pendingRowsMove ? (
         <Dialog
           open
           onOpenChange={(open) => {
@@ -866,6 +953,7 @@ export function QuestionEditor({
                   question={sheetDraft.item.question}
                   logicSources={conditionSources(items, sheetDraft.item.question)}
                   items={items}
+                  inRows={sheetDraft.rows ?? Boolean(sheetDraft.item.question.rowsOf)}
                   editable={editable}
                   includeCatalogKind={includeCatalogKind}
                   catalogDisabledReason={catalogDisabledReason}
@@ -877,6 +965,9 @@ export function QuestionEditor({
                   renderCatalogFields={renderCatalogFields}
                   onChange={(nextQuestion) => setSheetDraft({ ...sheetDraft, item: { itemKind: "question", question: nextQuestion } })}
                   onRequestKindChange={(nextKind) => handleRequestKindChange(sheetDraft.item.itemKind === "question" ? sheetDraft.item.question : createEmptyQuestion(), nextKind, true)}
+                  onRequestRowsChange={(next) => {
+                    if (sheetDraft.item.itemKind === "question") requestRowsChange(sheetDraft.item.question, next, true);
+                  }}
                 />
               )}
             </DialogBody>
@@ -910,6 +1001,7 @@ export function QuestionEditor({
             <h2 id={sectionHeadingId} className="mr-auto text-[0.84375rem] font-semibold text-[var(--t2)]">
               {t("forms:formEditor.questions.section")}
             </h2>
+            {componentLimit ? <span className="text-[0.8125rem] text-[var(--t2)]">{componentLimit}</span> : null}
             {editable ? (
               <div className="flex flex-wrap items-center gap-3">
                 {/* M-FRM-Editor: como en el escritorio, el título antes que la pregunta. */}
@@ -926,10 +1018,14 @@ export function QuestionEditor({
                   type="button"
                   variant="link"
                   disabledReason={maxQuestionsReason}
-                  onClick={addQuestion}
+                  onClick={() => addQuestion()}
                   className="text-[0.90625rem] font-semibold text-[var(--marca-tx)]"
                 >
                   {t("forms:formEditor.questions.addQuestion")}
+                </Button>
+                <Button type="button" variant="link" disabledReason={existingBlockReason} onClick={addBlock}
+                  className="text-[0.90625rem] font-semibold text-[var(--marca-tx)]">
+                  {t("formEditor.rows.add")}
                 </Button>
               </div>
             ) : null}
@@ -946,7 +1042,7 @@ export function QuestionEditor({
           ) : (
             <ul ref={listRef} className="overflow-hidden rounded-[0.875rem] bg-[var(--superficie)] shadow-[0_0_0_1px_var(--borde)]">
               {indexed.map((entry) => {
-                const { item, listIndex, questionNumber } = entry;
+                const { item, listIndex, questionNumber, childNumber } = entry;
                 const { key, name, hasChannelErr, firstErrMsg } = resolveRowIssueView(
                   entry,
                   localErrors,
@@ -974,8 +1070,8 @@ export function QuestionEditor({
                           name={name}
                           editable={editable}
                           canViewReadOnly={false}
-                          canMoveUp={listIndex > 0}
-                          canMoveDown={listIndex < items.length - 1}
+                          canMoveUp={canMoveEditorItem(items, listIndex, -1)}
+                          canMoveDown={canMoveEditorItem(items, listIndex, 1)}
                           onMoveUp={() => moveItem(listIndex, -1)}
                           onMoveDown={() => moveItem(listIndex, 1)}
                           onEditOrView={() => setSheetDraft({ item, isNew: false, opened: item })}
@@ -995,17 +1091,18 @@ export function QuestionEditor({
                 const req = Boolean(toQuestionInput(q).required);
                 const broken = hasBrokenConditions(q, conditionSources(items, q));
                 return (
+                  <Fragment key={key}>
                   <li
-                    key={key}
                     data-item-key={key}
                     className={cn(
                       "flex flex-col gap-1.5 border-t border-[var(--borde)] py-3 pr-2 pl-3.5 first:border-t-0",
+                      q.rowsOf && "ml-5 border-l",
                       (firstErrMsg || hasChannelErr) && "bg-[var(--peligro-t)]",
                     )}
                   >
                     <div className="flex items-center gap-2.5">
                       <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--s3)] text-[0.75rem] font-semibold text-[var(--t2)] tabular-nums">
-                        {questionNumber != null ? format.formatInteger(questionNumber) : ""}
+                        {displayedQuestionNumber(questionNumber, childNumber, format.formatInteger)}
                       </span>
                       <span className={cn("min-w-0 flex-1 wrap-break-word text-[0.9375rem] font-medium", !q.label.trim() && "text-[var(--t3)]")}>
                         {name}
@@ -1015,8 +1112,8 @@ export function QuestionEditor({
                         name={name}
                         editable={editable}
                         canViewReadOnly
-                        canMoveUp={listIndex > 0}
-                        canMoveDown={listIndex < items.length - 1}
+                        canMoveUp={canMoveEditorItem(items, listIndex, -1)}
+                        canMoveDown={canMoveEditorItem(items, listIndex, 1)}
                         onMoveUp={() => moveItem(listIndex, -1)}
                         onMoveDown={() => moveItem(listIndex, 1)}
                         onEditOrView={() => setSheetDraft({ item, isNew: false, opened: item })}
@@ -1046,6 +1143,8 @@ export function QuestionEditor({
                       </p>
                     ) : null}
                   </li>
+                  {q.kind === "Rows" ? rowsHeading(q, key) : null}
+                  </Fragment>
                 );
               })}
             </ul>
@@ -1067,15 +1166,20 @@ export function QuestionEditor({
           <h2 id={sectionHeadingId} className="mr-auto text-[0.8125rem] font-semibold text-[var(--t1)]">
             {t("forms:formEditor.questions.section")}
           </h2>
+          {componentLimit ? <span className="text-[0.8125rem] text-[var(--t2)]">{componentLimit}</span> : null}
           {editable ? (
             <>
               <Button type="button" size="sm" variant="outline" disabledReason={maxTitlesReason} onClick={addTitle}>
                 <Plus aria-hidden="true" className="size-3.5" />
                 {t("forms:formEditor.questions.addTitle")}
               </Button>
-              <Button type="button" size="sm" variant="outline" disabledReason={maxQuestionsReason} onClick={addQuestion}>
+              <Button type="button" size="sm" variant="outline" disabledReason={maxQuestionsReason} onClick={() => addQuestion()}>
                 <Plus aria-hidden="true" className="size-3.5" />
                 {t("forms:formEditor.questions.addQuestion")}
+              </Button>
+              <Button type="button" size="sm" variant="outline" disabledReason={existingBlockReason} onClick={addBlock}>
+                <Plus aria-hidden="true" className="size-3.5" />
+                {t("formEditor.rows.add")}
               </Button>
             </>
           ) : null}
@@ -1106,7 +1210,7 @@ export function QuestionEditor({
               </div>
               <ul ref={listRef}>
                 {indexed.map((entry) => {
-                  const { item, listIndex, questionNumber } = entry;
+                  const { item, listIndex, questionNumber, childNumber } = entry;
                   const {
                     key,
                     name,
@@ -1136,8 +1240,8 @@ export function QuestionEditor({
                               name={name}
                               editable={editable}
                               canViewReadOnly={false}
-                              canMoveUp={listIndex > 0}
-                              canMoveDown={listIndex < items.length - 1}
+                              canMoveUp={canMoveEditorItem(items, listIndex, -1)}
+                              canMoveDown={canMoveEditorItem(items, listIndex, 1)}
                               expanded={isOpen}
                               onMoveUp={() => moveItem(listIndex, -1)}
                               onMoveDown={() => moveItem(listIndex, 1)}
@@ -1170,7 +1274,8 @@ export function QuestionEditor({
                   const broken = hasBrokenConditions(q, sources);
                   const req = Boolean(toQuestionInput(q).required);
                   return (
-                    <li key={key} data-item-key={key} className="border-b border-[var(--borde)] last:border-b-0">
+                    <Fragment key={key}>
+                    <li data-item-key={key} className={cn("border-b border-[var(--borde)] last:border-b-0", q.rowsOf && "ml-5 border-l")}>
                       <div
                         className={cn(
                           "grid min-h-10 items-center text-[0.8125rem] even:bg-[var(--fila-alterna)]",
@@ -1180,7 +1285,7 @@ export function QuestionEditor({
                         )}
                       >
                         <span className="px-2.5 py-2 text-right text-[var(--t2)] tabular-nums">
-                          {questionNumber != null ? format.formatInteger(questionNumber) : ""}
+                          {displayedQuestionNumber(questionNumber, childNumber, format.formatInteger)}
                         </span>
                         <span className={cn("min-w-0 border-l border-[var(--borde)] px-3 py-2 font-medium wrap-break-word", !q.label.trim() && "text-[var(--t3)]")}>
                           <span>
@@ -1204,8 +1309,8 @@ export function QuestionEditor({
                             name={name}
                             editable={editable}
                             canViewReadOnly
-                            canMoveUp={listIndex > 0}
-                            canMoveDown={listIndex < items.length - 1}
+                            canMoveUp={canMoveEditorItem(items, listIndex, -1)}
+                            canMoveDown={canMoveEditorItem(items, listIndex, 1)}
                             expanded={isOpen}
                             onMoveUp={() => moveItem(listIndex, -1)}
                             onMoveDown={() => moveItem(listIndex, 1)}
@@ -1220,6 +1325,7 @@ export function QuestionEditor({
                             question={q}
                             logicSources={sources}
                             items={items}
+                            inRows={Boolean(q.rowsOf)}
                             editable={editable}
                             includeCatalogKind={includeCatalogKind}
                             catalogDisabledReason={catalogDisabledReason}
@@ -1231,6 +1337,7 @@ export function QuestionEditor({
                             renderCatalogFields={renderCatalogFields}
                             onChange={(nextQ) => updateItemByKey(key, () => ({ itemKind: "question", question: nextQ }))}
                             onRequestKindChange={(nextKind) => handleRequestKindChange(q, nextKind, false)}
+                            onRequestRowsChange={(next) => requestRowsChange(q, next, false)}
                           />
                           <div className="flex justify-end">
                             <Button type="button" size="sm" variant="outline" onClick={() => setOpenKey(null)}>
@@ -1240,6 +1347,8 @@ export function QuestionEditor({
                         </div>
                       ) : null}
                     </li>
+                    {q.kind === "Rows" ? rowsHeading(q, key) : null}
+                    </Fragment>
                   );
                 })}
               </ul>

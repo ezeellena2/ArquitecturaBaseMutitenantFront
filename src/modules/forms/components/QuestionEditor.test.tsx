@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it } from "vitest";
+import { axe } from "vitest-axe";
 import { moduleComposition } from "@/app/moduleComposition";
 import { AppProviders } from "@/app/providers";
 import { createQueryClient } from "@/shared/api/queryClient";
@@ -266,6 +267,44 @@ describe("Cálculo (E19 · F3)", () => {
     await user.click(screen.getByRole("checkbox", { name: "Es un monto" }));
     await choose(user, "Moneda", /Peso argentino.*ARS/);
     expect(within(screen.getByRole("group", { name: "Decimales" })).getByText("2")).toBeVisible();
+  });
+});
+
+describe("Bloque de preguntas (E19 · F4)", () => {
+  it("abre el bloque, deriva obligatoriedad del mínimo, agrega una pregunta numerada y lo quita con confirmación", async () => {
+    const { user, container } = mountEditor([]);
+    await user.click(await screen.findByRole("button", { name: "Agregar bloque" }));
+    expect(screen.getByRole("button", { name: "Agregar bloque" })).toHaveAccessibleDescription("Ya hay un bloque.");
+    expect(screen.getByRole("textbox", { name: "Mínimo" })).toHaveValue("1");
+    expect(screen.getByRole("textbox", { name: "Máximo" })).toHaveValue("20");
+    const minimum = screen.getByRole("textbox", { name: "Mínimo" });
+    await user.clear(minimum);
+    await user.type(minimum, "0");
+    const rowsHeading = screen.getByText("Preguntas de cada ítem").closest("li")!;
+    await user.click(within(rowsHeading).getByRole("button", { name: "Agregar pregunta" }));
+    expect(screen.getByText("1.1")).toBeVisible();
+    expect(screen.getByRole("checkbox", { name: "Se carga varias veces" })).toBeChecked();
+    expect(await axe(container)).toHaveNoViolations();
+    await user.click(screen.getByRole("button", { name: "Quitar Bloque" }));
+    const dialog = await screen.findByRole("dialog", { name: "¿Quitar el bloque?" });
+    expect(within(dialog).getByText("Se quitan el bloque «Bloque» y su 1 pregunta.")).toBeVisible();
+    await user.click(within(dialog).getByRole("button", { name: "Quitar el bloque" }));
+    expect(screen.queryByText("1.1")).not.toBeInTheDocument();
+  });
+
+  it("avisa qué se pierde al pasar una pregunta con condición al bloque", async () => {
+    const first = { ...createEmptyQuestion("YesNo"), label: "¿Confirmado?" };
+    const amount = { ...createEmptyQuestion("Number"), label: "Monto", visibleIf: [
+      { fieldId: first.clientFieldId!, operator: "in" as const, values: ["true"] },
+    ] };
+    const { user } = mountEditor([first, amount].map((question) => ({ itemKind: "question", question })));
+    await user.click(await screen.findByRole("button", { name: "Editar Monto" }));
+    await user.click(screen.getByRole("checkbox", { name: "Se carga varias veces" }));
+    const dialog = await screen.findByRole("dialog", { name: "¿Pasar «Monto» al bloque?" });
+    expect(within(dialog).getByText("Se quitan sus condiciones.")).toBeVisible();
+    await user.click(within(dialog).getByRole("button", { name: "Pasar al bloque" }));
+    expect(screen.getByText("2.1")).toBeVisible();
+    expect(screen.queryByText("Mostrar si")).not.toBeInTheDocument();
   });
 });
 

@@ -447,7 +447,7 @@ export const validationConstraints = {
       "maxLength": 80
     },
     "questions": {
-      "maxItems": 40
+      "maxItems": 41
     },
     "titles": {
       "maxItems": 50
@@ -918,7 +918,7 @@ export const validationConstraints = {
   },
   "FormDetailResponse": {
     "questions": {
-      "maxItems": 40
+      "maxItems": 41
     },
     "titles": {
       "maxItems": 50
@@ -930,7 +930,7 @@ export const validationConstraints = {
   },
   "FormDraftUpdatedResponse": {
     "questions": {
-      "maxItems": 40
+      "maxItems": 41
     },
     "titles": {
       "maxItems": 50
@@ -3062,7 +3062,7 @@ export const validationConstraints = {
       "maxLength": 80
     },
     "questions": {
-      "maxItems": 40
+      "maxItems": 41
     },
     "titles": {
       "maxItems": 50

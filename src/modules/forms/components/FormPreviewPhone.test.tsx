@@ -7,6 +7,7 @@ import { createQueryClient } from "@/shared/api/queryClient";
 import { FormPreviewPhone } from "./FormPreviewPhone";
 import { createEmptyQuestion, emptyNewFormDraft, type FormDraftState } from "../lib/formDraft";
 import { questionReferenceId } from "../lib/formDraftLogic";
+import { createRowsBlock } from "../lib/rows";
 
 function mountPreview(draft: FormDraftState) {
   const client = createQueryClient({ queries: { retry: false } });
@@ -145,4 +146,23 @@ it("muestra una pregunta y su título con la respuesta seleccionada en la vista 
   expect(within(preview).getByText("Observaciones (opcional)")).toBeVisible();
   await user.click(within(preview).getByRole("button", { name: "No" }));
   expect(within(preview).queryByText("Observaciones (opcional)")).not.toBeInTheDocument();
+});
+
+it("navega desde un ítem final al cierre si se elige No y puede volver al mismo ítem", async () => {
+  const user = userEvent.setup();
+  const products = { ...createRowsBlock("Productos"), rows: { minRows: 0, maxRows: 2 } };
+  mountPreview({ ...emptyNewFormDraft("Enviar"), name: "Pedido", items: [
+    { itemKind: "question", question: products },
+    { itemKind: "question", question: { ...createEmptyQuestion("Number"), label: "Cantidad", rowsOf: questionReferenceId(products) } },
+  ] });
+  expect(await screen.findByText("¿Agregás un ítem?")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Sí" }));
+  await user.click(screen.getByRole("button", { name: "Continuar" }));
+  expect(screen.getByText("Productos · ítem 1")).toBeVisible();
+  expect(screen.getByText("¿Agregás otro ítem?")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "No" }));
+  await user.click(screen.getByRole("button", { name: "Continuar" }));
+  expect(screen.getByText("Tocá «Enviar» para mandar el formulario.")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Atrás" }));
+  expect(screen.getByText("Productos · ítem 1")).toBeVisible();
 });
