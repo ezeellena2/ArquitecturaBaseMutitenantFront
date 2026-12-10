@@ -16920,7 +16920,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. XLSX de hasta 10.000 respuestas con los filtros y el orden activos, en el carril de barrera Records (E15, precisión 9). E19 suma rowsPer (una fila por ítem o por respuesta) en una sola hoja. Se cuentan hasta 100.000 filas antes de escribir, se indica «No se mostró» en su celda y la moneda va en el encabezado de su columna. Enviá rowsPer recién con B8 desplegado. */
+        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. XLSX de hasta 10.000 respuestas con los filtros y el orden activos, en el carril de barrera Records (E15, precisión 9). E19 suma rowsPer (una fila por ítem o por respuesta) en una sola hoja. Se cuentan hasta 100.000 filas antes de escribir, se indica «No se mostró» en su celda y la moneda va en el encabezado de su columna. */
         post: {
             parameters: {
                 query?: never;
@@ -17393,7 +17393,7 @@ export interface paths {
             };
         };
         put?: never;
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Alta con el primer borrador y Location; sin prefix, el servidor propone uno libre a partir del nombre. K1 publica por adelantado Calculation, Rows, visibleIf, calculation, rows, rowsOf, clientFieldId y clientChoiceId. Enviá esos tipos y campos nuevos recién con B3 desplegado. */
+        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Alta con el primer borrador y Location; sin prefix, el servidor propone uno libre a partir del nombre. Los borradores admiten condiciones, cálculos y bloques. Las referencias temporales de preguntas y opciones se resuelven a los identificadores definitivos al guardar. */
         post: {
             parameters: {
                 query?: never;
@@ -17876,7 +17876,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Guarda el borrador con concurrencia optimista (version) y devuelve la versión nueva y las identidades emitidas en el mismo orden. Una pregunta «De un catálogo» puede traer recipientFilters (E16): {fieldId, mode, personDataId?, value?}, con mode fixed o recipient; al leerla vuelven con fieldName, personDataName y valueLabel. K1 publica por adelantado Calculation, Rows, visibleIf, calculation, rows, rowsOf, clientFieldId y clientChoiceId. Enviá esos tipos y campos nuevos recién con B3 desplegado. */
+        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Guarda el borrador con concurrencia optimista (version) y devuelve la versión nueva y las identidades emitidas en el mismo orden. Una pregunta «De un catálogo» puede traer recipientFilters (E16): {fieldId, mode, personDataId?, value?}, con mode fixed o recipient; al leerla vuelven con fieldName, personDataName y valueLabel. Los borradores admiten condiciones, cálculos y bloques. Las referencias temporales de preguntas y opciones se resuelven a los identificadores definitivos al guardar. */
         put: {
             parameters: {
                 query?: never;
@@ -40524,7 +40524,7 @@ export interface components {
             columns?: null | components["schemas"]["FormRecordExportColumns"];
             visibleKeys?: null | string[];
             /**
-             * @description Desde B8, si se omite se usa item (una fila por ítem del bloque). Con record hay una fila por respuesta.
+             * @description En la exportación, si se omite se usa item (una fila por ítem del bloque). Con record hay una fila por respuesta.
              * @enum {string}
              */
             rowsPer?: "item" | "record";
@@ -41817,7 +41817,7 @@ export interface components {
         };
         /**
          * @description Filtros privados de respuestas que viajan únicamente en el cuerpo JSON (E15, §Contrato): nunca por query, URL ni logs.
-         *     `companies` admite identificadores de empresa o `"none"`; hasta 20 condiciones y 100 valores por lista. Desde B7, las condiciones de un mismo bloque se cumplen en un mismo ítem. answered, unanswered, notAsked y notShown miran la respuesta entera.
+         *     `companies` admite identificadores de empresa o `"none"`; hasta 20 condiciones y 100 valores por lista. Las condiciones de un mismo bloque se cumplen en un mismo ítem. answered, unanswered, notAsked y notShown miran la respuesta entera.
          */
         FormRecordFiltersHttpRequest: {
             search?: null | string;
