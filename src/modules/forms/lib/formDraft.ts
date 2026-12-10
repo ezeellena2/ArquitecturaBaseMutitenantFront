@@ -21,6 +21,7 @@ import type {
 } from "../api/types";
 import { formLimits } from "./formLimits";
 import { questionLogicFromSave, savedLogicMatches, withQuestionLogicInputs } from "./formDraftLogic";
+import { compileFormula } from "./formula";
 import {
   missingRecipientFilterParts,
   recipientFilterFromResponse,
@@ -67,6 +68,7 @@ export interface FormQuestionDraft {
   readonly recipientFilters?: readonly RecipientFilterDraft[];
   readonly visibleIf?: FormLogicCondition[];
   readonly calculation?: FormCalculation;
+  readonly calculationAmount?: boolean;
   readonly rows?: FormRowsRange;
   readonly rowsOf?: string;
 }
@@ -98,6 +100,7 @@ export interface QuestionLocalErrors {
   readonly maxFiles?: string;
   readonly options?: string;
   readonly catalog?: string;
+  readonly calculation?: string;
   readonly presentation?: string;
   /** Lo que le falta a cada filtro de la pregunta, por su clave local (O16). */
   readonly recipientFilters?: Readonly<Record<string, RecipientFilterErrors>>;
@@ -301,7 +304,7 @@ export function toQuestionInput(question: FormQuestionDraft, format?: FormatStat
   const files = isFileQuestion(type);
   const minFiles = files ? (parseWholeNumber(question.minFiles ?? "0") ?? 0) : undefined;
   const maxFiles = files ? (parseWholeNumber(question.maxFiles ?? "1") ?? 1) : undefined;
-  const required = files ? (minFiles ?? 0) > 0 : isMulti ? (parsedMin ?? 0) > 0 : question.required;
+  const required = type === "Calculation" ? false : files ? (minFiles ?? 0) > 0 : isMulti ? (parsedMin ?? 0) > 0 : question.required;
 
   const options: FormChoiceInput[] = isOwnChoice
     ? question.options.map((opt) => ({
@@ -693,6 +696,7 @@ export function applyQuestionKindChange(question: FormQuestionDraft, nextKind: F
     presentation: null,
     recipientFilters: [],
     calculation: undefined,
+    calculationAmount: undefined,
     rows: undefined,
   };
 }
@@ -734,6 +738,13 @@ export function validateFormDraft(
       const parsed = parseWholeNumber(q.decimals);
       if (parsed === null || parsed < 0 || parsed > formLimits.maxDecimals) {
         qErr = { ...qErr, decimals: t("forms:formEditor.errors.decimalsRange", { max: formatInteger(formLimits.maxDecimals) }) };
+      }
+    }
+    if (q.kind === "Calculation") {
+      if (q.calculationAmount && !q.calculation?.currency) {
+        qErr = { ...qErr, calculation: t("forms:formEditor.calculation.chooseCurrency") };
+      } else if (q.calculation && compileFormula(q.calculation.tokens).state === "invalid") {
+        qErr = { ...qErr, calculation: t("forms:formEditor.calculation.invalidFormula") };
       }
     }
     if (isFileQuestion(q.kind)) {

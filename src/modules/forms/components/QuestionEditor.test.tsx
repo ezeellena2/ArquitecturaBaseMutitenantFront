@@ -245,6 +245,30 @@ describe("Mostrar si (E19 · F2)", () => {
   });
 });
 
+describe("Cálculo (E19 · F3)", () => {
+  it("compone la fórmula en el editor y obtiene los decimales de la moneda elegida", async () => {
+    const amount = { ...createEmptyQuestion("Number"), label: "Monto" };
+    const result = { ...createEmptyQuestion("Calculation"), label: "Total" };
+    const { user } = mountEditor([amount, result].map((question) => ({ itemKind: "question", question })));
+    await user.click(await screen.findByRole("button", { name: "Editar Total" }));
+    await choose(user, "Agregar dato", "Pregunta");
+    await choose(user, "Pregunta", "Monto");
+    await user.click(screen.getByRole("button", { name: "Sumar" }));
+    expect(screen.getByText("Falta un dato después de «+».")).toBeVisible();
+    await choose(user, "Agregar dato", "Un número");
+    const fixed = screen.getByRole("textbox", { name: "Un número" });
+    await user.type(fixed, "1.500");
+    expect(fixed).toHaveAttribute("aria-invalid", "true");
+    await user.clear(fixed);
+    await user.type(fixed, "2,205");
+    await user.click(screen.getByRole("button", { name: "Agregar" }));
+    expect(screen.queryByText("Falta un dato después de «+».")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("checkbox", { name: "Es un monto" }));
+    await choose(user, "Moneda", /Peso argentino.*ARS/);
+    expect(within(screen.getByRole("group", { name: "Decimales" })).getByText("2")).toBeVisible();
+  });
+});
+
 it("mantiene Foto y Documento visibles con motivo cuando falta almacenamiento", async () => {
   const { user } = mountEditor(savedItems);
   await user.click(await screen.findByRole("button", { name: "Editar Cliente" }));

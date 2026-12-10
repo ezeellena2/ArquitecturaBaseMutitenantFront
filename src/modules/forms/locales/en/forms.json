@@ -471,6 +471,32 @@
         "loadData": "Load the data"
       }
     },
+    "calculation": {
+      "formula": "Formula",
+      "addDatum": "Add value",
+      "insert": "Add",
+      "number": "A number",
+      "catalogField": "A catalog field",
+      "rowSum": "Block sum",
+      "noRows": "There isn't a numeric block question to sum yet.",
+      "sumOf": "Sum of {{block}} · {{question}}",
+      "missingDatum": "Removed value",
+      "removeDatum": "Remove piece {{n}}",
+      "afterOperator": "A value is missing after “{{op}}”.",
+      "closeParenthesis": "A closing parenthesis is missing.",
+      "invalidFormula": "Review the order of the formula pieces.",
+      "open": "Open parenthesis",
+      "close": "Close parenthesis",
+      "operation": {
+        "+": "Add",
+        "-": "Subtract",
+        "*": "Multiply",
+        "/": "Divide"
+      },
+      "isMoney": "It's an amount",
+      "currency": "Currency",
+      "chooseCurrency": "Choose a currency."
+    },
     "logic": {
       "title": "Show if",
       "question": "Question",

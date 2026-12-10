@@ -59,7 +59,9 @@
     "Choice": "Choose one",
     "MultiChoice": "Choose several",
     "Photo": "Photo",
-    "Document": "Document"
+    "Document": "Document",
+    "Calculation": "Calculation",
+    "Rows": "Block"
   },
   "FormStatus": {
     "Published": "Published",

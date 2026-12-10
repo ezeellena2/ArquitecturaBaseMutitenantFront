@@ -43,6 +43,7 @@ import {
 import { formLimits } from "../lib/formLimits";
 import { canHaveConditions, conditionSources, hasBrokenConditions } from "../lib/conditions";
 import { ConditionsEditor } from "./logic/ConditionsEditor";
+import { CalculationEditor } from "./logic/CalculationEditor";
 
 const ownQuestionKinds: readonly FormQuestionType[] = [
   "ShortText",
@@ -54,6 +55,7 @@ const ownQuestionKinds: readonly FormQuestionType[] = [
   "MultiChoice",
   "Photo",
   "Document",
+  "Calculation",
 ];
 
 export interface CatalogQuestionSlotProps {
@@ -386,6 +388,7 @@ function FileQuestionFields({ question, editable, maxFileMiB, otherFiles, minErr
 function QuestionFieldsPanel({
   question,
   logicSources,
+  items,
   editable,
   includeCatalogKind,
   catalogDisabledReason,
@@ -400,6 +403,7 @@ function QuestionFieldsPanel({
 }: {
   question: FormQuestionDraft;
   logicSources: readonly FormQuestionDraft[];
+  items: readonly FormEditorItem[];
   editable: boolean;
   includeCatalogKind: boolean;
   catalogDisabledReason?: string;
@@ -473,6 +477,18 @@ function QuestionFieldsPanel({
           />
         </FormField>
       </div>
+
+      {question.kind === "Calculation" ? (
+        <CalculationEditor question={question} items={items} editable={editable}
+          error={localErrors?.calculation ?? serverErrors.find((err) => err.part === "calculation")?.message}
+          onChange={(calculation, wantsCurrency = question.calculationAmount) => {
+            const changedCurrency = question.calculation?.currency !== calculation.currency;
+            onChange({
+              ...question, calculation, calculationAmount: wantsCurrency,
+              ...(changedCurrency ? { fieldId: null, clientFieldId: crypto.randomUUID() } : {}),
+            });
+          }} />
+      ) : null}
 
       {isFileQuestion(question.kind) ? (
         <FileQuestionFields question={question} editable={editable} maxFileMiB={maxFileMiB} otherFiles={otherFiles}
@@ -561,7 +577,7 @@ function QuestionFieldsPanel({
           onChange={(visibleIf) => onChange({ ...question, visibleIf: visibleIf.length ? visibleIf : undefined })} />
       ) : null}
 
-      <div className="grid grid-cols-1 items-start gap-3.5 md:grid-cols-2">
+      {question.kind !== "Calculation" ? <div className="grid grid-cols-1 items-start gap-3.5 md:grid-cols-2">
         {editable ? (
           <FormField label={t("forms:formEditor.questions.fields.help")}>
             <MaxLengthInput
@@ -597,7 +613,7 @@ function QuestionFieldsPanel({
             />
           </div>
         ) : null}
-      </div>
+      </div> : null}
     </div>
   );
 }
@@ -849,6 +865,7 @@ export function QuestionEditor({
                 <QuestionFieldsPanel
                   question={sheetDraft.item.question}
                   logicSources={conditionSources(items, sheetDraft.item.question)}
+                  items={items}
                   editable={editable}
                   includeCatalogKind={includeCatalogKind}
                   catalogDisabledReason={catalogDisabledReason}
@@ -1019,7 +1036,7 @@ export function QuestionEditor({
                         {
                           key: "required",
                           label: t("forms:formEditor.questions.columns.required"),
-                          value: format.formatBoolean(req),
+                          value: q.kind === "Calculation" ? <EmptyValue /> : format.formatBoolean(req),
                         },
                       ]}
                     />
@@ -1180,7 +1197,7 @@ export function QuestionEditor({
                           {questionTypeSummary(q, t, format.formatEnum, format.formatInteger)}
                         </span>
                         <span className="border-l border-[var(--borde)] px-3 py-2 text-[var(--t2)]">
-                          {format.formatBoolean(req)}
+                          {q.kind === "Calculation" ? <EmptyValue /> : format.formatBoolean(req)}
                         </span>
                         <span className="flex items-center justify-end gap-0.5 border-l border-[var(--borde)] px-2 py-1">
                           <ItemActionButtons
@@ -1202,6 +1219,7 @@ export function QuestionEditor({
                           <QuestionFieldsPanel
                             question={q}
                             logicSources={sources}
+                            items={items}
                             editable={editable}
                             includeCatalogKind={includeCatalogKind}
                             catalogDisabledReason={catalogDisabledReason}

@@ -151,7 +151,7 @@ function PreviewAnswer({ question, label, value, onChange }: {
 
 function previewItems(items: readonly FormEditorItem[], visibility: ReadonlySet<string>): FormEditorItem[] {
   return items.filter((item, index) => {
-    if (item.itemKind === "question") return visibility.has(questionReferenceId(item.question));
+    if (item.itemKind === "question") return item.question.kind !== "Calculation" && visibility.has(questionReferenceId(item.question));
     const questions: FormQuestionDraft[] = [];
     for (const next of items.slice(index + 1)) {
       if (next.itemKind === "title") break;

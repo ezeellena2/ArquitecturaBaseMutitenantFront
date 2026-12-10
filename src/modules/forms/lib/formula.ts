@@ -1,0 +1,108 @@
+import type { FormCalculation, FormFormulaToken } from "../api/types";
+import { decimalOperation, exactDecimal, roundDecimal, type ExactDecimal } from "./decimal";
+import type { FormEditorItem, FormQuestionDraft } from "./formDraft";
+
+export type FormulaOperator = Extract<FormFormulaToken, { kind: "op" }>["op"];
+type ValueToken = Extract<FormFormulaToken, { kind: "number" | "question" | "catalogField" | "rowSum" }>;
+type OperationToken = Extract<FormFormulaToken, { kind: "op" }>;
+type OpenToken = Extract<FormFormulaToken, { kind: "open" }>;
+type Instruction = ValueToken | OperationToken;
+
+export type FormulaSyntax =
+  | { readonly state: "invalid" }
+  | { readonly state: "operand"; readonly operator?: FormulaOperator }
+  | { readonly state: "close" }
+  | { readonly state: "complete"; readonly output: readonly Instruction[] };
+
+export const operatorSymbols: Readonly<Record<FormulaOperator, string>> = { "+": "+", "-": "−", "*": "×", "/": "÷" };
+
+const precedence = (operator: FormulaOperator) => operator === "*" || operator === "/" ? 2 : 1;
+
+/** Convierte tokens a orden de evaluación o identifica el primer punto incompleto del borrador. */
+export function compileFormula(tokens: readonly FormFormulaToken[]): FormulaSyntax {
+  const output: Instruction[] = [];
+  const operators: (OperationToken | OpenToken)[] = [];
+  let expectsValue = true;
+  for (const token of tokens) {
+    if (token.kind === "open") {
+      if (!expectsValue) return { state: "invalid" };
+      operators.push(token);
+    } else if (token.kind === "close") {
+      if (expectsValue) return { state: "invalid" };
+      while (operators.at(-1)?.kind === "op") output.push(operators.pop() as OperationToken);
+      if (operators.pop()?.kind !== "open") return { state: "invalid" };
+    } else if (token.kind === "op") {
+      if (expectsValue) return { state: "invalid" };
+      for (let prior = operators.at(-1); prior?.kind === "op" && precedence(prior.op) >= precedence(token.op); prior = operators.at(-1)) {
+        output.push(prior);
+        operators.pop();
+      }
+      operators.push(token);
+      expectsValue = true;
+    } else {
+      if (!expectsValue) return { state: "invalid" };
+      output.push(token);
+      expectsValue = false;
+    }
+  }
+  if (expectsValue) {
+    const last = tokens.at(-1);
+    return { state: "operand", operator: last?.kind === "op" ? last.op : undefined };
+  }
+  while (operators.length) {
+    const next = operators.pop()!;
+    if (next.kind === "open") return { state: "close" };
+    output.push(next);
+  }
+  return { state: "complete", output };
+}
+
+export interface FormulaData {
+  readonly question: (fieldId: string) => string | null;
+  readonly catalogField: (fieldId: string, catalogFieldId: string) => string | null;
+  readonly rowSum: (fieldId: string) => readonly (string | null)[];
+}
+
+function readValue(token: ValueToken, data: FormulaData): ExactDecimal | null {
+  if (token.kind === "rowSum") {
+    let sum: ExactDecimal | null = null;
+    for (const raw of data.rowSum(token.fieldId)) {
+      if (raw == null) continue;
+      const value = exactDecimal(raw);
+      if (!value) return null;
+      sum = sum ? decimalOperation(sum, "+", value) : value;
+      if (!sum) return null;
+    }
+    return sum;
+  }
+  const raw = token.kind === "number" ? token.value : token.kind === "question" ? data.question(token.fieldId)
+    : data.catalogField(token.fieldId, token.catalogFieldId);
+  return raw == null ? null : exactDecimal(raw);
+}
+
+/** Solo para simular la carga. Las respuestas guardadas se leen tal como las selló el servidor. */
+export function evaluateFormula(calculation: FormCalculation, data: FormulaData): string | null {
+  const compiled = compileFormula(calculation.tokens);
+  if (compiled.state !== "complete") return null;
+  const stack: ExactDecimal[] = [];
+  for (const token of compiled.output) {
+    const right = token.kind === "op" ? stack.pop()! : null;
+    const next = token.kind === "op" ? decimalOperation(stack.pop()!, token.op, right!) : readValue(token, data);
+    if (!next) return null;
+    stack.push(next);
+  }
+  return roundDecimal(stack[0]!, calculation.decimals, calculation.currency ? 13 : 15);
+}
+
+export function formulaSources(items: readonly FormEditorItem[], target: FormQuestionDraft) {
+  const index = items.findIndex((item) => item.itemKind === "question" && item.question.localKey === target.localKey);
+  const prior = (index < 0 ? items : items.slice(0, index)).flatMap((item) => item.itemKind === "question" ? [item.question] : []);
+  const withinScope = prior.filter((question) => question.rowsOf === target.rowsOf);
+  const numeric = (question: FormQuestionDraft) => question.kind === "Number" || question.kind === "Calculation";
+  return {
+    questions: withinScope.filter(numeric),
+    catalogs: withinScope.filter((question) => question.kind === "Catalog" && question.catalogId != null && !question.catalogMultiple),
+    rowSums: target.rowsOf ? [] : prior.filter((question) => question.rowsOf && numeric(question)),
+    blocks: prior.filter((question) => question.kind === "Rows"),
+  };
+}

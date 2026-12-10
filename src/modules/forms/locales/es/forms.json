@@ -471,6 +471,32 @@
         "loadData": "Cargar los datos"
       }
     },
+    "calculation": {
+      "formula": "Fórmula",
+      "addDatum": "Agregar dato",
+      "insert": "Agregar",
+      "number": "Un número",
+      "catalogField": "Un campo del catálogo",
+      "rowSum": "Suma del bloque",
+      "noRows": "Todavía no hay una pregunta numérica de un bloque que puedas sumar.",
+      "sumOf": "Suma de {{block}} · {{question}}",
+      "missingDatum": "Dato quitado",
+      "removeDatum": "Quitar pieza {{n}}",
+      "afterOperator": "Falta un dato después de «{{op}}».",
+      "closeParenthesis": "Falta cerrar un paréntesis.",
+      "invalidFormula": "Revisá el orden de las piezas de la fórmula.",
+      "open": "Abrir paréntesis",
+      "close": "Cerrar paréntesis",
+      "operation": {
+        "+": "Sumar",
+        "-": "Restar",
+        "*": "Multiplicar",
+        "/": "Dividir"
+      },
+      "isMoney": "Es un monto",
+      "currency": "Moneda",
+      "chooseCurrency": "Elegí la moneda."
+    },
     "logic": {
       "title": "Mostrar si",
       "question": "Pregunta",
