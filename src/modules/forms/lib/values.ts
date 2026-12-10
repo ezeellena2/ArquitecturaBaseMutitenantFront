@@ -5,6 +5,7 @@ import type { FormatState } from "@/shared/format/useFormat";
 import { BooleanText } from "@/shared/ui/format/BooleanText";
 import { DateText } from "@/shared/ui/format/DateText";
 import { EmptyValue, FormatLoading } from "@/shared/ui/format/EmptyValue";
+import { MoneyText } from "@/shared/ui/format/MoneyText";
 import type { SortKind } from "@/shared/ui/tableSort";
 import type {
   FormRecordChoiceFieldResponse,
@@ -54,6 +55,7 @@ export function columnSortKind(column: FormRecordColumnResponse): SortKind {
   }
   switch (column.type) {
     case "Number":
+    case "Calculation":
       return "number";
     case "Date":
       return "date";
@@ -157,17 +159,6 @@ export function formatSealedFieldValues(matched: readonly FormRecordChoiceFieldR
   return matched.map((item) => formatSealedChoiceFieldText(item, format)).join(", ");
 }
 
-function formatSubcolumnCell(
-  row: FormRecordRowResponse,
-  column: FormRecordColumnResponse,
-  format: FormatState,
-): ReactNode {
-  const catalogField = column.catalogField;
-  if (!catalogField) return createElement(EmptyValue);
-  const matched = sealedFieldValues(row.values[column.fieldId], catalogField.key);
-  return matched.length === 0 ? createElement(EmptyValue) : formatSealedFieldValues(matched, format);
-}
-
 /**
  * Formatea una celda de pregunta o subcolumna sellada (decisión 263 y precisión 5):
  * - clave ausente en `row.values` -> «—» (`EmptyValue`, no existía en esa versión);
@@ -184,15 +175,33 @@ export function formatRecordCell(
   if (!Object.hasOwn(row.values, column.fieldId)) {
     return createElement(EmptyValue);
   }
+  return formatRecordValue(row.values[column.fieldId] ?? null, column, format, t);
+}
 
-  // Una subcolumna «pregunta · campo» de una pregunta que quedó vacía dice lo mismo que su pregunta.
-  const value = row.values[column.fieldId];
+/** Formato común a la planilla y a cada ítem del detalle. */
+export function formatRecordValue(
+  value: FormRecordValueResponse | null,
+  column: Pick<FormRecordColumnResponse, "type" | "decimals" | "catalogField">,
+  format: FormatState,
+  t: TFunction,
+): ReactNode {
   if (value == null) {
     return createElement("span", { className: "text-[var(--t3)]" }, t("forms:records.unanswered"));
   }
+  if (value.kind === "hidden") {
+    return createElement("span", { className: "text-[var(--t3)]" }, t("forms:records.hidden"));
+  }
 
   if (column.catalogField) {
-    return formatSubcolumnCell(row, column, format);
+    const matched = sealedFieldValues(value, column.catalogField.key);
+    return matched.length === 0 ? createElement(EmptyValue) : formatSealedFieldValues(matched, format);
+  }
+
+  if (value.kind === "money") {
+    return createElement(MoneyText, { value: { amount: value.amount, currency: value.currency } });
+  }
+  if (value.kind === "rows") {
+    return t("forms:records.items", countOf(format, value.count));
   }
 
   if ("text" in value) {

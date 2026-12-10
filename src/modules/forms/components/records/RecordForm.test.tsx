@@ -5,6 +5,7 @@ import { axe } from "vitest-axe";
 import { renderWithProviders } from "@/test/utils/renderWithProviders";
 import type { FormRecordDetailResponse } from "../../api/types";
 import { RecordForm } from "./RecordForm";
+import { RecordRowsTable } from "./RecordRowsTable";
 
 const q = (n: number) => `00000000-0000-4000-8000-0000000001${String(n).padStart(2, "0")}`;
 
@@ -38,6 +39,48 @@ function fieldValue(label: string): HTMLElement {
 }
 
 describe("RecordForm · cada pregunta es su control de solo lectura (205, 263 y 266)", () => {
+  it("oculta la pregunta condicional y dibuja ítems sin tabla en vista rápida, con su cálculo sellado", async () => {
+    const block = q(20);
+    const calculation = q(21);
+    const withRows: typeof detail = {
+      ...detail,
+      questions: [
+        ...detail.questions,
+        { fieldId: block, type: "Rows", label: "Productos" },
+        { fieldId: calculation, type: "Calculation", label: "Importe", rowsOf: block,
+          calculation: { currency: "ARS", decimals: 2, tokens: [{ kind: "number", value: "45.28" }] } },
+      ],
+      values: { ...detail.values, [q(6)]: { kind: "hidden" }, [block]: { kind: "rows", count: 2, rows: [
+        { position: 0, values: { [calculation]: { kind: "money", amount: 45.28, currency: "ARS" } } },
+        { position: 1, values: { [calculation]: null } },
+      ] } },
+    };
+    renderWithProviders(<RecordForm detail={withRows} formId="form" scopeKey="scope" compact />);
+    expect(await screen.findByRole("heading", { name: "Ítem 1" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Ítem 2" })).toBeVisible();
+    expect(await screen.findByLabelText(/45,28.*ARS/)).toBeVisible();
+    expect(screen.getByText("Sin respuesta")).toBeVisible();
+    expect(screen.queryByText("Observaciones")).not.toBeInTheDocument();
+    expect(screen.queryByRole("table")).not.toBeInTheDocument();
+  });
+
+  it("muestra los campos del catálogo en sus columnas y deja accesible el número del ítem", async () => {
+    const block = q(20);
+    const product = { fieldId: q(21), type: "Choice" as const, label: "Producto", rowsOf: block,
+      catalogFields: [{ id: q(22), key: "codigo", name: "Código" }] };
+    renderWithProviders(<RecordRowsTable label="Productos" questions={[product]} definition={[product]} rows={[{
+      position: 0,
+      values: { [product.fieldId]: { kind: "choices", choices: [{ id: q(30), label: "Caño", fields: [
+        { key: "codigo", name: "Código", type: "Text", value: "P-10" },
+      ] }] } },
+    }]} />);
+    const table = await screen.findByRole("table", { name: "Productos" });
+    expect(within(table).getByRole("columnheader", { name: "Ítem" })).toBeVisible();
+    expect(within(table).getByRole("columnheader", { name: "Producto · Código" })).toBeVisible();
+    expect(await within(table).findByRole("cell", { name: "P-10" })).toBeVisible();
+    expect(table.querySelector("[aria-sort]")).toBeNull();
+  });
+
   it("formatea número y fecha angostos, distingue cero y «No» de una pregunta sin respuesta y muestra el texto largo entero", async () => {
     const { container } = renderWithProviders(<RecordForm detail={detail} formId="form" scopeKey="scope" />);
 

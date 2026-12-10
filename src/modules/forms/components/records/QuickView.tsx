@@ -87,7 +87,7 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
         value: tab,
         onValueChange: (next) => setTab(next === "activity" ? "activity" : "response"),
         items: [
-          { value: "response", label: t("forms:recordDetail.tabs.response"), content: <RecordForm detail={detail} formId={formId} scopeKey={scopeKey} /> },
+          { value: "response", label: t("forms:recordDetail.tabs.response"), content: <RecordForm detail={detail} formId={formId} scopeKey={scopeKey} compact /> },
           { value: "activity", label: t("forms:recordDetail.tabs.activity"), content: <RecordActivity detail={detail} /> },
         ],
       } : undefined}

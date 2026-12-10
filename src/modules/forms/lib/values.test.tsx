@@ -76,6 +76,25 @@ function CellHarness({ column, row = baseRow }: { column: FormRecordColumnRespon
 }
 
 describe("values (E15 · F3)", () => {
+  it("distingue lo oculto de lo vacío y resume los ítems sin mostrar su contenido", async () => {
+    const row: FormRecordRowResponse = { ...baseRow, values: {
+      [fieldEmpty]: { kind: "hidden" },
+      [fieldMulti]: { kind: "rows", count: 2, rows: [
+        { position: 0, values: { [fieldZero]: { kind: "text", text: "Ignorado en planilla" } } },
+        { position: 1, values: { [fieldZero]: null } },
+      ] },
+    } };
+    const { rerender } = renderWithProviders(<CellHarness row={row} column={{
+      key: "hidden", fieldId: fieldEmpty, label: "Observaciones", retired: false, sortable: true, type: "LongText",
+    }} />);
+    expect(await screen.findByText("No se mostró")).toBeVisible();
+    rerender(<CellHarness row={row} column={{
+      key: "rows", fieldId: fieldMulti, label: "Productos", retired: false, sortable: false, type: "Rows",
+    }} />);
+    expect(await screen.findByText("2 ítems")).toBeVisible();
+    expect(screen.queryByText("Ignorado en planilla")).not.toBeInTheDocument();
+  });
+
   it("distingue pregunta ausente («—»), vacía («Sin respuesta»), 0 y false", async () => {
     const absentCol: FormRecordColumnResponse = {
       key: `field:${fieldAbsent}`, fieldId: fieldAbsent, label: "Retirada", type: "ShortText", retired: true, sortable: true, decimals: null, catalogField: null,

@@ -107,6 +107,9 @@
     "loadError": "No pudimos cargar las respuestas.",
     "refreshError": "No pudimos actualizar las respuestas. Siguen las de antes.",
     "unanswered": "Sin respuesta",
+    "hidden": "No se mostró",
+    "items_one": "{{n}} ítem",
+    "items_other": "{{n}} ítems",
     "files": {
       "photos_one": "{{n}} foto",
       "photos_other": "{{n}} fotos",
@@ -155,6 +158,14 @@
     },
     "filters": {
       "label": "Filtros de respuestas",
+      "itemScope": "En algún ítem de {{block}}",
+      "itemChip": "{{label}} (en algún ítem de {{block}})",
+      "presence": {
+        "answered": "Con respuesta",
+        "unanswered": "Sin respuesta",
+        "notAsked": "No se preguntó",
+        "notShown": "No se mostró"
+      },
       "search": "Buscar en textos largos",
       "company": "Empresa",
       "companyMenu": "Filtrar por empresa",
@@ -262,6 +273,10 @@
     "loadError": "No pudimos cargar el tablero."
   },
   "recordDetail": {
+    "rows": {
+      "item": "Ítem {{n}}",
+      "itemColumn": "Ítem"
+    },
     "screen": "Respuesta",
     "dialogLabel": "Respuesta {{number}}",
     "backToRecords": "Volver a las respuestas",

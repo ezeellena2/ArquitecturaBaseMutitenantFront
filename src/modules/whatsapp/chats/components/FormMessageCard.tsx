@@ -30,6 +30,14 @@ function formatAnswerValue(
     return { node: <span className="text-[var(--t3)] italic">{noAnswerLabel}</span>, answered: false };
   }
   if (Array.isArray(raw)) {
+    if (item.type === "Rows") {
+      return {
+        node: <ol className="list-decimal space-y-0.5 pl-4">
+          {raw.map((line, index) => <li key={index}>{line || noAnswerLabel}</li>)}
+        </ol>,
+        answered: true,
+      };
+    }
     const joined = raw.filter((entry) => entry !== "").join(", ");
     if (!joined) {
       return { node: <span className="text-[var(--t3)] italic">{noAnswerLabel}</span>, answered: false };
@@ -338,6 +346,7 @@ function FormResponseBubble({
   const showSheet = phone && sheetOpen && form.canReadValues && !preview;
 
   const isOptionWithdrawn = form.errorCode === "Forms.Record.OptionWithdrawn";
+  const isInvalidRows = form.errorCode === "Forms.Record.RowsInvalid";
   const isLate = form.state === "Late" || form.errorCode === "WhatsApp.Flow.SessionExpired";
   const fileRejection = !own && form.errorCode === downloadFailedCode ? "downloadFailed"
     : !own && form.errorCode === fileRejectedCode ? "fileRejected" : null;
@@ -459,7 +468,7 @@ function FormResponseBubble({
                     : t("chats.formCard.optionWithdrawn")
                   : isLate
                     ? t("chats.formCard.late")
-                    : t("chats.formCard.notSaved")}
+                    : t(isInvalidRows ? "chats.formCard.rowsInvalid" : "chats.formCard.notSaved")}
               </span>
             </div>
             {(isOptionWithdrawn || fileRejection) && onResendForm ? (

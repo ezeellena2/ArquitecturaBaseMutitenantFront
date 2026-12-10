@@ -3,8 +3,10 @@ import type { ReactNode } from "react";
 import type { FormatState } from "@/shared/format/useFormat";
 import type {
   FormRecordChoiceFieldResponse,
+  FormRecordColumnResponse,
   FormRecordDetailResponse,
   FormRecordValueResponse,
+  FormRecordRowsValue,
   FormRecordVersionQuestionResponse,
 } from "../api/types";
 import { formatChannel, formatRespondentCell, formatRespondentName, isFileQuestion, sealedFieldValues } from "./values";
@@ -13,6 +15,14 @@ export type RecordZoneColumns = 1 | 2 | 3;
 
 /** Un campo de la lectura: una pregunta de la versión con lo respondido, o un dato sellado de una opción de catálogo (263). */
 export type RecordFormItem =
+  | {
+      readonly kind: "rows";
+      readonly key: string;
+      readonly label: string;
+      readonly questions: readonly FormRecordVersionQuestionResponse[];
+      readonly value: FormRecordRowsValue | null;
+      readonly fullRow: true;
+    }
   | {
       readonly kind: "question";
       readonly key: string;
@@ -44,6 +54,19 @@ export interface RecordFormZone {
   readonly groups: readonly RecordFormGroup[];
 }
 
+export function recordRowColumns(questions: readonly FormRecordVersionQuestionResponse[]) {
+  return questions.flatMap((question) => {
+    const base = {
+      question, key: question.fieldId, label: question.label, type: question.type,
+      decimals: question.calculation?.decimals ?? question.decimals,
+      catalogField: undefined as FormRecordColumnResponse["catalogField"],
+    };
+    return [base, ...(question.catalogFields ?? []).map((catalogField) => ({
+      ...base, catalogField, key: `${question.fieldId}:${catalogField.key}`, label: `${question.label} · ${catalogField.name}`,
+    }))];
+  });
+}
+
 /** Columnas de una zona según su propio ancho (87): tres desde 46 rem, dos desde 30 y una por debajo. */
 export function columnsForZoneWidth(widthPx: number, rootFontSizePx = 16): RecordZoneColumns {
   const widthRem = widthPx / (rootFontSizePx > 0 ? rootFontSizePx : 16);
@@ -61,6 +84,8 @@ export function isQuestionFullRow(question: Pick<FormRecordVersionQuestionRespon
 /** Respondida es la que guardó algo: el cero y el «No» cuentan; `null`, un texto vacío o ninguna opción, no. */
 export function isQuestionAnswered(value: FormRecordValueResponse | null | undefined): boolean {
   if (value == null) return false;
+  if (value.kind === "hidden") return false;
+  if (value.kind === "rows") return value.count > 0;
   if ("text" in value) return value.text !== "";
   if ("choices" in value) return value.choices.length > 0;
   if ("files" in value) return value.files.length > 0;
@@ -75,7 +100,13 @@ function questionValue(values: FormRecordDetailResponse["values"], fieldId: stri
  * Una pregunta y, si es de un catálogo, cada dato que sellaron sus opciones elegidas, «Pregunta · Dato» (263). Lo que no
  * aporta no va: un dato que ninguna opción elegida selló (una respuesta de antes del campo) ni el nombre del catálogo.
  */
-function questionGroup(question: FormRecordVersionQuestionResponse, value: FormRecordValueResponse | null): RecordFormGroup {
+function questionGroup(question: FormRecordVersionQuestionResponse, value: FormRecordValueResponse | null,
+  definition: readonly FormRecordVersionQuestionResponse[]): RecordFormGroup {
+  if (question.type === "Rows") return { fullRow: true, items: [{
+    kind: "rows", key: question.fieldId, label: question.label, fullRow: true,
+    value: value?.kind === "rows" ? value : null,
+    questions: definition.filter((child) => child.rowsOf === question.fieldId),
+  }] };
   const fullRow = isQuestionFullRow(question);
   const items: RecordFormItem[] = [{ kind: "question", key: question.fieldId, label: question.label, question, value, fullRow }];
   for (const field of question.catalogFields ?? []) {
@@ -88,10 +119,15 @@ function questionGroup(question: FormRecordVersionQuestionResponse, value: FormR
 }
 
 function zoneOf(id: string, title: string, questions: readonly FormRecordVersionQuestionResponse[],
-  values: FormRecordDetailResponse["values"]): RecordFormZone {
-  const groups = questions.map((question) => questionGroup(question, questionValue(values, question.fieldId)));
-  const answeredCount = questions.filter((question) => isQuestionAnswered(questionValue(values, question.fieldId))).length;
-  return { id, title, answeredCount, totalCount: questions.length, groups };
+  detail: Pick<FormRecordDetailResponse, "questions" | "values">): RecordFormZone | null {
+  const shown = questions.flatMap((question) => {
+    const value = questionValue(detail.values, question.fieldId);
+    return value?.kind === "hidden" ? [] : [{ question, value }];
+  });
+  if (!shown.length) return null;
+  const groups = shown.map(({ question, value }) => questionGroup(question, value, detail.questions));
+  const answeredCount = shown.filter(({ value }) => isQuestionAnswered(value)).length;
+  return { id, title, answeredCount, totalCount: shown.length, groups };
 }
 
 /**
@@ -103,21 +139,24 @@ export function buildRecordZones(
   firstZoneTitle: string,
   filesZoneTitle: string,
 ): RecordFormZone[] {
-  const total = detail.questions.length;
+  const main = detail.questions.filter((question) => !question.rowsOf);
+  const total = main.length;
   const titles = detail.titles
     .map((title, index) => ({ title, index, start: Math.max(0, Math.min(total, title.start)) }))
     .sort((left, right) => left.start - right.start || left.index - right.index);
 
   const zones: RecordFormZone[] = [];
+  const append = (id: string, title: string, questions: readonly FormRecordVersionQuestionResponse[]) => {
+    const zone = zoneOf(id, title, questions, detail);
+    if (zone) zones.push(zone);
+  };
   const firstStart = titles[0]?.start ?? total;
-  const firstQuestions = detail.questions.slice(0, firstStart).filter((question) => !isFileQuestion(question.type));
-  if (firstQuestions.length > 0) zones.push(zoneOf("datos", firstZoneTitle, firstQuestions, detail.values));
+  append("datos", firstZoneTitle, main.slice(0, firstStart).filter((question) => !isFileQuestion(question.type)));
   titles.forEach(({ title, start }, index) => {
-    const questions = detail.questions.slice(start, titles[index + 1]?.start ?? total).filter((question) => !isFileQuestion(question.type));
-    if (questions.length > 0) zones.push(zoneOf(title.titleId, title.text, questions, detail.values));
+    const questions = main.slice(start, titles[index + 1]?.start ?? total).filter((question) => !isFileQuestion(question.type));
+    append(title.titleId, title.text, questions);
   });
-  const fileQuestions = detail.questions.filter((question) => isFileQuestion(question.type));
-  if (fileQuestions.length > 0) zones.push(zoneOf("files", filesZoneTitle, fileQuestions, detail.values));
+  append("files", filesZoneTitle, main.filter((question) => isFileQuestion(question.type)));
   return zones;
 }
 

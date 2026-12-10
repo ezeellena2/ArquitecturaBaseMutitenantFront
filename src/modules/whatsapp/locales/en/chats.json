@@ -245,6 +245,7 @@
     "morePhotos": "+{{n}}",
     "unrecognized": "A form response arrived that we couldn't match to a sent form. It wasn't saved.",
     "notSaved": "We couldn't save the form response. You can message them or send it again.",
+    "rowsInvalid": "We couldn't save the response. An item is incomplete or the number of items is invalid.",
     "late": "The form response arrived after expiring and wasn't saved.",
     "optionWithdrawnWithField": "{{field}}: an option was deactivated. The response wasn't saved.",
     "optionWithdrawn": "An option was deactivated. The response wasn't saved.",

@@ -64,6 +64,24 @@ const detailFixture: Pick<FormRecordDetailResponse, "questions" | "titles" | "va
 };
 
 describe("recordForm · forma de solo lectura (263, 266 y 269)", () => {
+  it("omite lo oculto y reserva el renglón entero para el bloque sin sumar sus ítems al conteo del título", () => {
+    const block = { fieldId: "block", type: "Rows", label: "Productos" } as const;
+    const detail = {
+      questions: [detailFixture.questions[0]!, block, { ...detailFixture.questions[3]!, rowsOf: block.fieldId },
+        detailFixture.questions[1]!, detailFixture.questions[2]!],
+      titles: [{ ...detailFixture.titles[0]!, start: 2 }],
+      values: { ...detailFixture.values, [qDate]: { kind: "hidden" as const }, block: { kind: "rows" as const, count: 1, rows: [
+        { position: 0, values: { [qAmount]: { kind: "money" as const, amount: 125, currency: "ARS" } } },
+      ] } },
+    };
+    const zones = buildRecordZones(detail, "Datos", "Fotos y documentos");
+    expect(zones[0]).toMatchObject({ totalCount: 2, answeredCount: 2 });
+    const blockItem = zones[0]?.groups[1]?.items[0];
+    expect(blockItem).toMatchObject({ kind: "rows", fullRow: true, questions: [{ fieldId: qAmount }] });
+    expect(zones[1]).toMatchObject({ totalCount: 1, answeredCount: 1 });
+    expect(isQuestionAnswered({ kind: "hidden" })).toBe(false);
+  });
+
   it("lleva las preguntas de archivo al final y cuenta únicamente las que tienen archivos", () => {
     const photo = { fieldId: "photo", type: "Photo", label: "Fotos de la visita" } as const;
     const document = { fieldId: "doc", type: "Document", label: "Remito firmado" } as const;

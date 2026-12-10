@@ -107,6 +107,9 @@
     "loadError": "We couldn't load the responses.",
     "refreshError": "We couldn't refresh the responses. Showing the previous ones.",
     "unanswered": "No answer",
+    "hidden": "Not shown",
+    "items_one": "{{n}} item",
+    "items_other": "{{n}} items",
     "files": {
       "photos_one": "{{n}} photo",
       "photos_other": "{{n}} photos",
@@ -155,6 +158,14 @@
     },
     "filters": {
       "label": "Response filters",
+      "itemScope": "In any item of {{block}}",
+      "itemChip": "{{label}} (in any item of {{block}})",
+      "presence": {
+        "answered": "Answered",
+        "unanswered": "Unanswered",
+        "notAsked": "Not asked",
+        "notShown": "Not shown"
+      },
       "search": "Search long text",
       "company": "Company",
       "companyMenu": "Filter by company",
@@ -262,6 +273,10 @@
     "loadError": "We couldn't load the dashboard."
   },
   "recordDetail": {
+    "rows": {
+      "item": "Item {{n}}",
+      "itemColumn": "Item"
+    },
     "screen": "Response",
     "dialogLabel": "Response {{number}}",
     "backToRecords": "Back to responses",

@@ -85,6 +85,31 @@ const fileAnswer: WhatsAppChatMessageFormResponse = {
 };
 
 describe("FormMessageCard en MessageThread (E14 · F8)", () => {
+  it("muestra cada ítem del bloque en una línea, conserva el monto y los oculta sin permiso", async () => {
+    const form: WhatsAppChatMessageFormResponse = {
+      state: "Saved", canReadValues: true, displayNumber: "PED-000001", formName: "Pedido",
+      values: [
+        { fieldId: "rows", label: "Productos", type: "Rows", value: ["Caño · 10", "Codo · 2"] },
+        { fieldId: "total", label: "Total", type: "Calculation", value: "$ 125,50" },
+      ],
+    };
+    const first = mountFormThread([formMessage(form)]);
+    const list = (await screen.findByText("Caño · 10")).closest("ol")!;
+    expect(within(list).getAllByRole("listitem")).toHaveLength(2);
+    expect(within(list).getByText("Codo · 2")).toBeVisible();
+    expect(screen.getByText("$ 125,50")).toBeVisible();
+    first.unmount();
+    mountFormThread([formMessage({ ...form, canReadValues: false })]);
+    expect(await screen.findByText("PED-000001")).toBeVisible();
+    expect(screen.queryByText("Caño · 10")).not.toBeInTheDocument();
+    expect(screen.queryByText("$ 125,50")).not.toBeInTheDocument();
+  });
+
+  it("explica que no se guardaron ítems inválidos en lugar de decir que no reconoce la respuesta", async () => {
+    mountFormThread([formMessage({ state: "Rejected", canReadValues: true, errorCode: "Forms.Record.RowsInvalid" })]);
+    expect(await screen.findByText("No pudimos guardar la respuesta. Hay un ítem incompleto o la cantidad de ítems no es válida.")).toBeVisible();
+  });
+
   it("muestra la descarga de la respuesta y cuántos archivos espera el equipo autorizado", async () => {
     const { container } = mountFormThread([formMessage({
       formName: "Visita a cliente", state: "Receiving", canReadValues: true, fileCount: 3,

@@ -3,10 +3,13 @@ import { useFormat } from "@/shared/format/useFormat";
 import { FormField } from "@/shared/ui/FormField";
 import { DateText } from "@/shared/ui/format/DateText";
 import { FormatLoading } from "@/shared/ui/format/EmptyValue";
+import { InfoTip } from "@/shared/ui/InfoTip";
 import { Picker } from "@/shared/ui/Picker";
 import { ReadOnlyField } from "@/shared/ui/ReadOnlyField";
 import type { RecordFormItem } from "../../lib/recordForm";
-import { formatSealedFieldValues, padCanonicalDecimal } from "../../lib/values";
+import type { FormRecordVersionQuestionResponse } from "../../api/types";
+import { operatorSymbols } from "../../lib/formula";
+import { formatRecordValue, formatSealedFieldValues, padCanonicalDecimal } from "../../lib/values";
 import { RecordDocuments, RecordPhotos, type RecordFileLocation } from "./RecordFiles";
 
 /**
@@ -15,7 +18,11 @@ import { RecordDocuments, RecordPhotos, type RecordFileLocation } from "./Record
  * varias enteras); el número y la fecha, angostos; el texto largo, entero; y cada dato del catálogo, su campo con el valor
  * en gris, porque sale del catálogo. Una pregunta sin respuesta deja su control vacío.
  */
-export function RecordValueField({ item, location }: { readonly item: RecordFormItem; readonly location: RecordFileLocation }) {
+export function RecordValueField({ item, location, definition }: {
+  readonly item: Exclude<RecordFormItem, { kind: "rows" }>;
+  readonly location: RecordFileLocation;
+  readonly definition: readonly FormRecordVersionQuestionResponse[];
+}) {
   const { t } = useTranslation(["forms", "format"]);
   const format = useFormat();
 
@@ -25,6 +32,13 @@ export function RecordValueField({ item, location }: { readonly item: RecordForm
 
   const { question, value } = item;
   switch (question.type) {
+    case "Calculation":
+      return (
+        <ReadOnlyField label={item.label} narrow info={<RecordCalculationHelp question={question} definition={definition} />}>
+          {formatRecordValue(value, { type: "Calculation", decimals: question.calculation?.decimals ?? question.decimals }, format, t)}
+        </ReadOnlyField>
+      );
+
     case "Photo":
     case "Document": {
       const files = value && "files" in value ? value.files : [];
@@ -82,4 +96,33 @@ export function RecordValueField({ item, location }: { readonly item: RecordForm
         </ReadOnlyField>
       );
   }
+}
+
+/** La fórmula de la versión guardada, expresada con los nombres sellados de sus datos. */
+export function RecordCalculationHelp({ question, definition }: {
+  question: FormRecordVersionQuestionResponse;
+  definition: readonly FormRecordVersionQuestionResponse[];
+}) {
+  const { t } = useTranslation("forms");
+  const format = useFormat();
+  if (!question.calculation?.tokens.length) return null;
+  const missing = t("forms:formEditor.calculation.missingDatum");
+  const tokens = question.calculation.tokens.map((token) => {
+    if (token.kind === "op") return operatorSymbols[token.op];
+    if (token.kind === "open") return "(";
+    if (token.kind === "close") return ")";
+    if (token.kind === "number") return format.formatDecimalText(token.value);
+    const source = definition.find((item) => item.fieldId === token.fieldId);
+    if (!source) return missing;
+    if (token.kind === "catalogField") {
+      const field = source.catalogFields?.find((candidate) => candidate.id === token.catalogFieldId);
+      return `${source.label} · ${field?.name ?? missing}`;
+    }
+    if (token.kind === "rowSum") {
+      const block = definition.find((item) => item.fieldId === source.rowsOf);
+      return t("forms:formEditor.calculation.sumOf", { block: block?.label ?? missing, question: source.label });
+    }
+    return source.label;
+  });
+  return <InfoTip text={tokens.join(" ")} title={t("forms:formEditor.calculation.formula")} />;
 }
