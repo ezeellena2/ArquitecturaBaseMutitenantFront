@@ -112,6 +112,7 @@ describe("Más en el teléfono", () => {
     const administration = screen.getByRole("list", { name: "Administración" });
     expect(within(administration).getAllByRole("link").map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
       ["Auditoría", "/plataforma/auditoria"], ["Documentos legales", "/plataforma/legales"], ["Configuración", "/plataforma/configuracion"],
+      ["Configuración de Formularios", "/plataforma/formularios/configuracion"],
     ]);
     expect(screen.queryByText("Perfiles")).not.toBeInTheDocument();
     expect(screen.queryByText("WhatsApp")).not.toBeInTheDocument();
@@ -123,13 +124,14 @@ describe("Más en el teléfono", () => {
   });
 
   it.each([
-    ["platform.audit.read", "Auditoría"],
-    ["platform.legal.manage", "Documentos legales"],
-    ["platform.settings.manage", "Configuración"],
-  ])("Administración muestra sólo %s aunque haya permisos de organización", async (permission, label) => {
-    renderPlatformMore({ ...visualOperator, effectivePermissions: { platform: [permission], organization: ["audit.read", "settings.manage"], companies: {} } });
+    { scope: "auditoría", platform: ["platform.audit.read"], labels: ["Auditoría"] },
+    { scope: "documentos legales", platform: ["platform.legal.manage"], labels: ["Documentos legales"] },
+    { scope: "lectura de configuración", platform: ["platform.settings.read"], labels: ["Configuración"] },
+    { scope: "edición de configuración", platform: ["platform.settings.read", "platform.settings.manage"], labels: ["Configuración", "Configuración de Formularios"] },
+  ])("Administración respeta los permisos efectivos de $scope aunque haya permisos de organización", async ({ platform, labels }) => {
+    renderPlatformMore({ ...visualOperator, effectivePermissions: { platform, organization: ["audit.read", "settings.manage"], companies: {} } });
     const administration = await screen.findByRole("list", { name: "Administración" });
-    expect(within(administration).getAllByRole("link").map((link) => link.textContent)).toEqual([label]);
+    expect(within(administration).getAllByRole("link").map((link) => link.textContent)).toEqual(labels);
   });
 
   it("sin permisos de Administración conserva Más, Mi cuenta y Salir", async () => {
