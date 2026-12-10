@@ -2516,7 +2516,7 @@ export interface paths {
                         "application/json": components["schemas"]["WhatsAppChatAttachmentAcceptedResponse"];
                     };
                 };
-                /** @description Bad Request; Request.IdempotencyKeyRequired; WhatsApp.Chat.FileTooLarge; WhatsApp.Chat.FileUnsupported; WhatsApp.Chat.UploadTimedOut */
+                /** @description Bad Request; Validation.Failed; Request.IdempotencyKeyRequired; WhatsApp.Chat.FileTooLarge; WhatsApp.Chat.FileUnsupported; WhatsApp.Chat.UploadTimedOut */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -2669,7 +2669,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; WhatsApp.Conversation.NotFound; WhatsApp.Chat.FileNotFound */
+                /** @description Not Found; WhatsApp.Chat.FileNotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -2785,7 +2785,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; WhatsApp.Conversation.NotFound; WhatsApp.Chat.FileNotFound */
+                /** @description Not Found; WhatsApp.Chat.FileNotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -4355,7 +4355,7 @@ export interface paths {
                         "application/json": components["schemas"]["WhatsAppChatAttachmentAcceptedResponse"];
                     };
                 };
-                /** @description Bad Request; Request.IdempotencyKeyRequired; WhatsApp.Chat.FileTooLarge; WhatsApp.Chat.FileUnsupported; WhatsApp.Chat.UploadTimedOut */
+                /** @description Bad Request; Validation.Failed; Request.IdempotencyKeyRequired; WhatsApp.Chat.FileTooLarge; WhatsApp.Chat.FileUnsupported; WhatsApp.Chat.UploadTimedOut */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -4508,7 +4508,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; WhatsApp.Conversation.NotFound; WhatsApp.Chat.FileNotFound */
+                /** @description Not Found; WhatsApp.Chat.FileNotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -4624,7 +4624,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; WhatsApp.Conversation.NotFound; WhatsApp.Chat.FileNotFound */
+                /** @description Not Found; WhatsApp.Chat.FileNotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -5987,7 +5987,7 @@ export interface paths {
                         "application/json": components["schemas"]["WhatsAppChatAttachmentAcceptedResponse"];
                     };
                 };
-                /** @description Bad Request; Request.IdempotencyKeyRequired; WhatsApp.Chat.FileTooLarge; WhatsApp.Chat.FileUnsupported; WhatsApp.Chat.UploadTimedOut */
+                /** @description Bad Request; Validation.Failed; Request.IdempotencyKeyRequired; WhatsApp.Chat.FileTooLarge; WhatsApp.Chat.FileUnsupported; WhatsApp.Chat.UploadTimedOut */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -6140,7 +6140,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; WhatsApp.Conversation.NotFound; WhatsApp.Chat.FileNotFound */
+                /** @description Not Found; WhatsApp.Chat.FileNotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -6256,7 +6256,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; WhatsApp.Conversation.NotFound; WhatsApp.Chat.FileNotFound */
+                /** @description Not Found; WhatsApp.Chat.FileNotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -44023,6 +44023,10 @@ export interface components {
                 /** @enum {string} */
                 reason: "required" | "range" | "length" | "invalid";
             }[];
+            /** Format: int32 */
+            limit?: number;
+            /** Format: int32 */
+            length?: number;
             /** Format: uuid */
             publicationId?: null | string;
             forms?: null | components["schemas"]["FormCatalogFieldUsage"][];

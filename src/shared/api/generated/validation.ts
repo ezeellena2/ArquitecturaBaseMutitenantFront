@@ -2745,6 +2745,14 @@ export const validationConstraints = {
     "invalidRows": {
       "maxItems": 50
     },
+    "limit": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "length": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
     "forms": {
       "maxItems": 3
     },
