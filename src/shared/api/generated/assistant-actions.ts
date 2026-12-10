@@ -190,6 +190,33 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "fields": []
   },
   {
+    "id": "forms.settings.edit",
+    "version": 1,
+    "kind": "edit",
+    "requirement": {
+      "kind": "organization",
+      "permission": "forms.manage"
+    },
+    "module": "forms",
+    "saveRoute": "PUT api/organization/forms/settings",
+    "confirmation": "page",
+    "screen": "formSettings",
+    "effect": "none",
+    "target": {
+      "readRoute": "GET api/organization/forms/settings"
+    },
+    "fieldsFromTarget": false,
+    "fields": [
+      {
+        "name": "maxFileMiB",
+        "type": "integer",
+        "required": true,
+        "minimum": 1,
+        "maximum": 25
+      }
+    ]
+  },
+  {
     "id": "roles.create",
     "version": 1,
     "kind": "create",
@@ -389,6 +416,7 @@ export const assistantActionKeys = [
   "formpersondata.values.edit@1",
   "forms.deactivate@1",
   "forms.remove@1",
+  "forms.settings.edit@1",
   "roles.create@1",
   "roles.edit@1",
   "roles.remove@1",

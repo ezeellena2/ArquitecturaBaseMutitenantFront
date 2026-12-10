@@ -24,7 +24,7 @@ const attachment: z.ZodType<AssistantAttachmentSummaryResponse> = z.object({
 const link: z.ZodType<AssistantLinkResponse> = z.object({
   routeKey: z.enum(["business.users", "business.roles", "business.companies", "business.audit", "business.home", "business.forms.catalogs",
     "business.forms.persondata", "platform.organizations", "platform.accounts", "platform.recoveries", "platform.audit", "platform.assistant.usage",
-    "personal.account", "personal.organizations", "business.forms"]),
+    "personal.account", "personal.organizations", "business.forms", "business.forms.settings"]),
   parameters: z.object({ userId: z.string().nullish(), roleId: z.string().nullish(), companyId: z.string().nullish(),
     tenantId: z.string().nullish(), recoveryId: z.string().nullish() }),
   query: z.object({ status: z.enum(["Active", "Pending", "Expired"]).nullish(), page: integer.nullish(), pageSize: integer.nullish(), search: z.string().nullish() }),

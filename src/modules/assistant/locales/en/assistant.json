@@ -172,7 +172,8 @@
       "forms": {
         "list": "View forms",
         "catalogs": "View catalogs",
-        "persondata": "View people data"
+        "persondata": "View people data",
+        "settings": "View form settings"
       }
     },
     "platform": {

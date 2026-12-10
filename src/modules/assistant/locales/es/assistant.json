@@ -172,7 +172,8 @@
       "forms": {
         "list": "Ver formularios",
         "catalogs": "Ver catálogos",
-        "persondata": "Ver datos de las personas"
+        "persondata": "Ver datos de las personas",
+        "settings": "Ver configuración de Formularios"
       }
     },
     "platform": {

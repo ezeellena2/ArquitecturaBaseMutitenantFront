@@ -26,6 +26,7 @@ const routes: Record<AssistantRouteKey, { access: AssistantScope["access"]; path
   "business.forms": { access: "business", path: "/org/formularios", permission: "forms.read", module: true, label: "links.business.forms.list" },
   "business.forms.catalogs": { access: "business", path: "/org/formularios/catalogos", permission: "formcatalogs.read", module: true },
   "business.forms.persondata": { access: "business", path: "/org/datos-de-las-personas", permission: "formpersondata.manage", module: true },
+  "business.forms.settings": { access: "business", path: "/org/formularios/configuracion", permission: "forms.read", module: true },
   "platform.organizations": { access: "platform", path: "/plataforma/organizaciones", permission: "platform.tenants.read", id: "tenantId" },
   "platform.accounts": { access: "platform", path: "/plataforma/cuentas", permission: "platform.accounts.read", id: "userId" },
   "platform.recoveries": { access: "platform", path: "/plataforma/recuperaciones", permission: "platform.recoveries.manage" },

@@ -29,6 +29,14 @@ describe("enlaces del asistente", () => {
     expect(resolveAssistantLink(link("business.forms"), business)).toEqual({ to: "/org/formularios", labelKey: "links.business.forms.list" });
     expect(resolveAssistantLink(link("business.forms"), { ...business, hasPermission: (permission) => permission !== "forms.read" })).toBeNull();
   });
+  it("la configuración de Formularios pide permiso de lectura y se comprueba como ruta del módulo", () => {
+    const business = { ...context, scope: { ...context.scope, access: "business" as const } };
+    const settings = link("business.forms.settings");
+    expect(moduleLinkPath(settings.routeKey)).toBe("/org/formularios/configuracion");
+    expect(resolveAssistantLink(settings, { ...business, hasPermission: (permission) => permission === "forms.read" }))
+      .toEqual({ to: "/org/formularios/configuracion", labelKey: "links.business.forms.settings" });
+    expect(resolveAssistantLink(settings, { ...business, hasPermission: () => false })).toBeNull();
+  });
   it("no usa labelKey del servidor y codifica la búsqueda", () => {
     const result = resolveAssistantLink({ ...link("platform.accounts"), query: { search: "a&x=1" } }, context);
     expect(result).toEqual({ to: "/plataforma/cuentas?search=a%26x%3D1", labelKey: "links.platform.accounts" });
