@@ -508,6 +508,7 @@
       "limit": "Podés agregar hasta {{n}} condiciones.",
       "missingQuestion": "Pregunta quitada",
       "missingOption": "Opción no disponible",
+      "selectedOption": "Opción seleccionada",
       "loadingOption": "Cargando opción…",
       "brokenReference": "La pregunta se quitó, cambió de tipo o ya no está antes. Elegí otra.",
       "brokenOption": "La opción ya no está en la pregunta. Elegí otro valor.",
@@ -523,13 +524,13 @@
         "unanswered": "está sin responder"
       },
       "whatsapp": {
-        "number": "WhatsApp no puede comparar números en una condición.",
-        "date": "WhatsApp no puede mostrar esta condición con fechas anteriores o posteriores.",
-        "multiple": "WhatsApp no puede comparar opciones de una pregunta de elegir varias.",
-        "catalogValues": "WhatsApp necesita un solo valor para una condición de catálogo.",
-        "chain": "WhatsApp admite hasta tres condiciones en cadena.",
-        "unansweredConditional": "WhatsApp no puede comprobar «está sin responder» si esa pregunta también se muestra con una condición.",
-        "file": "WhatsApp no puede aplicar esta condición sobre una foto o un documento."
+        "number": "WhatsApp no muestra una condición con números.",
+        "date": "WhatsApp no muestra una fecha anterior o posterior a otra.",
+        "multiple": "WhatsApp no muestra una condición sobre «Elegir varias».",
+        "catalogValues": "WhatsApp admite una sola opción de un catálogo en una condición.",
+        "chain": "WhatsApp muestra hasta tres condiciones en cadena, y esta es la cuarta.",
+        "unansweredConditional": "WhatsApp no muestra «sin respuesta» sobre una pregunta que también tiene condición.",
+        "file": "WhatsApp no muestra una condición sobre una foto o un documento, o no puede ocultarla acá."
       }
     },
     "preview": {

@@ -224,7 +224,7 @@ describe("Mostrar si (E19 · F2)", () => {
     expect(screen.getByRole("option", { name: "Monto" })).toBeVisible();
     expect(screen.queryByRole("option", { name: "Queda después" })).not.toBeInTheDocument();
     await user.keyboard("{Escape}");
-    expect(screen.getByText("WhatsApp no puede comparar números en una condición.")).toBeVisible();
+    expect(screen.getByText("WhatsApp no muestra una condición con números.")).toBeVisible();
     await user.type(screen.getByRole("textbox", { name: "Valor" }), "1.500");
     expect(screen.getByRole("textbox", { name: "Valor" })).toHaveAttribute("aria-invalid", "true");
   });
@@ -240,7 +240,7 @@ describe("Mostrar si (E19 · F2)", () => {
     expect(screen.getByText("La pregunta se quitó, cambió de tipo o ya no está antes. Elegí otra.")).toBeVisible();
     await choose(user, "Pregunta", "Comprobante");
     expect(screen.getByRole("button", { name: "Condición está respondida" })).toBeVisible();
-    expect(screen.getByText("WhatsApp no puede aplicar esta condición sobre una foto o un documento.")).toBeVisible();
+    expect(screen.getByText("WhatsApp no muestra una condición sobre una foto o un documento, o no puede ocultarla acá.")).toBeVisible();
     expect(screen.queryByText("Corregir")).not.toBeInTheDocument();
   });
 });

@@ -508,6 +508,7 @@
       "limit": "You can add up to {{n}} conditions.",
       "missingQuestion": "Removed question",
       "missingOption": "Option unavailable",
+      "selectedOption": "Selected option",
       "loadingOption": "Loading option…",
       "brokenReference": "The question was removed, changed type or no longer appears before this one. Choose another.",
       "brokenOption": "The option is no longer in the question. Choose another value.",
@@ -523,13 +524,13 @@
         "unanswered": "is unanswered"
       },
       "whatsapp": {
-        "number": "WhatsApp can't compare numbers in a condition.",
-        "date": "WhatsApp can't display this condition with earlier or later dates.",
-        "multiple": "WhatsApp can't compare options from a multiple-choice question.",
-        "catalogValues": "WhatsApp needs a single value for a catalog condition.",
-        "chain": "WhatsApp supports up to three nested conditions.",
-        "unansweredConditional": "WhatsApp can't check for an unanswered question when that question also has a condition.",
-        "file": "WhatsApp can't apply this condition to a photo or document."
+        "number": "WhatsApp doesn't show a condition with numbers.",
+        "date": "WhatsApp doesn't show a date before or after another one.",
+        "multiple": "WhatsApp doesn't show a condition on “Choose several”.",
+        "catalogValues": "WhatsApp allows a single catalog option in a condition.",
+        "chain": "WhatsApp shows up to three conditions in a chain, and this is the fourth.",
+        "unansweredConditional": "WhatsApp doesn't show “no answer” on a question that also has a condition.",
+        "file": "WhatsApp doesn't show a condition on a photo or document, or can't hide it here."
       }
     },
     "preview": {
