@@ -95,6 +95,42 @@ describe("Configuración de Formularios (E18)", () => {
     expect(screen.getByRole("textbox", { name: settingsLabel })).toHaveValue("12");
   });
 
+  it("repite el guardado desde el aviso de red, aplica la propuesta y deja la versión para seguir editando", async () => {
+    let read = { maxFileMiB: 12, platformMaxFileMiB: 15, version: 8 };
+    const put = vi.fn();
+    const applied = vi.fn();
+    server.use(
+      http.get(orgApi, () => HttpResponse.json(read)),
+      http.get(proposalApi, () => HttpResponse.json(proposal)),
+      http.put(orgApi, async ({ request }) => {
+        const body = await request.json() as Pick<typeof read, "maxFileMiB" | "version">;
+        put(body);
+        if (put.mock.calls.length === 1) return HttpResponse.error();
+        read = { ...read, maxFileMiB: body.maxFileMiB, version: read.version + 1 };
+        return HttpResponse.json({ version: read.version });
+      }),
+      http.post(`${proposalApi}/applied`, async ({ request }) => {
+        applied(await request.json());
+        return HttpResponse.json({ ...proposal, state: "applied" });
+      }),
+    );
+    const { router, user } = mountForms(formsMember(["forms.read", "forms.manage"]), proposalRoute);
+    await waitFor(() => expect(screen.getByRole("textbox", { name: settingsLabel })).toHaveValue("13"));
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await user.click(await screen.findByRole("button", { name: "Reintentar" }));
+    await waitFor(() => expect(applied).toHaveBeenCalledExactlyOnceWith({ version: 9 }));
+    await waitFor(() => expect(router.state.location.search).toBe(""));
+    expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeDisabled();
+
+    const field = screen.getByRole("textbox", { name: settingsLabel });
+    await user.clear(field);
+    await user.type(field, "14");
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(put.mock.calls).toEqual([
+      [{ maxFileMiB: 13, version: 8 }], [{ maxFileMiB: 13, version: 8 }], [{ maxFileMiB: 14, version: 9 }],
+    ]));
+  });
+
   it("valida el máximo de Plataforma y conserva el borrador tras un 409 hasta confirmar la relectura", async () => {
     let read = { maxFileMiB: 12, platformMaxFileMiB: 15, version: 8 };
     const put = vi.fn();
@@ -120,6 +156,10 @@ describe("Configuración de Formularios (E18)", () => {
     expect(await screen.findByText(/Otra persona cambió la configuración/)).toBeVisible();
     expect(put).toHaveBeenCalledWith({ maxFileMiB: 14, version: 8 });
     expect(field).toHaveValue("14");
+    await user.clear(field);
+    await user.type(field, "11");
+    expect(field).toHaveValue("11");
+    expect(screen.getByText(/Otra persona cambió la configuración/)).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Volver a leer" }));
     const confirm = await screen.findByRole("dialog");
     await user.click(within(confirm).getByRole("button", { name: /salir/i }));
