@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { api, at320, click, fill, galleryApp, galleryCase, press, scroll } from "../src/test/gallery.ts";
+import { referenceDataFixture } from "../src/test/mocks/handlers.ts";
 import { meOwner } from "./galeria-etapa-17.mjs";
 
 const now = "2026-12-02T15:15:00Z";
@@ -39,19 +40,35 @@ const optional = { help: null, required: false, maxLength: null, decimals: null,
   catalogId: null, presentation: null, options: [], recipientFilters: null };
 const emptyFacets = { total: 1, dimensions: [] };
 const dialog = "[role=dialog]";
+const listbox = "[role=listbox]";
+const tooltip = "[role=tooltip]";
 const picker = (label) => ({ ...click(label), exact: false });
-const choose = (label, option) => [picker(label), click(option, "option")];
+const focusReason = (label) => press(label, "button", "Shift");
+const scrollBoard = (selector) => [{ type: "scroll", selector }];
+const defaultReference = referenceDataFixture();
+const currencyReference = get("/api/reference-data", { ...defaultReference, currencies: [...defaultReference.currencies, {
+  code: "USD", numericCode: "840", minorUnits: 2, symbol: "$", displaySymbol: "US$", name: "Dólar estadounidense",
+  namePlural: "Dólares estadounidenses", isEnabled: true, sortOrder: 2,
+}] });
 
 const [gate, amount, block, quantity, product, subtotal, total] = forms.questions.map((question) => question.fieldId);
 const remarks = "00000000-0000-4000-8000-000000000310";
 const catalogId = "00000000-0000-4000-8000-000000000311";
 const priceId = "00000000-0000-4000-8000-000000000312";
+const client = "00000000-0000-4000-8000-000000000313";
+const motive = "00000000-0000-4000-8000-000000000314";
+const delivery = "00000000-0000-4000-8000-000000000315";
+const deliveryTitle = "00000000-0000-4000-8000-000000000316";
+const motiveOptions = ["Venta nueva", "Seguimiento", "Reclamo"].map((label, index) => ({
+  choiceId: "00000000-0000-4000-8000-00000000031" + (index + 7), label,
+}));
 const productNames = ["Caño de 1/2 pulgada", "Codo", "Unión"];
 const names = {
   [gate]: "¿Se concretó la venta?", [amount]: "Monto", [block]: "Productos", [quantity]: "Cantidad", [product]: "Producto",
-  [subtotal]: "Importe", [total]: "Total", [remarks]: "Observaciones",
+  [subtotal]: "Importe", [total]: "Total", [remarks]: "Observaciones", [client]: "Cliente", [motive]: "Motivo", [delivery]: "Fecha de entrega",
 };
 const name = (fieldId) => names[fieldId];
+const pickGate = click("Pregunta " + name(gate));
 const money = (value) => ({ kind: "money", amount: value, currency: "ARS" });
 const condition = { fieldId: gate, operator: "in", values: ["true"] };
 const subtotalFormula = {
@@ -59,19 +76,34 @@ const subtotalFormula = {
     { kind: "catalogField", fieldId: product, catalogFieldId: priceId }], currency: "ARS", decimals: 2,
 };
 const catalog = { id: catalogId, name: "Materiales del pedido", source: "Manual", valueType: "Text", isActive: true, version: 1,
-  fields: [{ id: priceId, key: "precio", name: "Precio", type: "DecimalNumber", role: "Data", isActive: true }],
+  usable: true, canManage: true, itemCounts: { total: productNames.length, active: productNames.length },
+  fields: [{ id: priceId, key: "precio", name: "Precio", type: "DecimalNumber", role: "Data", isActive: true,
+    required: false, unique: false, valuesCount: productNames.length, inUse: true }],
   presentation: { title: ["text"], description: [] } };
 const questionChanges = {
   [gate]: { type: "YesNo", options: [] }, [amount]: { type: "Number", decimals: 2, visibleIf: [condition] },
-  [block]: { rows: { minRows: 1, maxRows: 3 } }, [product]: { type: "Choice", catalogId },
+  [block]: { required: true, rows: { minRows: 1, maxRows: 3 } }, [product]: { type: "Choice", catalogId },
   [quantity]: { decimals: 0 }, [subtotal]: { calculation: subtotalFormula },
 };
 const questions = [
   ...forms.questions.map((question) => ({ ...question, label: name(question.fieldId), ...questionChanges[question.fieldId] })),
-  { ...optional, fieldId: remarks, type: "ShortText", label: name(remarks) },
+  { ...optional, fieldId: remarks, type: "LongText", label: name(remarks) },
 ];
 const baseForm = { ...forms, hasRecords: true, audience: "Customers", submitLabel: "Enviar pedido", questions };
-const withQuestion = (id, changes) => questions.map((question) => (question.fieldId === id ? { ...question, ...changes } : question));
+const withQuestion = (id, changes, source = questions) =>
+  source.map((question) => (question.fieldId === id ? { ...question, ...changes } : question));
+const basicQuestions = [
+  { ...optional, fieldId: client, type: "ShortText", label: name(client), required: true },
+  questions.find(({ fieldId }) => fieldId === gate),
+  { ...optional, fieldId: motive, type: "Choice", label: name(motive), options: motiveOptions },
+  questions.find(({ fieldId }) => fieldId === amount),
+  { ...optional, fieldId: delivery, type: "Date", label: name(delivery) },
+];
+const conditionalForm = { ...baseForm, audience: "Employees", submitLabel: "Enviar",
+  questions: [...basicQuestions, ...questions.filter(({ fieldId }) => fieldId !== gate && fieldId !== amount)] };
+const conditionForm = (id, visibleIf) => ({ ...conditionalForm, questions: withQuestion(id, { visibleIf }, conditionalForm.questions) });
+const sortableTotal = [click("Columna Recibida"), click("Total", "option")];
+const sortedByTotal = { readySelector: '[data-slot="sort-by"]', readyTexts: [recordNumber, "Ordenar por: Total, de mayor a menor"] };
 
 const amounts = [20, 60, 30];
 const itemCount = 3;
@@ -81,7 +113,7 @@ function recordItem(label, position) {
     [quantity]: { kind: "number", number: String([2, 3, 1][position]) },
     [product]: { kind: "choices", choices: [
       { id: choiceId, label, code: null, detail: null, value: null, catalogName: catalog.name,
-        fields: [{ key: "precio", label: "Precio", type: "DecimalNumber", value: String([10, 20, 30][position]) }] },
+        fields: [{ key: "precio", name: "Precio", type: "DecimalNumber", value: String([10, 20, 30][position]) }] },
     ] },
     [subtotal]: money(amounts[position]),
   } };
@@ -95,10 +127,14 @@ const recordValues = {
   [block]: { kind: "rows", count: itemCount, rows: productNames.map(recordItem) }, [total]: money(110),
 };
 const details = { ...detail, displayNumber: recordNumber, values: recordValues,
+  respondent: { ...detail.respondent, kind: "Member", name: "Tomás Acosta" },
+  sentBy: { name: "Lucía Fernández", atUtc: "2026-12-02T14:04:00Z" },
   submittedAtUtc: "2026-12-02T15:00:00Z", questions: detail.questions.map((question) => {
     const current = questions.find(({ fieldId }) => fieldId === question.fieldId);
     return { ...question, label: current.label, type: current.type, decimals: current.decimals,
-      ...(current.calculation ? { calculation: current.calculation } : {}) };
+      ...(current.calculation ? { calculation: current.calculation } : {}),
+      ...(current.fieldId === product ? { catalogFields: [{ id: priceId, key: "precio", name: "Precio", role: "Data" }] } : {}),
+    };
   }) };
 const columns = sample("Columnas con preguntas dentro del bloque");
 function columnOf(column) {
@@ -108,7 +144,7 @@ function columnOf(column) {
 }
 columns.columns = columns.columns.filter(({ retired }) => !retired).map(columnOf);
 const firstRow = { ...sample("Planilla con dos condiciones en el mismo ítem y una pregunta oculta").items[0],
-  displayNumber: recordNumber, submittedAtUtc: details.submittedAtUtc,
+  displayNumber: recordNumber, submittedAtUtc: details.submittedAtUtc, respondent: details.respondent,
   values: { ...recordValues, [block]: { kind: "rows", count: itemCount } } };
 const beforeId = "00000000-0000-4000-8000-000000000331";
 const beforeRow = { ...firstRow, id: beforeId, displayNumber: "PED-000044", versionNumber: 1,
@@ -116,6 +152,9 @@ const beforeRow = { ...firstRow, id: beforeId, displayNumber: "PED-000044", vers
 const dashboard = sample("Tablero con monto por moneda");
 dashboard.numbers = dashboard.numbers.map((number) => ({ ...number, sum: "110", average: "110", min: "110", max: "110",
   buckets: [{ start: "2026-12-02", total: "110" }, { start: "2026-12-03", total: "0" }] }));
+dashboard.choices = dashboard.choices.map((choice) => ({ ...choice, label: name(gate), type: "YesNo", options: choice.options.map((row) => ({
+  ...row, label: "false", sums: { [total]: "110" },
+})) }));
 const emptyDashboard = { ...dashboard, total: 0, buckets: [], numbers: [], choices: [], respondents: [], respondentsOthers: null };
 const shell = [get("/api/me", meOwner), get(wa + "/untaken", { customers: 0, internal: 0 })];
 function editorResponses(form = baseForm, extra = []) {
@@ -123,7 +162,10 @@ function editorResponses(form = baseForm, extra = []) {
     get(formApi, form), get(root + "/settings", { maxFileMiB: 10, platformMaxFileMiB: 25, version: 1 }),
     get(root + "/catalogs", paged([catalog])), get(root + "/catalogs/filter-counts", { all: 1, active: 1 }),
     get(root + "/catalogs/" + catalogId, catalog), get(root + "/catalogs/" + catalogId + "/items",
-      paged(productNames.map((text, index) => ({ id: recordItem(text, index).values[product].choices[0].id, text, isActive: true })))),
+      paged(productNames.map((text, index) => ({ id: recordItem(text, index).values[product].choices[0].id,
+        position: index + 1, text, code: null, detail: null, value: null, isActive: true, textRepeated: false,
+        fields: { [priceId]: String([10, 20, 30][index]) },
+      })))),
     post(records + "/facets", emptyFacets), ...extra,
   ];
 }
@@ -144,28 +186,29 @@ const formEdit = (fieldId) => click("Editar " + name(fieldId));
 const caseData = (name, path, responses, options = {}) => ({ name, path, responses, ...options });
 function editCondition(state, options = {}) {
   const fieldId = options.fieldId ?? amount;
-  return caseData(state, formPath, editorResponses(options.form), {
-    actions: [formEdit(fieldId), ...(options.actions ?? [])], readyTexts: options.readyTexts ?? ["Mostrar si", "Agregar condición"],
-    ...options.readySelector ? { readySelector: options.readySelector } : {},
+  return caseData(state, formPath, editorResponses(options.form ?? conditionalForm), {
+    ...options, actions: [formEdit(fieldId), ...(options.actions ?? [])], readyTexts: options.readyTexts ?? ["Mostrar si", "Agregar condición"],
   });
 }
 function editRows(state, options = {}) {
-  return caseData(state, formPath, editorResponses(options.form), {
-    actions: options.actions ?? [], readyTexts: options.readyTexts ?? ["Preguntas de cada ítem", "Productos"], ...options,
+  const { form, responses, ...view } = options;
+  return caseData(state, formPath, editorResponses(form, responses), {
+    actions: view.actions ?? [], readyTexts: view.readyTexts ?? ["Preguntas de cada ítem", "Productos"], ...view,
   });
 }
 function editFormula(state, options = {}) {
-  return caseData(state, formPath, editorResponses(options.form), {
-    actions: [formEdit(options.fieldId ?? total), ...(options.actions ?? [])],
-    readyTexts: options.readyTexts ?? ["Fórmula", "Es un monto"],
+  const { form, responses, fieldId = total, ...view } = options;
+  return caseData(state, formPath, editorResponses(form, responses), {
+    ...view, actions: [formEdit(fieldId), ...(view.actions ?? [])], readyTexts: view.readyTexts ?? ["Fórmula", "Es un monto"],
   });
 }
-const publication = (state, response, readyTexts) =>
-  caseData(state, formPath, editorResponses(baseForm, [post(formApi + "/publication-checks", response)]),
+const publication = (state, response, readyTexts, draft = conditionalForm) =>
+  caseData(state, formPath, editorResponses({ ...draft, activeVersion: { ...draft.activeVersion, number: 3 },
+    publication: { ...draft.publication, versionNumber: 3 } }, [post(formApi + "/publication-checks", { ...response, nextVersionNumber: 4 })]),
     { actions: [click("Publicar en WhatsApp")], readySelector: dialog, readyTexts });
 const openSort = click("Ordenar por: Recibida, más reciente primero");
 const openFilters = (phone) => click(phone ? "Filtros de respuestas" : "Filtros");
-const quantityFilter = (phone) => [openFilters(phone), click(name(quantity), "tab")];
+const openProductFilter = [openFilters(false), click(name(product), "tab"), click("Producto Todas")];
 function planilla(state, options = {}) {
   return caseData(state, sheetPath, recordResponses(), { readyTexts: [recordNumber, "3 ítems"], ...options });
 }
@@ -173,17 +216,25 @@ function readRecord(state, phone, { selected = details, path = phone ? fullPath 
   return caseData(state, path, recordResponses(selected), { readySelector: path === quickPath ? dialog : "main", readyTexts, actions });
 }
 const exportPath = records + "/export";
+const openExportRows = click("Filas Una por ítem de " + name(block));
+const filteredExport = [...openProductFilter, click(productNames[0], "option"),
+  click(name(quantity), "tab"), fill("Desde", "10"), press("Cantidad", "tab", "Escape")];
+const exportChips = [
+  `Producto: ${productNames[0]} (en algún ítem de Productos)`, "Cantidad: desde 10 (en algún ítem de Productos)",
+];
+const secondExportRow = { ...firstRow, id: beforeId, displayNumber: "PED-000041", values: { ...firstRow.values,
+  [block]: { kind: "rows", count: 4 }, [total]: money(298750),
+} };
 const exportCases = (state, actions = [], readyTexts = ["Exportar respuestas a Excel", "Filas"], fail = false) =>
-  caseData(state, sheetPath, recordResponses(details, [firstRow], fail ? [
+  caseData(state, sheetPath, recordResponses(details, [firstRow, secondExportRow], fail ? [
+    post(records + "/search", { ...paged([firstRow]), totalCount: 9870, totalPages: 987, hasNext: true }),
     post(exportPath, sample("Excel que superaría el tope de filas por ítem"), 409),
-  ] : []), { actions: [click("Exportar a Excel"), ...actions], readyTexts, readySelector: dialog });
+  ] : []), { actions: [...(fail ? [] : filteredExport), click("Exportar a Excel"), ...actions],
+    readyTexts: [...readyTexts, ...(fail ? ["Ninguno"] : exportChips)], readySelector: dialog });
 const withoutAnswers = { ...details, values: { ...details.values, [total]: null } };
-function exportOption(label, option) {
-  return choose(label, option);
-}
 function dashboardCase(state, options = {}) {
   const { board = dashboard, ...config } = options;
-  return caseData(state, sheetPath + "/tablero",
+  return caseData(state, formPath + "/tablero",
     recordResponses(details, [firstRow], [get(formApi + "/dashboard-settings", { hiddenCards: [], countBy: {} }),
       post(records + "/dashboard", board)]),
     { readyTexts: ["Tablero", "Respuestas"], ...config });
@@ -195,65 +246,131 @@ const mainChat = { ...chat.conversation, lastForm: { formName: baseForm.name, st
 const flowAnswer = { ...chat.messages.items[0], createdAtUtc: details.submittedAtUtc, form: {
   ...chat.messages.items[0].form, formName: baseForm.name, displayNumber: recordNumber, formId: id, recordId: details.id,
   values: [
-    { fieldId: block, label: name(block), type: "Rows", value: productNames.map((item, i) => item + " · " + [2, 3, 1][i]) },
+    { fieldId: block, label: name(block), type: "Rows", value: productNames.map((item, i) => `${item} · ${[2, 3, 1][i]} · $ ${amounts[i]},00`) },
     { fieldId: total, label: name(total), type: "Calculation", value: "$ 110,00" },
   ],
 } };
 function chatCase(state, skipped) {
   const chatApi = customers + "/conversations/" + mainChat.id;
-  const additional = skipped ? [{ fieldId: gate, label: name(gate), type: "YesNo", value: false }] : [];
+  const respondentValues = [
+    { fieldId: client, label: name(client), type: "ShortText", value: skipped ? "Obra Centro" : "Corralón El Puente" },
+    { fieldId: gate, label: name(gate), type: "YesNo", value: skipped ? "false" : "true" },
+    ...(!skipped ? [{ fieldId: amount, label: name(amount), type: "Number", value: "48.000,00" }] : []),
+  ];
+  const recordedValues = skipped ? flowAnswer.form.values.map((value) => value.fieldId === total ? { ...value, value: null } : value) : flowAnswer.form.values;
   return caseData(state, "/org/whatsapp/chats/" + mainChat.id, [
     get(customers + "/conversations", { conversations: paged([mainChat]), counts: { customers: 1, internal: 0, untaken: 0 } }),
-    get(chatApi, { conversation: mainChat, messages: paged([{ ...flowAnswer, form: { ...flowAnswer.form, values: [...additional, ...flowAnswer.form.values] } }]) }),
+    get(chatApi, { conversation: mainChat, messages: paged([{ ...flowAnswer, form: { ...flowAnswer.form,
+      displayNumber: skipped ? "PED-000044" : recordNumber, values: [...respondentValues, ...recordedValues] } }]) }),
     get(chatApi + "/forms", { available: true, culture: "es-AR", forms: paged([]) }),
     get(customers + "/inbox-teams", paged([])), get(wa + "/internal/inbox-teams", paged([])),
-  ], { readyTexts: [baseForm.name, productNames[0], "Total"] });
+  ], { actions: [click(skipped ? "Ver las 4 respuestas" : "Ver las 5 respuestas")],
+    readyTexts: [baseForm.name, productNames[0], "Total", ...(skipped ? ["Obra Centro", "Sin respuesta"] : ["Corralón El Puente"])] });
+}
+function forPublicationField(issue, fieldId, suffix = "") {
+  const index = conditionalForm.questions.findIndex((question) => question.fieldId === fieldId);
+  return { ...issue, fieldId, path: `questions.${index}${suffix}` };
+}
+function blockCheck(sampleName, options = {}) {
+  const result = sample(sampleName);
+  return { ...result, issues: result.issues.map((issue) => forPublicationField({ ...issue, ...options.issue }, block, options.suffix)),
+    warnings: result.warnings.map((warning) => ({ ...warning, fieldId: block, ...options.warning })) };
 }
 const unsupported = sample("Condición que no admite WhatsApp");
-const minOver = sample("Mínimo fuera del límite de WhatsApp");
-const maxOver = sample("Aviso de máximo de ítems de WhatsApp");
-const noQuestions = sample("Bloque vacío");
+const minOver = blockCheck("Mínimo fuera del límite de WhatsApp", { issue: { minimum: 15 }, warning: { max: 20 }, suffix: ".rows" });
+const maxOver = blockCheck("Aviso de máximo de ítems de WhatsApp", { warning: { max: 20 } });
+const noQuestions = blockCheck("Bloque vacío");
 const componentLimit = { ...unsupported, issues: [{
-  ...unsupported.issues[0], fieldId: null, fieldLabel: null, code: "WhatsApp.Flow.TooManyComponents", limit: 50, length: 51, reason: null,
+  ...forPublicationField(unsupported.issues[0], block), code: "WhatsApp.Flow.TooManyComponents", limit: 50, length: 52, reason: null,
 }] };
-const broken = { ...baseForm, questions: withQuestion(amount, { visibleIf: [{ ...condition, fieldId: "de-la-version-anterior" }] }) };
-const numberCondition = { ...baseForm, questions: withQuestion(remarks,
-  { visibleIf: [{ fieldId: amount, operator: "gte", values: ["500"] }] }) };
+const broken = conditionForm(amount, [{ ...condition, fieldId: "de-la-version-anterior" }]);
+const numberCondition = { fieldId: amount, operator: "gte", values: ["100000"] };
+const dateCondition = { fieldId: delivery, operator: "lte", values: ["2026-10-31"] };
+const numberIssue = forPublicationField(unsupported.issues[0], remarks, ".visibleIf.0");
+const dateIssue = { ...forPublicationField(unsupported.issues[0], remarks, ".visibleIf.1"), reason: "date" };
+const chainIssue = { ...forPublicationField(unsupported.issues[0], delivery, ".visibleIf.0"), reason: "chain" };
+const movedCheck = { ...check, changes: [
+  { kind: "Added", fieldId: block, label: name(block) },
+  { kind: "movedToBlock", fieldId: product, label: name(product) },
+  { kind: "movedToBlock", fieldId: quantity, label: name(quantity) },
+] };
+const fromMotive = conditionForm(amount, [{ fieldId: motive, operator: "in", values: [motiveOptions[0].choiceId, motiveOptions[2].choiceId] }]);
+const sharedTitle = { ...conditionForm(delivery, [{ ...condition, values: ["false"] }]),
+  titles: [{ titleId: deliveryTitle, text: "Entrega", start: 3 }] };
+const blockAtEnd = { ...baseForm, submitLabel: "Enviar", questions: [
+  ...questions.filter(({ fieldId, rowsOf }) => fieldId !== block && fieldId !== total && !rowsOf),
+  ...questions.filter(({ fieldId, rowsOf }) => fieldId === block || rowsOf === block),
+  questions.find(({ fieldId }) => fieldId === total),
+] };
+const draftWithoutBlock = { ...baseForm, questions: blockAtEnd.questions.filter(({ fieldId, rowsOf }) => fieldId !== block && fieldId !== total && !rowsOf) };
+const openDashboardMenu = { actions: [click("Acciones de " + name(gate))], readyTexts: ["Contar: total de Total"] };
+const blankTotal = { ...baseForm, questions: withQuestion(total, { calculation: { tokens: [], decimals: 0 } }) };
+const goToClosing = [click("Continuar"), click("No"), click("Continuar")];
+const openTotalSum = [picker("Agregar dato"), click("Suma del bloque", "option"), click("Suma del bloque")];
+const chooseCurrency = { actions: [click("Moneda Peso argentino (ARS)")], responses: [currencyReference], readySelector: listbox,
+  readyTexts: ["Peso argentino", "Dólar estadounidense"] };
 
 export const boardStates = {
   "FRM-Editor-Condiciones": ["condiciones", [
-    editCondition("Sí o no"),
-    editCondition("Elegir la pregunta", { actions: [picker("Pregunta")], readyTexts: [name(gate)] }),
-    editCondition("Elegir la condición", { actions: [picker("Condición")], readyTexts: ["está respondida"] }),
-    editCondition("Número y fecha", { fieldId: remarks, form: numberCondition, readyTexts: ["WhatsApp no muestra una condición con números."] }),
+    editCondition("Sí o no", { actions: [click("Sí")], readyTexts: ["Mostrar si", "Agregar condición", "Monto (opcional)"] }),
+    editCondition("Elegir la pregunta", { actions: [pickGate], readySelector: listbox, readyTexts: [name(client), name(gate), name(motive)] }),
+    editCondition("Elegir la condición", { actions: [click("Condición es")], readySelector: listbox, readyTexts: ["está respondida"] }),
+    editCondition("Elegir una", { form: fromMotive, readyTexts: ["Mostrar si", ...motiveOptions.filter((_, index) => index !== 1).map(({ label }) => label)] }),
+    editCondition("Elegir los valores", { form: fromMotive, actions: [click("Valor Venta nueva, Reclamo")], readySelector: listbox,
+      readyTexts: motiveOptions.map(({ label }) => label) }),
+    editCondition("Número y fecha", { fieldId: remarks, form: conditionForm(remarks, [numberCondition, dateCondition]),
+      readyTexts: ["WhatsApp no muestra una condición con números.", "WhatsApp no muestra una fecha anterior o posterior a otra."] }),
+    caseData("Un título con condiciones distintas", formPath, editorResponses(sharedTitle), { readyTexts: ["Entrega", "Fecha de entrega"] }),
+    editCondition("Respondida o no", { form: conditionForm(amount, [{ fieldId: client, operator: "answered", values: [] }]),
+      readyTexts: [name(client), "está respondida"] }),
     editCondition("Una referencia rota", { form: broken, readyTexts: ["La pregunta se quitó"] }),
-    editCondition("Sin preguntas que sirvan", { fieldId: gate }),
+    editCondition("Sin preguntas que sirvan", { fieldId: client, actions: [focusReason("Agregar condición")], readySelector: tooltip,
+      readyTexts: ["Mostrar si", "Agregar condición", "No hay preguntas anteriores que sirvan."] }),
+    editCondition("Pasar al bloque", { actions: [click("Se carga varias veces", "checkbox")], readySelector: dialog,
+      readyTexts: ["¿Pasar «Monto» al bloque?", "Se quitan sus condiciones."], boardActions: scrollBoard('[aria-label="¿Pasar «Monto» al bloque?"]') }),
   ]],
   "M-FRM-Editor-Condiciones": ["condiciones", [
     editCondition("Mostrar si"),
-    editCondition("Elegir la pregunta", { actions: [picker("Pregunta")], readyTexts: [name(gate)] }),
-    editCondition("Una condición con números", { fieldId: remarks, form: numberCondition, readyTexts: ["WhatsApp no muestra una condición con números."] }),
+    editCondition("Elegir la pregunta", { actions: [pickGate], readySelector: listbox, readyTexts: [name(client), name(gate), name(motive)] }),
+    editCondition("Una condición con números", { fieldId: remarks, form: conditionForm(remarks, [numberCondition]),
+      readyTexts: ["WhatsApp no muestra una condición con números."] }),
   ]],
   "FRM-Editor-Lineas": ["bloque", [
-    editRows("El bloque"), editRows("Agregar bloque apagado", { readyTexts: ["Agregar bloque", "Preguntas de cada ítem"] }),
-    editRows("Con mínimo 0", { form: { ...baseForm, questions: withQuestion(block, { rows: { minRows: 0, maxRows: 3 } }) },
-      actions: [formEdit(block)], readyTexts: ["Mínimo", "Máximo"] }),
+    editRows("El bloque", { actions: [click("Continuar"), formEdit(block)], readyTexts: ["Preguntas de cada ítem", "Productos · ítem 1", "Mínimo"] }),
+    editRows("Recién agregado", { form: draftWithoutBlock, actions: [click("Agregar bloque")],
+      readyTexts: ["Ítems", "Mínimo", "Máximo", "Preguntas de cada ítem"] }),
+    editRows("Agregar bloque apagado", { actions: [focusReason("Agregar bloque")], readySelector: tooltip,
+      readyTexts: ["Agregar bloque", "Preguntas de cada ítem", "Ya hay un bloque."] }),
+    editRows("Con mínimo 0", { form: { ...baseForm, questions: withQuestion(block, { required: false, rows: { minRows: 0, maxRows: 3 } }) },
+      actions: [click("Continuar"), formEdit(block)], readyTexts: ["Mínimo", "Máximo", "¿Agregás un ítem?"] }),
+    editRows("El bloque al final", { form: blockAtEnd, actions: goToClosing,
+      readyTexts: ["Tocá «Enviar» para mandar el formulario."] }),
     editRows("Un catálogo del bloque", { actions: [formEdit(product)], readyTexts: ["Se carga varias veces", catalog.name] }),
+    editRows("Tipos de respuesta en el bloque", { actions: [formEdit(quantity), click("Tipo de respuesta Número")],
+      readySelector: listbox, readyTexts: ["Número", "Cálculo"] }),
     editRows("Se carga varias veces", { actions: [formEdit(quantity)], readyTexts: ["Se carga varias veces", name(quantity)] }),
-    editRows("Quitar el bloque", { actions: [click("Quitar Productos")], readyTexts: ["¿Quitar el bloque?"] }),
+    editRows("Cerca del tope de componentes", { form: { ...baseForm, questions: withQuestion(block, { rows: { minRows: 1, maxRows: 10 } }) },
+      responses: [post(formApi + "/publication-checks", { ...check, componentCount: 46 })],
+      actions: [click("Publicar en WhatsApp"), { ...click("Cancelar"), waitFor: "Pasan al bloque" }, formEdit(block)],
+      readyTexts: ["46 de 50 componentes"] }),
+    editRows("Quitar el bloque", { actions: [click("Quitar Productos")], readyTexts: ["¿Quitar el bloque?"],
+      boardActions: scrollBoard('[aria-label="¿Quitar el bloque?"]') }),
   ]],
   "M-FRM-Editor-Lineas": ["bloque", [
-    editRows("El bloque"), editRows("Agregar bloque apagado"), editRows("Editar el bloque", { actions: [formEdit(block)], readyTexts: ["Mínimo", "Máximo"] }),
-    editRows("Así lo ve: el bloque al final", { form: { ...baseForm, questions: questions.filter(({ fieldId }) => fieldId !== remarks) },
-      actions: [click(groupLabel), click("Continuar")], readyTexts: ["Productos · ítem 1"] }),
+    editRows("El bloque"), editRows("Agregar bloque apagado", { actions: [focusReason("Agregar bloque")], readySelector: tooltip,
+      readyTexts: ["Agregar bloque", "Preguntas de cada ítem", "Ya hay un bloque."] }),
+    editRows("Editar el bloque", { actions: [formEdit(block)], readySelector: '[role=dialog][aria-labelledby]',
+      readyTexts: ["Mínimo", "Máximo", "Preguntas de cada ítem", name(product), name(quantity), name(subtotal)] }),
+    editRows("Así lo ve: el bloque al final", { form: blockAtEnd,
+      actions: [click(groupLabel), ...goToClosing], readySelector: dialog, readyTexts: ["Tocá «Enviar» para mandar el formulario."] }),
     editRows("Quitar el bloque", { actions: [click("Quitar Productos")], readyTexts: ["¿Quitar el bloque?"] }),
   ]],
   "FRM-Editor-Calculo": ["calculo", [
     editFormula("La fórmula"),
-    editFormula("Agregar un dato", { form: { ...baseForm, questions: withQuestion(total, { calculation: { tokens: [], decimals: 0 } }) },
+    editFormula("Agregar un dato", { form: blankTotal,
       actions: [picker("Agregar dato")], readyTexts: ["Un número", "Suma del bloque"] }),
     editFormula("La suma de una pregunta del bloque", { readyTexts: ["Suma de Productos · Importe"] }),
-    editFormula("Elegir la moneda", { actions: [picker("Moneda")], readyTexts: ["Peso argentino"] }),
+    editFormula("Elegir la moneda", chooseCurrency),
     editFormula("Un cálculo en el bloque", { fieldId: subtotal, readyTexts: ["Fórmula", "Producto · Precio"] }),
     editFormula("Fórmula incompleta", { form: { ...baseForm, questions: withQuestion(total,
       { calculation: { tokens: [{ kind: "number", value: "3" }, { kind: "op", op: "+" }], decimals: 0 } }) },
@@ -262,34 +379,37 @@ export const boardStates = {
       { calculation: { tokens: [{ kind: "rowSum", fieldId: "borrado" }], decimals: 0 } }) }, readyTexts: ["Dato quitado"] }),
   ]],
   "M-FRM-Editor-Calculo": ["calculo", [
-    editFormula("La fórmula"), editFormula("La suma de una pregunta del bloque", { readyTexts: ["Suma de Productos · Importe"] }),
-    editFormula("Elegir la moneda", { actions: [picker("Moneda")], readyTexts: ["Peso argentino"] }),
+    editFormula("La fórmula"), editFormula("La suma de una pregunta del bloque", { form: blankTotal, actions: openTotalSum,
+      readySelector: listbox, readyTexts: ["Suma de Productos · Importe", "Suma de Productos · Cantidad"] }),
+    editFormula("Elegir la moneda", chooseCurrency),
     editFormula("Un cálculo en el bloque", { fieldId: subtotal, readyTexts: ["Fórmula", "Producto · Precio"] }),
   ]],
   "FRM-Publicar-19": ["publicacion", [
-    publication("Una condición que WhatsApp no puede mostrar", unsupported, ["Problemas"]),
-    publication("Dos que WhatsApp no puede mostrar", { ...unsupported, issues: [...unsupported.issues,
-      { ...unsupported.issues[0], fieldId: amount, reason: "file" }] }, ["Problemas"]),
-    publication("Pasan al bloque", check, ["Pasan al bloque"]),
-    publication("Un bloque sin preguntas", noQuestions, ["Problemas"]),
-    publication("Más de 50 componentes", componentLimit, ["Problemas"]),
-    publication("Un máximo de más de 10", maxOver, ["Avisos"]),
-    publication("Un mínimo de más de 10", minOver, ["Problemas"]),
+    publication("Una condición que WhatsApp no puede mostrar", { ...unsupported, issues: [numberIssue, dateIssue] },
+      ["Problemas", "Observaciones", "WhatsApp no muestra una fecha anterior o posterior a otra"], conditionForm(remarks, [numberCondition, dateCondition])),
+    publication("Dos que WhatsApp no puede mostrar", { ...unsupported, issues: [numberIssue, chainIssue] },
+      ["Problemas", "Observaciones", "Fecha de entrega", "WhatsApp muestra hasta tres condiciones en cadena"], conditionForm(remarks, [numberCondition])),
+    publication("Pasan al bloque", movedCheck, ["Pasan al bloque", "Producto", "Cantidad"]),
+    publication("Un bloque sin preguntas", noQuestions, ["Problemas", "Productos", "Agregá al menos una pregunta al bloque"]),
+    publication("Más de 50 componentes", componentLimit, ["Problemas", "Productos", "50 elementos"]),
+    publication("Un máximo de más de 10", maxOver, ["Avisos", "Productos", "máximo es 20"]),
+    publication("Un mínimo de más de 10", minOver, ["Problemas", "Productos", "mínimo es 15"]),
   ]],
   "FRM-Respuestas-19": ["planilla", [
     planilla("Planilla", { readyTexts: [recordNumber, "3 ítems", "No se mostró"] }),
-    planilla("Filtros", { actions: [click("Filtros")], readySelector: dialog, readyTexts: ["Todas las fechas"] }),
-    planilla("Con filtros", { actions: [...quantityFilter(false), fill("Desde", "2"), press("Cantidad", "tab", "Escape")],
-      readyTexts: ["Cantidad: desde 2 (en algún ítem de Productos)"] }),
-    planilla("Ordenar por abierto", { actions: [openSort], readySelector: dialog, readyTexts: ["Columna"] }),
-    planilla("Ordenado por Total", { actions: [openSort, ...choose("Columna", "Total"), click("Aplicar")], readyTexts: [recordNumber] }),
+    planilla("Filtros", { actions: openProductFilter, readySelector: listbox, readyTexts: [productNames[0]] }),
+    planilla("Con filtros", { actions: filteredExport, readyTexts: exportChips }),
+    planilla("Ordenar por abierto", { actions: [openSort, click("Columna Recibida")], readySelector: listbox, readyTexts: ["Columna", "Total"] }),
+    planilla("Ordenado por Total", { actions: [openSort, ...sortableTotal, press("Columna Total", "button", "Escape")], ...sortedByTotal }),
   ]],
   "M-FRM-Respuestas-19": ["planilla", [
     planilla("Respuestas"),
     planilla("Filtros", { actions: [click("Filtros de respuestas")], readySelector: dialog, readyTexts: ["Todas las fechas"] }),
-    planilla("Filtros: una pregunta del bloque", { actions: quantityFilter(true), readySelector: dialog, readyTexts: ["Desde", "En algún ítem de Productos"] }),
+    planilla("Filtros: una pregunta del bloque", { actions: [openFilters(true), click("Producto Todas")],
+      readySelector: listbox, readyTexts: [productNames[0]] }),
     planilla("Ordenar por", { actions: [openSort], readySelector: dialog, readyTexts: ["Columna"] }),
-    planilla("Ordenar por: columna", { actions: [openSort, picker("Columna")], readyTexts: ["Recibida"] }),
+    planilla("Ordenar por: columna", { actions: [openSort, click("Columna Recibida")], readySelector: listbox, readyTexts: ["Recibida"] }),
+    planilla("Ordenado por Total", { actions: [openSort, ...sortableTotal, click("Listo")], ...sortedByTotal }),
   ]],
   "FRM-Respuesta-19": ["detalle", [
     readRecord("Respuesta", false), readRecord("Un cálculo sin respuesta", false, { selected: withoutAnswers, readyTexts: [noValue] }),
@@ -305,17 +425,19 @@ export const boardStates = {
     readRecord("Actividad", true, { actions: [scroll("Actividad", "heading", "start")], readyTexts: ["Actividad"] }),
   ]],
   "FRM-Respuestas-Exportar-19": ["exportacion", [
-    exportCases("Exportar"), exportCases("Una por respuesta", exportOption("Filas", "Una por respuesta")),
-    exportCases("Filas abierta", [picker("Filas")], ["Una por ítem de Productos", "Una por respuesta"]),
-    exportCases("Columnas abierta", [picker("Columnas")], ["Todas las preguntas"]),
+    exportCases("Exportar"), exportCases("Una por respuesta", [openExportRows, click("Una por respuesta", "option")], ["Una por respuesta"]),
+    exportCases("Filas abierta", [openExportRows], ["Una por ítem de Productos", "Una por respuesta"]),
+    exportCases("Columnas abierta", [click("Columnas Todas las preguntas")], ["Todas las preguntas"]),
     exportCases("Más de 100.000 filas", [click("Exportar a Excel", "button", { role: "dialog", name: "Exportar respuestas a Excel" })],
       ["El Excel tendría más de 100.000 filas"], true),
   ]],
   "FRM-Tablero-19": ["tablero", [
-    dashboardCase("Por día"), dashboardCase("Sin respuestas", { board: emptyDashboard, readyTexts: ["Todavía no hay respuestas"] }),
+    dashboardCase("Por día"), dashboardCase("Una tarjeta: menú", openDashboardMenu),
+    dashboardCase("Sin respuestas", { board: emptyDashboard, readyTexts: ["Todavía no hay respuestas"] }),
   ]],
   "M-FRM-Tablero-19": ["tablero", [
-    dashboardCase("Por día"), dashboardCase("Sin respuestas", { board: emptyDashboard, readyTexts: ["Todavía no hay respuestas"] }),
+    dashboardCase("Por día"), dashboardCase("Una tarjeta: menú", openDashboardMenu),
+    dashboardCase("Sin respuestas", { board: emptyDashboard, readyTexts: ["Todavía no hay respuestas"] }),
   ]],
   "WA-Chats-Respuesta-19": ["chat", [chatCase("Con ítems y el total", false), chatCase("Una pregunta que no se mostró", true)]],
   "M-WA-Conversacion-Respuesta-19": ["chat", [chatCase("Con ítems y el total", false), chatCase("Una pregunta que no se mostró", true)]],
@@ -327,7 +449,7 @@ export function buildGallery() {
     for (const view of states) {
       const scenario = galleryCase(group, board, view.name,
         galleryApp("visual-owner", view.path, [...shell, ...view.responses], { now, actions: view.actions,
-          readyTexts: view.readyTexts, readySelector: view.readySelector }));
+          readyTexts: view.readyTexts, readySelector: view.readySelector }), { boardActions: view.boardActions });
       cases.push(scenario);
       if ((board === "M-FRM-Respuesta-19" && view.name === "Respuesta")
         || (board === "M-WA-Conversacion-Respuesta-19" && view.name === "Con ítems y el total")) cases.push(at320(scenario));
