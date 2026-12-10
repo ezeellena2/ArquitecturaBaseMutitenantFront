@@ -268,6 +268,7 @@ const recordExportTimedOut = "Forms.RecordExport.TimedOut";
  * presupuesto de 30 s, con el texto del back («No pudimos armar el archivo. Probá de nuevo.»), y no el «Algo salió mal» de
  * cualquier 5xx. Lo demás, con el texto común: `Busy`, `TooMany` y `TooManyAtOnce` traen el suyo en el `detail`. */
 export function recordExportErrorMessage(error: unknown, t: TFunction): string {
+  if (error instanceof ApiError && error.code === "Forms.RecordExport.TooManyRows") return t("forms:records.export.tooManyRows");
   if (error instanceof ApiError && error.code === recordExportTimedOut && error.detail) return error.detail;
   return apiErrorMessage(error, t);
 }

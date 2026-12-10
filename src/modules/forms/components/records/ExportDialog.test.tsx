@@ -167,6 +167,46 @@ async function openExport(user: ReturnType<typeof mountForms>["user"]) {
 }
 
 describe("Exportar respuestas a Excel (E15 · F7)", () => {
+  it("propone una fila por ítem, muestra el ámbito del filtro y conserva el diálogo ante TooManyRows", async () => {
+    const block = "00000000-0000-4000-8000-000000000950";
+    const status = "00000000-0000-4000-8000-000000000951";
+    const damaged = "00000000-0000-4000-8000-000000000952";
+    server.use(
+      http.get(`/api/organization/forms/${formId}/records/columns`, () => HttpResponse.json({
+        ...columnsResponse,
+        columns: [...columnsResponse.columns, {
+          key: `field:${block}`, fieldId: block, label: "Productos", type: "Rows", retired: false, sortable: false,
+          questions: [{ key: `field:${status}`, fieldId: status, label: "Estado", type: "Choice", retired: false, sortable: false }],
+        }],
+      } satisfies FormRecordColumnsResponse)),
+      http.post(`/api/organization/forms/${formId}/records/facets`, () => HttpResponse.json({
+        total, dimensions: [{ key: `field:${status}`, hasMore: false, options: [{ value: damaged, label: "Dañado", count: 2, retired: false }] }],
+      })),
+    );
+    const calls = serveExport((call) => call.body.rowsPer === "item"
+      ? problem(409, "Forms.RecordExport.TooManyRows", "Tope de la planilla") : excel("Pedido.xlsx"));
+    const { user } = mountForms(exporter, pagePath);
+    await user.click(await screen.findByRole("button", { name: "Filtros" }));
+    const filterDialog = await screen.findByRole("dialog", { name: "Filtros" });
+    await user.click(within(filterDialog).getByRole("tab", { name: "Estado" }));
+    await user.click(within(filterDialog).getByRole("button", { name: "Estado Todas" }));
+    await user.click(await screen.findByRole("option", { name: "Dañado" }));
+    await user.keyboard("{Escape}");
+    if (screen.queryByRole("dialog", { name: "Filtros" })) await user.keyboard("{Escape}");
+    const dialog = await openExport(user);
+    expect(within(dialog).getByText("Estado: Dañado (en algún ítem de Productos)")).toBeVisible();
+    expect(within(dialog).getByRole("button", { name: "Filas Una por ítem de Productos" })).toBeVisible();
+    await user.click(within(dialog).getByRole("button", { name: "Exportar a Excel" }));
+    await waitFor(() => expect(toastMocks.error).toHaveBeenCalledWith(
+      "El Excel tendría más de 100.000 filas, una por ítem. Acotá los filtros o sacá el bloque de las columnas.",
+    ));
+    await user.click(within(dialog).getByRole("button", { name: pickerName("Filas") }));
+    await user.click(await screen.findByRole("option", { name: "Una por respuesta" }));
+    await user.click(within(dialog).getByRole("button", { name: "Exportar a Excel" }));
+    await waitFor(() => expect(calls.map((call) => call.body.rowsPer)).toEqual(["item", "record"]));
+    expect(calls[1]?.body.filters?.conditions).toEqual([{ fieldId: status, operator: "in", values: [damaged] }]);
+  });
+
   it("explica en la ayuda de Archivo que el Excel incluye cantidad y nombres sin los archivos", async () => {
     server.use(http.get(`/api/organization/forms/${formId}/records/columns`, () => HttpResponse.json({
       ...columnsResponse,

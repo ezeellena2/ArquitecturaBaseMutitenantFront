@@ -223,6 +223,8 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
   // «Solo las visibles» sigue a «Columnas»: las fijas que se ocultan y las preguntas que se ven (precisión 1).
   const columnChoices = formRecordColumnChoices(dynamicColumns, t);
   const exportVisibleKeys = columnChoices.filter((choice) => isColumnVisible(choice, view.columnDiff)).map((choice) => choice.id);
+  const rowsBlock = dynamicColumns.find((column) => column.type === "Rows" && !column.retired)
+    ?? dynamicColumns.find((column) => column.type === "Rows");
 
   const recordsContent = (
     <FormRecordsSheet
@@ -245,6 +247,7 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
           visibleKeys={exportVisibleKeys}
           hasHiddenColumns={exportVisibleKeys.length < columnChoices.length}
           fileColumnKeys={dynamicColumns.filter((column) => isFileQuestion(column.type)).map((column) => column.key)}
+          rowsBlock={rowsBlock}
           returnFocusTo={exportOpener.returnFocusTo}
           onClose={() => setExportOpener(null)}
         />

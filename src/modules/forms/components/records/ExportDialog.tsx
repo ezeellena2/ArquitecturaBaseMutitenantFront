@@ -26,6 +26,7 @@ const maxExportRecords = 10_000;
 const recordExportTooMany = "Forms.RecordExport.TooMany";
 
 type ExportColumns = "All" | "Visible";
+type ExportRows = NonNullable<ExportFormRecordsRequest["rowsPer"]>;
 
 export interface ExportDialogProps {
   readonly formId: string;
@@ -42,6 +43,7 @@ export interface ExportDialogProps {
   readonly visibleKeys: readonly string[];
   readonly hasHiddenColumns: boolean;
   readonly fileColumnKeys?: readonly string[];
+  readonly rowsBlock?: { readonly key: string; readonly label: string };
   /** A quién vuelve el foco si lo que abrió el diálogo se fue: el ⋮ de la banda en el teléfono. */
   readonly returnFocusTo?: HTMLElement | null;
   readonly onClose: () => void;
@@ -63,6 +65,7 @@ export function ExportDialog({
   visibleKeys,
   hasHiddenColumns,
   fileColumnKeys = [],
+  rowsBlock,
   returnFocusTo,
   onClose,
 }: ExportDialogProps) {
@@ -73,10 +76,12 @@ export function ExportDialog({
   const restoreFocus = useRestoreFocusOnClose(true, returnFocusTo ?? null);
   const limit = useRetryAfterCountdown();
   const [selection, setSelection] = useState<ExportColumns>("All");
+  const [rowsPer, setRowsPer] = useState<ExportRows>("item");
 
   const fileName = `${formName}-${format.getCurrentDate()}.xlsx`;
   // En el teléfono no hay «Columnas»: exporta todas las preguntas.
   const columns: ExportColumns = phone ? "All" : selection;
+  const includedBlock = rowsBlock && (columns === "All" || visibleKeys.includes(rowsBlock.key)) ? rowsBlock : undefined;
 
   // El diálogo dice todos sus errores: el de `TimedOut` es un 503 con su texto, no «Algo salió mal».
   const download = useBlobDownload((body: ExportFormRecordsRequest, signal) => exportFormRecords(formId, body, fileName, signal));
@@ -87,6 +92,7 @@ export function ExportDialog({
       ...request,
       columns,
       ...(columns === "Visible" ? { visibleKeys: [...visibleKeys] } : {}),
+      ...(includedBlock ? { rowsPer } : {}),
     };
     download.start(body, {
       onSaved: (savedName) => {
@@ -141,6 +147,16 @@ export function ExportDialog({
     </span> : fileLabel,
     value: fileName,
   };
+  const rowsField = includedBlock ? (
+    <FormField label={t("forms:records.export.rows")}>
+      <Picker value={rowsPer} disabled={exporting}
+        options={[
+          { value: "item", label: t("forms:records.export.onePerItem", { block: includedBlock.label }) },
+          { value: "record", label: t("forms:records.export.onePerRecord") },
+        ]}
+        onChange={(next) => setRowsPer(next === "record" ? "record" : "item")} />
+    </FormField>
+  ) : null;
 
   return (
     <Dialog
@@ -154,12 +170,12 @@ export function ExportDialog({
           <DialogTitle>{t("forms:records.export.title")}</DialogTitle>
         </DialogHeader>
         <DialogBody>
-          {phone ? (
+          {phone && !rowsField ? (
             <DetailGrid phone items={[...whatItems, fileItem]} />
           ) : (
             <>
-              <DetailGrid items={whatItems} />
-              <FormField label={t("forms:records.export.columns")} help={t("forms:records.export.columnsHelp")}>
+              <DetailGrid phone={phone} items={whatItems} />
+              {phone ? null : <FormField label={t("forms:records.export.columns")} help={t("forms:records.export.columnsHelp")}>
                 <Picker
                   value={selection}
                   onChange={(next) => setSelection(next === "Visible" ? "Visible" : "All")}
@@ -174,8 +190,9 @@ export function ExportDialog({
                     },
                   ]}
                 />
-              </FormField>
-              <DetailGrid items={[fileItem]} />
+              </FormField>}
+              {rowsField}
+              <DetailGrid phone={phone} items={[fileItem]} />
             </>
           )}
         </DialogBody>
