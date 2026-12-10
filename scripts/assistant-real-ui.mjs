@@ -67,7 +67,7 @@ export async function assistantLogin(page, env, base, email, access) {
 }
 
 /** Usa la instancia httpClient de la app: bearer y cultura permanecen en memoria. */
-export async function assistantApi(page, { route, method = "GET", body, key, file, stream = false, disconnect = false }) {
+export async function assistantApi(page, { route, method = "GET", body, key, file, stream = false, disconnect = false, validationFields = false }) {
   return page.evaluate(async (request) => {
     const { api } = await import("/src/shared/api/httpClient.ts");
     const controller = new AbortController();
@@ -101,9 +101,10 @@ export async function assistantApi(page, { route, method = "GET", body, key, fil
       return { status: response.status, contentType, body: contentType === "application/json" ? await response.json() : undefined,
         bytes: contentType === "application/json" || response.status === 204 ? undefined : Array.from(new Uint8Array(await response.arrayBuffer())) };
     } catch (error) {
-      return { status: error.status ?? 0, code: error.code ?? "Assistant.E2E.Transport" };
+      return { status: error.status ?? 0, code: error.code ?? "Assistant.E2E.Transport",
+        ...(request.validationFields ? { fields: Object.keys(error.errors ?? {}) } : {}) };
     }
-  }, { route, method, body, key, file, stream, disconnect });
+  }, { route, method, body, key, file, stream, disconnect, validationFields });
 }
 
 async function readConversation(page, root, id) {

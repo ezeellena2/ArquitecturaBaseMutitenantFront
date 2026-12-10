@@ -23,6 +23,7 @@ export const products = Object.freeze([
 ]);
 const priceName = "Precio";
 const previewTitle = "Así lo ve quien lo recibe";
+const money = (value) => value?.kind === "money" ? { amount: value.amount, currency: value.currency } : null;
 const visibleFirst = (locator) => locator.filter({ visible: true }).first();
 const def = (n, action, title, expected, controlled = false) => Object.freeze({
   id: "E19-0" + n, recorrido: journey, action, title, expected, controlled,
@@ -87,9 +88,12 @@ export function orderReply(questions, { offered = [], quantities = [], minimum =
 }
 
 async function readApi(page, route, options = {}) {
-  const result = await assistantApi(page, { route, ...options });
+  const { method = "GET" } = options;
+  const result = await assistantApi(page, { route, ...options, validationFields: true });
+  const path = route.replace(/\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b/giu, "{id}");
+  const fields = result.fields?.length ? " · campos: " + result.fields.join(", ") : "";
   assert.equal(result.status, options.method === "POST" && options.key ? 201 : 200,
-    options.method + " " + route + " devolvió " + result.status + (result.code ? " · " + result.code : ""));
+    method + " " + path + " devolvió " + result.status + (result.code ? " · " + result.code : "") + fields);
   return result.body;
 }
 
@@ -108,7 +112,7 @@ async function seedCatalog(page) {
   const items = products.map((product) => {
     const saved = listed.items.find((item) => item.code === product.code);
     assert.ok(saved, "La opción de catálogo está guardada.");
-    return { itemId: saved.id, code: product.code, text: product.name, isActive: true, fields: { [price.key]: product.price } };
+    return { itemId: saved.id, code: product.code, text: product.name, isActive: true, fields: { [price.id]: product.price } };
   });
   await readApi(page, catalogsApi + "/" + catalog.id, {
     method: "PUT", body: { name, isActive: true, version: catalog.version, items },
@@ -160,13 +164,13 @@ export function condicionesCalculosLineasSteps(ctx, {
     const number = recordNumber(form.prefix, state.numbers.filter((saved) => saved.startsWith(form.prefix + "-")).length + 1);
     await chatLog(page).getByText("Guardada como " + number, { exact: true }).first().waitFor();
     const saved = await savedForm(page, state.conversationId, number);
+    const lines = saved.byLabel[order.block];
+    assert.equal(lines?.type, "Rows");
     if (items.length) {
-      const lines = saved.values.find((value) => value.type === "Rows");
-      assert.equal(lines?.label, order.block);
       assert.equal(lines.value.length, items.length);
       for (const [offset, product] of items.entries()) assert.ok(lines.value[offset]?.startsWith(product.name));
       assert.equal(saved.values.find((value) => value.label === order.total)?.type, "Calculation");
-    } else assert.ok(!saved.values?.some((value) => value.type === "Rows"), "No hay bloque de ítems cuando la respuesta fue No.");
+    } else assert.equal(lines.value ?? null, null, "El bloque queda sin respuesta al elegir No en el mínimo cero.");
     state.numbers.push(number);
     return { number, saved };
   };
@@ -211,7 +215,7 @@ export function condicionesCalculosLineasSteps(ctx, {
       await view.getByText(order.remarks, { exact: false }).first().waitFor();
       if (phone) await page.keyboard.press("Escape");
       await edit(page, order.block);
-      const editor = phone ? page.getByRole("dialog", { name: "Editar pregunta", exact: true }) : page;
+      const editor = phone ? page.getByRole("dialog", { name: order.block, exact: true }) : page;
       const items = editor.getByRole("group", { name: "Ítems", exact: true });
       await items.waitFor();
       assert.equal(await items.getByRole("textbox", { name: "Mínimo" }).inputValue(), "1");
@@ -252,6 +256,8 @@ export function condicionesCalculosLineasSteps(ctx, {
       const { search } = await openRecords(page, base, state.form);
       const first = rowsByNumber(search.body)[state.numbers[0]];
       const questions = questionsByLabel(await formDetail(page, state.form.id));
+      state.record = { id: first.id, submittedAtUtc: first.submittedAtUtc, questions,
+        sheetTotal: money(first.values[questions[order.total].fieldId]) };
       assert.equal(first.values[questions[order.amount].fieldId].kind, "hidden");
       assert.equal(first.values[questions[order.block].fieldId].count, 3);
       await expectRows(page, [state.numbers[0]], { phone });
@@ -261,6 +267,16 @@ export function condicionesCalculosLineasSteps(ctx, {
     },
     detalle: async () => {
       const { scope } = await openRecord(page, state.numbers[0], { phone, full: true });
+      const detail = await readApi(page, `${formsApi}/${state.form.id}/records/${state.record.id}`);
+      const { questions } = state.record;
+      state.record.detailTotal = money(detail.values[questions[order.total].fieldId]);
+      state.record.items = detail.values[questions[order.block].fieldId].rows.map(({ position, values }) => ({
+        position,
+        quantity: values[questions[order.quantity].fieldId]?.number ?? null,
+        price: values[questions[order.product].fieldId]?.choices?.[0]?.fields
+          ?.find(({ name }) => name === priceName)?.value ?? null,
+        subtotal: money(values[questions[order.subtotal].fieldId]),
+      }));
       await visibleFirst(scope.getByText(order.block, { exact: true })).waitFor();
       for (const { name } of products) await visibleFirst(scope.getByText(name, { exact: false })).waitFor();
       await visibleFirst(scope.getByText(order.total, { exact: true })).waitFor();
@@ -269,11 +285,31 @@ export function condicionesCalculosLineasSteps(ctx, {
     },
     tablero: async () => {
       await openRecords(page, base, state.form);
-      const data = await openDashboard(page, state.form);
+      const dashboardPath = `${formsApi}/${state.form.id}/records/dashboard`;
+      const [request, data] = await Promise.all([
+        page.waitForRequest((pending) => pending.method() === "POST" && new URL(pending.url()).pathname === dashboardPath),
+        openDashboard(page, state.form),
+      ]);
       const total = data.numbers.find(({ label }) => label === order.total);
-      assert.equal(total?.currency, "ARS");
-      assert.equal(Number(total.sum), 110);
+      const { submittedAtUtc, sheetTotal, detailTotal, items } = state.record;
+      const bucketsTotal = total?.buckets.reduce((sum, bucket) => sum + Number(bucket.total), 0);
+      const diagnostic = JSON.stringify({
+        submittedAtUtc,
+        sheetTotal,
+        detailTotal,
+        items,
+        period: data.period,
+        received: request.postDataJSON()?.filters?.received ?? null,
+        receivedDays: data.buckets.filter(({ count }) => count > 0),
+        dashboard: { total: data.total, sum: total?.sum, currency: total?.currency, bucketsTotal },
+      });
+      const expected = { amount: 110, currency: "ARS" };
+      assert.deepEqual({
+        sheet: sheetTotal, detail: detailTotal, dashboard: { amount: Number(total?.sum), currency: total?.currency },
+      }, { sheet: expected, detail: expected, dashboard: expected }, diagnostic);
+      assert.equal(bucketsTotal, expected.amount, diagnostic);
       await visibleFirst(page.getByRole("group", { name: order.total, exact: true })).waitFor();
+      await visibleFirst(page.getByRole("region", { name: order.total + ", por día", exact: true })).waitFor();
       return "El tablero suma los tres importes en ARS y presenta el gráfico por período.";
     },
   };
