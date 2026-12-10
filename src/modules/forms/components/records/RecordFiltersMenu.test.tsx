@@ -181,6 +181,47 @@ beforeEach(() => {
 });
 
 describe("RecordFiltersMenu y chips de respuestas (E15 · F4)", () => {
+  it("agrupa las preguntas del bloque, filtra dos de un mismo ítem y nombra su ámbito en cada chip", async () => {
+    const blockId = "00000000-0000-4000-8000-000000000720";
+    const quantityId = "00000000-0000-4000-8000-000000000721";
+    const supplier = { ...columnsResponse.columns[0]!, label: "Producto" };
+    const searches: SearchFormRecordsRequest[] = [];
+    server.use(
+      http.get(`/api/organization/forms/${formId}/records/columns`, () => HttpResponse.json({
+        ...columnsResponse,
+        columns: [{ key: `field:${blockId}`, fieldId: blockId, label: "Productos", type: "Rows", retired: false, sortable: false,
+          questions: [supplier, { key: `field:${quantityId}`, fieldId: quantityId, label: "Cantidad", type: "Calculation", retired: false, sortable: false }] }],
+      } satisfies FormRecordColumnsResponse)),
+      http.post(`/api/organization/forms/${formId}/records/facets`, () => HttpResponse.json({
+        total: 24,
+        dimensions: [{ key: `field:${fieldSupplier}`, hasMore: false, options: [{ value: "caño", label: "Caño", count: 2, retired: false }] }],
+      } satisfies FormRecordFacetsResponse)),
+      http.post(`/api/organization/forms/${formId}/records/search`, async ({ request }) => {
+        searches.push((await request.json()) as SearchFormRecordsRequest);
+        return HttpResponse.json(sampleRows);
+      }),
+    );
+    const { user, router } = mountForms(formsMember(["forms.read", "formrecords.read"]), `/org/formularios/${formId}/respuestas`);
+    await screen.findByRole("link", { name: "VIS-000130" });
+    await user.click(screen.getByRole("button", { name: "Filtros" }));
+    const dialog = await screen.findByRole("dialog", { name: "Filtros" });
+    expect(within(dialog).getByText("Productos")).toBeVisible();
+    expect(within(dialog).queryByRole("tab", { name: "Productos" })).not.toBeInTheDocument();
+    await user.click(within(dialog).getByRole("tab", { name: "Producto" }));
+    await user.click(within(dialog).getByRole("button", { name: "Producto Todas" }));
+    await user.click(await screen.findByRole("option", { name: "Caño" }));
+    await user.click(within(dialog).getByRole("tab", { name: "Cantidad" }));
+    await user.type(within(dialog).getByLabelText("Desde"), "10");
+    await waitFor(() => expect(searches.at(-1)?.filters?.conditions).toEqual([
+      { fieldId: fieldSupplier, operator: "in", values: ["caño"] },
+      { fieldId: quantityId, operator: "gte", values: ["10"] },
+    ]));
+    await user.keyboard("{Escape}");
+    expect(screen.getByText("Producto: Caño (en algún ítem de Productos)")).toBeVisible();
+    expect(screen.getByText("Cantidad: desde 10 (en algún ítem de Productos)")).toBeVisible();
+    expect(router.state.location.search).toBe("");
+  });
+
   it("despliega «Filtros» en dos columnas (sin subcolumnas selladas), aplica cada cambio enseguida volviendo a página 1 y conserva orden/columnas al limpiar todo", async () => {
     const searches: SearchFormRecordsRequest[] = [];
     server.use(

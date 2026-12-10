@@ -69,8 +69,12 @@ export function FormRecordsSheet({ formId, scopeKey, view, data, columnChoices, 
     t,
   });
   const sortColumns = formRecordSortColumns({ tableColumns, columns: dynamicColumns, sort: view.sort, t });
-  const firstQuestion = visibleRecordQuestionColumns(dynamicColumns, view.columnDiff)
-    .find((col) => !col.catalogField && !col.retired && !isFileQuestion(col.type));
+  const visibleQuestions = visibleRecordQuestionColumns(dynamicColumns, view.columnDiff)
+    .filter((col) => !col.catalogField && !col.retired && !isFileQuestion(col.type));
+  const hasLogicColumns = dynamicColumns.some((column) => column.type === "Rows" || column.type === "Calculation");
+  const phoneQuestions = hasLogicColumns
+    ? visibleQuestions.filter((column) => column.type !== "LongText")
+    : visibleQuestions.slice(0, 1);
 
   const searchOnlyActive = view.search.trim().length > 0 && !view.hasActiveNonSearchFilters;
   const emptyTitle = emptyForm
@@ -112,7 +116,7 @@ export function FormRecordsSheet({ formId, scopeKey, view, data, columnChoices, 
       <Surface className="overflow-hidden" phoneFlush>
         <DataTable
           columns={tableColumns}
-          mobileRow={(row) => formRecordPhoneRow(row, { formId, currentSearch: location.search, firstQuestion, format, t })}
+          mobileRow={(row) => formRecordPhoneRow(row, { formId, currentSearch: location.search, questions: phoneQuestions, format, t })}
           rows={rows}
           rowKey={(row) => row.id}
           openRowKey={view.quickViewRecordId}

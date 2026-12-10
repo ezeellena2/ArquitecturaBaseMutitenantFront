@@ -200,13 +200,15 @@ export function createFormatters({ referenceData, culture, timeZone, now, transl
   }
 
   function formatInteger(value: number): string { return number(value, 0, 0); }
+  const decimalTextPattern = /^([+-]?)(\d+)(?:\.(\d+))?$/;
+
   /**
    * Un decimal canónico del contrato («-2500.5», hasta 18 dígitos) con los separadores de la cultura, sin pasar por `Number`,
    * que perdería dígitos (C6 de la E12): la fracción queda como llega. `grouped: false`, sin miles, para escribirlo en un campo
    * y volver a leerlo igual. Lo que no es canónico se ve tal cual.
    */
   function formatDecimalText(value: string, grouped = true): string {
-    const match = /^([+-]?)(\d+)(?:\.(\d+))?$/.exec(value);
+    const match = decimalTextPattern.exec(value);
     if (!match) return value;
     const [, sign, integer, fraction] = match;
     const digits = grouped ? integer.replace(/\B(?=(\d{3})+(?!\d))/g, profile.groupSeparator) : integer;
@@ -219,6 +221,19 @@ export function createFormatters({ referenceData, culture, timeZone, now, transl
   }
 
   function formatMoney(value: MoneyValue): string { return money(value, false); }
+
+  /** Un importe decimal que llega como texto con su escala sellada, como los totales de Formularios. */
+  function formatMoneyDecimalText(value: string, currency: string, decimals: number): string {
+    const match = decimalTextPattern.exec(value);
+    if (!match) return value;
+    const [, sign, integer, givenFraction = ""] = match;
+    const fraction = givenFraction.padEnd(decimals, "0");
+    const amount = formatDecimalText(fraction ? `${integer}.${fraction}` : integer);
+    const { displaySymbol } = findRow(referenceData.currencies, currency, (item) => item.code);
+    const negative = sign === "-" && /[1-9]/.test(`${integer}${fraction}`);
+    return displayMoneyAmount(amount, displaySymbol, negative);
+  }
+
   /** Una tarifa técnica (ADR 0051, hasta seis decimales): el símbolo de la moneda y los decimales que hagan falta, de sus
    *  unidades menores a seis, sin redondear: «US$ 0,01», «US$ 0,125», «US$ 0,000375». */
   function formatTariff(value: MoneyValue): string { return money(value, true); }
@@ -235,13 +250,15 @@ export function createFormatters({ referenceData, culture, timeZone, now, transl
     const minimum = tariff ? Math.min(currency.minorUnits, tariffDigits) : currency.minorUnits;
     const maximum = tariff ? tariffDigits : currency.minorUnits;
     const amount = number(Math.abs(value.amount), minimum, maximum);
-    const symbol = currency.displaySymbol;
+    return displayMoneyAmount(amount, currency.displaySymbol, value.amount < 0 && roundedForDisplay(Math.abs(value.amount), maximum) !== 0);
+  }
+
+  function displayMoneyAmount(amount: string, symbol: string, negative: boolean): string {
     const pattern = /\p{L}$/u.test(symbol) && profile.currencyPattern.includes("{symbol}{number}")
       ? profile.currencyPattern.replace("{symbol}{number}", "{symbol} {number}")
       : profile.currencyPattern;
     const positive = pattern.replace("{symbol}", symbol).replace("{number}", amount);
-    return value.amount < 0 && roundedForDisplay(Math.abs(value.amount), maximum) !== 0
-      ? `-${positive}` : positive;
+    return negative ? `-${positive}` : positive;
   }
 
   function formatCompact(value: number): string {
@@ -373,7 +390,7 @@ export function createFormatters({ referenceData, culture, timeZone, now, transl
   return {
     formatMonth, formatWeek, getMonthOptions, getAdjacentMonthYear, getCurrentMonth, getCurrentDate,
     formatDate, formatDateTime, formatTime, formatDateRange,
-    formatInteger, formatDecimalText, formatDecimal, formatQuantity, formatPercent, formatMoney, formatTariff, formatTariffAmount, formatCompact,
+    formatInteger, formatDecimalText, formatDecimal, formatQuantity, formatPercent, formatMoney, formatMoneyDecimalText, formatTariff, formatTariffAmount, formatCompact,
     formatFileSize, formatDuration, formatPhone, formatTimeZone, formatTimeZoneOffset, formatCulture, formatTaxId,
     formatEmail, formatEnum, formatBoolean, formatEmpty, formatText,
   };

@@ -59,6 +59,7 @@ import {
   type DashboardCard,
   type DashboardSettings,
 } from "../../lib/dashboard";
+import { compareCanonicalDecimals } from "../../lib/recordFilters";
 import { formatQuestionNumber, formatRespondentName } from "../../lib/values";
 
 const periods: readonly FormDashboardPeriod[] = ["Day", "Week", "Month"];
@@ -106,6 +107,12 @@ function cardSubtitle(card: DashboardCard, counted: FormDashboardNumberCardRespo
   }
 }
 
+function formatDashboardNumber(format: FormatState, value: string, number: FormDashboardNumberCardResponse): string {
+  return number.currency
+    ? format.formatMoneyDecimalText(value, number.currency, number.decimals)
+    : formatQuestionNumber(format, value, number.decimals);
+}
+
 /**
  * El ancho de un gráfico, medido con `ResizeObserver`, y el tamaño de la letra de la página: con ellos se sabe cuántas
  * fechas entran en el eje sin pisarse y si cada barra tiene lugar para su número. Sin medida (jsdom), `null`.
@@ -129,6 +136,7 @@ function useChartBox(ref: RefObject<HTMLElement | null>): { readonly width: numb
 interface ChartBar {
   readonly start: string;
   readonly value: number;
+  readonly decimal?: string;
   /** Lo que dice el cartel después del período: «1 respuesta» o «125.500,00». */
   readonly detail: string;
   /** La cifra arriba de la barra, si tiene lugar: la cantidad, o el total compacto en las más altas. */
@@ -281,7 +289,7 @@ function BreakdownBars({ rows, counted }: { rows: readonly BreakdownRow[]; count
           <span data-slot="dashboard-breakdown-figure" className="text-right text-[var(--t2)] tabular-nums">
             <span className="whitespace-nowrap">
               {counted
-                ? row.sum !== null ? formatQuestionNumber(format, row.sum, counted.decimals) : <EmptyValue />
+                ? row.sum !== null ? formatDashboardNumber(format, row.sum, counted) : <EmptyValue />
                 : <NumberText value={row.count} />}
             </span>
             {row.share != null ? <>{" · "}<span className="whitespace-nowrap"><PercentText value={row.share} /></span></> : null}
@@ -321,9 +329,10 @@ function BreakdownTable({ rows, counted, person }: {
       width: counted ? "9rem" : "7rem",
       className: "text-right tabular-nums",
       cell: (row) => counted
-        ? row.sum !== null ? formatQuestionNumber(format, row.sum, counted.decimals) : <EmptyValue />
+        ? row.sum !== null ? formatDashboardNumber(format, row.sum, counted) : <EmptyValue />
         : <NumberText value={row.count} />,
-      sortValue: (row) => (counted ? (row.sum !== null ? Number(row.sum) : null) : row.count),
+      sortValue: (row) => counted ? row.sum : row.count,
+      compareSortText: compareCanonicalDecimals,
     },
     // A 6rem, «100,00%» entra en un renglón con el margen de la última columna; a 4.5rem se partía por la coma.
     { id: "share", header: t("forms:dashboard.table.share"), type: "percent", mobile: "status", sortable: true, width: "6rem", value: (row) => row.share },
@@ -362,7 +371,8 @@ function PeriodTable({ period, bars, valueHeader }: { period: FormDashboardPerio
       width: "9rem",
       className: "text-right tabular-nums",
       cell: (bar) => bar.detail,
-      sortValue: (bar) => bar.value,
+      sortValue: (bar) => bar.decimal ?? bar.value,
+      compareSortText: compareCanonicalDecimals,
     },
   ];
   return (
@@ -377,8 +387,6 @@ function DashboardKpis({ data }: { data: FormDashboardResponse }) {
   const { t } = useTranslation("forms");
   const format = useFormat();
   const { phone } = useAppChrome();
-  const figure = (value: string | null | undefined, decimals: number) =>
-    value != null ? formatQuestionNumber(format, value, decimals) : <EmptyValue />;
   return (
     <div data-slot="dashboard-kpis" className={phone ? "grid grid-cols-1 gap-2.5" : "flex flex-wrap gap-4"}>
       <Surface data-slot="dashboard-kpi" className={cn("flex flex-col gap-1 px-4 py-3.5", !phone && "flex-[0_0_12.5rem]")}>
@@ -400,7 +408,7 @@ function DashboardKpis({ data }: { data: FormDashboardResponse }) {
                 className={cn("flex min-w-0 flex-col gap-1", !phone && "px-4 shadow-[inset_1px_0_0_var(--borde)] first:pl-0 first:shadow-none")}>
                 <span className="text-[0.8125rem] text-[var(--t2)]">{t(`forms:dashboard.kpi.${key}`)}</span>
                 <b className="text-[1.625rem] font-bold tracking-[-0.02em] [overflow-wrap:anywhere] text-[var(--t1)] tabular-nums max-md:text-[1.25rem]">
-                  {figure(value, number.decimals)}
+                  {value != null ? formatDashboardNumber(format, value, number) : <EmptyValue />}
                 </b>
               </div>
             ))}
@@ -690,7 +698,13 @@ function DashboardCardView({ card, data, period, settings, table, onToggleTable,
     const bars: ChartBar[] = number
       ? number.buckets.map((bucket) => {
           const value = Number(bucket.total);
-          return { start: bucket.start, value, detail: formatQuestionNumber(format, bucket.total, number.decimals), figure: format.formatCompact(value) };
+          return {
+            start: bucket.start,
+            value,
+            decimal: bucket.total,
+            detail: formatDashboardNumber(format, bucket.total, number),
+            figure: format.formatCompact(value),
+          };
         })
       : data.buckets.map((bucket) => ({
           start: bucket.start,

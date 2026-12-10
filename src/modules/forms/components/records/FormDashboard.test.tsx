@@ -184,6 +184,35 @@ async function cardAction(user: ReturnType<typeof mountForms>["user"], title: st
 }
 
 describe("El tablero de respuestas (E15 · F8)", () => {
+  it("conserva la moneda y todos los dígitos del total de un cálculo", async () => {
+    server.use(http.post(`/api/organization/forms/${formId}/records/dashboard`, () => {
+      const data = dashboard("Day");
+      return HttpResponse.json({
+        ...data,
+        numbers: [{
+          ...data.numbers[0]!,
+          label: "Total del pedido",
+          currency: "ARS",
+          sum: "1234567890123456.78",
+          buckets: [
+            { start: "2026-10-15", total: "1234567890123456.78" },
+            { start: "2026-10-16", total: "1234567890123456.79" },
+          ],
+        }],
+      } satisfies FormDashboardResponse);
+    }));
+    const { user } = mountForms(reader, dashboardPath);
+    const kpi = await screen.findByRole("group", { name: "Total del pedido" });
+    expect(kpi).toHaveTextContent(/Total\$\s*1\.234\.567\.890\.123\.456,78/);
+    const totalCard = card("Total del pedido, por día");
+    expect(within(totalCard).getByRole("listitem", { name: /15\/10\/2026/ })).toHaveAccessibleName(/\$\s*1\.234\.567\.890\.123\.456,78/);
+    await cardAction(user, "Total del pedido, por día", "Ver como tabla");
+    expect(within(totalCard).getByRole("cell", { name: /\$\s*1\.234\.567\.890\.123\.456,78/ })).toBeVisible();
+    await user.click(within(totalCard).getByRole("button", { name: "Total" }));
+    const [, firstRow] = within(totalCard).getAllByRole("row");
+    expect(firstRow).toHaveTextContent("16/10/2026");
+  });
+
   it("arriba dice las respuestas y las cuatro cifras de cada número en un renglón; abajo, una tarjeta por gráfico, con los lunes en el eje", async () => {
     const { container, user } = mountForms(reader, dashboardPath);
     const received = await screen.findByRole("region", { name: "Cuántas llegaron, por día" });

@@ -12,6 +12,7 @@ import {
   buildFormRecordFilters,
   buildPublicSearch,
   defaultRecordSort,
+  isActiveRecordCondition,
   maxRecordConditions,
   maxRecordSearchLength,
   parseColumnsParam,
@@ -231,7 +232,7 @@ export function useFormRecordViewState(scopeKey: string, formId: string) {
     ) => {
       writeEntry(scopeKey, formId, (prev) => {
         const others = prev.conditions.filter((item) => item.fieldId !== fieldId);
-        const valid = nextForField.filter((item) => Boolean(item.operator && item.values && item.values.length > 0));
+        const valid = nextForField.filter(isActiveRecordCondition);
         return {
           ...prev,
           conditions: [...others, ...valid].slice(0, maxRecordConditions),

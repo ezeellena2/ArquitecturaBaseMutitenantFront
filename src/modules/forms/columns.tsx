@@ -22,7 +22,7 @@ import type {
 import { CatalogStatusText, SourceText, ValueTypeText } from "./components/catalog/CatalogCells";
 import { FormWhatsAppStatus } from "./components/FormWhatsAppStatus";
 import { RecordPhotos } from "./components/records/RecordFiles";
-import { quickViewHref, recordFullHref, recordLinkState } from "./lib/recordFilters";
+import { isRecordColumnSortable, quickViewHref, recordFullHref, recordLinkState } from "./lib/recordFilters";
 import {
   columnHeaderLabel,
   columnSortKind,
@@ -31,7 +31,6 @@ import {
   formatCustomerCell,
   formatRecordCell,
   formatRespondentCell,
-  isFileQuestion,
 } from "./lib/values";
 import { catalogsPath, formRecordQuickViewPath, formRecordsPath, formsPath } from "./registration";
 
@@ -395,12 +394,12 @@ export function createFormRecordColumns(input: {
       type: "custom",
       minWidth: col.type === "LongText"
         ? "14rem"
-        : col.type === "Number" || col.type === "Date" || col.type === "YesNo"
+        : col.type === "Number" || col.type === "Calculation" || col.type === "Date" || col.type === "YesNo"
           ? "8rem"
           : "10rem",
-      sortable: col.sortable && !isFileQuestion(col.type),
+      sortable: isRecordColumnSortable(col),
       sortAs: columnSortKind(col),
-      className: col.type === "Number" && !col.catalogField ? "text-right tabular-nums" : undefined,
+      className: !col.catalogField && (col.type === "Number" || col.type === "Calculation") ? "text-right tabular-nums" : undefined,
       cell: (row) => {
         const value = row.values[col.fieldId];
         const text = formatRecordCell(row, col, format, t);
@@ -435,7 +434,7 @@ export function formRecordSortColumns(input: {
       : []),
     { id: "channel", header: t("forms:records.columns.channel"), type: "custom", sortable: true },
     ...columns
-      .filter((col) => col.sortable && !isFileQuestion(col.type))
+      .filter(isRecordColumnSortable)
       .map((col) => ({ id: col.key, header: columnHeaderLabel(col), type: "custom", sortable: true, sortAs: columnSortKind(col) })),
   ];
   return [...tableColumns, ...hidden.filter((col) => !tableColumns.some((shown) => shown.id === col.id))];
@@ -443,23 +442,23 @@ export function formRecordSortColumns(input: {
 
 /**
  * La tarjeta de una respuesta en el teléfono (M-FRM-Respuestas), que abre su pantalla completa: Recibida, Cargó, «Es
- * cliente» o Empresas, y la primera pregunta activa que se ve.
+ * cliente» o Empresas, y las preguntas visibles que corresponden al tipo de planilla.
  */
 export function formRecordPhoneRow(row: FormRecordRowResponse, input: {
   readonly formId: string;
   readonly currentSearch: string;
-  readonly firstQuestion: FormRecordColumnResponse | undefined;
+  readonly questions: readonly FormRecordColumnResponse[];
   readonly format: FormatState;
   readonly t: TFunction;
 }): ReactNode {
-  const { formId, currentSearch, firstQuestion, format, t } = input;
+  const { formId, currentSearch, questions, format, t } = input;
   const fields: ListCardField[] = [
     { label: t("forms:records.columns.submittedAtUtc"), value: <DateText value={row.submittedAtUtc} kind="dateTime" /> },
     { label: t("forms:records.columns.respondent"), value: formatRespondentCell(row.respondent, t) },
     row.respondent.kind === "Contact"
       ? { label: t("forms:records.columns.respondentKind"), value: formatCustomerCell("Contact") }
       : { label: t("forms:records.columns.companies"), value: formatCompaniesCell(row.companies) },
-    ...(firstQuestion ? [{ label: columnHeaderLabel(firstQuestion), value: formatRecordCell(row, firstQuestion, format, t) }] : []),
+    ...questions.map((column) => ({ label: columnHeaderLabel(column), value: formatRecordCell(row, column, format, t) })),
   ];
   return (
     <ListCard

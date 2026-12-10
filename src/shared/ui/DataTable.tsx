@@ -80,7 +80,13 @@ export type Column<TRow> =
   // Un estado: el punto del tono que registró la feature (`defineStatusTones`) y la palabra de su enum.
   | (ValueColumn<TRow, "status", string> & { tones: StatusTones })
   // `sortValue`: lo que compara el navegador en una tabla que llega entera (264).
-  | (ColumnBase & { type: "custom"; cell: (row: TRow) => ReactNode; sortValue?: (row: TRow) => string | number | boolean | null | undefined })
+  | (ColumnBase & {
+    type: "custom";
+    cell: (row: TRow) => ReactNode;
+    sortValue?: (row: TRow) => string | number | boolean | null | undefined;
+    /** Orden de un dato con representación textual técnica, por ejemplo un decimal canónico. */
+    compareSortText?: (left: string, right: string) => number;
+  })
   | (ColumnBase & { type: "actions"; cell: (row: TRow) => ReactNode });
 
 export interface DataTableProps<TRow> {

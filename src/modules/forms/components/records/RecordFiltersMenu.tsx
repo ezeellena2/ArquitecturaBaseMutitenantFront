@@ -1,5 +1,5 @@
 import { ListFilter } from "lucide-react";
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { Fragment, useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
@@ -18,6 +18,10 @@ export interface RecordFiltersMenuProps {
   readonly facetsError: boolean;
   readonly view: FormRecordViewState;
   readonly onOpenChange?: (open: boolean) => void;
+}
+
+function blockOf(dimension: RecordFilterDimension | undefined) {
+  return dimension?.kind === "question" ? dimension.block : undefined;
 }
 
 /**
@@ -116,35 +120,48 @@ export function RecordFiltersMenu({
         >
           {dimensions.map((item, index) => {
             const selected = item.key === current.key;
+            const block = blockOf(item);
+            const startsBlock = block && blockOf(dimensions[index - 1])?.fieldId !== block.fieldId;
             return (
-              <button
-                key={item.key}
-                ref={(el) => {
-                  tabRefs.current[index] = el;
-                }}
-                id={`${baseId}-tab-${index}`}
-                type="button"
-                role="tab"
-                tabIndex={selected ? 0 : -1}
-                aria-selected={selected}
-                aria-controls={panelId}
-                onClick={() => setSelectedKey(item.key)}
-                onKeyDown={(event) => handleTabKeyDown(event, index)}
-                className={cn(
-                  "flex min-h-9.5 items-center justify-between gap-2 px-3.5 py-2 text-left text-[var(--t1)] not-first:border-t not-first:border-[var(--borde)] hover:bg-[var(--s2)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--foco)]",
-                  selected &&
-                    "bg-[var(--marca-t)] font-semibold text-[var(--marca-tx)] shadow-[inset_3px_0_0_var(--marca)] hover:bg-[var(--marca-t)]",
-                )}
-              >
-                <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{item.label}</span>
-                {item.active ? (
-                  <span
-                    data-slot="filter-dot"
-                    aria-hidden="true"
-                    className="size-1.5 shrink-0 rounded-full bg-[var(--marca)]"
-                  />
+              <Fragment key={item.key}>
+                {startsBlock ? (
+                  <div aria-hidden="true" className="border-t border-[var(--borde)] bg-[var(--s2)] px-3.5 py-2 font-semibold text-[var(--t2)]">
+                    {block.label}
+                  </div>
                 ) : null}
-              </button>
+                <button
+                  ref={(el) => {
+                    tabRefs.current[index] = el;
+                  }}
+                  id={`${baseId}-tab-${index}`}
+                  type="button"
+                  role="tab"
+                  tabIndex={selected ? 0 : -1}
+                  aria-selected={selected}
+                  aria-controls={panelId}
+                  aria-describedby={block ? `${baseId}-scope-${index}` : undefined}
+                  onClick={() => setSelectedKey(item.key)}
+                  onKeyDown={(event) => handleTabKeyDown(event, index)}
+                  className={cn(
+                    "flex min-h-9.5 items-center justify-between gap-2 px-3.5 py-2 text-left text-[var(--t1)] not-first:border-t not-first:border-[var(--borde)] hover:bg-[var(--s2)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--foco)]",
+                    block && "pl-7",
+                    selected &&
+                      "bg-[var(--marca-t)] font-semibold text-[var(--marca-tx)] shadow-[inset_3px_0_0_var(--marca)] hover:bg-[var(--marca-t)]",
+                  )}
+                >
+                  <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{item.label}</span>
+                  {item.active ? (
+                    <span
+                      data-slot="filter-dot"
+                      aria-hidden="true"
+                      className="size-1.5 shrink-0 rounded-full bg-[var(--marca)]"
+                    />
+                  ) : null}
+                </button>
+                {block ? (
+                  <span id={`${baseId}-scope-${index}`} hidden>{t("forms:records.filters.itemScope", { block: block.label })}</span>
+                ) : null}
+              </Fragment>
             );
           })}
         </div>
@@ -192,18 +209,27 @@ export function RecordPhoneFilters({
 
   return (
     <>
-      {dimensions.map((dimension) => (
-        <RecordFacetControl
-          key={dimension.key}
-          formId={formId}
-          dimension={dimension}
-          versions={versions}
-          facetsMap={facetsMap}
-          facetsError={facetsError}
-          view={view}
-          phone
-        />
-      ))}
+      {dimensions.map((dimension, index) => {
+        const block = blockOf(dimension);
+        return (
+          <Fragment key={dimension.key}>
+            {block && blockOf(dimensions[index - 1])?.fieldId !== block.fieldId ? (
+              <div className="mt-5 border-y border-[var(--borde)] bg-[var(--s2)] px-4 py-2.5 text-[0.8125rem] font-semibold text-[var(--t2)]">
+                {block.label}
+              </div>
+            ) : null}
+            <RecordFacetControl
+              formId={formId}
+              dimension={dimension}
+              versions={versions}
+              facetsMap={facetsMap}
+              facetsError={facetsError}
+              view={view}
+              phone
+            />
+          </Fragment>
+        );
+      })}
     </>
   );
 }

@@ -6,6 +6,7 @@ import { useFormat } from "@/shared/format/useFormat";
 import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
 import { cn } from "@/shared/lib/utils";
 import { DateField } from "@/shared/ui/fields/DateField";
+import { InfoTip } from "@/shared/ui/InfoTip";
 import { Input } from "@/shared/ui/input";
 import { Picker, type PickerOption } from "@/shared/ui/Picker";
 import { FACET_OPTIONS_PAGE_SIZE, facetResourceOptions } from "../../api/records";
@@ -158,7 +159,14 @@ export function RecordFacetControl({
     );
   }
 
-  const { column } = dimension;
+  const { column, block } = dimension;
+  const scopeHelp = block && t("forms:records.filters.itemScope", { block: block.label });
+  const questionLabel = (
+    <div className="flex items-center gap-1">
+      <span id={`${pickerId}-label`} className={titleClass}>{dimension.label}</span>
+      {scopeHelp && !phone ? <InfoTip title={dimension.label} text={scopeHelp} /> : null}
+    </div>
+  );
 
   if (column.type === "YesNo") {
     const activeCond = view.conditions.find((cond) => cond.fieldId === column.fieldId);
@@ -169,7 +177,7 @@ export function RecordFacetControl({
     ];
     return (
       <div className={wrapperClass}>
-        <span id={`${pickerId}-label`} className={titleClass}>{dimension.label}</span>
+        {questionLabel}
         <Picker
           id={pickerId}
           first={{ value: ALL_FILTER_OPTION, label: t("forms:records.filters.allOptions") }}
@@ -195,7 +203,7 @@ export function RecordFacetControl({
     const dimensionKey = `field:${column.fieldId}`;
     return (
       <div className={wrapperClass}>
-        <span id={`${pickerId}-label`} className={titleClass}>{dimension.label}</span>
+        {questionLabel}
         <ServerFacetPicker
           pickerId={pickerId}
           formId={formId}
@@ -220,12 +228,13 @@ export function RecordFacetControl({
     );
   }
 
-  if (column.type === "Number") {
+  if (column.type === "Number" || column.type === "Calculation") {
     return (
       <DecimalRangeFilter
         key={`num:${column.fieldId}:${view.resetSeq}`}
         column={column}
         label={dimension.label}
+        scopeHelp={scopeHelp}
         view={view}
         phone={phone}
       />
@@ -238,6 +247,7 @@ export function RecordFacetControl({
         key={`date:${column.fieldId}:${view.resetSeq}`}
         column={column}
         label={dimension.label}
+        scopeHelp={scopeHelp}
         view={view}
         phone={phone}
       />
@@ -249,6 +259,7 @@ export function RecordFacetControl({
       key={`txt:${column.fieldId}:${view.resetSeq}`}
       column={column}
       label={dimension.label}
+      scopeHelp={scopeHelp}
       view={view}
       phone={phone}
     />
@@ -335,11 +346,13 @@ function ServerFacetPicker({
 function DecimalRangeFilter({
   column,
   label,
+  scopeHelp,
   view,
   phone,
 }: {
   readonly column: FormRecordColumnResponse;
   readonly label: string;
+  readonly scopeHelp?: string;
   readonly view: FormRecordViewState;
   readonly phone: boolean;
 }) {
@@ -419,6 +432,7 @@ function DecimalRangeFilter({
   return (
     <RangeFilterGroup
       label={label}
+      scopeHelp={scopeHelp}
       phone={phone}
       fromId={fromId}
       toId={toId}
@@ -463,11 +477,13 @@ function DecimalRangeFilter({
 function DateRangeFilter({
   column,
   label,
+  scopeHelp,
   view,
   phone,
 }: {
   readonly column: FormRecordColumnResponse;
   readonly label: string;
+  readonly scopeHelp?: string;
   readonly view: FormRecordViewState;
   readonly phone: boolean;
 }) {
@@ -491,6 +507,7 @@ function DateRangeFilter({
   return (
     <RangeFilterGroup
       label={label}
+      scopeHelp={scopeHelp}
       phone={phone}
       fromId={fromId}
       toId={toId}
@@ -545,6 +562,7 @@ function rangeConditions(fieldId: string, from: string | null, to: string | null
  */
 function RangeFilterGroup({
   label,
+  scopeHelp,
   phone,
   fromId,
   toId,
@@ -554,6 +572,7 @@ function RangeFilterGroup({
   to,
 }: {
   readonly label: string;
+  readonly scopeHelp?: string;
   readonly phone: boolean;
   readonly fromId: string;
   readonly toId: string;
@@ -567,9 +586,10 @@ function RangeFilterGroup({
 
   return (
     <div role="group" aria-labelledby={titleId} className={cn("flex flex-col", phone ? "gap-2 pt-5" : "gap-2")}>
-      <span id={titleId} className={cn("text-[0.8125rem] font-semibold", phone ? "px-4 text-[var(--t3)]" : "text-[var(--t1)]")}>
-        {label}
-      </span>
+      <div className={cn("flex items-center gap-1 text-[0.8125rem] font-semibold", phone ? "px-4 text-[var(--t3)]" : "text-[var(--t1)]")}>
+        <span id={titleId}>{label}</span>
+        {scopeHelp && !phone ? <InfoTip title={label} text={scopeHelp} /> : null}
+      </div>
       <div className={cn("grid grid-cols-2", phone ? "gap-3 px-4" : "gap-2")}>
         <div className="flex flex-col gap-1">
           <label htmlFor={fromId} className="text-[0.8125rem] text-[var(--t2)]">
@@ -596,11 +616,13 @@ function RangeFilterGroup({
 function TextContainsFilter({
   column,
   label,
+  scopeHelp,
   view,
   phone,
 }: {
   readonly column: FormRecordColumnResponse;
   readonly label: string;
+  readonly scopeHelp?: string;
   readonly view: FormRecordViewState;
   readonly phone: boolean;
 }) {
@@ -611,9 +633,10 @@ function TextContainsFilter({
 
   return (
     <div className={cn("flex flex-col", phone ? "gap-2 px-4 pt-5" : "gap-2")}>
-      <span className={cn("text-[0.8125rem] font-semibold", phone ? "text-[var(--t3)]" : "text-[var(--t1)]")}>
-        {label}
-      </span>
+      <div className={cn("flex items-center gap-1 text-[0.8125rem] font-semibold", phone ? "text-[var(--t3)]" : "text-[var(--t1)]")}>
+        <span>{label}</span>
+        {scopeHelp && !phone ? <InfoTip title={label} text={scopeHelp} /> : null}
+      </div>
       <div className="flex flex-col gap-1">
         <label htmlFor={inputId} className="text-[0.8125rem] text-[var(--t2)]">
           {t("forms:records.filters.contains")}

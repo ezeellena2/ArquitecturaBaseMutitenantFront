@@ -49,6 +49,7 @@ const unavailableFormatters: Formatters = {
   formatQuantity: emptyText,
   formatPercent: emptyText,
   formatMoney: emptyText,
+  formatMoneyDecimalText: emptyText,
   formatTariff: emptyText,
   formatTariffAmount: emptyText,
   formatCompact: emptyText,

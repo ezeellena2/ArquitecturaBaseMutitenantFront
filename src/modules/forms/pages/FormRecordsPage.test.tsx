@@ -159,6 +159,52 @@ beforeEach(() => {
 });
 
 describe("FormRecordsPage (E15 · F3)", () => {
+  it.each([false, true])("distingue el bloque, sus estados y un cálculo ordenable con modo teléfono %s", async (phone) => {
+    const restore = phone ? asPhone() : () => undefined;
+    const blockId = "00000000-0000-4000-8000-000000000107";
+    const totalId = "00000000-0000-4000-8000-000000000108";
+    const page = makeRows(true);
+    Object.assign(page.items[0]!.values, {
+      [fieldAmount]: { kind: "hidden" },
+      [blockId]: { kind: "rows", count: 3 },
+      [totalId]: null,
+    });
+    Object.assign(page.items[1]!.values, { [totalId]: { kind: "money", amount: 2506.5, currency: "ARS" } });
+    const requests: SearchFormRecordsRequest[] = [];
+    server.use(
+      http.get(`/api/organization/forms/${formId}/records/columns`, () => HttpResponse.json({
+        ...columnsResponse,
+        columns: [
+          ...columnsResponse.columns,
+          { key: `field:${blockId}`, fieldId: blockId, label: "Productos", type: "Rows", retired: false, sortable: false },
+          { key: `field:${totalId}`, fieldId: totalId, label: "Total", type: "Calculation", retired: false, sortable: true, decimals: 2, currency: "ARS" },
+        ],
+      } satisfies FormRecordColumnsResponse)),
+      http.post(`/api/organization/forms/${formId}/records/search`, async ({ request }) => {
+        requests.push((await request.json()) as SearchFormRecordsRequest);
+        return HttpResponse.json(page);
+      }),
+    );
+    try {
+      const { user } = mountForms(readerAndExporter, `/org/formularios/${formId}/respuestas`);
+      const row = await screen.findByRole("link", { name: "VIS-000130" });
+      expect(within(row.closest(phone ? "li" : "tr")!).getByText("No se mostró")).toBeVisible();
+      expect(within(row.closest(phone ? "li" : "tr")!).getByText("3 ítems")).toBeVisible();
+      expect(within(row.closest(phone ? "li" : "tr")!).getByText("Sin respuesta")).toBeVisible();
+      expect(screen.getByText(/\$\s*2\.506,50/)).toBeVisible();
+      if (phone) {
+        const other = screen.getByRole("link", { name: "VIS-000127" });
+        expect(cardData(other.closest("li")!)).toContainEqual(["Productos", "—"]);
+      } else {
+        expect(within(screen.getByRole("columnheader", { name: "Productos" })).queryByRole("button")).not.toBeInTheDocument();
+        await user.click(within(screen.getByRole("columnheader", { name: "Total" })).getByRole("button", { name: "Total" }));
+        await waitFor(() => expect(requests.at(-1)).toMatchObject({ sort: "-field", sortFieldId: totalId }));
+      }
+    } finally {
+      restore();
+    }
+  });
+
   it("muestra una sola miniatura y la cantidad, oculta los nombres de documentos y cierra el visor ante un 403", async () => {
     const photoField = "photo-field";
     const docField = "document-field";

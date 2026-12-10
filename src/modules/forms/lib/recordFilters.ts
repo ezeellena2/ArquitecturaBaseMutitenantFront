@@ -36,6 +36,7 @@ const filterableQuestionTypes = new Set<FormQuestionType>([
   "MultiChoice",
   "YesNo",
   "Number",
+  "Calculation",
   "Date",
   "ShortText",
   "LongText",
@@ -131,7 +132,7 @@ export function toApiRecordSort(
     return { sort: `${prefix}${fieldKey}` };
   }
 
-  const matched = columns.find((column) => column.key === fieldKey && column.sortable && !isFileQuestion(column.type));
+  const matched = columns.find((column) => column.key === fieldKey && isRecordColumnSortable(column));
   if (!matched) {
     return { sort: defaultRecordSort };
   }
@@ -148,6 +149,10 @@ export function toApiRecordSort(
     sort: `${prefix}field`,
     sortFieldId: matched.fieldId,
   };
+}
+
+export function isRecordColumnSortable(column: FormRecordColumnResponse): boolean {
+  return column.sortable && column.type !== "Rows" && !isFileQuestion(column.type);
 }
 
 /** Codifica una persona en clave estable para `Picker` y `knownItems`. */
@@ -181,6 +186,18 @@ export function companyOptionLabel(value: string, label: string, t: TFunction): 
   return value === "none" ? t("forms:records.filters.noCompany") : t("forms:records.filters.unavailableCompany");
 }
 
+type RecordPresenceOperator = "answered" | "unanswered" | "notAsked" | "notShown";
+
+export function isRecordPresenceOperator(operator: FormRecordConditionInput["operator"]): operator is RecordPresenceOperator {
+  return operator === "answered" || operator === "unanswered" || operator === "notAsked" || operator === "notShown";
+}
+
+export function isActiveRecordCondition(condition: FormRecordConditionInput): boolean {
+  if (!condition.fieldId || !condition.operator) return false;
+  const count = condition.values?.length ?? 0;
+  return isRecordPresenceOperator(condition.operator) ? count === 0 : count > 0;
+}
+
 /** Arma el objeto `filters` que viaja únicamente en el cuerpo JSON de los POST. */
 export function buildFormRecordFilters(input: {
   readonly debouncedSearch: string;
@@ -192,8 +209,9 @@ export function buildFormRecordFilters(input: {
 }): FormRecordFiltersRequest | undefined {
   const trimmedSearch = input.debouncedSearch.trim().slice(0, maxRecordSearchLength);
   const validConditions = input.conditions
-    .filter((cond) => Boolean(cond.fieldId && cond.operator && cond.values && cond.values.length > 0))
-    .slice(0, maxRecordConditions);
+    .filter(isActiveRecordCondition)
+    .slice(0, maxRecordConditions)
+    .map((cond) => isRecordPresenceOperator(cond.operator) ? { ...cond, values: [] } : cond);
 
   const filters: FormRecordFiltersRequest = {
     ...(trimmedSearch ? { search: trimmedSearch } : {}),
@@ -221,20 +239,28 @@ export const knownCompanyKey = (value: string) => `company/${value}`;
 export const knownRespondentKey = (encoded: string) => `respondent/${encoded}`;
 export const knownFieldOptionKey = (fieldId: string, value: string) => `field/${fieldId}/${value}`;
 
-/** Preguntas que se filtran en «Filtros», en el orden del formulario y sin subcolumnas selladas de catálogo. */
-export function filterableQuestionColumns(
-  columns: readonly FormRecordColumnResponse[],
-): FormRecordColumnResponse[] {
+export interface RecordFilterQuestion {
+  readonly column: FormRecordColumnResponse;
+  readonly block?: Pick<FormRecordColumnResponse, "fieldId" | "label">;
+}
+
+/** Preguntas que se filtran en «Filtros», en su orden y con el bloque cuando son parte de un ítem. */
+export function filterableRecordQuestions(columns: readonly FormRecordColumnResponse[]): RecordFilterQuestion[] {
   const seen = new Set<string>();
-  const result: FormRecordColumnResponse[] = [];
-  for (const col of columns) {
-    if (col.catalogField != null) continue;
-    if (!filterableQuestionTypes.has(col.type)) continue;
-    if (seen.has(col.fieldId)) continue;
-    seen.add(col.fieldId);
-    result.push(col);
-  }
-  return result;
+  return columns.flatMap((column): RecordFilterQuestion[] => {
+    if (column.catalogField != null) return [];
+    return column.type === "Rows"
+      ? (column.questions ?? []).map((question) => ({ column: question, block: column }))
+      : [{ column }];
+  }).filter(({ column }) => {
+    if (column.catalogField != null || !filterableQuestionTypes.has(column.type) || seen.has(column.fieldId)) return false;
+    seen.add(column.fieldId);
+    return true;
+  });
+}
+
+export function filterableQuestionColumns(columns: readonly FormRecordColumnResponse[]): FormRecordColumnResponse[] {
+  return filterableRecordQuestions(columns).map(({ column }) => column);
 }
 
 /** Compara dos decimales canónicos sin pasar por `Number` (preserva precisión de hasta 18 dígitos). */

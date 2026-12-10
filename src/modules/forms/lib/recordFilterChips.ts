@@ -8,22 +8,24 @@ import {
   ALL_FILTER_OPTION,
   companyOptionLabel,
   encodeRespondentOption,
-  filterableQuestionColumns,
+  filterableRecordQuestions,
+  isActiveRecordCondition,
+  isRecordPresenceOperator,
   knownCompanyKey,
   knownFieldOptionKey,
   knownRespondentKey,
   respondentOptionLabel,
+  type RecordFilterQuestion,
 } from "./recordFilters";
 
 export type RecordFilterDimension =
   | { readonly key: "received"; readonly kind: "received"; readonly label: string; readonly active: boolean }
-  | {
+  | (RecordFilterQuestion & {
       readonly key: string;
       readonly kind: "question";
-      readonly column: FormRecordColumnResponse;
       readonly label: string;
       readonly active: boolean;
-    }
+    })
   | { readonly key: "respondent"; readonly kind: "respondent"; readonly label: string; readonly active: boolean }
   | { readonly key: "version"; readonly kind: "version"; readonly label: string; readonly active: boolean };
 
@@ -33,7 +35,7 @@ export function buildRecordFilterDimensions(
   view: Pick<FormRecordViewState, "received" | "conditions" | "respondents" | "versions">,
   t: TFunction,
 ): RecordFilterDimension[] {
-  const questions = filterableQuestionColumns(columns);
+  const questions = filterableRecordQuestions(columns);
   return [
     {
       key: "received",
@@ -41,13 +43,14 @@ export function buildRecordFilterDimensions(
       label: t("forms:records.columns.submittedAtUtc"),
       active: Boolean(view.received?.preset || view.received?.fromUtc || view.received?.toUtc),
     },
-    ...questions.map((column): RecordFilterDimension => ({
+    ...questions.map(({ column, block }): RecordFilterDimension => ({
       key: `field:${column.fieldId}`,
       kind: "question",
       column,
+      block,
       label: column.label,
       active: view.conditions.some(
-        (cond) => cond.fieldId === column.fieldId && (cond.values?.length ?? 0) > 0,
+        (cond) => cond.fieldId === column.fieldId && isActiveRecordCondition(cond),
       ),
     })),
     {
@@ -93,36 +96,46 @@ export function buildRecordFilterChips(input: {
     });
   }
 
-  for (const col of filterableQuestionColumns(columns)) {
+  for (const { column: col, block } of filterableRecordQuestions(columns)) {
     const fieldConds = view.conditions.filter(
-      (cond) => cond.fieldId === col.fieldId && (cond.values?.length ?? 0) > 0,
+      (cond) => cond.fieldId === col.fieldId && isActiveRecordCondition(cond),
     );
     if (fieldConds.length === 0) continue;
 
-    if (col.type === "Number" || col.type === "Date") {
+    const addChip = (label: string) => {
+      chips.push({
+        key: `field:${col.fieldId}`,
+        label: block ? t("forms:records.filters.itemChip", { label, block: block.label }) : label,
+        onRemove: () => {
+          view.setFieldConditions(col.fieldId, []);
+          view.bumpReset();
+        },
+      });
+    };
+
+    const presence = fieldConds.find((cond) => isRecordPresenceOperator(cond.operator))?.operator;
+    if (isRecordPresenceOperator(presence)) {
+      addChip(`${col.label}: ${t(`forms:records.filters.presence.${presence}`)}`);
+      continue;
+    }
+
+    if (col.type === "Number" || col.type === "Calculation" || col.type === "Date") {
       const gte = fieldConds.find((c) => c.operator === "gte")?.values?.[0];
       const lte = fieldConds.find((c) => c.operator === "lte")?.values?.[0];
       if (!gte && !lte) continue;
       const fmt = (val: string) =>
         format.isLoading
           ? val
-          : col.type === "Number"
-            ? format.formatDecimalText(val)
-            : format.formatDate(val);
+          : col.type === "Date"
+            ? format.formatDate(val)
+            : format.formatDecimalText(val);
       const label =
         gte && lte
           ? t("forms:records.filters.rangeChipBetween", { field: col.label, min: fmt(gte), max: fmt(lte) })
           : gte
             ? t("forms:records.filters.rangeChipFrom", { field: col.label, min: fmt(gte) })
             : t("forms:records.filters.rangeChipTo", { field: col.label, max: fmt(lte!) });
-      chips.push({
-        key: `field:${col.fieldId}`,
-        label,
-        onRemove: () => {
-          view.setFieldConditions(col.fieldId, []);
-          view.bumpReset();
-        },
-      });
+      addChip(label);
       continue;
     }
 
@@ -137,14 +150,7 @@ export function buildRecordFilterChips(input: {
       valueText = view.knownItems[knownFieldOptionKey(col.fieldId, val)] ?? fromFacet ?? val;
     }
 
-    chips.push({
-      key: `field:${col.fieldId}`,
-      label: `${col.label}: ${valueText}`,
-      onRemove: () => {
-        view.setFieldConditions(col.fieldId, []);
-        view.bumpReset();
-      },
-    });
+    addChip(`${col.label}: ${valueText}`);
   }
 
   for (const respondent of view.respondents) {

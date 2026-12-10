@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import type { FormRecordColumnResponse } from "../api/types";
 import {
+  buildFormRecordFilters,
   compareCanonicalDecimals,
   defaultRecordSort,
   filterableQuestionColumns,
@@ -20,6 +21,39 @@ const columns: readonly FormRecordColumnResponse[] = [
 ];
 
 describe("recordFilters (E15 · F3)", () => {
+  it("incluye los cálculos y las preguntas del bloque, que no se ordenan como columnas propias", () => {
+    const amount: FormRecordColumnResponse = {
+      key: "field:total", fieldId: "total", label: "Total", type: "Calculation", retired: false, sortable: true,
+    };
+    const block: FormRecordColumnResponse = {
+      key: "field:items", fieldId: "items", label: "Productos", type: "Rows", retired: false, sortable: true,
+      questions: columns.slice(0, 2),
+    };
+    expect(filterableQuestionColumns([block, amount]).map((column) => column.label)).toEqual(["Proveedor", "Total"]);
+    expect(toApiRecordSort(block.key, [block, amount])).toEqual({ sort: defaultRecordSort });
+    expect(toApiRecordSort(`-${amount.key}`, [block, amount])).toEqual({ sort: "-field", sortFieldId: "total" });
+    expect(toApiRecordSort(columns[0]!.key, [block, amount])).toEqual({ sort: defaultRecordSort });
+  });
+
+  it("conserva los operadores de presencia sin valores y descarta comparaciones incompletas", () => {
+    const filters = buildFormRecordFilters({
+      debouncedSearch: "", companies: [], respondents: [], versions: [], received: null,
+      conditions: [
+        { fieldId: "a", operator: "answered" },
+        { fieldId: "b", operator: "unanswered", values: [] },
+        { fieldId: "c", operator: "notAsked", values: null },
+        { fieldId: "d", operator: "notShown", values: [] },
+        { fieldId: "e", operator: "gte", values: [] },
+      ],
+    });
+    expect(filters?.conditions).toEqual([
+      { fieldId: "a", operator: "answered", values: [] },
+      { fieldId: "b", operator: "unanswered", values: [] },
+      { fieldId: "c", operator: "notAsked", values: [] },
+      { fieldId: "d", operator: "notShown", values: [] },
+    ]);
+  });
+
   it("traduce el orden de la UI al contrato del back y vuelve a -submittedAtUtc si la columna no existe o no ordena", () => {
     expect(defaultRecordSort).toBe("-submittedAtUtc");
     expect(toApiRecordSort(undefined, columns)).toEqual({ sort: "-submittedAtUtc" });

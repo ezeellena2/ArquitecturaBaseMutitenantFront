@@ -117,13 +117,16 @@ export function sortRows<TRow>(rows: readonly TRow[], columns: readonly Column<T
   const column = current ? columns.find((item) => item.id === current.field && item.sortable === true) : undefined;
   if (!current || !column) return rows;
   const sign = current.direction === "descending" ? -1 : 1;
+  const compareText = column.type === "custom" ? column.compareSortText : undefined;
   return rows
     .map((row, index) => ({ row, index, value: comparableOf(column, row) }))
     .sort((left, right) => {
       const leftEmpty = left.value == null || left.value === "", rightEmpty = right.value == null || right.value === "";
       if (leftEmpty || rightEmpty) return leftEmpty === rightEmpty ? left.index - right.index : leftEmpty ? 1 : -1;
-      return sign * compare(left.value as Exclude<Comparable, null | undefined>, right.value as Exclude<Comparable, null | undefined>)
-        || left.index - right.index;
+      const order = compareText && typeof left.value === "string" && typeof right.value === "string"
+        ? compareText(left.value, right.value)
+        : compare(left.value as Exclude<Comparable, null | undefined>, right.value as Exclude<Comparable, null | undefined>);
+      return sign * order || left.index - right.index;
     })
     .map((entry) => entry.row);
 }
