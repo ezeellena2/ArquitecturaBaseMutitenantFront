@@ -2,6 +2,7 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { describe, expect, it, vi } from "vitest";
+import type { AssistantProposalResponse } from "@/shared/api/types";
 import { platformOperator } from "@/test/mocks/currentUsers";
 import { server } from "@/test/mocks/server";
 import { renderRouteWithProviders } from "@/test/utils/renderWithProviders";
@@ -10,19 +11,87 @@ import { formsMember, mountForms } from "../test/support";
 const orgRoute = "/org/formularios/configuracion";
 const orgApi = "/api/organization/forms/settings";
 const settingsLabel = "Tamaño máximo de un archivo";
+const proposalRoute = `${orgRoute}?proposal=p-1`;
+const proposalApi = "/api/organization/assistant/proposals/p-1";
+const proposal: AssistantProposalResponse = {
+  id: "p-1", conversationId: "c-1", kind: "action", action: "forms.settings.edit", version: 1, state: "new",
+  target: { id: "empresa-a", label: "Configuración de Formularios", version: 8 }, baseVersion: 8,
+  values: [{ field: "maxFileMiB", value: 13 }],
+};
 
 describe("Configuración de Formularios (E18)", () => {
   it("con forms.read muestra el límite efectivo sin permitir escribir", async () => {
     const put = vi.fn();
+    const readProposal = vi.fn();
     server.use(
       http.get(orgApi, () => HttpResponse.json({ maxFileMiB: 20, platformMaxFileMiB: 15, version: 8 })),
       http.put(orgApi, () => { put(); return HttpResponse.json({ version: 9 }); }),
+      http.get(proposalApi, () => { readProposal(); return HttpResponse.json(proposal); }),
     );
-    mountForms(formsMember(["forms.read"]), orgRoute);
-    expect(await screen.findByRole("textbox", { name: settingsLabel })).toBeDisabled();
+    mountForms(formsMember(["forms.read"]), proposalRoute);
+    const field = await screen.findByRole("textbox", { name: settingsLabel });
+    expect(field).toBeDisabled();
+    expect(field).toHaveValue("20");
     expect(screen.getByText(/Hoy vale 15 MB/)).toBeVisible();
     expect(screen.queryByRole("button", { name: "Guardar cambios" })).toBeNull();
+    expect(screen.queryByText("Propuesta del asistente")).not.toBeInTheDocument();
+    expect(readProposal).not.toHaveBeenCalled();
     expect(put).not.toHaveBeenCalled();
+  });
+
+  it("carga lo propuesto sin guardar y aplica la edición revisada con la versión respondida", async () => {
+    let read = { maxFileMiB: 12, platformMaxFileMiB: 15, version: 8 };
+    const put = vi.fn();
+    const applied = vi.fn();
+    server.use(
+      http.get(orgApi, () => HttpResponse.json(read)),
+      http.get(proposalApi, () => HttpResponse.json(proposal)),
+      http.put(orgApi, async ({ request }) => {
+        put(await request.json());
+        read = { ...read, maxFileMiB: 14, version: 9 };
+        return HttpResponse.json({ version: 9 });
+      }),
+      http.post(`${proposalApi}/applied`, async ({ request }) => {
+        applied(await request.json());
+        return HttpResponse.json({ ...proposal, state: "applied" });
+      }),
+    );
+    const { user } = mountForms(formsMember(["forms.read", "forms.manage"]), proposalRoute);
+    await waitFor(() => expect(screen.getByRole("textbox", { name: settingsLabel })).toHaveValue("13"));
+    const field = await screen.findByRole("textbox", { name: settingsLabel });
+    expect(screen.getByText("Propuesta del asistente")).toBeVisible();
+    expect(put).not.toHaveBeenCalled();
+    expect(applied).not.toHaveBeenCalled();
+
+    await user.clear(field);
+    await user.type(field, "14");
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(put).toHaveBeenCalledExactlyOnceWith({ maxFileMiB: 14, version: 8 }));
+    await waitFor(() => expect(applied).toHaveBeenCalledExactlyOnceWith({ version: 9 }));
+  });
+
+  it("conserva la propuesta revisable si el guardado devuelve 409", async () => {
+    const put = vi.fn();
+    const applied = vi.fn();
+    server.use(
+      http.get(orgApi, () => HttpResponse.json({ maxFileMiB: 12, platformMaxFileMiB: 15, version: 8 })),
+      http.get(proposalApi, () => HttpResponse.json(proposal)),
+      http.put(orgApi, async ({ request }) => {
+        put(await request.json());
+        return HttpResponse.json({ status: 409, code: "General.ConcurrencyConflict" }, { status: 409 });
+      }),
+      http.post(`${proposalApi}/applied`, () => { applied(); return HttpResponse.json(proposal); }),
+    );
+    const { router, user } = mountForms(formsMember(["forms.read", "forms.manage"]), proposalRoute);
+    await waitFor(() => expect(screen.getByRole("textbox", { name: settingsLabel })).toHaveValue("13"));
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    expect(await screen.findByText(/Otra persona cambió la configuración/)).toBeVisible();
+    expect(screen.getByRole("textbox", { name: settingsLabel })).toHaveValue("13");
+    expect(put).toHaveBeenCalledExactlyOnceWith({ maxFileMiB: 13, version: 8 });
+    expect(applied).not.toHaveBeenCalled();
+    await user.click(screen.getByRole("button", { name: "Descartar cambios" }));
+    await waitFor(() => expect(router.state.location.search).toBe(""));
+    expect(screen.getByRole("textbox", { name: settingsLabel })).toHaveValue("12");
   });
 
   it("valida el máximo de Plataforma y conserva el borrador tras un 409 hasta confirmar la relectura", async () => {

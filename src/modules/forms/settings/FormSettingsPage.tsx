@@ -1,9 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { ApiError } from "@/shared/api/ApiError";
 import { validationConstraints } from "@/shared/api/generated/validation";
+import {
+  AssistantProposalMark, useAssistantProposal, useAssistantProposalFieldReview, useDropAssistantProposal, useLoadAssistantProposalOnce,
+  type AssistantProposal,
+} from "@/shared/assistant-actions";
 import { useFormat } from "@/shared/format/useFormat";
 import { useEditForm } from "@/shared/hooks/useEditForm";
 import { useEditPage } from "@/shared/hooks/useEditPage";
@@ -22,6 +26,7 @@ import {
   platformFormSettingsKey, updateOrganizationFormSettings, updatePlatformFormSettings,
 } from "../api/settings";
 import { formsDefinitionsQueryRoot } from "../api/forms";
+import { toProposedFileLimit } from "../lib/settingsProposal";
 import type { ModuleContentProps } from "@/shared/modules/types";
 import type { FormOrganizationSettingsResponse, FormPlatformSettingsResponse } from "../api/types";
 
@@ -49,16 +54,30 @@ export function FormSettingsPage({ platform, me }: ModuleContentProps & { platfo
   const canEdit = platform
     ? me.effectivePermissions.platform.includes("platform.settings.manage")
     : me.effectivePermissions.organization.includes("forms.manage");
-  return <SettingsEditor key={`${me.id}:${me.activeTenantId ?? ""}`} settings={query.data} canEdit={canEdit}
-    refresh={refresh} platform={platform} />;
+  const editor = { settings: query.data, canEdit, refresh, platform };
+  const key = `${me.id}:${me.activeTenantId ?? ""}`;
+  return !platform && canEdit && me.activeTenantId && me.features.includes("forms")
+    ? <OrganizationProposalEditor key={key} {...editor} organizationId={me.activeTenantId} />
+    : <SettingsEditor key={key} {...editor} />;
 }
 
-function SettingsEditor({ settings, canEdit, platform, refresh }: {
+type ReadyProposal = Extract<AssistantProposal<number>, { status: "ready" }>;
+type EditorProps = {
   settings: Settings;
   canEdit: boolean;
   platform: boolean;
   refresh: () => Promise<Settings | undefined>;
-}) {
+};
+
+function OrganizationProposalEditor({ organizationId, ...editor }: EditorProps & { organizationId: string }) {
+  const { maxFileMiB } = editor.settings;
+  const current = useMemo(() => ({ fields: { maxFileMiB: { value: maxFileMiB } }, lists: {}, rows: {} }), [maxFileMiB]);
+  const proposal = useAssistantProposal("forms.settings.edit@1", toProposedFileLimit, current);
+  const ready = proposal.status === "ready" && proposal.proposal.target?.id === organizationId ? proposal : undefined;
+  return <SettingsEditor {...editor} proposal={ready} />;
+}
+
+function SettingsEditor({ settings, canEdit, platform, refresh, proposal }: EditorProps & { proposal?: ReadyProposal }) {
   const { t } = useTranslation(["forms", "common"]);
   const format = useFormat();
   const client = useQueryClient();
@@ -66,10 +85,21 @@ function SettingsEditor({ settings, canEdit, platform, refresh }: {
   const { form, resetTo, version } = useEditForm({ read: settings, toValues });
   const [failure, setFailure] = useState<unknown>(null);
   const [fieldRevision, setFieldRevision] = useState(0);
+  const [loadedProposalId, setLoadedProposalId] = useState<string>();
   const save = useMutation({ mutationFn: platform ? updatePlatformFormSettings : updateOrganizationFormSettings });
   const platformMaximum = "platformMaxFileMiB" in settings ? settings.platformMaxFileMiB : undefined;
   const maximum = Math.min(platformMaximum ?? limit.maximum, limit.maximum);
+  const dropProposal = useDropAssistantProposal();
+  useLoadAssistantProposalOnce(form.formState.isDirty || save.isPending ? undefined : proposal, (ready) => {
+    form.setValue("maxFileMiB", ready.formValues, { shouldDirty: true });
+    form.clearErrors("maxFileMiB");
+    setLoadedProposalId(ready.proposalId);
+    setFieldRevision((revision) => revision + 1);
+  });
+  const activeProposal = proposal?.proposalId === loadedProposalId ? proposal : undefined;
+  const review = useAssistantProposalFieldReview();
   const value = form.watch("maxFileMiB");
+  const proposedReview = activeProposal && value === activeProposal.formValues ? review([activeProposal.doubtOf("maxFileMiB")]) : undefined;
   const range = { min: format.formatInteger(limit.minimum), max: format.formatInteger(maximum) };
   const label = t("forms:settings.maximumFile");
   const platformLabel = t("forms:settings.platformMaximum");
@@ -86,6 +116,10 @@ function SettingsEditor({ settings, canEdit, platform, refresh }: {
     resetTo(read);
     setFieldRevision((value) => value + 1);
     setFailure(null);
+    if (activeProposal) {
+      edit.allowNextNavigation();
+      dropProposal();
+    }
   }
 
   const edit = useEditPage({
@@ -106,6 +140,7 @@ function SettingsEditor({ settings, canEdit, platform, refresh }: {
     try {
       const result = await save.mutateAsync({ maxFileMiB, version });
       if (!edit.canAct()) return;
+      if (activeProposal) void activeProposal.markApplied(result.version);
       // La versión devuelta manda para el siguiente guardado; una relectura de fondo no adopta otro token.
       client.setQueryData<Settings>(queryKey, (current) => current?.version === version
         ? { ...current, maxFileMiB, version: result.version } : current);
@@ -131,13 +166,15 @@ function SettingsEditor({ settings, canEdit, platform, refresh }: {
       pendingLabel={t("common:states.saving")}>{t("forms:settings.save")}</Button>
   </> : null;
   return (
-    <Page title={t("forms:settings.title")} actions={actions} banner={edit.banner}>
+    <Page title={t("forms:settings.title")} titleAside={activeProposal ? <AssistantProposalMark /> : undefined}
+      actions={actions} banner={edit.banner}>
       {edit.formError}
       <form id="forms-file-settings" noValidate onSubmit={(event) => { void submit(event); }}>
         <Section title={t("forms:settings.answerFiles")} phone="inset">
           <SectionFields className="grid items-start gap-3.5 md:grid-cols-2">
             <Controller control={form.control} name="maxFileMiB" render={({ field, fieldState }) => (
-              <FormField label={label} help={help} error={fieldState.error?.message} warning={warning}>
+              <FormField label={label} help={help} error={fieldState.error?.message} warning={warning ?? proposedReview?.warning}
+                aside={proposedReview?.adornment}>
                 <NumberField key={fieldRevision} value={canEdit ? field.value : settings.maxFileMiB} unit={unit}
                   disabled={!canEdit || save.isPending} disabledReason={!canEdit ? t("forms:settings.readOnly") : undefined}
                   onChange={(next) => { field.onChange(next); form.clearErrors("maxFileMiB"); setFailure(null); }} />
