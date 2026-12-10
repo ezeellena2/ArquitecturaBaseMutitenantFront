@@ -296,6 +296,7 @@ function FormResponseBubble({
   const headerSubtitle = own
     ? t("chats.formCard.ownResponseSubtitle")
     : t("chats.formCard.responseSubtitle");
+  const stackHeader = phone && !own;
 
   const filesByField = new Map<string, FormResponseFile[]>();
   const formId = form.formId;
@@ -385,14 +386,16 @@ function FormResponseBubble({
       >
         <div
           className={cn(
-            "flex items-center gap-2 border-b border-[var(--borde)] bg-[var(--s2)]",
+            "items-center border-b border-[var(--borde)] bg-[var(--s2)]",
+            stackHeader ? "grid grid-cols-[auto_minmax(0,1fr)] gap-x-2 gap-y-1" : "flex gap-2",
             phone ? "px-3 py-2.5" : "px-3 py-2",
           )}
         >
           <FileText aria-hidden="true" className="size-4.5 shrink-0 text-[var(--marca-tx)]" />
-          {/* .r-cab de «Mis mensajes»: «Tu respuesta» va al lado del nombre; la del equipo lo deja a la derecha. */}
-          <strong className={cn("min-w-0 font-semibold [overflow-wrap:anywhere]", !own && "flex-1")}>{headerTitle}</strong>
-          <small className="shrink-0 text-[0.75rem] text-[var(--t2)]">{headerSubtitle}</small>
+          <strong className={cn("min-w-0 font-semibold [overflow-wrap:anywhere]", !own && !stackHeader && "flex-1")}>{headerTitle}</strong>
+          <small className={cn("text-[0.75rem] text-[var(--t2)]", stackHeader ? "col-span-2 min-w-0 [overflow-wrap:anywhere]" : "shrink-0")}>
+            {headerSubtitle}
+          </small>
         </div>
 
         {form.state === "Saved" ? (

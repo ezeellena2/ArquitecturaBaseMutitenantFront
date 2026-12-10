@@ -131,6 +131,7 @@
       "noFilters": "None",
       "columns": "Columns",
       "rows": "Rows",
+      "rowsHelp": "One per response leaves out the questions for each item.",
       "onePerItem": "One per item of {{block}}",
       "onePerRecord": "One per response",
       "tooManyRows": "The Excel file would have more than 100,000 rows, one per item. Narrow the filters or remove the block from the columns.",

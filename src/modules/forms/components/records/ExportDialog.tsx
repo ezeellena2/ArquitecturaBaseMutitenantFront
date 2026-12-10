@@ -148,7 +148,7 @@ export function ExportDialog({
     value: fileName,
   };
   const rowsField = includedBlock ? (
-    <FormField label={t("forms:records.export.rows")}>
+    <FormField label={t("forms:records.export.rows")} help={t("forms:records.export.rowsHelp")}>
       <Picker value={rowsPer} disabled={exporting}
         options={[
           { value: "item", label: t("forms:records.export.onePerItem", { block: includedBlock.label }) },
@@ -165,7 +165,8 @@ export function ExportDialog({
         if (!open && !exporting) onClose();
       }}
     >
-      <DialogContent aria-describedby={undefined} showCloseButton={!exporting} onCloseAutoFocus={restoreFocus}>
+      <DialogContent aria-describedby={undefined} showCloseButton={!exporting} onCloseAutoFocus={restoreFocus}
+        className={includedBlock ? "lg:pointer-fine:max-w-[43.3333rem]" : undefined}>
         <DialogHeader>
           <DialogTitle>{t("forms:records.export.title")}</DialogTitle>
         </DialogHeader>
@@ -175,6 +176,7 @@ export function ExportDialog({
           ) : (
             <>
               <DetailGrid phone={phone} items={whatItems} />
+              {rowsField}
               {phone ? null : <FormField label={t("forms:records.export.columns")} help={t("forms:records.export.columnsHelp")}>
                 <Picker
                   value={selection}
@@ -191,7 +193,6 @@ export function ExportDialog({
                   ]}
                 />
               </FormField>}
-              {rowsField}
               <DetailGrid phone={phone} items={[fileItem]} />
             </>
           )}

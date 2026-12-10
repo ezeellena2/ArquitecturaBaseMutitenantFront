@@ -195,7 +195,13 @@ describe("Exportar respuestas a Excel (E15 · F7)", () => {
     if (screen.queryByRole("dialog", { name: "Filtros" })) await user.keyboard("{Escape}");
     const dialog = await openExport(user);
     expect(within(dialog).getByText("Estado: Dañado (en algún ítem de Productos)")).toBeVisible();
-    expect(within(dialog).getByRole("button", { name: "Filas Una por ítem de Productos" })).toBeVisible();
+    const rowsPicker = within(dialog).getByRole("button", { name: "Filas Una por ítem de Productos" });
+    const columnsPicker = within(dialog).getByRole("button", { name: pickerName("Columnas") });
+    expect(rowsPicker).toBeVisible();
+    expect(rowsPicker.compareDocumentPosition(columnsPicker) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(dialog).getByRole("button", { name: "Más información sobre Filas" })).toHaveAccessibleDescription(
+      "Una por respuesta no trae las preguntas de cada ítem.",
+    );
     await user.click(within(dialog).getByRole("button", { name: "Exportar a Excel" }));
     await waitFor(() => expect(toastMocks.error).toHaveBeenCalledWith(
       "El Excel tendría más de 100.000 filas, una por ítem. Acotá los filtros o sacá el bloque de las columnas.",

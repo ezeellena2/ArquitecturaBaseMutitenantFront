@@ -85,6 +85,15 @@ const fileAnswer: WhatsAppChatMessageFormResponse = {
 };
 
 describe("FormMessageCard en MessageThread (E14 · F8)", () => {
+  it.each([true, false])("reserva una línea para el subtítulo de la respuesta del equipo solo en móvil (%s)", async (phone) => {
+    mountFormThread([formMessage({ state: "Saved", canReadValues: true, formName: "Pedido de materiales" })], { phone });
+    const title = await screen.findByText("Pedido de materiales");
+    const subtitle = screen.getByText("Respuesta del formulario");
+    expect(title.nextElementSibling).toBe(subtitle);
+    if (phone) expect(subtitle).toHaveClass("col-span-2");
+    else expect(subtitle).toHaveClass("shrink-0");
+  });
+
   it("muestra cada ítem del bloque en una línea, conserva el monto y los oculta sin permiso", async () => {
     const form: WhatsAppChatMessageFormResponse = {
       state: "Saved", canReadValues: true, displayNumber: "PED-000001", formName: "Pedido",
