@@ -341,6 +341,7 @@ function FormResponseBubble({
   const isLate = form.state === "Late" || form.errorCode === "WhatsApp.Flow.SessionExpired";
   const fileRejection = !own && form.errorCode === downloadFailedCode ? "downloadFailed"
     : !own && form.errorCode === fileRejectedCode ? "fileRejected" : null;
+  const stackFileRejection = phone && fileRejection !== null;
   const fileField = form.canReadValues ? form.errorFieldLabel : null;
   const messageUnavailable = form.state === "Saved" && Boolean(form.errorCode);
   const isReceivingFiles = !own && form.state === "Receiving";
@@ -443,7 +444,8 @@ function FormResponseBubble({
             <span>{t("chats.formCard.unrecognized")}</span>
           </div>
         ) : (
-          <div className="flex flex-wrap items-center gap-2.5 px-3 py-2.5 text-[var(--peligro)]">
+          <div className={cn("flex gap-2.5 px-3 py-2.5 text-[var(--peligro)]",
+            stackFileRejection ? "flex-col items-stretch" : "flex-wrap items-center")}>
             <div className="flex min-w-0 flex-1 items-start gap-2">
               <CircleAlert aria-hidden="true" className="mt-0.5 size-4.5 shrink-0" />
               <span>
@@ -461,7 +463,7 @@ function FormResponseBubble({
               </span>
             </div>
             {(isOptionWithdrawn || fileRejection) && onResendForm ? (
-              <Button type="button" variant="outline" size="sm" onClick={onResendForm}>
+              <Button type="button" variant="outline" size="sm" className={stackFileRejection ? "min-h-11" : undefined} onClick={onResendForm}>
                 {t("chats.formCard.resend")}
               </Button>
             ) : null}
