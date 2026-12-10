@@ -471,6 +471,41 @@
         "loadData": "Load the data"
       }
     },
+    "logic": {
+      "title": "Show if",
+      "question": "Question",
+      "condition": "Condition",
+      "value": "Value",
+      "add": "Add condition",
+      "remove": "Remove condition",
+      "noSources": "No eligible earlier questions.",
+      "limit": "You can add up to {{n}} conditions.",
+      "missingQuestion": "Removed question",
+      "missingOption": "Option unavailable",
+      "loadingOption": "Loading option…",
+      "brokenReference": "The question was removed, changed type or no longer appears before this one. Choose another.",
+      "brokenOption": "The option is no longer in the question. Choose another value.",
+      "decimals_one": "Enter a number with up to {{n}} decimal place.",
+      "decimals_other": "Enter a number with up to {{n}} decimal places.",
+      "operator": {
+        "in": "is",
+        "anyOf": "includes any of",
+        "equals": "is equal to",
+        "gte": "is greater than or equal to",
+        "lte": "is less than or equal to",
+        "answered": "is answered",
+        "unanswered": "is unanswered"
+      },
+      "whatsapp": {
+        "number": "WhatsApp can't compare numbers in a condition.",
+        "date": "WhatsApp can't display this condition with earlier or later dates.",
+        "multiple": "WhatsApp can't compare options from a multiple-choice question.",
+        "catalogValues": "WhatsApp needs a single value for a catalog condition.",
+        "chain": "WhatsApp supports up to three nested conditions.",
+        "unansweredConditional": "WhatsApp can't check for an unanswered question when that question also has a condition.",
+        "file": "WhatsApp can't apply this condition to a photo or document."
+      }
+    },
     "preview": {
       "optional": "optional",
       "chooseDate": "Choose a date",

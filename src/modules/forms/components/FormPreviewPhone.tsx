@@ -6,9 +6,21 @@ import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import { Button } from "@/shared/ui/button";
 import { cn } from "@/shared/lib/utils";
 import { Dialog, DialogBody, DialogContent, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
+import { DateField } from "@/shared/ui/fields/DateField";
+import { FormField } from "@/shared/ui/FormField";
+import { Input } from "@/shared/ui/input";
+import { Textarea } from "@/shared/ui/textarea";
+import { evaluateVisibility, shareConditions, type ConditionAnswer } from "../lib/conditions";
 import { apiTypeOfQuestion, isFileQuestion, toQuestionInput, type FormDraftState, type FormEditorItem, type FormQuestionDraft } from "../lib/formDraft";
+import { questionReferenceId } from "../lib/formDraftLogic";
+import { LogicChoicePicker } from "./logic/LogicChoicePicker";
+import { LogicNumberInput } from "./logic/LogicNumberInput";
 
-function PreviewQuestionItem({ question }: { question: FormQuestionDraft }) {
+function PreviewQuestionItem({ question, answer, onAnswer }: {
+  question: FormQuestionDraft;
+  answer?: ConditionAnswer;
+  onAnswer?: (answer: ConditionAnswer) => void;
+}) {
   const { t } = useTranslation("forms");
   const format = useFormat();
   const input = toQuestionInput(question);
@@ -18,6 +30,8 @@ function PreviewQuestionItem({ question }: { question: FormQuestionDraft }) {
   const decimals = input.decimals ?? 0;
   const maxSelections = input.maxSelections ?? 3;
   const filledOptions = question.options.filter((opt) => opt.label.trim().length > 0);
+
+  if (onAnswer) return <PreviewAnswer question={question} label={fullLabel} value={answer} onChange={onAnswer} />;
 
   return (
     <div className="flex flex-col gap-1 text-[0.78125rem] text-[var(--t1)]">
@@ -97,13 +111,67 @@ function PreviewQuestionItem({ question }: { question: FormQuestionDraft }) {
   );
 }
 
+function PreviewAnswer({ question, label, value, onChange }: {
+  question: FormQuestionDraft;
+  label: string;
+  value?: ConditionAnswer;
+  onChange: (answer: ConditionAnswer) => void;
+}) {
+  const type = apiTypeOfQuestion(question);
+  const format = useFormat();
+  const single = typeof value === "string" ? value : null;
+  const change = (answer: string | null) => onChange(answer ?? "");
+  if (type === "Number") return <LogicNumberInput label={label} value={single} decimals={Number(question.decimals) || 0} onChange={change} />;
+  if (type === "YesNo") {
+    return <fieldset className="flex flex-wrap gap-2">
+      <legend className="text-[0.78125rem] font-medium">{label}</legend>
+      {[true, false].map((option) => {
+        const selected = single === String(option);
+        return <button key={String(option)} type="button" aria-pressed={selected}
+          className="inline-flex items-center gap-1.5 px-1 py-1 text-[0.78125rem]"
+          onClick={() => change(selected ? null : String(option))}>
+          <span aria-hidden="true" className={cn("size-3.5 rounded-full border-[1.5px] border-[var(--borde2)]", selected && "bg-[var(--ok)]")} />
+          {format.formatBoolean(option)}
+        </button>;
+      })}
+    </fieldset>;
+  }
+  if (type === "Date") return <FormField label={label}><DateField value={single} onChange={change} /></FormField>;
+  if (type === "Choice" || type === "MultiChoice") return <FormField label={label}>
+    <LogicChoicePicker source={question} values={typeof value === "string" ? [value] : value ?? []} multiple={type === "MultiChoice"} onChange={onChange} />
+  </FormField>;
+  if (type === "LongText") return <FormField label={label}>
+    <Textarea value={single ?? ""} onChange={(event) => change(event.target.value)} />
+  </FormField>;
+  if (isFileQuestion(type)) return <FormField label={label}>
+    <Input type="file" onChange={(event) => change(event.target.files?.length ? "file" : null)} />
+  </FormField>;
+  return <FormField label={label}><Input value={single ?? ""} onChange={(event) => change(event.target.value)} /></FormField>;
+}
+
+function previewItems(items: readonly FormEditorItem[], visibility: ReadonlySet<string>): FormEditorItem[] {
+  return items.filter((item, index) => {
+    if (item.itemKind === "question") return visibility.has(questionReferenceId(item.question));
+    const questions: FormQuestionDraft[] = [];
+    for (const next of items.slice(index + 1)) {
+      if (next.itemKind === "title") break;
+      questions.push(next.question);
+    }
+    return !shareConditions(questions) || questions.some((question) => visibility.has(questionReferenceId(question)));
+  });
+}
+
 function PreviewSheet({ draft, framed }: { draft: FormDraftState; framed: boolean }) {
   const { t } = useTranslation("forms");
   const format = useFormat();
   const [page, setPage] = useState(0);
+  const [answers, setAnswers] = useState<ReadonlyMap<string, ConditionAnswer>>(() => new Map());
+  const questions = draft.items.flatMap((item) => item.itemKind === "question" ? [item.question] : []);
+  const interactive = new Set(questions.flatMap((question) => (question.visibleIf ?? []).map((condition) => condition.fieldId)));
+  const visible = evaluateVisibility(questions, answers);
   const regular: FormEditorItem[] = [];
   const filePages: FormEditorItem[][] = [];
-  for (const item of draft.items) {
+  for (const item of previewItems(draft.items, visible)) {
     if (item.itemKind === "question" && isFileQuestion(item.question.kind)) filePages.push([item]);
     else regular.push(item);
   }
@@ -139,7 +207,14 @@ function PreviewSheet({ draft, framed }: { draft: FormDraftState; framed: boolea
                 {item.title.text.trim() || t("forms:formEditor.questions.untitledSection")}
               </p>
             ) : (
-              <PreviewQuestionItem key={item.question.localKey} question={item.question} />
+              <PreviewQuestionItem
+                key={item.question.localKey}
+                question={item.question}
+                answer={answers.get(questionReferenceId(item.question))}
+                onAnswer={interactive.has(questionReferenceId(item.question))
+                  ? (value) => setAnswers((currentAnswers) => new Map(currentAnswers).set(questionReferenceId(item.question), value))
+                  : undefined}
+              />
             ),
           )
         )}

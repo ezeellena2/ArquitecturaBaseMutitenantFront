@@ -6,6 +6,7 @@ import { AppProviders } from "@/app/providers";
 import { createQueryClient } from "@/shared/api/queryClient";
 import { FormPreviewPhone } from "./FormPreviewPhone";
 import { createEmptyQuestion, emptyNewFormDraft, type FormDraftState } from "../lib/formDraft";
+import { questionReferenceId } from "../lib/formDraftLogic";
 
 function mountPreview(draft: FormDraftState) {
   const client = createQueryClient({ queries: { retry: false } });
@@ -126,4 +127,22 @@ it("separa las preguntas de archivo del formulario común y reserva Enviar para 
   expect(screen.getByText("Enviar")).toBeVisible();
   await user.click(screen.getByRole("button", { name: "Atrás" }));
   expect(screen.getByText("Pantalla 2 de 3")).toBeVisible();
+});
+
+it("muestra una pregunta y su título con la respuesta seleccionada en la vista previa", async () => {
+  const user = userEvent.setup();
+  const visited = { ...createEmptyQuestion("YesNo"), label: "¿Visitaste al cliente?" };
+  mountPreview({ ...emptyNewFormDraft("Enviar"), items: [
+    { itemKind: "question", question: visited },
+    { itemKind: "title", title: { localKey: "comment", titleId: null, text: "Resultado" } },
+    { itemKind: "question", question: { ...createEmptyQuestion(), label: "Observaciones",
+      visibleIf: [{ fieldId: questionReferenceId(visited), operator: "in", values: ["true"] }] } },
+  ] });
+  const preview = await screen.findByRole("group", { name: "Así lo ve quien lo recibe" });
+  expect(within(preview).queryByText("Resultado")).not.toBeInTheDocument();
+  await user.click(within(preview).getByRole("button", { name: "Sí" }));
+  expect(within(preview).getByText("Resultado")).toBeVisible();
+  expect(within(preview).getByText("Observaciones (opcional)")).toBeVisible();
+  await user.click(within(preview).getByRole("button", { name: "No" }));
+  expect(within(preview).queryByText("Observaciones (opcional)")).not.toBeInTheDocument();
 });

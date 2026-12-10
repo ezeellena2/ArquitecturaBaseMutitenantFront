@@ -1,6 +1,5 @@
 import { useId, useState, type ComponentProps, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import type { ResourceOptions } from "@/shared/api/resourceOptions";
 import type { StatusTones } from "@/shared/format/statusTones";
 import { useFormat } from "@/shared/format/useFormat";
 import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
@@ -11,8 +10,8 @@ import { InfoTip } from "@/shared/ui/InfoTip";
 import { InformativeTooltip } from "@/shared/ui/InformativeTooltip";
 import { Input } from "@/shared/ui/input";
 import { Picker } from "@/shared/ui/Picker";
-import { catalogItemsQueryRoot, fetchCatalogItems } from "../../api/catalogs";
-import type { FormCatalogFieldDetail, FormCatalogItemRow, FormCatalogRow } from "../../api/types";
+import { activeCatalogItemOptions } from "../../api/catalogs";
+import type { FormCatalogFieldDetail, FormCatalogRow } from "../../api/types";
 import type { CatalogSourceItem } from "../../hooks/useCatalogFieldSources";
 import { catalogFieldLimits } from "../../lib/catalogFields";
 import { catalogStatus, type CatalogStatus } from "../../lib/catalogStatus";
@@ -58,14 +57,6 @@ export function SourceText({ catalog }: { catalog: FormCatalogRow }) {
   return <span>{format.formatEnum("FormCatalogSource", catalog.source)}</span>;
 }
 
-/// Las opciones activas del catálogo fuente de un campo, de a páginas y con la búsqueda en el servidor (111): un valor nuevo
-/// exige una opción activa.
-function sourceItemOptions(sourceCatalogId: string): ResourceOptions<FormCatalogItemRow> {
-  return {
-    queryKeyRoot: [...catalogItemsQueryRoot(sourceCatalogId), "options"], id: (item) => item.id,
-    queryFn: ({ page, pageSize, search }, signal) => fetchCatalogItems(sourceCatalogId, { page, pageSize, search, status: "Active" }, signal),
-  };
-}
 
 interface FieldControlProps {
   /** El campo guardado: su tipo, su largo y su catálogo fuente. */
@@ -87,7 +78,7 @@ interface FieldControlProps {
 function SourceOptionPicker({ field, value, onChange, sourceItem, label, id, invalid, describedBy, disabled }: FieldControlProps) {
   const { t } = useTranslation("forms");
   const [opened, setOpened] = useState(false);
-  const query = useResourceOptions(sourceItemOptions(field.sourceCatalogId ?? ""), opened && Boolean(field.sourceCatalogId));
+  const query = useResourceOptions(activeCatalogItemOptions(field.sourceCatalogId ?? ""), opened && Boolean(field.sourceCatalogId));
   const chosenId = typeof value === "string" && value !== "" ? value : null;
   const chosen = chosenId ? sourceItem?.(chosenId) ?? query.knownItems.find((item) => item.id === chosenId) : undefined;
   return <Picker id={id} label={label} remote={query.remote} value={chosenId} disabled={disabled}

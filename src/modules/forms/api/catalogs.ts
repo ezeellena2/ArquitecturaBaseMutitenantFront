@@ -8,6 +8,7 @@ import type {
   FormCatalogFilterCountsResponse,
   FormCatalogImportMode,
   FormCatalogImportPreviewResponse,
+  FormCatalogItemRow,
   FormCatalogOfferMaximumsRequest,
   FormCatalogOfferMaximumsResponse,
   FormCatalogOfferPreviewRequest,
@@ -94,6 +95,15 @@ export function updateCatalog(id: string, request: UpdateFormCatalogRequest): Pr
 
 export function fetchCatalogItems(id: string, { page, pageSize, search, status, ids }: CatalogItemsQuery, signal?: AbortSignal): Promise<PagedResultOfFormCatalogItemRow> {
   return api.get(`${catalogPath(id)}/items?${toSearch({ page, pageSize, search, status, ids })}`, { signal });
+}
+
+/** Opciones activas, paginadas y con búsqueda, para elegir un valor de catálogo. */
+export function activeCatalogItemOptions(id: string): ResourceOptions<FormCatalogItemRow> {
+  return {
+    queryKeyRoot: [...catalogItemsQueryRoot(id), "options"],
+    id: (item) => item.id,
+    queryFn: ({ page, pageSize, search }, signal) => fetchCatalogItems(id, { page, pageSize, search, status: "Active" }, signal),
+  };
 }
 
 /** La revisión de importar: el archivo (o lo pegado, como CSV), el modo, la versión y la página de sus listas. */

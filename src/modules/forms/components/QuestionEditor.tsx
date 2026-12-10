@@ -41,6 +41,8 @@ import {
   type QuestionLocalErrors,
 } from "../lib/formDraft";
 import { formLimits } from "../lib/formLimits";
+import { canHaveConditions, conditionSources, hasBrokenConditions } from "../lib/conditions";
+import { ConditionsEditor } from "./logic/ConditionsEditor";
 
 const ownQuestionKinds: readonly FormQuestionType[] = [
   "ShortText",
@@ -383,6 +385,7 @@ function FileQuestionFields({ question, editable, maxFileMiB, otherFiles, minErr
 
 function QuestionFieldsPanel({
   question,
+  logicSources,
   editable,
   includeCatalogKind,
   catalogDisabledReason,
@@ -396,6 +399,7 @@ function QuestionFieldsPanel({
   onRequestKindChange,
 }: {
   question: FormQuestionDraft;
+  logicSources: readonly FormQuestionDraft[];
   editable: boolean;
   includeCatalogKind: boolean;
   catalogDisabledReason?: string;
@@ -550,6 +554,12 @@ function QuestionFieldsPanel({
       {question.kind === "Catalog" && renderCatalogFields
         ? renderCatalogFields({ question, editable, localErrors, serverErrors, onChange })
         : null}
+
+      {canHaveConditions(question) && (editable || question.visibleIf?.length) ? (
+        <ConditionsEditor sources={logicSources} conditions={question.visibleIf ?? []} editable={editable}
+          error={serverErrors.find((err) => err.part === "visibleIf")?.message}
+          onChange={(visibleIf) => onChange({ ...question, visibleIf: visibleIf.length ? visibleIf : undefined })} />
+      ) : null}
 
       <div className="grid grid-cols-1 items-start gap-3.5 md:grid-cols-2">
         {editable ? (
@@ -838,6 +848,7 @@ export function QuestionEditor({
               ) : (
                 <QuestionFieldsPanel
                   question={sheetDraft.item.question}
+                  logicSources={conditionSources(items, sheetDraft.item.question)}
                   editable={editable}
                   includeCatalogKind={includeCatalogKind}
                   catalogDisabledReason={catalogDisabledReason}
@@ -965,6 +976,7 @@ export function QuestionEditor({
 
                 const q = item.question;
                 const req = Boolean(toQuestionInput(q).required);
+                const broken = hasBrokenConditions(q, conditionSources(items, q));
                 return (
                   <li
                     key={key}
@@ -980,7 +992,7 @@ export function QuestionEditor({
                       </span>
                       <span className={cn("min-w-0 flex-1 wrap-break-word text-[0.9375rem] font-medium", !q.label.trim() && "text-[var(--t3)]")}>
                         {name}
-                        {hasChannelErr ? <ChannelFixBadge /> : null}
+                        {hasChannelErr || broken ? <ChannelFixBadge /> : null}
                       </span>
                       <ItemActionButtons
                         name={name}
@@ -1137,6 +1149,8 @@ export function QuestionEditor({
                   }
 
                   const q = item.question;
+                  const sources = conditionSources(items, q);
+                  const broken = hasBrokenConditions(q, sources);
                   const req = Boolean(toQuestionInput(q).required);
                   return (
                     <li key={key} data-item-key={key} className="border-b border-[var(--borde)] last:border-b-0">
@@ -1154,7 +1168,7 @@ export function QuestionEditor({
                         <span className={cn("min-w-0 border-l border-[var(--borde)] px-3 py-2 font-medium wrap-break-word", !q.label.trim() && "text-[var(--t3)]")}>
                           <span>
                             {name}
-                            {hasChannelErr ? <ChannelFixBadge /> : null}
+                            {hasChannelErr || broken ? <ChannelFixBadge /> : null}
                           </span>
                           {hasChannelErr && channelMsgs ? (
                             <span className="mt-0.5 block text-[0.78125rem] font-normal text-[var(--peligro-tx)]">
@@ -1187,6 +1201,7 @@ export function QuestionEditor({
                         <div className="flex flex-col gap-3.5 border-t border-[var(--borde)] bg-[var(--s2)]/45 px-5 py-4">
                           <QuestionFieldsPanel
                             question={q}
+                            logicSources={sources}
                             editable={editable}
                             includeCatalogKind={includeCatalogKind}
                             catalogDisabledReason={catalogDisabledReason}

@@ -471,6 +471,41 @@
         "loadData": "Cargar los datos"
       }
     },
+    "logic": {
+      "title": "Mostrar si",
+      "question": "Pregunta",
+      "condition": "Condición",
+      "value": "Valor",
+      "add": "Agregar condición",
+      "remove": "Quitar condición",
+      "noSources": "No hay preguntas anteriores que sirvan.",
+      "limit": "Podés agregar hasta {{n}} condiciones.",
+      "missingQuestion": "Pregunta quitada",
+      "missingOption": "Opción no disponible",
+      "loadingOption": "Cargando opción…",
+      "brokenReference": "La pregunta se quitó, cambió de tipo o ya no está antes. Elegí otra.",
+      "brokenOption": "La opción ya no está en la pregunta. Elegí otro valor.",
+      "decimals_one": "Escribí un número con hasta {{n}} decimal.",
+      "decimals_other": "Escribí un número con hasta {{n}} decimales.",
+      "operator": {
+        "in": "es",
+        "anyOf": "incluye alguna de",
+        "equals": "es igual a",
+        "gte": "es mayor o igual que",
+        "lte": "es menor o igual que",
+        "answered": "está respondida",
+        "unanswered": "está sin responder"
+      },
+      "whatsapp": {
+        "number": "WhatsApp no puede comparar números en una condición.",
+        "date": "WhatsApp no puede mostrar esta condición con fechas anteriores o posteriores.",
+        "multiple": "WhatsApp no puede comparar opciones de una pregunta de elegir varias.",
+        "catalogValues": "WhatsApp necesita un solo valor para una condición de catálogo.",
+        "chain": "WhatsApp admite hasta tres condiciones en cadena.",
+        "unansweredConditional": "WhatsApp no puede comprobar «está sin responder» si esa pregunta también se muestra con una condición.",
+        "file": "WhatsApp no puede aplicar esta condición sobre una foto o un documento."
+      }
+    },
     "preview": {
       "optional": "opcional",
       "chooseDate": "Elegí una fecha",

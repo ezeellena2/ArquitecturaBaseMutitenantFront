@@ -9,7 +9,7 @@ import { AppChromeProvider } from "@/shared/ui/app/AppChrome";
 import { choose, pickerName } from "@/test/picker";
 import { asPhone, cardData } from "@/test/utils/phone";
 import { QuestionEditor } from "./QuestionEditor";
-import { splitEditorItems, type FormEditorItem } from "../lib/formDraft";
+import { createEmptyQuestion, splitEditorItems, type FormEditorItem } from "../lib/formDraft";
 import { formLimits } from "../lib/formLimits";
 
 function Harness({ initial, editable = true, filesAvailable = false }: { initial: readonly FormEditorItem[]; editable?: boolean; filesAvailable?: boolean }) {
@@ -207,6 +207,41 @@ describe("QuestionEditor (E14 · F3)", () => {
     } finally {
       restore();
     }
+  });
+});
+
+describe("Mostrar si (E19 · F2)", () => {
+  it("ofrece preguntas anteriores, avisa por un número ambiguo y muestra por qué WhatsApp no lo admite", async () => {
+    const amount = { ...createEmptyQuestion("Number"), label: "Monto", decimals: "3" };
+    const details = { ...createEmptyQuestion(), label: "Detalle" };
+    const late = { ...createEmptyQuestion("YesNo"), label: "Queda después" };
+    const { user } = mountEditor([amount, details, late].map((question) => ({ itemKind: "question", question })));
+    await user.click(await screen.findByRole("button", { name: "Editar Monto" }));
+    expect(screen.getByRole("button", { name: "Agregar condición" })).toHaveAccessibleDescription("No hay preguntas anteriores que sirvan.");
+    await user.click(screen.getByRole("button", { name: "Editar Detalle" }));
+    await user.click(screen.getByRole("button", { name: "Agregar condición" }));
+    await user.click(screen.getByRole("button", { name: pickerName("Pregunta") }));
+    expect(screen.getByRole("option", { name: "Monto" })).toBeVisible();
+    expect(screen.queryByRole("option", { name: "Queda después" })).not.toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    expect(screen.getByText("WhatsApp no puede comparar números en una condición.")).toBeVisible();
+    await user.type(screen.getByRole("textbox", { name: "Valor" }), "1.500");
+    expect(screen.getByRole("textbox", { name: "Valor" })).toHaveAttribute("aria-invalid", "true");
+  });
+
+  it("marca una referencia rota y admite comprobar presencia de una foto", async () => {
+    const photo = { ...createEmptyQuestion("Photo"), label: "Comprobante" };
+    const detail = { ...createEmptyQuestion(), label: "Detalle", visibleIf: [
+      { fieldId: "pregunta-quitada", operator: "answered" as const, values: [] },
+    ] };
+    const { user } = mountEditor([photo, detail].map((question) => ({ itemKind: "question", question })), { filesAvailable: true });
+    expect(await screen.findByText("Corregir")).toBeVisible();
+    await user.click(await screen.findByRole("button", { name: "Editar Detalle" }));
+    expect(screen.getByText("La pregunta se quitó, cambió de tipo o ya no está antes. Elegí otra.")).toBeVisible();
+    await choose(user, "Pregunta", "Comprobante");
+    expect(screen.getByRole("button", { name: "Condición está respondida" })).toBeVisible();
+    expect(screen.getByText("WhatsApp no puede aplicar esta condición sobre una foto o un documento.")).toBeVisible();
+    expect(screen.queryByText("Corregir")).not.toBeInTheDocument();
   });
 });
 

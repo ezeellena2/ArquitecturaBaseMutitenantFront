@@ -21,6 +21,7 @@ export const formLimits = {
   /** `FormDraft.MaxTitles` en el dominio del back. */
   titles: 40,
   choiceOptions: question.options.maxItems,
+  conditions: question.visibleIf.maxItems,
   /** `FormDraft.MaxMultiChoiceOptions`: WhatsApp muestra hasta 20 casillas en una pregunta de varias. */
   multiChoiceOptions: 20,
   /** `FormsTextLimits.RecordTextValue`: largo máximo configurable en preguntas de texto. */
