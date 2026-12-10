@@ -2,6 +2,7 @@ import { File, Image, Mic, Video } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
+import { useRetryAfterCountdown } from "@/shared/api/useRetryAfterCountdown";
 import { useFormat } from "@/shared/format/useFormat";
 import { useFileUpload } from "@/shared/hooks/useFileUpload";
 import { useMountedRef } from "@/shared/hooks/useMountedRef";
@@ -33,6 +34,7 @@ export function SendAttachmentDialog({ scope, conversationId, name, phone, file,
   const { t } = useTranslation("whatsapp");
   const format = useFormat();
   const mounted = useMountedRef();
+  const retry = useRetryAfterCountdown();
   const restoreFocus = useRestoreFocusOnClose(true, returnFocusTo);
   const [text, setText] = useState("");
   const previewRef = useRef<HTMLImageElement>(null);
@@ -55,7 +57,10 @@ export function SendAttachmentDialog({ scope, conversationId, name, phone, file,
     maximumBytes: () => limit,
     send: (input, key, { signal, onProgress }) => sendChatAttachment(scope, conversationId, input, key, signal, onProgress)
       .catch((error: unknown) => {
-        if (!signal.aborted) onError(error);
+        if (!signal.aborted) {
+          retry.startFromError(error);
+          onError(error);
+        }
         throw error;
       }),
     sameOperation: (previous, next) => previous.text === next.text,
@@ -63,7 +68,7 @@ export function SendAttachmentDialog({ scope, conversationId, name, phone, file,
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    if (disabledReason || exceedsLimit || upload.isUploading) return;
+    if (disabledReason || exceedsLimit || upload.isUploading || retry.isRunning) return;
     const result = await upload.start({ file, text: text.trim() || undefined });
     if (result && mounted.current) {
       onSent();
@@ -89,7 +94,7 @@ export function SendAttachmentDialog({ scope, conversationId, name, phone, file,
               <FileSizeText value={file.size} className="text-start text-[var(--t3)]" />
             </span>
           </div>
-          <FormError message={error} />
+          <FormError message={error && retry.label ? `${error} ${retry.label}` : error} />
           <label className="grid gap-1.5 font-medium">
             {t("chats.attachments.text")}
             <Textarea value={text} maxLength={captionMaximumLength} disabled={upload.isUploading}
@@ -99,7 +104,7 @@ export function SendAttachmentDialog({ scope, conversationId, name, phone, file,
         </DialogBody>
         <DialogFooter>
           <Button type="button" variant="outline" disabled={upload.isUploading} onClick={onClose}>{t("common:actions.cancel")}</Button>
-          <Button type="submit" disabled={exceedsLimit} disabledReason={disabledReason} pending={upload.isUploading}
+          <Button type="submit" disabled={exceedsLimit || retry.isRunning} disabledReason={disabledReason} pending={upload.isUploading}
             pendingLabel={t("chats.composer.sending")}>{t("chats.composer.send")}</Button>
         </DialogFooter>
       </form>

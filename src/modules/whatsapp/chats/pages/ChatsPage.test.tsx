@@ -62,7 +62,10 @@ function inbox(conversation: WhatsAppConversationRowResponse, messages?: WhatsAp
 }
 
 describe("Chats de la organización", () => {
-  it("selecciona un adjunto en privado, lo manda con texto y conserva la vista previa genérica de la bandeja", async () => {
+  it.each([
+    { limited: false, test: "manda un adjunto con texto y mantiene la vista previa genérica" },
+    { limited: true, test: "espera el Retry-After del adjunto y solo vuelve a mandar si se pulsa Enviar" },
+  ])("$test", async ({ limited }) => {
     vi.stubGlobal("File", FetchFile);
     const fixture = await new Request("http://localhost/form", {
       method: "POST",
@@ -78,6 +81,11 @@ describe("Chats de la organización", () => {
     server.use(http.post(`${org}/:inbox/conversations/:id/attachments`, async ({ request }) => {
       sent.push(await request.text());
       keys.push(request.headers.get("Idempotency-Key"));
+      if (limited && sent.length === 1) {
+        return HttpResponse.json({ code: "WhatsApp.Chat.UploadBusy", detail: "Hay otro archivo en carga." }, {
+          status: 429, headers: { "Retry-After": "1" },
+        });
+      }
       return HttpResponse.json({ messageId: "new-message" }, { status: 202 });
     }));
     const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/chats");
@@ -90,11 +98,22 @@ describe("Chats de la organización", () => {
     expect(within(dialog).getByText("interno.pdf")).toBeVisible();
     expect(within(list).queryByText("interno.pdf")).not.toBeInTheDocument();
     await user.type(within(dialog).getByRole("textbox", { name: "Texto" }), "Te paso el archivo.");
-    await user.click(within(dialog).getByRole("button", { name: "Enviar" }));
-    await waitFor(() => expect(sent).toHaveLength(1));
-    expect(sent[0]).toContain('name="file"; filename="interno.pdf"');
-    expect(sent[0]).toContain('name="text"\r\n\r\nTe paso el archivo.');
-    expect(keys[0]).toMatch(/^[0-9a-f-]{36}$/);
+    const send = within(dialog).getByRole("button", { name: "Enviar" });
+    await user.click(send);
+    if (limited) {
+      expect(await within(dialog).findByText(/Reintentá en 0:01/)).toBeVisible();
+      expect(send).toBeDisabled();
+      expect(within(dialog).getByRole("textbox", { name: "Texto" })).toHaveValue("Te paso el archivo.");
+      await waitFor(() => expect(send).toBeEnabled(), { timeout: 2000 });
+      expect(sent).toHaveLength(1);
+      await user.click(send);
+    }
+    await waitFor(() => expect(sent).toHaveLength(limited ? 2 : 1));
+    for (const body of sent) {
+      expect(body).toContain('name="file"; filename="interno.pdf"');
+      expect(body).toContain('name="text"\r\n\r\nTe paso el archivo.');
+    }
+    expect(keys.every((key) => /^[0-9a-f-]{36}$/.test(key ?? ""))).toBe(true);
     await waitFor(() => expect(dialog).not.toBeInTheDocument());
     expect(clip).toHaveFocus();
   });
