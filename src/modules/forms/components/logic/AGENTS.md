@@ -1,0 +1,3 @@
+Editores de lógica de Formularios. Leé la [spec de E19](../../../../../../ArquitecturaBaseMutitenant/docs/plans/formularios/19-condiciones-calculos-y-lineas.md) y las reglas de [formularios](../../../../../docs/rules/formularios.md) y [UI](../../../../../docs/rules/pantallas-y-ui.md).
+
+Usá las piezas de `ConditionsEditor.tsx`, `CalculationEditor.tsx` y `RowsBlockEditor.tsx` con los tipos del contrato. El editor usa identidades locales al armar el borrador y las reconcilia al guardar. La vista previa evalúa las condiciones con los datos de muestra, y las respuestas guardadas muestran los cálculos que selló el servidor.
