@@ -546,6 +546,7 @@
     },
     "logic": {
       "title": "Mostrar si",
+      "help": "La pregunta aparece si se cumplen todas las condiciones, hasta {{n}}. Solo se usan las preguntas de arriba.",
       "question": "Pregunta",
       "condition": "Condición",
       "value": "Valor",

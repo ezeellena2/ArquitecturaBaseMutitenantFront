@@ -330,14 +330,18 @@ function PreviewSheet({ draft, framed }: { draft: FormDraftState; framed: boolea
  * «Así lo ve quien lo recibe» al costado del editor (`FRM-Editor`, `.pv .tel`): dibuja en vivo el nombre del formulario, los
  * subtítulos de sección, cada pregunta con su tipo y ayuda, «(opcional)» y el texto del botón final.
  */
-export function FormPreviewPhone({ draft }: { draft: FormDraftState }) {
+export function FormPreviewPhone({ draft, expanded = false }: { draft: FormDraftState; expanded?: boolean }) {
   const { t } = useTranslation("forms");
   return (
     <div
       role="group"
       aria-label={t("forms:catalog.preview.title")}
       data-slot="form-preview-phone"
-      className="relative mx-auto flex h-[36.25rem] w-full max-w-[18.75rem] flex-col overflow-hidden rounded-[2.125rem] border-8 border-[var(--t1)] bg-[var(--telefono-fondo)] text-[0.78125rem]"
+      className={cn(
+        "relative mx-auto flex h-[36.25rem] w-full max-w-[18.75rem] flex-col overflow-hidden rounded-[2.125rem] border-8 border-[var(--t1)] bg-[var(--telefono-fondo)] text-[0.78125rem]",
+        // Los tableros de lógica dibujan el marco simulado de 300 × 700 a la escala de escritorio.
+        expanded && "xl:pointer-fine:h-[clamp(36.25rem,100dvh_-_12rem,58.3333rem)] xl:pointer-fine:max-w-[25rem] xl:pointer-fine:rounded-[2.8333rem]!",
+      )}
     >
       <div aria-hidden="true" className="h-[2.125rem] shrink-0" />
       <PreviewSheet draft={draft} framed />

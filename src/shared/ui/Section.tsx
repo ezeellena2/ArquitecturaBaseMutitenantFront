@@ -18,6 +18,8 @@ interface SectionProps {
   meta?: ReactNode;
   /** La ayuda que sirve (116): una (i) junto al título, con su tooltip; es la descripción de la caja. */
   help?: string;
+  /** Agrupa controles relacionados dentro de otro formulario. */
+  role?: "group";
   /**
    * En el teléfono: `card` es una tarjeta blanca sobre gris (M-Pagina-Org, M-Usuario, M-Cuenta); `inset`, la tarjeta
    * dentro de una página blanca con margen (M-Configuracion, M-Rol); `untitled`, los campos sueltos sin título a la
@@ -33,7 +35,7 @@ const SectionPhoneContext = createContext<SectionPhone>("card");
 /// Una caja por tema («Criterio · Formularios»): en la compu, con el título en el encabezado arena de 40 y la acción
 /// chica a la derecha; en el teléfono (tableros M-*, .ap-gtit y .ap-grupo), el título gris arriba, la acción en texto
 /// y debajo una tarjeta blanca o los campos sueltos.
-export function Section({ title, action, meta, help, phone = "card", children }: SectionProps) {
+export function Section({ title, action, meta, help, role, phone = "card", children }: SectionProps) {
   const id = useId();
   const helpId = `${id}-help`;
   const describedBy = help ? helpId : undefined;
@@ -46,15 +48,15 @@ export function Section({ title, action, meta, help, phone = "card", children }:
   const body = <SectionPhoneContext.Provider value={phone}>{children}</SectionPhoneContext.Provider>;
 
   if (chrome.phone) {
-    if (phone === "untitled") return <section aria-labelledby={id} className="flex flex-col">
+    if (phone === "untitled") return <section role={role} aria-labelledby={id} className="flex flex-col">
       <h2 id={id} className="sr-only">{title}</h2>
       {body}
     </section>;
-    if (phone === "loose") return <section aria-labelledby={id} aria-describedby={describedBy} className="flex flex-col">
+    if (phone === "loose") return <section role={role} aria-labelledby={id} aria-describedby={describedBy} className="flex flex-col">
       {titled(<h2 id={id} className="mt-1.5 mb-2 px-1 text-[0.84375rem] leading-[normal] font-semibold text-[var(--t2)]">{title}</h2>)}
       {body}
     </section>;
-    return <section aria-labelledby={id} aria-describedby={describedBy} className="flex flex-col">
+    return <section role={role} aria-labelledby={id} aria-describedby={describedBy} className="flex flex-col">
       <div className={cn("mb-2 flex items-center justify-between gap-3 leading-[normal]", phone === "card" ? "mx-5 mt-4.5" : "mt-1.5")}>
         {titled(<h2 id={id} className="text-[0.84375rem] font-semibold text-[var(--t2)]">{title}</h2>)}
         {meta ? <span className="text-[0.84375rem] text-[var(--t3)]">{meta}</span> : null}
@@ -69,7 +71,7 @@ export function Section({ title, action, meta, help, phone = "card", children }:
   // «Criterio · Formularios» (.caja2) y tableros Configuración y Página pública (.w-caja): la caja de un formulario lleva
   // borde y 12 de radio, sin sombra; la sombra suave es de las tablas (Surface).
   return <div className="overflow-hidden rounded-[0.75rem] border border-[var(--borde)] bg-[var(--superficie)]">
-    <section aria-labelledby={id} aria-describedby={describedBy}>
+    <section role={role} aria-labelledby={id} aria-describedby={describedBy}>
       {/* «Criterio · Tablas» (.lista .cab) y tableros Cuenta, Usuario y Configuración (.w-cab): 16 a la izquierda y 4 a la
           derecha, con el botón chico a 4 del borde; lo que cuenta la caja, a 16 (4 y 12 suyos). */}
       <header className="flex min-h-10 items-center justify-between gap-3 border-b border-[var(--borde-cab)] bg-[var(--cab)] pr-1 pl-4 text-[0.8125rem] font-semibold text-[var(--t1)]">

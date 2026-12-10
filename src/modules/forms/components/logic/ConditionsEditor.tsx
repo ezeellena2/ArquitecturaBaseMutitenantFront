@@ -7,6 +7,7 @@ import { FormField } from "@/shared/ui/FormField";
 import { IconButton } from "@/shared/ui/IconButton";
 import { TrashIcon } from "@/shared/ui/icons";
 import { Picker } from "@/shared/ui/Picker";
+import { Section, SectionFields } from "@/shared/ui/Section";
 import type { FormLogicCondition } from "../../api/types";
 import {
   conditionOperators, conditionReferenceProblem, isPresenceCondition, whatsappConditionReason, type ConditionOperator,
@@ -29,8 +30,9 @@ export function ConditionsEditor({ sources, conditions, editable, error, onChang
   const { t } = useTranslation("forms");
   const format = useFormat();
   const max = formLimits.conditions;
+  const limit = format.formatInteger(max);
   const disabledReason = sources.length === 0 ? t("formEditor.logic.noSources")
-    : conditions.length >= max ? t("formEditor.logic.limit", { n: format.formatInteger(max) }) : undefined;
+    : conditions.length >= max ? t("formEditor.logic.limit", { n: limit }) : undefined;
   const firstCondition = (source: FormQuestionDraft): FormLogicCondition => ({
     fieldId: questionReferenceId(source),
     operator: conditionOperators(source)[0] ?? "answered",
@@ -39,52 +41,53 @@ export function ConditionsEditor({ sources, conditions, editable, error, onChang
   const edit = (index: number, next: FormLogicCondition) =>
     onChange(conditions.map((condition, i) => i === index ? next : condition));
 
-  return <fieldset className="flex min-w-0 flex-col gap-2 rounded-[0.5rem] border border-[var(--borde)] p-3">
-    <legend className="px-1 text-[0.8125rem] font-semibold text-[var(--t1)]">{t("formEditor.logic.title")}</legend>
-    {conditions.map((condition, index) => {
-      const source = sources.find((question) => questionReferenceId(question) === condition.fieldId);
-      const problem = conditionReferenceProblem(condition, source);
-      const reason = source && !problem ? whatsappConditionReason(source, condition, sources, conditions.length) : null;
-      const questions = sources.map((question) => ({
-        value: questionReferenceId(question),
-        label: question.label.trim() || t("formEditor.questions.untitled"),
-      }));
-      if (!source) questions.unshift({ value: condition.fieldId, label: t("formEditor.logic.missingQuestion") });
-      const operators = [...new Set([...(source ? conditionOperators(source) : []), condition.operator])].map((operator) => ({
-        value: operator, label: t(`formEditor.logic.operator.${operator}`),
-      }));
-      const changeValues = (values: string[]) => edit(index, { ...condition, values });
-      return <div key={`${condition.fieldId}:${condition.operator}:${index}`} className="grid items-end gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
-        <FormField label={t("formEditor.logic.question")} error={problem === "question" ? t("formEditor.logic.brokenReference") : undefined}>
-          <Picker value={condition.fieldId} disabled={!editable} options={questions} onChange={(id) => {
-            const next = sources.find((question) => questionReferenceId(question) === id);
-            if (next && id !== condition.fieldId) edit(index, firstCondition(next));
-          }} />
-        </FormField>
-        <FormField label={t("formEditor.logic.condition")}>
-          <Picker value={condition.operator} disabled={!editable || !source} options={operators}
-            onChange={(value) => {
-              const operator = value as ConditionOperator;
-              if (condition.operator !== operator) edit(index, { ...condition, operator, values: [] });
+  return <Section title={t("formEditor.logic.title")} help={t("formEditor.logic.help", { n: limit })} role="group" phone="loose">
+    <SectionFields className="flex min-w-0 flex-col gap-2 md:p-3">
+      {conditions.map((condition, index) => {
+        const source = sources.find((question) => questionReferenceId(question) === condition.fieldId);
+        const problem = conditionReferenceProblem(condition, source);
+        const reason = source && !problem ? whatsappConditionReason(source, condition, sources, conditions.length) : null;
+        const questions = sources.map((question) => ({
+          value: questionReferenceId(question),
+          label: question.label.trim() || t("formEditor.questions.untitled"),
+        }));
+        if (!source) questions.unshift({ value: condition.fieldId, label: t("formEditor.logic.missingQuestion") });
+        const operators = [...new Set([...(source ? conditionOperators(source) : []), condition.operator])].map((operator) => ({
+          value: operator, label: t(`formEditor.logic.operator.${operator}`),
+        }));
+        const changeValues = (values: string[]) => edit(index, { ...condition, values });
+        return <div key={`${condition.fieldId}:${condition.operator}:${index}`} className="grid items-end gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
+          <FormField label={t("formEditor.logic.question")} error={problem === "question" ? t("formEditor.logic.brokenReference") : undefined}>
+            <Picker value={condition.fieldId} disabled={!editable} options={questions} onChange={(id) => {
+              const next = sources.find((question) => questionReferenceId(question) === id);
+              if (next && id !== condition.fieldId) edit(index, firstCondition(next));
             }} />
-        </FormField>
-        <div className="min-w-0">
-          {source && !isPresenceCondition(condition.operator)
-            ? <ConditionValue source={source} condition={condition} disabled={!editable}
-              error={problem === "option" ? t("formEditor.logic.brokenOption") : undefined} onChange={changeValues} />
-            : null}
-        </div>
-        {editable ? <IconButton label={t("formEditor.logic.remove")}
-          onClick={() => onChange(conditions.filter((_, i) => i !== index))}><TrashIcon aria-hidden="true" /></IconButton> : null}
-        {reason ? <p className="text-[0.8125rem] text-[var(--alerta-tx)] sm:col-span-full">{t(`formEditor.logic.whatsapp.${reason}`)}</p> : null}
-      </div>;
-    })}
-    {error ? <p role="alert" className="text-[0.8125rem] text-[var(--peligro)]">{error}</p> : null}
-    {editable ? <div><Button type="button" variant="outline" size="sm" disabled={Boolean(disabledReason)} disabledReason={disabledReason}
-      onClick={() => { if (!disabledReason && sources[0]) onChange([...conditions, firstCondition(sources[0])]); }}>
-      <Plus aria-hidden="true" />{t("formEditor.logic.add")}
-    </Button></div> : null}
-  </fieldset>;
+          </FormField>
+          <FormField label={t("formEditor.logic.condition")}>
+            <Picker value={condition.operator} disabled={!editable || !source} options={operators}
+              onChange={(value) => {
+                const operator = value as ConditionOperator;
+                if (condition.operator !== operator) edit(index, { ...condition, operator, values: [] });
+              }} />
+          </FormField>
+          <div className="min-w-0">
+            {source && !isPresenceCondition(condition.operator)
+              ? <ConditionValue source={source} condition={condition} disabled={!editable}
+                error={problem === "option" ? t("formEditor.logic.brokenOption") : undefined} onChange={changeValues} />
+              : null}
+          </div>
+          {editable ? <IconButton label={t("formEditor.logic.remove")}
+            onClick={() => onChange(conditions.filter((_, i) => i !== index))}><TrashIcon aria-hidden="true" /></IconButton> : null}
+          {reason ? <p className="text-[0.8125rem] text-[var(--alerta-tx)] sm:col-span-full">{t(`formEditor.logic.whatsapp.${reason}`)}</p> : null}
+        </div>;
+      })}
+      {error ? <p role="alert" className="text-[0.8125rem] text-[var(--peligro)]">{error}</p> : null}
+      {editable ? <div><Button type="button" variant="outline" size="sm" disabled={Boolean(disabledReason)} disabledReason={disabledReason}
+        onClick={() => { if (!disabledReason && sources[0]) onChange([...conditions, firstCondition(sources[0])]); }}>
+        <Plus aria-hidden="true" />{t("formEditor.logic.add")}
+      </Button></div> : null}
+    </SectionFields>
+  </Section>;
 }
 
 function ConditionValue({ source, condition, disabled, error, onChange }: {

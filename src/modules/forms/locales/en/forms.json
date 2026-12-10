@@ -546,6 +546,7 @@
     },
     "logic": {
       "title": "Show if",
+      "help": "This question appears when all conditions are met. You can add up to {{n}} conditions using earlier questions.",
       "question": "Question",
       "condition": "Condition",
       "value": "Value",

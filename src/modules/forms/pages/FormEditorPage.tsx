@@ -10,6 +10,7 @@ import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { useFormat } from "@/shared/format/useFormat";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
 import { useEditPage } from "@/shared/hooks/useEditPage";
+import { cn } from "@/shared/lib/utils";
 import { AppIconButton } from "@/shared/ui/app/AppBar";
 import { AppBarTools } from "@/shared/ui/app/AppBarTools";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
@@ -188,14 +189,17 @@ function FormDesignColumns({
   children: ReactNode;
 }) {
   const { t } = useTranslation("forms");
+  const expandedPreview = draft.items.some((item) => item.itemKind === "question"
+    && (item.question.kind === "Rows" || item.question.kind === "Calculation" || Boolean(item.question.visibleIf?.length)));
   return (
-    <div data-slot="form-design" className="grid gap-3.5 lg:grid-cols-[minmax(0,1fr)_18.75rem]">
+    <div data-slot="form-design" className={cn("grid gap-3.5 lg:grid-cols-[minmax(0,1fr)_18.75rem]",
+      expandedPreview && "xl:pointer-fine:grid-cols-[minmax(0,1fr)_25rem]")}>
       <div className="flex min-w-0 flex-col gap-3.5">{children}</div>
       {phone ? null : (
         <aside aria-label={t("forms:catalog.preview.title")} className="lg:sticky lg:top-0 lg:self-start">
           <div className="flex flex-col gap-2">
             <h2 className="text-[0.8125rem] font-semibold text-[var(--t2)]">{t("forms:catalog.preview.title")}</h2>
-            <FormPreviewPhone draft={draft} />
+            <FormPreviewPhone draft={draft} expanded={expandedPreview} />
           </div>
         </aside>
       )}

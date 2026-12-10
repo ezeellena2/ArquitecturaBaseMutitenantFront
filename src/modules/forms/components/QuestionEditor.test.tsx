@@ -214,6 +214,24 @@ describe("QuestionEditor (E14 · F3)", () => {
 });
 
 describe("Mostrar si (E19 · F2)", () => {
+  it("agrupa los controles y abre la ayuda de visibilidad con el teclado", async () => {
+    const source = { ...createEmptyQuestion("YesNo"), label: "¿Se concretó la venta?" };
+    const amount = { ...createEmptyQuestion("Number"), label: "Monto" };
+    const { user } = mountEditor([source, amount].map((question) => ({ itemKind: "question", question })));
+    await user.click(await screen.findByRole("button", { name: "Editar Monto" }));
+    const group = screen.getByRole("group", { name: "Mostrar si" });
+    expect(within(group).getByRole("button", { name: "Agregar condición" })).toBeEnabled();
+    const help = within(group).getByRole("button", { name: "Más información sobre Mostrar si" });
+    const description = `La pregunta aparece si se cumplen todas las condiciones, hasta ${formLimits.conditions}. Solo se usan las preguntas de arriba.`;
+    expect(group).toHaveAccessibleDescription(description);
+    expect(help).toHaveAccessibleDescription(description);
+    help.focus();
+    await user.keyboard("{Escape}{Enter}");
+    expect(await screen.findByRole("tooltip")).toHaveTextContent(description);
+    await user.keyboard("{Escape}");
+    expect(help).toHaveFocus();
+  });
+
   it("ofrece preguntas anteriores, avisa por un número ambiguo y muestra por qué WhatsApp no lo admite", async () => {
     const amount = { ...createEmptyQuestion("Number"), label: "Monto", decimals: "3" };
     const details = { ...createEmptyQuestion(), label: "Detalle" };
