@@ -401,6 +401,7 @@
         "minimum": "Minimum",
         "maximum": "Maximum",
         "unavailable": "File storage isn't set up yet.",
+        "countHelp": "The question is optional with a minimum of 0 and required with a minimum of 1 or more. {{limits}}",
         "total": "Up to {{limit}} files per response for the entire form. This form asks for up to {{current}}.",
         "photoSize": "Up to {{size}} MB per photo, as set in Form settings. {{total}}",
         "documentSize": "Up to {{size}} MB per document, as set in Form settings. {{total}}",

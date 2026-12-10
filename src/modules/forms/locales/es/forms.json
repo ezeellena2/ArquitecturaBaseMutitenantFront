@@ -401,6 +401,7 @@
         "minimum": "Mínimo",
         "maximum": "Máximo",
         "unavailable": "Falta configurar dónde se guardan los archivos.",
+        "countHelp": "Con mínimo 0, la pregunta es opcional. Con mínimo 1 o más, es obligatoria. {{limits}}",
         "total": "En todo el formulario, hasta {{limit}} archivos por respuesta. Este pide hasta {{current}}.",
         "photoSize": "Cada foto, hasta {{size}} MB. Lo fija la Configuración de Formularios. {{total}}",
         "documentSize": "Cada documento, hasta {{size}} MB. Lo fija la Configuración de Formularios. {{total}}",

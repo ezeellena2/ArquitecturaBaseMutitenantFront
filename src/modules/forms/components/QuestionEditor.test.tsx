@@ -224,6 +224,11 @@ it("elige el origen en la pieza y deriva la obligatoriedad a partir del mínimo"
   await choose(user, "Tipo de respuesta", "Foto");
   await choose(user, "De dónde sale la foto", "Solo cámara");
   expect(screen.getByRole("button", { name: "De dónde sale la foto Solo cámara" })).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Más información sobre Cuántas fotos" }));
+  const help = await screen.findByRole("tooltip");
+  expect(help).toHaveTextContent("Con mínimo 0, la pregunta es opcional. Con mínimo 1 o más, es obligatoria.");
+  expect(help).toHaveTextContent("Cada foto, hasta 10 MB");
+  expect(help).toHaveTextContent("hasta 10 archivos por respuesta");
   const min = screen.getByRole("textbox", { name: /^Mínimo/ });
   await user.clear(min);
   await user.type(min, "1");

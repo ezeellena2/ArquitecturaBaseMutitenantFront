@@ -348,9 +348,10 @@ function FileQuestionFields({ question, editable, maxFileMiB, otherFiles, minErr
     limit: format.formatInteger(formLimits.filesPerResponse),
     current: format.formatInteger(otherFiles + (toQuestionInput(question).maxFiles ?? 0)),
   });
-  const help = maxFileMiB == null ? howManyHelp : t(photo ? "formEditor.questions.files.photoSize" : "formEditor.questions.files.documentSize", {
+  const limits = maxFileMiB == null ? howManyHelp : t(photo ? "formEditor.questions.files.photoSize" : "formEditor.questions.files.documentSize", {
     size: format.formatInteger(maxFileMiB), total: howManyHelp,
   });
+  const help = t("formEditor.questions.files.countHelp", { limits });
   const field = (key: "minFiles" | "maxFiles", title: string, error?: string) => {
     const value = question[key] ?? (key === "minFiles" ? "0" : "1");
     return editable ? (
