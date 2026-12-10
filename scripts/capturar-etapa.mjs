@@ -185,6 +185,9 @@ export async function installApiMocks(context, responses = [], userFixture, open
       if (response.rawBody !== undefined && (typeof response.rawBody !== "string" || !response.contentType)) {
         throw new Error("rawBody exige texto y contentType explícito en el arnés");
       }
+      if (response.base64Body !== undefined && (typeof response.base64Body !== "string" || !response.contentType || response.rawBody !== undefined)) {
+        throw new Error("base64Body exige base64 y contentType explícito en el arnés");
+      }
       if (response.openStream) {
         const headers = await request.allHeaders();
         if (!openStream || requestUrl.origin !== openStream.origin || headers.origin !== openStream.origin) {
@@ -199,7 +202,7 @@ export async function installApiMocks(context, responses = [], userFixture, open
       await route.fulfill({
         status: response.status,
         contentType: response.contentType ?? "application/json",
-        body: response.rawBody ?? JSON.stringify(response.body ?? {}),
+        body: response.base64Body !== undefined ? Buffer.from(response.base64Body, "base64") : response.rawBody ?? JSON.stringify(response.body ?? {}),
         headers: response.headers ?? {},
       });
       completed.add(`${response.method} ${response.path}`);

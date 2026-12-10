@@ -25,7 +25,8 @@ test("la captura cierra los streams SSE de fondo y conserva las respuestas del c
   const configuredPath = "/api/live-notices";
   const event = "event: resync\ndata: {}\n\n";
   const responses = [{ path: configuredPath, method: "GET", status: 200, query: { fixture: "live" },
-    rawBody: event, contentType: "text/event-stream" }];
+    rawBody: event, contentType: "text/event-stream" },
+  { path: "/api/photo", method: "GET", status: 200, base64Body: "/9j/2Q==", contentType: "image/jpeg" }];
   const dispose = await installApiMocks(context, responses);
   const request = async (apiPath, method = "GET") => {
     let result;
@@ -42,6 +43,9 @@ test("la captura cierra los streams SSE de fondo y conserva las respuestas del c
     const configured = await request(`${configuredPath}?fixture=live`);
     assert.equal(configured.status, 200);
     assert.equal(configured.body, event);
+    const photo = await request("/api/photo");
+    assert.equal(photo.contentType, "image/jpeg");
+    assert.deepEqual(photo.body, Buffer.from([0xff, 0xd8, 0xff, 0xd9]));
     assert.equal((await request(configuredPath, "POST")).status, 501);
     assert.equal((await request("/api/unknown")).status, 501);
   } finally { dispose(); }
