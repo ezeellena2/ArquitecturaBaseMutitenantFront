@@ -104,11 +104,12 @@ const organizationOrders = {
 };
 const botButtons = ["bot.link", "bot.promotions.yes", "bot.promotions.no", "bot.unsubscribe"];
 
-const formFieldKey = /^(?:field_[0-9a-f]{32}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i;
+const formFieldKey = /^(?:field_[0-9a-f]{32}(?:_r(?:10|[0-9]))?|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i;
+const itemFieldKey = /_r(?:10|[0-9])$/i;
 const formFileFieldKey = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const formFileFixtures = new Set(["photo", "photoAlt", "document", "badPhotoHash", "unavailablePhoto"]);
 const maxFormFiles = 10;
-const fieldIdentity = (key) => key.replace(/^field_/i, "").replaceAll("-", "").toLowerCase();
+const fieldIdentity = (key) => key.replace(/^field_/i, "").replace(itemFieldKey, "").replaceAll("-", "").toLowerCase();
 
 // B14 recibe solo alias de la fixture; una pregunta de archivo no puede viajar también como respuesta escalar.
 function validFormFiles(files, answers) {
@@ -124,7 +125,7 @@ function validFormFiles(files, answers) {
 }
 
 
-// Las respuestas de un formulario: hasta 40 preguntas, y cada valor vacío, un texto o las opciones elegidas (hasta 20).
+// Un formulario clásico trae hasta 40 claves. Un bloque de E19 puede traer cada pregunta por ítem, hasta 450 claves.
 function formAnswer(value) {
   if (value === null) return true;
   if (typeof value === "string") return value.length <= 1000 && !value.includes(String.fromCharCode(0));
@@ -137,8 +138,11 @@ function organizationOrder(kind, scenario, extra) {
   if (kind === "orgNumber") assert.ok(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(extra.tenantId ?? ""), "La organización no es válida.");
   if (kind === "orgFormReply") {
     const { answers, flowIndex, files } = extra;
-    assert.ok(answers !== null && typeof answers === "object" && !Array.isArray(answers) && Object.keys(answers).length <= 40
-      && Object.entries(answers).every(([key, value]) => formFieldKey.test(key) && formAnswer(value)), "Las respuestas van por pregunta, con un texto o las opciones elegidas.");
+    assert.ok(answers !== null && typeof answers === "object" && !Array.isArray(answers), "Las respuestas van por pregunta.");
+    const fields = Object.entries(answers);
+    const maximum = fields.some(([field]) => itemFieldKey.test(field)) ? 450 : 40;
+    assert.ok(fields.length <= maximum && fields.every(([key, value]) => formFieldKey.test(key) && formAnswer(value)),
+      "Las respuestas van por pregunta, con un texto o las opciones elegidas.");
     assert.ok(flowIndex === undefined || (Number.isInteger(flowIndex) && flowIndex >= 0 && flowIndex <= 100), "El formulario a responder es uno de los enviados.");
     assert.ok(validFormFiles(files, answers), "Los archivos van por pregunta y usan hasta diez alias de la fixture, sin repetir preguntas de las respuestas.");
   }

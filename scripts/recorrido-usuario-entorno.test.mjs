@@ -248,3 +248,18 @@ test("el control privado de E18 admite los medios de la fixture, el inbound de f
   await assert.rejects(org("orgLostFormReply", { flowIndex: 1 }), /parámetros/u);
   assert.equal(sent.length, 4);
 });
+
+test("el control de prueba transporta las posiciones de E19 sin admitir sufijos ni respuestas fuera del perfil", async () => {
+  const calls = [];
+  const whatsapp = environment.createWhatsAppControl(async (_suffix, request) => { calls.push(request); return { ok: true }; });
+  const org = await whatsapp.begin("walkthrough-e19-390", "+5491134567828");
+  const base = "field_" + "b".repeat(32);
+  const keys = Object.fromEntries(Array.from({ length: 449 }, (_, index) => ["field_" + (index + 1).toString(16).padStart(32, "0") + "_r1", "3"]));
+  const answers = { [base + "_r0"]: "false", ...keys };
+  await org("orgFormReply", { answers, flowIndex: 0 });
+  assert.deepEqual(calls.at(-1).answers, answers);
+  for (const invalid of [
+    { [base + "_r11"]: "false" }, { [base + "_r01"]: "false" },
+    { ...answers, [base + "_r10"]: "false" },
+  ]) await assert.rejects(org("orgFormReply", { answers: invalid }), /por pregunta/u);
+});
