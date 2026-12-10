@@ -39867,6 +39867,7 @@ export interface components {
             /** Format: int32 */
             totalRows: number;
             unavailable?: null | components["schemas"]["AssistantReportUnavailableReason"];
+            canExport?: null | boolean;
         };
         /** @enum {null|string} */
         AssistantReportUnavailableReason: "dataset" | "module" | "permission" | "subject" | null;

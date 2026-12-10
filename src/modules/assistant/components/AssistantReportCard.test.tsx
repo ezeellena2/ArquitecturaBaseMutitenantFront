@@ -91,6 +91,24 @@ describe("AssistantReportCard", () => {
     expect(within(found).getByRole("button", { name: "Descargar CSV" })).toBeEnabled();
   });
 
+  it("muestra el reporte y su total sin botones cuando el servidor deniega la descarga", async () => {
+    mount(() => HttpResponse.json({ ...ready(), canExport: false }));
+    const found = await card();
+    expect(within(found).getByRole("table")).toBeInTheDocument();
+    expect(within(found).getByText(/^1\.?280 filas en total$/u)).toBeInTheDocument();
+    expect(within(found).queryByRole("button", { name: "Descargar Excel" })).not.toBeInTheDocument();
+    expect(within(found).queryByRole("button", { name: "Descargar CSV" })).not.toBeInTheDocument();
+  });
+
+  it("formatea un agregado decimal sin convertirlo a número de JavaScript", async () => {
+    mount(() => HttpResponse.json(ready({
+      columns: [{ key: "total", type: "number", label: "Importe total" }],
+      rows: [["12345678901234567.001"]],
+      totalRows: 1,
+    })));
+    expect(within(await card()).getByRole("cell", { name: "12.345.678.901.234.567,001" })).toBeInTheDocument();
+  });
+
   it.each([
     ["permission", "Ya no tenés el permiso para ver los chats de WhatsApp."],
     ["module", "El módulo WhatsApp está apagado en la organización."],

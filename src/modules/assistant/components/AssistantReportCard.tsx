@@ -37,6 +37,7 @@ function cellText(value: unknown, column: AssistantReportColumnResponse, dataset
   if (typeof value === "number") return Number.isInteger(value) ? format.formatInteger(value) : format.formatDecimal(value, 2);
   if (typeof value === "string") {
     if (column.type === "date") return value.endsWith("Z") ? format.formatDateTime(value) : format.formatDate(value);
+    if (column.type === "number") return format.formatDecimalText(value);
     // Un valor que esta versión no conoce (un dataset o un valor nuevo del back) se ve como llega, nunca su clave.
     if (column.type === "enum") {
       const key = `reportCard.values.${dataset}.${column.key}.${value}`;
@@ -152,11 +153,11 @@ export function AssistantReportCard({ report: summary, scope }: { report: Assist
     footer={<span className={cn("flex gap-2", phone ? "flex-col items-stretch" : "items-center")}>
       <span className="min-w-0 flex-1">{t("reportCard.total", { count: report.totalRows, total: format.formatInteger(report.totalRows) })}</span>
       {/* En el teléfono las dos descargas van apiladas y a todo el ancho (M-Asistente-Org-Reporte). */}
-      <span className={cn("flex shrink-0 gap-1.5", phone ? "flex-col gap-2" : "flex-wrap")}>
+      {report.canExport !== false && <span className={cn("flex shrink-0 gap-1.5", phone ? "flex-col gap-2" : "flex-wrap")}>
         <Button type="button" size={phone ? "lg" : "sm"} className={phone ? "w-full" : buttonClass} disabled={exporting}
           pending={exporting && exportFile.variables === "xlsx"} onClick={() => download("xlsx")}>{t("reportCard.downloadXlsx")}</Button>
         <Button type="button" variant="outline" size={phone ? "lg" : "sm"} className={phone ? "w-full" : buttonClass} disabled={exporting}
           pending={exporting && exportFile.variables === "csv"} onClick={() => download("csv")}>{t("reportCard.downloadCsv")}</Button>
-      </span>
+      </span>}
     </span>} />;
 }
