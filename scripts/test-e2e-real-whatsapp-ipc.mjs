@@ -1,4 +1,5 @@
 import { createInterface } from "node:readline";
+import { setTimeout as delay } from "node:timers/promises";
 
 /** Sólo los hitos saneados del runner pueden pasar al reporte node:test. */
 export function fixtureChecks(stdout = "") {
@@ -36,4 +37,20 @@ export function fixtureProtocol(input, output, { timeoutMs = 60_000 } = {}) {
     },
     close() { fail("El fixture cerró el canal privado."); lines.close(); },
   };
+}
+
+/** El fixture corre en un subproceso propio. Entrega los hitos antes de liberar el proceso que espera el host. */
+export async function finishFixtureProcess(close, { timeoutMs = 30_000 } = {}) {
+  const deadline = new AbortController();
+  const failure = await Promise.race([
+    Promise.resolve().then(close).then(() => null, () => "El cierre del runner devolvió un error"),
+    delay(timeoutMs, "El cierre del runner superó el plazo", { signal: deadline.signal }),
+  ]).finally(() => deadline.abort());
+
+  if (failure) {
+    process.stdout.write(`CHECK FALLO ${failure}\n`);
+    process.exitCode = 1;
+  }
+  await new Promise((resolve) => process.stdout.end(resolve));
+  process.exit(process.exitCode ?? 0);
 }

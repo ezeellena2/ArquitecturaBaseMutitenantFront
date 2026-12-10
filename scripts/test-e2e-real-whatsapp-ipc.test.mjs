@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { PassThrough } from "node:stream";
 import { test } from "node:test";
 import { fixtureChecks, fixtureProtocol } from "./test-e2e-real-whatsapp-ipc.mjs";
@@ -42,4 +43,33 @@ test("no permite dos solicitudes superpuestas y no acepta respuestas después de
   input.write('{"proof":"late-secret"}\n');
   await assert.rejects(ipc.request({ kind: "code", scenario: "second" }), /canal privado/);
   ipc.close();
+});
+
+function runFixtureProcess(script) {
+  const moduleUrl = new URL("./test-e2e-real-whatsapp-ipc.mjs", import.meta.url).href;
+  return spawnSync(process.execPath, ["--input-type=module", "--eval", `
+    import { finishFixtureProcess } from ${JSON.stringify(moduleUrl)};
+    ${script}
+  `], { encoding: "utf8", timeout: 5_000, windowsHide: true });
+}
+
+test("el proceso entrega el último hito y sale aunque quede un recurso de Node referenciado", () => {
+  const result = runFixtureProcess(`
+    setInterval(() => {}, 60_000);
+    await finishFixtureProcess(async () => {
+      process.stdout.write("CHECK FINAL Recorrido completo\\n");
+    });
+  `);
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(fixtureChecks(result.stdout), ["CHECK FINAL Recorrido completo"]);
+});
+
+test("un cierre que no termina deja un fallo y no mantiene ocupado el proceso", () => {
+  const result = runFixtureProcess(`
+    await finishFixtureProcess(() => new Promise(() => {}), { timeoutMs: 20 });
+  `);
+  assert.ifError(result.error);
+  assert.equal(result.status, 1, result.stderr);
+  assert.deepEqual(fixtureChecks(result.stdout), ["CHECK FALLO El cierre del runner superó el plazo"]);
 });

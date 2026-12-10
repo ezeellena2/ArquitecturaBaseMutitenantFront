@@ -6,7 +6,7 @@ import { createServer } from "vite";
 import { chromium } from "playwright";
 import { fillOtp, openAccountEmailDialog, openPhoneMore, openPlatformAccountSearch, waitForPrivateHeading } from "./test-e2e-real-ui.mjs";
 import { newCaseContext, runCase } from "./test-e2e-real-case.mjs";
-import { fixtureProtocol } from "./test-e2e-real-whatsapp-ipc.mjs";
+import { finishFixtureProcess, fixtureProtocol } from "./test-e2e-real-whatsapp-ipc.mjs";
 import { decideAfterRecoveryNotice, newPlatformContext, recoveryRow, selectRecovery, waitForPlatformSession } from "./test-e2e-real-whatsapp-recovery.mjs";
 import { reloadResponse, responsesForAction, safeActionErrorKind } from "./test-e2e-real-whatsapp-action.mjs";
 import { openPlatformSettings, reloadPlatformSettings, restorableSettings, savePlatformSettings, withRestoredSettings } from "./test-e2e-real-whatsapp-settings.mjs";
@@ -511,7 +511,6 @@ try {
     server: { port: 5176, strictPort: true, https: { cert: await fs.readFile(process.env.E8_CERT), key: await fs.readFile(process.env.E8_KEY) } } });
   await server.listen(); browser = await chromium.launch({ headless: true });
   for (const [index, width] of [1440, 390].entries()) await runCase(AbortSignal.timeout(600_000), () => journey(width, index));
-  check(`FINAL ${completed} grupos reales correctos en 1440/390; Meta Cloud/delivered pendiente`);
 } catch (error) {
   // Playwright y assert pueden incluir URLs/pruebas en sus mensajes. Sólo metadata saneada.
   check(`FALLO ${stage}; paso ${step}; tipo ${/^[A-Za-z]+$/.test(error?.name ?? "") ? error.name : "Error"}; errorKind ${safeActionErrorKind(error)}; HTTP ${lastFailure || "sin-error"}`);
@@ -519,5 +518,10 @@ try {
     check(`FALLO fase ${index + 1} de recorrido/restauración/cierre; tipo ${/^[A-Za-z]+$/.test(failure?.name ?? "") ? failure.name : "Error"}; errorKind ${safeActionErrorKind(failure)}`);
   process.exitCode = 1;
 } finally {
-  ipc.close(); await browser?.close(); await server?.close();
+  await finishFixtureProcess(async () => {
+    ipc.close();
+    try { await browser?.close(); }
+    finally { await server?.close(); }
+    if (!process.exitCode) check(`FINAL ${completed} grupos reales correctos en 1440/390; Meta Cloud/delivered pendiente`);
+  });
 }
