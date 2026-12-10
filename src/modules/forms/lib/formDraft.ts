@@ -8,15 +8,19 @@ import type {
   FormChoiceResponse,
   FormDetailResponse,
   FormDraftUpdatedResponse,
+  FormCalculation,
+  FormLogicCondition,
   FormQuestionInput,
   FormQuestionResponse,
   FormQuestionType,
   FormPhotoSource,
+  FormRowsRange,
   FormSectionTitleInput,
   FormSectionTitleResponse,
   UpdateFormDraftRequest,
 } from "../api/types";
 import { formLimits } from "./formLimits";
+import { questionLogicFromSave, savedLogicMatches, withQuestionLogicInputs } from "./formDraftLogic";
 import {
   missingRecipientFilterParts,
   recipientFilterFromResponse,
@@ -35,12 +39,14 @@ export function isFileQuestion(kind: FormQuestionKind): kind is "Photo" | "Docum
 export interface FormChoiceDraft {
   readonly localKey: string;
   readonly choiceId: string | null;
+  readonly clientChoiceId?: string;
   readonly label: string;
 }
 
 export interface FormQuestionDraft {
   readonly localKey: string;
   readonly fieldId: string | null;
+  readonly clientFieldId?: string;
   readonly kind: FormQuestionKind;
   readonly catalogMultiple: boolean;
   readonly label: string;
@@ -59,6 +65,10 @@ export interface FormQuestionDraft {
   readonly presentation: FormCatalogPresentationDetail | null;
   /** «Qué opciones ve cada persona» (E16), solo en una pregunta de un catálogo; ausente es sin filtros, como en el contrato. */
   readonly recipientFilters?: readonly RecipientFilterDraft[];
+  readonly visibleIf?: FormLogicCondition[];
+  readonly calculation?: FormCalculation;
+  readonly rows?: FormRowsRange;
+  readonly rowsOf?: string;
 }
 
 export interface FormTitleDraft {
@@ -124,10 +134,15 @@ export function apiTypeOfQuestion(question: Pick<FormQuestionDraft, "kind" | "ca
   return question.kind;
 }
 
+export function createEmptyChoice(): FormChoiceDraft {
+  return { localKey: nextEditorKey("opt"), choiceId: null, clientChoiceId: crypto.randomUUID(), label: "" };
+}
+
 export function createEmptyQuestion(kind: FormQuestionKind = "ShortText"): FormQuestionDraft {
   return {
     localKey: nextEditorKey("q"),
     fieldId: null,
+    clientFieldId: crypto.randomUUID(),
     kind,
     catalogMultiple: false,
     label: "",
@@ -140,10 +155,7 @@ export function createEmptyQuestion(kind: FormQuestionKind = "ShortText"): FormQ
     ...(isFileQuestion(kind) ? { minFiles: "0", maxFiles: "1" } : {}),
     ...(kind === "Photo" ? { photoSource: "CameraOrGallery" as const } : {}),
     options: kind === "Choice" || kind === "MultiChoice"
-      ? [
-          { localKey: nextEditorKey("opt"), choiceId: null, label: "" },
-          { localKey: nextEditorKey("opt"), choiceId: null, label: "" },
-        ]
+      ? [createEmptyChoice(), createEmptyChoice()]
       : [],
     catalogId: null,
     catalogName: null,
@@ -201,6 +213,10 @@ function questionFromResponse(question: FormQuestionResponse): FormQuestionDraft
       ? { title: [...question.presentation.title], description: [...question.presentation.description] }
       : null,
     recipientFilters: (question.recipientFilters ?? []).map((filter) => recipientFilterFromResponse(filter, nextEditorKey("rf"))),
+    visibleIf: question.visibleIf,
+    calculation: question.calculation,
+    rows: question.rows,
+    rowsOf: question.rowsOf,
   };
 }
 
@@ -321,7 +337,7 @@ export function toQuestionInput(question: FormQuestionDraft, format?: FormatStat
  */
 export function toUpdateDraftRequest(draft: FormDraftState, version: number, lockedPrefix?: string, format?: FormatState): UpdateFormDraftRequest {
   const { questions, titles } = splitEditorItems(draft.items);
-  const questionInputs = questions.map((question) => toQuestionInput(question, format));
+  const questionInputs = withQuestionLogicInputs(questions, questions.map((question) => toQuestionInput(question, format)));
   const titleInputs: FormSectionTitleInput[] = titles.map((title) => ({
     titleId: title.titleId,
     text: title.text.trim(),
@@ -346,7 +362,7 @@ export function toCreateFormRequest(draft: FormDraftState): CreateFormRequest {
     prefix: trimmedPrefix === "" ? null : trimmedPrefix,
     audience: draft.audience,
     submitLabel: draft.submitLabel.trim(),
-    questions: questions.map((question) => toQuestionInput(question)),
+    questions: withQuestionLogicInputs(questions, questions.map((question) => toQuestionInput(question))),
     titles: titles.map((title) => ({
       titleId: null,
       text: title.text.trim(),
@@ -419,6 +435,7 @@ export function matchesSavedContentIgnoringIds(sent: UpdateFormDraftRequest, fre
   if (!sentQuestions.every((q, index) => fresh.questions[index] !== undefined && sameQuestionContent(q, fresh.questions[index]))) {
     return false;
   }
+  if (!savedLogicMatches(sentQuestions, fresh.questions)) return false;
   return sentTitles.every((title, index) => {
     const other = fresh.titles[index];
     return other !== undefined && (title.text ?? "").trim() === other.text.trim() && title.start === other.start;
@@ -455,8 +472,10 @@ export function applyDraftUpdated(
 ): { nextDraft: FormDraftState; nextSaved: FormDetailResponse } {
   let qIndex = 0;
   let tIndex = 0;
+  const logic = questionLogicFromSave(splitEditorItems(draft.items).questions, updated.questions);
   const nextItems: FormEditorItem[] = draft.items.map((item): FormEditorItem => {
     if (item.itemKind === "question") {
+      const updatedLogic = logic[qIndex];
       const updatedQuestion = updated.questions[qIndex];
       qIndex += 1;
       const nextFieldId = updatedQuestion?.fieldId ?? item.question.fieldId;
@@ -474,6 +493,7 @@ export function applyDraftUpdated(
         itemKind: "question",
         question: {
           ...item.question,
+          ...updatedLogic,
           fieldId: nextFieldId,
           label: item.question.label.trim(),
           help: item.question.help.trim(),
@@ -547,7 +567,8 @@ export function withIdsAssignedSince(
   if (before?.itemKind !== "question" || latest?.itemKind !== "question") return edited;
   const question = edited.question;
   if (question.fieldId !== before.question.fieldId || question.kind !== before.question.kind
-    || latest.question.kind !== before.question.kind) return edited;
+    || latest.question.kind !== before.question.kind || question.clientFieldId !== before.question.clientFieldId
+    || latest.question.clientFieldId !== before.question.clientFieldId) return edited;
   const choiceIdsBefore = new Map(before.question.options.map((option) => [option.localKey, option.choiceId]));
   const choiceIdsNow = new Map(latest.question.options.map((option) => [option.localKey, option.choiceId]));
   return {
@@ -592,7 +613,10 @@ export function reconcileDraftWithFresh(draft: FormDraftState, fresh: FormDetail
         question: {
           ...q,
           fieldId: null,
-          options: q.options.map((opt) => ({ ...opt, choiceId: null })),
+          clientFieldId: q.clientFieldId ?? q.fieldId,
+          options: q.options.map((opt) => ({
+            ...opt, choiceId: null, clientChoiceId: opt.clientChoiceId ?? opt.choiceId ?? crypto.randomUUID(),
+          })),
         },
       };
     }
@@ -643,11 +667,8 @@ export function applyQuestionKindChange(question: FormQuestionDraft, nextKind: F
   const maxOwn = nextKind === "MultiChoice" ? formLimits.multiChoiceOptions : formLimits.choiceOptions;
   const preservedOptions = isChoice
     ? (question.options.length > 0
-        ? question.options.slice(0, maxOwn).map((opt) => ({ ...opt, choiceId: null }))
-        : [
-            { localKey: nextEditorKey("opt"), choiceId: null, label: "" },
-            { localKey: nextEditorKey("opt"), choiceId: null, label: "" },
-          ])
+        ? question.options.slice(0, maxOwn).map((opt) => ({ ...opt, choiceId: null, clientChoiceId: crypto.randomUUID() }))
+        : [createEmptyChoice(), createEmptyChoice()])
     : [];
   const required = isFileQuestion(question.kind) ? (parseWholeNumber(question.minFiles ?? "0") ?? 0) > 0 : question.required;
   const nextRequired = nextKind === "MultiChoice" || required;
@@ -655,6 +676,7 @@ export function applyQuestionKindChange(question: FormQuestionDraft, nextKind: F
   return {
     ...question,
     fieldId: null,
+    clientFieldId: crypto.randomUUID(),
     kind: nextKind,
     catalogMultiple: false,
     required: nextRequired,
@@ -670,6 +692,8 @@ export function applyQuestionKindChange(question: FormQuestionDraft, nextKind: F
     catalogName: null,
     presentation: null,
     recipientFilters: [],
+    calculation: undefined,
+    rows: undefined,
   };
 }
 

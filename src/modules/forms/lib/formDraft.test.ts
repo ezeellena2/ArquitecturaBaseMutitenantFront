@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { applyQuestionKindChange, keepEditsMadeWhileSaving, toQuestionInput, type FormDraftState, type FormQuestionDraft } from "./formDraft";
+import type { FormDetailResponse, FormQuestionResponse } from "../api/types";
+import {
+  applyDraftUpdated, applyQuestionKindChange, createEmptyQuestion, isDraftDirty, keepEditsMadeWhileSaving,
+  matchesSavedContentIgnoringIds, splitEditorItems, toCreateFormRequest, toQuestionInput, toUpdateDraftRequest,
+  type FormDraftState, type FormQuestionDraft,
+} from "./formDraft";
 
 const motivo: FormQuestionDraft = {
   localKey: "q1", fieldId: null, kind: "Choice", catalogMultiple: false, label: "Motivo", help: "", required: false,
@@ -94,5 +99,58 @@ describe("preguntas de archivo", () => {
       type: "Document", minFiles: 0, maxFiles: 1, required: false,
     });
     expect(toQuestionInput(applyQuestionKindChange(photo, "Document")).photoSource).toBeUndefined();
+  });
+});
+
+describe("identidades del editor para la lógica del formulario", () => {
+  it("manda solo los aliases necesarios y usa las identidades definitivas después de un guardado", () => {
+    const choice = { ...createEmptyQuestion("Choice"), label: "Estado" };
+    const note = { ...createEmptyQuestion(), label: "Detalle", visibleIf: [{ fieldId: choice.clientFieldId!, operator: "in" as const, values: [choice.options[0]!.clientChoiceId!] }] };
+    const rows = { ...createEmptyQuestion("Rows"), label: "Productos", rows: { minRows: 0, maxRows: 10 } };
+    const number = { ...createEmptyQuestion("Number"), label: "Unidades", rowsOf: rows.clientFieldId! };
+    const calculation = { ...createEmptyQuestion("Calculation"), label: "Total", calculation: {
+      decimals: 0, tokens: [{ kind: "rowSum" as const, fieldId: number.clientFieldId! }],
+    } };
+    const questions = [choice, note, rows, number, calculation];
+    const draft: FormDraftState = { ...sent, items: questions.map((question) => ({ itemKind: "question", question })) };
+    const create = toCreateFormRequest(draft);
+    const update = toUpdateDraftRequest(draft, 1);
+    expect(update.questions).toEqual(create.questions);
+    expect(update.questions?.map((question) => question.clientFieldId)).toEqual([
+      choice.clientFieldId, undefined, rows.clientFieldId, number.clientFieldId, undefined,
+    ]);
+    expect(update.questions?.[0]?.options?.map((option) => option.clientChoiceId)).toEqual([choice.options[0]!.clientChoiceId, undefined]);
+    expect(update.questions?.[1]?.visibleIf?.[0]).toMatchObject({ fieldId: choice.clientFieldId, values: [choice.options[0]!.clientChoiceId] });
+    expect(update.questions?.[3]?.rowsOf).toBe(rows.clientFieldId);
+
+    const result = update.questions!.map(({ clientFieldId: _alias, ...question }, index): FormQuestionResponse => ({
+      ...question,
+      fieldId: `field-${index}`,
+      type: question.type!, label: question.label!, required: question.required!,
+      presentation: null, recipientFilters: null,
+      options: question.options!.map((option, i) => ({ choiceId: `choice-${i}`, label: option.label! })),
+    }));
+    result[1]!.visibleIf = [{ fieldId: "field-0", operator: "in", values: ["choice-0"] }];
+    result[3]!.rowsOf = "field-2";
+    result[4]!.calculation = { decimals: 0, tokens: [{ kind: "rowSum", fieldId: "field-3" }] };
+    const fresh: FormDetailResponse = {
+      id: "form", version: 2, name: draft.name, prefix: draft.prefix, audience: draft.audience, submitLabel: draft.submitLabel,
+      questions: result, titles: [], prefixLocked: false, modifiedAtUtc: "2026-10-01T00:00:00Z", canManage: true,
+      canPublish: true, hasConnectedNumber: true, hasRecords: false,
+    };
+    expect(matchesSavedContentIgnoringIds(update, fresh)).toBe(true);
+    const { nextDraft } = applyDraftUpdated(draft, fresh, update, fresh);
+    expect(splitEditorItems(nextDraft.items).questions.map((question) => question.localKey)).toEqual(questions.map((question) => question.localKey));
+    expect(isDraftDirty(nextDraft, fresh)).toBe(false);
+    const nextRequest = toUpdateDraftRequest(nextDraft, fresh.version);
+    expect(nextRequest.questions?.map((question) => question.clientFieldId)).toEqual([undefined, undefined, undefined, undefined, undefined]);
+    expect(nextRequest.questions?.[1]?.visibleIf).toEqual(result[1]!.visibleIf);
+    expect(nextRequest.questions?.[3]?.rowsOf).toBe(result[3]!.rowsOf);
+    expect(nextRequest.questions?.[4]?.calculation).toEqual(result[4]!.calculation);
+
+    const editedWhileSaving: FormDraftState = { ...draft, items: [...draft.items.slice(0, 1), { itemKind: "question", question: { ...note, label: "Detalle agregado durante el guardado" } }, ...draft.items.slice(2)] };
+    const kept = toUpdateDraftRequest(keepEditsMadeWhileSaving(editedWhileSaving, draft, nextDraft), fresh.version);
+    expect(kept.questions?.[1]).toMatchObject({ label: "Detalle agregado durante el guardado", visibleIf: result[1]!.visibleIf });
+    expect(matchesSavedContentIgnoringIds(kept, fresh)).toBe(false);
   });
 });

@@ -25,11 +25,11 @@ import { MaxLengthInput } from "./catalog/CatalogCells";
 import { MultiChoiceRangeFields } from "./MultiChoiceRangeFields";
 import {
   applyQuestionKindChange,
+  createEmptyChoice,
   createEmptyQuestion,
   createEmptyTitle,
   editorItemKey,
   isFileQuestion,
-  nextEditorKey,
   questionTypeSummary,
   toQuestionInput,
   withIdsAssignedSince,
@@ -315,7 +315,7 @@ function OptionsFields({
           size="sm"
           variant="outline"
           disabledReason={fullReason}
-          onClick={() => onChange([...question.options, { localKey: nextEditorKey("opt"), choiceId: null, label: "" }])}
+          onClick={() => onChange([...question.options, createEmptyChoice()])}
         >
           <Plus aria-hidden="true" className="size-3.5" />
           {t("forms:formEditor.questions.fields.addOption")}

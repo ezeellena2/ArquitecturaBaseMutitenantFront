@@ -35,8 +35,10 @@ import {
   resolveFormPublication,
   updateFormDraft,
 } from "./forms";
+import { calculationSchema, logicConditionSchema, questionTypeSchema } from "./testSupport";
 import type {
   CopyFormRequest,
+  CreateFormRequest,
   CreateFormPublicationRequest,
   FormCopyProposalResponse,
   FormDeactivatedResponse,
@@ -136,6 +138,8 @@ const issueSchema = z.strictObject({
   code: z.string(),
   limit: z.number().int().nullable().optional(),
   length: z.number().int().nullable().optional(),
+  reason: z.enum(["number", "date", "multiple", "catalogValues", "chain", "unansweredConditional", "file"]).optional(),
+  minimum: z.number().int().optional(),
 });
 
 const deactivatedSchema = z.strictObject({
@@ -143,7 +147,37 @@ const deactivatedSchema = z.strictObject({
   atUtc: utc,
 }) satisfies z.ZodType<FormDeactivatedResponse>;
 
-/** Las preguntas son las de la E14 y no cambian en la E17: acá se controla el resto del detalle. */
+const formQuestionSchema = z.strictObject({
+  fieldId: z.guid(),
+  type: questionTypeSchema,
+  label: z.string(),
+  help: z.string().nullable().optional(),
+  required: z.boolean(),
+  maxLength: z.number().int().nullable().optional(),
+  decimals: z.number().int().nullable().optional(),
+  minSelections: z.number().int().nullable().optional(),
+  maxSelections: z.number().int().nullable().optional(),
+  catalogId: z.guid().nullable().optional(),
+  presentation: z.strictObject({ title: z.array(z.string()), description: z.array(z.string()) }).nullable().optional(),
+  options: z.array(z.strictObject({ choiceId: z.guid(), label: z.string() })),
+  recipientFilters: z.array(z.strictObject({
+    fieldId: z.guid(),
+    fieldName: z.string(),
+    mode: z.enum(["fixed", "recipient"]).nullable(),
+    personDataId: z.guid().nullable().optional(),
+    personDataName: z.string().nullable().optional(),
+    value: z.string().nullable().optional(),
+    valueLabel: z.string().nullable().optional(),
+  })).nullable().optional(),
+  photoSource: z.enum(["CameraOrGallery", "CameraOnly"]).nullable().optional(),
+  minFiles: z.number().int().nullable().optional(),
+  maxFiles: z.number().int().nullable().optional(),
+  visibleIf: z.array(logicConditionSchema).max(10).optional(),
+  calculation: calculationSchema.optional(),
+  rows: z.strictObject({ minRows: z.number().int().min(0).max(100), maxRows: z.number().int().min(1).max(100) }).optional(),
+  rowsOf: z.guid().optional(),
+}) satisfies z.ZodType<FormQuestionResponse>;
+
 const formDetailSchema = z.strictObject({
   id: z.guid(),
   name: z.string(),
@@ -151,7 +185,7 @@ const formDetailSchema = z.strictObject({
   prefixLocked: z.boolean(),
   audience: audienceSchema,
   submitLabel: z.string(),
-  questions: z.array(z.custom<FormQuestionResponse>((value) => typeof value === "object" && value !== null)),
+  questions: z.array(formQuestionSchema),
   titles: z.array(z.strictObject({ titleId: z.guid(), text: z.string(), start: z.number().int() })),
   activeVersion: z.strictObject({ id: z.guid(), number: z.number().int(), publishedAtUtc: utc }).nullable().optional(),
   publication: z.strictObject({
@@ -182,10 +216,10 @@ const publicationCheckSchema = z.strictObject({
   hasConnectedNumber: z.boolean(),
   hasAccountWithoutFlow: z.boolean(),
   issues: z.array(issueSchema),
-  changes: z.array(z.strictObject({ kind: z.enum(["Added", "Changed", "Removed"]), fieldId: z.guid(), label: z.string() })),
+  changes: z.array(z.strictObject({ kind: z.enum(["Added", "Changed", "Removed", "movedToBlock"]), fieldId: z.guid(), label: z.string() })),
   warnings: z.array(z.strictObject({
     fieldId: z.guid(),
-    code: z.enum(["MaxOptionsPerRecipient", "NoOptionsForRecipients", "PeopleWithoutData", "NotForCustomers"]),
+    code: z.enum(["MaxOptionsPerRecipient", "NoOptionsForRecipients", "PeopleWithoutData", "NotForCustomers", "RowsOverLimit"]),
     max: z.number().int().nullable().optional(),
     maxLabel: z.string().nullable().optional(),
     limit: z.number().int().nullable().optional(),
@@ -195,6 +229,7 @@ const publicationCheckSchema = z.strictObject({
   nextRecordNumber: z.string(),
   /** Si publicar esto reactiva uno dado de baja (revisión de la E17): el diálogo pasa a «Reactivar» y lo devuelve al publicar. */
   reactivates: z.boolean(),
+  componentCount: z.number().int().nonnegative().optional(),
 }) satisfies z.ZodType<PublicationCheckResponse>;
 
 /** `reactivate` repite el `reactivates` del chequeo; ausente vale `false`, y si no coincide con la baja, 409. */
@@ -227,6 +262,8 @@ const componentSchemas: ReadonlyArray<readonly [string, z.ZodObject]> = [
   ["FormOverviewResponse", formOverviewSchema],
   ["FormFilterCountsResponse", filterCountsSchema],
   ["FormDetailResponse", formDetailSchema],
+  ["FormQuestionResponse", formQuestionSchema],
+  ["FormPublicationIssueResponse", issueSchema],
   ["FormDeactivatedResponse", deactivatedSchema],
   ["FormRetirementResponse", retirementSchema],
   ["PublicationCheckResponse", publicationCheckSchema],
@@ -371,6 +408,36 @@ describe("Contrato HTTP y cliente de Formularios (E14 · F1, E17 · F1)", () => 
       name: "Visita a cliente", prefix: "VIS", audience: "Employees", submitLabel: "Enviar", questions: [], titles: [], version: 1,
     });
     expect(updated.version).toBe(2);
+  });
+
+  it("envía una referencia de borrador por alias y lee solo las identidades definitivas del API", async () => {
+    const sourceAlias = "00000000-0000-4000-8000-000000000901";
+    const choiceAlias = "00000000-0000-4000-8000-000000000902";
+    const detailId = "00000000-0000-4000-8000-000000000903";
+    const fieldId = "00000000-0000-4000-8000-000000000904";
+    const choiceId = "00000000-0000-4000-8000-000000000905";
+    const baseQuestion = { type: "Choice", label: "Motivo", required: true, options: [] } as const;
+    const request: CreateFormRequest = {
+      name: "Visita", audience: "Employees", submitLabel: "Enviar",
+      questions: [{
+        ...baseQuestion, fieldId: null, clientFieldId: sourceAlias,
+        options: [{ choiceId: null, clientChoiceId: choiceAlias, label: "Pedido" }],
+      }, {
+        type: "ShortText", label: "Detalle", visibleIf: [{ fieldId: sourceAlias, operator: "in", values: [choiceAlias] }],
+      }],
+    };
+    const responseQuestions: FormQuestionResponse[] = [
+      { ...baseQuestion, fieldId, options: [{ choiceId, label: "Pedido" }] },
+      { fieldId: detailId, type: "ShortText", required: false, label: "Detalle", options: [],
+        visibleIf: [{ fieldId, operator: "in", values: [choiceId] }] },
+    ];
+    server.use(http.put(`${base}/f-1/draft`, async ({ request: sent }) => {
+      expect(await sent.json()).toEqual({ ...request, prefix: "VIS", version: 1 });
+      return HttpResponse.json({ version: 2, questions: responseQuestions, titles: [] });
+    }));
+    const result = await updateFormDraft("f-1", { ...request, prefix: "VIS", version: 1 });
+    expect(result.questions.map((question) => formQuestionSchema.parse(question))).toEqual(responseQuestions);
+    expect(formQuestionSchema.safeParse({ ...responseQuestions[0], clientFieldId: sourceAlias }).success).toBe(false);
   });
 
   it("recorre las rutas de comprobación, publicación, consulta, resolución, descarte, vista oficial y used-by", async () => {

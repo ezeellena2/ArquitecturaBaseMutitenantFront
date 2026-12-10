@@ -28,12 +28,14 @@ import {
   searchFormRecords,
   updateFormDashboardSettings,
 } from "./records";
+import { calculationSchema, currencySchema, questionTypeSchema } from "./testSupport";
 import type {
   FormDashboardBreakdownRowResponse,
   FormDashboardResponse,
   FormDashboardSettingsResponse,
   FormRecordChoiceFieldResponse,
   FormRecordChoiceResponse,
+  FormRecordColumnResponse,
   FormRecordColumnsResponse,
   FormRecordDetailResponse,
   FormRecordFile,
@@ -48,7 +50,6 @@ import type {
 const base = "/api/organization/forms";
 const contractsRoot = path.resolve(import.meta.dirname, "../../../../../ArquitecturaBaseMutitenant/docs/contracts");
 
-const questionTypeSchema = z.enum(["ShortText", "LongText", "Number", "Date", "YesNo", "Choice", "MultiChoice", "Photo", "Document"]);
 const catalogFieldTypeSchema = z.enum(["Text", "WholeNumber", "DecimalNumber", "Date", "YesNo", "Catalog"]);
 const respondentKindSchema = z.enum(["Member", "Contact"]);
 // El papel de un campo de catálogo (E16): ausente es `Data`.
@@ -61,20 +62,24 @@ const catalogFieldSchema = z.strictObject({
   role: catalogFieldRoleSchema.optional(),
 });
 
+const columnSchema: z.ZodType<FormRecordColumnResponse> = z.strictObject({
+  key: z.string(),
+  fieldId: z.guid(),
+  label: z.string(),
+  type: questionTypeSchema,
+  retired: z.boolean(),
+  sortable: z.boolean(),
+  decimals: z.number().int().nullable().optional(),
+  catalogField: catalogFieldSchema.nullable().optional(),
+  currency: currencySchema.optional(),
+  questions: z.lazy(() => z.array(columnSchema)).optional(),
+});
+
 const columnsResponseSchema: z.ZodType<FormRecordColumnsResponse> = z.strictObject({
   formName: z.string(),
   prefix: z.string(),
   activeVersionNumber: z.number().int().nullable().optional(),
-  columns: z.array(z.strictObject({
-    key: z.string(),
-    fieldId: z.guid(),
-    label: z.string(),
-    type: questionTypeSchema,
-    retired: z.boolean(),
-    sortable: z.boolean(),
-    decimals: z.number().int().nullable().optional(),
-    catalogField: catalogFieldSchema.nullable().optional(),
-  })),
+  columns: z.array(columnSchema),
   versions: z.array(z.number().int()),
   searchLabels: z.array(z.string()),
 });
@@ -108,13 +113,27 @@ const recordFileSchema = z.strictObject({
   hasThumbnail: z.boolean(),
 }) satisfies z.ZodType<FormRecordFile>;
 
-const recordValueSchema: z.ZodType<FormRecordValueResponse> = z.union([
+const itemValueSchema = z.union([
   z.strictObject({ kind: z.literal("text").optional(), text: z.string() }),
   z.strictObject({ kind: z.literal("number").optional(), number: z.string() }),
   z.strictObject({ kind: z.literal("date").optional(), date: z.iso.date() }),
   z.strictObject({ kind: z.literal("bool").optional(), bool: z.boolean() }),
   z.strictObject({ kind: z.literal("choices").optional(), choices: z.array(choiceSchema) }),
+  z.strictObject({ kind: z.literal("hidden") }),
+  z.strictObject({ kind: z.literal("money"), amount: z.number(), currency: currencySchema }),
+]);
+
+const recordValueSchema: z.ZodType<FormRecordValueResponse> = z.union([
+  itemValueSchema,
   z.strictObject({ kind: z.literal("files"), files: z.array(recordFileSchema) }),
+  z.strictObject({
+    kind: z.literal("rows"),
+    count: z.number().int().min(1).max(100),
+    rows: z.array(z.strictObject({
+      position: z.number().int().min(0).max(99),
+      values: z.record(z.guid(), itemValueSchema.nullable()),
+    })).max(100).optional(),
+  }),
 ]);
 
 const respondentSchema = z.strictObject({
@@ -192,6 +211,8 @@ const recordDetailSchema: z.ZodType<FormRecordDetailResponse> = z.strictObject({
     maxLength: z.number().int().nullable().optional(),
     decimals: z.number().int().nullable().optional(),
     catalogFields: z.array(catalogFieldSchema).nullable().optional(),
+    calculation: calculationSchema.optional(),
+    rowsOf: z.guid().optional(),
   })),
   titles: z.array(z.strictObject({
     titleId: z.guid(),
@@ -238,6 +259,7 @@ const dashboardSchema: z.ZodType<FormDashboardResponse> = z.strictObject({
     average: z.string().nullable().optional(),
     min: z.string().nullable().optional(),
     max: z.string().nullable().optional(),
+    currency: currencySchema.optional(),
     buckets: z.array(z.strictObject({
       start: z.iso.date(),
       total: z.string(),
@@ -273,6 +295,22 @@ const responseSchemasByRoute: Readonly<Record<string, z.ZodType>> = {
 };
 
 describe("Contrato HTTP y cliente de Respuestas (E15 · F1)", () => {
+  it("valida los nuevos valores y las columnas del bloque sin aceptar propiedades ajenas", () => {
+    const fieldId = "00000000-0000-4000-8000-000000000101";
+    const amount = { kind: "money", amount: 1250.50, currency: "ARS" };
+    const rows = { kind: "rows", count: 1, rows: [{ position: 0, values: { [fieldId]: amount } }] };
+    expect(recordValueSchema.parse(rows)).toEqual(rows);
+    expect(recordValueSchema.parse({ kind: "rows", count: 1 })).toEqual({ kind: "rows", count: 1 });
+    expect(recordValueSchema.parse({ kind: "hidden" })).toEqual({ kind: "hidden" });
+    expect(recordValueSchema.safeParse({ ...amount, amount: "1250.50" }).success).toBe(false);
+    expect(recordValueSchema.safeParse({ kind: "hidden", text: "No se mostró" }).success).toBe(false);
+    const block = { key: "rows", fieldId, label: "Productos", type: "Rows", retired: false, sortable: false, questions: [
+      { key: "amount", fieldId, label: "Total", type: "Calculation", retired: false, sortable: false, currency: "ARS" },
+    ] };
+    expect(columnSchema.parse(block)).toEqual(block);
+    expect(columnSchema.safeParse({ ...block, questions: [{ ...block.questions[0], unrelated: 3 }] }).success).toBe(false);
+  });
+
   it("valida una celda de archivos sin aceptar claves de almacenamiento", () => {
     const file = {
       id: "52db537f-ac60-4df5-a545-79425d95ce7c",
