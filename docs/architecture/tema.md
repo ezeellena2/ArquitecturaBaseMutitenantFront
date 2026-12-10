@@ -22,6 +22,8 @@ Tonos cálidos para el contenido, verde pasto como marca y un **marco arena** en
 | `--borde-bandera` | `oklch(0.24 0.014 78 / 0.12)` | borde suave de una bandera (selector de país) |
 | `--t1` / `--t2` / `--t3` | `oklch(0.24 0.012 60)` / `oklch(0.47 0.012 60)` / `oklch(0.62 0.01 60)` | texto principal, secundario y tenue |
 | `--velo` | `oklch(0.2 0.014 78 / 0.42)` | velo detrás de diálogos y hojas móviles, igual al lienzo |
+| `--visor-foto` | `oklch(0.24 0.02 150)` | fondo detrás de la foto en el visor de escritorio (WA-Chats-Visor) |
+| `--visor-fondo` | `oklch(0.18 0.015 150)` | fondo del visor de fotos a pantalla completa en el teléfono (M-WA-Chats-Visor) |
 | `--lado` | `oklch(0.922 0.036 95)` | **marco arena:** menú lateral y barra superior |
 | `--lado-borde` | `oklch(0.865 0.04 95)` | bordes del marco |
 | `--lado-hover` | `oklch(0.892 0.04 95)` | hover en el marco |

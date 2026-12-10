@@ -83,7 +83,7 @@ function PreviewQuestionItem({ question }: { question: FormQuestionDraft }) {
       {isFileQuestion(type) ? (
         <div className="flex flex-col gap-1">
           <span className="inline-flex items-center gap-1.5 rounded-[0.5rem] border border-[var(--borde2)] px-2.5 py-2">
-            {type === "Photo" ? <Camera aria-hidden="true" size={16} /> : <Paperclip aria-hidden="true" size={16} />}
+            {type === "Photo" ? <Camera aria-hidden="true" className="size-4" /> : <Paperclip aria-hidden="true" className="size-4" />}
             {t(type === "Document" ? "formEditor.preview.attachDocument" : input.photoSource === "CameraOnly"
               ? "formEditor.preview.takePhoto" : "formEditor.preview.addPhoto")}
           </span>

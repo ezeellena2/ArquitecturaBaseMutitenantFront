@@ -68,7 +68,7 @@ export function FormResponseFiles({ files, formId, recordId, createdAtUtc, showP
         return (
           <FileDownloadLink key={file.id} source={sourceOf(file.id, "content")} fileName={file.name} appearance="link">
             <span className="flex min-w-0 max-w-full flex-wrap items-center gap-x-1.5 whitespace-normal">
-              {extension ? <span className="shrink-0 rounded border border-[var(--borde2)] bg-[var(--s2)] px-1 text-[0.625rem] text-[var(--t2)]">{extension}</span> : null}
+              {extension ? <span className="shrink-0 rounded border border-[var(--borde2)] bg-[var(--s2)] px-1 text-[0.5625rem] text-[var(--t2)]">{extension}</span> : null}
               <span className="min-w-0 max-w-full [overflow-wrap:anywhere]">{file.name}</span>
               <FileSizeText value={file.size} className="shrink-0 text-[0.75rem] text-[var(--t2)]" />
             </span>
