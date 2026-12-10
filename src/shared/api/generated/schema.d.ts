@@ -1759,7 +1759,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Atención por WhatsApp (ADR 0038). La organización sale del token y el número de Meta; nunca del cuerpo. Formularios publicados para mandar desde una bandeja de la organización (E14, §5). En el GET, available: false sin reason esconde el botón y con reason lo deja apagado; en el POST (202, Idempotency-Key), text en null usa el mensaje por defecto en el idioma del destinatario. */
+        /** @description Atención por WhatsApp (ADR 0038). La organización sale del token y el número de Meta; nunca del cuerpo. Formularios publicados para mandar desde una bandeja de la organización (E14, §5). En el GET, available: false sin reason esconde el botón y con reason lo deja apagado; en el POST (202, Idempotency-Key), text en null usa el mensaje por defecto en el idioma del destinatario.  En E19, optionCounts y offerProblems incluyen las preguntas de catálogo del bloque con sus filtros por destinatario. */
         get: {
             parameters: {
                 query?: {
@@ -3598,7 +3598,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Atención por WhatsApp (ADR 0038). La organización sale del token y el número de Meta; nunca del cuerpo. Formularios publicados para mandar desde una bandeja de la organización (E14, §5). En el GET, available: false sin reason esconde el botón y con reason lo deja apagado; en el POST (202, Idempotency-Key), text en null usa el mensaje por defecto en el idioma del destinatario. */
+        /** @description Atención por WhatsApp (ADR 0038). La organización sale del token y el número de Meta; nunca del cuerpo. Formularios publicados para mandar desde una bandeja de la organización (E14, §5). En el GET, available: false sin reason esconde el botón y con reason lo deja apagado; en el POST (202, Idempotency-Key), text en null usa el mensaje por defecto en el idioma del destinatario.  En E19, optionCounts y offerProblems incluyen las preguntas de catálogo del bloque con sus filtros por destinatario. */
         get: {
             parameters: {
                 query?: {
@@ -16245,7 +16245,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Planilla paginada de respuestas con filtros privados y orden en el cuerpo JSON, sin escribir nada (E15, precisiones 2, 5, 6 y 8). */
+        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Planilla paginada de respuestas con filtros privados y orden en el cuerpo JSON, sin escribir nada (E15, precisiones 2, 5, 6 y 8). E19 admite ordenar por field:<id> de un cálculo de nivel respuesta. El bloque y sus preguntas quedan fuera del ordenamiento. El valor de un bloque muestra su cantidad de ítems. */
         post: {
             parameters: {
                 query?: never;
@@ -16543,7 +16543,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Detalle de la respuesta con la forma de la versión en que se cargó, quién la mandó y, con permiso de su bandeja, conversationId y conversationInbox (E15, 266 y precisión 10). */
+        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Detalle de la respuesta con la forma de la versión en que se cargó, quién la mandó y, con permiso de su bandeja, conversationId y conversationInbox (E15, 266 y precisión 10). E19 suma la fórmula sellada de cada cálculo y los ítems del bloque con las preguntas de su versión. hidden identifica preguntas que quedaron ocultas. */
         get: {
             parameters: {
                 query?: never;
@@ -16918,7 +16918,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. XLSX de hasta 10.000 respuestas con los filtros y el orden activos, en el carril de barrera Records (E15, precisión 9). */
+        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. XLSX de hasta 10.000 respuestas con los filtros y el orden activos, en el carril de barrera Records (E15, precisión 9). E19 suma rowsPer (una fila por ítem o por respuesta) en una sola hoja. Se cuentan hasta 100.000 filas antes de escribir, se indica «No se mostró» en su celda y la moneda va en el encabezado de su columna. Enviá rowsPer recién con B8 desplegado. */
         post: {
             parameters: {
                 query?: never;
@@ -16987,7 +16987,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Conflict; Forms.RecordExport.TooMany; Forms.RecordExport.Busy */
+                /** @description Conflict; Forms.RecordExport.TooMany; Forms.RecordExport.TooManyRows; Forms.RecordExport.Busy */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -17391,7 +17391,7 @@ export interface paths {
             };
         };
         put?: never;
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Alta con el primer borrador y Location; sin prefix, el servidor propone uno libre a partir del nombre. */
+        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Alta con el primer borrador y Location; sin prefix, el servidor propone uno libre a partir del nombre. K1 publica por adelantado Calculation, Rows, visibleIf, calculation, rows, rowsOf, clientFieldId y clientChoiceId. Enviá esos tipos y campos nuevos recién con B3 desplegado. */
         post: {
             parameters: {
                 query?: never;
@@ -17419,7 +17419,7 @@ export interface paths {
                         "application/json": components["schemas"]["FormDetailResponse"];
                     };
                 };
-                /** @description Bad Request; Validation.Failed; Request.IdempotencyKeyRequired; Forms.Definition.PrefixInvalid; Forms.Draft.QuestionInvalid; Forms.Draft.TooManyQuestions; Forms.Draft.TooManyOptions; Forms.Draft.CatalogUnavailable; Forms.Draft.RecipientFilterInvalid; Forms.Draft.RecipientFilterForCustomers */
+                /** @description Bad Request; Validation.Failed; Request.IdempotencyKeyRequired; Forms.Definition.PrefixInvalid; Forms.Draft.QuestionInvalid; Forms.Draft.TooManyQuestions; Forms.Draft.TooManyOptions; Forms.Draft.CatalogUnavailable; Forms.Draft.RecipientFilterInvalid; Forms.Draft.RecipientFilterForCustomers; Forms.Draft.ConditionInvalid; Forms.Draft.FormulaInvalid; Forms.Draft.RowsInvalid */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -17874,7 +17874,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Guarda el borrador con concurrencia optimista (version) y devuelve la versión nueva y las identidades emitidas en el mismo orden. Una pregunta «De un catálogo» puede traer recipientFilters (E16): {fieldId, mode, personDataId?, value?}, con mode fixed o recipient; al leerla vuelven con fieldName, personDataName y valueLabel. */
+        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Guarda el borrador con concurrencia optimista (version) y devuelve la versión nueva y las identidades emitidas en el mismo orden. Una pregunta «De un catálogo» puede traer recipientFilters (E16): {fieldId, mode, personDataId?, value?}, con mode fixed o recipient; al leerla vuelven con fieldName, personDataName y valueLabel. K1 publica por adelantado Calculation, Rows, visibleIf, calculation, rows, rowsOf, clientFieldId y clientChoiceId. Enviá esos tipos y campos nuevos recién con B3 desplegado. */
         put: {
             parameters: {
                 query?: never;
@@ -17901,7 +17901,7 @@ export interface paths {
                         "application/json": components["schemas"]["FormDraftUpdatedResponse"];
                     };
                 };
-                /** @description Bad Request; Validation.Failed; Forms.Definition.PrefixInvalid; Forms.Draft.QuestionInvalid; Forms.Draft.TooManyQuestions; Forms.Draft.TooManyOptions; Forms.Draft.CatalogUnavailable; Forms.Draft.RecipientFilterInvalid; Forms.Draft.RecipientFilterForCustomers */
+                /** @description Bad Request; Validation.Failed; Forms.Definition.PrefixInvalid; Forms.Draft.QuestionInvalid; Forms.Draft.TooManyQuestions; Forms.Draft.TooManyOptions; Forms.Draft.CatalogUnavailable; Forms.Draft.RecipientFilterInvalid; Forms.Draft.RecipientFilterForCustomers; Forms.Draft.ConditionInvalid; Forms.Draft.FormulaInvalid; Forms.Draft.RowsInvalid */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -17993,7 +17993,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Comprueba qué se publica en el diálogo sin escribir nada (T8 y T25): devuelve contentHash, canPublish, nextVersionNumber, issues, changes y warnings (E16): MaxOptionsPerRecipient (solo si pasa el límite) y NoOptionsForRecipients (si da cero, 157) con max y maxLabel, PeopleWithoutData con people y dataName, y NotForCustomers. Un cambio de filtro cuenta como una pregunta cambiada en changes. nextRecordNumber es la próxima respuesta, armada como displayNumber (E17), y sobre un formulario dado de baja no hay NothingToPublish: publicarlo es reactivarlo, y reactivates lo dice. */
+        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Comprueba qué se publica en el diálogo sin escribir nada (T8 y T25): devuelve contentHash, canPublish, nextVersionNumber, issues, changes y warnings (E16): MaxOptionsPerRecipient (solo si pasa el límite) y NoOptionsForRecipients (si da cero, 157) con max y maxLabel, PeopleWithoutData con people y dataName, y NotForCustomers. Un cambio de filtro cuenta como una pregunta cambiada en changes. nextRecordNumber es la próxima respuesta, armada como displayNumber (E17), y sobre un formulario dado de baja no hay NothingToPublish: publicarlo es reactivarlo, y reactivates lo dice. E19 suma componentCount de la pantalla más cargada, el cambio movedToBlock, el aviso RowsOverLimit con limit y max y los avisos de catálogo por destinatario también dentro del bloque. */
         post: {
             parameters: {
                 query?: never;
@@ -40521,6 +40521,11 @@ export interface components {
             sortCatalogFieldId?: null | string;
             columns?: null | components["schemas"]["FormRecordExportColumns"];
             visibleKeys?: null | string[];
+            /**
+             * @description Desde B8, si se omite se usa item (una fila por ítem del bloque). Con record hay una fila por respuesta.
+             * @enum {string}
+             */
+            rowsPer?: "item" | "record";
         };
         /** @description La versión activa del formulario, si ya se publicó al menos una vez. */
         FormActiveVersionResponse: {
@@ -40536,6 +40541,12 @@ export interface components {
          * @enum {string}
          */
         FormAudience: "Employees" | "Customers" | "Both";
+        FormCalculation: {
+            tokens: components["schemas"]["FormFormulaToken"][];
+            currency?: string;
+            /** Format: int32 */
+            decimals: number;
+        };
         /**
          * @description El tipo de una columna de la fuente: texto, lista o sí/no (§4).
          * @enum {string}
@@ -41058,6 +41069,11 @@ export interface components {
             /** Format: uuid */
             choiceId?: null | string;
             label?: null | string;
+            /**
+             * Format: uuid
+             * @description Alias de una opción propia nueva con choiceId nulo u omitido. visibleIf[].values puede usarlo para esa pregunta en el mismo pedido. El servidor lo reemplaza por el choiceId definitivo antes de guardar.
+             */
+            clientChoiceId?: string;
         };
         /** @description Una opción propia de una pregunta de selección, con la identidad emitida por el servidor. */
         FormChoiceResponse: {
@@ -41129,6 +41145,7 @@ export interface components {
             min?: null | string;
             max?: null | string;
             buckets: components["schemas"]["FormDashboardTotalBucketResponse"][];
+            currency?: string;
         };
         /**
          * @description Agrupación temporal de las tarjetas del tablero de respuestas (E15).
@@ -41218,6 +41235,50 @@ export interface components {
             /** Format: int32 */
             deactivated: number;
         };
+        FormFormulaCatalogFieldToken: {
+            /** Format: uuid */
+            fieldId: string;
+            /**
+             * Format: uuid
+             * @description Identificador del campo de catálogo de la E13.
+             */
+            catalogFieldId: string;
+            /** @enum {string} */
+            kind: "catalogField";
+        };
+        FormFormulaCloseToken: {
+            /** @enum {string} */
+            kind: "close";
+        };
+        FormFormulaNumberToken: {
+            /** @description Número decimal canónico, con punto decimal y sin separador de miles. */
+            value: string;
+            /** @enum {string} */
+            kind: "number";
+        };
+        FormFormulaOpenToken: {
+            /** @enum {string} */
+            kind: "open";
+        };
+        FormFormulaOperatorToken: {
+            /** @enum {string} */
+            op: "+" | "-" | "*" | "/";
+            /** @enum {string} */
+            kind: "op";
+        };
+        FormFormulaQuestionToken: {
+            /** Format: uuid */
+            fieldId: string;
+            /** @enum {string} */
+            kind: "question";
+        };
+        FormFormulaRowSumToken: {
+            /** Format: uuid */
+            fieldId: string;
+            /** @enum {string} */
+            kind: "rowSum";
+        };
+        FormFormulaToken: components["schemas"]["FormFormulaNumberToken"] | components["schemas"]["FormFormulaQuestionToken"] | components["schemas"]["FormFormulaCatalogFieldToken"] | components["schemas"]["FormFormulaRowSumToken"] | components["schemas"]["FormFormulaOperatorToken"] | components["schemas"]["FormFormulaOpenToken"] | components["schemas"]["FormFormulaCloseToken"];
         /** @description La última respuesta recibida de un formulario (`Number = LastRecordNumber`, E15, precisión 3). */
         FormLastRecordSummaryResponse: {
             /** Format: uuid */
@@ -41239,6 +41300,13 @@ export interface components {
             recordCount?: null | number;
             retirement?: null | components["schemas"]["FormRetirementResponse"];
             hasFiles?: null | boolean;
+        };
+        FormLogicCondition: {
+            /** Format: uuid */
+            fieldId: string;
+            /** @enum {string} */
+            operator: "in" | "anyOf" | "equals" | "gte" | "lte" | "answered" | "unanswered";
+            values: string[];
         };
         /**
          * @description La pestaña «Datos» de una persona (E16): los datos activos de la organización, sus valores por la identidad del dato y la
@@ -41394,7 +41462,7 @@ export interface components {
          * @description Qué cambió en una pregunta del borrador respecto de la versión activa (E14, §5).
          * @enum {string}
          */
-        FormPublicationChangeKind: "Added" | "Changed" | "Removed";
+        FormPublicationChangeKind: "Added" | "Changed" | "Removed" | "movedToBlock";
         /** @description Un cambio del borrador respecto de la versión activa, para «Qué se publica» (E14, §5). */
         FormPublicationChangeResponse: {
             kind: components["schemas"]["FormPublicationChangeKind"];
@@ -41414,11 +41482,22 @@ export interface components {
             /** Format: uuid */
             choiceId?: null | string;
             path: string;
+            /** @description Forms.Draft.RowsEmpty indica un bloque que se intenta publicar sin preguntas. */
             code: string;
             /** Format: int32 */
             limit?: null | number;
             /** Format: int32 */
             length?: null | number;
+            /**
+             * @description Motivo de WhatsApp.Flow.ConditionNotSupported.
+             * @enum {string}
+             */
+            reason?: "number" | "date" | "multiple" | "catalogValues" | "chain" | "unansweredConditional" | "file";
+            /**
+             * Format: int32
+             * @description Mínimo configurado en el bloque cuando se informa WhatsApp.Flow.RowsMinimumOverLimit.
+             */
+            minimum?: number;
         };
         /** @enum {null|string} */
         FormPublicationResolutionOutcome: "Published" | "NotPublished" | null;
@@ -41430,6 +41509,7 @@ export interface components {
             /** Format: int32 */
             versionNumber: number;
             flowName?: null | string;
+            /** @description WhatsApp.Flow.ValidationUnlocated indica un rechazo de WhatsApp sin una pregunta asociada. */
             errorCode?: null | string;
             issues?: null | components["schemas"]["FormPublicationIssueResponse"][];
             requestedBy?: null | string;
@@ -41443,7 +41523,7 @@ export interface components {
          * @description El motivo de un aviso al comprobar la publicación (E16): no frena la publicación.
          * @enum {string}
          */
-        FormPublicationWarningCode: "MaxOptionsPerRecipient" | "NoOptionsForRecipients" | "PeopleWithoutData" | "NotForCustomers";
+        FormPublicationWarningCode: "MaxOptionsPerRecipient" | "NoOptionsForRecipients" | "PeopleWithoutData" | "NotForCustomers" | "RowsOverLimit";
         /**
          * @description Un aviso de una pregunta al comprobar la publicación (E16): int? FormPublicationWarningResponse.Max y string? FormPublicationWarningResponse.MaxLabel con
          *     `MaxOptionsPerRecipient` (solo si pasa int? FormPublicationWarningResponse.Limit) y `NoOptionsForRecipients` (si da cero, 157), y
@@ -41492,6 +41572,19 @@ export interface components {
             minFiles?: null | number;
             /** Format: int32 */
             maxFiles?: null | number;
+            visibleIf?: components["schemas"]["FormLogicCondition"][];
+            calculation?: components["schemas"]["FormCalculation"];
+            rows?: components["schemas"]["FormRowsRange"];
+            /**
+             * Format: uuid
+             * @description Identificador del bloque al que pertenece la pregunta.
+             */
+            rowsOf?: string;
+            /**
+             * Format: uuid
+             * @description Alias de una pregunta nueva con fieldId nulo u omitido. Dentro del pedido, rowsOf, visibleIf[].fieldId y los tokens de fórmula pueden usarlo. El servidor lo reemplaza por el fieldId definitivo antes de guardar.
+             */
+            clientFieldId?: string;
         };
         /**
          * @description Una pregunta del borrador (E14, §3 y §5). En «Elegir una» y «Elegir varias» con Guid? FormQuestionResponse.CatalogId, IReadOnlyList&lt;FormChoiceResponse&gt; FormQuestionResponse.Options
@@ -41523,12 +41616,20 @@ export interface components {
             minFiles?: null | number;
             /** Format: int32 */
             maxFiles?: null | number;
+            visibleIf?: components["schemas"]["FormLogicCondition"][];
+            calculation?: components["schemas"]["FormCalculation"];
+            rows?: components["schemas"]["FormRowsRange"];
+            /**
+             * Format: uuid
+             * @description Identificador del bloque al que pertenece la pregunta.
+             */
+            rowsOf?: string;
         };
         /**
          * @description Los tipos de pregunta de un formulario (E14, §4).
          * @enum {string}
          */
-        FormQuestionType: "ShortText" | "LongText" | "Number" | "Date" | "YesNo" | "Choice" | "MultiChoice" | "Photo" | "Document";
+        FormQuestionType: "ShortText" | "LongText" | "Number" | "Date" | "YesNo" | "Choice" | "MultiChoice" | "Photo" | "Document" | "Calculation" | "Rows";
         /**
          * @description Un filtro por destinatario (E16): el campo con papel «Filtro» y, con `fixed`, su `value` (el valor canónico del
          *     campo; en uno «De un catálogo», la identidad de la opción) o, con `recipient`, el dato de la persona (`personDataId`).
@@ -41605,6 +41706,8 @@ export interface components {
             /** Format: int32 */
             decimals?: null | number;
             catalogField?: null | components["schemas"]["FormRecordCatalogFieldResponse"];
+            currency?: string;
+            questions?: components["schemas"]["FormRecordColumnResponse"][];
         };
         /**
          * @description Columnas de la planilla de respuestas de un formulario (E15, precisión 1): primero las preguntas de la versión activa en su orden,
@@ -41629,7 +41732,11 @@ export interface components {
         FormRecordConditionHttpInput: {
             /** Format: uuid */
             fieldId?: null | string;
-            operator?: null | string;
+            /**
+             * @description notShown encuentra preguntas de esa versión que quedaron ocultas por una condición.
+             * @enum {null|string}
+             */
+            operator?: "contains" | "equals" | "gte" | "lte" | "in" | "anyOf" | "answered" | "unanswered" | "notAsked" | "notShown" | null;
             values?: null | string[];
         };
         /**
@@ -41708,7 +41815,7 @@ export interface components {
         };
         /**
          * @description Filtros privados de respuestas que viajan únicamente en el cuerpo JSON (E15, §Contrato): nunca por query, URL ni logs.
-         *     `companies` admite identificadores de empresa o `"none"`; hasta 20 condiciones y 100 valores por lista.
+         *     `companies` admite identificadores de empresa o `"none"`; hasta 20 condiciones y 100 valores por lista. Desde B7, las condiciones de un mismo bloque se cumplen en un mismo ítem. answered, unanswered, notAsked y notShown miran la respuesta entera.
          */
         FormRecordFiltersHttpRequest: {
             search?: null | string;
@@ -41761,6 +41868,14 @@ export interface components {
             id?: null | string;
             name?: null | string;
         };
+        FormRecordRowItem: {
+            /** Format: int32 */
+            position: number;
+            /** @description Valores por identificador de pregunta del bloque, incluidas las preguntas vacías con null. */
+            values: {
+                [key: string]: null | components["schemas"]["FormRecordValueResponseFormRecordTextValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordNumberValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordDateValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordBoolValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordChoicesValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordHiddenValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordMoneyValueResponse"];
+            };
+        };
         /** @description Una fila paginada de la planilla de respuestas (`POST /api/organization/forms/{id}/records/search`, E15). */
         FormRecordRowResponse: {
             /** Format: uuid */
@@ -41787,7 +41902,7 @@ export interface components {
          * @description Valor tipado de una pregunta en una respuesta (E15, precisión 5): en `values`, ausente significa que la pregunta no existía
          *     en esa versión y `null` que quedó «Sin respuesta».
          */
-        FormRecordValueResponse: components["schemas"]["FormRecordValueResponseFormRecordTextValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordNumberValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordDateValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordBoolValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordChoicesValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordFilesValueResponse"];
+        FormRecordValueResponse: components["schemas"]["FormRecordValueResponseFormRecordTextValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordNumberValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordDateValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordBoolValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordChoicesValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordFilesValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordHiddenValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordMoneyValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordRowsValueResponse"];
         /** @description Valor booleano («Sí o no») de una respuesta. */
         FormRecordValueResponseFormRecordBoolValueResponse: {
             /** @enum {string} */
@@ -41813,11 +41928,29 @@ export interface components {
             kind?: "files";
             files: components["schemas"]["StructuredRecordFileResponse"][];
         };
+        FormRecordValueResponseFormRecordHiddenValueResponse: {
+            /** @enum {string} */
+            kind: "hidden";
+        };
+        FormRecordValueResponseFormRecordMoneyValueResponse: {
+            /** Format: decimal */
+            amount: number;
+            currency: string;
+            /** @enum {string} */
+            kind: "money";
+        };
         /** @description Valor numérico de una respuesta como texto decimal canónico. */
         FormRecordValueResponseFormRecordNumberValueResponse: {
             /** @enum {string} */
             kind?: "number";
             number: string;
+        };
+        FormRecordValueResponseFormRecordRowsValueResponse: {
+            /** Format: int32 */
+            count: number;
+            rows?: components["schemas"]["FormRecordRowItem"][];
+            /** @enum {string} */
+            kind: "rows";
         };
         /** @description Valor de texto corto o largo de una respuesta. */
         FormRecordValueResponseFormRecordTextValueResponse: {
@@ -41836,6 +41969,9 @@ export interface components {
             /** Format: int32 */
             decimals?: null | number;
             catalogFields?: null | components["schemas"]["FormRecordCatalogFieldResponse"][];
+            calculation?: components["schemas"]["FormCalculation"];
+            /** Format: uuid */
+            rowsOf?: string;
         };
         /**
          * @description Quién respondió un formulario (E14, §3 y T15): un miembro de la organización o un cliente de la bandeja Clientes.
@@ -41857,6 +41993,12 @@ export interface components {
          * @enum {string}
          */
         FormRetirementState: "Pending" | "Uncertain" | "Deprecated" | "NeedsAttention";
+        FormRowsRange: {
+            /** Format: int32 */
+            minRows: number;
+            /** Format: int32 */
+            maxRows: number;
+        };
         /** @description Un título de sección del borrador (E14, T24): `start` es cuántas preguntas van antes; uno nuevo viaja sin `titleId`. */
         FormSectionTitleHttpInput: {
             /** Format: uuid */
@@ -43359,6 +43501,7 @@ export interface components {
             /** Format: int32 */
             versionNumber?: null | number;
             state: components["schemas"]["WhatsAppMessageFormState"];
+            /** @description Forms.Record.RowsInvalid indica que un bloque recibido no se pudo guardar. */
             errorCode?: null | string;
             errorFieldLabel?: null | string;
             displayNumber?: null | string;
@@ -44054,6 +44197,11 @@ export interface components {
             warnings: components["schemas"]["FormPublicationWarningResponse"][];
             nextRecordNumber: string;
             reactivates: boolean;
+            /**
+             * Format: int32
+             * @description Cantidad de componentes (incluido cada If) en la pantalla más cargada de WhatsApp.
+             */
+            componentCount?: number;
         };
         PublicPageHttpResponse: {
             slug?: null | string;
@@ -45002,6 +45150,7 @@ export interface components {
             /** Format: int32 */
             versionNumber?: null | number;
             state: components["schemas"]["WhatsAppMessageFormState"];
+            /** @description Forms.Record.RowsInvalid indica que un bloque recibido no se pudo guardar. */
             errorCode?: null | string;
             errorFieldLabel?: null | string;
             displayNumber?: null | string;
@@ -45212,6 +45361,7 @@ export interface components {
             fieldId: string;
             label: string;
             type: components["schemas"]["WhatsAppFormValueType"];
+            /** @description Un cálculo muestra su valor formateado con su moneda cuando aplica. Un bloque entrega un texto por ítem en su orden. */
             value?: string | string[] | null;
             catalogName?: null | string;
             code?: null | string;
@@ -45221,7 +45371,7 @@ export interface components {
          * @description El tipo de cada valor de una tarjeta de respuesta en el chat, sin acoplar WhatsApp al módulo de Formularios (E14, §5).
          * @enum {string}
          */
-        WhatsAppFormValueType: "ShortText" | "LongText" | "Number" | "Date" | "YesNo" | "Choice" | "MultiChoice" | "Photo" | "Document";
+        WhatsAppFormValueType: "ShortText" | "LongText" | "Number" | "Date" | "YesNo" | "Choice" | "MultiChoice" | "Photo" | "Document" | "Calculation" | "Rows";
         /** @description Lo que haría la importación, sin guardar: filas nuevas, actualizadas, rechazadas y las que aceptan promociones. */
         WhatsAppImportPreviewResponse: {
             /** Format: int32 */

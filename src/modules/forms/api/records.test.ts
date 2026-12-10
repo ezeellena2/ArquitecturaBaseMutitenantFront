@@ -38,6 +38,7 @@ import type {
   FormRecordDetailResponse,
   FormRecordFile,
   FormRecordFacetsResponse,
+  FormRecordFiltersRequest,
   FormRecordNavigationResponse,
   FormRecordValueResponse,
   PagedResultOfFormRecordFacetOptionResponse,
@@ -523,9 +524,9 @@ describe("Contrato HTTP y cliente de Respuestas (E15 · F1)", () => {
       }),
     );
 
-    const privateFilters = {
+    const privateFilters: FormRecordFiltersRequest = {
       search: "secreto privado",
-      respondents: [{ kind: "Member" as const, id: memberId }],
+      respondents: [{ kind: "Member", id: memberId }],
       conditions: [{ fieldId: fieldChoice, operator: "in", values: [choiceId] }],
     };
 

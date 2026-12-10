@@ -562,6 +562,16 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "FormCalculation": {
+    "currency": {
+      "minLength": 3,
+      "maxLength": 3
+    },
+    "decimals": {
+      "minimum": 0,
+      "maximum": 2147483647
+    }
+  },
   "FormCatalogCondition": {
     "values": {
       "maxItems": 50
@@ -877,6 +887,10 @@ export const validationConstraints = {
     },
     "buckets": {
       "maxItems": 366
+    },
+    "currency": {
+      "minLength": 3,
+      "maxLength": 3
     }
   },
   "FormDashboardResponse": {
@@ -1002,6 +1016,10 @@ export const validationConstraints = {
     "length": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    },
+    "minimum": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "FormPublicationResponse": {
@@ -1063,6 +1081,9 @@ export const validationConstraints = {
     "maxFiles": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    },
+    "visibleIf": {
+      "maxItems": 10
     }
   },
   "FormQuestionResponse": {
@@ -1095,6 +1116,9 @@ export const validationConstraints = {
     "maxFiles": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    },
+    "visibleIf": {
+      "maxItems": 10
     }
   },
   "FormRecipientFilterHttpInput": {
@@ -1111,6 +1135,10 @@ export const validationConstraints = {
     "decimals": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    },
+    "currency": {
+      "minLength": 3,
+      "maxLength": 3
     }
   },
   "FormRecordColumnsResponse": {
@@ -1223,6 +1251,12 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "FormRecordRowItem": {
+    "position": {
+      "minimum": 0,
+      "maximum": 99
+    }
+  },
   "FormRecordRowResponse": {
     "versionNumber": {
       "minimum": -2147483648,
@@ -1239,6 +1273,21 @@ export const validationConstraints = {
       "maxItems": 10
     }
   },
+  "FormRecordValueResponseFormRecordMoneyValueResponse": {
+    "currency": {
+      "minLength": 3,
+      "maxLength": 3
+    }
+  },
+  "FormRecordValueResponseFormRecordRowsValueResponse": {
+    "count": {
+      "minimum": 1,
+      "maximum": 100
+    },
+    "rows": {
+      "maxItems": 100
+    }
+  },
   "FormRecordVersionQuestionResponse": {
     "maxLength": {
       "minimum": -2147483648,
@@ -1250,6 +1299,16 @@ export const validationConstraints = {
     },
     "catalogFields": {
       "maxItems": 100
+    }
+  },
+  "FormRowsRange": {
+    "minRows": {
+      "minimum": 0,
+      "maximum": 100
+    },
+    "maxRows": {
+      "minimum": 1,
+      "maximum": 100
     }
   },
   "FormSectionTitleHttpInput": {
@@ -2777,6 +2836,10 @@ export const validationConstraints = {
     },
     "warnings": {
       "maxItems": 200
+    },
+    "componentCount": {
+      "minimum": 0,
+      "maximum": 2147483647
     }
   },
   "PublishedLegalDocumentResponse": {
@@ -3680,6 +3743,12 @@ export const schemaEnumValues = {
       true
     ]
   },
+  "ExportFormRecordsHttpRequest": {
+    "rowsPer": [
+      "item",
+      "record"
+    ]
+  },
   "FormCatalogPreviewResponse": {
     "restrictedReason": [
       "Forms.Catalog.CustomersPermissionRequired",
@@ -3690,6 +3759,84 @@ export const schemaEnumValues = {
   "FormCatalogSampleContactsResponse": {
     "restrictedReason": [
       "Forms.Catalog.CustomersPermissionRequired",
+      null
+    ]
+  },
+  "FormFormulaCatalogFieldToken": {
+    "kind": [
+      "catalogField"
+    ]
+  },
+  "FormFormulaCloseToken": {
+    "kind": [
+      "close"
+    ]
+  },
+  "FormFormulaNumberToken": {
+    "kind": [
+      "number"
+    ]
+  },
+  "FormFormulaOpenToken": {
+    "kind": [
+      "open"
+    ]
+  },
+  "FormFormulaOperatorToken": {
+    "op": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "kind": [
+      "op"
+    ]
+  },
+  "FormFormulaQuestionToken": {
+    "kind": [
+      "question"
+    ]
+  },
+  "FormFormulaRowSumToken": {
+    "kind": [
+      "rowSum"
+    ]
+  },
+  "FormLogicCondition": {
+    "operator": [
+      "in",
+      "anyOf",
+      "equals",
+      "gte",
+      "lte",
+      "answered",
+      "unanswered"
+    ]
+  },
+  "FormPublicationIssueResponse": {
+    "reason": [
+      "number",
+      "date",
+      "multiple",
+      "catalogValues",
+      "chain",
+      "unansweredConditional",
+      "file"
+    ]
+  },
+  "FormRecordConditionHttpInput": {
+    "operator": [
+      "contains",
+      "equals",
+      "gte",
+      "lte",
+      "in",
+      "anyOf",
+      "answered",
+      "unanswered",
+      "notAsked",
+      "notShown",
       null
     ]
   },
@@ -3729,9 +3876,24 @@ export const schemaEnumValues = {
       "files"
     ]
   },
+  "FormRecordValueResponseFormRecordHiddenValueResponse": {
+    "kind": [
+      "hidden"
+    ]
+  },
+  "FormRecordValueResponseFormRecordMoneyValueResponse": {
+    "kind": [
+      "money"
+    ]
+  },
   "FormRecordValueResponseFormRecordNumberValueResponse": {
     "kind": [
       "number"
+    ]
+  },
+  "FormRecordValueResponseFormRecordRowsValueResponse": {
+    "kind": [
+      "rows"
     ]
   },
   "FormRecordValueResponseFormRecordTextValueResponse": {
@@ -4050,7 +4212,8 @@ export const schemaEnums = {
   "FormPublicationChangeKind": [
     "Added",
     "Changed",
-    "Removed"
+    "Removed",
+    "movedToBlock"
   ],
   "FormPublicationResolutionOutcome": [
     "Published",
@@ -4071,7 +4234,8 @@ export const schemaEnums = {
     "MaxOptionsPerRecipient",
     "NoOptionsForRecipients",
     "PeopleWithoutData",
-    "NotForCustomers"
+    "NotForCustomers",
+    "RowsOverLimit"
   ],
   "FormQuestionType": [
     "ShortText",
@@ -4082,7 +4246,9 @@ export const schemaEnums = {
     "Choice",
     "MultiChoice",
     "Photo",
-    "Document"
+    "Document",
+    "Calculation",
+    "Rows"
   ],
   "FormRecipientFilterMode": [
     "fixed",
@@ -4362,7 +4528,9 @@ export const schemaEnums = {
     "Choice",
     "MultiChoice",
     "Photo",
-    "Document"
+    "Document",
+    "Calculation",
+    "Rows"
   ],
   "WhatsAppInbox": [
     "Customers",
