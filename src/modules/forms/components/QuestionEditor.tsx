@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUp, Plus } from "lucide-react";
 import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { createRequestUuid } from "@/shared/api/requestUuid";
 import { useFormat } from "@/shared/format/useFormat";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import { cn } from "@/shared/lib/utils";
@@ -29,6 +30,7 @@ import {
   createEmptyQuestion,
   createEmptyTitle,
   editorItemKey,
+  hasInvalidCalculationDecimals,
   isFileQuestion,
   questionTypeSummary,
   toQuestionInput,
@@ -511,11 +513,11 @@ function QuestionFieldsPanel({
       {question.kind === "Calculation" ? (
         <CalculationEditor question={question} items={items} editable={editable}
           error={localErrors?.calculation ?? serverErrors.find((err) => err.part === "calculation")?.message}
-          onChange={(calculation, wantsCurrency = question.calculationAmount) => {
+          onChange={(calculation, wantsCurrency = question.calculationAmount, decimalsInput = question.calculationDecimalsInput) => {
             const changedCurrency = question.calculation?.currency !== calculation.currency;
             onChange({
-              ...question, calculation, calculationAmount: wantsCurrency,
-              ...(changedCurrency ? { fieldId: null, clientFieldId: crypto.randomUUID() } : {}),
+              ...question, calculation, calculationAmount: wantsCurrency, calculationDecimalsInput: decimalsInput ?? undefined,
+              ...(changedCurrency ? { fieldId: null, clientFieldId: createRequestUuid() } : {}),
             });
           }} />
       ) : null}
@@ -860,6 +862,7 @@ export function QuestionEditor({
 
   const commitSheet = () => {
     if (!sheetDraft) return;
+    if (sheetDraft.item.itemKind === "question" && hasInvalidCalculationDecimals(sheetDraft.item.question)) return;
     if (sheetDraft.item.itemKind === "question" && sheetDraft.rows !== undefined
       && sheetDraft.rows !== Boolean(sheetDraft.item.question.rowsOf)) {
       onChange(setBlockMembership(items, sheetDraft.item.question, sheetDraft.rows, blockName));

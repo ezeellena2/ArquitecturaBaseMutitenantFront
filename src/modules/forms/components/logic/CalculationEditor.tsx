@@ -13,7 +13,7 @@ import { Picker } from "@/shared/ui/Picker";
 import { ReadOnlyField } from "@/shared/ui/ReadOnlyField";
 import { catalogQueryKey, fetchCatalog } from "../../api/catalogs";
 import type { FormCalculation, FormFormulaToken } from "../../api/types";
-import type { FormEditorItem, FormQuestionDraft } from "../../lib/formDraft";
+import { parseDecimalPlaces, type FormEditorItem, type FormQuestionDraft } from "../../lib/formDraft";
 import { questionReferenceId } from "../../lib/formDraftLogic";
 import { formLimits } from "../../lib/formLimits";
 import { compileFormula, formulaSources, operatorSymbols, type FormulaOperator } from "../../lib/formula";
@@ -28,7 +28,7 @@ interface Props {
   readonly items: readonly FormEditorItem[];
   readonly editable: boolean;
   readonly error?: string;
-  readonly onChange: (calculation: FormCalculation, wantsCurrency?: boolean) => void;
+  readonly onChange: (calculation: FormCalculation, wantsCurrency?: boolean, decimalsInput?: string | null) => void;
 }
 
 export function CalculationEditor({ question, items, editable, error, onChange }: Props) {
@@ -37,7 +37,6 @@ export function CalculationEditor({ question, items, editable, error, onChange }
   const [datum, setDatum] = useState<Datum | null>(null);
   const [number, setNumber] = useState<string | null>(null);
   const [catalogQuestion, setCatalogQuestion] = useState<string | null>(null);
-  const [scaleInput, setScaleInput] = useState<string | null>(null);
   const calculation = question.calculation ?? emptyCalculation;
   const wantsCurrency = question.calculationAmount ?? Boolean(calculation.currency);
   const sources = formulaSources(items, question);
@@ -66,8 +65,8 @@ export function CalculationEditor({ question, items, editable, error, onChange }
       question: questionLabel(source),
     });
   const canAddDatum = syntax.state === "operand";
-  const scale = scaleInput ?? String(calculation.decimals);
-  const invalidScale = !/^\d+$/.test(scale) || Number(scale) > formLimits.maxDecimals;
+  const scale = question.calculationDecimalsInput ?? String(calculation.decimals);
+  const invalidScale = parseDecimalPlaces(scale) === null;
   const currency = calculation.currency;
   const currencies = enabledOptions(format.referenceData?.currencies ?? []).filter((option) => option.minorUnits != null);
   const problem = syntax.state === "operand" && syntax.operator
@@ -140,7 +139,7 @@ export function CalculationEditor({ question, items, editable, error, onChange }
           <FormField label={t("formEditor.logic.question")}><Picker value={catalogQuestion} options={makeOptions(sources.catalogs)} onChange={setCatalogQuestion} /></FormField>
           {catalogQuestion ? <FormField label={t("formEditor.calculation.catalogField")}>
             <Picker value={null} disabled={!catalog.data} options={(catalog.data?.fields ?? [])
-              .filter((field) => field.type === "WholeNumber" || field.type === "DecimalNumber")
+              .filter((field) => field.isActive && (field.type === "WholeNumber" || field.type === "DecimalNumber"))
               .map((field) => ({ value: field.id, label: field.name }))}
               onChange={(catalogFieldId) => append({ kind: "catalogField", fieldId: catalogQuestion, catalogFieldId })} />
           </FormField> : null}
@@ -149,8 +148,7 @@ export function CalculationEditor({ question, items, editable, error, onChange }
     </fieldset>
     <CheckboxField label={t("formEditor.calculation.isMoney")} checked={wantsCurrency} disabled={!editable}
       onCheckedChange={(checked) => {
-        setScaleInput(null);
-        onChange(checked ? calculation : { ...calculation, currency: undefined, decimals: Math.min(calculation.decimals, formLimits.maxDecimals) }, checked);
+        onChange(checked ? calculation : { ...calculation, currency: undefined, decimals: Math.min(calculation.decimals, formLimits.maxDecimals) }, checked, null);
       }} />
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       {wantsCurrency ? <FormField label={t("formEditor.calculation.currency")} required={editable}>
@@ -164,8 +162,8 @@ export function CalculationEditor({ question, items, editable, error, onChange }
         error={invalidScale ? t("formEditor.errors.decimalsRange", { max: format.formatInteger(formLimits.maxDecimals) }) : undefined}>
         <Input inputMode="numeric" value={scale} onChange={(event) => {
           const next = event.target.value;
-          setScaleInput(next);
-          if (/^\d+$/.test(next) && Number(next) <= formLimits.maxDecimals) onChange({ ...calculation, decimals: Number(next) });
+          const decimals = parseDecimalPlaces(next);
+          onChange(decimals === null ? calculation : { ...calculation, decimals }, undefined, next);
         }} />
       </FormField> : <ReadOnlyField label={t("formEditor.questions.fields.decimals")}>
         {format.formatInteger(calculation.decimals)}

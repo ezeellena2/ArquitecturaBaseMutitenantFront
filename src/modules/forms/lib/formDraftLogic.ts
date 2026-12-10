@@ -1,5 +1,6 @@
 import { sameList } from "@/shared/lib/sameList";
 import type { FormFormulaToken, FormQuestionInput, FormQuestionResponse } from "../api/types";
+import { compareCanonicalDecimals } from "./catalogValues";
 import type { FormChoiceDraft, FormQuestionDraft } from "./formDraft";
 
 type Logic = Pick<FormQuestionResponse, "visibleIf" | "calculation" | "rows" | "rowsOf">;
@@ -138,7 +139,7 @@ function sameFormula(left: readonly FormFormulaToken[], right: readonly FormForm
     const other = right[i]!;
     if (token.kind !== other.kind) return false;
     switch (token.kind) {
-      case "number": return other.kind === "number" && token.value === other.value;
+      case "number": return other.kind === "number" && compareCanonicalDecimals(token.value, other.value) === 0;
       case "op": return other.kind === "op" && token.op === other.op;
       case "catalogField": return other.kind === "catalogField" && token.fieldId === other.fieldId && token.catalogFieldId === other.catalogFieldId;
       case "question":

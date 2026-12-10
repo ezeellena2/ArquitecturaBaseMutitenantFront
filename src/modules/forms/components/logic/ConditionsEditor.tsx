@@ -76,7 +76,7 @@ export function ConditionsEditor({ sources, conditions, editable, error, onChang
         </div>
         {editable ? <IconButton label={t("formEditor.logic.remove")}
           onClick={() => onChange(conditions.filter((_, i) => i !== index))}><TrashIcon aria-hidden="true" /></IconButton> : null}
-        {reason ? <p className="text-[0.8125rem] text-[var(--aviso-tx)] sm:col-span-full">{t(`formEditor.logic.whatsapp.${reason}`)}</p> : null}
+        {reason ? <p className="text-[0.8125rem] text-[var(--alerta-tx)] sm:col-span-full">{t(`formEditor.logic.whatsapp.${reason}`)}</p> : null}
       </div>;
     })}
     {error ? <p role="alert" className="text-[0.8125rem] text-[var(--peligro)]">{error}</p> : null}

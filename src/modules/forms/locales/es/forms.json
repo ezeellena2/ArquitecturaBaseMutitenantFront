@@ -535,7 +535,7 @@
       "open": "Abrir paréntesis",
       "close": "Cerrar paréntesis",
       "operation": {
-        "+": "Sumar",
+        "+": "Agregar el operador de suma",
         "-": "Restar",
         "*": "Multiplicar",
         "/": "Dividir"

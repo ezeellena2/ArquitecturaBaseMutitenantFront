@@ -1,3 +1,4 @@
+import { createRequestUuid } from "@/shared/api/requestUuid";
 import { createEmptyQuestion, editorItemKey, isFileQuestion, type FormEditorItem, type FormQuestionDraft } from "./formDraft";
 import { questionReferenceId } from "./formDraftLogic";
 
@@ -41,11 +42,11 @@ export function setBlockMembership(
   const moved = {
     ...question,
     fieldId: null,
-    clientFieldId: crypto.randomUUID(),
+    clientFieldId: createRequestUuid(),
     rowsOf: undefined,
     visibleIf: inRows ? undefined : question.visibleIf,
     catalogMultiple: inRows ? false : question.catalogMultiple,
-    options: question.options.map((option) => ({ ...option, choiceId: null, clientChoiceId: crypto.randomUUID() })),
+    options: question.options.map((option) => ({ ...option, choiceId: null, clientChoiceId: createRequestUuid() })),
   };
   if (inRows) {
     if (existing) return appendRowsQuestion(without, block, moved);

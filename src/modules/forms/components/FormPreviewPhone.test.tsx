@@ -166,3 +166,55 @@ it("navega desde un ítem final al cierre si se elige No y puede volver al mismo
   await user.click(screen.getByRole("button", { name: "Atrás" }));
   expect(screen.getByText("Productos · ítem 1")).toBeVisible();
 });
+
+it.each(["Photo", "Document"] as const)("termina en la pantalla de cierre con o sin el archivo final %s", async (kind) => {
+  const user = userEvent.setup();
+  const attach = { ...createEmptyQuestion("YesNo"), label: "¿Adjuntás un comprobante?" };
+  const file = { ...createEmptyQuestion(kind), label: "Comprobante", visibleIf: [
+    { fieldId: questionReferenceId(attach), operator: "in" as const, values: ["true"] },
+  ] };
+  mountPreview({ ...emptyNewFormDraft("Enviar"), items: [
+    { itemKind: "question", question: attach }, { itemKind: "question", question: file },
+  ] });
+
+  await user.click(await screen.findByRole("button", { name: "No" }));
+  await user.click(screen.getByRole("button", { name: "Continuar" }));
+  expect(screen.queryByText("Comprobante (opcional)")).not.toBeInTheDocument();
+  expect(screen.getByText("Tocá «Enviar» para mandar el formulario.")).toBeVisible();
+
+  await user.click(screen.getByRole("button", { name: "Atrás" }));
+  await user.click(screen.getByRole("button", { name: "Sí" }));
+  await user.click(screen.getByRole("button", { name: "Continuar" }));
+  expect(screen.getByText("Comprobante (opcional)")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Continuar" }));
+  expect(screen.getByText("Tocá «Enviar» para mandar el formulario.")).toBeVisible();
+});
+
+it("mantiene una pregunta común después de un archivo condicional aunque se saltee el archivo", async () => {
+  const user = userEvent.setup();
+  const attach = { ...createEmptyQuestion("YesNo"), label: "¿Adjuntás un comprobante?" };
+  const file = { ...createEmptyQuestion("Photo"), label: "Comprobante", visibleIf: [
+    { fieldId: questionReferenceId(attach), operator: "in" as const, values: ["true"] },
+  ] };
+  mountPreview({ ...emptyNewFormDraft("Enviar"), items: [
+    { itemKind: "question", question: attach }, { itemKind: "question", question: file },
+    { itemKind: "question", question: { ...createEmptyQuestion("ShortText"), label: "Observaciones" } },
+  ] });
+
+  await user.click(await screen.findByRole("button", { name: "No" }));
+  expect(screen.queryByText("Observaciones (opcional)")).not.toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Continuar" }));
+  expect(screen.queryByText("Comprobante (opcional)")).not.toBeInTheDocument();
+  expect(screen.getByText("Observaciones (opcional)")).toBeVisible();
+  expect(screen.getByText("Enviar")).toBeVisible();
+  expect(screen.queryByText("Tocá «Enviar» para mandar el formulario.")).not.toBeInTheDocument();
+
+  await user.click(screen.getByRole("button", { name: "Atrás" }));
+  await user.click(screen.getByRole("button", { name: "Sí" }));
+  await user.click(screen.getByRole("button", { name: "Continuar" }));
+  expect(screen.getByText("Comprobante (opcional)")).toBeVisible();
+  expect(screen.queryByText("Observaciones (opcional)")).not.toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Continuar" }));
+  expect(screen.getByText("Observaciones (opcional)")).toBeVisible();
+  expect(screen.getByText("Enviar")).toBeVisible();
+});

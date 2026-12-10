@@ -79,6 +79,39 @@ beforeEach(() => {
 });
 
 describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
+  it("bloquea el guardado con decimales de cálculo fuera de rango y envía solo la precisión corregida", async () => {
+    const calculation = { decimals: 0, tokens: [{ kind: "number" as const, value: "2.5" }] };
+    const saved = makeForm({ titles: [], questions: [{
+      fieldId: "q-total", type: "Calculation", label: "Total", required: false, presentation: null, recipientFilters: null,
+      options: [], calculation,
+    }] });
+    const puts: UpdateFormDraftRequest[] = [];
+    server.use(
+      http.get("/api/organization/forms/f-visita", () => HttpResponse.json(saved)),
+      http.put("/api/organization/forms/f-visita/draft", async ({ request }) => {
+        const body = (await request.json()) as UpdateFormDraftRequest;
+        puts.push(body);
+        return HttpResponse.json({ ...saved, version: 4, questions: [{ ...saved.questions[0], calculation: body.questions?.[0]?.calculation }] });
+      }),
+    );
+    const { user } = mountForms(formDesigner, "/org/formularios/f-visita");
+    await user.click(await screen.findByRole("button", { name: "Editar Total" }));
+    const decimals = screen.getByRole("textbox", { name: "Decimales" });
+    await user.clear(decimals);
+    await user.type(decimals, "7");
+    const save = screen.getByRole("button", { name: "Guardar cambios" });
+    expect(save).toBeEnabled();
+    await user.click(save);
+    expect(decimals).toHaveAttribute("aria-invalid", "true");
+    expect(puts).toHaveLength(0);
+    await user.clear(decimals);
+    await user.type(decimals, "3");
+    await user.click(save);
+    await waitFor(() => expect(puts).toHaveLength(1));
+    expect(puts[0]?.questions?.[0]?.calculation).toEqual({ ...calculation, decimals: 3 });
+    expect(puts[0]?.questions?.[0]).not.toHaveProperty("calculationDecimalsInput");
+  });
+
   it("crea un formulario en /org/formularios/nuevo mandando prefix null si va vacío, muestra el tope 80/80 al llegar (269) y pasa axe", async () => {
     let createdBody: CreateFormRequest | null = null;
     const detail = makeForm({ id: "f-nuevo", name: "Relevamiento comercial", prefix: "REL", questions: [], titles: [], version: 1 });

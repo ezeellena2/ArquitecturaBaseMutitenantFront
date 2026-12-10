@@ -2,6 +2,7 @@ import { waitForDelay } from "@/shared/lib/waitForDelay";
 import { useMutation, type MutationMeta } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
 import { ApiError } from "./ApiError";
+import { createRequestUuid } from "./requestUuid";
 
 const maxInProgressRetries = 30;
 
@@ -47,7 +48,7 @@ export function useIdempotentMutation<TData, TVariables>(
   const keyRef = useRef<string | null>(null);
   const operationRef = useRef<{ variables: TVariables } | null>(null);
   const lifetimeRef = useRef<AbortController | null>(null);
-  keyRef.current ??= globalThis.crypto.randomUUID();
+  keyRef.current ??= createRequestUuid();
 
   useEffect(() => {
     const lifetime = new AbortController();
@@ -62,7 +63,7 @@ export function useIdempotentMutation<TData, TVariables>(
     mutationFn: async (variables) => {
       if (options?.sameOperation) {
         if (operationRef.current && !options.sameOperation(operationRef.current.variables, variables)) {
-          keyRef.current = globalThis.crypto.randomUUID();
+          keyRef.current = createRequestUuid();
         }
         operationRef.current = { variables };
       }
@@ -74,7 +75,7 @@ export function useIdempotentMutation<TData, TVariables>(
       try {
         const result = await retryWhileInProgress(() => fn(variables, key), signal);
         if (keyRef.current === key) {
-          keyRef.current = globalThis.crypto.randomUUID();
+          keyRef.current = createRequestUuid();
           operationRef.current = null;
         }
         return result;
@@ -82,7 +83,7 @@ export function useIdempotentMutation<TData, TVariables>(
         // Un Request.InProgress que agotó los reintentos no es un 4xx definitivo: la clave sigue.
         if (error instanceof ApiError && error.status >= 400 && error.status < 500 && !isInProgress(error)
           && keyRef.current === key && !signal.aborted) {
-          keyRef.current = globalThis.crypto.randomUUID();
+          keyRef.current = createRequestUuid();
           operationRef.current = null;
         }
         throw error;

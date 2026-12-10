@@ -109,7 +109,10 @@ describe("identidades del editor para la lógica del formulario", () => {
     const rows = { ...createEmptyQuestion("Rows"), label: "Productos", rows: { minRows: 0, maxRows: 10 } };
     const number = { ...createEmptyQuestion("Number"), label: "Unidades", rowsOf: rows.clientFieldId! };
     const calculation = { ...createEmptyQuestion("Calculation"), label: "Total", calculation: {
-      decimals: 0, tokens: [{ kind: "rowSum" as const, fieldId: number.clientFieldId! }],
+      decimals: 0, tokens: [
+        { kind: "rowSum" as const, fieldId: number.clientFieldId! }, { kind: "op" as const, op: "+" as const },
+        { kind: "number" as const, value: "2.50" },
+      ],
     } };
     const questions = [choice, note, rows, number, calculation];
     const draft: FormDraftState = { ...sent, items: questions.map((question) => ({ itemKind: "question", question })) };
@@ -132,13 +135,19 @@ describe("identidades del editor para la lógica del formulario", () => {
     }));
     result[1]!.visibleIf = [{ fieldId: "field-0", operator: "in", values: ["choice-0"] }];
     result[3]!.rowsOf = "field-2";
-    result[4]!.calculation = { decimals: 0, tokens: [{ kind: "rowSum", fieldId: "field-3" }] };
+    result[4]!.calculation = { decimals: 0, tokens: [
+      { kind: "rowSum", fieldId: "field-3" }, { kind: "op", op: "+" }, { kind: "number", value: "2.5" },
+    ] };
     const fresh: FormDetailResponse = {
       id: "form", version: 2, name: draft.name, prefix: draft.prefix, audience: draft.audience, submitLabel: draft.submitLabel,
       questions: result, titles: [], prefixLocked: false, modifiedAtUtc: "2026-10-01T00:00:00Z", canManage: true,
       canPublish: true, hasConnectedNumber: true, hasRecords: false,
     };
     expect(matchesSavedContentIgnoringIds(update, fresh)).toBe(true);
+    const different = { ...result[4]!, calculation: { ...result[4]!.calculation, tokens: [
+      ...result[4]!.calculation.tokens.slice(0, 2), { kind: "number" as const, value: "2.51" },
+    ] } };
+    expect(matchesSavedContentIgnoringIds(update, { ...fresh, questions: [...result.slice(0, 4), different] })).toBe(false);
     const { nextDraft } = applyDraftUpdated(draft, fresh, update, fresh);
     expect(splitEditorItems(nextDraft.items).questions.map((question) => question.localKey)).toEqual(questions.map((question) => question.localKey));
     expect(isDraftDirty(nextDraft, fresh)).toBe(false);

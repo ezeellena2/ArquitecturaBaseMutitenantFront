@@ -168,11 +168,17 @@ type PreviewPage =
   | { kind: "intro" | "closing"; items: readonly FormEditorItem[]; label: string }
   | { kind: "row"; items: readonly FormEditorItem[]; label: string; index: number; askAnother: boolean };
 
-function makePreviewPages(items: readonly FormEditorItem[], block: FormQuestionDraft | undefined): PreviewPage[] {
-  if (!block) {
+function isConditionalFile(item: FormEditorItem): boolean {
+  return item.itemKind === "question" && isFileQuestion(item.question.kind) && Boolean(item.question.visibleIf?.length);
+}
+
+function makePreviewPages(items: readonly FormEditorItem[], block: FormQuestionDraft | undefined, visible: ReadonlySet<string>): PreviewPage[] {
+  const visibleItems = previewItems(items, visible);
+  const hasConditions = items.some((item) => item.itemKind === "question" && item.question.visibleIf?.length);
+  if (!block && !hasConditions) {
     const regular: FormEditorItem[] = [];
     const files: PreviewPage[] = [];
-    for (const item of items) {
+    for (const item of visibleItems) {
       if (item.itemKind === "question" && isFileQuestion(item.question.kind)) files.push({ kind: "questions", items: [item] });
       else regular.push(item);
     }
@@ -181,31 +187,48 @@ function makePreviewPages(items: readonly FormEditorItem[], block: FormQuestionD
 
   const pages: PreviewPage[] = [];
   let group: FormEditorItem[] = [];
+  let titles: FormEditorItem[] = [];
   const flush = () => {
     if (group.length) pages.push({ kind: "questions", items: group });
     group = [];
   };
-  const id = questionReferenceId(block);
-  const rowItems = items.filter((item) => item.itemKind === "question" && item.question.rowsOf === id);
-  const rootItems = items.filter((item) => !(item.itemKind === "question" && item.question.rowsOf));
-  for (const item of rootItems) {
-    if (item.itemKind === "question" && item.question.kind === "Rows") {
+  const blockId = block ? questionReferenceId(block) : undefined;
+  const rowItems = blockId ? visibleItems.filter((item) => item.itemKind === "question" && item.question.rowsOf === blockId) : [];
+  for (const item of items) {
+    if (item.itemKind === "title") {
+      titles.push(item);
+      continue;
+    }
+    const question = item.question;
+    if (question.rowsOf || question.kind === "Calculation") continue;
+    if (question.kind === "Rows" && block) {
       flush();
       const label = block.label;
       const min = block.rows?.minRows ?? 1;
       const max = Math.max(1, Math.min(formLimits.whatsappRows, block.rows?.maxRows ?? 1));
-      if (min === 0) pages.push({ kind: "intro", items: [], label });
+      if (min === 0) pages.push({ kind: "intro", items: titles, label });
       for (let index = 1; index <= max; index += 1) {
-        pages.push({ kind: "row", items: rowItems, label, index, askAnother: index >= min && index < max });
+        pages.push({ kind: "row", items: index === 1 && min > 0 ? [...titles, ...rowItems] : rowItems,
+          label, index, askAnother: index >= min && index < max });
       }
-    } else if (item.itemKind === "question" && isFileQuestion(item.question.kind)) {
-      flush();
-      pages.push({ kind: "questions", items: [item] });
-    } else group.push(item);
+    } else {
+      if (isFileQuestion(question.kind)) flush();
+      group.push(...titles, item);
+      if (isConditionalFile(item)) flush();
+    }
+    titles = [];
   }
   flush();
-  if (pages.at(-1)?.kind === "row") pages.push({ kind: "closing", items: [], label: "" });
-  return pages;
+  const last = pages.at(-1);
+  if (!last || last.kind === "row" || last.items.some(isConditionalFile)) {
+    pages.push({ kind: "closing", items: [], label: "" });
+  }
+  const visibility = new Set(visibleItems);
+  return pages.flatMap((page): PreviewPage[] => {
+    const pageItems = page.items.filter((item) => visibility.has(item));
+    if (page.items.some(isConditionalFile) && !pageItems.some(isConditionalFile)) return [];
+    return [{ ...page, items: pageItems }];
+  });
 }
 
 function PreviewSheet({ draft, framed }: { draft: FormDraftState; framed: boolean }) {
@@ -218,7 +241,7 @@ function PreviewSheet({ draft, framed }: { draft: FormDraftState; framed: boolea
   const questions = draft.items.flatMap((item) => item.itemKind === "question" ? [item.question] : []);
   const interactive = new Set(questions.flatMap((question) => (question.visibleIf ?? []).map((condition) => condition.fieldId)));
   const visible = evaluateVisibility(questions, answers);
-  const pages = makePreviewPages(previewItems(draft.items, visible), rowsBlock(draft.items));
+  const pages = makePreviewPages(draft.items, rowsBlock(draft.items), visible);
   const current = Math.min(page, pages.length - 1);
   const view = pages[current];
   const items = view?.items ?? [];

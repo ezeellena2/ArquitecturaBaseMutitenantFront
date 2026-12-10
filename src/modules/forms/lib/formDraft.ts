@@ -1,4 +1,5 @@
 import type { TFunction } from "i18next";
+import { createRequestUuid } from "@/shared/api/requestUuid";
 import type { FormatState } from "@/shared/format/useFormat";
 import type {
   CreateFormRequest,
@@ -69,6 +70,7 @@ export interface FormQuestionDraft {
   readonly visibleIf?: FormLogicCondition[];
   readonly calculation?: FormCalculation;
   readonly calculationAmount?: boolean;
+  readonly calculationDecimalsInput?: string;
   readonly rows?: FormRowsRange;
   readonly rowsOf?: string;
 }
@@ -139,14 +141,14 @@ export function apiTypeOfQuestion(question: Pick<FormQuestionDraft, "kind" | "ca
 }
 
 export function createEmptyChoice(): FormChoiceDraft {
-  return { localKey: nextEditorKey("opt"), choiceId: null, clientChoiceId: crypto.randomUUID(), label: "" };
+  return { localKey: nextEditorKey("opt"), choiceId: null, clientChoiceId: createRequestUuid(), label: "" };
 }
 
 export function createEmptyQuestion(kind: FormQuestionKind = "ShortText"): FormQuestionDraft {
   return {
     localKey: nextEditorKey("q"),
     fieldId: null,
-    clientFieldId: crypto.randomUUID(),
+    clientFieldId: createRequestUuid(),
     kind,
     catalogMultiple: false,
     label: "",
@@ -292,6 +294,17 @@ function parseWholeNumber(raw: string): number | null {
   if (!/^\d+$/.test(trimmed)) return null;
   const parsed = Number(trimmed);
   return Number.isSafeInteger(parsed) ? parsed : null;
+}
+
+export function parseDecimalPlaces(raw: string): number | null {
+  const decimals = parseWholeNumber(raw);
+  return decimals !== null && decimals <= formLimits.maxDecimals ? decimals : null;
+}
+
+export function hasInvalidCalculationDecimals(question: FormQuestionDraft): boolean {
+  return question.kind === "Calculation" && question.calculationDecimalsInput !== undefined
+    && !(question.calculationAmount ?? Boolean(question.calculation?.currency))
+    && parseDecimalPlaces(question.calculationDecimalsInput) === null;
 }
 
 /** La pregunta como viaja; con `format`, sus filtros fijos como los lee el servidor (`toRecipientFilterInput`). */
@@ -455,6 +468,7 @@ export function matchesSavedContentIgnoringIds(sent: UpdateFormDraftRequest, fre
 
 /** Determina si el borrador actual difiere de lo guardado (incluyendo reordenamientos o cambios de identidad). */
 export function isDraftDirty(draft: FormDraftState, saved: FormDetailResponse): boolean {
+  if (draft.items.some((item) => item.itemKind === "question" && hasInvalidCalculationDecimals(item.question))) return true;
   const candidate = toUpdateDraftRequest(draft, saved.version, saved.prefixLocked ? saved.prefix : undefined);
   if (!matchesSavedContentIgnoringIds(candidate, saved)) return true;
   const sentQuestions = candidate.questions ?? [];
@@ -626,7 +640,7 @@ export function reconcileDraftWithFresh(draft: FormDraftState, fresh: FormDetail
           fieldId: null,
           clientFieldId: q.clientFieldId ?? q.fieldId,
           options: q.options.map((opt) => ({
-            ...opt, choiceId: null, clientChoiceId: opt.clientChoiceId ?? opt.choiceId ?? crypto.randomUUID(),
+            ...opt, choiceId: null, clientChoiceId: opt.clientChoiceId ?? opt.choiceId ?? createRequestUuid(),
           })),
         },
       };
@@ -678,7 +692,7 @@ export function applyQuestionKindChange(question: FormQuestionDraft, nextKind: F
   const maxOwn = nextKind === "MultiChoice" ? formLimits.multiChoiceOptions : formLimits.choiceOptions;
   const preservedOptions = isChoice
     ? (question.options.length > 0
-        ? question.options.slice(0, maxOwn).map((opt) => ({ ...opt, choiceId: null, clientChoiceId: crypto.randomUUID() }))
+        ? question.options.slice(0, maxOwn).map((opt) => ({ ...opt, choiceId: null, clientChoiceId: createRequestUuid() }))
         : [createEmptyChoice(), createEmptyChoice()])
     : [];
   const required = isFileQuestion(question.kind) ? (parseWholeNumber(question.minFiles ?? "0") ?? 0) > 0 : question.required;
@@ -687,7 +701,7 @@ export function applyQuestionKindChange(question: FormQuestionDraft, nextKind: F
   return {
     ...question,
     fieldId: null,
-    clientFieldId: crypto.randomUUID(),
+    clientFieldId: createRequestUuid(),
     kind: nextKind,
     catalogMultiple: false,
     required: nextRequired,
@@ -705,6 +719,7 @@ export function applyQuestionKindChange(question: FormQuestionDraft, nextKind: F
     recipientFilters: [],
     calculation: undefined,
     calculationAmount: undefined,
+    calculationDecimalsInput: undefined,
     rows: undefined,
   };
 }
@@ -742,11 +757,9 @@ export function validateFormDraft(
         qErr = { ...qErr, maxLength: t("forms:formEditor.errors.maxLengthRange", { max: formatInteger(formLimits.maxTextLength) }) };
       }
     }
-    if (q.kind === "Number" && q.decimals.trim() !== "") {
-      const parsed = parseWholeNumber(q.decimals);
-      if (parsed === null || parsed < 0 || parsed > formLimits.maxDecimals) {
-        qErr = { ...qErr, decimals: t("forms:formEditor.errors.decimalsRange", { max: formatInteger(formLimits.maxDecimals) }) };
-      }
+    if ((q.kind === "Number" && q.decimals.trim() !== "" && parseDecimalPlaces(q.decimals) === null)
+      || hasInvalidCalculationDecimals(q)) {
+      qErr = { ...qErr, decimals: t("forms:formEditor.errors.decimalsRange", { max: formatInteger(formLimits.maxDecimals) }) };
     }
     if (q.kind === "Calculation") {
       if (q.calculationAmount && !q.calculation?.currency) {

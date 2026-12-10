@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { http, HttpResponse } from "msw";
 import { useState } from "react";
 import { describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
@@ -7,6 +8,7 @@ import { moduleComposition } from "@/app/moduleComposition";
 import { AppProviders } from "@/app/providers";
 import { createQueryClient } from "@/shared/api/queryClient";
 import { AppChromeProvider } from "@/shared/ui/app/AppChrome";
+import { server } from "@/test/mocks/server";
 import { choose, pickerName } from "@/test/picker";
 import { asPhone, cardData } from "@/test/utils/phone";
 import { QuestionEditor } from "./QuestionEditor";
@@ -247,6 +249,47 @@ describe("Mostrar si (E19 · F2)", () => {
 });
 
 describe("Cálculo (E19 · F3)", () => {
+  it("ofrece solamente los campos numéricos activos del catálogo", async () => {
+    server.use(http.get("/api/organization/forms/catalogs/productos", () => HttpResponse.json({ fields: [
+      { id: "activo", name: "Precio vigente", type: "DecimalNumber", isActive: true },
+      { id: "inactivo", name: "Precio anterior", type: "DecimalNumber", isActive: false },
+      { id: "texto", name: "Descripción", type: "Text", isActive: true },
+    ] })));
+    const source = { ...createEmptyQuestion("Catalog"), label: "Producto", catalogId: "productos", catalogName: "Productos" };
+    const result = { ...createEmptyQuestion("Calculation"), label: "Total" };
+    const { user } = mountEditor([source, result].map((question) => ({ itemKind: "question", question })));
+    await user.click(await screen.findByRole("button", { name: "Editar Total" }));
+    await choose(user, "Agregar dato", "Un campo del catálogo");
+    await choose(user, "Pregunta", "Producto");
+    const picker = await screen.findByRole("button", { name: pickerName("Un campo del catálogo") });
+    await user.click(picker);
+    expect(await screen.findByRole("option", { name: "Precio vigente" })).toBeVisible();
+    expect(screen.queryByRole("option", { name: "Precio anterior" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("option", { name: "Descripción" })).not.toBeInTheDocument();
+  });
+
+  it("conserva la edición móvil abierta si la precisión del cálculo es inválida", async () => {
+    const restore = asPhone();
+    try {
+      const result = { ...createEmptyQuestion("Calculation"), label: "Total" };
+      const { user } = mountEditor([{ itemKind: "question", question: result }], { phone: true });
+      await user.click(await screen.findByRole("button", { name: "Editar Total" }));
+      const dialog = await screen.findByRole("dialog");
+      const field = within(dialog).getByRole("textbox", { name: "Decimales" });
+      fireEvent.change(field, { target: { value: "7" } });
+      await user.click(within(dialog).getByRole("button", { name: "Listo" }));
+      expect(dialog).toBeVisible();
+      expect(field).toHaveAttribute("aria-invalid", "true");
+      fireEvent.change(field, { target: { value: "3" } });
+      await user.click(within(dialog).getByRole("button", { name: "Listo" }));
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      await user.click(screen.getByRole("button", { name: "Editar Total" }));
+      expect(within(await screen.findByRole("dialog")).getByRole("textbox", { name: "Decimales" })).toHaveValue("3");
+    } finally {
+      restore();
+    }
+  });
+
   it("compone la fórmula en el editor y obtiene los decimales de la moneda elegida", async () => {
     const amount = { ...createEmptyQuestion("Number"), label: "Monto" };
     const result = { ...createEmptyQuestion("Calculation"), label: "Total" };
@@ -254,7 +297,7 @@ describe("Cálculo (E19 · F3)", () => {
     await user.click(await screen.findByRole("button", { name: "Editar Total" }));
     await choose(user, "Agregar dato", "Pregunta");
     await choose(user, "Pregunta", "Monto");
-    await user.click(screen.getByRole("button", { name: "Sumar" }));
+    await user.click(screen.getByRole("button", { name: "Agregar el operador de suma" }));
     expect(screen.getByText("Falta un dato después de «+».")).toBeVisible();
     await choose(user, "Agregar dato", "Un número");
     const fixed = screen.getByRole("textbox", { name: "Un número" });
