@@ -55,6 +55,31 @@
       "Other": "Sent a file"
     }
   },
+  "attachments": {
+    "choose": "Attach a file",
+    "title": "Send a file to {{name}}",
+    "titlePhone": "Send a file",
+    "text": "Text",
+    "optional": "Optional",
+    "uploadProgress": "Upload progress",
+    "viewPhoto": "View {{name}}",
+    "kind": { "Image": "Photo", "Audio": "Audio", "Video": "Video", "Document": "Document" },
+    "play": { "Audio": "Play audio", "Video": "Play video" },
+    "receiving": {
+      "Image": "Downloading the photo…", "Audio": "Downloading the audio…",
+      "Video": "Downloading the video…", "Document": "Downloading the document…"
+    },
+    "failed": {
+      "Image": "We couldn't download the photo", "Audio": "We couldn't download the audio",
+      "Video": "We couldn't download the video", "Document": "We couldn't download the document"
+    },
+    "tooLarge": {
+      "Image": "A photo can be up to {{limit}}. This one is {{size}}.",
+      "Audio": "An audio recording can be up to {{limit}}. This one is {{size}}.",
+      "Video": "A video can be up to {{limit}}. This one is {{size}}.",
+      "Document": "A document can be up to {{limit}}. This one is {{size}}."
+    }
+  },
   "composer": {
     "note": "Internal note",
     "message": "Message",

@@ -8,6 +8,8 @@ import { InfoTip } from "@/shared/ui/InfoTip";
 import { StatusDot } from "@/shared/ui/StatusDot";
 import type { WhatsAppChatMessageResponse, WhatsAppMediaKind } from "../../api/types";
 import { chatDay } from "../lib/conversation";
+import type { ChatFileLocation } from "../lib/chatAttachments";
+import { ChatMessageFile } from "./ChatMessageFile";
 import { FormMessageCard } from "./FormMessageCard";
 
 const mediaIcons: Record<NonNullable<WhatsAppMediaKind>, LucideIcon> = {
@@ -23,7 +25,7 @@ export type ThreadPerspective = { kind: "team" } | { kind: "person"; organizatio
 /// El hilo de una conversación (WA-Chats .w-msjs y M-WA-Conversacion .ap-chat): los días separados, los globos de cada
 /// lado con la hora (y quién mandó lo del equipo), las notas internas en amarillo, los eventos al centro y los archivos
 /// como «Mandó una foto» (D7: sin descarga hasta la E14). Los mensajes llegan en orden y se baja al último.
-export function MessageThread({ messages, perspective, label, phone, hasEarlier, loadingEarlier, onLoadEarlier, review, onResendForm, contactName }: {
+export function MessageThread({ messages, perspective, label, phone, hasEarlier, loadingEarlier, onLoadEarlier, review, onResendForm, contactName, fileLocation }: {
   messages: readonly WhatsAppChatMessageResponse[];
   perspective: ThreadPerspective;
   label: string;
@@ -36,6 +38,7 @@ export function MessageThread({ messages, perspective, label, phone, hasEarlier,
   /** «Mandar de nuevo» en una respuesta rechazada por opción dada de baja (E14, §6b). */
   onResendForm?: () => void;
   contactName?: string;
+  fileLocation?: ChatFileLocation;
 }) {
   const { t } = useTranslation("whatsapp");
   const format = useFormat();
@@ -55,7 +58,8 @@ export function MessageThread({ messages, perspective, label, phone, hasEarlier,
         ? <span className={cn("self-center rounded-full border border-[var(--borde)] bg-[var(--superficie)] px-2.5 py-0.5 text-[0.75rem]", phone ? "rounded-[0.5rem] border-0 text-[var(--t2)]" : "text-[var(--t3)]")}>
           {chatDay(format, message.createdAtUtc)}
         </span> : null;
-      return <Fragment key={message.id}>{separator}<ThreadItem message={message} perspective={perspective} phone={phone} review={review} onResendForm={onResendForm} contactName={contactName} /></Fragment>;
+      return <Fragment key={message.id}>{separator}<ThreadItem message={message} perspective={perspective} phone={phone} review={review}
+        onResendForm={onResendForm} contactName={contactName} fileLocation={fileLocation} /></Fragment>;
     })}
     <div ref={end} />
   </div>;
@@ -71,13 +75,14 @@ export interface MessageReview {
   pendingId: string | null;
 }
 
-function ThreadItem({ message, perspective, phone, review, onResendForm, contactName }: {
+function ThreadItem({ message, perspective, phone, review, onResendForm, contactName, fileLocation }: {
   message: WhatsAppChatMessageResponse;
   perspective: ThreadPerspective;
   phone: boolean;
   review?: MessageReview;
   onResendForm?: () => void;
   contactName?: string;
+  fileLocation?: ChatFileLocation;
 }) {
   const { t } = useTranslation("whatsapp");
   const format = useFormat();
@@ -122,14 +127,17 @@ function ThreadItem({ message, perspective, phone, review, onResendForm, contact
     : [message.status === "Pending" ? t("chats.thread.pending") : sender, time].filter(Boolean).join(" · ");
   const MediaIcon = message.kind === "Media" ? mediaIcons[message.mediaKind ?? "Other"] : null;
   const mediaText = MediaIcon ? t(`chats.thread.media.${message.mediaKind ?? "Other"}`) : null;
+  const file = perspective.kind === "team" && fileLocation && message.file ? (
+    <ChatMessageFile file={message.file} location={fileLocation} sentAt={message.createdAtUtc} outbound={message.direction === "Outbound"} />
+  ) : null;
 
   return <div className={cn("flex flex-col gap-0.75", phone ? "max-w-[80%] gap-0.5" : "max-w-[62%]", own ? "items-end self-end" : "self-start")}>
-    <span className={cn("px-3 py-2 whitespace-pre-wrap [overflow-wrap:anywhere]",
+    <div className={cn("min-w-0 max-w-full px-3 py-2 whitespace-pre-wrap [overflow-wrap:anywhere]",
       phone ? "rounded-[0.875rem] text-[0.9375rem] leading-[1.4]" : "rounded-[0.75rem] text-[0.84375rem] leading-[1.45]",
       own ? "rounded-tr-[0.25rem] bg-[var(--marca-t)] text-[var(--sugerencia-tx)]"
         : cn("rounded-tl-[0.25rem] bg-[var(--superficie)]", phone ? "" : "border border-[var(--borde)]"),
-      MediaIcon ? (message.text ? "flex flex-col gap-1" : "inline-flex items-center gap-2 text-[var(--t2)] italic") : null)}>
-      {MediaIcon
+      file ? "grid gap-1" : MediaIcon ? (message.text ? "flex flex-col gap-1" : "inline-flex items-center gap-2 text-[var(--t2)] italic") : null)}>
+      {file ? <>{file}{message.text ? <span>{message.text}</span> : null}</> : MediaIcon
         ? message.text
           ? <>
             <span className="inline-flex items-center gap-2 text-[var(--t2)] italic">
@@ -140,7 +148,7 @@ function ThreadItem({ message, perspective, phone, review, onResendForm, contact
           </>
           : <><MediaIcon aria-hidden="true" className="size-4 shrink-0 text-[var(--t3)]" />{mediaText}</>
         : message.text}
-    </span>
+    </div>
     {uncertain ? <UncertainFooter message={message} review={review} /> : <>
       <span className={cn("px-1 text-[0.71875rem]", failed ? "text-[var(--peligro)]" : "text-[var(--t3)]")}>{footer}</span>
       {failed && message.failureReason ? <span className="px-1 text-[0.71875rem] text-[var(--peligro)]">{message.failureReason}</span> : null}

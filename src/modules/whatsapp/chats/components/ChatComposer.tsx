@@ -1,13 +1,15 @@
-import { Check, Clock, FileText, Send, StickyNote } from "lucide-react";
+import { Check, Clock, FileText, Paperclip, Send, StickyNote } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { validationConstraints } from "@/shared/api/generated/validation";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
+import { IconButton } from "@/shared/ui/IconButton";
 import { InfoButton } from "@/shared/ui/InfoButton";
 import { Textarea } from "@/shared/ui/textarea";
 import type { ComposerState } from "../lib/conversation";
+import { chatAttachmentAccept } from "../lib/chatAttachments";
 
 export type ComposerNotice = "window" | "readOnly" | "reconnectRequired" | "payment" | "paymentTemplate";
 
@@ -23,12 +25,14 @@ export interface SendFormComposerAction {
   readonly disabledReason?: string;
 }
 
-export function ChatComposer({ state, phone, sendPending, notePending, sendFormAction, onSend, onNote, onChooseTemplate, onExplain }: {
+export function ChatComposer({ state, phone, sendPending, notePending, sendFormAction, attachmentDisabledReason, onAttach, onSend, onNote, onChooseTemplate, onExplain }: {
   state: ComposerState;
   phone: boolean;
   sendPending: boolean;
   notePending: boolean;
   sendFormAction?: SendFormComposerAction;
+  attachmentDisabledReason?: string;
+  onAttach: (file: File, trigger: HTMLButtonElement | null) => void;
   onSend: (text: string, done: () => void) => void;
   onNote: (text: string, done: () => void) => void;
   onChooseTemplate: () => void;
@@ -42,6 +46,22 @@ export function ChatComposer({ state, phone, sendPending, notePending, sendFormA
   const [noteDraft, setNoteDraft] = useState("");
   const noteDraftRef = useRef("");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const clipTrigger = useRef<HTMLButtonElement>(null);
+  const attachLabel = t("chats.attachments.choose");
+  const attachButton = <>
+    <IconButton ref={clipTrigger} label={attachLabel} variant={phone ? "icon" : "outline"}
+      className={phone ? "size-11 shrink-0 rounded-full" : "size-10 shrink-0 rounded-[0.625rem]"}
+      disabledReason={attachmentDisabledReason} onClick={() => fileInput.current?.click()}>
+      <Paperclip aria-hidden="true" />
+    </IconButton>
+    {!attachmentDisabledReason ? <input ref={fileInput} hidden type="file" accept={chatAttachmentAccept} aria-label={attachLabel}
+      onChange={(event) => {
+        const file = event.currentTarget.files?.[0];
+        event.currentTarget.value = "";
+        if (file) onAttach(file, clipTrigger.current);
+      }} /> : null}
+  </>;
   const sendFormButton = !phone && sendFormAction ? (
     <Button
       type="button"
@@ -59,7 +79,7 @@ export function ChatComposer({ state, phone, sendPending, notePending, sendFormA
   if (state.kind === "readOnly") return bar(<><span className="flex flex-1 items-center gap-2 text-[0.8125rem] text-[var(--t2)] max-md:text-[0.875rem]">
     <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[var(--punto-apagado)]" />{t("chats.composer.readOnly")}
     <InfoButton tone="inherit" label={t("chats.composer.whatItMeans")} onClick={() => onExplain("readOnly")} />
-  </span>{sendFormButton}</>);
+  </span>{attachButton}{sendFormButton}</>);
 
   const noteButton = <button type="button" aria-pressed={noteMode} aria-label={t("chats.composer.note")} title={t("chats.composer.note")} onClick={() => setNoteMode((value) => !value)}
     className={cn("inline-flex shrink-0 items-center justify-center focus-visible:outline-2 focus-visible:outline-[var(--foco)]",
@@ -69,21 +89,22 @@ export function ChatComposer({ state, phone, sendPending, notePending, sendFormA
   </button>;
 
   if (!noteMode && state.kind !== "open") {
-    if (state.kind === "takenByOther") return bar(<>{noteButton}<span className="flex-1 text-[0.8125rem] text-[var(--t2)] max-md:text-[0.875rem]">{t("chats.composer.takenBy", { name: state.name })}</span>{sendFormButton}</>);
+    if (state.kind === "takenByOther") return bar(<>{noteButton}<span className="flex-1 text-[0.8125rem] text-[var(--t2)] max-md:text-[0.875rem]">{t("chats.composer.takenBy", { name: state.name })}</span>{attachButton}{sendFormButton}</>);
     if (state.kind === "reconnectRequired" || state.kind === "paymentRequired") {
       const textKey = state.kind === "reconnectRequired" ? "chats.composer.reconnectRequired" : "chats.composer.paymentMissing";
       const notice: ComposerNotice = state.kind === "reconnectRequired" ? "reconnectRequired" : state.reason === "template" ? "paymentTemplate" : "payment";
       return bar(<>{noteButton}<span className="flex flex-1 items-center gap-2 text-[0.8125rem] text-[var(--peligro-tx)] max-md:text-[0.875rem]">
         <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[var(--peligro)]" />{t(textKey)}
         <InfoButton label={t("chats.composer.whatItMeans")} onClick={() => onExplain(notice)} />
-      </span>{sendFormButton}</>);
+      </span>{attachButton}{sendFormButton}</>);
     }
-    return bar(<>{noteButton}<span className={cn("flex min-w-0 flex-1 items-center gap-2 text-[var(--alerta-tx)]", phone ? "text-[0.875rem] font-medium whitespace-nowrap" : "text-[0.8125rem]")}>
-      <Clock aria-hidden="true" className="size-4 shrink-0" />{t("chats.composer.windowClosed")}
+    return bar(<>{noteButton}{attachButton}<span className={cn("flex min-w-0 flex-1 items-center text-[var(--alerta-tx)]",
+      phone ? "flex-wrap gap-x-1 gap-y-0.5 text-[0.875rem] font-medium" : "gap-2 text-[0.8125rem]")}>
+      <Clock aria-hidden="true" className="size-4 shrink-0" /><span>{t("chats.composer.windowClosed")}</span>
       <InfoButton tone="warning" label={t("chats.composer.whatItMeans")} onClick={() => onExplain("window")} />
     </span>
     {sendFormButton}
-    <Button type="button" onClick={onChooseTemplate} className={phone ? "h-11 rounded-full px-4.5 text-[0.90625rem]" : undefined}>{t("chats.composer.chooseTemplate")}</Button></>);
+    <Button type="button" onClick={onChooseTemplate} className={phone ? "h-11 rounded-full px-3 text-[0.90625rem]" : undefined}>{t("chats.composer.chooseTemplate")}</Button></>);
   }
 
   const draft = noteMode ? noteDraft : messageDraft;
@@ -123,6 +144,7 @@ export function ChatComposer({ state, phone, sendPending, notePending, sendFormA
 
   return <form onSubmit={(event) => { event.preventDefault(); submit(); }} className="contents">{bar(<>
     {noteButton}
+    {!noteMode ? attachButton : null}
     <Textarea ref={textareaRef} name={noteMode ? "note" : "message"} value={draft} onChange={(event) => setDraft(event.target.value)}
       rows={1} maxLength={maxLength} aria-label={noteMode ? t("chats.composer.note") : t("chats.composer.message")} placeholder={placeholder}
       onKeyDown={(event) => {

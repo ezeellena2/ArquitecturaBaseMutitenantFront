@@ -1,16 +1,20 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { http, HttpResponse } from "msw";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { AppProviders } from "@/app/providers";
 import { moduleComposition } from "@/app/moduleComposition";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
+import { configureHttpClient, resetHttpClient } from "@/shared/api/httpClient";
 import { createQueryClient } from "@/shared/api/queryClient";
 import { fixtureAuth } from "@/test/mocks/authContext";
 import { meHandlerFor } from "@/test/mocks/handlers";
 import { server } from "@/test/mocks/server";
 import type { WhatsAppChatMessageResponse } from "../../api/types";
 import { whatsappOwner } from "../../test/support";
+import type { ChatFileLocation } from "../lib/chatAttachments";
 import { MessageThread, type ThreadPerspective } from "./MessageThread";
 
 function mediaMessage(overrides: Partial<WhatsAppChatMessageResponse> = {}): WhatsAppChatMessageResponse {
@@ -28,6 +32,8 @@ function mediaMessage(overrides: Partial<WhatsAppChatMessageResponse> = {}): Wha
   };
 }
 
+const fileLocation: ChatFileLocation = { scope: { kind: "organization", inbox: "customers" }, conversationId: "thread" };
+
 function mountThread(messages: readonly WhatsAppChatMessageResponse[], perspective: ThreadPerspective = { kind: "team" }) {
   server.use(meHandlerFor(whatsappOwner));
   const client = createQueryClient({ queries: { retry: false }, mutations: { retry: false } });
@@ -43,6 +49,7 @@ function mountThread(messages: readonly WhatsAppChatMessageResponse[], perspecti
           hasEarlier={false}
           loadingEarlier={false}
           onLoadEarlier={() => {}}
+          fileLocation={fileLocation}
         />
       </AppProviders>
     </MemoryRouter>,
@@ -50,6 +57,53 @@ function mountThread(messages: readonly WhatsAppChatMessageResponse[], perspecti
 }
 
 describe("MessageThread (multimedia con y sin texto adjunto)", () => {
+  afterEach(() => { vi.restoreAllMocks(); resetHttpClient(); });
+
+  it("carga el audio en privado al pedir reproducir y libera su URL al desmontar", async () => {
+    const load = vi.fn((_request: Request) =>
+      new HttpResponse(new Uint8Array([1, 2]), { headers: { "Content-Type": "audio/mpeg" } }));
+    server.use(http.get("/api/organization/whatsapp/customers/conversations/thread/files/file-audio/content", ({ request }) => load(request)));
+    vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:local-player");
+    const revoke = vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+    const user = userEvent.setup();
+    const { container, unmount } = mountThread([mediaMessage({
+      mediaKind: "Audio",
+      file: { id: "file-audio", kind: "Audio", name: "voz.mp3", size: 320_000, state: "Stored", hasThumbnail: false },
+    })]);
+    const play = await screen.findByRole("button", { name: "Reproducir el audio" });
+    expect(screen.getByText("320 KB")).toBeVisible();
+    expect(load).not.toHaveBeenCalled();
+    configureHttpClient({ getAccessToken: () => "private-media-test" });
+    await user.click(play);
+    await waitFor(() => expect(container.querySelector("audio")).toHaveAttribute("src", "blob:local-player"));
+    expect(load.mock.calls[0]?.[0].headers.get("Authorization")).toBe("Bearer private-media-test");
+    expect(container.querySelector("audio")).toHaveAttribute("controls");
+    unmount();
+    expect(revoke).toHaveBeenCalledWith("blob:local-player");
+  });
+
+  it("distingue la foto pendiente y fallida del adjunto sin descarga", async () => {
+    mountThread([
+      mediaMessage({ id: "pending", file: { id: "file-pending", kind: "Image", state: "Pending", hasThumbnail: false } }),
+      mediaMessage({ id: "failed", file: { id: "file-failed", kind: "Image", state: "Failed", hasThumbnail: false } }),
+      mediaMessage({ id: "skipped", mediaKind: "Document", file: { id: "file-skipped", kind: "Document", state: "Skipped", hasThumbnail: false } }),
+    ]);
+    expect(await screen.findByText("Bajando la foto…")).toBeVisible();
+    expect(screen.getByText("No pudimos bajar la foto")).toBeVisible();
+    expect(screen.getByText("Mandó un documento")).toBeVisible();
+    expect(screen.queryByRole("button", { name: /Descargar|Ver Foto/ })).not.toBeInTheDocument();
+  });
+
+  it("Personal solo muestra el tipo aunque lleguen metadatos de un archivo", async () => {
+    mountThread([mediaMessage({
+      mediaKind: "Document",
+      file: { id: "file-store", kind: "Document", name: "privado.pdf", state: "Stored", hasThumbnail: false },
+    })], { kind: "person", organizationName: "Organización" });
+    expect(await screen.findByText("Mandó un documento")).toBeVisible();
+    expect(screen.queryByText("privado.pdf")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Descargar/ })).not.toBeInTheDocument();
+  });
+
   it("muestra el aviso del archivo y debajo su caption dentro del mismo globo en foto, documento y video", async () => {
     const { container } = mountThread([
       mediaMessage({ id: "m-1", mediaKind: "Image", text: "Este es el comprobante" }),

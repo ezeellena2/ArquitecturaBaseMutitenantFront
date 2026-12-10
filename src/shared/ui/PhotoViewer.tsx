@@ -34,7 +34,7 @@ interface PhotoViewerProps {
 
 function PrivatePhoto({ photo, onError }: { photo: ViewerPhoto; onError: (error: unknown) => void }) {
   const { t } = useTranslation();
-  const { available, imageRef, error, retry } = usePrivateFile(photo.content, { recheckOnFocus: true });
+  const { available, elementRef, error, retry } = usePrivateFile(photo.content, { recheckOnFocus: true });
   useEffect(() => { if (error) onError(error); }, [error, onError]);
   if (error instanceof ApiError && error.status === 403) return null;
   if (error) return (
@@ -44,7 +44,7 @@ function PrivatePhoto({ photo, onError }: { photo: ViewerPhoto; onError: (error:
     </div>
   );
   return available
-    ? <img ref={imageRef} alt={photo.name} className="max-h-full max-w-full rounded object-contain" />
+    ? <img ref={elementRef} alt={photo.name} className="max-h-full max-w-full rounded object-contain" />
     : <Spinner />;
 }
 

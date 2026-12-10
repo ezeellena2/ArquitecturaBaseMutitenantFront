@@ -1,3 +1,4 @@
+import { File as FetchFile } from "node:buffer";
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
@@ -61,6 +62,75 @@ function inbox(conversation: WhatsAppConversationRowResponse, messages?: WhatsAp
 }
 
 describe("Chats de la organización", () => {
+  it("selecciona un adjunto en privado, lo manda con texto y conserva la vista previa genérica de la bandeja", async () => {
+    vi.stubGlobal("File", FetchFile);
+    const fixture = await new Request("http://localhost/form", {
+      method: "POST",
+      headers: { "content-type": "multipart/form-data; boundary=fixture" },
+      body: '--fixture\r\nContent-Disposition: form-data; name="file"; filename="interno.pdf"\r\nContent-Type: application/pdf\r\n\r\nPrueba de archivo\r\n--fixture--\r\n',
+    }).formData();
+    vi.stubGlobal("FormData", fixture.constructor);
+    const file = fixture.get("file");
+    if (!file || typeof file === "string") throw new Error("Missing fixture file");
+    inbox(row({ lastMessagePreview: "Vos: Documento" }));
+    const sent: string[] = [];
+    const keys: (string | null)[] = [];
+    server.use(http.post(`${org}/:inbox/conversations/:id/attachments`, async ({ request }) => {
+      sent.push(await request.text());
+      keys.push(request.headers.get("Idempotency-Key"));
+      return HttpResponse.json({ messageId: "new-message" }, { status: 202 });
+    }));
+    const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/chats");
+    const clip = await screen.findByRole("button", { name: "Adjuntar un archivo" });
+    const list = screen.getByRole("list", { name: "Conversaciones" });
+    expect(within(list).getByText("Vos: Documento")).toBeVisible();
+    await user.click(clip);
+    await user.upload(screen.getByLabelText("Adjuntar un archivo", { selector: "input" }), file);
+    const dialog = await screen.findByRole("dialog", { name: "Mandar un archivo a Martina López" });
+    expect(within(dialog).getByText("interno.pdf")).toBeVisible();
+    expect(within(list).queryByText("interno.pdf")).not.toBeInTheDocument();
+    await user.type(within(dialog).getByRole("textbox", { name: "Texto" }), "Te paso el archivo.");
+    await user.click(within(dialog).getByRole("button", { name: "Enviar" }));
+    await waitFor(() => expect(sent).toHaveLength(1));
+    expect(sent[0]).toContain('name="file"; filename="interno.pdf"');
+    expect(sent[0]).toContain('name="text"\r\n\r\nTe paso el archivo.');
+    expect(keys[0]).toMatch(/^[0-9a-f-]{36}$/);
+    await waitFor(() => expect(dialog).not.toBeInTheDocument());
+    expect(clip).toHaveFocus();
+  });
+
+  it("deja el clip apagado con motivo cuando pasaron las 24 horas", async () => {
+    inbox(row({ windowOpenUntilUtc: closed }));
+    const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/chats");
+    const clip = await screen.findByRole("button", { name: "Adjuntar un archivo" });
+    expect(clip).toHaveAttribute("aria-disabled", "true");
+    expect(clip).toHaveAccessibleDescription(/24 horas/);
+    await user.click(clip);
+    expect(screen.queryByRole("dialog", { name: /Mandar un archivo/ })).not.toBeInTheDocument();
+  });
+
+  it("acepta el límite decimal de 5 MB y frena un byte adicional antes de subir", async () => {
+    inbox(row());
+    const post = vi.fn(() => HttpResponse.json({ messageId: "unexpected" }, { status: 202 }));
+    server.use(http.post(`${org}/:inbox/conversations/:id/attachments`, post));
+    const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/chats");
+    const fileInput = () => screen.getByLabelText("Adjuntar un archivo", { selector: "input" });
+    await screen.findByRole("button", { name: "Adjuntar un archivo" });
+    for (const [bytes, allowed] of [[5_000_000, true], [5_000_001, false]] as const) {
+      await user.upload(fileInput(), new File([new Uint8Array(bytes)], "limite.jpg", { type: "image/jpeg" }));
+      const dialog = await screen.findByRole("dialog", { name: "Mandar un archivo a Martina López" });
+      const send = within(dialog).getByRole("button", { name: "Enviar" });
+      if (allowed) expect(send).toBeEnabled();
+      else {
+        expect(send).toBeDisabled();
+        expect(within(dialog).getByText(/Una foto puede pesar hasta 5 MB/)).toBeVisible();
+        await user.click(send);
+      }
+      await user.click(within(dialog).getByRole("button", { name: "Cancelar" }));
+    }
+    expect(post).not.toHaveBeenCalled();
+  });
+
   it("la Dueña ve las dos bandejas con su cantidad y la conversación abierta al lado", async () => {
     const requested = inbox(row());
     const { container, user, router } = mountWhatsApp(whatsappOwner, "/org/whatsapp/chats");

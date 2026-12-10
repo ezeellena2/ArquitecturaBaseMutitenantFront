@@ -55,6 +55,31 @@
       "Other": "Mandó un archivo"
     }
   },
+  "attachments": {
+    "choose": "Adjuntar un archivo",
+    "title": "Mandar un archivo a {{name}}",
+    "titlePhone": "Mandar un archivo",
+    "text": "Texto",
+    "optional": "Opcional",
+    "uploadProgress": "Progreso de la subida",
+    "viewPhoto": "Ver {{name}}",
+    "kind": { "Image": "Foto", "Audio": "Audio", "Video": "Video", "Document": "Documento" },
+    "play": { "Audio": "Reproducir el audio", "Video": "Reproducir el video" },
+    "receiving": {
+      "Image": "Bajando la foto…", "Audio": "Bajando el audio…",
+      "Video": "Bajando el video…", "Document": "Bajando el documento…"
+    },
+    "failed": {
+      "Image": "No pudimos bajar la foto", "Audio": "No pudimos bajar el audio",
+      "Video": "No pudimos bajar el video", "Document": "No pudimos bajar el documento"
+    },
+    "tooLarge": {
+      "Image": "Una foto puede pesar hasta {{limit}}. Esta pesa {{size}}.",
+      "Audio": "Un audio puede pesar hasta {{limit}}. Este pesa {{size}}.",
+      "Video": "Un video puede pesar hasta {{limit}}. Este pesa {{size}}.",
+      "Document": "Un documento puede pesar hasta {{limit}}. Este pesa {{size}}."
+    }
+  },
   "composer": {
     "note": "Nota interna",
     "message": "Mensaje",

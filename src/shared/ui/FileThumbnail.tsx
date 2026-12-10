@@ -12,10 +12,10 @@ interface ThumbnailProps {
 }
 
 function ThumbnailImage({ source, alt, onError }: Omit<ThumbnailProps, "source"> & { source: PrivateFileSource }) {
-  const { available, imageRef, error } = usePrivateFile(source);
+  const { available, elementRef, error } = usePrivateFile(source);
   useEffect(() => { if (error) onError?.(error); }, [error, onError]);
   return available
-    ? <img ref={imageRef} alt={alt} className="size-full object-cover" />
+    ? <img ref={elementRef} alt={alt} className="size-full object-cover" />
     : <Image className="size-4" role={alt ? "img" : undefined} aria-label={alt || undefined} aria-hidden={!alt || undefined} />;
 }
 

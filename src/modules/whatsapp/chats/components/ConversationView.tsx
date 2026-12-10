@@ -42,6 +42,7 @@ import { usePagedAccumulation } from "../lib/usePagedAccumulation";
 import { ChatAvatar } from "./ChatAvatar";
 import { ChatComposer, type ComposerNotice, type SendFormComposerAction } from "./ChatComposer";
 import { MessageThread } from "./MessageThread";
+import { SendAttachmentDialog } from "./SendAttachmentDialog";
 import { SendFormDialog } from "./SendFormDialog";
 import { TemplateDialog } from "./TemplateDialog";
 import { TransferDropdown, TransferSheet, type TransferTarget } from "./TransferMenu";
@@ -82,6 +83,7 @@ export function ConversationView({ scope, id, links, back, phone }: {
   const [notice, setNotice] = useState<ComposerNotice | null>(null);
   const [templateOpen, setTemplateOpen] = useState(false);
   const [sendFormOpen, setSendFormOpen] = useState<{ trigger: HTMLElement | null } | null>(null);
+  const [attachment, setAttachment] = useState<{ scopeId: string; file: File; trigger: HTMLElement | null } | null>(null);
   const [transferOpen, setTransferOpen] = useState<{ trigger: HTMLButtonElement | null } | null>(null);
   const threadQuery = usePagedAccumulation({
     resetKey: scopeId,
@@ -116,10 +118,10 @@ export function ConversationView({ scope, id, links, back, phone }: {
   ]);
 
   /** Los 409 del chat se dicen en el chat: el estado de abajo cambia y, si otra persona lo tomó, un aviso rojo. */
-  function rejected(error: unknown, action: "send" | "take") {
+  function rejected(error: unknown, action: "send" | "take", inline = false) {
     if (error instanceof ApiError && error.code === "WhatsApp.Conversation.TakenByOther") {
       const takenBy = error.problem.takenBy;
-      toastError(typeof takenBy === "string" && takenBy
+      if (!inline) toastError(typeof takenBy === "string" && takenBy
         ? t(action === "send" ? "chats.errors.takenByOtherSend" : "chats.errors.takenByOtherTake", { name: takenBy })
         : apiErrorMessage(error, t));
       void refresh();
@@ -138,7 +140,7 @@ export function ConversationView({ scope, id, links, back, phone }: {
     } else if (error instanceof ApiError && error.code === "WhatsApp.Conversation.ReconnectRequired") {
       setFlags((current) => ({ ...current, reconnectRequired: { rejectedAt: currentUpdateCount } }));
       void refresh();
-    } else toastActionError(error, t);
+    } else if (!inline) toastActionError(error, t);
   }
 
   const take = useMutation({ mutationFn: () => takeConversation(scope, id), onSuccess: refresh, onError: (error) => rejected(error, "take") });
@@ -210,7 +212,7 @@ export function ConversationView({ scope, id, links, back, phone }: {
   const formsData = sendableFormsQuery.data;
   const hideSendForm = !formsEnabled || (formsData !== undefined && !formsData.available && !formsData.reason);
   const hasQueuedSend = send.isPending || messages.some((item) => item.direction === "Outbound" && item.status === "Pending");
-  const sendFormDisabledReason = state.kind === "readOnly"
+  const blockedSendReason = state.kind === "readOnly"
     ? t("chats.sendForm.disabled.readOnly")
     : state.kind === "takenByOther"
       ? t("chats.sendForm.disabled.takenBy", { name: state.name })
@@ -220,11 +222,10 @@ export function ConversationView({ scope, id, links, back, phone }: {
           ? t("chats.sendForm.disabled.paymentMissing")
           : state.kind === "windowClosed"
             ? t("chats.sendForm.disabled.windowClosed")
-            : hasQueuedSend
-              ? t("chats.sendForm.disabled.sendPending")
-              : formsData && !formsData.available && formsData.reason
-                ? formsData.reason
-                : undefined;
+            : undefined;
+  const sendFormDisabledReason = blockedSendReason ?? (hasQueuedSend
+    ? t("chats.sendForm.disabled.sendPending")
+    : formsData && !formsData.available ? formsData.reason ?? undefined : undefined);
 
   const sendFormAction: SendFormComposerAction | undefined = hideSendForm
     ? undefined
@@ -237,9 +238,11 @@ export function ConversationView({ scope, id, links, back, phone }: {
     hasEarlier={threadQuery.hasMore} loadingEarlier={threadQuery.isLoadingMore} onLoadEarlier={threadQuery.loadMore}
     review={{ onReview: (message) => review.mutate(message.id), pendingId: review.isPending ? review.variables : null }}
     onResendForm={sendFormAction && !sendFormAction.disabledReason ? () => setSendFormOpen({ trigger: null }) : undefined}
-    contactName={name} />;
-  const composer = <ChatComposer key={row.id} state={state} phone={phone} sendPending={send.isPending} notePending={note.isPending}
-    sendFormAction={sendFormAction} onSend={onSend} onNote={onNote} onChooseTemplate={() => setTemplateOpen(true)} onExplain={setNotice} />;
+    contactName={name} fileLocation={{ scope, conversationId: row.id }} />;
+  const composer = <ChatComposer key={scopeId} state={state} phone={phone} sendPending={send.isPending} notePending={note.isPending}
+    sendFormAction={sendFormAction} attachmentDisabledReason={blockedSendReason}
+    onAttach={(file, trigger) => setAttachment({ scopeId, file, trigger })}
+    onSend={onSend} onNote={onNote} onChooseTemplate={() => setTemplateOpen(true)} onExplain={setNotice} />;
   const dialogs = <>
     {notice ? <ConversationNotice notice={notice} name={name} number={row.channel.displayNumber} messages={messages} onClose={() => setNotice(null)} /> : null}
     {templateOpen ? <TemplateDialog scope={scope} row={row} name={name} onClose={() => setTemplateOpen(false)}
@@ -247,6 +250,9 @@ export function ConversationView({ scope, id, links, back, phone }: {
     {sendFormOpen && scope.kind === "organization" ? <SendFormDialog key={row.id} scope={scope} row={row} name={name} existingMessages={messages}
       initialCulture={formsData?.culture} returnFocusTo={sendFormOpen.trigger} onClose={() => setSendFormOpen(null)}
       onSent={() => { void refresh(); }} onConflict={(error) => rejected(error, "send")} /> : null}
+    {attachment?.scopeId === scopeId ? <SendAttachmentDialog key={scopeId} scope={scope} conversationId={row.id} name={name} phone={phone}
+      file={attachment.file} returnFocusTo={attachment.trigger} disabledReason={blockedSendReason}
+      onClose={() => setAttachment(null)} onSent={() => { void refresh(); }} onError={(error) => rejected(error, "send", true)} /> : null}
     {transferOpen ? <TransferSheet scope={scope} row={row} onTransfer={onTransfer} onClose={() => setTransferOpen(null)} returnFocusTo={transferOpen.trigger} /> : null}
   </>;
 

@@ -9,7 +9,9 @@ export interface PrivateFileSource {
 }
 
 /** Cada imagen tiene su URL temporal, aunque dos controles compartan el mismo pedido. */
-export function usePrivateFile(source: PrivateFileSource, { recheckOnFocus = false } = {}) {
+export function usePrivateFile<Element extends HTMLImageElement | HTMLMediaElement = HTMLImageElement>(
+  source: PrivateFileSource, { recheckOnFocus = false } = {},
+) {
   const query = useQuery({
     queryKey: source.queryKey,
     queryFn: async ({ signal }) => {
@@ -26,21 +28,21 @@ export function usePrivateFile(source: PrivateFileSource, { recheckOnFocus = fal
   });
 
   const blob = query.isSuccess ? query.data : undefined;
-  const imageRef = useRef<HTMLImageElement>(null);
+  const elementRef = useRef<Element>(null);
   useEffect(() => {
-    const image = imageRef.current;
-    if (!blob || !image) return;
+    const element = elementRef.current;
+    if (!blob || !element) return;
     const preview = openBlobUrl(blob);
-    image.src = preview.url;
+    element.src = preview.url;
     return () => {
-      image.removeAttribute("src");
+      element.removeAttribute("src");
       preview.release();
     };
   }, [blob]);
 
   return {
     available: blob !== undefined,
-    imageRef,
+    elementRef,
     error: query.error,
     retry: query.refetch,
   };
