@@ -160,6 +160,31 @@ describe("FormMessageCard en MessageThread (E14 · F8)", () => {
     expect(screen.queryByRole("button", { name: "Ver las 5 fotos" })).not.toBeInTheDocument();
   });
 
+  it("cuenta fotos y documentos en todas las respuestas de la hoja móvil y deja el PNG de Documento como descarga", async () => {
+    const { user } = mountFormThread([formMessage({
+      ...fileAnswer,
+      formName: "Visita a cliente",
+      values: [...Array.from({ length: 5 }, (_, index) => ({
+        fieldId: `text-${index}`, label: `Pregunta ${index + 1}`, type: "ShortText" as const, value: `Respuesta ${index + 1}`,
+      })), ...fileAnswer.values ?? []],
+      files: [...fileAnswer.files ?? [], {
+        id: "document-image", fieldId: "doc", name: "remito-foto.png", kind: "Image", mediaType: "image/png", size: 1200, hasThumbnail: false,
+      }],
+    })], { phone: true });
+    server.use(http.get("/api/organization/forms/f-1/records/r-1/files/photo-1/content", () => new HttpResponse("foto")));
+    await user.click(await screen.findByRole("button", { name: "Ver las 7 respuestas" }));
+    const sheet = screen.getByRole("dialog", { name: "Visita a cliente" });
+    expect(within(sheet).getByText("Respuesta 5")).toBeVisible();
+    expect(within(sheet).getByRole("button", { name: "Descargar remito-0810.pdf" })).toBeVisible();
+    expect(within(sheet).getByRole("button", { name: "Descargar remito-foto.png" })).toBeVisible();
+    await user.click(within(sheet).getByRole("button", { name: "Ver la foto 1 de 5" }));
+    const viewer = await screen.findByRole("dialog", { name: "Fotos de la visita" });
+    expect(sheet).not.toBeInTheDocument();
+    await user.click(within(viewer).getByRole("button", { name: "Cerrar" }));
+    const restored = await screen.findByRole("dialog", { name: "Visita a cliente" });
+    await waitFor(() => expect(within(restored).getByRole("button", { name: "Ver la foto 1 de 5" })).toHaveFocus());
+  });
+
   it("dibuja el envío en cola, leído, vencido sin respuesta y fallido con motivo sin reintento", async () => {
     const { container } = mountFormThread([
       formMessage(

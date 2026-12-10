@@ -1,11 +1,12 @@
 import { Check, CircleAlert, Clock, FileText, Info, Lock } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useId, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useFormat, type FormatState } from "@/shared/format/useFormat";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 import { DetailGrid, type DetailGridItem } from "@/shared/ui/DetailGrid";
 import { Dialog, DialogBody, DialogContent, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
+import { PhotoViewer, type ViewerPhoto } from "@/shared/ui/PhotoViewer";
 import type {
   WhatsAppChatMessageFormResponse,
   WhatsAppChatMessageResponse,
@@ -88,6 +89,15 @@ function buildValueGridItems(
 const outboundFormStates = new Set(["Waiting", "Answered", "Unanswered"]);
 const downloadFailedCode = "Forms.Record.FileDownloadFailed";
 const fileRejectedCode = "Forms.Record.FileRejected";
+
+interface FilePreview {
+  fieldId: string;
+  recordId: string;
+  photos: readonly ViewerPhoto[];
+  id: string;
+  title: string;
+  trigger?: HTMLElement;
+}
 
 export function FormMessageCard({
   message,
@@ -266,6 +276,9 @@ function FormResponseBubble({
   const format = useFormat();
   const [expanded, setExpanded] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [filePreview, setFilePreview] = useState<FilePreview>();
+  const previewTriggerId = useId();
+  const returnToSheet = useRef<string | null>(null);
 
   const own = perspective.kind === "person";
   const time = format.formatTime(message.createdAtUtc);
@@ -290,6 +303,7 @@ function FormResponseBubble({
   const allValues = form.values ?? [];
   const values = allValues.filter((value) => !filesByField.has(value.fieldId)
     && (!own || (value.type !== "Photo" && value.type !== "Document")));
+  const totalAnswers = values.length + filesByField.size;
   const hasMore = values.length > collapsedAnswersLimit;
   const visibleValues = !phone && expanded ? values : values.slice(0, collapsedAnswersLimit);
 
@@ -300,19 +314,28 @@ function FormResponseBubble({
     catalogField: (label: string) => t("chats.formCard.catalogField", { label }),
   };
 
-  const visibleItems = buildValueGridItems(visibleValues, format, labelFactory);
-  if (formId && recordId && filesByField.size > 0) {
-    const labels = new Map(allValues.map(({ fieldId, label }) => [fieldId, label]));
-    for (const [fieldId, files] of filesByField) {
-      const label = labels.get(fieldId) ?? t("chats.formCard.files");
-      visibleItems.push({
+  const fields = new Map(allValues.map((field) => [field.fieldId, field]));
+  const fileItems = (inSheet: boolean): DetailGridItem[] => {
+    if (!formId || !recordId) return [];
+    return Array.from(filesByField, ([fieldId, files]) => {
+      const field = fields.get(fieldId);
+      const label = field?.label ?? t("chats.formCard.files");
+      return {
         key: fieldId,
         label,
-        value: <FormResponseFiles files={files} formId={formId} recordId={recordId} createdAtUtc={message.createdAtUtc} title={label} />,
-      });
-    }
-  }
-  const allItems = phone && sheetOpen ? buildValueGridItems(values, format, labelFactory) : [];
+        value: <FormResponseFiles files={files} formId={formId} recordId={recordId} createdAtUtc={message.createdAtUtc}
+          showPhotos={field?.type === "Photo"} triggerId={`${previewTriggerId}-${fieldId}-${inSheet ? "sheet" : "card"}`}
+          onOpenPhoto={(photos, id, trigger) => {
+            returnToSheet.current = inSheet ? trigger.id : null;
+            setFilePreview({ fieldId, recordId, photos, id, title: label, trigger: inSheet ? undefined : trigger });
+          }} />,
+      };
+    });
+  };
+  const visibleItems = [...buildValueGridItems(visibleValues, format, labelFactory), ...fileItems(false)];
+  const preview = filePreview && filePreview.recordId === recordId
+    && filesByField.get(filePreview.fieldId)?.some((file) => file.id === filePreview.id) ? filePreview : undefined;
+  const showSheet = phone && sheetOpen && form.canReadValues && !preview;
 
   const isOptionWithdrawn = form.errorCode === "Forms.Record.OptionWithdrawn";
   const isLate = form.state === "Late" || form.errorCode === "WhatsApp.Flow.SessionExpired";
@@ -380,7 +403,7 @@ function FormResponseBubble({
                     >
                       {!phone && expanded
                         ? t("chats.formCard.showLess")
-                        : t("chats.formCard.viewAll", countOf(format, values.length))}
+                        : t("chats.formCard.viewAll", countOf(format, totalAnswers))}
                     </Button>
                   </div>
                 ) : null}
@@ -448,9 +471,15 @@ function FormResponseBubble({
 
       <span className="px-1 text-[0.71875rem] text-[var(--t3)]">{time}</span>
 
-      {phone && sheetOpen ? (
+      {showSheet ? (
         <Dialog open onOpenChange={(open) => { if (!open) setSheetOpen(false); }}>
-          <DialogContent aria-describedby={undefined}>
+          <DialogContent aria-describedby={undefined}
+            onCloseAutoFocus={(event) => { if (returnToSheet.current) event.preventDefault(); }}
+            onOpenAutoFocus={(event) => {
+              const trigger = returnToSheet.current && document.getElementById(returnToSheet.current);
+              returnToSheet.current = null;
+              if (trigger) { event.preventDefault(); trigger.focus(); }
+            }}>
             <DialogHeader>
               <DialogTitle>{headerTitle}</DialogTitle>
               {sheetSubtitle ? (
@@ -458,11 +487,13 @@ function FormResponseBubble({
               ) : null}
             </DialogHeader>
             <DialogBody>
-              <DetailGrid phone items={allItems} />
+              <DetailGrid phone items={[...buildValueGridItems(values, format, labelFactory), ...fileItems(true)]} />
             </DialogBody>
           </DialogContent>
         </Dialog>
       ) : null}
+      <PhotoViewer photos={preview?.photos ?? []} selectedId={preview?.id ?? null} returnFocusTo={preview?.trigger} title={preview?.title}
+        onSelect={(id) => setFilePreview((current) => current && { ...current, id })} onClose={() => setFilePreview(undefined)} />
     </div>
   );
 }
