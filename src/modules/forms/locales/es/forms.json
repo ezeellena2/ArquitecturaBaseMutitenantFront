@@ -629,6 +629,7 @@
       "added": "Agregadas",
       "changed": "Cambiadas",
       "removed": "Quitadas",
+      "movedToBlock": "Pasan al bloque",
       "list": "{{items, list}}",
       "why": "Por qué",
       "accountWithoutFlow": "Una cuenta de WhatsApp conectada no tiene este formulario."
@@ -664,6 +665,12 @@
       "tooManyComponentsLimit": "Supera los {{limit}} elementos que admite WhatsApp.",
       "tooManyComponents": "Supera los 50 elementos que admite WhatsApp.",
       "responseTooLarge": "La respuesta puede superar el tamaño que admite WhatsApp.",
+      "quotedCondition": "{{reason}}: «{{condition}}».",
+      "rowsEmpty": "Agregá al menos una pregunta al bloque.",
+      "rowsMinimum": "En WhatsApp se cargan hasta {{limit}} ítems; el mínimo es {{minimum}}.",
+      "conditionInvalid": "Completá o corregí las condiciones de esta pregunta.",
+      "formulaInvalid": "Completá o corregí la fórmula.",
+      "validationUnlocated": "WhatsApp no aceptó cómo la app armó el formulario. No es un problema de tus preguntas: si vuelve a pasar, avisá a soporte.",
       "generic": "WhatsApp no aceptó esta parte del formulario.",
       "tooManyFilesTitle": "Más de 10 archivos",
       "tooManyFiles": "WhatsApp acepta 10 archivos por respuesta.",
@@ -681,7 +688,8 @@
       "peopleWithoutData_other": "{{n}} personas sin {{name}}. No se les va a poder mandar hasta que tengan el dato.",
       "peopleWithoutDataUnnamed_one": "{{n}} persona sin el dato. No se le va a poder mandar hasta que lo tenga.",
       "peopleWithoutDataUnnamed_other": "{{n}} personas sin el dato. No se les va a poder mandar hasta que lo tengan.",
-      "notForCustomers": "No se le va a poder mandar a un cliente: depende de un dato de la persona."
+      "notForCustomers": "No se le va a poder mandar a un cliente: depende de un dato de la persona.",
+      "tooManyRows": "En WhatsApp se cargan hasta {{limit}} ítems; el máximo es {{max}}."
     },
     "draftChanged": {
       "byPerson": "{{name}} guardó cambios en este formulario el {{date}}.",
@@ -744,6 +752,10 @@
     }
   },
   "publication": {
+    "validationUnlocated": {
+      "reason": "WhatsApp no aceptó cómo la app armó el formulario. No es un problema de tus preguntas.",
+      "support": "Si vuelve a pasar, avisá a soporte."
+    },
     "publish": "Publicar en WhatsApp",
     "check": "Consultar publicación",
     "checking": "Consultando…",

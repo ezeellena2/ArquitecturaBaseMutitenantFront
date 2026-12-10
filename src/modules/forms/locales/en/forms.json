@@ -629,6 +629,7 @@
       "added": "Added",
       "changed": "Changed",
       "removed": "Removed",
+      "movedToBlock": "Move into the block",
       "list": "{{items, list}}",
       "why": "Why",
       "accountWithoutFlow": "A connected WhatsApp account doesn't have this form."
@@ -664,6 +665,12 @@
       "tooManyComponentsLimit": "It exceeds the {{limit}} items WhatsApp allows.",
       "tooManyComponents": "It exceeds the 50 items WhatsApp allows.",
       "responseTooLarge": "The response may exceed the size WhatsApp allows.",
+      "quotedCondition": "{{reason}}: “{{condition}}”.",
+      "rowsEmpty": "Add at least one question to the block.",
+      "rowsMinimum": "WhatsApp loads up to {{limit}} items; the minimum is {{minimum}}.",
+      "conditionInvalid": "Complete or correct the conditions for this question.",
+      "formulaInvalid": "Complete or correct the formula.",
+      "validationUnlocated": "WhatsApp didn't accept how the app built the form. It isn't a problem with your questions: if it happens again, contact support.",
       "generic": "WhatsApp didn't accept this part of the form.",
       "tooManyFilesTitle": "More than 10 files",
       "tooManyFiles": "WhatsApp accepts 10 files per response.",
@@ -681,7 +688,8 @@
       "peopleWithoutData_other": "{{n}} people without {{name}}. It can't be sent to them until they have it.",
       "peopleWithoutDataUnnamed_one": "{{n}} person without the data. It can't be sent to them until they have it.",
       "peopleWithoutDataUnnamed_other": "{{n}} people without the data. It can't be sent to them until they have it.",
-      "notForCustomers": "It can't be sent to a customer: it depends on a person's data."
+      "notForCustomers": "It can't be sent to a customer: it depends on a person's data.",
+      "tooManyRows": "WhatsApp loads up to {{limit}} items; the maximum is {{max}}."
     },
     "draftChanged": {
       "byPerson": "{{name}} saved changes to this form on {{date}}.",
@@ -744,6 +752,10 @@
     }
   },
   "publication": {
+    "validationUnlocated": {
+      "reason": "WhatsApp didn't accept how the app built the form. It isn't a problem with your questions.",
+      "support": "If it happens again, contact support."
+    },
     "publish": "Publish on WhatsApp",
     "check": "Check publication",
     "checking": "Checking…",

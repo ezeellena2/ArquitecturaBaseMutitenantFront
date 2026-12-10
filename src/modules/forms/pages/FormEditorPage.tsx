@@ -542,6 +542,7 @@ function LoadedFormEditor({
       ? groupChannelIssuesByItemKey(saved.publication.issues, draft.items, {
           form: saved,
           t,
+          format,
           formatInteger: format.formatInteger,
           formatEnum: format.formatEnum,
         })

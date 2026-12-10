@@ -1,4 +1,5 @@
 import type { TFunction } from "i18next";
+import type { FormatState } from "@/shared/format/useFormat";
 import type {
   FormDetailResponse,
   FormPublicationIssueResponse,
@@ -39,6 +40,7 @@ export interface PublicationIssueFormatContext {
   readonly t: TFunction;
   readonly formatInteger: (value: number) => string;
   readonly formatEnum: (group: "FormQuestionType", value: FormQuestionType) => string;
+  readonly format?: Pick<FormatState, "formatDate" | "formatDecimalText" | "formatBoolean">;
 }
 
 /** Estados en los que el worker sigue trabajando y el editor sigue los avisos en vivo (`FRM-Publicando` s0). */
@@ -49,6 +51,7 @@ export function isPublicationInProgress(state: FormPublicationState | null | und
 const optionPathIndex = /\.options(?:\[(\d+)\]|\.(\d+))/;
 const questionPathIndex = /^questions(?:\[(\d+)\]|\.(\d+))/;
 const titlePathIndex = /^titles(?:\[(\d+)\]|\.(\d+))/;
+const conditionPathIndex = /\.visibleIf(?:\[(\d+)\]|\.(\d+))/;
 
 function resolveQuestion(
   issue: FormPublicationIssueResponse,
@@ -81,6 +84,22 @@ function resolveOptionLabel(
   }
   if (issue.choiceId) return "";
   return null;
+}
+
+function conditionLabel(issue: FormPublicationIssueResponse, question: FormQuestionResponse | undefined, ctx: PublicationIssueFormatContext) {
+  const match = conditionPathIndex.exec(issue.path);
+  const condition = match && question?.visibleIf?.[Number(match[1] ?? match[2])];
+  const source = condition && ctx.form.questions.find((candidate) => candidate.fieldId === condition.fieldId);
+  if (!condition || !source?.label.trim()) return null;
+  const values = condition.values.flatMap((value) => {
+    if (source.type === "Date") return ctx.format?.formatDate(value) || [];
+    if (source.type === "Number") return ctx.format?.formatDecimalText(value) || [];
+    if (source.type === "YesNo") return ctx.format?.formatBoolean(value === "true") || [];
+    return source.options.find((option) => option.choiceId === value)?.label ?? [];
+  });
+  const operator = ctx.t(`forms:formEditor.logic.operator.${condition.operator}`);
+  const names = values.length ? ctx.t("forms:publishDialog.what.list", { items: values }) : "";
+  return [source.label, operator, names].filter(Boolean).join(" ");
 }
 
 function describeIssueDetail(
@@ -168,6 +187,24 @@ function describeIssueDetail(
         : t("forms:publishDialog.issues.tooManyComponents");
     case "WhatsApp.Flow.ResponseTooLarge":
       return t("forms:publishDialog.issues.responseTooLarge");
+    case "WhatsApp.Flow.ConditionNotSupported": {
+      const reason = issue.reason ? t(`forms:formEditor.logic.whatsapp.${issue.reason}`)
+        : t("forms:publishDialog.issues.unsupportedGeneric");
+      const condition = conditionLabel(issue, question, ctx);
+      return condition ? t("forms:publishDialog.issues.quotedCondition", { reason: reason.replace(/\.$/, ""), condition }) : reason;
+    }
+    case "WhatsApp.Flow.RowsMinimumOverLimit":
+      return t("forms:publishDialog.issues.rowsMinimum", { limit, minimum: formatInteger(issue.minimum ?? 0) });
+    case "Forms.Draft.RowsEmpty":
+      return t("forms:publishDialog.issues.rowsEmpty");
+    case "Forms.Draft.ConditionInvalid":
+      return t("forms:publishDialog.issues.conditionInvalid");
+    case "Forms.Draft.FormulaInvalid":
+      return t("forms:publishDialog.issues.formulaInvalid");
+    case "Forms.Draft.RowsInvalid":
+      return t("forms:formEditor.rows.range");
+    case "WhatsApp.Flow.ValidationUnlocated":
+      return t("forms:publishDialog.issues.validationUnlocated");
     default:
       return t("forms:publishDialog.issues.generic");
   }
@@ -179,6 +216,14 @@ export function formatPublicationIssue(
   ctx: PublicationIssueFormatContext,
 ): FormattedPublicationIssue {
   const { form, t } = ctx;
+
+  if (issue.code === "WhatsApp.Flow.ValidationUnlocated") {
+    return {
+      subject: t("forms:publishDialog.issues.whatsApp"),
+      detail: t("forms:publishDialog.issues.validationUnlocated"),
+      target: { kind: "form" },
+    };
+  }
 
   if (issue.code === "Forms.Draft.TooManyFiles") {
     const firstFileQuestion = form.questions.find((item) => isFileQuestion(item.type));
@@ -268,6 +313,10 @@ function describeWarningDetail(warning: FormPublicationWarningResponse, t: TFunc
     }
     case "NotForCustomers":
       return t("forms:publishDialog.warnings.notForCustomers");
+    case "RowsOverLimit":
+      return warning.max != null && warning.limit != null
+        ? t("forms:publishDialog.warnings.tooManyRows", { limit: formatInteger(warning.limit), max: formatInteger(warning.max) })
+        : null;
     default:
       return null;
   }

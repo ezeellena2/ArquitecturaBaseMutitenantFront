@@ -65,7 +65,7 @@ function DeactivationStatusAside({ form, reactivating, onOpen }: {
 export function PublicationStatusHeader({ form, phone, onOpenDeactivation }: PublicationStatusHeaderProps) {
   const { t } = useTranslation("forms");
   const format = useFormat();
-  const [noticeKind, setNoticeKind] = useState<"account" | "review" | null>(null);
+  const [noticeKind, setNoticeKind] = useState<"account" | "review" | "flow" | null>(null);
 
   const pub = form.publication ?? null;
   const statusSummary = {
@@ -82,6 +82,7 @@ export function PublicationStatusHeader({ form, phone, onOpenDeactivation }: Pub
     : null;
 
   const isAccountUnavailable = pub?.state === "Failed" && pub.errorCode === "WhatsApp.Flow.AccountUnavailable";
+  const isFlowUnlocated = pub?.state === "Failed" && pub.errorCode === "WhatsApp.Flow.ValidationUnlocated";
   const isNeedsReview = pub?.state === "NeedsReview";
 
   const statusAction: ReactNode = isAccountUnavailable ? (
@@ -90,6 +91,8 @@ export function PublicationStatusHeader({ form, phone, onOpenDeactivation }: Pub
       tone="danger"
       onClick={() => setNoticeKind("account")}
     />
+  ) : isFlowUnlocated ? (
+    <InfoButton label={t("forms:publication.accountUnavailable.whyButton")} tone="danger" onClick={() => setNoticeKind("flow")} />
   ) : isNeedsReview ? (
     <InfoButton
       label={
@@ -147,6 +150,12 @@ export function PublicationStatusHeader({ form, phone, onOpenDeactivation }: Pub
             t("forms:publication.needsReview.step2"),
           ]}
         />
+      ) : null}
+      {pub && isFlowUnlocated ? (
+        <ImportantNotice open={noticeKind === "flow"} onOpenChange={(open) => { if (!open) setNoticeKind(null); }}
+          title={t("forms:forms.status.failedVersion", { n })}
+          reason={t("forms:publication.validationUnlocated.reason")}
+          steps={[t("forms:publication.validationUnlocated.support")]} />
       ) : null}
     </>
   );

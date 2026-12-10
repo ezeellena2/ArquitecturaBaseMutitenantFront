@@ -161,6 +161,36 @@ beforeEach(() => {
 });
 
 describe("PublishDialog (E14 · F5)", () => {
+  it("explica los problemas E19 y distingue las preguntas que pasan al bloque de sus avisos", async () => {
+    const form = makeForm();
+    form.questions[3]!.visibleIf = [{ fieldId: "q-hectareas", operator: "gte", values: ["0"] }];
+    form.questions.push({ fieldId: "block", type: "Rows", label: "Productos", required: true, options: [], rows: { minRows: 15, maxRows: 20 } });
+    server.use(
+      http.get("/api/organization/forms/f-visita", () => HttpResponse.json(form)),
+      http.post("/api/organization/forms/f-visita/publication-checks", () => HttpResponse.json(makeCheck({
+        canPublish: false,
+        changes: [{ kind: "movedToBlock", fieldId: "q-motivo", label: "Motivo" }],
+        issues: [
+          { code: "WhatsApp.Flow.ConditionNotSupported", reason: "number", fieldId: "q-obs", path: "questions.3.visibleIf.0" },
+          { code: "Forms.Draft.RowsEmpty", fieldId: "block", path: "questions.4" },
+          { code: "WhatsApp.Flow.RowsMinimumOverLimit", fieldId: "block", path: "questions.4.rows", limit: 10, minimum: 15 },
+          { code: "WhatsApp.Flow.ValidationUnlocated", path: "channel" },
+        ],
+        warnings: [{ code: "RowsOverLimit", fieldId: "block", max: 20, limit: 10 }],
+      }))),
+    );
+    const { user } = mountForms(formPublisher, "/org/formularios/f-visita");
+    await user.click(await screen.findByRole("button", { name: "Publicar en WhatsApp" }));
+    const dialog = await screen.findByRole("dialog", { name: "Publicar la versión 4 en WhatsApp" });
+    expect(await within(dialog).findByText(/WhatsApp no muestra una condición con números: «Hectáreas aplicadas/)).toBeVisible();
+    expect(within(dialog).getByText("Agregá al menos una pregunta al bloque.")).toBeVisible();
+    expect(within(dialog).getByText("En WhatsApp se cargan hasta 10 ítems; el mínimo es 15.")).toBeVisible();
+    expect(within(dialog).getByText("En WhatsApp se cargan hasta 10 ítems; el máximo es 20.")).toBeVisible();
+    expect(within(dialog).getByText(/WhatsApp no aceptó cómo la app armó el formulario/)).toBeVisible();
+    expect(within(dialog).getByText("Pasan al bloque")).toBeVisible();
+    expect(within(dialog).getAllByRole("button", { name: "Ir a la pregunta" })).toHaveLength(3);
+  });
+
   it("muestra el esqueleto «Comprobando…», arma «Qué se publica» en primera publicación (prefijo fijo) y en versión nueva (agregadas, cambiadas y quitadas) y pasa axe en 1440 y 390", async () => {
     let releaseCheck!: () => void;
     const gate = new Promise<void>((resolve) => {

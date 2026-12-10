@@ -209,6 +209,7 @@ function PublishDialogSession({
       form,
       catalogNames,
       t,
+      format,
       formatInteger: format.formatInteger,
       formatEnum: format.formatEnum,
     }),
@@ -225,6 +226,7 @@ function PublishDialogSession({
   const addedLabels = changes.filter((c) => c.kind === "Added").map((c) => c.label);
   const changedLabels = changes.filter((c) => c.kind === "Changed").map((c) => c.label);
   const removedLabels = changes.filter((c) => c.kind === "Removed").map((c) => c.label);
+  const movedLabels = changes.filter((c) => c.kind === "movedToBlock").map((c) => c.label);
 
   const whatItems: DetailGridItem[] = [
     ...(reactivating && check?.nextRecordNumber
@@ -286,6 +288,11 @@ function PublishDialogSession({
           },
         ]
       : []),
+    ...(movedLabels.length > 0 ? [{
+      key: "movedToBlock",
+      label: t("forms:publishDialog.what.movedToBlock"),
+      value: t("forms:publishDialog.what.list", { items: movedLabels }),
+    }] : []),
     ...(check?.hasAccountWithoutFlow
       ? [
           {
