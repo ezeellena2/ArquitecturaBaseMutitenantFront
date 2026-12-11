@@ -304,6 +304,8 @@
     "filesZone": "Photos and documents",
     "download": "Download",
     "answeredSummary": "{{answered}} of {{total}} answered",
+    "attachedFiles_one": "{{n}} file",
+    "attachedFiles_other": "{{n}} files",
     "collapseZone": "Collapse {{zone}}",
     "expandZone": "Expand {{zone}}",
     "answeredBy": "Answered by {{person}} via {{channel}} on {{at}}",

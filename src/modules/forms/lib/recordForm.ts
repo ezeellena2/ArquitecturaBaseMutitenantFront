@@ -2,6 +2,10 @@ import type { TFunction } from "i18next";
 import type { ReactNode } from "react";
 import type { FormatState } from "@/shared/format/useFormat";
 import type {
+  FormEntry,
+  FormEntryLocation,
+  FormEntryOption,
+  FormEntryQuestion,
   FormRecordChoiceFieldResponse,
   FormRecordColumnResponse,
   FormRecordDetailResponse,
@@ -12,6 +16,25 @@ import type {
 import { formatChannel, formatRespondentCell, formatRespondentName, isFileQuestion, sealedFieldValues } from "./values";
 
 export type RecordZoneColumns = 1 | 2 | 3;
+
+export type EntryValue = string | boolean | FormEntryOption | readonly FormEntryOption[] | FormEntryLocation;
+export type EntryValues = Readonly<Record<string, EntryValue | undefined>>;
+export type EntryFiles = Readonly<Record<string, readonly File[]>>;
+export type EntryQuestionErrors = Readonly<Record<string, string>>;
+
+export function selectedEntryOptions(value: EntryValue | undefined): readonly FormEntryOption[] {
+  if (Array.isArray(value)) return value;
+  return value && typeof value === "object" && "id" in value ? [value] : [];
+}
+
+interface ZoneItem {
+  readonly key: string;
+  readonly fullRow: boolean;
+}
+
+export interface EntryFormItem extends ZoneItem {
+  readonly question: FormEntryQuestion;
+}
 
 /** Un campo de la lectura: una pregunta de la versión con lo respondido, o un dato sellado de una opción de catálogo (263). */
 export type RecordFormItem =
@@ -40,18 +63,18 @@ export type RecordFormItem =
     };
 
 /** Una pregunta con sus datos sellados: van en el mismo renglón o empiezan otro (263). */
-export interface RecordFormGroup {
-  readonly items: readonly RecordFormItem[];
+export interface RecordFormGroup<Item extends ZoneItem = RecordFormItem> {
+  readonly items: readonly Item[];
   readonly fullRow: boolean;
 }
 
 /** Una zona del formulario: «Datos» o un título de sección, con cuántas de sus preguntas se respondieron (88). */
-export interface RecordFormZone {
+export interface RecordFormZone<Item extends ZoneItem = RecordFormItem> {
   readonly id: string;
   readonly title: string;
   readonly answeredCount: number;
   readonly totalCount: number;
-  readonly groups: readonly RecordFormGroup[];
+  readonly groups: readonly RecordFormGroup<Item>[];
 }
 
 export function recordRowColumns(questions: readonly FormRecordVersionQuestionResponse[]) {
@@ -139,25 +162,57 @@ export function buildRecordZones(
   firstZoneTitle: string,
   filesZoneTitle: string,
 ): RecordFormZone[] {
-  const main = detail.questions.filter((question) => !question.rowsOf);
+  return partitionRecordZones(detail.questions, detail.titles, firstZoneTitle, filesZoneTitle)
+    .flatMap(({ id, title, questions }) => zoneOf(id, title, questions, detail) ?? []);
+}
+
+function partitionRecordZones<Question extends Pick<FormRecordVersionQuestionResponse, "rowsOf" | "type">>(
+  definition: readonly Question[],
+  sectionTitles: FormEntry["titles"],
+  firstZoneTitle: string,
+  filesZoneTitle: string,
+) {
+  const main = definition.filter((question) => !question.rowsOf);
   const total = main.length;
-  const titles = detail.titles
+  const titles = sectionTitles
     .map((title, index) => ({ title, index, start: Math.max(0, Math.min(total, title.start)) }))
     .sort((left, right) => left.start - right.start || left.index - right.index);
 
-  const zones: RecordFormZone[] = [];
-  const append = (id: string, title: string, questions: readonly FormRecordVersionQuestionResponse[]) => {
-    const zone = zoneOf(id, title, questions, detail);
-    if (zone) zones.push(zone);
-  };
+  const dataIn = (start: number, end: number) => main.slice(start, end).filter((question) => !isFileQuestion(question.type));
   const firstStart = titles[0]?.start ?? total;
-  append("datos", firstZoneTitle, main.slice(0, firstStart).filter((question) => !isFileQuestion(question.type)));
-  titles.forEach(({ title, start }, index) => {
-    const questions = main.slice(start, titles[index + 1]?.start ?? total).filter((question) => !isFileQuestion(question.type));
-    append(title.titleId, title.text, questions);
-  });
-  append("files", filesZoneTitle, main.filter((question) => isFileQuestion(question.type)));
-  return zones;
+  return [
+    { id: "datos", title: firstZoneTitle, questions: dataIn(0, firstStart) },
+    ...titles.map(({ title, start }, index) => ({
+      id: title.titleId, title: title.text, questions: dataIn(start, titles[index + 1]?.start ?? total),
+    })),
+    { id: "files", title: filesZoneTitle, questions: main.filter((question) => isFileQuestion(question.type)) },
+  ].filter((zone) => zone.questions.length > 0);
+}
+
+export function isEntryAnswered(value: EntryValue | undefined): boolean {
+  if (typeof value === "string") return value.trim() !== "";
+  if (Array.isArray(value)) return value.length > 0;
+  return value !== undefined;
+}
+
+export function buildEntryRecordZones(
+  entry: Pick<FormEntry, "questions" | "titles">,
+  values: EntryValues,
+  files: EntryFiles | undefined,
+  firstZoneTitle: string,
+  filesZoneTitle: string,
+): RecordFormZone<EntryFormItem>[] {
+  return partitionRecordZones(entry.questions, entry.titles, firstZoneTitle, filesZoneTitle)
+    .map(({ id, title, questions }) => ({
+      id, title, totalCount: questions.length,
+      answeredCount: questions.filter((question) => isFileQuestion(question.type)
+        ? (files?.[question.fieldId]?.length ?? 0) > 0
+        : isEntryAnswered(values[question.fieldId])).length,
+      groups: questions.map((question) => {
+        const fullRow = question.type === "Rows" || isQuestionFullRow(question);
+        return { fullRow, items: [{ key: question.fieldId, fullRow, question }] };
+      }),
+    }));
 }
 
 /**
@@ -165,9 +220,9 @@ export function buildRecordZones(
  * renglón entero va sola; una pregunta va en el mismo renglón que sus datos sellados y, si no entran juntos en lo que
  * queda, empieza otro; lo que no entra en un renglón baja al siguiente.
  */
-export function packZoneRows(groups: readonly RecordFormGroup[], columns: RecordZoneColumns): RecordFormItem[][] {
-  const rows: RecordFormItem[][] = [];
-  let row: RecordFormItem[] = [];
+export function packZoneRows<Item extends ZoneItem>(groups: readonly RecordFormGroup<Item>[], columns: RecordZoneColumns): Item[][] {
+  const rows: Item[][] = [];
+  let row: Item[] = [];
   const close = () => {
     if (row.length > 0) rows.push(row);
     row = [];

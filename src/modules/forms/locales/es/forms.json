@@ -304,6 +304,8 @@
     "filesZone": "Fotos y documentos",
     "download": "Descargar",
     "answeredSummary": "{{answered}} de {{total}} respondidas",
+    "attachedFiles_one": "{{n}} archivo",
+    "attachedFiles_other": "{{n}} archivos",
     "collapseZone": "Plegar {{zone}}",
     "expandZone": "Expandir {{zone}}",
     "answeredBy": "La respondió {{person}} por {{channel}} el {{at}}",

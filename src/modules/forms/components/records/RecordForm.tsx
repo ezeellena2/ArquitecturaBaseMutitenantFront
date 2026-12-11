@@ -1,13 +1,17 @@
-import { useId, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useTranslation } from "react-i18next";
+import { countOf } from "@/shared/format/countOf";
 import { useFormat } from "@/shared/format/useFormat";
 import { cn } from "@/shared/lib/utils";
 import { ChevronDownIcon } from "@/shared/ui/icons";
 import { loadingBlock } from "@/shared/ui/PageLoading";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/shared/ui/tooltip";
-import type { FormRecordDetailResponse, FormRecordVersionQuestionResponse } from "../../api/types";
-import { buildRecordZones, columnsForZoneWidth, packZoneRows, type RecordFormZone, type RecordZoneColumns } from "../../lib/recordForm";
-import type { RecordFileLocation } from "./RecordFiles";
+import type { FormEntry, FormEntryQuestion, FormRecordDetailResponse } from "../../api/types";
+import {
+  buildEntryRecordZones, buildRecordZones, columnsForZoneWidth, packZoneRows,
+  type EntryFiles, type EntryQuestionErrors, type EntryValue, type EntryValues, type RecordFormZone, type RecordZoneColumns,
+} from "../../lib/recordForm";
+import { EntryField } from "../entry/EntryField";
 import { RecordValueField } from "./RecordValues";
 import { RecordRowsCards } from "./RecordRowsCards";
 import { RecordRowsTable } from "./RecordRowsTable";
@@ -52,20 +56,24 @@ function useZoneColumns(ref: RefObject<HTMLElement | null>): RecordZoneColumns {
  * dice cuántas se respondieron («4 de 5 respondidas»). Arranca abierta. Los renglones se arman con las columnas en uso,
  * con una línea entre renglones.
  */
-function RecordZone({ zone, location, compact, definition }: {
-  readonly zone: RecordFormZone;
-  readonly location: RecordFileLocation;
-  readonly compact: boolean;
-  readonly definition: readonly FormRecordVersionQuestionResponse[];
+function RecordZone<Item extends { readonly key: string; readonly fullRow: boolean }>({ zone, renderItem, summary, errorRequest }: {
+  readonly zone: RecordFormZone<Item>;
+  readonly renderItem: (item: Item, columns: RecordZoneColumns) => ReactNode;
+  readonly summary?: string;
+  readonly errorRequest?: EntryQuestionErrors;
 }) {
   const { t } = useTranslation("forms");
   const format = useFormat();
   const headingId = useId();
   const sectionRef = useRef<HTMLElement>(null);
-  const [open, setOpen] = useState(true);
+  const [expanded, setExpanded] = useState({ open: true, request: errorRequest });
+  const { open } = expanded;
+  // Una validación nueva abre la zona, conservando después la decisión de quien la pliega.
+  if (expanded.request !== errorRequest) {
+    setExpanded({ open: errorRequest ? true : open, request: errorRequest });
+  }
   const columns = useZoneColumns(sectionRef);
   const rows = useMemo(() => packZoneRows(zone.groups, columns), [zone.groups, columns]);
-  const Block = compact || columns === 1 ? RecordRowsCards : RecordRowsTable;
   const toggleLabel = t(open ? "forms:recordDetail.collapseZone" : "forms:recordDetail.expandZone", { zone: zone.title });
 
   return (
@@ -75,13 +83,13 @@ function RecordZone({ zone, location, compact, definition }: {
         <h2 id={headingId} className="min-w-0 flex-1 py-2 text-[0.8125rem] font-semibold text-[var(--t1)] wrap-break-word">{zone.title}</h2>
         {open ? null : (
           <span className="shrink-0 text-[0.8125rem] whitespace-nowrap text-[var(--t2)]">
-            {t("forms:recordDetail.answeredSummary", { answered: format.formatInteger(zone.answeredCount), total: format.formatInteger(zone.totalCount) })}
+            {summary ?? t("forms:recordDetail.answeredSummary", { answered: format.formatInteger(zone.answeredCount), total: format.formatInteger(zone.totalCount) })}
           </span>
         )}
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger asChild>
-              <button type="button" aria-expanded={open} aria-label={toggleLabel} onClick={() => setOpen((previous) => !previous)}
+              <button type="button" aria-expanded={open} aria-label={toggleLabel} onClick={() => setExpanded({ ...expanded, open: !open })}
                 className="inline-flex size-7 shrink-0 items-center justify-center rounded-[0.4375rem] text-[var(--t2)] hover:bg-[var(--s3)] hover:text-[var(--t1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foco)]">
                 {/* Abierta, la flecha mira para arriba; plegada, para abajo (.e15-zc .ib). */}
                 <ChevronDownIcon strokeWidth={2} className={cn("size-4", open && "rotate-180")} />
@@ -97,11 +105,7 @@ function RecordZone({ zone, location, compact, definition }: {
             columns === 3 ? "grid-cols-3" : columns === 2 ? "grid-cols-2" : "grid-cols-1")}>
           {row.map((item) => (
             <div key={item.key} className={cn("min-w-0", item.fullRow && "col-span-full")}>
-              {item.kind === "rows"
-                ? item.value?.rows?.length
-                  ? <Block label={item.label} rows={item.value.rows} questions={item.questions} definition={definition} />
-                  : <ReadOnlyField label={item.label}>{t("forms:records.unanswered")}</ReadOnlyField>
-                : <RecordValueField item={item} location={location} definition={definition} />}
+              {renderItem(item, columns)}
             </div>
           ))}
         </div>
@@ -114,12 +118,28 @@ function RecordZone({ zone, location, compact, definition }: {
  * La respuesta leída como el formulario (263, 266 y 269), en la versión con que se cargó: sus zonas, las preguntas en el
  * orden del autor y cada una su control de solo lectura. La usan la vista rápida y la pantalla completa.
  */
-export function RecordForm({ detail, formId, scopeKey, compact = false }: {
+interface ReadRecordFormProps {
+  readonly mode?: "read";
   readonly detail: Pick<FormRecordDetailResponse, "id" | "questions" | "titles" | "values" | "submittedAtUtc">;
   readonly formId: string;
   readonly scopeKey: string;
   readonly compact?: boolean;
-}) {
+}
+
+export interface EntryRecordFormProps {
+  readonly mode: "entry";
+  readonly entry: Pick<FormEntry, "versionId" | "questions" | "titles">;
+  readonly values: EntryValues;
+  readonly files?: EntryFiles;
+  readonly errors?: EntryQuestionErrors;
+  readonly compact?: boolean;
+  readonly disabled?: boolean;
+  readonly onChange: (fieldId: string, value: EntryValue | undefined) => void;
+  readonly onValidityChange?: (fieldId: string, valid: boolean) => void;
+  readonly renderSpecial?: (question: FormEntryQuestion, error: string | undefined, compact: boolean) => ReactNode;
+}
+
+function ReadRecordForm({ detail, formId, scopeKey, compact = false }: ReadRecordFormProps) {
   const { t } = useTranslation("forms");
   const firstZoneTitle = t("forms:recordDetail.defaultZone");
   const filesZoneTitle = t("forms:recordDetail.filesZone");
@@ -128,8 +148,45 @@ export function RecordForm({ detail, formId, scopeKey, compact = false }: {
 
   return (
     <div className="flex flex-col gap-2.5">
-      {zones.map((zone) => <RecordZone key={`${detail.id}:${zone.id}`} zone={zone} location={location}
-        compact={compact} definition={detail.questions} />)}
+      {zones.map((zone) => <RecordZone key={`${detail.id}:${zone.id}`} zone={zone} renderItem={(item, columns) => {
+        if (item.kind !== "rows") return <RecordValueField item={item} location={location} definition={detail.questions} />;
+        if (!item.value?.rows?.length) return <ReadOnlyField label={item.label}>{t("forms:records.unanswered")}</ReadOnlyField>;
+        const Block = compact || columns === 1 ? RecordRowsCards : RecordRowsTable;
+        return <Block label={item.label} rows={item.value.rows} questions={item.questions} definition={detail.questions} />;
+      }} />)}
     </div>
   );
+}
+
+function EntryRecordForm({ entry, values, files, errors, compact = false, disabled, onChange, onValidityChange, renderSpecial }: EntryRecordFormProps) {
+  const { t } = useTranslation("forms");
+  const format = useFormat();
+  const firstZoneTitle = t("forms:recordDetail.defaultZone");
+  const filesZoneTitle = t("forms:recordDetail.filesZone");
+  const zones = useMemo(() => buildEntryRecordZones(entry, values, files, firstZoneTitle, filesZoneTitle),
+    [entry, values, files, firstZoneTitle, filesZoneTitle]);
+
+  return <div className="flex flex-col gap-2.5">
+    {zones.map((zone) => {
+      const fields = zone.groups.flatMap((group) => group.items);
+      const errorRequest = fields.some(({ key }) => errors?.[key]) ? errors : undefined;
+      const photos = fields.reduce((count, { question }) => count + (question.type === "Photo" ? files?.[question.fieldId]?.length ?? 0 : 0), 0);
+      const documents = fields.reduce((count, { question }) => count + (question.type === "Document" ? files?.[question.fieldId]?.length ?? 0 : 0), 0);
+      const fileSummary = [
+        photos > 0 ? t("forms:records.files.photos", countOf(format, photos)) : null,
+        documents > 0 ? t("forms:recordDetail.attachedFiles", countOf(format, documents)) : null,
+      ].filter(Boolean).join(" · ");
+      return <RecordZone key={`${entry.versionId}:${zone.id}`} zone={zone} errorRequest={errorRequest}
+        summary={fileSummary || undefined} renderItem={({ question, key }, columns) => {
+          const error = errors?.[key];
+          return renderSpecial?.(question, error, compact || columns === 1) ??
+            <EntryField question={question} value={values[key]} error={error} disabled={disabled}
+              onChange={(value) => onChange(key, value)} onValidityChange={(valid) => onValidityChange?.(key, valid)} />;
+        }} />;
+    })}
+  </div>;
+}
+
+export function RecordForm(props: ReadRecordFormProps | EntryRecordFormProps) {
+  return props.mode === "entry" ? <EntryRecordForm {...props} /> : <ReadRecordForm {...props} />;
 }
