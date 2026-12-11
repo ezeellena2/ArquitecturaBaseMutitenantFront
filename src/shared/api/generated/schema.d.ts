@@ -15629,7 +15629,7 @@ export interface paths {
                          */
                         answers: string;
                     } & {
-                        [key: string]: string[];
+                        [key: `file.${string}`]: string[];
                     };
                 };
             };

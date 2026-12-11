@@ -3,8 +3,62 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
+import ts from "typescript";
 import { checkContracts } from "./check-contracts.mjs";
 import { generateContracts, renderValidationContracts, validationTarget } from "./generate-contracts.mjs";
+
+test("the generated multipart type accepts only the fields and named file parts of a web submission", async () => {
+  const directory = mkdtempSync(path.join(tmpdir(), "multipart-contract-"));
+  try {
+    const source = path.join(directory, "openapi.json");
+    const target = path.join(directory, "schema.d.ts");
+    const consumer = path.join(directory, "consumer.ts");
+    const route = "/api/organization/forms/{id}/records";
+    const schema = {
+      openapi: "3.1.0",
+      info: { title: "Fixture", version: "1" },
+      paths: {
+        [route]: {
+          parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
+          post: {
+            requestBody: {
+              required: true,
+              content: {
+                "multipart/form-data": { schema: {
+                  type: "object",
+                  properties: { versionId: { type: "string" }, answers: { type: "string" } },
+                  required: ["versionId", "answers"],
+                  additionalProperties: false,
+                  patternProperties: {
+                    [String.raw`^file\.[a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}$`]: {
+                      type: "array", items: { type: "string", format: "binary" },
+                    },
+                  },
+                } },
+              },
+            },
+            responses: { 201: { description: "Created" } },
+          },
+        },
+      },
+    };
+    writeFileSync(source, JSON.stringify(schema));
+    await generateContracts({ source, target });
+    writeFileSync(consumer, `
+      import type { paths } from "./schema";
+      type Body = paths[${JSON.stringify(route)}]["post"]["requestBody"]["content"]["multipart/form-data"];
+      const fields = { versionId: "version", answers: "[]" };
+      const withoutFiles = fields satisfies Body;
+      const withFiles = { ...fields, "file.10000000-0000-4000-8000-000000000001": ["a", "b"] } satisfies Body;
+      // @ts-expect-error El multipart no permite partes con nombres ajenos al contrato.
+      const unexpectedPart = { ...fields, other: ["a"] } satisfies Body;
+      // @ts-expect-error Los archivos del mismo campo se representan como una lista.
+      const wrongPart = { ...fields, "file.10000000-0000-4000-8000-000000000001": "a" } satisfies Body;
+    `);
+    const program = ts.createProgram([consumer], { strict: true, noEmit: true, types: [] });
+    assert.deepEqual(ts.getPreEmitDiagnostics(program).map(({ messageText }) => ts.flattenDiagnosticMessageText(messageText, "\n")), []);
+  } finally { rmSync(directory, { recursive: true, force: true }); }
+});
 
 test("generates changed nested-input lengths, numeric ranges and audit options from OpenAPI", async () => {
   const directory = mkdtempSync(path.join(tmpdir(), "validation-contract-"));

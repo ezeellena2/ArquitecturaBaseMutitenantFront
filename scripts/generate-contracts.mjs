@@ -2,8 +2,12 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import openapiTS, { astToString } from "openapi-typescript";
+import ts from "typescript";
 
 const root = path.resolve(import.meta.dirname, "..");
+const formEntryRoute = "/api/organization/forms/{id}/records";
+const multipart = "multipart/form-data";
+const formEntryMultipartPointer = `#/paths/${formEntryRoute.replaceAll("/", "~1")}/post/requestBody/content/${multipart.replace("/", "~1")}`;
 
 export function contractPaths(args = process.argv.slice(2)) {
   const values = new Map();
@@ -19,10 +23,30 @@ export function contractPaths(args = process.argv.slice(2)) {
   };
 }
 
+function narrowFormFileParts(type, { path: schemaPath }) {
+  if (schemaPath !== formEntryMultipartPointer || !ts.isIntersectionTypeNode(type) || type.types.length !== 2) return;
+  const [fields, fileParts] = type.types;
+  if (!ts.isTypeLiteralNode(fileParts) || fileParts.members.length !== 1) return;
+  const [index] = fileParts.members;
+  if (!ts.isIndexSignatureDeclaration(index)) return;
+
+  // El generador aplica patternProperties a todas las claves. Solo file.<id> lleva una lista de archivos.
+  const { factory, SyntaxKind } = ts;
+  const key = factory.createTemplateLiteralType(factory.createTemplateHead("file."), [
+    factory.createTemplateLiteralTypeSpan(factory.createKeywordTypeNode(SyntaxKind.StringKeyword), factory.createTemplateTail("")),
+  ]);
+  const parameter = factory.createParameterDeclaration(undefined, undefined, "key", undefined, key);
+  const signature = factory.updateIndexSignature(index, index.modifiers, [parameter], index.type);
+  return factory.updateIntersectionTypeNode(type, [fields, factory.updateTypeLiteralNode(fileParts, [signature])]);
+}
+
 export async function renderContracts(source) {
   if (!existsSync(source)) throw new Error(`OpenAPI contract not found: ${source}`);
   const schema = JSON.parse(readFileSync(source, "utf8"));
-  const generated = astToString(await openapiTS(schema));
+  const formEntryBody = schema.paths?.[formEntryRoute]?.post?.requestBody?.content?.[multipart]?.schema;
+  const [filePattern, ...otherPatterns] = Object.keys(formEntryBody?.patternProperties ?? {});
+  const restrictFileKeys = formEntryBody?.additionalProperties === false && filePattern?.startsWith(String.raw`^file\.`) && otherPatterns.length === 0;
+  const generated = astToString(await openapiTS(schema, { postTransform: restrictFileKeys ? narrowFormFileParts : undefined }));
   return generated.endsWith("\n") ? generated : `${generated}\n`;
 }
 
