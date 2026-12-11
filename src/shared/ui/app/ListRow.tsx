@@ -57,11 +57,13 @@ export interface ListCardField {
 // Tableros M-Filas-Base2, M-Usuarios-Base2 y Criterio-Tablas (.b2-tj, 263 y 291): en el teléfono, la fila de una lista es una
 // tarjeta con el nombre en 16 y sus datos en la pieza común `DetailGrid` (2fr/3fr), sin datos unidos con «·» debajo del nombre.
 // El ⋮ va arriba a la derecha, con 44 para tocar; tocar la tarjeta abre su ficha.
-export function ListCard({ leading, title, fields, trailing, to, state, onClick, className }: {
+export function ListCard({ leading, title, fields, trailing, footer, to, state, onClick, className }: {
   leading?: ReactNode;
   title: ReactNode;
   fields: readonly ListCardField[];
   trailing?: ReactNode;
+  /** Acción de la fila debajo de sus datos, por encima del área que abre la ficha. */
+  footer?: ReactNode;
   to?: string;
   /** Lo que viaja en la navegación y no en la dirección (de dónde se llega a la ficha). */
   state?: unknown;
@@ -87,6 +89,7 @@ export function ListCard({ leading, title, fields, trailing, to, state, onClick,
   return <li className={cn("relative border-b border-[var(--borde)] bg-[var(--superficie)] py-3 pl-4", trailing ? "pr-13" : "pr-4", className)}>
     {onClick && !to ? <button type="button" onClick={onClick} className={cn(bodyClass, "w-full")}>{body}</button>
       : <span className={bodyClass}>{body}</span>}
+    {footer ? <div className="relative z-10 mt-3 w-fit">{footer}</div> : null}
     {trailing ? <span className="absolute top-1 right-1 z-10 inline-flex [&>[data-slot=row-actions]]:text-[var(--t2)]">{trailing}</span> : null}
   </li>;
 }

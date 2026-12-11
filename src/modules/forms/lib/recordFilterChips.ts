@@ -2,6 +2,7 @@ import type { TFunction } from "i18next";
 import type { FormatState } from "@/shared/format/useFormat";
 import type { RemoteOptions } from "@/shared/hooks/useResourceOptions";
 import type { FilterBarChip, FilterBarFilter } from "@/shared/ui/FilterBar";
+import type { FormRecordScope } from "../api/records";
 import type { FormRecordColumnResponse, FormRecordFacetDimensionResponse, FormRecordFacetOptionResponse } from "../api/types";
 import type { FormRecordViewState } from "../hooks/useFormRecordViewState";
 import {
@@ -34,6 +35,7 @@ export function buildRecordFilterDimensions(
   columns: readonly FormRecordColumnResponse[],
   view: Pick<FormRecordViewState, "received" | "conditions" | "respondents" | "versions">,
   t: TFunction,
+  scope?: FormRecordScope,
 ): RecordFilterDimension[] {
   const questions = filterableRecordQuestions(columns);
   return [
@@ -53,12 +55,12 @@ export function buildRecordFilterDimensions(
         (cond) => cond.fieldId === column.fieldId && isActiveRecordCondition(cond),
       ),
     })),
-    {
+    ...(scope === "own" ? [] : [{
       key: "respondent",
       kind: "respondent",
       label: t("forms:records.columns.respondent"),
       active: view.respondents.length > 0,
-    },
+    } as const]),
     {
       key: "version",
       kind: "version",

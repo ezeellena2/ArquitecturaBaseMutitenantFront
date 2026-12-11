@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useMemo } from "react";
+import { useContext, useEffect, useMemo } from "react";
 import { isNotFoundError } from "@/shared/api/errorMessage";
 import {
   fetchFormRecord,
@@ -8,6 +8,7 @@ import {
   formRecordNavigationQueryKey,
 } from "../api/records";
 import type { FormRecordFiltersRequest, FormRecordNavigationRequest, SearchFormRecordsRequest } from "../api/types";
+import { FormRecordScopeContext } from "./formRecordScope";
 import { useFormRecordsForbidden } from "./useFormRecordsForbidden";
 
 const noErrors: readonly unknown[] = [];
@@ -47,11 +48,12 @@ export function useRecordReading({
   navigationReady = true,
   screenErrors = noErrors,
 }: RecordReadingInput) {
+  const scope = useContext(FormRecordScopeContext);
   const enabled = Boolean(formId && recordId);
 
   const detailQuery = useQuery({
-    queryKey: formRecordDetailQueryKey(formId, recordId ?? ""),
-    queryFn: ({ signal }) => fetchFormRecord(formId, recordId ?? "", signal),
+    queryKey: formRecordDetailQueryKey(formId, recordId ?? "", scope),
+    queryFn: ({ signal }) => fetchFormRecord(formId, recordId ?? "", signal, scope),
     enabled,
     meta: { silent: true },
   });
@@ -62,8 +64,8 @@ export function useRecordReading({
   );
 
   const navigationQuery = useQuery({
-    queryKey: formRecordNavigationQueryKey(formId, recordId ?? "", navigationRequest),
-    queryFn: ({ signal }) => fetchFormRecordNavigation(formId, recordId ?? "", navigationRequest, signal),
+    queryKey: formRecordNavigationQueryKey(formId, recordId ?? "", navigationRequest, scope),
+    queryFn: ({ signal }) => fetchFormRecordNavigation(formId, recordId ?? "", navigationRequest, signal, scope),
     enabled: enabled && navigationReady,
     meta: { silent: true },
   });

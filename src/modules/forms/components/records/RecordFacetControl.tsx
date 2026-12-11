@@ -1,4 +1,4 @@
-import { useId, useMemo, useState, type ReactNode } from "react";
+import { useContext, useId, useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { validationConstraints } from "@/shared/api/generated/validation";
 import { NumberAmbiguousError } from "@/shared/format/parsers";
@@ -10,6 +10,7 @@ import { InfoTip } from "@/shared/ui/InfoTip";
 import { Input } from "@/shared/ui/input";
 import { Picker, type PickerOption } from "@/shared/ui/Picker";
 import { FACET_OPTIONS_PAGE_SIZE, facetResourceOptions } from "../../api/records";
+import { FormRecordScopeContext } from "../../hooks/formRecordScope";
 import type {
   FormRecordColumnResponse,
   FormRecordConditionInput,
@@ -292,13 +293,14 @@ function ServerFacetPicker({
 }) {
   const { t } = useTranslation("forms");
   const [open, setOpen] = useState(false);
+  const scope = useContext(FormRecordScopeContext);
 
   const facet = facetsMap.get(dimensionKey);
   const useServer = Boolean(facet?.hasMore) || (facetsError && !facet);
 
   const resource = useMemo(
-    () => facetResourceOptions(formId, dimensionKey, view.apiFilters),
-    [formId, dimensionKey, view.apiFilters],
+    () => facetResourceOptions(formId, dimensionKey, view.apiFilters, scope),
+    [formId, dimensionKey, view.apiFilters, scope],
   );
   const resourceQuery = useResourceOptions(resource, useServer && open);
 

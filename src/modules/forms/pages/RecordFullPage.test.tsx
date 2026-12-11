@@ -103,25 +103,27 @@ const rowsResponse: PagedResultOfFormRecordRowResponse = {
 const notFoundBody = { status: 404, code: "Forms.Record.NotFound", detail: "No existe." };
 
 /** La planilla y las dos rutas de B7 con los esquemas del contrato (todavía 501 en el back). */
-function setupHandlers({ onSearch, onNavigation, nav = defaultNav }: {
+function setupHandlers({ onSearch, onNavigation, nav = defaultNav, scope = "records" }: {
   onSearch?: (body: SearchFormRecordsRequest) => void;
   onNavigation?: (recordId: string, body: FormRecordNavigationRequest) => void;
   nav?: Record<string, FormRecordNavigationResponse>;
+  scope?: "records" | "own-records";
 } = {}) {
+  const path = `/api/organization/forms/${formId}/${scope}`;
   server.use(
-    http.get(`/api/organization/forms/${formId}/records/columns`, () => HttpResponse.json(columnsResponse)),
-    http.post(`/api/organization/forms/${formId}/records/facets`, () => HttpResponse.json({ total: 24, dimensions: [] })),
-    http.post(`/api/organization/forms/${formId}/records/search`, async ({ request }) => {
+    http.get(`${path}/columns`, () => HttpResponse.json(columnsResponse)),
+    http.post(`${path}/facets`, () => HttpResponse.json({ total: 24, dimensions: [] })),
+    http.post(`${path}/search`, async ({ request }) => {
       const body = (await request.json()) as SearchFormRecordsRequest;
       onSearch?.(body);
       const page = body.page ?? 1;
       return HttpResponse.json({ ...rowsResponse, page, hasPrevious: page > 1 });
     }),
-    http.get(`/api/organization/forms/${formId}/records/:recordId`, ({ params }) => {
+    http.get(`${path}/:recordId`, ({ params }) => {
       const found = detailsById[String(params.recordId)];
       return found ? HttpResponse.json(found) : HttpResponse.json(notFoundBody, { status: 404 });
     }),
-    http.post(`/api/organization/forms/${formId}/records/:recordId/navigation`, async ({ params, request }) => {
+    http.post(`${path}/:recordId/navigation`, async ({ params, request }) => {
       const recordId = String(params.recordId);
       onNavigation?.(recordId, (await request.json()) as FormRecordNavigationRequest);
       const found = nav[recordId];
@@ -141,8 +143,8 @@ beforeEach(() => {
 });
 
 describe("La pantalla completa de una respuesta (E15 · F6 · KAN-362)", () => {
-  it("descarga el documento elegido por su identificador y respeta el nombre del servidor", async () => {
-    setupHandlers();
+  it.each(["records", "own-records"] as const)("descarga el documento en el alcance %s y respeta el nombre del servidor", async (scope) => {
+    setupHandlers({ scope });
     const requests: string[] = [];
     const downloads: string[] = [];
     const record = detail({
@@ -152,8 +154,8 @@ describe("La pantalla completa de una respuesta (E15 · F6 · KAN-362)", () => {
       ] } },
     });
     server.use(
-      http.get(`/api/organization/forms/${formId}/records/${rec2}`, () => HttpResponse.json(record)),
-      http.get(`/api/organization/forms/${formId}/records/${rec2}/files/:fileId/content`, ({ request, params }) => {
+      http.get(`/api/organization/forms/${formId}/${scope}/${rec2}`, () => HttpResponse.json(record)),
+      http.get(`/api/organization/forms/${formId}/${scope}/${rec2}/files/:fileId/content`, ({ request, params }) => {
         requests.push(`${String(params.fileId)}${new URL(request.url).search}`);
         return new HttpResponse("pdf", { headers: { "Content-Disposition": "attachment; filename*=UTF-8''remito%20firmado.pdf" } });
       }),
@@ -164,7 +166,8 @@ describe("La pantalla completa de una respuesta (E15 · F6 · KAN-362)", () => {
     const objectUrl = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:record-file");
     const revoke = vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
     try {
-      const { user } = mountForms(reader, fullPath(rec2));
+      const me = scope === "own-records" ? formsMember(["formrecords.create"]) : reader;
+      const { user } = mountForms(me, fullPath(rec2));
       await user.click(await screen.findByRole("button", { name: "Descargar" }));
       expect(requests).toEqual([]);
       await user.click(await screen.findByRole("menuitem", { name: /remito\.pdf/ }));

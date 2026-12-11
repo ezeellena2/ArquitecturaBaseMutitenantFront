@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { useState, type ReactNode } from "react";
+import { useContext, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Navigate, useLocation, useNavigate, useParams } from "react-router";
+import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router";
 import { isNotFoundError } from "@/shared/api/errorMessage";
 import { useFormat } from "@/shared/format/useFormat";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
@@ -21,6 +21,7 @@ import { FormDashboard } from "../components/records/FormDashboard";
 import { FormRecordsSheet } from "../components/records/FormRecordsSheet";
 import { RecordsFilterBar } from "../components/records/RecordsFilterBar";
 import { useFormRecordsData } from "../hooks/useFormRecordsData";
+import { FormRecordScopeContext } from "../hooks/formRecordScope";
 import { useFormRecordViewState } from "../hooks/useFormRecordViewState";
 import { cachedFormSummary, createFormTabs, formTabPath, type FormTabKey } from "../lib/formTabs";
 import {
@@ -31,7 +32,7 @@ import {
 } from "../lib/recordFilterChips";
 import { recordFullHref, recordLinkState, recordScopeKey } from "../lib/recordFilters";
 import { isFileQuestion } from "../lib/values";
-import { canReadFormRecords, canReadForms, formsPath } from "../registration";
+import { canCreateFormRecords, canReadFormRecords, canReadForms, formEntryPath, formsPath } from "../registration";
 
 export function FormRecordsPage({ me }: ModuleContentProps) {
   return <FormRecordsShell me={me} activeTab="records" />;
@@ -50,7 +51,8 @@ interface FormRecordsShellProps {
 /** Otro formulario en la misma ruta arranca de cero: sin las filas del anterior ni la búsqueda que esperaba su turno. */
 function FormRecordsShell(props: FormRecordsShellProps) {
   const { id = "" } = useParams();
-  return <FormRecordsView key={id} {...props} />;
+  const scope = canReadFormRecords(props.me) ? "all" : "own";
+  return <FormRecordScopeContext value={scope}><FormRecordsView key={`${id}:${scope}`} {...props} /></FormRecordScopeContext>;
 }
 
 /**
@@ -67,11 +69,12 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
   const location = useLocation();
   const queryClient = useQueryClient();
 
-  const scopeKey = recordScopeKey(me);
+  const scope = useContext(FormRecordScopeContext);
+  const scopeKey = recordScopeKey(me, scope);
   const view = useFormRecordViewState(scopeKey, id);
   const canExport = me.effectivePermissions.organization.includes("formrecords.export");
   const back = { to: formsPath, label: t("forms:form.backToList") };
-  const cached = cachedFormSummary(queryClient, id);
+  const cached = cachedFormSummary(queryClient, id, scope);
 
   const [filtersMenuOpen, setFiltersMenuOpen] = useState(false);
   const [companyOptionsOpen, setCompanyOptionsOpen] = useState(false);
@@ -149,7 +152,7 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
       columns={columnsQuery.data}
       view={view}
       companyFilter={companyFilter}
-      dimensions={buildRecordFilterDimensions(dynamicColumns, view, t)}
+      dimensions={buildRecordFilterDimensions(dynamicColumns, view, t, scope)}
       facetsMap={facetsMap}
       facetsError={data.facetsQuery.isError}
       chips={chips}
@@ -173,7 +176,8 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
 
   const tabsAccess = {
     canReadForms: canReadForms(me),
-    canReadRecords: canReadFormRecords(me),
+    canReadRecords: true,
+    canReadDashboard: scope === "all",
     hasPublishedVersion: true,
     recordCount: unfilteredTotal,
   };
@@ -221,10 +225,17 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
     ...chips.map((chip) => chip.label),
   ];
   // «Solo las visibles» sigue a «Columnas»: las fijas que se ocultan y las preguntas que se ven (precisión 1).
-  const columnChoices = formRecordColumnChoices(dynamicColumns, t);
+  const columnChoices = formRecordColumnChoices(dynamicColumns, t, scope);
   const exportVisibleKeys = columnChoices.filter((choice) => isColumnVisible(choice, view.columnDiff)).map((choice) => choice.id);
   const rowsBlock = dynamicColumns.find((column) => column.type === "Rows" && !column.retired)
     ?? dynamicColumns.find((column) => column.type === "Rows");
+
+  const columns = columnsQuery.data;
+  const deactivated = "deactivatedAtUtc" in columns && Boolean(columns.deactivatedAtUtc);
+  const canLoad = canCreateFormRecords(me) && !deactivated && "canLoad" in columns && typeof columns.canLoad === "boolean"
+    ? columns.canLoad : undefined;
+  const addLabel = t("forms:records.addResponse");
+  const addHref = formEntryPath(id);
 
   const recordsContent = (
     <FormRecordsSheet
@@ -262,8 +273,10 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
       status={bandStatus}
       phoneSubtitle={phoneSummary(isTrulyEmptyForm, filteredTotal)}
       phoneBody="flush"
-      actions={
-        !phone && canExport ? (
+      fab={phone && canLoad === true ? { label: addLabel, to: addHref } : undefined}
+      actions={(!phone && (canExport || canLoad === true)) || canLoad === false ? (
+        <>
+          {!phone && canExport ? (
           <Button
             type="button"
             variant="outline"
@@ -272,8 +285,11 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
           >
             {t("forms:records.export.button")}
           </Button>
-        ) : undefined
-      }
+          ) : null}
+          {!phone && canLoad === true ? <Button asChild><Link to={addHref}>{addLabel}</Link></Button> : null}
+          {canLoad === false ? <Button disabledReason={t("forms:forms.reasons.entryOnlyCustomers")}>{addLabel}</Button> : null}
+        </>
+      ) : undefined}
       moreActions={
         phone && canExport
           ? {

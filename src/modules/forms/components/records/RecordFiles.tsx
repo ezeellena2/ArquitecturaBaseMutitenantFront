@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useFormat } from "@/shared/format/useFormat";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
@@ -13,8 +13,9 @@ import { FileSizeText } from "@/shared/ui/format/FileSizeText";
 import { ChevronDownIcon } from "@/shared/ui/icons";
 import { PhotoViewer } from "@/shared/ui/PhotoViewer";
 import { toastError } from "@/shared/ui/sonner";
-import { fetchFormRecordFile, formRecordsByFormQueryRoot } from "../../api/records";
+import { fetchFormRecordFile, formRecordsByFormQueryRoot, type FormRecordScope } from "../../api/records";
 import type { FormRecordFile } from "../../api/types";
+import { FormRecordScopeContext } from "../../hooks/formRecordScope";
 import { recordFileCount } from "../../lib/values";
 
 export interface RecordFileLocation {
@@ -24,11 +25,11 @@ export interface RecordFileLocation {
   readonly submittedAtUtc: string;
 }
 
-function recordFileSource(location: RecordFileLocation, fileId: string, variant: "content" | "thumbnail"): PrivateFileSource {
+function recordFileSource(location: RecordFileLocation, fileId: string, variant: "content" | "thumbnail", scope: FormRecordScope): PrivateFileSource {
   const { scopeKey, formId, recordId } = location;
   return {
-    queryKey: [...formRecordsByFormQueryRoot(formId), "file", scopeKey, recordId, fileId, variant],
-    load: (signal) => fetchFormRecordFile(formId, recordId, fileId, variant, signal),
+    queryKey: [...formRecordsByFormQueryRoot(formId, scope), "file", scopeKey, recordId, fileId, variant],
+    load: (signal) => fetchFormRecordFile(formId, recordId, fileId, variant, signal, scope),
   };
 }
 
@@ -38,6 +39,7 @@ export function RecordPhotos({ location, files, compact = false }: {
   readonly compact?: boolean;
 }) {
   const { t } = useTranslation("forms");
+  const scope = useContext(FormRecordScopeContext);
   const format = useFormat();
   const [opened, setOpened] = useState<{ id: string; trigger: HTMLElement } | null>(null);
   const photos = files.filter((file) => file.kind === "Image").map((file) => ({
@@ -45,8 +47,8 @@ export function RecordPhotos({ location, files, compact = false }: {
     name: file.name,
     size: file.size,
     takenAtUtc: location.submittedAtUtc,
-    content: recordFileSource(location, file.id, "content"),
-    thumbnail: file.hasThumbnail ? recordFileSource(location, file.id, "thumbnail") : undefined,
+    content: recordFileSource(location, file.id, "content", scope),
+    thumbnail: file.hasThumbnail ? recordFileSource(location, file.id, "thumbnail", scope) : undefined,
   }));
 
   return (
@@ -72,11 +74,12 @@ export function RecordDocuments({ location, files }: {
   readonly location: RecordFileLocation;
   readonly files: readonly FormRecordFile[];
 }) {
+  const scope = useContext(FormRecordScopeContext);
   return (
     <ul className="flex min-w-0 flex-col gap-1 [&_button]:min-w-0 [&_button]:p-0 [&_button]:whitespace-normal [&_button]:[overflow-wrap:anywhere] [&_button]:text-start">
       {files.map((file) => (
         <li key={file.id} className="flex min-w-0 flex-wrap items-baseline gap-x-2">
-          <FileDownloadLink source={recordFileSource(location, file.id, "content")} fileName={file.name}>{file.name}</FileDownloadLink>
+          <FileDownloadLink source={recordFileSource(location, file.id, "content", scope)} fileName={file.name}>{file.name}</FileDownloadLink>
           <FileSizeText value={file.size} className="shrink-0 whitespace-nowrap text-[var(--t2)]" />
         </li>
       ))}
@@ -88,9 +91,10 @@ export function RecordDownloadMenu({ location, files }: {
   readonly location: RecordFileLocation;
   readonly files: readonly FormRecordFile[];
 }) {
+  const scope = useContext(FormRecordScopeContext);
   const { t } = useTranslation(["forms", "common", "errors"]);
   const download = useBlobDownload(async (file: FormRecordFile, signal) => {
-    const response = await fetchFormRecordFile(location.formId, location.recordId, file.id, "content", signal);
+    const response = await fetchFormRecordFile(location.formId, location.recordId, file.id, "content", signal, scope);
     return {
       blob: await response.blob(),
       fileName: contentDispositionFileName(response.headers.get("content-disposition"), file.name),

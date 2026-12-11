@@ -1,6 +1,6 @@
 import { useQuery, type UseQueryResult } from "@tanstack/react-query";
 import type { TFunction } from "i18next";
-import { Ban, Copy, Eye, Pencil, Plus, RotateCcw, Trash2 } from "lucide-react";
+import { Ban, Copy, Eye, FilePlus2, Pencil, Plus, RotateCcw, Trash2 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router";
@@ -17,6 +17,7 @@ import { Page, SublineSeparator } from "@/shared/ui/Page";
 import { Pagination, type PaginationProps } from "@/shared/ui/Pagination";
 import { RowActions, type RowAction } from "@/shared/ui/RowActions";
 import { Surface } from "@/shared/ui/Surface";
+import { fetchFormEntries, formEntriesQueryKey } from "../api/entry";
 import {
   fetchFormFilterCounts,
   fetchForms,
@@ -27,11 +28,13 @@ import {
   type FormsOverviewQuery,
   type FormsQuery,
 } from "../api/forms";
-import type { FormOverviewResponse, FormSummaryResponse } from "../api/types";
+import type { FormEntryListItem, FormEntryListQuery, FormOverviewResponse, FormSummaryResponse } from "../api/types";
 import {
   createFormColumns,
   createFormOverviewColumns,
+  createOwnEntryColumns,
   formOverviewPhoneRow,
+  formOwnEntryPhoneRow,
   formPath,
   formPhoneRow,
   formReactivatePath,
@@ -39,7 +42,7 @@ import {
 import { CopyFormDialog } from "../components/CopyFormDialog";
 import { DeactivateFormDialog, RemoveFormDialog, RemoveFormProposalDialog } from "../components/LifecycleDialogs";
 import { isFormActivePublished, isFormDeactivated, openPublicationReason, removeDisabledReason } from "../lib/formLifecycle";
-import { canReadFormRecords, canReadForms, formsPath } from "../registration";
+import { canCreateFormRecords, canReadFormRecords, canReadForms, formEntryPath, formsPath } from "../registration";
 
 const formFilterKeys = ["status"] as const;
 const overviewFilterKeys = ["status"] as const;
@@ -51,14 +54,18 @@ const deactivatedValue = "Deactivated";
 const allValue = "all";
 const newFormPath = `${formsPath}/nuevo`;
 
-const formsOnlySortFields = new Set(["name", "questionCount", "status", "updatedAtUtc"]);
+const formsOnlySortFields = new Set(["name", "questionCount", "status", "appOnly", "updatedAtUtc"]);
 const formsWithRecordsSortFields = new Set([
   "name",
   "status",
+  "appOnly",
   "recordCount",
   "lastRecordNumber",
   "lastRecordAtUtc",
 ]);
+const ownSorts: readonly NonNullable<FormEntryListQuery["sort"]>[] = [
+  "name", "-name", "ownCount", "-ownCount", "lastOwnNumber", "-lastOwnNumber", "lastOwnAtUtc", "-lastOwnAtUtc",
+];
 const validOverviewSortFields = new Set([
   "name",
   "recordCount",
@@ -70,6 +77,25 @@ function normalizeSort(sort: string | undefined, allowedFields: ReadonlySet<stri
   if (!sort) return "name";
   const field = sort.startsWith("-") ? sort.slice(1) : sort;
   return allowedFields.has(field) ? sort : "name";
+}
+
+function entryAction(
+  form: Pick<FormEntryListItem, "id"> & Partial<Pick<FormEntryListItem, "canLoad" | "deactivatedAtUtc">>,
+  t: TFunction,
+  navigate: (to: string) => void,
+): RowAction | undefined {
+  if (form.canLoad === undefined || form.deactivatedAtUtc) return undefined;
+  const label = t("forms:forms.actions.entry");
+  return { label, accessibleName: label, icon: FilePlus2, onSelect: () => navigate(formEntryPath(form.id)),
+    disabledReason: form.canLoad ? undefined : t("forms:forms.reasons.entryOnlyCustomers") };
+}
+
+function entryPhoneButton(form: { id: string; name: string }, action: RowAction | undefined, t: TFunction): ReactNode {
+  if (!action) return undefined;
+  const name = t("forms:forms.actions.entryForm", { name: form.name });
+  return action.disabledReason
+    ? <Button type="button" variant="outline" aria-label={name} disabledReason={action.disabledReason}>{action.label}</Button>
+    : <Button variant="outline" asChild><Link to={formEntryPath(form.id)} aria-label={name}>{action.label}</Link></Button>;
 }
 
 /** Lo elegido en el ⋮ de una fila que se abre sobre la lista (M-FRM-Formularios-17: «Copiar», «Dar de baja» y «Borrar»). */
@@ -247,6 +273,7 @@ function FormsDefinitionsView({ me }: ModuleContentProps) {
   const canDesign = me.effectivePermissions.organization.includes("forms.manage");
   const canPublish = me.effectivePermissions.organization.includes("forms.publish");
   const canReadRecords = canReadFormRecords(me);
+  const canCreate = canCreateFormRecords(me);
   const [listAction, setListAction] = useState<FormListAction | null>(null);
   const allowedSortFields = canReadRecords ? formsWithRecordsSortFields : formsOnlySortFields;
 
@@ -269,24 +296,29 @@ function FormsDefinitionsView({ me }: ModuleContentProps) {
     meta: { silent: true },
   });
 
-  const rowActions = (form: FormSummaryResponse) => (
+  const entryOf = (form: FormSummaryResponse) => canCreate && isFormActivePublished(form)
+    ? entryAction(form, t, navigate) : undefined;
+  const rowActions = (form: FormSummaryResponse, phone = false) => {
+    const entry = phone ? undefined : entryOf(form);
+    const existing = canDesign || canPublish ? formRowActions(form, {
+      canManage: canDesign, canPublish, t, formatInteger: format.formatInteger, navigate, open: setListAction,
+    }) : [];
+    if (!entry && existing.length === 0) return null;
+    return (
     <RowActions
       label={t("forms:form.moreActions", { name: form.name })}
       title={form.name}
-      actions={formRowActions(form, {
-        canManage: canDesign,
-        canPublish,
-        t,
-        formatInteger: format.formatInteger,
-        navigate: (to) => { void navigate(to); },
-        open: setListAction,
-      })}
+      actions={entry ? [entry, ...existing] : existing}
     />
-  );
+    );
+  };
   // Solo con «Ver formularios» el ⋮ diría solo «Ver», lo mismo que el clic en la fila: no va («Solo lectura» de FRM-Formularios-17).
-  const hasRowActions = canDesign || canPublish;
-  const columns: Column<FormSummaryResponse>[] = createFormColumns(t, { canReadRecords });
-  if (hasRowActions) columns.push({ id: "actions", header: t("forms:forms.columns.actions"), type: "actions", cell: rowActions });
+  const status = forms.data?.items.find((row) => "whatsAppConnected" in row)?.whatsAppConnected;
+  const whatsAppConnected = typeof status === "boolean" ? status : undefined;
+  const columns: Column<FormSummaryResponse>[] = createFormColumns(t, { canReadRecords, whatsAppConnected });
+  if (canDesign || canPublish || forms.data?.items.some(entryOf)) {
+    columns.push({ id: "actions", header: t("forms:forms.columns.actions"), type: "actions", cell: (form) => rowActions(form) });
+  }
   const effectiveSort = normalizeSort(pagination.sort, allowedSortFields);
   const filtered = Boolean(query.status || pagination.search);
   const deactivatedCount = counts.data?.deactivated ?? 0;
@@ -316,7 +348,7 @@ function FormsDefinitionsView({ me }: ModuleContentProps) {
       canDesign={canDesign}
       columns={columns}
       rows={forms.data?.items ?? []}
-      mobileRow={(form) => formPhoneRow(form, t, { canReadRecords, actions: hasRowActions ? rowActions(form) : undefined })}
+      mobileRow={(form) => formPhoneRow(form, t, { canReadRecords, whatsAppConnected, actions: rowActions(form, true), entry: entryPhoneButton(form, entryOf(form), t) })}
       sort={effectiveSort}
       onSortChange={pagination.setSort}
       searchValue={pagination.search ?? ""}
@@ -333,9 +365,11 @@ function FormsDefinitionsView({ me }: ModuleContentProps) {
   </>;
 }
 
-function FormsOverviewView() {
+function FormsOverviewView({ me }: ModuleContentProps) {
   const { t } = useTranslation(["forms", "common"]);
   const format = useFormat();
+  const navigate = useNavigate();
+  const canCreate = canCreateFormRecords(me);
 
   const { filters, pagination, query, result: overview, paginationProps } = usePagedQuery({
     filterKeys: overviewFilterKeys,
@@ -359,7 +393,13 @@ function FormsOverviewView() {
     meta: { silent: true },
   });
 
+  const rows = overview.data?.items ?? [];
   const columns = createFormOverviewColumns(t);
+  const entryOf = (form: FormOverviewResponse) => canCreate ? entryAction(form, t, navigate) : undefined;
+  if (rows.some(entryOf)) columns.push({ id: "actions", header: t("forms:forms.columns.actions"), type: "actions", cell: (form) => {
+    const action = entryOf(form);
+    return action ? <RowActions label={t("forms:form.moreActions", { name: form.name })} title={form.name} actions={[action]} /> : null;
+  } });
   const effectiveSort = normalizeSort(pagination.sort, validOverviewSortFields);
   const filtered = Boolean(query.status || pagination.search);
   const noActive = !filtered && !query.search && !overview.isPlaceholderData && overview.data?.totalCount === 0;
@@ -394,8 +434,8 @@ function FormsOverviewView() {
       summary={summary}
       canDesign={false}
       columns={columns}
-      rows={overview.data?.items ?? []}
-      mobileRow={(form) => formOverviewPhoneRow(form, t)}
+      rows={rows}
+      mobileRow={(form) => formOverviewPhoneRow(form, t, entryPhoneButton(form, entryOf(form), t))}
       sort={effectiveSort}
       onSortChange={pagination.setSort}
       searchValue={pagination.search ?? ""}
@@ -410,6 +450,53 @@ function FormsOverviewView() {
   );
 }
 
+function FormsOwnEntriesView() {
+  const { t } = useTranslation(["forms", "common"]);
+  const format = useFormat();
+  const navigate = useNavigate();
+  const { filters, pagination, query, result, paginationProps } = usePagedQuery({
+    filterKeys: overviewFilterKeys,
+    defaultSort: "name",
+    toQuery: (page, values): FormEntryListQuery => ({
+      ...page,
+      sort: ownSorts.find((sort) => sort === page.sort) ?? "name",
+      status: values.status === "deactivated" ? "deactivated" : undefined,
+    }),
+    queryKey: formEntriesQueryKey,
+    queryFn: fetchFormEntries,
+    meta: { silent: true, blocksView: true },
+  });
+  const rows = result.data?.items ?? [];
+  const columns = createOwnEntryColumns(t);
+  if (rows.some((row) => !row.deactivatedAtUtc)) columns.push({ id: "actions", header: t("forms:forms.columns.actions"), type: "actions", cell: (form) => {
+    const action = entryAction(form, t, navigate);
+    return action ? <RowActions label={t("forms:form.moreActions", { name: form.name })} title={form.name} actions={[action]} /> : null;
+  } });
+  const filtered = Boolean(query.status || pagination.search);
+  const noActive = !filtered && !result.isPlaceholderData && result.data?.totalCount === 0;
+  const deactivatedPage: FormEntryListQuery = { page: 1, pageSize: 10, sort: "name", status: "deactivated" };
+  const deactivated = useQuery({
+    queryKey: formEntriesQueryKey(deactivatedPage), queryFn: ({ signal }) => fetchFormEntries(deactivatedPage, signal),
+    enabled: noActive, meta: { silent: true },
+  });
+  const emptyList = noActive && deactivated.data?.totalCount === 0;
+  const total = result.isPlaceholderData ? undefined : result.data?.totalCount;
+  const summary = total === undefined || query.search || (noActive && deactivated.isPending)
+    ? undefined
+    : query.status === "deactivated" ? t("forms:forms.summaryDeactivated", countOf(format, total))
+      : emptyList ? t("forms:forms.summaryEmpty") : t("forms:forms.summaryActive", countOf(format, total));
+
+  return <FormsListLayout<FormEntryListItem>
+    summary={summary} canDesign={false} columns={columns} rows={rows}
+    mobileRow={(form) => formOwnEntryPhoneRow(form, t, entryPhoneButton(form, entryAction(form, t, navigate), t))}
+    sort={query.sort} onSortChange={pagination.setSort} searchValue={pagination.search ?? ""} onSearchChange={pagination.setSearch}
+    filterItems={[statusFilterOf(t, query.status, (value) => filters.setFilter("status", value), [
+      { value: "deactivated", label: t("forms:forms.filters.deactivated") },
+    ])]}
+    filtered={filtered} emptyList={emptyList} onClear={filters.clear} result={result} paginationProps={paginationProps}
+  />;
+}
+
 /**
  * Listado «Formularios» (tableros FRM-Formularios-17 y M-FRM-Formularios-17, E14 F2, E15 F2 y E17 F2):
  * con `forms.read` lee `GET /api/organization/forms` (+ `filter-counts`), con «Dados de baja» en «Estado» y el ⋮ de cada
@@ -417,5 +504,6 @@ function FormsOverviewView() {
  * nombre abre «Respuestas» (275).
  */
 export function FormsPage({ me }: ModuleContentProps) {
-  return canReadForms(me) ? <FormsDefinitionsView me={me} /> : <FormsOverviewView />;
+  if (canReadForms(me)) return <FormsDefinitionsView me={me} />;
+  return canReadFormRecords(me) ? <FormsOverviewView me={me} /> : <FormsOwnEntriesView />;
 }

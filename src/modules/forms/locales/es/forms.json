@@ -17,11 +17,21 @@
       "name": "Formulario",
       "questionCount": "Preguntas",
       "status": "En WhatsApp",
+      "appOnly": "Dónde se completa",
       "updatedAtUtc": "Último cambio",
       "recordCount": "Respuestas",
       "lastRecordNumber": "Última respuesta",
       "lastRecordAtUtc": "Recibida",
       "actions": "Acciones"
+    },
+    "completion": {
+      "appOnly": "Solo en la app",
+      "appAndWhatsApp": "En la app y por WhatsApp"
+    },
+    "entries": {
+      "count": "Mis cargas",
+      "last": "Mi última carga",
+      "empty": "Todavía no cargaste"
     },
     "filters": {
       "label": "Filtros de formularios",
@@ -34,6 +44,8 @@
       "deactivated": "Dados de baja"
     },
     "actions": {
+      "entry": "Cargar",
+      "entryForm": "Cargar {{name}}",
       "edit": "Editar",
       "view": "Ver",
       "copy": "Copiar",
@@ -42,6 +54,7 @@
       "remove": "Borrar"
     },
     "reasons": {
+      "entryOnlyCustomers": "Es solo para clientes: se responde por WhatsApp.",
       "hasRecords": "Tiene respuestas y no se puede borrar.",
       "openSends": "Tiene envíos abiertos y no se puede borrar.",
       "publishing": "Se está publicando la versión {{n}}."
@@ -103,6 +116,7 @@
     }
   },
   "records": {
+    "addResponse": "Agregar respuesta",
     "bandStatus": "Respuestas · versión {{n}} publicada",
     "loadError": "No pudimos cargar las respuestas.",
     "refreshError": "No pudimos actualizar las respuestas. Siguen las de antes.",

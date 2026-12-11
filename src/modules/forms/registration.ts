@@ -36,6 +36,10 @@ export function canReadFormRecords(me: Pick<MeResponse, "effectivePermissions">)
   return granted.includes("formrecords.read") || granted.includes("formrecords.export");
 }
 
+export function canCreateFormRecords(me: Pick<MeResponse, "effectivePermissions">): boolean {
+  return me.effectivePermissions.organization.includes("formrecords.create");
+}
+
 function businessFormsGuard(predicate: (me: MeResponse) => boolean): ModuleGuard {
   return (me) =>
     me.access !== "business" ? "forbidden"
@@ -60,6 +64,7 @@ export const formsPanel: ModuleNavigationPanel = { labelKey: "forms:nav.manageme
 /** El listado de formularios y adonde vuelve cada ficha. */
 export const formsPath = "/org/formularios";
 const organizationFormSettingsPath = `${formsPath}/configuracion`;
+export const formEntryPath = (id: string) => `${formsPath}/${encodeURIComponent(id)}/cargar`;
 /** La planilla de respuestas de un formulario publicado (E15). */
 export const formRecordsPath = (id: string) => `${formsPath}/${encodeURIComponent(id)}/respuestas`;
 /** La planilla con la vista rápida de una respuesta abierta (E15). */
@@ -90,9 +95,10 @@ const DeactivateFormProposalDialog = lazy(() =>
   import("./components/LifecycleDialogs").then((module) => ({ default: module.DeactivateFormProposalDialog })),
 );
 
-const readFormsOrRecords = businessFormsGuard((me) => canReadForms(me) || canReadFormRecords(me));
+const readFormsOrRecords = businessFormsGuard((me) => canReadForms(me) || canReadFormRecords(me) || canCreateFormRecords(me));
 const readForms = formsGuard("forms.read");
 const readFormRecords = formsGuard("formrecords.read");
+const readAnyFormRecords = businessFormsGuard((me) => canReadFormRecords(me) || canCreateFormRecords(me));
 const readCatalogs = formsGuard("formcatalogs.read");
 const catalogPath = (id: string) => `${catalogsPath}/${encodeURIComponent(id)}`;
 /** La ficha de una persona, en Usuarios, donde está la pestaña «Datos»; sin destino, la lista. */
@@ -206,8 +212,8 @@ export const formsRegistration: ModuleRegistration = {
     // «Nuevo formulario» abre el alta, cuyo POST pide «Diseñar formularios» (`forms.manage`), igual que «Nuevo catálogo» y «Nuevo rol».
     { access: "business", path: `${formsPath}/nuevo`, guard: formsGuard("forms.manage"), Page: FormPage },
     { access: "business", path: `${formsPath}/:id`, guard: readForms, Page: FormPage },
-    { access: "business", path: `${formsPath}/:id/respuestas`, guard: readFormRecords, Page: FormRecordsPage },
-    { access: "business", path: `${formsPath}/:id/respuestas/:recordId/completa`, guard: readFormRecords, Page: FormRecordFullPage },
+    { access: "business", path: `${formsPath}/:id/respuestas`, guard: readAnyFormRecords, Page: FormRecordsPage },
+    { access: "business", path: `${formsPath}/:id/respuestas/:recordId/completa`, guard: readAnyFormRecords, Page: FormRecordFullPage },
     { access: "business", path: `${formsPath}/:id/tablero`, guard: readFormRecords, Page: FormDashboardPage },
     {
       access: "business",

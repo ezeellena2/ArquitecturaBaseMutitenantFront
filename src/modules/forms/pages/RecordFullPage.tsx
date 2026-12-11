@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { apiErrorMessage, isNotFoundError } from "@/shared/api/errorMessage";
@@ -18,6 +18,7 @@ import { RecordForm, RecordLoadingBars } from "../components/records/RecordForm"
 import { RecordDownloadMenu } from "../components/records/RecordFiles";
 import { RecordNavButtons, RecordNavError } from "../components/records/RecordNavigation";
 import { clearFormRecordState, rememberRecordReturn, useFormRecordViewState } from "../hooks/useFormRecordViewState";
+import { FormRecordScopeContext } from "../hooks/formRecordScope";
 import { useRecordReading } from "../hooks/useRecordReading";
 import { cachedFormSummary } from "../lib/formTabs";
 import {
@@ -30,13 +31,15 @@ import {
   toApiRecordSort,
 } from "../lib/recordFilters";
 import { recordAnsweredLine, recordConversationHref } from "../lib/recordForm";
+import { canReadFormRecords } from "../registration";
 
 const emptyColumns: readonly FormRecordColumnResponse[] = [];
 
 /** Otro formulario en la misma ruta arranca de cero, como la planilla. */
 export function RecordFullPage({ me }: ModuleContentProps) {
   const { id = "" } = useParams();
-  return <RecordFullView key={id} me={me} formId={id} />;
+  const scope = canReadFormRecords(me) ? "all" : "own";
+  return <FormRecordScopeContext value={scope}><RecordFullView key={`${id}:${scope}`} me={me} formId={id} /></FormRecordScopeContext>;
 }
 
 /**
@@ -58,15 +61,16 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   const navigate = useNavigate();
   const location = useLocation();
   const queryClient = useQueryClient();
-  const scopeKey = recordScopeKey(me);
+  const scope = useContext(FormRecordScopeContext);
+  const scopeKey = recordScopeKey(me, scope);
   const view = useFormRecordViewState(scopeKey, formId);
   const linkState = readRecordLinkState(location.state);
   const [directEntry] = useState(!linkState.fromRecords);
 
   // Las columnas traducen el orden de la dirección (`field:<id>`) al del contrato y dan el nombre del formulario.
   const columnsQuery = useQuery({
-    queryKey: formRecordColumnsQueryKey(formId),
-    queryFn: ({ signal }) => fetchFormRecordColumns(formId, signal),
+    queryKey: formRecordColumnsQueryKey(formId, scope),
+    queryFn: ({ signal }) => fetchFormRecordColumns(formId, signal, scope),
     enabled: Boolean(formId),
     meta: { silent: true, blocksView: true },
   });
@@ -99,7 +103,7 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
     if (detail && position !== undefined) rememberRecordReturn(scopeKey, formId, detail.id, position);
   }, [scopeKey, formId, detail, position]);
 
-  const formName = columnsQuery.data?.formName ?? cachedFormSummary(queryClient, formId).name;
+  const formName = columnsQuery.data?.formName ?? cachedFormSummary(queryClient, formId, scope).name;
   const forbidden = reading.forbidden;
   useBreadcrumbLeaf(forbidden ? undefined : formName);
 

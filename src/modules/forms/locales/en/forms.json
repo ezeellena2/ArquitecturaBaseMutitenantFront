@@ -17,11 +17,21 @@
       "name": "Form",
       "questionCount": "Questions",
       "status": "On WhatsApp",
+      "appOnly": "Where it's completed",
       "updatedAtUtc": "Last change",
       "recordCount": "Responses",
       "lastRecordNumber": "Last response",
       "lastRecordAtUtc": "Received",
       "actions": "Actions"
+    },
+    "completion": {
+      "appOnly": "Only in the app",
+      "appAndWhatsApp": "In the app and on WhatsApp"
+    },
+    "entries": {
+      "count": "My submissions",
+      "last": "My last submission",
+      "empty": "You haven't submitted a response yet"
     },
     "filters": {
       "label": "Form filters",
@@ -34,6 +44,8 @@
       "deactivated": "Deactivated"
     },
     "actions": {
+      "entry": "Fill in",
+      "entryForm": "Fill in {{name}}",
       "edit": "Edit",
       "view": "View",
       "copy": "Copy",
@@ -42,6 +54,7 @@
       "remove": "Delete"
     },
     "reasons": {
+      "entryOnlyCustomers": "It's for customers only: responses are sent on WhatsApp.",
       "hasRecords": "It has responses and can't be deleted.",
       "openSends": "It has open sends and can't be deleted.",
       "publishing": "Version {{n}} is being published."
@@ -103,6 +116,7 @@
     }
   },
   "records": {
+    "addResponse": "Add response",
     "bandStatus": "Responses · version {{n}} published",
     "loadError": "We couldn't load the responses.",
     "refreshError": "We couldn't refresh the responses. Showing the previous ones.",

@@ -11,8 +11,10 @@ import { DocumentIcon } from "@/shared/ui/icons";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { NumberText } from "@/shared/ui/format/NumberText";
 import type { SortableColumn } from "@/shared/ui/tableSort";
+import type { FormRecordScope } from "./api/records";
 import type {
   FormCatalogRow,
+  FormEntryListItem,
   FormLastRecordSummaryResponse,
   FormOverviewResponse,
   FormRecordColumnResponse,
@@ -110,7 +112,7 @@ function createRecordSummaryColumns<TRow extends { id: string; recordCount?: num
 /// Columnas del listado «Formularios» (FRM-Formularios y FRM-Formularios-15): todas ordenan en el servidor (264).
 export function createFormColumns(
   t: TFunction,
-  { canReadRecords = false }: { canReadRecords?: boolean } = {},
+  { canReadRecords = false, whatsAppConnected }: { canReadRecords?: boolean; whatsAppConnected?: boolean } = {},
 ): Column<FormSummaryResponse>[] {
   const nameColumn: Column<FormSummaryResponse> = {
     id: "name",
@@ -123,17 +125,19 @@ export function createFormColumns(
   };
   const statusColumn: Column<FormSummaryResponse> = {
     id: "status",
-    header: t("forms:forms.columns.status"),
+    header: t(whatsAppConnected ? "forms:forms.filters.status" : "forms:forms.columns.status"),
     type: "custom",
     sortable: true,
     sortAs: "status",
     cell: (form) => <FormWhatsAppStatus form={form} />,
   };
+  const channelColumns: Column<FormSummaryResponse>[] = whatsAppConnected === false ? [] : [statusColumn];
+  if (whatsAppConnected) channelColumns.push(formCompletionColumn(t));
 
   if (canReadRecords) {
     return [
       nameColumn,
-      statusColumn,
+      ...channelColumns,
       ...createRecordSummaryColumns<FormSummaryResponse>(t, (form) => form.activeVersionNumber !== null),
     ];
   }
@@ -148,7 +152,7 @@ export function createFormColumns(
       className: "w-28",
       value: (form) => form.questionCount,
     },
-    statusColumn,
+    ...channelColumns,
     {
       id: "updatedAtUtc",
       header: t("forms:forms.columns.updatedAtUtc"),
@@ -157,6 +161,19 @@ export function createFormColumns(
       value: (form) => form.updatedAtUtc,
     },
   ];
+}
+
+function formCompletionLabel(t: TFunction, appOnly: boolean | undefined) {
+  return t(appOnly ? "forms:forms.completion.appOnly" : "forms:forms.completion.appAndWhatsApp");
+}
+
+function formCompletionColumn<Row extends { appOnly?: boolean }>(t: TFunction): Column<Row> {
+  return { id: "appOnly", header: t("forms:forms.columns.appOnly"), type: "custom", sortable: true,
+    cell: (form) => formCompletionLabel(t, form.appOnly) };
+}
+
+function formCompletionField(t: TFunction, appOnly: boolean | undefined): ListCardField {
+  return { label: t("forms:forms.columns.appOnly"), value: formCompletionLabel(t, appOnly) };
 }
 
 /// «Última respuesta» de la tarjeta del teléfono (M-FRM-Formularios-17 y sus tableros siguientes): el número, como texto,
@@ -187,8 +204,14 @@ export function createFormOverviewColumns(t: TFunction): Column<FormOverviewResp
 export function formPhoneRow(
   form: FormSummaryResponse,
   t: TFunction,
-  { canReadRecords = false, actions }: { canReadRecords?: boolean; actions?: ReactNode } = {},
+  { canReadRecords = false, actions, entry, whatsAppConnected }: {
+    canReadRecords?: boolean; actions?: ReactNode; entry?: ReactNode; whatsAppConnected?: boolean;
+  } = {},
 ): ReactNode {
+  const channelFields: ListCardField[] = whatsAppConnected === false ? [] : [
+    { label: t(whatsAppConnected ? "forms:forms.filters.status" : "forms:forms.columns.status"), value: <FormWhatsAppStatus form={form} /> },
+  ];
+  if (whatsAppConnected) channelFields.push(formCompletionField(t, form.appOnly));
   if (canReadRecords) {
     const count = form.recordCount ?? 0;
     const hasPlanilla = form.activeVersionNumber !== null;
@@ -212,34 +235,63 @@ export function formPhoneRow(
             ),
           },
           lastRecordPhoneField(t, form.lastRecord),
-          { label: t("forms:forms.columns.status"), value: <FormWhatsAppStatus form={form} /> },
+          ...channelFields,
         ]}
         trailing={actions}
+        footer={entry}
       />
     );
   }
 
-  return <ListCard key={form.id} to={formPath(form.id)} title={form.name} trailing={actions} fields={[
+  return <ListCard key={form.id} to={formPath(form.id)} title={form.name} trailing={actions} footer={entry} fields={[
     { label: t("forms:forms.columns.questionCount"), value: <NumberText value={form.questionCount} /> },
     { label: t("forms:forms.columns.updatedAtUtc"), value: <DateText value={form.updatedAtUtc} kind="dateTime" /> },
-    { label: t("forms:forms.columns.status"), value: <FormWhatsAppStatus form={form} /> },
+    ...channelFields,
   ]} />;
 }
 
 /// M-FRM-Formularios-17 para quien solo tiene `formrecords.read` (263 y 275): la tarjeta abre «Respuestas», con Respuestas y
 /// Última respuesta.
-export function formOverviewPhoneRow(form: FormOverviewResponse, t: TFunction): ReactNode {
+export function formOverviewPhoneRow(form: FormOverviewResponse, t: TFunction, entry?: ReactNode): ReactNode {
   return (
     <ListCard
       key={form.id}
       to={formRecordsPath(form.id)}
       title={form.name}
+      footer={entry}
       fields={[
         { label: t("forms:forms.columns.recordCount"), value: <NumberText value={form.recordCount} /> },
         lastRecordPhoneField(t, form.lastRecord),
       ]}
     />
   );
+}
+
+function lastOwnEntryLink(form: FormEntryListItem, t: TFunction): ReactNode {
+  return form.lastOwn ? (
+    <Link className="relative z-10 font-mono text-[0.78125rem] text-[var(--t1)] hover:underline"
+      to={formRecordQuickViewPath(form.id, form.lastOwn.id)}>{form.lastOwn.displayNumber}</Link>
+  ) : <span className="text-[var(--t3)]">{t("forms:forms.entries.empty")}</span>;
+}
+
+export function createOwnEntryColumns(t: TFunction): Column<FormEntryListItem>[] {
+  return [
+    { id: "name", header: t("forms:forms.columns.name"), type: "custom", mobile: "primary", sortable: true,
+      cell: (form) => <Link className="font-medium text-[var(--t1)] hover:underline" to={formRecordsPath(form.id)}>{form.name}</Link> },
+    { id: "ownCount", header: t("forms:forms.entries.count"), type: "integer", sortable: true, value: (form) => form.ownCount },
+    { id: "lastOwnNumber", header: t("forms:forms.entries.last"), type: "custom", sortAs: "number", sortable: true,
+      cell: (form) => lastOwnEntryLink(form, t) },
+    { id: "lastOwnAtUtc", header: t("forms:forms.columns.lastRecordAtUtc"), type: "dateTime", sortable: true,
+      value: (form) => form.lastOwn?.submittedAtUtc ?? null },
+  ];
+}
+
+export function formOwnEntryPhoneRow(form: FormEntryListItem, t: TFunction, entry?: ReactNode): ReactNode {
+  return <ListCard key={form.id} to={formRecordsPath(form.id)} title={form.name} footer={entry} fields={[
+    { label: t("forms:forms.entries.count"), value: <NumberText value={form.ownCount} /> },
+    { label: t("forms:forms.entries.last"), value: lastOwnEntryLink(form, t) },
+    { label: t("forms:forms.columns.lastRecordAtUtc"), value: <DateText value={form.lastOwn?.submittedAtUtc ?? null} kind="dateTime" /> },
+  ]} />;
 }
 
 /// Las columnas del listado (FRM-Catalogos-14, E14 F7): todas ordenan en el back (264); «Lo usan» ordena cuando quien mira tiene `forms.read`.
@@ -287,12 +339,12 @@ function recordColumnVisibleByDefault(col: FormRecordColumnResponse): boolean {
 
 /** «Columnas» de la planilla de respuestas (precisión 1): N° no se oculta; se ocultan las fijas Recibida, Cargó, Canal y
  * Empresas, y cada pregunta, con las retiradas y las subcolumnas de los filtros ocultas por defecto. */
-export function formRecordColumnChoices(columns: readonly FormRecordColumnResponse[], t: TFunction): ColumnChoice[] {
+export function formRecordColumnChoices(columns: readonly FormRecordColumnResponse[], t: TFunction, scope?: FormRecordScope): ColumnChoice[] {
   return [
     { id: "submittedAtUtc", label: t("forms:records.columns.submittedAtUtc") },
-    { id: "respondent", label: t("forms:records.columns.respondent") },
+    ...(scope === "own" ? [] : [{ id: "respondent", label: t("forms:records.columns.respondent") }]),
     { id: "channel", label: t("forms:records.columns.channel") },
-    { id: "companies", label: t("forms:records.columns.companies") },
+    { id: "companies", label: t(scope === "own" ? "forms:records.filters.company" : "forms:records.columns.companies") },
     ...columns.map((col) => ({ id: col.key, label: columnHeaderLabel(col), defaultVisible: recordColumnVisibleByDefault(col) })),
   ];
 }
@@ -310,6 +362,7 @@ export function visibleRecordQuestionColumns(columns: readonly FormRecordColumnR
 export function createFormRecordColumns(input: {
   readonly formId: string;
   readonly scopeKey: string;
+  readonly scope?: FormRecordScope;
   readonly currentSearch: string;
   readonly columns: readonly FormRecordColumnResponse[];
   readonly columnDiff: readonly string[];
@@ -317,7 +370,7 @@ export function createFormRecordColumns(input: {
   readonly format: FormatState;
   readonly t: TFunction;
 }): Column<FormRecordRowResponse>[] {
-  const { formId, scopeKey, currentSearch, columns, columnDiff, hasCustomerOnPage, format, t } = input;
+  const { formId, scopeKey, scope, currentSearch, columns, columnDiff, hasCustomerOnPage, format, t } = input;
   const isFixedVisible = (key: string) => isColumnVisible({ id: key, defaultVisible: true }, columnDiff);
   return [
     {
@@ -349,7 +402,7 @@ export function createFormRecordColumns(input: {
           value: (row: FormRecordRowResponse) => row.submittedAtUtc,
         }]
       : []),
-    ...(isFixedVisible("respondent")
+    ...(scope !== "own" && isFixedVisible("respondent")
       ? [{
           id: "respondent",
           header: t("forms:records.columns.respondent"),
@@ -358,7 +411,7 @@ export function createFormRecordColumns(input: {
           cell: (row: FormRecordRowResponse) => formatRespondentCell(row.respondent, t),
         }]
       : []),
-    ...(hasCustomerOnPage
+    ...(scope !== "own" && hasCustomerOnPage
       ? [{
           id: "respondentKind",
           header: t("forms:records.columns.respondentKind"),
@@ -382,7 +435,7 @@ export function createFormRecordColumns(input: {
     ...(isFixedVisible("companies")
       ? [{
           id: "companies",
-          header: t("forms:records.columns.companies"),
+          header: t(scope === "own" ? "forms:records.filters.company" : "forms:records.columns.companies"),
           type: "custom" as const,
           minWidth: "9.5rem",
           cell: (row: FormRecordRowResponse) => formatCompaniesCell(row.companies),
@@ -446,18 +499,19 @@ export function formRecordSortColumns(input: {
  */
 export function formRecordPhoneRow(row: FormRecordRowResponse, input: {
   readonly formId: string;
+  readonly scope?: FormRecordScope;
   readonly currentSearch: string;
   readonly questions: readonly FormRecordColumnResponse[];
   readonly format: FormatState;
   readonly t: TFunction;
 }): ReactNode {
-  const { formId, currentSearch, questions, format, t } = input;
+  const { formId, scope, currentSearch, questions, format, t } = input;
   const fields: ListCardField[] = [
     { label: t("forms:records.columns.submittedAtUtc"), value: <DateText value={row.submittedAtUtc} kind="dateTime" /> },
-    { label: t("forms:records.columns.respondent"), value: formatRespondentCell(row.respondent, t) },
-    row.respondent.kind === "Contact"
+    ...(scope === "own" ? [] : [{ label: t("forms:records.columns.respondent"), value: formatRespondentCell(row.respondent, t) }]),
+    row.respondent.kind === "Contact" && scope !== "own"
       ? { label: t("forms:records.columns.respondentKind"), value: formatCustomerCell("Contact") }
-      : { label: t("forms:records.columns.companies"), value: formatCompaniesCell(row.companies) },
+      : { label: t(scope === "own" ? "forms:records.filters.company" : "forms:records.columns.companies"), value: formatCompaniesCell(row.companies) },
     ...questions.map((column) => ({ label: columnHeaderLabel(column), value: formatRecordCell(row, column, format, t) })),
   ];
   return (

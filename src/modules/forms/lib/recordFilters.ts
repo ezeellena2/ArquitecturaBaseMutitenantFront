@@ -1,6 +1,7 @@
 import type { TFunction } from "i18next";
 import { validationConstraints } from "@/shared/api/generated/validation";
 import type { MeResponse } from "@/shared/api/types";
+import type { FormRecordScope } from "../api/records";
 import type {
   FormQuestionType,
   FormRecordColumnResponse,
@@ -43,9 +44,9 @@ const filterableQuestionTypes = new Set<FormQuestionType>([
 ]);
 
 /** Ámbito de aislamiento en memoria: cuenta + organización activa (CAZADORES aislamiento). */
-export function recordScopeKey(me: Pick<MeResponse, "id" | "activeTenantId"> | null | undefined): string {
+export function recordScopeKey(me: Pick<MeResponse, "id" | "activeTenantId"> | null | undefined, scope?: FormRecordScope): string {
   if (!me) return "anonymous";
-  return `${me.id}:${me.activeTenantId ?? ""}`;
+  return `${me.id}:${me.activeTenantId ?? ""}${scope === "own" ? ":own" : ""}`;
 }
 
 /** Arma el enlace de vista rápida (`?respuesta=<recordId>`) conservando solo los parámetros públicos permitidos. */

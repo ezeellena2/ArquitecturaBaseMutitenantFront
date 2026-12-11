@@ -159,6 +159,24 @@ beforeEach(() => {
 });
 
 describe("FormRecordsPage (E15 · F3)", () => {
+  it("quien solo carga lee columnas, facetas y planilla propias sin Cargó, exportación ni tablero", async () => {
+    const own = `/api/organization/forms/${formId}/own-records`;
+    const ownRows = { ...makeRows(false), totalCount: 2, totalPages: 1, hasNext: false };
+    server.use(
+      http.get(`${own}/columns`, () => HttpResponse.json({ ...columnsResponse, canLoad: true })),
+      http.post(`${own}/facets`, () => HttpResponse.json({ total: 2, dimensions: [] })),
+      http.post(`${own}/search`, () => HttpResponse.json(ownRows)),
+    );
+    const { user } = mountForms(formsMember(["formrecords.create"]), `/org/formularios/${formId}/respuestas`);
+    expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
+    expect(screen.getByRole("columnheader", { name: "Empresa" })).toBeInTheDocument();
+    expect(screen.queryByRole("columnheader", { name: "Cargó" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("tab", { name: "Tablero" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Exportar a Excel" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Agregar respuesta" })).toHaveAttribute("href", `/org/formularios/${formId}/cargar`);
+    await user.click(screen.getByRole("button", { name: "Filtros" }));
+    expect(screen.queryByRole("tab", { name: "Cargó" })).not.toBeInTheDocument();
+  });
   it.each([false, true])("distingue el bloque, sus estados y un cálculo ordenable con modo teléfono %s", async (phone) => {
     const restore = phone ? asPhone() : () => undefined;
     const blockId = "00000000-0000-4000-8000-000000000107";

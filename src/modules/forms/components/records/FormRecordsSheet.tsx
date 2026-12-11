@@ -1,4 +1,4 @@
-import { useCallback, useEffect, type ReactNode } from "react";
+import { useCallback, useContext, useEffect, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
@@ -12,6 +12,7 @@ import type { FilterBarSort } from "@/shared/ui/FilterBar";
 import { Pagination, type PaginationProps } from "@/shared/ui/Pagination";
 import { Surface } from "@/shared/ui/Surface";
 import { createFormRecordColumns, formRecordPhoneRow, formRecordSortColumns, visibleRecordQuestionColumns } from "../../columns";
+import { FormRecordScopeContext } from "../../hooks/formRecordScope";
 import type { FormRecordsData } from "../../hooks/useFormRecordsData";
 import type { FormRecordViewState } from "../../hooks/useFormRecordViewState";
 import { isFileQuestion } from "../../lib/values";
@@ -43,6 +44,7 @@ export function FormRecordsSheet({ formId, scopeKey, view, data, columnChoices, 
   const format = useFormat();
   const { phone } = useAppChrome();
   const location = useLocation();
+  const scope = useContext(FormRecordScopeContext);
   const { searchQuery, settledPage, previousPage, dynamicColumns, apiSort } = data;
   const shownPage = searchQuery.data ?? previousPage;
   const rows = shownPage?.items ?? [];
@@ -61,6 +63,7 @@ export function FormRecordsSheet({ formId, scopeKey, view, data, columnChoices, 
   const tableColumns = createFormRecordColumns({
     formId,
     scopeKey,
+    scope,
     currentSearch: location.search,
     columns: dynamicColumns,
     columnDiff: view.columnDiff,
@@ -116,7 +119,7 @@ export function FormRecordsSheet({ formId, scopeKey, view, data, columnChoices, 
       <Surface className="overflow-hidden" phoneFlush>
         <DataTable
           columns={tableColumns}
-          mobileRow={(row) => formRecordPhoneRow(row, { formId, currentSearch: location.search, questions: phoneQuestions, format, t })}
+          mobileRow={(row) => formRecordPhoneRow(row, { formId, scope, currentSearch: location.search, questions: phoneQuestions, format, t })}
           rows={rows}
           rowKey={(row) => row.id}
           openRowKey={view.quickViewRecordId}

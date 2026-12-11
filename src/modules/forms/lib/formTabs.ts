@@ -3,14 +3,16 @@ import type { TFunction } from "i18next";
 import { createElement, type ReactNode } from "react";
 import { NumberText } from "@/shared/ui/format/NumberText";
 import type { PageTab, PageTabs } from "@/shared/ui/Page";
+import { formEntryQueryRoot } from "../api/entry";
 import { formsDefinitionsQueryRoot } from "../api/forms";
-import { formRecordsByFormQueryRoot } from "../api/records";
+import { formRecordsByFormQueryRoot, type FormRecordScope } from "../api/records";
 import type {
   FormDashboardResponse,
   FormOverviewResponse,
   FormRecordFacetsResponse,
   FormRecordFiltersRequest,
   FormSummaryResponse,
+  PagedFormEntries,
   PagedResultOfFormRecordRowResponse,
 } from "../api/types";
 import { formDashboardPath, formRecordsPath, formsPath } from "../registration";
@@ -20,6 +22,7 @@ export type FormTabKey = "records" | "dashboard" | "design";
 export interface FormTabsAccess {
   readonly canReadForms?: boolean;
   readonly canReadRecords?: boolean;
+  readonly canReadDashboard?: boolean;
   readonly hasPublishedVersion?: boolean;
   readonly recordCount?: number | null;
 }
@@ -58,7 +61,15 @@ function isEmptyRecordFilters(filters: FormRecordFiltersRequest | null | undefin
 export function cachedFormSummary(
   queryClient: QueryClient,
   id: string,
+  scope?: FormRecordScope,
 ): { name?: string; recordCount?: number | null } {
+  if (scope === "own") {
+    for (const [, page] of queryClient.getQueriesData<PagedFormEntries>({ queryKey: [...formEntryQueryRoot, "list"] })) {
+      const match = page?.items.find((item) => item.id === id);
+      if (match) return { name: match.name, recordCount: match.ownCount };
+    }
+    return {};
+  }
   let name: string | undefined;
   let recordCount: number | null | undefined;
 
@@ -122,19 +133,19 @@ export function createFormTabItems(
   const items: PageTab[] = [];
 
   if (showRecords) {
-    items.push(
-      {
-        value: "records",
-        label: t("forms:form.tabs.records"),
-        count: access.recordCount != null ? createElement(NumberText, { value: access.recordCount }) : undefined,
-        content: slots.records ?? null,
-      },
-      {
+    items.push({
+      value: "records",
+      label: t("forms:form.tabs.records"),
+      count: access.recordCount != null ? createElement(NumberText, { value: access.recordCount }) : undefined,
+      content: slots.records ?? null,
+    });
+    if (access.canReadDashboard !== false) {
+      items.push({
         value: "dashboard",
         label: t("forms:form.tabs.dashboard"),
         content: slots.dashboard ?? null,
-      },
-    );
+      });
+    }
   }
 
   if (showDesign) {

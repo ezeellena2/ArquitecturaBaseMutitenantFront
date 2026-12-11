@@ -113,6 +113,38 @@ beforeEach(() => {
 });
 
 describe("Formularios (FRM-Formularios y M-FRM-Formularios)", () => {
+  it("quien solo carga ve sus cantidades y un formulario solo para clientes apagado", async () => {
+    const ownResponse = { id: "f-propio", name: "Control de vehículo", ownCount: 0, canLoad: true };
+    const customers = { id: "f-clientes", name: "Encuesta de clientes", ownCount: 0, canLoad: false };
+    server.use(http.get("/api/organization/forms/entry", () => HttpResponse.json({
+      items: [ownResponse, customers], page: 1, pageSize: 10, totalCount: 2, totalPages: 1, hasPrevious: false, hasNext: false,
+    })));
+    const { user } = mountForms(formsMember(["formrecords.create"]), listPath);
+    const link = await screen.findByRole("link", { name: "Control de vehículo" });
+    expect(link).toHaveAttribute("href", `${listPath}/f-propio/respuestas`);
+    expect(screen.getByRole("columnheader", { name: "Mis cargas" })).toBeVisible();
+    expect(screen.getAllByText("Todavía no cargaste")).toHaveLength(2);
+    expect(screen.queryByRole("columnheader", { name: "Respuestas" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Acciones de Encuesta de clientes" }));
+    expect(screen.getByRole("menuitem", { name: "Cargar" })).toHaveAttribute("aria-disabled", "true");
+  });
+
+  it.each([false, true])("muestra las columnas de Estado y Dónde se completa según la conexión %s", async (whatsAppConnected) => {
+    const known = { ...row("f-propio", "Pedido de materiales", { appOnly: true, canLoad: true }), whatsAppConnected };
+    serve(() => [known]);
+    const { user } = mountForms(formsMember(["forms.read", "formrecords.create"]), listPath);
+    await screen.findByRole("link", { name: "Pedido de materiales" });
+    if (whatsAppConnected) {
+      expect(screen.getByRole("columnheader", { name: "Estado" })).toBeVisible();
+      expect(screen.getByText("Solo en la app")).toBeVisible();
+      await user.click(screen.getByRole("button", { name: "Dónde se completa" }));
+      await waitFor(() => expect(requests.at(-1)?.searchParams.get("sort")).toMatch(/^-?appOnly$/u));
+    } else {
+      expect(screen.queryByRole("columnheader", { name: "Estado" })).not.toBeInTheDocument();
+      expect(screen.queryByRole("columnheader", { name: "Dónde se completa" })).not.toBeInTheDocument();
+    }
+  });
+
   it("muestra el resumen de filter-counts, cada estado de En WhatsApp (con la (i) si falló con versión activa) y filtra por Estado sin cantidades (262)", async () => {
     serve();
     const { container, router, user } = mountForms(formDesigner, listPath);

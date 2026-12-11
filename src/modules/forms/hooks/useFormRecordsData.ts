@@ -1,5 +1,5 @@
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
 import { toastError } from "@/shared/ui/sonner";
@@ -19,6 +19,7 @@ import type {
   SearchFormRecordsRequest,
 } from "../api/types";
 import { filterableQuestionColumns, toApiRecordSort } from "../lib/recordFilters";
+import { FormRecordScopeContext } from "./formRecordScope";
 import { useFormRecordsForbidden } from "./useFormRecordsForbidden";
 import type { FormRecordViewState } from "./useFormRecordViewState";
 
@@ -46,12 +47,13 @@ export interface FormRecordsDataInput {
  *   las alcanzan la relectura y la purga de un 403.
  */
 export function useFormRecordsData({ scopeKey, formId, view, activeTab, filtersMenuOpen, companyOptionsOpen }: FormRecordsDataInput) {
+  const scope = useContext(FormRecordScopeContext);
   const { t } = useTranslation(["forms", "common"]);
   const queryClient = useQueryClient();
 
   const columnsQuery = useQuery({
-    queryKey: formRecordColumnsQueryKey(formId),
-    queryFn: ({ signal }) => fetchFormRecordColumns(formId, signal),
+    queryKey: formRecordColumnsQueryKey(formId, scope),
+    queryFn: ({ signal }) => fetchFormRecordColumns(formId, signal, scope),
     enabled: Boolean(formId),
     meta: { silent: true, blocksView: true },
   });
@@ -60,8 +62,8 @@ export function useFormRecordsData({ scopeKey, formId, view, activeTab, filtersM
   const published = Boolean(formId) && activeVersionNumber != null;
 
   const facetsTotalQuery = useQuery({
-    queryKey: formRecordFacetsQueryKey(formId, { dimensions: [] }),
-    queryFn: ({ signal }) => fetchFormRecordFacets(formId, { dimensions: [] }, signal),
+    queryKey: formRecordFacetsQueryKey(formId, { dimensions: [] }, scope),
+    queryFn: ({ signal }) => fetchFormRecordFacets(formId, { dimensions: [] }, signal, scope),
     enabled: published,
     meta: { silent: true },
   });
@@ -71,16 +73,16 @@ export function useFormRecordsData({ scopeKey, formId, view, activeTab, filtersM
     const choiceKeys = filterableQuestionColumns(dynamicColumns)
       .filter((col) => col.type === "Choice" || col.type === "MultiChoice")
       .map((col) => `field:${col.fieldId}`);
-    return ["company", "respondent", ...choiceKeys];
-  }, [filtersMenuOpen, dynamicColumns]);
+    return scope === "own" ? ["company", ...choiceKeys] : ["company", "respondent", ...choiceKeys];
+  }, [filtersMenuOpen, dynamicColumns, scope]);
 
   const facetsRequest = useMemo<FormRecordFacetsRequest>(
     () => ({ dimensions: visibleFacetDimensions, ...(view.apiFilters ? { filters: view.apiFilters } : {}) }),
     [visibleFacetDimensions, view.apiFilters],
   );
   const facetsQuery = useQuery({
-    queryKey: formRecordFacetsQueryKey(formId, facetsRequest),
-    queryFn: ({ signal }) => fetchFormRecordFacets(formId, facetsRequest, signal),
+    queryKey: formRecordFacetsQueryKey(formId, facetsRequest, scope),
+    queryFn: ({ signal }) => fetchFormRecordFacets(formId, facetsRequest, signal, scope),
     enabled: published,
     placeholderData: keepPreviousData,
     meta: { silent: true },
@@ -93,7 +95,7 @@ export function useFormRecordsData({ scopeKey, formId, view, activeTab, filtersM
   // «Empresa» pide sus opciones al servidor si son más que las de la faceta, o si la faceta no llegó.
   const companyFacet = facetsMap.get("company");
   const companyRemote = Boolean(companyFacet?.hasMore) || (facetsQuery.isError && !companyFacet);
-  const companyResource = useMemo(() => facetResourceOptions(formId, "company", view.apiFilters), [formId, view.apiFilters]);
+  const companyResource = useMemo(() => facetResourceOptions(formId, "company", view.apiFilters, scope), [formId, view.apiFilters, scope]);
   const companyOptions = useResourceOptions(companyResource, published && companyRemote && companyOptionsOpen);
 
   const apiSort = useMemo(() => toApiRecordSort(view.sort, dynamicColumns), [view.sort, dynamicColumns]);
@@ -102,8 +104,8 @@ export function useFormRecordsData({ scopeKey, formId, view, activeTab, filtersM
     [view.page, view.pageSize, apiSort, view.apiFilters],
   );
   const searchQuery = useQuery({
-    queryKey: formRecordsSearchQueryKey(formId, searchRequest),
-    queryFn: ({ signal }) => searchFormRecords(formId, searchRequest, signal),
+    queryKey: formRecordsSearchQueryKey(formId, searchRequest, scope),
+    queryFn: ({ signal }) => searchFormRecords(formId, searchRequest, signal, scope),
     enabled: published && activeTab === "records",
     placeholderData: keepPreviousData,
     meta: { silent: true, blocksView: true },
@@ -128,7 +130,7 @@ export function useFormRecordsData({ scopeKey, formId, view, activeTab, filtersM
   const [lastSettledRequest, setLastSettledRequest] = useState<SearchFormRecordsRequest>();
   if (settledPage && lastSettledRequest !== searchRequest) setLastSettledRequest(searchRequest);
   const previousPage = searchQuery.isError && !searchQuery.data && lastSettledRequest
-    ? queryClient.getQueryData<PagedResultOfFormRecordRowResponse>(formRecordsSearchQueryKey(formId, lastSettledRequest))
+    ? queryClient.getQueryData<PagedResultOfFormRecordRowResponse>(formRecordsSearchQueryKey(formId, lastSettledRequest, scope))
     : undefined;
   const hasPreviousRows = searchQuery.data !== undefined || previousPage !== undefined;
   const lastNotifiedErrorAt = useRef<number>(0);
