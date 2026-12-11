@@ -28,7 +28,7 @@ import {
   searchFormRecords,
   updateFormDashboardSettings,
 } from "./records";
-import { calculationSchema, currencySchema, questionTypeSchema } from "./testSupport";
+import { calculationSchema, currencySchema, questionTypeSchema, recordMoneySchema, recordNumberSchema } from "./testSupport";
 import type {
   FormDashboardBreakdownRowResponse,
   FormDashboardResponse,
@@ -115,16 +115,18 @@ const recordFileSchema = z.strictObject({
 
 const itemValueSchema = z.union([
   z.strictObject({ kind: z.literal("text").optional(), text: z.string() }),
-  z.strictObject({ kind: z.literal("number").optional(), number: z.string() }),
+  recordNumberSchema,
   z.strictObject({ kind: z.literal("date").optional(), date: z.iso.date() }),
   z.strictObject({ kind: z.literal("bool").optional(), bool: z.boolean() }),
   z.strictObject({ kind: z.literal("choices").optional(), choices: z.array(choiceSchema) }),
   z.strictObject({ kind: z.literal("hidden") }),
-  z.strictObject({ kind: z.literal("money"), amount: z.number(), currency: currencySchema }),
+  recordMoneySchema,
 ]);
 
 const recordValueSchema: z.ZodType<FormRecordValueResponse> = z.union([
   itemValueSchema,
+  z.strictObject({ kind: z.literal("location"), latitude: z.number().min(-90).max(90), longitude: z.number().min(-180).max(180),
+    accuracyMeters: z.number().min(0).max(100_000).optional() }),
   z.strictObject({ kind: z.literal("files"), files: z.array(recordFileSchema) }),
   z.strictObject({
     kind: z.literal("rows"),
@@ -226,6 +228,10 @@ const recordDetailSchema: z.ZodType<FormRecordDetailResponse> = z.strictObject({
   }).nullable().optional(),
   conversationId: z.guid().nullable().optional(),
   conversationInbox: z.enum(["customers", "internal"]).nullable().optional(),
+  enteredBy: z.strictObject({ name: z.string().nullable(), atUtc: z.iso.datetime({ offset: true }) }).optional(),
+  locationRequested: z.iso.datetime({ offset: true }).optional(),
+  locationReceived: z.iso.datetime({ offset: true }).optional(),
+  locationSkipped: z.iso.datetime({ offset: true }).optional(),
 });
 
 const navigationSchema: z.ZodType<FormRecordNavigationResponse> = z.strictObject({
@@ -325,14 +331,37 @@ describe("Contrato HTTP y cliente de Respuestas (E15 · F1)", () => {
     expect(recordValueSchema.safeParse({ kind: "files", files: [{ ...file, storageKey: "private" }] }).success).toBe(false);
   });
 
-  it("pide la miniatura sin caché, sin nombres de archivo y codifica cada identificador", async () => {
-    server.use(http.get("/api/organization/forms/f%2F1/records/r%2F2/files/a%2F3/thumbnail", ({ request }) => {
+  it.each(["all", "own"] as const)("pide la miniatura de alcance %s sin caché y codifica cada identificador", async (scope) => {
+    const segment = scope === "own" ? "own-records" : "records";
+    server.use(http.get(`/api/organization/forms/f%2F1/${segment}/r%2F2/files/a%2F3/thumbnail`, ({ request }) => {
       expect(request.cache).toBe("no-store");
       expect(request.headers.get("accept")).toBe("image/jpeg");
       return new HttpResponse("miniatura", { headers: { "content-type": "image/jpeg" } });
     }));
-    const response = await fetchFormRecordFile("f/1", "r/2", "a/3", "thumbnail");
+    const response = await fetchFormRecordFile("f/1", "r/2", "a/3", "thumbnail", undefined, scope);
     expect(await response.text()).toBe("miniatura");
+  });
+
+  it("lee respuestas propias con una clave separada y conserva el filtro de canal en el cuerpo", async () => {
+    const prefix = "/api/organization/forms/f-1/own-records";
+    const recordId = "00000000-0000-4000-8000-000000000301";
+    const submittedAtUtc = "2026-12-11T12:00:00Z";
+    const row = { id: recordId, displayNumber: "VIS-001", versionNumber: 4, submittedAtUtc, channel: "web", respondent: { kind: "Member" },
+      companies: [], values: { point: { kind: "location", latitude: -34.6, longitude: -58.38, accuracyMeters: 23 } } };
+    const detail = { ...row, formName: "Visita", questions: [], titles: [], enteredBy: { name: "Ana", atUtc: submittedAtUtc } };
+    const page = { items: [row], page: 1, pageSize: 10, totalCount: 1 };
+    const filters = { channel: ["web"] } satisfies FormRecordFiltersRequest;
+    server.use(
+      http.post(`${prefix}/search`, async ({ request }) => {
+        expect(new URL(request.url).search).toBe("");
+        expect(await request.json()).toEqual({ filters });
+        return HttpResponse.json(page);
+      }),
+      http.get(`${prefix}/${recordId}`, () => HttpResponse.json(detail)),
+    );
+    expect(pagedRecordsSchema.parse(await searchFormRecords("f-1", { filters }, undefined, "own"))).toEqual(page);
+    expect(recordDetailSchema.parse(await fetchFormRecord("f-1", recordId, undefined, "own"))).toEqual(detail);
+    expect(formRecordDetailQueryKey("f-1", recordId, "own")).not.toEqual(formRecordDetailQueryKey("f-1", recordId));
   });
   it("arma las claves bajo formRecordsQueryRoot por formulario sin chocar con definiciones ni catálogos", () => {
     const searchReq = { page: 1, pageSize: 10 as const, sort: "-submittedAtUtc", filters: { search: "motor" } };

@@ -52,6 +52,7 @@ export function SendAttachmentDialog({ scope, conversationId, name, phone, file,
   }, [file]);
 
   const upload = useFileUpload<SendChatAttachmentInput, Awaited<ReturnType<typeof sendChatAttachment>>>({
+    files: ({ file }) => [file],
     maximumBytes: () => limit,
     send: (input, key, { signal, onProgress }) => sendChatAttachment(scope, conversationId, input, key, signal, onProgress)
       .catch((error: unknown) => {

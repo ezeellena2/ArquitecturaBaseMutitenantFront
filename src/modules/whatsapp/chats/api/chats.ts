@@ -138,7 +138,7 @@ export const sendableFormsQueryRoot = (scope: OrganizationChatsScope, id: string
 export const sendableFormsQueryKey = (scope: OrganizationChatsScope, id: string, query: SendableFormsQuery = {}) =>
   [...sendableFormsQueryRoot(scope, id), query] as const;
 
-/** Los formularios publicados que se pueden mandar en la conversación, la disponibilidad del botón y el idioma del destinatario (E14). */
+/** Formularios publicados, incluidos los de solo app, disponibilidad del botón e idioma del destinatario (E14 y E20). */
 export function fetchSendableForms(scope: OrganizationChatsScope, id: string, query: SendableFormsQuery = {}, signal?: AbortSignal) {
   return api.get<WhatsAppSendableFormsResponse>(withQuery(`${conversationPath(scope, id)}/forms`, optionQuery(query)), { signal });
 }

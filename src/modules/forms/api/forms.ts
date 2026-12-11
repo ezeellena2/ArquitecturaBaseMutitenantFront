@@ -1,4 +1,5 @@
 import { api } from "@/shared/api/httpClient";
+import { organizationFormPath as formPath, organizationFormsPath as base } from "@/shared/api/recordFiles";
 import { toSearch } from "@/shared/api/toSearch";
 import type { PagedRequest } from "@/shared/api/types";
 import { formsQueryRoot } from "./catalogs";
@@ -6,6 +7,7 @@ import type {
   CopyFormRequest,
   CreateFormPublicationRequest,
   CreateFormRequest,
+  FormAppPublicationResponse,
   FormCopyProposalResponse,
   FormDeactivationResponse,
   FormDetailResponse,
@@ -24,8 +26,6 @@ import type {
   ResolveFormPublicationRequest,
   UpdateFormDraftRequest,
 } from "./types";
-
-const base = "/api/organization/forms";
 
 /**
  * El listado «Formularios» (E14, E15 y E17; 79, 262 y 264): página, búsqueda, orden (incluidos los de respuestas; por el estado,
@@ -58,7 +58,6 @@ export const formCopyProposalQueryKey = (id: string) => [...formQueryKey(id), "c
 export const catalogUsedByQueryRoot = (catalogId: string) => [...formsDefinitionsQueryRoot, "used-by", catalogId] as const;
 export const catalogUsedByQueryKey = (catalogId: string, query: CatalogUsedByQuery) => [...catalogUsedByQueryRoot(catalogId), query] as const;
 
-const formPath = (id: string) => `${base}/${encodeURIComponent(id)}`;
 const publicationPath = (id: string, publicationId: string) => `${formPath(id)}/publications/${encodeURIComponent(publicationId)}`;
 
 export function fetchForms({ page, pageSize, sort, search, status }: FormsQuery, signal?: AbortSignal): Promise<PagedResultOfFormSummaryResponse> {
@@ -97,12 +96,12 @@ export function checkFormPublication(id: string, signal?: AbortSignal): Promise<
   return api.post(`${formPath(id)}/publication-checks`, undefined, { signal });
 }
 
-/** Acepta la publicación (202) con el `contentHash` comprobado; la misma `Idempotency-Key` repite el mismo intento. */
+/** Publica en la app (200) o acepta el envío a WhatsApp (202) con la huella comprobada y la misma clave para reintentar. */
 export function createFormPublication(
   id: string,
   request: CreateFormPublicationRequest,
   idempotencyKey: string,
-): Promise<FormPublicationAcceptedResponse> {
+): Promise<FormAppPublicationResponse | FormPublicationAcceptedResponse> {
   return api.post(`${formPath(id)}/publications`, request, { headers: { "Idempotency-Key": idempotencyKey } });
 }
 

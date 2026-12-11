@@ -1,0 +1,14 @@
+import { useFileUpload } from "@/shared/hooks/useFileUpload";
+import { sameFormEntryOperation, sendFormEntry } from "../api/entry";
+
+// El contrato multipart admite hasta 100 MiB de adjuntos en conjunto.
+const maxAttachedBytes = 100 * 1024 ** 2;
+
+export function useFormEntryUpload() {
+  return useFileUpload({
+    files: (input) => input.files.map(({ file }) => file),
+    maximumBytes: () => maxAttachedBytes,
+    sameOperation: sameFormEntryOperation,
+    send: (input, key, { signal, onProgress }) => sendFormEntry(input, key, signal, onProgress),
+  });
+}

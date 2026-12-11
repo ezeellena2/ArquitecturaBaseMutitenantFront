@@ -1,20 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import type { UploadProgress } from "@/shared/api/httpClient";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
+import { sameList } from "@/shared/lib/sameList";
 
 type UploadControls = { signal: AbortSignal; onProgress: UploadProgress };
-type FileInput = { file: File };
 type Attempt<TInput> = { input: TInput; signal: AbortSignal };
 
-interface FileUploadOptions<TInput extends FileInput, TResult> {
+interface FileUploadOptions<TInput, TResult> {
   send(input: TInput, key: string, controls: UploadControls): Promise<TResult>;
+  files(input: TInput): readonly File[];
   maximumBytes(input: TInput): number;
-  /** Compara los demás datos enviados, como el texto y el destino. El archivo se compara por identidad. */
+  /** Compara los demás datos enviados. Los archivos se comparan por identidad y en el orden de envío. */
   sameOperation(previous: TInput, next: TInput): boolean;
 }
 
 /** Un envío vive con el control que lo inició. Cortarlo no renueva la clave de un resultado incierto. */
-export function useFileUpload<TInput extends FileInput, TResult>(options: FileUploadOptions<TInput, TResult>) {
+export function useFileUpload<TInput, TResult>(options: FileUploadOptions<TInput, TResult>) {
   const current = useRef<AbortController | null>(null);
   const [progress, setProgress] = useState<number | null>(null);
   const [exceededLimit, setExceededLimit] = useState<number | null>(null);
@@ -31,7 +32,7 @@ export function useFileUpload<TInput extends FileInput, TResult>(options: FileUp
     gcTime: 0,
     meta: { handlesError: true },
     signal: ({ signal }) => signal,
-    sameOperation: (a, b) => a.input.file === b.input.file && options.sameOperation(a.input, b.input),
+    sameOperation: (a, b) => sameList(options.files(a.input), options.files(b.input)) && options.sameOperation(a.input, b.input),
   });
 
   const start = async (input: TInput): Promise<TResult | undefined> => {
@@ -39,7 +40,7 @@ export function useFileUpload<TInput extends FileInput, TResult>(options: FileUp
     mutation.reset();
     setProgress(null);
     const limit = options.maximumBytes(input);
-    if (input.file.size > limit) {
+    if (options.files(input).reduce((bytes, file) => bytes + file.size, 0) > limit) {
       setExceededLimit(limit);
       return;
     }

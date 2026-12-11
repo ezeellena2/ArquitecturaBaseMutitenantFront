@@ -1,6 +1,6 @@
 import { validationConstraints } from "@/shared/api/generated/validation";
 import { api } from "@/shared/api/httpClient";
-import { formRecordPath as recordPath, formRecordsPath as recordsPath, organizationFormPath as formPath } from "@/shared/api/recordFiles";
+import { formRecordPath as recordPath, formRecordsPath as recordsPath, organizationFormPath as formPath, type FormRecordScope } from "@/shared/api/recordFiles";
 import type { ResourceOptions } from "@/shared/api/resourceOptions";
 import { contentDispositionFileName } from "@/shared/lib/saveFile";
 import { formsQueryRoot } from "./catalogs";
@@ -24,32 +24,33 @@ import type {
   UpdateFormDashboardSettingsRequest,
 } from "./types";
 
-export { fetchFormRecordFile } from "@/shared/api/recordFiles";
+export { fetchFormRecordFile, type FormRecordScope } from "@/shared/api/recordFiles";
 
 const spreadsheetAccept = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/problem+json, application/json";
 
 /** Las respuestas, sus facetas, el detalle y el tablero cuelgan de esta subraíz en memoria bajo `formsQueryRoot`. */
 export const formRecordsQueryRoot = [...formsQueryRoot, "records"] as const;
-export const formRecordsByFormQueryRoot = (formId: string) => [...formRecordsQueryRoot, formId] as const;
-export const formRecordColumnsQueryKey = (formId: string) => [...formRecordsByFormQueryRoot(formId), "columns"] as const;
-export const formRecordsSearchQueryKey = (formId: string, request: SearchFormRecordsRequest) =>
-  [...formRecordsByFormQueryRoot(formId), "search", request] as const;
-export const formRecordFacetsQueryKey = (formId: string, request: FormRecordFacetsRequest) =>
-  [...formRecordsByFormQueryRoot(formId), "facets", request] as const;
-export const formRecordFacetOptionsQueryKey = (formId: string, request: FormRecordFacetOptionsRequest) =>
-  [...formRecordsByFormQueryRoot(formId), "facet-options", request] as const;
-export const formRecordDetailQueryKey = (formId: string, recordId: string) =>
-  [...formRecordsByFormQueryRoot(formId), "detail", recordId] as const;
-export const formRecordNavigationQueryKey = (formId: string, recordId: string, request: FormRecordNavigationRequest) =>
-  [...formRecordsByFormQueryRoot(formId), "navigation", recordId, request] as const;
+export const formRecordsByFormQueryRoot = (formId: string, scope?: FormRecordScope) =>
+  [...formRecordsQueryRoot, formId, ...(scope === "own" ? ["own"] : [])] as const;
+export const formRecordColumnsQueryKey = (formId: string, scope?: FormRecordScope) => [...formRecordsByFormQueryRoot(formId, scope), "columns"] as const;
+export const formRecordsSearchQueryKey = (formId: string, request: SearchFormRecordsRequest, scope?: FormRecordScope) =>
+  [...formRecordsByFormQueryRoot(formId, scope), "search", request] as const;
+export const formRecordFacetsQueryKey = (formId: string, request: FormRecordFacetsRequest, scope?: FormRecordScope) =>
+  [...formRecordsByFormQueryRoot(formId, scope), "facets", request] as const;
+export const formRecordFacetOptionsQueryKey = (formId: string, request: FormRecordFacetOptionsRequest, scope?: FormRecordScope) =>
+  [...formRecordsByFormQueryRoot(formId, scope), "facet-options", request] as const;
+export const formRecordDetailQueryKey = (formId: string, recordId: string, scope?: FormRecordScope) =>
+  [...formRecordsByFormQueryRoot(formId, scope), "detail", recordId] as const;
+export const formRecordNavigationQueryKey = (formId: string, recordId: string, request: FormRecordNavigationRequest, scope?: FormRecordScope) =>
+  [...formRecordsByFormQueryRoot(formId, scope), "navigation", recordId, request] as const;
 export const formDashboardQueryKey = (formId: string, request: FormDashboardRequest) =>
   [...formRecordsByFormQueryRoot(formId), "dashboard", request] as const;
 export const formDashboardSettingsQueryKey = (formId: string) =>
   [...formRecordsByFormQueryRoot(formId), "dashboard-settings"] as const;
 
 /** Columnas dinámicas y subcolumnas selladas de la planilla de respuestas (E15, precisión 1). */
-export function fetchFormRecordColumns(id: string, signal?: AbortSignal): Promise<FormRecordColumnsResponse> {
-  return api.get(`${recordsPath(id)}/columns`, { signal });
+export function fetchFormRecordColumns(id: string, signal?: AbortSignal, scope?: FormRecordScope): Promise<FormRecordColumnsResponse> {
+  return api.get(`${recordsPath(id, scope)}/columns`, { signal });
 }
 
 /** Planilla paginada con filtros privados y orden en el cuerpo JSON, nunca en la query string (E15). */
@@ -57,8 +58,9 @@ export function searchFormRecords(
   id: string,
   request: SearchFormRecordsRequest,
   signal?: AbortSignal,
+  scope?: FormRecordScope,
 ): Promise<PagedResultOfFormRecordRowResponse> {
-  return api.post(`${recordsPath(id)}/search`, request, { signal });
+  return api.post(`${recordsPath(id, scope)}/search`, request, { signal });
 }
 
 /** Primeras 20 opciones y conteos de cada dimensión visible de filtro, con los filtros privados en el cuerpo (E15). */
@@ -66,8 +68,9 @@ export function fetchFormRecordFacets(
   id: string,
   request: FormRecordFacetsRequest,
   signal?: AbortSignal,
+  scope?: FormRecordScope,
 ): Promise<FormRecordFacetsResponse> {
-  return api.post(`${recordsPath(id)}/facets`, request, { signal });
+  return api.post(`${recordsPath(id, scope)}/facets`, request, { signal });
 }
 
 /** Página buscable de opciones de una dimensión de faceta de respuestas (E15, precisión 7). */
@@ -75,8 +78,9 @@ export function fetchFormRecordFacetOptions(
   id: string,
   request: FormRecordFacetOptionsRequest,
   signal?: AbortSignal,
+  scope?: FormRecordScope,
 ): Promise<PagedResultOfFormRecordFacetOptionResponse> {
-  return api.post(`${recordsPath(id)}/facet-options`, request, { signal });
+  return api.post(`${recordsPath(id, scope)}/facet-options`, request, { signal });
 }
 
 /** Detalle de una respuesta con la forma de la versión en que se cargó y su origen de WhatsApp (E15, 266 y precisión 10). */
@@ -84,8 +88,9 @@ export function fetchFormRecord(
   id: string,
   recordId: string,
   signal?: AbortSignal,
+  scope?: FormRecordScope,
 ): Promise<FormRecordDetailResponse> {
-  return api.get(recordPath(id, recordId), { signal });
+  return api.get(recordPath(id, recordId, scope), { signal });
 }
 
 /** Respuesta anterior, siguiente y posición bajo los filtros y el orden activos (E15, precisión 4). */
@@ -94,8 +99,9 @@ export function fetchFormRecordNavigation(
   recordId: string,
   request: FormRecordNavigationRequest,
   signal?: AbortSignal,
+  scope?: FormRecordScope,
 ): Promise<FormRecordNavigationResponse> {
-  return api.post(`${recordPath(id, recordId)}/navigation`, request, { signal });
+  return api.post(`${recordPath(id, recordId, scope)}/navigation`, request, { signal });
 }
 
 /**
@@ -153,8 +159,9 @@ export function facetResourceOptions(
   formId: string,
   dimension: string,
   apiFilters: FormRecordFiltersRequest | undefined,
+  scope?: FormRecordScope,
 ): ResourceOptions<FormRecordFacetOptionResponse> {
-  const lookupKeyRoot = [...formRecordsByFormQueryRoot(formId), "facet-options", dimension];
+  const lookupKeyRoot = [...formRecordsByFormQueryRoot(formId, scope), "facet-options", dimension];
   return {
     queryKeyRoot: [...lookupKeyRoot, apiFilters ?? null],
     lookupKeyRoot,
@@ -171,6 +178,7 @@ export function facetResourceOptions(
           pageSize: FACET_OPTIONS_PAGE_SIZE,
         },
         signal,
+        scope,
       ),
   };
 }

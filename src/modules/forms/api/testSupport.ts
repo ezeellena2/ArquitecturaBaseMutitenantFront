@@ -6,6 +6,8 @@ export const questionTypeSchema = z.enum([
 ]) satisfies z.ZodType<FormQuestionType>;
 
 export const currencySchema = z.string().regex(/^[A-Z]{3}$/);
+export const recordNumberSchema = z.strictObject({ kind: z.literal("number").optional(), number: z.string() });
+export const recordMoneySchema = z.strictObject({ kind: z.literal("money"), amount: z.number(), currency: currencySchema });
 
 export const calculationSchema = z.strictObject({
   decimals: z.number().int().nonnegative(),

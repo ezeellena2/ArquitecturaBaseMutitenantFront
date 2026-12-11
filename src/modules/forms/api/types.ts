@@ -1,4 +1,4 @@
-import type { components as ApiComponents } from "@/shared/api/generated/schema";
+import type { components as ApiComponents, paths as ApiPaths } from "@/shared/api/generated/schema";
 
 type ApiSchemas = ApiComponents["schemas"];
 
@@ -210,3 +210,17 @@ export type FormLifecycleResponse = ApiSchemas["FormLifecycleResponse"];
 export type FormOverviewStatusFilter = ApiSchemas["FormOverviewStatusFilter"];
 export type FormRetirementResponse = ApiSchemas["FormRetirementResponse"];
 export type FormRetirementState = ApiSchemas["FormRetirementState"];
+
+// Contratos de la carga web (E20).
+export type FormEntryListQuery = NonNullable<ApiPaths["/api/organization/forms/entry"]["get"]["parameters"]["query"]>;
+export type FormEntryOptionsQuery = NonNullable<ApiPaths["/api/organization/forms/{id}/entry/questions/{fieldId}/options"]["get"]["parameters"]["query"]>;
+export type FormEntryAnswer = ApiSchemas["FormEntryAnswers"][number];
+export type FormEntryListItem = ApiSchemas["FormEntryListItemResponse"];
+export type FormEntryOption = ApiSchemas["FormEntryOptionResponse"];
+export type FormEntryQuestion = ApiSchemas["FormEntryQuestionResponse"];
+export type FormEntry = ApiSchemas["FormEntryResponse"];
+export type FormEntryLocation = ApiSchemas["FormEntryLocation"];
+export type FormEntrySubmitted = ApiSchemas["FormEntrySubmittedResponse"];
+export type PagedFormEntries = ApiSchemas["PagedResultOfFormEntryListItemResponse"];
+export type PagedFormEntryOptions = ApiSchemas["PagedResultOfFormEntryOptionResponse"];
+export type FormAppPublicationResponse = ApiSchemas["FormAppPublicationResponse"];
