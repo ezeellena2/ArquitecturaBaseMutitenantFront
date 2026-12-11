@@ -785,3 +785,40 @@ it.each([
   expect(await within(dialog).findByText(message)).toBeVisible();
   expect(within(dialog).getByRole("button", { name: "Publicar versión 4" })).toHaveAttribute("aria-disabled", "true");
 });
+
+it("guarda el cambio a Solo en la app, vuelve a comprobar y recibe la publicación final 200", async () => {
+  let current = makeForm({ whatsAppConnected: true });
+  let puts = 0;
+  let posts = 0;
+  server.use(
+    http.get("/api/organization/forms/f-visita", () => HttpResponse.json(current)),
+    http.post("/api/organization/forms/f-visita/publication-checks", () =>
+      HttpResponse.json(current.appOnly
+        ? makeCheck({ appOnly: true, contentHash: "hash-app" })
+        : makeCheck({ appOnly: false, canPublish: false, issues: [
+          { code: "WhatsApp.Flow.DependentListNotSupported", fieldId: "q-proveedor", path: "questions.2", whatsApp: true },
+        ] }))),
+    http.put("/api/organization/forms/f-visita/draft", async ({ request }) => {
+      expect(await request.json()).toMatchObject({ appOnly: true, version: 3 });
+      puts += 1;
+      current = { ...current, appOnly: true, version: 4 };
+      return HttpResponse.json({ version: 4, questions: current.questions, titles: current.titles, appOnly: true, whatsAppConnected: true });
+    }),
+    http.post("/api/organization/forms/f-visita/publications", async ({ request }) => {
+      expect(await request.json()).toEqual({ contentHash: "hash-app", reactivate: false });
+      posts += 1;
+      current = { ...current, activeVersion: { id: "v4", number: 4, appOnly: true, publishedAtUtc: "2026-12-11T12:00:00Z" } };
+      return HttpResponse.json({ publicationId: "pub-app", state: "Published" });
+    }),
+  );
+  const { user } = mountForms(formPublisher, "/org/formularios/f-visita");
+  await user.click(await screen.findByRole("button", { name: "Publicar en WhatsApp" }));
+  const problem = await screen.findByText("Usa una lista dependiente, y WhatsApp no las muestra.");
+  expect(problem).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Pasar a «Solo en la app»" }));
+  const dialog = await screen.findByRole("dialog", { name: "Publicar la versión 4 en la app" });
+  await user.click(within(dialog).getByRole("button", { name: /^Publicar/ }));
+  await waitFor(() => expect(posts).toBe(1));
+  expect(puts).toBe(1);
+  await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+});

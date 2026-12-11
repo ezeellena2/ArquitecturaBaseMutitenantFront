@@ -18,7 +18,7 @@ function listChanged(queryClient: QueryClient): void {
 function withRead(cached: FormDetailResponse | undefined, read: FormDetailResponse): FormDetailResponse {
   if (!cached || cached.version === read.version) return read;
   const { prefixLocked, activeVersion, publication, deactivated, retirement, canManage, canPublish, hasConnectedNumber } = read;
-  return { ...cached, prefixLocked, activeVersion, publication, deactivated, retirement, canManage, canPublish, hasConnectedNumber };
+  return { ...cached, prefixLocked, activeVersion, publication, deactivated, retirement, canManage, canPublish, hasConnectedNumber, whatsAppConnected: read.whatsAppConnected };
 }
 
 /** La ficha que eligió la persona («Ver lo nuevo», «Usar lo guardado», «Conservar mis cambios») reemplaza a la de la caché. */

@@ -9,7 +9,7 @@ import { StatusDot } from "@/shared/ui/StatusDot";
 import type { FormRecordDetailResponse } from "../../api/types";
 import { recordActivityEvents, type RecordActivityEvent } from "../../lib/recordForm";
 
-type ActivityDetail = Pick<FormRecordDetailResponse, "submittedAtUtc" | "channel" | "respondent" | "sentBy">;
+type ActivityDetail = Pick<FormRecordDetailResponse, "submittedAtUtc" | "channel" | "respondent" | "sentBy" | "enteredBy">;
 
 /**
  * La actividad de una respuesta (267) en la vista rápida (tablero FRM-Respuesta, «Actividad») y en el teléfono

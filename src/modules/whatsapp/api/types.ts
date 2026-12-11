@@ -110,6 +110,7 @@ export type WhatsAppRecipientResponse = ApiSchemas["WhatsAppRecipientResponse"];
 export type WhatsAppRecipientStatus = ApiSchemas["WhatsAppRecipientStatus"];
 export type WhatsAppReferenceResponse = ApiSchemas["WhatsAppReferenceResponse"];
 export type WhatsAppSendableFormResponse = ApiSchemas["WhatsAppSendableFormResponse"];
+export type WhatsAppFormPickerRow = PagedResultOfWhatsAppSendableFormResponse["items"][number];
 export type WhatsAppSendableFormsResponse = ApiSchemas["WhatsAppSendableFormsResponse"];
 export type WhatsAppSignupConfigResponse = ApiSchemas["WhatsAppSignupConfigResponse"];
 export type WhatsAppTeamDetailResponse = ApiSchemas["WhatsAppTeamDetailResponse"];

@@ -35,7 +35,7 @@ export interface FormattedPublicationIssue {
 }
 
 export interface PublicationIssueFormatContext {
-  readonly form: Pick<FormDetailResponse, "questions" | "titles">;
+  readonly form: Pick<FormDetailResponse, "questions" | "titles"> & Partial<Pick<FormDetailResponse, "audience">>;
   readonly catalogNames?: ReadonlyMap<string, string>;
   readonly t: TFunction;
   readonly formatInteger: (value: number) => string;
@@ -193,6 +193,10 @@ function describeIssueDetail(
       const condition = conditionLabel(issue, question, ctx);
       return condition ? t("forms:publishDialog.issues.quotedCondition", { reason: reason.replace(/\.$/, ""), condition }) : reason;
     }
+    case "WhatsApp.Flow.DependentListNotSupported":
+      return t("forms:publishDialog.issues.dependentListNotSupported");
+    case "WhatsApp.Flow.TooManyLocations":
+      return t("forms:publishDialog.issues.tooManyLocations");
     case "WhatsApp.Flow.RowsMinimumOverLimit":
       return t("forms:publishDialog.issues.rowsMinimum", { limit, minimum: formatInteger(issue.minimum ?? 0) });
     case "Forms.Draft.RowsEmpty":
@@ -216,6 +220,14 @@ export function formatPublicationIssue(
   ctx: PublicationIssueFormatContext,
 ): FormattedPublicationIssue {
   const { form, t } = ctx;
+
+  if (issue.code === "Forms.Publication.ChannelUnavailable" && form.audience === "Customers") {
+    return {
+      subject: t("forms:publishDialog.issues.channelUnavailableTitle"),
+      detail: t("forms:publishDialog.issues.channelUnavailable"),
+      target: { kind: "form" },
+    };
+  }
 
   if (issue.code === "WhatsApp.Flow.ValidationUnlocated") {
     return {
@@ -313,6 +325,8 @@ function describeWarningDetail(warning: FormPublicationWarningResponse, t: TFunc
     }
     case "NotForCustomers":
       return t("forms:publishDialog.warnings.notForCustomers");
+    case "NoConnectedNumber":
+      return t("forms:publishDialog.warnings.noConnectedNumber");
     case "RowsOverLimit":
       return warning.max != null && warning.limit != null
         ? t("forms:publishDialog.warnings.tooManyRows", { limit: formatInteger(warning.limit), max: formatInteger(warning.max) })
@@ -334,7 +348,8 @@ export function formatPublicationWarning(
   const detail = describeWarningDetail(warning, t, formatInteger);
   if (detail === null) return null;
   const question = form.questions.find((q) => q.fieldId === warning.fieldId);
-  return { subject: question?.label.trim() || t("forms:formEditor.questions.untitled"), detail };
+  return { subject: question?.label.trim() || (warning.code === "NoConnectedNumber"
+    ? t("forms:publishDialog.warnings.appOnlyTitle") : t("forms:formEditor.questions.untitled")), detail };
 }
 
 /** Agrupa por `localKey` del editor los problemas devueltos cuando la última publicación falló (`FRM-Publicando` s3). */
@@ -413,7 +428,7 @@ export function publishDisabledReason({
  * más lo que sabe el editor de su borrador y de un intento sin respuesta. Lo usan la banda y el ⋮ del teléfono.
  */
 export function formPublishDisabledReason(
-  form: Pick<FormDetailResponse, "canPublish" | "publication" | "hasConnectedNumber">,
+  form: Pick<FormDetailResponse, "canPublish" | "publication" | "hasConnectedNumber" | "appOnly" | "whatsAppConnected">,
   editor: {
     readonly isDirty: boolean;
     readonly saving: boolean;
@@ -428,7 +443,7 @@ export function formPublishDisabledReason(
     publication: form.publication,
     isDirty: editor.isDirty,
     saving: editor.saving,
-    hasConnectedNumber: form.hasConnectedNumber,
+    hasConnectedNumber: form.whatsAppConnected !== undefined || form.appOnly === true || form.hasConnectedNumber,
     t,
     formatInteger,
   });

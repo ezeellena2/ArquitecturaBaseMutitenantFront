@@ -40,7 +40,7 @@ describe("Contrato HTTP de formularios en conversaciones de WhatsApp (E14 · F1)
     expect(customers.forms).toEqual(payload.forms);
     expect(options.pageSize).toBe(20);
     expect(options.id(sendable)).toBe("f-1");
-    expect(page).toEqual({ ...payload.forms, items: [sendable] });
+    expect(page).toEqual(payload.forms);
     expect(urls[0].pathname).toBe("/api/organization/whatsapp/customers/conversations/conv-1/forms");
     expect(Object.fromEntries(urls[0].searchParams)).toEqual({ page: "1", pageSize: "20", search: "visita" });
     expect(urls[1].pathname).toBe("/api/organization/whatsapp/internal/conversations/conv-2/forms");

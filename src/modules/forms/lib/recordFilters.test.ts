@@ -97,3 +97,9 @@ describe("recordFilters (E15 · F3)", () => {
     }
   });
 });
+
+it("lleva el canal App al filtro de las respuestas como web", () => {
+  expect(buildFormRecordFilters({
+    debouncedSearch: "", companies: [], respondents: [], channels: ["web"], versions: [], received: null, conditions: [],
+  })).toEqual({ channel: ["web"] });
+});

@@ -23,7 +23,7 @@ import type {
   WhatsAppConversationListResponse,
   WhatsAppConversationResponse,
   WhatsAppConversationRowResponse,
-  WhatsAppSendableFormResponse,
+  WhatsAppFormPickerRow,
   WhatsAppSendableFormsResponse,
   WhatsAppTemplateOptionResponse,
   WhatsAppTransferPersonResponse,
@@ -152,16 +152,12 @@ export function sendForm(scope: OrganizationChatsScope, id: string, request: Sen
 const optionQuery = ({ page, pageSize, search }: PagedRequest) => ({ page, pageSize, search });
 
 /** Los formularios publicados para el `Picker` del diálogo «Enviar formulario» (E14, 262 y 285: de a 20). */
-export function sendableFormOptions(scope: OrganizationChatsScope, id: string): ResourceOptions<WhatsAppSendableFormResponse> {
+export function sendableFormOptions(scope: OrganizationChatsScope, id: string): ResourceOptions<WhatsAppFormPickerRow> {
   return {
     queryKeyRoot: sendableFormsQueryRoot(scope, id),
     pageSize: sendableFormsPageSize,
     id: (form) => form.definitionId,
-    queryFn: async (query, signal) => {
-      const { forms } = await fetchSendableForms(scope, id, optionQuery(query), signal);
-      // F9 incorpora la fila apagada al Picker. El Picker actual ofrece formularios enviables.
-      return { ...forms, items: forms.items.filter((form) => form.appOnly !== true) };
-    },
+    queryFn: async (query, signal) => (await fetchSendableForms(scope, id, optionQuery(query), signal)).forms,
   };
 }
 

@@ -95,7 +95,7 @@ export function formatRespondentName(respondent: RespondentNaming, t: TFunction)
  * versión todavía no conoce, tal cual llega.
  */
 export function formatChannel(channel: string, t: TFunction): string {
-  return channel === "whatsapp" ? t("forms:records.channels.WhatsApp") : channel;
+  return channel === "whatsapp" ? t("forms:records.channels.WhatsApp") : channel === "web" ? t("forms:records.channels.App") : channel;
 }
 
 /** Celda «Es cliente» (decisión 206): «Sí» si respondió un cliente y «—» si respondió un miembro. */

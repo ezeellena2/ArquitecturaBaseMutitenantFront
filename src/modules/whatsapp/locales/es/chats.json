@@ -33,6 +33,16 @@
     "viewAccount": "Ver la cuenta"
   },
   "thread": {
+    "location": {
+      "request": "Pedido de ubicación",
+      "Waiting": "Esperando la ubicación",
+      "Received": "Ubicación recibida",
+      "Skipped": "Siguió sin la ubicación",
+      "Expired": "Venció sin la ubicación",
+      "expiredNotice": "El pedido de ubicación venció.",
+      "Location": "Ubicación",
+      "viewMap": "Ver en el mapa"
+    },
     "label": "Mensajes con {{name}}",
     "loadEarlier": "Ver mensajes anteriores",
     "automaticReply": "Respuesta automática",
@@ -162,6 +172,7 @@
     "restricted": "Meta restringió {{number}}. No se pueden mandar plantillas."
   },
   "sendForm": {
+    "appOnly": "Se completa solo en la app.",
     "button": "Enviar formulario",
     "title": "Enviar un formulario a {{name}}",
     "titleShort": "Enviar un formulario",

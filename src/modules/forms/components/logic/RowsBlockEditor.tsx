@@ -10,11 +10,12 @@ interface Props {
   readonly rows: FormRowsRange;
   readonly editable: boolean;
   readonly inSheet?: boolean;
+  readonly appOnly?: boolean;
   readonly error?: string;
   readonly onChange: (rows: FormRowsRange) => void;
 }
 
-export function RowsBlockEditor({ rows, editable, inSheet = false, error, onChange }: Props) {
+export function RowsBlockEditor({ rows, editable, inSheet = false, appOnly, error, onChange }: Props) {
   const { t } = useTranslation("forms");
   const format = useFormat();
   return <fieldset className={cn("grid min-w-0 gap-3", inSheet ? "grid-cols-2" :
@@ -27,7 +28,7 @@ export function RowsBlockEditor({ rows, editable, inSheet = false, error, onChan
         onChange={(value) => onChange({ ...rows, minRows: value ?? -1 })} />
     </FormField>
     <FormField label={t("formEditor.rows.maximum")}
-      help={t("formEditor.rows.channelHelp", { n: format.formatInteger(formLimits.whatsappRows) })}>
+      help={appOnly ? t("formEditor.rows.appHelp") : t("formEditor.rows.channelHelp", { n: format.formatInteger(formLimits.whatsappRows) })}>
       <NumberField value={rows.maxRows < 0 ? null : rows.maxRows} disabled={!editable} digits={0}
         onChange={(value) => onChange({ ...rows, maxRows: value ?? -1 })} />
     </FormField>

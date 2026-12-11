@@ -22,11 +22,13 @@ interface Props {
   readonly sources: readonly FormQuestionDraft[];
   readonly conditions: readonly FormLogicCondition[];
   readonly editable: boolean;
+  readonly appOnly?: boolean;
+  readonly onUseAppOnly?: () => void;
   readonly error?: string;
   readonly onChange: (next: FormLogicCondition[]) => void;
 }
 
-export function ConditionsEditor({ sources, conditions, editable, error, onChange }: Props) {
+export function ConditionsEditor({ sources, conditions, editable, appOnly, onUseAppOnly, error, onChange }: Props) {
   const { t } = useTranslation("forms");
   const format = useFormat();
   const max = formLimits.conditions;
@@ -46,7 +48,7 @@ export function ConditionsEditor({ sources, conditions, editable, error, onChang
       {conditions.map((condition, index) => {
         const source = sources.find((question) => questionReferenceId(question) === condition.fieldId);
         const problem = conditionReferenceProblem(condition, source);
-        const reason = source && !problem ? whatsappConditionReason(source, condition, sources, conditions.length) : null;
+        const reason = source && !problem && !appOnly ? whatsappConditionReason(source, condition, sources, conditions.length) : null;
         const questions = sources.map((question) => ({
           value: questionReferenceId(question),
           label: question.label.trim() || t("formEditor.questions.untitled"),
@@ -78,7 +80,12 @@ export function ConditionsEditor({ sources, conditions, editable, error, onChang
           </div>
           {editable ? <IconButton label={t("formEditor.logic.remove")}
             onClick={() => onChange(conditions.filter((_, i) => i !== index))}><TrashIcon aria-hidden="true" /></IconButton> : null}
-          {reason ? <p className="text-[0.8125rem] text-[var(--alerta-tx)] sm:col-span-full">{t(`formEditor.logic.whatsapp.${reason}`)}</p> : null}
+          {reason ? <div className="flex flex-wrap items-center gap-2 text-[0.8125rem] text-[var(--alerta-tx)] sm:col-span-full">
+            <p>{t(`formEditor.logic.whatsapp.${reason}`)}</p>
+            {editable && onUseAppOnly ? <Button type="button" size="sm" variant="link" onClick={onUseAppOnly}>
+              {t("publication.destination.switchToApp")}
+            </Button> : null}
+          </div> : null}
         </div>;
       })}
       {error ? <p role="alert" className="text-[0.8125rem] text-[var(--peligro)]">{error}</p> : null}

@@ -162,9 +162,13 @@ interface LifecycleLine {
  * que pasa en WhatsApp, con y sin envíos abiertos (FRM-Dar-De-Baja). Sin `formrecords.read` no hay línea de respuestas.
  */
 function deactivationSummary(lifecycle: FormLifecycleResponse, t: TFunction, format: FormatState) {
-  const stops: LifecycleLine[] = [
+  const stops: LifecycleLine[] = [];
+  if (!lifecycle.appOnly) stops.push(
     { key: "chat", label: t("forms:lifecycle.deactivate.chat"), value: t("forms:lifecycle.deactivate.chatStops") },
-  ];
+  );
+  if (lifecycle.loadsInApp || lifecycle.appOnly) stops.push(
+    { key: "app", label: t("forms:records.channels.App"), value: t("forms:lifecycle.deactivate.appStops") },
+  );
   const kept: LifecycleLine[] = [];
   if (lifecycle.recordCount != null) {
     const n = format.formatInteger(lifecycle.recordCount);
@@ -178,7 +182,7 @@ function deactivationSummary(lifecycle: FormLifecycleResponse, t: TFunction, for
       value: t("forms:lifecycle.deactivate.openSendsValue", { count: lifecycle.openSends, n: format.formatInteger(lifecycle.openSends) }),
     });
   }
-  const whatsApp = lifecycle.openSends === 0
+  const whatsApp = lifecycle.appOnly ? undefined : lifecycle.openSends === 0
     ? t("forms:lifecycle.deactivate.whatsAppNow")
     : lifecycle.lastExpiresAtUtc
       ? t("forms:lifecycle.deactivate.whatsAppLater", { at: format.formatDateTime(lifecycle.lastExpiresAtUtc) })
@@ -278,7 +282,7 @@ export function DeactivateFormDialog({ form, onClose, onDeactivated, proposed = 
             <>
               <LifecycleGroup title={t("forms:lifecycle.deactivate.stops")} lines={summary.stops} />
               <LifecycleGroup title={t("forms:lifecycle.deactivate.kept")} lines={summary.kept} />
-              <FormError tone="warning" role="status" message={summary.whatsApp} />
+              {summary.whatsApp ? <FormError tone="warning" role="status" message={summary.whatsApp} /> : null}
             </>
           ) : (
             <LifecycleSkeleton />

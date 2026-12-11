@@ -154,7 +154,7 @@ function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel }: Fo
       columns={columnsQuery.data}
       view={view}
       companyFilter={companyFilter}
-      dimensions={buildRecordFilterDimensions(dynamicColumns, view, t, scope)}
+      dimensions={buildRecordFilterDimensions(dynamicColumns, view, t, scope, "canLoad" in columnsQuery.data)}
       facetsMap={facetsMap}
       facetsError={data.facetsQuery.isError}
       chips={chips}

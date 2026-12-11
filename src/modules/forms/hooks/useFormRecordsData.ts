@@ -59,6 +59,7 @@ export function useFormRecordsData({ scopeKey, formId, view, activeTab, filtersM
   });
   const dynamicColumns = columnsQuery.data?.columns ?? emptyColumns;
   const activeVersionNumber = columnsQuery.data?.activeVersionNumber ?? null;
+  const showChannel = Boolean(columnsQuery.data && "canLoad" in columnsQuery.data);
   const published = Boolean(formId) && activeVersionNumber != null;
 
   const facetsTotalQuery = useQuery({
@@ -73,8 +74,8 @@ export function useFormRecordsData({ scopeKey, formId, view, activeTab, filtersM
     const choiceKeys = filterableQuestionColumns(dynamicColumns)
       .filter((col) => col.type === "Choice" || col.type === "MultiChoice")
       .map((col) => `field:${col.fieldId}`);
-    return scope === "own" ? ["company", ...choiceKeys] : ["company", "respondent", ...choiceKeys];
-  }, [filtersMenuOpen, dynamicColumns, scope]);
+    return ["company", ...(scope === "own" ? [] : ["respondent"]), ...(showChannel ? ["channel"] : []), ...choiceKeys];
+  }, [filtersMenuOpen, dynamicColumns, scope, showChannel]);
 
   const facetsRequest = useMemo<FormRecordFacetsRequest>(
     () => ({ dimensions: visibleFacetDimensions, ...(view.apiFilters ? { filters: view.apiFilters } : {}) }),

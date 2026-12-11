@@ -10,6 +10,7 @@ import type {
 } from "../api/types";
 import {
   buildFormRecordFilters,
+  type FormRecordChannel,
   buildPublicSearch,
   defaultRecordSort,
   isActiveRecordCondition,
@@ -25,6 +26,7 @@ export interface FormRecordMemoryEntry {
   readonly search: string;
   readonly companies: readonly string[];
   readonly respondents: readonly FormRecordRespondentFilterInput[];
+  readonly channels: readonly FormRecordChannel[];
   readonly received: FormRecordReceivedFilterInput | null;
   readonly conditions: readonly FormRecordConditionInput[];
   readonly knownItems: Readonly<Record<string, string>>;
@@ -39,6 +41,7 @@ const emptyEntry: FormRecordMemoryEntry = {
   search: "",
   companies: [],
   respondents: [],
+  channels: [],
   received: null,
   conditions: [],
   knownItems: {},
@@ -217,6 +220,10 @@ export function useFormRecordViewState(scopeKey: string, formId: string) {
     [scopeKey, formId],
   );
 
+  const setChannels = useCallback((next: readonly FormRecordChannel[]) => {
+    writeEntry(scopeKey, formId, (prev) => ({ ...prev, channels: [...next], page: 1 }));
+  }, [scopeKey, formId]);
+
   const setReceived = useCallback(
     (next: FormRecordReceivedFilterInput | null) => {
       writeEntry(scopeKey, formId, (prev) => ({ ...prev, received: next, page: 1 }));
@@ -298,6 +305,7 @@ export function useFormRecordViewState(scopeKey: string, formId: string) {
       search: "",
       companies: [],
       respondents: [],
+      channels: [],
       received: null,
       conditions: [],
       resetSeq: prev.resetSeq + 1,
@@ -313,16 +321,18 @@ export function useFormRecordViewState(scopeKey: string, formId: string) {
         debouncedSearch,
         companies: entry.companies,
         respondents: entry.respondents,
+        channels: entry.channels,
         versions,
         received: entry.received,
         conditions: entry.conditions,
       }),
-    [debouncedSearch, entry.companies, entry.respondents, versions, entry.received, entry.conditions],
+    [debouncedSearch, entry.companies, entry.respondents, entry.channels, versions, entry.received, entry.conditions],
   );
 
   const hasActiveNonSearchFilters =
     entry.companies.length > 0
     || entry.respondents.length > 0
+    || entry.channels.length > 0
     || entry.received !== null
     || entry.conditions.length > 0
     || versions.length > 0;
@@ -336,6 +346,7 @@ export function useFormRecordViewState(scopeKey: string, formId: string) {
     debouncedSearch,
     companies: entry.companies,
     respondents: entry.respondents,
+    channels: entry.channels,
     received: entry.received,
     conditions: entry.conditions,
     knownItems: entry.knownItems,
@@ -356,6 +367,7 @@ export function useFormRecordViewState(scopeKey: string, formId: string) {
     rememberKnownItems,
     setCompanies,
     setRespondents,
+    setChannels,
     setReceived,
     setCondition,
     setFieldConditions,

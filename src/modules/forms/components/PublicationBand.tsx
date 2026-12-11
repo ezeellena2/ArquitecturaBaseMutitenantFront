@@ -173,6 +173,7 @@ export interface PublicationBandProps {
   readonly onSaveDraft: () => void;
   readonly onOpenPublish: () => void;
   readonly onOpenOfficialPreview: () => void;
+  readonly showOfficialPreview?: boolean;
   readonly onRepeatAttempt: () => void;
   readonly onPublicationChecked: (next: FormPublicationResponse) => Promise<void>;
   readonly onReloadForm: () => Promise<void>;
@@ -194,6 +195,7 @@ export function PublicationBand({
   onSaveDraft,
   onOpenPublish,
   onOpenOfficialPreview,
+  showOfficialPreview = true,
   onRepeatAttempt,
   onPublicationChecked,
   onReloadForm,
@@ -264,7 +266,7 @@ export function PublicationBand({
   const deactivated = form.deactivated != null;
 
   // FRM-Editor-Baja: un dado de baja no ofrece la vista oficial, porque sus Flows se retiran de WhatsApp.
-  const officialPreviewButton = hasActiveVersion && !deactivated ? (
+  const officialPreviewButton = showOfficialPreview && hasActiveVersion && !deactivated && !form.activeVersion?.appOnly && !form.appOnly ? (
     <Button type="button" variant="outline" onClick={onOpenOfficialPreview}>
       {t("forms:officialPreview.open")}
     </Button>
@@ -296,7 +298,8 @@ export function PublicationBand({
       disabledReason={disabledReason}
       onClick={onOpenPublish}
     >
-      {deactivated ? t("forms:forms.actions.reactivate") : t("forms:publication.publish")}
+      {deactivated ? t("forms:forms.actions.reactivate") : t(form.appOnly || form.whatsAppConnected === false
+        ? "forms:publication.destination.publishApp" : "forms:publication.publish")}
     </Button>
   );
 

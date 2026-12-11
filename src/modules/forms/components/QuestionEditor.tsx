@@ -64,6 +64,7 @@ const ownQuestionKinds: readonly FormQuestionType[] = [
   "MultiChoice",
   "Photo",
   "Document",
+  "Location",
   "Calculation",
 ];
 
@@ -71,6 +72,9 @@ export interface CatalogQuestionSlotProps {
   readonly question: FormQuestionDraft;
   readonly editable: boolean;
   readonly inRows?: boolean;
+  readonly appOnly?: boolean;
+  readonly answerSources?: readonly FormQuestionDraft[];
+  readonly dependentListsAllowed?: boolean;
   readonly localErrors?: QuestionLocalErrors;
   readonly serverErrors: readonly FormFieldError[];
   readonly onChange: (next: FormQuestionDraft) => void;
@@ -90,6 +94,9 @@ interface QuestionEditorProps {
   readonly renderCatalogFields?: (props: CatalogQuestionSlotProps) => ReactNode;
   readonly openRequest?: { readonly key: string; readonly round: number } | null;
   readonly componentCount?: number;
+  readonly appOnly?: boolean;
+  readonly onUseAppOnly?: () => void;
+  readonly dependentListsAllowed?: boolean;
 }
 
 interface PendingTypeChange {
@@ -405,7 +412,8 @@ function FileQuestionFields({ question, editable, maxFileMiB, otherFiles, minErr
   );
 }
 
-function RowsBlockSheetFields({ question, itemQuestions, editable, error, onChange }: {
+function RowsBlockSheetFields({ appOnly, question, itemQuestions, editable, error, onChange }: {
+  appOnly?: boolean;
   question: FormQuestionDraft;
   itemQuestions: readonly FormQuestionDraft[];
   editable: boolean;
@@ -427,7 +435,7 @@ function RowsBlockSheetFields({ question, itemQuestions, editable, error, onChan
         placeholder={t("formEditor.questions.fields.helpPlaceholder")}
         onChange={(event) => onChange({ ...question, help: event.target.value })} />
     </FormField> : <ReadOnlyField label={help}>{question.help || <EmptyValue />}</ReadOnlyField>}
-    {question.rows ? <RowsBlockEditor rows={question.rows} editable={editable} inSheet error={error}
+    {question.rows ? <RowsBlockEditor rows={question.rows} editable={editable} appOnly={appOnly} inSheet error={error}
       onChange={(rows) => onChange({ ...question, rows })} /> : null}
     {itemQuestions.length > 0 ? <div className="flex flex-col gap-3">
       <h3 className="text-[0.8125rem] font-semibold text-[var(--t2)]">{t("formEditor.rows.childQuestions")}</h3>
@@ -447,6 +455,9 @@ function RowsBlockSheetFields({ question, itemQuestions, editable, error, onChan
 function QuestionFieldsPanel({
   question,
   logicSources,
+  appOnly,
+  onUseAppOnly,
+  dependentListsAllowed,
   items,
   inRows,
   editable,
@@ -464,6 +475,9 @@ function QuestionFieldsPanel({
 }: {
   question: FormQuestionDraft;
   logicSources: readonly FormQuestionDraft[];
+  appOnly?: boolean;
+  onUseAppOnly?: () => void;
+  dependentListsAllowed?: boolean;
   items: readonly FormEditorItem[];
   inRows: boolean;
   editable: boolean;
@@ -489,7 +503,7 @@ function QuestionFieldsPanel({
       value: kind,
       label: format.formatEnum("FormQuestionType", kind),
       disabledReason: inRows && kind === "MultiChoice" ? t("formEditor.rows.singleOnly")
-        : inRows && isFileQuestion(kind) ? t("formEditor.rows.notRepeatable")
+        : inRows && (isFileQuestion(kind) || kind === "Location") ? t("formEditor.rows.notRepeatable")
           : isFileQuestion(kind) && !filesAvailable && question.kind !== kind
             ? t("forms:formEditor.questions.files.unavailable") : undefined,
     })),
@@ -546,7 +560,7 @@ function QuestionFieldsPanel({
       </div>
 
       {question.kind === "Rows" && question.rows ? (
-        <RowsBlockEditor rows={question.rows} editable={editable}
+        <RowsBlockEditor rows={question.rows} editable={editable} appOnly={appOnly}
           error={localErrors?.rows ?? serverErrors.find((err) => err.part === "rows")?.message}
           onChange={(rows) => onChange({ ...question, rows })} />
       ) : null}
@@ -641,11 +655,12 @@ function QuestionFieldsPanel({
       ) : null}
 
       {question.kind === "Catalog" && renderCatalogFields
-        ? renderCatalogFields({ question, editable, inRows, localErrors, serverErrors, onChange })
+        ? renderCatalogFields({ question, editable, inRows, appOnly, answerSources: logicSources, dependentListsAllowed, localErrors, serverErrors, onChange })
         : null}
 
       {!inRows && canHaveConditions(question) && (editable || question.visibleIf?.length) ? (
         <ConditionsEditor sources={logicSources} conditions={question.visibleIf ?? []} editable={editable}
+          appOnly={appOnly} onUseAppOnly={onUseAppOnly}
           error={serverErrors.find((err) => err.part === "visibleIf")?.message}
           onChange={(visibleIf) => onChange({ ...question, visibleIf: visibleIf.length ? visibleIf : undefined })} />
       ) : null}
@@ -753,6 +768,9 @@ export function QuestionEditor({
   renderCatalogFields,
   openRequest = null,
   componentCount,
+  appOnly,
+  onUseAppOnly,
+  dependentListsAllowed,
 }: QuestionEditorProps) {
   const { t } = useTranslation(["forms", "common"]);
   const format = useFormat();
@@ -995,6 +1013,7 @@ export function QuestionEditor({
             </DialogHeader>
             <DialogBody className="flex flex-col gap-3.5">
               {blockInSheet ? <RowsBlockSheetFields
+                appOnly={appOnly}
                 question={blockInSheet}
                 itemQuestions={rowsChildren(items, blockInSheet)}
                 editable={editable}
@@ -1010,6 +1029,7 @@ export function QuestionEditor({
                 <QuestionFieldsPanel
                   question={sheetDraft.item.question}
                   logicSources={conditionSources(items, sheetDraft.item.question)}
+                  appOnly={appOnly} onUseAppOnly={onUseAppOnly} dependentListsAllowed={dependentListsAllowed}
                   items={items}
                   inRows={sheetDraft.rows ?? Boolean(sheetDraft.item.question.rowsOf)}
                   editable={editable}
@@ -1386,6 +1406,7 @@ export function QuestionEditor({
                           <QuestionFieldsPanel
                             question={q}
                             logicSources={sources}
+                            appOnly={appOnly} onUseAppOnly={onUseAppOnly} dependentListsAllowed={dependentListsAllowed}
                             items={items}
                             inRows={Boolean(q.rowsOf)}
                             editable={editable}

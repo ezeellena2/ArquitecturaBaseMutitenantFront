@@ -25,9 +25,12 @@ import {
   knownFieldOptionKey,
   knownRespondentKey,
   respondentOptionLabel,
+  recordChannels,
 } from "../../lib/recordFilters";
 import type { FormRecordViewState } from "../../hooks/useFormRecordViewState";
 import type { RecordFilterDimension } from "../../lib/recordFilterChips";
+
+import { formatChannel } from "../../lib/values";
 
 const maxContainsLength = validationConstraints.FormRecordFiltersHttpRequest.search.maxLength;
 const receivedPresets: readonly NonNullable<FormRecordReceivedPreset>[] = ["Today", "Last7Days", "ThisMonth"];
@@ -93,6 +96,21 @@ export function RecordFacetControl({
             view.setReceived({ preset: next as FormRecordReceivedPreset });
           }}
         />
+      </div>
+    );
+  }
+
+  if (dimension.kind === "channel") {
+    return (
+      <div className={wrapperClass}>
+        <span id={`${pickerId}-label`} className={titleClass}>{dimension.label}</span>
+        <Picker id={pickerId} value={view.channels[0] ?? ALL_FILTER_OPTION}
+          first={{ value: ALL_FILTER_OPTION, label: t("forms:records.filters.allOptions") }}
+          options={recordChannels.map((channel) => ({ value: channel, label: formatChannel(channel, t) }))}
+          onChange={(next) => {
+            const selected = recordChannels.find((channel) => channel === next);
+            view.setChannels(selected ? [selected] : []);
+          }} />
       </div>
     );
   }

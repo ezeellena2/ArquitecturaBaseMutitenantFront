@@ -1,6 +1,7 @@
+import type { TFunction } from "i18next";
 import { describe, expect, it } from "vitest";
 import type { FormRecordDetailResponse } from "../api/types";
-import { buildRecordZones, columnsForZoneWidth, isQuestionAnswered, packZoneRows } from "./recordForm";
+import { buildRecordZones, columnsForZoneWidth, isQuestionAnswered, packZoneRows, recordActivityEvents } from "./recordForm";
 
 const qClient = "00000000-0000-4000-8000-000000000101";
 const qDate = "00000000-0000-4000-8000-000000000102";
@@ -167,4 +168,14 @@ describe("recordForm · forma de solo lectura (263, 266 y 269)", () => {
       ["Observaciones"],
     ]);
   });
+});
+
+it("nombra App en la actividad y dice quién cargó la respuesta", () => {
+  const translate = ((key: string) => key) as TFunction;
+  const atUtc = "2026-12-11T12:00:00Z";
+  expect(recordActivityEvents({
+    channel: "web", submittedAtUtc: atUtc, respondent: { kind: "Member", name: "Tomás" },
+    enteredBy: { name: "Lucía", atUtc },
+  }, translate)).toEqual([{ key: "answered", channel: "forms:records.channels.App",
+    what: "forms:recordDetail.activity.entered", who: "Lucía", atUtc }]);
 });

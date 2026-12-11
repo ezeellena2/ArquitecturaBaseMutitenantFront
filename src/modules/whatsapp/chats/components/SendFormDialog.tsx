@@ -262,7 +262,9 @@ export function SendFormDialog({
   const knownMessageIdsRef = useRef<ReadonlySet<string>>(new Set(existingMessages.map((m) => m.id)));
 
   const options = useResourceOptions(sendableFormOptions(scope, row.id));
-  const selected = options.knownItems.find((item) => item.definitionId === definition.field.value);
+  const selectedRow = options.items.find((item) => item.definitionId === definition.field.value)
+    ?? options.knownItems.find((item) => item.definitionId === definition.field.value);
+  const selected = selectedRow?.appOnly === true ? undefined : selectedRow;
   // Un formulario que dejó de estar disponible vuelve a poder mandarse si la lista releída de la búsqueda actual trae otra versión
   // vigente (se publicó de nuevo con el diálogo abierto): se manda esa, la que dice «Versión». Una versión que quedó en la caché de
   // otra búsqueda no lo habilita.
@@ -270,7 +272,7 @@ export function SendFormDialog({
   const unavailableFormName =
     unavailable
     && unavailable.definitionId === definition.field.value
-    && (current?.versionId ?? unavailable.versionId) === unavailable.versionId
+    && ((current?.appOnly === true ? undefined : current?.versionId) ?? unavailable.versionId) === unavailable.versionId
       ? unavailable.name
       : null;
 
@@ -366,14 +368,14 @@ export function SendFormDialog({
   );
 
   function chooseForm(definitionId: string) {
-    if (definitionId === definition.field.value) return;
+    const chosen = options.knownItems.find((item) => item.definitionId === definitionId);
+    if (definitionId === definition.field.value || chosen?.appOnly === true) return;
     definition.field.onChange(definitionId);
     form.clearErrors("definitionId");
     setUnavailable(null);
     setRejectedProblem(null);
     setUnresolvedAttempt(false);
     clear();
-    const chosen = options.knownItems.find((item) => item.definitionId === definitionId);
     // Decisión 165: propone «Completá el formulario «{nombre}».» sin pisar lo que escribió el operador.
     if (chosen && !editedByOperator) {
       form.setValue("message", defaultForForm(chosen.name), { shouldValidate: false });
@@ -391,7 +393,8 @@ export function SendFormDialog({
   const preparingOptions = Boolean(selected && options.isFetching && !busy);
   const submitDisabledReason = windowClosed
     ? t("chats.sendForm.windowClosedNotice")
-    : unavailableFormName !== null
+    : selectedRow?.appOnly === true ? t("chats.sendForm.appOnly")
+      : unavailableFormName !== null
       ? t("chats.sendForm.formUnavailable", { form: unavailableFormName || selected?.name || "", name })
       : preparingOptions
         ? t("chats.sendForm.preparingOptions")
@@ -496,7 +499,10 @@ export function SendFormDialog({
                 placeholder={t("chats.sendForm.choose")}
                 onChange={chooseForm}
                 selectedOptions={selected ? [{ value: selected.definitionId, label: selected.name }] : []}
-                options={options.items.map((item) => ({ value: item.definitionId, label: item.name }))}
+                options={options.items.map((item) => ({
+                  value: item.definitionId, label: item.name,
+                  disabledReason: item.appOnly === true ? t("chats.sendForm.appOnly") : undefined,
+                }))}
               />
             </FormField>
 

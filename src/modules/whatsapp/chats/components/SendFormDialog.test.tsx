@@ -13,6 +13,7 @@ import type {
   WhatsAppConversationResponse,
   WhatsAppConversationRowResponse,
   WhatsAppSendableFormResponse,
+  WhatsAppFormPickerRow,
   WhatsAppSendableFormsResponse,
 } from "../../api/types";
 import { mountWhatsApp, whatsappOperator, whatsappOwner } from "../../test/support";
@@ -80,7 +81,7 @@ function sendableForm(overrides: Partial<WhatsAppSendableFormResponse> = {}): Wh
 }
 
 function formsPayload(
-  items: readonly WhatsAppSendableFormResponse[],
+  items: readonly WhatsAppFormPickerRow[],
   overrides: Partial<WhatsAppSendableFormsResponse> = {},
   pageSize = 20,
   page = 1,
@@ -821,4 +822,34 @@ describe("Enviar formulario con filtros por destinatario (E16 · F6)", () => {
     await user.click(submit());
     expect(posted).toBe(1);
   });
+});
+
+it("ofrece el formulario solo app apagado, sin poder elegirlo ni enviarlo", async () => {
+  setupOrgChat(chatRow(), { forms: formsPayload([
+    { definitionId: "f-app", appOnly: true, name: "Visita interna", prefix: "INT" },
+    sendableForm(),
+  ]) });
+  const { user } = mountWhatsApp(ownerWithForms, "/org/whatsapp/chats?inbox=internal");
+  await user.click(await screen.findByRole("button", { name: "Enviar formulario" }));
+  const dialog = await screen.findByRole("dialog", { name: "Enviar un formulario a Tomás Acosta" });
+  await openPicker(user, "Formulario", dialog);
+  const disabled = await screen.findByRole("option", { name: /Visita interna/ });
+  expect(disabled).toHaveAttribute("aria-disabled", "true");
+  await user.click(disabled);
+  expect(disabled).toHaveAttribute("aria-selected", "false");
+});
+
+it("muestra el pedido y la ubicación del chat con un enlace que no carga un mapa por su cuenta", async () => {
+  setupOrgChat(chatRow(), { messages: [
+    chatMessage({ id: "msg-request", kind: "LocationRequest", text: null, direction: "Outbound",
+      locationRequest: { formName: "Visita a cliente", state: "Expired" } }),
+    chatMessage({ id: "msg-location", kind: "Location", text: null,
+      location: { latitude: -34.603722, longitude: -58.381592 } }),
+  ] });
+  mountWhatsApp(ownerWithForms, "/org/whatsapp/chats?inbox=internal");
+  expect(await screen.findByText("El pedido de ubicación venció.")).toBeVisible();
+  const map = screen.getByRole("link", { name: "Ver en el mapa" });
+  expect(map).toHaveAttribute("rel", "noopener noreferrer");
+  expect(map).toHaveAttribute("href", "https://www.google.com/maps/search/?api=1&query=-34.603722%2C%20-58.381592");
+  expect(screen.queryByTitle(/mapa/i)).not.toBeInTheDocument();
 });

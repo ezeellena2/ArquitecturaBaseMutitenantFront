@@ -33,6 +33,16 @@
     "viewAccount": "View account"
   },
   "thread": {
+    "location": {
+      "request": "Location request",
+      "Waiting": "Waiting for the location",
+      "Received": "Location received",
+      "Skipped": "Continued without the location",
+      "Expired": "Expired without the location",
+      "expiredNotice": "The location request expired.",
+      "Location": "Location",
+      "viewMap": "View on the map"
+    },
     "label": "Messages with {{name}}",
     "loadEarlier": "See earlier messages",
     "automaticReply": "Automatic reply",
@@ -162,6 +172,7 @@
     "restricted": "Meta restricted {{number}}. Templates cannot be sent."
   },
   "sendForm": {
+    "appOnly": "It's completed only in the app.",
     "button": "Send form",
     "title": "Send a form to {{name}}",
     "titleShort": "Send a form",

@@ -199,11 +199,15 @@ export function isActiveRecordCondition(condition: FormRecordConditionInput): bo
   return isRecordPresenceOperator(condition.operator) ? count === 0 : count > 0;
 }
 
+export const recordChannels = ["whatsapp", "web"] as const;
+export type FormRecordChannel = typeof recordChannels[number];
+
 /** Arma el objeto `filters` que viaja únicamente en el cuerpo JSON de los POST. */
 export function buildFormRecordFilters(input: {
   readonly debouncedSearch: string;
   readonly companies: readonly string[];
   readonly respondents: readonly FormRecordRespondentFilterInput[];
+  readonly channels?: readonly FormRecordChannel[];
   readonly versions: readonly number[];
   readonly received: FormRecordReceivedFilterInput | null;
   readonly conditions: readonly FormRecordConditionInput[];
@@ -218,6 +222,7 @@ export function buildFormRecordFilters(input: {
     ...(trimmedSearch ? { search: trimmedSearch } : {}),
     ...(input.companies.length > 0 ? { companies: [...input.companies] } : {}),
     ...(input.respondents.length > 0 ? { respondents: [...input.respondents] } : {}),
+    ...(input.channels?.length ? { channel: [...input.channels] } : {}),
     ...(input.versions.length > 0 ? { versions: [...input.versions] } : {}),
     ...(input.received ? { received: input.received } : {}),
     ...(validConditions.length > 0 ? { conditions: validConditions } : {}),

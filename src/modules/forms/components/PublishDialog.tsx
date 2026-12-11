@@ -22,12 +22,14 @@ import {
   createFormPublication,
   fetchForm,
   fetchFormPublication,
+  updateFormDraft,
 } from "../api/forms";
 import type {
   FormDetailResponse,
   FormPublicationIssueResponse,
   FormPublicationState,
 } from "../api/types";
+import { applyDraftUpdated, draftFromFormDetail, toUpdateDraftRequest } from "../lib/formDraft";
 import { formPublicationInProgressId, formPublicationIssues } from "../errors";
 import {
   formatPublicationIssue,
@@ -41,6 +43,7 @@ export interface PublishDialogProps {
   readonly form: FormDetailResponse;
   readonly onJumpToQuestion: (fieldId: string) => void;
   readonly onJumpToTitle: (titleId: string) => void;
+  readonly onJumpToAudience?: () => void;
   readonly onAccepted: (accepted: {
     readonly publicationId: string;
     readonly state: FormPublicationState;
@@ -107,6 +110,7 @@ function PublishDialogSession({
   onSubmittingChange,
   onJumpToQuestion,
   onJumpToTitle,
+  onJumpToAudience,
   onAccepted,
   onNetworkCut,
   onReloadSaved,
@@ -157,6 +161,8 @@ function PublishDialogSession({
   });
 
   const check = checkQuery.data;
+  const appOnly = check?.appOnly ?? form.appOnly ?? false;
+  const canSwitchToApp = form.canManage && form.audience !== "Customers" && !appOnly;
   const fileCheckIssue = publicationFileIssue(checkQuery.error);
   const effectiveIssues = overrideIssues ?? fileCheckIssue ?? check?.issues ?? [];
 
@@ -199,7 +205,7 @@ function PublishDialogSession({
     ? t("forms:publishDialog.reactivate.title", { name: form.name })
     : phone
       ? t("forms:publishDialog.titlePhone", { n: formattedVersion })
-      : t("forms:publishDialog.title", { n: formattedVersion });
+      : t(appOnly ? "forms:publishDialog.titleApp" : "forms:publishDialog.title", { n: formattedVersion });
   const confirmLabel = reactivating
     ? t("forms:publishDialog.reactivate.confirm", { n: formattedVersion })
     : t("forms:publishDialog.confirm", { n: formattedVersion });
@@ -229,6 +235,10 @@ function PublishDialogSession({
   const movedLabels = changes.filter((c) => c.kind === "movedToBlock").map((c) => c.label);
 
   const whatItems: DetailGridItem[] = [
+    ...(check?.appOnly !== undefined || form.whatsAppConnected !== undefined || form.appOnly ? [{
+      key: "destination", label: t("forms:publication.destination.label"),
+      value: t(appOnly ? "forms:publication.destination.app" : "forms:publication.destination.both"),
+    }] : []),
     ...(reactivating && check?.nextRecordNumber
       ? [{ key: "nextRecord", label: t("forms:publishDialog.reactivate.nextRecord"), value: check.nextRecordNumber }]
       : []),
@@ -309,7 +319,7 @@ function PublishDialogSession({
       && !reactivating
       && !check.canPublish
       && formattedIssues.length === 0
-      && check.hasConnectedNumber
+      && (check.hasConnectedNumber || appOnly)
       && !check.hasAccountWithoutFlow
       && changes.length === 0,
   );
@@ -317,11 +327,38 @@ function PublishDialogSession({
   const primaryDisabledReason =
     formattedIssues.length > 0
       ? t(reactivating ? "forms:publishDialog.reactivate.resolveIssuesReason" : "forms:publishDialog.resolveIssuesReason")
-      : check && !check.hasConnectedNumber
+      : check && !check.hasConnectedNumber && !appOnly
         ? t("forms:publication.reasons.noConnectedNumber")
         : nothingToPublish
           ? t("forms:publishDialog.nothingToPublish")
           : undefined;
+
+  const switchToAppOnly = async () => {
+    const signal = lifetimeRef.current?.signal;
+    if (!signal || signal.aborted || submitting || !canSwitchToApp) return;
+    setSubmitting(true);
+    setSubmitFailure(null);
+    const draft = { ...draftFromFormDetail(form), appOnly: true };
+    const request = toUpdateDraftRequest(draft, form.version, form.prefixLocked ? form.prefix : undefined, format);
+    try {
+      const updated = await updateFormDraft(form.id, request);
+      if (signal.aborted) return;
+      onReloadSaved(applyDraftUpdated(draft, form, request, updated).nextSaved);
+      setOverrideIssues(null);
+      keyByBodyRef.current = null;
+      await checkQuery.refetch();
+    } catch (error) {
+      if (signal.aborted) return;
+      if (isConcurrencyConflict(error)) {
+        const fresh = await fetchForm(form.id, signal).catch(() => null);
+        if (!signal.aborted) setRaceView({ kind: "draftChanged", fresh });
+      } else {
+        setSubmitFailure(error);
+      }
+    } finally {
+      if (!signal.aborted) setSubmitting(false);
+    }
+  };
 
   const handlePublish = async () => {
     if (!check || submitting || primaryDisabledReason) return;
@@ -596,6 +633,17 @@ function PublishDialogSession({
                     {t("forms:publishDialog.issues.goToTitle")}
                   </Button>
                 ) : null}
+                {onJumpToAudience && form.audience === "Customers" && effectiveIssues[idx]?.code === "Forms.Publication.ChannelUnavailable" ? (
+                  <Button type="button" size="sm" variant="outline" onClick={onJumpToAudience}>
+                    {t("forms:publication.destination.goToAudience")}
+                  </Button>
+                ) : null}
+                {canSwitchToApp && effectiveIssues[idx]?.whatsApp ? (
+                  <Button type="button" size="sm" variant="outline" disabled={submitting}
+                    onClick={() => { void switchToAppOnly(); }}>
+                    {t("forms:publication.destination.switchToApp")}
+                  </Button>
+                ) : null}
               </li>
             ))}
           </PublishZone>
@@ -655,7 +703,7 @@ function PublishDialogSession({
           <Button
             type="button"
             pending={submitting}
-            pendingLabel={t(reactivating ? "forms:publishDialog.reactivate.publishing" : "forms:publishDialog.publishing")}
+            pendingLabel={appOnly ? undefined : t(reactivating ? "forms:publishDialog.reactivate.publishing" : "forms:publishDialog.publishing")}
             disabledReason={primaryDisabledReason}
             onClick={() => {
               void handlePublish();
@@ -679,6 +727,7 @@ export function PublishDialog({
   form,
   onJumpToQuestion,
   onJumpToTitle,
+  onJumpToAudience,
   onAccepted,
   onNetworkCut,
   onReloadSaved,
@@ -729,6 +778,12 @@ export function PublishDialog({
               onOpenChange(false);
               onJumpToTitle(titleId);
             }}
+            onJumpToAudience={onJumpToAudience ? () => {
+              jumpedRef.current = true;
+              setSubmitting(false);
+              onOpenChange(false);
+              onJumpToAudience();
+            } : undefined}
             onAccepted={(accepted) => {
               setSubmitting(false);
               onOpenChange(false);

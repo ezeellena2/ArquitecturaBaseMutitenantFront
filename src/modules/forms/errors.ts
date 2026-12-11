@@ -146,6 +146,7 @@ export type FormErrorField =
   | "name"
   | "prefix"
   | "audience"
+  | "appOnly"
   | "submitLabel"
   | "questions"
   | "question"
@@ -166,6 +167,7 @@ const formFields: Readonly<Record<string, FormErrorField>> = {
   "Forms.Draft.CatalogUnavailable": "catalog",
   "Forms.Draft.CatalogTooLarge": "catalog",
   "Forms.Draft.CatalogPresentationInvalid": "presentation",
+  "Forms.Draft.AppOnlyForCustomers": "appOnly",
 };
 
 export function formErrorField(error: unknown): FormErrorField | null {
@@ -175,7 +177,7 @@ export function formErrorField(error: unknown): FormErrorField | null {
 /** El error de un guardado del editor que ya se dice en su campo o en su pregunta, y no en la franja de arriba. */
 export function isShownInFormField(error: unknown): boolean {
   const byCode = formErrorField(error);
-  if (byCode === "name" || byCode === "prefix" || byCode === "audience" || byCode === "submitLabel" || byCode === "questions") {
+  if (byCode === "name" || byCode === "prefix" || byCode === "audience" || byCode === "appOnly" || byCode === "submitLabel" || byCode === "questions") {
     return true;
   }
   return formFieldErrors(error).length > 0;
@@ -203,11 +205,13 @@ const formPlainFields: Readonly<Record<string, FormErrorField>> = {
   name: "name",
   prefix: "prefix",
   audience: "audience",
+  appOnly: "appOnly",
   submitLabel: "submitLabel",
   questions: "questions",
 };
 
 const questionOptionKey = /^questions(?:\[(\d+)\]|\.(\d+))\.options(?:\[(\d+)\]|\.(\d+))(?:\.\w+)?$/;
+const questionRecipientFilterKey = /^questions(?:\[(\d+)\]|\.(\d+))\.recipientFilters(?:\[(\d+)\]|\.(\d+))(?:\.\w+)?$/;
 const questionKey = /^questions(?:\[(\d+)\]|\.(\d+))(?:\.(\w+)(?:\.(\w+))?)?$/;
 const sectionTitleKey = /^titles(?:\[(\d+)\]|\.(\d+))(?:\.(\w+))?$/;
 
@@ -219,6 +223,13 @@ function formFieldOf(key: string): Omit<FormFieldError, "message"> | null {
       index: Number(option[1] ?? option[2]),
       optionIndex: Number(option[3] ?? option[4]),
       field: "option",
+    };
+  }
+  const recipientFilter = questionRecipientFilterKey.exec(key);
+  if (recipientFilter) {
+    return {
+      list: "questions", index: Number(recipientFilter[1] ?? recipientFilter[2]),
+      field: "recipientFilter", filterIndex: Number(recipientFilter[3] ?? recipientFilter[4]),
     };
   }
   const question = questionKey.exec(key);

@@ -91,6 +91,7 @@ export interface FormDraftState {
   readonly name: string;
   readonly prefix: string;
   readonly audience: FormAudience;
+  readonly appOnly?: boolean;
   readonly submitLabel: string;
   readonly items: readonly FormEditorItem[];
 }
@@ -268,6 +269,7 @@ export function draftFromFormDetail(detail: FormDetailResponse): FormDraftState 
     name: detail.name,
     prefix: detail.prefix,
     audience: detail.audience,
+    ...(detail.appOnly !== undefined ? { appOnly: detail.appOnly } : {}),
     submitLabel: detail.submitLabel,
     items,
   };
@@ -373,6 +375,7 @@ export function toUpdateDraftRequest(draft: FormDraftState, version: number, loc
     name: draft.name.trim(),
     prefix: lockedPrefix ?? draft.prefix.trim(),
     audience: draft.audience,
+    ...(draft.appOnly !== undefined ? { appOnly: draft.appOnly } : {}),
     submitLabel: draft.submitLabel.trim(),
     questions: questionInputs,
     titles: titleInputs,
@@ -452,13 +455,21 @@ export function matchesSavedContentIgnoringIds(sent: UpdateFormDraftRequest, fre
     (sent.name ?? "").trim() !== fresh.name.trim()
     || (sent.prefix ?? "").trim() !== fresh.prefix.trim()
     || sent.audience !== fresh.audience
+    || (sent.appOnly !== undefined && sent.appOnly !== Boolean(fresh.appOnly))
     || (sent.submitLabel ?? "").trim() !== fresh.submitLabel.trim()
     || sentQuestions.length !== fresh.questions.length
     || sentTitles.length !== fresh.titles.length
   ) {
     return false;
   }
-  if (!sentQuestions.every((q, index) => fresh.questions[index] !== undefined && sameQuestionContent(q, fresh.questions[index]))) {
+  const aliases = new Map(sentQuestions.flatMap((question, index) =>
+    question.clientFieldId && fresh.questions[index] ? [[question.clientFieldId, fresh.questions[index].fieldId]] : []));
+  if (!sentQuestions.every((q, index) => fresh.questions[index] !== undefined && sameQuestionContent({
+    ...q,
+    recipientFilters: q.recipientFilters?.map((filter) => filter.sourceFieldId
+      ? { ...filter, sourceFieldId: aliases.get(filter.sourceFieldId) ?? filter.sourceFieldId }
+      : filter) ?? q.recipientFilters,
+  }, fresh.questions[index]))) {
     return false;
   }
   if (!savedLogicMatches(sentQuestions, fresh.questions)) return false;
@@ -545,6 +556,7 @@ export function applyDraftUpdated(
     name: sent.name ?? draft.name.trim(),
     prefix: sent.prefix ?? draft.prefix.trim(),
     audience: sent.audience ?? draft.audience,
+    ...((sent.appOnly !== undefined || updated.appOnly !== undefined) ? { appOnly: updated.appOnly ?? false } : {}),
     submitLabel: sent.submitLabel ?? draft.submitLabel.trim(),
     items: nextItems,
   };
@@ -554,6 +566,8 @@ export function applyDraftUpdated(
     name: normalizedDraft.name,
     prefix: normalizedDraft.prefix,
     audience: normalizedDraft.audience,
+    appOnly: normalizedDraft.appOnly ?? saved.appOnly,
+    whatsAppConnected: updated.whatsAppConnected ?? saved.whatsAppConnected,
     submitLabel: normalizedDraft.submitLabel,
     questions: updated.questions,
     titles: updated.titles,

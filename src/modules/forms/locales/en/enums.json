@@ -51,6 +51,7 @@
     "Both": "Employees and customers"
   },
   "FormQuestionType": {
+    "Location": "Location",
     "ShortText": "Short text",
     "LongText": "Long text",
     "Number": "Number",

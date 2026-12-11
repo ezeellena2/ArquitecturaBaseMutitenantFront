@@ -1,6 +1,7 @@
 import { FileText, Image as ImageIcon, MapPin, Mic, Paperclip, Sticker, Video, type LucideIcon } from "lucide-react";
 import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { locationCoordinates, locationMapHref } from "@/shared/format/location";
 import { useFormat } from "@/shared/format/useFormat";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
@@ -125,6 +126,10 @@ function ThreadItem({ message, perspective, phone, review, onResendForm, contact
   const footer: ReactNode = failed
     ? t("chats.thread.failed")
     : [message.status === "Pending" ? t("chats.thread.pending") : sender, time].filter(Boolean).join(" · ");
+  const canShowLocation = perspective.kind === "team" && fileLocation?.scope.kind === "organization";
+  const request = canShowLocation && message.kind === "LocationRequest" ? message.locationRequest : null;
+  const point = canShowLocation && message.kind === "Location" ? message.location : null;
+  const mapHref = point && locationMapHref(point);
   const MediaIcon = message.kind === "Media" ? mediaIcons[message.mediaKind ?? "Other"] : null;
   const mediaText = MediaIcon ? t(`chats.thread.media.${message.mediaKind ?? "Other"}`) : null;
   const file = perspective.kind === "team" && fileLocation && message.file ? (
@@ -137,7 +142,22 @@ function ThreadItem({ message, perspective, phone, review, onResendForm, contact
       own ? "rounded-tr-[0.25rem] bg-[var(--marca-t)] text-[var(--sugerencia-tx)]"
         : cn("rounded-tl-[0.25rem] bg-[var(--superficie)]", phone ? "" : "border border-[var(--borde)]"),
       file ? "grid gap-1" : MediaIcon ? (message.text ? "flex flex-col gap-1" : "inline-flex items-center gap-2 text-[var(--t2)] italic") : null)}>
-      {file ? <>{file}{message.text ? <span>{message.text}</span> : null}</> : MediaIcon
+      {request ? <div className="flex flex-wrap items-center gap-2">
+        <MapPin aria-hidden="true" className="size-4 shrink-0" />
+        <span className="flex min-w-0 flex-col">
+          <strong>{t("chats.thread.location.request")}</strong>
+          <span>{request.formName}</span>
+        </span>
+        <span className="text-[var(--t2)]">{t(`chats.thread.location.${request.state}`)}</span>
+      </div> : point && mapHref ? <div className="flex items-start gap-2">
+        <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+        <span className="flex min-w-0 flex-col">
+          <strong>{t("chats.thread.location.Location")}</strong>
+          <span>{locationCoordinates(point)}</span>
+          <a className="font-medium text-[var(--marca-tx)] underline"
+            href={mapHref} target="_blank" rel="noopener noreferrer">{t("chats.thread.location.viewMap")}</a>
+        </span>
+      </div> : file ? <>{file}{message.text ? <span>{message.text}</span> : null}</> : MediaIcon
         ? message.text
           ? <>
             <span className="inline-flex items-center gap-2 text-[var(--t2)] italic">
@@ -149,6 +169,7 @@ function ThreadItem({ message, perspective, phone, review, onResendForm, contact
           : <><MediaIcon aria-hidden="true" className="size-4 shrink-0 text-[var(--t3)]" />{mediaText}</>
         : message.text}
     </div>
+    {request?.state === "Expired" ? <span className="text-[0.75rem] text-[var(--t3)]">{t("chats.thread.location.expiredNotice")}</span> : null}
     {uncertain ? <UncertainFooter message={message} review={review} /> : <>
       <span className={cn("px-1 text-[0.71875rem]", failed ? "text-[var(--peligro)]" : "text-[var(--t3)]")}>{footer}</span>
       {failed && message.failureReason ? <span className="px-1 text-[0.71875rem] text-[var(--peligro)]">{message.failureReason}</span> : null}

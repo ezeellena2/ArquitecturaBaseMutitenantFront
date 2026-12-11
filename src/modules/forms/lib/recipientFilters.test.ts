@@ -95,3 +95,24 @@ describe("filtros por destinatario en el borrador (E16 · F5)", () => {
     expect(isDraftDirty(read, saved)).toBe(false);
   });
 });
+
+it("valida y manda solo la referencia de la pregunta anterior en un filtro answer", () => {
+  const incomplete = filter({ mode: "answer", value: "" });
+  const { valid, errors } = validateFormDraft(draftWith([incomplete]), { isNew: false, prefixLocked: false }, t, String);
+  expect(valid).toBe(false);
+  expect(errors.byItemKey["q-1"]?.recipientFilters?.["rf-1"]?.sourceQuestion).toBe(`${k}.questionRequired`);
+  const sent = toUpdateDraftRequest(draftWith([{ ...incomplete, sourceFieldId: "q-zona" }]), 4);
+  expect(sent.questions?.[0]?.recipientFilters).toEqual([{ fieldId: "f-zona", mode: "answer", sourceFieldId: "q-zona" }]);
+});
+
+it("incluye el alias de una pregunta nueva si otro catálogo depende de su respuesta", () => {
+  const base = draftWith([]);
+  const origin = { ...createEmptyQuestion("Catalog"), label: "Zona", catalogId: "cat-zonas" };
+  const dependent = { ...createEmptyQuestion("Catalog"), label: "Proveedor", catalogId: "cat-prov",
+    recipientFilters: [filter({ mode: "answer", sourceFieldId: origin.clientFieldId })] };
+  const request = toUpdateDraftRequest({ ...base, items: [
+    { itemKind: "question", question: origin }, { itemKind: "question", question: dependent },
+  ] }, 4);
+  expect(request.questions?.[0]?.clientFieldId).toBe(origin.clientFieldId);
+  expect(request.questions?.[1]?.recipientFilters?.[0]?.sourceFieldId).toBe(origin.clientFieldId);
+});

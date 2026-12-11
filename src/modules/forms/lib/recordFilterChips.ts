@@ -19,6 +19,8 @@ import {
   type RecordFilterQuestion,
 } from "./recordFilters";
 
+import { formatChannel } from "./values";
+
 export type RecordFilterDimension =
   | { readonly key: "received"; readonly kind: "received"; readonly label: string; readonly active: boolean }
   | (RecordFilterQuestion & {
@@ -28,14 +30,16 @@ export type RecordFilterDimension =
       readonly active: boolean;
     })
   | { readonly key: "respondent"; readonly kind: "respondent"; readonly label: string; readonly active: boolean }
+  | { readonly key: "channel"; readonly kind: "channel"; readonly label: string; readonly active: boolean }
   | { readonly key: "version"; readonly kind: "version"; readonly label: string; readonly active: boolean };
 
 /** Dimensiones de «Filtros» en el orden exacto de FRM-Respuestas-Filtros: Recibida, preguntas, Cargó, Versión. */
 export function buildRecordFilterDimensions(
   columns: readonly FormRecordColumnResponse[],
-  view: Pick<FormRecordViewState, "received" | "conditions" | "respondents" | "versions">,
+  view: Pick<FormRecordViewState, "received" | "conditions" | "respondents" | "versions"> & Partial<Pick<FormRecordViewState, "channels">>,
   t: TFunction,
   scope?: FormRecordScope,
+  showChannel = false,
 ): RecordFilterDimension[] {
   const questions = filterableRecordQuestions(columns);
   return [
@@ -61,6 +65,9 @@ export function buildRecordFilterDimensions(
       label: t("forms:records.columns.respondent"),
       active: view.respondents.length > 0,
     } as const]),
+    ...(showChannel || view.channels?.length ? [{
+      key: "channel", kind: "channel", label: t("forms:records.columns.channel"), active: Boolean(view.channels?.length),
+    } as const] : []),
     {
       key: "version",
       kind: "version",
@@ -168,6 +175,14 @@ export function buildRecordFilterChips(input: {
         view.setRespondents(view.respondents.filter((item) => encodeRespondentOption(item) !== encoded));
         view.bumpReset();
       },
+    });
+  }
+
+  for (const channel of view.channels ?? []) {
+    chips.push({
+      key: `channel:${channel}`,
+      label: `${t("forms:records.columns.channel")}: ${formatChannel(channel, t)}`,
+      onRemove: () => { view.setChannels(view.channels.filter((item) => item !== channel)); view.bumpReset(); },
     });
   }
 

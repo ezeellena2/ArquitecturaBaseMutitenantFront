@@ -44,6 +44,9 @@ export interface CatalogQuestionFieldsProps {
   readonly question: FormQuestionDraft;
   readonly editable: boolean;
   readonly inRows?: boolean;
+  readonly appOnly?: boolean;
+  readonly answerSources?: readonly FormQuestionDraft[];
+  readonly dependentListsAllowed?: boolean;
   readonly canReadCatalogs?: boolean;
   readonly localErrors?: QuestionLocalErrors;
   readonly serverErrors: readonly FormFieldError[];
@@ -63,6 +66,9 @@ export function CatalogQuestionFields({
   question,
   editable,
   inRows = Boolean(question.rowsOf),
+  appOnly,
+  answerSources,
+  dependentListsAllowed,
   canReadCatalogs: canReadProp,
   localErrors,
   serverErrors,
@@ -163,7 +169,7 @@ export function CatalogQuestionFields({
     ? catalogDetail.itemCounts.active
     : pickedCount;
   const tooManyWarning =
-    question.catalogMultiple
+    !appOnly && question.catalogMultiple
     && activeOptionsCount != null
     && activeOptionsCount > formLimits.multiChoiceOptions
       ? t("forms:formEditor.catalogQuestion.tooManyForMulti", {
@@ -267,6 +273,7 @@ export function CatalogQuestionFields({
         <RecipientFiltersZone
           key={catalogId}
           question={question}
+          answerSources={inRows || dependentListsAllowed === false ? undefined : answerSources}
           catalog={isManualCatalog ? catalogDetail : undefined}
           editable={editable}
           canReadCatalogs={canReadCatalogs}
@@ -276,7 +283,7 @@ export function CatalogQuestionFields({
         />
       ) : null}
 
-      {catalogId && canReadCatalogs ? (
+      {catalogId && canReadCatalogs && !appOnly ? (
         <div
           className={cn(
             "overflow-hidden rounded-[0.625rem] border bg-[var(--superficie)]",

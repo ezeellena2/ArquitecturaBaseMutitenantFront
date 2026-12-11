@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Copy, RotateCcw, Trash2 } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams, useSearchParams } from "react-router";
 import { useCurrentUser } from "@/auth/useCurrentUser";
@@ -67,7 +67,7 @@ import { canReadFormRecords, canReadForms, formsPath } from "../registration";
 
 const audiences: readonly FormAudience[] = ["Employees", "Customers", "Both"];
 
-function serverPlainError(error: unknown, target: "name" | "prefix" | "audience" | "submitLabel"): string | undefined {
+function serverPlainError(error: unknown, target: "name" | "prefix" | "audience" | "submitLabel" | "appOnly"): string | undefined {
   const fromMap = formFieldErrors(error).find((err) => err.list === null && err.field === target)?.message;
   if (fromMap) return fromMap;
   if (error instanceof ApiError && formErrorField(error) === target) {
@@ -81,6 +81,9 @@ function FormMetadataSection({
   editable,
   isNew,
   prefixLocked,
+  showChannel,
+  audienceId,
+  channelError,
   nameError,
   prefixError,
   submitLabelError,
@@ -91,6 +94,9 @@ function FormMetadataSection({
   editable: boolean;
   isNew: boolean;
   prefixLocked: boolean;
+  showChannel?: boolean;
+  audienceId?: string;
+  channelError?: string;
   nameError?: string;
   prefixError?: string;
   submitLabelError?: string;
@@ -166,8 +172,21 @@ function FormMetadataSection({
           </FormField>
         )}
 
+        {showChannel ? <FormField label={t("forms:publication.destination.label")} error={channelError}>
+          <Picker
+            value={draft.appOnly ? "app" : "both"}
+            disabled={!editable}
+            options={[
+              { value: "both", label: t("forms:publication.destination.both") },
+              { value: "app", label: t("forms:publication.destination.app"),
+                disabledReason: draft.audience === "Customers" ? t("forms:publication.destination.customersOnly") : undefined },
+            ]}
+            onChange={(target) => onChange({ ...draft, appOnly: target === "app" })}
+          />
+        </FormField> : null}
         <FormField label={t("forms:formEditor.fields.audience")} required={editable} error={audienceError}>
           <Picker
+            id={audienceId}
             value={draft.audience}
             disabled={!editable}
             options={audienceOptions}
@@ -385,7 +404,8 @@ export function NewFormEditor({ catalogIntegration }: { catalogIntegration?: Cat
               editable
               localErrors={validation.errors.byItemKey}
               serverErrors={serverErrs}
-              includeCatalogKind={catalogConfig.includeCatalogKind}
+              dependentListsAllowed={draft.audience !== "Customers"}
+          includeCatalogKind={catalogConfig.includeCatalogKind}
               catalogDisabledReason={catalogConfig.catalogDisabledReason}
               renderCatalogFields={catalogConfig.renderCatalogFields}
               openRequest={openRequest}
@@ -512,6 +532,7 @@ function LoadedFormEditor({
   );
 
   const [tab, setTab] = useState<FormTabKey>("design");
+  const audienceId = useId();
   const [discardOpen, setDiscardOpen] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
   // «Reactivar» del ⋮ de la lista (131) llega con `?reactivate=1` y abre acá su diálogo, si se puede reactivar.
@@ -565,6 +586,7 @@ function LoadedFormEditor({
         onDiscardDraft={() => setDiscardOpen(true)}
         onSaveDraft={editor.save}
         onOpenPublish={() => setPublishOpen(true)}
+        showOfficialPreview={!draft.appOnly && saved.whatsAppConnected !== false}
         onOpenOfficialPreview={() => {
           officialPreviewTriggerRef.current = null;
           setOfficialPreviewOpen(true);
@@ -616,7 +638,7 @@ function LoadedFormEditor({
           },
         ],
       }
-    : phone && hasActiveVersion
+    : phone && hasActiveVersion && !saved.activeVersion?.appOnly && !draft.appOnly
       ? {
           label: t("forms:form.moreActions", { name: saved.name }),
           items: [
@@ -649,6 +671,9 @@ function LoadedFormEditor({
           editable={editable}
           isNew={false}
           prefixLocked={saved.prefixLocked}
+          showChannel={saved.whatsAppConnected ?? saved.hasConnectedNumber}
+          audienceId={audienceId}
+          channelError={serverPlainError(saveError, "appOnly")}
           nameError={validation.errors.name ?? serverPlainError(saveError, "name")}
           prefixError={validation.errors.prefix ?? serverPlainError(saveError, "prefix")}
           submitLabelError={serverPlainError(saveError, "submitLabel")}
@@ -663,7 +688,11 @@ function LoadedFormEditor({
           localErrors={validation.errors.byItemKey}
           serverErrors={editor.serverErrors}
           componentCount={componentCount}
-          channelIssuesByItemKey={channelIssuesByItemKey}
+          channelIssuesByItemKey={draft.appOnly ? undefined : channelIssuesByItemKey}
+          appOnly={draft.appOnly || saved.whatsAppConnected === false}
+          dependentListsAllowed={draft.audience !== "Customers"}
+          onUseAppOnly={editable && draft.audience !== "Customers" && (saved.whatsAppConnected ?? saved.hasConnectedNumber)
+            ? () => editor.change({ ...draft, appOnly: true }) : undefined}
           includeCatalogKind={catalogConfig.includeCatalogKind}
           catalogDisabledReason={catalogConfig.catalogDisabledReason}
           renderCatalogFields={catalogConfig.renderCatalogFields}
@@ -750,13 +779,17 @@ function LoadedFormEditor({
         onOpenChange={setPublishOpen}
         form={saved}
         onJumpToQuestion={(fieldId) => openItem((item) => item.itemKind === "question" && item.question.fieldId === fieldId)}
+        onJumpToAudience={() => {
+          setTab("design");
+          requestAnimationFrame(() => document.getElementById(audienceId)?.focus());
+        }}
         onJumpToTitle={(titleId) => openItem((item) => item.itemKind === "title" && item.title.titleId === titleId)}
         onAccepted={publication.onAccepted}
         onNetworkCut={publication.onNetworkCut}
         onReloadSaved={editor.resetTo}
         onSyncPublication={publication.putInCache}
       />
-      {saved.activeVersion ? (
+      {saved.activeVersion && !saved.activeVersion.appOnly && !draft.appOnly ? (
         <OfficialPreviewDialog
           open={officialPreviewOpen}
           onOpenChange={setOfficialPreviewOpen}

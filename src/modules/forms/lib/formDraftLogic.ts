@@ -35,11 +35,15 @@ function mapLogic(logic: Logic, field: ResolveField, choice: ResolveChoice): Log
 }
 
 export function remapQuestionLogic(
-  logic: Logic,
+  logic: Logic & Pick<FormQuestionDraft, "recipientFilters">,
   fields: ReadonlyMap<string, string>,
   choices: ReadonlyMap<string, ReadonlyMap<string, string>>,
-): Logic {
-  return mapLogic(logic, (id) => fields.get(id) ?? id, (fieldId, id) => choices.get(fieldId)?.get(id) ?? id);
+): Logic & Pick<FormQuestionDraft, "recipientFilters"> {
+  return {
+    ...mapLogic(logic, (id) => fields.get(id) ?? id, (fieldId, id) => choices.get(fieldId)?.get(id) ?? id),
+    ...(logic.recipientFilters && { recipientFilters: logic.recipientFilters.map((filter) =>
+      filter.sourceFieldId ? { ...filter, sourceFieldId: fields.get(filter.sourceFieldId) ?? filter.sourceFieldId } : filter) }),
+  };
 }
 
 /** Solo viajan alias de preguntas u opciones nuevas referenciadas en el pedido. */
@@ -70,6 +74,8 @@ export function withQuestionLogicInputs(
   };
 
   const logic = drafts.map((draft) => mapLogic(draft, field, choice));
+  const filters = inputs.map((input) => input.recipientFilters?.map((filter) =>
+    filter.sourceFieldId ? { ...filter, sourceFieldId: field(filter.sourceFieldId) } : filter));
   return inputs.map((input, i) => {
     const draft = drafts[i]!;
     const optionAliases = usedChoices.get(questionReferenceId(draft));
@@ -77,6 +83,7 @@ export function withQuestionLogicInputs(
     return {
       ...input,
       ...logic[i],
+      ...(filters[i] && { recipientFilters: filters[i] }),
       ...(alias && usedFields.has(alias) ? { clientFieldId: alias } : {}),
       ...(optionAliases && {
         options: input.options?.map((option, j) => {
@@ -122,7 +129,7 @@ export function savedLogicMatches(sent: readonly FormQuestionInput[], saved: rea
   });
 
   return sent.every((question, i) => {
-    const left = remapQuestionLogic(question, fieldIds, choiceIds);
+    const left = mapLogic(question, (id) => fieldIds.get(id) ?? id, (fieldId, id) => choiceIds.get(fieldId)?.get(id) ?? id);
     const right = saved[i]!;
     return left.rowsOf === right.rowsOf
       && left.rows?.minRows === right.rows?.minRows && left.rows?.maxRows === right.rows?.maxRows

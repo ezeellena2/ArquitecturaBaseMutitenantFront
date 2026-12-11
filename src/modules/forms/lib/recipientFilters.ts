@@ -17,6 +17,7 @@ export interface RecipientFilterDraft {
   readonly fieldName: string | null;
   readonly personDataId: string | null;
   readonly personDataName: string | null;
+  readonly sourceFieldId?: string | null;
   /**
    * El valor fijo: lo escrito, `true` o `false`, o la identidad de la opción de la fuente; `""` es sin valor. Uno guardado es el
    * canónico que devolvió el servidor, con su `valueLabel`; al escribir otro, `valueLabel` se olvida.
@@ -29,6 +30,7 @@ export interface RecipientFilterDraft {
 export interface RecipientFilterErrors {
   readonly field?: string;
   readonly personData?: string;
+  readonly sourceQuestion?: string;
   readonly value?: string;
 }
 
@@ -40,6 +42,7 @@ export function recipientFilterFromResponse(filter: FormRecipientFilterResponse,
     fieldName: filter.fieldName,
     personDataId: filter.personDataId ?? null,
     personDataName: filter.personDataName ?? null,
+    ...(filter.sourceFieldId != null ? { sourceFieldId: filter.sourceFieldId } : {}),
     value: filter.value ?? "",
     valueLabel: filter.valueLabel ?? null,
   };
@@ -66,6 +69,7 @@ export function writtenRecipientFilterValue(filter: RecipientFilterDraft, format
  */
 export function toRecipientFilterInput(filter: RecipientFilterDraft, format?: FormatState): FormRecipientFilterInput {
   if (filter.mode === "recipient") return { fieldId: filter.fieldId, mode: "recipient", personDataId: filter.personDataId, value: null };
+  if (filter.mode === "answer") return { fieldId: filter.fieldId, mode: "answer", sourceFieldId: filter.sourceFieldId ?? undefined };
   const value = format ? writtenRecipientFilterValue(filter, format) : filter.value;
   return { fieldId: filter.fieldId, mode: "fixed", personDataId: null, value: value.trim() };
 }
@@ -79,12 +83,17 @@ export function missingRecipientFilterParts(filter: RecipientFilterDraft, t: TFu
   const value = filter.mode === "fixed" && filter.value.trim() === ""
     ? t("forms:formEditor.catalogQuestion.filters.valueRequired")
     : undefined;
-  return field || personData || value ? { field, personData, value } : null;
+  const sourceQuestion = filter.mode === "answer" && !filter.sourceFieldId
+    ? t("forms:formEditor.catalogQuestion.filters.questionRequired")
+    : undefined;
+  return field || personData || value || sourceQuestion
+    ? { field, personData, value, ...(sourceQuestion ? { sourceQuestion } : {}) } : null;
 }
 
 export function isRecipientFilterComplete(filter: RecipientFilterDraft): boolean {
   return Boolean(filter.fieldId)
-    && (filter.mode === "recipient" ? Boolean(filter.personDataId) : filter.value.trim() !== "");
+    && (filter.mode === "recipient" ? Boolean(filter.personDataId)
+      : filter.mode === "answer" ? Boolean(filter.sourceFieldId) : filter.value.trim() !== "");
 }
 
 /** Si los filtros que se mandan son los guardados, en el mismo orden: ausente es sin filtros, como en el contrato. */
@@ -99,6 +108,7 @@ export function sameRecipientFilters(
     return (filter.fieldId ?? null) === other.fieldId
       && (filter.mode ?? null) === (other.mode ?? null)
       && (filter.personDataId ?? null) === (other.personDataId ?? null)
+      && (filter.sourceFieldId ?? null) === (other.sourceFieldId ?? null)
       && (filter.value ?? null) === (other.value ?? null);
   });
 }

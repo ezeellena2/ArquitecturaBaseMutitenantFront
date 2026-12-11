@@ -136,7 +136,7 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
     </span>
     : null;
   const answeredLine = detail ? recordAnsweredLine(detail, t, format) : null;
-  const chatHref = detail ? recordConversationHref(detail.conversationId, detail.conversationInbox) : null;
+  const chatHref = detail && detail.channel !== "web" ? recordConversationHref(detail.conversationId, detail.conversationInbox) : null;
   const positionText = navigation
     ? t("forms:recordDetail.position", { position: format.formatInteger(navigation.position), total: format.formatInteger(navigation.total) })
     : null;

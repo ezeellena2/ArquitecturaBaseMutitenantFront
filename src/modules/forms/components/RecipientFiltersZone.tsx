@@ -49,11 +49,13 @@ import {
   type RecipientFilterErrors,
   type RecipientFilterMode,
 } from "../lib/recipientFilters";
+import { questionReferenceId } from "../lib/formDraftLogic";
 import { personDataPath } from "../registration";
 import { FieldValueControl } from "./catalog/CatalogCells";
 
 export interface RecipientFiltersZoneProps {
   readonly question: FormQuestionDraft;
+  readonly answerSources?: readonly FormQuestionDraft[];
   /** El catálogo a mano de la pregunta, con sus campos; `undefined` sin `formcatalogs.read`. */
   readonly catalog: FormCatalogResponse | undefined;
   readonly editable: boolean;
@@ -69,7 +71,7 @@ export interface RecipientFiltersZoneProps {
  * dos opciones y sus motivos (134), cada filtro en su recuadro y en la pieza (262), y debajo «Como si lo recibiera», el máximo
  * por persona y cuántas personas no tienen el dato, sobre los filtros sin guardar. Sin `formcatalogs.read` no hay vista previa.
  */
-export function RecipientFiltersZone({ question, catalog, editable, canReadCatalogs, localErrors, serverErrors, onChange }: RecipientFiltersZoneProps) {
+export function RecipientFiltersZone({ question, answerSources: priorQuestions, catalog, editable, canReadCatalogs, localErrors, serverErrors, onChange }: RecipientFiltersZoneProps) {
   const { t } = useTranslation("forms");
   const { phone } = useAppChrome();
   const format = useFormat();
@@ -81,6 +83,8 @@ export function RecipientFiltersZone({ question, catalog, editable, canReadCatal
   const canPickSample = permissions.includes("users.manage")
     || (permissions.includes("formpersondata.manage") && permissions.includes("users.read"));
   const filters = question.recipientFilters ?? [];
+  const answerSources = priorQuestions ?? [];
+  const showAnswer = priorQuestions !== undefined;
   const catalogId = question.catalogId ?? "";
   const [open, setOpen] = useState(false);
   const [seenAlertKey, setSeenAlertKey] = useState("||");
@@ -92,7 +96,8 @@ export function RecipientFiltersZone({ question, catalog, editable, canReadCatal
   }] : []);
 
   const personData = useResourceOptions(personDataOptions, open && editable);
-  const complete = filters.length > 0 && filters.every(isRecipientFilterComplete);
+  const hasAnswer = filters.some((filter) => filter.mode === "answer");
+  const complete = !hasAnswer && filters.length > 0 && filters.every(isRecipientFilterComplete);
   const inputs = filters.map((filter) => toRecipientFilterInput(filter, format));
   const maxKey = useDebouncedValue(complete ? JSON.stringify({ multiple: question.catalogMultiple, filters: inputs }) : "");
   const maxRequest = maxKey ? (JSON.parse(maxKey) as FormCatalogOfferMaximumsRequest) : null;
@@ -121,6 +126,14 @@ export function RecipientFiltersZone({ question, catalog, editable, canReadCatal
   const freeCatalogFields = freeFields.filter((field) => field.type === "Catalog" && field.sourceCatalogId);
   const addReason = filterFields.length === 0 ? t("forms:formEditor.catalogQuestion.filters.noFilterFields") : freeFields.length === 0 ? t("forms:formEditor.catalogQuestion.filters.allFieldsUsed") : undefined;
   const recipientReason = recipientOffReason(freeCatalogFields, personData.items, personData.data !== undefined, t);
+  const answerSourceFor = (field: FormCatalogFieldDetail | undefined, excluding?: string) => {
+    const selectedOrigin = filters.find((filter) => filter.mode === "answer" && filter.localKey !== excluding && filter.sourceFieldId)?.sourceFieldId;
+    return answerSources.filter((source) => source.kind === "Catalog" && !source.catalogMultiple
+      && source.catalogId === field?.sourceCatalogId
+      && (!selectedOrigin || selectedOrigin === source.fieldId || selectedOrigin === questionReferenceId(source)));
+  };
+  const answerFields = (excluding?: string) => freeCatalogFields.filter((field) => answerSourceFor(field, excluding).length > 0);
+  const answerReason = answerFields().length === 0 ? t("forms:formEditor.catalogQuestion.filters.noAnswerSources") : undefined;
 
   const describeValue = (filter: RecipientFilterDraft, field: FormCatalogFieldDetail | undefined): string => {
     if (field?.type === "YesNo" && filter.value !== "") return format.formatBoolean(filter.value === "true");
@@ -131,6 +144,10 @@ export function RecipientFiltersZone({ question, catalog, editable, canReadCatal
     const field = fieldOf(filter.fieldId);
     const name = field?.name ?? filter.fieldName;
     if (!name) return [];
+    if (filter.mode === "answer") {
+      const origin = answerSources.find((question) => question.fieldId === filter.sourceFieldId || questionReferenceId(question) === filter.sourceFieldId);
+      return [t("forms:formEditor.catalogQuestion.filters.summaryAnswer", { field: name, question: origin?.label || t("forms:formEditor.logic.missingQuestion") })];
+    }
     return [filter.mode === "recipient"
       ? t("forms:formEditor.catalogQuestion.filters.summaryRecipient", { field: name })
       : t("forms:formEditor.catalogQuestion.filters.summaryFixed", { field: name, value: describeValue(filter, field) })];
@@ -140,7 +157,7 @@ export function RecipientFiltersZone({ question, catalog, editable, canReadCatal
     // Si queda un solo campo que sirve, va elegido: según quien lo recibe, uno cuya fuente elige algún dato de las personas.
     const candidates = mode === "recipient"
       ? freeCatalogFields.filter((field) => personData.items.some((row) => row.catalogId === field.sourceCatalogId))
-      : freeFields;
+      : mode === "answer" ? answerFields() : freeFields;
     const only = candidates.length === 1 ? candidates[0] : undefined;
     onChange([...filters, {
       localKey: nextEditorKey("rf"), mode, fieldId: only?.id ?? null, fieldName: only?.name ?? null,
@@ -162,7 +179,7 @@ export function RecipientFiltersZone({ question, catalog, editable, canReadCatal
         </span>
         <span className={cn("flex min-w-0 items-center", phone ? "justify-end gap-2.5" : "ml-auto gap-2")}>
           {open
-            ? editable && canReadCatalogs ? <AddFilterMenu phone={phone} addReason={addReason} recipientReason={recipientReason} onAdd={add} /> : null
+            ? editable && canReadCatalogs ? <AddFilterMenu phone={phone} addReason={addReason} recipientReason={recipientReason} answerReason={answerReason} showAnswer={showAnswer} onAdd={add} /> : null
             : <span className={cn("min-w-0 wrap-break-word text-right text-[var(--t2)]", phone && "text-[0.84375rem]")}>{summary}</span>}
           <button
             type="button"
@@ -183,7 +200,8 @@ export function RecipientFiltersZone({ question, catalog, editable, canReadCatal
               key={filter.localKey}
               filter={filter}
               field={fieldOf(filter.fieldId)}
-              fieldChoices={(filter.mode === "recipient" ? freeCatalogFields : freeFields)}
+              fieldChoices={filter.mode === "recipient" ? freeCatalogFields : filter.mode === "answer" ? answerFields(filter.localKey) : freeFields}
+              answerSources={answerSourceFor(fieldOf(filter.fieldId), filter.localKey)}
               personData={personData}
               sourceItem={sourceItem}
               editable={editable && canReadCatalogs}
@@ -198,7 +216,7 @@ export function RecipientFiltersZone({ question, catalog, editable, canReadCatal
               {filterServerErrors.find((err) => err.filterIndex === undefined)?.message}
             </p>
           ) : null}
-          {canReadCatalogs ? (
+          {canReadCatalogs && !hasAnswer ? (
             <OfferPreview question={question} catalogId={catalogId} complete={complete} inputs={inputs} maximums={maxData}
               canPickSample={canPickSample} />
           ) : null}
@@ -231,10 +249,12 @@ function recipientOffReason(
  * «Agregar filtro» y sus dos opciones. En la compu, «+ Agregar filtro ⌄» abre su menú (FRM-Editor-16); en el teléfono, el enlace
  * «Agregar filtro» abre la hoja desde abajo con ese título (M-FRM-Editor-16), como el ⋮ de una fila (responsive: «Criterio · Menús»).
  */
-function AddFilterMenu({ phone, addReason, recipientReason, onAdd }: {
+function AddFilterMenu({ phone, addReason, recipientReason, answerReason, showAnswer, onAdd }: {
   phone: boolean;
   addReason: string | undefined;
   recipientReason: string | undefined;
+  answerReason: string | undefined;
+  showAnswer: boolean;
   onAdd: (mode: RecipientFilterMode) => void;
 }) {
   const { t } = useTranslation("forms");
@@ -245,6 +265,7 @@ function AddFilterMenu({ phone, addReason, recipientReason, onAdd }: {
     const choices = [
       { mode: "recipient" as const, label: t("forms:formEditor.catalogQuestion.filters.recipient"), disabledReason: recipientReason },
       { mode: "fixed" as const, label: t("forms:formEditor.catalogQuestion.filters.fixed") },
+      ...(showAnswer ? [{ mode: "answer" as const, label: t("forms:formEditor.catalogQuestion.filters.answer"), disabledReason: answerReason }] : []),
     ].map((choice) => ({ ...choice, accessibleName: choice.label }));
     return <>
       <Button type="button" variant="link" className="mr-auto min-h-11" disabledReason={addReason}
@@ -270,6 +291,7 @@ function AddFilterMenu({ phone, addReason, recipientReason, onAdd }: {
       <DropdownMenuContent align="end" aria-label={label} className="w-60">
         <ActionMenuItem id={`${id}-recipient`} label={t("forms:formEditor.catalogQuestion.filters.recipient")} disabledReason={recipientReason} onSelect={() => onAdd("recipient")} />
         <ActionMenuItem id={`${id}-fixed`} label={t("forms:formEditor.catalogQuestion.filters.fixed")} onSelect={() => onAdd("fixed")} />
+        {showAnswer ? <ActionMenuItem id={`${id}-answer`} label={t("forms:formEditor.catalogQuestion.filters.answer")} disabledReason={answerReason} onSelect={() => onAdd("answer")} /> : null}
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -277,10 +299,11 @@ function AddFilterMenu({ phone, addReason, recipientReason, onAdd }: {
 
 type PersonDataOptions = ReturnType<typeof useResourceOptions<FormPersonDataOptionRow>>;
 
-function FilterBox({ filter, field, fieldChoices, personData, sourceItem, editable, errors, serverError, onChange, onRemove }: {
+function FilterBox({ filter, field, fieldChoices, answerSources, personData, sourceItem, editable, errors, serverError, onChange, onRemove }: {
   filter: RecipientFilterDraft;
   field: FormCatalogFieldDetail | undefined;
   fieldChoices: readonly FormCatalogFieldDetail[];
+  answerSources: readonly FormQuestionDraft[];
   personData: PersonDataOptions;
   sourceItem: CatalogSourceItem;
   editable: boolean;
@@ -291,7 +314,7 @@ function FilterBox({ filter, field, fieldChoices, personData, sourceItem, editab
 }) {
   const { t } = useTranslation("forms");
   const { phone } = useAppChrome();
-  const legend = t(filter.mode === "recipient" ? "forms:formEditor.catalogQuestion.filters.recipient" : "forms:formEditor.catalogQuestion.filters.fixed");
+  const legend = t(`forms:formEditor.catalogQuestion.filters.${filter.mode}`);
   const removeButton = onRemove ? (
     <IconButton label={t("forms:formEditor.catalogQuestion.filters.remove")} className="size-8 border border-[var(--borde)]" onClick={onRemove}>
       <CloseIcon className="size-4" />
@@ -319,13 +342,23 @@ function FilterBox({ filter, field, fieldChoices, personData, sourceItem, editab
               onChange({
                 ...filter, fieldId: id, fieldName: next?.name ?? null, value: "", valueLabel: null,
                 personDataId: keepsData ? filter.personDataId : null, personDataName: keepsData ? filter.personDataName : null,
+                ...(filter.mode === "answer" && { sourceFieldId: null }),
               });
             }}
           />
         </FormField>
         {filter.mode === "recipient"
           ? <PersonDataPicker filter={filter} field={field} personData={personData} editable={editable} error={errors?.personData} onChange={onChange} />
-          : <FixedValue filter={filter} field={field} sourceItem={sourceItem} editable={editable} error={errors?.value} onChange={onChange} />}
+          : filter.mode === "answer"
+            ? <FormField label={t("forms:formEditor.catalogQuestion.filters.question")} error={errors?.sourceQuestion}>
+              <Picker value={filter.sourceFieldId ?? null} disabled={!editable || !field}
+                options={answerSources.map((source) => ({
+                  value: source.fieldId ?? questionReferenceId(source),
+                  label: source.label.trim() || t("forms:formEditor.questions.untitled"),
+                }))}
+                onChange={(id) => onChange({ ...filter, sourceFieldId: id })} />
+            </FormField>
+            : <FixedValue filter={filter} field={field} sourceItem={sourceItem} editable={editable} error={errors?.value} onChange={onChange} />}
         {!phone ? <span className="pt-6">{removeButton}</span> : null}
       </div>
       {serverError ? <p role="alert" className="text-[0.8125rem] text-[var(--peligro)]">{serverError}</p> : null}

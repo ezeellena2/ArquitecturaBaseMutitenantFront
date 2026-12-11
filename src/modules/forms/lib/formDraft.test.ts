@@ -266,3 +266,16 @@ describe("identidades del editor para la lógica del formulario", () => {
     expect(matchesSavedContentIgnoringIds(kept, fresh)).toBe(false);
   });
 });
+
+it("persiste la elección de canal del borrador y envía false al volver a WhatsApp", () => {
+  const form: FormDetailResponse = {
+    id: "f-visita", name: "Visita", prefix: "VIS", audience: "Employees", submitLabel: "Enviar",
+    questions: [], titles: [], appOnly: true, version: 4, prefixLocked: false, canManage: true, canPublish: true,
+    hasConnectedNumber: true, hasRecords: false, modifiedAtUtc: "2026-12-11T12:00:00Z",
+  };
+  const draft = draftFromFormDetail(form);
+  expect(draft.appOnly).toBe(true);
+  expect(toUpdateDraftRequest(draft, 4).appOnly).toBe(true);
+  expect(toUpdateDraftRequest({ ...draft, appOnly: false }, 4).appOnly).toBe(false);
+  expect(isDraftDirty({ ...draft, appOnly: false }, form)).toBe(true);
+});

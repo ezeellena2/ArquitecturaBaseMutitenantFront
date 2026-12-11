@@ -269,10 +269,16 @@ export function recordConversationHref(
  * una sola frase con el momento en el formato del front.
  */
 export function recordAnsweredLine(
-  detail: Pick<FormRecordDetailResponse, "respondent" | "channel" | "submittedAtUtc">,
+  detail: Pick<FormRecordDetailResponse, "respondent" | "channel" | "submittedAtUtc" | "enteredBy">,
   t: TFunction,
   format: Pick<FormatState, "formatDateTime">,
 ): string {
+  if (detail.channel === "web") {
+    return t("forms:recordDetail.enteredBy", {
+      person: formatRespondentName({ kind: detail.respondent.kind, name: detail.enteredBy?.name ?? detail.respondent.name }, t),
+      at: format.formatDateTime(detail.enteredBy?.atUtc ?? detail.submittedAtUtc),
+    });
+  }
   return t("forms:recordDetail.answeredBy", {
     person: formatRespondentName(detail.respondent, t),
     channel: formatChannel(detail.channel, t),
@@ -294,12 +300,12 @@ export interface RecordActivityEvent {
  * de un envío, y la respondió, las dos por su canal. No llevan detalle ni acciones: esta etapa solo lee.
  */
 export function recordActivityEvents(
-  detail: Pick<FormRecordDetailResponse, "submittedAtUtc" | "channel" | "respondent" | "sentBy">,
+  detail: Pick<FormRecordDetailResponse, "submittedAtUtc" | "channel" | "respondent" | "sentBy" | "enteredBy">,
   t: TFunction,
 ): RecordActivityEvent[] {
   const channel = formatChannel(detail.channel, t);
   return [
-    ...(detail.sentBy ? [{
+    ...(detail.channel !== "web" && detail.sentBy ? [{
       key: "sent" as const,
       what: t("forms:recordDetail.activity.sent"),
       atUtc: detail.sentBy.atUtc,
@@ -308,9 +314,11 @@ export function recordActivityEvents(
     }] : []),
     {
       key: "answered" as const,
-      what: t("forms:recordDetail.activity.answered"),
-      atUtc: detail.submittedAtUtc,
-      who: formatRespondentCell(detail.respondent, t),
+      what: t(detail.channel === "web" ? "forms:recordDetail.activity.entered" : "forms:recordDetail.activity.answered"),
+      atUtc: detail.channel === "web" ? detail.enteredBy?.atUtc ?? detail.submittedAtUtc : detail.submittedAtUtc,
+      who: detail.channel === "web" && detail.enteredBy
+        ? formatRespondentCell({ kind: detail.respondent.kind, name: detail.enteredBy.name ?? null }, t)
+        : formatRespondentCell(detail.respondent, t),
       channel,
     },
   ];

@@ -52,7 +52,7 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
   if (!open) return null;
 
   const number = detail?.displayNumber ?? knownNumber;
-  const chatHref = detail ? recordConversationHref(detail.conversationId, detail.conversationInbox) : null;
+  const chatHref = detail && detail.channel !== "web" ? recordConversationHref(detail.conversationId, detail.conversationInbox) : null;
 
   return (
     <SidePanel

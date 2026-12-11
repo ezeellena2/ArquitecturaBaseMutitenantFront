@@ -169,6 +169,7 @@
       "companies": "Empresas"
     },
     "channels": {
+      "App": "App",
       "WhatsApp": "WhatsApp"
     },
     "respondent": {
@@ -354,6 +355,7 @@
     }
   },
   "recordDetail": {
+    "enteredBy": "La cargó {{person}} en la app el {{at}}",
     "rows": {
       "item": "Ítem {{n}}",
       "itemColumn": "Ítem"
@@ -389,6 +391,7 @@
       "activity": "Actividad"
     },
     "activity": {
+      "entered": "La cargó",
       "title": "Actividad",
       "momentReceipt": "Al recibirla",
       "sent": "La mandó",
@@ -533,6 +536,11 @@
       "asInCatalog": "Como en el catálogo",
       "customForQuestion": "Propio de esta pregunta",
       "filters": {
+        "answer": "Según otra respuesta",
+        "question": "Pregunta anterior",
+        "questionRequired": "Elegí la pregunta de la que depende.",
+        "noAnswerSources": "Necesitás una pregunta anterior de elegir una opción del catálogo correspondiente.",
+        "summaryAnswer": "{{field}} según «{{question}}»",
         "zone": "Qué opciones ve cada persona",
         "zoneHelp": "Cada persona recibe solo las opciones que cumplen todos estos filtros.",
         "expand": "Expandir «Qué opciones ve cada persona»",
@@ -571,6 +579,7 @@
       }
     },
     "rows": {
+      "appHelp": "En la app se carga hasta el máximo.",
       "add": "Agregar bloque",
       "alreadyAdded": "Ya hay un bloque.",
       "defaultName": "Bloque",
@@ -578,7 +587,7 @@
       "items": "Ítems",
       "minimum": "Mínimo",
       "maximum": "Máximo",
-      "channelHelp": "En WhatsApp se cargan hasta {{n}} ítems.",
+      "channelHelp": "En WhatsApp se cargan hasta {{n}} ítems; en la app, hasta el máximo.",
       "repeat": "Se carga varias veces",
       "repeatHelp": "Se carga una vez por ítem.",
       "notRepeatable": "No se carga varias veces.",
@@ -709,6 +718,7 @@
     }
   },
   "publishDialog": {
+    "titleApp": "Publicar la versión {{n}} en la app",
     "title": "Publicar la versión {{n}} en WhatsApp",
     "titlePhone": "Publicar la versión {{n}}",
     "confirm": "Publicar versión {{n}}",
@@ -735,6 +745,10 @@
       "accountWithoutFlow": "Una cuenta de WhatsApp conectada no tiene este formulario."
     },
     "issues": {
+      "dependentListNotSupported": "Usa una lista dependiente, y WhatsApp no las muestra.",
+      "tooManyLocations": "Por WhatsApp se pide una sola ubicación.",
+      "channelUnavailableTitle": "No se puede publicar",
+      "channelUnavailable": "Este formulario es solo para clientes, y ellos responden por WhatsApp. Conectá un número o cambiá «Para quién es».",
       "zone": "Problemas",
       "zoneHelp": "Hay que resolverlos para publicar.",
       "whatsApp": "En WhatsApp",
@@ -779,6 +793,8 @@
       "goToQuestions": "Ir a las preguntas"
     },
     "warnings": {
+      "noConnectedNumber": "La organización no tiene un número de WhatsApp conectado. Para mandarlo cuando se conecte, hay que volver a publicar.",
+      "appOnlyTitle": "Queda solo para la app",
       "zone": "Avisos",
       "zoneHelp": "No frenan la publicación, pero conviene revisarlos.",
       "maxOptions": "Como mucho {{max}} opciones por persona ({{label}}), de un límite de {{limit}}.",
@@ -811,6 +827,7 @@
   },
   "lifecycle": {
     "deactivate": {
+      "appStops": "No se carga más",
       "title": "Dar de baja «{{name}}»",
       "stops": "Deja de pasar",
       "kept": "Se conserva",
@@ -852,6 +869,15 @@
     }
   },
   "publication": {
+    "destination": {
+      "label": "Dónde se completa",
+      "both": "En la app y por WhatsApp",
+      "app": "Solo en la app",
+      "customersOnly": "Los clientes responden solo por WhatsApp.",
+      "switchToApp": "Pasar a «Solo en la app»",
+      "publishApp": "Publicar en la app",
+      "goToAudience": "Ir a «Para quién es»"
+    },
     "validationUnlocated": {
       "reason": "WhatsApp no aceptó cómo la app armó el formulario. No es un problema de tus preguntas.",
       "support": "Si vuelve a pasar, avisá a soporte."
