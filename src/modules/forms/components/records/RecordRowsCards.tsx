@@ -9,7 +9,7 @@ export function RecordRowsCards(props: RecordRowsViewProps) {
   const { t } = useTranslation("forms");
   const format = useFormat();
   const { columns, rows } = useRecordRowsView(props);
-  const editable = props.mode === "entry";
+  const editable = props.mode === "entry" && !props.readOnly;
   return <div className="flex min-w-0 flex-col gap-2">
     <h3 className="text-[0.8125rem] font-semibold">{props.label}</h3>
     {rows.map((row) => (

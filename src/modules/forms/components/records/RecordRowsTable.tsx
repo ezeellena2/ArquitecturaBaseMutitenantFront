@@ -10,7 +10,7 @@ export function RecordRowsTable(props: RecordRowsViewProps) {
   const { t } = useTranslation("forms");
   const format = useFormat();
   const { columns, rows } = useRecordRowsView(props);
-  const editable = props.mode === "entry";
+  const editable = props.mode === "entry" && !props.readOnly;
   return <div className="min-w-0">
     <h3 className="mb-2 text-[0.8125rem] font-semibold">{props.label}</h3>
     <div className="overflow-hidden rounded-[0.5rem] border border-[var(--borde)]">

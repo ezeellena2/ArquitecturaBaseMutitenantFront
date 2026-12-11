@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useContext, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router";
+import { Navigate, useLocation, useNavigate, useParams } from "react-router";
 import { isNotFoundError } from "@/shared/api/errorMessage";
 import { useFormat } from "@/shared/format/useFormat";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
@@ -34,8 +34,8 @@ import { recordFullHref, recordLinkState, recordScopeKey } from "../lib/recordFi
 import { isFileQuestion } from "../lib/values";
 import { canCreateFormRecords, canReadFormRecords, canReadForms, formEntryPath, formsPath } from "../registration";
 
-export function FormRecordsPage({ me }: ModuleContentProps) {
-  return <FormRecordsShell me={me} activeTab="records" />;
+export function FormRecordsPage(props: Omit<FormRecordsShellProps, "activeTab">) {
+  return <FormRecordsShell {...props} activeTab="records" />;
 }
 
 /** «Tablero» (`/org/formularios/:id/tablero`, F8): la misma pantalla, con los filtros de la planilla y su tablero. */
@@ -46,6 +46,8 @@ export function FormDashboardPage({ me }: ModuleContentProps) {
 interface FormRecordsShellProps {
   me: ModuleContentProps["me"];
   activeTab: "records" | "dashboard";
+  entryPanelOpen?: boolean;
+  onOpenEntryPanel?: () => void;
 }
 
 /** Otro formulario en la misma ruta arranca de cero: sin las filas del anterior ni la búsqueda que esperaba su turno. */
@@ -60,7 +62,7 @@ function FormRecordsShell(props: FormRecordsShellProps) {
  * barra de filtros (estado del módulo por formulario). Los datos salen de `useFormRecordsData`; la planilla la arma
  * `FormRecordsSheet` y el tablero, `FormDashboard`.
  */
-function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
+function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel }: FormRecordsShellProps) {
   const { id = "" } = useParams();
   const { t } = useTranslation(["forms", "common", "errors"]);
   const format = useFormat();
@@ -245,6 +247,7 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
       data={data}
       columnChoices={columnChoices}
       emptyForm={isTrulyEmptyForm}
+      suppressQuickView={entryPanelOpen}
       filterBar={filterBar}
     >
       {exportOpener && canExport ? (
@@ -286,7 +289,7 @@ function FormRecordsView({ me, activeTab }: FormRecordsShellProps) {
             {t("forms:records.export.button")}
           </Button>
           ) : null}
-          {!phone && canLoad === true ? <Button asChild><Link to={addHref}>{addLabel}</Link></Button> : null}
+          {!phone && canLoad === true ? <Button type="button" disabled={entryPanelOpen} onClick={onOpenEntryPanel}>{addLabel}</Button> : null}
           {canLoad === false ? <Button disabledReason={t("forms:forms.reasons.entryOnlyCustomers")}>{addLabel}</Button> : null}
         </>
       ) : undefined}

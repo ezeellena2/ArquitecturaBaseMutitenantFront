@@ -7,10 +7,10 @@ import { ChevronDownIcon } from "@/shared/ui/icons";
 import { FormatLoading } from "@/shared/ui/format/EmptyValue";
 import { loadingBlock } from "@/shared/ui/PageLoading";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/shared/ui/tooltip";
-import type { FormEntry, FormEntryQuestion, FormRecordDetailResponse } from "../../api/types";
+import type { FormEntry, FormEntryQuestion, FormEntrySubmitted, FormRecordDetailResponse } from "../../api/types";
 import { changeEntryValue } from "../../lib/entryDraft";
 import { entryProjection, entryRowValues, type EntryRowDrafts } from "../../lib/entryProjection";
-import { isFileQuestion } from "../../lib/values";
+import { formatRecordValue, isFileQuestion } from "../../lib/values";
 import {
   buildEntryRecordZones, buildRecordZones, columnsForZoneWidth, packZoneRows, selectedEntryOptions,
   type EntryFiles, type EntryQuestionErrors, type EntryValue, type EntryValues, type RecordFormZone, type RecordZoneColumns,
@@ -143,6 +143,7 @@ export interface EntryRecordFormProps {
   readonly compact?: boolean;
   readonly disabled?: boolean;
   readonly upload?: { readonly progress: number | null };
+  readonly receipt?: FormEntrySubmitted["calculations"];
   readonly onChange: (values: EntryValues) => void;
   readonly onFilesChange?: (files: EntryFiles) => void;
   readonly onRowsChange?: (rows: EntryRowDrafts) => void;
@@ -169,7 +170,7 @@ function ReadRecordForm({ detail, formId, scopeKey, compact = false }: ReadRecor
   );
 }
 
-function EntryRecordForm({ formId, entry, values, files, rowDrafts, errors, compact = false, disabled, upload,
+function EntryRecordForm({ formId, entry, values, files, rowDrafts, errors, compact = false, disabled, upload, receipt,
   onChange, onFilesChange, onRowsChange, onValidityChange, renderSpecial }: EntryRecordFormProps) {
   const { t } = useTranslation("forms");
   const format = useFormat();
@@ -217,6 +218,9 @@ function EntryRecordForm({ formId, entry, values, files, rowDrafts, errors, comp
             changed: cleared.has(key),
           } : undefined;
           if (question.type === "Calculation") {
+            if (receipt) return <ReadOnlyField label={question.label} narrow>
+              {formatRecordValue(receipt.find((item) => item.rowIndex == null && item.fieldId === key)?.value ?? null, question, format, t)}
+            </ReadOnlyField>;
             const number = projection.numbers.get(key);
             const currency = question.calculation?.currency;
             return <ReadOnlyField label={question.label} narrow>
@@ -225,17 +229,17 @@ function EntryRecordForm({ formId, entry, values, files, rowDrafts, errors, comp
                 : format.formatDecimalText(number)}
             </ReadOnlyField>;
           }
-          if (isFileQuestion(question.type) && onFilesChange && entry.maxFileBytes !== undefined) {
+          if (isFileQuestion(question.type) && (onFilesChange || receipt) && entry.maxFileBytes !== undefined) {
             const otherFiles = projection.shown.flatMap((other) => other.fieldId === key ? [] : files?.[other.fieldId] ?? []);
             return <EntryFilesField question={question} files={files?.[key] ?? []} otherFiles={otherFiles}
-              maxFileBytes={entry.maxFileBytes} error={error} disabled={disabled}
-              onChange={(next) => onFilesChange({ ...files, [key]: next })} />;
+              maxFileBytes={entry.maxFileBytes} error={error} disabled={disabled} readOnly={!!receipt}
+              onChange={(next) => onFilesChange?.({ ...files, [key]: next })} />;
           }
           const block = projection.blocks.get(key);
-          if (block && onRowsChange) {
+          if (block && (onRowsChange || receipt)) {
             return <EntryRows question={question} formId={formId} versionId={entry.versionId} compact={compact || columns === 1}
-              fields={block.fields} items={block.items} draft={rowDrafts?.[key] ?? []} disabled={disabled} errors={errors}
-              onChange={(next) => onRowsChange({ ...rowDrafts, [key]: next })} onValidityChange={onValidityChange} />;
+              fields={block.fields} items={block.items} draft={rowDrafts?.[key] ?? []} disabled={disabled} errors={errors} receipt={receipt}
+              onChange={(next) => onRowsChange?.({ ...rowDrafts, [key]: next })} onValidityChange={onValidityChange} />;
           }
           return renderSpecial?.(question, error, compact || columns === 1) ??
             <EntryField question={question} formId={formId} versionId={entry.versionId} dependsOn={dependsOn}

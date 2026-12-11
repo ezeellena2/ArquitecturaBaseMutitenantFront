@@ -31,6 +31,7 @@ export interface EntryRowView {
 
 interface DraftRows {
   readonly mode: "entry";
+  readonly readOnly?: boolean;
   readonly label: string;
   readonly columns: readonly EntryRowColumn[];
   readonly rows: readonly EntryRowView[];

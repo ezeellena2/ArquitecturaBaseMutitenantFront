@@ -173,7 +173,7 @@ describe("FormRecordsPage (E15 · F3)", () => {
     expect(screen.queryByRole("columnheader", { name: "Cargó" })).not.toBeInTheDocument();
     expect(screen.queryByRole("tab", { name: "Tablero" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Exportar a Excel" })).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Agregar respuesta" })).toHaveAttribute("href", `/org/formularios/${formId}/cargar`);
+    expect(screen.getByRole("button", { name: "Agregar respuesta" })).toBeEnabled();
     await user.click(screen.getByRole("button", { name: "Filtros" }));
     expect(screen.queryByRole("tab", { name: "Cargó" })).not.toBeInTheDocument();
   });

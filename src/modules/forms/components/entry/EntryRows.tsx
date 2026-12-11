@@ -6,12 +6,13 @@ import { useFormat } from "@/shared/format/useFormat";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 import { IconButton } from "@/shared/ui/IconButton";
-import type { FormEntryQuestion } from "../../api/types";
+import type { FormEntryQuestion, FormEntrySubmitted } from "../../api/types";
 import { newEntryRow, type EntryRowDraft } from "../../lib/entryProjection";
 import type { EntryQuestionErrors, EntryValue, EntryValues } from "../../lib/recordForm";
 import { RecordRowsCards } from "../records/RecordRowsCards";
 import { RecordRowsTable } from "../records/RecordRowsTable";
 import { EntryField } from "./EntryField";
+import { formatRecordValue } from "../../lib/values";
 
 interface Props {
   readonly question: FormEntryQuestion;
@@ -22,6 +23,7 @@ interface Props {
   readonly versionId: string;
   readonly compact: boolean;
   readonly disabled?: boolean;
+  readonly receipt?: FormEntrySubmitted["calculations"];
   readonly errors?: EntryQuestionErrors;
   readonly onChange: (rows: readonly EntryRowDraft[]) => void;
   readonly onValidityChange?: (key: string, valid: boolean) => void;
@@ -42,7 +44,7 @@ function fieldError(errors: EntryQuestionErrors | undefined, block: string, posi
 }
 
 /** Los IDs locales identifican el control que viaja con el ítem al cambiarlo de lugar. */
-export function EntryRows({ question, fields, draft, items, formId, versionId, compact, disabled, errors, onChange, onValidityChange }: Props) {
+export function EntryRows({ question, fields, draft, items, formId, versionId, compact, disabled, errors, receipt, onChange, onValidityChange }: Props) {
   const { t } = useTranslation("forms");
   const format = useFormat();
   const labelId = useId();
@@ -119,11 +121,12 @@ export function EntryRows({ question, fields, draft, items, formId, versionId, c
   }));
 
   return <div ref={container} className="flex min-w-0 flex-col gap-2">
-    <Block mode="entry" label={question.label} columns={columns} rows={draft.map(({ id }, position) => {
+    <Block mode="entry" readOnly={!!receipt} label={question.label} columns={columns} rows={draft.map(({ id }, position) => {
       const n = format.formatInteger(position + 1);
       const item = items[position];
       const cells = fields.map((field) => {
         if (field.type === "Calculation") {
+          if (receipt) return formatRecordValue(receipt.find((calculation) => calculation.rowIndex === position && calculation.fieldId === field.fieldId)?.value ?? null, field, format, t);
           const value = item?.numbers.get(field.fieldId);
           const currency = field.calculation?.currency;
           return <div key={field.fieldId} className="flex flex-col gap-1 text-[var(--t2)]">
@@ -144,7 +147,7 @@ export function EntryRows({ question, fields, draft, items, formId, versionId, c
 
       return {
         id, position, cells,
-        actions: <div className="flex shrink-0 items-center gap-1">
+        actions: receipt ? undefined : <div className="flex shrink-0 items-center gap-1">
           <IconButton label={t("forms:recordEntry.rows.up", { n })} data-entry-action="up" disabled={disabled}
             aria-disabled={position === 0 || undefined} className="aria-disabled:opacity-50" onClick={() => move(position, -1)}>
             <ArrowUp aria-hidden="true" />
@@ -167,9 +170,9 @@ export function EntryRows({ question, fields, draft, items, formId, versionId, c
       };
     })} />
     {blockError && <p role="alert" className="text-sm text-[var(--peligro)]">{blockError}</p>}
-    <Button ref={addButton} type="button" variant="outline" disabled={disabled}
+    {!receipt && <Button ref={addButton} type="button" variant="outline" disabled={disabled}
       disabledReason={draft.length >= maximum ? t("forms:recordEntry.rows.maximum", countOf(format, maximum)) : undefined}
-      onClick={add} className="self-start">{t("forms:recordEntry.rows.add")}</Button>
+      onClick={add} className="self-start">{t("forms:recordEntry.rows.add")}</Button>}
     <p role="status" className="sr-only">{announcement}</p>
   </div>;
 }

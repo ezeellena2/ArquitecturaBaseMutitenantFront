@@ -1,0 +1,71 @@
+import type { TFunction } from "i18next";
+import type { FormEntry, FormEntryQuestion } from "../api/types";
+import { entryProjection, entryRowValues, initialEntryRowDrafts, type EntryRowDrafts } from "./entryProjection";
+import { isEntryAnswered, selectedEntryOptions, type EntryFiles, type EntryValues } from "./recordForm";
+import { isFileQuestion } from "./values";
+
+export interface EntryDraft {
+  readonly values: EntryValues;
+  readonly files: EntryFiles;
+  readonly rows: EntryRowDrafts;
+}
+
+export function emptyEntryDraft(entry: FormEntry): EntryDraft {
+  return { values: {}, files: {}, rows: initialEntryRowDrafts(entry.questions) };
+}
+
+export function reconcileEntryDraft(before: FormEntry, next: FormEntry, draft: EntryDraft): EntryDraft {
+  const former = new Map(before.questions.map((question) => [question.fieldId, question]));
+  const accepted = new Set(next.questions.filter((question) => {
+    const old = former.get(question.fieldId);
+    return old?.type === question.type && old?.rowsOf === question.rowsOf
+      && old?.catalogId === question.catalogId && old?.dependsOnFieldId === question.dependsOnFieldId;
+  }).map((question) => question.fieldId));
+  const keep = <T,>(items: Readonly<Record<string, T>>) => Object.fromEntries(Object.entries(items).filter(([id]) => accepted.has(id)));
+  const rows = Object.fromEntries(Object.entries(keep(draft.rows)).map(([id, items]) =>
+    [id, items.map((item) => ({ ...item, values: keep(item.values) }))]));
+  return { values: keep(draft.values), files: keep(draft.files), rows: initialEntryRowDrafts(next.questions, rows) };
+}
+
+function answerIssue(question: FormEntryQuestion, values: EntryValues, invalid: boolean, t: TFunction) {
+  const value = values[question.fieldId];
+  if (invalid) return t("forms:recordEntry.correctAnswer");
+  const answered = isEntryAnswered(value);
+  if (!answered && question.required) return t("forms:recordEntry.requiredAnswer");
+  if (answered && question.type === "MultiChoice" && selectedEntryOptions(value).length < (question.minSelections ?? 0)) {
+    return t("forms:recordEntry.correctAnswer");
+  }
+}
+
+export function validateEntryDraft(entry: FormEntry, draft: EntryDraft, invalid: ReadonlySet<string>, t: TFunction) {
+  const projection = entryProjection(entry.questions, draft.values, draft.files, entryRowValues(draft.rows));
+  const errors: Record<string, string> = {};
+  for (const question of projection.shown) {
+    const id = question.fieldId;
+    const block = projection.blocks.get(id);
+    if (block) {
+      if (block.items.length < (question.rows?.minRows ?? 0) || block.items.length > (question.rows?.maxRows ?? Infinity)) {
+        errors[id] = t("forms:recordEntry.correctRows");
+      }
+      block.items.forEach((item, index) => {
+        for (const field of block.fields) {
+          const localId = draft.rows[id][index].id;
+          const issue = answerIssue(field, item.values, invalid.has(`${id}.${localId}.${field.fieldId}`), t);
+          if (issue) errors[`${id}.${index}.${field.fieldId}`] = issue;
+        }
+      });
+    } else if (isFileQuestion(question.type)) {
+      const files = draft.files[id] ?? [];
+      const minimum = Math.max(question.required ? 1 : 0, question.minFiles ?? 0);
+      if (files.length < minimum) errors[id] = t("forms:recordEntry.requiredAnswer");
+      else if (files.length > (question.maxFiles ?? 1) || files.some((file) => file.size > entry.maxFileBytes)) {
+        errors[id] = t("forms:recordEntry.correctFiles");
+      }
+    } else if (question.type !== "Calculation") {
+      const issue = answerIssue(question, projection.values, invalid.has(id), t);
+      if (issue) errors[id] = issue;
+    }
+  }
+  return errors;
+}
+

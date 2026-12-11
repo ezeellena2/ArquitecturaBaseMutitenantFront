@@ -82,7 +82,7 @@ export const personDataPath = "/org/datos-de-las-personas";
 
 const FormsPage = lazy(() => import("./pages/FormsPage").then((module) => ({ default: module.FormsPage })));
 const FormPage = lazy(() => import("./pages/FormPage").then((module) => ({ default: module.FormPage })));
-const FormRecordsPage = lazy(() => import("./pages/FormRecordsPage").then((module) => ({ default: module.FormRecordsPage })));
+const LoadResponsePage = lazy(() => import("./pages/LoadResponsePage").then((module) => ({ default: module.LoadResponsePage })));
 const FormRecordFullPage = lazy(() => import("./pages/RecordFullPage").then((module) => ({ default: module.RecordFullPage })));
 const FormDashboardPage = lazy(() => import("./pages/FormRecordsPage").then((module) => ({ default: module.FormDashboardPage })));
 const CatalogsPage = lazy(() => import("./pages/CatalogsPage").then((module) => ({ default: module.CatalogsPage })));
@@ -212,7 +212,8 @@ export const formsRegistration: ModuleRegistration = {
     // «Nuevo formulario» abre el alta, cuyo POST pide «Diseñar formularios» (`forms.manage`), igual que «Nuevo catálogo» y «Nuevo rol».
     { access: "business", path: `${formsPath}/nuevo`, guard: formsGuard("forms.manage"), Page: FormPage },
     { access: "business", path: `${formsPath}/:id`, guard: readForms, Page: FormPage },
-    { access: "business", path: `${formsPath}/:id/respuestas`, guard: readAnyFormRecords, Page: FormRecordsPage },
+    { access: "business", path: `${formsPath}/:id/respuestas`, guard: readAnyFormRecords, Page: LoadResponsePage },
+    { access: "business", path: `${formsPath}/:id/cargar`, guard: formsGuard("formrecords.create"), Page: LoadResponsePage },
     { access: "business", path: `${formsPath}/:id/respuestas/:recordId/completa`, guard: readAnyFormRecords, Page: FormRecordFullPage },
     { access: "business", path: `${formsPath}/:id/tablero`, guard: readFormRecords, Page: FormDashboardPage },
     {

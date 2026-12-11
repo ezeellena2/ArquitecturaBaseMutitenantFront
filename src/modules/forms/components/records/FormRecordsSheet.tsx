@@ -27,6 +27,7 @@ export interface FormRecordsSheetProps {
   readonly columnChoices: readonly ColumnChoice[];
   /** El formulario no tiene respuestas (con un resultado sin filtros ya resuelto): sin barra de filtros. */
   readonly emptyForm: boolean;
+  readonly suppressQuickView?: boolean;
   readonly filterBar: (parts: { readonly trailing?: ReactNode; readonly sort: FilterBarSort }) => ReactNode;
   /** El diálogo de exportar, que va con la planilla. */
   readonly children?: ReactNode;
@@ -39,7 +40,7 @@ export interface FormRecordsSheetProps {
  * - «Volver» desde la pantalla completa enfoca la fila de la respuesta que se estaba leyendo cuando llega su página y la
  *   tabla deja de releer (mientras relee, la tabla queda inerte y no toma el foco). En el teléfono, la tarjeta que la abre.
  */
-export function FormRecordsSheet({ formId, scopeKey, view, data, columnChoices, emptyForm, filterBar, children }: FormRecordsSheetProps) {
+export function FormRecordsSheet({ formId, scopeKey, view, data, columnChoices, emptyForm, suppressQuickView, filterBar, children }: FormRecordsSheetProps) {
   const { t } = useTranslation(["forms", "common"]);
   const format = useFormat();
   const { phone } = useAppChrome();
@@ -143,7 +144,7 @@ export function FormRecordsSheet({ formId, scopeKey, view, data, columnChoices, 
         <QuickView
           scopeKey={scopeKey}
           formId={formId}
-          recordId={view.quickViewRecordId}
+          recordId={suppressQuickView ? null : view.quickViewRecordId}
           knownNumber={rows.find((row) => row.id === view.quickViewRecordId)?.displayNumber}
           currentSearch={location.search}
           apiSort={apiSort}

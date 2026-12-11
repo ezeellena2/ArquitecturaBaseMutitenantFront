@@ -30,6 +30,7 @@ interface EntryFilesProps {
   readonly maxFileBytes: number;
   readonly error?: string;
   readonly disabled?: boolean;
+  readonly readOnly?: boolean;
   readonly onChange: (files: readonly File[]) => void;
 }
 
@@ -47,7 +48,7 @@ function checkSelection(props: EntryFilesProps, incoming: readonly File[], types
 
 /** Selecciona archivos en memoria. La página y el panel los envían con el mismo useFormEntryUpload. */
 export function EntryFiles(props: EntryFilesProps) {
-  const { question, files, disabled, onChange, maxFileBytes } = props;
+  const { question, files, disabled, readOnly, onChange, maxFileBytes } = props;
   const { t } = useTranslation(["forms", "common"]);
   const format = useFormat();
   const isPhone = useMediaQuery("(max-width: 767px)");
@@ -98,10 +99,10 @@ export function EntryFiles(props: EntryFilesProps) {
     if (browse) add(Array.from(event.dataTransfer.files));
   }
 
-  return <FormField label={question.label} required={question.required} help={help} error={props.error ?? issue}>
+  return <FormField label={question.label} required={!readOnly && question.required} help={readOnly ? undefined : help} error={props.error ?? issue}>
     <FileSelection onDrop={drop} canDrop={browse && canAdd} dragging={dragging} onDragging={setDragging}>
-      {capture && <input ref={cameraInput} type="file" accept={types.join(",")} capture="environment" hidden disabled={!canAdd} onChange={pick} />}
-      {browse && <input ref={browseInput} type="file" accept={types.join(",")} multiple={maximum > 1} hidden disabled={!canAdd} onChange={pick} />}
+      {!readOnly && capture && <input ref={cameraInput} type="file" accept={types.join(",")} capture="environment" hidden disabled={!canAdd} onChange={pick} />}
+      {!readOnly && browse && <input ref={browseInput} type="file" accept={types.join(",")} multiple={maximum > 1} hidden disabled={!canAdd} onChange={pick} />}
       {items.length > 0 && <ul className="flex flex-wrap items-start gap-2">
         {items.map(({ id, file }, index) => <li key={id} className="flex max-w-full items-center gap-1 rounded-lg border border-[var(--borde)] px-1.5">
           {photo ? <Button type="button" variant="link" aria-label={t("common:files.show", { name: file.name })}
@@ -113,14 +114,14 @@ export function EntryFiles(props: EntryFilesProps) {
             <FileText aria-hidden="true" className="size-5 shrink-0 text-[var(--t2)]" />
             <span className="break-all">{file.name}</span>
           </div>}
-          <IconButton label={t("forms:recordEntry.files.remove", { name: file.name })} disabled={disabled}
+          {!readOnly && <IconButton label={t("forms:recordEntry.files.remove", { name: file.name })} disabled={disabled}
             onClick={() => { setLocalIssue(undefined); onChange(files.filter((_, position) => position !== index)); }}>
             <CloseIcon aria-hidden="true" />
-          </IconButton>
+          </IconButton>}
         </li>)}
       </ul>}
-      {files.length > 0 && !format.isLoading && <p aria-live="polite" className="text-sm text-[var(--t2)]">{countText}</p>}
-      {capture || isPhone ? <div className="flex flex-wrap gap-2">
+      {!readOnly && files.length > 0 && !format.isLoading && <p aria-live="polite" className="text-sm text-[var(--t2)]">{countText}</p>}
+      {!readOnly && (capture || isPhone ? <div className="flex flex-wrap gap-2">
         {capture && <Button type="button" disabled={!canAdd} disabledReason={fullReason} onClick={() => cameraInput.current?.click()}>
           {t("forms:recordEntry.files.camera")}
         </Button>}
@@ -138,7 +139,7 @@ export function EntryFiles(props: EntryFilesProps) {
         className="self-start border-dashed">
         <Plus aria-hidden="true" />
         {t("forms:recordEntry.files.add")}
-      </Button>}
+      </Button>)}
       {photo && <PhotoViewer photos={items.map(({ id, file }) => ({
         id, name: file.name, size: file.size, takenAtUtc: null, content: file, thumbnail: file,
       }))} selectedId={items.find(({ file }) => file === selected?.file)?.id ?? null}
@@ -162,7 +163,7 @@ function FileSelection({ id, onDrop, canDrop, dragging, onDragging, children, "a
   "aria-describedby"?: string;
 }) {
   return <div id={id} role="group" aria-labelledby={id ? `${id}-label` : undefined}
-    aria-invalid={invalid} aria-describedby={describedBy}
+    aria-invalid={invalid} aria-describedby={describedBy} tabIndex={invalid ? -1 : undefined}
     onDragOver={(event) => {
       if (!event.dataTransfer.types.includes("Files")) return;
       event.preventDefault();
