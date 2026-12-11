@@ -43101,7 +43101,7 @@ export interface components {
             sourceFieldId?: string;
         };
         /** @enum {null|string} */
-        FormRecipientFilterMode: "fixed" | "recipient" | null | "answer";
+        FormRecipientFilterMode: "fixed" | "recipient" | "answer" | null;
         /**
          * @description Un filtro de una pregunta al leer el borrador (E16), con los nombres del campo, del dato y del valor, porque con solo
          *     `forms.read` no se llega a `/person-data/options`.

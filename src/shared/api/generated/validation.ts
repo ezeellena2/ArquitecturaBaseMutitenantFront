@@ -4437,8 +4437,8 @@ export const schemaEnums = {
   "FormRecipientFilterMode": [
     "fixed",
     "recipient",
-    null,
-    "answer"
+    "answer",
+    null
   ],
   "FormRecordExportColumns": [
     "All",
