@@ -2,7 +2,7 @@ import { useCallback, useEffect, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage, isNotFoundError } from "@/shared/api/errorMessage";
-import { usePrivateFile, type PrivateFileSource } from "@/shared/hooks/usePrivateFile";
+import { usePrivateFile, type FilePreviewSource, type PrivateFileSource } from "@/shared/hooks/usePrivateFile";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import { Button } from "./button";
 import { Dialog, DialogClose, DialogContent, DialogHeader, DialogTitle } from "./dialog";
@@ -14,17 +14,17 @@ import { IconButton } from "./IconButton";
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from "./icons";
 import { Spinner } from "./Spinner";
 
-export interface ViewerPhoto {
+export interface ViewerPhoto<TSource extends FilePreviewSource = PrivateFileSource> {
   readonly id: string;
   readonly name: string;
   readonly size: number | null;
   readonly takenAtUtc: string | null;
-  readonly content: PrivateFileSource;
-  readonly thumbnail?: PrivateFileSource;
+  readonly content: TSource;
+  readonly thumbnail?: TSource;
 }
 
 interface PhotoViewerProps {
-  readonly photos: readonly ViewerPhoto[];
+  readonly photos: readonly ViewerPhoto<FilePreviewSource>[];
   readonly selectedId: string | null;
   readonly onSelect: (id: string) => void;
   readonly onClose: () => void;
@@ -41,7 +41,7 @@ function isOriginalUnavailable(error: unknown) {
   return isForbidden(error) || isNotFoundError(error);
 }
 
-function PrivatePhoto({ photo, onError }: { photo: ViewerPhoto; onError: (error: unknown) => void }) {
+function PrivatePhoto({ photo, onError }: { photo: ViewerPhoto<FilePreviewSource>; onError: (error: unknown) => void }) {
   const { t } = useTranslation();
   const { available, elementRef, error, retry } = usePrivateFile(photo.content, { recheckOnFocus: true });
   useEffect(() => { if (error) onError(error); }, [error, onError]);
@@ -130,11 +130,12 @@ export function PhotoViewer({ photos, selectedId, onSelect, onClose, returnFocus
             <p className="font-semibold">{photo.name}</p>
             <dl className="mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-sm max-md:opacity-85 md:text-[var(--t2)]">
               <div className="inline-flex gap-1"><dt>{t("files.size")}</dt><dd><FileSizeText value={photo.size} /></dd></div>
-              <div className="inline-flex gap-1"><dt>{t("files.date")}</dt><dd><DateText value={photo.takenAtUtc} kind="dateTime" /></dd></div>
+              {"load" in photo.content &&
+                <div className="inline-flex gap-1"><dt>{t("files.date")}</dt><dd><DateText value={photo.takenAtUtc} kind="dateTime" /></dd></div>}
             </dl>
           </div>
-          <FileDownloadLink key={photo.id} source={photo.content} fileName={photo.name}
-            appearance="button" onError={closeIfOriginalUnavailable} />
+          {"load" in photo.content && <FileDownloadLink key={photo.id} source={photo.content} fileName={photo.name}
+            appearance="button" onError={closeIfOriginalUnavailable} />}
         </div>
       </DialogContent>
     </Dialog>

@@ -295,7 +295,29 @@
     "chooseFirst": "Elegí primero «{{name}}»",
     "sourceChanged": "Cambió «{{name}}»: volvé a elegir.",
     "missingData": "Te falta el dato «{{name}}».",
-    "listUnavailable": "Esta lista no está disponible ahora."
+    "listUnavailable": "Esta lista no está disponible ahora.",
+    "files": {
+      "add": "Agregar",
+      "camera": "Tomar foto",
+      "gallery": "Elegir de la galería",
+      "select": "Elegir archivo",
+      "selectPhotos": "Elegir fotos",
+      "dropPhotos": "Arrastrá las fotos acá o",
+      "dropDocuments": "Arrastrá los archivos acá o",
+      "remove": "Quitar {{name}}",
+      "count": "{{current}} de {{maximum}}",
+      "help": "Hasta {{count}}. {{formats}}, hasta {{limit}} por archivo.",
+      "photoFormats": "JPG o PNG",
+      "documentFormats": "PDF, Excel, Word, JPG o PNG",
+      "uploading": "Enviando",
+      "errors": {
+        "format": "Elegí un archivo de estos tipos: {{formats}}.",
+        "size": "Cada archivo debe tener contenido y pesar hasta {{limit}}.",
+        "count": "Podés adjuntar hasta {{count}}.",
+        "totalCount": "Podés adjuntar hasta {{totalCount}} archivos en la respuesta.",
+        "totalSize": "Los archivos juntos pueden pesar hasta {{totalSize}}."
+      }
+    }
   },
   "recordDetail": {
     "rows": {

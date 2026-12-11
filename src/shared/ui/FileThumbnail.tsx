@@ -1,17 +1,17 @@
 import { useEffect } from "react";
 import { Image } from "lucide-react";
 import { useInView } from "@/shared/hooks/useInView";
-import { usePrivateFile, type PrivateFileSource } from "@/shared/hooks/usePrivateFile";
+import { usePrivateFile, type FilePreviewSource } from "@/shared/hooks/usePrivateFile";
 import { cn } from "@/shared/lib/utils";
 
 interface ThumbnailProps {
-  readonly source?: PrivateFileSource;
+  readonly source?: FilePreviewSource;
   readonly alt: string;
   readonly className?: string;
   readonly onError?: (error: unknown) => void;
 }
 
-function ThumbnailImage({ source, alt, onError }: Omit<ThumbnailProps, "source"> & { source: PrivateFileSource }) {
+function ThumbnailImage({ source, alt, onError }: Omit<ThumbnailProps, "source"> & { source: FilePreviewSource }) {
   const { available, elementRef, error } = usePrivateFile(source);
   useEffect(() => { if (error) onError?.(error); }, [error, onError]);
   return available

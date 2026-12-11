@@ -8,14 +8,19 @@ export interface PrivateFileSource {
   readonly load: (signal: AbortSignal) => Promise<Response>;
 }
 
+export type FilePreviewSource = PrivateFileSource | Blob;
+
 /** Cada imagen tiene su URL temporal, aunque dos controles compartan el mismo pedido. */
 export function usePrivateFile<Element extends HTMLImageElement | HTMLMediaElement = HTMLImageElement>(
-  source: PrivateFileSource, { recheckOnFocus = false } = {},
+  source: FilePreviewSource, { recheckOnFocus = false } = {},
 ) {
+  const remote = "load" in source ? source : undefined;
   const query = useQuery({
-    queryKey: source.queryKey,
+    queryKey: remote?.queryKey ?? ["local-file-preview"],
+    enabled: remote !== undefined,
     queryFn: async ({ signal }) => {
-      const response = await source.load(signal);
+      if (!remote) throw new Error("A local preview does not have an HTTP source.");
+      const response = await remote.load(signal);
       const blob = await response.blob();
       signal.throwIfAborted();
       return blob;
@@ -27,7 +32,7 @@ export function usePrivateFile<Element extends HTMLImageElement | HTMLMediaEleme
     meta: { silent: true, deferLiveRefresh: true },
   });
 
-  const blob = query.isSuccess ? query.data : undefined;
+  const blob = "load" in source ? query.isSuccess ? query.data : undefined : source;
   const elementRef = useRef<Element>(null);
   useEffect(() => {
     const element = elementRef.current;

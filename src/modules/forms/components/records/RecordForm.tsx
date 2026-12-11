@@ -10,11 +10,13 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/shar
 import type { FormEntry, FormEntryQuestion, FormRecordDetailResponse } from "../../api/types";
 import { changeEntryValue } from "../../lib/entryDraft";
 import { entryProjection, type EntryRows } from "../../lib/entryProjection";
+import { isFileQuestion } from "../../lib/values";
 import {
   buildEntryRecordZones, buildRecordZones, columnsForZoneWidth, packZoneRows, selectedEntryOptions,
   type EntryFiles, type EntryQuestionErrors, type EntryValue, type EntryValues, type RecordFormZone, type RecordZoneColumns,
 } from "../../lib/recordForm";
 import { EntryField } from "../entry/EntryField";
+import { EntryFiles as EntryFilesField } from "../entry/EntryFiles";
 import { RecordValueField } from "./RecordValues";
 import { RecordRowsCards } from "./RecordRowsCards";
 import { RecordRowsTable } from "./RecordRowsTable";
@@ -132,14 +134,16 @@ interface ReadRecordFormProps {
 export interface EntryRecordFormProps {
   readonly mode: "entry";
   readonly formId: string;
-  readonly entry: Pick<FormEntry, "versionId" | "questions" | "titles">;
+  readonly entry: Pick<FormEntry, "versionId" | "questions" | "titles"> & Partial<Pick<FormEntry, "maxFileBytes">>;
   readonly values: EntryValues;
   readonly files?: EntryFiles;
   readonly rows?: EntryRows;
   readonly errors?: EntryQuestionErrors;
   readonly compact?: boolean;
   readonly disabled?: boolean;
+  readonly upload?: { readonly progress: number | null };
   readonly onChange: (values: EntryValues) => void;
+  readonly onFilesChange?: (files: EntryFiles) => void;
   readonly onValidityChange?: (fieldId: string, valid: boolean) => void;
   readonly renderSpecial?: (question: FormEntryQuestion, error: string | undefined, compact: boolean) => ReactNode;
 }
@@ -163,7 +167,8 @@ function ReadRecordForm({ detail, formId, scopeKey, compact = false }: ReadRecor
   );
 }
 
-function EntryRecordForm({ formId, entry, values, files, rows, errors, compact = false, disabled, onChange, onValidityChange, renderSpecial }: EntryRecordFormProps) {
+function EntryRecordForm({ formId, entry, values, files, rows, errors, compact = false, disabled, upload,
+  onChange, onFilesChange, onValidityChange, renderSpecial }: EntryRecordFormProps) {
   const { t } = useTranslation("forms");
   const format = useFormat();
   const [cleared, setCleared] = useState<ReadonlySet<string>>(new Set());
@@ -182,6 +187,8 @@ function EntryRecordForm({ formId, entry, values, files, rows, errors, compact =
   }
 
   return <div className="flex flex-col gap-2.5">
+    {upload && <progress className="h-1 w-full accent-[var(--marca)]" max={1} value={upload.progress ?? undefined}
+      aria-label={t("forms:recordEntry.files.uploading")} />}
     {zones.map((zone) => {
       const fields = zone.groups.flatMap((group) => group.items);
       const errorRequest = fields.some(({ key }) => errors?.[key]) ? errors : undefined;
@@ -208,6 +215,12 @@ function EntryRecordForm({ formId, entry, values, files, rows, errors, compact =
                 ? format.formatMoneyDecimalText(number, currency, question.calculation?.decimals ?? 0)
                 : format.formatDecimalText(number)}
             </ReadOnlyField>;
+          }
+          if (isFileQuestion(question.type) && onFilesChange && entry.maxFileBytes !== undefined) {
+            const otherFiles = projection.shown.flatMap((other) => other.fieldId === key ? [] : files?.[other.fieldId] ?? []);
+            return <EntryFilesField question={question} files={files?.[key] ?? []} otherFiles={otherFiles}
+              maxFileBytes={entry.maxFileBytes} error={error} disabled={disabled}
+              onChange={(next) => onFilesChange({ ...files, [key]: next })} />;
           }
           return renderSpecial?.(question, error, compact || columns === 1) ??
             <EntryField question={question} formId={formId} versionId={entry.versionId} dependsOn={dependsOn}

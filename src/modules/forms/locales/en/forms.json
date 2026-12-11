@@ -295,7 +295,29 @@
     "chooseFirst": "Choose “{{name}}” first",
     "sourceChanged": "“{{name}}” changed: choose again.",
     "missingData": "You're missing “{{name}}”.",
-    "listUnavailable": "This list is unavailable right now."
+    "listUnavailable": "This list is unavailable right now.",
+    "files": {
+      "add": "Add",
+      "camera": "Take photo",
+      "gallery": "Choose from gallery",
+      "select": "Choose file",
+      "selectPhotos": "Choose photos",
+      "dropPhotos": "Drop photos here or",
+      "dropDocuments": "Drop files here or",
+      "remove": "Remove {{name}}",
+      "count": "{{current}} of {{maximum}}",
+      "help": "Up to {{count}}. {{formats}}, up to {{limit}} per file.",
+      "photoFormats": "JPG or PNG",
+      "documentFormats": "PDF, Excel, Word, JPG or PNG",
+      "uploading": "Sending",
+      "errors": {
+        "format": "Choose a file of one of these types: {{formats}}.",
+        "size": "Each file must contain data and be up to {{limit}}.",
+        "count": "You can attach up to {{count}}.",
+        "totalCount": "You can attach up to {{totalCount}} files to this response.",
+        "totalSize": "Files can be up to {{totalSize}} in total."
+      }
+    }
   },
   "recordDetail": {
     "rows": {
