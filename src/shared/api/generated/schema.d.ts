@@ -15408,7 +15408,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired; Forms.Record.NotAllowed */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -15426,7 +15426,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Conflict; Forms.Entry.Deactivated; Forms.Entry.NotForEmployees */
+                /** @description Conflict; Forms.Definition.NotPublished; Forms.Entry.Deactivated; Forms.Entry.NotForEmployees */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -15448,15 +15448,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -15526,7 +15517,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired; Forms.Record.NotAllowed */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -15544,7 +15535,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Conflict; Forms.Entry.Deactivated; Forms.Entry.NotForEmployees */
+                /** @description Conflict; Forms.Definition.NotPublished; Forms.Entry.Deactivated; Forms.Entry.NotForEmployees; Forms.Offer.CatalogUnavailable; Forms.Offer.PresentationInvalid; Forms.Offer.FilterUnavailable; Forms.Offer.RecipientDataMissing */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -15566,15 +15557,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -15663,7 +15645,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired; Forms.Record.NotAllowed */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -15681,7 +15663,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Conflict; Request.InProgress; Forms.Entry.Deactivated; Forms.Entry.NotForEmployees; Forms.Entry.VersionChanged; Forms.Record.OptionWithdrawn; Forms.Offer.RecipientDataMissing */
+                /** @description Conflict; Request.InProgress; Forms.Definition.NotPublished; Forms.Entry.Deactivated; Forms.Entry.NotForEmployees; Forms.Entry.VersionChanged; Forms.Record.OptionWithdrawn; Forms.Offer.RecipientDataMissing */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -42613,7 +42595,7 @@ export interface components {
             detail?: null | string;
             /** @description Valores decimales canónicos de campos de catálogo (clave: identificador) usados por una fórmula; null si el dato falta. */
             fields?: null | {
-                [key: string]: string;
+                [key: string]: null | string;
             };
         };
         FormEntryQuestionOptionsResponse: {
