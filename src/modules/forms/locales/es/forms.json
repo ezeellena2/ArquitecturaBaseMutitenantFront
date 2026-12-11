@@ -412,6 +412,7 @@
       "changeTypeDialog": {
         "title": "¿Cambiar el tipo de respuesta?",
         "description": "Esta será una pregunta nueva. Las respuestas anteriores conservan el tipo original.",
+        "dropsConditions": "Se quitan sus condiciones de «Mostrar si».",
         "confirm": "Cambiar tipo"
       },
       "files": {

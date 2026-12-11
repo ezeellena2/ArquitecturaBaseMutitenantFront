@@ -130,6 +130,28 @@ it("separa las preguntas de archivo del formulario común y reserva Enviar para 
   expect(screen.getByText("Pantalla 2 de 3")).toBeVisible();
 });
 
+it.each(["Photo", "Document"] as const)("conserva el orden cuando hay un archivo %s intercalado", async (kind) => {
+  const user = userEvent.setup();
+  mountPreview({ ...emptyNewFormDraft("Enviar"), name: "Visita ficticia", items: [
+    { itemKind: "question", question: { ...createEmptyQuestion("ShortText"), label: "Nombre" } },
+    { itemKind: "question", question: { ...createEmptyQuestion(kind), label: "Comprobante" } },
+    { itemKind: "question", question: { ...createEmptyQuestion("ShortText"), label: "Observaciones" } },
+  ] });
+
+  const preview = within(await screen.findByRole("group", { name: "Así lo ve quien lo recibe" }));
+  expect(preview.getByText("Nombre (opcional)")).toBeVisible();
+  expect(preview.queryByText("Observaciones (opcional)")).not.toBeInTheDocument();
+  expect(preview.queryByText("Comprobante (opcional)")).not.toBeInTheDocument();
+
+  await user.click(preview.getByRole("button", { name: "Continuar" }));
+  const file = preview.getByText("Comprobante (opcional)");
+  const notes = preview.getByText("Observaciones (opcional)");
+  expect(file).toBeVisible();
+  expect(notes).toBeVisible();
+  expect(file.compareDocumentPosition(notes) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(preview.getByText("Enviar")).toBeVisible();
+});
+
 it("muestra una pregunta y su título con la respuesta seleccionada en la vista previa", async () => {
   const user = userEvent.setup();
   const visited = { ...createEmptyQuestion("YesNo"), label: "¿Visitaste al cliente?" };
@@ -174,10 +196,13 @@ it.each(["Photo", "Document"] as const)("termina en la pantalla de cierre con o 
     { fieldId: questionReferenceId(attach), operator: "in" as const, values: ["true"] },
   ] };
   mountPreview({ ...emptyNewFormDraft("Enviar"), items: [
-    { itemKind: "question", question: attach }, { itemKind: "question", question: file },
+    { itemKind: "question", question: attach },
+    { itemKind: "title", title: { localKey: "files", titleId: null, text: "Adjuntos" } },
+    { itemKind: "question", question: file },
   ] });
 
   await user.click(await screen.findByRole("button", { name: "No" }));
+  expect(screen.queryByText("Adjuntos")).not.toBeInTheDocument();
   await user.click(screen.getByRole("button", { name: "Continuar" }));
   expect(screen.queryByText("Comprobante (opcional)")).not.toBeInTheDocument();
   expect(screen.getByText("Tocá «Enviar» para mandar el formulario.")).toBeVisible();
@@ -185,23 +210,27 @@ it.each(["Photo", "Document"] as const)("termina en la pantalla de cierre con o 
   await user.click(screen.getByRole("button", { name: "Atrás" }));
   await user.click(screen.getByRole("button", { name: "Sí" }));
   await user.click(screen.getByRole("button", { name: "Continuar" }));
+  expect(screen.getByText("Adjuntos")).toBeVisible();
   expect(screen.getByText("Comprobante (opcional)")).toBeVisible();
   await user.click(screen.getByRole("button", { name: "Continuar" }));
   expect(screen.getByText("Tocá «Enviar» para mandar el formulario.")).toBeVisible();
 });
 
-it("mantiene una pregunta común después de un archivo condicional aunque se saltee el archivo", async () => {
+it("mantiene el título compartido y la pregunta común aunque se saltee el archivo condicional", async () => {
   const user = userEvent.setup();
   const attach = { ...createEmptyQuestion("YesNo"), label: "¿Adjuntás un comprobante?" };
   const file = { ...createEmptyQuestion("Photo"), label: "Comprobante", visibleIf: [
     { fieldId: questionReferenceId(attach), operator: "in" as const, values: ["true"] },
   ] };
   mountPreview({ ...emptyNewFormDraft("Enviar"), items: [
-    { itemKind: "question", question: attach }, { itemKind: "question", question: file },
+    { itemKind: "question", question: attach },
+    { itemKind: "title", title: { localKey: "details", titleId: null, text: "Detalles de la visita" } },
+    { itemKind: "question", question: file },
     { itemKind: "question", question: { ...createEmptyQuestion("ShortText"), label: "Observaciones" } },
   ] });
 
   await user.click(await screen.findByRole("button", { name: "No" }));
+  expect(screen.getByText("Detalles de la visita")).toBeVisible();
   expect(screen.queryByText("Observaciones (opcional)")).not.toBeInTheDocument();
   await user.click(screen.getByRole("button", { name: "Continuar" }));
   expect(screen.queryByText("Comprobante (opcional)")).not.toBeInTheDocument();
@@ -211,7 +240,9 @@ it("mantiene una pregunta común después de un archivo condicional aunque se sa
 
   await user.click(screen.getByRole("button", { name: "Atrás" }));
   await user.click(screen.getByRole("button", { name: "Sí" }));
+  expect(screen.getByText("Detalles de la visita")).toBeVisible();
   await user.click(screen.getByRole("button", { name: "Continuar" }));
+  expect(screen.queryByText("Detalles de la visita")).not.toBeInTheDocument();
   expect(screen.getByText("Comprobante (opcional)")).toBeVisible();
   expect(screen.queryByText("Observaciones (opcional)")).not.toBeInTheDocument();
   await user.click(screen.getByRole("button", { name: "Continuar" }));

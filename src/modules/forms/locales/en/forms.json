@@ -412,6 +412,7 @@
       "changeTypeDialog": {
         "title": "Change the response type?",
         "description": "This will be a new question. Previous responses keep the original type.",
+        "dropsConditions": "Its “Show if” conditions will be removed.",
         "confirm": "Change type"
       },
       "files": {

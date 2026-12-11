@@ -34,6 +34,14 @@ function mapLogic(logic: Logic, field: ResolveField, choice: ResolveChoice): Log
   };
 }
 
+export function remapQuestionLogic(
+  logic: Logic,
+  fields: ReadonlyMap<string, string>,
+  choices: ReadonlyMap<string, ReadonlyMap<string, string>>,
+): Logic {
+  return mapLogic(logic, (id) => fields.get(id) ?? id, (fieldId, id) => choices.get(fieldId)?.get(id) ?? id);
+}
+
 /** Solo viajan alias de preguntas u opciones nuevas referenciadas en el pedido. */
 export function withQuestionLogicInputs(
   drafts: readonly FormQuestionDraft[],
@@ -114,7 +122,7 @@ export function savedLogicMatches(sent: readonly FormQuestionInput[], saved: rea
   });
 
   return sent.every((question, i) => {
-    const left = mapLogic(question, (id) => fieldIds.get(id) ?? id, (field, id) => choiceIds.get(field)?.get(id) ?? id);
+    const left = remapQuestionLogic(question, fieldIds, choiceIds);
     const right = saved[i]!;
     return left.rowsOf === right.rowsOf
       && left.rows?.minRows === right.rows?.minRows && left.rows?.maxRows === right.rows?.maxRows

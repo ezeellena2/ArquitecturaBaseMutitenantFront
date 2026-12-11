@@ -239,6 +239,26 @@ describe("QuestionEditor (E14 · F3)", () => {
 });
 
 describe("Mostrar si (E19 · F2)", () => {
+  it.each([false, true])("confirma la pérdida de Mostrar si al convertir a Cálculo (móvil: %s)", async (phone) => {
+    const source = { ...createEmptyQuestion(), fieldId: "motivo", clientFieldId: undefined, label: "Motivo" };
+    const target = { ...createEmptyQuestion(), fieldId: phone ? "detalle" : null, label: "Detalle", visibleIf: [
+      { fieldId: source.fieldId, operator: "answered" as const, values: [] },
+    ] };
+    const { user } = mountEditor([source, target].map((question) => ({ itemKind: "question", question })), { phone });
+
+    await user.click(await screen.findByRole("button", { name: "Editar Detalle" }));
+    await choose(user, "Tipo de respuesta", "Cálculo");
+    const confirmation = () => within(screen.getByRole("dialog", { name: "¿Cambiar el tipo de respuesta?" }));
+    expect(confirmation().getByText(/Se quitan sus condiciones/)).toBeVisible();
+    await user.click(confirmation().getByRole("button", { name: "Cancelar" }));
+    expect(screen.getByRole("button", { name: "Condición está respondida" })).toBeVisible();
+    expect(screen.queryByText("Corregir")).not.toBeInTheDocument();
+
+    await choose(user, "Tipo de respuesta", "Cálculo");
+    await user.click(confirmation().getByRole("button", { name: "Cambiar tipo" }));
+    expect(screen.getByRole("group", { name: "Fórmula" })).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Agregar condición" })).not.toBeInTheDocument();
+  });
   it("agrupa los controles y abre la ayuda de visibilidad con el teclado", async () => {
     const source = { ...createEmptyQuestion("YesNo"), label: "¿Se concretó la venta?" };
     const amount = { ...createEmptyQuestion("Number"), label: "Monto" };
@@ -292,6 +312,66 @@ describe("Mostrar si (E19 · F2)", () => {
 });
 
 describe("Cálculo (E19 · F3)", () => {
+  describe("alta móvil", () => {
+    const outside = { ...createEmptyQuestion("Number"), label: "Descuento" };
+    const block = createRowsBlock("Productos");
+    const initial = appendRowsQuestion(
+      [{ itemKind: "question", question: block }, { itemKind: "question", question: outside }],
+      block,
+      { ...createEmptyQuestion("Number"), label: "Cantidad" },
+    );
+
+    it("ofrece solo las preguntas del ítem antes de tocar Listo", async () => {
+      const { user } = mountEditor(initial, { phone: true });
+      const rowsHeading = screen.getByText("Preguntas de cada ítem").closest("li")!;
+      await user.click(within(rowsHeading).getByRole("button", { name: "Agregar pregunta" }));
+      await choose(user, "Tipo de respuesta", "Cálculo");
+
+      await user.click(screen.getByRole("button", { name: pickerName("Agregar dato") }));
+      expect.soft(screen.queryByRole("option", { name: "Suma del bloque" })).not.toBeInTheDocument();
+      await user.click(screen.getByRole("option", { name: "Pregunta" }));
+      await user.click(screen.getByRole("button", { name: pickerName("Pregunta") }));
+      expect.soft(screen.queryByRole("option", { name: "Descuento" })).not.toBeInTheDocument();
+      await user.click(screen.getByRole("option", { name: "Cantidad" }));
+
+      const sheet = within(screen.getByRole("dialog"));
+      await user.type(sheet.getByRole("textbox", { name: /^Pregunta/ }), "Unidades");
+      await user.click(sheet.getByRole("button", { name: "Listo" }));
+      await user.click(screen.getByRole("button", { name: "Editar Unidades" }));
+      expect(within(screen.getByRole("group", { name: "Fórmula" })).getByText("Cantidad")).toBeVisible();
+    });
+
+    it("ofrece las preguntas exteriores y la suma del bloque en un cálculo de todo el formulario", async () => {
+      const { user } = mountEditor(initial, { phone: true });
+      const sectionHeading = screen.getByRole("heading", { name: "Preguntas" });
+      await user.click(within(sectionHeading.parentElement!).getByRole("button", { name: "Agregar pregunta" }));
+      await choose(user, "Tipo de respuesta", "Cálculo");
+      await choose(user, "Agregar dato", "Pregunta");
+      await user.click(screen.getByRole("button", { name: pickerName("Pregunta") }));
+      expect(screen.getByRole("option", { name: "Descuento" })).toBeVisible();
+      expect(screen.queryByRole("option", { name: "Cantidad" })).not.toBeInTheDocument();
+      await user.click(screen.getByRole("option", { name: "Descuento" }));
+
+      await user.click(screen.getByRole("button", { name: "Agregar el operador de suma" }));
+      await choose(user, "Agregar dato", "Suma del bloque");
+      await choose(user, "Suma del bloque", "Suma de Productos · Cantidad");
+      expect(within(screen.getByRole("group", { name: "Fórmula" })).getByText("Suma de Productos · Cantidad")).toBeVisible();
+    });
+
+    it("usa la nueva posición al sacar un cálculo guardado del bloque en la hoja móvil", async () => {
+      const subtotal = { ...createEmptyQuestion("Calculation"), fieldId: "subtotal-guardado", label: "Subtotal" };
+      const { user } = mountEditor(appendRowsQuestion(initial, block, subtotal), { phone: true });
+      await user.click(screen.getByRole("button", { name: "Editar Subtotal" }));
+      await user.click(screen.getByRole("checkbox", { name: "Se carga varias veces" }));
+      await user.click(screen.getByRole("button", { name: pickerName("Agregar dato") }));
+      expect(screen.getByRole("option", { name: "Pregunta" })).toHaveAttribute("aria-disabled", "true");
+      await user.click(screen.getByRole("option", { name: "Suma del bloque" }));
+      await user.click(screen.getByRole("button", { name: pickerName("Suma del bloque") }));
+      expect(screen.getByRole("option", { name: "Suma de Productos · Cantidad" })).toBeVisible();
+      expect(screen.queryByRole("option", { name: "Suma de Productos · Subtotal" })).not.toBeInTheDocument();
+    });
+  });
+
   it("ofrece solamente los campos numéricos activos del catálogo", async () => {
     server.use(http.get("/api/organization/forms/catalogs/productos", () => HttpResponse.json({ fields: [
       { id: "activo", name: "Precio vigente", type: "DecimalNumber", isActive: true },

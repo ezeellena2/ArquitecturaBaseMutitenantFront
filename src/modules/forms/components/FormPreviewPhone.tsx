@@ -151,16 +151,23 @@ function PreviewAnswer({ question, label, value, onChange }: {
   return <FormField label={label}><Input value={single ?? ""} onChange={(event) => change(event.target.value)} /></FormField>;
 }
 
-function previewItems(items: readonly FormEditorItem[], visibility: ReadonlySet<string>): FormEditorItem[] {
-  return items.filter((item, index) => {
+function previewItems(items: readonly FormEditorItem[], visibility: ReadonlySet<string>) {
+  const titlesBeforeConditionalFile = new Set<FormEditorItem>();
+  const visibleItems = items.filter((item, index) => {
     if (item.itemKind === "question") return item.question.kind !== "Calculation" && visibility.has(questionReferenceId(item.question));
     const questions: FormQuestionDraft[] = [];
     for (const next of items.slice(index + 1)) {
       if (next.itemKind === "title") break;
-      questions.push(next.question);
+      if (!next.question.rowsOf && next.question.kind !== "Calculation") questions.push(next.question);
     }
-    return !shareConditions(questions) || questions.some((question) => visibility.has(questionReferenceId(question)));
+    const shared = shareConditions(questions);
+    const firstQuestion = questions[0];
+    if (!shared && firstQuestion && isFileQuestion(firstQuestion.kind) && firstQuestion.visibleIf?.length) {
+      titlesBeforeConditionalFile.add(item);
+    }
+    return !shared || questions.some((question) => visibility.has(questionReferenceId(question)));
   });
+  return { visibleItems, titlesBeforeConditionalFile };
 }
 
 type PreviewPage =
@@ -173,18 +180,8 @@ function isConditionalFile(item: FormEditorItem): boolean {
 }
 
 function makePreviewPages(items: readonly FormEditorItem[], block: FormQuestionDraft | undefined, visible: ReadonlySet<string>): PreviewPage[] {
-  const visibleItems = previewItems(items, visible);
+  const { visibleItems, titlesBeforeConditionalFile } = previewItems(items, visible);
   const hasConditions = items.some((item) => item.itemKind === "question" && item.question.visibleIf?.length);
-  if (!block && !hasConditions) {
-    const regular: FormEditorItem[] = [];
-    const files: PreviewPage[] = [];
-    for (const item of visibleItems) {
-      if (item.itemKind === "question" && isFileQuestion(item.question.kind)) files.push({ kind: "questions", items: [item] });
-      else regular.push(item);
-    }
-    return regular.length || !files.length ? [{ kind: "questions", items: regular }, ...files] : files;
-  }
-
   const pages: PreviewPage[] = [];
   let group: FormEditorItem[] = [];
   let titles: FormEditorItem[] = [];
@@ -213,10 +210,20 @@ function makePreviewPages(items: readonly FormEditorItem[], block: FormQuestionD
       }
     } else {
       if (isFileQuestion(question.kind)) flush();
+      const previous = pages.at(-1);
+      if (isConditionalFile(item) && previous && titles.length) {
+        // El Flow muestra los títulos compartidos antes de decidir si saltea el selector.
+        previous.items = [...previous.items, ...titles.filter((title) => titlesBeforeConditionalFile.has(title))];
+        titles = titles.filter((title) => !titlesBeforeConditionalFile.has(title));
+      }
       group.push(...titles, item);
       if (isConditionalFile(item)) flush();
     }
     titles = [];
+  }
+  if (!block && !hasConditions) {
+    group.push(...titles);
+    if (!pages.length && !group.length) return [{ kind: "questions", items: [] }];
   }
   flush();
   const last = pages.at(-1);

@@ -25,8 +25,12 @@ export function canEnterRows(question: FormQuestionDraft) {
   return question.kind !== "Rows" && question.kind !== "MultiChoice" && !isFileQuestion(question.kind);
 }
 
+export function indexAfterBlock(items: readonly FormEditorItem[], block: FormQuestionDraft): number {
+  return items.findIndex((item) => editorItemKey(item) === block.localKey) + 1 + rowsChildren(items, block).length;
+}
+
 export function appendRowsQuestion(items: readonly FormEditorItem[], block: FormQuestionDraft, question: FormQuestionDraft): FormEditorItem[] {
-  const junction = items.findIndex((item) => editorItemKey(item) === block.localKey) + 1 + rowsChildren(items, block).length;
+  const junction = indexAfterBlock(items, block);
   return [...items.slice(0, junction), entry({ ...question, rowsOf: questionReferenceId(block) }), ...items.slice(junction)];
 }
 
@@ -53,7 +57,7 @@ export function setBlockMembership(
     const junction = current < 0 ? without.length : current;
     return [...without.slice(0, junction), entry(block), entry({ ...moved, rowsOf: questionReferenceId(block) }), ...without.slice(junction)];
   }
-  const junction = without.findIndex((item) => editorItemKey(item) === block.localKey) + 1 + rowsChildren(without, block).length;
+  const junction = indexAfterBlock(without, block);
   return [...without.slice(0, junction), entry(moved), ...without.slice(junction)];
 }
 

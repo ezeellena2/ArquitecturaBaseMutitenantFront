@@ -26,9 +26,11 @@ import { MaxLengthInput } from "./catalog/CatalogCells";
 import { MultiChoiceRangeFields } from "./MultiChoiceRangeFields";
 import {
   applyQuestionKindChange,
+  canHaveConditions,
   createEmptyChoice,
   createEmptyQuestion,
   createEmptyTitle,
+  dropsConditionsOnKindChange,
   editorItemKey,
   hasInvalidCalculationDecimals,
   isFileQuestion,
@@ -43,7 +45,7 @@ import {
   type QuestionLocalErrors,
 } from "../lib/formDraft";
 import { formLimits } from "../lib/formLimits";
-import { canHaveConditions, conditionSources, hasBrokenConditions } from "../lib/conditions";
+import { conditionSources, hasBrokenConditions } from "../lib/conditions";
 import { ConditionsEditor } from "./logic/ConditionsEditor";
 import { CalculationEditor } from "./logic/CalculationEditor";
 import { RowsBlockEditor } from "./logic/RowsBlockEditor";
@@ -91,7 +93,7 @@ interface QuestionEditorProps {
 }
 
 interface PendingTypeChange {
-  readonly itemKey: string;
+  readonly question: FormQuestionDraft;
   readonly nextKind: FormQuestionKind;
   readonly inSheet: boolean;
 }
@@ -219,7 +221,7 @@ function ItemActionButtons({
 
 function needsTypeChangeConfirm(question: FormQuestionDraft, nextKind: FormQuestionKind): boolean {
   if (question.kind === nextKind) return false;
-  if (question.fieldId !== null) return true;
+  if (question.fieldId !== null || dropsConditionsOnKindChange(question, nextKind)) return true;
   const hadOwnOptions = (question.kind === "Choice" || question.kind === "MultiChoice")
     && question.options.some((opt) => opt.label.trim().length > 0);
   const keepsOwnOptions = nextKind === "Choice" || nextKind === "MultiChoice";
@@ -550,7 +552,7 @@ function QuestionFieldsPanel({
       ) : null}
 
       {question.kind === "Calculation" ? (
-        <CalculationEditor question={question} items={items} editable={editable}
+        <CalculationEditor question={question} items={items} inRows={inRows} editable={editable}
           error={localErrors?.calculation ?? serverErrors.find((err) => err.part === "calculation")?.message}
           onChange={(calculation, wantsCurrency = question.calculationAmount, decimalsInput = question.calculationDecimalsInput) => {
             const changedCurrency = question.calculation?.currency !== calculation.currency;
@@ -860,7 +862,7 @@ export function QuestionEditor({
     if (isFileQuestion(nextKind) && !filesAvailable) return;
     if ((question.rowsOf || (inSheet && sheetDraft?.rows)) && (isFileQuestion(nextKind) || nextKind === "MultiChoice")) return;
     if (needsTypeChangeConfirm(question, nextKind)) {
-      setPendingTypeChange({ itemKey: question.localKey, nextKind, inSheet });
+      setPendingTypeChange({ question, nextKind, inSheet });
       return;
     }
     const updated = applyQuestionKindChange(question, nextKind);
@@ -877,7 +879,7 @@ export function QuestionEditor({
 
   const confirmTypeChange = () => {
     if (!pendingTypeChange) return;
-    const { itemKey, nextKind, inSheet } = pendingTypeChange;
+    const { question, nextKind, inSheet } = pendingTypeChange;
     if (inSheet) {
       setSheetDraft((current) =>
         current && current.item.itemKind === "question"
@@ -885,7 +887,7 @@ export function QuestionEditor({
           : current,
       );
     } else {
-      updateItemByKey(itemKey, (current) =>
+      updateItemByKey(question.localKey, (current) =>
         current.itemKind === "question"
           ? { itemKind: "question", question: applyQuestionKindChange(current.question, nextKind) }
           : current,
@@ -916,6 +918,8 @@ export function QuestionEditor({
     setSheetDraft(null);
   };
 
+  const typeChangeDropsConditions = pendingTypeChange !== null
+    && dropsConditionsOnKindChange(pendingTypeChange.question, pendingTypeChange.nextKind);
   const listTopError = serverErrors.find((err) => err.list === null && err.field === "questions")?.message;
   const removingBlock = block && removingQuestionKey === block.localKey;
   const rowsHeading = (question: FormQuestionDraft, key: string) => (
@@ -950,7 +954,11 @@ export function QuestionEditor({
           if (!open) setPendingTypeChange(null);
         }}
         title={t("forms:formEditor.questions.changeTypeDialog.title")}
-        description={t("forms:formEditor.questions.changeTypeDialog.description")}
+        description={[
+          !typeChangeDropsConditions || pendingTypeChange?.question.fieldId
+            ? t("formEditor.questions.changeTypeDialog.description") : null,
+          typeChangeDropsConditions ? t("formEditor.questions.changeTypeDialog.dropsConditions") : null,
+        ].filter(Boolean).join(" ")}
         confirmLabel={t("forms:formEditor.questions.changeTypeDialog.confirm")}
         onConfirm={confirmTypeChange}
       />
@@ -968,7 +976,7 @@ export function QuestionEditor({
           setPendingRowsMove(null);
         }}
       />
-      {phone && sheetDraft && !pendingRowsMove ? (
+      {phone && sheetDraft && !pendingRowsMove && !typeChangeDropsConditions ? (
         <Dialog
           open
           onOpenChange={(open) => {

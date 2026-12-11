@@ -13,10 +13,11 @@ import { Picker } from "@/shared/ui/Picker";
 import { ReadOnlyField } from "@/shared/ui/ReadOnlyField";
 import { catalogQueryKey, fetchCatalog } from "../../api/catalogs";
 import type { FormCalculation, FormFormulaToken } from "../../api/types";
-import { parseDecimalPlaces, type FormEditorItem, type FormQuestionDraft } from "../../lib/formDraft";
+import { editorItemKey, parseDecimalPlaces, type FormEditorItem, type FormQuestionDraft } from "../../lib/formDraft";
 import { questionReferenceId } from "../../lib/formDraftLogic";
 import { formLimits } from "../../lib/formLimits";
 import { compileFormula, formulaSources, operatorSymbols, type FormulaOperator } from "../../lib/formula";
+import { indexAfterBlock, rowsBlock } from "../../lib/rows";
 import { LogicNumberInput } from "./LogicNumberInput";
 
 type Datum = "number" | "question" | "catalogField" | "rowSum";
@@ -26,12 +27,13 @@ const emptyCalculation: FormCalculation = { tokens: [], decimals: 0 };
 interface Props {
   readonly question: FormQuestionDraft;
   readonly items: readonly FormEditorItem[];
+  readonly inRows: boolean;
   readonly editable: boolean;
   readonly error?: string;
   readonly onChange: (calculation: FormCalculation, wantsCurrency?: boolean, decimalsInput?: string | null) => void;
 }
 
-export function CalculationEditor({ question, items, editable, error, onChange }: Props) {
+export function CalculationEditor({ question, items, inRows, editable, error, onChange }: Props) {
   const { t } = useTranslation("forms");
   const format = useFormat();
   const [datum, setDatum] = useState<Datum | null>(null);
@@ -39,7 +41,14 @@ export function CalculationEditor({ question, items, editable, error, onChange }
   const [catalogQuestion, setCatalogQuestion] = useState<string | null>(null);
   const calculation = question.calculation ?? emptyCalculation;
   const wantsCurrency = question.calculationAmount ?? Boolean(calculation.currency);
-  const sources = formulaSources(items, question);
+  // Mientras la hoja móvil está abierta, el borrador todavía tiene la posición y el bloque originales.
+  const changingBlock = inRows !== Boolean(question.rowsOf);
+  const block = changingBlock ? rowsBlock(items) : undefined;
+  const rowsOf = inRows ? (block ? questionReferenceId(block) : question.rowsOf) : undefined;
+  const sourceItems = block
+    ? items.slice(0, indexAfterBlock(items, block)).filter((item) => editorItemKey(item) !== question.localKey)
+    : items;
+  const sources = formulaSources(inRows && !rowsOf ? [] : sourceItems, { ...question, rowsOf });
   const syntax = compileFormula(calculation.tokens);
   const questionLabel = (source: FormQuestionDraft | undefined) =>
     source?.label.trim() || t(source ? "formEditor.questions.untitled" : "formEditor.calculation.missingDatum");
@@ -105,13 +114,13 @@ export function CalculationEditor({ question, items, editable, error, onChange }
       </ol> : null}
       {problem || error ? <p role="alert" className="mt-2 text-[0.8125rem] text-[var(--peligro-tx)]">{error ?? problem}</p> : null}
       {editable ? <div className="mt-2 flex flex-wrap items-center gap-2">
-        <Picker label={t("formEditor.calculation.addDatum")} placeholder={t("formEditor.calculation.addDatum")} value={datum}
+        <Picker label={t("formEditor.calculation.addDatum")} placeholder={t("formEditor.calculation.addDatum")} value={inRows && datum === "rowSum" ? null : datum}
           className="w-auto" disabled={!canAddDatum}
           options={[
             { value: "number", label: t("formEditor.calculation.number") },
             { value: "question", label: t("formEditor.logic.question"), disabledReason: sources.questions.length ? undefined : t("formEditor.logic.noSources") },
             { value: "catalogField", label: t("formEditor.calculation.catalogField"), disabledReason: sources.catalogs.length ? undefined : t("formEditor.logic.noSources") },
-            { value: "rowSum", label: t("formEditor.calculation.rowSum"), disabledReason: sources.rowSums.length ? undefined : t("formEditor.calculation.noRows") },
+            ...(!inRows ? [{ value: "rowSum", label: t("formEditor.calculation.rowSum"), disabledReason: sources.rowSums.length ? undefined : t("formEditor.calculation.noRows") }] : []),
           ]}
           onChange={(next) => { stopAdding(); setDatum(next as Datum); }} />
         {operators.map((operator: FormulaOperator) => <Button key={operator} type="button" variant="outline" size="sm"
@@ -131,7 +140,7 @@ export function CalculationEditor({ question, items, editable, error, onChange }
         {datum === "question" ? <FormField label={t("formEditor.logic.question")}>
           <Picker value={null} options={makeOptions(sources.questions)} onChange={(fieldId) => append({ kind: "question", fieldId })} />
         </FormField> : null}
-        {datum === "rowSum" ? <FormField label={t("formEditor.calculation.rowSum")}>
+        {datum === "rowSum" && !inRows ? <FormField label={t("formEditor.calculation.rowSum")}>
           <Picker value={null} options={sources.rowSums.map((source) => ({ value: questionReferenceId(source), label: sumLabel(source) }))}
             onChange={(fieldId) => append({ kind: "rowSum", fieldId })} />
         </FormField> : null}

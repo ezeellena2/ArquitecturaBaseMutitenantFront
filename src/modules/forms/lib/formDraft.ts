@@ -21,7 +21,9 @@ import type {
   UpdateFormDraftRequest,
 } from "../api/types";
 import { formLimits } from "./formLimits";
-import { questionLogicFromSave, savedLogicMatches, withQuestionLogicInputs } from "./formDraftLogic";
+import {
+  choiceReferenceId, questionLogicFromSave, questionReferenceId, remapQuestionLogic, savedLogicMatches, withQuestionLogicInputs,
+} from "./formDraftLogic";
 import { compileFormula } from "./formula";
 import {
   missingRecipientFilterParts,
@@ -615,13 +617,14 @@ export function editorItemKey(item: FormEditorItem): string {
 }
 
 /**
- * Al elegir «Conservar mis cambios» tras un 409, limpia las identidades que fueron quitadas en `fresh` para que el siguiente
- * `PUT` con `fresh.version` no falle por identidad inexistente (`FormDraft.cs`), y retira opciones cuya `choiceId` ya no está
- * en lo guardado (como anuncia la nota «No se puede conservar: la opción ya no está en lo guardado.»).
+ * Al conservar los cambios tras un 409, recrea las preguntas quitadas con alias nuevos para el próximo `PUT`.
+ * Si la pregunta sigue en lo guardado, retira las opciones eliminadas tal como avisa el diálogo.
  */
 export function reconcileDraftWithFresh(draft: FormDraftState, fresh: FormDetailResponse): FormDraftState {
   const freshQuestions = new Map(fresh.questions.map((q) => [q.fieldId, q]));
   const freshTitleIds = new Set(fresh.titles.map((title) => title.titleId));
+  const fieldAliases = new Map<string, string>();
+  const choiceAliases = new Map<string, Map<string, string>>();
   const nextItems: FormEditorItem[] = draft.items.map((item) => {
     if (item.itemKind === "title") {
       if (item.title.titleId && !freshTitleIds.has(item.title.titleId)) {
@@ -633,15 +636,23 @@ export function reconcileDraftWithFresh(draft: FormDraftState, fresh: FormDetail
     if (!q.fieldId) return item;
     const freshQuestion = freshQuestions.get(q.fieldId);
     if (!freshQuestion) {
+      const previousReference = questionReferenceId(q);
+      const clientFieldId = createRequestUuid();
+      const aliases = new Map<string, string>();
+      fieldAliases.set(previousReference, clientFieldId);
+      choiceAliases.set(previousReference, aliases);
       return {
         itemKind: "question",
         question: {
           ...q,
           fieldId: null,
-          clientFieldId: q.clientFieldId ?? q.fieldId,
-          options: q.options.map((opt) => ({
-            ...opt, choiceId: null, clientChoiceId: opt.clientChoiceId ?? opt.choiceId ?? createRequestUuid(),
-          })),
+          clientFieldId,
+          options: q.options.map((option) => {
+            if (!option.choiceId && option.clientChoiceId) return option;
+            const clientChoiceId = createRequestUuid();
+            aliases.set(choiceReferenceId(option), clientChoiceId);
+            return { ...option, choiceId: null, clientChoiceId };
+          }),
         },
       };
     }
@@ -657,7 +668,9 @@ export function reconcileDraftWithFresh(draft: FormDraftState, fresh: FormDetail
   return {
     ...draft,
     prefix: fresh.prefixLocked ? fresh.prefix : draft.prefix,
-    items: nextItems,
+    items: fieldAliases.size === 0 ? nextItems : nextItems.map((item) => item.itemKind === "title" ? item : {
+      ...item, question: { ...item.question, ...remapQuestionLogic(item.question, fieldAliases, choiceAliases) },
+    }),
   };
 }
 
@@ -686,7 +699,16 @@ export function questionTypeSummary(
   }) : label;
 }
 
-/** Cambia el tipo de una pregunta conservando texto, ayuda y obligatoriedad compatibles (decisión 162). */
+export function canHaveConditions(question: Pick<FormQuestionDraft, "kind" | "rowsOf">): boolean {
+  return !question.rowsOf && question.kind !== "Rows" && question.kind !== "Calculation";
+}
+
+export function dropsConditionsOnKindChange(question: FormQuestionDraft, nextKind: FormQuestionKind): boolean {
+  return Boolean(question.visibleIf?.length) && canHaveConditions(question)
+    && !canHaveConditions({ kind: nextKind, rowsOf: question.rowsOf });
+}
+
+/** Cambia el tipo de una pregunta conservando los datos compatibles (decisión 162). */
 export function applyQuestionKindChange(question: FormQuestionDraft, nextKind: FormQuestionKind): FormQuestionDraft {
   const isChoice = nextKind === "Choice" || nextKind === "MultiChoice";
   const maxOwn = nextKind === "MultiChoice" ? formLimits.multiChoiceOptions : formLimits.choiceOptions;
@@ -717,6 +739,7 @@ export function applyQuestionKindChange(question: FormQuestionDraft, nextKind: F
     catalogName: null,
     presentation: null,
     recipientFilters: [],
+    visibleIf: dropsConditionsOnKindChange(question, nextKind) ? undefined : question.visibleIf,
     calculation: undefined,
     calculationAmount: undefined,
     calculationDecimalsInput: undefined,

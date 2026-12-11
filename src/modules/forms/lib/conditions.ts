@@ -33,10 +33,6 @@ export function conditionSources(items: readonly FormEditorItem[], target: FormQ
     item.itemKind === "question" && conditionOperators(item.question).length ? [item.question] : []);
 }
 
-export function canHaveConditions(question: FormQuestionDraft): boolean {
-  return !question.rowsOf && question.kind !== "Rows" && question.kind !== "Calculation";
-}
-
 export function hasBrokenConditions(question: FormQuestionDraft, sources: readonly FormQuestionDraft[]): boolean {
   return (question.visibleIf ?? []).some((condition) => conditionReferenceProblem(
     condition, sources.find((source) => questionReferenceId(source) === condition.fieldId),
