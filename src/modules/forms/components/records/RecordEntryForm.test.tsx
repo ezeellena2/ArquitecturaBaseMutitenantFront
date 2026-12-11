@@ -28,9 +28,9 @@ function Editor({ withFiles = false }: { withFiles?: boolean }) {
   const [values, setValues] = useState<EntryValues>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   return <>
-    <RecordForm mode="entry" entry={entry} values={values} errors={errors}
+    <RecordForm mode="entry" formId="form" entry={entry} values={values} errors={errors}
       files={withFiles ? { photo: [photo, photo], document: [receipt] } : undefined}
-      onChange={(fieldId, value) => setValues((previous) => ({ ...previous, [fieldId]: value }))} />
+      onChange={setValues} />
     <button type="button" onClick={() => setErrors({ note: "Completá esta respuesta." })}>{"Validar"}</button>
   </>;
 }

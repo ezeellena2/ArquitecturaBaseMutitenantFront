@@ -291,6 +291,12 @@
     },
     "loadError": "No pudimos cargar el tablero."
   },
+  "recordEntry": {
+    "chooseFirst": "Elegí primero «{{name}}»",
+    "sourceChanged": "Cambió «{{name}}»: volvé a elegir.",
+    "missingData": "Te falta el dato «{{name}}».",
+    "listUnavailable": "Esta lista no está disponible ahora."
+  },
   "recordDetail": {
     "rows": {
       "item": "Ítem {{n}}",

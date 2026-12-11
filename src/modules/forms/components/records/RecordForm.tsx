@@ -7,8 +7,9 @@ import { ChevronDownIcon } from "@/shared/ui/icons";
 import { loadingBlock } from "@/shared/ui/PageLoading";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/shared/ui/tooltip";
 import type { FormEntry, FormEntryQuestion, FormRecordDetailResponse } from "../../api/types";
+import { changeEntryValue, entryValuesWithDefaults } from "../../lib/entryDraft";
 import {
-  buildEntryRecordZones, buildRecordZones, columnsForZoneWidth, packZoneRows,
+  buildEntryRecordZones, buildRecordZones, columnsForZoneWidth, packZoneRows, selectedEntryOptions,
   type EntryFiles, type EntryQuestionErrors, type EntryValue, type EntryValues, type RecordFormZone, type RecordZoneColumns,
 } from "../../lib/recordForm";
 import { EntryField } from "../entry/EntryField";
@@ -128,13 +129,14 @@ interface ReadRecordFormProps {
 
 export interface EntryRecordFormProps {
   readonly mode: "entry";
+  readonly formId: string;
   readonly entry: Pick<FormEntry, "versionId" | "questions" | "titles">;
   readonly values: EntryValues;
   readonly files?: EntryFiles;
   readonly errors?: EntryQuestionErrors;
   readonly compact?: boolean;
   readonly disabled?: boolean;
-  readonly onChange: (fieldId: string, value: EntryValue | undefined) => void;
+  readonly onChange: (values: EntryValues) => void;
   readonly onValidityChange?: (fieldId: string, valid: boolean) => void;
   readonly renderSpecial?: (question: FormEntryQuestion, error: string | undefined, compact: boolean) => ReactNode;
 }
@@ -158,13 +160,23 @@ function ReadRecordForm({ detail, formId, scopeKey, compact = false }: ReadRecor
   );
 }
 
-function EntryRecordForm({ entry, values, files, errors, compact = false, disabled, onChange, onValidityChange, renderSpecial }: EntryRecordFormProps) {
+function EntryRecordForm({ formId, entry, values, files, errors, compact = false, disabled, onChange, onValidityChange, renderSpecial }: EntryRecordFormProps) {
   const { t } = useTranslation("forms");
   const format = useFormat();
+  const [cleared, setCleared] = useState<ReadonlySet<string>>(new Set());
   const firstZoneTitle = t("forms:recordDetail.defaultZone");
   const filesZoneTitle = t("forms:recordDetail.filesZone");
-  const zones = useMemo(() => buildEntryRecordZones(entry, values, files, firstZoneTitle, filesZoneTitle),
-    [entry, values, files, firstZoneTitle, filesZoneTitle]);
+  const answered = useMemo(() => entryValuesWithDefaults(entry.questions, values), [entry.questions, values]);
+  const questions = useMemo(() => new Map(entry.questions.map((question) => [question.fieldId, question])), [entry.questions]);
+  const zones = useMemo(() => buildEntryRecordZones(entry, answered, files, firstZoneTitle, filesZoneTitle),
+    [entry, answered, files, firstZoneTitle, filesZoneTitle]);
+
+  function change(fieldId: string, value: EntryValue | undefined) {
+    const update = changeEntryValue(entry.questions, answered, fieldId, value);
+    setCleared((previous) => previous.has(fieldId) || update.cleared.length > 0
+      ? new Set([...previous].filter((id) => id !== fieldId).concat(update.cleared)) : previous);
+    onChange(update.next);
+  }
 
   return <div className="flex flex-col gap-2.5">
     {zones.map((zone) => {
@@ -179,14 +191,21 @@ function EntryRecordForm({ entry, values, files, errors, compact = false, disabl
       return <RecordZone key={`${entry.versionId}:${zone.id}`} zone={zone} errorRequest={errorRequest}
         summary={fileSummary || undefined} renderItem={({ question, key }, columns) => {
           const error = errors?.[key];
+          const source = question.dependsOnFieldId;
+          const dependsOn = source ? {
+            label: questions.get(source)?.label ?? "",
+            selected: selectedEntryOptions(answered[source])[0]?.id,
+            changed: cleared.has(key),
+          } : undefined;
           return renderSpecial?.(question, error, compact || columns === 1) ??
-            <EntryField question={question} value={values[key]} error={error} disabled={disabled}
-              onChange={(value) => onChange(key, value)} onValidityChange={(valid) => onValidityChange?.(key, valid)} />;
+            <EntryField question={question} formId={formId} versionId={entry.versionId} dependsOn={dependsOn}
+              value={answered[key]} error={error} disabled={disabled}
+              onChange={(value) => change(key, value)} onValidityChange={(valid) => onValidityChange?.(key, valid)} />;
         }} />;
     })}
   </div>;
 }
 
 export function RecordForm(props: ReadRecordFormProps | EntryRecordFormProps) {
-  return props.mode === "entry" ? <EntryRecordForm {...props} /> : <ReadRecordForm {...props} />;
+  return props.mode === "entry" ? <EntryRecordForm key={props.entry.versionId} {...props} /> : <ReadRecordForm {...props} />;
 }

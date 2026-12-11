@@ -17,7 +17,14 @@ import { formatChannel, formatRespondentCell, formatRespondentName, isFileQuesti
 
 export type RecordZoneColumns = 1 | 2 | 3;
 
-export type EntryValue = string | boolean | FormEntryOption | readonly FormEntryOption[] | FormEntryLocation;
+export interface EntryDecimal {
+  readonly kind: "decimal";
+  readonly text: string;
+  readonly canonical: string | null;
+  readonly problem?: "numberAmbiguous" | "invalidNumber";
+}
+
+export type EntryValue = string | boolean | FormEntryOption | readonly FormEntryOption[] | FormEntryLocation | EntryDecimal;
 export type EntryValues = Readonly<Record<string, EntryValue | undefined>>;
 export type EntryFiles = Readonly<Record<string, readonly File[]>>;
 export type EntryQuestionErrors = Readonly<Record<string, string>>;
@@ -192,6 +199,7 @@ function partitionRecordZones<Question extends Pick<FormRecordVersionQuestionRes
 export function isEntryAnswered(value: EntryValue | undefined): boolean {
   if (typeof value === "string") return value.trim() !== "";
   if (Array.isArray(value)) return value.length > 0;
+  if (value && typeof value === "object" && "kind" in value) return value.canonical !== null;
   return value !== undefined;
 }
 

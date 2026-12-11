@@ -291,6 +291,12 @@
     },
     "loadError": "We couldn't load the dashboard."
   },
+  "recordEntry": {
+    "chooseFirst": "Choose “{{name}}” first",
+    "sourceChanged": "“{{name}}” changed: choose again.",
+    "missingData": "You're missing “{{name}}”.",
+    "listUnavailable": "This list is unavailable right now."
+  },
   "recordDetail": {
     "rows": {
       "item": "Item {{n}}",

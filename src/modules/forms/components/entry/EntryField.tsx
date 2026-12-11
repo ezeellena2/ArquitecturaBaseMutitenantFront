@@ -1,9 +1,14 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { FormEntryQuestion } from "../../api/types";
-import { selectedEntryOptions, type EntryValue } from "../../lib/recordForm";
+import { NumberAmbiguousError } from "@/shared/format/parsers";
+import { useFormat } from "@/shared/format/useFormat";
+import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
+import { formEntryOptionPages } from "../../api/entry";
+import type { FormEntryOption, FormEntryQuestion } from "../../api/types";
+import { selectedEntryOptions, type EntryDecimal, type EntryValue } from "../../lib/recordForm";
 import { FormField } from "@/shared/ui/FormField";
 import { Input } from "@/shared/ui/input";
-import { Picker } from "@/shared/ui/Picker";
+import { Picker, type PickerProps } from "@/shared/ui/Picker";
 import { ReadOnlyField } from "@/shared/ui/ReadOnlyField";
 import { Textarea } from "@/shared/ui/textarea";
 import { DateField } from "@/shared/ui/fields/DateField";
@@ -13,13 +18,86 @@ export interface EntryFieldProps {
   readonly value?: EntryValue;
   readonly error?: string;
   readonly disabled?: boolean;
+  readonly formId?: string;
+  readonly versionId?: string;
+  readonly dependsOn?: { readonly label: string; readonly selected?: string; readonly changed?: boolean };
   readonly onChange: (value: EntryValue | undefined) => void;
   readonly onValidityChange?: (valid: boolean) => void;
 }
 
-export function EntryField({ question, value, error, disabled, onChange, onValidityChange }: EntryFieldProps) {
+function fieldProps({ question, error }: EntryFieldProps) {
+  return { label: question.label, help: question.help ?? undefined, required: question.required, error };
+}
+
+function pickerOption({ id, text, detail }: FormEntryOption) {
+  return { value: id, label: text, description: detail };
+}
+
+function EntryChoices({ props, choices, picker = {}, warning }: {
+  props: EntryFieldProps;
+  choices: readonly FormEntryOption[];
+  picker?: Pick<PickerProps, "remote" | "onOpenChange" | "disabledReason" | "placeholder" | "total">;
+  warning?: string;
+}) {
+  const selected = selectedEntryOptions(props.value);
+  const find = (id: string) => choices.find((choice) => choice.id === id) ?? selected.find((choice) => choice.id === id);
+  const common = { ...picker, options: choices.map(pickerOption), selectedOptions: selected.map(pickerOption), disabled: props.disabled };
+  return <FormField {...fieldProps(props)} warning={warning}>
+    {props.question.type === "MultiChoice"
+      ? <Picker {...common} multiple max={props.question.maxSelections ?? undefined} value={selected.map(({ id }) => id)}
+        onChange={(ids) => props.onChange(ids.flatMap((id) => find(id) ?? []))} />
+      : <Picker {...common} value={selected[0]?.id ?? null} onChange={(id) => props.onChange(find(id))} />}
+  </FormField>;
+}
+
+function CatalogEntryField({ props, formId, versionId }: { props: EntryFieldProps; formId: string; versionId: string }) {
+  const { t } = useTranslation("forms");
+  const [open, setOpen] = useState(false);
+  const { dependsOn, question } = props;
+  const missing = question.options?.missingData;
+  const waiting = dependsOn !== undefined && !dependsOn.selected;
+  const reason = missing ? t("forms:recordEntry.missingData", { name: missing })
+    : waiting ? t("forms:recordEntry.chooseFirst", { name: dependsOn.label }) : undefined;
+  const page = useResourceOptions(formEntryOptionPages(formId, versionId, question.fieldId, dependsOn?.selected),
+    open && !reason && !props.disabled);
+  const warning = dependsOn?.changed ? t("forms:recordEntry.sourceChanged", { name: dependsOn.label }) : undefined;
+  return <EntryChoices props={props} choices={page.items} warning={warning}
+    picker={{ disabledReason: reason, remote: page.remote, onOpenChange: setOpen,
+      placeholder: missing ? t("forms:recordEntry.listUnavailable") : reason,
+      total: page.remote.search ? undefined : page.remote.total ?? question.options?.total }} />;
+}
+
+function NumberEntryField(props: EntryFieldProps) {
+  const { t } = useTranslation("common");
+  const format = useFormat();
+  const [touched, setTouched] = useState(false);
+  const decimal = props.value && typeof props.value === "object" && "kind" in props.value ? props.value : undefined;
+  const error = props.error ?? (touched && decimal?.problem ? t(`common:fields.${decimal.problem}`) : undefined);
+
+  function change(text: string) {
+    let next: EntryDecimal;
+    try {
+      next = { kind: "decimal", text, canonical: format.parseDecimalText(text) };
+    } catch (error) {
+      next = { kind: "decimal", text, canonical: null, problem: error instanceof NumberAmbiguousError ? "numberAmbiguous" : "invalidNumber" };
+    }
+    props.onChange(next);
+    props.onValidityChange?.(!next.problem);
+  }
+
+  return <div className="w-42 max-w-full max-md:w-45">
+    <FormField {...fieldProps(props)} error={error}>
+      <Input disabled={props.disabled || format.isLoading} inputMode="decimal" className="text-right tabular-nums"
+        value={decimal?.text ?? (typeof props.value === "string" ? props.value : "")}
+        onBlur={() => setTouched(true)} onChange={(event) => change(event.target.value)} />
+    </FormField>
+  </div>;
+}
+
+export function EntryField(props: EntryFieldProps) {
   const { t } = useTranslation(["forms", "format"]);
-  const field = { label: question.label, help: question.help ?? undefined, required: question.required, error };
+  const { question, value, disabled, onChange, onValidityChange, formId, versionId, dependsOn } = props;
+  const field = fieldProps(props);
   const textValue = typeof value === "string" ? value : "";
 
   switch (question.type) {
@@ -30,27 +108,17 @@ export function EntryField({ question, value, error, disabled, onChange, onValid
           onChange={(choice) => onChange(choice === "true")} />
       </FormField>;
     case "Choice":
-    case "MultiChoice": {
-      const choices = question.choices?.map(({ choiceId, label }) => ({ id: choiceId, text: label })) ?? [];
-      const options = choices.map(({ id, text }) => ({ value: id, label: text }));
-      const selected = selectedEntryOptions(value);
-      return <FormField {...field}>
-        {question.type === "MultiChoice"
-          ? <Picker multiple disabled={disabled} max={question.maxSelections ?? undefined} options={options}
-            value={selected.map(({ id }) => id)} onChange={(ids) => onChange(choices.filter(({ id }) => ids.includes(id)))} />
-          : <Picker disabled={disabled} options={options} value={selected[0]?.id ?? null}
-            onChange={(id) => onChange(choices.find((choice) => choice.id === id))} />}
-      </FormField>;
-    }
+    case "MultiChoice":
+      return question.catalogId && formId && versionId
+        ? <CatalogEntryField key={dependsOn?.selected ?? ""} props={props} formId={formId} versionId={versionId} />
+        : <EntryChoices props={props} choices={question.choices?.map(({ choiceId, label }) => ({ id: choiceId, text: label })) ?? []} />;
     case "Number":
+      return <NumberEntryField {...props} />;
     case "Date":
       return <div className="w-42 max-w-full max-md:w-45">
         <FormField {...field}>
-          {question.type === "Date"
-            ? <DateField disabled={disabled} value={textValue || null} onChange={(date) => onChange(date ?? undefined)}
-              onValidityChange={onValidityChange} />
-            : <Input disabled={disabled} inputMode="decimal" className="text-right tabular-nums"
-              value={textValue} onChange={(event) => onChange(event.target.value)} />}
+          <DateField disabled={disabled} value={textValue || null} onChange={(date) => onChange(date ?? undefined)}
+            onValidityChange={onValidityChange} />
         </FormField>
       </div>;
     case "LongText":

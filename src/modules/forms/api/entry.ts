@@ -1,10 +1,11 @@
 import { api, type UploadProgress } from "@/shared/api/httpClient";
 import { formRecordsPath, organizationFormPath, organizationFormsPath } from "@/shared/api/recordFiles";
+import type { ResourceOptions } from "@/shared/api/resourceOptions";
 import { toSearch } from "@/shared/api/toSearch";
 import { sameList } from "@/shared/lib/sameList";
 import { formsQueryRoot } from "./catalogs";
 import type {
-  FormEntry, FormEntryAnswer, FormEntryListQuery, FormEntryOptionsQuery, FormEntrySubmitted, PagedFormEntries, PagedFormEntryOptions,
+  FormEntry, FormEntryAnswer, FormEntryListQuery, FormEntryOption, FormEntryOptionsQuery, FormEntrySubmitted, PagedFormEntries, PagedFormEntryOptions,
 } from "./types";
 
 export const formEntryQueryRoot = [...formsQueryRoot, "entry"] as const;
@@ -23,6 +24,21 @@ export function fetchFormEntryOptions(
   formId: string, fieldId: string, query: FormEntryOptionsQuery, signal?: AbortSignal,
 ): Promise<PagedFormEntryOptions> {
   return api.get(`${organizationFormPath(formId)}/entry/questions/${encodeURIComponent(fieldId)}/options${toSearch(query, true)}`, { signal });
+}
+
+export function formEntryOptionPages(formId: string, versionId: string, fieldId: string, dependsOn?: string): ResourceOptions<FormEntryOption> {
+  const pageSize = 50;
+  return {
+    queryKeyRoot: [...formEntryQueryKey(formId), "options", versionId, fieldId, dependsOn],
+    pageSize,
+    id: (item) => item.id,
+    queryFn: async ({ page, search }, signal) => {
+      const response = await fetchFormEntryOptions(formId, fieldId, { page, pageSize, search: search ?? undefined, dependsOn }, signal);
+      return { ...response, totalPages: response.totalPages ?? Math.ceil(response.totalCount / response.pageSize),
+        hasPrevious: response.hasPrevious ?? response.page > 1,
+        hasNext: response.hasNext ?? response.page * response.pageSize < response.totalCount };
+    },
+  };
 }
 
 export interface SendFormEntryInput {
