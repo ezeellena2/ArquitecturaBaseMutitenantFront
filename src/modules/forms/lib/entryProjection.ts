@@ -1,3 +1,4 @@
+import { createRequestUuid } from "@/shared/api/requestUuid";
 import type { FormEntryAnswer, FormEntryQuestion } from "../api/types";
 import { conditionMatches, type ConditionAnswer } from "./conditions";
 import { entryValuesWithDefaults } from "./entryDraft";
@@ -6,6 +7,28 @@ import { isEntryAnswered, selectedEntryOptions, type EntryFiles, type EntryValue
 import { isFileQuestion } from "./values";
 
 export type EntryRows = Readonly<Record<string, readonly EntryValues[]>>;
+export interface EntryRowDraft {
+  readonly id: string;
+  readonly values: EntryValues;
+}
+export type EntryRowDrafts = Readonly<Record<string, readonly EntryRowDraft[]>>;
+
+export function newEntryRow(): EntryRowDraft {
+  return { id: createRequestUuid(), values: {} };
+}
+
+/** Conserva los IDs al mantener lo escrito y completa el mínimo de cada bloque al abrir. */
+export function initialEntryRowDrafts(questions: readonly FormEntryQuestion[], previous: EntryRowDrafts = {}): EntryRowDrafts {
+  return Object.fromEntries(questions.filter(({ type }) => type === "Rows").map(({ fieldId, rows }) => {
+    const restored = previous[fieldId] ?? [];
+    return [fieldId, [...restored, ...Array.from({ length: Math.max(0, (rows?.minRows ?? 0) - restored.length) }, newEntryRow)]];
+  }));
+}
+
+export function entryRowValues(drafts: EntryRowDrafts): EntryRows {
+  return Object.fromEntries(Object.entries(drafts).map(([key, items]) => [key, items.map(({ values }) => values)]));
+}
+
 type ItemAnswer = Extract<FormEntryAnswer, { rows: unknown }>["rows"][number][number];
 
 function canonicalNumber(value: EntryValue | undefined): string | null {

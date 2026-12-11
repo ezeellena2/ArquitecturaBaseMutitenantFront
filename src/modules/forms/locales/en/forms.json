@@ -296,6 +296,20 @@
     "sourceChanged": "“{{name}}” changed: choose again.",
     "missingData": "You're missing “{{name}}”.",
     "listUnavailable": "This list is unavailable right now.",
+    "rows": {
+      "actions": "Item actions",
+      "add": "Add item",
+      "up": "Move item {{n}} up",
+      "down": "Move item {{n}} down",
+      "remove": "Remove item {{n}}",
+      "minimum_one": "At least {{n}} item.",
+      "minimum_other": "At least {{n}} items.",
+      "maximum_one": "Up to {{n}} item.",
+      "maximum_other": "Up to {{n}} items.",
+      "cell": "Item {{n}} · {{label}}",
+      "moved": "Now item {{position}} of {{total}}.",
+      "error": "{{label}}: {{error}}"
+    },
     "files": {
       "add": "Add",
       "camera": "Take photo",

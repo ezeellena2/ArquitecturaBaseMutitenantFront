@@ -11,6 +11,9 @@ interface FormFieldProps {
   /// campo. Sin leyendas debajo: el renglón de abajo es solo para el error.
   help?: string;
   error?: string;
+  /// Error presentado fuera del control, por ejemplo bajo un ítem de una tabla.
+  invalid?: boolean;
+  describedBy?: string;
   /// Lo que conviene revisar sin ser un error: el motivo de «Revisá» en lo que propone el asistente (tableros
   /// *-Propuesta, .acc-dudam), en el renglón del error y con el color de atención. Con un error, va el error.
   warning?: string;
@@ -22,13 +25,13 @@ interface FormFieldProps {
 }
 
 /// Etiqueta, control y mensaje de error, atados entre sí para lectores de pantalla (sección 7.4).
-export function FormField({ label, htmlFor, help, error, warning, required, aside, variant = "default", children }: FormFieldProps): ReactNode {
+export function FormField({ label, htmlFor, help, error, invalid, describedBy: externalDescription, warning, required, aside, variant = "default", children }: FormFieldProps): ReactNode {
   const generatedId = useId();
   const controlId = htmlFor ?? children.props.id ?? generatedId;
   const messageId = `${controlId}-message`;
   const helpId = `${controlId}-help`;
   const message = error ?? warning;
-  const describedBy = [help ? helpId : undefined, message ? messageId : undefined].filter(Boolean).join(" ") || undefined;
+  const describedBy = [help ? helpId : undefined, message ? messageId : undefined, externalDescription].filter(Boolean).join(" ") || undefined;
 
   // «Criterio · Formularios»: rótulo de 12,5 a 6 del campo; en el teléfono de la app (tableros M-*, .ap-cmp .rt), de 13,5
   // con el interlineado normal. En ingreso y registro (tableros Ingreso, Registro y sus M-*), de 12,5 en cualquier tamaño.
@@ -50,7 +53,7 @@ export function FormField({ label, htmlFor, help, error, warning, required, asid
         // Ingreso y registro (tableros Ingreso, Registro y sus M-*, .in2.lg): 44 con radio 10 y letra de 15 en cualquier
         // tamaño; en el teléfono no toman los 48, 12 y 16 de los campos de la app.
         className: variant === "auth" ? cn(children.props.className, "h-11 rounded-[0.625rem] px-3.5 text-[0.9375rem] max-md:h-11 max-md:rounded-[0.625rem] max-md:text-[0.9375rem]") : children.props.className,
-        "aria-invalid": error ? true : undefined,
+        "aria-invalid": error || invalid ? true : undefined,
         "aria-describedby": describedBy,
         "aria-required": required ? true : undefined,
       })}

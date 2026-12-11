@@ -296,6 +296,20 @@
     "sourceChanged": "Cambió «{{name}}»: volvé a elegir.",
     "missingData": "Te falta el dato «{{name}}».",
     "listUnavailable": "Esta lista no está disponible ahora.",
+    "rows": {
+      "actions": "Acciones del ítem",
+      "add": "Agregar ítem",
+      "up": "Subir el ítem {{n}}",
+      "down": "Bajar el ítem {{n}}",
+      "remove": "Quitar el ítem {{n}}",
+      "minimum_one": "Al menos {{n}} ítem.",
+      "minimum_other": "Al menos {{n}} ítems.",
+      "maximum_one": "Hasta {{n}} ítem.",
+      "maximum_other": "Hasta {{n}} ítems.",
+      "cell": "Ítem {{n}} · {{label}}",
+      "moved": "Ahora es el ítem {{position}} de {{total}}.",
+      "error": "{{label}}: {{error}}"
+    },
     "files": {
       "add": "Agregar",
       "camera": "Tomar foto",

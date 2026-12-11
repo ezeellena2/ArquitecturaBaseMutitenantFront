@@ -15,8 +15,10 @@ import { DateField } from "@/shared/ui/fields/DateField";
 
 export interface EntryFieldProps {
   readonly question: FormEntryQuestion;
+  readonly label?: string;
   readonly value?: EntryValue;
   readonly error?: string;
+  readonly describedBy?: string;
   readonly disabled?: boolean;
   readonly formId?: string;
   readonly versionId?: string;
@@ -25,8 +27,8 @@ export interface EntryFieldProps {
   readonly onValidityChange?: (valid: boolean) => void;
 }
 
-function fieldProps({ question, error }: EntryFieldProps) {
-  return { label: question.label, help: question.help ?? undefined, required: question.required, error };
+function fieldProps({ question, label, error, describedBy }: EntryFieldProps) {
+  return { label: label ?? question.label, help: question.help ?? undefined, required: question.required, error, describedBy, invalid: !!describedBy };
 }
 
 function pickerOption({ id, text, detail }: FormEntryOption) {
@@ -72,7 +74,7 @@ function NumberEntryField(props: EntryFieldProps) {
   const format = useFormat();
   const [touched, setTouched] = useState(false);
   const decimal = props.value && typeof props.value === "object" && "kind" in props.value ? props.value : undefined;
-  const error = props.error ?? (touched && decimal?.problem ? t(`common:fields.${decimal.problem}`) : undefined);
+  const error = props.error ?? (!props.describedBy && touched && decimal?.problem ? t(`common:fields.${decimal.problem}`) : undefined);
 
   function change(text: string) {
     let next: EntryDecimal;
@@ -118,7 +120,7 @@ export function EntryField(props: EntryFieldProps) {
       return <div className="w-42 max-w-full max-md:w-45">
         <FormField {...field}>
           <DateField disabled={disabled} value={textValue || null} onChange={(date) => onChange(date ?? undefined)}
-            onValidityChange={onValidityChange} />
+            invalidMessage={props.describedBy ? null : undefined} onValidityChange={onValidityChange} />
         </FormField>
       </div>;
     case "LongText":

@@ -9,7 +9,7 @@ import { loadingBlock } from "@/shared/ui/PageLoading";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/shared/ui/tooltip";
 import type { FormEntry, FormEntryQuestion, FormRecordDetailResponse } from "../../api/types";
 import { changeEntryValue } from "../../lib/entryDraft";
-import { entryProjection, type EntryRows } from "../../lib/entryProjection";
+import { entryProjection, entryRowValues, type EntryRowDrafts } from "../../lib/entryProjection";
 import { isFileQuestion } from "../../lib/values";
 import {
   buildEntryRecordZones, buildRecordZones, columnsForZoneWidth, packZoneRows, selectedEntryOptions,
@@ -17,6 +17,7 @@ import {
 } from "../../lib/recordForm";
 import { EntryField } from "../entry/EntryField";
 import { EntryFiles as EntryFilesField } from "../entry/EntryFiles";
+import { EntryRows } from "../entry/EntryRows";
 import { RecordValueField } from "./RecordValues";
 import { RecordRowsCards } from "./RecordRowsCards";
 import { RecordRowsTable } from "./RecordRowsTable";
@@ -137,13 +138,14 @@ export interface EntryRecordFormProps {
   readonly entry: Pick<FormEntry, "versionId" | "questions" | "titles"> & Partial<Pick<FormEntry, "maxFileBytes">>;
   readonly values: EntryValues;
   readonly files?: EntryFiles;
-  readonly rows?: EntryRows;
+  readonly rowDrafts?: EntryRowDrafts;
   readonly errors?: EntryQuestionErrors;
   readonly compact?: boolean;
   readonly disabled?: boolean;
   readonly upload?: { readonly progress: number | null };
   readonly onChange: (values: EntryValues) => void;
   readonly onFilesChange?: (files: EntryFiles) => void;
+  readonly onRowsChange?: (rows: EntryRowDrafts) => void;
   readonly onValidityChange?: (fieldId: string, valid: boolean) => void;
   readonly renderSpecial?: (question: FormEntryQuestion, error: string | undefined, compact: boolean) => ReactNode;
 }
@@ -167,13 +169,14 @@ function ReadRecordForm({ detail, formId, scopeKey, compact = false }: ReadRecor
   );
 }
 
-function EntryRecordForm({ formId, entry, values, files, rows, errors, compact = false, disabled, upload,
-  onChange, onFilesChange, onValidityChange, renderSpecial }: EntryRecordFormProps) {
+function EntryRecordForm({ formId, entry, values, files, rowDrafts, errors, compact = false, disabled, upload,
+  onChange, onFilesChange, onRowsChange, onValidityChange, renderSpecial }: EntryRecordFormProps) {
   const { t } = useTranslation("forms");
   const format = useFormat();
   const [cleared, setCleared] = useState<ReadonlySet<string>>(new Set());
   const firstZoneTitle = t("forms:recordDetail.defaultZone");
   const filesZoneTitle = t("forms:recordDetail.filesZone");
+  const rows = useMemo(() => entryRowValues(rowDrafts ?? {}), [rowDrafts]);
   const projection = useMemo(() => entryProjection(entry.questions, values, files, rows), [entry.questions, values, files, rows]);
   const questions = useMemo(() => new Map(entry.questions.map((question) => [question.fieldId, question])), [entry.questions]);
   const zones = useMemo(() => buildEntryRecordZones(entry, projection.visible, projection.answeredFields, firstZoneTitle, filesZoneTitle),
@@ -186,12 +189,18 @@ function EntryRecordForm({ formId, entry, values, files, rows, errors, compact =
     onChange(update.next);
   }
 
+  function errorFor(fieldId: string) {
+    return errors?.[fieldId] ?? errors?.[`questions.${fieldId}`] ?? errors?.[`answers.${fieldId}`];
+  }
+
   return <div className="flex flex-col gap-2.5">
     {upload && <progress className="h-1 w-full accent-[var(--marca)]" max={1} value={upload.progress ?? undefined}
       aria-label={t("forms:recordEntry.files.uploading")} />}
     {zones.map((zone) => {
       const fields = zone.groups.flatMap((group) => group.items);
-      const errorRequest = fields.some(({ key }) => errors?.[key]) ? errors : undefined;
+      const errorRequest = fields.some(({ key, question }) => errorFor(key) || (question.type === "Rows" &&
+        Object.keys(errors ?? {}).some((path) => path.replace(/^(?:answers|questions)\./, "").startsWith(`${key}.`))))
+        ? errors : undefined;
       const photos = fields.reduce((count, { question }) => count + (question.type === "Photo" ? files?.[question.fieldId]?.length ?? 0 : 0), 0);
       const documents = fields.reduce((count, { question }) => count + (question.type === "Document" ? files?.[question.fieldId]?.length ?? 0 : 0), 0);
       const fileSummary = [
@@ -200,7 +209,7 @@ function EntryRecordForm({ formId, entry, values, files, rows, errors, compact =
       ].filter(Boolean).join(" · ");
       return <RecordZone key={`${entry.versionId}:${zone.id}`} zone={zone} errorRequest={errorRequest}
         summary={fileSummary || undefined} renderItem={({ question, key }, columns) => {
-          const error = errors?.[key];
+          const error = errorFor(key);
           const source = question.dependsOnFieldId;
           const dependsOn = source ? {
             label: questions.get(source)?.label ?? "",
@@ -221,6 +230,12 @@ function EntryRecordForm({ formId, entry, values, files, rows, errors, compact =
             return <EntryFilesField question={question} files={files?.[key] ?? []} otherFiles={otherFiles}
               maxFileBytes={entry.maxFileBytes} error={error} disabled={disabled}
               onChange={(next) => onFilesChange({ ...files, [key]: next })} />;
+          }
+          const block = projection.blocks.get(key);
+          if (block && onRowsChange) {
+            return <EntryRows question={question} formId={formId} versionId={entry.versionId} compact={compact || columns === 1}
+              fields={block.fields} items={block.items} draft={rowDrafts?.[key] ?? []} disabled={disabled} errors={errors}
+              onChange={(next) => onRowsChange({ ...rowDrafts, [key]: next })} onValidityChange={onValidityChange} />;
           }
           return renderSpecial?.(question, error, compact || columns === 1) ??
             <EntryField question={question} formId={formId} versionId={entry.versionId} dependsOn={dependsOn}
