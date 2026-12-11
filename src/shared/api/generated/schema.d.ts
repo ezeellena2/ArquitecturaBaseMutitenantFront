@@ -42524,10 +42524,10 @@ export interface components {
             retirement?: null | components["schemas"]["FormRetirementResponse"];
             /** Format: int32 */
             maxFileMiB?: null | number;
-            /** @description Hay un número de WhatsApp conectado. */
-            whatsAppConnected?: boolean;
             /** @description El borrador se completa solo en la app. Se omite para false. */
             appOnly?: boolean;
+            /** @description Hay un número de WhatsApp conectado. */
+            whatsAppConnected?: boolean;
         };
         /** @description Guardar el borrador: la versión nueva y las preguntas y los títulos con las identidades emitidas en el mismo orden. */
         FormDraftUpdatedResponse: {
@@ -42535,10 +42535,10 @@ export interface components {
             version: number;
             questions: components["schemas"]["FormQuestionResponse"][];
             titles: components["schemas"]["FormSectionTitleResponse"][];
-            /** @description Hay un número de WhatsApp conectado. */
-            whatsAppConnected?: boolean;
             /** @description El borrador se completa solo en la app. Se omite para false. */
             appOnly?: boolean;
+            /** @description Hay un número de WhatsApp conectado. */
+            whatsAppConnected?: boolean;
         };
         FormEntryAnswer: {
             /** Format: uuid */
@@ -46157,7 +46157,7 @@ export interface components {
             titles?: null | components["schemas"]["FormSectionTitleHttpInput"][];
             /** Format: uint32 */
             version?: null | number;
-            /** @description El borrador se completa solo en la app. Se omite para false. */
+            /** @description true publica solo en la app; false vuelve a habilitar WhatsApp. Si se omite, conserva el ajuste del borrador. */
             appOnly?: boolean;
         };
         /**
@@ -46489,13 +46489,14 @@ export interface components {
             /** Format: uint32 */
             version: number;
         };
+        /** @description La fila apagada del selector para un formulario publicado explícitamente solo en la app. */
         WhatsAppAppOnlyFormResponse: {
+            /** @enum {boolean} */
+            appOnly: true;
             /** Format: uuid */
             definitionId: string;
             name: string;
             prefix: string;
-            /** @enum {boolean} */
-            appOnly: true;
         };
         WhatsAppAudienceInput: {
             kind?: null | components["schemas"]["WhatsAppAudienceKind"];
@@ -47110,17 +47111,17 @@ export interface components {
         /** @description Un formulario publicado disponible para el diálogo «Enviar formulario» (E14, §5). */
         WhatsAppSendableFormResponse: {
             /** Format: uuid */
-            definitionId: string;
-            /** Format: uuid */
             versionId: string;
             /** Format: int32 */
             versionNumber: number;
-            name: string;
-            prefix: string;
             /** Format: int32 */
             questionCount: number;
             optionCounts: components["schemas"]["WhatsAppFormOptionCountResponse"][];
             offerProblems: components["schemas"]["WhatsAppFormOfferProblemResponse"][];
+            /** Format: uuid */
+            definitionId: string;
+            name: string;
+            prefix: string;
             /** @enum {boolean} */
             appOnly?: false;
         };
