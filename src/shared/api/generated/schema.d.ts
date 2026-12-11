@@ -43148,17 +43148,19 @@ export interface components {
             conversationId?: null | string;
             /** @enum {null|string} */
             conversationInbox?: "customers" | "internal" | null;
-            enteredBy?: {
-                name: null | string;
-                /** Format: date-time */
-                atUtc: string;
-            };
+            enteredBy?: components["schemas"]["FormRecordEnteredByResponse"];
             /** Format: date-time */
             locationRequested?: string;
             /** Format: date-time */
             locationReceived?: string;
             /** Format: date-time */
             locationSkipped?: string;
+        };
+        /** @description Quién cargó la respuesta en la app y cuándo. */
+        FormRecordEnteredByResponse: {
+            name: null | string;
+            /** Format: date-time */
+            atUtc: string;
         };
         /** @enum {null|string} */
         FormRecordExportColumns: "All" | "Visible" | null;
@@ -43471,6 +43473,8 @@ export interface components {
             canLoad?: boolean;
             /** @description Se completa solo en la app (versión activa o borrador sin versión). */
             appOnly?: boolean;
+            /** @description Hay un número de WhatsApp conectado. */
+            whatsAppConnected?: boolean;
         };
         /** @description Entrega la URL del desafío Google al controller sin exponerla en la representación textual del objeto. */
         GoogleChallengeResponse: {
