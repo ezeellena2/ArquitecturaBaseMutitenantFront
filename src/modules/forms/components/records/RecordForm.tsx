@@ -17,6 +17,7 @@ import {
 } from "../../lib/recordForm";
 import { EntryField } from "../entry/EntryField";
 import { EntryFiles as EntryFilesField } from "../entry/EntryFiles";
+import { EntryLocation, ReadLocation } from "../entry/EntryLocation";
 import { EntryRows } from "../entry/EntryRows";
 import { RecordValueField } from "./RecordValues";
 import { RecordRowsCards } from "./RecordRowsCards";
@@ -211,6 +212,12 @@ function EntryRecordForm({ formId, entry, values, files, rowDrafts, errors, comp
       return <RecordZone key={`${entry.versionId}:${zone.id}`} zone={zone} errorRequest={errorRequest}
         summary={fileSummary || undefined} renderItem={({ question, key }, columns) => {
           const error = errorFor(key);
+          if (question.type === "Location") {
+            const selected = projection.values[key];
+            const point = selected && typeof selected === "object" && "latitude" in selected ? selected : undefined;
+            return receipt ? <ReadLocation label={question.label} point={point} />
+              : <EntryLocation question={question} value={point} error={error} disabled={disabled} onChange={(value) => change(key, value)} />;
+          }
           const source = question.dependsOnFieldId;
           const dependsOn = source ? {
             label: questions.get(source)?.label ?? "",

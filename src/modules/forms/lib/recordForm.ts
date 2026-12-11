@@ -288,22 +288,29 @@ export function recordAnsweredLine(
 
 /** Un renglón de la actividad (267): qué pasó, cuándo, quién y por qué canal. */
 export interface RecordActivityEvent {
-  readonly key: "sent" | "answered";
+  readonly key: "sent" | "answered" | "locationRequested" | "locationReceived" | "locationSkipped";
   readonly what: string;
   readonly atUtc: string;
   readonly who: ReactNode;
   readonly channel: string;
+  readonly detail?: string;
 }
+
+export type RecordActivityDetail = Pick<FormRecordDetailResponse,
+  "submittedAtUtc" | "channel" | "respondent" | "sentBy" | "enteredBy" |
+  "locationRequested" | "locationReceived" | "locationSkipped"> & Partial<Pick<FormRecordDetailResponse, "formName">>;
 
 /**
  * Los renglones del momento «Al recibirla» (267), los mismos en recuadros y en la tabla de ocho columnas: la mandó, si salió
- * de un envío, y la respondió, las dos por su canal. No llevan detalle ni acciones: esta etapa solo lee.
+ * de un envío, los pasos de ubicación si existieron, y la respondió, por su canal.
  */
 export function recordActivityEvents(
-  detail: Pick<FormRecordDetailResponse, "submittedAtUtc" | "channel" | "respondent" | "sentBy" | "enteredBy">,
+  detail: RecordActivityDetail,
   t: TFunction,
 ): RecordActivityEvent[] {
   const channel = formatChannel(detail.channel, t);
+  const respondent = formatRespondentCell(detail.respondent, t);
+  const location = ["locationRequested", "locationReceived", "locationSkipped"] as const;
   return [
     ...(detail.channel !== "web" && detail.sentBy ? [{
       key: "sent" as const,
@@ -312,13 +319,21 @@ export function recordActivityEvents(
       who: formatRespondentCell({ kind: "Member", name: detail.sentBy.name }, t),
       channel,
     }] : []),
+    ...location.flatMap((key): RecordActivityEvent[] => {
+      const atUtc = detail[key];
+      if (!atUtc) return [];
+      const requested = key === "locationRequested";
+      return [{ key, what: t(`forms:recordDetail.activity.${key}`), atUtc, channel,
+        who: requested ? null : respondent,
+        detail: requested && detail.formName ? t("forms:recordDetail.activity.locationMessage", { name: detail.formName }) : undefined }];
+    }),
     {
       key: "answered" as const,
       what: t(detail.channel === "web" ? "forms:recordDetail.activity.entered" : "forms:recordDetail.activity.answered"),
       atUtc: detail.channel === "web" ? detail.enteredBy?.atUtc ?? detail.submittedAtUtc : detail.submittedAtUtc,
       who: detail.channel === "web" && detail.enteredBy
         ? formatRespondentCell({ kind: detail.respondent.kind, name: detail.enteredBy.name ?? null }, t)
-        : formatRespondentCell(detail.respondent, t),
+        : respondent,
       channel,
     },
   ];

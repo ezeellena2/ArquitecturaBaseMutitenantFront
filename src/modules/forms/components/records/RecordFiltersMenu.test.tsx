@@ -181,6 +181,32 @@ beforeEach(() => {
 });
 
 describe("RecordFiltersMenu y chips de respuestas (E15 · F4)", () => {
+  it("filtra la ubicación por presencia, sin valores ni orden por coordenadas", async () => {
+    const fieldId = "00000000-0000-4000-8000-000000000708";
+    const searches: SearchFormRecordsRequest[] = [];
+    server.use(
+      http.get(`/api/organization/forms/${formId}/records/columns`, () => HttpResponse.json({ ...columnsResponse, columns: [
+        { key: `field:${fieldId}`, fieldId, label: "Ubicación de la visita", type: "Location", retired: false, sortable: true },
+      ] } satisfies FormRecordColumnsResponse)),
+      http.post(`/api/organization/forms/${formId}/records/search`, async ({ request }) => {
+        searches.push((await request.json()) as SearchFormRecordsRequest);
+        return HttpResponse.json(sampleRows);
+      }),
+    );
+    const { user } = mountForms(formsMember(["forms.read", "formrecords.read"]), `/org/formularios/${formId}/respuestas`);
+    expect(await screen.findByRole("columnheader", { name: "Ubicación de la visita" })).not.toHaveAttribute("aria-sort");
+    await user.click(screen.getByRole("button", { name: "Filtros" }));
+    const dialog = await screen.findByRole("dialog", { name: "Filtros" });
+    await user.click(within(dialog).getByRole("tab", { name: "Ubicación de la visita" }));
+    await user.click(within(dialog).getByRole("button", { name: /^Ubicación de la visita/ }));
+    expect(await screen.findByRole("option", { name: "No se preguntó" })).toBeVisible();
+    expect(screen.queryByRole("option", { name: "No se mostró" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("option", { name: "No se preguntó" }));
+    await waitFor(() => expect(searches.at(-1)?.filters?.conditions).toEqual([{ fieldId, operator: "notAsked", values: [] }]));
+    await user.keyboard("{Escape}");
+    expect(screen.getByText("Ubicación de la visita: No se preguntó")).toBeVisible();
+  });
+
   it("agrupa las preguntas del bloque, filtra dos de un mismo ítem y nombra su ámbito en cada chip", async () => {
     const blockId = "00000000-0000-4000-8000-000000000720";
     const quantityId = "00000000-0000-4000-8000-000000000721";

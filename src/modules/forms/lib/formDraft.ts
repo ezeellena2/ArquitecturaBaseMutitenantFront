@@ -714,7 +714,7 @@ export function questionTypeSummary(
 }
 
 export function canHaveConditions(question: Pick<FormQuestionDraft, "kind" | "rowsOf">): boolean {
-  return !question.rowsOf && question.kind !== "Rows" && question.kind !== "Calculation";
+  return !question.rowsOf && question.kind !== "Rows" && question.kind !== "Calculation" && question.kind !== "Location";
 }
 
 export function dropsConditionsOnKindChange(question: FormQuestionDraft, nextKind: FormQuestionKind): boolean {

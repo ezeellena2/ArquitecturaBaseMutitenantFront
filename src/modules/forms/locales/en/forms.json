@@ -354,6 +354,18 @@
       }
     }
   },
+  "location": {
+    "request": "Use my location",
+    "finding": "Finding your location…",
+    "map": "View on the map",
+    "retry": "Ask for it again",
+    "remove": "Remove the location",
+    "accuracy": "± {{meters}} m",
+    "approximate": "It's an approximate location: without GPS, the browser estimates it from the network and can be off by kilometers. A phone gives a more precise one.",
+    "permission": "There's no permission to use your location. Allow it in the browser's site settings and press “Use my location” again.",
+    "unavailable": "Your location couldn't be obtained. Check that the device's location is on and press “Use my location” again.",
+    "unsupported": "This browser doesn't provide the location. Open the form in another browser or on a phone."
+  },
   "recordDetail": {
     "enteredBy": "{{person}} filled it in in the app on {{at}}",
     "rows": {
@@ -396,6 +408,10 @@
       "momentReceipt": "On receipt",
       "sent": "Sent",
       "answered": "Answered",
+      "locationRequested": "Location requested",
+      "locationReceived": "Location received",
+      "locationSkipped": "Continued without the location",
+      "locationMessage": "To fill in “{{name}}”, send us your location.",
       "statusDone": "Done",
       "columns": {
         "date": "Date",

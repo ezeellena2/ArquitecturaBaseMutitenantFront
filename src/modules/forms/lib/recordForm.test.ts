@@ -179,3 +179,14 @@ it("nombra App en la actividad y dice quién cargó la respuesta", () => {
   }, translate)).toEqual([{ key: "answered", channel: "forms:records.channels.App",
     what: "forms:recordDetail.activity.entered", who: "Lucía", atUtc }]);
 });
+
+it.each(["locationReceived", "locationSkipped"] as const)("agrega el pedido y su desenlace %s antes de la respuesta", (event) => {
+  const translate = ((key: string) => key) as TFunction;
+  const events = recordActivityEvents({
+    channel: "whatsapp", submittedAtUtc: "2026-12-11T12:00:00Z", respondent: { kind: "Member", name: "Tomás" },
+    formName: "Visita", locationRequested: "2026-12-11T11:00:00Z", [event]: "2026-12-11T11:30:00Z",
+  }, translate);
+  expect(events.map(({ key }) => key)).toEqual(["locationRequested", event, "answered"]);
+  expect(events[0]).toMatchObject({ who: null, detail: "forms:recordDetail.activity.locationMessage" });
+  expect(events[1]).toMatchObject({ who: "Tomás" });
+});

@@ -64,7 +64,6 @@ const ownQuestionKinds: readonly FormQuestionType[] = [
   "MultiChoice",
   "Photo",
   "Document",
-  "Location",
   "Calculation",
 ];
 
@@ -503,7 +502,7 @@ function QuestionFieldsPanel({
       value: kind,
       label: format.formatEnum("FormQuestionType", kind),
       disabledReason: inRows && kind === "MultiChoice" ? t("formEditor.rows.singleOnly")
-        : inRows && (isFileQuestion(kind) || kind === "Location") ? t("formEditor.rows.notRepeatable")
+          : inRows && isFileQuestion(kind) ? t("formEditor.rows.notRepeatable")
           : isFileQuestion(kind) && !filesAvailable && question.kind !== kind
             ? t("forms:formEditor.questions.files.unavailable") : undefined,
     })),
@@ -516,6 +515,8 @@ function QuestionFieldsPanel({
           },
         ]
       : []),
+    { value: "Location" as const, label: format.formatEnum("FormQuestionType", "Location"),
+      disabledReason: inRows ? t("formEditor.rows.notRepeatable") : undefined },
   ];
 
   const labelServerErr = serverErrors.find((err) => err.field === "question" && (!err.part || err.part === "label"))?.message;
@@ -666,7 +667,7 @@ function QuestionFieldsPanel({
       ) : null}
 
       {question.kind !== "Calculation" ? <div className="grid grid-cols-1 items-start gap-3.5 md:grid-cols-2">
-        {editable ? (
+        {question.kind !== "Location" && (editable ? (
           <FormField label={t("forms:formEditor.questions.fields.help")}>
             <MaxLengthInput
               placeholder={t("forms:formEditor.questions.fields.helpPlaceholder")}
@@ -679,7 +680,7 @@ function QuestionFieldsPanel({
           <ReadOnlyField label={t("forms:formEditor.questions.fields.help")} muted={!question.help.trim()}>
             {question.help.trim() || <EmptyValue />}
           </ReadOnlyField>
-        )}
+        ))}
         {question.kind !== "Rows" && question.kind !== "MultiChoice" && !isFileQuestion(question.kind) ? (
           <div className="md:pt-5">
             <CheckboxField

@@ -311,6 +311,32 @@ describe("Mostrar si (E19 · F2)", () => {
   });
 });
 
+describe("Ubicación (E20 · F10)", () => {
+  it("aparece al final de los tipos y solo ofrece Obligatoria fuera del bloque", async () => {
+    const question = { ...createEmptyQuestion("ShortText"), label: "Visita" };
+    const { user } = mountEditor([{ itemKind: "question", question }], { phone: true });
+    await user.click(screen.getByRole("button", { name: "Editar Visita" }));
+    await user.click(screen.getByRole("button", { name: pickerName("Tipo de respuesta") }));
+    const options = await screen.findAllByRole("option");
+    expect(options.at(-1)).toHaveTextContent("Ubicación");
+    await user.click(options.at(-1)!);
+    expect(screen.getByRole("checkbox", { name: "Obligatoria" })).toBeVisible();
+    expect(screen.queryByRole("textbox", { name: "Ayuda" })).not.toBeInTheDocument();
+    expect(screen.queryByText("Mostrar si")).not.toBeInTheDocument();
+    expect(screen.queryByRole("checkbox", { name: "Se carga varias veces" })).not.toBeInTheDocument();
+  });
+
+  it("apaga el tipo dentro del bloque", async () => {
+    const block = createRowsBlock("Productos");
+    const initial = appendRowsQuestion([{ itemKind: "question", question: block }], block,
+      { ...createEmptyQuestion("ShortText"), label: "Detalle" });
+    const { user } = mountEditor(initial, { phone: true });
+    await user.click(screen.getByRole("button", { name: "Editar Detalle" }));
+    await user.click(screen.getByRole("button", { name: pickerName("Tipo de respuesta") }));
+    expect(await screen.findByRole("option", { name: "Ubicación" })).toHaveAttribute("aria-disabled", "true");
+  });
+});
+
 describe("Cálculo (E19 · F3)", () => {
   describe("alta móvil", () => {
     const outside = { ...createEmptyQuestion("Number"), label: "Descuento" };

@@ -354,6 +354,18 @@
       }
     }
   },
+  "location": {
+    "request": "Usar mi ubicación",
+    "finding": "Buscando tu ubicación…",
+    "map": "Ver en el mapa",
+    "retry": "Volver a pedirla",
+    "remove": "Quitar la ubicación",
+    "accuracy": "± {{meters}} m",
+    "approximate": "Es una ubicación aproximada: sin GPS, el navegador la calcula por la red y puede errar por kilómetros. Desde un celular sale más precisa.",
+    "permission": "No hay permiso para usar tu ubicación. Permitilo en la configuración del sitio, en el navegador, y volvé a tocar «Usar mi ubicación».",
+    "unavailable": "No se pudo obtener tu ubicación. Revisá que la ubicación del dispositivo esté activada y volvé a tocar «Usar mi ubicación».",
+    "unsupported": "Este navegador no da la ubicación. Abrí el formulario en otro navegador o en el celular."
+  },
   "recordDetail": {
     "enteredBy": "La cargó {{person}} en la app el {{at}}",
     "rows": {
@@ -396,6 +408,10 @@
       "momentReceipt": "Al recibirla",
       "sent": "La mandó",
       "answered": "La respondió",
+      "locationRequested": "Se pidió la ubicación",
+      "locationReceived": "Llegó la ubicación",
+      "locationSkipped": "Siguió sin la ubicación",
+      "locationMessage": "Para completar «{{name}}», mandanos tu ubicación.",
       "statusDone": "Hecho",
       "columns": {
         "date": "Fecha",

@@ -1,6 +1,7 @@
 import { createElement, type ReactNode } from "react";
 import type { TFunction } from "i18next";
 import { countOf } from "@/shared/format/countOf";
+import { locationCoordinates, locationMapHref } from "@/shared/format/location";
 import type { FormatState } from "@/shared/format/useFormat";
 import { BooleanText } from "@/shared/ui/format/BooleanText";
 import { DateText } from "@/shared/ui/format/DateText";
@@ -202,6 +203,15 @@ export function formatRecordValue(
   }
   if (value.kind === "rows") {
     return t("forms:records.items", countOf(format, value.count));
+  }
+
+  if (value.kind === "location") {
+    const coordinates = locationCoordinates(value);
+    const href = locationMapHref(value);
+    return href && coordinates ? createElement("a", {
+      href, target: "_blank", rel: "noopener noreferrer", title: t("forms:location.map"),
+      className: "relative z-10 font-semibold text-[var(--marca-tx)] tabular-nums hover:underline",
+    }, coordinates) : createElement(EmptyValue);
   }
 
   if ("text" in value) {

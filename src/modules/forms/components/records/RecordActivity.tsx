@@ -6,18 +6,15 @@ import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { DateText } from "@/shared/ui/format/DateText";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { StatusDot } from "@/shared/ui/StatusDot";
-import type { FormRecordDetailResponse } from "../../api/types";
-import { recordActivityEvents, type RecordActivityEvent } from "../../lib/recordForm";
-
-type ActivityDetail = Pick<FormRecordDetailResponse, "submittedAtUtc" | "channel" | "respondent" | "sentBy" | "enteredBy">;
+import { recordActivityEvents, type RecordActivityDetail, type RecordActivityEvent } from "../../lib/recordForm";
 
 /**
  * La actividad de una respuesta (267) en la vista rápida (tablero FRM-Respuesta, «Actividad») y en el teléfono
  * (M-FRM-Respuesta): la banda del momento, «Al recibirla», y un recuadro por renglón, con «Qué pasó» arriba y los demás
  * datos con su nombre (`DetailGrid`, 291): la mandó, si salió de un envío, y la respondió, las dos por su canal y «Hecho».
- * Al recibirla no hay acciones ni detalle.
+ * El pedido de ubicación incluye el texto del mensaje.
  */
-export function RecordActivity({ detail }: { readonly detail: ActivityDetail }) {
+export function RecordActivity({ detail }: { readonly detail: RecordActivityDetail }) {
   const { t } = useTranslation("forms");
   const events = recordActivityEvents(detail, t);
 
@@ -30,9 +27,9 @@ export function RecordActivity({ detail }: { readonly detail: ActivityDetail }) 
           <DetailGrid flush className="border-t border-[var(--borde)]" items={[
             { key: "date", label: t("forms:recordDetail.activity.columns.date"), value: <DateText value={event.atUtc} kind="date" />, valueClassName: "tabular-nums" },
             { key: "time", label: t("forms:recordDetail.activity.columns.time"), value: <DateText value={event.atUtc} kind="time" />, valueClassName: "tabular-nums" },
-            { key: "who", label: t("forms:recordDetail.activity.columns.who"), value: event.who },
+            { key: "who", label: t("forms:recordDetail.activity.columns.who"), value: event.who ?? <EmptyValue /> },
             { key: "channel", label: t("forms:recordDetail.activity.columns.channel"), value: event.channel },
-            { key: "detail", label: t("forms:recordDetail.activity.columns.detail"), value: <EmptyValue /> },
+            { key: "detail", label: t("forms:recordDetail.activity.columns.detail"), value: event.detail ?? <EmptyValue /> },
             { key: "status", label: t("forms:recordDetail.activity.columns.status"), value: <StatusDot tone="success" label={t("forms:recordDetail.activity.statusDone")} /> },
           ]} />
         </div>
@@ -46,16 +43,16 @@ export function RecordActivity({ detail }: { readonly detail: ActivityDetail }) 
  * columnas, con la línea fina entre ellas (137) y «—» donde no aplica, y la banda del momento como renglón que separa. No
  * ordena: el orden lo dan los momentos. Las acciones irán en el ⋮ del renglón (261); al recibirla no hay.
  */
-function RecordActivityTable({ detail }: { readonly detail: ActivityDetail }) {
+function RecordActivityTable({ detail }: { readonly detail: RecordActivityDetail }) {
   const { t } = useTranslation("forms");
   const events = recordActivityEvents(detail, t);
   const columns = useMemo<Column<RecordActivityEvent>[]>(() => [
     { id: "date", header: t("forms:recordDetail.activity.columns.date"), type: "date", minWidth: "8rem", className: "tabular-nums", value: (event) => event.atUtc },
     { id: "time", header: t("forms:recordDetail.activity.columns.time"), type: "time", minWidth: "5rem", className: "tabular-nums", value: (event) => event.atUtc },
     { id: "what", header: t("forms:recordDetail.activity.columns.what"), type: "custom", mobile: "primary", minWidth: "9rem", className: "font-medium", cell: (event) => event.what },
-    { id: "who", header: t("forms:recordDetail.activity.columns.who"), type: "custom", minWidth: "10rem", cell: (event) => event.who },
+    { id: "who", header: t("forms:recordDetail.activity.columns.who"), type: "custom", minWidth: "10rem", cell: (event) => event.who ?? <EmptyValue /> },
     { id: "channel", header: t("forms:recordDetail.activity.columns.channel"), type: "text", minWidth: "7rem", value: (event) => event.channel },
-    { id: "detail", header: t("forms:recordDetail.activity.columns.detail"), type: "custom", minWidth: "11rem", cell: () => <EmptyValue /> },
+    { id: "detail", header: t("forms:recordDetail.activity.columns.detail"), type: "custom", minWidth: "11rem", cell: (event) => event.detail ?? <EmptyValue /> },
     { id: "status", header: t("forms:recordDetail.activity.columns.status"), type: "custom", minWidth: "7.5rem",
       cell: () => <StatusDot tone="success" label={t("forms:recordDetail.activity.statusDone")} /> },
     { id: "actions", header: t("forms:recordDetail.activity.columns.actions"), type: "custom", minWidth: "6rem", cell: () => null },
@@ -79,7 +76,7 @@ function RecordActivityTable({ detail }: { readonly detail: ActivityDetail }) {
  * «Actividad» en la pantalla completa (163 y 267), abierta y sin plegar, debajo de las zonas: en la compu, en su recuadro
  * con la banda arena y la tabla de ocho columnas; en el teléfono, con su título y un recuadro por renglón (M-FRM-Respuesta).
  */
-export function RecordActivitySection({ detail }: { readonly detail: ActivityDetail }) {
+export function RecordActivitySection({ detail }: { readonly detail: RecordActivityDetail }) {
   const { t } = useTranslation("forms");
   const { phone } = useAppChrome();
   const headingId = useId();

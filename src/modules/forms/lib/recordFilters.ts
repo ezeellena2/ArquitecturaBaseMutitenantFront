@@ -41,6 +41,7 @@ const filterableQuestionTypes = new Set<FormQuestionType>([
   "Date",
   "ShortText",
   "LongText",
+  "Location",
 ]);
 
 /** Ámbito de aislamiento en memoria: cuenta + organización activa (CAZADORES aislamiento). */
@@ -153,7 +154,7 @@ export function toApiRecordSort(
 }
 
 export function isRecordColumnSortable(column: FormRecordColumnResponse): boolean {
-  return column.sortable && column.type !== "Rows" && !isFileQuestion(column.type);
+  return column.sortable && column.type !== "Rows" && column.type !== "Location" && !isFileQuestion(column.type);
 }
 
 /** Codifica una persona en clave estable para `Picker` y `knownItems`. */
@@ -187,7 +188,9 @@ export function companyOptionLabel(value: string, label: string, t: TFunction): 
   return value === "none" ? t("forms:records.filters.noCompany") : t("forms:records.filters.unavailableCompany");
 }
 
-type RecordPresenceOperator = "answered" | "unanswered" | "notAsked" | "notShown";
+export const locationPresenceOperators = ["answered", "unanswered", "notAsked"] as const;
+
+type RecordPresenceOperator = typeof locationPresenceOperators[number] | "notShown";
 
 export function isRecordPresenceOperator(operator: FormRecordConditionInput["operator"]): operator is RecordPresenceOperator {
   return operator === "answered" || operator === "unanswered" || operator === "notAsked" || operator === "notShown";

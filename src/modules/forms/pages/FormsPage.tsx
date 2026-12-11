@@ -313,8 +313,7 @@ function FormsDefinitionsView({ me }: ModuleContentProps) {
     );
   };
   // Solo con «Ver formularios» el ⋮ diría solo «Ver», lo mismo que el clic en la fila: no va («Solo lectura» de FRM-Formularios-17).
-  const status = forms.data?.items.find((row) => "whatsAppConnected" in row)?.whatsAppConnected;
-  const whatsAppConnected = typeof status === "boolean" ? status : undefined;
+  const whatsAppConnected = forms.data?.items[0]?.whatsAppConnected;
   const columns: Column<FormSummaryResponse>[] = createFormColumns(t, { canReadRecords, whatsAppConnected });
   if (canDesign || canPublish || forms.data?.items.some(entryOf)) {
     columns.push({ id: "actions", header: t("forms:forms.columns.actions"), type: "actions", cell: (form) => rowActions(form) });

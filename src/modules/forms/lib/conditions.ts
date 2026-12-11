@@ -22,6 +22,7 @@ export function conditionOperators(question: FormQuestionDraft): readonly Condit
     case "Choice": return choiceOperators;
     case "MultiChoice": return multipleOperators;
     case "Rows":
+    case "Location":
     case "Calculation": return [];
     default: return presenceOperators;
   }

@@ -76,6 +76,18 @@ function CellHarness({ column, row = baseRow }: { column: FormRecordColumnRespon
 }
 
 describe("values (E15 · F3)", () => {
+  it("enlaza el punto de la planilla al mapa solo mediante un enlace explícito", async () => {
+    const row: FormRecordRowResponse = { ...baseRow, values: {
+      [fieldZero]: { kind: "location", latitude: -34.603722, longitude: -58.381592 },
+    } };
+    renderWithProviders(<CellHarness row={row} column={{
+      key: `field:${fieldZero}`, fieldId: fieldZero, label: "Ubicación", type: "Location", retired: false, sortable: false,
+    }} />);
+    const link = await screen.findByRole("link", { name: "-34.603722, -58.381592" });
+    expect(link).toHaveAttribute("href", "https://www.google.com/maps/search/?api=1&query=-34.603722%2C%20-58.381592");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  });
+
   it("distingue lo oculto de lo vacío y resume los ítems sin mostrar su contenido", async () => {
     const row: FormRecordRowResponse = { ...baseRow, values: {
       [fieldEmpty]: { kind: "hidden" },

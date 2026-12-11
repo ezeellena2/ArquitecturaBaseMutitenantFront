@@ -11,6 +11,7 @@ import type { FormRecordVersionQuestionResponse } from "../../api/types";
 import { operatorSymbols } from "../../lib/formula";
 import { formatRecordValue, formatSealedFieldValues, padCanonicalDecimal } from "../../lib/values";
 import { RecordDocuments, RecordPhotos, type RecordFileLocation } from "./RecordFiles";
+import { ReadLocation } from "../entry/EntryLocation";
 
 /**
  * El control de solo lectura de una pregunta, o de un dato sellado de una opción de catálogo (174, 205, 262, 263 y 266):
@@ -50,6 +51,9 @@ export function RecordValueField({ item, location, definition }: {
         </ReadOnlyField>
       );
     }
+
+    case "Location":
+      return <ReadLocation label={item.label} point={value?.kind === "location" ? value : undefined} />;
 
     case "YesNo":
       return (

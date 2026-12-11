@@ -154,7 +154,7 @@ function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel }: Fo
       columns={columnsQuery.data}
       view={view}
       companyFilter={companyFilter}
-      dimensions={buildRecordFilterDimensions(dynamicColumns, view, t, scope, "canLoad" in columnsQuery.data)}
+      dimensions={buildRecordFilterDimensions(dynamicColumns, view, t, scope, columnsQuery.data.canLoad !== undefined)}
       facetsMap={facetsMap}
       facetsError={data.facetsQuery.isError}
       chips={chips}
@@ -233,9 +233,7 @@ function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel }: Fo
     ?? dynamicColumns.find((column) => column.type === "Rows");
 
   const columns = columnsQuery.data;
-  const deactivated = "deactivatedAtUtc" in columns && Boolean(columns.deactivatedAtUtc);
-  const canLoad = canCreateFormRecords(me) && !deactivated && "canLoad" in columns && typeof columns.canLoad === "boolean"
-    ? columns.canLoad : undefined;
+  const canLoad = canCreateFormRecords(me) && !columns.deactivatedAtUtc ? columns.canLoad : undefined;
   const addLabel = t("forms:records.addResponse");
   const addHref = formEntryPath(id);
 

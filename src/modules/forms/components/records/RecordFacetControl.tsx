@@ -24,6 +24,7 @@ import {
   encodeRespondentOption,
   knownFieldOptionKey,
   knownRespondentKey,
+  locationPresenceOperators,
   respondentOptionLabel,
   recordChannels,
 } from "../../lib/recordFilters";
@@ -186,6 +187,21 @@ export function RecordFacetControl({
       {scopeHelp && !phone ? <InfoTip title={dimension.label} text={scopeHelp} /> : null}
     </div>
   );
+
+  if (column.type === "Location") {
+    const current = view.conditions.find((cond) => cond.fieldId === column.fieldId)?.operator ?? ALL_FILTER_OPTION;
+    return <div className={wrapperClass}>
+      {questionLabel}
+      <Picker id={pickerId} value={current}
+        first={{ value: ALL_FILTER_OPTION, label: t("forms:records.filters.allOptions") }}
+        options={locationPresenceOperators.map((operator) => ({ value: operator, label: t(`forms:records.filters.presence.${operator}`) }))}
+        onChange={(next) => {
+          const operator = locationPresenceOperators.find((candidate) => candidate === next);
+          if (operator) view.setCondition({ fieldId: column.fieldId, operator, values: [] });
+          else view.setFieldConditions(column.fieldId, []);
+        }} />
+    </div>;
+  }
 
   if (column.type === "YesNo") {
     const activeCond = view.conditions.find((cond) => cond.fieldId === column.fieldId);
