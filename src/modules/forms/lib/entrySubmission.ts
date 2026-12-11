@@ -68,4 +68,3 @@ export function validateEntryDraft(entry: FormEntry, draft: EntryDraft, invalid:
   }
   return errors;
 }
-

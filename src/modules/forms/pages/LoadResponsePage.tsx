@@ -300,4 +300,3 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
       }} />
   </>;
 }
-

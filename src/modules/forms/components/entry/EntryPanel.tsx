@@ -24,4 +24,3 @@ export function EntryPanel({ subtitle, busy, onClose, onExpand, actions, childre
     {children}
   </SidePanel>;
 }
-

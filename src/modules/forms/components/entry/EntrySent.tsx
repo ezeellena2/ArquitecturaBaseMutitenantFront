@@ -32,4 +32,3 @@ export function EntrySent({ entry, formId, response, draft, onNext }: {
       onChange={() => undefined} disabled receipt={response.calculations} />
   </Page>;
 }
-
