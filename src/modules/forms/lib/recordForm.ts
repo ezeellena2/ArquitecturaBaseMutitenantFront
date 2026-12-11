@@ -205,22 +205,24 @@ export function isEntryAnswered(value: EntryValue | undefined): boolean {
 
 export function buildEntryRecordZones(
   entry: Pick<FormEntry, "questions" | "titles">,
-  values: EntryValues,
-  files: EntryFiles | undefined,
+  visible: ReadonlySet<string>,
+  answered: ReadonlySet<string>,
   firstZoneTitle: string,
   filesZoneTitle: string,
 ): RecordFormZone<EntryFormItem>[] {
   return partitionRecordZones(entry.questions, entry.titles, firstZoneTitle, filesZoneTitle)
-    .map(({ id, title, questions }) => ({
-      id, title, totalCount: questions.length,
-      answeredCount: questions.filter((question) => isFileQuestion(question.type)
-        ? (files?.[question.fieldId]?.length ?? 0) > 0
-        : isEntryAnswered(values[question.fieldId])).length,
-      groups: questions.map((question) => {
-        const fullRow = question.type === "Rows" || isQuestionFullRow(question);
-        return { fullRow, items: [{ key: question.fieldId, fullRow, question }] };
-      }),
-    }));
+    .flatMap(({ id, title, questions }) => {
+      const shown = questions.filter(({ fieldId }) => visible.has(fieldId));
+      if (shown.length === 0) return [];
+      return [{
+        id, title, totalCount: shown.length,
+        answeredCount: shown.filter(({ fieldId }) => answered.has(fieldId)).length,
+        groups: shown.map((question) => {
+          const fullRow = question.type === "Rows" || isQuestionFullRow(question);
+          return { fullRow, items: [{ key: question.fieldId, fullRow, question }] };
+        }),
+      }];
+    });
 }
 
 /**

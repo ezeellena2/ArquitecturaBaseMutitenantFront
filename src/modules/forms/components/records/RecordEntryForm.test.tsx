@@ -72,4 +72,30 @@ describe("RecordForm editable", () => {
     await user.click(screen.getByRole("button", { name: "Plegar Fotos y documentos" }));
     expect(screen.getByText("0 de 2 respondidas")).toBeVisible();
   });
+
+  it("vuelve a armar la zona al cambiar la condición y muestra el cálculo del catálogo en gris", async () => {
+    const user = userEvent.setup();
+    const conditional: FormEntryQuestion = {
+      ...question("product", "Choice", "Producto"), catalogId: "products",
+      visibleIf: [{ fieldId: "gate", operator: "in", values: ["true"] }],
+      options: { total: 1, single: { id: "p1", text: "Caño", fields: { expense: "2.205" } } },
+    };
+    function ConditionalEditor() {
+      const [values, setValues] = useState<EntryValues>({});
+      return <RecordForm mode="entry" formId="form" entry={{ versionId: "v1",
+        questions: [question("gate", "YesNo", "¿Hay materiales?"), conditional, {
+          ...question("total", "Calculation", "Importe final"), calculation: {
+            decimals: 2, tokens: [{ kind: "catalogField", fieldId: "product", catalogFieldId: "expense" }],
+          },
+        }], titles: [{ titleId: "materials", text: "Materiales", start: 1 }, { titleId: "totals", text: "Totales", start: 2 }],
+      }} values={values} onChange={setValues} />;
+    }
+    renderWithProviders(<ConditionalEditor />);
+    expect(await screen.findByText("Sin respuesta")).toBeVisible();
+    expect(screen.queryByRole("region", { name: "Materiales" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Hay materiales/ }));
+    await user.click(screen.getByRole("option", { name: "Sí" }));
+    expect(within(screen.getByRole("region", { name: "Materiales" })).getByRole("button", { name: /Producto.*Caño/ })).toBeVisible();
+    expect(within(screen.getByRole("group", { name: "Importe final" })).getByText("2,20")).toBeVisible();
+  });
 });

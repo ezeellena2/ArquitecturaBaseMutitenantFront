@@ -54,7 +54,7 @@ export function conditionReferenceProblem(condition: FormLogicCondition, source:
 /** Una ausente, oculta o vacía cumple solo «Sin respuesta». 0 y false son datos. */
 export function conditionMatches(
   condition: FormLogicCondition,
-  question: FormQuestionDraft,
+  question: Pick<FormQuestionDraft, "kind">,
   answer: ConditionAnswer | undefined,
 ): boolean {
   const { operator, values } = condition;

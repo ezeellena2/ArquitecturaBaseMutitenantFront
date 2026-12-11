@@ -4,10 +4,12 @@ import { countOf } from "@/shared/format/countOf";
 import { useFormat } from "@/shared/format/useFormat";
 import { cn } from "@/shared/lib/utils";
 import { ChevronDownIcon } from "@/shared/ui/icons";
+import { FormatLoading } from "@/shared/ui/format/EmptyValue";
 import { loadingBlock } from "@/shared/ui/PageLoading";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/shared/ui/tooltip";
 import type { FormEntry, FormEntryQuestion, FormRecordDetailResponse } from "../../api/types";
-import { changeEntryValue, entryValuesWithDefaults } from "../../lib/entryDraft";
+import { changeEntryValue } from "../../lib/entryDraft";
+import { entryProjection, type EntryRows } from "../../lib/entryProjection";
 import {
   buildEntryRecordZones, buildRecordZones, columnsForZoneWidth, packZoneRows, selectedEntryOptions,
   type EntryFiles, type EntryQuestionErrors, type EntryValue, type EntryValues, type RecordFormZone, type RecordZoneColumns,
@@ -101,7 +103,7 @@ function RecordZone<Item extends { readonly key: string; readonly fullRow: boole
         </TooltipProvider>
       </header>
       {open ? rows.map((row, index) => (
-        <div key={row.map((item) => item.key).join("|")} data-zone-row="" data-columns={columns}
+        <div key={row[0]?.key} data-zone-row="" data-columns={columns}
           className={cn("grid items-start gap-4 px-4 py-3", index > 0 && "border-t border-[var(--borde)]",
             columns === 3 ? "grid-cols-3" : columns === 2 ? "grid-cols-2" : "grid-cols-1")}>
           {row.map((item) => (
@@ -133,6 +135,7 @@ export interface EntryRecordFormProps {
   readonly entry: Pick<FormEntry, "versionId" | "questions" | "titles">;
   readonly values: EntryValues;
   readonly files?: EntryFiles;
+  readonly rows?: EntryRows;
   readonly errors?: EntryQuestionErrors;
   readonly compact?: boolean;
   readonly disabled?: boolean;
@@ -160,19 +163,19 @@ function ReadRecordForm({ detail, formId, scopeKey, compact = false }: ReadRecor
   );
 }
 
-function EntryRecordForm({ formId, entry, values, files, errors, compact = false, disabled, onChange, onValidityChange, renderSpecial }: EntryRecordFormProps) {
+function EntryRecordForm({ formId, entry, values, files, rows, errors, compact = false, disabled, onChange, onValidityChange, renderSpecial }: EntryRecordFormProps) {
   const { t } = useTranslation("forms");
   const format = useFormat();
   const [cleared, setCleared] = useState<ReadonlySet<string>>(new Set());
   const firstZoneTitle = t("forms:recordDetail.defaultZone");
   const filesZoneTitle = t("forms:recordDetail.filesZone");
-  const answered = useMemo(() => entryValuesWithDefaults(entry.questions, values), [entry.questions, values]);
+  const projection = useMemo(() => entryProjection(entry.questions, values, files, rows), [entry.questions, values, files, rows]);
   const questions = useMemo(() => new Map(entry.questions.map((question) => [question.fieldId, question])), [entry.questions]);
-  const zones = useMemo(() => buildEntryRecordZones(entry, answered, files, firstZoneTitle, filesZoneTitle),
-    [entry, answered, files, firstZoneTitle, filesZoneTitle]);
+  const zones = useMemo(() => buildEntryRecordZones(entry, projection.visible, projection.answeredFields, firstZoneTitle, filesZoneTitle),
+    [entry, projection.visible, projection.answeredFields, firstZoneTitle, filesZoneTitle]);
 
   function change(fieldId: string, value: EntryValue | undefined) {
-    const update = changeEntryValue(entry.questions, answered, fieldId, value);
+    const update = changeEntryValue(entry.questions, projection.draft, fieldId, value);
     setCleared((previous) => previous.has(fieldId) || update.cleared.length > 0
       ? new Set([...previous].filter((id) => id !== fieldId).concat(update.cleared)) : previous);
     onChange(update.next);
@@ -194,12 +197,21 @@ function EntryRecordForm({ formId, entry, values, files, errors, compact = false
           const source = question.dependsOnFieldId;
           const dependsOn = source ? {
             label: questions.get(source)?.label ?? "",
-            selected: selectedEntryOptions(answered[source])[0]?.id,
+            selected: selectedEntryOptions(projection.values[source])[0]?.id,
             changed: cleared.has(key),
           } : undefined;
+          if (question.type === "Calculation") {
+            const number = projection.numbers.get(key);
+            const currency = question.calculation?.currency;
+            return <ReadOnlyField label={question.label} narrow>
+              {number == null ? t("forms:records.unanswered") : format.isLoading ? <FormatLoading /> : currency
+                ? format.formatMoneyDecimalText(number, currency, question.calculation?.decimals ?? 0)
+                : format.formatDecimalText(number)}
+            </ReadOnlyField>;
+          }
           return renderSpecial?.(question, error, compact || columns === 1) ??
             <EntryField question={question} formId={formId} versionId={entry.versionId} dependsOn={dependsOn}
-              value={answered[key]} error={error} disabled={disabled}
+              value={projection.values[key]} error={error} disabled={disabled}
               onChange={(value) => change(key, value)} onValidityChange={(valid) => onValidityChange?.(key, valid)} />;
         }} />;
     })}

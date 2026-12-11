@@ -5,7 +5,7 @@ import { selectedEntryOptions, type EntryValue, type EntryValues } from "./recor
 export function entryValuesWithDefaults(questions: readonly FormEntryQuestion[], values: EntryValues): EntryValues {
   const defaults = questions.flatMap((question) => {
     const single = question.options?.single;
-    if (!single || question.rowsOf || values[question.fieldId] !== undefined) return [];
+    if (!single || values[question.fieldId] !== undefined) return [];
     return [[question.fieldId, question.type === "MultiChoice" ? [single] : single] as const];
   });
   return defaults.length ? { ...values, ...Object.fromEntries(defaults) } : values;
