@@ -939,6 +939,89 @@ export const validationConstraints = {
       "maxItems": 50
     }
   },
+  "FormEntryBlockAnswer": {
+    "rows": {
+      "maxItems": 100,
+      "items": {
+        "maxItems": 40
+      }
+    }
+  },
+  "FormEntryListItemResponse": {
+    "ownCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormEntryLocation": {
+    "latitude": {
+      "minimum": -90,
+      "maximum": 90
+    },
+    "longitude": {
+      "minimum": -180,
+      "maximum": 180
+    },
+    "accuracyMeters": {
+      "minimum": 0,
+      "maximum": 100000
+    }
+  },
+  "FormEntryQuestionOptionsResponse": {
+    "total": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormEntryQuestionResponse": {
+    "maxLength": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "decimals": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "minSelections": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "maxSelections": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "minFiles": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "maxFiles": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "visibleIf": {
+      "maxItems": 10
+    },
+    "choices": {
+      "maxItems": 50
+    }
+  },
+  "FormEntryResponse": {
+    "versionNumber": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "questions": {
+      "maxItems": 41
+    },
+    "titles": {
+      "maxItems": 40
+    }
+  },
+  "FormEntrySubmittedResponse": {
+    "calculations": {
+      "maxItems": 40
+    }
+  },
   "FormFilterCountsResponse": {
     "all": {
       "minimum": -2147483648,
@@ -1247,6 +1330,9 @@ export const validationConstraints = {
     },
     "conditions": {
       "maxItems": 20
+    },
+    "channel": {
+      "maxItems": 2
     }
   },
   "FormRecordNavigationResponse": {
@@ -1279,6 +1365,20 @@ export const validationConstraints = {
   "FormRecordValueResponseFormRecordFilesValueResponse": {
     "files": {
       "maxItems": 10
+    }
+  },
+  "FormRecordValueResponseFormRecordLocationValueResponse": {
+    "latitude": {
+      "minimum": -90,
+      "maximum": 90
+    },
+    "longitude": {
+      "minimum": -180,
+      "maximum": 180
+    },
+    "accuracyMeters": {
+      "minimum": 0,
+      "maximum": 100000
     }
   },
   "FormRecordValueResponseFormRecordMoneyValueResponse": {
@@ -1834,6 +1934,42 @@ export const validationConstraints = {
     }
   },
   "PagedResultOfFormCatalogUsedByRow": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfFormEntryListItemResponse": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfFormEntryOptionResponse": {
     "page": {
       "minimum": -2147483648,
       "maximum": 2147483647
@@ -3386,6 +3522,16 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "WhatsAppChatLocationResponse": {
+    "latitude": {
+      "minimum": -90,
+      "maximum": 90
+    },
+    "longitude": {
+      "minimum": -180,
+      "maximum": 180
+    }
+  },
   "WhatsAppChatMessageFormResponse": {
     "versionNumber": {
       "minimum": -2147483648,
@@ -3757,6 +3903,11 @@ export const schemaEnumValues = {
       "record"
     ]
   },
+  "FormAppPublicationResponse": {
+    "state": [
+      "Published"
+    ]
+  },
   "FormCatalogPreviewResponse": {
     "restrictedReason": [
       "Forms.Catalog.CustomersPermissionRequired",
@@ -3889,6 +4040,11 @@ export const schemaEnumValues = {
       "hidden"
     ]
   },
+  "FormRecordValueResponseFormRecordLocationValueResponse": {
+    "kind": [
+      "location"
+    ]
+  },
   "FormRecordValueResponseFormRecordMoneyValueResponse": {
     "kind": [
       "money"
@@ -3949,6 +4105,24 @@ export const schemaEnumValues = {
   "VerifyPlatformFactorRecoveryCodesResponse": {
     "next": [
       "recoveryCodes"
+    ]
+  },
+  "WhatsAppAppOnlyFormResponse": {
+    "appOnly": [
+      true
+    ]
+  },
+  "WhatsAppChatLocationRequestResponse": {
+    "state": [
+      "Waiting",
+      "Received",
+      "Skipped",
+      "Expired"
+    ]
+  },
+  "WhatsAppSendableFormResponse": {
+    "appOnly": [
+      false
     ]
   }
 } as const;
@@ -4243,7 +4417,8 @@ export const schemaEnums = {
     "NoOptionsForRecipients",
     "PeopleWithoutData",
     "NotForCustomers",
-    "RowsOverLimit"
+    "RowsOverLimit",
+    "NoConnectedNumber"
   ],
   "FormQuestionType": [
     "ShortText",
@@ -4256,12 +4431,14 @@ export const schemaEnums = {
     "Photo",
     "Document",
     "Calculation",
-    "Rows"
+    "Rows",
+    "Location"
   ],
   "FormRecipientFilterMode": [
     "fixed",
     "recipient",
-    null
+    null,
+    "answer"
   ],
   "FormRecordExportColumns": [
     "All",

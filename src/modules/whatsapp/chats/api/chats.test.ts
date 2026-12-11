@@ -3,22 +3,24 @@ import { http, HttpResponse } from "msw";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { configureHttpClient, resetHttpClient } from "@/shared/api/httpClient";
 import { server } from "@/test/mocks/server";
+import type { WhatsAppSendableFormsResponse } from "../../api/types";
 import { fetchChatFile, fetchSendableForms, sendChatAttachment, sendForm, sendableFormOptions } from "./chats";
 import type { ChatsScope } from "./chats";
 
 describe("Contrato HTTP de formularios en conversaciones de WhatsApp (E14 · F1)", () => {
   it("consulta formularios enviables solo en bandejas de organización (customers e internal), con página y búsqueda", async () => {
     const urls: URL[] = [];
+    const sendable = {
+      definitionId: "f-1", versionId: "v-1", versionNumber: 2, name: "Visita a cliente", prefix: "VIS",
+      questionCount: 5, optionCounts: [], offerProblems: [],
+    };
     const payload = {
       available: true, reason: null, culture: "es-AR",
       forms: {
-        items: [{
-          definitionId: "f-1", versionId: "v-1", versionNumber: 2, name: "Visita a cliente", prefix: "VIS",
-          questionCount: 5, optionCounts: [], offerProblems: [],
-        }],
-        page: 1, pageSize: 10, totalCount: 1, totalPages: 1, hasPrevious: false, hasNext: false,
+        items: [sendable, { definitionId: "f-2", name: "Visita interna", prefix: "INT", appOnly: true }],
+        page: 1, pageSize: 20, totalCount: 2, totalPages: 1, hasPrevious: false, hasNext: false,
       },
-    };
+    } satisfies WhatsAppSendableFormsResponse;
     server.use(
       http.get("/api/organization/whatsapp/customers/conversations/conv-1/forms", ({ request }) => {
         urls.push(new URL(request.url));
@@ -35,9 +37,10 @@ describe("Contrato HTTP de formularios en conversaciones de WhatsApp (E14 · F1)
     const page = await options.queryFn({ page: 2, pageSize: options.pageSize ?? 10 });
 
     expect(customers.available).toBe(true);
+    expect(customers.forms).toEqual(payload.forms);
     expect(options.pageSize).toBe(20);
-    expect(options.id(payload.forms.items[0])).toBe("f-1");
-    expect(page.items).toHaveLength(1);
+    expect(options.id(sendable)).toBe("f-1");
+    expect(page).toEqual({ ...payload.forms, items: [sendable] });
     expect(urls[0].pathname).toBe("/api/organization/whatsapp/customers/conversations/conv-1/forms");
     expect(Object.fromEntries(urls[0].searchParams)).toEqual({ page: "1", pageSize: "20", search: "visita" });
     expect(urls[1].pathname).toBe("/api/organization/whatsapp/internal/conversations/conv-2/forms");

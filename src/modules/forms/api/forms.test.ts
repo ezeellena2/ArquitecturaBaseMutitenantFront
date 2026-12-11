@@ -114,6 +114,8 @@ const formSummarySchema = z.strictObject({
   hasRecords: z.boolean(),
   openSends: z.number().int().nonnegative().nullable().optional(),
   retirement: retirementSchema.nullable().optional(),
+  canLoad: z.boolean().optional(),
+  appOnly: z.boolean().optional(),
 }) satisfies z.ZodType<FormSummaryResponse>;
 
 const formOverviewSchema = z.strictObject({
@@ -123,6 +125,9 @@ const formOverviewSchema = z.strictObject({
   recordCount: z.number().int(),
   lastRecord: lastRecordSchema.nullable().optional(),
   deactivatedAtUtc: utc.nullable().optional(),
+  canLoad: z.boolean().optional(),
+  appOnly: z.boolean().optional(),
+  whatsAppConnected: z.boolean().optional(),
 }) satisfies z.ZodType<FormOverviewResponse>;
 
 const filterCountsSchema = z.strictObject({
@@ -140,6 +145,7 @@ const issueSchema = z.strictObject({
   length: z.number().int().nullable().optional(),
   reason: z.enum(["number", "date", "multiple", "catalogValues", "chain", "unansweredConditional", "file"]).optional(),
   minimum: z.number().int().optional(),
+  whatsApp: z.boolean().optional(),
 });
 
 const deactivatedSchema = z.strictObject({
@@ -163,7 +169,8 @@ const formQuestionSchema = z.strictObject({
   recipientFilters: z.array(z.strictObject({
     fieldId: z.guid(),
     fieldName: z.string(),
-    mode: z.enum(["fixed", "recipient"]).nullable(),
+    mode: z.enum(["fixed", "recipient", "answer"]).nullable(),
+    sourceFieldId: z.guid().optional(),
     personDataId: z.guid().nullable().optional(),
     personDataName: z.string().nullable().optional(),
     value: z.string().nullable().optional(),
@@ -187,7 +194,7 @@ const formDetailSchema = z.strictObject({
   submitLabel: z.string(),
   questions: z.array(formQuestionSchema),
   titles: z.array(z.strictObject({ titleId: z.guid(), text: z.string(), start: z.number().int() })),
-  activeVersion: z.strictObject({ id: z.guid(), number: z.number().int(), publishedAtUtc: utc }).nullable().optional(),
+  activeVersion: z.strictObject({ id: z.guid(), number: z.number().int(), publishedAtUtc: utc, appOnly: z.boolean().optional() }).nullable().optional(),
   publication: z.strictObject({
     id: z.guid(),
     state: publicationStateSchema,
@@ -207,6 +214,8 @@ const formDetailSchema = z.strictObject({
   hasRecords: z.boolean(),
   retirement: retirementSchema.nullable().optional(),
   maxFileMiB: z.number().int().min(1).max(25).nullable().optional(),
+  whatsAppConnected: z.boolean().optional(),
+  appOnly: z.boolean().optional(),
 }) satisfies z.ZodType<FormDetailResponse>;
 
 const publicationCheckSchema = z.strictObject({
@@ -230,6 +239,7 @@ const publicationCheckSchema = z.strictObject({
   /** Si publicar esto reactiva uno dado de baja (revisión de la E17): el diálogo pasa a «Reactivar» y lo devuelve al publicar. */
   reactivates: z.boolean(),
   componentCount: z.number().int().nonnegative().optional(),
+  appOnly: z.boolean().optional(),
 }) satisfies z.ZodType<PublicationCheckResponse>;
 
 /** `reactivate` repite el `reactivates` del chequeo; ausente vale `false`, y si no coincide con la baja, 409. */
@@ -244,6 +254,8 @@ const lifecycleSchema = z.strictObject({
   recordCount: z.number().int().nonnegative().nullable().optional(),
   hasFiles: z.boolean().nullable().optional(),
   retirement: retirementSchema.nullable().optional(),
+  appOnly: z.boolean().optional(),
+  loadsInApp: z.boolean().optional(),
 }) satisfies z.ZodType<FormLifecycleResponse>;
 
 const deactivationSchema = z.strictObject({ deactivatedAtUtc: utc }) satisfies z.ZodType<FormDeactivationResponse>;
@@ -627,6 +639,7 @@ describe("Contrato HTTP y cliente de Formularios (E14 · F1, E17 · F1)", () => 
       expect(Object.keys(schema.shape).sort(), name).toEqual(Object.keys(openapi.components.schemas[name].properties ?? {}).sort());
     }
     const enumOf = (name: string) => (openapi.components.schemas[name].enum ?? []).filter((value) => value !== null);
+    expect(enumOf("FormQuestionType")).toEqual(questionTypeSchema.options);
     expect(enumOf("FormRetirementState")).toEqual(retirementStateSchema.options);
     expect(enumOf("FormStatusFilter")).toEqual(statusFilterSchema.options);
     expect(enumOf("FormOverviewStatusFilter")).toEqual(overviewStatusFilterSchema.options);

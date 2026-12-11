@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { FormCalculation, FormLogicCondition, FormQuestionType } from "./types";
 
 export const questionTypeSchema = z.enum([
-  "ShortText", "LongText", "Number", "Date", "YesNo", "Choice", "MultiChoice", "Photo", "Document", "Calculation", "Rows",
+  "ShortText", "LongText", "Number", "Date", "YesNo", "Choice", "MultiChoice", "Photo", "Document", "Calculation", "Rows", "Location",
 ]) satisfies z.ZodType<FormQuestionType>;
 
 export const currencySchema = z.string().regex(/^[A-Z]{3}$/);

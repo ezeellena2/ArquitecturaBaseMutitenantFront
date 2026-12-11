@@ -157,7 +157,11 @@ export function sendableFormOptions(scope: OrganizationChatsScope, id: string): 
     queryKeyRoot: sendableFormsQueryRoot(scope, id),
     pageSize: sendableFormsPageSize,
     id: (form) => form.definitionId,
-    queryFn: async (query, signal) => (await fetchSendableForms(scope, id, optionQuery(query), signal)).forms,
+    queryFn: async (query, signal) => {
+      const { forms } = await fetchSendableForms(scope, id, optionQuery(query), signal);
+      // F9 incorpora la fila apagada al Picker. El Picker actual ofrece formularios enviables.
+      return { ...forms, items: forms.items.filter((form) => form.appOnly !== true) };
+    },
   };
 }
 
