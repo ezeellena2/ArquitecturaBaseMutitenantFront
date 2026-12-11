@@ -947,6 +947,12 @@ export const validationConstraints = {
       }
     }
   },
+  "FormEntryCalculationResponse": {
+    "rowIndex": {
+      "minimum": 0,
+      "maximum": 99
+    }
+  },
   "FormEntryListItemResponse": {
     "ownCount": {
       "minimum": -2147483648,
@@ -1019,7 +1025,7 @@ export const validationConstraints = {
   },
   "FormEntrySubmittedResponse": {
     "calculations": {
-      "maxItems": 40
+      "maxItems": 4000
     }
   },
   "FormFilterCountsResponse": {

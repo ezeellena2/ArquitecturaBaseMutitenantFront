@@ -15654,7 +15654,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound */
+                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound; Forms.Record.NotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -15663,7 +15663,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Conflict; Request.InProgress; Forms.Definition.NotPublished; Forms.Entry.Deactivated; Forms.Entry.NotForEmployees; Forms.Entry.VersionChanged; Forms.Record.OptionWithdrawn; Forms.Offer.RecipientDataMissing */
+                /** @description Conflict; Request.InProgress; Forms.Definition.NotPublished; Forms.Entry.Deactivated; Forms.Entry.NotForEmployees; Forms.Entry.VersionChanged; Forms.Record.ReplayConflict; Forms.Record.OptionWithdrawn; Forms.Offer.RecipientDataMissing */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -15703,15 +15703,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -42563,7 +42554,12 @@ export interface components {
         FormEntryCalculationResponse: {
             /** Format: uuid */
             fieldId: string;
-            value?: null | components["schemas"]["FormRecordValueResponseFormRecordNumberValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordMoneyValueResponse"];
+            value: null | components["schemas"]["FormRecordValueResponseFormRecordNumberValueResponse"] | components["schemas"]["FormRecordValueResponseFormRecordMoneyValueResponse"];
+            /**
+             * Format: int32
+             * @description Índice del ítem desde cero. Ausente para un cálculo de la raíz.
+             */
+            rowIndex?: number;
         };
         FormEntryLastOwnResponse: {
             /** Format: uuid */
