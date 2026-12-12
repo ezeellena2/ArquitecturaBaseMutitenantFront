@@ -70,6 +70,18 @@ interface RuleIssue {
   readonly action?: number;
   readonly condition?: number;
   readonly code: string;
+  /** La opción retirada que nombra `optionUnavailable`, como la nombra el servidor. */
+  readonly name?: string;
+}
+
+/** Las opciones que el servidor ya marcó no disponibles (dadas de baja o fuera de la versión), por pregunta: el servidor
+ * rechaza guardar una condición que las use (`Forms.Rules.OptionUnavailable`), y la pantalla lo frena antes (269). */
+export function withdrawnRuleOptions(options: FormRulesResponse["selectedOptions"]["questionOptions"]) {
+  const withdrawn = new Map<string, Map<string, string>>();
+  for (const { fieldId, id, label, available } of options) {
+    if (!available) withdrawn.set(fieldId, (withdrawn.get(fieldId) ?? new Map<string, string>()).set(id, label));
+  }
+  return withdrawn;
 }
 
 /** En una revisión precargada un valor sin opción sigue pendiente mientras se conserve en la condición. */
@@ -108,8 +120,10 @@ export function prepareRuleConditions(conditions: readonly FormRuleCondition[], 
 }
 
 export function prepareRules(rules: readonly FormRule[], questions: readonly FormRuleQuestion[],
-  unavailableOptions?: ReadonlyMap<string, ReadonlySet<string>>) {
+  unavailableOptions?: ReadonlyMap<string, ReadonlySet<string>>, withdrawn?: ReadonlyMap<string, ReadonlyMap<string, string>>) {
   const issues: RuleIssue[] = [];
+  const blocked = new Map<string, ReadonlySet<string>>(unavailableOptions);
+  for (const [fieldId, options] of withdrawn ?? []) blocked.set(fieldId, new Set([...blocked.get(fieldId) ?? [], ...options.keys()]));
   const questionMap = new Map(questions.map((question) => [question.fieldId, question]));
   const messageQuestions = new Set(ruleMessageQuestions(questions).map(({ fieldId }) => fieldId));
   const pdfAllowed = pdfEvent(rules);
@@ -122,8 +136,12 @@ export function prepareRules(rules: readonly FormRule[], questions: readonly For
     });
   }
   const prepared = rules.map((rule, ruleIndex): FormRule => {
-    const { conditions, invalid } = prepareRuleConditions(rule.conditions, questionMap, unavailableOptions);
-    for (const condition of invalid) issues.push({ rule: ruleIndex, condition, code: "invalidCondition" });
+    const { conditions, invalid } = prepareRuleConditions(rule.conditions, questionMap, blocked);
+    for (const condition of invalid) {
+      const { fieldId, values } = conditions[condition];
+      const name = values.map((value) => withdrawn?.get(fieldId)?.get(value)).find((label) => label !== undefined);
+      issues.push(name === undefined ? { rule: ruleIndex, condition, code: "invalidCondition" } : { rule: ruleIndex, condition, code: "optionUnavailable", name });
+    }
     if (rule.actions.length === 0) issues.push({ rule: ruleIndex, code: "actionRequired" });
     const actions = rule.actions.map((action, index): FormRuleAction => {
       const report = (code: string) => issues.push({ rule: ruleIndex, action: index, code });

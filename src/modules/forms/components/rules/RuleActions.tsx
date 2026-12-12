@@ -155,7 +155,7 @@ export function RuleActions({ id, rule, references, allowedPdfEvent, errors, dis
   readonly rule: FormRule;
   readonly references: RulesReferences;
   readonly allowedPdfEvent: FormRule["event"];
-  readonly errors: Readonly<Record<number, string | undefined>>;
+  readonly errors: Readonly<Record<number, readonly string[] | undefined>>;
   readonly disabled?: boolean;
   readonly fromTemplate?: boolean;
   readonly onChange: (rule: FormRule) => void;
@@ -226,8 +226,8 @@ export function RuleActions({ id, rule, references, allowedPdfEvent, errors, dis
         </div>
         <RuleActionFields id={id} action={action} references={references} tokens={tokens} disabled={disabled} fromTemplate={fromTemplate}
           pdfError={issue ? t(`rules.issues.${issue}`) : undefined} pdfDisabledReason={pdfDisabledReason} fix={fix} onChange={set} />
-        {errors[index] && errors[index] !== (issue ? t(`rules.issues.${issue}`) : undefined)
-          ? <p role="alert" className="text-sm text-[var(--peligro)]">{errors[index]}</p> : null}
+        {(errors[index] ?? []).filter((message) => !issue || message !== t(`rules.issues.${issue}`))
+          .map((message) => <p key={message} role="alert" className="text-sm text-[var(--peligro)]">{message}</p>)}
       </div>;
     })}
     <Button type="button" variant="outline" className="self-start" disabled={disabled}

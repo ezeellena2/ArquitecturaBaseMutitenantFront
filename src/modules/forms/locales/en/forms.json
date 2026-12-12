@@ -561,6 +561,7 @@
     "limit": "You can add up to {{n}}.",
     "issues": {
       "invalidCondition": "Complete this condition.",
+      "optionUnavailable": "The option “{{name}}” is gone: choose another.",
       "actionRequired": "Choose what the rule should do.",
       "approvalOrder": "Request approval on receipt, as the last action.",
       "roleRequired": "Choose a role.",

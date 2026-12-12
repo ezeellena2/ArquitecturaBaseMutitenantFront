@@ -26,7 +26,7 @@ import type { FormRule, FormRulesResponse } from "../../api/types";
 import type { FormTemplateRule } from "../../api/templates";
 import { fetchFormRuleRevision, fetchFormRuleRevisions, formRulesQueryKey, updateFormRules } from "../../api/workflow";
 import { createFormTabs, formTabPath, type FormTabKey } from "../../lib/formTabs";
-import { pdfEvent, prepareRules, ruleEvents, ruleLimit, unavailableSuggestionOptions } from "../../lib/rules";
+import { pdfEvent, prepareRules, ruleEvents, ruleLimit, unavailableSuggestionOptions, withdrawnRuleOptions } from "../../lib/rules";
 import { canManageFormSuggestions, canReadFormRecords, canReadForms, formPdfDesignPath, formsPath, formRulesPath } from "../../registration";
 import { RuleActions } from "./RuleActions";
 import { RuleConditions } from "./RuleConditions";
@@ -41,16 +41,16 @@ interface RulesProps {
   readonly recordCount?: number | null;
 }
 
+/** Todos los mensajes del servidor de cada condición o acción de una regla, aunque lleguen en varias rutas. */
 function ruleErrorAt(error: unknown, index: number, part: "conditions" | "actions") {
-  if (!(error instanceof ApiError)) return {};
+  if (!(error instanceof ApiError)) return [];
   const root = `rules.${index}.${part}.`;
-  const entries = Object.entries(error.errors ?? {}).flatMap(([path, messages]) => {
+  return Object.entries(error.errors ?? {}).flatMap(([path, messages]) => {
     const normalized = path.replace(/\[(\d+)\]/gu, ".$1").replace(/^Rules\./u, "rules.").replace(`.${part[0].toUpperCase()}${part.slice(1)}.`, `.${part}.`);
     if (!normalized.startsWith(root)) return [];
     const item = /^(\d+)(?:\.|$)/u.exec(normalized.slice(root.length));
-    return item && messages[0] ? [[Number(item[1]), messages[0]]] : [];
+    return item ? messages.map((message) => [Number(item[1]), message] as const) : [];
   });
-  return Object.fromEntries(entries) as Record<number, string>;
 }
 
 function rulesToEdit(read: FormRulesResponse) {
@@ -125,7 +125,8 @@ export function RulesSection({ id, me, data, reload, recordCount }: RulesProps) 
   const historyTitle = t("forms:rules.historyTitle");
   const back = { to: formsPath, label: t("forms:form.backToList") };
   const rulesBack = { to: base, label: t("forms:rules.title") };
-  const prepared = prepareRules(rules, data.questions, fromTemplate ? unavailableSuggestionOptions(data) : undefined);
+  const prepared = prepareRules(rules, data.questions, fromTemplate ? unavailableSuggestionOptions(data) : undefined,
+    withdrawnRuleOptions(data.selectedOptions.questionOptions));
   function update(next: FormRule[]) {
     editor.form.setValue("rules", next, { shouldDirty: true });
     if (save.error) save.reset();
@@ -150,8 +151,17 @@ export function RulesSection({ id, me, data, reload, recordCount }: RulesProps) 
   }
   function editRule(rule: FormRule, index: number) {
     const own = attempted ? prepared.issues.filter((issue) => issue.rule === index) : [];
-    const errors = (field: "action" | "condition") => ({ ...Object.fromEntries(own.flatMap((issue) => issue[field] === undefined
-      ? [] : [[issue[field], t(`forms:rules.issues.${issue.code}`)]])), ...ruleErrorAt(save.error, index, field === "action" ? "actions" : "conditions") });
+    // Cada condición o acción junta lo que frena la pantalla y lo que respondió el servidor, sin repetir un mismo texto.
+    const errors = (field: "action" | "condition") => {
+      const found: Record<number, string[]> = {};
+      const local = own.flatMap((issue) => issue[field] === undefined ? [] : [[issue[field], t(`forms:rules.issues.${issue.code}`, { name: issue.name })] as const]);
+      for (const [position, message] of [...local, ...ruleErrorAt(save.error, index, field === "action" ? "actions" : "conditions")]) {
+        const list = found[position] ??= [];
+        if (!list.includes(message)) list.push(message);
+      }
+      return found;
+    };
+    const conditionErrors = Object.fromEntries(Object.entries(errors("condition")).map(([position, messages]) => [position, messages.join(" ")]));
     return <div className="flex min-w-0 flex-col gap-4">
       {own.filter((issue) => issue.condition === undefined && issue.action === undefined).map(({ code }) => <FormError key={code} message={t(`forms:rules.issues.${code}`)} />)}
       <FormField label={t("forms:rules.when")}><Picker value={rule.event} disabled={save.isPending}
@@ -160,7 +170,7 @@ export function RulesSection({ id, me, data, reload, recordCount }: RulesProps) 
           if (event) replaceRule(index, { ...rule, event });
         }} /></FormField>
       <RuleConditions id={id} questions={data.questions} selected={data.selectedOptions.questionOptions} conditions={rule.conditions}
-        disabled={save.isPending} errors={errors("condition")} onChange={(conditions) => replaceRule(index, { ...rule, conditions })} />
+        disabled={save.isPending} errors={conditionErrors} onChange={(conditions) => replaceRule(index, { ...rule, conditions })} />
       <RuleActions id={id} rule={rule} references={data} allowedPdfEvent={pdfEvent(rules)} errors={errors("action")} disabled={save.isPending}
         fromTemplate={fromTemplate} onChange={(next) => replaceRule(index, next)} />
     </div>;

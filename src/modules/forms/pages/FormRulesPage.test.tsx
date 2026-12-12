@@ -76,25 +76,60 @@ describe("Reglas de Formularios · E21 F2", () => {
     expect(screen.getByRole("button", { name: "Guardar reglas" })).toBeDisabled();
   });
 
-  it("marca una opción dada de baja con el texto del servidor y mantiene lo escrito", async () => {
+  it("frena en la pantalla una opción dada de baja de una regla propia, con el texto del servidor, y mantiene lo escrito", async () => {
     const edited: FormRulesResponse = { ...initial,
       questions: [{ fieldId, type: "Choice", label: "Proveedor", hasCatalogOptions: true }],
       selectedOptions: { ...initial.selectedOptions, questionOptions: [{ fieldId, id: roleId, label: "Aceros Rosario", available: false }] },
       rules: [{ event: "Received", conditions: [{ fieldId, operator: "in", values: [roleId] }],
         actions: [{ kind: "NotifySubmitter", text: "Recibimos {number}." }] }],
     };
-    setup(edited);
-    server.use(http.put(api, () => HttpResponse.json({ code: "Forms.Rules.OptionUnavailable", errors: {
-      "rules[0].conditions[0].values": ["«Aceros Rosario» ya no está disponible. Elegí otra opción."],
-    } }, { status: 400 })));
+    const writes = setup(edited);
     const { user } = mountForms(formsMember(["formrules.manage"], ["forms"]), path);
     await user.click(await screen.findByRole("button", { name: "Editar la regla 1" }));
     expect(await screen.findByText("«Aceros Rosario» ya no está disponible.")).toBeVisible();
     const message = screen.getByRole("textbox", { name: "Mensaje" });
     await user.type(message, " ¡Gracias!");
     await user.click(screen.getByRole("button", { name: "Guardar reglas" }));
-    expect(await screen.findByText("«Aceros Rosario» ya no está disponible. Elegí otra opción.")).toBeVisible();
+    expect(await screen.findByText("La opción «Aceros Rosario» ya no está: elegí otra.")).toBeVisible();
+    expect(writes).toEqual([]);
     expect(message).toHaveTextContent("¡Gracias!");
+  });
+
+  it("muestra todos los errores de una acción, no solo el último", async () => {
+    const writes = setup();
+    const { user } = mountForms(formsMember(["formrules.manage"], ["forms"]), path);
+    await user.click(await screen.findByRole("button", { name: "Agregar regla" }));
+    await user.click(screen.getByRole("button", { name: "Agregar acción" }));
+    await user.click(screen.getByRole("button", { name: /^Acción 1/u }));
+    await user.click(await screen.findByRole("option", { name: "Avisar a un rol" }));
+    await user.click(screen.getByRole("button", { name: "Guardar reglas" }));
+    expect(await screen.findByText("Elegí un rol.")).toBeVisible();
+    expect(screen.getByText("Escribí el mensaje.")).toBeVisible();
+    expect(writes).toEqual([]);
+  });
+
+  it("ante el 409 al guardar avisa que otra persona cambió las reglas, conserva lo escrito y deja traer lo nuevo", async () => {
+    const rule: FormRulesResponse["rules"][number] = { event: "Received", conditions: [], actions: [{ kind: "NotifySubmitter", text: "Recibimos." }] };
+    setup({ ...initial, rules: [rule] });
+    const newer: FormRulesResponse = { ...initial, revision: 2, rules: [{ event: "Received", conditions: [], actions: [{ kind: "BuildPdf" }] }] };
+    let saved = false;
+    server.use(
+      http.get(api, () => HttpResponse.json(saved ? newer : { ...initial, rules: [rule] })),
+      http.put(api, () => { saved = true; return HttpResponse.json({ code: "General.ConcurrencyConflict", title: "Conflicto" },
+        { status: 409, headers: { "Content-Type": "application/problem+json" } }); }),
+    );
+    const { user } = mountForms(formsMember(["formrules.manage"], ["forms"]), path);
+    await user.click(await screen.findByRole("button", { name: "Editar la regla 1" }));
+    const message = screen.getByRole("textbox", { name: "Mensaje" });
+    await user.type(message, " ¡Gracias!");
+    await user.click(screen.getByRole("button", { name: "Guardar reglas" }));
+    expect(await screen.findByText("Otra persona cambió esto mientras lo editabas.")).toBeVisible();
+    expect(message).toHaveTextContent("¡Gracias!");
+    await user.click(screen.getByRole("button", { name: "Ver lo nuevo" }));
+    await user.click(await screen.findByRole("button", { name: "Salir sin guardar" }));
+    expect(await screen.findByText("Armar el PDF")).toBeVisible();
+    expect(screen.queryByText("Otra persona cambió esto mientras lo editabas.")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Guardar reglas" })).toBeDisabled();
   });
 
   it.each([{ values: ["true"] }, { values: ["true", "false"] }])("conserva la condición Sí/No con in y $values al editar un aviso", async ({ values }) => {

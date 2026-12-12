@@ -561,6 +561,7 @@
     "limit": "Podés agregar hasta {{n}}.",
     "issues": {
       "invalidCondition": "Completá esta condición.",
+      "optionUnavailable": "La opción «{{name}}» ya no está: elegí otra.",
       "actionRequired": "Elegí qué tiene que hacer la regla.",
       "approvalOrder": "«Pedir aprobación» va al recibirla, como última acción.",
       "roleRequired": "Elegí un rol.",
