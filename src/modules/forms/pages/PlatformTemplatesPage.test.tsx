@@ -325,3 +325,39 @@ it("apaga Retirar mientras la plantilla tiene cambios sin guardar", async () => 
   await user.click(screen.getByRole("button", { name: "Más acciones" }));
   expect(await screen.findByRole("menuitem", { name: /Retirar/u })).toHaveAttribute("aria-disabled", "true");
 });
+
+it("en un borrador sin publicar dice una sola vez que no se publicó y no muestra el historial vacío", async () => {
+  server.use(http.get(path, () => HttpResponse.json(draft)));
+  const { user, container } = mountForms(operator, platformTemplatePath(id));
+  await user.click(await screen.findByRole("tab", { name: "Publicación" }));
+  expect(await screen.findByText("Todavía no se publicó.")).toBeVisible();
+  expect(screen.getAllByText("Todavía no se publicó.")).toHaveLength(1);
+  expect(await axe(container)).toHaveNoViolations();
+});
+
+it("ordena los catálogos de la plantilla desde el encabezado", async () => {
+  const catalog = (catalogRef: string, name: string, count: number) => ({ catalogRef, name, source: "Manual" as const,
+    valueType: "Text" as const, fields: [], items: Array.from({ length: count }, (_, at) => ({ code: `C${at}`, text: `Opción ${at}` })) });
+  server.use(http.get(path, () => HttpResponse.json({ ...draft, draft: { ...draft.draft, catalogs: [
+    catalog("30000000-0000-4000-8000-000000000001", "Zonas", 1),
+    catalog("30000000-0000-4000-8000-000000000002", "Artículos", 3),
+  ] } })));
+  const { user, container } = mountForms(operator, platformTemplatePath(id));
+  await user.click(await screen.findByRole("tab", { name: "Catálogos" }));
+  const names = () => screen.getAllByRole("link").map((link) => link.textContent).filter((text) => text === "Zonas" || text === "Artículos");
+  await waitFor(() => expect(names()).toEqual(["Artículos", "Zonas"]));
+  await user.click(within(screen.getByRole("columnheader", { name: /Nombre/u })).getByRole("button"));
+  expect(names()).toEqual(["Zonas", "Artículos"]);
+  await user.click(within(screen.getByRole("columnheader", { name: /Opciones/u })).getByRole("button"));
+  expect(names()).toEqual(["Artículos", "Zonas"]);
+  expect(await axe(container)).toHaveNoViolations();
+});
+
+it("explica por qué Agregar regla está apagado al llegar al tope", async () => {
+  const rules = Array.from({ length: 20 }, () => ({ event: "Received" as const, conditions: [], actions: [] }));
+  server.use(http.get(path, () => HttpResponse.json({ ...draft, draft: { ...draft.draft, rules } })));
+  mountForms(operator, platformTemplatePath(id));
+  const add = await screen.findByRole("button", { name: /Agregar regla/u });
+  expect(add).toHaveAttribute("aria-disabled", "true");
+  expect(add).toHaveAccessibleDescription("Podés agregar hasta 20.");
+});

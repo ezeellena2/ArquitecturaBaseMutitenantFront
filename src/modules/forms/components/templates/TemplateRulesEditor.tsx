@@ -59,7 +59,8 @@ export function TemplateRulesEditor({ rules, questions, catalogs, editable, onCh
           onRemove={() => { onChange(rules.filter((_, at) => at !== index)); setOpen(null); }} /> : null}
       </div>;
     })}
-    {editable ? <Button type="button" size="sm" variant="outline" className="self-start" disabled={rules.length >= ruleLimit}
+    {editable ? <Button type="button" size="sm" variant="outline" className="self-start" 
+      disabledReason={rules.length >= ruleLimit ? t("forms:rules.limit", { n: format.formatInteger(ruleLimit) }) : undefined}
       onClick={() => { onChange([...rules, { event: "Received", conditions: [], actions: [] }]); setOpen(rules.length); }}>{t("rules.add")}</Button> : null}
   </>;
 }

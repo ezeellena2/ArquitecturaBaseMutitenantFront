@@ -51,7 +51,8 @@ export function TemplatePublication({ template }: { readonly template: PlatformT
         ] : []),
       ]} />
     </Section>
-    <Section title={t("formsLibrary:version")}>
+    {/* Sin ninguna publicación el historial estaría vacío y repetiría «Todavía no se publicó.» de arriba. */}
+    {lastPublishedAt ? <Section title={t("formsLibrary:version")}>
       <DataTable columns={columns} rows={history.items} rowKey={(item) => String(item.number)}
         mobileRow={(row) => <ListCard title={t("formsLibrary:versionNumber", { number: format.formatInteger(row.number) })} fields={[
           { label: t("formsLibrary:publicationDate"), value: <DateText value={row.publishedAtUtc} kind="dateTime" /> },
@@ -61,7 +62,7 @@ export function TemplatePublication({ template }: { readonly template: PlatformT
         isLoading={history.isPending} isFetching={history.isFetching} emptyTitle={t("formsLibrary:noPublication")}
         error={history.error ? apiErrorMessage(history.error, t) : undefined} failure={history.error} onRetry={() => void history.refetch()} />
       <LoadMore hasMore={history.hasNextPage} isLoading={history.isFetchingNextPage} onLoadMore={() => void history.fetchNextPage()} />
-    </Section>
+    </Section> : null}
   </div>;
 }
 

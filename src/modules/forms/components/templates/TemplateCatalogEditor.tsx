@@ -54,12 +54,12 @@ export function TemplateCatalogTable({ templateId, catalogs, questions, editable
     if (other) return t("catalogUsedByCatalog", { name: other.name });
   };
   const columns: Column<FormTemplateCatalog>[] = [
-    { type: "custom", id: "name", header: t("name"), sortValue: (catalog) => catalog.name, mobile: "primary",
+    { type: "custom", id: "name", header: t("name"), sortable: true, sortValue: (catalog) => catalog.name, mobile: "primary",
       cell: (catalog) => <Link className="font-semibold text-[var(--marca-tx)] hover:underline"
         to={platformTemplateCatalogPath(templateId, catalog.catalogRef)}>{catalog.name || t("editCatalog")}</Link> },
-    { type: "text", id: "source", header: t("catalogOrigin"), value: (catalog) => format.formatEnum("FormCatalogSource", catalog.source) },
-    { type: "text", id: "question", header: t("usedQuestion"), value: used },
-    { type: "integer", id: "options", header: t("catalogOptions"), value: optionsCount },
+    { type: "text", id: "source", header: t("catalogOrigin"), sortable: true, value: (catalog) => format.formatEnum("FormCatalogSource", catalog.source) },
+    { type: "text", id: "question", header: t("usedQuestion"), sortable: true, value: used },
+    { type: "integer", id: "options", header: t("catalogOptions"), sortable: true, value: optionsCount },
     ...(editable ? [{ type: "actions", id: "actions", header: t("actions"), cell: (catalog) =>
       <RowActions label={t("catalogActions", { name: catalog.name })} title={catalog.name} actions={[{
         label: t("removeCatalog"), accessibleName: t("removeCatalog"), icon: TrashIcon, destructive: true, disabledReason: removeReason(catalog),
@@ -79,7 +79,9 @@ export function TemplateCatalogTable({ templateId, catalogs, questions, editable
   return <Section title={t("catalogsOfTemplate")}>
     <SectionFields className="flex flex-col gap-3">
       {editable ? <Button type="button" variant="outline" className="self-start" onClick={onAdd}
-        disabled={catalogs.length >= validationConstraints.FormTemplateDraft.catalogs.maxItems}>{t("addCatalog")}</Button> : null}
+
+        disabledReason={catalogs.length >= validationConstraints.FormTemplateDraft.catalogs.maxItems
+          ? t("catalogLimit", { n: format.formatInteger(validationConstraints.FormTemplateDraft.catalogs.maxItems) }) : undefined}>{t("addCatalog")}</Button> : null}
       <DataTable rows={rows} columns={columns} rowKey={(catalog) => catalog.catalogRef} emptyTitle={t("noCatalogs")}
         sort={sort} onSortChange={setSort} />
     </SectionFields>

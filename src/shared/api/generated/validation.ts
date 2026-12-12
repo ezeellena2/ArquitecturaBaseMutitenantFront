@@ -5951,7 +5951,8 @@ export const schemaEnums = {
   "FormTemplateChangeTarget": [
     "question",
     "catalog",
-    "rule"
+    "rule",
+    "setting"
   ],
   "FormTemplateFilterMode": [
     "answer"

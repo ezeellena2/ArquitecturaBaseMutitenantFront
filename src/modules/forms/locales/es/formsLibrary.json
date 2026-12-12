@@ -117,6 +117,7 @@
   "catalogOrigin": "Origen",
   "usedQuestion": "Pregunta",
   "noCatalogs": "No hay catálogos en esta plantilla.",
+  "catalogLimit": "Podés agregar hasta {{n}} catálogos.",
   "addCatalog": "Agregar catálogo",
   "editCatalog": "Editar catálogo",
   "catalogCode": "Código",

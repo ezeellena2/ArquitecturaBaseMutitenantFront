@@ -56621,7 +56621,7 @@ export interface components {
         /** @enum {string} */
         FormTemplateChangeKind: "added" | "changed" | "removed";
         /** @enum {string} */
-        FormTemplateChangeTarget: "question" | "catalog" | "rule";
+        FormTemplateChangeTarget: "question" | "catalog" | "rule" | "setting";
         FormTemplateDetailResponse: {
             /** Format: uuid */
             id: string;

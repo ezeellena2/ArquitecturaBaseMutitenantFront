@@ -117,6 +117,7 @@
   "catalogOrigin": "Source",
   "usedQuestion": "Question",
   "noCatalogs": "This template has no catalogs.",
+  "catalogLimit": "You can add up to {{n}} catalogs.",
   "addCatalog": "Add catalog",
   "editCatalog": "Edit catalog",
   "catalogCode": "Code",
