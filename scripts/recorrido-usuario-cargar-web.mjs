@@ -9,7 +9,7 @@ import { order, orderQuestions, products } from "./recorrido-usuario-condiciones
 import { act, apiResponse, catalogsApi, enableModule, ensureDisplayName, formsModuleName, pick, sessionOf } from "./recorrido-usuario-forms.mjs";
 import {
   conversationOf, customerWrites, fieldName, formDetail, formsApi, formsRoute, openChat, openForm,
-  publishForm, questionsByLabel, recordNumber, signOutOwnerFromHome, takeChat,
+  openForms, publishForm, questionsByLabel, recordNumber, signOutOwnerFromHome, takeChat,
 } from "./recorrido-usuario-formularios.mjs";
 import { expectRows, recordsRoute } from "./recorrido-usuario-respuestas.mjs";
 import { plainTextBody } from "./test-e2e-real-mail.mjs";
@@ -23,10 +23,11 @@ export const photoName = "pedido.png";
 export const reference = "Entrega en el depósito";
 const submitLabel = "Enviar pedido";
 const dependentName = "Pedido por zona";
-const photo = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jh5kAAAAASUVORK5CYII=", "base64");
+const photo = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAIAAAB7QOjdAAAAD0lEQVR4nGN4YKDwwEABAAnXAmHOtsFRAAAAAElFTkSuQmCC", "base64");
 const visible = (locator) => locator.filter({ visible: true }).first();
 const button = (scope, name) => visible(scope.getByRole("button", { name, exact: typeof name === "string" }));
 const heading = (scope, name) => visible(scope.getByRole("heading", { name, exact: true }));
+const receiptHeading = (scope, receipt) => visible(scope.getByRole("heading", { name: receipt.displayNumber, exact: true, level: 1 }));
 const textbox = (scope, label) => visible(scope.getByRole("textbox", { name: fieldName(label) }));
 const entryPath = (form) => `${formsApi}/${form.id}/entry`;
 const writePath = (form) => `${formsApi}/${form.id}/records`;
@@ -69,7 +70,7 @@ async function createCatalog(page, name, rows, field) {
   const { catalog } = created;
   const listed = await cargarWebApi(page, `${catalogsApi}/${catalog.id}/items`);
   const options = Object.fromEntries(listed.items.map((item) => [item.code, item.id]));
-  const fieldId = field ? catalog.fields.find(({ fieldName: label }) => label === field.name)?.id : undefined;
+  const fieldId = field ? catalog.fields.find(({ name }) => name === field.name)?.id : undefined;
   if (field) {
     assert.ok(fieldId);
     await cargarWebApi(page, `${catalogsApi}/${catalog.id}`, { method: "PUT", body: {
@@ -129,7 +130,11 @@ async function acceptInvitation(ctx, context) {
 
 async function loadFromList(page, base, form) {
   await page.goto(new URL(formsRoute, base).href);
-  await (await rowMenuItem(page, form.name, "Cargar")).click();
+  const direct = page.getByRole("link", { name: `Cargar ${form.name}`, exact: true });
+  const actions = page.getByRole("button", { name: `Acciones de ${form.name}`, exact: true });
+  await visible(direct.or(actions)).waitFor();
+  if (await direct.isVisible()) await direct.click();
+  else await (await rowMenuItem(page, form.name, "Cargar")).click();
   await heading(page, "Nueva respuesta").waitFor();
 }
 
@@ -139,9 +144,12 @@ async function submit(page, form, label = submitLabel, { status = 201 } = {}) {
 
 async function fillOrder(page, phone) {
   const amount = textbox(page, order.amount);
-  await pickerButton(page, order.gate).waitFor();
+  const pickerControls = page.locator('button[aria-haspopup][aria-expanded]');
+  const sale = pickerButton(page, order.gate).and(pickerControls);
+  await sale.waitFor();
   assert.equal(await amount.count(), 0);
-  await pick(page, page, order.gate, "Sí");
+  await sale.click();
+  await page.getByRole("option", { name: "Sí", exact: true }).click();
   await amount.fill("5,25");
   await textbox(page, order.remarks).fill(reference);
   await button(page, "Agregar ítem").click();
@@ -150,7 +158,7 @@ async function fillOrder(page, phone) {
   for (const [offset, item] of products.slice(0, 2).entries()) {
     const index = offset + 1;
     const fieldOffset = phone ? offset : 0;
-    await page.getByRole("button", { name: product(index) }).filter({ visible: true }).nth(fieldOffset).click();
+    await page.getByRole("button", { name: product(index) }).and(pickerControls).filter({ visible: true }).nth(fieldOffset).click();
     await page.getByRole("option", { name: new RegExp(`^${item.name}`, "u") }).first().click();
     await page.getByRole("textbox", { name: quantity(index) }).filter({ visible: true }).nth(fieldOffset).fill(item.quantity);
   }
@@ -172,8 +180,10 @@ async function submitAfterCut(page, form) {
     if (route.request().method() !== "POST") return route.fallback();
     try {
       const response = await route.fetch({ maxRetries: 0 });
-      assert.equal(response.status(), 201);
-      const original = await response.json();
+      const original = await response.json().catch(() => null);
+      const fields = Object.keys(original?.errors ?? {}).join(", ");
+      assert.equal(response.status(), 201, `Enviar carga respondió ${response.status()} ${original?.code ?? ""} ${fields}`.trim());
+      assert.ok(original?.recordId, "El recibo de la carga debe tener la identidad de la respuesta.");
       assert.ok(route.request().headers()["idempotency-key"]);
       await route.abort("connectionreset");
       finish({ original, key: route.request().headers()["idempotency-key"] });
@@ -222,18 +232,20 @@ async function proveDependentList(page, base, form) {
   await pick(page, page, "Zona", "Sur");
   assert.doesNotMatch(await pickerButton(page, "Proveedor").ariaSnapshot(), /Aceros Rosario/u);
   await pick(page, page, "Proveedor", "Aceros del Sur");
-  await submit(page, form, "Enviar selección");
-  await heading(page, "Enviada").waitFor();
+  const receipt = await (await submit(page, form, "Enviar selección")).json();
+  await receiptHeading(page, receipt).waitFor();
 }
 
 async function seedDependent(page, tag) {
   const zones = await createCatalog(page, `Zonas ${tag}`, [{ code: "N", name: "Norte" }, { code: "S", name: "Sur" }]);
   const suppliers = await createCatalog(page, `Proveedores ${tag}`, [
     { code: "PN", name: "Aceros Rosario", value: zones.options.N },
+    { code: "PN2", name: "Corralón del Norte", value: zones.options.N },
     { code: "PS", name: "Aceros del Sur", value: zones.options.S },
+    { code: "PS2", name: "Corralón del Sur", value: zones.options.S },
   ], { localId: "zona", name: "Zona", type: "Catalog", sourceCatalogId: zones.catalogId, role: "Filter", required: false, unique: false });
   const zoneId = randomUUID();
-  return createForm(page, { name: `${dependentName} ${tag}`, prefix: "Z" + tag, audience: "Employees", submitLabel: "Enviar selección", questions: [
+  return createForm(page, { name: `${dependentName} ${tag}`, prefix: "Z" + tag, audience: "Both", submitLabel: "Enviar selección", questions: [
     { label: "Zona", type: "Choice", required: true, catalogId: zones.catalogId, clientFieldId: zoneId },
     { label: "Proveedor", type: "Choice", required: true, catalogId: suppliers.catalogId,
       recipientFilters: [{ fieldId: suppliers.fieldId, mode: "answer", sourceFieldId: zoneId }] },
@@ -271,7 +283,7 @@ export function cargarWebSteps(ctx, { customer = cargarWebPhones[ctx.width], sce
       await button(page, "Usar mi ubicación").click();
       await visible(page.getByRole("link", { name: "Ver en el mapa", exact: true })).waitFor();
       state.withoutNumber = await (await submit(page, locationForm, "Enviar visita")).json();
-      await heading(page, "Enviada").waitFor();
+      await receiptHeading(page, state.withoutNumber).waitFor();
     }
     await enableModule(platformPage, base, tenantId, "WhatsApp", "Usar el destinatario sintético.", ctx.operator);
     state.org = await env.whatsapp.begin(scenario, customer);
@@ -285,7 +297,7 @@ export function cargarWebSteps(ctx, { customer = cargarWebPhones[ctx.width], sce
       { localId: "price", name: "Precio", type: "DecimalNumber", required: false, unique: false });
     state.form = await createForm(page, { name: `${order.name} ${tag}`, prefix: "P" + tag, audience: "Both", submitLabel, questions: [
       ...orderQuestions({ catalogId: catalog.catalogId, priceId: catalog.fieldId, minimum: 1, maximum: 2 }),
-      { label: photoLabel, type: "Photo", photoSource: "CameraOrGallery", minFiles: 0, maxFiles: 1 },
+      { label: photoLabel, type: "Photo", required: false, photoSource: "CameraOrGallery", minFiles: 0, maxFiles: 1 },
     ] });
     await openForm(page, base, state.form);
     await publishForm(page, state.form, 1);
@@ -313,6 +325,7 @@ export function cargarWebSteps(ctx, { customer = cargarWebPhones[ctx.width], sce
       await openChat(page, base, state.conversationId);
       await takeChat(page, state.conversationId, { phone });
       if (phone) {
+        await openChat(page, base, state.conversationId);
         await button(page, /^Acciones de /u).click();
         await page.getByRole("menuitem", { name: "Enviar formulario", exact: true }).click();
       } else await button(page, "Enviar formulario").click();
@@ -321,11 +334,12 @@ export function cargarWebSteps(ctx, { customer = cargarWebPhones[ctx.width], sce
       const disabled = page.getByRole("option", { name: new RegExp(`${dependentName} `, "u") });
       await disabled.waitFor();
       assert.equal(await disabled.getAttribute("aria-disabled"), "true");
-      await disabled.getByText("Se completa solo en la app.", { exact: true }).waitFor();
+      await disabled.hover();
+      await visible(page.getByText("Se completa solo en la app.", { exact: true })).waitFor();
       return "Lo bloqueó la publicación de WhatsApp, salió al instante en la app y sigue visible como opción apagada en el chat.";
     },
     formularios: async () => {
-      await page.goto(new URL(formsRoute, base).href);
+      await openForms(page, base);
       memberContext = await page.context().browser().newContext({ ignoreHTTPSErrors: true, locale: "es-AR", viewport: page.viewportSize() });
       state.member = await acceptInvitation(ctx, memberContext);
       state.visible = state.member;
@@ -371,8 +385,8 @@ export function cargarWebSteps(ctx, { customer = cargarWebPhones[ctx.width], sce
     },
     enviada: async () => {
       const receipt = state.receipt;
+      await receiptHeading(state.member, receipt).waitFor();
       await heading(state.member, "Enviada").waitFor();
-      await visible(state.member.getByText(new RegExp(receipt.displayNumber, "u"))).waitFor();
       assert.equal(await textbox(state.member, order.remarks).inputValue(), reference);
       for (const text of [products[0].name, products[1].name]) {
         await visible(state.member.getByText(text, { exact: true })).waitFor();
@@ -422,7 +436,7 @@ export function cargarWebSteps(ctx, { customer = cargarWebPhones[ctx.width], sce
       await visible(member.getByText(/80,00/u)).waitFor();
       state.second = await (await submit(member, form, label)).json();
       assert.equal(state.second.displayNumber, recordNumber(form.prefix, 3));
-      await heading(member, "Enviada").waitFor();
+      await receiptHeading(member, state.second).waitFor();
       return "La versión anterior no consumió un número. Pasar a la versión 2 conservó los ítems y el total.";
     },
     ubicacion: async () => {
@@ -435,7 +449,7 @@ export function cargarWebSteps(ctx, { customer = cargarWebPhones[ctx.width], sce
       await link.waitFor();
       assert.match(await link.getAttribute("href"), /-34\.60372/u);
       state.locationReceipt = await (await submit(member, locationForm, "Enviar visita")).json();
-      await heading(member, "Enviada").waitFor();
+      await receiptHeading(member, state.locationReceipt).waitFor();
       const detail = await readOwnDetail(member, locationForm, state.locationReceipt.recordId);
       const fieldId = questionsByLabel(locationForm)[positionLabel].fieldId;
       const location = detail.values[fieldId];
