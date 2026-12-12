@@ -70,7 +70,7 @@ export async function send(owner, form) {
   }, { formId: form.id, versionId: form.activeVersion.id, fieldId: form.questions[0].fieldId, value: observation, key: randomUUID() });
 }
 
-export async function decide(approver, form, receipt, decision) {
+export async function decide(approver, form, receipt, decision, openTask) {
   const path = `${formsApi}/${form.id}`;
   const task = await waitFor("La regla no creó la tarea de aprobación.", async () => {
     const queue = await cargarWebApi(approver, `${path}/approvals`);
@@ -81,7 +81,10 @@ export async function decide(approver, form, receipt, decision) {
   assert.equal((await assistantApi(approver, { route: record })).status, 403);
   const location = new URL(recordsRoute(form.id), baseUrl);
   location.search = new URLSearchParams({ vista: "por-aprobar", respuesta: task.taskId }).toString();
-  await approver.goto(location.href);
+  if (openTask) await openTask(location);
+  else await approver.goto(location.href);
+  await approver.waitForURL((url) => url.origin === location.origin && url.pathname === location.pathname
+    && url.searchParams.get("vista") === "por-aprobar" && url.searchParams.get("respuesta") === task.taskId);
   const panel = visible(approver.getByRole("dialog", { name: new RegExp(receipt.displayNumber, "u") }));
   await panel.waitFor();
   assert.equal(await panel.getByText(observation, { exact: true }).count(), 0);
@@ -99,6 +102,13 @@ export async function decide(approver, form, receipt, decision) {
     () => button(confirmation, decision).click(), { status: 200 });
   assert.equal((await outcome.json()).state, approving ? "Approved" : "Rejected");
   return record;
+}
+
+export function waitForPendingApproval(owner, recordPath) {
+  return waitFor("La respuesta corregida no volvió a la cola de aprobación.", async () => {
+    const detail = await cargarWebApi(owner, recordPath);
+    return detail.state === "PendingApproval" ? detail : null;
+  });
 }
 
 export async function verifyPdf(owner, approver, path) {

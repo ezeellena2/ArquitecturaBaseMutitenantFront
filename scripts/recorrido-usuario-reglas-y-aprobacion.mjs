@@ -5,7 +5,7 @@ import { cargarWebApi } from "./recorrido-usuario-cargar-web.mjs";
 import { formsApi, signOutOwnerFromHome } from "./recorrido-usuario-formularios.mjs";
 import { act, apiResponse, enableModule, formsModuleName, pick, sessionOf } from "./recorrido-usuario-forms.mjs";
 import { recordsRoute } from "./recorrido-usuario-respuestas.mjs";
-import { acceptInvitation, decide, makeForm, send, verifyPdf } from "./test-e2e-real-reglas-y-aprobacion.mjs";
+import { acceptInvitation, decide, makeForm, send, verifyPdf, waitForPendingApproval } from "./test-e2e-real-reglas-y-aprobacion.mjs";
 
 const visible = (locator) => locator.filter({ visible: true }).first();
 const button = (scope, name) => visible(scope.getByRole("button", { name, exact: typeof name === "string" }));
@@ -107,12 +107,17 @@ export async function runReglasYAprobacionJourney(ctx) {
     async () => {
       target = approver;
       approved = await send(page, form);
-      await approver.goto(new URL("/org", base).href);
-      await visible(approver.getByRole(width === 390 ? "link" : "button", { name: /^Avisos(?::|$)/u })).click();
-      await visible(approver.getByRole("link", { name: /respuestas? por aprobar en Visita con aprobación/u })).click();
-      await approver.waitForURL((url) => url.pathname === recordsRoute(form.id) && url.searchParams.get("vista") === "por-aprobar"
-        && url.searchParams.has("respuesta"));
-      const approvedPath = await decide(approver, form, approved, "Aprobar");
+      const approvedPath = await decide(approver, form, approved, "Aprobar", async (location) => {
+        await approver.goto(new URL("/org", base).href);
+        await visible(approver.getByRole(width === 390 ? "link" : "button", { name: /^Avisos(?::|$)/u })).click();
+        const notice = visible(approver.getByRole("link", { name: /respuestas? por aprobar en Visita con aprobación/u }));
+        const href = new URL(await notice.getAttribute("href") ?? "", base);
+        assert.equal(href.origin, location.origin);
+        assert.equal(href.pathname, location.pathname);
+        assert.equal(href.searchParams.get("vista"), "por-aprobar");
+        assert.equal(href.searchParams.get("respuesta"), location.searchParams.get("respuesta"));
+        await notice.click();
+      });
       await verifyPdf(page, approver, approvedPath);
       target = page;
       await page.goto(full(approved.recordId));
@@ -143,8 +148,7 @@ export async function runReglasYAprobacionJourney(ctx) {
       assert.equal(corrected.displayNumber, approved.displayNumber);
       assert.notEqual(corrected.recordId, approved.recordId);
       await page.waitForURL((url) => url.pathname.endsWith(`/${corrected.recordId}/completa`));
-      const detail = await read(`${api()}/records/${corrected.recordId}`);
-      assert.equal(detail.state, "PendingApproval");
+      const detail = await waitForPendingApproval(page, `${api()}/records/${corrected.recordId}`);
       assert.equal(detail.correctionReason, reason);
       assert.equal(detail.previousRevisionId, approved.recordId);
       return `${corrected.displayNumber} mantiene el número. La revisión anterior conserva su contenido.`;
