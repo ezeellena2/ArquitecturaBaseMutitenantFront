@@ -49,14 +49,18 @@ export interface SendFormEntryInput {
   readonly files: readonly { fieldId: string; file: File }[];
 }
 
-export function sendFormEntry(
-  { formId, versionId, answers, files }: SendFormEntryInput, key: string, signal?: AbortSignal, onUploadProgress?: UploadProgress,
-): Promise<FormEntrySubmitted> {
+export function formEntryData({ versionId, answers, files }: SendFormEntryInput): FormData {
   const form = new FormData();
   form.append("versionId", versionId);
   form.append("answers", JSON.stringify(answers));
   for (const { fieldId, file } of files) form.append(`file.${fieldId}`, file);
-  return api.postForm(formRecordsPath(formId), form, { headers: { "Idempotency-Key": key }, signal, onUploadProgress });
+  return form;
+}
+
+export function sendFormEntry(
+  input: SendFormEntryInput, key: string, signal?: AbortSignal, onUploadProgress?: UploadProgress,
+): Promise<FormEntrySubmitted> {
+  return api.postForm(formRecordsPath(input.formId), formEntryData(input), { headers: { "Idempotency-Key": key }, signal, onUploadProgress });
 }
 
 type AnswerValue = Extract<FormEntryAnswer, { value: unknown }>["value"];
