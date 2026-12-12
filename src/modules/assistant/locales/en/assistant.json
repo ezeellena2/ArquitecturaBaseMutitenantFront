@@ -495,6 +495,17 @@
       "subject": "That person's account was closed."
     },
     "actions": {
+      "formrecords": {
+        "void": {
+          "name": "Void response",
+          "open": "Review and void",
+          "applied": "Response voided",
+          "target": "Response",
+          "noPermission": "You no longer have permission to view and void this response.",
+          "noTarget": "This response can no longer be voided.",
+          "fields": { "formId": "Form", "reason": "Reason" }
+        }
+      },
       "formpersondata": {
         "create": {
           "name": "New people data item",

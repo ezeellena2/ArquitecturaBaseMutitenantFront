@@ -102,6 +102,20 @@ beforeEach(() => {
 });
 
 describe("Dar de baja (FRM-Dar-De-Baja, 213)", () => {
+  it("mantiene las aprobaciones pendientes y los PDF al dar de baja la carga en App", async () => {
+    const workflow = { hasWorkflow: true, pendingApprovals: 3 };
+    server.use(http.get("/api/organization/forms/f-visita/lifecycle", () =>
+      HttpResponse.json(lifecycle({ ...workflow, recordCount: 24, hasFiles: true, loadsInApp: true }))));
+    const { user } = mountForms(formDesigner, listPath);
+    await openFromMenu(user, "Visita a cliente", "Dar de baja");
+    const dialog = await screen.findByRole("dialog", { name: "Dar de baja «Visita a cliente»" });
+    const kept = await within(dialog).findByRole("region", { name: "Se conserva" });
+    expect(within(dialog).getByText("No se carga más")).toBeVisible();
+    expect(within(kept).getByText("24, con sus fotos, documentos, PDF y aprobaciones")).toBeVisible();
+    expect(within(kept).getByText("Aprobaciones pendientes")).toBeVisible();
+    expect(within(kept).getByText("3, se pueden seguir aprobando o rechazando")).toBeVisible();
+  });
+
   it("consulta con el esqueleto, dice «Deja de pasar» y «Se conserva» con los envíos abiertos y su vencimiento, con el foco en «Cancelar», y pasa axe", async () => {
     const read = gate();
     server.use(http.get("/api/organization/forms/f-visita/lifecycle", async () => {

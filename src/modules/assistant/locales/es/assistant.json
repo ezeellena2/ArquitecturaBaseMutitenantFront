@@ -495,6 +495,17 @@
       "subject": "La cuenta de esa persona se dio de baja."
     },
     "actions": {
+      "formrecords": {
+        "void": {
+          "name": "Anulación de respuesta",
+          "open": "Revisar y anular",
+          "applied": "Respuesta anulada",
+          "target": "Respuesta",
+          "noPermission": "Ya no tenés permiso para ver y anular esta respuesta.",
+          "noTarget": "La respuesta ya no está disponible para anular.",
+          "fields": { "formId": "Formulario", "reason": "Motivo" }
+        }
+      },
       "formpersondata": {
         "create": {
           "name": "Dato de las personas nuevo",

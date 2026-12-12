@@ -17,7 +17,9 @@ export interface AssistantLinkContext {
  * Cada enlace con su acceso, su permiso y su pantalla; `module`, si la pantalla la presta un módulo (puede estar apagado), y
  * `label`, el texto cuando `links.<routeKey>` ya agrupa los de sus pantallas hijas (`business.forms`).
  */
-const routes: Record<AssistantRouteKey, { access: AssistantScope["access"]; path: string; permission?: string; id?: keyof AssistantLinkResponse["parameters"]; module?: true; label?: string }> = {
+// La ficha de una respuesta requiere dos ids. Su adaptador toma ambos de la propuesta sellada.
+type RoutableRouteKey = Exclude<AssistantRouteKey, "business.forms.records">;
+const routes: Record<RoutableRouteKey, { access: AssistantScope["access"]; path: string; permission?: string; id?: keyof AssistantLinkResponse["parameters"]; module?: true; label?: string }> = {
   "business.users": { access: "business", path: "/org/usuarios", permission: "users.read", id: "userId" },
   "business.roles": { access: "business", path: "/org/roles", permission: "roles.read", id: "roleId" },
   "business.companies": { access: "business", path: "/org/empresas", permission: "companies.read", id: "companyId" },
@@ -35,18 +37,19 @@ const routes: Record<AssistantRouteKey, { access: AssistantScope["access"]; path
   "personal.account": { access: "consumer", path: "/cuenta" },
   "personal.organizations": { access: "consumer", path: "/" },
 };
+const isRoutable = (key: AssistantRouteKey): key is RoutableRouteKey => Object.hasOwn(routes, key);
 /**
  * La pantalla de un enlace que presta un módulo, o `null` si es del núcleo: quien abre el hilo comprueba que la ruta esté
  * registrada y permitida (el módulo instalado y prendido para la organización, accesos-y-permisos), no solo el permiso.
  */
 export function moduleLinkPath(routeKey: AssistantRouteKey): string | null {
-  return Object.hasOwn(routes, routeKey) && routes[routeKey].module ? routes[routeKey].path : null;
+  return isRoutable(routeKey) && routes[routeKey].module ? routes[routeKey].path : null;
 }
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export function resolveAssistantLink(link: AssistantLinkResponse, context: AssistantLinkContext): { to?: string; organizationId?: string; organizationName?: string; labelKey: string } | null {
-  if (!Object.hasOwn(routes, link.routeKey)) return null;
+  if (!isRoutable(link.routeKey)) return null;
   const route = routes[link.routeKey];
   if (route.access !== context.scope.access || route.permission && !context.hasPermission(route.permission)) return null;
   if (link.routeKey === "personal.organizations") {

@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { MemoryRouter } from "react-router";
@@ -58,6 +58,34 @@ function mountThread(messages: readonly WhatsAppChatMessageResponse[], perspecti
 
 describe("MessageThread (multimedia con y sin texto adjunto)", () => {
   afterEach(() => { vi.restoreAllMocks(); resetHttpClient(); });
+
+  it("distingue el aviso de una regla, el de la app y una respuesta habitual del bot", async () => {
+    const form = { kind: "Rule", formName: "Visita a cliente" } as const;
+    const stalled = { kind: "Stalled", formName: "Pedido de materiales" } as const;
+    const rule = { ...mediaMessage({ id: "rule", kind: "Text", direction: "Outbound", status: "Read", text: "Recibimos VIS-000126." }), formNotice: form };
+    const app = { ...mediaMessage({ id: "stalled", kind: "Text", direction: "Outbound", status: "Delivered", text: "Tu respuesta quedó frenada." }), formNotice: stalled };
+    const ordinary = mediaMessage({ id: "bot", kind: "Text", direction: "Outbound", status: "Sent", text: "Recibimos VIS-000126." });
+    const { container } = mountThread([rule, app, ordinary]);
+
+    const ruleCard = await screen.findByRole("group", { name: "Acción del formulario" });
+    expect(within(ruleCard).getByText("Aviso automático")).toBeVisible();
+    expect(within(ruleCard).getByText("Visita a cliente")).toBeVisible();
+    const appCard = screen.getByRole("group", { name: "Aviso de la app" });
+    expect(within(appCard).getByText("Regla frenada")).toBeVisible();
+    expect(within(appCard).getByText("Pedido de materiales")).toBeVisible();
+    expect(screen.getByText("Automático · 10:39 · Leído")).toBeVisible();
+    expect(screen.getByText("Respuesta automática · 10:39")).toBeVisible();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("mantiene el texto y el remitente en Mensajes de la persona", async () => {
+    const rule = { ...mediaMessage({ id: "rule", kind: "Text", direction: "Outbound", status: "Sent", text: "Recibimos VIS-000126." }),
+      formNotice: { kind: "Rule", formName: "Visita a cliente" } as const };
+    mountThread([rule], { kind: "person", organizationName: "Grupo Delta" });
+    expect(await screen.findByText("Recibimos VIS-000126.")).toBeVisible();
+    expect(screen.getByText("Grupo Delta · 10:39")).toBeVisible();
+    expect(screen.queryByRole("group", { name: "Acción del formulario" })).not.toBeInTheDocument();
+  });
 
   it("carga el audio en privado al pedir reproducir y libera su URL al desmontar", async () => {
     const load = vi.fn((_request: Request) =>

@@ -1070,6 +1070,10 @@ export const validationConstraints = {
     "recordCount": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    },
+    "pendingApprovals": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "FormLogicCondition": {
@@ -4266,7 +4270,8 @@ export const schemaEnumValues = {
       "catalogValues",
       "chain",
       "unansweredConditional",
-      "file"
+      "file",
+      "email"
     ]
   },
   "FormRecordConditionHttpInput": {
@@ -4521,7 +4526,8 @@ export const schemaEnums = {
     "business.forms.catalogs",
     "business.forms.persondata",
     "business.forms",
-    "business.forms.settings"
+    "business.forms.settings",
+    "business.forms.records"
   ],
   "AssistantToolState": [
     "running",
@@ -5092,6 +5098,10 @@ export const schemaEnums = {
     "Saved",
     "NotSaved",
     "Unrecognized"
+  ],
+  "WhatsAppFormNoticeKind": [
+    "Rule",
+    "Stalled"
   ],
   "WhatsAppFormRecordAfterKind": [
     "Corrected",

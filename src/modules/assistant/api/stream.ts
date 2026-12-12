@@ -1,6 +1,6 @@
 import { SseFrames } from "@/shared/api/sse";
 import { assistantAttachmentTypes } from "../lib/assistantFiles";
-import { validationConstraints } from "@/shared/api/generated/validation";
+import { schemaEnums, validationConstraints } from "@/shared/api/generated/validation";
 import { z } from "zod";
 import type { AssistantAttachmentSummaryResponse, AssistantDeltaEventResponse, AssistantErrorEventResponse, AssistantLinkResponse, AssistantMessageProposalResponse, AssistantMessageResponse, AssistantStartEventResponse, AssistantStreamHttpResponse, AssistantTitleEventResponse, AssistantToolEventResponse, AssistantTurnResultResponse, AssistantTurnUsageResponse } from "@/modules/assistant/api/types";
 
@@ -22,9 +22,7 @@ const attachment: z.ZodType<AssistantAttachmentSummaryResponse> = z.object({
   id: z.string(), fileName: z.string(), mediaType: z.enum(assistantAttachmentTypes), byteLength: integer, version,
 });
 const link: z.ZodType<AssistantLinkResponse> = z.object({
-  routeKey: z.enum(["business.users", "business.roles", "business.companies", "business.audit", "business.home", "business.forms.catalogs",
-    "business.forms.persondata", "platform.organizations", "platform.accounts", "platform.recoveries", "platform.audit", "platform.assistant.usage",
-    "personal.account", "personal.organizations", "business.forms", "business.forms.settings"]),
+  routeKey: z.enum(schemaEnums.AssistantRouteKey),
   parameters: z.object({ userId: z.string().nullish(), roleId: z.string().nullish(), companyId: z.string().nullish(),
     tenantId: z.string().nullish(), recoveryId: z.string().nullish() }),
   query: z.object({ status: z.enum(["Active", "Pending", "Expired"]).nullish(), page: integer.nullish(), pageSize: integer.nullish(), search: z.string().nullish() }),

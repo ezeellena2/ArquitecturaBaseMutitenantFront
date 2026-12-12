@@ -7,6 +7,7 @@ import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { validationConstraints } from "@/shared/api/generated/validation";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { useRetryAfterOf } from "@/shared/api/useRetryAfterCountdown";
+import { AssistantProposalMark, useAssistantProposal, useAssistantProposalConfirmation } from "@/shared/assistant-actions";
 import { Button } from "@/shared/ui/button";
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
 import { FormError } from "@/shared/ui/FormError";
@@ -18,6 +19,7 @@ import type { FormRecordScope } from "../../api/records";
 import type { FormRecordDetailResponse, FormRecordVoidRequest } from "../../api/types";
 import { voidFormRecord } from "../../api/workflow";
 import { refreshRecordWorkflow } from "../../hooks/useRecordWorkflow";
+import { proposedVoidFields, recordVoidAction } from "../../lib/recordVoidProposal";
 
 interface Props {
   formId: string;
@@ -26,11 +28,12 @@ interface Props {
   returnFocusTo?: HTMLElement | null;
   initialReason?: string;
   titleAside?: ReactNode;
+  formName?: string;
   onClose: () => void;
   onVoided: () => void;
 }
 
-export function VoidDialog({ formId, detail, scope, returnFocusTo, initialReason = "", titleAside, onClose, onVoided }: Props) {
+export function VoidDialog({ formId, detail, scope, returnFocusTo, initialReason = "", titleAside, formName, onClose, onVoided }: Props) {
   const { t } = useTranslation(["forms", "common", "errors"]);
   const client = useQueryClient();
   const form = useId();
@@ -71,7 +74,8 @@ export function VoidDialog({ formId, detail, scope, returnFocusTo, initialReason
       onCloseAutoFocus={(event) => { if (returnFocusTo?.isConnected) { event.preventDefault(); returnFocusTo.focus(); } }}>
       <DialogHeader><DialogTitle>{t("forms:correction.voidTitle", { number: detail.displayNumber })}</DialogTitle>{titleAside}</DialogHeader>
       <DialogBody>
-        <DialogDescription>{t("forms:correction.voidDescription")}</DialogDescription>
+        <DialogDescription>{formName ? <span className="mb-1 block font-semibold text-[var(--t1)]">{formName}</span> : null}
+          {t("forms:correction.voidDescription")}</DialogDescription>
         <form id={form} className="space-y-3 pt-3" noValidate onSubmit={(event) => void submit(event)}>
           <FormField label={t("forms:workflow.reason")} required error={fieldError}>
             <Textarea ref={input} maxLength={validationConstraints.FormRecordVoidHttpRequest.reason.maxLength} value={reason}
@@ -109,4 +113,16 @@ export function RecordVoidMenu({ detail, formId, scope, onVoided }: {
     {opened?.recordId === detail.id ? <VoidDialog detail={{ ...detail, version: opened.version }} formId={formId} scope={scope}
       onClose={close} returnFocusTo={opened.trigger} onVoided={() => { close(); onVoided(); }} /> : null}
   </>;
+}
+
+/** La ficha abre su confirmación normal solo cuando la propuesta sigue apuntando a esta versión. */
+export function RecordVoidProposal({ formId, detail }: { formId: string; detail: FormRecordDetailResponse | undefined }) {
+  const proposal = useAssistantProposal(recordVoidAction, proposedVoidFields);
+  const { open, close } = useAssistantProposalConfirmation(proposal.status === "ready" ? proposal : undefined);
+  const target = open?.proposal.target;
+  if (!open || !target || !detail?.canVoid || detail.state === "Voided" || detail.supersededBy || open.formValues.formId !== formId
+    || detail.id !== target.id || detail.version !== target.version) return null;
+  const dismiss = () => close(open.proposalId);
+  return <VoidDialog formId={formId} detail={{ ...detail, version: target.version }} scope="all" initialReason={open.formValues.reason}
+    titleAside={<AssistantProposalMark />} formName={detail.formName} onClose={dismiss} onVoided={() => { void open.markApplied(); dismiss(); }} />;
 }

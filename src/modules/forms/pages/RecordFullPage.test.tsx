@@ -16,6 +16,8 @@ import type {
 import { clearAccessError } from "@/shared/api/accessErrorStore";
 import { formRecordDetailQueryKey, formRecordsByFormQueryRoot } from "../api/records";
 import { clearAllFormRecordStates } from "../hooks/useFormRecordViewState";
+import { recordVoidAction } from "../lib/recordVoidProposal";
+import { formsAssistantActions } from "../registration";
 import { formsMember, mountForms } from "../test/support";
 
 const formId = "f-visita";
@@ -103,7 +105,7 @@ const rowsResponse: PagedResultOfFormRecordRowResponse = {
 
 const notFoundBody = { status: 404, code: "Forms.Record.NotFound", detail: "No existe." };
 
-/** La planilla y las dos rutas de B7 con los esquemas del contrato (todavía 501 en el back). */
+/** La planilla y las rutas de detalle y navegación con los esquemas del contrato. */
 function setupHandlers({ onSearch, onNavigation, nav = defaultNav, scope = "records" }: {
   onSearch?: (body: SearchFormRecordsRequest) => void;
   onNavigation?: (recordId: string, body: FormRecordNavigationRequest) => void;
@@ -134,6 +136,76 @@ function setupHandlers({ onSearch, onNavigation, nav = defaultNav, scope = "reco
 }
 
 const fullPath = (recordId: string, search = "") => `/org/formularios/${formId}/respuestas/${recordId}/completa${search}`;
+
+const proposedFormId = "00000000-0000-4000-8000-000000000728";
+const proposedRecordPath = `/org/formularios/${proposedFormId}/respuestas/${rec2}/completa`;
+const proposedVoidPath = "/api/organization/assistant/proposals/propuesta-anular";
+
+function voidProposal(version = 7, targetId = rec2, requestedFormId = proposedFormId) {
+  return {
+    id: "propuesta-anular", conversationId: "c-1", kind: "action", action: "formrecords.void", version: 1, state: "new",
+    values: [{ field: "formId", value: requestedFormId, label: "Visita a cliente" }, { field: "reason", value: "Se cargó por duplicado" }],
+    target: { id: targetId, label: "VIS-000126", version },
+  };
+}
+
+function serveVoidProposal(proposal = voidProposal()) {
+  const root = `/api/organization/forms/${proposedFormId}/records`;
+  const path = `${root}/${rec2}`;
+  const writes = { applied: [] as unknown[], voided: [] as { body: unknown; key: string | null }[] };
+  let voided = false;
+  server.use(
+    http.get(proposedVoidPath, () => HttpResponse.json(proposal)),
+    http.post(`${proposedVoidPath}/applied`, async ({ request }) => {
+      writes.applied.push(await request.json());
+      return HttpResponse.json({ ...proposal, state: "applied" });
+    }),
+    http.get(`${root}/columns`, () => HttpResponse.json(columnsResponse)),
+    http.get(path, () => HttpResponse.json(detail(voided ? { state: "Voided", version: 8, canVoid: false,
+      voided: { name: "Lucía Fernández", atUtc: "2026-10-13T18:45:00Z", reason: "Se cargó por duplicado" } }
+      : { state: "Received", version: 7, canVoid: true }))),
+    http.get(`${path}/workflow`, () => HttpResponse.json({ activity: [] })),
+    http.post(`${path}/navigation`, () => HttpResponse.json(defaultNav[rec2])),
+    http.post(`${path}/void`, async ({ request }) => {
+      writes.voided.push({ body: await request.json(), key: request.headers.get("Idempotency-Key") });
+      voided = true;
+      return HttpResponse.json({ version: 8 });
+    }),
+  );
+  return writes;
+}
+
+it("el asistente lleva a la ficha por formulario y respuesta y abre su misma confirmación con el motivo", async () => {
+  const proposal = voidProposal();
+  const adapter = formsAssistantActions.find(({ action }) => action === recordVoidAction);
+  expect(adapter?.href(proposal)).toBe(proposedRecordPath);
+  expect(adapter?.href(voidProposal(7, "../otro"))).toBe("/org/formularios");
+  const writes = serveVoidProposal(proposal);
+  const { user, router } = mountForms(formsMember(["formrecords.read", "formrecords.correct"], ["forms"]), `${proposedRecordPath}?proposal=${proposal.id}`);
+  const dialog = await screen.findByRole("dialog", { name: "¿Anular VIS-000126?" });
+  expect(within(dialog).getByText("Propuesta del asistente")).toBeVisible();
+  expect(within(dialog).getByText("Visita a cliente")).toBeVisible();
+  expect(within(dialog).getByRole("textbox", { name: /Motivo/u })).toHaveValue("Se cargó por duplicado");
+  expect(writes.voided).toEqual([]);
+  await user.click(within(dialog).getByRole("button", { name: "Anular respuesta" }));
+  await waitFor(() => expect(writes.applied).toEqual([{}]));
+  expect(writes.voided).toEqual([{ body: { version: 7, reason: "Se cargó por duplicado" }, key: expect.any(String) }]);
+  await waitFor(() => expect(router.state.location.search).toBe(""));
+  expect(router.state.location.pathname).toBe(proposedRecordPath);
+  expect((await screen.findAllByText("Anulada", { exact: true }))[0]).toBeVisible();
+});
+
+it.each([["vieja", voidProposal(6)], ["de otro formulario", voidProposal(7, rec2, rec1)], ["de otra respuesta", voidProposal(7, rec1)]] as const)(
+  "la propuesta %s nunca abre la confirmación", async (_, proposal) => {
+    const writes = serveVoidProposal(proposal);
+    const path = `${proposedRecordPath}?proposal=propuesta-anular`;
+    const { client } = mountForms(formsMember(["formrecords.read", "formrecords.correct"], ["forms"]), path);
+    expect(await screen.findByText("Ferretería Rosales")).toBeVisible();
+    await waitFor(() => expect(client.getQueryCache().findAll().some((query) => query.state.status === "success"
+      && query.queryKey.includes("propuesta-anular"))).toBe(true));
+    expect(screen.queryByRole("dialog", { name: "¿Anular VIS-000126?" })).not.toBeInTheDocument();
+    expect(writes.voided).toEqual([]);
+  });
 const reader = formsMember(["forms.read", "formrecords.read"]);
 const searchboxName = "Buscar en textos largos";
 const editVersion: FormRecordCorrection = {
@@ -203,6 +275,27 @@ it("lee la planilla común, corrige lo propio en la misma pantalla y conserva ar
   expect(writes[0]?.body.get("reason")).toBe("Nombre revisado");
   expect(await screen.findByText(/^La corrigió Tomás Acosta/u)).toBeVisible();
   expect(await screen.findByText("Nombre revisado")).toBeVisible();
+});
+
+it("muestra el motivo y abre la revisión previa sin depender de la primera página del historial", async () => {
+  setupHandlers({ scope: "own-records" });
+  const base = `/api/organization/forms/${formId}/own-records`;
+  let historyReads = 0;
+  server.use(
+    http.get(`${base}/${rec2}`, () => HttpResponse.json({ ...detail({ corrected: true }),
+      previousRevisionId: rec1, correctionReason: "Corrección histórica fuera de página" })),
+    http.get(`${base}/${rec1}`, () => HttpResponse.json(detail({ id: rec1 }))),
+    http.get(`${base}/${rec2}/history`, () => { historyReads++; return HttpResponse.json({ items: [], hasNext: true }); }),
+  );
+  const { router, user } = mountForms(formsMember(["formrecords.create"], ["forms"]), fullPath(rec2));
+  const reason = await screen.findByText("Corrección histórica fuera de página");
+  const row = reason.closest("tr");
+  expect(row).not.toBeNull();
+  within(row!).getByRole("button", { name: /^Acciones de/ }).focus();
+  await user.keyboard("{Enter}");
+  await user.click(await screen.findByRole("menuitem", { name: "Ver la versión anterior" }));
+  await waitFor(() => expect(router.state.location.pathname).toBe(fullPath(rec1)));
+  expect(historyReads).toBe(0);
 });
 
 it("vuelve a leer después de un 409 y abre la versión que reemplazó la respuesta", async () => {

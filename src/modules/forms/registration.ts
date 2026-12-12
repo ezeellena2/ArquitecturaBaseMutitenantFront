@@ -4,6 +4,7 @@ import type { MeResponse } from "@/shared/api/types";
 import type { AssistantActionAdapter } from "@/shared/assistant-actions";
 import type { ModuleGuard, ModuleNavigationPanel, ModuleNotificationKind, ModuleRegistration, ModuleUserDetailTab } from "@/shared/modules/types";
 import { CatalogsIcon, FormsIcon } from "./components/icons";
+import { proposedVoidTarget, recordVoidAction } from "./lib/recordVoidProposal";
 
 /** La llave del módulo por organización (`[FeatureGate("forms")]`): apagada, las rutas son un 404. */
 export const formsFeature = "forms";
@@ -176,6 +177,13 @@ export const formsAssistantActions: readonly AssistantActionAdapter[] = [
     // Borrado, el formulario ya no se ve: la tarjeta aplicada va sin enlace.
     action: "forms.remove@1",
     href: () => formsPath,
+  },
+  {
+    action: recordVoidAction,
+    href: (proposal) => {
+      const target = proposedVoidTarget(proposal);
+      return target ? formRecordFullPath(target.formId, target.recordId) : formsPath;
+    },
   },
   {
     action: "forms.settings.edit@1",

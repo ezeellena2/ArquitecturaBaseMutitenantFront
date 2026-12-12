@@ -3,6 +3,7 @@ import path from "node:path";
 import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
+import { schemaEnumValues } from "@/shared/api/generated/validation";
 import { server } from "@/test/mocks/server";
 import {
   catalogUsedByQueryKey,
@@ -146,7 +147,7 @@ const issueSchema = z.strictObject({
   code: z.string(),
   limit: z.number().int().nullable().optional(),
   length: z.number().int().nullable().optional(),
-  reason: z.enum(["number", "date", "multiple", "catalogValues", "chain", "unansweredConditional", "file"]).optional(),
+  reason: z.enum(schemaEnumValues.FormPublicationIssueResponse.reason).optional(),
   minimum: z.number().int().optional(),
   whatsApp: z.boolean().optional(),
 });
@@ -256,6 +257,8 @@ const lifecycleSchema = z.strictObject({
   lastExpiresAtUtc: utc.nullable().optional(),
   recordCount: z.number().int().nonnegative().nullable().optional(),
   hasFiles: z.boolean().nullable().optional(),
+  pendingApprovals: z.number().int().nonnegative().nullable().optional(),
+  hasWorkflow: z.boolean().nullable().optional(),
   retirement: retirementSchema.nullable().optional(),
   appOnly: z.boolean().optional(),
   loadsInApp: z.boolean().optional(),

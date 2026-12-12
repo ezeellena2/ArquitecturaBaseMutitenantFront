@@ -16167,15 +16167,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         put?: never;
@@ -16286,15 +16277,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         put?: never;
@@ -16361,7 +16343,7 @@ export interface paths {
                         "application/json": components["schemas"]["FormRecordCorrectedResponse"];
                     };
                 };
-                /** @description Bad Request; Validation.Failed; Request.IdempotencyKeyRequired; Forms.Record.ReasonRequired; Forms.Record.ReasonTooLong; Request.Invalid; Forms.Entry.UploadTimedOut; Forms.Entry.AnswersInvalid; Forms.Record.LocationInvalid */
+                /** @description Bad Request; Validation.Failed; Request.IdempotencyKeyRequired; Forms.Record.ReasonRequired; Forms.Record.ReasonTooLong; Request.Invalid; Forms.Entry.UploadTimedOut; Forms.Entry.AnswersInvalid; Forms.Record.LocationInvalid; Users.Email.Invalid */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -16437,15 +16419,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -16937,7 +16910,7 @@ export interface paths {
                         "application/json": components["schemas"]["FormEntrySubmittedResponse"];
                     };
                 };
-                /** @description Bad Request; Request.IdempotencyKeyRequired; Request.Invalid; Forms.Entry.UploadTimedOut; Forms.Entry.AnswersInvalid; Forms.Record.LocationInvalid */
+                /** @description Bad Request; Request.IdempotencyKeyRequired; Request.Invalid; Forms.Entry.UploadTimedOut; Forms.Entry.AnswersInvalid; Forms.Record.LocationInvalid; Users.Email.Invalid */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -18023,15 +17996,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         put?: never;
@@ -18120,15 +18084,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -18246,15 +18201,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         put?: never;
@@ -18321,7 +18267,7 @@ export interface paths {
                         "application/json": components["schemas"]["FormRecordCorrectedResponse"];
                     };
                 };
-                /** @description Bad Request; Validation.Failed; Request.IdempotencyKeyRequired; Forms.Record.ReasonRequired; Forms.Record.ReasonTooLong; Request.Invalid; Forms.Entry.UploadTimedOut; Forms.Entry.AnswersInvalid; Forms.Record.LocationInvalid */
+                /** @description Bad Request; Validation.Failed; Request.IdempotencyKeyRequired; Forms.Record.ReasonRequired; Forms.Record.ReasonTooLong; Request.Invalid; Forms.Entry.UploadTimedOut; Forms.Entry.AnswersInvalid; Forms.Record.LocationInvalid; Users.Email.Invalid */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -18397,15 +18343,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -20657,15 +20594,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         put?: never;
@@ -20858,15 +20786,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -22035,15 +21954,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         delete?: never;
@@ -22161,15 +22071,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -44766,7 +44667,7 @@ export interface components {
         /** @enum {null|string} */
         AssistantReportUnavailableReason: "dataset" | "module" | "permission" | "subject" | null;
         /** @enum {string} */
-        AssistantRouteKey: "business.users" | "business.roles" | "business.companies" | "business.audit" | "business.home" | "platform.organizations" | "platform.accounts" | "platform.recoveries" | "platform.audit" | "platform.assistant.usage" | "personal.account" | "personal.organizations" | "business.forms.catalogs" | "business.forms.persondata" | "business.forms" | "business.forms.settings";
+        AssistantRouteKey: "business.users" | "business.roles" | "business.companies" | "business.audit" | "business.home" | "platform.organizations" | "platform.accounts" | "platform.recoveries" | "platform.audit" | "platform.assistant.usage" | "personal.account" | "personal.organizations" | "business.forms.catalogs" | "business.forms.persondata" | "business.forms" | "business.forms.settings" | "business.forms.records";
         AssistantSecurityRowResponse: {
             /** Format: uuid */
             id: string;
@@ -46423,6 +46324,9 @@ export interface components {
             recordCount?: null | number;
             retirement?: null | components["schemas"]["FormRetirementResponse"];
             hasFiles?: null | boolean;
+            /** Format: int32 */
+            pendingApprovals?: null | number;
+            hasWorkflow?: null | boolean;
             /** @description La versión activa se completa solo en la app. */
             appOnly?: boolean;
             /** @description La versión activa admite respuestas de empleados en la app. */
@@ -46668,7 +46572,7 @@ export interface components {
              * @description Motivo de WhatsApp.Flow.ConditionNotSupported.
              * @enum {string}
              */
-            reason?: "number" | "date" | "multiple" | "catalogValues" | "chain" | "unansweredConditional" | "file";
+            reason?: "number" | "date" | "multiple" | "catalogValues" | "chain" | "unansweredConditional" | "file" | "email";
             /**
              * Format: int32
              * @description Mínimo configurado en el bloque cuando se informa WhatsApp.Flow.RowsMinimumOverLimit.
@@ -47002,6 +46906,9 @@ export interface components {
             correctedBy?: null | components["schemas"]["FormWorkflowActorResponse"];
             /** Format: uuid */
             supersededBy?: null | string;
+            /** Format: uuid */
+            previousRevisionId?: null | string;
+            correctionReason?: null | string;
             voided?: null | components["schemas"]["FormRecordVoidedResponse"];
             canCorrect?: boolean;
             canVoid?: boolean;
@@ -50891,6 +50798,7 @@ export interface components {
             /** @description true en un mensaje saliente que la organización mandó desde la app WhatsApp Business del celular, en coexistencia; false en los demás. Un saliente sin author y sin sentFromPhone es la respuesta del bot. Puede faltar en una versión anterior: se lee como false. */
             sentFromPhone?: boolean;
             form?: null | components["schemas"]["WhatsAppChatMessageFormResponse"];
+            formNotice?: null | components["schemas"]["WhatsAppFormNoticeResponse"];
             file?: null | components["schemas"]["WhatsAppChatFileResponse"];
             locationRequest?: components["schemas"]["WhatsAppChatLocationRequestResponse"];
             location?: components["schemas"]["WhatsAppChatLocationResponse"];
@@ -51024,6 +50932,12 @@ export interface components {
             channel: components["schemas"]["WhatsAppConversationChannelResponse"];
             assignedToMe: boolean;
             lastForm?: null | components["schemas"]["WhatsAppConversationLastFormResponse"];
+        };
+        /** @enum {string} */
+        WhatsAppFormNoticeKind: "Rule" | "Stalled";
+        WhatsAppFormNoticeResponse: {
+            kind: components["schemas"]["WhatsAppFormNoticeKind"];
+            formName: string;
         };
         /**
          * @description Un problema de la oferta de opciones o del canal que impide mandar el formulario en esta conversación (E14, §5):

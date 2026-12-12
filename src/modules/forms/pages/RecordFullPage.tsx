@@ -19,7 +19,7 @@ import { RecordForm, RecordLoadingBars } from "../components/records/RecordForm"
 import { RecordDownloadMenu } from "../components/records/RecordFiles";
 import { RecordNavButtons, RecordNavError } from "../components/records/RecordNavigation";
 import { RecordRevisionNotice, RecordRevisionStatus } from "../components/records/RecordRevision";
-import { RecordVoidMenu } from "../components/records/VoidDialog";
+import { RecordVoidMenu, RecordVoidProposal } from "../components/records/VoidDialog";
 import { Workflow, WorkflowStatus } from "../components/records/Workflow";
 import { clearFormRecordState, rememberRecordReturn, useFormRecordViewState } from "../hooks/useFormRecordViewState";
 import { FormRecordScopeContext } from "../hooks/formRecordScope";
@@ -220,16 +220,20 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   let body: ReactNode;
   if (detail) {
     const notice = <RecordRevisionNotice detail={detail} formId={formId} scope={scope} currentSearch={currentView} changed={changedId === detail.id} />;
+    const proposedVoid = !taskId && writeScope === "all" && me.effectivePermissions.organization.includes("formrecords.read")
+      ? <RecordVoidProposal formId={formId} detail={detail} /> : null;
     body = phone ? <>
       <div className="flex flex-col gap-2.5 px-4 pt-3">
         {notice}{!retired && <WorkflowStatus approval={workflow?.approval} />}<RecordForm detail={detail} formId={formId} scopeKey={scopeKey} />
       </div>
       <div className="px-4 pt-5 pb-6"><RecordActivitySection key={detail.id} detail={detail} formId={formId} workflow={workflow} /></div>
+      {proposedVoid}
     </> : <>
       {notice}
       {!retired && <WorkflowStatus approval={workflow?.approval} />}
       <RecordForm detail={detail} formId={formId} scopeKey={scopeKey} />
       <RecordActivitySection key={detail.id} detail={detail} formId={formId} workflow={workflow} />
+      {proposedVoid}
     </>;
   } else if (reading.loadError) {
     body = <EmptyState framed={!phone} title={t("forms:recordDetail.loadError")} description={apiErrorMessage(reading.loadError, t)}

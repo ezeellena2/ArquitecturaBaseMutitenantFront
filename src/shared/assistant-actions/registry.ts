@@ -1,5 +1,6 @@
 import { createContext, useContext, type ComponentType } from "react";
 import type { AssistantActionKey } from "@/shared/api/generated/assistant-actions";
+import type { AssistantProposalValueResponse } from "@/shared/api/types";
 
 /** El parámetro con que se abre la pantalla de una acción: solo el id, nunca valores (ADR 0068 §9). */
 export const assistantProposalParam = "proposal";
@@ -15,7 +16,8 @@ export interface AssistantActionAdapter {
    * La pantalla de la acción, sin la propuesta: la tarjeta le suma `?proposal=<id>` (`withAssistantProposal`). La de editar o
    * quitar, la de su destino. Así un registro solo importa el tipo y no carga nada de esta carpeta al arrancar.
    */
-  readonly href: (proposal: { readonly id: string; readonly target?: { readonly id: string } | null }) => string;
+  readonly href: (proposal: { readonly id: string; readonly target?: { readonly id: string } | null;
+    readonly values?: readonly AssistantProposalValueResponse[] }) => string;
   /**
    * Solo si la acción se confirma en un diálogo: el diálogo, que lee la propuesta de la dirección. La tarjeta lo abre donde
    * está, sobre el Inicio (o el asistente del teléfono), con `?proposal=<id>` (`AssistantProposalDialog`), y no usa `href`.

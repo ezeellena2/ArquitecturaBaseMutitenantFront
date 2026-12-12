@@ -164,7 +164,7 @@ function OpenButton({ adapter, contract, proposal, label, phone }: { adapter: As
   const location = useLocation();
   // El diálogo abre donde está la tarjeta, sobre el Inicio; una página, en su lugar (ADR 0068 §9).
   const to = withAssistantProposal(adapter.Dialog ? `${location.pathname}${location.search}` : adapter.href(proposal), proposal.id);
-  return <Button asChild variant={contract.kind === "remove" ? "danger" : "default"} size={phone ? "lg" : "sm"} className={phone ? undefined : compactButtonClass}>
+  return <Button asChild variant={contract.confirmation === "removeConfirmation" ? "danger" : "default"} size={phone ? "lg" : "sm"} className={phone ? undefined : compactButtonClass}>
     <Link to={to}>{label}</Link>
   </Button>;
 }

@@ -46,6 +46,15 @@
     "label": "Messages with {{name}}",
     "loadEarlier": "See earlier messages",
     "automaticReply": "Automatic reply",
+    "formNotice": {
+      "sender": "Automatic",
+      "rule": "Form action",
+      "stalled": "App notice",
+      "kind": "Type",
+      "automatic": "Automatic notice",
+      "reason": "Reason",
+      "stalledReason": "Rule on hold"
+    },
     "sentFromPhone": "Sent from the phone",
     "note": "Internal note",
     "pending": "Queued",

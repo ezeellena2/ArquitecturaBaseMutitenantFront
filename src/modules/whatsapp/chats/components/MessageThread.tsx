@@ -5,6 +5,7 @@ import { locationCoordinates, locationMapHref } from "@/shared/format/location";
 import { useFormat } from "@/shared/format/useFormat";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { InfoTip } from "@/shared/ui/InfoTip";
 import { StatusDot } from "@/shared/ui/StatusDot";
 import type { WhatsAppChatMessageResponse, WhatsAppMediaKind } from "../../api/types";
@@ -22,6 +23,7 @@ const mediaIcons: Record<NonNullable<WhatsAppMediaKind>, LucideIcon> = {
  * la persona (Mensajes) ve a la derecha lo suyo y a la izquierda lo de la organización, con su nombre.
  */
 export type ThreadPerspective = { kind: "team" } | { kind: "person"; organizationName: string };
+type FormNotice = NonNullable<WhatsAppChatMessageResponse["formNotice"]>;
 
 /// El hilo de una conversación (WA-Chats .w-msjs y M-WA-Conversacion .ap-chat): los días separados, los globos de cada
 /// lado con la hora (y quién mandó lo del equipo), las notas internas en amarillo, los eventos al centro y los archivos
@@ -114,9 +116,12 @@ function ThreadItem({ message, perspective, phone, review, onResendForm, contact
   // Del lado de quien mira: el equipo manda lo saliente; la persona, lo entrante (lo que ella le escribió a la organización).
   // Un saliente sin autor es del bot (CC15), salvo el que la organización mandó desde la app del celular, en coexistencia.
   const own = perspective.kind === "team" ? message.direction === "Outbound" : message.direction === "Inbound";
+  const organizationChat = perspective.kind === "team" && fileLocation?.scope.kind === "organization";
+  const notice = organizationChat && own ? message.formNotice : null;
   const sender = perspective.kind === "person"
     ? own ? null : perspective.organizationName
-    : own ? message.author ?? t(message.sentFromPhone ? "chats.thread.sentFromPhone" : "chats.thread.automaticReply") : null;
+    : notice ? t("chats.thread.formNotice.sender")
+      : own ? message.author ?? t(message.sentFromPhone ? "chats.thread.sentFromPhone" : "chats.thread.automaticReply") : null;
   const failed = message.status === "Failed";
   // «Sin confirmar» (WA-Chats-Base2 y Plat-WA-Chats-Base2, 0066): lo que salió sin que WhatsApp confirmara el envío lo ve el
   // equipo que atiende, con su (i) y «Marcar como revisado»; revisado, quién y cuándo en gris. Revisar no lo reenvía.
@@ -125,10 +130,10 @@ function ThreadItem({ message, perspective, phone, review, onResendForm, contact
   // para uno de los ocho códigos, tal como llega.
   const footer: ReactNode = failed
     ? t("chats.thread.failed")
-    : [message.status === "Pending" ? t("chats.thread.pending") : sender, time].filter(Boolean).join(" · ");
-  const canShowLocation = perspective.kind === "team" && fileLocation?.scope.kind === "organization";
-  const request = canShowLocation && message.kind === "LocationRequest" ? message.locationRequest : null;
-  const point = canShowLocation && message.kind === "Location" ? message.location : null;
+    : [message.status === "Pending" ? t("chats.thread.pending") : sender, time,
+      notice && message.status === "Read" ? t("chats.formCard.read") : null].filter(Boolean).join(" · ");
+  const request = organizationChat && message.kind === "LocationRequest" ? message.locationRequest : null;
+  const point = organizationChat && message.kind === "Location" ? message.location : null;
   const mapHref = point && locationMapHref(point);
   const MediaIcon = message.kind === "Media" ? mediaIcons[message.mediaKind ?? "Other"] : null;
   const mediaText = MediaIcon ? t(`chats.thread.media.${message.mediaKind ?? "Other"}`) : null;
@@ -168,12 +173,27 @@ function ThreadItem({ message, perspective, phone, review, onResendForm, contact
           </>
           : <><MediaIcon aria-hidden="true" className="size-4 shrink-0 text-[var(--t3)]" />{mediaText}</>
         : message.text}
+      {notice ? <FormNoticeCard notice={notice} phone={phone} /> : null}
     </div>
     {request?.state === "Expired" ? <span className="text-[0.75rem] text-[var(--t3)]">{t("chats.thread.location.expiredNotice")}</span> : null}
     {uncertain ? <UncertainFooter message={message} review={review} /> : <>
       <span className={cn("px-1 text-[0.71875rem]", failed ? "text-[var(--peligro)]" : "text-[var(--t3)]")}>{footer}</span>
       {failed && message.failureReason ? <span className="px-1 text-[0.71875rem] text-[var(--peligro)]">{message.failureReason}</span> : null}
     </>}
+  </div>;
+}
+
+function FormNoticeCard({ notice, phone }: { notice: FormNotice; phone: boolean }) {
+  const { t } = useTranslation("whatsapp");
+  const stalled = notice.kind === "Stalled";
+  const title = t(stalled ? "chats.thread.formNotice.stalled" : "chats.thread.formNotice.rule");
+  return <div role="group" aria-label={title} className="mt-1 overflow-hidden rounded-[0.1875rem] border border-[var(--borde2)] bg-[var(--superficie)] whitespace-normal text-[var(--t1)]">
+    <div className="border-b border-[var(--borde)] bg-[var(--s2)] px-2.5 py-1.5 font-semibold">{title}</div>
+    <DetailGrid flush phone={phone} items={[
+      { key: "kind", label: t(stalled ? "chats.thread.formNotice.reason" : "chats.thread.formNotice.kind"),
+        value: t(stalled ? "chats.thread.formNotice.stalledReason" : "chats.thread.formNotice.automatic") },
+      { key: "form", label: t("chats.formCard.form"), value: notice.formName },
+    ]} />
   </div>;
 }
 

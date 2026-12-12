@@ -130,6 +130,7 @@ export function whatsappConditionReason(
   if (operator === "unanswered" && source.visibleIf?.length) return "unansweredConditional";
   if (!isPresenceCondition(operator)) {
     if (source.kind === "Number") return "number";
+    if (source.kind === "Email" && operator === "equals") return "email";
     if (source.kind === "Date" && (operator === "gte" || operator === "lte")) return "date";
     if (apiTypeOfQuestion(source) === "MultiChoice") return "multiple";
     if (source.kind === "Catalog" && values.length > 1) return "catalogValues";

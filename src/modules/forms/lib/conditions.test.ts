@@ -58,4 +58,12 @@ describe("Mostrar si", () => {
     expect(conditionMatches(equals, email, "cuenta@xn--and-6ma2c.com.ar")).toBe(true);
     expect(conditionMatches(equals, email, "cuenta@ñandú.com.ar/cualquier-ruta")).toBe(false);
   });
+
+  it("explica que WhatsApp admite presencia de correo pero no igualdad de direcciones", () => {
+    const email = question("Email", "email");
+    const equals = { fieldId: "email", operator: "equals", values: ["cuenta@ejemplo.com"] } satisfies FormLogicCondition;
+    const answered = { fieldId: "email", operator: "answered", values: [] } satisfies FormLogicCondition;
+    expect(whatsappConditionReason(email, equals, [email], 1)).toBe("email");
+    expect(whatsappConditionReason(email, answered, [email], 1)).toBeNull();
+  });
 });

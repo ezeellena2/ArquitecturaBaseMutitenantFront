@@ -152,6 +152,37 @@ export const assistantActions: readonly AssistantActionContract[] = [
     "fields": []
   },
   {
+    "id": "formrecords.void",
+    "version": 1,
+    "kind": "other",
+    "requirement": {
+      "kind": "organization",
+      "permission": "formrecords.correct"
+    },
+    "module": "forms",
+    "saveRoute": "POST api/organization/forms/{id}/records/{recordId}/void",
+    "confirmation": "removeConfirmation",
+    "screen": "formRecord",
+    "effect": "none",
+    "target": {
+      "readRoute": "GET api/organization/forms/{id}/records/{recordId}"
+    },
+    "fieldsFromTarget": false,
+    "fields": [
+      {
+        "name": "formId",
+        "type": "choice",
+        "required": true
+      },
+      {
+        "name": "reason",
+        "type": "longText",
+        "required": true,
+        "maxLength": 500
+      }
+    ]
+  },
+  {
     "id": "forms.deactivate",
     "version": 1,
     "kind": "other",
@@ -414,6 +445,7 @@ export const assistantActionKeys = [
   "formpersondata.create@1",
   "formpersondata.edit@1",
   "formpersondata.values.edit@1",
+  "formrecords.void@1",
   "forms.deactivate@1",
   "forms.remove@1",
   "forms.settings.edit@1",
