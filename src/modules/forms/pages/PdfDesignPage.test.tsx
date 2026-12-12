@@ -6,6 +6,10 @@ import { server } from "@/test/mocks/server";
 import type { FormPdfDesign, FormPdfDesignUpdateRequest, FormRulesResponse } from "../api/types";
 import { formsMember, mountForms } from "../test/support";
 
+vi.mock("@/shared/lib/pdfRendering", () => ({
+  loadPdf: () => ({ promise: Promise.reject(new Error("PDF inválido")), destroy: () => Promise.resolve() }),
+}));
+
 const root = "/api/organization/forms/f-visita";
 const block = "10000000-0000-4000-8000-000000000001";
 const design: FormPdfDesign = { name: "Comprobante", style: "Classic", includeOrganizationHeader: true,
@@ -16,11 +20,10 @@ afterEach(() => vi.restoreAllMocks());
 it("arma el PDF de ejemplo sin guardar y elige un bloque entero en la pieza", async () => {
   const previews: FormPdfDesign[] = [];
   const writes: FormPdfDesignUpdateRequest[] = [];
-  const revoked = vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
-  vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:preview-pdf");
+  const objectUrl = vi.spyOn(URL, "createObjectURL");
   server.use(
     http.get(`${root}/pdf-design`, () => HttpResponse.json({ design, revision: 3, organization: { name: "Grupo Delta" } })),
-    http.get(`${root}/rules`, () => HttpResponse.json({ name: "Visita a cliente", revision: 1, rules: [],
+    http.get(`${root}/rules`, () => HttpResponse.json({ name: "Visita a cliente", revision: 1, hasPublishedVersion: true, rules: [],
       questions: [{ fieldId: block, type: "Rows", label: "Productos" }, { fieldId: "quantity", type: "Number", label: "Cantidad", rowsOf: block }],
       selectedOptions: { roles: [], members: [], templates: [], questionOptions: [] },
     } satisfies FormRulesResponse)),
@@ -33,7 +36,7 @@ it("arma el PDF de ejemplo sin guardar y elige un bloque entero en la pieza", as
       return HttpResponse.json({ revision: 4 });
     }),
   );
-  const { container, unmount, user } = mountForms(formsMember(["formrules.manage"], ["forms"]), "/org/formularios/f-visita/pdf");
+  const { container, user } = mountForms(formsMember(["formrules.manage"], ["forms"]), "/org/formularios/f-visita/pdf");
   await user.click(await screen.findByRole("button", { name: /Estilo/u }));
   await user.click(screen.getByRole("option", { name: "Moderno" }));
   await user.click(screen.getByRole("button", { name: /Preguntas/u }));
@@ -42,12 +45,13 @@ it("arma el PDF de ejemplo sin guardar y elige un bloque entero en la pieza", as
   await user.keyboard("{Escape}");
   await user.click(screen.getByRole("button", { name: "Vista previa" }));
   const preview = await screen.findByRole("region", { name: "Vista previa" });
-  await waitFor(() => expect(within(preview).getByLabelText("Vista previa del PDF")).toHaveAttribute("data", "blob:preview-pdf"));
+  const viewer = await within(preview).findByRole("region", { name: "Vista previa del PDF" });
+  expect(await within(viewer).findByText("Si el PDF no se abre acá, podés bajarlo.")).toBeVisible();
+  expect(within(preview).getByRole("button", { name: "Bajar PDF" })).toBeEnabled();
+  expect(objectUrl).not.toHaveBeenCalled();
   expect(previews).toEqual([{ ...design, style: "Modern", sections: [{ title: "La visita", fieldIds: [block] }] }]);
   expect(writes).toEqual([]);
   expect(await axe(container)).toHaveNoViolations();
   await user.click(screen.getByRole("button", { name: "Guardar diseño" }));
   await waitFor(() => expect(writes).toEqual([{ revision: 3, design: previews[0] }]));
-  unmount();
-  expect(revoked).toHaveBeenCalledWith("blob:preview-pdf");
 });
