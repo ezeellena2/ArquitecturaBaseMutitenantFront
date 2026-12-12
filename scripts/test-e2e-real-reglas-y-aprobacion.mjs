@@ -14,6 +14,8 @@ import { plainTextBody } from "./test-e2e-real-mail.mjs";
 
 const operatorEmail = "e2e-a1-operator@example.test";
 const observation = "Terminé la visita de prueba";
+const fixedRecipient = "e2e-aviso-visita@example.test";
+const answerRecipient = "e2e-correo-respuesta@example.test";
 
 const log = (name, result) => process.stdout.write(`CHECK OK ${name} ${result}\n`);
 const visible = (locator) => locator.filter({ visible: true }).first();
@@ -28,19 +30,28 @@ async function waitFor(description, read) {
   throw new Error(description);
 }
 
-export async function makeForm(owner, roleId) {
+export async function makeForm(owner, roleId, {
+  emailNotices = false, prefix = "APR", submitterMayDecide = false, reasonRequired = true,
+} = {}) {
+  const questions = [{ type: "ShortText", label: "Observación", required: true, maxLength: 100 }];
+  if (emailNotices) questions.push({ type: "Email", label: "Correo de la visita", required: false });
   const form = await cargarWebApi(owner, formsApi, { method: "POST", key: randomUUID(), body: {
-    name: "Visita con aprobación", prefix: "APR", audience: "Employees", appOnly: true, submitLabel: "Enviar visita",
-    questions: [{ type: "ShortText", label: "Observación", required: true, maxLength: 100 }],
+    name: "Visita con aprobación", prefix, audience: "Employees", appOnly: true, submitLabel: "Enviar visita",
+    questions,
   } }, 201);
   const path = `${formsApi}/${form.id}`;
   const { contentHash } = await cargarWebApi(owner, `${path}/publication-checks`, { method: "POST" });
   const published = await cargarWebApi(owner, `${path}/publications`, { method: "POST", key: randomUUID(), body: { contentHash } });
   assert.equal(published.state, "Published");
   const detail = await cargarWebApi(owner, path);
+  const actions = [{ kind: "BuildPdf" }];
+  if (emailNotices) actions.push(
+    { kind: "SendEmail", emailRecipient: { kind: "Address", address: fixedRecipient }, text: "Visita aprobada", attachPdf: true },
+    { kind: "SendEmail", emailRecipient: { kind: "Answer", fieldId: detail.questions[1].fieldId }, text: "Visita aprobada", attachPdf: true },
+  );
   const saved = await cargarWebApi(owner, `${path}/rules`, { method: "PUT", body: { revision: 0, rules: [
-    { event: "Received", conditions: [], actions: [{ kind: "RequestApproval", roleId }] },
-    { event: "Approved", conditions: [], actions: [{ kind: "BuildPdf" }] },
+    { event: "Received", conditions: [], actions: [{ kind: "RequestApproval", roleId, submitterMayDecide, rejectReasonRequired: reasonRequired }] },
+    { event: "Approved", conditions: [], actions },
   ] } });
   assert.equal(saved.revision, 1);
   const history = await cargarWebApi(owner, `${path}/rules/revisions`);
@@ -63,14 +74,16 @@ export async function acceptInvitation(owner, approver, env, roleId) {
   await ensureDisplayName(approver, "Julia", "Medina");
 }
 
-export async function send(owner, form) {
-  return owner.evaluate(async ({ formId, versionId, fieldId, value, key }) => {
+export async function send(owner, form, { email } = {}) {
+  const answers = [{ fieldId: form.questions[0].fieldId, value: observation }];
+  if (email) answers.push({ fieldId: form.questions[1].fieldId, value: email });
+  return owner.evaluate(async ({ formId, versionId, answers, key }) => {
     const { sendFormEntry } = await import("/src/modules/forms/api/entry.ts");
-    return sendFormEntry({ formId, versionId, answers: [{ fieldId, value }], files: [] }, key);
-  }, { formId: form.id, versionId: form.activeVersion.id, fieldId: form.questions[0].fieldId, value: observation, key: randomUUID() });
+    return sendFormEntry({ formId, versionId, answers, files: [] }, key);
+  }, { formId: form.id, versionId: form.activeVersion.id, answers, key: randomUUID() });
 }
 
-export async function decide(approver, form, receipt, decision, openTask) {
+export async function decide(approver, form, receipt, decision, openTask, { reasonRequired = true } = {}) {
   const path = `${formsApi}/${form.id}`;
   const task = await waitFor("La regla no creó la tarea de aprobación.", async () => {
     const queue = await cargarWebApi(approver, `${path}/approvals`);
@@ -93,7 +106,7 @@ export async function decide(approver, form, receipt, decision, openTask) {
   const confirmation = visible(approver.getByRole("dialog", {
     name: approving ? `¿Aprobar ${receipt.displayNumber}?` : `Rechazar ${receipt.displayNumber}`, exact: true,
   }));
-  if (!approving) {
+  if (!approving && reasonRequired) {
     await button(confirmation, decision).click();
     await confirmation.getByText("Escribí el motivo.", { exact: true }).waitFor();
     await confirmation.getByRole("textbox", { name: /Motivo/u }).fill("Revisar la observación");
@@ -122,6 +135,67 @@ export async function verifyPdf(owner, approver, path) {
   assert.equal(Buffer.from(response.bytes).subarray(0, 5).toString(), "%PDF-");
   assert.equal((await assistantApi(approver, { route: `${path}/pdf` })).status, 403);
   assert.deepEqual((await assistantApi(owner, { route: `${path}/pdf` })).bytes, response.bytes);
+  return Buffer.from(response.bytes);
+}
+
+async function verifyEmail(env, before, address, pdf) {
+  const mail = await waitFor(`El correo con comprobante no llegó a ${address}.`, async () =>
+    (await env.messages(address, before)).find(({ body }) =>
+      /Content-Type:\s*application\/pdf\b/iu.test(body)));
+  const attachment = mail.body.split(/\r?\n(?=--)/u).find((part) => /Content-Type:\s*application\/pdf\b/iu.test(part));
+  assert.match(attachment, /Content-Transfer-Encoding:\s*base64/iu);
+  assert.deepEqual(Buffer.from(attachment.split(/\r?\n\r?\n/u).at(-1), "base64"), pdf);
+}
+
+async function waitForEmailDelivery(owner, record) {
+  let last = [];
+  try {
+    await waitFor("El historial no confirmó los dos correos de la aprobación.", async () => {
+      const { activity } = await cargarWebApi(owner, `${record}/workflow`);
+      last = activity.filter(({ actionKind }) => actionKind === "SendEmail")
+        .map(({ state, failureCode, recipients }) => ({ state, failureCode,
+          recipients: recipients?.map(({ state: delivery, failureCode: cause }) => ({ delivery, cause })) }));
+      assert.ok(last.every(({ state, recipients }) => state !== "Failed" &&
+        recipients?.every(({ delivery }) => delivery !== "Failed") !== false));
+      return last.length === 2 && last.every(({ recipients }) => recipients?.length === 1 && recipients[0].delivery === "Sent");
+    });
+  } catch (error) {
+    throw new Error(`Resultado del envío de avisos: ${JSON.stringify(last)}`, { cause: error });
+  }
+}
+
+async function verifyRecoverableApproval(owner, approver, env, roleId) {
+  const form = await makeForm(owner, roleId, { prefix: "APE" });
+  const receipt = await send(owner, form);
+  const record = `${formsApi}/${form.id}/records/${receipt.recordId}`;
+  const stalled = await waitFor("La respuesta sin aprobadores no quedó por resolver.", async () => {
+    const { activity } = await cargarWebApi(owner, `${record}/workflow`);
+    return activity.find((event) => event.actionKind === "RequestApproval" && event.failureCode === "RoleWithoutMembers");
+  });
+  assert.equal(stalled.state, "Failed");
+  await acceptInvitation(owner, approver, env, roleId);
+  const retriable = await waitFor("El nuevo integrante del rol no habilitó el reintento.", async () => {
+    const { activity } = await cargarWebApi(owner, `${record}/workflow`);
+    return activity.find((event) => event.executionId === stalled.executionId && event.canRetry);
+  });
+  await cargarWebApi(owner, `${record}/executions/${stalled.executionId}/retry`, {
+    method: "POST", key: randomUUID(), body: { version: retriable.version },
+  });
+  await decide(approver, form, receipt, "Aprobar");
+  const { activity } = await cargarWebApi(owner, `${record}/workflow`);
+  assert.ok(activity.some((event) => event.executionId === stalled.executionId && event.state === "Done"));
+}
+
+async function verifyOwnApproval(owner, respondent, env, roleId) {
+  await acceptInvitation(owner, respondent, env, roleId);
+  const form = await makeForm(owner, roleId, { prefix: "APP", submitterMayDecide: true, reasonRequired: false });
+  await decide(respondent, form, await send(respondent, form), "Aprobar");
+  const receipt = await send(respondent, form);
+  const rejected = await decide(respondent, form, receipt, "Rechazar", undefined, { reasonRequired: false });
+  const workflow = await cargarWebApi(owner, `${rejected}/workflow`);
+  assert.equal(workflow.approval.reason, null);
+  await owner.goto(new URL(`${recordsRoute(form.id)}/${receipt.recordId}/completa`, baseUrl).href);
+  await owner.getByRole("region", { name: "Actividad" }).getByText("Sin motivo", { exact: true }).waitFor();
 }
 
 /** Usa Chromium y la API sobre PostgreSQL y correo de prueba aislados. */
@@ -144,19 +218,34 @@ export async function runReglasYAprobacionRealE2E({ build = false } = {}) {
     const role = "Aprueba visitas";
     const roles = await createActionRoles(owner, [[role, ["formapprovals.decide"]]]);
     await acceptInvitation(owner, approver, env, roles[role]);
-    const form = await makeForm(owner, roles[role]);
+    const form = await makeForm(owner, roles[role], { emailNotices: true });
     log("E21-reglas", "La regla se guardó en la versión 1 con su autora en el historial.");
 
-    const approved = await decide(approver, form, await send(owner, form), "Aprobar");
+    const before = new Set(await env.files());
+    const approved = await decide(approver, form, await send(owner, form, { email: answerRecipient }), "Aprobar");
     log("E21-aprobacion", "La aprobadora confirmó la tarea desde el navegador sin ver los datos de la respuesta.");
-    await verifyPdf(owner, approver, approved);
+    const pdf = await verifyPdf(owner, approver, approved);
     log("E21-pdf", "El PDF generado es privado y conserva sus bytes al volver a descargarlo.");
+    await waitForEmailDelivery(owner, approved);
+    await verifyEmail(env, before, fixedRecipient, pdf);
+    await verifyEmail(env, before, answerRecipient, pdf);
+    log("E21-correo", "El destinatario fijo y el de la respuesta recibieron el comprobante en el correo aislado.");
 
     const rejected = await decide(approver, form, await send(owner, form), "Rechazar");
     const workflow = await cargarWebApi(owner, `${rejected}/workflow`);
     assert.equal(workflow.approval.reason, "Revisar la observación");
     assert.equal((await assistantApi(owner, { route: `${rejected}/pdf` })).status, 404);
     log("E21-rechazo", "El motivo quedó en Actividad y el rechazo no generó un PDF.");
+
+    const emptyRole = "Aprueba tras reintento";
+    const ownRole = "Carga y decide su visita";
+    const moreRoles = await createActionRoles(owner, [
+      [emptyRole, ["formapprovals.decide"]], [ownRole, ["formrecords.create", "formapprovals.decide"]],
+    ]);
+    await verifyRecoverableApproval(owner, await browser.newPage(options), env, moreRoles[emptyRole]);
+    log("E21-reintento", "El rol vacío dejó la acción por resolver y el reintento abrió una única aprobación.");
+    await verifyOwnApproval(owner, await browser.newPage(options), env, moreRoles[ownRole]);
+    log("E21-decisión-propia", "La persona pudo decidir su respuesta y el rechazo opcional mostró «Sin motivo».");
   } finally {
     try { await browser?.close(); }
     finally { await env.stop(); }

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import { createActionRoles } from "./recorrido-usuario-acciones.mjs";
 import { cargarWebApi } from "./recorrido-usuario-cargar-web.mjs";
 import { formsApi, signOutOwnerFromHome } from "./recorrido-usuario-formularios.mjs";
@@ -82,7 +83,12 @@ export async function runReglasYAprobacionJourney(ctx) {
       await page.goto(new URL(`${route()}/pdf`, base).href);
       await pick(page, page, "Estilo", "Moderno");
       const preview = await act(page, apiResponse("POST", `${api()}/pdf-design/preview`), () => button(page, "Vista previa").click(), { status: 200 });
-      assert.equal((await preview.body()).subarray(0, 5).toString(), "%PDF-");
+      assert.match(preview.headers()["content-type"], /^application\/pdf\b/u);
+      await page.locator("canvas:visible").waitFor();
+      const [download] = await Promise.all([
+        page.waitForEvent("download"), button(page, /^(?:Bajar|Descargar) PDF$/u).click(),
+      ]);
+      assert.equal((await readFile(await download.path())).subarray(0, 5).toString(), "%PDF-");
       await act(page, apiResponse("PUT", `${api()}/pdf-design`), () => button(page, "Guardar diseño").click(), { status: 200 });
       assert.equal((await read(`${api()}/pdf-design`)).design.style, "Modern");
       return "Se previsualizó y guardó un diseño moderno sin republicar el formulario.";
@@ -91,7 +97,7 @@ export async function runReglasYAprobacionJourney(ctx) {
       const clientFieldId = randomUUID();
       const blockForm = await read(formsApi, { method: "POST", key: randomUUID(), body: { name: "Pedido de materiales para supervisión",
         prefix: "PED", audience: "Employees", appOnly: true, submitLabel: "Enviar pedido", questions: [
-          { type: "Rows", label: "Productos", clientFieldId, rows: { minRows: 1, maxRows: 3 } },
+          { type: "Rows", label: "Productos", required: false, clientFieldId, rows: { minRows: 1, maxRows: 3 } },
           { type: "YesNo", label: "¿Urgente?", required: true, rowsOf: clientFieldId },
         ] } }, 201);
       const blockPath = `${formsApi}/${blockForm.id}/rules`;
