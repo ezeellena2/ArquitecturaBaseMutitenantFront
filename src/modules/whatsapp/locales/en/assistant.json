@@ -144,6 +144,7 @@
   },
   "test": {
     "title": "Test",
+    "close": "Close test",
     "messages": "Messages",
     "help": "Test the saved settings. Enter up to five messages, one per line.",
     "placeholder": "Write like someone sending a message",

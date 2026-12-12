@@ -1,7 +1,8 @@
 import { hashKey, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useRef, useState } from "react";
+import { FlaskConical } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useSearchParams } from "react-router";
+import { useLocation, useSearchParams } from "react-router";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
 import { isPermissionLossError } from "@/shared/api/errorMessage";
 import { useEditPage } from "@/shared/hooks/useEditPage";
@@ -9,7 +10,11 @@ import { useMountedRef } from "@/shared/hooks/useMountedRef";
 import { useQueryUpdate } from "@/shared/hooks/useQueryUpdate";
 import type { ModuleContentProps } from "@/shared/modules/types";
 import { Button } from "@/shared/ui/button";
+import { AppIconButton } from "@/shared/ui/app/AppBar";
+import { AppBarTools } from "@/shared/ui/app/AppBarTools";
+import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { FormError } from "@/shared/ui/FormError";
+import { InformativeTooltip } from "@/shared/ui/InformativeTooltip";
 import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
 import { Page, type PageTab } from "@/shared/ui/Page";
 import { PageLoading } from "@/shared/ui/PageLoading";
@@ -23,7 +28,8 @@ import { AgentCaseFields } from "../components/AgentCaseFields";
 import { AgentKnowledgeFields } from "../components/AgentKnowledgeFields";
 import { AgentLimitFields } from "../components/AgentLimitFields";
 import { AgentProfileFields } from "../components/AgentProfileFields";
-import { AgentTestPanel } from "../components/AgentTestPanel";
+import { AgentTestPanel, AgentTestSubmit } from "../components/AgentTestPanel";
+import { useAgentTest } from "../hooks/useAgentTest";
 import { agentInboxes, toAgentDraft, toAgentWrite, type AgentDraft } from "../lib/agentDraft";
 
 type Reads = { agent: WhatsAppAgent; attention: WhatsAppAttention };
@@ -61,10 +67,19 @@ function AssistantEditor({ me, latestAgent, latestAttention, agentKey, attention
   const [failure, setFailure] = useState<unknown>(null);
   const [validation, setValidation] = useState<string | null>(null);
   const [params] = useSearchParams();
+  const { pathname } = useLocation();
   const updateQuery = useQueryUpdate();
+  const { phone } = useAppChrome();
+  const testing = params.get("probar") === "1";
+  const testPane = useRef<HTMLElement | null>(null);
+  const testReasonId = useId();
   const agentDirty = signature(draft) !== signature(toAgentDraft(baseAgent));
   const attentionDirty = signature(attention) !== signature(baseAttention);
   const dirty = agentDirty || attentionDirty;
+  const test = useAgentTest({ me, agent: latestAgent, dirty, recheckQuota });
+  useEffect(() => {
+    if (testing) testPane.current?.focus({ preventScroll: true });
+  }, [testing, phone]);
   const knowledgeDirty = signature(draft.knowledge) !== signature(baseAgent.knowledge ?? null);
   const save = useMutation({
     mutationFn: ({ agent, attention: next, signal }: SaveAttempt) => Promise.allSettled([
@@ -139,9 +154,21 @@ function AssistantEditor({ me, latestAgent, latestAttention, agentKey, attention
     pendingRequest.current = request;
     save.mutate({ agent, attention: attentionDirty ? attention : undefined, signal: request.signal });
   };
-  const tabContent = (content: React.ReactNode) => <fieldset disabled={save.isPending} className="grid gap-4">
-    {edit.formError}{validation ? <FormError message={validation} /> : null}{content}
-  </fieldset>;
+  const testLabel = t("whatsapp:assistant.test.title");
+  const testReason = dirty || save.isPending ? t("whatsapp:assistant.test.saveFirst") : undefined;
+  const openTest = () => updateQuery({ probar: "1" });
+  const testIcon = <AppIconButton label={testLabel} aria-disabled={testReason ? true : undefined} aria-describedby={testReason ? testReasonId : undefined}
+    onClick={testReason ? undefined : openTest}><FlaskConical aria-hidden="true" className="size-4.5" /></AppIconButton>;
+  const tabContent = (content: React.ReactNode) => <div className={!phone && testing ? "grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(19rem,29rem)]" : undefined}>
+    <fieldset disabled={save.isPending} className="grid min-w-0 gap-4">
+      {phone ? <AppBarTools>{testReason ? <><InformativeTooltip text={testReason}>{testIcon}</InformativeTooltip>
+        <span id={testReasonId} hidden>{testReason}</span></> : testIcon}</AppBarTools> : null}
+      {edit.formError}{validation ? <FormError message={validation} /> : null}{content}
+    </fieldset>
+    {!phone && testing ? <aside tabIndex={-1} ref={testPane} aria-label={testLabel} className="min-w-0 focus:outline-none">
+      <AgentTestPanel agent={latestAgent} test={test} phone={false} />
+    </aside> : null}
+  </div>;
   const items: PageTab[] = [
     { value: "perfil", label: t("whatsapp:assistant.tabs.profile"), content: tabContent(<AgentProfileFields profile={draft.profile} onChange={(profile) => change({ profile })} />) },
     { value: "conocimiento", label: t("whatsapp:assistant.tabs.knowledge"), content: tabContent(<AgentKnowledgeFields knowledge={draft.knowledge} onChange={(knowledge) => change({ knowledge })} />) },
@@ -153,12 +180,24 @@ function AssistantEditor({ me, latestAgent, latestAttention, agentKey, attention
       onChange={(next) => { setAttention(next); setValidation(null); setFailure(null); }} />) },
   ];
   const tab = items.find((item) => item.value === params.get("tab"))?.value ?? "perfil";
+  if (phone && testing) {
+    const back = new URLSearchParams(params);
+    back.delete("probar");
+    const to = back.size ? `${pathname}?${back}` : pathname;
+    return <Page title={testLabel} phoneSubtitle={t("whatsapp:assistant.title")} backTo={{ to, label: t("common:actions.back") }}
+      actions={<AgentTestSubmit test={test} />}>
+      <section ref={testPane} tabIndex={-1} className="focus:outline-none"><AgentTestPanel agent={latestAgent} test={test} phone /></section>
+    </Page>;
+  }
   return <>
     <Page title={t("whatsapp:assistant.title")} actions={<>
+      {phone ? null : <Button type="button" variant="outline" aria-expanded={testing} disabledReason={!testing ? testReason : undefined}
+        onClick={() => testing ? updateQuery({ probar: undefined }) : openTest()}><FlaskConical aria-hidden="true" />
+        {testing ? t("whatsapp:assistant.test.close") : testLabel}</Button>}
       <Button type="button" variant="outline" disabled={!dirty || save.isPending}
         onClick={() => reset({ agent: latestAgent, attention: latestAttention })}>{t("whatsapp:assistant.discard")}</Button>
       <Button type="button" disabled={!dirty} pending={save.isPending} onClick={submit}>{t("whatsapp:assistant.save")}</Button>
-    </>} banner={<>{edit.banner}<AgentTestPanel me={me} agent={latestAgent} dirty={dirty || save.isPending} recheckQuota={recheckQuota} /></>}
+    </>} banner={edit.banner}
       tabs={{ label: t("whatsapp:assistant.title"), items, value: tab, onValueChange: (value) => updateQuery({ tab: value }) }} />
     {edit.leaveDialog}
   </>;

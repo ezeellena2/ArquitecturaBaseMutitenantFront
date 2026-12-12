@@ -144,6 +144,7 @@
   },
   "test": {
     "title": "Probar",
+    "close": "Cerrar prueba",
     "messages": "Mensajes",
     "help": "Probá con lo guardado. Escribí hasta cinco mensajes, uno por renglón.",
     "placeholder": "Escribí como lo haría una persona",

@@ -3,6 +3,7 @@ import { http, HttpResponse } from "msw";
 import { beforeEach, describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
+import { asPhone } from "@/test/utils/phone";
 import { pickerName } from "@/test/picker";
 import { mountWhatsApp, whatsappMember } from "../../test/support";
 import type { SaveWhatsAppAgentRequest, TestWhatsAppAgentRequest, WhatsAppAgent, WhatsAppAttention } from "../api/agent";
@@ -25,7 +26,8 @@ const defaultAttention = (): WhatsAppAttention => ({
 
 describe("Asistente de WhatsApp", () => {
   beforeEach(() => {
-    server.use(http.get(`${basePath}/untaken`, () => HttpResponse.json({ customers: 0, internal: null })));
+    server.use(http.get(`${basePath}/untaken`, () => HttpResponse.json({ customers: 0, internal: null })),
+      http.get(`${agentPath}/form-options`, () => HttpResponse.json({ items: [], page: 1, pageSize: 10, totalCount: 0 })));
   });
 
   it("guarda los cambios de Perfil y Atención por separado y se recupera de un 409 sin repetir el perfil", async () => {
@@ -88,6 +90,7 @@ describe("Asistente de WhatsApp", () => {
           preview: { kind: "OfferForm", form: { id: "f1", name: "Pedido de service", prefill: [{ fieldId: "q1", label: "Dato reservado", value: "Ejemplo" }] } } }] });
       }));
     const app = mountWhatsApp(me(), location);
+    await app.user.click(await screen.findByRole("button", { name: "Probar" }));
     const input = await screen.findByRole("textbox", { name: "Mensajes" });
     fireEvent.change(input, { target: { value: "Hola\nUno\nDos\nTres\nCuatro\nCinco" } });
     expect(screen.getByRole("button", { name: "Probar" })).toBeDisabled();
@@ -98,6 +101,10 @@ describe("Asistente de WhatsApp", () => {
     expect(screen.getByText("Pedido de service")).toBeVisible();
     expect(screen.queryByText("Detalle reservado")).not.toBeInTheDocument();
     expect(screen.queryByText("Dato reservado")).not.toBeInTheDocument();
+    await app.user.click(screen.getByRole("tab", { name: "Casos" }));
+    expect(await screen.findByText("No se mandó nada.")).toBeVisible();
+    await app.user.click(screen.getByRole("button", { name: "Cerrar prueba" }));
+    expect(screen.queryByRole("textbox", { name: "Mensajes" })).not.toBeInTheDocument();
   });
 
   it("explica en la zona de la organización cuándo vuelve el cupo del día", async () => {
@@ -108,11 +115,31 @@ describe("Asistente de WhatsApp", () => {
     })), http.get(attentionPath, () => HttpResponse.json(defaultAttention())),
     http.post(`${agentPath}/test`, () => { sent++; return HttpResponse.json({ actions: [] }); }));
     const app = mountWhatsApp(me(), location);
+    await app.user.click(await screen.findByRole("button", { name: "Probar" }));
     fireEvent.change(await screen.findByRole("textbox", { name: "Mensajes" }), { target: { value: "Hola" } });
     const test = screen.getByRole("button", { name: "Probar" });
     expect(test).toHaveAttribute("aria-disabled", "true");
     expect(test).toHaveAccessibleDescription(/Usaste tus 20 consultas de hoy/);
     await app.user.click(test);
     expect(sent).toBe(0);
+  });
+
+  it("abre Probar a pantalla completa, vuelve a la pestaña previa y conserva el texto al reabrir", async () => {
+    server.use(http.get(agentPath, () => HttpResponse.json(defaultAgent())),
+      http.get(attentionPath, () => HttpResponse.json(defaultAttention())));
+    const restore = asPhone();
+    try {
+      const app = mountWhatsApp(me(), `${location}?tab=casos`);
+      expect(screen.queryByRole("textbox", { name: "Mensajes" })).not.toBeInTheDocument();
+      await app.user.click(await screen.findByRole("button", { name: "Probar" }));
+      expect(await screen.findByRole("heading", { level: 1, name: "Probar" })).toBeVisible();
+      expect(screen.queryByRole("tab", { name: "Casos" })).not.toBeInTheDocument();
+      await app.user.type(screen.getByRole("textbox", { name: "Mensajes" }), "Consulta de prueba");
+      await app.user.click(screen.getByRole("link", { name: "Volver" }));
+      expect(await screen.findByRole("tab", { name: "Casos" })).toHaveAttribute("aria-selected", "true");
+      await app.user.click(screen.getByRole("button", { name: "Probar" }));
+      expect(await screen.findByRole("textbox", { name: "Mensajes" })).toHaveValue("Consulta de prueba");
+      expect(await axe(app.container)).toHaveNoViolations();
+    } finally { restore(); }
   });
 });

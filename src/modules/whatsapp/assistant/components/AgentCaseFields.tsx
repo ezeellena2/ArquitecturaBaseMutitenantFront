@@ -3,8 +3,10 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { validationConstraints } from "@/shared/api/generated/validation";
 import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
+import { ListCard } from "@/shared/ui/app/ListRow";
 import { Button } from "@/shared/ui/button";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
+import { BooleanText } from "@/shared/ui/format/BooleanText";
 import { RowActions } from "@/shared/ui/RowActions";
 import { Section, SectionFields } from "@/shared/ui/Section";
 import { whatsAppAgentFormOptions, type WhatsAppAgentFormOption } from "../api/agent";
@@ -56,14 +58,12 @@ export function AgentCaseFields({ value, hasProfile, tenantId, onChange }: {
     <Section title={t("assistant.cases.title")} phone="inset" action={{ label: t("assistant.cases.add"), disabled: cases.length >= maxRegularCases,
       onClick: () => setEdit({ item: createAgentCase(), trigger: document.activeElement instanceof HTMLElement ? document.activeElement : null }) }}>
       <SectionFields><DataTable columns={columns} rows={cases} rowKey={(item) => item.id} emptyTitle={t("assistant.cases.empty")}
-        mobileRow={(item) => <div className="flex items-start justify-between gap-3 border-b border-[var(--borde)] p-3">
-          <dl className="grid gap-1">
-            <dt className="text-xs text-[var(--t3)]">{t("assistant.cases.when")}</dt><dd>{item.when}</dd>
-            <dt className="text-xs text-[var(--t3)]">{t("assistant.cases.audience")}</dt><dd>{t(audienceLabels[item.audience])}</dd>
-            <dt className="text-xs text-[var(--t3)]">{t("assistant.cases.action")}</dt><dd>{t(actionLabels[item.action.kind])}</dd>
-          </dl>
-          {actions(item)}
-        </div>} /></SectionFields>
+        mobileRow={(item) => <ListCard title={item.name} trailing={actions(item)} fields={[
+          { label: t("assistant.cases.when"), value: item.when },
+          { label: t("assistant.cases.audience"), value: t(audienceLabels[item.audience]) },
+          { label: t("assistant.cases.action"), value: t(actionLabels[item.action.kind]) },
+          { label: t("assistant.cases.active"), value: <BooleanText value={item.active} /> },
+        ]} />} /></SectionFields>
     </Section>
     <Section title={t("assistant.cases.forms")} phone="inset"><SectionFields>
       <DataTable columns={formColumns} rows={forms.items} rowKey={(item) => item.id} isLoading={forms.isPending} failure={forms.error}
