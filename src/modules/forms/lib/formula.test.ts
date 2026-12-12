@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { FormFormulaToken } from "../api/types";
 import { createEmptyQuestion } from "./formDraft";
 import { questionReferenceId } from "./formDraftLogic";
-import { evaluateFormula, compileFormula, formulaSources, type FormulaData } from "./formula";
+import { evaluateFormula, compileFormula, formulaSources, hasBrokenFormula, type FormulaData } from "./formula";
 
 const values: FormulaData = {
   question: () => null,
@@ -49,5 +49,15 @@ describe("fórmulas del editor", () => {
     const all = [outside, block, quantity, subtotal, total].map((question) => ({ itemKind: "question" as const, question }));
     expect(formulaSources(all, subtotal)).toMatchObject({ questions: [quantity], rowSums: [] });
     expect(formulaSources(all, total)).toMatchObject({ questions: [outside], rowSums: [quantity, subtotal] });
+  });
+  it("marca rota la fórmula que usa una pregunta que ya no está antes ni es numérica", () => {
+    const price = createEmptyQuestion("Number");
+    const total = { ...createEmptyQuestion("Calculation"), calculation: { decimals: 0, tokens: [{ kind: "question", fieldId: questionReferenceId(price) }] as FormFormulaToken[] } };
+    const items = (...questions: (typeof price)[]) => questions.map((question) => ({ itemKind: "question" as const, question }));
+
+    expect(hasBrokenFormula(total, items(price, total))).toBe(false);
+    expect(hasBrokenFormula(total, items(total, price))).toBe(true);
+    expect(hasBrokenFormula(total, items({ ...price, kind: "ShortText" }, total))).toBe(true);
+    expect(hasBrokenFormula(total, items(total))).toBe(true);
   });
 });

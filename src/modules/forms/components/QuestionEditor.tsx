@@ -46,6 +46,7 @@ import {
 } from "../lib/formDraft";
 import { formLimits } from "../lib/formLimits";
 import { conditionSources, hasBrokenConditions } from "../lib/conditions";
+import { hasBrokenFormula } from "../lib/formula";
 import { ConditionsEditor } from "./logic/ConditionsEditor";
 import { CalculationEditor } from "./logic/CalculationEditor";
 import { RowsBlockEditor } from "./logic/RowsBlockEditor";
@@ -1173,7 +1174,7 @@ export function QuestionEditor({
 
                 const q = item.question;
                 const req = Boolean(toQuestionInput(q).required);
-                const broken = hasBrokenConditions(q, conditionSources(items, q));
+                const broken = hasBrokenConditions(q, conditionSources(items, q)) || hasBrokenFormula(q, items);
                 return (
                   <Fragment key={key}>
                   <li
@@ -1355,7 +1356,7 @@ export function QuestionEditor({
 
                   const q = item.question;
                   const sources = conditionSources(items, q);
-                  const broken = hasBrokenConditions(q, sources);
+                  const broken = hasBrokenConditions(q, sources) || hasBrokenFormula(q, items);
                   const req = Boolean(toQuestionInput(q).required);
                   return (
                     <Fragment key={key}>

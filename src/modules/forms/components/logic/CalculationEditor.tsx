@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useFormat } from "@/shared/format/useFormat";
 import { currencyLabel, enabledOptions } from "@/shared/referenceData/referenceData";
 import { Button } from "@/shared/ui/button";
+import { cn } from "@/shared/lib/utils";
 import { CheckboxField } from "@/shared/ui/CheckboxField";
 import { FormField } from "@/shared/ui/FormField";
 import { IconButton } from "@/shared/ui/IconButton";
@@ -16,7 +17,7 @@ import type { FormCalculation, FormFormulaToken } from "../../api/types";
 import { editorItemKey, parseDecimalPlaces, type FormEditorItem, type FormQuestionDraft } from "../../lib/formDraft";
 import { questionReferenceId } from "../../lib/formDraftLogic";
 import { formLimits } from "../../lib/formLimits";
-import { compileFormula, formulaSources, operatorSymbols, type FormulaOperator } from "../../lib/formula";
+import { brokenFormulaTokens, compileFormula, formulaSources, operatorSymbols, type FormulaOperator } from "../../lib/formula";
 import { indexAfterBlock, rowsBlock } from "../../lib/rows";
 import { LogicNumberInput } from "./LogicNumberInput";
 
@@ -50,6 +51,7 @@ export function CalculationEditor({ question, items, inRows, editable, error, on
     : items;
   const sources = formulaSources(inRows && !rowsOf ? [] : sourceItems, { ...question, rowsOf });
   const syntax = compileFormula(calculation.tokens);
+  const broken = brokenFormulaTokens(calculation.tokens, sources);
   const questionLabel = (source: FormQuestionDraft | undefined) =>
     source?.label.trim() || t(source ? "formEditor.questions.untitled" : "formEditor.calculation.missingDatum");
   const catalogSource = sources.catalogs.find((source) => questionReferenceId(source) === catalogQuestion);
@@ -101,7 +103,8 @@ export function CalculationEditor({ question, items, inRows, editable, error, on
       {calculation.tokens.length ? <ol className="flex flex-wrap items-center gap-2">
         {calculation.tokens.map((token, index) => {
           const label = tokenLabel(token);
-          return <li key={index} className="flex min-h-8 max-w-full items-center gap-1 rounded-[0.375rem] border border-[var(--borde)] bg-[var(--s2)] pl-2 text-[0.8125rem]">
+          return <li key={index} className={cn("flex min-h-8 max-w-full items-center gap-1 rounded-[0.375rem] border pl-2 text-[0.8125rem]",
+            broken.has(index) ? "border-[var(--peligro-tx)] bg-[var(--peligro-t)] text-[var(--peligro-tx)]" : "border-[var(--borde)] bg-[var(--s2)]")}>
             <span className="min-w-0 wrap-break-word">{token.kind === "catalogField"
               ? <CatalogTokenLabel source={sources.catalogs.find((source) => questionReferenceId(source) === token.fieldId)} fieldId={token.catalogFieldId} />
               : label}</span>

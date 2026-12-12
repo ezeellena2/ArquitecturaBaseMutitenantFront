@@ -1,6 +1,7 @@
 import type { FormCalculation, FormFormulaToken } from "../api/types";
 import { decimalOperation, exactDecimal, roundDecimal, type ExactDecimal } from "./decimal";
 import type { FormEditorItem, FormQuestionDraft } from "./formDraft";
+import { questionReferenceId } from "./formDraftLogic";
 
 export type FormulaOperator = Extract<FormFormulaToken, { kind: "op" }>["op"];
 type ValueToken = Extract<FormFormulaToken, { kind: "number" | "question" | "catalogField" | "rowSum" }>;
@@ -93,6 +94,21 @@ export function evaluateFormula(calculation: FormCalculation, data: FormulaData)
   }
   return roundDecimal(stack[0]!, calculation.decimals, calculation.currency ? 13 : 15);
 }
+
+/** Las piezas de la fórmula que ya no apuntan a un dato que pueda usar: una pregunta quitada, movida o que cambió de tipo. */
+export function brokenFormulaTokens(tokens: readonly FormFormulaToken[], sources: ReturnType<typeof formulaSources>): Set<number> {
+  const has = (list: readonly FormQuestionDraft[], fieldId: string) => list.some((source) => questionReferenceId(source) === fieldId);
+  const broken = new Set<number>();
+  tokens.forEach((token, index) => {
+    if (token.kind === "question" && !has(sources.questions, token.fieldId)) broken.add(index);
+    if (token.kind === "rowSum" && !has(sources.rowSums, token.fieldId)) broken.add(index);
+    if (token.kind === "catalogField" && !has(sources.catalogs, token.fieldId)) broken.add(index);
+  });
+  return broken;
+}
+
+export const hasBrokenFormula = (question: FormQuestionDraft, items: readonly FormEditorItem[]): boolean =>
+  question.kind === "Calculation" && brokenFormulaTokens(question.calculation?.tokens ?? [], formulaSources(items, question)).size > 0;
 
 export function formulaSources(items: readonly FormEditorItem[], target: FormQuestionDraft) {
   const index = items.findIndex((item) => item.itemKind === "question" && item.question.localKey === target.localKey);
