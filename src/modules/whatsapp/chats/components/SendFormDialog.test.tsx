@@ -516,6 +516,38 @@ describe("Enviar formulario y lastForm en Chats (E14 · F8)", () => {
     expect(await screen.findByRole("group", { name: "Formulario: Visita a cliente" })).toBeVisible();
   });
 
+  it("conserva el intento al releer un pedido de ubicación sin correlación y otro formulario del chat", async () => {
+    const keys: (string | null)[] = [];
+    const state = setupOrgChat(chatRow());
+    server.use(http.post(`${org}/internal/conversations/c-tomas/forms`, ({ request }) => {
+      keys.push(request.headers.get("Idempotency-Key"));
+      if (keys.length === 1) {
+        state.setMessages([
+          chatMessage({ id: "location-request", direction: "Outbound", kind: "LocationRequest", text: null,
+            locationRequest: { formName: "Visita a cliente", state: "Waiting" } }),
+          chatMessage({ id: "other-form", direction: "Outbound", kind: "Form", text: "Completá el formulario «Visita a cliente».",
+            form: { sessionId: "other-session", formName: "Visita a cliente", versionNumber: 3, state: "Waiting", canReadValues: true } }),
+        ]);
+        return HttpResponse.error();
+      }
+      return HttpResponse.json({ sessionId: "s-location", messageId: "location-request" }, { status: 202 });
+    }));
+
+    const { user } = mountWhatsApp(ownerWithForms, "/org/whatsapp/chats?inbox=internal");
+    await user.click(await screen.findByRole("button", { name: "Enviar formulario" }));
+    const dialog = await screen.findByRole("dialog", { name: "Enviar un formulario a Tomás Acosta" });
+    await openPicker(user, "Formulario", dialog);
+    await user.click(await screen.findByRole("option", { name: "Visita a cliente" }));
+    const submit = () => within(dialog).getByRole("button", { name: "Enviar formulario" });
+    await user.click(submit());
+    expect(await within(dialog).findByText("No pudimos conectarnos. Revisá tu conexión.")).toBeVisible();
+    await user.click(submit());
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(keys).toHaveLength(2);
+    expect(keys[0]).toBeTruthy();
+    expect(keys[1]).toBe(keys[0]);
+  });
+
   it("dice en el diálogo un 5xx, un 429 y un corte de red al enviar, y deja volver a enviar", async () => {
     setupOrgChat(chatRow());
     const replies = [

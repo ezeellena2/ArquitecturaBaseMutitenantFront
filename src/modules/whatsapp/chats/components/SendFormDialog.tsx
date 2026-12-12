@@ -293,9 +293,12 @@ export function SendFormDialog({
       try {
         const fresh = await fetchConversation(scope, row.id, { page: 1, pageSize: 20 });
         void queryClient.invalidateQueries({ queryKey: chatsScopeQueryRoot(scope) });
-        const arrived = fresh.messages.items.some(
-          (item) => item.kind === "Form" && item.direction === "Outbound" && !knownMessageIdsRef.current.has(item.id),
+        const outgoing = fresh.messages.items.filter(
+          (item) => item.direction === "Outbound" && !knownMessageIdsRef.current.has(item.id),
         );
+        // El pedido de ubicación no expone una identidad del intento. Si aparece, otra tarjeta de formulario no lo confirma.
+        const arrived = !outgoing.some((item) => item.kind === "LocationRequest")
+          && outgoing.some((item) => item.kind === "Form");
         if (arrived) {
           setUnresolvedAttempt(false);
           onSent();
