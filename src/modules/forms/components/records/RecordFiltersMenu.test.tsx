@@ -286,6 +286,7 @@ describe("RecordFiltersMenu y chips de respuestas (E15 · F4)", () => {
       "Fallas",
       "Observaciones",
       "Cargó",
+      "Estado",
       "Versión del formulario",
     ]);
 

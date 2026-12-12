@@ -8,6 +8,19 @@ const business = (...organization: string[]): MeResponse => ({ ...businessWithou
 const route = (path: string) => formsRegistration.routes.find((entry) => entry.path === path)!;
 
 describe("registro de Formularios", () => {
+  it("habilita la cola para quien decide y conserva el permiso de lectura en la pantalla completa", () => {
+    const me = business("formapprovals.decide");
+    expect(route("/org/formularios").guard(me)).toBe("allowed");
+    expect(route("/org/formularios/:id/respuestas").guard(me)).toBe("allowed");
+    expect(route("/org/formularios/:id/respuestas/:recordId/completa").guard(me)).toBe("forbidden");
+    expect(route("/org/formularios/:id/tablero").guard(me)).toBe("forbidden");
+    const approvals = formsRegistration.notifications?.find((notice) => notice.kind === "formApprovals");
+    const ruleFailure = formsRegistration.notifications?.find((notice) => notice.kind === "ruleNoticeFailed");
+    expect(approvals?.guard?.(me)).toBe("allowed");
+    expect(ruleFailure?.guard?.(me)).toBe("forbidden");
+    expect(ruleFailure?.guard?.(business("formrules.manage"))).toBe("allowed");
+  });
+
   it("instala Formularios, Respuestas, Tablero, Reglas, Catálogos y Datos de las personas con sus permisos en Empresa", () => {
     expect(formsRegistration.routes.map((entry) => [entry.access, entry.path])).toEqual([
       ["business", "/org/formularios"],

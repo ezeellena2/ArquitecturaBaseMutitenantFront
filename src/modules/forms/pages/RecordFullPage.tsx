@@ -19,10 +19,12 @@ import { RecordDownloadMenu } from "../components/records/RecordFiles";
 import { RecordNavButtons, RecordNavError } from "../components/records/RecordNavigation";
 import { clearFormRecordState, rememberRecordReturn, useFormRecordViewState } from "../hooks/useFormRecordViewState";
 import { FormRecordScopeContext } from "../hooks/formRecordScope";
+import { approvalPosition, useFormApprovalReading } from "../hooks/useFormApprovalReading";
 import { useRecordReading } from "../hooks/useRecordReading";
 import { cachedFormSummary } from "../lib/formTabs";
 import {
   buildFormRecordFilters,
+  approvalFullHref,
   readRecordLinkState,
   recordFullHref,
   recordLinkState,
@@ -31,7 +33,7 @@ import {
   toApiRecordSort,
 } from "../lib/recordFilters";
 import { recordAnsweredLine, recordConversationHref } from "../lib/recordForm";
-import { canReadFormRecords } from "../registration";
+import { canDecideFormApprovals, canManageFormRules, canReadFormRecords, formApprovalQueuePath } from "../registration";
 
 const emptyColumns: readonly FormRecordColumnResponse[] = [];
 
@@ -63,7 +65,12 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   const queryClient = useQueryClient();
   const scope = useContext(FormRecordScopeContext);
   const scopeKey = recordScopeKey(me, scope);
-  const view = useFormRecordViewState(scopeKey, formId);
+  const params = new URLSearchParams(location.search);
+  const requested = params.get("vista");
+  const taskId = scope === "all" && canDecideFormApprovals(me) && requested === "por-aprobar" ? params.get("respuesta") : null;
+  const approvals = useFormApprovalReading(formId, taskId);
+  const unresolvedOnly = scope === "all" && canManageFormRules(me) && requested === "por-resolver";
+  const view = useFormRecordViewState(scopeKey, formId, unresolvedOnly);
   const linkState = readRecordLinkState(location.state);
   const [directEntry] = useState(!linkState.fromRecords);
 
@@ -77,8 +84,8 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   const columns = columnsQuery.data?.columns ?? emptyColumns;
   const apiSort = useMemo(() => toApiRecordSort(view.sort, columns), [view.sort, columns]);
   const publicFilters = useMemo(() => buildFormRecordFilters({
-    debouncedSearch: "", companies: [], respondents: [], versions: view.versions, received: null, conditions: [],
-  }), [view.versions]);
+    debouncedSearch: "", companies: [], respondents: [], versions: view.versions, received: null, conditions: [], unresolvedOnly,
+  }), [unresolvedOnly, view.versions]);
 
   const reading = useRecordReading({
     scopeKey,
@@ -87,10 +94,11 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
     apiSort,
     apiFilters: directEntry ? publicFilters : view.apiFilters,
     // Alcanzan las columnas ya leídas: una relectura de fondo que falla no apaga ↑ ↓.
-    navigationReady: columnsQuery.data !== undefined,
+    navigationReady: !taskId && columnsQuery.data !== undefined,
     screenErrors: [columnsQuery.error],
   });
   const { detail, navigation } = reading;
+  const taskMatches = !approvals.detail.error && approvals.detail.data?.recordId.toLowerCase() === recordId.toLowerCase();
 
   // Una entrada directa no hereda la búsqueda, las personas ni las condiciones que quedaron en memoria: al volver, la
   // planilla muestra lo mismo que recorren ↑ ↓.
@@ -110,10 +118,16 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   const goTo = useCallback((nextId: string) => {
     void navigate(recordFullHref(formId, nextId, location.search), { replace: true, state: directEntry ? undefined : recordLinkState() });
   }, [navigate, formId, location.search, directEntry]);
+  const goToApproval = (nextId: string) => {
+    const next = [approvals.previousItem, approvals.nextItem].find((item) => item?.taskId === nextId);
+    if (next) void navigate(approvalFullHref(formId, next.recordId, next.taskId), {
+      replace: true, state: recordLinkState(next.displayNumber),
+    });
+  };
 
   if (forbidden) return null;
 
-  const back = { to: recordsReturnHref(formId, location.search), label: t("forms:recordDetail.backToRecords") };
+  const back = { to: taskId ? formApprovalQueuePath(formId) : recordsReturnHref(formId, location.search), label: t("forms:recordDetail.backToRecords") };
 
   if (reading.notFound || isNotFoundError(columnsQuery.error)) {
     return (
@@ -137,7 +151,7 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
     : null;
   const answeredLine = detail ? recordAnsweredLine(detail, t, format) : null;
   const chatHref = detail && detail.channel !== "web" ? recordConversationHref(detail.conversationId, detail.conversationInbox) : null;
-  const positionText = navigation
+  const positionText = taskId ? approvalPosition(taskMatches ? approvals.position : undefined, format, t) : navigation
     ? t("forms:recordDetail.position", { position: format.formatInteger(navigation.position), total: format.formatInteger(navigation.total) })
     : null;
   const conversation = chatHref
@@ -154,10 +168,16 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   // Sin las columnas no se puede ubicar la respuesta: el aviso de ↑ ↓ las vuelve a pedir. Un 403 o un 404 ya cambiaron la
   // pantalla más arriba.
   const columnsError = detail && columnsQuery.data === undefined ? columnsQuery.error : null;
+  const navigationError = taskId ? approvals.error ?? approvals.detail.error : reading.navigationError;
   const arrows = <>
     {columnsError ? <RecordNavError error={columnsError} onRetry={() => { void columnsQuery.refetch(); }} />
-      : reading.navigationError ? <RecordNavError error={reading.navigationError} onRetry={reading.retryNavigation} /> : null}
-    <RecordNavButtons previousId={reading.previousId} nextId={reading.nextId} onSelect={goTo} touch={phone} />
+      : navigationError ? <RecordNavError error={navigationError} onRetry={taskId ? () => {
+        approvals.retry();
+        if (approvals.detail.error) void approvals.detail.refetch();
+      } : reading.retryNavigation} /> : null}
+    <RecordNavButtons previousId={taskId ? taskMatches ? approvals.previousItem?.taskId ?? null : null : reading.previousId}
+      nextId={taskId ? taskMatches ? approvals.nextItem?.taskId ?? null : null : reading.nextId}
+      onSelect={taskId ? goToApproval : goTo} touch={phone} />
   </>;
 
   let body: ReactNode;

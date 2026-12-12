@@ -7,6 +7,7 @@ import type {
   FormRecordConditionInput,
   FormRecordReceivedFilterInput,
   FormRecordRespondentFilterInput,
+  FormRecordState,
 } from "../api/types";
 import {
   buildFormRecordFilters,
@@ -27,6 +28,7 @@ export interface FormRecordMemoryEntry {
   readonly companies: readonly string[];
   readonly respondents: readonly FormRecordRespondentFilterInput[];
   readonly channels: readonly FormRecordChannel[];
+  readonly states: readonly FormRecordState[];
   readonly received: FormRecordReceivedFilterInput | null;
   readonly conditions: readonly FormRecordConditionInput[];
   readonly knownItems: Readonly<Record<string, string>>;
@@ -42,6 +44,7 @@ const emptyEntry: FormRecordMemoryEntry = {
   companies: [],
   respondents: [],
   channels: [],
+  states: [],
   received: null,
   conditions: [],
   knownItems: {},
@@ -125,7 +128,7 @@ export function rememberRecordReturn(scopeKey: string, formId: string, recordId:
  * - En memoria del módulo (aislada por cuenta y organización activa) viven `page`, `pageSize`, `search`, `companies`,
  *   `respondents`, `received`, `conditions` y `knownItems`.
  */
-export function useFormRecordViewState(scopeKey: string, formId: string) {
+export function useFormRecordViewState(scopeKey: string, formId: string, unresolvedOnly = false) {
   const [params] = useSearchParams();
   const updateUrl = useQueryUpdate();
 
@@ -148,7 +151,7 @@ export function useFormRecordViewState(scopeKey: string, formId: string) {
   const rawSort = params.get("sort");
   const rawVersions = params.get("versions");
   const rawColumns = params.get("columns");
-  const quickViewRecordId = params.get("respuesta") || null;
+  const quickViewRecordId = params.get("vista") === "por-aprobar" ? null : params.get("respuesta") || null;
 
   const sort = rawSort || defaultRecordSort;
   const versions = useMemo(() => parseVersionsParam(rawVersions), [rawVersions]);
@@ -222,6 +225,10 @@ export function useFormRecordViewState(scopeKey: string, formId: string) {
 
   const setChannels = useCallback((next: readonly FormRecordChannel[]) => {
     writeEntry(scopeKey, formId, (prev) => ({ ...prev, channels: [...next], page: 1 }));
+  }, [scopeKey, formId]);
+
+  const setStates = useCallback((next: readonly FormRecordState[]) => {
+    writeEntry(scopeKey, formId, (prev) => ({ ...prev, states: [...next], page: 1 }));
   }, [scopeKey, formId]);
 
   const setReceived = useCallback(
@@ -306,6 +313,7 @@ export function useFormRecordViewState(scopeKey: string, formId: string) {
       companies: [],
       respondents: [],
       channels: [],
+      states: [],
       received: null,
       conditions: [],
       resetSeq: prev.resetSeq + 1,
@@ -322,22 +330,27 @@ export function useFormRecordViewState(scopeKey: string, formId: string) {
         companies: entry.companies,
         respondents: entry.respondents,
         channels: entry.channels,
+        states: entry.states,
+        unresolvedOnly,
         versions,
         received: entry.received,
         conditions: entry.conditions,
       }),
-    [debouncedSearch, entry.companies, entry.respondents, entry.channels, versions, entry.received, entry.conditions],
+    [debouncedSearch, entry.companies, entry.respondents, entry.channels, entry.states, unresolvedOnly, versions, entry.received, entry.conditions],
   );
 
-  const hasActiveNonSearchFilters =
+  const hasActiveNonSearchUserFilters =
     entry.companies.length > 0
     || entry.respondents.length > 0
     || entry.channels.length > 0
+    || entry.states.length > 0
     || entry.received !== null
     || entry.conditions.length > 0
     || versions.length > 0;
 
-  const hasAnyActiveFilter = entry.search.trim().length > 0 || hasActiveNonSearchFilters;
+  const hasActiveUserFilters = entry.search.trim().length > 0 || hasActiveNonSearchUserFilters;
+  const hasActiveNonSearchFilters = hasActiveNonSearchUserFilters || unresolvedOnly;
+  const hasAnyActiveFilter = hasActiveUserFilters || unresolvedOnly;
 
   return {
     page: entry.page,
@@ -347,6 +360,8 @@ export function useFormRecordViewState(scopeKey: string, formId: string) {
     companies: entry.companies,
     respondents: entry.respondents,
     channels: entry.channels,
+    states: entry.states,
+    unresolvedOnly,
     received: entry.received,
     conditions: entry.conditions,
     knownItems: entry.knownItems,
@@ -359,6 +374,7 @@ export function useFormRecordViewState(scopeKey: string, formId: string) {
     publicSearch,
     apiFilters,
     hasActiveNonSearchFilters,
+    hasActiveUserFilters,
     hasAnyActiveFilter,
     setPage,
     setPageSize,
@@ -368,6 +384,7 @@ export function useFormRecordViewState(scopeKey: string, formId: string) {
     setCompanies,
     setRespondents,
     setChannels,
+    setStates,
     setReceived,
     setCondition,
     setFieldConditions,

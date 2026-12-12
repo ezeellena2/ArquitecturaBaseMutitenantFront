@@ -57,6 +57,8 @@ function isEmptyRecordFilters(filters: FormRecordFiltersRequest | null | undefin
     !filters.respondents?.length &&
     !filters.versions?.length &&
     !filters.channel?.length &&
+    !filters.state?.length &&
+    filters.unresolvedActions == null &&
     !filters.received &&
     !filters.conditions?.length
   );

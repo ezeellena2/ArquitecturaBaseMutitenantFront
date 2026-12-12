@@ -88,6 +88,17 @@ function serve(items: (url: URL) => FormSummaryResponse[] | Response = () => for
   );
 }
 
+it("ordena por tareas pendientes y deja incluir un formulario dado de baja al filtrar", async () => {
+  serve(() => [row("f-baja", "Formulario anterior", { pending: 3, deactivatedAtUtc: "2026-12-11T13:00:00Z" })]);
+  const { user } = mountForms(formsMember(["forms.read", "formapprovals.decide"]), listPath);
+  expect(await screen.findByRole("link", { name: "3 por aprobar" })).toHaveAttribute("href", "/org/formularios/f-baja/respuestas?vista=por-aprobar");
+  expect(requests[0].searchParams.get("sort")).toBe("-pending");
+  await user.click(screen.getByRole("button", { name: "Estado" }));
+  await user.click(await screen.findByRole("option", { name: "Con algo por aprobar" }));
+  await waitFor(() => expect(requests.at(-1)?.searchParams.get("status")).toBe("pendingApproval"));
+  expect(await screen.findByText("1 formulario con algo por aprobar")).toBeVisible();
+});
+
 function asNarrowPhone320(): () => void {
   vi.stubGlobal("matchMedia", (query: string) => ({
     matches: query === "(max-width: 767px)" || query === "(max-width: 359px)",

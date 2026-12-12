@@ -35,12 +35,14 @@ export type DashboardCard =
   | { readonly kind: "received"; readonly key: string }
   | { readonly kind: "number"; readonly key: string; readonly number: FormDashboardNumberCardResponse }
   | { readonly kind: "choice"; readonly key: string; readonly choice: FormDashboardChoiceCardResponse }
+  | { readonly kind: "states"; readonly key: string }
   | { readonly kind: "respondents"; readonly key: string };
 
 /** Las tarjetas en el orden automático: cuántas llegaron, el total de cada número, cada pregunta de elegir y quién cargó. */
 export function dashboardCards(data: FormDashboardResponse): DashboardCard[] {
   return [
     { kind: "received", key: receivedCardKey },
+    ...(data.states?.length ? [{ kind: "states" as const, key: "states" }] : []),
     ...data.numbers.map((number) => ({ kind: "number" as const, key: numberCardKey(number.fieldId), number })),
     ...data.choices.map((choice) => ({ kind: "choice" as const, key: choiceCardKey(choice.fieldId), choice })),
     { kind: "respondents", key: respondentsCardKey },

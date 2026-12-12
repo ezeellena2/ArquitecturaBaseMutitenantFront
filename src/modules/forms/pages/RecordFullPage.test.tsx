@@ -168,7 +168,8 @@ describe("La pantalla completa de una respuesta (E15 · F6 · KAN-362)", () => {
     try {
       const me = scope === "own-records" ? formsMember(["formrecords.create"]) : reader;
       const { user } = mountForms(me, fullPath(rec2));
-      await user.click(await screen.findByRole("button", { name: "Descargar" }));
+      (await screen.findByRole("button", { name: "Descargar" })).focus();
+      await user.keyboard("{Enter}");
       expect(requests).toEqual([]);
       await user.click(await screen.findByRole("menuitem", { name: /remito\.pdf/ }));
       await waitFor(() => expect(downloads).toEqual(["remito firmado.pdf"]));

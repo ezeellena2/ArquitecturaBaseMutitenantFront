@@ -3,13 +3,14 @@ import type { TFunction } from "i18next";
 import { Ban, Copy, Eye, FilePlus2, Pencil, Plus, RotateCcw, Trash2 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { countOf } from "@/shared/format/countOf";
 import { useFormat } from "@/shared/format/useFormat";
 import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
 import type { ModuleContentProps } from "@/shared/modules/types";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
+import { ListCard } from "@/shared/ui/app/ListRow";
 import { Button } from "@/shared/ui/button";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
 import { FilterBar, type FilterBarFilter } from "@/shared/ui/FilterBar";
@@ -28,7 +29,8 @@ import {
   type FormsOverviewQuery,
   type FormsQuery,
 } from "../api/forms";
-import type { FormEntryListItem, FormEntryListQuery, FormOverviewResponse, FormSummaryResponse } from "../api/types";
+import type { FormEntryListItem, FormEntryListQuery, FormOverviewResponse, FormSummaryResponse, FormWorkflowSearchQuery, PagedPendingFormApprovals } from "../api/types";
+import { fetchPendingFormApprovals, pendingFormApprovalsQueryKey } from "../api/workflow";
 import {
   createFormColumns,
   createFormOverviewColumns,
@@ -36,13 +38,15 @@ import {
   formOverviewPhoneRow,
   formOwnEntryPhoneRow,
   formPath,
+  formPendingColumn,
+  formPendingField,
   formPhoneRow,
   formReactivatePath,
 } from "../columns";
 import { CopyFormDialog } from "../components/CopyFormDialog";
 import { DeactivateFormDialog, RemoveFormDialog, RemoveFormProposalDialog } from "../components/LifecycleDialogs";
 import { isFormActivePublished, isFormDeactivated, openPublicationReason, removeDisabledReason } from "../lib/formLifecycle";
-import { canCreateFormRecords, canReadFormRecords, canReadForms, formEntryPath, formsPath } from "../registration";
+import { canCreateFormRecords, canDecideFormApprovals, canReadFormRecords, canReadForms, formApprovalQueuePath, formEntryPath, formsPath } from "../registration";
 
 const formFilterKeys = ["status"] as const;
 const overviewFilterKeys = ["status"] as const;
@@ -52,6 +56,8 @@ const statusFilters = ["Published", "Drafts", "Deactivated"] as const;
 const overviewStatusFilters = ["Deactivated"] as const;
 const deactivatedValue = "Deactivated";
 const allValue = "all";
+const pendingApprovalStatus = "pendingApproval";
+const noFilters = [] as const;
 const newFormPath = `${formsPath}/nuevo`;
 
 const formsOnlySortFields = new Set(["name", "questionCount", "status", "appOnly", "updatedAtUtc"]);
@@ -73,10 +79,15 @@ const validOverviewSortFields = new Set([
   "lastRecordAtUtc",
 ]);
 
-function normalizeSort(sort: string | undefined, allowedFields: ReadonlySet<string>): string {
-  if (!sort) return "name";
+function normalizeSort(sort: string | undefined, allowedFields: ReadonlySet<string>, canDecide: boolean): string {
+  const fallback = canDecide ? "-pending" : "name";
+  if (!sort) return fallback;
   const field = sort.startsWith("-") ? sort.slice(1) : sort;
-  return allowedFields.has(field) ? sort : "name";
+  return (field === "pending" ? canDecide : allowedFields.has(field)) ? sort : fallback;
+}
+
+function pendingFilter(t: TFunction, canDecide: boolean) {
+  return canDecide ? [{ value: pendingApprovalStatus, label: t("forms:approval.filterPending") }] : [];
 }
 
 function entryAction(
@@ -185,6 +196,7 @@ function FormsListLayout<TRow extends { id: string }>({
   onClear,
   result,
   paginationProps,
+  emptyTitle,
 }: {
   summary: ReactNode;
   canDesign: boolean;
@@ -201,6 +213,7 @@ function FormsListLayout<TRow extends { id: string }>({
   onClear: () => void;
   result: Pick<UseQueryResult, "isPending" | "isFetching" | "error" | "refetch">;
   paginationProps: PaginationProps | undefined;
+  emptyTitle?: string;
 }) {
   const { t } = useTranslation(["forms", "common"]);
   const { phone } = useAppChrome();
@@ -251,7 +264,7 @@ function FormsListLayout<TRow extends { id: string }>({
             errorDescription={result.error ? apiErrorMessage(result.error, t) : undefined}
             failure={result.error}
             onRetry={() => { void result.refetch(); }}
-            emptyTitle={filtered ? t("forms:forms.empty.filtered") : t("forms:forms.empty.all")}
+            emptyTitle={emptyTitle ?? (filtered ? t("forms:forms.empty.filtered") : t("forms:forms.empty.all"))}
             emptyAction={
               filtered ? (
                 <Button type="button" variant="outline" onClick={onClear}>
@@ -275,16 +288,17 @@ function FormsDefinitionsView({ me }: ModuleContentProps) {
   const canPublish = me.effectivePermissions.organization.includes("forms.publish");
   const canReadRecords = canReadFormRecords(me);
   const canCreate = canCreateFormRecords(me);
+  const canDecide = canDecideFormApprovals(me);
   const [listAction, setListAction] = useState<FormListAction | null>(null);
   const allowedSortFields = canReadRecords ? formsWithRecordsSortFields : formsOnlySortFields;
 
   const { filters, pagination, query, result: forms, paginationProps } = usePagedQuery({
     filterKeys: formFilterKeys,
-    defaultSort: "name",
+    defaultSort: normalizeSort(undefined, allowedSortFields, canDecide),
     toQuery: (page, values): FormsQuery => ({
       ...page,
-      sort: normalizeSort(page.sort, allowedSortFields),
-      status: statusFilters.find((entry) => entry === values.status),
+      sort: normalizeSort(page.sort, allowedSortFields, canDecide),
+      status: canDecide && values.status === pendingApprovalStatus ? pendingApprovalStatus : statusFilters.find((entry) => entry === values.status),
     }),
     queryKey: formsQueryKey,
     queryFn: fetchForms,
@@ -316,16 +330,17 @@ function FormsDefinitionsView({ me }: ModuleContentProps) {
   // Solo con «Ver formularios» el ⋮ diría solo «Ver», lo mismo que el clic en la fila: no va («Solo lectura» de FRM-Formularios-17).
   const whatsAppConnected = forms.data?.items[0]?.whatsAppConnected;
   const columns: Column<FormSummaryResponse>[] = createFormColumns(t, { canReadRecords, whatsAppConnected });
+  if (canDecide) columns.push(formPendingColumn(t));
   if (canDesign || canPublish || forms.data?.items.some(entryOf)) {
     columns.push({ id: "actions", header: t("forms:forms.columns.actions"), type: "actions", cell: (form) => rowActions(form) });
   }
-  const effectiveSort = normalizeSort(pagination.sort, allowedSortFields);
+  const effectiveSort = normalizeSort(pagination.sort, allowedSortFields, canDecide);
   const filtered = Boolean(query.status || pagination.search);
   const deactivatedCount = counts.data?.deactivated ?? 0;
   // Sin activos pero con dados de baja, la barra queda: es por donde se llega a ellos (E17).
   const emptyList = !filtered && !query.search && !forms.isPlaceholderData && forms.data?.totalCount === 0 && deactivatedCount === 0;
   // «5 activos · 1 dado de baja» (FRM-Formularios-17); con «Dados de baja» elegido, solo esos.
-  const summary = counts.data
+  const statusSummary = counts.data
     ? query.status === deactivatedValue
       ? t("forms:forms.summaryDeactivated", countOf(format, counts.data.deactivated))
       : counts.data.all === 0 && deactivatedCount === 0
@@ -335,11 +350,15 @@ function FormsDefinitionsView({ me }: ModuleContentProps) {
           {deactivatedCount > 0 ? <><SublineSeparator /><span>{t("forms:forms.summaryDeactivated", countOf(format, deactivatedCount))}</span></> : null}
         </>
     : undefined;
+  const pendingTotal = !query.search && !forms.isPlaceholderData ? forms.data?.totalCount : undefined;
+  const summary = query.status !== pendingApprovalStatus ? statusSummary
+    : pendingTotal === undefined ? undefined : t("forms:approval.formsSummary", countOf(format, pendingTotal));
 
   const statusFilter = statusFilterOf(t, query.status ?? undefined, (value) => filters.setFilter("status", value), [
     { value: "Published", label: t("forms:forms.filters.published") },
     { value: "Drafts", label: t("forms:forms.filters.drafts") },
     { value: deactivatedValue, label: t("forms:forms.filters.deactivated") },
+    ...pendingFilter(t, canDecide),
   ]);
 
   return <>
@@ -348,7 +367,7 @@ function FormsDefinitionsView({ me }: ModuleContentProps) {
       canDesign={canDesign}
       columns={columns}
       rows={forms.data?.items ?? []}
-      mobileRow={(form) => formPhoneRow(form, t, { canReadRecords, whatsAppConnected, actions: rowActions(form, true), entry: entryPhoneButton(form, entryOf(form), t) })}
+      mobileRow={(form) => formPhoneRow(form, t, { canReadRecords, canDecide, whatsAppConnected, actions: rowActions(form, true), entry: entryPhoneButton(form, entryOf(form), t) })}
       sort={effectiveSort}
       onSortChange={pagination.setSort}
       searchValue={pagination.search ?? ""}
@@ -370,14 +389,15 @@ function FormsOverviewView({ me }: ModuleContentProps) {
   const format = useFormat();
   const navigate = useNavigate();
   const canCreate = canCreateFormRecords(me);
+  const canDecide = canDecideFormApprovals(me);
 
   const { filters, pagination, query, result: overview, paginationProps } = usePagedQuery({
     filterKeys: overviewFilterKeys,
-    defaultSort: "name",
+    defaultSort: normalizeSort(undefined, validOverviewSortFields, canDecide),
     toQuery: (page, values): FormsOverviewQuery => ({
       ...page,
-      sort: normalizeSort(page.sort, validOverviewSortFields),
-      status: overviewStatusFilters.find((entry) => entry === values.status),
+      sort: normalizeSort(page.sort, validOverviewSortFields, canDecide),
+      status: canDecide && values.status === pendingApprovalStatus ? pendingApprovalStatus : overviewStatusFilters.find((entry) => entry === values.status),
     }),
     queryKey: formsOverviewQueryKey,
     queryFn: fetchFormsOverview,
@@ -395,12 +415,13 @@ function FormsOverviewView({ me }: ModuleContentProps) {
 
   const rows = overview.data?.items ?? [];
   const columns = createFormOverviewColumns(t);
+  if (canDecide) columns.push(formPendingColumn(t));
   const entryOf = (form: FormOverviewResponse) => canCreate ? entryAction(form, t, navigate) : undefined;
   if (rows.some(entryOf)) columns.push({ id: "actions", header: t("forms:forms.columns.actions"), type: "actions", cell: (form) => {
     const action = entryOf(form);
     return action ? <RowActions label={t("forms:form.moreActions", { name: form.name })} title={form.name} actions={[action]} /> : null;
   } });
-  const effectiveSort = normalizeSort(pagination.sort, validOverviewSortFields);
+  const effectiveSort = normalizeSort(pagination.sort, validOverviewSortFields, canDecide);
   const filtered = Boolean(query.status || pagination.search);
   const noActive = !filtered && !query.search && !overview.isPlaceholderData && overview.data?.totalCount === 0;
   // Sin activos, la barra se va solo si tampoco hay dados de baja: sin `filter-counts`, lo pregunta la primera página de
@@ -418,7 +439,9 @@ function FormsOverviewView({ me }: ModuleContentProps) {
     query.search || overview.isPlaceholderData ? unfilteredTotal.data?.totalCount : overview.data?.totalCount;
   // Sin activos, el resumen espera a saber si hay dados de baja, para no decir «Sin formularios» y cambiarlo enseguida.
   const summary = total !== undefined && !(noActive && deactivated.isPending)
-    ? query.status === deactivatedValue
+    ? query.status === pendingApprovalStatus
+      ? t("forms:approval.formsSummary", countOf(format, total))
+      : query.status === deactivatedValue
       ? t("forms:forms.summaryDeactivated", countOf(format, total))
       : total === 0 && !hasDeactivated
         ? t("forms:forms.summaryEmpty")
@@ -427,6 +450,7 @@ function FormsOverviewView({ me }: ModuleContentProps) {
 
   const statusFilter = statusFilterOf(t, query.status ?? undefined, (value) => filters.setFilter("status", value), [
     { value: deactivatedValue, label: t("forms:forms.filters.deactivated") },
+    ...pendingFilter(t, canDecide),
   ]);
 
   return (
@@ -435,7 +459,7 @@ function FormsOverviewView({ me }: ModuleContentProps) {
       canDesign={false}
       columns={columns}
       rows={rows}
-      mobileRow={(form) => formOverviewPhoneRow(form, t, entryPhoneButton(form, entryOf(form), t))}
+      mobileRow={(form) => formOverviewPhoneRow(form, t, entryPhoneButton(form, entryOf(form), t), canDecide)}
       sort={effectiveSort}
       onSortChange={pagination.setSort}
       searchValue={pagination.search ?? ""}
@@ -450,7 +474,7 @@ function FormsOverviewView({ me }: ModuleContentProps) {
   );
 }
 
-function FormsOwnEntriesView() {
+function FormsOwnEntriesView({ canDecide }: { canDecide: boolean }) {
   const { t } = useTranslation(["forms", "common"]);
   const format = useFormat();
   const navigate = useNavigate();
@@ -479,7 +503,7 @@ function FormsOwnEntriesView() {
     queryKey: formEntriesQueryKey(deactivatedPage), queryFn: ({ signal }) => fetchFormEntries(deactivatedPage, signal),
     enabled: noActive, meta: { silent: true },
   });
-  const emptyList = noActive && deactivated.data?.totalCount === 0;
+  const emptyList = noActive && deactivated.data?.totalCount === 0 && !canDecide;
   const total = result.isPlaceholderData ? undefined : result.data?.totalCount;
   const summary = total === undefined || query.search || (noActive && deactivated.isPending)
     ? undefined
@@ -492,6 +516,7 @@ function FormsOwnEntriesView() {
     sort={query.sort} onSortChange={pagination.setSort} searchValue={pagination.search ?? ""} onSearchChange={pagination.setSearch}
     filterItems={[statusFilterOf(t, query.status, (value) => filters.setFilter("status", value), [
       { value: "deactivated", label: t("forms:forms.filters.deactivated") },
+      ...pendingFilter(t, canDecide),
     ])]}
     filtered={filtered} emptyList={emptyList} onClear={filters.clear} result={result} paginationProps={paginationProps}
   />;
@@ -503,7 +528,42 @@ function FormsOwnEntriesView() {
  * fila; quien solo tiene `formrecords.read` lee `GET /api/organization/forms/overview`, filtra Activos o Dados de baja y su
  * nombre abre «Respuestas» (275).
  */
+function FormsApprovalsView({ canCreate }: { canCreate: boolean }) {
+  const { t } = useTranslation(["forms", "common"]);
+  const { filters, pagination, result, paginationProps } = usePagedQuery({
+    filterKeys: canCreate ? overviewFilterKeys : noFilters,
+    toQuery: ({ page, pageSize, search }): FormWorkflowSearchQuery => ({ page, pageSize, search }),
+    queryKey: pendingFormApprovalsQueryKey,
+    queryFn: fetchPendingFormApprovals,
+    meta: { silent: true, blocksView: true },
+  });
+  type PendingForm = PagedPendingFormApprovals["items"][number];
+  const columns: Column<PendingForm>[] = [
+    { id: "name", header: t("forms:forms.columns.name"), type: "custom", mobile: "primary",
+      cell: (form) => <Link className="font-medium hover:underline" to={formApprovalQueuePath(form.id)}>{form.name}</Link> },
+    formPendingColumn(t, false),
+  ];
+  const filtered = Boolean(pagination.search);
+  return <FormsListLayout
+    summary={undefined} canDesign={false} columns={columns} rows={result.data?.items ?? []}
+    mobileRow={(form) => <ListCard to={formApprovalQueuePath(form.id)} title={form.name} fields={[formPendingField(form, t, true)]} />}
+    searchValue={pagination.search ?? ""} onSearchChange={pagination.setSearch}
+    sort={undefined} onSortChange={pagination.setSort} filtered={filtered}
+    filterItems={canCreate ? [statusFilterOf(t, pendingApprovalStatus, (value) => filters.setFilter("status", value), [
+      { value: "deactivated", label: t("forms:forms.filters.deactivated") }, ...pendingFilter(t, true),
+    ])] : []}
+    emptyList={!canCreate && !filtered && !result.isPlaceholderData && result.data?.totalCount === 0}
+    emptyTitle={!filtered ? t("forms:approval.noPending") : undefined}
+    onClear={() => pagination.setSearch("")} result={result} paginationProps={paginationProps}
+  />;
+}
+
 export function FormsPage({ me }: ModuleContentProps) {
+  const [params] = useSearchParams();
+  const canCreate = canCreateFormRecords(me);
+  const canDecide = canDecideFormApprovals(me);
   if (canReadForms(me)) return <FormsDefinitionsView me={me} />;
-  return canReadFormRecords(me) ? <FormsOverviewView me={me} /> : <FormsOwnEntriesView />;
+  if (canReadFormRecords(me)) return <FormsOverviewView me={me} />;
+  if (canCreate && (!canDecide || params.get("status") !== pendingApprovalStatus)) return <FormsOwnEntriesView canDecide={canDecide} />;
+  return <FormsApprovalsView canCreate={canCreate} />;
 }

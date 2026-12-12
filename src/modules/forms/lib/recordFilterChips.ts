@@ -31,15 +31,17 @@ export type RecordFilterDimension =
     })
   | { readonly key: "respondent"; readonly kind: "respondent"; readonly label: string; readonly active: boolean }
   | { readonly key: "channel"; readonly kind: "channel"; readonly label: string; readonly active: boolean }
+  | { readonly key: "state"; readonly kind: "state"; readonly label: string; readonly active: boolean; readonly approvals: boolean }
   | { readonly key: "version"; readonly kind: "version"; readonly label: string; readonly active: boolean };
 
 /** Dimensiones de «Filtros» en el orden exacto de FRM-Respuestas-Filtros: Recibida, preguntas, Cargó, Versión. */
 export function buildRecordFilterDimensions(
   columns: readonly FormRecordColumnResponse[],
-  view: Pick<FormRecordViewState, "received" | "conditions" | "respondents" | "versions"> & Partial<Pick<FormRecordViewState, "channels">>,
+  view: Pick<FormRecordViewState, "received" | "conditions" | "respondents" | "versions"> & Partial<Pick<FormRecordViewState, "channels" | "states">>,
   t: TFunction,
   scope?: FormRecordScope,
   showChannel = false,
+  approvals?: boolean,
 ): RecordFilterDimension[] {
   const questions = filterableRecordQuestions(columns);
   return [
@@ -68,6 +70,9 @@ export function buildRecordFilterDimensions(
     ...(showChannel || view.channels?.length ? [{
       key: "channel", kind: "channel", label: t("forms:records.columns.channel"), active: Boolean(view.channels?.length),
     } as const] : []),
+    ...(approvals === undefined ? [] : [{
+      key: "state", kind: "state", label: t("forms:records.columns.state"), active: Boolean(view.states?.length), approvals,
+    } as const]),
     {
       key: "version",
       kind: "version",
@@ -183,6 +188,14 @@ export function buildRecordFilterChips(input: {
       key: `channel:${channel}`,
       label: `${t("forms:records.columns.channel")}: ${formatChannel(channel, t)}`,
       onRemove: () => { view.setChannels(view.channels.filter((item) => item !== channel)); view.bumpReset(); },
+    });
+  }
+
+  for (const state of view.states ?? []) {
+    chips.push({
+      key: `state:${state}`,
+      label: `${t("forms:records.columns.state")}: ${t(`forms:recordStates.${state}`)}`,
+      onRemove: () => { view.setStates(view.states.filter((item) => item !== state)); view.bumpReset(); },
     });
   }
 

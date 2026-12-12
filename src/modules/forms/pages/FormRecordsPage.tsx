@@ -1,11 +1,13 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useContext, useEffect, useEffectEvent, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Navigate, useLocation, useNavigate, useParams } from "react-router";
+import { Navigate, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 import { isNotFoundError } from "@/shared/api/errorMessage";
 import { useFormat } from "@/shared/format/useFormat";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
 import { isColumnVisible } from "@/shared/hooks/useHiddenColumns";
+import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
+import { useQueryUpdate } from "@/shared/hooks/useQueryUpdate";
 import type { ModuleContentProps } from "@/shared/modules/types";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Button } from "@/shared/ui/button";
@@ -14,10 +16,16 @@ import { FormSkeleton } from "@/shared/ui/FormSkeleton";
 import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
 import { NotFoundPage } from "@/shared/ui/NotFoundPage";
 import { Page } from "@/shared/ui/Page";
+import { SegmentedControl } from "@/shared/ui/SegmentedControl";
 import { homeOf } from "@/tenancy/access";
-import { fetchFormRecordNavigation, formRecordNavigationQueryKey } from "../api/records";
-import { formRecordColumnChoices } from "../columns";
+import {
+  fetchFormRecordColumns, fetchFormRecordFacets, fetchFormRecordNavigation, formRecordColumnsQueryKey, formRecordFacetsQueryKey, formRecordNavigationQueryKey,
+} from "../api/records";
+import { fetchFormApprovals, formApprovalsQueryKey, formApprovalsQueryRoot } from "../api/workflow";
+import type { PagedPendingFormApprovals } from "../api/types";
+import { formRecordColumnChoices, recordWorkflowColumns } from "../columns";
 import { ExportDialog } from "../components/records/ExportDialog";
+import { ApprovalQueue } from "../components/records/ApprovalQueue";
 import { FormDashboard } from "../components/records/FormDashboard";
 import { FormRecordsSheet } from "../components/records/FormRecordsSheet";
 import { RecordsFilterBar } from "../components/records/RecordsFilterBar";
@@ -33,7 +41,7 @@ import {
 } from "../lib/recordFilterChips";
 import { recordFullHref, recordLinkState, recordScopeKey } from "../lib/recordFilters";
 import { isFileQuestion } from "../lib/values";
-import { canCreateFormRecords, canManageFormRules, canReadFormRecords, canReadForms, formEntryPath, formsPath } from "../registration";
+import { canCreateFormRecords, canDecideFormApprovals, canManageFormRules, canReadFormRecords, canReadForms, formEntryPath, formsPath } from "../registration";
 
 export function FormRecordsPage(props: Omit<FormRecordsShellProps, "activeTab">) {
   return <FormRecordsShell {...props} activeTab="records" />;
@@ -53,11 +61,98 @@ interface FormRecordsShellProps {
   onSavedRecordHandled?: (recordId: string) => void;
 }
 
+const noApprovalFilters = [] as const;
+
 /** Otro formulario en la misma ruta arranca de cero: sin las filas del anterior ni la búsqueda que esperaba su turno. */
 function FormRecordsShell(props: FormRecordsShellProps) {
   const { id = "" } = useParams();
   const scope = canReadFormRecords(props.me) ? "all" : "own";
-  return <FormRecordScopeContext value={scope}><FormRecordsView key={`${id}:${scope}`} {...props} /></FormRecordScopeContext>;
+  return <FormRecordScopeContext value={scope}>
+    {props.activeTab === "records" && (canDecideFormApprovals(props.me) || (scope === "all" && canManageFormRules(props.me)))
+      ? <WorkflowRecords key={`${id}:${scope}`} formId={id} {...props} />
+      : <FormRecordsView key={`${id}:${scope}`} {...props} />}
+  </FormRecordScopeContext>;
+}
+
+function WorkflowRecords({ formId, ...props }: FormRecordsShellProps & { formId: string }) {
+  const { me, entryPanelOpen } = props;
+  const { t } = useTranslation(["forms", "common"]);
+  const format = useFormat();
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const update = useQueryUpdate();
+  const canRead = canReadFormRecords(me);
+  const canReadOwn = canCreateFormRecords(me);
+  const canBrowse = canRead || canReadOwn;
+  const canDesign = canReadForms(me);
+  const canResolve = canRead && canManageFormRules(me);
+  const canDecide = canDecideFormApprovals(me);
+  const scope = canRead ? "all" : "own";
+  const requested = params.get("vista");
+  const taskId = requested === "por-aprobar" ? params.get("respuesta") : null;
+  const openFirst = requested === "por-aprobar" && params.get("abrir") === "primera";
+  const { result, paginationProps } = usePagedQuery({
+    filterKeys: noApprovalFilters, prefix: "aprobaciones-",
+    toQuery: ({ page, pageSize }) => ({ page, pageSize }),
+    queryKey: (query) => formApprovalsQueryKey(formId, query),
+    queryFn: (query) => fetchFormApprovals(formId, query),
+    enabled: canDecide && Boolean(formId), meta: { silent: true },
+  });
+  const columns = useQuery({
+    queryKey: formRecordColumnsQueryKey(formId, scope),
+    queryFn: ({ signal }) => fetchFormRecordColumns(formId, signal, scope),
+    enabled: canBrowse && Boolean(formId),
+    meta: { silent: true },
+  });
+  const cached = cachedFormSummary(queryClient, formId, scope);
+  const pendingName = queryClient.getQueriesData<PagedPendingFormApprovals>({ queryKey: [...formApprovalsQueryRoot, "pending"] })
+    .flatMap(([, page]) => page?.items ?? []).find((form) => form.id === formId)?.name;
+  const total = result.data?.totalCount ?? 0;
+  const unresolved = columns.data?.unresolvedActionCount ?? 0;
+  const showResolve = canResolve && (unresolved > 0 || requested === "por-resolver");
+  const explicitTask = params.has("respuesta") && requested !== "por-aprobar";
+  const [defaultView, setDefaultView] = useState<"por-aprobar" | "todas" | null>(null);
+  if (defaultView === null && canDecide && canBrowse && (!result.isPending || entryPanelOpen || props.savedRecordId)) {
+    setDefaultView(total > 0 && !entryPanelOpen && !props.savedRecordId ? "por-aprobar" : "todas");
+  }
+  const defaultQueue = !requested && !explicitTask && defaultView === "por-aprobar";
+  const queue = canDecide && (!canBrowse || requested === "por-aprobar" || defaultQueue);
+  const recordTotal = useQuery({
+    queryKey: formRecordFacetsQueryKey(formId, { dimensions: [] }, scope),
+    queryFn: ({ signal }) => fetchFormRecordFacets(formId, { dimensions: [] }, signal, scope),
+    enabled: queue && canRead && columns.data?.activeVersionNumber != null,
+    meta: { silent: true },
+  });
+  const recordCount = canRead ? recordTotal.data?.total ?? cached.recordCount : undefined;
+  const needsDefault = canDecide && canBrowse && !requested && !explicitTask && defaultView === null;
+  const resolve = showResolve && requested === "por-resolver";
+  const name = columns.data?.formName ?? cached.name ?? pendingName;
+  const changeView = (view: "por-aprobar" | "por-resolver" | "todas") => update({ vista: view, respuesta: undefined, abrir: undefined });
+  const views = canBrowse && (canDecide || showResolve) ? (
+    <SegmentedControl aria-label={t("forms:approval.views")} options={[
+      ...(canDecide ? [{ key: "pending", label: t("forms:approval.pending"), detail: `(${format.formatInteger(total)})`,
+        pressed: queue, onSelect: () => changeView("por-aprobar") }] : []),
+      ...(showResolve ? [{ key: "unresolved", label: t("forms:approval.unresolved"), detail: `(${format.formatInteger(unresolved)})`,
+        pressed: resolve, onSelect: () => changeView("por-resolver") }] : []),
+      { key: "all", label: t("forms:approval.all"), pressed: !queue && !resolve, onSelect: () => changeView("todas") },
+    ]} />
+  ) : null;
+
+  if (needsDefault) return <Page title={name ?? t("forms:form.screen")} backTo={{ to: formsPath, label: t("forms:form.backToList") }}>
+    <FormSkeleton zones={1} />
+  </Page>;
+  if (queue) return <ApprovalQueue formId={formId} formName={name} canRead={canRead} scopeKey={recordScopeKey(me, scope)}
+    taskId={taskId} openFirst={openFirst} query={result} pagination={paginationProps} views={views} recordCount={recordCount}
+    version={canRead ? columns.data?.activeVersionNumber : undefined}
+    onSelect={(next) => update({ vista: "por-aprobar", respuesta: next ?? undefined, abrir: undefined })}
+    tabs={(content) => canBrowse || canDesign || canManageFormRules(me)
+      ? createFormTabs(t, "records", (next) => void navigate(formTabPath(formId, next)), { records: content }, {
+        canReadForms: canDesign, canReadRecords: true, canReadDashboard: canRead, hasPublishedVersion: true,
+        canManageRules: canManageFormRules(me), recordCount,
+      })
+      : undefined} />;
+  return <FormRecordsView {...props} views={views} unresolvedOnly={resolve} />;
 }
 
 /**
@@ -65,7 +160,10 @@ function FormRecordsShell(props: FormRecordsShellProps) {
  * barra de filtros (estado del módulo por formulario). Los datos salen de `useFormRecordsData`; la planilla la arma
  * `FormRecordsSheet` y el tablero, `FormDashboard`.
  */
-function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel, savedRecordId, onSavedRecordHandled }: FormRecordsShellProps) {
+function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel, savedRecordId, onSavedRecordHandled, views, unresolvedOnly = false }: FormRecordsShellProps & {
+  views?: ReactNode;
+  unresolvedOnly?: boolean;
+}) {
   const { id = "" } = useParams();
   const { t } = useTranslation(["forms", "common", "errors"]);
   const format = useFormat();
@@ -76,7 +174,7 @@ function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel, save
 
   const scope = useContext(FormRecordScopeContext);
   const scopeKey = recordScopeKey(me, scope);
-  const view = useFormRecordViewState(scopeKey, id);
+  const view = useFormRecordViewState(scopeKey, id, unresolvedOnly);
   const canExport = me.effectivePermissions.organization.includes("formrecords.export");
   const back = { to: formsPath, label: t("forms:form.backToList") };
   const cached = cachedFormSummary(queryClient, id, scope);
@@ -176,7 +274,7 @@ function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel, save
       columns={columnsQuery.data}
       view={view}
       companyFilter={companyFilter}
-      dimensions={buildRecordFilterDimensions(dynamicColumns, view, t, scope, columnsQuery.data.canLoad !== undefined)}
+      dimensions={buildRecordFilterDimensions(dynamicColumns, view, t, scope, columnsQuery.data.canLoad !== undefined, columnsQuery.data.approvals ?? false)}
       facetsMap={facetsMap}
       facetsError={data.facetsQuery.isError}
       chips={chips}
@@ -245,12 +343,14 @@ function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel, save
   // también filtra el Excel: va primero, con el nombre del buscador, para que nunca diga «Ninguno» filtrando.
   const appliedSearch = view.apiFilters?.search;
   const exportFilterLabels = [
+    ...(unresolvedOnly ? [t("forms:approval.unresolved")] : []),
     ...(appliedSearch ? [`${t("forms:records.filters.search")}: ${appliedSearch}`] : []),
     ...(companyFilter.active ? [`${companyFilter.label}: ${selectedFilterLabel(companyFilter)}`] : []),
     ...chips.map((chip) => chip.label),
   ];
   // «Solo las visibles» sigue a «Columnas»: las fijas que se ocultan y las preguntas que se ven (precisión 1).
-  const columnChoices = formRecordColumnChoices(dynamicColumns, t, scope);
+  const workflow = recordWorkflowColumns(columnsQuery.data.approvals === true, unresolvedOnly, (searchQuery.data ?? data.previousPage)?.items ?? []);
+  const columnChoices = formRecordColumnChoices(dynamicColumns, t, scope, workflow);
   const exportVisibleKeys = columnChoices.filter((choice) => isColumnVisible(choice, view.columnDiff)).map((choice) => choice.id);
   const rowsBlock = dynamicColumns.find((column) => column.type === "Rows" && !column.retired)
     ?? dynamicColumns.find((column) => column.type === "Rows");
@@ -260,7 +360,8 @@ function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel, save
   const addLabel = t("forms:records.addResponse");
   const addHref = formEntryPath(id);
 
-  const recordsContent = (
+  const recordsContent = <>
+    {views ? <div className="pb-3">{views}</div> : null}
     <FormRecordsSheet
       formId={id}
       scopeKey={scopeKey}
@@ -288,7 +389,7 @@ function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel, save
         />
       ) : null}
     </FormRecordsSheet>
-  );
+  </>;
 
   return (
     <Page

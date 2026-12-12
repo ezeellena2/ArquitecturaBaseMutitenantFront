@@ -27,6 +27,7 @@ import {
   locationPresenceOperators,
   respondentOptionLabel,
   recordChannels,
+  visibleRecordStates,
 } from "../../lib/recordFilters";
 import type { FormRecordViewState } from "../../hooks/useFormRecordViewState";
 import type { RecordFilterDimension } from "../../lib/recordFilterChips";
@@ -99,6 +100,17 @@ export function RecordFacetControl({
         />
       </div>
     );
+  }
+
+  if (dimension.kind === "state") {
+    const states = visibleRecordStates(dimension.approvals);
+    return <div className={wrapperClass}>
+      <span id={`${pickerId}-label`} className={titleClass}>{dimension.label}</span>
+      <Picker id={pickerId} value={view.states[0] ?? ALL_FILTER_OPTION}
+        first={{ value: ALL_FILTER_OPTION, label: t("forms:records.filters.allStates") }}
+        options={states.map((state) => ({ value: state, label: t(`forms:recordStates.${state}`) }))}
+        onChange={(next) => view.setStates(states.filter((state) => state === next))} />
+    </div>;
   }
 
   if (dimension.kind === "channel") {

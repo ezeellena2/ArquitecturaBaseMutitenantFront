@@ -52,6 +52,8 @@ const contractsRoot = path.resolve(import.meta.dirname, "../../../../../Arquitec
 
 const catalogFieldTypeSchema = z.enum(["Text", "WholeNumber", "DecimalNumber", "Date", "YesNo", "Catalog"]);
 const respondentKindSchema = z.enum(["Member", "Contact"]);
+const recordStateSchema = z.enum(["Received", "PendingApproval", "Approved", "Rejected", "Voided", "Superseded"]);
+const workflowActor = z.strictObject({ name: z.string(), atUtc: z.iso.datetime({ offset: true }) });
 // El papel de un campo de catálogo (E16): ausente es `Data`.
 const catalogFieldRoleSchema = z.enum(["Data", "Filter"]);
 
@@ -84,6 +86,8 @@ const columnsResponseSchema: z.ZodType<FormRecordColumnsResponse> = z.strictObje
   searchLabels: z.array(z.string()),
   canLoad: z.boolean().optional(),
   deactivatedAtUtc: z.iso.datetime().nullable().optional(),
+  approvals: z.boolean().nullable().optional(),
+  unresolvedActionCount: z.number().int().nonnegative().nullable().optional(),
 });
 
 const choiceFieldSchema: z.ZodType<FormRecordChoiceFieldResponse> = z.strictObject({
@@ -161,6 +165,10 @@ const pagedRecordsSchema: z.ZodType<PagedResultOfFormRecordRowResponse> = z.stri
     respondent: respondentSchema,
     companies: z.array(companySchema),
     values: z.record(z.string(), recordValueSchema.nullable()),
+    state: recordStateSchema.nullable().optional(),
+    corrected: z.boolean().optional(),
+    hasPdf: z.boolean().optional(),
+    hasUnresolvedActions: z.boolean().optional(),
   })),
   page: z.number().int(),
   pageSize: z.number().int(),
@@ -234,6 +242,16 @@ const recordDetailSchema: z.ZodType<FormRecordDetailResponse> = z.strictObject({
   locationRequested: z.iso.datetime({ offset: true }).optional(),
   locationReceived: z.iso.datetime({ offset: true }).optional(),
   locationSkipped: z.iso.datetime({ offset: true }).optional(),
+  state: recordStateSchema.nullable().optional(),
+  corrected: z.boolean().optional(),
+  correctedBy: workflowActor.nullable().optional(),
+  supersededBy: z.guid().nullable().optional(),
+  voided: workflowActor.extend({ reason: z.string() }).nullable().optional(),
+  canCorrect: z.boolean().optional(),
+  canVoid: z.boolean().optional(),
+  hasPdf: z.boolean().optional(),
+  version: z.number().int().nullable().optional(),
+  rejection: z.strictObject({ reason: z.string().nullable().optional(), atUtc: z.iso.datetime({ offset: true }) }).nullable().optional(),
 });
 
 const navigationSchema: z.ZodType<FormRecordNavigationResponse> = z.strictObject({
@@ -284,6 +302,7 @@ const dashboardSchema: z.ZodType<FormDashboardResponse> = z.strictObject({
   })),
   respondents: z.array(breakdownRowSchema),
   respondentsOthers: breakdownRowSchema.nullable().optional(),
+  states: z.array(z.strictObject({ state: recordStateSchema, count: z.number().int().nonnegative() })).nullable().optional(),
 });
 
 const dashboardSettingsSchema: z.ZodType<FormDashboardSettingsResponse> = z.strictObject({

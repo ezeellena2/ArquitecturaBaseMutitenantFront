@@ -116,6 +116,33 @@
       "needsAttentionHelp": "WhatsApp lo rechazó después de cuatro intentos. No frena nada del formulario."
     }
   },
+  "approval": {
+    "pending": "Por aprobar",
+    "queueSubtitle": "Por aprobar · {{n}}",
+    "pendingCount_one": "{{count}} por aprobar",
+    "pendingCount_other": "{{count}} por aprobar",
+    "filterPending": "Con algo por aprobar",
+    "noPending": "No hay respuestas por aprobar",
+    "noUnresolved": "No hay respuestas por resolver",
+    "formsSummary_one": "{{n}} formulario con algo por aprobar",
+    "formsSummary_other": "{{n}} formularios con algo por aprobar",
+    "position": "{{position}} de {{total}} por aprobar",
+    "role": "Rol",
+    "review": "Revisar",
+    "unresolved": "Por resolver",
+    "views": "Vista de respuestas",
+    "all": "Todas",
+    "homeGroup": "Respuestas por aprobar",
+    "homeAction": "Revisar"
+  },
+  "recordStates": {
+    "Received": "Recibida",
+    "PendingApproval": "Por aprobar",
+    "Approved": "Aprobada",
+    "Rejected": "Rechazada",
+    "Voided": "Anulada",
+    "Superseded": "Reemplazada"
+  },
   "records": {
     "addResponse": "Agregar respuesta",
     "bandStatus": "Respuestas · versión {{n}} publicada",
@@ -167,6 +194,10 @@
       "respondent": "Cargó",
       "respondentKind": "Es cliente",
       "channel": "Canal",
+      "state": "Estado",
+      "rules": "Reglas",
+      "corrected": "Corregida",
+      "pdf": "PDF",
       "companies": "Empresas"
     },
     "channels": {
@@ -195,6 +226,7 @@
       "unavailableCompany": "Empresa no disponible",
       "allDates": "Todas las fechas",
       "allOptions": "Todas",
+      "allStates": "Todos los estados",
       "versionTitle": "Versión del formulario",
       "versionOption": "Versión {{n}}",
       "versionChip": "Versión: {{n}}",
@@ -225,6 +257,7 @@
     "paginationLabel": "Paginado de respuestas"
   },
   "dashboard": {
+    "states": { "title": "Por estado", "subtitle": "Respuestas por estado" },
     "addChart": "Agregar gráfico",
     "reset": "Volver al automático",
     "groupBy": "Agrupar por",

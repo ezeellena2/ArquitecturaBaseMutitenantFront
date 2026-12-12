@@ -47,6 +47,10 @@ export function canManageFormRules(me: Pick<MeResponse, "effectivePermissions">)
   return me.effectivePermissions.organization.includes("formrules.manage");
 }
 
+export function canDecideFormApprovals(me: Pick<MeResponse, "effectivePermissions">): boolean {
+  return me.effectivePermissions.organization.includes("formapprovals.decide");
+}
+
 function businessFormsGuard(predicate: (me: MeResponse) => boolean): ModuleGuard {
   return (me) =>
     me.access !== "business" ? "forbidden"
@@ -74,6 +78,8 @@ const organizationFormSettingsPath = `${formsPath}/configuracion`;
 export const formEntryPath = (id: string) => `${formsPath}/${encodeURIComponent(id)}/cargar`;
 /** La planilla de respuestas de un formulario publicado (E15). */
 export const formRecordsPath = (id: string) => `${formsPath}/${encodeURIComponent(id)}/respuestas`;
+export const formApprovalQueuePath = (id: string, taskId?: string) =>
+  `${formRecordsPath(id)}?vista=por-aprobar${taskId ? `&respuesta=${encodeURIComponent(taskId)}` : ""}`;
 /** La planilla con la vista rápida de una respuesta abierta (E15). */
 export const formRecordQuickViewPath = (id: string, recordId: string) =>
   `${formRecordsPath(id)}?respuesta=${encodeURIComponent(recordId)}`;
@@ -106,10 +112,13 @@ const DeactivateFormProposalDialog = lazy(() =>
   import("./components/LifecycleDialogs").then((module) => ({ default: module.DeactivateFormProposalDialog })),
 );
 
-const readFormsOrRecords = businessFormsGuard((me) => canReadForms(me) || canReadFormRecords(me) || canCreateFormRecords(me));
+const readFormsOrRecords = businessFormsGuard((me) =>
+  canReadForms(me) || canReadFormRecords(me) || canCreateFormRecords(me) || canDecideFormApprovals(me));
 const readForms = formsGuard("forms.read");
 const readFormRecords = formsGuard("formrecords.read");
 const readAnyFormRecords = businessFormsGuard((me) => canReadFormRecords(me) || canCreateFormRecords(me));
+const readRecordsOrApprovals = businessFormsGuard((me) =>
+  canReadFormRecords(me) || canCreateFormRecords(me) || canDecideFormApprovals(me));
 const readCatalogs = formsGuard("formcatalogs.read");
 const catalogPath = (id: string) => `${catalogsPath}/${encodeURIComponent(id)}`;
 /** La ficha de una persona, en Usuarios, donde está la pestaña «Datos»; sin destino, la lista. */
@@ -175,8 +184,31 @@ export const formsAssistantActions: readonly AssistantActionAdapter[] = [
   },
 ];
 
-/** Campana-14 y M-Campana-14: el aviso cuando WhatsApp rechaza una publicación (a quien tiene `forms.publish`). */
+/** Avisos de Formularios en la campana. */
 export const formsNotifications: readonly ModuleNotificationKind[] = [
+  {
+    kind: "formApprovals",
+    guard: formsGuard("formapprovals.decide"),
+    describe: (item, t) => {
+      const count = Number(item.params.count);
+      const formName = typeof item.params.formName === "string" ? item.params.formName.trim() : "";
+      const text = formName && Number.isSafeInteger(count) && count > 0
+        ? t("notifications:forms.approvals", { count, formName })
+        : t("notifications:forms.approvalsGeneric");
+      return { text, tone: "waiting" };
+    },
+  },
+  {
+    kind: "ruleNoticeFailed",
+    guard: formsGuard("formrules.manage"),
+    describe: (item, t) => {
+      const displayNumber = typeof item.params.displayNumber === "string" ? item.params.displayNumber.trim() : "";
+      return {
+        text: displayNumber ? t("notifications:forms.noticeFailed", { displayNumber }) : t("notifications:forms.noticeFailedGeneric"),
+        tone: "failed",
+      };
+    },
+  },
   {
     kind: "formPublicationFailed",
     describe: (item, t) => {
@@ -212,6 +244,16 @@ export const formsRegistration: ModuleRegistration = {
   },
   permissions: { organization: formsPermissions, platform: [] },
   notifications: formsNotifications,
+  businessHome: {
+    cards: [{ key: formsFeature, titleKey: "forms:title", shortKey: "forms:title", detailKey: "forms:approval.homeGroup",
+      icon: FormsIcon, to: formsPath }],
+    pending: [{
+      kind: "formApproval", card: formsFeature, groupKey: "forms:approval.homeGroup",
+      stateKey: "forms:approval.pending", actionKey: "forms:approval.homeAction", to: `${formsPath}?status=pendingApproval`,
+      describe: (item) => ({ title: item.subject ?? "",
+        to: item.targetId ? `${formApprovalQueuePath(item.targetId)}&abrir=primera` : formsPath }),
+    }],
+  },
   routes: [
     {
       access: "business",
@@ -223,7 +265,7 @@ export const formsRegistration: ModuleRegistration = {
     // «Nuevo formulario» abre el alta, cuyo POST pide «Diseñar formularios» (`forms.manage`), igual que «Nuevo catálogo» y «Nuevo rol».
     { access: "business", path: `${formsPath}/nuevo`, guard: formsGuard("forms.manage"), Page: FormPage },
     { access: "business", path: `${formsPath}/:id`, guard: readForms, Page: FormPage },
-    { access: "business", path: `${formsPath}/:id/respuestas`, guard: readAnyFormRecords, Page: LoadResponsePage },
+    { access: "business", path: `${formsPath}/:id/respuestas`, guard: readRecordsOrApprovals, Page: LoadResponsePage },
     { access: "business", path: `${formsPath}/:id/cargar`, guard: formsGuard("formrecords.create"), Page: LoadResponsePage },
     { access: "business", path: `${formsPath}/:id/respuestas/:recordId/completa`, guard: readAnyFormRecords, Page: FormRecordFullPage },
     { access: "business", path: `${formsPath}/:id/tablero`, guard: readFormRecords, Page: FormDashboardPage },

@@ -7,9 +7,11 @@ import { isColumnVisible, type ColumnChoice } from "@/shared/hooks/useHiddenColu
 import { ListCard, type ListCardField } from "@/shared/ui/app/ListRow";
 import type { Column } from "@/shared/ui/DataTable";
 import { DateText } from "@/shared/ui/format/DateText";
+import { BooleanText } from "@/shared/ui/format/BooleanText";
 import { DocumentIcon } from "@/shared/ui/icons";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { NumberText } from "@/shared/ui/format/NumberText";
+import { StatusDot, type StatusTone } from "@/shared/ui/StatusDot";
 import type { SortableColumn } from "@/shared/ui/tableSort";
 import type { FormRecordScope } from "./api/records";
 import type {
@@ -19,6 +21,7 @@ import type {
   FormOverviewResponse,
   FormRecordColumnResponse,
   FormRecordRowResponse,
+  FormRecordState,
   FormSummaryResponse,
 } from "./api/types";
 import { CatalogStatusText, SourceText, ValueTypeText } from "./components/catalog/CatalogCells";
@@ -34,7 +37,7 @@ import {
   formatRecordCell,
   formatRespondentCell,
 } from "./lib/values";
-import { catalogsPath, formRecordQuickViewPath, formRecordsPath, formsPath } from "./registration";
+import { catalogsPath, formApprovalQueuePath, formRecordQuickViewPath, formRecordsPath, formsPath } from "./registration";
 
 /** La ficha de un formulario guardado, que abre en «Diseño» (275). */
 export const formPath = (id: string) => `${formsPath}/${encodeURIComponent(id)}`;
@@ -182,6 +185,33 @@ function lastRecordPhoneField(t: TFunction, lastRecord: FormLastRecordSummaryRes
   return { label: t("forms:forms.columns.lastRecordNumber"), value: lastRecord ? lastRecord.displayNumber : <EmptyValue /> };
 }
 
+type FormPendingCount = { id: string; pending?: number | null };
+
+function formPendingCount(form: FormPendingCount, t: TFunction, mobile = false): ReactNode {
+  if (!form.pending) return <NumberText value={0} />;
+  return <Link
+    className={mobile
+      ? "relative z-10 -my-3 inline-flex min-h-11 items-center pr-6 font-semibold text-[var(--marca-tx)] hover:underline"
+      : "font-semibold text-[var(--marca-tx)] hover:underline"}
+    to={formApprovalQueuePath(form.id)}
+    aria-label={t("forms:approval.pendingCount", { count: form.pending })}
+  ><NumberText value={form.pending} /></Link>;
+}
+
+export function formPendingColumn<TRow extends FormPendingCount>(t: TFunction, sortable = true): Column<TRow> {
+  return {
+    id: "pending", header: t("forms:approval.pending"), type: "custom", sortable, sortAs: "number",
+    className: "w-28 text-right tabular-nums", cell: (form) => formPendingCount(form, t),
+  };
+}
+
+export function formPendingField(form: FormPendingCount, t: TFunction, inLink = false): ListCardField {
+  return {
+    label: t("forms:approval.pending"),
+    value: inLink ? <NumberText value={form.pending ?? 0} /> : formPendingCount(form, t, true),
+  };
+}
+
 /// Columnas del listado cuando quien consulta solo tiene `formrecords.read` (`GET /overview`, FRM-Formularios-15): el nombre abre «Respuestas» (275).
 export function createFormOverviewColumns(t: TFunction): Column<FormOverviewResponse>[] {
   return [
@@ -204,8 +234,8 @@ export function createFormOverviewColumns(t: TFunction): Column<FormOverviewResp
 export function formPhoneRow(
   form: FormSummaryResponse,
   t: TFunction,
-  { canReadRecords = false, actions, entry, whatsAppConnected }: {
-    canReadRecords?: boolean; actions?: ReactNode; entry?: ReactNode; whatsAppConnected?: boolean;
+  { canReadRecords = false, canDecide = false, actions, entry, whatsAppConnected }: {
+    canReadRecords?: boolean; canDecide?: boolean; actions?: ReactNode; entry?: ReactNode; whatsAppConnected?: boolean;
   } = {},
 ): ReactNode {
   const channelFields: ListCardField[] = whatsAppConnected === false ? [] : [
@@ -235,6 +265,7 @@ export function formPhoneRow(
             ),
           },
           lastRecordPhoneField(t, form.lastRecord),
+          ...(canDecide ? [formPendingField(form, t)] : []),
           ...channelFields,
         ]}
         trailing={actions}
@@ -246,13 +277,14 @@ export function formPhoneRow(
   return <ListCard key={form.id} to={formPath(form.id)} title={form.name} trailing={actions} footer={entry} fields={[
     { label: t("forms:forms.columns.questionCount"), value: <NumberText value={form.questionCount} /> },
     { label: t("forms:forms.columns.updatedAtUtc"), value: <DateText value={form.updatedAtUtc} kind="dateTime" /> },
+    ...(canDecide ? [formPendingField(form, t)] : []),
     ...channelFields,
   ]} />;
 }
 
 /// M-FRM-Formularios-17 para quien solo tiene `formrecords.read` (263 y 275): la tarjeta abre «Respuestas», con Respuestas y
 /// Última respuesta.
-export function formOverviewPhoneRow(form: FormOverviewResponse, t: TFunction, entry?: ReactNode): ReactNode {
+export function formOverviewPhoneRow(form: FormOverviewResponse, t: TFunction, entry?: ReactNode, canDecide = false): ReactNode {
   return (
     <ListCard
       key={form.id}
@@ -262,6 +294,7 @@ export function formOverviewPhoneRow(form: FormOverviewResponse, t: TFunction, e
       fields={[
         { label: t("forms:forms.columns.recordCount"), value: <NumberText value={form.recordCount} /> },
         lastRecordPhoneField(t, form.lastRecord),
+        ...(canDecide ? [formPendingField(form, t)] : []),
       ]}
     />
   );
@@ -339,13 +372,55 @@ function recordColumnVisibleByDefault(col: FormRecordColumnResponse): boolean {
   return !col.retired && col.catalogField?.role !== "Filter";
 }
 
+export function recordWorkflowColumns(
+  approvals: boolean, unresolvedOnly: boolean, rows: readonly FormRecordRowResponse[],
+) {
+  return {
+    state: approvals || rows.some((row) => row.state === "Voided"),
+    unresolvedActions: unresolvedOnly || rows.some((row) => row.hasUnresolvedActions),
+    corrected: rows.some((row) => row.corrected),
+    pdf: rows.some((row) => row.hasPdf),
+  };
+}
+
+type WorkflowColumns = ReturnType<typeof recordWorkflowColumns>;
+const recordStateTones: Record<FormRecordState, StatusTone> = {
+  Received: "neutral", PendingApproval: "pending", Approved: "success", Rejected: "danger", Voided: "neutral", Superseded: "neutral",
+};
+
+function workflowColumnChoices(t: TFunction, visible?: WorkflowColumns): ColumnChoice[] {
+  if (!visible) return [];
+  return [
+    ...(visible.state ? [{ id: "state", label: t("forms:records.columns.state") }] : []),
+    ...(visible.unresolvedActions ? [{ id: "unresolvedActions", label: t("forms:records.columns.rules") }] : []),
+    ...(visible.corrected ? [{ id: "corrected", label: t("forms:records.columns.corrected") }] : []),
+    ...(visible.pdf ? [{ id: "pdf", label: t("forms:records.columns.pdf") }] : []),
+  ];
+}
+
+function recordWorkflowField(row: FormRecordRowResponse, id: string, t: TFunction): ReactNode {
+  switch (id) {
+    case "state": {
+      const state = row.state ?? "Received";
+      return <StatusDot tone={recordStateTones[state]} label={t(`forms:recordStates.${state}`)} />;
+    }
+    case "unresolvedActions": return row.hasUnresolvedActions ? <StatusDot tone="warning" label={t("forms:approval.unresolved")} /> : <EmptyValue />;
+    case "corrected": return row.corrected ? <BooleanText value /> : <EmptyValue />;
+    case "pdf": return row.hasPdf
+      ? <span className="inline-flex items-center gap-1.5"><DocumentIcon aria-hidden="true" className="size-4" />{t("forms:records.columns.pdf")}</span>
+      : <EmptyValue />;
+    default: return null;
+  }
+}
+
 /** «Columnas» de la planilla de respuestas (precisión 1): N° no se oculta; se ocultan las fijas Recibida, Cargó, Canal y
  * Empresas, y cada pregunta, con las retiradas y las subcolumnas de los filtros ocultas por defecto. */
-export function formRecordColumnChoices(columns: readonly FormRecordColumnResponse[], t: TFunction, scope?: FormRecordScope): ColumnChoice[] {
+export function formRecordColumnChoices(columns: readonly FormRecordColumnResponse[], t: TFunction, scope?: FormRecordScope, workflow?: WorkflowColumns): ColumnChoice[] {
   return [
     { id: "submittedAtUtc", label: t("forms:records.columns.submittedAtUtc") },
     ...(scope === "own" ? [] : [{ id: "respondent", label: t("forms:records.columns.respondent") }]),
     { id: "channel", label: t("forms:records.columns.channel") },
+    ...workflowColumnChoices(t, workflow),
     { id: "companies", label: t(scope === "own" ? "forms:records.filters.company" : "forms:records.columns.companies") },
     ...columns.map((col) => ({ id: col.key, label: columnHeaderLabel(col), defaultVisible: recordColumnVisibleByDefault(col) })),
   ];
@@ -369,10 +444,11 @@ export function createFormRecordColumns(input: {
   readonly columns: readonly FormRecordColumnResponse[];
   readonly columnDiff: readonly string[];
   readonly hasCustomerOnPage: boolean;
+  readonly workflow?: WorkflowColumns;
   readonly format: FormatState;
   readonly t: TFunction;
 }): Column<FormRecordRowResponse>[] {
-  const { formId, scopeKey, scope, currentSearch, columns, columnDiff, hasCustomerOnPage, format, t } = input;
+  const { formId, scopeKey, scope, currentSearch, columns, columnDiff, hasCustomerOnPage, workflow, format, t } = input;
   const isFixedVisible = (key: string) => isColumnVisible({ id: key, defaultVisible: true }, columnDiff);
   return [
     {
@@ -434,6 +510,11 @@ export function createFormRecordColumns(input: {
           cell: (row: FormRecordRowResponse) => formatChannel(row.channel, t),
         }]
       : []),
+    ...workflowColumnChoices(t, workflow).filter((choice) => isFixedVisible(choice.id)).map((choice): Column<FormRecordRowResponse> => ({
+      id: choice.id, header: choice.label, type: "custom", sortable: choice.id !== "pdf",
+      sortAs: choice.id === "state" ? "status" : "boolean", minWidth: "6.5rem",
+      cell: (row) => recordWorkflowField(row, choice.id, t),
+    })),
     ...(isFixedVisible("companies")
       ? [{
           id: "companies",
@@ -478,9 +559,10 @@ export function formRecordSortColumns(input: {
   readonly tableColumns: readonly Column<FormRecordRowResponse>[];
   readonly columns: readonly FormRecordColumnResponse[];
   readonly sort: string;
+  readonly workflow?: WorkflowColumns;
   readonly t: TFunction;
 }): SortableColumn[] {
-  const { tableColumns, columns, sort, t } = input;
+  const { tableColumns, columns, sort, workflow, t } = input;
   const activeSortField = sort.replace(/^-/, "");
   const hidden: SortableColumn[] = [
     { id: "submittedAtUtc", header: t("forms:records.columns.submittedAtUtc"), type: "dateTime", sortable: true },
@@ -488,6 +570,8 @@ export function formRecordSortColumns(input: {
       ? [{ id: "respondentKind", header: t("forms:records.columns.respondentKind"), type: "custom", sortable: true, sortAs: "boolean" as const }]
       : []),
     { id: "channel", header: t("forms:records.columns.channel"), type: "custom", sortable: true },
+    ...workflowColumnChoices(t, workflow).filter(({ id }) => id !== "pdf")
+      .map(({ id, label }): SortableColumn => ({ id, header: label, type: "custom", sortable: true, sortAs: id === "state" ? "status" : "boolean" })),
     ...columns
       .filter(isRecordColumnSortable)
       .map((col) => ({ id: col.key, header: columnHeaderLabel(col), type: "custom", sortable: true, sortAs: columnSortKind(col) })),
@@ -505,10 +589,12 @@ export function formRecordPhoneRow(row: FormRecordRowResponse, input: {
   readonly currentSearch: string;
   readonly questions: readonly FormRecordColumnResponse[];
   readonly showChannel: boolean;
+  readonly workflow?: WorkflowColumns;
+  readonly columnDiff?: readonly string[];
   readonly format: FormatState;
   readonly t: TFunction;
 }): ReactNode {
-  const { formId, scope, currentSearch, questions, showChannel, format, t } = input;
+  const { formId, scope, currentSearch, questions, showChannel, workflow, columnDiff = [], format, t } = input;
   const fields: ListCardField[] = [
     { label: t("forms:records.columns.submittedAtUtc"), value: <DateText value={row.submittedAtUtc} kind="dateTime" /> },
     ...(scope === "own" ? [] : [{ label: t("forms:records.columns.respondent"), value: formatRespondentCell(row.respondent, t) }]),
@@ -516,6 +602,8 @@ export function formRecordPhoneRow(row: FormRecordRowResponse, input: {
       ? { label: t("forms:records.columns.respondentKind"), value: formatCustomerCell("Contact") }
       : { label: t(scope === "own" ? "forms:records.filters.company" : "forms:records.columns.companies"), value: formatCompaniesCell(row.companies) },
     ...(showChannel ? [{ label: t("forms:records.columns.channel"), value: formatChannel(row.channel, t) }] : []),
+    ...workflowColumnChoices(t, workflow).filter((choice) => isColumnVisible(choice, columnDiff))
+      .map((choice) => ({ label: choice.label, value: recordWorkflowField(row, choice.id, t) })),
     ...questions.map((column) => ({ label: columnHeaderLabel(column), value: formatRecordCell(row, column, format, t) })),
   ];
   return (

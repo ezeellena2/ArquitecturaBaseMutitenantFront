@@ -88,6 +88,8 @@ function cardTitle(card: DashboardCard, period: FormDashboardPeriod, t: TFunctio
       return card.choice.label;
     case "respondents":
       return t("forms:dashboard.respondents.title");
+    case "states":
+      return t("forms:dashboard.states.title");
   }
 }
 
@@ -99,6 +101,8 @@ function cardSubtitle(card: DashboardCard, counted: FormDashboardNumberCardRespo
       return t("forms:dashboard.number.subtitle", { label: card.number.label });
     case "respondents":
       return counted ? t("forms:dashboard.respondents.sum", { field: counted.label }) : t("forms:dashboard.respondents.count");
+    case "states":
+      return t("forms:dashboard.states.subtitle");
     case "choice": {
       const what = counted ? "sum" : card.choice.type === "MultiChoice" ? "multi" : "count";
       const catalog = card.choice.catalogName;
@@ -535,7 +539,7 @@ export function FormDashboard({ formId, filters, filtered, onClearFilters, toolb
     ...hidden.map((card) => ({
       key: card.key,
       label: cardTitle(card, shown, t),
-      icon: card.kind === "choice" || card.kind === "respondents" ? List : ChartColumn,
+      icon: card.kind === "choice" || card.kind === "respondents" || card.kind === "states" ? List : ChartColumn,
       onSelect: () => change((current) => showCard(current, card.key)),
     })),
     resetItem,
@@ -723,7 +727,10 @@ function DashboardCardView({ card, data, period, settings, table, onToggleTable,
       if (card.kind === "respondents") return formatRespondentName({ kind: row.kind, name: row.label }, t);
       return row.label;
     };
-    const rows = card.kind === "choice"
+    const rows = card.kind === "states"
+      ? breakdownRows((data.states ?? []).map(({ state, count }) => ({ label: t(`forms:recordStates.${state}`), count, sums: {}, sumShares: {} })),
+        undefined, null, (row) => row.label)
+      : card.kind === "choice"
       ? breakdownRows(card.choice.options, card.choice.others, counted, labelOf)
       : breakdownRows(data.respondents, data.respondentsOthers, counted, labelOf);
     body = table

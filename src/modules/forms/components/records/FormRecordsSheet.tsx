@@ -11,7 +11,7 @@ import { DataTable } from "@/shared/ui/DataTable";
 import type { FilterBarSort } from "@/shared/ui/FilterBar";
 import { Pagination, type PaginationProps } from "@/shared/ui/Pagination";
 import { Surface } from "@/shared/ui/Surface";
-import { createFormRecordColumns, formRecordPhoneRow, formRecordSortColumns, visibleRecordQuestionColumns } from "../../columns";
+import { createFormRecordColumns, formRecordPhoneRow, formRecordSortColumns, recordWorkflowColumns, visibleRecordQuestionColumns } from "../../columns";
 import { FormRecordScopeContext } from "../../hooks/formRecordScope";
 import type { FormRecordsData } from "../../hooks/useFormRecordsData";
 import type { FormRecordViewState } from "../../hooks/useFormRecordViewState";
@@ -49,6 +49,7 @@ export function FormRecordsSheet({ formId, scopeKey, view, data, columnChoices, 
   const { searchQuery, settledPage, previousPage, dynamicColumns, apiSort } = data;
   const shownPage = searchQuery.data ?? previousPage;
   const rows = shownPage?.items ?? [];
+  const workflow = recordWorkflowColumns(data.columnsQuery.data?.approvals === true, view.unresolvedOnly, rows);
 
   const { focusedRecordId, clearFocusedRecord, setQuickViewRecordId } = view;
   const rowsSettled = settledPage !== undefined && !searchQuery.isFetching;
@@ -69,10 +70,11 @@ export function FormRecordsSheet({ formId, scopeKey, view, data, columnChoices, 
     columns: dynamicColumns,
     columnDiff: view.columnDiff,
     hasCustomerOnPage: rows.some((row) => row.respondent.kind === "Contact"),
+    workflow,
     format,
     t,
   });
-  const sortColumns = formRecordSortColumns({ tableColumns, columns: dynamicColumns, sort: view.sort, t });
+  const sortColumns = formRecordSortColumns({ tableColumns, columns: dynamicColumns, sort: view.sort, workflow, t });
   const showChannel = tableColumns.some(({ id }) => id === "channel");
   const visibleQuestions = visibleRecordQuestionColumns(dynamicColumns, view.columnDiff)
     .filter((col) => !col.catalogField && !col.retired && !isFileQuestion(col.type));
@@ -82,12 +84,14 @@ export function FormRecordsSheet({ formId, scopeKey, view, data, columnChoices, 
     : visibleQuestions.slice(0, 1);
 
   const searchOnlyActive = view.search.trim().length > 0 && !view.hasActiveNonSearchFilters;
+  const unresolvedWithoutFilters = view.unresolvedOnly && !view.hasActiveUserFilters;
   const emptyTitle = emptyForm
     ? t("forms:records.empty.all")
+    : unresolvedWithoutFilters ? t("forms:approval.noUnresolved")
     : searchOnlyActive
       ? t("forms:records.empty.search")
       : t("forms:records.empty.filtered");
-  const emptyAction = emptyForm
+  const emptyAction = emptyForm || unresolvedWithoutFilters
     ? undefined
     : searchOnlyActive
       ? <Button type="button" variant="outline" onClick={view.clearSearch}>{t("forms:records.empty.clearSearch")}</Button>
@@ -121,7 +125,8 @@ export function FormRecordsSheet({ formId, scopeKey, view, data, columnChoices, 
       <Surface className="overflow-hidden" phoneFlush>
         <DataTable
           columns={tableColumns}
-          mobileRow={(row) => formRecordPhoneRow(row, { formId, scope, currentSearch: location.search, questions: phoneQuestions, showChannel, format, t })}
+          mobileRow={(row) => formRecordPhoneRow(row, { formId, scope, currentSearch: location.search, questions: phoneQuestions, showChannel,
+            workflow, columnDiff: view.columnDiff, format, t })}
           rows={rows}
           rowKey={(row) => row.id}
           openRowKey={view.quickViewRecordId}

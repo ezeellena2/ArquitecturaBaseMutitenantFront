@@ -3,6 +3,11 @@
     "publicationFailed": "WhatsApp rechazó la versión {{version}} de {{name}}",
     "publicationFailedUnnamed": "WhatsApp rechazó la versión {{version}} de un formulario",
     "publicationFailedNoVersion": "WhatsApp rechazó la publicación de {{name}}",
-    "publicationFailedGeneric": "WhatsApp rechazó la publicación de un formulario"
+    "publicationFailedGeneric": "WhatsApp rechazó la publicación de un formulario",
+    "approvals_one": "{{count}} respuesta por aprobar en {{formName}}",
+    "approvals_other": "{{count}} respuestas por aprobar en {{formName}}",
+    "approvalsGeneric": "Hay respuestas por aprobar",
+    "noticeFailed": "No se pudo mandar el aviso de {{displayNumber}}",
+    "noticeFailedGeneric": "No se pudo mandar un aviso"
   }
 }

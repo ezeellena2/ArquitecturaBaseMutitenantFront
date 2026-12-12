@@ -69,6 +69,13 @@ export function previewFormPdf(id: string, design: FormPdfDesign, signal?: Abort
   });
 }
 
+export const formApprovalsQueryRoot = [...formsQueryRoot, "approvals"] as const;
+export const pendingFormApprovalsQueryKey = (query: FormWorkflowSearchQuery) => [...formApprovalsQueryRoot, "pending", query] as const;
+export const formApprovalsQueryKey = (id: string, query: FormWorkflowPageQuery) => [...formApprovalsQueryRoot, id, "list", query] as const;
+export const formApprovalQueryKey = (id: string, taskId: string) => [...formApprovalsQueryRoot, id, "task", taskId] as const;
+export const formApprovalContinuationQueryKey = (id: string, taskId: string, query: FormApprovalContinuationQuery) =>
+  [...formApprovalQueryKey(id, taskId), "continuation", query] as const;
+
 export function fetchPendingFormApprovals(query: FormWorkflowSearchQuery, signal?: AbortSignal): Promise<PagedPendingFormApprovals> {
   return api.get(`${organizationFormsPath}/pending${toSearch(query, true)}`, { signal });
 }

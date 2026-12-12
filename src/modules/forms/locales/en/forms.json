@@ -116,6 +116,33 @@
       "needsAttentionHelp": "WhatsApp rejected it after four attempts. Nothing about the form is blocked."
     }
   },
+  "approval": {
+    "pending": "To approve",
+    "queueSubtitle": "To approve · {{n}}",
+    "pendingCount_one": "{{count}} to approve",
+    "pendingCount_other": "{{count}} to approve",
+    "filterPending": "With something to approve",
+    "noPending": "There are no responses to approve",
+    "noUnresolved": "There are no responses to resolve",
+    "formsSummary_one": "{{n}} form with something to approve",
+    "formsSummary_other": "{{n}} forms with something to approve",
+    "position": "{{position}} of {{total}} to approve",
+    "role": "Role",
+    "review": "Review",
+    "unresolved": "To resolve",
+    "views": "Responses view",
+    "all": "All",
+    "homeGroup": "Responses to approve",
+    "homeAction": "Review"
+  },
+  "recordStates": {
+    "Received": "Received",
+    "PendingApproval": "To approve",
+    "Approved": "Approved",
+    "Rejected": "Rejected",
+    "Voided": "Voided",
+    "Superseded": "Superseded"
+  },
   "records": {
     "addResponse": "Add response",
     "bandStatus": "Responses · version {{n}} published",
@@ -167,6 +194,10 @@
       "respondent": "Submitted by",
       "respondentKind": "Customer",
       "channel": "Channel",
+      "state": "Status",
+      "rules": "Rules",
+      "corrected": "Corrected",
+      "pdf": "PDF",
       "companies": "Companies"
     },
     "channels": {
@@ -195,6 +226,7 @@
       "unavailableCompany": "Company not available",
       "allDates": "All dates",
       "allOptions": "All",
+      "allStates": "All statuses",
       "versionTitle": "Form version",
       "versionOption": "Version {{n}}",
       "versionChip": "Version: {{n}}",
@@ -225,6 +257,7 @@
     "paginationLabel": "Responses pagination"
   },
   "dashboard": {
+    "states": { "title": "By status", "subtitle": "Responses by status" },
     "addChart": "Add chart",
     "reset": "Back to automatic",
     "groupBy": "Group by",

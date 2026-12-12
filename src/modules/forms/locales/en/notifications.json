@@ -3,6 +3,11 @@
     "publicationFailed": "WhatsApp rejected version {{version}} of {{name}}",
     "publicationFailedUnnamed": "WhatsApp rejected version {{version}} of a form",
     "publicationFailedNoVersion": "WhatsApp rejected the publication of {{name}}",
-    "publicationFailedGeneric": "WhatsApp rejected a form publication"
+    "publicationFailedGeneric": "WhatsApp rejected a form publication",
+    "approvals_one": "{{count}} response to approve in {{formName}}",
+    "approvals_other": "{{count}} responses to approve in {{formName}}",
+    "approvalsGeneric": "There are responses to approve",
+    "noticeFailed": "The notice for {{displayNumber}} couldn't be sent",
+    "noticeFailedGeneric": "A notice couldn't be sent"
   }
 }

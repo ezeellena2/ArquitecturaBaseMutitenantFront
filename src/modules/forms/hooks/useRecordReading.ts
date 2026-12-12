@@ -70,7 +70,7 @@ export function useRecordReading({
     meta: { silent: true },
   });
 
-  const forbiddenError = useFormRecordsForbidden(scopeKey, formId, [detailQuery.error, navigationQuery.error, ...screenErrors]);
+  const forbiddenError = useFormRecordsForbidden(scopeKey, formId, [detailQuery.error, navigationReady ? navigationQuery.error : null, ...screenErrors]);
 
   const loaded = detailQuery.data;
   const loadedId: unknown = loaded?.id;
@@ -81,7 +81,7 @@ export function useRecordReading({
   // Lo que no es la respuesta pedida (una dirección escrita a mano que cae en otra ruta, como `?respuesta=columns`) se
   // lee como no encontrada y no queda cargando.
   const notFound = !detail && (missing || loaded !== undefined);
-  const navigation = forbiddenError ? undefined : navigationQuery.data;
+  const navigation = forbiddenError || !navigationReady ? undefined : navigationQuery.data;
 
   return {
     detail,
@@ -93,11 +93,11 @@ export function useRecordReading({
     loadError: !detail && !notFound && !forbiddenError ? detailQuery.error : null,
     retry: () => {
       void detailQuery.refetch();
-      void navigationQuery.refetch();
+      if (navigationReady) void navigationQuery.refetch();
     },
     // Con la respuesta a la vista, si no se pudo ubicar en la lista, ↑ ↓ se apagan y al lado va el aviso con «Reintentar».
     // Un 404 es una respuesta que los filtros dejan afuera: no tiene anterior ni siguiente, y reintentar no cambiaría nada.
-    navigationError: detail && !navigation && !forbiddenError && !isNotFoundError(navigationQuery.error) ? navigationQuery.error : null,
+    navigationError: navigationReady && detail && !navigation && !forbiddenError && !isNotFoundError(navigationQuery.error) ? navigationQuery.error : null,
     retryNavigation: () => {
       void navigationQuery.refetch();
     },

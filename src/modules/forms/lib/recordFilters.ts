@@ -9,6 +9,7 @@ import type {
   FormRecordFiltersRequest,
   FormRecordReceivedFilterInput,
   FormRecordRespondentFilterInput,
+  FormRecordState,
   FormRespondentKind,
   SearchFormRecordsRequest,
 } from "../api/types";
@@ -31,7 +32,7 @@ export const maxRecordSearchLength = validationConstraints.FormRecordFiltersHttp
 export const maxRecordConditions = validationConstraints.FormRecordFiltersHttpRequest.conditions.maxItems;
 const maxVersionsCount = validationConstraints.FormRecordFiltersHttpRequest.versions.maxItems;
 
-const fixedSortableFields = new Set(["number", "submittedAtUtc", "respondentKind", "channel"]);
+const fixedSortableFields = new Set(["number", "submittedAtUtc", "respondentKind", "channel", "state", "corrected", "unresolvedActions"]);
 const filterableQuestionTypes = new Set<FormQuestionType>([
   "Choice",
   "MultiChoice",
@@ -53,11 +54,7 @@ export function recordScopeKey(me: Pick<MeResponse, "id" | "activeTenantId"> | n
 /** Arma el enlace de vista rápida (`?respuesta=<recordId>`) conservando solo los parámetros públicos permitidos. */
 export function quickViewHref(formId: string, recordId: string, currentSearch: string): string {
   const current = new URLSearchParams(currentSearch);
-  const next = new URLSearchParams();
-  for (const key of ["sort", "versions", "columns"] as const) {
-    const value = current.get(key);
-    if (value) next.set(key, value);
-  }
+  const next = new URLSearchParams(buildPublicSearch(current));
   next.set("respuesta", recordId);
   return `${formRecordsPath(formId)}?${next.toString()}`;
 }
@@ -66,6 +63,10 @@ export function quickViewHref(formId: string, recordId: string, currentSearch: s
 export function recordFullHref(formId: string, recordId: string, currentSearch: string): string {
   const clean = buildPublicSearch(new URLSearchParams(currentSearch));
   return `${formRecordFullPath(formId, recordId)}${clean}`;
+}
+
+export function approvalFullHref(formId: string, recordId: string, taskId: string): string {
+  return `${formRecordFullPath(formId, recordId)}?vista=por-aprobar&respuesta=${encodeURIComponent(taskId)}`;
 }
 
 /** «Volver a las respuestas» desde la pantalla completa: la planilla con el orden, las versiones y las columnas de la dirección. */
@@ -204,6 +205,11 @@ export function isActiveRecordCondition(condition: FormRecordConditionInput): bo
 
 export const recordChannels = ["whatsapp", "web"] as const;
 export type FormRecordChannel = typeof recordChannels[number];
+const approvalStates = ["Received", "PendingApproval", "Approved", "Rejected"] as const;
+
+export function visibleRecordStates(approvals: boolean): readonly FormRecordState[] {
+  return approvals ? [...approvalStates, "Voided"] : ["Voided"];
+}
 
 /** Arma el objeto `filters` que viaja únicamente en el cuerpo JSON de los POST. */
 export function buildFormRecordFilters(input: {
@@ -211,6 +217,8 @@ export function buildFormRecordFilters(input: {
   readonly companies: readonly string[];
   readonly respondents: readonly FormRecordRespondentFilterInput[];
   readonly channels?: readonly FormRecordChannel[];
+  readonly states?: readonly FormRecordState[];
+  readonly unresolvedOnly?: boolean;
   readonly versions: readonly number[];
   readonly received: FormRecordReceivedFilterInput | null;
   readonly conditions: readonly FormRecordConditionInput[];
@@ -226,6 +234,8 @@ export function buildFormRecordFilters(input: {
     ...(input.companies.length > 0 ? { companies: [...input.companies] } : {}),
     ...(input.respondents.length > 0 ? { respondents: [...input.respondents] } : {}),
     ...(input.channels?.length ? { channel: [...input.channels] } : {}),
+    ...(input.states?.length ? { state: [...input.states] } : {}),
+    ...(input.unresolvedOnly ? { unresolvedActions: true } : {}),
     ...(input.versions.length > 0 ? { versions: [...input.versions] } : {}),
     ...(input.received ? { received: input.received } : {}),
     ...(validConditions.length > 0 ? { conditions: validConditions } : {}),
@@ -240,6 +250,8 @@ export function buildPublicSearch(params: URLSearchParams): string {
     const val = params.get(key);
     if (val) clean.set(key, val);
   }
+  const view = params.get("vista");
+  if (view === "todas" || view === "por-resolver") clean.set("vista", view);
   const str = clean.toString();
   return str ? `?${str}` : "";
 }

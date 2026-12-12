@@ -70,8 +70,8 @@ const utc = z.iso.datetime({ offset: true });
 const audienceSchema = z.enum(["Employees", "Customers", "Both"]);
 const publicationStateSchema = z.enum(["Accepted", "Preparing", "Publishing", "Unconfirmed", "NeedsReview", "ActivationPending", "Published", "Failed"]);
 const retirementStateSchema = z.enum(["Pending", "Uncertain", "Deprecated", "NeedsAttention"]);
-const statusFilterSchema = z.enum(["All", "Published", "Drafts", "Deactivated"]);
-const overviewStatusFilterSchema = z.enum(["Active", "Deactivated"]);
+const statusFilterSchema = z.enum(["All", "Published", "Drafts", "Deactivated", "pendingApproval"]);
+const overviewStatusFilterSchema = z.enum(["Active", "Deactivated", "pendingApproval"]);
 
 function pagedOf<T extends z.ZodType>(item: T) {
   return z.strictObject({
@@ -117,6 +117,7 @@ const formSummarySchema = z.strictObject({
   canLoad: z.boolean().optional(),
   appOnly: z.boolean().optional(),
   whatsAppConnected: z.boolean().optional(),
+  pending: z.number().int().nonnegative().nullable().optional(),
 }) satisfies z.ZodType<FormSummaryResponse>;
 
 const formOverviewSchema = z.strictObject({
@@ -129,6 +130,7 @@ const formOverviewSchema = z.strictObject({
   canLoad: z.boolean().optional(),
   appOnly: z.boolean().optional(),
   whatsAppConnected: z.boolean().optional(),
+  pending: z.number().int().nonnegative().nullable().optional(),
 }) satisfies z.ZodType<FormOverviewResponse>;
 
 const filterCountsSchema = z.strictObject({

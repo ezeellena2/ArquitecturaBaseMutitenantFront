@@ -9,7 +9,7 @@ import { SidePanel } from "@/shared/ui/SidePanel";
 import { TooltipProvider } from "@/shared/ui/tooltip";
 import type { FormRecordFiltersRequest, SearchFormRecordsRequest } from "../../api/types";
 import { useRecordArrowKeys, useRecordReading } from "../../hooks/useRecordReading";
-import { recordFullHref, recordLinkState } from "../../lib/recordFilters";
+import { approvalFullHref, recordFullHref, recordLinkState } from "../../lib/recordFilters";
 import { recordAnsweredLine, recordConversationHref } from "../../lib/recordForm";
 import { RecordActivity } from "./RecordActivity";
 import { RecordForm, RecordLoadingBars } from "./RecordForm";
@@ -27,6 +27,14 @@ export interface QuickViewProps {
   readonly apiFilters: FormRecordFiltersRequest | undefined;
   readonly onSelectRecord: (recordId: string) => void;
   readonly onClose: () => void;
+  readonly approval?: {
+    taskId: string;
+    previousId: string | null;
+    nextId: string | null;
+    positionText: string | undefined;
+    error: unknown;
+    retry: () => void;
+  };
 }
 
 /**
@@ -35,11 +43,11 @@ export interface QuickViewProps {
  * tooltip, ↑ ↓ (también con el teclado) y la ✕ (también Esc); debajo, la línea gris de quién y cuándo y las pestañas
  * «Respuesta», con la respuesta leída como el formulario, y «Actividad», en recuadros; al pie, «2 de 4».
  */
-export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSearch, apiSort, apiFilters, onSelectRecord, onClose }: QuickViewProps) {
+export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSearch, apiSort, apiFilters, onSelectRecord, onClose, approval }: QuickViewProps) {
   const { t } = useTranslation(["forms", "common"]);
   const format = useFormat();
   const [tab, setTab] = useState<"response" | "activity">("response");
-  const reading = useRecordReading({ scopeKey, formId, recordId, apiSort, apiFilters });
+  const reading = useRecordReading({ scopeKey, formId, recordId, apiSort, apiFilters, navigationReady: !approval });
   const { detail, navigation, notFound, loadError } = reading;
   const open = recordId !== null && !reading.forbidden;
   const close = useCallback(() => {
@@ -47,7 +55,10 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
     onClose();
   }, [onClose]);
 
-  useRecordArrowKeys(open, reading.previousId, reading.nextId, onSelectRecord);
+  const previousId = approval ? approval.previousId : reading.previousId;
+  const nextId = approval ? approval.nextId : reading.nextId;
+  const navigationError = approval ? approval.error : reading.navigationError;
+  useRecordArrowKeys(open, previousId, nextId, onSelectRecord);
 
   if (!open) return null;
 
@@ -69,19 +80,20 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
       )}
       headerActions={notFound ? null : (
         <TooltipProvider>
-          <RecordIconLink to={recordFullHref(formId, recordId, currentSearch)} state={recordLinkState(number)}
+          <RecordIconLink to={approval ? approvalFullHref(formId, recordId, approval.taskId) : recordFullHref(formId, recordId, currentSearch)} state={recordLinkState(number)}
             label={t("forms:recordDetail.openFull")} icon={MaximizeIcon} />
           {chatHref ? <RecordIconLink to={chatHref} label={t("forms:recordDetail.openConversation")} icon={ConversationIcon} /> : null}
-          {reading.navigationError ? <RecordNavError error={reading.navigationError} onRetry={reading.retryNavigation} /> : null}
-          <RecordNavButtons previousId={reading.previousId} nextId={reading.nextId} onSelect={onSelectRecord} keyboardHint />
+          {navigationError ? <RecordNavError error={navigationError} onRetry={approval?.retry ?? reading.retryNavigation} /> : null}
+          <RecordNavButtons previousId={previousId} nextId={nextId} onSelect={onSelectRecord} keyboardHint />
         </TooltipProvider>
       )}
       closeTooltip={t("forms:recordDetail.closeTooltip")}
       subheader={detail ? recordAnsweredLine(detail, t, format) : null}
-      footer={detail && navigation
+      footer={approval ? approval.positionText : detail && navigation
         ? t("forms:recordDetail.position", { position: format.formatInteger(navigation.position), total: format.formatInteger(navigation.total) })
         : null}
-      returnFocusTo={() => document.querySelector<HTMLElement>(`[data-record-link="${CSS.escape(recordId)}"]`)}
+      returnFocusTo={() => document.querySelector<HTMLElement>(approval
+        ? `[data-approval-link="${CSS.escape(approval.taskId)}"] button` : `[data-record-link="${CSS.escape(recordId)}"]`)}
       tabs={detail ? {
         label: t("forms:recordDetail.tabsLabel"),
         value: tab,
