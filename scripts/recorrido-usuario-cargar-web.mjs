@@ -373,7 +373,8 @@ export function cargarWebSteps(ctx, { customer = cargarWebPhones[ctx.width], sce
       const receipt = state.receipt;
       await heading(state.member, "Enviada").waitFor();
       await visible(state.member.getByText(new RegExp(receipt.displayNumber, "u"))).waitFor();
-      for (const text of [reference, products[0].name, products[1].name]) {
+      assert.equal(await textbox(state.member, order.remarks).inputValue(), reference);
+      for (const text of [products[0].name, products[1].name]) {
         await visible(state.member.getByText(text, { exact: true })).waitFor();
       }
       const total = receipt.calculations.find(({ value }) => value?.kind === "money" && Number(value.amount) === 80);
