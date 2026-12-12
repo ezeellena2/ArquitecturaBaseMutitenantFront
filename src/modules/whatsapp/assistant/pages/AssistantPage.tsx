@@ -1,0 +1,165 @@
+import { hashKey, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useSearchParams } from "react-router";
+import { currentUserQueryKey } from "@/auth/useCurrentUser";
+import { isPermissionLossError } from "@/shared/api/errorMessage";
+import { useEditPage } from "@/shared/hooks/useEditPage";
+import { useMountedRef } from "@/shared/hooks/useMountedRef";
+import { useQueryUpdate } from "@/shared/hooks/useQueryUpdate";
+import type { ModuleContentProps } from "@/shared/modules/types";
+import { Button } from "@/shared/ui/button";
+import { FormError } from "@/shared/ui/FormError";
+import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
+import { Page, type PageTab } from "@/shared/ui/Page";
+import { PageLoading } from "@/shared/ui/PageLoading";
+import { toastSuccess } from "@/shared/ui/sonner";
+import {
+  fetchWhatsAppAgent, fetchWhatsAppAttention, saveWhatsAppAgent, saveWhatsAppAttention,
+  whatsAppAgentQueryKey, whatsAppAttentionQueryKey, type SaveWhatsAppAgentRequest, type WhatsAppAgent, type WhatsAppAttention,
+} from "../api/agent";
+import { AgentAttentionFields } from "../components/AgentAttentionFields";
+import { AgentCaseFields } from "../components/AgentCaseFields";
+import { AgentKnowledgeFields } from "../components/AgentKnowledgeFields";
+import { AgentLimitFields } from "../components/AgentLimitFields";
+import { AgentProfileFields } from "../components/AgentProfileFields";
+import { AgentTestPanel } from "../components/AgentTestPanel";
+import { agentInboxes, toAgentDraft, toAgentWrite, type AgentDraft } from "../lib/agentDraft";
+
+type Reads = { agent: WhatsAppAgent; attention: WhatsAppAttention };
+type SaveAttempt = { agent?: SaveWhatsAppAgentRequest; attention?: WhatsAppAttention; signal: AbortSignal };
+const signature = (value: unknown) => hashKey([value]);
+
+export function AssistantPage({ me }: ModuleContentProps) {
+  const scope = [me.activeTenantId ?? null, me.id] as const;
+  const agentKey = [...whatsAppAgentQueryKey, ...scope] as const;
+  const attentionKey = [...whatsAppAttentionQueryKey, ...scope] as const;
+  const agent = useQuery({ queryKey: agentKey, queryFn: ({ signal }) => fetchWhatsAppAgent(signal), meta: { silent: true, blocksView: true } });
+  const attention = useQuery({ queryKey: attentionKey, queryFn: ({ signal }) => fetchWhatsAppAttention(signal), meta: { silent: true, blocksView: true } });
+  const reload = async (): Promise<Reads | undefined> => {
+    const [updatedAgent, updatedAttention] = await Promise.all([agent.refetch(), attention.refetch()]);
+    if (updatedAgent.isSuccess && updatedAttention.isSuccess) return { agent: updatedAgent.data, attention: updatedAttention.data };
+  };
+  if ((!agent.data || !attention.data) && (agent.isError || attention.isError)) return <LoadErrorPage onRetry={() => { void reload(); }} />;
+  if (!agent.data || !attention.data) return <PageLoading />;
+  return <AssistantEditor key={`${scope[0] ?? ""}:${scope[1]}`} me={me} latestAgent={agent.data} latestAttention={attention.data}
+    agentKey={agentKey} attentionKey={attentionKey} reload={reload} recheckQuota={() => { void agent.refetch(); }} />;
+}
+
+function AssistantEditor({ me, latestAgent, latestAttention, agentKey, attentionKey, reload, recheckQuota }: ModuleContentProps & {
+  latestAgent: WhatsAppAgent; latestAttention: WhatsAppAttention; agentKey: readonly unknown[]; attentionKey: readonly unknown[];
+  reload: () => Promise<Reads | undefined>; recheckQuota: () => void;
+}) {
+  const { t } = useTranslation(["whatsapp", "common"]);
+  const client = useQueryClient();
+  const mounted = useMountedRef();
+  const pendingRequest = useRef<AbortController | null>(null);
+  const [baseAgent, setBaseAgent] = useState(latestAgent);
+  const [baseAttention, setBaseAttention] = useState(latestAttention);
+  const [draft, setDraft] = useState(() => toAgentDraft(latestAgent));
+  const [attention, setAttention] = useState(latestAttention);
+  const [failure, setFailure] = useState<unknown>(null);
+  const [validation, setValidation] = useState<string | null>(null);
+  const [params] = useSearchParams();
+  const updateQuery = useQueryUpdate();
+  const agentDirty = signature(draft) !== signature(toAgentDraft(baseAgent));
+  const attentionDirty = signature(attention) !== signature(baseAttention);
+  const dirty = agentDirty || attentionDirty;
+  const knowledgeDirty = signature(draft.knowledge) !== signature(baseAgent.knowledge ?? null);
+  const save = useMutation({
+    mutationFn: ({ agent, attention: next, signal }: SaveAttempt) => Promise.allSettled([
+      agent ? saveWhatsAppAgent(agent, signal) : Promise.resolve(undefined),
+      next ? saveWhatsAppAttention(next, signal) : Promise.resolve(undefined),
+    ] as const),
+    onSuccess: ([agent, updatedAttention], attempt) => {
+      if (!mounted.current || attempt.signal.aborted || !edit.canAct()) return;
+      if (agent.status === "fulfilled" && agent.value && attempt.agent) {
+        const saved: WhatsAppAgent = {
+          ...baseAgent, profile: attempt.agent.profile, cases: attempt.agent.cases ?? [], limits: attempt.agent.limits,
+          knowledge: attempt.agent.knowledge ?? baseAgent.knowledge, version: agent.value.version, knowledgeVersion: agent.value.knowledgeVersion,
+        };
+        setBaseAgent(saved);
+        setDraft(toAgentDraft(saved));
+        client.setQueryData<WhatsAppAgent>(agentKey, (current) => current?.version === baseAgent.version ? saved : current);
+        void client.invalidateQueries({ queryKey: agentKey, exact: true });
+      }
+      if (updatedAttention.status === "fulfilled" && updatedAttention.value) {
+        setBaseAttention(updatedAttention.value);
+        setAttention(updatedAttention.value);
+        void client.invalidateQueries({ queryKey: attentionKey, exact: true });
+      }
+      const rejected = [agent, updatedAttention].find((result) => result.status === "rejected");
+      setFailure(rejected?.reason ?? null);
+      if (isPermissionLossError(rejected?.reason)) void client.invalidateQueries({ queryKey: currentUserQueryKey });
+      if (!rejected) toastSuccess(t("whatsapp:assistant.saved"));
+    },
+  });
+  const reset = ({ agent, attention: next }: Reads) => {
+    setBaseAgent(agent);
+    setDraft(toAgentDraft(agent));
+    setBaseAttention(next);
+    setAttention(next);
+    setFailure(null);
+    setValidation(null);
+  };
+  const edit = useEditPage({
+    isDirty: dirty, error: failure, onContinueEditing: () => setFailure(null),
+    onNavigationAttempt: () => pendingRequest.current?.abort(),
+    onSeeNew: () => { void reload().then((next) => { if (next && mounted.current && edit.canAct()) reset(next); }); },
+  });
+  const change = (patch: Partial<AgentDraft>) => {
+    setDraft((previous) => ({ ...previous, ...patch }));
+    setValidation(null);
+    setFailure(null);
+  };
+  const submit = () => {
+    if (!dirty || save.isPending || !edit.canAct()) return;
+    setValidation(null);
+    if (agentDirty && draft.profile && !draft.profile.name.trim()) {
+      setValidation(t("whatsapp:assistant.invalidProfile"));
+      updateQuery({ tab: "perfil" });
+      return;
+    }
+    const agent = agentDirty ? toAgentWrite(draft, baseAgent, knowledgeDirty, t("whatsapp:assistant.cases.fallback")) : undefined;
+    if (agentDirty && !agent) {
+      setValidation(t("whatsapp:assistant.invalidLimits"));
+      updateQuery({ tab: "limites" });
+      return;
+    }
+    if (attentionDirty && agentInboxes.some((inbox) => {
+      const row = attention[inbox];
+      return row.returnRule === "Idle" && (row.idleMinutes == null || !Number.isInteger(row.idleMinutes) || row.idleMinutes < 5 || row.idleMinutes > 1440);
+    })) {
+      setValidation(t("whatsapp:assistant.invalidAttention"));
+      updateQuery({ tab: "atencion" });
+      return;
+    }
+    setFailure(null);
+    const request = new AbortController();
+    pendingRequest.current = request;
+    save.mutate({ agent, attention: attentionDirty ? attention : undefined, signal: request.signal });
+  };
+  const tabContent = (content: React.ReactNode) => <fieldset disabled={save.isPending} className="grid gap-4">
+    {edit.formError}{validation ? <FormError message={validation} /> : null}{content}
+  </fieldset>;
+  const items: PageTab[] = [
+    { value: "perfil", label: t("whatsapp:assistant.tabs.profile"), content: tabContent(<AgentProfileFields profile={draft.profile} onChange={(profile) => change({ profile })} />) },
+    { value: "conocimiento", label: t("whatsapp:assistant.tabs.knowledge"), content: tabContent(<AgentKnowledgeFields knowledge={draft.knowledge} onChange={(knowledge) => change({ knowledge })} />) },
+    { value: "casos", label: t("whatsapp:assistant.tabs.cases"), content: tabContent(<AgentCaseFields value={draft.cases} hasProfile={draft.profile !== null}
+      tenantId={me.activeTenantId ?? null} onChange={(cases) => change({ cases })} />) },
+    { value: "limites", label: t("whatsapp:assistant.tabs.limits"), content: tabContent(<AgentLimitFields value={draft.limits} maximums={latestAgent.maximums}
+      onChange={(limits) => change({ limits })} />) },
+    { value: "atencion", label: t("whatsapp:assistant.tabs.attention"), content: tabContent(<AgentAttentionFields attention={attention}
+      onChange={(next) => { setAttention(next); setValidation(null); setFailure(null); }} />) },
+  ];
+  const tab = items.find((item) => item.value === params.get("tab"))?.value ?? "perfil";
+  return <>
+    <Page title={t("whatsapp:assistant.title")} actions={<>
+      <Button type="button" variant="outline" disabled={!dirty || save.isPending}
+        onClick={() => reset({ agent: latestAgent, attention: latestAttention })}>{t("whatsapp:assistant.discard")}</Button>
+      <Button type="button" disabled={!dirty} pending={save.isPending} onClick={submit}>{t("whatsapp:assistant.save")}</Button>
+    </>} banner={<>{edit.banner}<AgentTestPanel me={me} agent={latestAgent} dirty={dirty || save.isPending} recheckQuota={recheckQuota} /></>}
+      tabs={{ label: t("whatsapp:assistant.title"), items, value: tab, onValueChange: (value) => updateQuery({ tab: value }) }} />
+    {edit.leaveDialog}
+  </>;
+}

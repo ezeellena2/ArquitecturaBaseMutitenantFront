@@ -2,6 +2,7 @@ import { lazy } from "react";
 import { WhatsAppIcon } from "@/shared/ui/icons";
 import type { ModuleGuard, ModuleRegistration, ModuleTexts, ModuleTextsLoader } from "@/shared/modules/types";
 import { personalGuard, platformWhatsAppPermissions, whatsappPermissions } from "./access";
+import { whatsappAssistantRoutes } from "./assistant/routes";
 import { botRoutes } from "./bot/routes";
 import { broadcastsRoutes } from "./broadcasts/routes";
 import { chatsRoutes } from "./chats/routes";
@@ -40,8 +41,8 @@ const PlatformSettingsPart = lazy(() => import("./settings/components/PlatformWh
 // Cada área aporta su parte del namespace `whatsapp` y sus enums: así nadie pisa el archivo de otra. Llegan al pedirlos
 // (KAN-91): el glob sin `eager` deja cada JSON fuera de la carga pública.
 const localeFiles = import.meta.glob<ModuleTexts>(["./locales/*/*.json", "./locales/*/enums/*.json"], { import: "default" });
-const areas = ["numbers", "chats", "contacts", "broadcasts", "bot", "teams", "templates", "personal", "phones", "settings"] as const;
-const enumAreas = areas.filter((area) => area !== "settings");
+const areas = ["numbers", "chats", "contacts", "broadcasts", "bot", "teams", "templates", "personal", "phones", "settings", "assistant"] as const;
+const enumAreas = areas.filter((area) => area !== "settings" && area !== "assistant");
 
 function readLocale(file: string): Promise<ModuleTexts> {
   const load = localeFiles[file];
@@ -66,7 +67,7 @@ export const whatsappRegistration: ModuleRegistration = {
   account: { guard: personalGuard, Content: AccountChatsSection },
   // El orden es el del menú: el panel WhatsApp (Chats, Contactos y Difusiones) y Administración › WhatsApp (Números, Bot,
   // Equipos, Plantillas y Configuración); en Plataforma, Consultas y su Administración; en el perfil personal, Mensajes.
-  routes: [...chatsRoutes, ...contactsRoutes, ...broadcastsRoutes, ...numbersRoutes, ...botRoutes, ...teamsRoutes, ...templatesRoutes,
+  routes: [...chatsRoutes, ...contactsRoutes, ...broadcastsRoutes, ...whatsappAssistantRoutes, ...numbersRoutes, ...botRoutes, ...teamsRoutes, ...templatesRoutes,
     ...settingsRoutes, ...personalRoutes, ...phonesRoutes],
   pageActions: { users: phonesUsersActions },
   platformSettings: [{ placement: "section", guard: platformSettingsGuard, Part: PlatformSettingsPart }],
