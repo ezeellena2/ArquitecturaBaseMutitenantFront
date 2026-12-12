@@ -33,7 +33,7 @@ function formatLastFormPreview(
 /// Una conversación de la bandeja (WA-Chats y M-WA-Chats, .w-conv): el círculo, el nombre con la hora, el último mensaje
 /// con el punto de «Sin leer» y, debajo, el equipo y quién lo atiende. La abierta va sobre verde claro; una sin leer,
 /// en negrita con la hora en verde. Toda la fila lleva a la conversación. Sirve también para «Mensajes» de la persona.
-export function ConversationItem({ to, avatar, title, time, preview, lastForm, assignment, assignmentTone, unread, unreadLabel, selected, phone }: {
+export function ConversationItem({ to, avatar, title, time, preview, lastForm, assignment, assignmentTone, badge, unread, unreadLabel, selected, phone }: {
   to: string;
   avatar: ReactNode;
   title: ReactNode;
@@ -44,6 +44,7 @@ export function ConversationItem({ to, avatar, title, time, preview, lastForm, a
   assignment?: ReactNode;
   /** «Sin tomar» va en ámbar (.l3.sin). */
   assignmentTone?: "untaken";
+  badge?: ReactNode;
   unread?: boolean;
   unreadLabel?: string;
   selected?: boolean;
@@ -73,6 +74,7 @@ export function ConversationItem({ to, avatar, title, time, preview, lastForm, a
           {unread ? <span role="img" aria-label={unreadLabel} className="mt-1.25 size-2 shrink-0 rounded-full bg-[var(--marca)]" /> : null}
         </span> : null}
         {assignment ? <span className={cn("[overflow-wrap:anywhere]", phone ? "text-[0.78125rem]" : "text-[0.75rem]", assignmentTone === "untaken" ? "text-[var(--alerta)]" : "text-[var(--t3)]")}>{assignment}</span> : null}
+        {badge}
       </span>
     </Link>
   </li>;

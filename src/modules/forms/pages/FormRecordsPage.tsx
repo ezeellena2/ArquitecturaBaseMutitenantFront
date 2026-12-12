@@ -41,7 +41,7 @@ import {
 } from "../lib/recordFilterChips";
 import { recordFullHref, recordLinkState, recordScopeKey } from "../lib/recordFilters";
 import { isFileQuestion } from "../lib/values";
-import { canCreateFormRecords, canDecideFormApprovals, canManageFormRules, canReadFormRecords, canReadForms, formEntryPath, formsPath } from "../registration";
+import { canCreateFormRecords, canDecideFormApprovals, canManageFormRules, canManageFormSuggestions, canReadFormRecords, canReadForms, formEntryPath, formsPath } from "../registration";
 
 export function FormRecordsPage(props: Omit<FormRecordsShellProps, "activeTab">) {
   return <FormRecordsShell {...props} activeTab="records" />;
@@ -150,7 +150,7 @@ function WorkflowRecords({ formId, ...props }: FormRecordsShellProps & { formId:
     tabs={(content) => canBrowse || canDesign || canManageFormRules(me)
       ? createFormTabs(t, "records", (next) => void navigate(formTabPath(formId, next)), { records: content }, {
         canReadForms: canDesign, canReadRecords: true, canReadDashboard: canRead, hasPublishedVersion: true,
-        canManageRules: canManageFormRules(me), recordCount,
+        canManageRules: canManageFormRules(me), canManageSuggestions: canManageFormSuggestions(me), recordCount,
       })
       : undefined} />;
   return <FormRecordsView {...props} views={views} unresolvedOnly={resolve} />;
@@ -302,6 +302,7 @@ function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel, save
     canReadRecords: true,
     canReadDashboard: scope === "all",
     canManageRules: canManageFormRules(me),
+    canManageSuggestions: canManageFormSuggestions(me),
     hasPublishedVersion: true,
     recordCount: unfilteredTotal,
   };

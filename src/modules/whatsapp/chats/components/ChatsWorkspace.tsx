@@ -26,12 +26,13 @@ import { usePagedAccumulation } from "../lib/usePagedAccumulation";
 import { ChatAvatar } from "./ChatAvatar";
 import { ChatColumns, ConversationView, type ConversationLinks } from "./ConversationView";
 import { ConversationItem } from "./ConversationItem";
+import { NeedsPersonLabel } from "./ConversationAttention";
 
 const filterKeys = ["inbox", "teamId", "state"] as const;
 const inboxKeys = Object.keys(inboxPermission) as InboxKey[];
 const inboxEnum = { customers: "Customers", internal: "Internal" } as const satisfies Record<InboxKey, string>;
 const states = ["All", "Untaken", "Mine"] as const satisfies readonly NonNullable<WhatsAppConversationFilter>[];
-const isState = (value: string | undefined): value is (typeof states)[number] => states.some((state) => state === value);
+const assistantState = "NeedsPerson" satisfies NonNullable<WhatsAppConversationFilter>;
 
 export type ChatsVariant = "organization" | "platform";
 
@@ -59,7 +60,9 @@ export function ChatsWorkspace({ me, variant }: { me: MeResponse; variant: Chats
   const scope: ChatsScope = platform ? { kind: "platform" } : { kind: "organization", inbox };
   const listScopeKey = scope.kind === "platform" ? "platform" : scope.inbox;
   const search = useDebouncedValue(pagination.search ?? "");
-  const state = isState(filters.values.state) ? filters.values.state : undefined;
+  const assistantEnabled = !platform && me.features.includes("assistant");
+  const attentionStates: readonly NonNullable<WhatsAppConversationFilter>[] = assistantEnabled ? [...states, assistantState] : states;
+  const state = attentionStates.find((value) => value === filters.values.state);
   const teamId = filters.values.teamId;
   // En el teléfono, con un chat abierto, la bandeja no se ve: no se lee ni se sondea hasta volver.
   const listVisible = !(phone && conversationId);
@@ -146,7 +149,11 @@ export function ChatsWorkspace({ me, variant }: { me: MeResponse; variant: Chats
       key: "state", label: format.isLoading ? "" : format.formatEnum("WhatsAppConversationFilter", "All"), menuLabel: t("chats.filters.stateMenu"),
       value: state ?? "", active: state !== undefined && state !== "All",
       onChange: (value: string) => filters.setFilter("state", value === "All" ? undefined : value),
-      options: states.map((value) => ({ value, label: format.isLoading ? value : format.formatEnum("WhatsAppConversationFilter", value) })),
+      options: attentionStates.map((value) => ({
+        value,
+        label: value === assistantState ? t("chats.attention.needsPerson")
+          : format.isLoading ? value : format.formatEnum("WhatsAppConversationFilter", value),
+      })),
     },
   ];
   const conversationLink = (id: string) => `${conversationsPath}/${encodeURIComponent(id)}${location.search}`;
@@ -172,7 +179,8 @@ export function ChatsWorkspace({ me, variant }: { me: MeResponse; variant: Chats
     {data && rows.length === 0
       ? <EmptyState framed={false} title={t(filtered ? "chats.list.noMatches" : "chats.list.empty")} />
       : <ul aria-label={t("chats.list.label")} aria-busy={list.isFetching || undefined} className={phone ? undefined : "min-h-0 flex-1 overflow-y-auto"}>
-        {rows.map((row) => <InboxRow key={row.id} row={row} to={conversationLink(row.id)} selected={row.id === selectedId} phone={phone} />)}
+        {rows.map((row) => <InboxRow key={row.id} row={row} to={conversationLink(row.id)} selected={row.id === selectedId} phone={phone}
+          needsPerson={assistantEnabled && Boolean(row.needsPerson)} />)}
       </ul>}
     {!data ? <p role="status" className="px-4 py-3 text-[var(--t2)]">{t("common:states.loading")}</p> : null}
     {loadMore}
@@ -191,7 +199,7 @@ export function ChatsWorkspace({ me, variant }: { me: MeResponse; variant: Chats
 }
 
 /** Una fila de la bandeja: quién es, cuándo escribió, qué dijo y quién lo atiende. */
-function InboxRow({ row, to, selected, phone }: { row: WhatsAppConversationRowResponse; to: string; selected: boolean; phone: boolean }) {
+function InboxRow({ row, to, selected, phone, needsPerson }: { row: WhatsAppConversationRowResponse; to: string; selected: boolean; phone: boolean; needsPerson: boolean }) {
   const { t } = useTranslation("whatsapp");
   const format = useFormat();
   const untaken = isUntaken(row);
@@ -199,5 +207,6 @@ function InboxRow({ row, to, selected, phone }: { row: WhatsAppConversationRowRe
     avatar={<ChatAvatar name={row.contactName} size={phone ? "row" : "default"} />}
     title={row.contactName ?? phoneLabel(format, row.displayNumber)}
     time={format.isLoading ? null : <time dateTime={row.lastMessageAtUtc}>{chatTime(format, row.lastMessageAtUtc)}</time>}
-    preview={row.lastMessagePreview} lastForm={row.lastForm} assignment={rowAssignment(row, t("chats.list.untaken"))} assignmentTone={untaken ? "untaken" : undefined} />;
+    preview={row.lastMessagePreview} lastForm={row.lastForm} assignment={rowAssignment(row, t("chats.list.untaken"))} assignmentTone={untaken ? "untaken" : undefined}
+    badge={needsPerson ? <NeedsPersonLabel /> : undefined} />;
 }

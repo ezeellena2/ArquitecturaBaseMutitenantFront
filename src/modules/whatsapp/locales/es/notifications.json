@@ -1,0 +1,7 @@
+{
+  "whatsapp": {
+    "unanswered_one": "{{count}} pregunta sin respuesta del asistente",
+    "unanswered_other": "{{count}} preguntas sin respuesta del asistente",
+    "unansweredGeneric": "Preguntas sin respuesta del asistente"
+  }
+}

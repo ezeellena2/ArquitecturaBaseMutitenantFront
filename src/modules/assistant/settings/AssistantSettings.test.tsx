@@ -524,6 +524,24 @@ describe("el editor al intentar salir", () => {
     expect(bodies[0]).toMatchObject({ dailyMessageLimit: 80, version: 20 });
   });
 
+  it("muestra y conserva el proveedor de un modelo de transcripción al editar su precio", async () => {
+    const model = { ...firstModel, provider: "OpenAI", name: "Transcripción de audio" };
+    const writes: UpdateAssistantModelRequest[] = [];
+    const app = await mountPlatform();
+    server.use(
+      http.get("/api/platform/assistant/models", () => HttpResponse.json({ items: [model], page: 1, pageSize: 10, totalCount: 1 })),
+      http.put(`/api/platform/assistant/models/${model.id}`, async ({ request }) => { writes.push(await request.json() as UpdateAssistantModelRequest); return HttpResponse.json({ version: 4 }); }),
+    );
+    await app.user.click(screen.getByRole("tab", { name: /^Catálogo de modelos/ }));
+    (await screen.findByRole("button", { name: `Acciones de ${model.name}` })).focus(); await app.user.keyboard("{Enter}");
+    await app.user.click(await screen.findByRole("menuitem", { name: `Editar ${model.name}` }));
+    const dialog = await screen.findByRole("dialog", { name: "Editar modelo" });
+    expect(within(dialog).getByRole("group", { name: "Proveedor" })).toHaveTextContent("OpenAI");
+    fireEvent.change(within(dialog).getByRole("textbox", { name: "Nombre" }), { target: { value: "Transcripción de voz" } });
+    await app.user.click(within(dialog).getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(writes[0]).toMatchObject({ provider: "OpenAI", name: "Transcripción de voz" }));
+  });
+
   it("Plataforma muestra Tope del mes de todas las personas junto al de organización, lo valida y lo guarda", async () => {
     const sent: UpdatePlatformAssistantSettingsRequest[] = [];
     server.use(http.put("/api/platform/assistant/settings", async ({ request }) => {

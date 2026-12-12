@@ -1228,6 +1228,10 @@ export const validationConstraints = {
     "pendingApprovals": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    },
+    "incomingSuggestions": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "FormLogicCondition": {
@@ -1765,6 +1769,11 @@ export const validationConstraints = {
       "maxItems": 10
     },
     "mappings": {
+      "maxItems": 40
+    }
+  },
+  "FormSuggestionQuestionResponse": {
+    "sourceQuestionIds": {
       "maxItems": 40
     }
   },
@@ -4030,6 +4039,11 @@ export const validationConstraints = {
       "maxLength": 4096
     }
   },
+  "SendWhatsAppSuggestionHttpRequest": {
+    "fieldIds": {
+      "maxItems": 40
+    }
+  },
   "SendWhatsAppTemplateHttpRequest": {
     "variables": {
       "maxItems": 10,
@@ -4575,6 +4589,11 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "WhatsAppConversationResponse": {
+    "suggestions": {
+      "maxItems": 20
+    }
+  },
   "WhatsAppConversationRowResponse": {
     "tags": {
       "maxItems": 10,
@@ -4597,6 +4616,15 @@ export const validationConstraints = {
     "count": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    }
+  },
+  "WhatsAppFormSuggestionResponse": {
+    "versionNumber": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "prefill": {
+      "maxItems": 40
     }
   },
   "WhatsAppImportPreviewResponse": {
@@ -5203,7 +5231,8 @@ export const schemaEnums = {
     null
   ],
   "AssistantProvider": [
-    "Anthropic"
+    "Anthropic",
+    "OpenAI"
   ],
   "AssistantRating": [
     "up",
@@ -5239,7 +5268,11 @@ export const schemaEnums = {
     "business.forms.persondata",
     "business.forms",
     "business.forms.settings",
-    "business.forms.records"
+    "business.forms.records",
+    "business.whatsapp.agent",
+    "business.whatsapp.attention",
+    "business.whatsapp.unanswered",
+    "business.forms.missing"
   ],
   "AssistantToolState": [
     "running",
@@ -5810,8 +5843,8 @@ export const schemaEnums = {
     "Deleted"
   ],
   "WhatsAppAttentionMode": [
-    "Assistant",
-    "Person"
+    "Person",
+    "Assistant"
   ],
   "WhatsAppAttentionReturnRule": [
     "Idle",

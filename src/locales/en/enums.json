@@ -1,4 +1,5 @@
 {
+  "UnansweredTopicState": { "Unreviewed": "Unreviewed", "Open": "Open", "Dismissed": "Dismissed" },
   "AccountRecoveryStatus": { "Pending": "Pending", "Approved": "Approved", "Rejected": "Rejected" },
   "PlatformAccountState": {
     "Active": "Active",

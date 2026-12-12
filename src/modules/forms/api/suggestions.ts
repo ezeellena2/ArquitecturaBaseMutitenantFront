@@ -53,6 +53,15 @@ export function formSuggestionDestinationOptions(formId: string): ResourceOption
   };
 }
 
+export function formSuggestionQuestionOptions(formId: string, fieldId: string): ResourceOptions<Schemas["FormRuleQuestionOptionResponse"]> {
+  return {
+    queryKeyRoot: [...formSuggestionsQueryKey(formId), "options", "questions", fieldId],
+    id: (option) => option.id,
+    queryFn: ({ page, pageSize, search }, signal) =>
+      api.get(`${suggestionsPath(formId)}/options/questions/${encodeURIComponent(fieldId)}/options${toSearch({ page, pageSize, search }, true)}`, { signal }),
+  };
+}
+
 export async function fetchSuggestionDestinationQuestions(formId: string, destinationId: string, signal?: AbortSignal): Promise<FormSuggestionQuestion[]> {
   const result = await api.get<DestinationQuestions>(`${suggestionsPath(formId)}/options/forms/${encodeURIComponent(destinationId)}/questions`, { signal });
   return result.questions;

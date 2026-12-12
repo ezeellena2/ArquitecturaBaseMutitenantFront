@@ -33,6 +33,17 @@ describe("registro de Formularios", () => {
     expect(ruleFailure?.guard?.(business("formrules.manage"))).toBe("allowed");
   });
 
+  it("ubica Formularios que faltan después de Biblioteca y exige el permiso de diseño con Asistente activo", () => {
+    const topics = route("/org/formularios/faltan");
+    const designer = { ...business("forms.manage"), features: ["forms", "assistant"] };
+    expect(topics.guard(designer)).toBe("allowed");
+    expect(topics.guard({ ...designer, features: ["forms"] })).toBe("unavailable");
+    expect(topics.guard({ ...designer, features: ["assistant"] })).toBe("unavailable");
+    expect(topics.guard({ ...business("forms.read"), features: designer.features })).toBe("forbidden");
+    expect(topics.navigation).toMatchObject({ placement: "panel", panelGroup: "catalogs" });
+    expect(formsRegistration.routes.indexOf(topics)).toBeGreaterThan(formsRegistration.routes.indexOf(route("/org/formularios/biblioteca")));
+  });
+
   it("instala Formularios, Respuestas, Tablero, Reglas, Catálogos y Datos de las personas con sus permisos en Empresa", () => {
     expect(formsRegistration.routes.map((entry) => [entry.access, entry.path])).toEqual([
       ["business", "/org/formularios"],
@@ -43,12 +54,14 @@ describe("registro de Formularios", () => {
       ["business", "/org/formularios/:id/respuestas/:recordId/completa"],
       ["business", "/org/formularios/:id/tablero"],
       ["business", "/org/formularios/:id/reglas"],
+      ["business", "/org/formularios/:id/sugerencias"],
       ["business", "/org/formularios/:id/pdf"],
       ["business", "/org/formularios/catalogos"],
       ["business", "/org/formularios/catalogos/nuevo"],
       ["business", "/org/formularios/catalogos/:id"],
       ["business", "/org/formularios/biblioteca"],
       ["business", "/org/formularios/biblioteca/:id"],
+      ["business", "/org/formularios/faltan"],
       ["business", "/org/formularios/configuracion"],
       ["platform", "/plataforma/formularios/configuracion"],
       ["business", "/org/datos-de-las-personas"],
@@ -72,11 +85,12 @@ describe("registro de Formularios", () => {
         "formpersondata.manage",
         "formrules.manage",
         "formapprovals.decide",
+        "formsuggestions.manage",
       ],
       platform: ["platform.formtemplates.manage"],
     });
-    expect(Object.keys(formsRegistration.resources?.es ?? {})).toEqual(["forms", "formsLibrary", "enums", "notifications"]);
-    expect(Object.keys(formsRegistration.resources?.en ?? {})).toEqual(["forms", "formsLibrary", "enums", "notifications"]);
+    expect(Object.keys(formsRegistration.resources?.es ?? {})).toEqual(["forms", "formsLibrary", "formsTopics", "enums", "notifications"]);
+    expect(Object.keys(formsRegistration.resources?.en ?? {})).toEqual(["forms", "formsLibrary", "formsTopics", "enums", "notifications"]);
   });
 
   it("muestra Configuración en Administración con el permiso de su acceso", () => {
@@ -138,6 +152,9 @@ describe("registro de Formularios", () => {
     expect(rulesRoute.guard(business("formrules.manage"))).toBe("allowed");
     expect(rulesRoute.guard(business("forms.manage", "formrecords.read"))).toBe("forbidden");
     expect(rulesRoute.guard({ ...business("formrules.manage"), features: [] })).toBe("unavailable");
+    const suggestionsRoute = route("/org/formularios/:id/sugerencias");
+    expect(suggestionsRoute.guard(business("formsuggestions.manage"))).toBe("allowed");
+    expect(suggestionsRoute.guard(business("formrules.manage"))).toBe("forbidden");
     const pdfRoute = route("/org/formularios/:id/pdf");
     expect(pdfRoute.guard(business("formrules.manage"))).toBe("allowed");
     expect(pdfRoute.guard(business("formrecords.read"))).toBe("forbidden");

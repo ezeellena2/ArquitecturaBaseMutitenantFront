@@ -41,6 +41,14 @@ describe("enlaces del asistente", () => {
     const result = resolveAssistantLink({ ...link("platform.accounts"), query: { search: "a&x=1" } }, context);
     expect(result).toEqual({ to: "/plataforma/cuentas?search=a%26x%3D1", labelKey: "links.platform.accounts" });
   });
+  it("abre Atención en su pestaña y comprueba la ruta y el permiso de WhatsApp", () => {
+    const business = { ...context, scope: { ...context.scope, access: "business" as const } };
+    const attention = link("business.whatsapp.attention");
+    expect(moduleLinkPath(attention.routeKey)).toBe("/org/whatsapp/asistente");
+    expect(resolveAssistantLink(attention, { ...business, hasPermission: (permission) => permission === "whatsapp.manage" }))
+      .toEqual({ to: "/org/whatsapp/asistente?tab=atencion", labelKey: "links.business.whatsapp.attention" });
+    expect(resolveAssistantLink(attention, { ...business, hasPermission: () => false })).toBeNull();
+  });
   it("una organización personal exige membresía y flujo real inyectado; no inventa página", () => {
     const id = "12345678-1234-1234-1234-123456789abc";
     const personal = { ...context, scope: { ...context.scope, access: "consumer" as const }, organizationIds: [id], onOpenOrganization: () => {} };

@@ -240,6 +240,7 @@ export function buildFormConflictRows(
   fresh: FormDetailResponse,
   yours: FormDraftState,
   fmt: ConflictFormatters,
+  showOfferWhen = false,
 ): FormConflictRow[] {
   const { t, formatEnum } = fmt;
   const rows: FormConflictRow[] = [];
@@ -284,6 +285,11 @@ export function buildFormConflictRows(
       saved: textOrEmpty(fresh.submitLabel),
       yours: textOrEmpty(yours.submitLabel),
     });
+  }
+
+  if (showOfferWhen && (fresh.offerWhen ?? "") !== (yours.offerWhen ?? "").trim()) {
+    rows.push({ key: "form-offer", what: t("forms:formEditor.fields.offerWhen"), field: null,
+      saved: textOrEmpty(fresh.offerWhen ?? ""), yours: textOrEmpty(yours.offerWhen ?? "") });
   }
 
   const freshSplit = splitEditorItems(freshDraft.items);

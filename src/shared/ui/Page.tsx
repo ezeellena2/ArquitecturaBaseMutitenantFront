@@ -1,10 +1,11 @@
-import { useEffect, useId, useRef, useState, type ComponentType, type ReactNode } from "react";
+import { Fragment, useEffect, useId, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { cn } from "@/shared/lib/utils";
 import { AppBar, AppIconButton } from "./app/AppBar";
 import { useAppChrome } from "./app/AppChrome";
+import { InformativeTooltip } from "./InformativeTooltip";
 import { AppBarLeadingToolsProvider, AppBarToolsProvider } from "./app/AppBarTools";
 import { Fab } from "./app/Fab";
 import { InfoTip } from "./InfoTip";
@@ -49,6 +50,8 @@ export interface PageTab {
   className?: string;
   /** Un grupo que quien mira no puede ver (por permiso). */
   hidden?: boolean;
+  /** Conserva el grupo visible con el motivo por el que no se puede abrir. */
+  disabledReason?: string;
   /** Su contenido sigue montado, escondido, mientras otra pestaña está abierta: conserva lo que se está editando en él. */
   keepMounted?: boolean;
 }
@@ -194,18 +197,27 @@ export function Page({
   const groups = tabs?.items.filter((group) => !group.hidden) ?? [];
   const tabbed = tabs && groups.length > 1 ? tabs : undefined;
   const openGroup = groups.some((group) => group.value === tabs?.value) ? tabs?.value : groups[0]?.value;
+  const tabsId = useId();
   // Con dos columnas, a 320 cada pestaña mide unos 160 px: una larga («Historial de seguridad») baja de renglón, centrada.
   const tabList = tabbed ? <TabsList aria-label={tabbed.label} className={tabbed.phoneColumns === 2 ? "max-md:h-auto max-md:grid-flow-row max-md:auto-cols-auto max-md:grid-cols-2 max-md:[&>*]:px-2 max-md:[&>*]:text-center max-md:[&>*]:leading-tight max-md:[&>*]:whitespace-normal" : undefined}>
-    {groups.map((group) => <TabsTrigger key={group.value} value={group.value}>
-      {group.label}{group.count === undefined ? null : <TabCount>{group.count}</TabCount>}
-    </TabsTrigger>)}
+    {groups.map((group) => {
+      const reasonId = `${tabsId}-${group.value}`;
+      const trigger = <TabsTrigger value={group.value} aria-disabled={group.disabledReason ? true : undefined}
+        aria-describedby={group.disabledReason ? reasonId : undefined} className={group.disabledReason ? "opacity-50" : undefined}>
+        {group.label}{group.count === undefined ? null : <TabCount>{group.count}</TabCount>}
+      </TabsTrigger>;
+      return group.disabledReason ? <Fragment key={group.value}>
+        <InformativeTooltip text={group.disabledReason}>{trigger}</InformativeTooltip><span id={reasonId} hidden>{group.disabledReason}</span>
+      </Fragment> : <Fragment key={group.value}>{trigger}</Fragment>;
+    })}
   </TabsList> : null;
   const content = tabbed
     ? groups.map((group) => <TabsContent key={group.value} value={group.value} className={group.className}
       {...(group.keepMounted ? { forceMount: true, hidden: group.value !== openGroup } : {})}>{group.content}</TabsContent>)
     : groups.length === 1 ? <div data-slot="page-group" className={groups[0].className}>{groups[0].content}</div> : children;
   const withTabs = (page: ReactNode) => tabbed
-    ? <Tabs value={openGroup} onValueChange={tabbed.onValueChange} className="contents!">{page}</Tabs>
+    ? <Tabs value={openGroup} onValueChange={(value) => { if (!groups.find((group) => group.value === value)?.disabledReason) tabbed.onValueChange(value); }}
+      className="contents!">{page}</Tabs>
     : page;
 
   // Tableros M-* («Criterio · Marco»): en el teléfono la pantalla es de una app. Arriba, ‹ (si es una ficha o se

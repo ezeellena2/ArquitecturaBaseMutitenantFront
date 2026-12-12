@@ -59,6 +59,33 @@ function mountThread(messages: readonly WhatsAppChatMessageResponse[], perspecti
 describe("MessageThread (multimedia con y sin texto adjunto)", () => {
   afterEach(() => { vi.restoreAllMocks(); resetHttpClient(); });
 
+  it("carga el motivo de una respuesta solo al abrirlo en el chat de la organización", async () => {
+    const id = "019b1d8c-c6c2-7000-8000-000000000001";
+    const invoked = vi.fn();
+    server.use(http.get(`/api/organization/whatsapp/customers/conversations/thread/actions/${id}`, () => {
+      invoked();
+      return HttpResponse.json({
+        caseName: "Horario", kind: "ExactReply", why: "Consultó el horario publicado", used: [],
+        text: "Abrimos el lunes", createdAtUtc: "2026-10-12T13:39:00Z",
+      });
+    }));
+    const outbound = mediaMessage({ kind: "Text", direction: "Outbound", status: "Sent", text: "Abrimos el lunes", assistantActionId: id });
+    const user = userEvent.setup();
+    const { unmount } = mountThread([outbound]);
+    const action = await screen.findByRole("button", { name: "Por qué respondió esto" });
+    expect(invoked).not.toHaveBeenCalled();
+    await user.click(action);
+    const detail = await screen.findByRole("dialog", { name: "Por qué respondió esto" });
+    expect(await within(detail).findByText("Consultó el horario publicado")).toBeVisible();
+    expect(invoked).toHaveBeenCalledTimes(1);
+
+    unmount();
+    mountThread([outbound], { kind: "person", organizationName: "Grupo Delta" });
+    expect(await screen.findByText("Abrimos el lunes")).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Por qué respondió esto" })).not.toBeInTheDocument();
+    expect(invoked).toHaveBeenCalledTimes(1);
+  });
+
   it("distingue el aviso de una regla, el de la app y una respuesta habitual del bot", async () => {
     const form = { kind: "Rule", formName: "Visita a cliente" } as const;
     const stalled = { kind: "Stalled", formName: "Pedido de materiales" } as const;
@@ -96,10 +123,12 @@ describe("MessageThread (multimedia con y sin texto adjunto)", () => {
     const user = userEvent.setup();
     const { container, unmount } = mountThread([mediaMessage({
       mediaKind: "Audio",
+      transcript: "Quería confirmar el horario.",
       file: { id: "file-audio", kind: "Audio", name: "voz.mp3", size: 320_000, state: "Stored", hasThumbnail: false },
     })]);
     const play = await screen.findByRole("button", { name: "Reproducir el audio" });
     expect(screen.getByText("320 KB")).toBeVisible();
+    expect(screen.getByText("Quería confirmar el horario.")).toBeVisible();
     expect(load).not.toHaveBeenCalled();
     configureHttpClient({ getAccessToken: () => "private-media-test" });
     await user.click(play);

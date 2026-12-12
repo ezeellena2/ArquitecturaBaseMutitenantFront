@@ -173,7 +173,13 @@
         "list": "View forms",
         "catalogs": "View catalogs",
         "persondata": "View people data",
-        "settings": "View form settings"
+        "settings": "View form settings",
+        "missing": "View missing forms"
+      },
+      "whatsapp": {
+        "agent": "View WhatsApp assistant",
+        "attention": "View attention settings",
+        "unanswered": "View unanswered questions"
       }
     },
     "platform": {

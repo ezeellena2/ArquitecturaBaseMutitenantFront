@@ -16,8 +16,8 @@ import { AgentCaseDialog } from "./AgentCaseDialog";
 
 const maxRegularCases = validationConstraints.SaveWhatsAppAgentHttpRequest.cases.maxItems - 1;
 
-export function AgentCaseFields({ value, hasProfile, tenantId, onChange }: {
-  value: AgentCase[]; hasProfile: boolean; tenantId: string | null; onChange: (cases: AgentCase[]) => void;
+export function AgentCaseFields({ value, hasProfile, tenantId, proposedForms, onChange }: {
+  value: AgentCase[]; hasProfile: boolean; tenantId: string | null; proposedForms?: ReadonlyMap<string, string>; onChange: (cases: AgentCase[]) => void;
 }) {
   const { t } = useTranslation("whatsapp");
   const [edit, setEdit] = useState<{ item: AgentCase; trigger: HTMLElement | null }>();
@@ -76,7 +76,7 @@ export function AgentCaseFields({ value, hasProfile, tenantId, onChange }: {
         ...createAgentCase(), name: t("assistant.cases.fallback"), when: t("assistant.cases.fallback"), isFallback: true, action: { kind: "AnswerFromKnowledge" },
       } })}>{t("assistant.cases.edit")}</Button> : null}
     </SectionFields></Section>
-    {edit ? <AgentCaseDialog initial={edit.item} tenantId={tenantId} trigger={edit.trigger} onClose={() => setEdit(undefined)}
+    {edit ? <AgentCaseDialog initial={edit.item} tenantId={tenantId} proposedForms={proposedForms} trigger={edit.trigger} onClose={() => setEdit(undefined)}
       onSave={(item) => {
         const exists = value.some((row) => row.id === item.id);
         onChange(exists ? value.map((row) => row.id === item.id ? item : row) : [...value, item]);

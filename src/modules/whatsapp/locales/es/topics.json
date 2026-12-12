@@ -1,0 +1,10 @@
+{
+  "title": "Preguntas sin respuesta",
+  "help": "Lo que preguntaron y no estaba en el conocimiento. Se agrupa por tema, sin nombres ni mensajes.",
+  "empty": "No hay preguntas sin respuesta.",
+  "questions": "Preguntas",
+  "lastQuestion": "Última pregunta",
+  "completeKnowledge": "Completar el conocimiento",
+  "summary_one": "{{n}} pregunta",
+  "summary_other": "{{n}} preguntas"
+}

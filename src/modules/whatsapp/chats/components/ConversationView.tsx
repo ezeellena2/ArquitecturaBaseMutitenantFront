@@ -15,7 +15,7 @@ import { Button } from "@/shared/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/shared/ui/dropdown-menu";
 import { EmptyState } from "@/shared/ui/EmptyState";
 import { IconButton } from "@/shared/ui/IconButton";
-import { EyeIcon, MoreVerticalIcon, type IconComponent } from "@/shared/ui/icons";
+import { CheckIcon, EyeIcon, MoreVerticalIcon, UserIcon, type IconComponent } from "@/shared/ui/icons";
 import { PhoneText } from "@/shared/ui/format/PhoneText";
 import { ImportantNotice } from "@/shared/ui/ImportantNotice";
 import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
@@ -29,10 +29,13 @@ import {
   conversationQueryKey,
   fetchConversation,
   fetchSendableForms,
+  pinConversation,
+  resolveConversation,
   reviewMessage,
   sendMessage,
   sendableFormsPageSize,
   sendableFormsQueryKey,
+  setConversationAssistantMode,
   takeConversation,
   transferConversation,
   type ChatsScope,
@@ -40,7 +43,9 @@ import {
 import { chronological, composerState, isUntaken, lastInbound, phoneLabel, pruneComposerFlags, rowDescriptors, type ComposerFlags } from "../lib/conversation";
 import { usePagedAccumulation } from "../lib/usePagedAccumulation";
 import { ChatAvatar } from "./ChatAvatar";
+import { AssistantSuggestionCard } from "./AssistantSuggestionCard";
 import { ChatComposer, type ComposerNotice, type SendFormComposerAction } from "./ChatComposer";
+import { ConversationAttentionNotice, NeedsPersonLabel } from "./ConversationAttention";
 import { MessageThread } from "./MessageThread";
 import { SendAttachmentDialog } from "./SendAttachmentDialog";
 import { SendFormDialog } from "./SendFormDialog";
@@ -57,6 +62,12 @@ export interface ConversationLinks {
 interface ComposerOperation { text: string; done: () => void }
 /** Repetir el mismo texto conserva la clave; cambiarlo es otro mensaje (R05). */
 const sameText = (previous: ComposerOperation, next: ComposerOperation) => previous.text === next.text;
+
+type AttentionOperation =
+  | { kind: "assistant" | "pin"; pinned: boolean; version: number }
+  | { kind: "resolve"; version: number };
+
+type HeaderMenuItem = { label: string; icon: IconComponent } & ({ to: string } | { onSelect: () => void });
 
 /// La conversación abierta (WA-Chats, .w-hilo; M-WA-Conversacion en el teléfono): el encabezado con quién es y sus
 /// acciones (Tomar, Pasar, Ver ficha o Ver la cuenta), el hilo y la barra para escribir. Se relee cada 5 s (decisión
@@ -144,6 +155,18 @@ export function ConversationView({ scope, id, links, back, phone }: {
   }
 
   const take = useMutation({ mutationFn: () => takeConversation(scope, id), onSuccess: refresh, onError: (error) => rejected(error, "take") });
+  const attention = useMutation({
+    mutationFn: (operation: AttentionOperation) => {
+      if (scope.kind !== "organization") throw new Error("Only organization chats have an attention mode.");
+      switch (operation.kind) {
+        case "assistant": return setConversationAssistantMode(scope, id, { pinned: operation.pinned, version: operation.version });
+        case "pin": return pinConversation(scope, id, { pinned: operation.pinned, version: operation.version });
+        case "resolve": return resolveConversation(scope, id, { version: operation.version });
+      }
+    },
+    onSuccess: refresh,
+    onError: (error) => { toastActionError(error, t); void refresh(); },
+  });
   // Si la respuesta se pierde, corregir el texto es otro mensaje con otra clave y repetirlo conserva la suya (R05). Vaciar
   // la barra y releer salen del intento original, también desde «Reintentar».
   const sendAction = useResourceAction<ComposerOperation>({ onError: (error) => rejected(error, "send") });
@@ -203,6 +226,32 @@ export function ConversationView({ scope, id, links, back, phone }: {
   const descriptors = rowDescriptors(row, { untaken: t("chats.list.untaken"), linked: t("chats.header.linkedToAccount"), employee: t("chats.header.employee") });
   const contactPath = row.contactId && links.contact ? links.contact(row.contactId) : null;
   const accountPath = row.accountId && links.account ? links.account(row.accountId) : null;
+  const attentionMode = scope.kind === "organization" && me.data?.features.includes("assistant") ? row.attentionMode : null;
+  const needsPerson = attentionMode ? row.needsPerson : null;
+  const attentionPending = take.isPending || attention.isPending;
+  const attentionMenu: HeaderMenuItem[] = [];
+  if (attentionMode && !readOnly) {
+    if (attentionMode === "Assistant") {
+      attentionMenu.push({ label: t("chats.attention.takeManually"), icon: UserIcon, onSelect: () => take.mutate() });
+    } else if (me.data?.effectivePermissions.organization.includes("whatsapp.manage")) {
+      attentionMenu.push({
+        label: t("chats.attention.setAssistant"), icon: UserIcon,
+        onSelect: () => attention.mutate({ kind: "assistant", pinned: false, version: row.version }),
+      });
+    }
+    const pinLabel = row.pinned ? "unpin" : attentionMode === "Person" ? "pinPerson" : "pinAssistant";
+    attentionMenu.push({
+      label: t(`chats.attention.${pinLabel}`), icon: UserIcon,
+      onSelect: () => attention.mutate({ kind: "pin", pinned: !row.pinned, version: row.version }),
+    }, {
+      label: t("chats.attention.resolve"), icon: CheckIcon,
+      onSelect: () => attention.mutate({ kind: "resolve", version: row.version }),
+    });
+  }
+  const attentionLabel = attentionMode
+    ? t(attentionMode === "Assistant" ? "chats.attention.assistant" : "chats.attention.person")
+    : null;
+  const handoffNotice = needsPerson ? <ConversationAttentionNotice needsPerson={needsPerson} /> : null;
 
   const onSend = (text: string, done: () => void) => send.mutate({ text, done });
   const onNote = (text: string, done: () => void) => note.mutate({ text, done });
@@ -239,8 +288,15 @@ export function ConversationView({ scope, id, links, back, phone }: {
     review={{ onReview: (message) => review.mutate(message.id), pendingId: review.isPending ? review.variables : null }}
     onResendForm={sendFormAction && !sendFormAction.disabledReason ? () => setSendFormOpen({ trigger: null }) : undefined}
     contactName={name} fileLocation={{ scope, conversationId: row.id }} />;
+  const suggestions = scope.kind === "organization" && formsEnabled && (data.suggestions?.length ?? 0) > 0
+    ? <div className="grid max-h-[40vh] shrink-0 gap-2 overflow-y-auto px-3 py-2">
+      {data.suggestions!.map((suggestion) => <AssistantSuggestionCard key={`${scopeId}:${suggestion.id}`} scope={scope}
+        conversationId={row.id} suggestion={suggestion} contactName={name}
+        disabledReason={sendFormDisabledReason} onRefresh={refresh} />)}
+    </div> : null;
   const composer = <ChatComposer key={scopeId} state={state} phone={phone} sendPending={send.isPending} notePending={note.isPending}
     sendFormAction={sendFormAction} attachmentDisabledReason={blockedSendReason}
+    assistantDraft={attentionMode === "Person" ? data.assistantDraft : undefined}
     onAttach={(file, trigger) => setAttachment({ scopeId, file, trigger })}
     onSend={onSend} onNote={onNote} onChooseTemplate={() => setTemplateOpen(true)} onExplain={setNotice} />;
   const dialogs = <>
@@ -259,17 +315,25 @@ export function ConversationView({ scope, id, links, back, phone }: {
   if (phone) {
     const subtitle = descriptors.join(" · ");
     return <Page title={name} backTo={back} phoneBody="flush"
-      phoneSubtitle={untaken ? <span className="text-[var(--alerta)]">{subtitle}</span> : subtitle || undefined}
-      moreActions={{ label: t("chats.header.actionsOf", { name }), pending: take.isPending, items: [
+      phoneSubtitle={attentionLabel ? <span className="flex flex-wrap items-center gap-1.5">
+        {subtitle ? <span className={untaken ? "text-[var(--alerta)]" : undefined}>{subtitle}</span> : null}
+        <span>{attentionLabel}</span>
+        {row.pinned ? <span>{t("chats.attention.pinned")}</span> : null}
+        {needsPerson ? <NeedsPersonLabel /> : null}
+      </span> : untaken ? <span className="text-[var(--alerta)]">{subtitle}</span> : subtitle || undefined}
+      moreActions={{ label: t("chats.header.actionsOf", { name }), pending: attentionPending, items: [
         // M-Plat-WA-Conversacion: «Ver la cuenta» va primero; en la organización, «Ver ficha del contacto» y «Enviar formulario».
         { label: t("chats.header.viewAccount"), hidden: !accountPath, onSelect: () => { if (accountPath) void navigate(accountPath); } },
-        { label: t("chats.header.take"), hidden: !untaken || readOnly, onSelect: () => take.mutate() },
+        { label: t("chats.header.take"), hidden: !untaken || readOnly || attentionMode === "Assistant", onSelect: () => take.mutate() },
         { label: t("chats.header.transfer"), hidden: readOnly, onSelect: (trigger) => setTransferOpen({ trigger }) },
+        ...attentionMenu.flatMap((item) => "onSelect" in item ? [{ label: item.label, onSelect: item.onSelect }] : []),
         { label: t("chats.header.viewContact"), hidden: !contactPath, onSelect: () => { if (contactPath) void navigate(contactPath); } },
         { label: t("chats.sendForm.button"), hidden: !sendFormAction, disabledReason: sendFormAction?.disabledReason, onSelect: (trigger) => setSendFormOpen({ trigger }) },
       ] }}>
       <AppBarTools placement="leading"><ChatAvatar name={row.contactName} size="bar" /></AppBarTools>
+      {handoffNotice}
       {thread}
+      {suggestions}
       {composer}
       {dialogs}
     </Page>;
@@ -284,28 +348,37 @@ export function ConversationView({ scope, id, links, back, phone }: {
         {subtitle ? <span className="wrap-break-word text-[0.78125rem] text-[var(--t3)]">{subtitle}</span> : null}
       </div>
       <div className="flex shrink-0 items-center gap-2">
+        {attentionLabel ? <span className="text-xs text-[var(--t2)]">{attentionLabel}</span> : null}
+        {attentionLabel && row.pinned ? <span className="text-xs text-[var(--t2)]">{t("chats.attention.pinned")}</span> : null}
+        {needsPerson ? <NeedsPersonLabel /> : null}
         {accountPath ? <Button asChild variant="outline" size="sm"><Link to={accountPath}>{t("chats.header.viewAccount")}</Link></Button> : null}
         {readOnly ? null : untaken
           ? <Button type="button" size="sm" pending={take.isPending} pendingLabel={t("chats.header.taking")} onClick={() => take.mutate()}>{t("chats.header.take")}</Button>
           : <TransferDropdown scope={scope} row={row} pending={transfer.isPending} onTransfer={onTransfer} />}
-        <HeaderMenu name={row.contactName ? t("chats.header.actionsOf", { name }) : t("chats.header.chatActions")}
-          items={contactPath ? [{ label: t("chats.header.viewContact"), icon: EyeIcon, to: contactPath }] : []} />
+        <HeaderMenu name={row.contactName ? t("chats.header.actionsOf", { name }) : t("chats.header.chatActions")} pending={attentionPending}
+          items={[...attentionMenu, ...(contactPath ? [{ label: t("chats.header.viewContact"), icon: EyeIcon, to: contactPath }] : [])]} />
       </div>
     </header>
+    {handoffNotice}
     {thread}
+    {suggestions}
     {composer}
     {dialogs}
   </section>;
 }
 
-/** El ⋮ del encabezado del chat en la compu: lo que lleva a otra pantalla, cada opción con su ícono gris («Criterio · Menús»,
- * WA-Chats). Sin nada que ofrecer, no va. */
-function HeaderMenu({ name, items }: { name: string; items: readonly { label: string; icon: IconComponent; to: string }[] }) {
+function HeaderMenu({ name, items, pending }: { name: string; items: readonly HeaderMenuItem[]; pending: boolean }) {
   if (items.length === 0) return null;
   return <DropdownMenu>
     <DropdownMenuTrigger asChild><IconButton label={name}><MoreVerticalIcon className="size-4" /></IconButton></DropdownMenuTrigger>
     <DropdownMenuContent align="end">
-      {items.map(({ label, icon: Icon, to }) => <DropdownMenuItem key={label} asChild><Link to={to}><Icon className="size-4 text-[var(--t3)]" />{label}</Link></DropdownMenuItem>)}
+      {items.map((item) => {
+        const Icon = item.icon;
+        const content = <><Icon className="size-4 text-[var(--t3)]" />{item.label}</>;
+        return "to" in item
+          ? <DropdownMenuItem key={item.label} asChild><Link to={item.to}>{content}</Link></DropdownMenuItem>
+          : <DropdownMenuItem key={item.label} disabled={pending} onSelect={item.onSelect}>{content}</DropdownMenuItem>;
+      })}
     </DropdownMenuContent>
   </DropdownMenu>;
 }

@@ -74,15 +74,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         /** @description Configura el perfil, los casos, la información y los topes del asistente. */
@@ -170,15 +161,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -283,15 +265,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         put?: never;
@@ -338,7 +311,7 @@ export interface paths {
                         "text/json": components["schemas"]["ConversationAgentTestResponse"];
                     };
                 };
-                /** @description Bad Request; Validation.Failed */
+                /** @description Bad Request; Validation.Failed; Assistant.Agent.Invalid */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -356,7 +329,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Forbidden; Http.Forbidden */
+                /** @description Forbidden; Http.Forbidden; Tenancy.Access.Wrong */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -374,7 +347,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Too Many Requests; Security.RateLimit.Exceeded */
+                /** @description Too Many Requests; Assistant.Limit.DailyReached; Assistant.Limit.MonthlyReached; Security.RateLimit.Exceeded */
                 429: {
                     headers: {
                         /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
@@ -394,16 +367,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Service Unavailable; Assistant.Agent.Unavailable */
+                /** @description Service Unavailable; Assistant.Agent.Unavailable; Assistant.Provider.Unavailable */
                 503: {
                     headers: {
                         [name: string]: unknown;
@@ -488,15 +452,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -591,15 +546,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -2679,15 +2625,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
                 /** @description Service Unavailable; Assistant.Agent.Unavailable */
                 503: {
                     headers: {
@@ -2808,15 +2745,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         delete?: never;
@@ -2928,15 +2856,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         delete?: never;
@@ -3023,15 +2942,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         put?: never;
@@ -3065,7 +2975,13 @@ export interface paths {
                 };
                 cookie?: never;
             };
-            requestBody?: never;
+            requestBody?: {
+                content: {
+                    "application/json": null | components["schemas"]["SendWhatsAppSuggestionHttpRequest"];
+                    "text/json": null | components["schemas"]["SendWhatsAppSuggestionHttpRequest"];
+                    "application/*+json": null | components["schemas"]["SendWhatsAppSuggestionHttpRequest"];
+                };
+            };
             responses: {
                 /** @description Accepted */
                 202: {
@@ -3074,7 +2990,7 @@ export interface paths {
                     };
                     content?: never;
                 };
-                /** @description Bad Request; Validation.Failed */
+                /** @description Bad Request; Validation.Failed; WhatsApp.Suggestion.InvalidSelection */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -3110,7 +3026,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Conflict; General.ConcurrencyConflict; WhatsApp.Suggestion.AlreadyHandled */
+                /** @description Conflict; General.ConcurrencyConflict; WhatsApp.Suggestion.AlreadyHandled; WhatsApp.Suggestion.ConversationChanged; WhatsApp.Suggestion.VersionChanged */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -3141,15 +3057,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -3243,15 +3150,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -5209,15 +5107,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
                 /** @description Service Unavailable; Assistant.Agent.Unavailable */
                 503: {
                     headers: {
@@ -5338,15 +5227,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         delete?: never;
@@ -5458,15 +5338,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         delete?: never;
@@ -5553,15 +5424,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         put?: never;
@@ -5595,7 +5457,13 @@ export interface paths {
                 };
                 cookie?: never;
             };
-            requestBody?: never;
+            requestBody?: {
+                content: {
+                    "application/json": null | components["schemas"]["SendWhatsAppSuggestionHttpRequest"];
+                    "text/json": null | components["schemas"]["SendWhatsAppSuggestionHttpRequest"];
+                    "application/*+json": null | components["schemas"]["SendWhatsAppSuggestionHttpRequest"];
+                };
+            };
             responses: {
                 /** @description Accepted */
                 202: {
@@ -5604,7 +5472,7 @@ export interface paths {
                     };
                     content?: never;
                 };
-                /** @description Bad Request; Validation.Failed */
+                /** @description Bad Request; Validation.Failed; WhatsApp.Suggestion.InvalidSelection */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -5640,7 +5508,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Conflict; General.ConcurrencyConflict; WhatsApp.Suggestion.AlreadyHandled */
+                /** @description Conflict; General.ConcurrencyConflict; WhatsApp.Suggestion.AlreadyHandled; WhatsApp.Suggestion.ConversationChanged; WhatsApp.Suggestion.VersionChanged */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -5671,15 +5539,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -5773,15 +5632,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -11050,15 +10900,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         put?: never;
@@ -11148,15 +10989,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -11277,15 +11109,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         delete?: never;
@@ -11390,15 +11213,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -21117,15 +20931,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         put?: never;
@@ -21213,15 +21018,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -21340,15 +21136,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         delete?: never;
@@ -21451,15 +21238,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -24024,7 +23802,7 @@ export interface paths {
                         "application/json": components["schemas"]["FormRuleProposalResponse"];
                     };
                 };
-                /** @description Bad Request; Validation.Failed */
+                /** @description Bad Request; Validation.Failed; Forms.Rules.Invalid; Forms.Rules.OptionUnavailable */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -24042,7 +23820,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired; Forms.Rules.RecordsReadRequired */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -24051,7 +23829,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound */
+                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound; Forms.Definition.NotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -24060,7 +23838,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Too Many Requests; Security.RateLimit.Exceeded */
+                /** @description Too Many Requests; Assistant.Limit.DailyReached; Security.RateLimit.Exceeded */
                 429: {
                     headers: {
                         /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
@@ -24080,16 +23858,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Service Unavailable; Assistant.Agent.Unavailable */
+                /** @description Service Unavailable; Assistant.Provider.Unavailable; Assistant.Agent.Unavailable */
                 503: {
                     headers: {
                         [name: string]: unknown;
@@ -27259,15 +27028,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Detalle del formulario con su borrador, su versión activa, la última publicación y los permisos de quien consulta. Suma deactivated {byName, atUtc} si está dado de baja, hasRecords y retirement (E17). Configura y consulta las sugerencias entre formularios de la organización. */
@@ -27355,15 +27115,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -27468,15 +27219,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         put?: never;
@@ -27556,15 +27298,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -27670,15 +27403,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         put?: never;
@@ -27765,8 +27489,98 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented; General.Contract.NotImplemented */
-                501: {
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/{id}/suggestions/options/questions/{fieldId}/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Detalle del formulario con su borrador, su versión activa, la última publicación y los permisos de quien consulta. Suma deactivated {byName, atUtc} si está dado de baja, hasRecords y retirement (E17). Configura y consulta las sugerencias entre formularios de la organización. */
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    pageSize?: 10 | 20 | 50 | 100;
+                    search?: string;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                    fieldId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PagedResultOfFormRuleQuestionOptionResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -50166,7 +49980,7 @@ export interface components {
             doubt?: null | string;
         };
         /** @enum {string} */
-        AssistantProvider: "Anthropic";
+        AssistantProvider: "Anthropic" | "OpenAI";
         AssistantQuickDataResponse: components["schemas"]["AssistantQuickDataResponseAssistantPeopleQuickDataResponse"] | components["schemas"]["AssistantQuickDataResponseAssistantInvitationsQuickDataResponse"] | components["schemas"]["AssistantQuickDataResponseAssistantAuditQuickDataResponse"] | components["schemas"]["AssistantQuickDataResponseAssistantOrganizationsQuickDataResponse"] | components["schemas"]["AssistantQuickDataResponseAssistantRecoveriesQuickDataResponse"] | components["schemas"]["AssistantQuickDataResponseAssistantSecurityQuickDataResponse"] | components["schemas"]["AssistantQuickDataResponseAssistantUsageQuickDataResponse"] | components["schemas"]["AssistantQuickDataResponseAssistantAccountQuickDataResponse"] | components["schemas"]["AssistantQuickDataResponseAssistantInteractionsQuickDataResponse"];
         AssistantQuickDataResponseAssistantAccountQuickDataResponse: {
             displayName?: null | string;
@@ -50277,7 +50091,7 @@ export interface components {
         /** @enum {null|string} */
         AssistantReportUnavailableReason: "dataset" | "module" | "permission" | "subject" | null;
         /** @enum {string} */
-        AssistantRouteKey: "business.users" | "business.roles" | "business.companies" | "business.audit" | "business.home" | "platform.organizations" | "platform.accounts" | "platform.recoveries" | "platform.audit" | "platform.assistant.usage" | "personal.account" | "personal.organizations" | "business.forms.catalogs" | "business.forms.persondata" | "business.forms" | "business.forms.settings" | "business.forms.records";
+        AssistantRouteKey: "business.users" | "business.roles" | "business.companies" | "business.audit" | "business.home" | "platform.organizations" | "platform.accounts" | "platform.recoveries" | "platform.audit" | "platform.assistant.usage" | "personal.account" | "personal.organizations" | "business.forms.catalogs" | "business.forms.persondata" | "business.forms" | "business.forms.settings" | "business.forms.records" | "business.whatsapp.agent" | "business.whatsapp.attention" | "business.whatsapp.unanswered" | "business.forms.missing";
         AssistantSecurityRowResponse: {
             /** Format: uuid */
             id: string;
@@ -52206,6 +52020,9 @@ export interface components {
             appOnly?: boolean;
             /** @description La versión activa admite respuestas de empleados en la app. */
             loadsInApp?: boolean;
+            assistantOffers?: null | boolean;
+            /** Format: int32 */
+            incomingSuggestions?: null | number;
         };
         FormLogicCondition: {
             /** Format: uuid */
@@ -53299,6 +53116,7 @@ export interface components {
             id: string;
             label: string;
             type: components["schemas"]["FormQuestionType"];
+            sourceQuestionIds?: null | string[];
         };
         FormSuggestionQuestionsResponse: {
             questions: components["schemas"]["FormSuggestionQuestionResponse"][];
@@ -53327,6 +53145,7 @@ export interface components {
             appOnly: boolean;
             questions: components["schemas"]["FormRuleQuestionResponse"][];
             selectedOptions: components["schemas"]["FormRuleSelectedQuestionOptionResponse"][];
+            hasPublishedVersion?: boolean;
         };
         FormSuggestionsResponse: {
             /** Format: int32 */
@@ -56421,6 +56240,9 @@ export interface components {
         SendWhatsAppMessageHttpRequest: {
             text?: null | string;
         };
+        SendWhatsAppSuggestionHttpRequest: {
+            fieldIds?: null | string[];
+        };
         SendWhatsAppTemplateHttpRequest: {
             /** Format: uuid */
             templateId?: null | string;
@@ -56449,6 +56271,7 @@ export interface components {
          * @enum {string}
          */
         StructuredFormAudience: "Employees" | "Customers" | "Both";
+        /** @description Metadatos de una opción de formulario ofrecible en la configuración del asistente. */
         StructuredOfferFormOption: {
             /** Format: uuid */
             id: string;
@@ -57047,7 +56870,7 @@ export interface components {
             text: string;
         };
         /** @enum {string} */
-        WhatsAppAttentionMode: "Assistant" | "Person";
+        WhatsAppAttentionMode: "Person" | "Assistant";
         WhatsAppAttentionResponse: {
             customers: components["schemas"]["WhatsAppInboxAttentionResponse"];
             internal: components["schemas"]["WhatsAppInboxAttentionResponse"];
@@ -57297,6 +57120,7 @@ export interface components {
             /** Format: uuid */
             assistantActionId?: null | string;
             transcript?: null | string;
+            transcriptionFailed?: null | boolean;
         };
         /**
          * @description `Uncertain` («Sin confirmar», ADR 0066) se deriva al leer, desde la cola: no se guarda.
@@ -57396,6 +57220,7 @@ export interface components {
             conversation: components["schemas"]["WhatsAppConversationRowResponse"];
             messages: components["schemas"]["PagedResultOfWhatsAppChatMessageResponse"];
             assistantDraft?: null | components["schemas"]["WhatsAppAssistantDraftResponse"];
+            suggestions?: null | components["schemas"]["WhatsAppFormSuggestionResponse"][];
         };
         /**
          * @description Una fila de la bandeja. displayNumber es el teléfono de la otra parte en E.164 (el front lo formatea); channel es el número
@@ -57468,6 +57293,32 @@ export interface components {
         WhatsAppFormRecordAfterResponse: {
             kind: components["schemas"]["WhatsAppFormRecordAfterKind"];
             displayNumber: string;
+        };
+        WhatsAppFormSuggestionPrefillResponse: {
+            /** Format: uuid */
+            fieldId: string;
+            label: string;
+            value: components["schemas"]["WhatsAppFormSuggestionValueResponse"];
+        };
+        WhatsAppFormSuggestionResponse: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            definitionId: string;
+            /** Format: uuid */
+            versionId: string;
+            name: string;
+            /** Format: int32 */
+            versionNumber?: null | number;
+            prefill?: null | components["schemas"]["WhatsAppFormSuggestionPrefillResponse"][];
+        };
+        WhatsAppFormSuggestionValueResponse: {
+            text?: null | string;
+            number?: null | string;
+            /** Format: date */
+            date?: null | string;
+            bool?: null | boolean;
+            choiceLabel?: null | string;
         };
         /**
          * @description Un valor respondido en la tarjeta del chat (E14, §5 y decisión 263): en «Elegir varias», JsonElement? WhatsAppFormValueResponse.Value es la lista de textos

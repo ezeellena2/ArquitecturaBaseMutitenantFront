@@ -69,6 +69,7 @@ export function ModelEditorDialog({ scope, cancellationSignal, model, currency, 
 }) {
   const { t } = useTranslation(["assistant", "common", "enums"]); const client = useQueryClient(); const format = useFormat(); const { phone } = useAppChrome();
   const restoreFocus = useRestoreFocusOnClose(true, trigger);
+  const provider = model?.provider ?? "Anthropic";
   const { failure, clear: clearFailure, fail, close: closeDialog, closeSucceeded } = useDialogFailure(onClose, assistantModelsRoot(scope));
   const steps = stepsFor(phone, Boolean(model));
   const [requested, setStep] = useState<Step>("data");
@@ -126,7 +127,7 @@ export function ModelEditorDialog({ scope, cancellationSignal, model, currency, 
         form.setError(field, { type: "validate", message: t("assistant:settings.validation.money") }); setStep("data"); return;
       }
     }
-    operation.submit({ ...values, provider: "Anthropic", ...(model ? { version } : {}) });
+    operation.submit({ ...values, provider, ...(model ? { version } : {}) });
   }, (errors) => goToFirst(errorPaths(errors)));
   const errors = form.formState.errors;
   // Un texto inválido en un campo opcional sigue siendo una edición, aunque su valor parseado sea null.
@@ -146,7 +147,7 @@ export function ModelEditorDialog({ scope, cancellationSignal, model, currency, 
       <DialogBody>
         <div hidden={step !== "data"} className="grid gap-3.5 md:grid-cols-2 md:gap-x-5">
           <FormField label={t("assistant:settings.name")} required error={errors.name?.message}><Input {...form.register("name")} maxLength={assistantModelNameMaxLength} /></FormField>
-          <ReadOnlyField label={t("assistant:settings.provider")}>{t("enums:AssistantProvider.Anthropic")}</ReadOnlyField>
+          <ReadOnlyField label={t("assistant:settings.provider")}>{format.formatEnum("AssistantProvider", provider)}</ReadOnlyField>
           <div className="md:col-span-2"><FormField label={t("assistant:settings.providerModelId")} required error={errors.providerModelId?.message}><Input {...form.register("providerModelId")} maxLength={assistantProviderModelIdMaxLength} /></FormField></div>
           {(["inputPricePerMillion", "outputPricePerMillion"] as const).map((name) => <Controller key={name} control={form.control} name={name} render={({ field }) => <FormField label={t(name === "inputPricePerMillion" ? "assistant:settings.inputPrice" : "assistant:settings.outputPrice")} required error={errors[name]?.message}>
             <MoneyField fixedCurrency precision="technical-tariff" currencyCode={currency} value={field.value} onChange={(value) => { changed(); field.onChange(value); }} />

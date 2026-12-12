@@ -79,6 +79,32 @@ beforeEach(() => {
 });
 
 describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
+  it("guarda el motivo de oferta como parte de Diseño y lo puede borrar sin publicar", async () => {
+    const saved = makeForm({ offerWhen: "Cuando alguien visita un cliente." });
+    const writes: UpdateFormDraftRequest[] = [];
+    server.use(
+      http.get("/api/organization/forms/f-visita", () => HttpResponse.json(saved)),
+      http.put("/api/organization/forms/f-visita/draft", async ({ request }) => {
+        writes.push(await request.json() as UpdateFormDraftRequest);
+        return HttpResponse.json({ version: saved.version + writes.length, questions: saved.questions, titles: saved.titles });
+      }),
+    );
+    const { user } = mountForms({ ...formDesigner, features: [...formDesigner.features, "assistant"] }, "/org/formularios/f-visita");
+    const field = await screen.findByRole("textbox", { name: "Cuándo lo ofrece el asistente" });
+    expect(field).toHaveValue(saved.offerWhen);
+    await user.clear(field);
+    await user.type(field, "Un vendedor visitó a un cliente.");
+    const save = screen.getByRole("button", { name: "Guardar cambios" });
+    await user.click(save);
+    await waitFor(() => expect(writes).toHaveLength(1));
+    expect(writes[0]).toMatchObject({ offerWhen: "Un vendedor visitó a un cliente.", version: 3 });
+    await waitFor(() => expect(save).toBeDisabled());
+    await user.clear(field);
+    await user.click(save);
+    await waitFor(() => expect(writes).toHaveLength(2));
+    expect(writes[1]).toMatchObject({ offerWhen: "", version: 4 });
+  });
+
   it("permite guardar solo para clientes si el borrador era solo app y WhatsApp se desconectó", async () => {
     const saved = makeForm({ appOnly: true, whatsAppConnected: false, hasConnectedNumber: false });
     const writes: UpdateFormDraftRequest[] = [];
@@ -707,13 +733,13 @@ describe("El formulario dado de baja (E17 · F5)", { timeout: 20_000 }, () => {
     expect(await within(nowDialog).findByText("No hay envíos abiertos: se deprecan ahora sus Flows.")).toBeVisible();
     now.unmount();
 
-    // Ya deprecados: la fecha, sin leer los envíos.
+    // Ya deprecados: la fecha y los efectos de la baja se consultan al abrir el detalle.
     form = deactivatedForm({ retirement: { state: "Deprecated", deprecatedAtUtc: "2026-10-12T21:45:00Z" } });
     const before = reads.length;
     const deprecated = mountForms(formDesigner, "/org/formularios/f-visita");
     const deprecatedDialog = await openDetails(deprecated.user, "Visita a cliente · dado de baja");
     expect(within(deprecatedDialog).getByText("Deprecados el 12/10/2026, 18:45.")).toBeVisible();
-    expect(reads).toHaveLength(before);
+    await waitFor(() => expect(reads).toHaveLength(before + 1));
     deprecated.unmount();
 
     // Sin confirmar y «No se pudo»: van al lado, con su ⓘ de ayuda, sin la ⓘ que abre el detalle.
@@ -729,6 +755,14 @@ describe("El formulario dado de baja (E17 · F5)", { timeout: 20_000 }, () => {
       expect(screen.queryByRole("button", { name: details })).not.toBeInTheDocument();
       mounted.unmount();
     }
+  });
+
+  it("muestra en la baja del editor la oferta detenida y las sugerencias que vuelven al reactivar", async () => {
+    serveDeactivated(() => deactivatedForm(), () => ({ openSends: 0, assistantOffers: true, incomingSuggestions: 2 }));
+    const { user } = mountForms(formDesigner, "/org/formularios/f-visita");
+    const dialog = await openDetails(user, "Visita a cliente · dado de baja");
+    expect(await within(dialog).findByText("No lo ofrece.")).toBeVisible();
+    expect(within(dialog).getByText("2 hacia este formulario: no se ofrecen; vuelven si se reactiva.")).toBeVisible();
   });
 
   it("«Reactivar» va en el lugar de «Publicar», sin la vista oficial; el ⋮ lleva Copiar y Borrar, apagado con respuestas, y se edita y se guarda como siempre", async () => {

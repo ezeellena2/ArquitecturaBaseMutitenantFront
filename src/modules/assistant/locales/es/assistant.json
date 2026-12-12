@@ -173,7 +173,13 @@
         "list": "Ver formularios",
         "catalogs": "Ver catálogos",
         "persondata": "Ver datos de las personas",
-        "settings": "Ver configuración de Formularios"
+        "settings": "Ver configuración de Formularios",
+        "missing": "Ver formularios que faltan"
+      },
+      "whatsapp": {
+        "agent": "Ver asistente de WhatsApp",
+        "attention": "Ver modo de atención",
+        "unanswered": "Ver preguntas sin respuesta"
       }
     },
     "platform": {

@@ -30,6 +30,7 @@ import { Picker } from "@/shared/ui/Picker";
 import { ReadOnlyField } from "@/shared/ui/ReadOnlyField";
 import { Section, SectionFields } from "@/shared/ui/Section";
 import { toastSuccess } from "@/shared/ui/sonner";
+import { Textarea } from "@/shared/ui/textarea";
 import { homeOf } from "@/tenancy/access";
 import { checkFormPublication, createForm, fetchForm, formPublicationCheckQueryKey, formQueryKey, formsDefinitionsQueryRoot } from "../api/forms";
 import { fetchOrganizationFormSettings, organizationFormSettingsKey } from "../api/settings";
@@ -63,11 +64,11 @@ import { formLimits } from "../lib/formLimits";
 import { removeDisabledReason } from "../lib/formLifecycle";
 import { formPublishDisabledReason, groupChannelIssuesByItemKey } from "../lib/formPublication";
 import { cachedFormSummary, createFormTabs, formTabPath, type FormTabKey } from "../lib/formTabs";
-import { canManageFormRules, canReadFormRecords, canReadForms, formsPath } from "../registration";
+import { canManageFormRules, canManageFormSuggestions, canReadFormRecords, canReadForms, formsPath } from "../registration";
 
 const audiences: readonly FormAudience[] = ["Employees", "Customers", "Both"];
 
-function serverPlainError(error: unknown, target: "name" | "prefix" | "audience" | "submitLabel" | "appOnly"): string | undefined {
+function serverPlainError(error: unknown, target: "name" | "prefix" | "audience" | "submitLabel" | "appOnly" | "offerWhen"): string | undefined {
   const fromMap = formFieldErrors(error).find((err) => err.list === null && err.field === target)?.message;
   if (fromMap) return fromMap;
   if (error instanceof ApiError && formErrorField(error) === target) {
@@ -82,12 +83,14 @@ function FormMetadataSection({
   isNew,
   prefixLocked,
   showChannel,
+  showOfferWhen,
   audienceId,
   channelError,
   nameError,
   prefixError,
   submitLabelError,
   audienceError,
+  offerWhenError,
   onChange,
 }: {
   draft: FormDraftState;
@@ -95,12 +98,14 @@ function FormMetadataSection({
   isNew: boolean;
   prefixLocked: boolean;
   showChannel?: boolean;
+  showOfferWhen?: boolean;
   audienceId?: string;
   channelError?: string;
   nameError?: string;
   prefixError?: string;
   submitLabelError?: string;
   audienceError?: string;
+  offerWhenError?: string;
   onChange: (next: FormDraftState) => void;
 }) {
   const { t } = useTranslation("forms");
@@ -109,6 +114,8 @@ function FormMetadataSection({
     value: aud,
     label: format.formatEnum("FormAudience", aud),
   }));
+  const offerLabel = t("forms:formEditor.fields.offerWhen");
+  const offerHelp = t(draft.appOnly ? "forms:formEditor.fields.offerAppOnly" : "forms:formEditor.fields.offerWhenHelp");
 
   return (
     <Section title={t("forms:formEditor.section")} phone="loose">
@@ -196,6 +203,14 @@ function FormMetadataSection({
             }}
           />
         </FormField>
+        {showOfferWhen ? <div className="md:col-span-2">
+          {editable && !draft.appOnly ? <FormField label={offerLabel} help={offerHelp} error={offerWhenError}>
+            <Textarea value={draft.offerWhen ?? ""} maxLength={formLimits.offerWhen}
+              onChange={(event) => onChange({ ...draft, offerWhen: event.target.value })} />
+          </FormField> : <ReadOnlyField label={offerLabel} control="area" info={<InfoTip title={offerLabel} text={offerHelp} />}>
+            {draft.offerWhen || <EmptyValue />}
+          </ReadOnlyField>}
+        </div> : null}
       </SectionFields>
     </Section>
   );
@@ -675,12 +690,14 @@ function LoadedFormEditor({
           isNew={false}
           prefixLocked={saved.prefixLocked}
           showChannel={saved.whatsAppConnected ?? saved.hasConnectedNumber}
+          showOfferWhen={me?.features.includes("assistant")}
           audienceId={audienceId}
           channelError={serverPlainError(saveError, "appOnly")}
           nameError={validation.errors.name ?? serverPlainError(saveError, "name")}
           prefixError={validation.errors.prefix ?? serverPlainError(saveError, "prefix")}
           submitLabelError={serverPlainError(saveError, "submitLabel")}
           audienceError={serverPlainError(saveError, "audience")}
+          offerWhenError={serverPlainError(saveError, "offerWhen")}
           onChange={editor.change}
         />
         <QuestionEditor
@@ -752,6 +769,8 @@ function LoadedFormEditor({
             canReadForms: canReadFormsFlag,
             canReadRecords: canReadRecordsFlag,
             canManageRules: me ? canManageFormRules(me) : false,
+            canManageSuggestions: me ? canManageFormSuggestions(me) : false,
+            suggestionsDisabledReason: draft.appOnly ? t("forms:formEditor.fields.offerAppOnly") : undefined,
             hasPublishedVersion: hasActiveVersion,
             recordCount,
           },
@@ -774,6 +793,7 @@ function LoadedFormEditor({
         open={editor.conflict.open}
         fresh={editor.conflict.fresh}
         yours={draft}
+        showOfferWhen={me?.features.includes("assistant")}
         onOpenChange={editor.conflict.setOpen}
         onUseSaved={editor.takeSaved}
         onKeepMine={editor.keepMine}

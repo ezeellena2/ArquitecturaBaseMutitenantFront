@@ -3,7 +3,7 @@ import { api, type UploadProgress } from "@/shared/api/httpClient";
 import type { PageSize } from "@/shared/api/pageSizes";
 import { offeredFormsQueryPart, type ResourceOptions } from "@/shared/api/resourceOptions";
 import { toSearch } from "@/shared/api/toSearch";
-import type { PagedRequest, VersionResponse } from "@/shared/api/types";
+import type { ApiSchemas, PagedRequest, VersionResponse } from "@/shared/api/types";
 import type { inboxPermission } from "../../access";
 import type {
   AddWhatsAppNoteRequest,
@@ -95,8 +95,10 @@ export function fetchAssistantAction(scope: OrganizationChatsScope, id: string, 
   return api.get(`${conversationPath(scope, id)}/actions/${encodeURIComponent(actionId)}`, { signal });
 }
 
-export function sendAssistantSuggestion(scope: OrganizationChatsScope, id: string, suggestionId: string, key: string): Promise<void> {
-  return api.post(`${conversationPath(scope, id)}/suggestions/${encodeURIComponent(suggestionId)}/send`, undefined, idempotent(key));
+export function sendAssistantSuggestion(scope: OrganizationChatsScope, id: string, suggestionId: string, key: string,
+  fieldIds?: readonly string[]): Promise<void> {
+  const body: ApiSchemas["SendWhatsAppSuggestionHttpRequest"] | undefined = fieldIds === undefined ? undefined : { fieldIds: [...fieldIds] };
+  return api.post(`${conversationPath(scope, id)}/suggestions/${encodeURIComponent(suggestionId)}/send`, body, idempotent(key));
 }
 
 export function dismissAssistantSuggestion(scope: OrganizationChatsScope, id: string, suggestionId: string): Promise<void> {

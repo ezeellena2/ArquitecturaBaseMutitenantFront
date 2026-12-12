@@ -134,7 +134,8 @@ export function useSavedFormDraft(saved: FormDetailResponse, initialQuestionId: 
 
     const sentDraft = draft;
     const sentVersion = origin.version;
-    const sent = toUpdateDraftRequest(draft, sentVersion, saved.prefixLocked ? saved.prefix : undefined);
+    const lockedPrefix = saved.prefixLocked ? saved.prefix : undefined;
+    const sent = toUpdateDraftRequest(draft, sentVersion, lockedPrefix, undefined, origin.offerWhen);
     const adopt = (fresh: FormDetailResponse, savedDraft: FormDraftState) => {
       setOrigin(fresh);
       setDraft((current) => keepEditsMadeWhileSaving(current, sentDraft, savedDraft));
@@ -146,7 +147,7 @@ export function useSavedFormDraft(saved: FormDetailResponse, initialQuestionId: 
     };
 
     // Viaja con los filtros fijos guardados como los escribe la persona; `sent`, como se guardaron, para comparar con lo que vuelve.
-    saveMutation.mutate(toUpdateDraftRequest(draft, sentVersion, saved.prefixLocked ? saved.prefix : undefined, format), {
+    saveMutation.mutate(toUpdateDraftRequest(draft, sentVersion, lockedPrefix, format, origin.offerWhen), {
       onSuccess: (updated) => {
         if (!edit.canAct()) return;
         const current = queryClient.getQueryData<FormDetailResponse>(formKey) ?? origin;
@@ -212,7 +213,9 @@ export function useSavedFormDraft(saved: FormDetailResponse, initialQuestionId: 
   const keepMine = () => {
     if (!conflictFresh) return;
     setOrigin(conflictFresh);
-    setDraft(reconcileDraftWithFresh(draft, conflictFresh));
+    const merged = (draft.offerWhen ?? "").trim() === (origin.offerWhen ?? "")
+      ? { ...draft, offerWhen: conflictFresh.offerWhen ?? undefined } : draft;
+    setDraft(reconcileDraftWithFresh(merged, conflictFresh));
     clearSaveState();
     putFormInCache(queryClient, conflictFresh);
   };

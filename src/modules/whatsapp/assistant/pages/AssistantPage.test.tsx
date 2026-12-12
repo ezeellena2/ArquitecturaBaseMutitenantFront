@@ -5,8 +5,10 @@ import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
 import { pickerName } from "@/test/picker";
+import { whatsappRegistration } from "../../registration";
 import { mountWhatsApp, whatsappMember } from "../../test/support";
 import type { SaveWhatsAppAgentRequest, TestWhatsAppAgentRequest, WhatsAppAgent, WhatsAppAttention } from "../api/agent";
+import { laterVersion } from "../lib/agentProposal";
 
 const location = "/org/whatsapp/asistente";
 const basePath = "/api/organization/whatsapp";
@@ -24,10 +26,103 @@ const defaultAttention = (): WhatsAppAttention => ({
   internal: { mode: "Person", returnRule: "Never", version: 22, idleMinutes: null },
 });
 
+function serveProposal(action: string, version: number, values: unknown[]) {
+  const id = "agenda-proposal";
+  const target = { id: me().activeTenantId, label: "Grupo Delta", version };
+  const proposal = { id, kind: "action", conversationId: "c-1", action, version: 1, state: "new", target, baseVersion: version, values };
+  const reads: unknown[] = [];
+  const applied: unknown[] = [];
+  const path = "/api/organization/assistant/proposals/" + id;
+  server.use(http.get(path, () => { reads.push(id); return HttpResponse.json(proposal); }),
+    http.post(path + "/applied", async ({ request }) => {
+      applied.push(await request.json());
+      return HttpResponse.json({ ...proposal, state: "applied" });
+    }));
+  const adapter = whatsappRegistration.assistantActions?.find(({ action: key }) => key === action + "@1");
+  expect(adapter).toBeDefined();
+  const href = adapter!.href({ id });
+  return { path: href + (href.includes("?") ? "&" : "?") + "proposal=" + id, applied, reads };
+}
+
 describe("Asistente de WhatsApp", () => {
   beforeEach(() => {
     server.use(http.get(`${basePath}/untaken`, () => HttpResponse.json({ customers: 0, internal: null })),
       http.get(`${agentPath}/form-options`, () => HttpResponse.json({ items: [], page: 1, pageSize: 10, totalCount: 0 })));
+  });
+
+  it("abre la propuesta del agente con un formulario resuelto y guarda ambos cambios con las versiones leídas", async () => {
+    const caseId = "00000000-0000-4000-8000-000000000201";
+    const formId = "00000000-0000-4000-8000-000000000202";
+    const review = serveProposal("assistant.agent.edit", 11, [
+      { field: "name", value: "Asistente de servicio" },
+      { field: "businessName", value: "Servicio Delta" },
+      { field: "locationKind", value: "Area", label: "Zona de atención" },
+      { field: "locationArea", value: "Córdoba" },
+      { field: "cases", label: "Solicitud técnica", value: { op: "add", key: caseId,
+        row: { name: "Pedido de service", when: "Piden reparar un equipo", audience: "Customers", input: "Any", action: "OfferForm", form: formId } } },
+      { field: "limits", label: "Clientes", value: { op: "change", key: "Customers", row: { formOffersPerDay: 1 } } },
+      { field: "customersAllowedActions", value: { op: "remove", id: "Handoff" } },
+    ]);
+    const writes: SaveWhatsAppAgentRequest[] = [];
+    let agent = defaultAgent();
+    server.use(http.get(agentPath, () => HttpResponse.json(agent)), http.get(attentionPath, () => HttpResponse.json(defaultAttention())),
+      http.put(agentPath, async ({ request }) => {
+        const body = await request.json() as SaveWhatsAppAgentRequest;
+        writes.push(body);
+        agent = { ...agent, profile: body.profile, knowledge: body.knowledge, limits: body.limits, cases: body.cases ?? [], version: 12, knowledgeVersion: 13 };
+        return HttpResponse.json({ version: agent.version, knowledgeVersion: agent.knowledgeVersion });
+      }));
+    const { user, container } = mountWhatsApp(me(), review.path);
+    expect(await screen.findByText("Propuesta del asistente")).toBeVisible();
+    expect(await screen.findByRole("textbox", { name: "Nombre" })).toHaveValue("Asistente de servicio");
+    expect(await screen.findByRole("heading", { name: "Lo que cambia" })).toBeVisible();
+    expect(review.reads).toEqual(["agenda-proposal"]);
+    expect(writes).toEqual([]);
+    await user.click(screen.getByRole("tab", { name: "Casos" }));
+    await user.click(await screen.findByRole("button", { name: "Acciones de Pedido de service" }));
+    await user.click(await screen.findByRole("menuitem", { name: "Editar caso" }));
+    const caseDialog = await screen.findByRole("dialog", { name: "Editar caso" });
+    expect(within(caseDialog).getByRole("button", { name: /Formulario.*Solicitud técnica/u })).toBeVisible();
+    await user.click(within(caseDialog).getByRole("button", { name: "Cancelar" }));
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(review.applied).toEqual([{ version: 13 }]));
+    expect(writes[0]).toMatchObject({ version: 11, knowledgeVersion: 4, profile: { name: "Asistente de servicio" },
+      knowledge: { business: { name: "Servicio Delta" }, location: { kind: "Area", area: "Córdoba" } },
+      limits: { customers: { formOffersPerDay: 1 }, internal: { formOffersPerDay: 2 } },
+    });
+    expect(writes[0].limits.customers.allowedActions).not.toContain("Handoff");
+    expect(writes[0].cases).toContainEqual(expect.objectContaining({ id: caseId, audience: "Customers", action: { kind: "OfferForm", formId } }));
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("abre Atención sin enviar y confirma la versión circular nueva de las dos bandejas", async () => {
+    const initial = defaultAttention();
+    initial.customers.version = 0xfffffffe;
+    initial.internal.version = 1;
+    expect(laterVersion(initial.customers.version, initial.internal.version)).toBe(1);
+    const review = serveProposal("whatsappattention.edit", 1, [
+      { field: "customersMode", value: "Person", label: "Una persona" },
+      { field: "customersReturnRule", value: "Never", label: "Nunca" },
+    ]);
+    expect(review.path).toMatch(/tab=atencion/u);
+    const writes: WhatsAppAttention[] = [];
+    let attention = initial;
+    server.use(http.get(agentPath, () => HttpResponse.json(defaultAgent())), http.get(attentionPath, () => HttpResponse.json(attention)),
+      http.put(attentionPath, async ({ request }) => {
+        const body = await request.json() as WhatsAppAttention;
+        writes.push(body);
+        attention = { ...body, customers: { ...body.customers, version: 2 } };
+        return HttpResponse.json(attention);
+      }));
+    const { user, container } = mountWhatsApp(me(), review.path);
+    expect(await screen.findByText("Propuesta del asistente")).toBeVisible();
+    expect(screen.getByRole("tab", { name: "Atención" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("button", { name: /Quién atiende los chats nuevos.*Una persona/u })).toBeVisible();
+    expect(writes).toEqual([]);
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(review.applied).toEqual([{ version: 2 }]));
+    expect(writes[0]).toEqual({ customers: { mode: "Person", returnRule: "Never", idleMinutes: null, version: 0xfffffffe }, internal: initial.internal });
+    expect(await axe(container)).toHaveNoViolations();
   });
 
   it("guarda los cambios de Perfil y Atención por separado y se recupera de un 409 sin repetir el perfil", async () => {

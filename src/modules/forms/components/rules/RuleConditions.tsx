@@ -16,6 +16,7 @@ import { conditionOperatorsForRule, ruleStepLimit } from "../../lib/rules";
 import { locationPresenceOperators } from "../../lib/recordFilters";
 
 type SelectedChoices = FormRulesResponse["selectedOptions"]["questionOptions"];
+type QuestionOptions = typeof formRuleQuestionOptions;
 
 interface ValuesProps {
   readonly condition: FormRuleCondition;
@@ -25,11 +26,11 @@ interface ValuesProps {
   readonly onChange: (values: string[]) => void;
 }
 
-function RuleChoices({ id, selected, condition, question, error, disabled, onChange }: ValuesProps & { id: string; selected: SelectedChoices }) {
+function RuleChoices({ id, selected, condition, question, error, disabled, onChange, questionOptions }: ValuesProps & { id: string; selected: SelectedChoices; questionOptions: QuestionOptions }) {
   const { t } = useTranslation("forms");
   const format = useFormat();
   const [open, setOpen] = useState(false);
-  const catalog = formRuleQuestionOptions(id, question.fieldId);
+  const catalog = questionOptions(id, question.fieldId);
   const page = useResourceOptions(catalog, open && !disabled && question.hasCatalogOptions === true);
   const options: PickerOption[] = question.type === "YesNo"
     ? [true, false].map((value) => ({ value: String(value), label: format.formatBoolean(value) }))
@@ -48,7 +49,7 @@ function RuleChoices({ id, selected, condition, question, error, disabled, onCha
   </FormField>;
 }
 
-function RuleConditionValue(props: ValuesProps & { id: string; selected: SelectedChoices }) {
+function RuleConditionValue(props: ValuesProps & { id: string; selected: SelectedChoices; questionOptions: QuestionOptions }) {
   const { t } = useTranslation("forms");
   const { condition, disabled, error, onChange, question } = props;
   const raw = condition.values[0] ?? "";
@@ -63,7 +64,7 @@ function RuleConditionValue(props: ValuesProps & { id: string; selected: Selecte
   </FormField>;
 }
 
-export function RuleConditions({ id, questions, conditions, selected, errors, disabled, onChange }: {
+export function RuleConditions({ id, questions, conditions, selected, errors, disabled, onChange, questionOptions = formRuleQuestionOptions, maxConditions = ruleStepLimit }: {
   readonly id: string;
   readonly questions: readonly FormRuleQuestion[];
   readonly conditions: readonly FormRuleCondition[];
@@ -71,6 +72,8 @@ export function RuleConditions({ id, questions, conditions, selected, errors, di
   readonly errors: Readonly<Record<number, string | undefined>>;
   readonly disabled?: boolean;
   readonly onChange: (conditions: FormRuleCondition[]) => void;
+  readonly questionOptions?: QuestionOptions;
+  readonly maxConditions?: number;
 }) {
   const { t } = useTranslation("forms");
   const format = useFormat();
@@ -102,6 +105,7 @@ export function RuleConditions({ id, questions, conditions, selected, errors, di
         </FormField>
         <div className="min-w-0">
           {question ? <RuleConditionValue key={condition.operator} id={id} selected={selected} condition={condition} question={question} disabled={disabled}
+            questionOptions={questionOptions}
             onChange={(values) => change(index, { ...condition, values })} /> : null}
         </div>
         <IconButton label={t("rules.removeCondition", { n: format.formatInteger(index + 1) })} disabled={disabled}
@@ -109,7 +113,7 @@ export function RuleConditions({ id, questions, conditions, selected, errors, di
       </div>;
     })}
     <Button type="button" variant="outline" className="self-start" disabled={disabled || !questions.length}
-      disabledReason={conditions.length >= ruleStepLimit ? t("rules.limit", { n: format.formatInteger(ruleStepLimit) }) : undefined}
+      disabledReason={conditions.length >= maxConditions ? t("rules.limit", { n: format.formatInteger(maxConditions) }) : undefined}
       onClick={() => onChange([...conditions, { fieldId: "", operator: "", values: [] }])}>{t("rules.addCondition")}</Button>
   </div>;
 }

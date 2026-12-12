@@ -62,6 +62,132 @@ function inbox(conversation: WhatsAppConversationRowResponse, messages?: WhatsAp
 }
 
 describe("Chats de la organización", () => {
+  it("cambia a Asistente, fija el modo y resuelve con la versión leída de la conversación", async () => {
+    let conversation = row({ attentionMode: "Person", pinned: false, needsPerson: { atUtc: open, reason: "DailyReplyLimit", limit: 20 } });
+    inbox(conversation);
+    const called: { action: string; body: unknown }[] = [];
+    server.use(
+      http.get(`${org}/:inbox/conversations/:id`, () => HttpResponse.json(detail(conversation))),
+      http.post(`${org}/:inbox/conversations/:id/:action`, async ({ params, request }) => {
+        const action = String(params.action);
+        called.push({ action, body: await request.json() });
+        conversation = {
+          ...conversation,
+          version: conversation.version + 1,
+          attentionMode: action === "assistant-mode" ? "Assistant" : conversation.attentionMode,
+          pinned: action === "pin" || conversation.pinned,
+          needsPerson: action === "resolve" ? null : conversation.needsPerson,
+        };
+        return HttpResponse.json({ version: conversation.version });
+      }),
+    );
+    const me = { ...whatsappOwner, features: [...new Set([...whatsappOwner.features, "assistant"])] };
+    const { user } = mountWhatsApp(me, "/org/whatsapp/chats/c-martina");
+    expect(await screen.findByText("Llegó al tope de 20 respuestas de hoy")).toBeVisible();
+    for (const [label, ready] of [
+      ["Pasar a modo Asistente", "Asistente"],
+      ["Fijar el modo Asistente", "Fijada"],
+      ["Marcar como resuelta", null],
+    ] as const) {
+      await user.click(screen.getByRole("button", { name: "Acciones de Martina López" }));
+      await user.click(await screen.findByRole("menuitem", { name: label }));
+      if (ready) expect(await screen.findByText(ready, { selector: "header span" })).toBeVisible();
+    }
+    await waitFor(() => expect(screen.queryByText("Llegó al tope de 20 respuestas de hoy")).not.toBeInTheDocument());
+    expect(called).toEqual([
+      { action: "assistant-mode", body: { pinned: false, version: 3 } },
+      { action: "pin", body: { pinned: true, version: 4 } },
+      { action: "resolve", body: { version: 5 } },
+    ]);
+  });
+
+  it("filtra los chats que necesitan una persona sin mezclar el estado local con la búsqueda", async () => {
+    const pending = row({ attentionMode: "Person", needsPerson: { atUtc: open, reason: "DailyOfferLimit" } });
+    inbox(pending);
+    const states: (string | null)[] = [];
+    server.use(http.get(`${org}/:inbox/conversations`, ({ request }) => {
+      const state = new URL(request.url).searchParams.get("state");
+      states.push(state);
+      return HttpResponse.json(list(state === "NeedsPerson" ? [pending] : [pending, row({ id: "c-julia", contactName: "Julia Ruiz" })]));
+    }));
+    const me = { ...whatsappOwner, features: [...new Set([...whatsappOwner.features, "assistant"])] };
+    const { user } = mountWhatsApp(me, "/org/whatsapp/chats");
+    const conversations = await screen.findByRole("list", { name: "Conversaciones" });
+    expect(await within(conversations).findByText("Julia Ruiz")).toBeVisible();
+    expect(within(conversations).getByText("Necesita una persona")).toBeVisible();
+    expect(await screen.findByText("Llegó al tope de ofrecimientos del día")).toBeVisible();
+
+    await user.click(screen.getByRole("button", { name: /Estado: todos|^Todos$/i }));
+    await user.click(await screen.findByRole("option", { name: "Necesita una persona" }));
+    await waitFor(() => expect(states).toContain("NeedsPerson"));
+    await waitFor(() => expect(within(conversations).queryByText("Julia Ruiz")).not.toBeInTheDocument());
+  });
+
+  it("adopta el borrador del asistente sin reemplazar un mensaje empezado ni enviarlo", async () => {
+    const conversation = row({ attentionMode: "Person" });
+    const draft = "Hacemos envíos de lunes a viernes.";
+    const sent = vi.fn();
+    inbox(conversation);
+    server.use(
+      http.get(`${org}/:inbox/conversations/:id`, () => HttpResponse.json({
+        ...detail(conversation), assistantDraft: { sourceMessageId: "019b1d8c-c6c2-7000-8000-000000000001", text: draft },
+      })),
+      http.post(`${org}/:inbox/conversations/:id/messages`, () => { sent(); return HttpResponse.json({}, { status: 202 }); }),
+    );
+    const me = { ...whatsappOwner, features: [...new Set([...whatsappOwner.features, "assistant"])] };
+    const { user } = mountWhatsApp(me, "/org/whatsapp/chats/c-martina");
+    expect(await screen.findByText(draft)).toBeVisible();
+    const composer = screen.getByRole("textbox", { name: "Mensaje" });
+    await user.type(composer, "Consulta en curso");
+    expect(screen.getByRole("button", { name: "Usar el borrador" })).toHaveAttribute("aria-disabled", "true");
+    expect(composer).toHaveValue("Consulta en curso");
+    await user.clear(composer);
+    await user.click(screen.getByRole("button", { name: "Usar el borrador" }));
+    expect(composer).toHaveValue(draft);
+    expect(sent).not.toHaveBeenCalled();
+  });
+
+  it("envía sólo los datos elegidos de una sugerencia y permite descartar la siguiente", async () => {
+    const conversation = row({ attentionMode: "Person" });
+    const send = vi.fn();
+    const dismiss = vi.fn();
+    inbox(conversation);
+    const offered = {
+      id: "suggestion-one", definitionId: "f-visit", versionId: "v-visit", name: "Visita comercial", versionNumber: 4,
+      prefill: [{ fieldId: "amount", label: "Monto estimado", value: { number: "125500.00" } },
+        { fieldId: "sale", label: "Venta concretada", value: { bool: true } }],
+    };
+    let suggestions = [offered, { ...offered, id: "suggestion-two", name: "Control final" }];
+    server.use(
+      http.get(`${org}/:inbox/conversations/:id`, () => HttpResponse.json({ ...detail(conversation), suggestions })),
+      http.get(`${org}/:inbox/conversations/:id/forms`, () => HttpResponse.json({ available: true, forms: paged([]) })),
+      http.post(`${org}/:inbox/conversations/:id/suggestions/:suggestionId/send`, async ({ request, params }) => {
+        send(params.suggestionId, await request.json(), request.headers.get("Idempotency-Key"));
+        suggestions = suggestions.filter((item) => item.id !== params.suggestionId);
+        return new HttpResponse(null, { status: 202 });
+      }),
+      http.post(`${org}/:inbox/conversations/:id/suggestions/:suggestionId/dismiss`, ({ params }) => {
+        dismiss(params.suggestionId);
+        suggestions = suggestions.filter((item) => item.id !== params.suggestionId);
+        return new HttpResponse(null, { status: 204 });
+      }),
+    );
+    const me = { ...whatsappOwner, features: [...new Set([...whatsappOwner.features, "forms"])] };
+    const { user } = mountWhatsApp(me, "/org/whatsapp/chats/c-martina");
+    const cards = await screen.findAllByRole("region", { name: "Sugerencia del asistente" });
+    await user.click(within(cards[0]).getByRole("button", { name: "Revisar y enviar" }));
+    const dialog = await screen.findByRole("dialog", { name: "Enviar un formulario a Martina López" });
+    expect(within(dialog).getByText("Visita comercial · versión 4")).toBeVisible();
+    await user.click(within(dialog).getByRole("checkbox", { name: /Monto estimado/u }));
+    await user.click(within(dialog).getByRole("button", { name: "Enviar formulario" }));
+    await waitFor(() => expect(send).toHaveBeenCalledWith("suggestion-one", { fieldIds: ["sale"] }, expect.stringMatching(/^[0-9a-f-]{36}$/iu)));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    const remaining = await screen.findByRole("region", { name: "Sugerencia del asistente" });
+    await user.click(within(remaining).getByRole("button", { name: "No, gracias" }));
+    await waitFor(() => expect(dismiss).toHaveBeenCalledWith("suggestion-two"));
+    await waitFor(() => expect(screen.queryByRole("region", { name: "Sugerencia del asistente" })).not.toBeInTheDocument());
+  });
+
   it.each([
     { limited: false, test: "manda un adjunto con texto y mantiene la vista previa genérica" },
     { limited: true, test: "espera el Retry-After del adjunto y solo vuelve a mandar si se pulsa Enviar" },

@@ -19,8 +19,9 @@ const audiences = ["Customers", "Internal", "Both"] as const;
 const inputKinds = ["Any", "Text", "Audio"] as const;
 const maxButtons = validationConstraints.ConversationCaseAction.buttons.maxItems;
 
-export function AgentCaseDialog({ initial, tenantId, trigger, onSave, onClose }: {
-  initial: AgentCase; tenantId: string | null; trigger: HTMLElement | null; onSave: (draft: AgentCase) => void; onClose: () => void;
+export function AgentCaseDialog({ initial, tenantId, proposedForms, trigger, onSave, onClose }: {
+  initial: AgentCase; tenantId: string | null; proposedForms?: ReadonlyMap<string, string>; trigger: HTMLElement | null;
+  onSave: (draft: AgentCase) => void; onClose: () => void;
 }) {
   const { t } = useTranslation("whatsapp");
   const [item, setItem] = useState(initial);
@@ -66,6 +67,7 @@ export function AgentCaseDialog({ initial, tenantId, trigger, onSave, onClose }:
           }} />
       </FormField>
       {action.kind === "OfferForm" ? <CaseFormPicker tenantId={tenantId} audience={item.audience} required value={action.formId ?? null}
+        proposedLabel={action.formId ? proposedForms?.get(action.formId) : undefined}
         onChange={(formId) => changeAction({ formId })} /> : null}
       {action.kind === "ExactReply" || action.kind === "AskButtons" ? <FormField
         label={t(action.kind === "AskButtons" ? "assistant.cases.question" : "assistant.cases.reply")} required={action.kind === "ExactReply"}>
@@ -92,8 +94,9 @@ export function AgentCaseDialog({ initial, tenantId, trigger, onSave, onClose }:
   </DialogContent></Dialog>;
 }
 
-function CaseFormPicker({ tenantId, audience, value, onChange, required }: {
-  tenantId: string | null; audience: AgentCase["audience"]; value: string | null; onChange: (formId: string | null) => void; required?: boolean;
+function CaseFormPicker({ tenantId, audience, value, onChange, required, proposedLabel }: {
+  tenantId: string | null; audience: AgentCase["audience"]; value: string | null; onChange: (formId: string | null) => void;
+  required?: boolean; proposedLabel?: string;
 }) {
   const { t } = useTranslation("whatsapp");
   const [open, setOpen] = useState(false);
@@ -108,7 +111,7 @@ function CaseFormPicker({ tenantId, audience, value, onChange, required }: {
   return <FormField label={t("assistant.cases.form")} required={required}>
     <Picker value={value} placeholder={t("assistant.cases.chooseForm")} onOpenChange={setOpen}
       options={[...(required ? [] : [none]), ...forms.items.map(option)]} remote={forms.remote}
-      selectedOptions={selected ? [option(selected)] : value ? [{ value, label: t("assistant.cases.previousForm") }] : []}
+      selectedOptions={selected ? [option(selected)] : value ? [{ value, label: proposedLabel ?? t("assistant.cases.previousForm") }] : []}
       onChange={(next) => onChange(next === "no-form" ? null : next)} />
   </FormField>;
 }

@@ -6,6 +6,49 @@
   "untakenCount_one": "{{n}} unassigned",
   "untakenCount_other": "{{n}} unassigned",
   "inbox": "Inbox",
+  "attention": {
+    "assistant": "Assistant",
+    "person": "Manual mode",
+    "pinned": "Pinned",
+    "needsPerson": "Needs a person",
+    "takeManually": "Switch to manual mode",
+    "setAssistant": "Switch to Assistant mode",
+    "pinPerson": "Pin manual mode",
+    "pinAssistant": "Pin Assistant mode",
+    "unpin": "Unpin attention mode",
+    "resolve": "Mark as resolved",
+    "reasons": {
+      "handoff": "Switched to manual mode",
+      "failed": "The assistant couldn't reply",
+      "dailyReplies": "Today's reply limit was reached",
+      "dailyRepliesCount": "Today's limit of {{amount}} replies was reached",
+      "dailyOffers": "Today's form offer limit was reached",
+      "monthly": "The assistant is unavailable because this month's AI limit was reached.",
+      "audio": "We couldn't transcribe this audio"
+    }
+  },
+  "assistantAction": {
+    "title": "Why the assistant replied this way",
+    "case": "Case",
+    "reason": "Reason",
+    "used": "What it used",
+    "reply": "Reply",
+    "transcript": "Transcript",
+    "draft": "Assistant draft",
+    "useDraft": "Use draft",
+    "draftInUse": "Finish the message you are writing before using the draft."
+  },
+  "suggestion": {
+    "title": "Assistant suggestion",
+    "review": "Review and send",
+    "dismiss": "No, thanks",
+    "sendTo": "Send a form to {{name}}",
+    "form": "Form",
+    "formVersion": "{{name}} · version {{version}}",
+    "prefilled": "Fields to prefill",
+    "send": "Send form",
+    "versionChanged": "The version of {{name}} changed. Choose the current version under Send form."
+  },
   "filters": {
     "label": "Chat filters",
     "search": "Search by name or number",

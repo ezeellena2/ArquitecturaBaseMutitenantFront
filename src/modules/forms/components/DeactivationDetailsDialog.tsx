@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, type UseQueryResult } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
@@ -10,14 +10,14 @@ import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, Dia
 import { FormError } from "@/shared/ui/FormError";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { formLifecycleQuery } from "../api/forms";
-import type { FormDetailResponse } from "../api/types";
+import type { FormDetailResponse, FormLifecycleResponse } from "../api/types";
+import { formAssistantLifecycleItems } from "./FormAssistantLifecycle";
 
 /** Lo que pasa con los Flows de un dado de baja en WhatsApp (175): con envíos abiertos, cuándo vence el último. */
-function RetirementText({ form, open }: { readonly form: FormDetailResponse; readonly open: boolean }): ReactNode {
+function RetirementText({ form, lifecycle }: { readonly form: FormDetailResponse; readonly lifecycle: UseQueryResult<FormLifecycleResponse> }): ReactNode {
   const { t } = useTranslation(["forms", "common", "errors"]);
   const format = useFormat();
   const retirement = form.retirement ?? null;
-  const lifecycle = useQuery({ ...formLifecycleQuery(form.id), enabled: open && retirement?.state === "Pending" });
   if (!retirement) return null;
   switch (retirement.state) {
     case "Pending": {
@@ -61,7 +61,11 @@ export function DeactivationDetailsDialog({ form, open, onOpenChange }: {
   const format = useFormat();
   const { phone } = useAppChrome();
   const deactivated = form.deactivated;
+  const lifecycle = useQuery({ ...formLifecycleQuery(form.id), enabled: open && deactivated != null });
   if (!deactivated) return null;
+  const items = form.retirement ? [{ key: "whatsApp", label: t("forms:form.deactivation.whatsApp"),
+    value: <RetirementText form={form} lifecycle={lifecycle} /> }] : [];
+  const effects = lifecycle.data ? formAssistantLifecycleItems(lifecycle.data, t, format, false) : [];
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent size="sm">
@@ -80,12 +84,7 @@ export function DeactivationDetailsDialog({ form, open, onOpenChange }: {
         </DialogHeader>
         <DialogBody className="gap-3.5 text-[0.84375rem] text-[var(--t1)] max-md:text-[0.9375rem]">
           <p>{t("forms:form.deactivation.by", { name: deactivated.byName, at: format.formatDateTime(deactivated.atUtc) })}</p>
-          {form.retirement ? (
-            <DetailGrid
-              phone={phone}
-              items={[{ key: "whatsApp", label: t("forms:form.deactivation.whatsApp"), value: <RetirementText form={form} open={open} /> }]}
-            />
-          ) : null}
+          <DetailGrid phone={phone} items={[...items, ...effects]} />
         </DialogBody>
         {phone ? null : (
           <DialogFooter>

@@ -1,4 +1,32 @@
 {
+  "conversationTopics": {
+    "search": "Buscar por tema",
+    "topic": "Tema",
+    "description": "Descripción",
+    "people": "Personas",
+    "state": "Estado",
+    "actions": "Acciones",
+    "pending": "Pendientes",
+    "unreviewed": "Sin revisar",
+    "open": "Abiertos",
+    "dismissed": "Descartados",
+    "dismissedBy": "Lo descartó",
+    "dismissedAt": "Descartado el",
+    "total_one": "tema",
+    "total_other": "temas",
+    "totalDismissed_one": "tema descartado",
+    "totalDismissed_other": "temas descartados",
+    "empty": "No hay temas",
+    "rowActions": "Acciones de {{topic}}",
+    "review": "Marcar como revisado",
+    "reviewed": "Tema revisado.",
+    "dismiss": "Descartar",
+    "confirmDismiss": "¿Descartar «{{topic}}»?",
+    "dismissHelp": "El tema vuelve a aparecer si alguien lo pregunta de nuevo.",
+    "removed": "Tema descartado.",
+    "conflict": "Otra persona cambió este tema. Revisá los datos actuales.",
+    "reload": "Ver lo nuevo"
+  },
   "app": {
     "name": "ArquitecturaBase"
   },

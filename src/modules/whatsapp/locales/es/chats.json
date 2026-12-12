@@ -6,6 +6,49 @@
   "untakenCount_one": "{{n}} sin tomar",
   "untakenCount_other": "{{n}} sin tomar",
   "inbox": "Bandeja",
+  "attention": {
+    "assistant": "Asistente",
+    "person": "Atención manual",
+    "pinned": "Fijada",
+    "needsPerson": "Necesita una persona",
+    "takeManually": "Pasar a atención manual",
+    "setAssistant": "Pasar a modo Asistente",
+    "pinPerson": "Fijar la atención manual",
+    "pinAssistant": "Fijar el modo Asistente",
+    "unpin": "Desfijar el modo de atención",
+    "resolve": "Marcar como resuelta",
+    "reasons": {
+      "handoff": "Pasó a atención manual",
+      "failed": "El asistente no pudo responder",
+      "dailyReplies": "Llegó al tope de respuestas de hoy",
+      "dailyRepliesCount": "Llegó al tope de {{amount}} respuestas de hoy",
+      "dailyOffers": "Llegó al tope de ofrecimientos del día",
+      "monthly": "El asistente no está disponible: se agotó el tope de IA del mes.",
+      "audio": "No pudimos pasar este audio a texto"
+    }
+  },
+  "assistantAction": {
+    "title": "Por qué respondió esto",
+    "case": "Caso",
+    "reason": "Por qué",
+    "used": "Qué usó",
+    "reply": "Respuesta",
+    "transcript": "Transcripción",
+    "draft": "Borrador del asistente",
+    "useDraft": "Usar el borrador",
+    "draftInUse": "Terminá el mensaje que estás escribiendo para usar el borrador."
+  },
+  "suggestion": {
+    "title": "Sugerencia del asistente",
+    "review": "Revisar y enviar",
+    "dismiss": "No, gracias",
+    "sendTo": "Enviar un formulario a {{name}}",
+    "form": "Formulario",
+    "formVersion": "{{name}} · versión {{version}}",
+    "prefilled": "Datos que van prellenados",
+    "send": "Enviar formulario",
+    "versionChanged": "Cambió la versión de {{name}}. Elegí la versión actual en Enviar formulario."
+  },
   "filters": {
     "label": "Filtros de chats",
     "search": "Buscar por nombre o número",

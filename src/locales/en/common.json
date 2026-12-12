@@ -1,4 +1,32 @@
 {
+  "conversationTopics": {
+    "search": "Search by topic",
+    "topic": "Topic",
+    "description": "Description",
+    "people": "People",
+    "state": "State",
+    "actions": "Actions",
+    "pending": "Pending",
+    "unreviewed": "Unreviewed",
+    "open": "Open",
+    "dismissed": "Dismissed",
+    "dismissedBy": "Dismissed by",
+    "dismissedAt": "Dismissed at",
+    "total_one": "topic",
+    "total_other": "topics",
+    "totalDismissed_one": "dismissed topic",
+    "totalDismissed_other": "dismissed topics",
+    "empty": "No topics",
+    "rowActions": "Actions for {{topic}}",
+    "review": "Mark as reviewed",
+    "reviewed": "Topic reviewed.",
+    "dismiss": "Dismiss",
+    "confirmDismiss": "Dismiss “{{topic}}”?",
+    "dismissHelp": "The topic will return if someone asks about it again.",
+    "removed": "Topic dismissed.",
+    "conflict": "Someone changed this topic. Review the current details.",
+    "reload": "See what's new"
+  },
   "app": {
     "name": "ArquitecturaBase"
   },

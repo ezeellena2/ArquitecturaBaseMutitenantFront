@@ -148,6 +148,7 @@ export type FormErrorField =
   | "audience"
   | "appOnly"
   | "submitLabel"
+  | "offerWhen"
   | "questions"
   | "question"
   | "options"
@@ -207,6 +208,7 @@ const formPlainFields: Readonly<Record<string, FormErrorField>> = {
   audience: "audience",
   appOnly: "appOnly",
   submitLabel: "submitLabel",
+  offerWhen: "offerWhen",
   questions: "questions",
 };
 

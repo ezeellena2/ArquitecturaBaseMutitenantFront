@@ -19,7 +19,15 @@ export interface AssistantLinkContext {
  */
 // La ficha de una respuesta requiere dos ids. Su adaptador toma ambos de la propuesta sellada.
 type RoutableRouteKey = Exclude<AssistantRouteKey, "business.forms.records">;
-const routes: Record<RoutableRouteKey, { access: AssistantScope["access"]; path: string; permission?: string; id?: keyof AssistantLinkResponse["parameters"]; module?: true; label?: string }> = {
+const topicAndAgentRoutes = {
+  "business.whatsapp.agent": { access: "business", path: "/org/whatsapp/asistente", permission: "whatsapp.manage", module: true },
+  "business.whatsapp.attention": { access: "business", path: "/org/whatsapp/asistente", permission: "whatsapp.manage", module: true, query: { tab: "atencion" } },
+  "business.whatsapp.unanswered": { access: "business", path: "/org/whatsapp/preguntas", permission: "whatsapp.manage", module: true },
+  "business.forms.missing": { access: "business", path: "/org/formularios/faltan", permission: "forms.manage", module: true },
+} as const;
+const routes: Record<RoutableRouteKey, { access: AssistantScope["access"]; path: string; permission?: string; id?: keyof AssistantLinkResponse["parameters"];
+  module?: true; label?: string; query?: Readonly<Record<string, string>> }> = {
+  ...topicAndAgentRoutes,
   "business.users": { access: "business", path: "/org/usuarios", permission: "users.read", id: "userId" },
   "business.roles": { access: "business", path: "/org/roles", permission: "roles.read", id: "roleId" },
   "business.companies": { access: "business", path: "/org/empresas", permission: "companies.read", id: "companyId" },
@@ -60,7 +68,7 @@ export function resolveAssistantLink(link: AssistantLinkResponse, context: Assis
   }
   const id = route.id ? link.parameters[route.id] : null;
   if (id && !uuid.test(id)) return null;
-  const query: Record<string, string | number> = {};
+  const query: Record<string, string | number> = { ...route.query };
   if (!id) {
     const status = link.query.status;
     if (link.routeKey === "business.users" && status) query.state = status === "Pending" ? "Invited" : status;

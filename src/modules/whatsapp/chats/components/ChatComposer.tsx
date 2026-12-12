@@ -8,6 +8,7 @@ import { Button } from "@/shared/ui/button";
 import { IconButton } from "@/shared/ui/IconButton";
 import { InfoButton } from "@/shared/ui/InfoButton";
 import { Textarea } from "@/shared/ui/textarea";
+import type { WhatsAppConversationResponse } from "../../api/types";
 import type { ComposerState } from "../lib/conversation";
 import { chatAttachmentAccept } from "../lib/chatAttachments";
 
@@ -25,13 +26,14 @@ export interface SendFormComposerAction {
   readonly disabledReason?: string;
 }
 
-export function ChatComposer({ state, phone, sendPending, notePending, sendFormAction, attachmentDisabledReason, onAttach, onSend, onNote, onChooseTemplate, onExplain }: {
+export function ChatComposer({ state, phone, sendPending, notePending, sendFormAction, attachmentDisabledReason, assistantDraft, onAttach, onSend, onNote, onChooseTemplate, onExplain }: {
   state: ComposerState;
   phone: boolean;
   sendPending: boolean;
   notePending: boolean;
   sendFormAction?: SendFormComposerAction;
   attachmentDisabledReason?: string;
+  assistantDraft?: WhatsAppConversationResponse["assistantDraft"];
   onAttach: (file: File, trigger: HTMLButtonElement | null) => void;
   onSend: (text: string, done: () => void) => void;
   onNote: (text: string, done: () => void) => void;
@@ -43,6 +45,7 @@ export function ChatComposer({ state, phone, sendPending, notePending, sendFormA
   // Borradores controlados y separados para mensaje y nota: si otra persona toma el chat o se cierra la ventana
   // transitoriamente, desmontar el textarea (o escribir una nota interna) no borra ni mezcla el borrador del mensaje (KAN-93).
   const [messageDraft, setMessageDraft] = useState("");
+  const [adoptedDraft, setAdoptedDraft] = useState<string | null>(null);
   const [noteDraft, setNoteDraft] = useState("");
   const noteDraftRef = useRef("");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -142,7 +145,21 @@ export function ChatComposer({ state, phone, sendPending, notePending, sendFormA
   const placeholder = noteMode ? t(phone ? "chats.composer.notePlaceholderPhone" : "chats.composer.notePlaceholder")
     : t(phone ? "chats.composer.messagePlaceholderPhone" : "chats.composer.messagePlaceholder");
 
-  return <form onSubmit={(event) => { event.preventDefault(); submit(); }} className="contents">{bar(<>
+  const suggested = !noteMode && state.kind === "open" && assistantDraft?.sourceMessageId !== adoptedDraft
+    ? assistantDraft : null;
+  const draftCard = suggested ? <div className="mx-3 my-2 flex shrink-0 flex-wrap items-center justify-between gap-3 rounded-md border border-[var(--borde)] bg-[var(--superficie)] px-3 py-2.5">
+    <div className="grid min-w-0 flex-1 gap-1 text-sm">
+      <strong>{t("chats.assistantAction.draft")}</strong>
+      <p className="whitespace-pre-wrap [overflow-wrap:anywhere] text-[var(--t2)]">{suggested.text}</p>
+    </div>
+    <Button type="button" size="sm" disabledReason={messageDraft ? t("chats.assistantAction.draftInUse") : undefined}
+      onClick={() => {
+        setMessageDraft(suggested.text);
+        setAdoptedDraft(suggested.sourceMessageId);
+        textareaRef.current?.focus();
+      }}>{t("chats.assistantAction.useDraft")}</Button>
+  </div> : null;
+  return <form onSubmit={(event) => { event.preventDefault(); submit(); }} className="contents">{draftCard}{bar(<>
     {noteButton}
     {!noteMode ? attachButton : null}
     <Textarea ref={textareaRef} name={noteMode ? "note" : "message"} value={draft} onChange={(event) => setDraft(event.target.value)}

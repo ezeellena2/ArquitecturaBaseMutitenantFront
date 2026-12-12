@@ -9,7 +9,8 @@
     "LimitReached": "Llegó al tope"
   },
   "AssistantProvider": {
-    "Anthropic": "Anthropic"
+    "Anthropic": "Anthropic",
+    "OpenAI": "OpenAI"
   },
   "AssistantEffort": {
     "low": "Bajo",

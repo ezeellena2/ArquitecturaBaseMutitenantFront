@@ -11,6 +11,7 @@ import { StatusDot } from "@/shared/ui/StatusDot";
 import type { WhatsAppChatMessageResponse, WhatsAppMediaKind } from "../../api/types";
 import { chatDay } from "../lib/conversation";
 import type { ChatFileLocation } from "../lib/chatAttachments";
+import { AssistantActionDetails } from "./AssistantActionDetails";
 import { ChatMessageFile } from "./ChatMessageFile";
 import { FormMessageCard } from "./FormMessageCard";
 
@@ -90,10 +91,14 @@ function ThreadItem({ message, perspective, phone, review, onResendForm, contact
   const { t } = useTranslation("whatsapp");
   const format = useFormat();
   const time = format.formatTime(message.createdAtUtc);
+  const organizationScope = perspective.kind === "team" && fileLocation?.scope.kind === "organization" ? fileLocation.scope : null;
+  const assistantAction = organizationScope && message.assistantActionId && fileLocation
+    ? <AssistantActionDetails scope={organizationScope} conversationId={fileLocation.conversationId} actionId={message.assistantActionId} phone={phone} />
+    : null;
 
   if (message.kind === "Form" && message.form) {
     return (
-      <FormMessageCard
+      <><FormMessageCard
         message={message}
         form={message.form}
         perspective={perspective}
@@ -102,6 +107,7 @@ function ThreadItem({ message, perspective, phone, review, onResendForm, contact
         onResendForm={onResendForm}
         contactName={contactName}
       />
+      {assistantAction ? <div className="self-end">{assistantAction}</div> : null}</>
     );
   }
 
@@ -121,7 +127,7 @@ function ThreadItem({ message, perspective, phone, review, onResendForm, contact
   const sender = perspective.kind === "person"
     ? own ? null : perspective.organizationName
     : notice ? t("chats.thread.formNotice.sender")
-      : own ? message.author ?? t(message.sentFromPhone ? "chats.thread.sentFromPhone" : "chats.thread.automaticReply") : null;
+      : own ? message.author ?? t(assistantAction ? "chats.attention.assistant" : message.sentFromPhone ? "chats.thread.sentFromPhone" : "chats.thread.automaticReply") : null;
   const failed = message.status === "Failed";
   // «Sin confirmar» (WA-Chats-Base2 y Plat-WA-Chats-Base2, 0066): lo que salió sin que WhatsApp confirmara el envío lo ve el
   // equipo que atiende, con su (i) y «Marcar como revisado»; revisado, quién y cuándo en gris. Revisar no lo reenvía.
@@ -174,12 +180,18 @@ function ThreadItem({ message, perspective, phone, review, onResendForm, contact
           : <><MediaIcon aria-hidden="true" className="size-4 shrink-0 text-[var(--t3)]" />{mediaText}</>
         : message.text}
       {notice ? <FormNoticeCard notice={notice} phone={phone} /> : null}
+      {organizationScope && message.mediaKind === "Audio" && message.transcript ? <div className="mt-2 grid gap-0.5 border-t border-[var(--borde)] pt-2 text-[var(--t2)]">
+        <strong className="text-xs">{t("chats.assistantAction.transcript")}</strong>
+        <p className="whitespace-pre-wrap">{message.transcript}</p>
+      </div> : organizationScope && message.mediaKind === "Audio" && message.transcriptionFailed
+        ? <p className="mt-2 border-t border-[var(--borde)] pt-2 text-[var(--t2)]">{t("chats.attention.reasons.audio")}</p> : null}
     </div>
     {request?.state === "Expired" ? <span className="text-[0.75rem] text-[var(--t3)]">{t("chats.thread.location.expiredNotice")}</span> : null}
     {uncertain ? <UncertainFooter message={message} review={review} /> : <>
       <span className={cn("px-1 text-[0.71875rem]", failed ? "text-[var(--peligro)]" : "text-[var(--t3)]")}>{footer}</span>
       {failed && message.failureReason ? <span className="px-1 text-[0.71875rem] text-[var(--peligro)]">{message.failureReason}</span> : null}
     </>}
+    {assistantAction}
   </div>;
 }
 

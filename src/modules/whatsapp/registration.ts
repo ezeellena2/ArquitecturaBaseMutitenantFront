@@ -2,7 +2,7 @@ import { lazy } from "react";
 import { WhatsAppIcon } from "@/shared/ui/icons";
 import type { ModuleGuard, ModuleRegistration, ModuleTexts, ModuleTextsLoader } from "@/shared/modules/types";
 import { personalGuard, platformWhatsAppPermissions, whatsappPermissions } from "./access";
-import { whatsappAssistantRoutes } from "./assistant/routes";
+import { whatsappAgentProposalActions, whatsappAssistantGuard, whatsappAssistantRoutes } from "./assistant/routes";
 import { botRoutes } from "./bot/routes";
 import { broadcastsRoutes } from "./broadcasts/routes";
 import { chatsRoutes } from "./chats/routes";
@@ -41,8 +41,8 @@ const PlatformSettingsPart = lazy(() => import("./settings/components/PlatformWh
 // Cada área aporta su parte del namespace `whatsapp` y sus enums: así nadie pisa el archivo de otra. Llegan al pedirlos
 // (KAN-91): el glob sin `eager` deja cada JSON fuera de la carga pública.
 const localeFiles = import.meta.glob<ModuleTexts>(["./locales/*/*.json", "./locales/*/enums/*.json"], { import: "default" });
-const areas = ["numbers", "chats", "contacts", "broadcasts", "bot", "teams", "templates", "personal", "phones", "settings", "assistant"] as const;
-const enumAreas = areas.filter((area) => area !== "settings" && area !== "assistant");
+const areas = ["numbers", "chats", "contacts", "broadcasts", "bot", "teams", "templates", "personal", "phones", "settings", "assistant", "topics"] as const;
+const enumAreas = areas.filter((area) => area !== "settings" && area !== "assistant" && area !== "topics");
 
 function readLocale(file: string): Promise<ModuleTexts> {
   const load = localeFiles[file];
@@ -62,8 +62,20 @@ const enums = (language: string): ModuleTextsLoader => async () =>
 export const whatsappRegistration: ModuleRegistration = {
   id: "whatsapp",
   nameKey: "whatsapp:title",
-  resources: { es: { whatsapp: texts("es"), enums: enums("es") }, en: { whatsapp: texts("en"), enums: enums("en") } },
+  resources: {
+    es: { whatsapp: texts("es"), enums: enums("es"), notifications: () => readLocale("./locales/es/notifications.json") },
+    en: { whatsapp: texts("en"), enums: enums("en"), notifications: () => readLocale("./locales/en/notifications.json") },
+  },
   permissions: { organization: whatsappPermissions, platform: platformWhatsAppPermissions },
+  assistantActions: whatsappAgentProposalActions,
+  notifications: [{
+    kind: "assistantUnanswered", guard: whatsappAssistantGuard,
+    describe: ({ params }, t) => {
+      const count = Number(params.count);
+      return { tone: "waiting", text: Number.isSafeInteger(count) && count > 0
+        ? t("notifications:whatsapp.unanswered", { count }) : t("notifications:whatsapp.unansweredGeneric") };
+    },
+  }],
   account: { guard: personalGuard, Content: AccountChatsSection },
   // El orden es el del menú: el panel WhatsApp (Chats, Contactos y Difusiones) y Administración › WhatsApp (Números, Bot,
   // Equipos, Plantillas y Configuración); en Plataforma, Consultas y su Administración; en el perfil personal, Mensajes.

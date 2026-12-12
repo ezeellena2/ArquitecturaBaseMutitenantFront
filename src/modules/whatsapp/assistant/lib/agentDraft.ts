@@ -23,6 +23,7 @@ export interface AgentDraft {
 }
 
 export const agentInboxes = ["customers", "internal"] as const satisfies readonly AgentInbox[];
+export const initialIdleMinutes = 30;
 export const actionKinds = ["OfferForm", "ExactReply", "AnswerFromKnowledge", "AskButtons", "Handoff", "Ignore"] as const satisfies readonly AgentActionKind[];
 export const blankProfile: AgentProfile = {
   name: "", presentation: "", tone: "", scope: "", boundaries: "", unknownResponse: "", handoffMessage: "",

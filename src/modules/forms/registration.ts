@@ -1,9 +1,10 @@
-import { BookOpen, IdCard } from "lucide-react";
+import { BookOpen, FileQuestion, IdCard } from "lucide-react";
 import { lazy } from "react";
 import type { MeResponse } from "@/shared/api/types";
 import type { AssistantActionAdapter } from "@/shared/assistant-actions";
 import type { ModuleGuard, ModuleNavigationPanel, ModuleNotificationKind, ModuleRegistration, ModuleUserDetailTab } from "@/shared/modules/types";
 import { CatalogsIcon, FormsIcon } from "./components/icons";
+import { MissingFormsBadge } from "./components/MissingFormsBadge";
 import { proposedVoidTarget, recordVoidAction } from "./lib/recordVoidProposal";
 import { platformTemplatePermission, platformTemplateRoutes } from "./platformTemplateRegistration";
 
@@ -28,6 +29,7 @@ export const formsPermissions = [
   "formpersondata.manage",
   "formrules.manage",
   "formapprovals.decide",
+  "formsuggestions.manage",
 ] as const;
 export type FormsPermission = (typeof formsPermissions)[number];
 
@@ -47,6 +49,10 @@ export function canCreateFormRecords(me: Pick<MeResponse, "effectivePermissions"
 
 export function canManageFormRules(me: Pick<MeResponse, "effectivePermissions">): boolean {
   return me.effectivePermissions.organization.includes("formrules.manage");
+}
+
+export function canManageFormSuggestions(me: Pick<MeResponse, "effectivePermissions">): boolean {
+  return me.effectivePermissions.organization.includes("formsuggestions.manage");
 }
 
 export function canDecideFormApprovals(me: Pick<MeResponse, "effectivePermissions">): boolean {
@@ -91,10 +97,13 @@ export const formRecordFullPath = (id: string, recordId: string) =>
 /** El tablero de respuestas de un formulario publicado (E15). */
 export const formDashboardPath = (id: string) => `${formsPath}/${encodeURIComponent(id)}/tablero`;
 export const formRulesPath = (id: string) => `${formsPath}/${encodeURIComponent(id)}/reglas`;
+export const formSuggestionsPath = (id: string) => `${formsPath}/${encodeURIComponent(id)}/sugerencias`;
 export const formPdfDesignPath = (id: string) => `${formsPath}/${encodeURIComponent(id)}/pdf`;
 /** El listado de catálogos y adonde vuelve su editor. */
 export const catalogsPath = "/org/formularios/catalogos";
 export const templateLibraryPath = `${formsPath}/biblioteca`;
+const missingFormsPath = `${formsPath}/faltan`;
+export const dismissMissingFormAction = "missingforms.dismiss@1";
 export const templateLibraryDetailPath = (id: string) => `${templateLibraryPath}/${encodeURIComponent(id)}`;
 /** «Datos de las personas» (E16), en Administración. */
 export const personDataPath = "/org/datos-de-las-personas";
@@ -105,11 +114,13 @@ const LoadResponsePage = lazy(() => import("./pages/LoadResponsePage").then((mod
 const FormRecordFullPage = lazy(() => import("./pages/RecordFullPage").then((module) => ({ default: module.RecordFullPage })));
 const FormDashboardPage = lazy(() => import("./pages/FormRecordsPage").then((module) => ({ default: module.FormDashboardPage })));
 const FormRulesPage = lazy(() => import("./pages/FormRulesPage").then((module) => ({ default: module.FormRulesPage })));
+const FormSuggestionsPage = lazy(() => import("./pages/FormSuggestionsPage").then((module) => ({ default: module.FormSuggestionsPage })));
 const PdfDesignPage = lazy(() => import("./pages/PdfDesignPage").then((module) => ({ default: module.PdfDesignPage })));
 const CatalogsPage = lazy(() => import("./pages/CatalogsPage").then((module) => ({ default: module.CatalogsPage })));
 const CatalogEditorPage = lazy(() => import("./pages/CatalogEditorPage").then((module) => ({ default: module.CatalogEditorPage })));
 const TemplateLibraryPage = lazy(() => import("./pages/TemplateLibraryPage").then((module) => ({ default: module.TemplateLibraryPage })));
 const TemplatePage = lazy(() => import("./pages/TemplatePage").then((module) => ({ default: module.TemplatePage })));
+const MissingFormsPage = lazy(() => import("./pages/MissingFormsPage").then((module) => ({ default: module.MissingFormsPage })));
 const PersonDataPage = lazy(() => import("./pages/PersonDataPage").then((module) => ({ default: module.PersonDataPage })));
 const OrganizationFormSettingsPage = lazy(() => import("./settings/OrganizationFormSettingsPage").then((module) => ({ default: module.OrganizationFormSettingsPage })));
 const PlatformFormSettingsPage = lazy(() => import("./settings/PlatformFormSettingsPage").then((module) => ({ default: module.PlatformFormSettingsPage })));
@@ -126,6 +137,11 @@ const readAnyFormRecords = businessFormsGuard((me) => canReadFormRecords(me) || 
 const readRecordsOrApprovals = businessFormsGuard((me) =>
   canReadFormRecords(me) || canCreateFormRecords(me) || canDecideFormApprovals(me));
 const readCatalogs = formsGuard("formcatalogs.read");
+const manageForms = formsGuard("forms.manage");
+const manageMissingForms: ModuleGuard = (me) => {
+  const access = manageForms(me);
+  return access === "allowed" && !me.features.includes("assistant") ? "unavailable" : access;
+};
 const catalogPath = (id: string) => `${catalogsPath}/${encodeURIComponent(id)}`;
 /** La ficha de una persona, en Usuarios, donde está la pestaña «Datos»; sin destino, la lista. */
 const memberPath = (target: { readonly id: string } | null | undefined) =>
@@ -150,6 +166,7 @@ export const formsUserDetailTabs: readonly ModuleUserDetailTab[] = [
  * tamaño máximo de un archivo, en Configuración de Formularios (E18).
  */
 export const formsAssistantActions: readonly AssistantActionAdapter[] = [
+  { action: dismissMissingFormAction, href: () => missingFormsPath },
   {
     action: "catalogoptions.edit@1",
     href: (proposal) => (proposal.target ? catalogPath(proposal.target.id) : catalogsPath),
@@ -247,12 +264,14 @@ export const formsRegistration: ModuleRegistration = {
     es: {
       forms: () => import("./locales/es/forms.json").then((texts) => texts.default),
       formsLibrary: () => import("./locales/es/formsLibrary.json").then((texts) => texts.default),
+      formsTopics: () => import("./locales/es/formsTopics.json").then((texts) => texts.default),
       enums: () => import("./locales/es/enums.json").then((texts) => texts.default),
       notifications: () => import("./locales/es/notifications.json").then((texts) => texts.default),
     },
     en: {
       forms: () => import("./locales/en/forms.json").then((texts) => texts.default),
       formsLibrary: () => import("./locales/en/formsLibrary.json").then((texts) => texts.default),
+      formsTopics: () => import("./locales/en/formsTopics.json").then((texts) => texts.default),
       enums: () => import("./locales/en/enums.json").then((texts) => texts.default),
       notifications: () => import("./locales/en/notifications.json").then((texts) => texts.default),
     },
@@ -285,6 +304,7 @@ export const formsRegistration: ModuleRegistration = {
     { access: "business", path: `${formsPath}/:id/respuestas/:recordId/completa`, guard: readAnyFormRecords, Page: FormRecordFullPage },
     { access: "business", path: `${formsPath}/:id/tablero`, guard: readFormRecords, Page: FormDashboardPage },
     { access: "business", path: `${formsPath}/:id/reglas`, guard: formsGuard("formrules.manage"), Page: FormRulesPage },
+    { access: "business", path: `${formsPath}/:id/sugerencias`, guard: formsGuard("formsuggestions.manage"), Page: FormSuggestionsPage },
     { access: "business", path: `${formsPath}/:id/pdf`, guard: formsGuard("formrules.manage"), Page: PdfDesignPage },
     {
       access: "business",
@@ -303,6 +323,8 @@ export const formsRegistration: ModuleRegistration = {
       navigation: { placement: "panel", panel: formsPanel, panelGroup: "catalogs", labelKey: "forms:nav.templateLibrary", icon: BookOpen },
     },
     { access: "business", path: `${templateLibraryPath}/:id`, guard: formsGuard("forms.manage"), Page: TemplatePage },
+    { access: "business", path: missingFormsPath, guard: manageMissingForms, Page: MissingFormsPage,
+      navigation: { placement: "panel", panel: formsPanel, panelGroup: "catalogs", labelKey: "formsTopics:title", icon: FileQuestion, Badge: MissingFormsBadge } },
     {
       access: "business",
       path: organizationFormSettingsPath,

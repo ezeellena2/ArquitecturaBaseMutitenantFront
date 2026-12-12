@@ -153,7 +153,8 @@
       "records": "Responses",
       "dashboard": "Dashboard",
       "design": "Design",
-      "rules": "Rules"
+      "rules": "Rules",
+      "suggestions": "Suggestions"
     },
     "deactivation": {
       "details": "Who deactivated it, when and what happens on WhatsApp",
@@ -162,6 +163,9 @@
       "subtitlePhone": "{{name}} · version {{n}}",
       "by": "Deactivated by {{name}} on {{at}}.",
       "whatsApp": "On WhatsApp",
+      "assistantStopped": "It no longer offers the form.",
+      "suggestionsStopped_one": "{{n}} suggestion for this form is paused until the form is reactivated.",
+      "suggestionsStopped_other": "{{n}} suggestions for this form are paused until the form is reactivated.",
       "pending_one": "They're deprecated when the open send expires.",
       "pending_other": "They're deprecated when the {{n}} open sends expire.",
       "lastExpires_one": "It expires on {{date}} at {{time}}.",
@@ -451,10 +455,52 @@
     },
     "loadError": "We couldn't load the dashboard."
   },
+  "suggestions": {
+    "title": "What to suggest next",
+    "help": "Choose which forms WhatsApp can offer after a response and what data it can use to fill them in.",
+    "save": "Save suggestions",
+    "saved": "We saved the suggestions.",
+    "add": "Add suggestion",
+    "edit": "Edit suggestion {{n}}",
+    "remove": "Remove suggestion {{n}}",
+    "empty": "You haven't added any suggestions yet.",
+    "unnamed": "New suggestion",
+    "limit": "You can add up to {{n}} suggestions.",
+    "noHistory": "There are no revisions yet.",
+    "historyTitle": "Suggestion history",
+    "destination": "Form to suggest",
+    "mode": "How to offer it",
+    "incomplete": "Choose the form and complete the question mappings.",
+    "destinationState": {
+      "Deactivated": "This form is inactive. The suggestion returns when you reactivate it.",
+      "AppOnly": "This form can only be filled out in the app. The suggestion returns when WhatsApp is enabled for it.",
+      "Unavailable": "This form is no longer available. Choose another one."
+    },
+    "modes": {
+      "Assistant": { "label": "AI decides", "help": "Offers it when it fits what the person is doing." },
+      "Always": { "label": "Always ask", "help": "Offers it after this form is completed if the conditions are met." }
+    },
+    "mappings": "Data to prefill",
+    "addMapping": "Add mapping",
+    "removeMapping": "Remove mapping {{n}}",
+    "mappingLimit": "You can add up to {{n}} mappings.",
+    "fromQuestion": "Question in this form",
+    "toQuestion": "Question in the other form",
+    "incompatible": "This data has a different type or is no longer available.",
+    "mappingSummary": "From {{source}} to {{target}}"
+  },
   "rules": {
     "title": "Rules",
     "help": "Rules are saved separately from the form design and apply without publishing it again.",
     "add": "Add rule",
+    "proposal": {
+      "title": "Draft from a description",
+      "text": "What should happen",
+      "help": "AI drafts a regular rule for you to review before saving. The saved rule runs without AI. Drafting counts toward your daily quota and monthly AI limit.",
+      "make": "Draft",
+      "monthly": "You've reached the monthly AI limit. Draft the rule manually.",
+      "daily": "You've used your {{queries}} requests for today in {{organization}}. They reset on {{date}} at {{time}}, {{organization}} time."
+    },
     "edit": "Edit rule {{n}}",
     "remove": "Remove rule {{n}}",
     "name": "Rule {{n}}",
@@ -725,7 +771,10 @@
       "prefix": "Numbering prefix",
       "prefixHelpNew": "If you leave it blank, we'll suggest a free one from the name. It locks once the first version is published.",
       "prefixHelpLocked": "It doesn't change after publishing the first version.",
-      "audience": "Who it's for"
+      "audience": "Who it's for",
+      "offerWhen": "When the assistant offers it",
+      "offerWhenHelp": "The assistant offers it when the message matches this description. Leave it blank to stop offering it. Changes don't require publishing again.",
+      "offerAppOnly": "This form can only be filled out in the app."
     },
     "discardDialog": {
       "title": "Discard changes?",
@@ -1135,6 +1184,12 @@
       "kept": "Is kept",
       "chat": "Chat",
       "chatStops": "It is no longer sent",
+      "assistant": "The assistant",
+      "assistantHelp": "It offers the form again when the form is reactivated.",
+      "assistantStops": "It no longer offers the form",
+      "suggestionsHelp": "Suggestions from other forms return when this form is reactivated.",
+      "suggestionsStop_one": "{{n}} suggestion for this form",
+      "suggestionsStop_other": "{{n}} suggestions for this form",
       "records": "Responses",
       "recordsWithFiles": "{{n}}, with their photos and documents",
       "recordsWithWorkflow": "{{n}}, with their PDFs and approvals",

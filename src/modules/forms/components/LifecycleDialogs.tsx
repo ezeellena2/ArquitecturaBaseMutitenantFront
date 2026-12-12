@@ -26,6 +26,7 @@ import {
 } from "../api/forms";
 import type { FormLifecycleResponse, FormSummaryResponse } from "../api/types";
 import { removeDisabledReason } from "../lib/formLifecycle";
+import { formAssistantLifecycleItems } from "./FormAssistantLifecycle";
 
 /** El formulario sobre el que se abre un diálogo del ciclo de vida: una fila de la lista o la ficha del editor. */
 export type LifecycleFormTarget = Pick<FormSummaryResponse, "id" | "name" | "prefix"> & {
@@ -151,25 +152,20 @@ function useLifecycleRead(formId: string) {
   return useQuery(formLifecycleQuery(formId));
 }
 
-interface LifecycleLine {
-  readonly key: string;
-  readonly label: string;
-  readonly value: string;
-}
-
 /**
  * «Deja de pasar» y «Se conserva» (213), cada una una lista de líneas a la que las etapas siguientes suman las suyas, y lo
  * que pasa en WhatsApp, con y sin envíos abiertos (FRM-Dar-De-Baja). Sin `formrecords.read` no hay línea de respuestas.
  */
 function deactivationSummary(lifecycle: FormLifecycleResponse, t: TFunction, format: FormatState) {
-  const stops: LifecycleLine[] = [];
+  const stops: DetailGridItem[] = [];
   if (!lifecycle.appOnly) stops.push(
     { key: "chat", label: t("forms:lifecycle.deactivate.chat"), value: t("forms:lifecycle.deactivate.chatStops") },
   );
   if (lifecycle.loadsInApp || lifecycle.appOnly) stops.push(
     { key: "app", label: t("forms:records.channels.App"), value: t("forms:lifecycle.deactivate.appStops") },
   );
-  const kept: LifecycleLine[] = [];
+  stops.push(...formAssistantLifecycleItems(lifecycle, t, format, true));
+  const kept: DetailGridItem[] = [];
   if (lifecycle.recordCount != null) {
     const n = format.formatInteger(lifecycle.recordCount);
     const extras = lifecycle.hasWorkflow
@@ -198,14 +194,13 @@ function deactivationSummary(lifecycle: FormLifecycleResponse, t: TFunction, for
 }
 
 /** Un grupo del diálogo de la baja: su rótulo y sus líneas, con la pieza de etiqueta y valor (291). */
-function LifecycleGroup({ title, lines }: { readonly title: string; readonly lines: readonly LifecycleLine[] }) {
+function LifecycleGroup({ title, lines }: { readonly title: string; readonly lines: readonly DetailGridItem[] }) {
   const headingId = useId();
   if (lines.length === 0) return null;
-  const items: DetailGridItem[] = lines.map((line) => ({ key: line.key, label: line.label, value: line.value }));
   return (
     <section aria-labelledby={headingId} className="flex min-w-0 flex-col gap-1.5">
       <h3 id={headingId} className="text-[0.78125rem] font-semibold text-[var(--t2)]">{title}</h3>
-      <DetailGrid items={items} />
+      <DetailGrid items={lines} />
     </section>
   );
 }

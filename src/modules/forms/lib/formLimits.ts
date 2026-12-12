@@ -13,6 +13,7 @@ export const formLimits = {
   name: update.name.maxLength,
   prefix: update.prefix.maxLength,
   submitLabel: update.submitLabel.maxLength,
+  offerWhen: update.offerWhen.maxLength,
   sectionTitle: sectionTitle.text.maxLength,
   questionLabel: question.label.maxLength,
   questionHelp: question.help.maxLength,

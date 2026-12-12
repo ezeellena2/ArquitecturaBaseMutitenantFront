@@ -102,6 +102,15 @@ beforeEach(() => {
 });
 
 describe("Dar de baja (FRM-Dar-De-Baja, 213)", () => {
+  it("explica solo las ofertas y sugerencias que se detienen cuando forman parte del formulario", async () => {
+    server.use(http.get("/api/organization/forms/f-visita/lifecycle", () => HttpResponse.json(lifecycle({ assistantOffers: true, incomingSuggestions: 2 }))));
+    const { user } = mountForms(formDesigner, listPath);
+    await openFromMenu(user, "Visita a cliente", "Dar de baja");
+    const stops = await screen.findByRole("region", { name: "Deja de pasar" });
+    expect(within(stops).getByText("No lo ofrece más")).toBeVisible();
+    expect(within(stops).getByText("2 hacia este formulario")).toBeVisible();
+  });
+
   it("mantiene las aprobaciones pendientes y los PDF al dar de baja la carga en App", async () => {
     const workflow = { hasWorkflow: true, pendingApprovals: 3 };
     server.use(http.get("/api/organization/forms/f-visita/lifecycle", () =>

@@ -19,6 +19,7 @@ export function FormConflictDialog({
   open,
   fresh,
   yours,
+  showOfferWhen,
   onOpenChange,
   onUseSaved,
   onKeepMine,
@@ -26,6 +27,7 @@ export function FormConflictDialog({
   open: boolean;
   fresh: FormDetailResponse | null;
   yours: FormDraftState;
+  showOfferWhen?: boolean;
   onOpenChange: (open: boolean) => void;
   onUseSaved: () => void;
   onKeepMine: () => void;
@@ -41,7 +43,7 @@ export function FormConflictDialog({
     formatBoolean: format.formatBoolean,
     formatInteger: format.formatInteger,
     formatEnum: format.formatEnum,
-  });
+  }, showOfferWhen);
 
   const dateText = format.formatDateTime(fresh.modifiedAtUtc);
   const description = fresh.modifiedBy

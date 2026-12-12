@@ -1,4 +1,4 @@
-import type { FormRule, FormRuleAction, FormRuleQuestion, FormRulesResponse } from "../api/types";
+import type { FormRule, FormRuleAction, FormRuleCondition, FormRuleQuestion, FormRulesResponse } from "../api/types";
 import { locationPresenceOperators } from "./recordFilters";
 import { isFileQuestion } from "./values";
 
@@ -90,6 +90,23 @@ export function unavailableSuggestionOptions(data: Pick<FormRulesResponse, "sugg
   return unavailable;
 }
 
+export function prepareRuleConditions(conditions: readonly FormRuleCondition[], questions: ReadonlyMap<string, FormRuleQuestion>,
+  unavailableOptions?: ReadonlyMap<string, ReadonlySet<string>>) {
+  const invalid: number[] = [];
+  const prepared = conditions.map((condition, index) => {
+    const question = questions.get(condition.fieldId);
+    // El contrato también ofrece "in" para Sí/No, incluso con los dos valores.
+    const storedBooleanChoice = question?.type === "YesNo" && condition.operator === "in";
+    const presence = locationPresenceOperators.some((operator) => operator === condition.operator);
+    const values = presence ? [] : condition.values.map((value) => value.trim()).filter(Boolean);
+    const unavailable = unavailableOptions?.get(condition.fieldId);
+    if (!question || (!storedBooleanChoice && !conditionOperatorsForRule(question).includes(condition.operator)) ||
+      (!presence && (values.length === 0 || values.some((value) => unavailable?.has(value))))) invalid.push(index);
+    return { ...condition, values };
+  });
+  return { conditions: prepared, invalid };
+}
+
 export function prepareRules(rules: readonly FormRule[], questions: readonly FormRuleQuestion[],
   unavailableOptions?: ReadonlyMap<string, ReadonlySet<string>>) {
   const issues: RuleIssue[] = [];
@@ -105,19 +122,8 @@ export function prepareRules(rules: readonly FormRule[], questions: readonly For
     });
   }
   const prepared = rules.map((rule, ruleIndex): FormRule => {
-    const conditions = rule.conditions.map((condition, index) => {
-      const question = questionMap.get(condition.fieldId);
-      // El contrato también ofrece "in" para Sí/No, incluso con los dos valores.
-      const storedBooleanChoice = question?.type === "YesNo" && condition.operator === "in";
-      const presence = locationPresenceOperators.some((operator) => operator === condition.operator);
-      const values = presence ? [] : condition.values.map((value) => value.trim()).filter(Boolean);
-      const unavailable = unavailableOptions?.get(condition.fieldId);
-      if (!question || (!storedBooleanChoice && !conditionOperatorsForRule(question).includes(condition.operator)) ||
-        (!presence && (values.length === 0 || values.some((value) => unavailable?.has(value))))) {
-        issues.push({ rule: ruleIndex, condition: index, code: "invalidCondition" });
-      }
-      return { ...condition, values };
-    });
+    const { conditions, invalid } = prepareRuleConditions(rule.conditions, questionMap, unavailableOptions);
+    for (const condition of invalid) issues.push({ rule: ruleIndex, condition, code: "invalidCondition" });
     if (rule.actions.length === 0) issues.push({ rule: ruleIndex, code: "actionRequired" });
     const actions = rule.actions.map((action, index): FormRuleAction => {
       const report = (code: string) => issues.push({ rule: ruleIndex, action: index, code });

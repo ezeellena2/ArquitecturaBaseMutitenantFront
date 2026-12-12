@@ -5,13 +5,12 @@ import { NumberField } from "@/shared/ui/fields/NumberField";
 import { Picker } from "@/shared/ui/Picker";
 import { Section, SectionFields } from "@/shared/ui/Section";
 import type { WhatsAppAttention } from "../api/agent";
-import type { AgentInbox } from "../lib/agentDraft";
+import { initialIdleMinutes, type AgentInbox } from "../lib/agentDraft";
 import { AgentInboxPicker } from "./AgentInboxPicker";
 
 const modes = [{ value: "Assistant", label: "assistant.attention.assistant" }, { value: "Person", label: "assistant.attention.person" }] as const;
 const rules = [{ value: "Idle", label: "assistant.attention.idle" }, { value: "Resolved", label: "assistant.attention.resolved" },
   { value: "Never", label: "assistant.attention.never" }] as const;
-const initialIdleMinutes = 30;
 
 export function AgentAttentionFields({ attention, onChange }: { attention: WhatsAppAttention; onChange: (value: WhatsAppAttention) => void }) {
   const { t } = useTranslation("whatsapp");

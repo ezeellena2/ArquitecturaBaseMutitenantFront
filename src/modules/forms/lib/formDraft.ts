@@ -92,6 +92,7 @@ export interface FormDraftState {
   readonly prefix: string;
   readonly audience: FormAudience;
   readonly appOnly?: boolean;
+  readonly offerWhen?: string;
   readonly submitLabel: string;
   readonly items: readonly FormEditorItem[];
 }
@@ -241,7 +242,7 @@ function titleFromResponse(title: FormSectionTitleResponse): FormTitleDraft {
  * Combina `questions` y `titles` según `title.start`, la posición entre preguntas principales. Las preguntas de un bloque
  * siguen a su encabezado y no ocupan otra posición para un título.
  */
-export function draftFromFormDetail(detail: Pick<FormDetailResponse, "name" | "prefix" | "audience" | "submitLabel" | "appOnly" | "questions" | "titles">): FormDraftState {
+export function draftFromFormDetail(detail: Pick<FormDetailResponse, "name" | "prefix" | "audience" | "submitLabel" | "appOnly" | "offerWhen" | "questions" | "titles">): FormDraftState {
   const byStart = new Map<number, FormSectionTitleResponse[]>();
   const topLevelCount = detail.questions.filter((question) => !question.rowsOf).length;
   for (const title of detail.titles) {
@@ -270,6 +271,7 @@ export function draftFromFormDetail(detail: Pick<FormDetailResponse, "name" | "p
     prefix: detail.prefix,
     audience: detail.audience,
     ...(detail.appOnly !== undefined ? { appOnly: detail.appOnly } : {}),
+    ...(detail.offerWhen != null ? { offerWhen: detail.offerWhen } : {}),
     submitLabel: detail.submitLabel,
     items,
   };
@@ -363,7 +365,7 @@ export function toQuestionInput(question: FormQuestionDraft, format?: FormatStat
  * El `PUT` del borrador. Sin `format`, como se compara con la lectura (lo sucio, el corte de red); con él, como viaja: un filtro
  * fijo guardado, como lo escribe la persona (`writtenRecipientFilterValue`).
  */
-export function toUpdateDraftRequest(draft: FormDraftState, version: number, lockedPrefix?: string, format?: FormatState): UpdateFormDraftRequest {
+export function toUpdateDraftRequest(draft: FormDraftState, version: number, lockedPrefix?: string, format?: FormatState, savedOfferWhen?: string | null): UpdateFormDraftRequest {
   const { questions, titles } = splitEditorItems(draft.items);
   const questionInputs = withQuestionLogicInputs(questions, questions.map((question) => toQuestionInput(question, format)));
   const titleInputs: FormSectionTitleInput[] = titles.map((title) => ({
@@ -376,6 +378,7 @@ export function toUpdateDraftRequest(draft: FormDraftState, version: number, loc
     prefix: lockedPrefix ?? draft.prefix.trim(),
     audience: draft.audience,
     ...(draft.appOnly !== undefined ? { appOnly: draft.appOnly } : {}),
+    ...(draft.offerWhen !== undefined && draft.offerWhen.trim() !== (savedOfferWhen ?? "") ? { offerWhen: draft.offerWhen.trim() } : {}),
     submitLabel: draft.submitLabel.trim(),
     questions: questionInputs,
     titles: titleInputs,
@@ -456,6 +459,7 @@ export function matchesSavedContentIgnoringIds(sent: UpdateFormDraftRequest, fre
     || (sent.prefix ?? "").trim() !== fresh.prefix.trim()
     || sent.audience !== fresh.audience
     || (sent.appOnly !== undefined && sent.appOnly !== Boolean(fresh.appOnly))
+    || (sent.offerWhen != null && sent.offerWhen !== (fresh.offerWhen ?? ""))
     || (sent.submitLabel ?? "").trim() !== fresh.submitLabel.trim()
     || sentQuestions.length !== fresh.questions.length
     || sentTitles.length !== fresh.titles.length
@@ -482,7 +486,7 @@ export function matchesSavedContentIgnoringIds(sent: UpdateFormDraftRequest, fre
 /** Determina si el borrador actual difiere de lo guardado (incluyendo reordenamientos o cambios de identidad). */
 export function isDraftDirty(draft: FormDraftState, saved: FormDetailResponse): boolean {
   if (draft.items.some((item) => item.itemKind === "question" && hasInvalidCalculationDecimals(item.question))) return true;
-  const candidate = toUpdateDraftRequest(draft, saved.version, saved.prefixLocked ? saved.prefix : undefined);
+  const candidate = toUpdateDraftRequest(draft, saved.version, saved.prefixLocked ? saved.prefix : undefined, undefined, saved.offerWhen);
   if (!matchesSavedContentIgnoringIds(candidate, saved)) return true;
   const sentQuestions = candidate.questions ?? [];
   const sentTitles = candidate.titles ?? [];
@@ -552,11 +556,13 @@ export function applyDraftUpdated(
     };
   });
 
+  const offerWhen = sent.offerWhen ?? saved.offerWhen;
   const normalizedDraft: FormDraftState = {
     name: sent.name ?? draft.name.trim(),
     prefix: sent.prefix ?? draft.prefix.trim(),
     audience: sent.audience ?? draft.audience,
     ...((sent.appOnly !== undefined || updated.appOnly !== undefined) ? { appOnly: updated.appOnly ?? false } : {}),
+    ...(offerWhen ? { offerWhen } : {}),
     submitLabel: sent.submitLabel ?? draft.submitLabel.trim(),
     items: nextItems,
   };
@@ -567,6 +573,7 @@ export function applyDraftUpdated(
     prefix: normalizedDraft.prefix,
     audience: normalizedDraft.audience,
     appOnly: normalizedDraft.appOnly ?? saved.appOnly,
+    ...(offerWhen !== undefined ? { offerWhen: offerWhen || null } : {}),
     whatsAppConnected: updated.whatsAppConnected ?? saved.whatsAppConnected,
     submitLabel: normalizedDraft.submitLabel,
     questions: updated.questions,

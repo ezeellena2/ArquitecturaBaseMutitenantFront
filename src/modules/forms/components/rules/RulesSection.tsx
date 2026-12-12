@@ -8,6 +8,7 @@ import { useFormat } from "@/shared/format/useFormat";
 import { useEditForm } from "@/shared/hooks/useEditForm";
 import { useEditPage } from "@/shared/hooks/useEditPage";
 import type { MeResponse } from "@/shared/api/types";
+import { activeOrganization } from "@/tenancy/access";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Button } from "@/shared/ui/button";
 import { FormError } from "@/shared/ui/FormError";
@@ -26,9 +27,10 @@ import type { FormTemplateRule } from "../../api/templates";
 import { fetchFormRuleRevision, fetchFormRuleRevisions, formRulesQueryKey, updateFormRules } from "../../api/workflow";
 import { createFormTabs, formTabPath, type FormTabKey } from "../../lib/formTabs";
 import { pdfEvent, prepareRules, ruleEvents, ruleLimit, unavailableSuggestionOptions } from "../../lib/rules";
-import { canReadFormRecords, canReadForms, formPdfDesignPath, formsPath, formRulesPath } from "../../registration";
+import { canManageFormSuggestions, canReadFormRecords, canReadForms, formPdfDesignPath, formsPath, formRulesPath } from "../../registration";
 import { RuleActions } from "./RuleActions";
 import { RuleConditions } from "./RuleConditions";
+import { RuleProposalButton } from "./RuleProposalButton";
 import { RuleSummary } from "./RuleSummary";
 
 interface RulesProps {
@@ -176,6 +178,9 @@ export function RulesSection({ id, me, data, reload, recordCount }: RulesProps) 
         <Button type="button" variant="outline" disabled={save.isPending}
           disabledReason={rules.length >= ruleLimit ? t("forms:rules.limit", { n: format.formatInteger(ruleLimit) }) : undefined}
           onClick={() => { update([...rules, { event: "Received", conditions: [], actions: [] }]); select(rules.length); }}>{t("forms:rules.add")}</Button>
+        {me.features.includes("assistant") ? <RuleProposalButton id={id} quota={data.conversationQuota} organization={activeOrganization(me)?.name}
+          disabledReason={rules.length >= ruleLimit ? t("forms:rules.limit", { n: format.formatInteger(ruleLimit) }) : undefined}
+          onProposed={(rule) => { update([...rules, rule]); select(rules.length); }} refreshQuota={() => { void reload(); }} /> : null}
         <Button type="button" variant="outline" disabledReason={historyDisabled}
           onClick={() => setParams({ historial: "1" }, { replace: true })}>{t("forms:rules.history")}</Button>
         <Button variant="outline" asChild><Link to={formPdfDesignPath(id)}>{t("forms:pdf.title")}</Link></Button>
@@ -204,7 +209,7 @@ export function RulesSection({ id, me, data, reload, recordCount }: RulesProps) 
   return <>
     <Page title={data.name} backTo={back} actions={saveButton} banner={pageEdit.banner}
       tabs={createFormTabs(t, "rules", changeTab, { rules: list }, { canReadForms: canReadForms(me), canReadRecords: canReadFormRecords(me),
-        canManageRules: true, hasPublishedVersion: data.hasPublishedVersion, recordCount })} />
+        canManageRules: true, canManageSuggestions: canManageFormSuggestions(me), hasPublishedVersion: data.hasPublishedVersion, recordCount })} />
     {pageEdit.leaveDialog}
   </>;
 }

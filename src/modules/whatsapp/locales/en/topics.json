@@ -1,0 +1,10 @@
+{
+  "title": "Unanswered questions",
+  "help": "Questions the assistant's knowledge did not cover, grouped by topic without names or messages.",
+  "empty": "There are no unanswered questions.",
+  "questions": "Questions",
+  "lastQuestion": "Last question",
+  "completeKnowledge": "Complete the knowledge",
+  "summary_one": "{{n}} question",
+  "summary_other": "{{n}} questions"
+}

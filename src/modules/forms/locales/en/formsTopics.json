@@ -1,0 +1,10 @@
+{
+  "title": "Missing forms",
+  "help": "What people tried to submit over WhatsApp without a form they could fill out, grouped by topic without names or messages.",
+  "empty": "No one requested a missing form.",
+  "requests": "Requests",
+  "lastRequest": "Last request",
+  "createForm": "Create form",
+  "summary_one": "{{n}} request",
+  "summary_other": "{{n}} requests"
+}

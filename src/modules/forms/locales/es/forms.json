@@ -153,7 +153,8 @@
       "records": "Respuestas",
       "dashboard": "Tablero",
       "design": "Diseño",
-      "rules": "Reglas"
+      "rules": "Reglas",
+      "suggestions": "Sugerencias"
     },
     "deactivation": {
       "details": "Quién lo dio de baja, cuándo y qué pasa en WhatsApp",
@@ -162,6 +163,9 @@
       "subtitlePhone": "{{name}} · versión {{n}}",
       "by": "Lo dio de baja {{name}} el {{at}}.",
       "whatsApp": "En WhatsApp",
+      "assistantStopped": "No lo ofrece.",
+      "suggestionsStopped_one": "{{n}} hacia este formulario: no se ofrece; vuelve si se reactiva.",
+      "suggestionsStopped_other": "{{n}} hacia este formulario: no se ofrecen; vuelven si se reactiva.",
       "pending_one": "Se deprecan cuando venza el envío abierto.",
       "pending_other": "Se deprecan cuando venzan los {{n}} envíos abiertos.",
       "lastExpires_one": "Vence el {{date}} a las {{time}}.",
@@ -451,10 +455,52 @@
     },
     "loadError": "No pudimos cargar el tablero."
   },
+  "suggestions": {
+    "title": "Qué sugerir después",
+    "help": "Elegí qué formularios puede ofrecer WhatsApp después de recibir una respuesta, y con qué datos puede empezarlos.",
+    "save": "Guardar sugerencias",
+    "saved": "Guardamos las sugerencias.",
+    "add": "Agregar sugerencia",
+    "edit": "Editar sugerencia {{n}}",
+    "remove": "Quitar sugerencia {{n}}",
+    "empty": "Todavía no agregaste sugerencias.",
+    "unnamed": "Nueva sugerencia",
+    "limit": "Podés agregar hasta {{n}} sugerencias.",
+    "noHistory": "Todavía no hay revisiones.",
+    "historyTitle": "Historial de las sugerencias",
+    "destination": "Formulario a sugerir",
+    "mode": "Cómo se ofrece",
+    "incomplete": "Elegí el formulario y completá las preguntas que querés vincular.",
+    "destinationState": {
+      "Deactivated": "El formulario está dado de baja. La sugerencia vuelve si lo reactivás.",
+      "AppOnly": "El formulario se completa solo en la app. La sugerencia vuelve si se habilita en WhatsApp.",
+      "Unavailable": "Este formulario ya no está disponible. Elegí otro."
+    },
+    "modes": {
+      "Assistant": { "label": "La IA decide", "help": "Lo ofrece si encaja con lo que la persona está haciendo." },
+      "Always": { "label": "Preguntar siempre", "help": "Lo ofrece después de completar este formulario si se cumplen las condiciones." }
+    },
+    "mappings": "Datos para prellenar",
+    "addMapping": "Agregar dato",
+    "removeMapping": "Quitar dato {{n}}",
+    "mappingLimit": "Podés vincular hasta {{n}} datos.",
+    "fromQuestion": "Pregunta de este formulario",
+    "toQuestion": "Pregunta del otro formulario",
+    "incompatible": "El dato es de otro tipo o ya no está disponible.",
+    "mappingSummary": "De {{source}} a {{target}}"
+  },
   "rules": {
     "title": "Reglas",
     "help": "Se guardan aparte del diseño del formulario y se aplican sin volver a publicarlo.",
     "add": "Agregar regla",
+    "proposal": {
+      "title": "Armar desde un texto",
+      "text": "Qué tiene que pasar",
+      "help": "La IA la convierte en una regla normal, que revisás antes de guardar. Después corre sin IA. Cuenta en el tope de IA del mes y en tu cupo del día.",
+      "make": "Armar",
+      "monthly": "Se agotó el tope de IA del mes. Armá la regla a mano.",
+      "daily": "Usaste tus {{queries}} consultas de hoy en {{organization}}. Vuelven el {{date}}, a las {{time}}, hora de {{organization}}."
+    },
     "edit": "Editar la regla {{n}}",
     "remove": "Quitar la regla {{n}}",
     "name": "Regla {{n}}",
@@ -725,7 +771,10 @@
       "prefix": "Prefijo de numeración",
       "prefixHelpNew": "Si lo dejás vacío, sugerimos uno libre con el nombre. Se bloquea al publicar la primera versión.",
       "prefixHelpLocked": "No cambia después de publicar la primera versión.",
-      "audience": "Para quién es"
+      "audience": "Para quién es",
+      "offerWhen": "Cuándo lo ofrece el asistente",
+      "offerWhenHelp": "Lo ofrece cuando el mensaje encaja con esto. Sin este texto, no lo ofrece. Cambiarlo no pide volver a publicar.",
+      "offerAppOnly": "Se completa solo en la app."
     },
     "discardDialog": {
       "title": "¿Descartar los cambios?",
@@ -1135,6 +1184,12 @@
       "kept": "Se conserva",
       "chat": "Chat",
       "chatStops": "No se manda más",
+      "assistant": "El asistente",
+      "assistantHelp": "Vuelve a ofrecerlo si se reactiva el formulario.",
+      "assistantStops": "No lo ofrece más",
+      "suggestionsHelp": "Las de otros formularios hacia este. Vuelven si se reactiva.",
+      "suggestionsStop_one": "{{n}} hacia este formulario",
+      "suggestionsStop_other": "{{n}} hacia este formulario",
       "records": "Respuestas",
       "recordsWithFiles": "{{n}}, con sus fotos y documentos",
       "recordsWithWorkflow": "{{n}}, con sus PDF y aprobaciones",

@@ -15,15 +15,17 @@ import type {
   PagedFormEntries,
   PagedResultOfFormRecordRowResponse,
 } from "../api/types";
-import { formDashboardPath, formRecordsPath, formRulesPath, formsPath } from "../registration";
+import { formDashboardPath, formRecordsPath, formRulesPath, formsPath, formSuggestionsPath } from "../registration";
 
-export type FormTabKey = "records" | "dashboard" | "design" | "rules";
+export type FormTabKey = "records" | "dashboard" | "design" | "rules" | "suggestions";
 
 export interface FormTabsAccess {
   readonly canReadForms?: boolean;
   readonly canReadRecords?: boolean;
   readonly canReadDashboard?: boolean;
   readonly canManageRules?: boolean;
+  readonly canManageSuggestions?: boolean;
+  readonly suggestionsDisabledReason?: string;
   readonly hasPublishedVersion?: boolean;
   readonly recordCount?: number | null;
 }
@@ -33,6 +35,7 @@ export interface FormTabSlots {
   readonly dashboard?: ReactNode;
   readonly design?: ReactNode;
   readonly rules?: ReactNode;
+  readonly suggestions?: ReactNode;
 }
 
 /** Ruta de cada pestaña de un formulario guardado (E15 F2). */
@@ -46,6 +49,8 @@ export function formTabPath(formId: string, tab: FormTabKey): string {
       return `${formsPath}/${encodeURIComponent(formId)}`;
     case "rules":
       return formRulesPath(formId);
+    case "suggestions":
+      return formSuggestionsPath(formId);
   }
 }
 
@@ -164,6 +169,8 @@ export function createFormTabItems(
   }
 
   if (access.canManageRules) items.push({ value: "rules", label: t("forms:form.tabs.rules"), content: slots.rules ?? null });
+  if (access.canManageSuggestions) items.push({ value: "suggestions", label: t("forms:form.tabs.suggestions"), content: slots.suggestions ?? null,
+    disabledReason: access.suggestionsDisabledReason });
 
   return items;
 }
