@@ -562,6 +562,24 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "FormApprovalContinuationResponse": {
+    "items": {
+      "maxItems": 10
+    },
+    "position": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "total": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormApprovalDecisionHttpRequest": {
+    "reason": {
+      "maxLength": 500
+    }
+  },
   "FormCalculation": {
     "tokens": {
       "maxItems": 16384
@@ -919,6 +937,12 @@ export const validationConstraints = {
       "maxItems": 100
     }
   },
+  "FormDashboardStateResponse": {
+    "count": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "FormDetailResponse": {
     "questions": {
       "maxItems": 41
@@ -1070,6 +1094,27 @@ export const validationConstraints = {
   },
   "FormOverviewResponse": {
     "recordCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pending": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormPdfDesign": {
+    "signatures": {
+      "maxItems": 3
+    }
+  },
+  "FormPdfDesignResponse": {
+    "revision": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormPdfDesignUpdateHttpRequest": {
+    "revision": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }
@@ -1248,10 +1293,23 @@ export const validationConstraints = {
         "minimum": -2147483648,
         "maximum": 2147483647
       }
+    },
+    "unresolvedActionCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "FormRecordConditionHttpInput": {
     "values": {
+      "maxItems": 100
+    }
+  },
+  "FormRecordCorrectionResponse": {
+    "versionNumber": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "rows": {
       "maxItems": 100
     }
   },
@@ -1415,6 +1473,17 @@ export const validationConstraints = {
       "maxItems": 100
     }
   },
+  "FormRecordVoidHttpRequest": {
+    "reason": {
+      "maxLength": 500
+    }
+  },
+  "FormRecordWorkflowResponse": {
+    "ruleRevision": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "FormRowsRange": {
     "minRows": {
       "minimum": 0,
@@ -1423,6 +1492,44 @@ export const validationConstraints = {
     "maxRows": {
       "minimum": 1,
       "maximum": 100
+    }
+  },
+  "FormRule": {
+    "conditions": {
+      "maxItems": 10
+    },
+    "actions": {
+      "maxItems": 10
+    }
+  },
+  "FormRuleRevisionResponse": {
+    "revision": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormRuleRevisionUpdatedResponse": {
+    "revision": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormRulesResponse": {
+    "revision": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "rules": {
+      "maxItems": 20
+    }
+  },
+  "FormRulesUpdateHttpRequest": {
+    "revision": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "rules": {
+      "maxItems": 20
     }
   },
   "FormSectionTitleHttpInput": {
@@ -1460,6 +1567,10 @@ export const validationConstraints = {
       "maximum": 2147483647
     },
     "openSends": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pending": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }
@@ -1760,6 +1871,24 @@ export const validationConstraints = {
     }
   },
   "PagedResultOfDirectoryEntryRow": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfFormApprovalItemResponse": {
     "page": {
       "minimum": -2147483648,
       "maximum": 2147483647
@@ -2119,7 +2248,115 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "PagedResultOfFormRecordHistoryResponse": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "PagedResultOfFormRecordRowResponse": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfFormRuleMemberOptionResponse": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfFormRuleQuestionOptionResponse": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfFormRuleRevisionResponse": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfFormRuleRoleOptionResponse": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfFormRuleTemplateOptionResponse": {
     "page": {
       "minimum": -2147483648,
       "maximum": 2147483647
@@ -2281,7 +2518,43 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "PagedResultOfPendingFormApprovalsResponse": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "PagedResultOfPersonalWhatsAppChatMessageResponse": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfPersonalWhatsAppChatResponse": {
     "page": {
       "minimum": -2147483648,
       "maximum": 2147483647
@@ -2709,6 +2982,12 @@ export const validationConstraints = {
       "maximum": 2147483647
     },
     "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PendingFormApprovalsResponse": {
+    "pending": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }
@@ -4294,6 +4573,45 @@ export const schemaEnums = {
     "Friday",
     "Saturday"
   ],
+  "FormActionExecutionState": [
+    "NotApplicable",
+    "Pending",
+    "InProgress",
+    "Done",
+    "Failed",
+    "Uncertain",
+    null
+  ],
+  "FormActionRecipientChannel": [
+    "WhatsApp",
+    "Email"
+  ],
+  "FormActionRecipientKind": [
+    "Member",
+    "Contact",
+    "Address"
+  ],
+  "FormActionRecipientState": [
+    "NotApplicable",
+    "Pending",
+    "InProgress",
+    "Sent",
+    "Delivered",
+    "Read",
+    "Failed",
+    "Unconfirmed"
+  ],
+  "FormApprovalDecision": [
+    "Approve",
+    "Reject",
+    null
+  ],
+  "FormApprovalState": [
+    "Open",
+    "Approved",
+    "Rejected",
+    "Closed"
+  ],
   "FormAudience": [
     "Employees",
     "Customers",
@@ -4377,10 +4695,27 @@ export const schemaEnums = {
     "Week",
     "Month"
   ],
+  "FormEmailRecipientKind": [
+    "Submitter",
+    "Role",
+    "Member",
+    "Address",
+    "Answer"
+  ],
+  "FormExecutionLastRequestKind": [
+    "Retry",
+    "RetryRecipient"
+  ],
   "FormOverviewStatusFilter": [
     "Active",
     "Deactivated",
-    null
+    null,
+    "pendingApproval"
+  ],
+  "FormPdfStyle": [
+    "Classic",
+    "Modern",
+    "Compact"
   ],
   "FormPersonDataStatusFilter": [
     "All",
@@ -4438,7 +4773,8 @@ export const schemaEnums = {
     "Document",
     "Calculation",
     "Rows",
-    "Location"
+    "Location",
+    "Email"
   ],
   "FormRecipientFilterMode": [
     "fixed",
@@ -4457,6 +4793,14 @@ export const schemaEnums = {
     "ThisMonth",
     null
   ],
+  "FormRecordState": [
+    "Received",
+    "PendingApproval",
+    "Approved",
+    "Rejected",
+    "Voided",
+    "Superseded"
+  ],
   "FormRespondentKind": [
     "Member",
     "Contact"
@@ -4467,6 +4811,21 @@ export const schemaEnums = {
     "Deprecated",
     "NeedsAttention"
   ],
+  "FormRuleActionKind": [
+    "RequestApproval",
+    "BuildPdf",
+    "NotifySubmitter",
+    "NotifyRole",
+    "NotifyMember",
+    "SendEmail",
+    "SendCustomerPdf",
+    null
+  ],
+  "FormRuleEvent": [
+    "Received",
+    "Approved",
+    "Rejected"
+  ],
   "FormStatus": [
     "Published",
     "Draft"
@@ -4476,7 +4835,22 @@ export const schemaEnums = {
     "Published",
     "Drafts",
     "Deactivated",
-    null
+    null,
+    "pendingApproval"
+  ],
+  "FormWorkflowActivityKind": [
+    "Action",
+    "Decision",
+    "Correction",
+    "Void"
+  ],
+  "FormWorkflowMoment": [
+    "Received",
+    "Approval",
+    "Approved",
+    "Rejected",
+    "Corrected",
+    "Voided"
   ],
   "HomePublicPageState": [
     "Published",
@@ -4550,6 +4924,15 @@ export const schemaEnums = {
     "Invited",
     "Expired",
     "Inactive"
+  ],
+  "PersonalWhatsAppChatLink": [
+    "Linked",
+    "Unlinked",
+    "NoChat"
+  ],
+  "PersonalWhatsAppOrganizationStatus": [
+    "Active",
+    "Suspended"
   ],
   "PlatformAccountKind": [
     "Person",
@@ -4710,6 +5093,10 @@ export const schemaEnums = {
     "NotSaved",
     "Unrecognized"
   ],
+  "WhatsAppFormRecordAfterKind": [
+    "Corrected",
+    "Voided"
+  ],
   "WhatsAppFormValueType": [
     "ShortText",
     "LongText",
@@ -4789,6 +5176,10 @@ export const schemaEnums = {
   "WhatsAppTemplateGroup": [
     "Consultations",
     "System",
+    null
+  ],
+  "WhatsAppTemplateHeaderFormat": [
+    "Document",
     null
   ],
   "WhatsAppTemplateStatus": [

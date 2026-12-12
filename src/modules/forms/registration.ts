@@ -9,8 +9,8 @@ import { CatalogsIcon, FormsIcon } from "./components/icons";
 export const formsFeature = "forms";
 
 /**
- * Los nueve permisos de la organización del módulo (E12, E14, E15 y E16): «Diseñar formularios» y «Publicar formularios» incluyen
- * «Ver formularios», «Exportar respuestas» incluye «Ver respuestas», y «Administrar catálogos» incluye «Ver catálogos» (decisión 260).
+ * Los permisos de organización del módulo: «Diseñar formularios» y «Publicar formularios» incluyen «Ver formularios»,
+ * «Exportar respuestas» y «Corregir y anular respuestas» incluyen «Ver respuestas», y «Administrar catálogos» incluye «Ver catálogos».
  * «Datos de las personas» (`formpersondata.manage`) no incluye nada: su área no tiene un «Ver» (257 y 260).
  */
 export const formsPermissions = [
@@ -20,9 +20,12 @@ export const formsPermissions = [
   "formrecords.create",
   "formrecords.read",
   "formrecords.export",
+  "formrecords.correct",
   "formcatalogs.read",
   "formcatalogs.manage",
   "formpersondata.manage",
+  "formrules.manage",
+  "formapprovals.decide",
 ] as const;
 export type FormsPermission = (typeof formsPermissions)[number];
 
@@ -30,10 +33,10 @@ export function canReadForms(me: Pick<MeResponse, "effectivePermissions">): bool
   return me.effectivePermissions.organization.includes("forms.read");
 }
 
-/** «Exportar respuestas» incluye «Ver respuestas» (decisión 260). */
+/** Los permisos de exportar o corregir respuestas incluyen el de verlas (decisión 260). */
 export function canReadFormRecords(me: Pick<MeResponse, "effectivePermissions">): boolean {
   const granted = me.effectivePermissions.organization;
-  return granted.includes("formrecords.read") || granted.includes("formrecords.export");
+  return granted.includes("formrecords.read") || granted.includes("formrecords.export") || granted.includes("formrecords.correct");
 }
 
 export function canCreateFormRecords(me: Pick<MeResponse, "effectivePermissions">): boolean {

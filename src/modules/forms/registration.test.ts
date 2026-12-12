@@ -32,9 +32,12 @@ describe("registro de Formularios", () => {
         "formrecords.create",
         "formrecords.read",
         "formrecords.export",
+        "formrecords.correct",
         "formcatalogs.read",
         "formcatalogs.manage",
         "formpersondata.manage",
+        "formrules.manage",
+        "formapprovals.decide",
       ],
       platform: [],
     });
