@@ -68,7 +68,7 @@ export function AssistantSuggestionCard({ scope, conversationId, suggestion, con
   };
 
   return <Dialog open={open} onOpenChange={restore}>
-    <section aria-labelledby={titleId} className="grid gap-3 rounded-[var(--r2)] border border-[var(--borde)] bg-[var(--s2)] p-3">
+    <section aria-labelledby={titleId} className="grid gap-3 rounded-md border border-[var(--borde)] bg-[var(--s2)] p-3">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <div>
         <p id={titleId} className="font-semibold">{t("chats.suggestion.title")}</p>

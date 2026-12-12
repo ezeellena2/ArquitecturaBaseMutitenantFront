@@ -471,9 +471,9 @@ export interface paths {
             };
             requestBody: {
                 content: {
-                    "application/json": components["schemas"]["WhatsAppAttentionResponse"];
-                    "text/json": components["schemas"]["WhatsAppAttentionResponse"];
-                    "application/*+json": components["schemas"]["WhatsAppAttentionResponse"];
+                    "application/json": components["schemas"]["UpdateWhatsAppAttentionHttpRequest"];
+                    "text/json": components["schemas"]["UpdateWhatsAppAttentionHttpRequest"];
+                    "application/*+json": components["schemas"]["UpdateWhatsAppAttentionHttpRequest"];
                 };
             };
             responses: {
@@ -3128,7 +3128,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Conflict; General.ConcurrencyConflict; WhatsApp.Suggestion.AlreadyHandled */
+                /** @description Conflict; General.ConcurrencyConflict; WhatsApp.Suggestion.AlreadyHandled; WhatsApp.Suggestion.ConversationChanged; WhatsApp.Suggestion.VersionChanged */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -5610,7 +5610,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Conflict; General.ConcurrencyConflict; WhatsApp.Suggestion.AlreadyHandled */
+                /** @description Conflict; General.ConcurrencyConflict; WhatsApp.Suggestion.AlreadyHandled; WhatsApp.Suggestion.ConversationChanged; WhatsApp.Suggestion.VersionChanged */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -20850,7 +20850,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Detalle del formulario con su borrador, su versión activa, la última publicación y los permisos de quien consulta. Suma deactivated {byName, atUtc} si está dado de baja, hasRecords y retirement (E17). Revisa los temas que necesitan un formulario. */
+        /** @description Revisa los temas que necesitan un formulario. */
         get: {
             parameters: {
                 query?: {
@@ -20872,7 +20872,9 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
+                        "text/plain": components["schemas"]["PagedResultOfUnansweredTopicResponse"];
                         "application/json": components["schemas"]["PagedResultOfUnansweredTopicResponse"];
+                        "text/json": components["schemas"]["PagedResultOfUnansweredTopicResponse"];
                     };
                 };
                 /** @description Bad Request; Validation.Failed */
@@ -20884,7 +20886,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Unauthorized; Http.Unauthorized */
+                /** @description Unauthorized */
                 401: {
                     headers: {
                         [name: string]: unknown;
@@ -20893,7 +20895,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                /** @description Forbidden */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -20902,7 +20904,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; Http.NotFound */
+                /** @description Not Found */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -20922,7 +20924,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Internal Server Error; General.Unexpected */
+                /** @description Internal Server Error */
                 500: {
                     headers: {
                         [name: string]: unknown;
@@ -20948,7 +20950,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. {all, deactivated}: los activos y los dados de baja que dice el resumen del listado (262, E17). Revisa los temas que necesitan un formulario. */
+        /** @description Revisa los temas que necesitan un formulario. */
         get: {
             parameters: {
                 query?: {
@@ -20966,7 +20968,9 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
+                        "text/plain": components["schemas"]["UnansweredTopicFilterCountsResponse"];
                         "application/json": components["schemas"]["UnansweredTopicFilterCountsResponse"];
+                        "text/json": components["schemas"]["UnansweredTopicFilterCountsResponse"];
                     };
                 };
                 /** @description Bad Request; Validation.Failed */
@@ -20978,7 +20982,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Unauthorized; Http.Unauthorized */
+                /** @description Unauthorized */
                 401: {
                     headers: {
                         [name: string]: unknown;
@@ -20987,7 +20991,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                /** @description Forbidden */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -20996,7 +21000,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; Http.NotFound */
+                /** @description Not Found */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -21016,7 +21020,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Internal Server Error; General.Unexpected */
+                /** @description Internal Server Error */
                 500: {
                     headers: {
                         [name: string]: unknown;
@@ -21044,7 +21048,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Detalle del formulario con su borrador, su versión activa, la última publicación y los permisos de quien consulta. Suma deactivated {byName, atUtc} si está dado de baja, hasRecords y retirement (E17). Revisa los temas que necesitan un formulario. */
+        /** @description Revisa los temas que necesitan un formulario. */
         post: {
             parameters: {
                 query?: never;
@@ -21068,10 +21072,12 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
+                        "text/plain": components["schemas"]["VersionResponse"];
                         "application/json": components["schemas"]["VersionResponse"];
+                        "text/json": components["schemas"]["VersionResponse"];
                     };
                 };
-                /** @description Bad Request; Validation.Failed */
+                /** @description Bad Request; Request.Invalid */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -21080,7 +21086,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Unauthorized; Http.Unauthorized */
+                /** @description Unauthorized */
                 401: {
                     headers: {
                         [name: string]: unknown;
@@ -21089,7 +21095,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                /** @description Forbidden */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -21098,7 +21104,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound; Forms.MissingTopic.NotFound */
+                /** @description Not Found; Forms.MissingTopic.NotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -21127,7 +21133,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Internal Server Error; General.Unexpected */
+                /** @description Internal Server Error */
                 500: {
                     headers: {
                         [name: string]: unknown;
@@ -21153,7 +21159,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Detalle del formulario con su borrador, su versión activa, la última publicación y los permisos de quien consulta. Suma deactivated {byName, atUtc} si está dado de baja, hasRecords y retirement (E17). Revisa los temas que necesitan un formulario. */
+        /** @description Revisa los temas que necesitan un formulario. */
         post: {
             parameters: {
                 query?: never;
@@ -21177,10 +21183,12 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
+                        "text/plain": components["schemas"]["VersionResponse"];
                         "application/json": components["schemas"]["VersionResponse"];
+                        "text/json": components["schemas"]["VersionResponse"];
                     };
                 };
-                /** @description Bad Request; Validation.Failed */
+                /** @description Bad Request; Request.Invalid */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -21189,7 +21197,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Unauthorized; Http.Unauthorized */
+                /** @description Unauthorized */
                 401: {
                     headers: {
                         [name: string]: unknown;
@@ -21198,7 +21206,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                /** @description Forbidden */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -21207,7 +21215,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound; Forms.MissingTopic.NotFound */
+                /** @description Not Found; Forms.MissingTopic.NotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -21236,7 +21244,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Internal Server Error; General.Unexpected */
+                /** @description Internal Server Error */
                 500: {
                     headers: {
                         [name: string]: unknown;
@@ -23775,7 +23783,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Detalle del formulario con su borrador, su versión activa, la última publicación y los permisos de quien consulta. Suma deactivated {byName, atUtc} si está dado de baja, hasRecords y retirement (E17). Propone una regla que la persona puede revisar en el editor, sin guardarla. */
+        /** @description Propone una regla que la persona puede revisar en el editor, sin guardarla. */
         post: {
             parameters: {
                 query?: never;
@@ -23799,10 +23807,12 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
+                        "text/plain": components["schemas"]["FormRuleProposalResponse"];
                         "application/json": components["schemas"]["FormRuleProposalResponse"];
+                        "text/json": components["schemas"]["FormRuleProposalResponse"];
                     };
                 };
-                /** @description Bad Request; Validation.Failed; Forms.Rules.Invalid; Forms.Rules.OptionUnavailable */
+                /** @description Bad Request; Request.Invalid; Forms.Rules.Invalid; Forms.Rules.OptionUnavailable */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -23811,7 +23821,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Unauthorized; Http.Unauthorized */
+                /** @description Unauthorized */
                 401: {
                     headers: {
                         [name: string]: unknown;
@@ -23820,7 +23830,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired; Forms.Rules.RecordsReadRequired */
+                /** @description Forbidden; Forms.Rules.RecordsReadRequired */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -23829,7 +23839,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound; Forms.Definition.NotFound */
+                /** @description Not Found; Forms.Definition.NotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -23849,7 +23859,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Internal Server Error; General.Unexpected */
+                /** @description Internal Server Error */
                 500: {
                     headers: {
                         [name: string]: unknown;
@@ -26960,7 +26970,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Detalle del formulario con su borrador, su versión activa, la última publicación y los permisos de quien consulta. Suma deactivated {byName, atUtc} si está dado de baja, hasRecords y retirement (E17). Configura y consulta las sugerencias entre formularios de la organización. */
+        /** @description Configura y consulta las sugerencias entre formularios de la organización. */
         get: {
             parameters: {
                 query?: never;
@@ -26978,10 +26988,12 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
+                        "text/plain": components["schemas"]["FormSuggestionsResponse"];
                         "application/json": components["schemas"]["FormSuggestionsResponse"];
+                        "text/json": components["schemas"]["FormSuggestionsResponse"];
                     };
                 };
-                /** @description Unauthorized; Http.Unauthorized */
+                /** @description Unauthorized */
                 401: {
                     headers: {
                         [name: string]: unknown;
@@ -26990,7 +27002,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                /** @description Forbidden */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -26999,7 +27011,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound */
+                /** @description Not Found; Forms.Definition.NotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -27019,7 +27031,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Internal Server Error; General.Unexpected */
+                /** @description Internal Server Error */
                 500: {
                     headers: {
                         [name: string]: unknown;
@@ -27030,7 +27042,7 @@ export interface paths {
                 };
             };
         };
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Detalle del formulario con su borrador, su versión activa, la última publicación y los permisos de quien consulta. Suma deactivated {byName, atUtc} si está dado de baja, hasRecords y retirement (E17). Configura y consulta las sugerencias entre formularios de la organización. */
+        /** @description Configura y consulta las sugerencias entre formularios de la organización. */
         put: {
             parameters: {
                 query?: never;
@@ -27054,10 +27066,12 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
+                        "text/plain": components["schemas"]["FormSuggestionsUpdatedResponse"];
                         "application/json": components["schemas"]["FormSuggestionsUpdatedResponse"];
+                        "text/json": components["schemas"]["FormSuggestionsUpdatedResponse"];
                     };
                 };
-                /** @description Bad Request; Validation.Failed; Forms.Suggestions.Invalid */
+                /** @description Bad Request; Request.Invalid; Forms.Suggestions.Invalid */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -27066,7 +27080,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Unauthorized; Http.Unauthorized */
+                /** @description Unauthorized */
                 401: {
                     headers: {
                         [name: string]: unknown;
@@ -27075,7 +27089,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                /** @description Forbidden */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -27084,7 +27098,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound */
+                /** @description Not Found; Forms.Definition.NotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -27113,7 +27127,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Internal Server Error; General.Unexpected */
+                /** @description Internal Server Error */
                 500: {
                     headers: {
                         [name: string]: unknown;
@@ -27138,7 +27152,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Detalle del formulario con su borrador, su versión activa, la última publicación y los permisos de quien consulta. Suma deactivated {byName, atUtc} si está dado de baja, hasRecords y retirement (E17). Configura y consulta las sugerencias entre formularios de la organización. */
+        /** @description Configura y consulta las sugerencias entre formularios de la organización. */
         get: {
             parameters: {
                 query?: {
@@ -27160,7 +27174,9 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
+                        "text/plain": components["schemas"]["PagedResultOfFormSuggestionRevisionResponse"];
                         "application/json": components["schemas"]["PagedResultOfFormSuggestionRevisionResponse"];
+                        "text/json": components["schemas"]["PagedResultOfFormSuggestionRevisionResponse"];
                     };
                 };
                 /** @description Bad Request; Validation.Failed */
@@ -27172,7 +27188,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Unauthorized; Http.Unauthorized */
+                /** @description Unauthorized */
                 401: {
                     headers: {
                         [name: string]: unknown;
@@ -27181,7 +27197,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                /** @description Forbidden */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -27190,7 +27206,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound */
+                /** @description Not Found; Forms.Definition.NotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -27210,7 +27226,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Internal Server Error; General.Unexpected */
+                /** @description Internal Server Error */
                 500: {
                     headers: {
                         [name: string]: unknown;
@@ -27236,7 +27252,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Detalle del formulario con su borrador, su versión activa, la última publicación y los permisos de quien consulta. Suma deactivated {byName, atUtc} si está dado de baja, hasRecords y retirement (E17). Configura y consulta las sugerencias entre formularios de la organización. */
+        /** @description Configura y consulta las sugerencias entre formularios de la organización. */
         get: {
             parameters: {
                 query?: never;
@@ -27255,10 +27271,12 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
+                        "text/plain": components["schemas"]["FormSuggestionsResponse"];
                         "application/json": components["schemas"]["FormSuggestionsResponse"];
+                        "text/json": components["schemas"]["FormSuggestionsResponse"];
                     };
                 };
-                /** @description Unauthorized; Http.Unauthorized */
+                /** @description Unauthorized */
                 401: {
                     headers: {
                         [name: string]: unknown;
@@ -27267,7 +27285,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                /** @description Forbidden */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -27276,7 +27294,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound; Forms.Suggestions.RevisionNotFound */
+                /** @description Not Found; Forms.Definition.NotFound; Forms.Suggestions.RevisionNotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -27296,7 +27314,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Internal Server Error; General.Unexpected */
+                /** @description Internal Server Error */
                 500: {
                     headers: {
                         [name: string]: unknown;
@@ -27322,7 +27340,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Detalle del formulario con su borrador, su versión activa, la última publicación y los permisos de quien consulta. Suma deactivated {byName, atUtc} si está dado de baja, hasRecords y retirement (E17). Configura y consulta las sugerencias entre formularios de la organización. */
+        /** @description Configura y consulta las sugerencias entre formularios de la organización. */
         get: {
             parameters: {
                 query?: {
@@ -27344,7 +27362,9 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
+                        "text/plain": components["schemas"]["PagedResultOfFormSuggestionDestinationResponse"];
                         "application/json": components["schemas"]["PagedResultOfFormSuggestionDestinationResponse"];
+                        "text/json": components["schemas"]["PagedResultOfFormSuggestionDestinationResponse"];
                     };
                 };
                 /** @description Bad Request; Validation.Failed */
@@ -27356,7 +27376,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Unauthorized; Http.Unauthorized */
+                /** @description Unauthorized */
                 401: {
                     headers: {
                         [name: string]: unknown;
@@ -27365,7 +27385,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                /** @description Forbidden */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -27374,7 +27394,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound */
+                /** @description Not Found; Forms.Definition.NotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -27394,7 +27414,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Internal Server Error; General.Unexpected */
+                /** @description Internal Server Error */
                 500: {
                     headers: {
                         [name: string]: unknown;
@@ -27420,7 +27440,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Detalle del formulario con su borrador, su versión activa, la última publicación y los permisos de quien consulta. Suma deactivated {byName, atUtc} si está dado de baja, hasRecords y retirement (E17). Configura y consulta las sugerencias entre formularios de la organización. */
+        /** @description Configura y consulta las sugerencias entre formularios de la organización. */
         get: {
             parameters: {
                 query?: never;
@@ -27439,10 +27459,12 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
+                        "text/plain": components["schemas"]["FormSuggestionQuestionsResponse"];
                         "application/json": components["schemas"]["FormSuggestionQuestionsResponse"];
+                        "text/json": components["schemas"]["FormSuggestionQuestionsResponse"];
                     };
                 };
-                /** @description Unauthorized; Http.Unauthorized */
+                /** @description Unauthorized */
                 401: {
                     headers: {
                         [name: string]: unknown;
@@ -27451,7 +27473,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                /** @description Forbidden */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -27460,7 +27482,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound */
+                /** @description Not Found; Forms.Definition.NotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -27480,7 +27502,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Internal Server Error; General.Unexpected */
+                /** @description Internal Server Error */
                 500: {
                     headers: {
                         [name: string]: unknown;
@@ -27506,7 +27528,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Detalle del formulario con su borrador, su versión activa, la última publicación y los permisos de quien consulta. Suma deactivated {byName, atUtc} si está dado de baja, hasRecords y retirement (E17). Configura y consulta las sugerencias entre formularios de la organización. */
+        /** @description Configura y consulta las sugerencias entre formularios de la organización. */
         get: {
             parameters: {
                 query?: {
@@ -27529,7 +27551,9 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
+                        "text/plain": components["schemas"]["PagedResultOfFormRuleQuestionOptionResponse"];
                         "application/json": components["schemas"]["PagedResultOfFormRuleQuestionOptionResponse"];
+                        "text/json": components["schemas"]["PagedResultOfFormRuleQuestionOptionResponse"];
                     };
                 };
                 /** @description Bad Request; Validation.Failed */
@@ -27541,7 +27565,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Unauthorized; Http.Unauthorized */
+                /** @description Unauthorized */
                 401: {
                     headers: {
                         [name: string]: unknown;
@@ -27550,7 +27574,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                /** @description Forbidden */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -27559,7 +27583,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound */
+                /** @description Not Found; Forms.Definition.NotFound; Forms.Rules.QuestionNotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -27579,7 +27603,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Internal Server Error; General.Unexpected */
+                /** @description Internal Server Error */
                 500: {
                     headers: {
                         [name: string]: unknown;
@@ -56688,6 +56712,10 @@ export interface components {
             permissions?: null | string[];
             /** Format: uint32 */
             version?: null | number;
+        };
+        UpdateWhatsAppAttentionHttpRequest: {
+            customers: components["schemas"]["WhatsAppInboxAttentionResponse"];
+            internal: components["schemas"]["WhatsAppInboxAttentionResponse"];
         };
         UpdateWhatsAppBotHttpRequest: {
             welcome?: null | string;

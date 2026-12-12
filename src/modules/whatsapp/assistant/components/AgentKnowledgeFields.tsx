@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { validationConstraints } from "@/shared/api/generated/validation";
+import { createRequestUuid } from "@/shared/api/requestUuid";
 import { Button } from "@/shared/ui/button";
 import { CheckboxField } from "@/shared/ui/CheckboxField";
 import { DateField } from "@/shared/ui/fields/DateField";
@@ -104,7 +105,7 @@ export function AgentKnowledgeFields({ knowledge, onChange }: {
       </FormField>
     </SectionFields></Section>
     <Section title={t("assistant.knowledge.faq")} phone="inset" action={{ label: t("assistant.knowledge.addFaq"), disabled: value.faq.length >= maxFaq,
-      onClick: () => change({ faq: [...value.faq, { id: crypto.randomUUID(), question: "", answer: "" }] }) }}>
+      onClick: () => change({ faq: [...value.faq, { id: createRequestUuid(), question: "", answer: "" }] }) }}>
       <SectionFields className="grid gap-4">
         {value.faq.map((item) => {
           const update = (patch: Partial<typeof item>) => change({ faq: value.faq.map((row) => row.id === item.id ? { ...row, ...patch } : row) });

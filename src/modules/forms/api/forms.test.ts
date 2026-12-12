@@ -220,6 +220,7 @@ const formDetailSchema = z.strictObject({
   maxFileMiB: z.number().int().min(1).max(25).nullable().optional(),
   whatsAppConnected: z.boolean().optional(),
   appOnly: z.boolean().optional(),
+  offerWhen: z.string().nullable().optional(),
 }) satisfies z.ZodType<FormDetailResponse>;
 
 const publicationCheckSchema = z.strictObject({
@@ -262,6 +263,8 @@ const lifecycleSchema = z.strictObject({
   retirement: retirementSchema.nullable().optional(),
   appOnly: z.boolean().optional(),
   loadsInApp: z.boolean().optional(),
+  assistantOffers: z.boolean().nullable().optional(),
+  incomingSuggestions: z.number().int().nonnegative().nullable().optional(),
 }) satisfies z.ZodType<FormLifecycleResponse>;
 
 const deactivationSchema = z.strictObject({ deactivatedAtUtc: utc }) satisfies z.ZodType<FormDeactivationResponse>;

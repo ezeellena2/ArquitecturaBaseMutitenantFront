@@ -1,3 +1,4 @@
+import { createRequestUuid } from "@/shared/api/requestUuid";
 import type { SaveWhatsAppAgentRequest, WhatsAppAgent, WhatsAppAttention } from "../api/agent";
 
 export type AgentProfile = NonNullable<WhatsAppAgent["profile"]>;
@@ -65,5 +66,5 @@ function filledLimits(limits: EditableInboxLimits): AgentLimits[AgentInbox] | un
 }
 
 export const createAgentCase = (): AgentCase => ({
-  id: crypto.randomUUID(), name: "", when: "", audience: "Both", input: "Any", action: { kind: "Ignore" }, position: 0, active: true,
+  id: createRequestUuid(), name: "", when: "", audience: "Both", input: "Any", action: { kind: "Ignore" }, position: 0, active: true,
 });

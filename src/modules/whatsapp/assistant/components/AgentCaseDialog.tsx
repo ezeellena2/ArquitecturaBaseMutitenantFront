@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { validationConstraints } from "@/shared/api/generated/validation";
+import { createRequestUuid } from "@/shared/api/requestUuid";
 import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import { Button } from "@/shared/ui/button";
@@ -85,7 +86,7 @@ export function AgentCaseDialog({ initial, tenantId, proposedForms, trigger, onS
             changeAction({ buttons: buttons.filter((row) => row.id !== button.id) })}>{t("assistant.cases.removeButton")}</Button>
         </fieldset>)}
         <Button type="button" variant="link" className="justify-self-start" disabled={buttons.length >= maxButtons}
-          onClick={() => changeAction({ buttons: [...buttons, { id: crypto.randomUUID(), text: "" }] })}>{t("assistant.cases.addButton")}</Button>
+          onClick={() => changeAction({ buttons: [...buttons, { id: createRequestUuid(), text: "" }] })}>{t("assistant.cases.addButton")}</Button>
       </> : null}
       {!item.isFallback ? <CheckboxField label={t("assistant.cases.active")} checked={item.active} onCheckedChange={(active) => change({ active })} /> : null}
     </div></DialogBody>

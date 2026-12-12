@@ -513,6 +513,80 @@
       "subject": "That person's account was closed."
     },
     "actions": {
+      "assistant": {
+        "agent": {
+          "edit": {
+            "name": "WhatsApp assistant changes",
+            "open": "Review changes",
+            "applied": "Assistant settings saved",
+            "target": "WhatsApp assistant",
+            "noPermission": "You no longer have the Manage WhatsApp permission.",
+            "noTarget": "WhatsApp assistant settings are no longer available.",
+            "fields": {
+              "name": "Name",
+              "presentation": "Introduction",
+              "tone": "Tone",
+              "scope": "Topics it can discuss",
+              "boundaries": "Limits on what it can say",
+              "unknownResponse": "When it does not have an answer",
+              "handoffMessage": "Handoff message",
+              "businessName": "Business name",
+              "businessDescription": "Business description",
+              "locationKind": "Location type",
+              "locationAddress": "Address",
+              "locationReference": "Landmark",
+              "locationArea": "Service area",
+              "products": "Products and services",
+              "policies": "Policies",
+              "faq": "Frequently asked questions",
+              "cases": "Cases",
+              "limits": "Limits",
+              "customersAllowedActionsAdded": "New allowed actions in Customers",
+              "customersAllowedActionsRemoved": "Removed allowed actions in Customers",
+              "internalAllowedActionsAdded": "New allowed actions in Internal",
+              "internalAllowedActionsRemoved": "Removed allowed actions in Internal"
+            }
+          }
+        }
+      },
+      "missingforms": {
+        "dismiss": {
+          "name": "Dismiss a missing forms topic",
+          "open": "Review and dismiss",
+          "applied": "Topic dismissed",
+          "target": "Missing forms topic",
+          "noPermission": "You no longer have the Design forms permission.",
+          "noTarget": "The topic is no longer available."
+        }
+      },
+      "unansweredtopics": {
+        "dismiss": {
+          "name": "Dismiss an unanswered questions topic",
+          "open": "Review and dismiss",
+          "applied": "Topic dismissed",
+          "target": "Unanswered questions topic",
+          "noPermission": "You no longer have the Manage WhatsApp permission.",
+          "noTarget": "The topic is no longer available."
+        }
+      },
+      "whatsappattention": {
+        "edit": {
+          "name": "WhatsApp attention changes",
+          "open": "Review changes",
+          "applied": "Attention settings saved",
+          "target": "WhatsApp attention",
+          "noPermission": "You no longer have the Manage WhatsApp permission.",
+          "noTarget": "WhatsApp attention settings are no longer available.",
+          "fields": {
+            "customersMode": "Who handles Customers chats",
+            "customersReturnRule": "When Customers chats return to the configured mode",
+            "customersIdleMinutes": "Minutes without messages in Customers",
+            "internalMode": "Who handles Internal chats",
+            "internalReturnRule": "When Internal chats return to the configured mode",
+            "internalIdleMinutes": "Minutes without messages in Internal"
+          }
+        }
+      },
       "formrecords": {
         "void": {
           "name": "Void response",

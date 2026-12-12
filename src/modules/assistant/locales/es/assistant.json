@@ -513,6 +513,80 @@
       "subject": "La cuenta de esa persona se dio de baja."
     },
     "actions": {
+      "assistant": {
+        "agent": {
+          "edit": {
+            "name": "Cambios en el asistente de WhatsApp",
+            "open": "Revisar cambios",
+            "applied": "Configuración del asistente guardada",
+            "target": "Asistente de WhatsApp",
+            "noPermission": "Ya no tenés el permiso «Administrar WhatsApp».",
+            "noTarget": "Ya no está disponible la configuración del asistente de WhatsApp.",
+            "fields": {
+              "name": "Nombre",
+              "presentation": "Cómo se presenta",
+              "tone": "Tono",
+              "scope": "De qué puede hablar",
+              "boundaries": "Límites de lo que puede decir",
+              "unknownResponse": "Cuando no tiene la respuesta",
+              "handoffMessage": "Mensaje al derivar",
+              "businessName": "Nombre del negocio",
+              "businessDescription": "Descripción del negocio",
+              "locationKind": "Tipo de ubicación",
+              "locationAddress": "Dirección",
+              "locationReference": "Referencia",
+              "locationArea": "Zona de atención",
+              "products": "Productos y servicios",
+              "policies": "Políticas",
+              "faq": "Preguntas frecuentes",
+              "cases": "Casos",
+              "limits": "Límites",
+              "customersAllowedActionsAdded": "Acciones permitidas nuevas en Clientes",
+              "customersAllowedActionsRemoved": "Acciones permitidas retiradas de Clientes",
+              "internalAllowedActionsAdded": "Acciones permitidas nuevas en Internos",
+              "internalAllowedActionsRemoved": "Acciones permitidas retiradas de Internos"
+            }
+          }
+        }
+      },
+      "missingforms": {
+        "dismiss": {
+          "name": "Descartar un tema de formularios que faltan",
+          "open": "Revisar y descartar",
+          "applied": "Tema descartado",
+          "target": "Tema de formularios que faltan",
+          "noPermission": "Ya no tenés el permiso «Diseñar formularios».",
+          "noTarget": "El tema ya no está disponible."
+        }
+      },
+      "unansweredtopics": {
+        "dismiss": {
+          "name": "Descartar un tema de preguntas sin respuesta",
+          "open": "Revisar y descartar",
+          "applied": "Tema descartado",
+          "target": "Tema de preguntas sin respuesta",
+          "noPermission": "Ya no tenés el permiso «Administrar WhatsApp».",
+          "noTarget": "El tema ya no está disponible."
+        }
+      },
+      "whatsappattention": {
+        "edit": {
+          "name": "Cambios en la atención de WhatsApp",
+          "open": "Revisar cambios",
+          "applied": "Configuración de atención guardada",
+          "target": "Atención de WhatsApp",
+          "noPermission": "Ya no tenés el permiso «Administrar WhatsApp».",
+          "noTarget": "Ya no está disponible la configuración de atención de WhatsApp.",
+          "fields": {
+            "customersMode": "Quién atiende en Clientes",
+            "customersReturnRule": "Cuándo vuelve al modo configurado en Clientes",
+            "customersIdleMinutes": "Minutos sin mensajes en Clientes",
+            "internalMode": "Quién atiende en Internos",
+            "internalReturnRule": "Cuándo vuelve al modo configurado en Internos",
+            "internalIdleMinutes": "Minutos sin mensajes en Internos"
+          }
+        }
+      },
       "formrecords": {
         "void": {
           "name": "Anulación de respuesta",

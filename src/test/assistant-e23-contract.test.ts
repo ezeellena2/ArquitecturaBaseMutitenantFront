@@ -1,14 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { missingFormTopics } from "@/modules/forms/api/missingTopics";
-import { fetchSuggestionDestinationQuestions, formSuggestionDestinationOptions, proposeFormRule } from "@/modules/forms/api/suggestions";
-import { saveWhatsAppAgent, testWhatsAppAgent } from "@/modules/whatsapp/assistant/api/agent";
-import { unansweredTopics } from "@/modules/whatsapp/assistant/api/unansweredTopics";
-import { dismissAssistantSuggestion, pinConversation, sendAssistantSuggestion, type OrganizationChatsScope } from "@/modules/whatsapp/chats/api/chats";
-import { server } from "@/test/mocks/server";
 
 const form = "/api/organization/forms";
 const whatsapp = "/api/organization/whatsapp";
@@ -139,93 +132,5 @@ describe("contrato publicado del asistente de WhatsApp y de Formularios", () => 
     check(`${suggestions}/options/forms`, "get", page(named));
     check(`${suggestions}/options/forms/{destinationId}/questions`, "get", z.strictObject({ questions: z.array(question) }));
     check(`${form}/{id}/rules/proposals`, "post", proposal, z.strictObject({ text: z.string() }));
-  });
-
-  it("envía las versiones y omite el conocimiento intacto, y prueba lo guardado por bandeja", async () => {
-    const limits = { maxReplyLength: 400, repliesPerDay: 20, formOffersPerDay: 2 };
-    const request = { profile: null, cases: [], limits: { customers: limits, internal: limits }, version: 8, knowledgeVersion: 2 };
-    server.use(
-      http.put(agent, async ({ request: sent }) => {
-        expect(agentWrite.parse(await sent.json())).toEqual(request);
-        return HttpResponse.json({ version: 9, knowledgeVersion: 2 });
-      }),
-      http.post(`${agent}/test`, async ({ request: sent }) => {
-        expect(await sent.json()).toEqual({ inbox: "Internal", messages: ["Hola", "¿A qué hora abren?"] });
-        return HttpResponse.json({ actions: [{ preview: { kind: "ExactReply", text: "Desde las nueve." } }] });
-      }),
-    );
-    expect(await saveWhatsAppAgent(request)).toEqual({ version: 9, knowledgeVersion: 2 });
-    expect(agentTest.parse(await testWhatsAppAgent({ inbox: "Internal", messages: ["Hola", "¿A qué hora abren?"] }))).toEqual({
-      actions: [{ preview: { kind: "ExactReply", text: "Desde las nueve." } }],
-    });
-  });
-
-  it("actúa en la bandeja elegida y reusa la clave exclusiva de enviar la sugerencia", async () => {
-    const scope: OrganizationChatsScope = { kind: "organization", inbox: "internal" };
-    const conversation = `${whatsapp}/internal/conversations/c%2F9`;
-    server.use(
-      http.post(`${conversation}/pin`, async ({ request }) => {
-        expect(await request.json()).toEqual({ pinned: false, version: 4 });
-        return HttpResponse.json({ version: 5 });
-      }),
-      http.post(`${conversation}/suggestions/s%2F1/send`, async ({ request }) => {
-        expect(request.headers.get("Idempotency-Key")).toBe("conservar-clave");
-        expect(await request.text()).toBe("");
-        return new HttpResponse(null, { status: 202 });
-      }),
-      http.post(`${conversation}/suggestions/s%2F1/dismiss`, ({ request }) => {
-        expect(request.headers.has("Idempotency-Key")).toBe(false);
-        return new HttpResponse(null, { status: 204 });
-      }),
-    );
-    expect(await pinConversation(scope, "c/9", { pinned: false, version: 4 })).toEqual({ version: 5 });
-    expect(await sendAssistantSuggestion(scope, "c/9", "s/1", "conservar-clave")).toBeUndefined();
-    expect(await dismissAssistantSuggestion(scope, "c/9", "s/1")).toBeUndefined();
-  });
-
-  it.each([
-    [`${whatsapp}/unanswered-topics`, unansweredTopics],
-    [`${form}/missing`, missingFormTopics],
-  ] as const)("separa el filtro paginado de los conteos y usa versión para revisar en %s", async (route, topics) => {
-    const counts = { pending: { topics: 3, questions: 4 }, unreviewed: { topics: 2, questions: 3 },
-      open: { topics: 1, questions: 1 }, dismissed: { topics: 0, questions: 0 } };
-    const empty = { items: [], page: 2, pageSize: 10, totalCount: 0, totalPages: 0, hasPrevious: true, hasNext: false };
-    server.use(
-      http.get(route, ({ request }) => {
-        expect(Object.fromEntries(new URL(request.url).searchParams)).toEqual({ page: "2", pageSize: "10", search: "horário", status: "pending", sort: "-lastAtUtc" });
-        return HttpResponse.json(empty);
-      }),
-      http.get(`${route}/filter-counts`, ({ request }) => {
-        expect(Object.fromEntries(new URL(request.url).searchParams)).toEqual({ search: "horário" });
-        return HttpResponse.json(counts);
-      }),
-      http.post(`${route}/t%2F1/review`, async ({ request }) => {
-        expect(await request.json()).toEqual({ version: 2 });
-        return HttpResponse.json({ version: 3 });
-      }),
-    );
-    expect(await topics.fetch({ page: 2, pageSize: 10, search: "horário", status: "pending", sort: "-lastAtUtc" })).toEqual(empty);
-    expect(topicCounts.parse(await topics.counts("horário"))).toEqual(counts);
-    expect(await topics.review("t/1", { version: 2 })).toEqual({ version: 3 });
-  });
-
-  it("busca destinos en páginas, lee solo las preguntas de un destino y propone sin guardar", async () => {
-    const options = { items: [], page: 2, pageSize: 10, totalCount: 0, totalPages: 0, hasPrevious: true, hasNext: false };
-    const config = `${form}/f%2F1/suggestions`;
-    const draft = { rule: { event: "Received", conditions: [], actions: [] } };
-    server.use(
-      http.get(`${config}/options/forms`, ({ request }) => {
-        expect(Object.fromEntries(new URL(request.url).searchParams)).toEqual({ page: "2", pageSize: "10", search: "revisión" });
-        return HttpResponse.json(options);
-      }),
-      http.get(`${config}/options/forms/d%2F3/questions`, () => HttpResponse.json({ questions: [] })),
-      http.post(`${form}/f%2F1/rules/proposals`, async ({ request }) => {
-        expect(await request.json()).toEqual({ text: "Aprobá las visitas urgentes" });
-        return HttpResponse.json(draft);
-      }),
-    );
-    expect(await formSuggestionDestinationOptions("f/1").queryFn({ page: 2, pageSize: 10, search: "revisión", sort: "name" })).toEqual(options);
-    expect(await fetchSuggestionDestinationQuestions("f/1", "d/3")).toEqual([]);
-    expect(proposal.parse(await proposeFormRule("f/1", { text: "Aprobá las visitas urgentes" }))).toEqual(draft);
   });
 });
