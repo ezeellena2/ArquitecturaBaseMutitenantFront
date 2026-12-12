@@ -44,10 +44,12 @@ function isRetryCountdown(expression: ts.Expression, checker: ts.TypeChecker): b
   }
   if (!declaration || !(declaration.parent.flags & ts.NodeFlags.Const)) return false;
   const call = declaration.initializer;
-  if (!call || !ts.isCallExpression(call) || !ts.isIdentifier(call.expression) || call.arguments.length !== 0) return false;
+  if (!call || !ts.isCallExpression(call) || !ts.isIdentifier(call.expression)) return false;
   const imported = checker.getSymbolAtLocation(call.expression)?.declarations?.[0];
-  if (!imported || !ts.isImportSpecifier(imported) || imported.isTypeOnly
-    || (imported.propertyName ?? imported.name).text !== "useRetryAfterCountdown") return false;
+  if (!imported || !ts.isImportSpecifier(imported) || imported.isTypeOnly) return false;
+  const name = (imported.propertyName ?? imported.name).text;
+  const arity = name === "useRetryAfterCountdown" ? 0 : name === "useRetryAfterOf" ? 1 : -1;
+  if (call.arguments.length !== arity) return false;
   const importClause = imported.parent.parent;
   const importDeclaration = importClause.parent;
   return !importClause.isTypeOnly && ts.isImportDeclaration(importDeclaration)
@@ -140,6 +142,14 @@ describe("botones de envío («Criterio · Botones»)", () => {
 
   it("admite un alias del import del hook compartido", () => {
     expect(violations(retryForm("sendRetry.isRunning", "const sendRetry = useSendRetry();", "useRetryAfterCountdown as useSendRetry"))).toEqual([]);
+  });
+
+  it("admite el hook que cuenta el Retry-After del error de una mutación", () => {
+    expect(violations(retryForm("retry.isRunning", "const retry = useRetryAfterOf(save.error);", "useRetryAfterOf"))).toEqual([]);
+    expect(violations(retryForm("retry.isRunning", "const retry = useRetryAfterOf(save.error);", "useRetryAfterOf", "@/areas/example/validation")))
+      .toEqual(["retry.isRunning"]);
+    expect(violations(retryForm("retry.isRunning || !reason", "const retry = useRetryAfterOf(save.error);", "useRetryAfterOf")))
+      .toEqual(["retry.isRunning || !reason"]);
   });
 
   it.each([

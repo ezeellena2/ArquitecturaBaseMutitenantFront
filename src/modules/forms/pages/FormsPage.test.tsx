@@ -137,7 +137,9 @@ describe("Formularios (FRM-Formularios y M-FRM-Formularios)", () => {
     expect(screen.getAllByText("Todavía no cargaste")).toHaveLength(2);
     expect(screen.queryByRole("columnheader", { name: "Respuestas" })).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Acciones de Encuesta de clientes" }));
-    expect(screen.getByRole("menuitem", { name: "Cargar" })).toHaveAttribute("aria-disabled", "true");
+    const load = await screen.findByRole("menuitem", { name: "Cargar" });
+    expect(load).toHaveAttribute("aria-disabled", "true");
+    expect(load).toHaveAccessibleDescription("Es solo para clientes: se responde por WhatsApp.");
   });
 
   it("en el teléfono pone Cargar en la cabecera de la tarjeta propia", async () => {
