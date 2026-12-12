@@ -306,7 +306,7 @@ const draftWithoutBlock = { ...baseForm, questions: blockAtEnd.questions.filter(
 const openDashboardMenu = { actions: [click("Acciones de " + name(gate))], readyTexts: ["Contar: total de Total"] };
 const blankTotal = { ...baseForm, questions: withQuestion(total, { calculation: { tokens: [], decimals: 0 } }) };
 const goToClosing = [click("Continuar"), click("No"), click("Continuar")];
-const openTotalSum = [picker("Agregar dato"), click("Suma del bloque", "option"), click("Suma del bloque")];
+const openTotalSum = [picker("Agregar dato"), click("La suma de una pregunta del bloque", "option"), click("La suma de una pregunta del bloque")];
 const chooseCurrency = { actions: [click("Moneda Peso argentino (ARS)")], responses: [currencyReference], readySelector: listbox,
   readyTexts: ["Peso argentino", "Dólar estadounidense"] };
 
@@ -368,7 +368,7 @@ export const boardStates = {
   "FRM-Editor-Calculo": ["calculo", [
     editFormula("La fórmula"),
     editFormula("Agregar un dato", { form: blankTotal,
-      actions: [picker("Agregar dato")], readyTexts: ["Un número", "Suma del bloque"] }),
+      actions: [picker("Agregar dato")], readyTexts: ["Un número", "La suma de una pregunta del bloque"] }),
     editFormula("La suma de una pregunta del bloque", { readyTexts: ["Suma de Productos · Importe"] }),
     editFormula("Elegir la moneda", chooseCurrency),
     editFormula("Un cálculo en el bloque", { fieldId: subtotal, readyTexts: ["Fórmula", "Producto · Precio"] }),

@@ -945,7 +945,8 @@
       "singleOnly": "En un bloque se elige una sola opción.",
       "range": "Elegí un mínimo entre 0 y el máximo, y un máximo entre 1 y 100.",
       "removeTitle": "¿Quitar el bloque?",
-      "removeDescription_one": "Se quitan el bloque «{{name}}» y su {{n}} pregunta.",
+      "removeDescription_zero": "Se quita el bloque «{{name}}», que no tiene preguntas.",
+      "removeDescription_one": "Se quitan el bloque «{{name}}» y su pregunta.",
       "removeDescription_other": "Se quitan el bloque «{{name}}» y sus {{n}} preguntas.",
       "remove": "Quitar el bloque",
       "moveTitle": "¿Pasar «{{name}}» al bloque?",
@@ -964,7 +965,7 @@
       "insert": "Agregar",
       "number": "Un número",
       "catalogField": "Un campo del catálogo",
-      "rowSum": "Suma del bloque",
+      "rowSum": "La suma de una pregunta del bloque",
       "noRows": "Todavía no hay una pregunta numérica de un bloque que puedas sumar.",
       "sumOf": "Suma de {{block}} · {{question}}",
       "missingDatum": "Dato quitado",
@@ -975,7 +976,7 @@
       "open": "Abrir paréntesis",
       "close": "Cerrar paréntesis",
       "operation": {
-        "+": "Agregar el operador de suma",
+        "+": "Sumar",
         "-": "Restar",
         "*": "Multiplicar",
         "/": "Dividir"

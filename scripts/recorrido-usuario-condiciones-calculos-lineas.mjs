@@ -227,8 +227,8 @@ export function condicionesCalculosLineasSteps(ctx, {
       await edit(page, order.total);
       const editor = phone ? page.getByRole("dialog", { name: "Editar pregunta", exact: true }) : page;
       await editor.getByRole("button", { name: "Quitar pieza 1", exact: true }).click();
-      await pick(page, editor, "Agregar dato", "Suma del bloque");
-      await pick(page, editor, "Suma del bloque", "Suma de Productos · Importe");
+      await pick(page, editor, "Agregar dato", "La suma de una pregunta del bloque");
+      await pick(page, editor, "La suma de una pregunta del bloque", "Suma de Productos · Importe");
       await editor.getByRole("checkbox", { name: "Es un monto", exact: true }).check();
       await pick(page, editor, "Moneda", /peso argentino|\bARS\b/iu);
       await finishQuestion(page, state.form, phone);

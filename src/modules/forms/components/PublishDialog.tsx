@@ -250,7 +250,7 @@ function PublishDialogSession({
     {
       key: "questions",
       label: t("forms:publishDialog.what.questions"),
-      value: format.formatInteger(form.questions.length),
+      value: format.formatInteger(form.questions.filter((question) => question.type !== "Rows").length),
     },
     ...(isFirstPublication
       ? [

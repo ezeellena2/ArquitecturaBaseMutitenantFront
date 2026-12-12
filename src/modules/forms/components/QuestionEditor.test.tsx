@@ -354,7 +354,7 @@ describe("Cálculo (E19 · F3)", () => {
       await choose(user, "Tipo de respuesta", "Cálculo");
 
       await user.click(screen.getByRole("button", { name: pickerName("Agregar dato") }));
-      expect.soft(screen.queryByRole("option", { name: "Suma del bloque" })).not.toBeInTheDocument();
+      expect.soft(screen.queryByRole("option", { name: "La suma de una pregunta del bloque" })).not.toBeInTheDocument();
       await user.click(screen.getByRole("option", { name: "Pregunta" }));
       await user.click(screen.getByRole("button", { name: pickerName("Pregunta") }));
       expect.soft(screen.queryByRole("option", { name: "Descuento" })).not.toBeInTheDocument();
@@ -378,9 +378,9 @@ describe("Cálculo (E19 · F3)", () => {
       expect(screen.queryByRole("option", { name: "Cantidad" })).not.toBeInTheDocument();
       await user.click(screen.getByRole("option", { name: "Descuento" }));
 
-      await user.click(screen.getByRole("button", { name: "Agregar el operador de suma" }));
-      await choose(user, "Agregar dato", "Suma del bloque");
-      await choose(user, "Suma del bloque", "Suma de Productos · Cantidad");
+      await user.click(screen.getByRole("button", { name: "Sumar" }));
+      await choose(user, "Agregar dato", "La suma de una pregunta del bloque");
+      await choose(user, "La suma de una pregunta del bloque", "Suma de Productos · Cantidad");
       expect(within(screen.getByRole("group", { name: "Fórmula" })).getByText("Suma de Productos · Cantidad")).toBeVisible();
     });
 
@@ -391,8 +391,8 @@ describe("Cálculo (E19 · F3)", () => {
       await user.click(screen.getByRole("checkbox", { name: "Se carga varias veces" }));
       await user.click(screen.getByRole("button", { name: pickerName("Agregar dato") }));
       expect(screen.getByRole("option", { name: "Pregunta" })).toHaveAttribute("aria-disabled", "true");
-      await user.click(screen.getByRole("option", { name: "Suma del bloque" }));
-      await user.click(screen.getByRole("button", { name: pickerName("Suma del bloque") }));
+      await user.click(screen.getByRole("option", { name: "La suma de una pregunta del bloque" }));
+      await user.click(screen.getByRole("button", { name: pickerName("La suma de una pregunta del bloque") }));
       expect(screen.getByRole("option", { name: "Suma de Productos · Cantidad" })).toBeVisible();
       expect(screen.queryByRole("option", { name: "Suma de Productos · Subtotal" })).not.toBeInTheDocument();
     });
@@ -446,7 +446,7 @@ describe("Cálculo (E19 · F3)", () => {
     await user.click(await screen.findByRole("button", { name: "Editar Total" }));
     await choose(user, "Agregar dato", "Pregunta");
     await choose(user, "Pregunta", "Monto");
-    await user.click(screen.getByRole("button", { name: "Agregar el operador de suma" }));
+    await user.click(screen.getByRole("button", { name: "Sumar" }));
     expect(screen.getByText("Falta un dato después de «+».")).toBeVisible();
     await choose(user, "Agregar dato", "Un número");
     const fixed = screen.getByRole("textbox", { name: "Un número" });
@@ -479,7 +479,7 @@ describe("Bloque de preguntas (E19 · F4)", () => {
     expect(await axe(container)).toHaveNoViolations();
     await user.click(screen.getByRole("button", { name: "Quitar Bloque" }));
     const dialog = await screen.findByRole("dialog", { name: "¿Quitar el bloque?" });
-    expect(within(dialog).getByText("Se quitan el bloque «Bloque» y su 1 pregunta.")).toBeVisible();
+    expect(within(dialog).getByText("Se quitan el bloque «Bloque» y su pregunta.")).toBeVisible();
     await user.click(within(dialog).getByRole("button", { name: "Quitar el bloque" }));
     expect(screen.queryByText("1.1")).not.toBeInTheDocument();
   });
