@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import type { FieldPathValue } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation, useMatch, useNavigate, useParams } from "react-router";
@@ -29,11 +29,10 @@ import { EntryPanel } from "../components/entry/EntryPanel";
 import { EntrySent } from "../components/entry/EntrySent";
 import { RecordForm } from "../components/records/RecordForm";
 import { useFormEntryUpload } from "../hooks/useFormEntryUpload";
-import { rememberRecordReturn } from "../hooks/useFormRecordViewState";
 import { entryProjection, entryRowValues, serializeEntry } from "../lib/entryProjection";
 import { emptyEntryDraft, reconcileEntryDraft, validateEntryDraft, type EntryDraft } from "../lib/entrySubmission";
-import { recordScopeKey, recordsReturnHref } from "../lib/recordFilters";
-import { canCreateFormRecords, canReadFormRecords, formEntryPath, formsPath } from "../registration";
+import { recordsReturnHref } from "../lib/recordFilters";
+import { canCreateFormRecords, formEntryPath, formsPath } from "../registration";
 import { FormRecordsPage } from "./FormRecordsPage";
 
 export function LoadResponsePage({ me }: ModuleContentProps) {
@@ -43,23 +42,24 @@ export function LoadResponsePage({ me }: ModuleContentProps) {
 
 /** Las rutas de carga y planilla tienen el mismo dueño montado: «Pantalla completa» conserva hasta el intento de subida. */
 function EntryWorkspace({ formId, me }: ModuleContentProps & { readonly formId: string }) {
-  const { phone } = useAppChrome();
   const location = useLocation();
   const navigate = useNavigate();
   const page = useMatch({ path: `${formsPath}/:id/cargar`, end: true }) !== null;
-  const [panelReturn, setPanelReturn] = useState<string | null>(null);
-  const panel = !page && panelReturn !== null && !phone && canCreateFormRecords(me);
-  const scope = canReadFormRecords(me) ? "all" : "own";
+  const [panelSession, setPanelSession] = useState<{ returnHref: string; open: boolean } | null>(null);
+  const [savedRecordId, setSavedRecordId] = useState<string | null>(null);
+  if (page && panelSession?.open) setPanelSession({ ...panelSession, open: false });
+  const panel = !page && panelSession?.open === true && canCreateFormRecords(me);
   function doneInPanel(recordId: string, close: boolean) {
-    rememberRecordReturn(recordScopeKey(me, scope), formId, recordId, 1);
-    if (close) setPanelReturn(null);
+    setSavedRecordId(recordId);
+    if (close) setPanelSession(null);
   }
   return <>
     {!page && <FormRecordsPage me={me} entryPanelOpen={panel}
-      onOpenEntryPanel={() => setPanelReturn(recordsReturnHref(formId, location.search))} />}
-    {(page || panel) && <EntryOpening formId={formId} page={page} returnHref={panelReturn ?? formsPath}
+      onOpenEntryPanel={() => setPanelSession({ returnHref: recordsReturnHref(formId, location.search), open: true })}
+      savedRecordId={savedRecordId} onSavedRecordHandled={(recordId) => setSavedRecordId((current) => current === recordId ? null : current)} />}
+    {(page || panel) && <EntryOpening formId={formId} page={page} returnHref={panelSession?.returnHref ?? formsPath}
       onExpand={() => { void navigate(formEntryPath(formId)); }}
-      onPanelClose={() => setPanelReturn(null)} onPanelSaved={doneInPanel} />}
+      onPanelClose={() => setPanelSession(null)} onPanelSaved={doneInPanel} />}
   </>;
 }
 
@@ -140,6 +140,14 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
   const hasFieldErrors = Object.keys(serverErrors).length > 0;
   const dirty = !sent && (isDirty || Object.values(files).some((items) => items.length > 0));
   const guard = useUnsavedChangesGuard(dirty || upload.isUploading);
+  function expand() {
+    guard.allowNextNavigation();
+    onExpand();
+  }
+  const expandOnPhone = useEffectEvent(expand);
+  useEffect(() => {
+    if (phone && !page) expandOnPhone();
+  }, [phone, page]);
   const rateLimit = useRetryAfterOf(failure);
   const projection = useMemo(() => entryProjection(entry.questions, values, files, entryRowValues(rows)),
     [entry.questions, values, files, rows]);
@@ -288,7 +296,7 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
     {page ? <Page title={heading} status={subtitle} actions={actions} backTo={{ to: returnHref, label: t("forms:recordEntry.backToForms") }}>
       {content}
     </Page> : <EntryPanel subtitle={subtitle} busy={busy} onClose={close} actions={actions}
-      onExpand={() => { guard.allowNextNavigation(); onExpand(); }}>{content}</EntryPanel>}
+      onExpand={expand}>{content}</EntryPanel>}
     <ConfirmDialog open={guard.isBlocked || confirmPanel} title={t("forms:recordEntry.leaveTitle")}
       description={t("forms:recordEntry.leaveDescription")} confirmLabel={t("forms:recordEntry.leave")}
       cancelLabel={t("forms:recordEntry.continue")} destructive

@@ -4,6 +4,7 @@ import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import { asPhone, cardData } from "@/test/utils/phone";
 import { clearAccessError } from "@/shared/api/accessErrorStore";
+import { createQueryClient } from "@/shared/api/queryClient";
 import { server } from "@/test/mocks/server";
 import { formRecordsByFormQueryRoot, formRecordsSearchQueryKey } from "../api/records";
 import type {
@@ -11,9 +12,10 @@ import type {
   FormRecordColumnsResponse,
   FormRecordFile,
   PagedResultOfFormRecordRowResponse,
-   SearchFormRecordsRequest,
+  SearchFormRecordsRequest,
 } from "../api/types";
 import { clearAllFormRecordStates } from "../hooks/useFormRecordViewState";
+import { cachedFormSummary } from "../lib/formTabs";
 import { formsMember, mountForms } from "../test/support";
 
 const fieldClient = "00000000-0000-4000-8000-000000000101";
@@ -27,6 +29,12 @@ const catCuitId = "00000000-0000-4000-8000-000000000201";
 const formId = "f-visita";
 const rec1 = "00000000-0000-4000-8000-000000000301";
 const rec2 = "00000000-0000-4000-8000-000000000302";
+
+it("el conteo por canal de la caché no se toma como total del formulario", () => {
+  const client = createQueryClient();
+  client.setQueryData(formRecordsSearchQueryKey(formId, { page: 1, pageSize: 10, filters: { channel: ["web"] } }), makeRows(false));
+  expect(cachedFormSummary(client, formId)).toEqual({ name: undefined, recordCount: undefined });
+});
 
 const publishedForm: FormDetailResponse = {
   id: formId,

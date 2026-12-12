@@ -29,6 +29,9 @@ export function reconcileEntryDraft(before: FormEntry, next: FormEntry, draft: E
 
 function answerIssue(question: FormEntryQuestion, values: EntryValues, invalid: boolean, t: TFunction) {
   const value = values[question.fieldId];
+  if (value && typeof value === "object" && "kind" in value && value.problem) {
+    return t(`common:fields.${value.problem}`);
+  }
   if (invalid) return t("forms:recordEntry.correctAnswer");
   const answered = isEntryAnswered(value);
   if (!answered && question.required) return t("forms:recordEntry.requiredAnswer");

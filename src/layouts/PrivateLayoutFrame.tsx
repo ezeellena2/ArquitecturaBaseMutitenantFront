@@ -9,6 +9,7 @@ import { useIsSigningOut } from "@/auth/signOutStatus";
 import { SessionStatusPage } from "@/auth/SessionStatusPage";
 import { useLocalStorage } from "@/shared/hooks/useLocalStorage";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
+import { cn } from "@/shared/lib/utils";
 import { useModuleTexts } from "@/shared/modules/useModules";
 import { AppBarBellProvider } from "@/shared/ui/app/AppBar";
 import { AppChromeProvider, type AppChrome } from "@/shared/ui/app/AppChrome";
@@ -159,24 +160,10 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
 
   if (isSigningOut) return <SessionStatusPage status="closing" />;
 
-  if (isMobile) return <AppChromeProvider value={chrome}><AppBarBellProvider value={phoneBell}>
-    <div ref={shellRef} className="flex h-svh flex-col bg-[var(--superficie)] print:h-auto">
-      {/* `tabIndex={-1}`: toma el foco cuando le pasan las teclas que mueven la pantalla, sin sumarse al recorrido con Tab.
-          Sin contorno: es la pantalla entera, y el foco visible lo muestran los controles de adentro. */}
-      <main ref={contentRef} tabIndex={-1} className="relative flex min-h-0 flex-1 flex-col overflow-y-auto outline-none print:overflow-visible">{children ?? <Outlet />}</main>
-      {navigation.moreTo && !bottomNavHidden ? <BottomNav label={t("navigation.sections")} items={[
-        ...(bottomSections?.map(({ link, icon: Icon }) => ({
-          key: link.path, label: t(link.phoneLabelKey ?? link.labelKey), to: link.path, icon: <Icon className="size-6" />, active: (link === bottomSection?.link || (link === home && onHome)) && !activeSectionHidden,
-          ...(link.Badge ? { badge: <link.Badge>{(count) => <BottomNavBadge count={count} />}</link.Badge> } : {}),
-        })) ?? (home ? [{ key: "home", label: t(home.labelKey), to: home.path, icon: <AppHomeIcon className="size-6" />, active: onHome && !activeSectionHidden }] : [])),
-        { key: "more", label: t("navigation.more"), to: navigation.moreTo, avatar: account?.avatarInitials, avatarMuted: account?.avatarMuted, active: !(bottomSections ? bottomSection || onHome : onHome) && !activeSectionHidden },
-      ]} /> : null}
-    </div>
-  </AppBarBellProvider></AppChromeProvider>;
-
-  return <AppChromeProvider value={chrome}>
-    <div ref={shellRef} className="flex h-svh print:h-auto">
-      <Sidebar
+  // El contenido conserva su lugar en el árbol al cambiar de ancho: puede tener una edición o una subida en curso.
+  return <AppChromeProvider value={chrome}><AppBarBellProvider value={isMobile ? phoneBell : null}>
+    <div ref={shellRef} className={cn("flex h-svh print:h-auto", isMobile && "flex-col bg-[var(--superficie)]")}>
+      {!isMobile && <Sidebar
         navigation={shownNavigation}
         account={account}
         context={context}
@@ -188,14 +175,28 @@ export function PrivateLayoutFrame({ navigation, scope, children }: PrivateLayou
         openModulePanel={openPanel?.startsWith("module:") ? openPanel : null}
         onToggleModulePanel={togglePanel}
         onToggleCollapsed={() => setCollapsed((value) => !value)}
-      />
-      <AdminPanel panel={openPanel ? navigationPanel(shownNavigation, openPanel) : null} open={openPanel !== null}
+      />}
+      {!isMobile && <AdminPanel panel={openPanel ? navigationPanel(shownNavigation, openPanel) : null} open={openPanel !== null}
         currentLink={panelEntry?.panel === openPanel ? panelEntry.link : null}
-        onClose={() => setToggledPanel({ pathname, panel: null })} />
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        <Topbar breadcrumbs={<Breadcrumbs navigation={navigation} permissions={permissions} />} bell={<NotificationBell />} />
-        <main ref={contentRef} tabIndex={-1} className="relative min-h-0 flex-1 scroll-pt-14 overflow-y-auto bg-[var(--fondo)] outline-none print:overflow-visible">{children ?? <Outlet />}</main>
+        onClose={() => setToggledPanel({ pathname, panel: null })} />}
+      {/* `tabIndex={-1}`: toma el foco cuando le pasan las teclas que mueven la pantalla, sin sumarse al recorrido con Tab.
+          Sin contorno: es la pantalla entera, y el foco visible lo muestran los controles de adentro. */}
+      <div className={isMobile ? "contents" : "flex min-h-0 min-w-0 flex-1 flex-col"}>
+        {!isMobile && <Topbar breadcrumbs={<Breadcrumbs navigation={navigation} permissions={permissions} />} bell={<NotificationBell />} />}
+        <main ref={contentRef} tabIndex={-1} className={cn(
+          "relative min-h-0 flex-1 overflow-y-auto outline-none print:overflow-visible",
+          isMobile ? "flex flex-col" : "scroll-pt-14 bg-[var(--fondo)]",
+        )}>
+          {children ?? <Outlet />}
+        </main>
       </div>
+      {isMobile && navigation.moreTo && !bottomNavHidden ? <BottomNav label={t("navigation.sections")} items={[
+        ...(bottomSections?.map(({ link, icon: Icon }) => ({
+          key: link.path, label: t(link.phoneLabelKey ?? link.labelKey), to: link.path, icon: <Icon className="size-6" />, active: (link === bottomSection?.link || (link === home && onHome)) && !activeSectionHidden,
+          ...(link.Badge ? { badge: <link.Badge>{(count) => <BottomNavBadge count={count} />}</link.Badge> } : {}),
+        })) ?? (home ? [{ key: "home", label: t(home.labelKey), to: home.path, icon: <AppHomeIcon className="size-6" />, active: onHome && !activeSectionHidden }] : [])),
+        { key: "more", label: t("navigation.more"), to: navigation.moreTo, avatar: account?.avatarInitials, avatarMuted: account?.avatarMuted, active: !(bottomSections ? bottomSection || onHome : onHome) && !activeSectionHidden },
+      ]} /> : null}
     </div>
-  </AppChromeProvider>;
+  </AppBarBellProvider></AppChromeProvider>;
 }

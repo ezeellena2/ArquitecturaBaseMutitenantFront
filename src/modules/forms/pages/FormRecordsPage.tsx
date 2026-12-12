@@ -1,5 +1,5 @@
-import { useQueryClient } from "@tanstack/react-query";
-import { useContext, useState, type ReactNode } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useContext, useEffect, useEffectEvent, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Navigate, useLocation, useNavigate, useParams } from "react-router";
 import { isNotFoundError } from "@/shared/api/errorMessage";
@@ -15,6 +15,7 @@ import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
 import { NotFoundPage } from "@/shared/ui/NotFoundPage";
 import { Page } from "@/shared/ui/Page";
 import { homeOf } from "@/tenancy/access";
+import { fetchFormRecordNavigation, formRecordNavigationQueryKey } from "../api/records";
 import { formRecordColumnChoices } from "../columns";
 import { ExportDialog } from "../components/records/ExportDialog";
 import { FormDashboard } from "../components/records/FormDashboard";
@@ -22,7 +23,7 @@ import { FormRecordsSheet } from "../components/records/FormRecordsSheet";
 import { RecordsFilterBar } from "../components/records/RecordsFilterBar";
 import { useFormRecordsData } from "../hooks/useFormRecordsData";
 import { FormRecordScopeContext } from "../hooks/formRecordScope";
-import { useFormRecordViewState } from "../hooks/useFormRecordViewState";
+import { rememberRecordReturn, useFormRecordViewState } from "../hooks/useFormRecordViewState";
 import { cachedFormSummary, createFormTabs, formTabPath, type FormTabKey } from "../lib/formTabs";
 import {
   buildRecordCompanyFilter,
@@ -48,6 +49,8 @@ interface FormRecordsShellProps {
   activeTab: "records" | "dashboard";
   entryPanelOpen?: boolean;
   onOpenEntryPanel?: () => void;
+  savedRecordId?: string | null;
+  onSavedRecordHandled?: (recordId: string) => void;
 }
 
 /** Otro formulario en la misma ruta arranca de cero: sin las filas del anterior ni la búsqueda que esperaba su turno. */
@@ -62,7 +65,7 @@ function FormRecordsShell(props: FormRecordsShellProps) {
  * barra de filtros (estado del módulo por formulario). Los datos salen de `useFormRecordsData`; la planilla la arma
  * `FormRecordsSheet` y el tablero, `FormDashboard`.
  */
-function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel }: FormRecordsShellProps) {
+function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel, savedRecordId, onSavedRecordHandled }: FormRecordsShellProps) {
   const { id = "" } = useParams();
   const { t } = useTranslation(["forms", "common", "errors"]);
   const format = useFormat();
@@ -85,6 +88,25 @@ function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel }: Fo
 
   const data = useFormRecordsData({ scopeKey, formId: id, view, activeTab, filtersMenuOpen, companyOptionsOpen });
   const { columnsQuery, dynamicColumns, activeVersionNumber, facetsMap, searchQuery, settledPage } = data;
+  const savedNavigationRequest = { ...data.apiSort, filters: view.apiFilters };
+  const savedNavigation = useQuery({
+    queryKey: formRecordNavigationQueryKey(id, savedRecordId ?? "", savedNavigationRequest, scope),
+    queryFn: ({ signal }) => fetchFormRecordNavigation(id, savedRecordId ?? "", savedNavigationRequest, signal, scope),
+    enabled: Boolean(savedRecordId && columnsQuery.data) && activeTab === "records",
+    meta: { silent: true },
+  });
+  const returnToSavedRecord = useEffectEvent((recordId: string) => {
+    if (savedNavigation.data) {
+      rememberRecordReturn(scopeKey, id, recordId, savedNavigation.data.position);
+    } else if (isNotFoundError(savedNavigation.error)) {
+      if (entryPanelOpen) return;
+      view.setQuickViewRecordId(recordId);
+    }
+    onSavedRecordHandled?.(recordId);
+  });
+  useEffect(() => {
+    if (savedRecordId && (savedNavigation.isSuccess || savedNavigation.isError)) returnToSavedRecord(savedRecordId);
+  }, [savedRecordId, savedNavigation.isSuccess, savedNavigation.isError, entryPanelOpen]);
 
   useBreadcrumbLeaf(data.forbiddenError ? undefined : columnsQuery.data?.formName ?? cached.name);
 

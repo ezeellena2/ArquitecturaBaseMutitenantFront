@@ -41,6 +41,7 @@ function EntryChoices({ props, choices, picker = {}, warning }: {
   picker?: Pick<PickerProps, "remote" | "onOpenChange" | "disabledReason" | "placeholder" | "total">;
   warning?: string;
 }) {
+  const { t } = useTranslation("forms");
   const selected = selectedEntryOptions(props.value);
   const find = (id: string) => choices.find((choice) => choice.id === id) ?? selected.find((choice) => choice.id === id);
   const common = { ...picker, options: choices.map(pickerOption), selectedOptions: selected.map(pickerOption), disabled: props.disabled };
@@ -48,7 +49,9 @@ function EntryChoices({ props, choices, picker = {}, warning }: {
     {props.question.type === "MultiChoice"
       ? <Picker {...common} multiple max={props.question.maxSelections ?? undefined} value={selected.map(({ id }) => id)}
         onChange={(ids) => props.onChange(ids.flatMap((id) => find(id) ?? []))} />
-      : <Picker {...common} value={selected[0]?.id ?? null} onChange={(id) => props.onChange(find(id))} />}
+      : <Picker {...common} value={selected[0]?.id ?? null}
+        first={!props.question.required && selected.length ? { value: "", label: t("records.unanswered") } : undefined}
+        onChange={(id) => props.onChange(id === "" ? null : find(id))} />}
   </FormField>;
 }
 
