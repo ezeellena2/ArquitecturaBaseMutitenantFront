@@ -44,8 +44,9 @@ export function createVisitCategory(platform, name) {
 }
 
 export async function putVisitDraft(platform, template, draft) {
-  return cargarWebApi(platform, `${platformTemplateApi}/${template.id}/draft`, { method: "PUT",
+  const { version } = await cargarWebApi(platform, `${platformTemplateApi}/${template.id}/draft`, { method: "PUT",
     body: { draft, categoryId: template.category.id, version: template.version } });
+  return { ...template, draft, version };
 }
 
 async function publishVisitTemplate(platform, template) {
