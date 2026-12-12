@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import { createActionRoles } from "./recorrido-usuario-acciones.mjs";
 import { cargarWebApi } from "./recorrido-usuario-cargar-web.mjs";
-import { formsApi, signOutOwnerFromHome } from "./recorrido-usuario-formularios.mjs";
-import { act, apiResponse, enableModule, formsModuleName, pick, sessionOf } from "./recorrido-usuario-forms.mjs";
-import { createVisitCategory, libraryApi, platformTemplateApi, putVisitDraft, supervisorName, visitTemplateDraft } from "./test-e2e-real-biblioteca.mjs";
+import { pickerButton } from "./e2e-pieza.mjs";
+import { fieldName, formsApi, signOutOwnerFromHome } from "./recorrido-usuario-formularios.mjs";
+import { act, apiResponse, enableModule, formsModuleName, pick, sessionOf, toggleMany } from "./recorrido-usuario-forms.mjs";
+import { createVisitCategory, libraryApi, platformTemplateApi, supervisorName } from "./test-e2e-real-biblioteca.mjs";
 
 const visible = (locator) => locator.filter({ visible: true }).first();
 const role = (scope, kind, name) => visible(scope.getByRole(kind, { name, exact: typeof name === "string" }));
@@ -17,9 +18,9 @@ const organizationRoute = "/org/formularios";
 export const bibliotecaDefinitions = Object.freeze([
   definition("01", authoring, "Abre la biblioteca", "La biblioteca de Plataforma abre el alta desde Nueva plantilla."),
   definition("02", authoring, "Le pone nombre y categoría", "La plantilla nace como borrador en la categoría elegida."),
-  definition("03", authoring, "Arma la plantilla", "Guarda el borrador y conserva el texto escrito y la pregunta de catálogo."),
-  definition("04", authoring, "Las reglas de ejemplo", "La aprobación muestra el rol sugerido. El diseño del PDF se abre desde la plantilla."),
-  definition("05", authoring, "La base del PDF", "El PDF muestra su sección y su pregunta, con los marcadores propios de cada organización."),
+  definition("03", authoring, "Arma la plantilla", "En «Catálogos» agrega un catálogo escrito a mano con su opción. En «Plantilla» escribe la descripción y el prefijo sugerido y agrega la pregunta que elige de ese catálogo. «Guardar borrador» conserva todo."),
+  definition("04", authoring, "Las reglas de ejemplo", "Arma la regla que pide aprobación con el rol sugerido y la que arma el PDF al aprobarla. Guardadas, la aprobación muestra el rol sugerido y el diseño del PDF se abre desde la plantilla."),
+  definition("05", authoring, "La base del PDF", "Arma el PDF con su nombre, una sección con la pregunta y quién la aprobó. La vista previa los muestra con los marcadores propios de cada organización y el borrador los guarda."),
   definition("06", authoring, "La comprobación", "La comprobación marca el texto obligatorio que falta y bloquea publicar hasta completarlo."),
   definition("07", authoring, "Publica con un motivo", "La publicación pide un motivo y publica la primera versión."),
   definition("08", authoring, "Queda la versión nueva", "Publicación conserva la versión y el motivo. En teléfono se consulta sin acciones de edición."),
@@ -47,6 +48,9 @@ export async function runBibliotecaJourney(ctx) {
   const copyName = "Visita para el equipo comercial";
   const description = "Dejá constancia de la visita para que pueda revisarla tu equipo.";
   const reason = "Compartir un modelo revisado con las organizaciones";
+  // La plantilla que se arma por la pantalla: la misma «Visita a cliente» del E2E real (visitTemplateDraft), sin el campo extra.
+  const visit = { prefix: "VIS", submitLabel: "Enviar visita", question: "Sucursal de visita", catalog: "Sucursales para visitas",
+    option: { text: "Sucursal norte", code: "NOR" }, pdf: "Comprobante de visita", section: "Datos de la visita" };
   const url = (path) => new URL(path, base).href;
   const read = (path, options, status) => cargarWebApi(platformPage, path, options, status);
   const tab = (scope, name) => role(scope, "tab", name);
@@ -56,10 +60,12 @@ export async function runBibliotecaJourney(ctx) {
   let template;
   let copy;
   let roleId;
-  let templateDraft;
+  let question;
   const templateApi = () => `${platformTemplateApi}/${template.id}`;
   const templateRoute = () => `${platformRoute}/${template.id}`;
   const rulesPath = () => `${formsApi}/${copy.id}/rules`;
+  const box = (scope, label) => role(scope, "textbox", fieldName(label));
+  const rulesSection = () => role(platformPage, "region", "Cuando llega una respuesta");
   const saveDraft = () => act(platformPage, apiResponse("PUT", `${templateApi()}/draft`),
     () => button(platformPage, "Guardar borrador").click(), { status: 200 });
   const openPublication = async () => {
@@ -91,30 +97,83 @@ export async function runBibliotecaJourney(ctx) {
       return "La nueva plantilla está en borrador dentro de la categoría elegida.";
     },
     async () => {
-      templateDraft = visitTemplateDraft(template.draft);
-      await putVisitDraft(platformPage, template, { ...templateDraft, description: null, submitLabel: null });
-      await platformPage.reload();
-      await role(platformPage, "textbox", "Descripción").fill(description);
+      await tab(platformPage, "Catálogos").click();
+      await button(platformPage, "Agregar catálogo").click();
+      await box(platformPage, "Nombre").fill(visit.catalog);
+      await button(platformPage, "Agregar opción").click();
+      await box(platformPage, "Texto").fill(visit.option.text);
+      await box(platformPage, "Código").fill(visit.option.code);
+      await button(platformPage, "Volver a la plantilla").click();
+      await role(platformPage, "link", visit.catalog).waitFor();
+      await tab(platformPage, "Plantilla").click();
+      await box(platformPage, "Prefijo sugerido").fill(visit.prefix);
+      await box(platformPage, "Descripción").fill(description);
+      const questions = role(platformPage, "region", "Preguntas");
+      await button(questions, "Agregar pregunta").click();
+      await box(questions, "Pregunta").fill(visit.question);
+      await pick(platformPage, questions, "Tipo de respuesta", "Elegir de un catálogo");
+      await pick(platformPage, questions, "Catálogo", visit.catalog);
+      const required = role(questions, "checkbox", "Obligatoria");
+      if (!await required.isChecked()) await required.click();
+      await button(questions, "Listo").click();
       await saveDraft();
-      const readback = await read(templateApi());
-      assert.equal(readback.draft.description, description);
-      assert.equal(readback.draft.questions[0].catalogRef, templateDraft.catalogs[0].catalogRef);
-      return "El borrador conserva la pregunta de catálogo y la descripción guardada desde la pantalla.";
+      const { draft } = await read(templateApi());
+      assert.equal(draft.description, description);
+      assert.equal(draft.suggestedPrefix, visit.prefix);
+      assert.equal(draft.submitLabel ?? null, null);
+      const [catalog] = draft.catalogs;
+      assert.equal(catalog.name, visit.catalog);
+      assert.equal(catalog.source, "Manual");
+      assert.deepEqual(catalog.items.map(({ code, text }) => ({ code, text })), [visit.option]);
+      [question] = draft.questions;
+      assert.equal(question.label, visit.question);
+      assert.equal(question.required, true);
+      assert.equal(question.catalogRef, catalog.catalogRef);
+      return "El borrador guardó el catálogo con su opción y la pregunta que elige de ese catálogo, con la descripción y el prefijo.";
     },
     async () => {
-      await role(platformPage, "heading", "Cuando llega una respuesta").waitFor();
-      await button(platformPage, "Editar la regla 1").click();
-      assert.equal(await role(platformPage, "textbox", "Rol sugerido").inputValue(), supervisorName);
+      const rules = rulesSection();
+      await role(rules, "heading", "Cuando llega una respuesta").waitFor();
+      await button(rules, "Agregar regla").click();
+      await button(rules, "Agregar acción").click();
+      assert.match(await pickerButton(rules, "Acción 1").innerText(), /Pedir aprobación/u);
+      await box(rules, "Rol sugerido").fill(supervisorName);
+      await button(rules, "Agregar regla").click();
+      await pick(platformPage, rules, "Cuándo", "Al aprobarla");
+      await button(rules, "Agregar acción").click();
+      await pick(platformPage, rules, "Acción 1", "Armar el PDF");
+      await saveDraft();
+      const { draft } = await read(templateApi());
+      assert.deepEqual(draft.rules.map(({ event, actions }) => ({ event, actions: actions.map(({ kind, roleHint }) => ({ kind, roleHint: roleHint ?? null })) })), [
+        { event: "Received", actions: [{ kind: "RequestApproval", roleHint: supervisorName }] },
+        { event: "Approved", actions: [{ kind: "BuildPdf", roleHint: null }] },
+      ]);
+      await button(rules, "Editar la regla 1").click();
+      assert.equal(await box(rules, "Rol sugerido").inputValue(), supervisorName);
       await role(platformPage, "link", "Ver el diseño").click();
       await platformPage.waitForURL(url(`${templateRoute()}/pdf`));
-      return "La regla de aprobación muestra el rol sugerido y el diseño se abre desde la plantilla.";
+      return "La regla de aprobación guardada muestra el rol sugerido, la del PDF va al aprobarla y el diseño se abre desde la plantilla.";
     },
     async () => {
       await role(platformPage, "heading", "Diseño del PDF").waitFor();
-      assert.equal((await read(templateApi())).draft.pdfDesign.sections[0].fieldIds[0], templateDraft.questions[0].fieldId);
+      await box(platformPage, "Nombre del PDF").fill(visit.pdf);
+      await button(platformPage, "Agregar sección").click();
+      await box(platformPage, "Nombre de la sección 1").fill(visit.section);
+      await toggleMany(platformPage, platformPage, "Preguntas", visit.question);
+      const approver = role(platformPage, "checkbox", "Quién la aprobó y cuándo");
+      if (!await approver.isChecked()) await approver.click();
+      await button(platformPage, "Vista previa").click();
+      const preview = role(platformPage, "article", "Vista previa del PDF");
+      for (const text of [visit.pdf, visit.section, visit.question, "Logo", "Nombre de la organización"])
+        await visible(preview.getByText(text, { exact: true })).waitFor();
+      await saveDraft();
+      const { pdfDesign } = (await read(templateApi())).draft;
+      assert.equal(pdfDesign.name, visit.pdf);
+      assert.equal(pdfDesign.includeApprover, true);
+      assert.deepEqual(pdfDesign.sections.map(({ title, fieldIds }) => ({ title, fieldIds })), [{ title: visit.section, fieldIds: [question.fieldId] }]);
       await role(platformPage, "link", "Volver a la plantilla").click();
       await platformPage.waitForURL(url(templateRoute()));
-      return "El diseño del PDF conserva la pregunta y se vuelve a la plantilla sin cambios pendientes.";
+      return "El PDF guardó su sección con la pregunta y la vista previa muestra el logo y el nombre de cada organización.";
     },
     async () => {
       const { check, dialog } = await openPublication();
@@ -127,7 +186,7 @@ export async function runBibliotecaJourney(ctx) {
     async () => {
       await button(role(platformPage, "dialog", "Publicar"), "Cancelar").click();
       await tab(platformPage, "Plantilla").click();
-      await role(platformPage, "textbox", /^Texto del botón final/u).fill(templateDraft.submitLabel);
+      await role(platformPage, "textbox", /^Texto del botón final/u).fill(visit.submitLabel);
       await saveDraft();
       const { check, dialog } = await openPublication();
       assert.equal(check.canPublish, true);

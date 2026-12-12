@@ -16,20 +16,23 @@ import { createEmptyQuestion, splitEditorItems, type FormEditorItem } from "../l
 import { formLimits } from "../lib/formLimits";
 import { appendRowsQuestion, createRowsBlock } from "../lib/rows";
 
-function Harness({ initial, editable = true, filesAvailable = false }: { initial: readonly FormEditorItem[]; editable?: boolean; filesAvailable?: boolean }) {
+function Harness({ initial, editable = true, filesAvailable = false, withoutAnswers = false }: {
+  initial: readonly FormEditorItem[]; editable?: boolean; filesAvailable?: boolean; withoutAnswers?: boolean;
+}) {
   const [items, setItems] = useState<readonly FormEditorItem[]>(initial);
   const split = splitEditorItems(items);
   return (
     <>
-      <QuestionEditor items={items} onChange={setItems} editable={editable} filesAvailable={filesAvailable} maxFileMiB={10} />
+      <QuestionEditor items={items} onChange={setItems} editable={editable} filesAvailable={filesAvailable} maxFileMiB={10}
+        withoutAnswers={withoutAnswers} />
       <output data-testid="starts">{JSON.stringify(split.titles.map((title) => ({ text: title.text, start: title.start })))}</output>
     </>
   );
 }
 
-function mountEditor(initial: readonly FormEditorItem[], { editable = true, phone = false, filesAvailable = false } = {}) {
+function mountEditor(initial: readonly FormEditorItem[], { editable = true, phone = false, filesAvailable = false, withoutAnswers = false } = {}) {
   const client = createQueryClient({ queries: { retry: false } });
-  const content = <Harness initial={initial} editable={editable} filesAvailable={filesAvailable} />;
+  const content = <Harness initial={initial} editable={editable} filesAvailable={filesAvailable} withoutAnswers={withoutAnswers} />;
   return {
     user: userEvent.setup(),
     ...render(
@@ -144,6 +147,15 @@ describe("QuestionEditor (E14 · F3)", () => {
     await user.click(within(removeDialog).getByRole("button", { name: "Quitar pregunta" }));
     expect(screen.queryByText("Fallas")).not.toBeInTheDocument();
     expect(screen.getByTestId("starts")).toHaveTextContent('[{"text":"Cierre","start":1}]');
+  });
+
+  it("en una plantilla de Plataforma cambia el tipo sin avisar de respuestas que no existen", async () => {
+    const { user } = mountEditor(savedItems, { withoutAnswers: true });
+    await user.click(screen.getByRole("button", { name: "Editar Cliente" }));
+    await choose(user, "Tipo de respuesta", "Fecha");
+    expect(screen.queryByRole("dialog", { name: "¿Cambiar el tipo de respuesta?" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Listo" }));
+    expect(screen.getByText("Fecha")).toBeVisible();
   });
 
   it("toma del contrato los topes de la pregunta, su ayuda y sus opciones, y muestra el contador al llegar (269)", async () => {

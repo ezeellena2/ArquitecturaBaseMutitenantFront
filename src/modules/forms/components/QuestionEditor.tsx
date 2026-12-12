@@ -99,6 +99,8 @@ interface QuestionEditorProps {
   readonly appOnly?: boolean;
   readonly onUseAppOnly?: () => void;
   readonly dependentListsAllowed?: boolean;
+  /** Plantillas de Plataforma: cambiar el tipo no afecta respuestas guardadas, así que no se confirma por eso. */
+  readonly withoutAnswers?: boolean;
 }
 
 interface PendingTypeChange {
@@ -228,9 +230,10 @@ function ItemActionButtons({
   );
 }
 
-function needsTypeChangeConfirm(question: FormQuestionDraft, nextKind: FormQuestionKind): boolean {
+/** `withoutAnswers`: el editor de una plantilla de Plataforma, que no junta respuestas aunque sus preguntas ya tengan id. */
+function needsTypeChangeConfirm(question: FormQuestionDraft, nextKind: FormQuestionKind, withoutAnswers: boolean): boolean {
   if (question.kind === nextKind) return false;
-  if (question.fieldId !== null || dropsConditionsOnKindChange(question, nextKind)) return true;
+  if ((question.fieldId !== null && !withoutAnswers) || dropsConditionsOnKindChange(question, nextKind)) return true;
   const hadOwnOptions = (question.kind === "Choice" || question.kind === "MultiChoice")
     && question.options.some((opt) => opt.label.trim().length > 0);
   const keepsOwnOptions = nextKind === "Choice" || nextKind === "MultiChoice";
@@ -775,6 +778,7 @@ export function QuestionEditor({
   appOnly,
   onUseAppOnly,
   dependentListsAllowed,
+  withoutAnswers = false,
 }: QuestionEditorProps) {
   const { t } = useTranslation(["forms", "common"]);
   const format = useFormat();
@@ -891,7 +895,7 @@ export function QuestionEditor({
   const handleRequestKindChange = (question: FormQuestionDraft, nextKind: FormQuestionKind, inSheet: boolean) => {
     if (isFileQuestion(nextKind) && !filesAvailable) return;
     if ((question.rowsOf || (inSheet && sheetDraft?.rows)) && (isFileQuestion(nextKind) || nextKind === "MultiChoice")) return;
-    if (needsTypeChangeConfirm(question, nextKind)) {
+    if (needsTypeChangeConfirm(question, nextKind, withoutAnswers)) {
       setPendingTypeChange({ question, nextKind, inSheet });
       return;
     }
