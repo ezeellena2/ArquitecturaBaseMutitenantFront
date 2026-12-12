@@ -6,6 +6,7 @@ import type { VersionResponse } from "@/shared/api/types";
 import { sameList } from "@/shared/lib/sameList";
 import { formsQueryRoot } from "./catalogs";
 import { formEntryData, sameFormEntryOperation, type SendFormEntryInput } from "./entry";
+import { formRecordsByFormQueryRoot } from "./records";
 import type {
   FormApprovalContinuation, FormApprovalContinuationQuery, FormApprovalDecisionRequest, FormApprovalDecisionResponse, FormApprovalDetail,
   FormEntryOptionsQuery, FormPdfDesign, FormPdfDesignResponse, FormPdfDesignUpdateRequest, FormRecordCorrected, FormRecordCorrection,
@@ -97,6 +98,8 @@ export function fetchFormApprovalContinuation(
 export function decideFormApproval(id: string, recordId: string, body: FormApprovalDecisionRequest, key: string): Promise<FormApprovalDecisionResponse> {
   return api.post(`${formRecordPath(id, recordId)}/decision`, body, { headers: { "Idempotency-Key": key } });
 }
+
+export const formRecordWorkflowQueryKey = (id: string, recordId: string) => [...formRecordsByFormQueryRoot(id), "workflow", recordId] as const;
 
 export function fetchFormRecordWorkflow(id: string, recordId: string, signal?: AbortSignal): Promise<FormRecordWorkflow> {
   return api.get(`${formRecordPath(id, recordId)}/workflow`, { signal });

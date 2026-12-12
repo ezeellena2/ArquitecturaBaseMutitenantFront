@@ -3,7 +3,8 @@ import { http, HttpResponse } from "msw";
 import { expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
-import type { FormApprovalDetail, FormApprovalItem, FormRecordColumnsResponse, FormRecordDetailResponse, SearchFormRecordsRequest } from "../api/types";
+import { formRecordsByFormQueryRoot } from "../api/records";
+import type { FormApprovalDecisionRequest, FormApprovalDetail, FormApprovalItem, FormRecordColumnsResponse, FormRecordDetailResponse, FormRecordWorkflow, SearchFormRecordsRequest } from "../api/types";
 import { formsMember, mountForms } from "../test/support";
 
 const formId = "f-visita";
@@ -42,6 +43,121 @@ function serveQueue(canRead: boolean) {
     }),
   );
 }
+
+it("decide con el permiso de la tarea sin leer valores, y el conflicto exige volver a confirmar con la versión fresca", async () => {
+  serveQueue(false);
+  let version = 2;
+  const decisions: FormApprovalDecisionRequest[] = [];
+  const keys: (string | null)[] = [];
+  server.use(
+    http.get(`${root}/approvals/task-1`, () => HttpResponse.json({
+      ...tasks[0], respondent: null, formName: "Visita a cliente", reasonRequired: true, version,
+    } satisfies FormApprovalDetail)),
+    http.post(`${root}/records/record-1/decision`, async ({ request }) => {
+      decisions.push(await request.json() as FormApprovalDecisionRequest);
+      keys.push(request.headers.get("Idempotency-Key"));
+      if (decisions.length > 1) return HttpResponse.json({ version: 4, state: "Approved" });
+      version = 3;
+      return HttpResponse.json({ code: "Concurrency.Conflict", status: 409 }, { status: 409 });
+    }),
+  );
+  const { user } = mountForms(formsMember(["formapprovals.decide"], ["forms"]), `${planilla}?vista=por-aprobar&respuesta=task-1`);
+  const panel = await screen.findByRole("dialog", { name: /VIS-000130/u });
+  await user.click(await within(panel).findByRole("button", { name: "Aprobar" }));
+  const confirmation = () => screen.findByRole("dialog", { name: "¿Aprobar VIS-000130?" });
+  const first = await confirmation();
+  expect(within(first).getByRole("button", { name: "Cancelar" })).toHaveFocus();
+  expect(within(first).queryByText("Paula Méndez")).not.toBeInTheDocument();
+  await user.click(within(first).getByRole("button", { name: "Aprobar" }));
+  await waitFor(() => expect(first).not.toBeInTheDocument());
+  expect(decisions).toEqual([{ decision: "Approve", version: 2 }]);
+  await user.click(await within(panel).findByRole("button", { name: "Aprobar" }));
+  await user.click(within(await confirmation()).getByRole("button", { name: "Aprobar" }));
+  await waitFor(() => expect(decisions).toEqual([{ decision: "Approve", version: 2 }, { decision: "Approve", version: 3 }]));
+  expect(keys[0]).toBeTruthy();
+  expect(keys[1]).toBeTruthy();
+  expect(keys[1]).not.toBe(keys[0]);
+});
+
+it("rechaza sólo después de completar el motivo cuando la tarea lo exige", async () => {
+  serveQueue(false);
+  const sent: FormApprovalDecisionRequest[] = [];
+  server.use(http.post(`${root}/records/record-1/decision`, async ({ request }) => {
+    sent.push(await request.json() as FormApprovalDecisionRequest);
+    return HttpResponse.json({ version: 3, state: "Rejected" });
+  }));
+  const { user } = mountForms(formsMember(["formapprovals.decide"], ["forms"]), `${planilla}?vista=por-aprobar&respuesta=task-1`);
+  const panel = await screen.findByRole("dialog", { name: /VIS-000130/u });
+  await user.click(await within(panel).findByRole("button", { name: "Rechazar" }));
+  const dialog = within(await screen.findByRole("dialog", { name: "Rechazar VIS-000130" }));
+  const reason = dialog.getByRole("textbox", { name: /Motivo/u });
+  await user.click(dialog.getByRole("button", { name: "Rechazar" }));
+  expect(dialog.getByText("Escribí el motivo.")).toBeVisible();
+  expect(reason).toHaveFocus();
+  expect(sent).toEqual([]);
+  await user.type(reason, "Falta la foto del frente.");
+  await user.click(dialog.getByRole("button", { name: "Rechazar" }));
+  await waitFor(() => expect(sent).toEqual([{ decision: "Reject", reason: "Falta la foto del frente.", version: 2 }]));
+});
+
+function serveFullRecord(workflow: FormRecordWorkflow) {
+  server.use(
+    http.get(`${root}/records/columns`, () => HttpResponse.json(columns)),
+    http.get(`${root}/records/record-1`, () => HttpResponse.json({
+      id: "record-1", displayNumber: "VIS-000130", submittedAtUtc: tasks[0].submittedAtUtc, respondent: { kind: "Member" },
+      formName: "Visita a cliente", versionNumber: 2, state: "PendingApproval", channel: "web", questions: [], titles: [], companies: [], values: {},
+    } satisfies FormRecordDetailResponse)),
+    http.post(`${root}/records/record-1/navigation`, () => HttpResponse.json({ previousId: null, nextId: null, position: 1, total: 1 })),
+    http.get(`${root}/records/record-1/workflow`, () => HttpResponse.json(workflow)),
+  );
+}
+
+it("fuera de la cola el permiso solo no abre la tarea de otro rol", async () => {
+  const accessed: string[] = [];
+  serveFullRecord({ activity: [], approval: { taskId: "task-1", state: "Open", roleName: "Supervisión", canDecide: false,
+    reasonRequired: true, requestedAtUtc: tasks[0].submittedAtUtc } });
+  server.use(http.get(`${root}/approvals/:taskId`, ({ params }) => {
+    accessed.push(String(params.taskId));
+    return new HttpResponse(null, { status: 403 });
+  }));
+  mountForms(formsMember(["formapprovals.decide", "formrecords.read"], ["forms"]), `${planilla}/record-1/completa`);
+  expect(await screen.findByText("Supervisión")).toBeVisible();
+  expect(screen.queryByRole("button", { name: "Aprobar" })).not.toBeInTheDocument();
+  expect(accessed).toEqual([]);
+});
+
+it("un 403 al leer la actividad retira el detalle y su caché privada", async () => {
+  serveFullRecord({ activity: [] });
+  server.use(http.get(`${root}/records/record-1/workflow`, () => HttpResponse.json({
+    status: 403, code: "Authorization.Forbidden", detail: "No tenés permiso.",
+  }, { status: 403 })));
+  const { client } = mountForms(formsMember(["formrecords.read"], ["forms"]), `${planilla}/record-1/completa`);
+  expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+  expect(screen.queryByRole("region", { name: "Actividad" })).not.toBeInTheDocument();
+  await waitFor(() => expect(client.getQueryCache().findAll({ queryKey: formRecordsByFormQueryRoot(formId) })).toEqual([]));
+});
+
+it("para un correo sin confirmar pide decidir antes de reintentar sólo esa dirección", async () => {
+  const requests: { version: number }[] = [];
+  const id = "correo-1";
+  serveFullRecord({ ruleRevision: 2, activity: [{ moment: "Approved", kind: "Action", atUtc: tasks[0].submittedAtUtc,
+    executionId: "ejecucion-1", actionKind: "SendEmail", canRetry: false,
+    recipients: [{ id, executionId: "ejecucion-1", kind: "Address", channel: "Email", address: "guardia@example.test",
+      state: "Unconfirmed", canRetry: true, version: 8 }],
+  }] });
+  server.use(http.post(`${root}/records/record-1/executions/ejecucion-1/recipients/${id}/retry`, async ({ request }) => {
+    requests.push(await request.json() as { version: number });
+    return HttpResponse.json({ version: 9 });
+  }));
+  const { user } = mountForms(formsMember(["formrecords.read", "formrules.manage"], ["forms"]), `${planilla}/record-1/completa`);
+  (await screen.findByRole("button", { name: "Acciones de guardia@example.test" })).focus();
+  await user.keyboard("{Enter}");
+  await user.click(await screen.findByRole("menuitem", { name: "Reintentar" }));
+  expect(await screen.findByText("Puede que ya le haya llegado. ¿Mandarlo otra vez?")).toBeVisible();
+  expect(requests).toEqual([]);
+  await user.click(within(await screen.findByRole("dialog", { name: "Reintentar el correo" })).getByRole("button", { name: "Reintentar" }));
+  await waitFor(() => expect(requests).toEqual([{ version: 8 }]));
+});
 
 it("quien solo decide usa la cola y recorre las tareas sin abrir la respuesta", async () => {
   serveQueue(false);

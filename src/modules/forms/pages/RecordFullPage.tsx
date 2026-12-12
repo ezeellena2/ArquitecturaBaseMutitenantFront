@@ -17,10 +17,12 @@ import { RecordActivitySection } from "../components/records/RecordActivity";
 import { RecordForm, RecordLoadingBars } from "../components/records/RecordForm";
 import { RecordDownloadMenu } from "../components/records/RecordFiles";
 import { RecordNavButtons, RecordNavError } from "../components/records/RecordNavigation";
+import { Workflow, WorkflowStatus } from "../components/records/Workflow";
 import { clearFormRecordState, rememberRecordReturn, useFormRecordViewState } from "../hooks/useFormRecordViewState";
 import { FormRecordScopeContext } from "../hooks/formRecordScope";
 import { approvalPosition, useFormApprovalReading } from "../hooks/useFormApprovalReading";
 import { useRecordReading } from "../hooks/useRecordReading";
+import { useRecordWorkflow } from "../hooks/useRecordWorkflow";
 import { cachedFormSummary } from "../lib/formTabs";
 import {
   buildFormRecordFilters,
@@ -99,6 +101,9 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   });
   const { detail, navigation } = reading;
   const taskMatches = !approvals.detail.error && approvals.detail.data?.recordId.toLowerCase() === recordId.toLowerCase();
+  const { workflow, task, forbidden: workflowForbidden } = useRecordWorkflow(formId, recordId,
+    scope === "all" && !reading.forbidden && detail?.state != null, taskId ? (taskMatches ? approvals.detail.data ?? null : null) : undefined);
+  const decisions = task ? <Workflow key={task.taskId} formId={formId} task={task} canRead /> : undefined;
 
   // Una entrada directa no hereda la búsqueda, las personas ni las condiciones que quedaron en memoria: al volver, la
   // planilla muestra lo mismo que recorren ↑ ↓.
@@ -112,7 +117,7 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   }, [scopeKey, formId, detail, position]);
 
   const formName = columnsQuery.data?.formName ?? cachedFormSummary(queryClient, formId, scope).name;
-  const forbidden = reading.forbidden;
+  const forbidden = reading.forbidden || workflowForbidden;
   useBreadcrumbLeaf(forbidden ? undefined : formName);
 
   const goTo = useCallback((nextId: string) => {
@@ -168,7 +173,8 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   // Sin las columnas no se puede ubicar la respuesta: el aviso de ↑ ↓ las vuelve a pedir. Un 403 o un 404 ya cambiaron la
   // pantalla más arriba.
   const columnsError = detail && columnsQuery.data === undefined ? columnsQuery.error : null;
-  const navigationError = taskId ? approvals.error ?? approvals.detail.error : reading.navigationError;
+  const queueError = approvals.error ?? approvals.detail.error;
+  const navigationError = taskId ? isNotFoundError(queueError) ? null : queueError : reading.navigationError;
   const arrows = <>
     {columnsError ? <RecordNavError error={columnsError} onRetry={() => { void columnsQuery.refetch(); }} />
       : navigationError ? <RecordNavError error={navigationError} onRetry={taskId ? () => {
@@ -183,11 +189,14 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   let body: ReactNode;
   if (detail) {
     body = phone ? <>
-      <div className="flex flex-col gap-2.5 px-4 pt-3"><RecordForm detail={detail} formId={formId} scopeKey={scopeKey} /></div>
-      <div className="px-4 pt-5 pb-6"><RecordActivitySection detail={detail} /></div>
+      <div className="flex flex-col gap-2.5 px-4 pt-3">
+        <WorkflowStatus approval={workflow?.approval} /><RecordForm detail={detail} formId={formId} scopeKey={scopeKey} />
+      </div>
+      <div className="px-4 pt-5 pb-6"><RecordActivitySection key={detail.id} detail={detail} formId={formId} workflow={workflow} /></div>
     </> : <>
+      <WorkflowStatus approval={workflow?.approval} />
       <RecordForm detail={detail} formId={formId} scopeKey={scopeKey} />
-      <RecordActivitySection detail={detail} />
+      <RecordActivitySection key={detail.id} detail={detail} formId={formId} workflow={workflow} />
     </>;
   } else if (reading.loadError) {
     body = <EmptyState framed={!phone} title={t("forms:recordDetail.loadError")} description={apiErrorMessage(reading.loadError, t)}
@@ -200,7 +209,7 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
 
   if (phone) {
     return (
-      <Page title={number ?? t("forms:recordDetail.screen")} phoneTitleAside={version} phoneSubtitle={false} backTo={back} phoneBody="flush">
+      <Page title={number ?? t("forms:recordDetail.screen")} phoneTitleAside={version} phoneSubtitle={false} backTo={back} phoneBody="flush" actions={decisions}>
         {/* M-FRM-Respuesta (.tr-sub y .tr-nav): debajo de la barra, quién y cuándo, y el renglón de la posición, ↑ ↓ y la
             conversación, fijos mientras se lee. A 320 no entran en un renglón: «Abrir conversación» baja, entero y a la derecha,
             en vez de desplazar la pantalla de costado. */}
@@ -225,6 +234,7 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
       status={answeredLine}
       backTo={back}
       actions={<>
+        {decisions}
         {conversation}
         {download}
         {positionText ? <span className="px-1 text-[0.8125rem] whitespace-nowrap text-[var(--t2)] tabular-nums">{positionText}</span> : null}

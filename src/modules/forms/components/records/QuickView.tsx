@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { useFormat } from "@/shared/format/useFormat";
@@ -7,13 +7,16 @@ import { EmptyState } from "@/shared/ui/EmptyState";
 import { ConversationIcon, MaximizeIcon } from "@/shared/ui/icons";
 import { SidePanel } from "@/shared/ui/SidePanel";
 import { TooltipProvider } from "@/shared/ui/tooltip";
-import type { FormRecordFiltersRequest, SearchFormRecordsRequest } from "../../api/types";
+import type { FormApprovalDetail, FormRecordFiltersRequest, SearchFormRecordsRequest } from "../../api/types";
+import { FormRecordScopeContext } from "../../hooks/formRecordScope";
 import { useRecordArrowKeys, useRecordReading } from "../../hooks/useRecordReading";
+import { useRecordWorkflow } from "../../hooks/useRecordWorkflow";
 import { approvalFullHref, recordFullHref, recordLinkState } from "../../lib/recordFilters";
 import { recordAnsweredLine, recordConversationHref } from "../../lib/recordForm";
 import { RecordActivity } from "./RecordActivity";
 import { RecordForm, RecordLoadingBars } from "./RecordForm";
 import { RecordIconLink, RecordNavButtons, RecordNavError } from "./RecordNavigation";
+import { Workflow, WorkflowStatus } from "./Workflow";
 
 export interface QuickViewProps {
   readonly scopeKey: string;
@@ -29,6 +32,7 @@ export interface QuickViewProps {
   readonly onClose: () => void;
   readonly approval?: {
     taskId: string;
+    task: FormApprovalDetail;
     previousId: string | null;
     nextId: string | null;
     positionText: string | undefined;
@@ -46,10 +50,12 @@ export interface QuickViewProps {
 export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSearch, apiSort, apiFilters, onSelectRecord, onClose, approval }: QuickViewProps) {
   const { t } = useTranslation(["forms", "common"]);
   const format = useFormat();
+  const scope = useContext(FormRecordScopeContext);
   const [tab, setTab] = useState<"response" | "activity">("response");
   const reading = useRecordReading({ scopeKey, formId, recordId, apiSort, apiFilters, navigationReady: !approval });
   const { detail, navigation, notFound, loadError } = reading;
-  const open = recordId !== null && !reading.forbidden;
+  const { workflow, task, forbidden } = useRecordWorkflow(formId, recordId ?? "", !reading.forbidden && scope === "all" && detail?.state != null, approval?.task);
+  const open = recordId !== null && !reading.forbidden && !forbidden;
   const close = useCallback(() => {
     setTab("response");
     onClose();
@@ -88,7 +94,11 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
         </TooltipProvider>
       )}
       closeTooltip={t("forms:recordDetail.closeTooltip")}
-      subheader={detail ? recordAnsweredLine(detail, t, format) : null}
+      subheader={detail ? <div className="space-y-2">
+        {recordAnsweredLine(detail, t, format)}
+        <WorkflowStatus approval={workflow?.approval} />
+        {task ? <Workflow key={task.taskId} formId={formId} task={task} canRead onDecided={approval ? close : undefined} /> : null}
+      </div> : null}
       footer={approval ? approval.positionText : detail && navigation
         ? t("forms:recordDetail.position", { position: format.formatInteger(navigation.position), total: format.formatInteger(navigation.total) })
         : null}
@@ -100,7 +110,7 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
         onValueChange: (next) => setTab(next === "activity" ? "activity" : "response"),
         items: [
           { value: "response", label: t("forms:recordDetail.tabs.response"), content: <RecordForm detail={detail} formId={formId} scopeKey={scopeKey} compact /> },
-          { value: "activity", label: t("forms:recordDetail.tabs.activity"), content: <RecordActivity detail={detail} /> },
+          { value: "activity", label: t("forms:recordDetail.tabs.activity"), content: <RecordActivity key={detail.id} detail={detail} formId={formId} workflow={workflow} /> },
         ],
       } : undefined}
     >

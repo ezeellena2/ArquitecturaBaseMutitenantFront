@@ -1,0 +1,193 @@
+import { isCancelledError, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Eye, FileDown, MessageSquare, RotateCw } from "lucide-react";
+import { useContext, useState, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
+import { useCurrentUser } from "@/auth/useCurrentUser";
+import { ApiError } from "@/shared/api/ApiError";
+import { apiErrorMessage, isNotFoundError } from "@/shared/api/errorMessage";
+import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
+import { useFormat } from "@/shared/format/useFormat";
+import { saveBlobAs } from "@/shared/lib/saveFile";
+import { Button } from "@/shared/ui/button";
+import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
+import { Dialog, DialogBody, DialogContent, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
+import { FormError } from "@/shared/ui/FormError";
+import { InfoTip } from "@/shared/ui/InfoTip";
+import type { RowAction } from "@/shared/ui/RowActions";
+import { Skeleton } from "@/shared/ui/skeleton";
+import { toastError, toastSuccess } from "@/shared/ui/sonner";
+import { StatusDot, type StatusTone } from "@/shared/ui/StatusDot";
+import type { FormRecordWorkflow } from "../../api/types";
+import { fetchFormRecordPdf, formRecordWorkflowQueryKey, retryFormExecution } from "../../api/workflow";
+import { FormRecordScopeContext } from "../../hooks/formRecordScope";
+import { refreshRecordWorkflow } from "../../hooks/useRecordWorkflow";
+import type { RecordActivityDetail } from "../../lib/recordForm";
+import { canManageFormRules } from "../../registration";
+import { PdfPage } from "../pdf/PdfPage";
+
+type WorkflowEvent = FormRecordWorkflow["activity"][number];
+type Recipient = WorkflowEvent["recipients"][number];
+export type ActivityMoment = WorkflowEvent["moment"];
+
+export interface ActivityRow {
+  readonly key: string;
+  readonly moment: ActivityMoment;
+  readonly what: string;
+  readonly atUtc?: string;
+  readonly who?: ReactNode;
+  readonly channel?: string;
+  readonly detail?: string | null;
+  readonly status: ReactNode;
+  readonly actions?: readonly RowAction[];
+  readonly pending?: boolean;
+}
+
+interface RetryTarget { readonly executionId: string; readonly recipientId?: string; readonly version: number; }
+type Copy = { readonly documentId?: string; readonly opener: HTMLElement | null };
+
+const states = {
+  NotApplicable: "neutral", Pending: "pending", InProgress: "pending", Done: "success", Failed: "danger", Uncertain: "warning",
+  Sent: "success", Delivered: "success", Read: "success", Unconfirmed: "warning",
+} satisfies Record<NonNullable<WorkflowEvent["state"]> | Recipient["state"], StatusTone>;
+
+export function useWorkflowActivity(formId: string | undefined, detail: RecordActivityDetail, workflow?: FormRecordWorkflow) {
+  const { t } = useTranslation(["forms", "common"]);
+  const format = useFormat();
+  const { data: currentUser } = useCurrentUser();
+  const navigate = useNavigate();
+  const client = useQueryClient();
+  const scope = useContext(FormRecordScopeContext);
+  const id = formId ?? "";
+  const recordId = detail.id ?? "";
+  const mayRetry = currentUser && canManageFormRules(currentUser) && Boolean(id && recordId);
+  const permissions = currentUser?.effectivePermissions.organization ?? [];
+  const [copy, setCopy] = useState<Copy | null>(null);
+  const [confirmation, setConfirmation] = useState<{ target: RetryTarget; opener: HTMLElement | null } | null>(null);
+  const [activeRetry, setActiveRetry] = useState<RetryTarget | null>(null);
+  const send = useIdempotentMutation((target: RetryTarget, key) => retryFormExecution(id, recordId, target.executionId, target.version, key, target.recipientId), {
+    sameOperation: (first, second) => first.executionId === second.executionId && first.recipientId === second.recipientId && first.version === second.version,
+    meta: { handlesError: true }, gcTime: 0,
+  });
+  const pdfOptions = (documentId?: string) => ({
+    queryKey: [...formRecordWorkflowQueryKey(id, recordId), "pdf", scope, documentId],
+    queryFn: async ({ signal }: { signal: AbortSignal }) => (await fetchFormRecordPdf(id, recordId, signal, scope, documentId)).blob(),
+    staleTime: 0, gcTime: 0, meta: { silent: true },
+  });
+  const pdf = useQuery({ ...pdfOptions(copy?.documentId), enabled: Boolean(copy && id && recordId) });
+
+  async function retry(target: RetryTarget) {
+    if (activeRetry) return;
+    setActiveRetry(target);
+    try {
+      await send.mutateAsync(target);
+      await refreshRecordWorkflow(client, id);
+      toastSuccess(t("forms:workflow.retried"));
+      setConfirmation(null);
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 409 && error.code !== "Request.InProgress") {
+        await refreshRecordWorkflow(client, id);
+        toastError(t("forms:workflow.retryChanged"));
+        setConfirmation(null);
+      } else toastError(apiErrorMessage(error, t));
+    } finally { setActiveRetry(null); }
+  }
+
+  async function download(documentId?: string) {
+    try { saveBlobAs(await client.fetchQuery(pdfOptions(documentId)), `${detail.displayNumber ?? id}.pdf`); }
+    catch (error) { if (!isCancelledError(error)) toastError(apiErrorMessage(error, t)); }
+  }
+
+  function pdfActions(documentId?: string): RowAction[] {
+    return id && recordId ? [{ label: t("forms:workflow.viewPdf"), accessibleName: t("forms:workflow.viewPdf"), icon: Eye,
+      onSelect: (opener) => setCopy({ documentId, opener }) },
+    { label: t("forms:workflow.downloadPdf"), accessibleName: t("forms:workflow.downloadPdf"), icon: FileDown,
+      onSelect: () => { void download(documentId); } }] : [];
+  }
+
+  function retryAction(target: RetryTarget, confirm: boolean): RowAction {
+    const label = t("forms:workflow.retry");
+    return { label, accessibleName: label, icon: RotateCw, onSelect: (opener) => {
+      if (confirm) setConfirmation({ target, opener });
+      else void retry(target);
+    } };
+  }
+
+  function status(state: keyof typeof states = "Done", help?: string) {
+    const label = t(`forms:workflow.states.${state}`);
+    return <span className="inline-flex items-center gap-1"><StatusDot tone={states[state]} label={label} />
+      {help ? <InfoTip text={help} title={label} /> : null}</span>;
+  }
+
+  function notice(event: WorkflowEvent, recipient: Recipient): ActivityRow {
+    const unknownEmail = recipient.channel === "Email" && recipient.state === "Unconfirmed";
+    const actions: RowAction[] = mayRetry && recipient.canRetry
+      ? [retryAction({ executionId: recipient.executionId, recipientId: recipient.id, version: recipient.version }, unknownEmail)] : [];
+    const inbox = recipient.kind === "Contact" ? "customers" : "internal";
+    if (recipient.channel === "WhatsApp" && recipient.state === "Unconfirmed" && permissions.includes(`whatsapp.${inbox}`)) {
+      const label = t("forms:workflow.reviewChat");
+      actions.push({ label, accessibleName: label, icon: MessageSquare, onSelect: () => void navigate(`/org/whatsapp/chats?inbox=${inbox}`) });
+    }
+    return {
+      key: `recipient:${recipient.id}`, moment: event.moment, atUtc: event.atUtc, what: t("forms:workflow.recipient"),
+      who: recipient.name ?? recipient.address, channel: t(`forms:workflow.channels.${recipient.channel}`), detail: event.roleName,
+      status: status(recipient.state, recipient.channel === "WhatsApp" && recipient.state === "Failed" && recipient.canRetry ? t("forms:workflow.retryHelp") : undefined),
+      actions, pending: activeRetry?.recipientId === recipient.id,
+    };
+  }
+
+  function what(event: WorkflowEvent) {
+    if (event.kind === "Correction") return t("forms:workflow.corrected");
+    if (event.kind === "Void") return t("forms:recordStates.Voided");
+    if (event.actionKind) return t(`forms:rules.actionKinds.${event.actionKind}`);
+    return event.moment === "Rejected" || workflow?.approval?.state === "Rejected" ? t("forms:recordStates.Rejected") : t("forms:recordStates.Approved");
+  }
+
+  const rows: ActivityRow[] = [];
+  for (const [index, event] of (workflow?.activity ?? []).entries()) {
+    const key = event.executionId ?? `${event.kind}:${index}`;
+    const actions = event.documentId ? pdfActions(event.documentId) : [];
+    if (mayRetry && event.canRetry && event.executionId && event.version != null) {
+      actions.push(retryAction({ executionId: event.executionId, version: event.version }, false));
+    }
+    const reason = event.reason ?? (event.kind === "Decision" && (event.moment === "Rejected" || workflow?.approval?.state === "Rejected")
+      ? t("forms:workflow.noReason") : event.roleName);
+    rows.push({ key, moment: event.moment, atUtc: event.atUtc, what: what(event), who: event.actor, detail: reason,
+      status: status(event.state ?? undefined), actions, pending: activeRetry?.executionId === event.executionId && !activeRetry?.recipientId });
+    for (const recipient of event.recipients) {
+      rows.push(notice(event, recipient));
+      if (recipient.review) rows.push({ key: `review:${recipient.id}`, moment: event.moment, atUtc: recipient.review.atUtc, who: recipient.review.by,
+        what: t("forms:workflow.reviewedAt", { name: recipient.review.by, at: format.formatDateTime(recipient.review.atUtc) }), status: status() });
+    }
+    if (event.lastRequest) rows.push({ key: `retry:${key}`, moment: event.moment, atUtc: event.lastRequest.atUtc, who: event.lastRequest.by,
+      what: t("forms:workflow.retryAt", { name: event.lastRequest.by, at: format.formatDateTime(event.lastRequest.atUtc) }), status: status() });
+  }
+  if (scope === "own" && detail.state === "Rejected") rows.push({ key: "own-rejection", moment: "Approval", what: t("forms:recordStates.Rejected"),
+    atUtc: detail.rejection?.atUtc, detail: detail.rejection?.reason ?? t("forms:workflow.noReason"), status: status() });
+  if (scope === "own" && detail.state === "Approved") rows.push({ key: "own-approval", moment: "Approval", what: t("forms:recordStates.Approved"), status: status() });
+  if (detail.correctedBy && !workflow?.activity.some(({ kind }) => kind === "Correction")) rows.push({ key: "corrected", moment: "Corrected",
+    what: t("forms:workflow.corrected"), atUtc: detail.correctedBy.atUtc, who: detail.correctedBy.name, status: status() });
+  if (detail.voided && !workflow?.activity.some(({ kind }) => kind === "Void")) rows.push({ key: "voided", moment: "Voided",
+    what: t("forms:recordStates.Voided"), atUtc: detail.voided.atUtc, who: detail.voided.name, detail: detail.voided.reason, status: status() });
+  if ((workflow?.pdf || detail.hasPdf) && !workflow?.activity.some(({ documentId }) => documentId)) rows.push({ key: "pdf", moment: "Received",
+    what: t("forms:rules.actionKinds.BuildPdf"), atUtc: workflow?.pdf?.createdAtUtc, status: status(), actions: pdfActions() });
+
+  return { rows, dialogs: <>
+    <ConfirmDialog open={confirmation !== null} onOpenChange={(open) => { if (!open) setConfirmation(null); }}
+      title={t("forms:workflow.retryEmailTitle")} description={t("forms:workflow.retryEmailConfirm")} confirmLabel={t("forms:workflow.retry")}
+      pending={activeRetry !== null} pendingLabel={t("forms:workflow.retrying")} returnFocusTo={confirmation?.opener}
+      onConfirm={() => { if (confirmation) void retry(confirmation.target); }} />
+    {copy ? <Dialog open onOpenChange={(open) => { if (!open) setCopy(null); }}>
+      <DialogContent aria-describedby={undefined} className="max-w-3xl"
+        onCloseAutoFocus={(event) => { event.preventDefault(); copy.opener?.focus(); }}>
+        <DialogHeader><DialogTitle>{t("forms:workflow.pdfTitle", { number: detail.displayNumber })}</DialogTitle></DialogHeader>
+        <DialogBody className="space-y-3">
+          {pdf.data && !pdf.error ? <PdfPage blob={pdf.data} name={detail.displayNumber ?? id} /> : pdf.error ? <>
+            <FormError message={apiErrorMessage(pdf.error, t)} />
+            {!isNotFoundError(pdf.error) ? <Button type="button" variant="outline" onClick={() => void pdf.refetch()}>{t("common:actions.retry")}</Button> : null}
+          </> : <Skeleton className="h-64" />}
+        </DialogBody>
+      </DialogContent>
+    </Dialog> : null}
+  </> };
+}

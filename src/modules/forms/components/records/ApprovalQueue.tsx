@@ -27,6 +27,7 @@ import { formsPath } from "../../registration";
 import { QuickView } from "./QuickView";
 import { RecordLoadingBars } from "./RecordForm";
 import { RecordNavButtons, RecordNavError } from "./RecordNavigation";
+import { Workflow } from "./Workflow";
 
 interface ApprovalQueueProps {
   formId: string;
@@ -143,7 +144,7 @@ function ApprovalReview({ formId, taskId, canRead, scopeKey, reading, onSelect }
   if (showRecord) {
     return <QuickView scopeKey={scopeKey} formId={formId} recordId={task.recordId} knownNumber={task.displayNumber}
       currentSearch={location.search} apiSort={{}} apiFilters={undefined} onSelectRecord={onSelect} onClose={close} approval={{
-        taskId, previousId, nextId, positionText, error: reading.error, retry: reading.retry,
+        taskId, task, previousId, nextId, positionText, error: reading.error, retry: reading.retry,
       }} />;
   }
   return <SidePanel open onClose={close} label={task ? t("forms:recordDetail.dialogLabel", { number: task.displayNumber }) : t("forms:approval.review")}
@@ -155,6 +156,7 @@ function ApprovalReview({ formId, taskId, canRead, scopeKey, reading, onSelect }
     {task ? <div className="space-y-3 py-3">
       <p className="text-sm font-medium">{task.roleName}</p>
       <DateText value={task.submittedAtUtc} kind="dateTime" />
+      <Workflow key={task.taskId} formId={formId} task={task} canRead={false} onDecided={close} />
     </div> : isNotFoundError(detail.error) ? <EmptyState framed={false} title={t("forms:recordDetail.notFound")}
       action={<Button type="button" variant="outline" onClick={close}>{t("forms:recordDetail.backToGrid")}</Button>} />
       : detail.error ? <EmptyState framed={false} title={t("forms:recordDetail.loadError")} description={apiErrorMessage(detail.error, t)}
