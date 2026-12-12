@@ -1,16 +1,20 @@
 import { useQuery, type QueryClient } from "@tanstack/react-query";
 import { ApiError } from "@/shared/api/ApiError";
+import { homeQueryKey, notificationsQueryKey } from "@/shared/api/queryKeys";
 import { useCursorList } from "@/shared/hooks/useCursorList";
 import { formsDefinitionsQueryRoot } from "../api/forms";
 import { formRecordsByFormQueryRoot } from "../api/records";
 import type { FormApprovalDetail } from "../api/types";
 import { fetchFormApproval, fetchFormRecordWorkflow, formApprovalQueryKey, formApprovalsQueryRoot, formRecordWorkflowQueryKey } from "../api/workflow";
 
+/** Decidir, corregir o anular cambia los números de la lista, de Inicio («Para resolver») y de la campana. */
 export function refreshRecordWorkflow(client: QueryClient, formId: string) {
   return Promise.all([
     client.invalidateQueries({ queryKey: formApprovalsQueryRoot }),
     client.invalidateQueries({ queryKey: formsDefinitionsQueryRoot }),
     client.invalidateQueries({ queryKey: formRecordsByFormQueryRoot(formId) }),
+    client.invalidateQueries({ queryKey: homeQueryKey }),
+    client.invalidateQueries({ queryKey: notificationsQueryKey }),
   ]);
 }
 
