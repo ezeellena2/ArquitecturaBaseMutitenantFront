@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { setTimeout as wait } from "node:timers/promises";
 import { createAssistantControl } from "./assistant-real-control.mjs";
 import { cargarWebApi } from "./recorrido-usuario-cargar-web.mjs";
-import { chatLog, chatsApiOf, conversationOf, createForm, draftForm, formsApi, openChat, publishForm, saveForm, signOutOwnerFromHome } from "./recorrido-usuario-formularios.mjs";
+import { chatLog, chatsApiOf, createForm, draftForm, formsApi, openChat, publishForm, saveForm, signOutOwnerFromHome } from "./recorrido-usuario-formularios.mjs";
 import { act, apiResponse, enableModule, formsModuleName, pick, sessionOf } from "./recorrido-usuario-forms.mjs";
 
 const assistantRoute = "/org/whatsapp/asistente";
@@ -11,7 +11,7 @@ const attentionPath = "/api/organization/whatsapp/attention";
 const formName = "Pedido de service E23";
 const answer = "Sí, hacemos envíos a Córdoba.";
 const burst = [answer, "Podés consultar por tu pedido.", "Gracias por escribir a Grupo Delta."];
-const phonesByWidth = Object.freeze({ 1440: [47, 48, 49, 50, 51, 52, 59], 390: [53, 54, 55, 56, 57, 58, 60] });
+const phonesByWidth = Object.freeze({ 1440: [33, 34, 35, 36, 37, 38, 39], 390: [43, 44, 45, 46, 47, 48, 49] });
 const definition = (id, title, expected) => Object.freeze({ id: `E23-${id}`, recorrido: "los-casos-del-asistente", title, expected });
 const role = (scope, kind, name) => scope.getByRole(kind, { name, exact: typeof name === "string" }).filter({ visible: true }).first();
 const button = (scope, name) => role(scope, "button", name);
@@ -68,17 +68,25 @@ export async function runCasosAsistenteJourney(ctx) {
     const number = `+54911345678${phonesByWidth[width][index]}`;
     const rootScenario = `walkthrough-e23-${width}-0`;
     const send = await env.whatsapp.begin(`walkthrough-e23-${width}-${index}`, number);
-    await send("orgNumber", { tenantId, ...(index > 0 ? { reuseScenario: rootScenario } : {}) });
-    return { number, send };
+    const { numberId } = await send("orgNumber", { tenantId, ...(index > 0 ? { reuseScenario: rootScenario } : {}) });
+    return { number, numberId, send };
   };
   const inbound = async ({ send }, text) => {
     assert.equal((await send("orgInbound", { text })).status, 200, "El texto llegó al webhook aislado.");
   };
   const waitConversation = (id, match, label) => readWhen(page, `${chatsApiOf()}/${id}`, match, { signal, label });
+  const findChat = async ({ number, numberId }) => {
+    const params = new URLSearchParams({ page: "1", pageSize: "10", search: number.slice(1) });
+    const matches = (row) => row.displayNumber === number && row.channel.id === numberId;
+    const { conversations } = await readWhen(page, `${chatsApiOf()}?${params}`, (result) => result.conversations.items.some(matches), {
+      signal, label: "El chat no apareció en el número del escenario.",
+    });
+    return conversations.items.find(matches).id;
+  };
   const runTurn = async (contact, text) => {
     await inbound(contact, text);
     await contact.send("orgProcess");
-    return (await conversationOf(page, contact.number)).id;
+    return findChat(contact);
   };
   const show = async (chat, text) => {
     await openChat(page, base, chat);
@@ -178,12 +186,12 @@ export async function runCasosAsistenteJourney(ctx) {
       // El control de archivo procesa una orden por vez. Se encolan las tres entradas antes de drenar el worker de la API.
       for (const contact of contacts) await inbound(contact, "¿Hacen envíos a Córdoba?");
       await contacts[0].send("orgProcess");
-      const chats = await Promise.all(contacts.map(({ number }) => conversationOf(page, number)));
-      assert.equal(new Set(chats.map(({ id }) => id)).size, 3);
-      await Promise.all(chats.map(({ id }) => waitConversation(id, ({ messages }) => messages.items.some(({ text }) => text === answer),
+      const chats = await Promise.all(contacts.map(findChat));
+      assert.equal(new Set(chats).size, 3);
+      await Promise.all(chats.map((id) => waitConversation(id, ({ messages }) => messages.items.some(({ text }) => text === answer),
         "Una persona no recibió la respuesta en su propio chat.")));
       for (const { send } of contacts) await send("orgDeliver");
-      await show(chats[0].id, answer);
+      await show(chats[0], answer);
       return "La API procesó tres entradas encoladas en tres chats distintos. Cada uno tuvo su respuesta.";
     },
     async () => {
@@ -192,7 +200,7 @@ export async function runCasosAsistenteJourney(ctx) {
       const started = performance.now();
       assert.equal((await contact.send("orgInboundAudio")).status, 200, "El Opus llegó al webhook aislado.");
       await contact.send("orgProcess");
-      const id = (await conversationOf(page, contact.number)).id;
+      const id = await findChat(contact);
       await waitConversation(id, ({ messages }) => messages.items.some((message) => message.transcript === transcript)
         && messages.items.some(({ text }) => text === answer), "El chat no registró la transcripción y su respuesta.");
       await contact.send("orgDeliver");
