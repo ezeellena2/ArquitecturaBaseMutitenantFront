@@ -23,6 +23,7 @@ test("a 320 se encuadra la banda del segundo ítem con los mismos datos que a 39
   assert.equal(entry.board, "M-FRM-Cargar-Respuesta");
   assert.equal(entry.state, "Con dos ítems");
   assert.equal(entry.app.actions.at(-1).name, "Quitar el ítem 2");
+  assert.deepEqual(entry.boardActions, [{ type: "scroll", selector: "[aria-label='Quitar el ítem 2']", block: "start" }]);
   assert.ok(entry.app.readyTexts.includes("Ítem 2"));
   assert.deepEqual(entry.app, buildGallery().cases.find(({ id }) => id + "-320" === entry.id).app);
 });

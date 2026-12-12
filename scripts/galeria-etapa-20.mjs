@@ -66,7 +66,7 @@ const total = { ...blank, fieldId: identity(7), type: "Calculation", label: "Tot
 const photo = { ...attachment, label: "Fotos del remito" };
 const windowEntry = { ...entry, name: formName, submitLabel: label, questions: [gate, amount, supplier, block, quantity, subtotal, total, photo, location] };
 const listEntry = { ...windowEntry, questions: [zone, { ...supplier, dependsOnFieldId: zone.fieldId, options: undefined }] };
-const pictureEntry = { ...windowEntry, questions: [photo] };
+const pictureEntry = { ...windowEntry, questions: [{ ...photo, photoSource: "CameraOrGallery", maxFiles: 2 }] };
 const receipt = { ...proposal, displayNumber: "PED-000048", calculations: [
   { fieldId: subtotal.fieldId, value: { kind: "number", number: "4" }, rowIndex: 0 },
   { fieldId: subtotal.fieldId, value: { kind: "number", number: "6" }, rowIndex: 1 },
@@ -82,7 +82,7 @@ const options = { ...offered, items: [
   { ...offered.items[1], text: "Corralón del Norte", detail: "Norte" },
 ] };
 const picks = get(`${entryApi}/questions/${supplier.fieldId}/options`, options);
-const chooseZone = [picker("Zona"), option("Norte")];
+const chooseZone = [click("Zona Elegí una opción"), option("Norte")];
 const pickGate = [picker(gate.label), click("Sí", "option")];
 const add = click("Agregar ítem");
 const twoRows = (phone) => [add, phone ? { ...fill("Cantidad", "4"), nth: 0 } : fill("Ítem 1 · Cantidad", "4"),
@@ -136,6 +136,13 @@ const suppliersCatalog = { ...zoneCatalog, id: supplier.catalogId, name: "Provee
   id: filterField, key: "zona", name: "Zona", type: "Catalog", sourceCatalogId: zoneCatalogId, sourceCatalogName: "Zonas",
   role: "Filter", isActive: true, required: false, unique: false, valuesCount: 2,
 }] };
+const catalogItem = example("Opciones").items[0];
+const zoneItems = zone.choices.map(({ choiceId: id, label: text }, position) => ({
+  ...catalogItem, id, text, code: null, position,
+}));
+const supplierItems = options.items.map(({ id, text }, position) => ({
+  ...catalogItem, id, text, code: null, position, fields: { [filterField]: zoneItems[0].id },
+}));
 const dependentEditorForm = { ...editorForm, appOnly: true, questions: [
   { ...zone, choices: undefined, options: [], catalogId: zoneCatalogId },
   { ...supplier, options: [], recipientFilters: [{ fieldId: filterField, fieldName: "Zona", mode: "answer", sourceFieldId: zone.fieldId }] },
@@ -143,6 +150,7 @@ const dependentEditorForm = { ...editorForm, appOnly: true, questions: [
 const dependentEditor = makeApp(definitionPath, { user: owner, responses: [
   get(`${root}/catalogs`, paged([zoneCatalog, suppliersCatalog])), get(`${root}/catalogs/filter-counts`, { all: 2, active: 2 }),
   get(`${root}/catalogs/${zoneCatalogId}`, zoneCatalog), get(`${root}/catalogs/${supplier.catalogId}`, suppliersCatalog),
+  get(`${root}/catalogs/${zoneCatalogId}/items`, paged(zoneItems)), get(`${root}/catalogs/${supplier.catalogId}/items`, paged(supplierItems)),
   get(`${root}/person-data/options`, paged([])), ...editorResponses(dependentEditorForm),
 ], actions: [click("Editar Proveedor"), click("Expandir «Qué opciones ve cada persona»")],
   readyTexts: ["Según otra respuesta", "Pregunta anterior"],
@@ -174,7 +182,7 @@ const chatApp = (phone, locationRequested = false) => makeApp(chatPath, { user: 
   get(customerChats, { conversations: paged([conversation]), counts: { customers: 1, internal: 0, untaken: 0 } }),
   get(chatApi, { conversation, messages: paged(locationRequested ? [request] : chat.messages.items) }), get(`${chatApi}/forms`, offer),
   get(`${wa}/customers/inbox-teams`, paged([])), get(`${wa}/internal/inbox-teams`, paged([])),
-], actions: locationRequested ? [] : [...(phone ? [loosen(click("Acciones de")), click("Enviar formulario", "menuitem")] : [click("Enviar formulario")]), picker("Formulario")],
+], actions: locationRequested ? [] : [...(phone ? [loosen(click("Acciones de")), click("Enviar formulario", "menuitem")] : [click("Enviar formulario")]), click("Formulario Elegí un formulario")],
   readySelector: locationRequested ? "main" : listbox,
   readyTexts: locationRequested ? ["Pedido de ubicación"] : [formName, "Se completa solo en la app."],
 });
@@ -192,19 +200,30 @@ const listWithoutData = entryApp({ model: { ...listEntry, questions: [{ ...suppl
 const singleList = entryApp({ model: { ...listEntry, questions: [{ ...supplier, options: { total: 1, single: options.items[0], missingData: null } }] },
   readyTexts: ["Aceros Rosario"] });
 const photoDesktop = entryApp({ model: pictureEntry, readyTexts: [photo.label, "Elegir fotos"] });
-const photoPhone = entryApp({ model: { ...pictureEntry, questions: [{ ...photo, photoSource: "CameraOnly" }] }, readyTexts: [photo.label, "Tomar foto"] });
-const sending = entryApp({ model: pictureEntry, actions: [click(label)], hang: { method: "POST", path: writeApi }, readyTexts: ["Enviando…"] });
+const photoPhone = entryApp({ model: pictureEntry, readyTexts: [photo.label, "Tomar foto", "Elegir de la galería"] });
+const photoBytes = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jh5kAAAAASUVORK5CYII=";
+const photos = ["remito-frente.png", "remito-dorso.png"].map((name) => ({
+  name, mimeType: "image/png", base64: photoBytes, byteLength: Buffer.byteLength(photoBytes, "base64"),
+}));
+const addPhotos = (phone) => ({
+  ...click(phone ? "Elegir de la galería" : "Elegir fotos"), type: "upload", files: photos,
+});
+const withPhotos = (phone) => entryApp({ model: pictureEntry, actions: [addPhotos(phone)], readyTexts: photos.map(({ name }) => name) });
+const sending = (phone) => entryApp({ model: pictureEntry, actions: [addPhotos(phone), click(label)],
+  hang: { method: "POST", path: writeApi }, readyTexts: ["Enviando…", ...photos.map(({ name }) => name)] });
 const sentApp = (phone) => entryApp({ actions: [...pickGate, ...twoRows(phone), click(label)],
   responses: [post(writeApi, receipt, 201)], readyTexts: ["Enviada", receipt.displayNumber, "Ver en la planilla"] });
 const versionApp = entryApp({ model: pictureEntry, actions: [click(label)],
   responses: [post(writeApi, example("Cargar una respuesta con una versión anterior"), 409)], readyTexts: ["Pasar a la versión nueva"] });
-const deactivated = example("Carga de un formulario dado de baja");
-const deactivatedApp = entryApp({ responses: [get(entryApi, { ...deactivated, detail: "Dieron de baja este formulario." }, 409)],
-  readyTexts: ["Dieron de baja este formulario."] });
+const deactivated = example("Enviar a un formulario dado de baja");
+const remarks = { ...blank, fieldId: identity(14), type: "ShortText", label: "Observaciones" };
+const deactivatedApp = entryApp({ model: { ...windowEntry, questions: [remarks] },
+  actions: [fill(remarks.label, "Entrega durante la mañana"), click(label)],
+  responses: [post(writeApi, deactivated, 409)], readyTexts: [deactivated.detail] });
 const refusedOption = example("Cargar una opción que no pertenece al catálogo");
 const withdrawn = entryApp({ model: listEntry, actions: [...chooseZone, picker("Proveedor"), option("Aceros Rosario"), click(label)],
-  responses: [post(writeApi, { ...refusedOption, detail: "Elegiste una opción que se dio de baja." }, 409)],
-  readyTexts: ["Elegiste una opción que se dio de baja."] });
+  responses: [post(writeApi, refusedOption, 409)],
+  readyTexts: [refusedOption.errors[`questions.${supplier.fieldId}`][0]] });
 const panel = makeApp(sheetPath, { responses: [...ownSheet, get(entryApi, windowEntry), picks],
   actions: [click("Agregar respuesta")], readySelector: dialog, readyTexts: ["Nueva respuesta"] });
 const sheet = (actions = [], options = {}) => makeApp(sheetPath, { user: owner, responses: positionSheet, actions,
@@ -236,7 +255,7 @@ export function buildGallery() {
   add("carga", "FRM-Cargar-Respuesta", "Con dos ítems", entryApp({ actions: twoRows(false), readyTexts: ["Productos", "Cantidad", "Total"] }));
   const mobileRows = add("carga", "M-FRM-Cargar-Respuesta", "Con dos ítems", entryApp({
     actions: [...twoRows(true), showSecond], readyTexts: ["Ítem 2", "Cantidad", "Importe"],
-  }));
+  }), { boardActions: [{ type: "scroll", selector: "[aria-label='Quitar el ítem 2']", block: "start" }] });
   cases.push(at320(mobileRows));
   add("carga", "FRM-Cargar-Panel", "Panel", panel);
   pair("catalogos", "FRM-Cargar-Lista", "La lista", openList);
@@ -244,7 +263,8 @@ export function buildGallery() {
   add("catalogos", "FRM-Cargar-Lista", "Sin el dato de la persona", listWithoutData);
   add("catalogos", "FRM-Cargar-Lista", "Una sola opción", singleList);
   pair("archivos", "FRM-Cargar-Archivos", "Arrastrar o elegir", photoDesktop, photoPhone, "Tomar foto primero");
-  pair("archivos", "FRM-Cargar-Archivos", "Enviando", sending);
+  pair("archivos", "FRM-Cargar-Archivos", "Con fotos", withPhotos(false), withPhotos(true));
+  pair("archivos", "FRM-Cargar-Archivos", "Enviando", sending(false), sending(true));
   pair("resultado", "FRM-Cargar-Enviada", "Enviada", sentApp(false), sentApp(true));
   pair("resultado", "FRM-Cargar-Enviada", "Versión nueva", versionApp);
   pair("resultado", "FRM-Cargar-Enviada", "Se dio de baja", deactivatedApp);
@@ -272,8 +292,6 @@ export function buildGallery() {
   const pending = [
     galleryPending("carga", "FRM-Cargar-Respuesta", "Ubicación: con el punto", "El capturador no inyecta la ubicación del navegador. El E2E de la etapa la concede y verifica usando Playwright."),
     galleryPending("carga", "M-FRM-Cargar-Respuesta", "Ubicación: con el punto", "El capturador no inyecta la ubicación del navegador. El recorrido móvil usa geolocalización de Playwright."),
-    galleryPending("archivos", "FRM-Cargar-Archivos", "Con fotos", "El input de la galería de archivos es hijo del grupo rotulado. El capturador actual solo puede adjuntar a un input con rótulo propio."),
-    galleryPending("archivos", "M-FRM-Cargar-Archivos", "Con fotos", "El input de la galería de archivos es hijo del grupo rotulado. El recorrido móvil adjunta una foto y verifica su nombre."),
     galleryPending("archivos", "FRM-Cargar-Archivos", "Se cortó la conexión", "El capturador fija respuestas HTTP, sin cortar el transporte. El E2E verifica que un POST guardado con corte devuelve el mismo recibo al reintentar."),
     galleryPending("archivos", "M-FRM-Cargar-Archivos", "Se cortó la conexión", "El recorrido móvil verifica que un POST guardado con corte devuelve el mismo recibo al reintentar."),
   ];

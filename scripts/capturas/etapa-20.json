@@ -2776,7 +2776,14 @@
             }
           }
         ]
-      }
+      },
+      "boardActions": [
+        {
+          "type": "scroll",
+          "selector": "[aria-label='Quitar el ítem 2']",
+          "block": "start"
+        }
+      ]
     },
     {
       "id": "m-frm-cargar-respuesta-con-dos-items-320",
@@ -3126,7 +3133,14 @@
             }
           }
         ]
-      }
+      },
+      "boardActions": [
+        {
+          "type": "scroll",
+          "selector": "[aria-label='Quitar el ítem 2']",
+          "block": "start"
+        }
+      ]
     },
     {
       "id": "frm-cargar-panel-panel",
@@ -3624,8 +3638,8 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Zona",
-            "exact": false
+            "name": "Zona Elegí una opción",
+            "exact": true
           },
           {
             "type": "click",
@@ -3822,8 +3836,8 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Zona",
-            "exact": false
+            "name": "Zona Elegí una opción",
+            "exact": true
           },
           {
             "type": "click",
@@ -4850,7 +4864,8 @@
         "readySelector": "main",
         "readyTexts": [
           "Fotos del remito",
-          "Tomar foto"
+          "Tomar foto",
+          "Elegir de la galería"
         ],
         "responses": [
           {
@@ -4940,7 +4955,355 @@
                   "maxSelections": null,
                   "catalogId": null,
                   "presentation": null,
-                  "photoSource": "CameraOnly",
+                  "photoSource": "CameraOrGallery",
+                  "minFiles": 0,
+                  "maxFiles": 2
+                }
+              ],
+              "titles": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000000135/entry/questions/00000000-0000-4000-8000-000000000137/options",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000000143",
+                  "text": "Aceros Rosario",
+                  "detail": "Norte",
+                  "fields": null
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000000144",
+                  "text": "Corralón del Norte",
+                  "detail": "Norte",
+                  "fields": null
+                }
+              ],
+              "page": 1,
+              "pageSize": 50,
+              "totalCount": 2,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "frm-cargar-archivos-con-fotos",
+      "group": "archivos",
+      "board": "FRM-Cargar-Archivos",
+      "state": "Con fotos",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Con fotos"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Con fotos",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2F00000000-0000-4000-8000-000000000135%2Fcargar",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-11-27T15:00:00Z",
+        "actions": [
+          {
+            "type": "upload",
+            "role": "button",
+            "name": "Elegir fotos",
+            "exact": true,
+            "files": [
+              {
+                "name": "remito-frente.png",
+                "mimeType": "image/png",
+                "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jh5kAAAAASUVORK5CYII=",
+                "byteLength": 68
+              },
+              {
+                "name": "remito-dorso.png",
+                "mimeType": "image/png",
+                "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jh5kAAAAASUVORK5CYII=",
+                "byteLength": 68
+              }
+            ]
+          }
+        ],
+        "readySelector": "main",
+        "readyTexts": [
+          "remito-frente.png",
+          "remito-dorso.png"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "tomas",
+              "displayName": "Tomás Acosta",
+              "firstName": "Tomás",
+              "lastName": "Acosta",
+              "email": "tomas.acosta@example.test",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Empleado",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Empleado",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "formrecords.create"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms"
+              ],
+              "permissions": [
+                "formrecords.create"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 0,
+              "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000000135/entry",
+            "status": 200,
+            "body": {
+              "versionId": "00000000-0000-4000-8000-000000000136",
+              "versionNumber": 1,
+              "name": "Pedido de materiales",
+              "submitLabel": "Enviar",
+              "maxFileBytes": 7340032,
+              "questions": [
+                {
+                  "fieldId": "00000000-0000-4000-8000-000000000142",
+                  "type": "Photo",
+                  "label": "Fotos del remito",
+                  "help": null,
+                  "required": false,
+                  "maxLength": null,
+                  "decimals": null,
+                  "minSelections": null,
+                  "maxSelections": null,
+                  "catalogId": null,
+                  "presentation": null,
+                  "photoSource": "CameraOrGallery",
+                  "minFiles": 0,
+                  "maxFiles": 2
+                }
+              ],
+              "titles": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000000135/entry/questions/00000000-0000-4000-8000-000000000137/options",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000000143",
+                  "text": "Aceros Rosario",
+                  "detail": "Norte",
+                  "fields": null
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000000144",
+                  "text": "Corralón del Norte",
+                  "detail": "Norte",
+                  "fields": null
+                }
+              ],
+              "page": 1,
+              "pageSize": 50,
+              "totalCount": 2,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "m-frm-cargar-archivos-con-fotos",
+      "group": "archivos",
+      "board": "M-FRM-Cargar-Archivos",
+      "state": "Con fotos",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Con fotos"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "Con fotos",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2F00000000-0000-4000-8000-000000000135%2Fcargar",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-11-27T15:00:00Z",
+        "actions": [
+          {
+            "type": "upload",
+            "role": "button",
+            "name": "Elegir de la galería",
+            "exact": true,
+            "files": [
+              {
+                "name": "remito-frente.png",
+                "mimeType": "image/png",
+                "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jh5kAAAAASUVORK5CYII=",
+                "byteLength": 68
+              },
+              {
+                "name": "remito-dorso.png",
+                "mimeType": "image/png",
+                "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jh5kAAAAASUVORK5CYII=",
+                "byteLength": 68
+              }
+            ]
+          }
+        ],
+        "readySelector": "main",
+        "readyTexts": [
+          "remito-frente.png",
+          "remito-dorso.png"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "tomas",
+              "displayName": "Tomás Acosta",
+              "firstName": "Tomás",
+              "lastName": "Acosta",
+              "email": "tomas.acosta@example.test",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Empleado",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Empleado",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "formrecords.create"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms"
+              ],
+              "permissions": [
+                "formrecords.create"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 0,
+              "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000000135/entry",
+            "status": 200,
+            "body": {
+              "versionId": "00000000-0000-4000-8000-000000000136",
+              "versionNumber": 1,
+              "name": "Pedido de materiales",
+              "submitLabel": "Enviar",
+              "maxFileBytes": 7340032,
+              "questions": [
+                {
+                  "fieldId": "00000000-0000-4000-8000-000000000142",
+                  "type": "Photo",
+                  "label": "Fotos del remito",
+                  "help": null,
+                  "required": false,
+                  "maxLength": null,
+                  "decimals": null,
+                  "minSelections": null,
+                  "maxSelections": null,
+                  "catalogId": null,
+                  "presentation": null,
+                  "photoSource": "CameraOrGallery",
                   "minFiles": 0,
                   "maxFiles": 2
                 }
@@ -5001,6 +5364,26 @@
         "now": "2026-11-27T15:00:00Z",
         "actions": [
           {
+            "type": "upload",
+            "role": "button",
+            "name": "Elegir fotos",
+            "exact": true,
+            "files": [
+              {
+                "name": "remito-frente.png",
+                "mimeType": "image/png",
+                "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jh5kAAAAASUVORK5CYII=",
+                "byteLength": 68
+              },
+              {
+                "name": "remito-dorso.png",
+                "mimeType": "image/png",
+                "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jh5kAAAAASUVORK5CYII=",
+                "byteLength": 68
+              }
+            ]
+          },
+          {
             "type": "click",
             "role": "button",
             "name": "Enviar",
@@ -5009,7 +5392,9 @@
         ],
         "readySelector": "main",
         "readyTexts": [
-          "Enviando…"
+          "Enviando…",
+          "remito-frente.png",
+          "remito-dorso.png"
         ],
         "responses": [
           {
@@ -5164,6 +5549,26 @@
         "now": "2026-11-27T15:00:00Z",
         "actions": [
           {
+            "type": "upload",
+            "role": "button",
+            "name": "Elegir de la galería",
+            "exact": true,
+            "files": [
+              {
+                "name": "remito-frente.png",
+                "mimeType": "image/png",
+                "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jh5kAAAAASUVORK5CYII=",
+                "byteLength": 68
+              },
+              {
+                "name": "remito-dorso.png",
+                "mimeType": "image/png",
+                "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jh5kAAAAASUVORK5CYII=",
+                "byteLength": 68
+              }
+            ]
+          },
+          {
             "type": "click",
             "role": "button",
             "name": "Enviar",
@@ -5172,7 +5577,9 @@
         ],
         "readySelector": "main",
         "readyTexts": [
-          "Enviando…"
+          "Enviando…",
+          "remito-frente.png",
+          "remito-dorso.png"
         ],
         "responses": [
           {
@@ -6459,692 +6866,13 @@
         "site": "main",
         "userFixture": "visual-owner",
         "now": "2026-11-27T15:00:00Z",
-        "actions": [],
-        "readySelector": "main",
-        "readyTexts": [
-          "Dieron de baja este formulario."
-        ],
-        "responses": [
-          {
-            "method": "GET",
-            "path": "/api/me",
-            "status": 200,
-            "body": {
-              "id": "tomas",
-              "displayName": "Tomás Acosta",
-              "firstName": "Tomás",
-              "lastName": "Acosta",
-              "email": "tomas.acosta@example.test",
-              "access": "business",
-              "activeTenantId": "grupo-delta",
-              "hasPersonalSpace": true,
-              "organizations": [
-                {
-                  "id": "grupo-delta",
-                  "name": "Grupo Delta",
-                  "roleName": "Empleado",
-                  "status": "Active",
-                  "memberStatus": "Active",
-                  "isSelectable": true
-                },
-                {
-                  "id": "beta",
-                  "name": "Beta S.R.L.",
-                  "roleName": "Empleado",
-                  "status": "Suspended",
-                  "memberStatus": "Active",
-                  "isSelectable": false
-                }
-              ],
-              "effectivePermissions": {
-                "platform": [],
-                "organization": [
-                  "formrecords.create"
-                ],
-                "companies": {}
-              },
-              "features": [
-                "whatsapp",
-                "forms"
-              ],
-              "permissions": [
-                "formrecords.create"
-              ],
-              "culture": "es-AR",
-              "timeZoneId": "America/Argentina/Buenos_Aires",
-              "currencyCode": "ARS",
-              "organizationCountryCode": "AR",
-              "version": 42,
-              "needsPersonalLoginMethod": false,
-              "pendingLegalDocuments": [],
-              "moduleCapabilities": []
-            }
-          },
-          {
-            "method": "GET",
-            "path": "/api/organization/whatsapp/untaken",
-            "status": 200,
-            "body": {
-              "customers": 0,
-              "internal": 0
-            }
-          },
-          {
-            "method": "GET",
-            "path": "/api/organization/forms/00000000-0000-4000-8000-000000000135/entry",
-            "status": 409,
-            "body": {
-              "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
-              "title": "Conflicto",
-              "status": 409,
-              "detail": "Dieron de baja este formulario.",
-              "traceId": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
-              "code": "Forms.Entry.Deactivated"
-            }
-          },
-          {
-            "method": "GET",
-            "path": "/api/organization/forms/00000000-0000-4000-8000-000000000135/entry",
-            "status": 200,
-            "body": {
-              "versionId": "00000000-0000-4000-8000-000000000136",
-              "versionNumber": 1,
-              "name": "Pedido de materiales",
-              "submitLabel": "Enviar",
-              "maxFileBytes": 7340032,
-              "questions": [
-                {
-                  "help": null,
-                  "required": false,
-                  "maxLength": null,
-                  "decimals": null,
-                  "minSelections": null,
-                  "maxSelections": null,
-                  "catalogId": null,
-                  "presentation": null,
-                  "photoSource": null,
-                  "minFiles": null,
-                  "maxFiles": null,
-                  "fieldId": "00000000-0000-4000-8000-000000200001",
-                  "type": "YesNo",
-                  "label": "¿Se concretó la venta?"
-                },
-                {
-                  "help": null,
-                  "required": false,
-                  "maxLength": null,
-                  "decimals": 2,
-                  "minSelections": null,
-                  "maxSelections": null,
-                  "catalogId": null,
-                  "presentation": null,
-                  "photoSource": null,
-                  "minFiles": null,
-                  "maxFiles": null,
-                  "fieldId": "00000000-0000-4000-8000-000000200002",
-                  "type": "Number",
-                  "label": "Monto",
-                  "visibleIf": [
-                    {
-                      "fieldId": "00000000-0000-4000-8000-000000200001",
-                      "operator": "in",
-                      "values": [
-                        "true"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "fieldId": "00000000-0000-4000-8000-000000000137",
-                  "type": "Choice",
-                  "label": "Proveedor",
-                  "help": null,
-                  "required": false,
-                  "maxLength": null,
-                  "decimals": null,
-                  "minSelections": null,
-                  "maxSelections": null,
-                  "catalogId": "00000000-0000-4000-8000-000000000138",
-                  "presentation": null,
-                  "photoSource": null,
-                  "minFiles": null,
-                  "maxFiles": null,
-                  "options": {
-                    "total": 2,
-                    "single": null,
-                    "missingData": null
-                  }
-                },
-                {
-                  "fieldId": "00000000-0000-4000-8000-000000000139",
-                  "type": "Rows",
-                  "label": "Productos",
-                  "help": null,
-                  "required": true,
-                  "maxLength": null,
-                  "decimals": null,
-                  "minSelections": null,
-                  "maxSelections": null,
-                  "catalogId": null,
-                  "presentation": null,
-                  "photoSource": null,
-                  "minFiles": null,
-                  "maxFiles": null,
-                  "rows": {
-                    "minRows": 1,
-                    "maxRows": 2
-                  }
-                },
-                {
-                  "fieldId": "00000000-0000-4000-8000-000000000140",
-                  "type": "Number",
-                  "label": "Cantidad",
-                  "help": null,
-                  "required": false,
-                  "maxLength": null,
-                  "decimals": 3,
-                  "minSelections": null,
-                  "maxSelections": null,
-                  "catalogId": null,
-                  "presentation": null,
-                  "photoSource": null,
-                  "minFiles": null,
-                  "maxFiles": null,
-                  "rowsOf": "00000000-0000-4000-8000-000000000139"
-                },
-                {
-                  "fieldId": "00000000-0000-4000-8000-000000000141",
-                  "type": "Calculation",
-                  "label": "Importe",
-                  "help": null,
-                  "required": false,
-                  "maxLength": null,
-                  "decimals": null,
-                  "minSelections": null,
-                  "maxSelections": null,
-                  "catalogId": null,
-                  "presentation": null,
-                  "photoSource": null,
-                  "minFiles": null,
-                  "maxFiles": null,
-                  "calculation": {
-                    "tokens": [
-                      {
-                        "kind": "question",
-                        "fieldId": "00000000-0000-4000-8000-000000000140"
-                      }
-                    ],
-                    "decimals": 2
-                  },
-                  "rowsOf": "00000000-0000-4000-8000-000000000139"
-                },
-                {
-                  "help": null,
-                  "required": false,
-                  "maxLength": null,
-                  "decimals": null,
-                  "minSelections": null,
-                  "maxSelections": null,
-                  "catalogId": null,
-                  "presentation": null,
-                  "photoSource": null,
-                  "minFiles": null,
-                  "maxFiles": null,
-                  "fieldId": "00000000-0000-4000-8000-000000200007",
-                  "type": "Calculation",
-                  "label": "Total",
-                  "calculation": {
-                    "tokens": [
-                      {
-                        "kind": "rowSum",
-                        "fieldId": "00000000-0000-4000-8000-000000000141"
-                      }
-                    ],
-                    "decimals": 2
-                  }
-                },
-                {
-                  "fieldId": "00000000-0000-4000-8000-000000000142",
-                  "type": "Photo",
-                  "label": "Fotos del remito",
-                  "help": null,
-                  "required": false,
-                  "maxLength": null,
-                  "decimals": null,
-                  "minSelections": null,
-                  "maxSelections": null,
-                  "catalogId": null,
-                  "presentation": null,
-                  "photoSource": "CameraOrGallery",
-                  "minFiles": 0,
-                  "maxFiles": 2
-                },
-                {
-                  "help": null,
-                  "required": false,
-                  "maxLength": null,
-                  "decimals": null,
-                  "minSelections": null,
-                  "maxSelections": null,
-                  "catalogId": null,
-                  "presentation": null,
-                  "photoSource": null,
-                  "minFiles": null,
-                  "maxFiles": null,
-                  "fieldId": "00000000-0000-4000-8000-000000200006",
-                  "type": "Location",
-                  "label": "Ubicación de la visita"
-                }
-              ],
-              "titles": []
-            }
-          },
-          {
-            "method": "GET",
-            "path": "/api/organization/forms/00000000-0000-4000-8000-000000000135/entry/questions/00000000-0000-4000-8000-000000000137/options",
-            "status": 200,
-            "body": {
-              "items": [
-                {
-                  "id": "00000000-0000-4000-8000-000000000143",
-                  "text": "Aceros Rosario",
-                  "detail": "Norte",
-                  "fields": null
-                },
-                {
-                  "id": "00000000-0000-4000-8000-000000000144",
-                  "text": "Corralón del Norte",
-                  "detail": "Norte",
-                  "fields": null
-                }
-              ],
-              "page": 1,
-              "pageSize": 50,
-              "totalCount": 2,
-              "totalPages": 1,
-              "hasPrevious": false,
-              "hasNext": false
-            }
-          }
-        ]
-      }
-    },
-    {
-      "id": "m-frm-cargar-enviada-se-dio-de-baja",
-      "group": "resultado",
-      "board": "M-FRM-Cargar-Enviada",
-      "state": "Se dio de baja",
-      "stateKey": "estado",
-      "props": {
-        "estado": "Se dio de baja"
-      },
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "label": "Se dio de baja",
-      "captureExtent": "viewport",
-      "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2F00000000-0000-4000-8000-000000000135%2Fcargar",
-        "captureMode": "harness",
-        "site": "main",
-        "userFixture": "visual-owner",
-        "now": "2026-11-27T15:00:00Z",
-        "actions": [],
-        "readySelector": "main",
-        "readyTexts": [
-          "Dieron de baja este formulario."
-        ],
-        "responses": [
-          {
-            "method": "GET",
-            "path": "/api/me",
-            "status": 200,
-            "body": {
-              "id": "tomas",
-              "displayName": "Tomás Acosta",
-              "firstName": "Tomás",
-              "lastName": "Acosta",
-              "email": "tomas.acosta@example.test",
-              "access": "business",
-              "activeTenantId": "grupo-delta",
-              "hasPersonalSpace": true,
-              "organizations": [
-                {
-                  "id": "grupo-delta",
-                  "name": "Grupo Delta",
-                  "roleName": "Empleado",
-                  "status": "Active",
-                  "memberStatus": "Active",
-                  "isSelectable": true
-                },
-                {
-                  "id": "beta",
-                  "name": "Beta S.R.L.",
-                  "roleName": "Empleado",
-                  "status": "Suspended",
-                  "memberStatus": "Active",
-                  "isSelectable": false
-                }
-              ],
-              "effectivePermissions": {
-                "platform": [],
-                "organization": [
-                  "formrecords.create"
-                ],
-                "companies": {}
-              },
-              "features": [
-                "whatsapp",
-                "forms"
-              ],
-              "permissions": [
-                "formrecords.create"
-              ],
-              "culture": "es-AR",
-              "timeZoneId": "America/Argentina/Buenos_Aires",
-              "currencyCode": "ARS",
-              "organizationCountryCode": "AR",
-              "version": 42,
-              "needsPersonalLoginMethod": false,
-              "pendingLegalDocuments": [],
-              "moduleCapabilities": []
-            }
-          },
-          {
-            "method": "GET",
-            "path": "/api/organization/whatsapp/untaken",
-            "status": 200,
-            "body": {
-              "customers": 0,
-              "internal": 0
-            }
-          },
-          {
-            "method": "GET",
-            "path": "/api/organization/forms/00000000-0000-4000-8000-000000000135/entry",
-            "status": 409,
-            "body": {
-              "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
-              "title": "Conflicto",
-              "status": 409,
-              "detail": "Dieron de baja este formulario.",
-              "traceId": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
-              "code": "Forms.Entry.Deactivated"
-            }
-          },
-          {
-            "method": "GET",
-            "path": "/api/organization/forms/00000000-0000-4000-8000-000000000135/entry",
-            "status": 200,
-            "body": {
-              "versionId": "00000000-0000-4000-8000-000000000136",
-              "versionNumber": 1,
-              "name": "Pedido de materiales",
-              "submitLabel": "Enviar",
-              "maxFileBytes": 7340032,
-              "questions": [
-                {
-                  "help": null,
-                  "required": false,
-                  "maxLength": null,
-                  "decimals": null,
-                  "minSelections": null,
-                  "maxSelections": null,
-                  "catalogId": null,
-                  "presentation": null,
-                  "photoSource": null,
-                  "minFiles": null,
-                  "maxFiles": null,
-                  "fieldId": "00000000-0000-4000-8000-000000200001",
-                  "type": "YesNo",
-                  "label": "¿Se concretó la venta?"
-                },
-                {
-                  "help": null,
-                  "required": false,
-                  "maxLength": null,
-                  "decimals": 2,
-                  "minSelections": null,
-                  "maxSelections": null,
-                  "catalogId": null,
-                  "presentation": null,
-                  "photoSource": null,
-                  "minFiles": null,
-                  "maxFiles": null,
-                  "fieldId": "00000000-0000-4000-8000-000000200002",
-                  "type": "Number",
-                  "label": "Monto",
-                  "visibleIf": [
-                    {
-                      "fieldId": "00000000-0000-4000-8000-000000200001",
-                      "operator": "in",
-                      "values": [
-                        "true"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "fieldId": "00000000-0000-4000-8000-000000000137",
-                  "type": "Choice",
-                  "label": "Proveedor",
-                  "help": null,
-                  "required": false,
-                  "maxLength": null,
-                  "decimals": null,
-                  "minSelections": null,
-                  "maxSelections": null,
-                  "catalogId": "00000000-0000-4000-8000-000000000138",
-                  "presentation": null,
-                  "photoSource": null,
-                  "minFiles": null,
-                  "maxFiles": null,
-                  "options": {
-                    "total": 2,
-                    "single": null,
-                    "missingData": null
-                  }
-                },
-                {
-                  "fieldId": "00000000-0000-4000-8000-000000000139",
-                  "type": "Rows",
-                  "label": "Productos",
-                  "help": null,
-                  "required": true,
-                  "maxLength": null,
-                  "decimals": null,
-                  "minSelections": null,
-                  "maxSelections": null,
-                  "catalogId": null,
-                  "presentation": null,
-                  "photoSource": null,
-                  "minFiles": null,
-                  "maxFiles": null,
-                  "rows": {
-                    "minRows": 1,
-                    "maxRows": 2
-                  }
-                },
-                {
-                  "fieldId": "00000000-0000-4000-8000-000000000140",
-                  "type": "Number",
-                  "label": "Cantidad",
-                  "help": null,
-                  "required": false,
-                  "maxLength": null,
-                  "decimals": 3,
-                  "minSelections": null,
-                  "maxSelections": null,
-                  "catalogId": null,
-                  "presentation": null,
-                  "photoSource": null,
-                  "minFiles": null,
-                  "maxFiles": null,
-                  "rowsOf": "00000000-0000-4000-8000-000000000139"
-                },
-                {
-                  "fieldId": "00000000-0000-4000-8000-000000000141",
-                  "type": "Calculation",
-                  "label": "Importe",
-                  "help": null,
-                  "required": false,
-                  "maxLength": null,
-                  "decimals": null,
-                  "minSelections": null,
-                  "maxSelections": null,
-                  "catalogId": null,
-                  "presentation": null,
-                  "photoSource": null,
-                  "minFiles": null,
-                  "maxFiles": null,
-                  "calculation": {
-                    "tokens": [
-                      {
-                        "kind": "question",
-                        "fieldId": "00000000-0000-4000-8000-000000000140"
-                      }
-                    ],
-                    "decimals": 2
-                  },
-                  "rowsOf": "00000000-0000-4000-8000-000000000139"
-                },
-                {
-                  "help": null,
-                  "required": false,
-                  "maxLength": null,
-                  "decimals": null,
-                  "minSelections": null,
-                  "maxSelections": null,
-                  "catalogId": null,
-                  "presentation": null,
-                  "photoSource": null,
-                  "minFiles": null,
-                  "maxFiles": null,
-                  "fieldId": "00000000-0000-4000-8000-000000200007",
-                  "type": "Calculation",
-                  "label": "Total",
-                  "calculation": {
-                    "tokens": [
-                      {
-                        "kind": "rowSum",
-                        "fieldId": "00000000-0000-4000-8000-000000000141"
-                      }
-                    ],
-                    "decimals": 2
-                  }
-                },
-                {
-                  "fieldId": "00000000-0000-4000-8000-000000000142",
-                  "type": "Photo",
-                  "label": "Fotos del remito",
-                  "help": null,
-                  "required": false,
-                  "maxLength": null,
-                  "decimals": null,
-                  "minSelections": null,
-                  "maxSelections": null,
-                  "catalogId": null,
-                  "presentation": null,
-                  "photoSource": "CameraOrGallery",
-                  "minFiles": 0,
-                  "maxFiles": 2
-                },
-                {
-                  "help": null,
-                  "required": false,
-                  "maxLength": null,
-                  "decimals": null,
-                  "minSelections": null,
-                  "maxSelections": null,
-                  "catalogId": null,
-                  "presentation": null,
-                  "photoSource": null,
-                  "minFiles": null,
-                  "maxFiles": null,
-                  "fieldId": "00000000-0000-4000-8000-000000200006",
-                  "type": "Location",
-                  "label": "Ubicación de la visita"
-                }
-              ],
-              "titles": []
-            }
-          },
-          {
-            "method": "GET",
-            "path": "/api/organization/forms/00000000-0000-4000-8000-000000000135/entry/questions/00000000-0000-4000-8000-000000000137/options",
-            "status": 200,
-            "body": {
-              "items": [
-                {
-                  "id": "00000000-0000-4000-8000-000000000143",
-                  "text": "Aceros Rosario",
-                  "detail": "Norte",
-                  "fields": null
-                },
-                {
-                  "id": "00000000-0000-4000-8000-000000000144",
-                  "text": "Corralón del Norte",
-                  "detail": "Norte",
-                  "fields": null
-                }
-              ],
-              "page": 1,
-              "pageSize": 50,
-              "totalCount": 2,
-              "totalPages": 1,
-              "hasPrevious": false,
-              "hasNext": false
-            }
-          }
-        ]
-      }
-    },
-    {
-      "id": "frm-cargar-enviada-una-opcion-dada-de-baja",
-      "group": "resultado",
-      "board": "FRM-Cargar-Enviada",
-      "state": "Una opción dada de baja",
-      "stateKey": "estado",
-      "props": {
-        "estado": "Una opción dada de baja"
-      },
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "label": "Una opción dada de baja",
-      "captureExtent": "viewport",
-      "app": {
-        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2F00000000-0000-4000-8000-000000000135%2Fcargar",
-        "captureMode": "harness",
-        "site": "main",
-        "userFixture": "visual-owner",
-        "now": "2026-11-27T15:00:00Z",
         "actions": [
           {
-            "type": "click",
-            "role": "button",
-            "name": "Zona",
-            "exact": false
-          },
-          {
-            "type": "click",
-            "role": "option",
-            "name": "Norte",
-            "exact": false
-          },
-          {
-            "type": "click",
-            "role": "button",
-            "name": "Proveedor",
-            "exact": false
-          },
-          {
-            "type": "click",
-            "role": "option",
-            "name": "Aceros Rosario",
-            "exact": false
+            "type": "fill",
+            "role": "textbox",
+            "name": "Observaciones",
+            "value": "Entrega durante la mañana",
+            "exact": true
           },
           {
             "type": "click",
@@ -7155,7 +6883,7 @@
         ],
         "readySelector": "main",
         "readyTexts": [
-          "Elegiste una opción que se dio de baja."
+          "El formulario se dio de baja y ya no se puede cargar."
         ],
         "responses": [
           {
@@ -7230,7 +6958,382 @@
               "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
               "title": "Conflicto",
               "status": 409,
-              "detail": "Elegiste una opción que se dio de baja.",
+              "detail": "El formulario se dio de baja y ya no se puede cargar.",
+              "traceId": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+              "code": "Forms.Entry.Deactivated"
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000000135/entry",
+            "status": 200,
+            "body": {
+              "versionId": "00000000-0000-4000-8000-000000000136",
+              "versionNumber": 1,
+              "name": "Pedido de materiales",
+              "submitLabel": "Enviar",
+              "maxFileBytes": 7340032,
+              "questions": [
+                {
+                  "help": null,
+                  "required": false,
+                  "maxLength": null,
+                  "decimals": null,
+                  "minSelections": null,
+                  "maxSelections": null,
+                  "catalogId": null,
+                  "presentation": null,
+                  "photoSource": null,
+                  "minFiles": null,
+                  "maxFiles": null,
+                  "fieldId": "00000000-0000-4000-8000-000000200014",
+                  "type": "ShortText",
+                  "label": "Observaciones"
+                }
+              ],
+              "titles": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000000135/entry/questions/00000000-0000-4000-8000-000000000137/options",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000000143",
+                  "text": "Aceros Rosario",
+                  "detail": "Norte",
+                  "fields": null
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000000144",
+                  "text": "Corralón del Norte",
+                  "detail": "Norte",
+                  "fields": null
+                }
+              ],
+              "page": 1,
+              "pageSize": 50,
+              "totalCount": 2,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "m-frm-cargar-enviada-se-dio-de-baja",
+      "group": "resultado",
+      "board": "M-FRM-Cargar-Enviada",
+      "state": "Se dio de baja",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Se dio de baja"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "Se dio de baja",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2F00000000-0000-4000-8000-000000000135%2Fcargar",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-11-27T15:00:00Z",
+        "actions": [
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Observaciones",
+            "value": "Entrega durante la mañana",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Enviar",
+            "exact": true
+          }
+        ],
+        "readySelector": "main",
+        "readyTexts": [
+          "El formulario se dio de baja y ya no se puede cargar."
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "tomas",
+              "displayName": "Tomás Acosta",
+              "firstName": "Tomás",
+              "lastName": "Acosta",
+              "email": "tomas.acosta@example.test",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Empleado",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Empleado",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "formrecords.create"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms"
+              ],
+              "permissions": [
+                "formrecords.create"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 0,
+              "internal": 0
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000000135/records",
+            "status": 409,
+            "body": {
+              "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+              "title": "Conflicto",
+              "status": 409,
+              "detail": "El formulario se dio de baja y ya no se puede cargar.",
+              "traceId": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+              "code": "Forms.Entry.Deactivated"
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000000135/entry",
+            "status": 200,
+            "body": {
+              "versionId": "00000000-0000-4000-8000-000000000136",
+              "versionNumber": 1,
+              "name": "Pedido de materiales",
+              "submitLabel": "Enviar",
+              "maxFileBytes": 7340032,
+              "questions": [
+                {
+                  "help": null,
+                  "required": false,
+                  "maxLength": null,
+                  "decimals": null,
+                  "minSelections": null,
+                  "maxSelections": null,
+                  "catalogId": null,
+                  "presentation": null,
+                  "photoSource": null,
+                  "minFiles": null,
+                  "maxFiles": null,
+                  "fieldId": "00000000-0000-4000-8000-000000200014",
+                  "type": "ShortText",
+                  "label": "Observaciones"
+                }
+              ],
+              "titles": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000000135/entry/questions/00000000-0000-4000-8000-000000000137/options",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000000143",
+                  "text": "Aceros Rosario",
+                  "detail": "Norte",
+                  "fields": null
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000000144",
+                  "text": "Corralón del Norte",
+                  "detail": "Norte",
+                  "fields": null
+                }
+              ],
+              "page": 1,
+              "pageSize": 50,
+              "totalCount": 2,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "frm-cargar-enviada-una-opcion-dada-de-baja",
+      "group": "resultado",
+      "board": "FRM-Cargar-Enviada",
+      "state": "Una opción dada de baja",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Una opción dada de baja"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Una opción dada de baja",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2F00000000-0000-4000-8000-000000000135%2Fcargar",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-11-27T15:00:00Z",
+        "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Zona Elegí una opción",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "option",
+            "name": "Norte",
+            "exact": false
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Proveedor",
+            "exact": false
+          },
+          {
+            "type": "click",
+            "role": "option",
+            "name": "Aceros Rosario",
+            "exact": false
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Enviar",
+            "exact": true
+          }
+        ],
+        "readySelector": "main",
+        "readyTexts": [
+          "Eligió una opción que se dio de baja."
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "tomas",
+              "displayName": "Tomás Acosta",
+              "firstName": "Tomás",
+              "lastName": "Acosta",
+              "email": "tomas.acosta@example.test",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Empleado",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Empleado",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "formrecords.create"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms"
+              ],
+              "permissions": [
+                "formrecords.create"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 0,
+              "internal": 0
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000000135/records",
+            "status": 409,
+            "body": {
+              "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+              "title": "Conflicto",
+              "status": 409,
+              "detail": "Eligió una opción que se dio de baja.",
               "traceId": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
               "code": "Forms.Record.OptionWithdrawn",
               "errors": {
@@ -14245,6 +14348,88 @@
           },
           {
             "method": "GET",
+            "path": "/api/organization/forms/catalogs/00000000-0000-4000-8000-000000200012/items",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000200004",
+                  "code": null,
+                  "text": "Norte",
+                  "detail": null,
+                  "value": null,
+                  "position": 0,
+                  "isActive": true,
+                  "textRepeated": false,
+                  "fields": {},
+                  "presentationIssue": null
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000200005",
+                  "code": null,
+                  "text": "Sur",
+                  "detail": null,
+                  "value": null,
+                  "position": 1,
+                  "isActive": true,
+                  "textRepeated": false,
+                  "fields": {},
+                  "presentationIssue": null
+                }
+              ],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 2,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/catalogs/00000000-0000-4000-8000-000000000138/items",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000000143",
+                  "code": null,
+                  "text": "Aceros Rosario",
+                  "detail": null,
+                  "value": null,
+                  "position": 0,
+                  "isActive": true,
+                  "textRepeated": false,
+                  "fields": {
+                    "00000000-0000-4000-8000-000000200013": "00000000-0000-4000-8000-000000200004"
+                  },
+                  "presentationIssue": null
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000000144",
+                  "code": null,
+                  "text": "Corralón del Norte",
+                  "detail": null,
+                  "value": null,
+                  "position": 1,
+                  "isActive": true,
+                  "textRepeated": false,
+                  "fields": {
+                    "00000000-0000-4000-8000-000000200013": "00000000-0000-4000-8000-000000200004"
+                  },
+                  "presentationIssue": null
+                }
+              ],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 2,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
             "path": "/api/organization/forms/person-data/options",
             "status": 200,
             "body": {
@@ -14702,6 +14887,88 @@
                 ],
                 "description": []
               }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/catalogs/00000000-0000-4000-8000-000000200012/items",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000200004",
+                  "code": null,
+                  "text": "Norte",
+                  "detail": null,
+                  "value": null,
+                  "position": 0,
+                  "isActive": true,
+                  "textRepeated": false,
+                  "fields": {},
+                  "presentationIssue": null
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000200005",
+                  "code": null,
+                  "text": "Sur",
+                  "detail": null,
+                  "value": null,
+                  "position": 1,
+                  "isActive": true,
+                  "textRepeated": false,
+                  "fields": {},
+                  "presentationIssue": null
+                }
+              ],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 2,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/catalogs/00000000-0000-4000-8000-000000000138/items",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000000143",
+                  "code": null,
+                  "text": "Aceros Rosario",
+                  "detail": null,
+                  "value": null,
+                  "position": 0,
+                  "isActive": true,
+                  "textRepeated": false,
+                  "fields": {
+                    "00000000-0000-4000-8000-000000200013": "00000000-0000-4000-8000-000000200004"
+                  },
+                  "presentationIssue": null
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000000144",
+                  "code": null,
+                  "text": "Corralón del Norte",
+                  "detail": null,
+                  "value": null,
+                  "position": 1,
+                  "isActive": true,
+                  "textRepeated": false,
+                  "fields": {
+                    "00000000-0000-4000-8000-000000200013": "00000000-0000-4000-8000-000000200004"
+                  },
+                  "presentationIssue": null
+                }
+              ],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 2,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
             }
           },
           {
@@ -16633,8 +16900,8 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Formulario",
-            "exact": false
+            "name": "Formulario Elegí un formulario",
+            "exact": true
           }
         ],
         "readySelector": "[role=\"listbox\"]",
@@ -16924,11 +17191,11 @@
                   {
                     "id": "00000000-0000-4000-8000-000000000017",
                     "kind": "Text",
-                    "direction": "Outbound",
+                    "direction": "Inbound",
                     "author": null,
-                    "text": "Listo: vas a ver esta conversación en «Mensajes» de tu cuenta.",
+                    "text": "Mensaje común",
                     "mediaKind": null,
-                    "status": "Sent",
+                    "status": "Received",
                     "failureReason": null,
                     "createdAtUtc": "2026-11-27T12:00:00Z",
                     "reviewedByName": null,
@@ -16939,11 +17206,11 @@
                   {
                     "id": "00000000-0000-4000-8000-000000000018",
                     "kind": "Text",
-                    "direction": "Inbound",
+                    "direction": "Outbound",
                     "author": null,
-                    "text": "Mensaje común",
+                    "text": "Listo: vas a ver esta conversación en «Mensajes» de tu cuenta.",
                     "mediaKind": null,
-                    "status": "Received",
+                    "status": "Sent",
                     "failureReason": null,
                     "createdAtUtc": "2026-11-27T12:00:00Z",
                     "reviewedByName": null,
@@ -17113,8 +17380,8 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Formulario",
-            "exact": false
+            "name": "Formulario Elegí un formulario",
+            "exact": true
           }
         ],
         "readySelector": "[role=\"listbox\"]",
@@ -17404,11 +17671,11 @@
                   {
                     "id": "00000000-0000-4000-8000-000000000017",
                     "kind": "Text",
-                    "direction": "Outbound",
+                    "direction": "Inbound",
                     "author": null,
-                    "text": "Listo: vas a ver esta conversación en «Mensajes» de tu cuenta.",
+                    "text": "Mensaje común",
                     "mediaKind": null,
-                    "status": "Sent",
+                    "status": "Received",
                     "failureReason": null,
                     "createdAtUtc": "2026-11-27T12:00:00Z",
                     "reviewedByName": null,
@@ -17419,11 +17686,11 @@
                   {
                     "id": "00000000-0000-4000-8000-000000000018",
                     "kind": "Text",
-                    "direction": "Inbound",
+                    "direction": "Outbound",
                     "author": null,
-                    "text": "Mensaje común",
+                    "text": "Listo: vas a ver esta conversación en «Mensajes» de tu cuenta.",
                     "mediaKind": null,
-                    "status": "Received",
+                    "status": "Sent",
                     "failureReason": null,
                     "createdAtUtc": "2026-11-27T12:00:00Z",
                     "reviewedByName": null,
@@ -18207,28 +18474,6 @@
       },
       "label": "Ubicación: con el punto",
       "reason": "El capturador no inyecta la ubicación del navegador. El recorrido móvil usa geolocalización de Playwright."
-    },
-    {
-      "id": "frm-cargar-archivos-con-fotos",
-      "group": "archivos",
-      "board": "FRM-Cargar-Archivos",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "label": "Con fotos",
-      "reason": "El input de la galería de archivos es hijo del grupo rotulado. El capturador actual solo puede adjuntar a un input con rótulo propio."
-    },
-    {
-      "id": "m-frm-cargar-archivos-con-fotos",
-      "group": "archivos",
-      "board": "M-FRM-Cargar-Archivos",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "label": "Con fotos",
-      "reason": "El input de la galería de archivos es hijo del grupo rotulado. El recorrido móvil adjunta una foto y verifica su nombre."
     },
     {
       "id": "frm-cargar-archivos-se-corto-la-conexion",

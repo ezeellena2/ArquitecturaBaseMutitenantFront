@@ -123,12 +123,18 @@ export async function runAppActions(page, actions = []) {
     // `nth`: cuál de los que se llaman igual (Roles tiene tres «Solo lectura»), como en el test de la galería.
     const target = () => action.nth === undefined ? located() : located().nth(action.nth);
     if (action.type === "upload") {
-      await page.getByLabel(action.label, { exact: action.exact ?? false }).and(page.locator('input[type="file"]')).setInputFiles(action.files.map((file) => {
+      const files = action.files.map((file) => {
         if (!Number.isSafeInteger(file.byteLength) || file.byteLength <= 0 || file.byteLength > 15 * 1024 * 1024) throw new Error("Archivo ficticio fuera del límite de memoria de 15 MiB");
         const bytes = Buffer.from(file.base64, "base64");
         if (bytes.length > file.byteLength) throw new Error("Archivo ficticio truncado");
         return { name: file.name, mimeType: file.mimeType, buffer: Buffer.concat([bytes, Buffer.alloc(file.byteLength, file.mimeType === "application/pdf" ? 32 : 0)], file.byteLength) };
-      }));
+      });
+      if (action.name) {
+        const [chooser] = await Promise.all([page.waitForEvent("filechooser"), target().click()]);
+        await chooser.setFiles(files);
+      } else {
+        await page.getByLabel(action.label, { exact: action.exact ?? false }).and(page.locator('input[type="file"]')).setInputFiles(files);
+      }
     } else if (action.type === "fill") {
       await target().fill(action.value);
     } else if (action.type === "click") {
