@@ -17,13 +17,18 @@ export function emptyEntryDraft(entry: FormEntry): EntryDraft {
   return { values: {}, files: {}, rows: initialEntryRowDrafts(entry.questions) };
 }
 
-export function reconcileEntryDraft(before: FormEntry, next: FormEntry, draft: EntryDraft): EntryDraft {
+/** Las preguntas de la versión nueva que guardan lo que se cargó en la anterior: mismo tipo, bloque, catálogo y dependencia. */
+export function acceptedEntryFields(before: Pick<FormEntry, "questions">, next: Pick<FormEntry, "questions">): ReadonlySet<string> {
   const former = new Map(before.questions.map((question) => [question.fieldId, question]));
-  const accepted = new Set(next.questions.filter((question) => {
+  return new Set(next.questions.filter((question) => {
     const old = former.get(question.fieldId);
     return old?.type === question.type && old?.rowsOf === question.rowsOf
       && old?.catalogId === question.catalogId && old?.dependsOnFieldId === question.dependsOnFieldId;
   }).map((question) => question.fieldId));
+}
+
+export function reconcileEntryDraft(before: Pick<FormEntry, "questions">, next: Pick<FormEntry, "questions">, draft: EntryDraft): EntryDraft {
+  const accepted = acceptedEntryFields(before, next);
   const keep = <T,>(items: Readonly<Record<string, T>>) => Object.fromEntries(Object.entries(items).filter(([id]) => accepted.has(id)));
   const rows = Object.fromEntries(Object.entries(keep(draft.rows)).map(([id, items]) =>
     [id, items.map((item) => ({ ...item, values: keep(item.values) }))]));

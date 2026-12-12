@@ -23,7 +23,7 @@ import { maxAttachedBytes } from "../../hooks/useFormEntryUpload";
 import { changedEntryQuestions, useEntryServerErrors } from "../../hooks/useEntryServerErrors";
 import { refreshRecordWorkflow } from "../../hooks/useRecordWorkflow";
 import { entryProjection, entryRowValues, serializeEntry } from "../../lib/entryProjection";
-import { validateEntryDraft } from "../../lib/entrySubmission";
+import { acceptedEntryFields, reconcileEntryDraft, validateEntryDraft } from "../../lib/entrySubmission";
 import { correctionDefinitionChanged, correctionOptionsChanged, initialCorrectionDraft, originalCorrectionValue, type CorrectionDraft } from "../../lib/recordCorrection";
 import { withRetainedEntryFiles } from "../../lib/recordForm";
 import { formatRecordValue } from "../../lib/values";
@@ -75,7 +75,9 @@ export function RecordCorrection(props: Props) {
   const showChanged = useEffectEvent(onChanged);
   useEffect(() => { if (conflict) showChanged(); }, [conflict]);
   const title = t("forms:correction.title", { number: detail.displayNumber });
-  if (!conflict && query.data && !format.isLoading) return <CorrectionEditor {...props} entry={query.data} title={title} />;
+  if (!conflict && query.data && !format.isLoading) {
+    return <CorrectionEditor {...props} entry={query.data} title={title} onAdopt={() => query.refetch()} />;
+  }
   return props.shell({
     title, versionNumber: detail.versionNumber, onCancel: props.onCancel,
     actions: <Button type="button" variant="outline" onClick={props.onCancel}>{t("common:actions.cancel")}</Button>,
@@ -85,9 +87,11 @@ export function RecordCorrection(props: Props) {
   });
 }
 
-function CorrectionEditor({ formId, detail, scope, compact, entry, title, onCancel, onChanged, onSaved, shell }: Props & {
+function CorrectionEditor({ formId, detail, scope, compact, entry, title, onAdopt, onCancel, onChanged, onSaved, shell }: Props & {
   entry: FormRecordCorrection;
   title: string;
+  /** Vuelve a leer la corrección, que llega en la versión activa del formulario. */
+  onAdopt: () => Promise<{ data?: FormRecordCorrection; error: unknown }>;
 }) {
   const { t } = useTranslation(["forms", "common", "errors"]);
   const format = useFormat();
@@ -108,9 +112,12 @@ function CorrectionEditor({ formId, detail, scope, compact, entry, title, onCanc
     files: (input) => input.files.map(({ file }) => file),
     send: (input, key, { signal, onProgress }) => sendFormCorrection(input, key, signal, onProgress),
   });
+  const [switching, setSwitching] = useState(false);
+  const [adoptError, setAdoptError] = useState<ApiError | null>(null);
   const failure = upload.error === dismissed ? null : upload.error;
   const conflict = changedRecord(failure);
-  const busy = upload.isUploading || savingResult || conflict;
+  const versionChanged = failure?.code === "Forms.Entry.VersionChanged";
+  const busy = upload.isUploading || savingResult || conflict || switching;
   const guard = useUnsavedChangesGuard(dirty || busy, correctionQueryKeys);
   const source = useMemo<FormEntryOptionSource>(() => ({
     queryKeyRoot: [...formRecordsByFormQueryRoot(formId, scope), "correction", detail.id, entry.versionId, "options"],
@@ -129,7 +136,8 @@ function CorrectionEditor({ formId, detail, scope, compact, entry, title, onCanc
   const errorRequest = useMemo(() => ({ validation, error: upload.error }), [validation, upload.error]);
   const reasonError = attempted && !draft.reason.trim() ? t("forms:workflow.reasonRequired") : failure?.errors?.reason?.[0];
   const missing = dependent.absent ?? projection.shown.find((question) => question.options?.missingData)?.options?.missingData;
-  const blocked = missing ? t("forms:recordEntry.missingData", { name: missing })
+  const blocked = versionChanged ? t("forms:recordEntry.adoptVersion")
+    : missing ? t("forms:recordEntry.missingData", { name: missing })
     : dependent.pending ? t("common:states.loading") : dependent.failed ? t("common:picker.failed") : wait.label ?? undefined;
 
   const values = applyEntryDependentDefaults(dependent.defaults, projection, draft.values);
@@ -149,6 +157,27 @@ function CorrectionEditor({ formId, detail, scope, compact, entry, title, onCanc
     const questions = (["values", "files", "rows", "retained"] as const)
       .flatMap((field) => field in change ? changedEntryQuestions(draft[field], change[field]) : []);
     if (!server.hasErrors || server.clear(questions)) setDismissed(upload.error);
+  }
+
+  /** Pasa a la versión nueva como la carga: conserva lo compatible y el motivo, y vuelve a validar desde cero. */
+  async function adopt() {
+    setSwitching(true);
+    setAdoptError(null);
+    try {
+      const { data: next, error } = await onAdopt();
+      if (error instanceof ApiError) setAdoptError(error);
+      if (!next || next.versionId === entry.versionId) return;
+      const accepted = acceptedEntryFields(entry, next);
+      setDraft((current) => ({
+        ...current, ...reconcileEntryDraft(entry, next, current),
+        retained: Object.fromEntries(Object.entries(current.retained).filter(([fieldId]) => accepted.has(fieldId))),
+      }));
+      setInvalid(new Set());
+      setAttempted(false);
+      setDismissed(upload.error);
+    } finally {
+      setSwitching(false);
+    }
   }
 
   function requestClose() {
@@ -189,7 +218,11 @@ function CorrectionEditor({ formId, detail, scope, compact, entry, title, onCanc
     </p> : null}
     {missing ? <FormError message={blocked} /> : null}
     {dependent.failed ? <Button type="button" variant="outline" className="self-start" onClick={dependent.retry}>{t("common:actions.retry")}</Button> : null}
-    {failure && !conflict && !Object.keys(fieldErrors).length && !reasonError ? <FormError message={apiErrorMessage(failure, t)} /> : null}
+    {versionChanged ? <FormError tone="warning" message={<>
+      <span>{failure.detail ?? t("forms:recordEntry.versionChanged", { name: entry.name })}</span>
+      {adoptError && <span>{apiErrorMessage(adoptError, t)}</span>}
+      <Button type="button" variant="outline" onClick={() => void adopt()} pending={switching}>{t("forms:recordEntry.adoptVersion")}</Button>
+    </>} /> : failure && !conflict && !Object.keys(fieldErrors).length && !reasonError ? <FormError message={apiErrorMessage(failure, t)} /> : null}
     {upload.exceededLimit ? <FormError message={t("forms:recordEntry.files.errors.totalSize", { totalSize: format.formatFileSize(upload.exceededLimit) })} /> : null}
     <RecordForm mode="correction" formId={formId} entry={entry} values={draft.values} files={draft.files} rowDrafts={draft.rows} retained={draft.retained}
       disabled={busy} compact={compact} optionSource={source} dependentOptions={dependent.summaries} errors={errors} errorRequest={errorRequest}

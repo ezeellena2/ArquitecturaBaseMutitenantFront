@@ -369,6 +369,43 @@ it.each([
   expect(screen.getByRole("textbox", { name: "Motivo de la corrección" })).toHaveValue("Dato revisado");
 });
 
+it("con una versión nueva pasa a ella sin perder lo editado y guarda la corrección en esa versión", async () => {
+  setupHandlers({ scope: "own-records" });
+  const base = `/api/organization/forms/${formId}/own-records`;
+  const writes: FormData[] = [];
+  let published = false;
+  server.use(
+    http.get(`${base}/${rec2}`, () => HttpResponse.json(detail({ canCorrect: true, version: 7 }))),
+    http.get(`${base}/${rec2}/correction`, () => HttpResponse.json(published
+      ? { ...editVersion, versionId: "version-6", versionNumber: 6, version: 8 } : editVersion)),
+    http.post(`${base}/${rec2}/corrections`, async ({ request }) => {
+      writes.push(await request.formData());
+      if (writes.length === 1) {
+        published = true;
+        return HttpResponse.json({ status: 409, code: "Forms.Entry.VersionChanged", detail: "Hay una versión nueva." }, { status: 409 });
+      }
+      return HttpResponse.json({ recordId: rec3, version: 9, displayNumber: "VIS-000126", submittedAtUtc: detail().submittedAtUtc, calculations: [] });
+    }),
+  );
+  const { user } = mountForms(formsMember(["formrecords.create"], ["forms"]), fullPath(rec2));
+  await user.click(await screen.findByRole("button", { name: "Corregir" }));
+  const client = await screen.findByRole("textbox", { name: "Cliente" });
+  await user.clear(client);
+  await user.type(client, "Ferretería Sur");
+  await user.type(screen.getByRole("textbox", { name: "Motivo de la corrección" }), "Dato revisado");
+  await user.click(screen.getByRole("button", { name: "Guardar corrección" }));
+  await user.click(await screen.findByRole("button", { name: "Pasar a la versión nueva" }));
+  expect(await screen.findByText(/La vas a corregir en la versión 6/u)).toBeVisible();
+  expect(screen.getByRole("textbox", { name: "Cliente" })).toHaveValue("Ferretería Sur");
+  expect(screen.getByRole("textbox", { name: "Motivo de la corrección" })).toHaveValue("Dato revisado");
+  expect(screen.queryByRole("button", { name: "Pasar a la versión nueva" })).not.toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Guardar corrección" }));
+  await waitFor(() => expect(writes).toHaveLength(2));
+  expect(writes[1]?.get("versionId")).toBe("version-6");
+  expect(writes[1]?.get("reason")).toBe("Dato revisado");
+  expect(writes[1]?.getAll("keepFileIds[]")).toEqual(["previous-file"]);
+});
+
 it("anula con un motivo y mantiene la confirmación en el alcance de respuestas propias", async () => {
   setupHandlers({ scope: "own-records" });
   const base = `/api/organization/forms/${formId}/own-records`;
