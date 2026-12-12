@@ -43,6 +43,10 @@ export function canCreateFormRecords(me: Pick<MeResponse, "effectivePermissions"
   return me.effectivePermissions.organization.includes("formrecords.create");
 }
 
+export function canManageFormRules(me: Pick<MeResponse, "effectivePermissions">): boolean {
+  return me.effectivePermissions.organization.includes("formrules.manage");
+}
+
 function businessFormsGuard(predicate: (me: MeResponse) => boolean): ModuleGuard {
   return (me) =>
     me.access !== "business" ? "forbidden"
@@ -78,6 +82,7 @@ export const formRecordFullPath = (id: string, recordId: string) =>
   `${formRecordsPath(id)}/${encodeURIComponent(recordId)}/completa`;
 /** El tablero de respuestas de un formulario publicado (E15). */
 export const formDashboardPath = (id: string) => `${formsPath}/${encodeURIComponent(id)}/tablero`;
+export const formRulesPath = (id: string) => `${formsPath}/${encodeURIComponent(id)}/reglas`;
 /** El listado de catálogos y adonde vuelve su editor. */
 export const catalogsPath = "/org/formularios/catalogos";
 /** «Datos de las personas» (E16), en Administración. */
@@ -88,6 +93,7 @@ const FormPage = lazy(() => import("./pages/FormPage").then((module) => ({ defau
 const LoadResponsePage = lazy(() => import("./pages/LoadResponsePage").then((module) => ({ default: module.LoadResponsePage })));
 const FormRecordFullPage = lazy(() => import("./pages/RecordFullPage").then((module) => ({ default: module.RecordFullPage })));
 const FormDashboardPage = lazy(() => import("./pages/FormRecordsPage").then((module) => ({ default: module.FormDashboardPage })));
+const FormRulesPage = lazy(() => import("./pages/FormRulesPage").then((module) => ({ default: module.FormRulesPage })));
 const CatalogsPage = lazy(() => import("./pages/CatalogsPage").then((module) => ({ default: module.CatalogsPage })));
 const CatalogEditorPage = lazy(() => import("./pages/CatalogEditorPage").then((module) => ({ default: module.CatalogEditorPage })));
 const PersonDataPage = lazy(() => import("./pages/PersonDataPage").then((module) => ({ default: module.PersonDataPage })));
@@ -219,6 +225,7 @@ export const formsRegistration: ModuleRegistration = {
     { access: "business", path: `${formsPath}/:id/cargar`, guard: formsGuard("formrecords.create"), Page: LoadResponsePage },
     { access: "business", path: `${formsPath}/:id/respuestas/:recordId/completa`, guard: readAnyFormRecords, Page: FormRecordFullPage },
     { access: "business", path: `${formsPath}/:id/tablero`, guard: readFormRecords, Page: FormDashboardPage },
+    { access: "business", path: `${formsPath}/:id/reglas`, guard: formsGuard("formrules.manage"), Page: FormRulesPage },
     {
       access: "business",
       path: catalogsPath,

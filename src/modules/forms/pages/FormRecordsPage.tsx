@@ -33,7 +33,7 @@ import {
 } from "../lib/recordFilterChips";
 import { recordFullHref, recordLinkState, recordScopeKey } from "../lib/recordFilters";
 import { isFileQuestion } from "../lib/values";
-import { canCreateFormRecords, canReadFormRecords, canReadForms, formEntryPath, formsPath } from "../registration";
+import { canCreateFormRecords, canManageFormRules, canReadFormRecords, canReadForms, formEntryPath, formsPath } from "../registration";
 
 export function FormRecordsPage(props: Omit<FormRecordsShellProps, "activeTab">) {
   return <FormRecordsShell {...props} activeTab="records" />;
@@ -158,7 +158,7 @@ function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel, save
 
   const handleTabChange = (next: FormTabKey) => {
     if (next === activeTab) return;
-    void navigate(`${formTabPath(id, next)}${next === "design" ? "" : view.publicSearch}`);
+    void navigate(`${formTabPath(id, next)}${next === "records" || next === "dashboard" ? view.publicSearch : ""}`);
   };
 
   const companyOptions = data.companyOptions;
@@ -202,6 +202,7 @@ function FormRecordsView({ me, activeTab, entryPanelOpen, onOpenEntryPanel, save
     canReadForms: canReadForms(me),
     canReadRecords: true,
     canReadDashboard: scope === "all",
+    canManageRules: canManageFormRules(me),
     hasPublishedVersion: true,
     recordCount: unfilteredTotal,
   };

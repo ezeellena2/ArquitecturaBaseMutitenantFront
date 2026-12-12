@@ -63,7 +63,7 @@ import { formLimits } from "../lib/formLimits";
 import { removeDisabledReason } from "../lib/formLifecycle";
 import { formPublishDisabledReason, groupChannelIssuesByItemKey } from "../lib/formPublication";
 import { cachedFormSummary, createFormTabs, formTabPath, type FormTabKey } from "../lib/formTabs";
-import { canReadFormRecords, canReadForms, formsPath } from "../registration";
+import { canManageFormRules, canReadFormRecords, canReadForms, formsPath } from "../registration";
 
 const audiences: readonly FormAudience[] = ["Employees", "Customers", "Both"];
 
@@ -751,6 +751,7 @@ function LoadedFormEditor({
           {
             canReadForms: canReadFormsFlag,
             canReadRecords: canReadRecordsFlag,
+            canManageRules: me ? canManageFormRules(me) : false,
             hasPublishedVersion: hasActiveVersion,
             recordCount,
           },

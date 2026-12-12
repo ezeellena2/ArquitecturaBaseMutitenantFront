@@ -8,7 +8,7 @@ const business = (...organization: string[]): MeResponse => ({ ...businessWithou
 const route = (path: string) => formsRegistration.routes.find((entry) => entry.path === path)!;
 
 describe("registro de Formularios", () => {
-  it("instala Formularios, Respuestas, Tablero, Catálogos y Datos de las personas y los nueve permisos en Empresa", () => {
+  it("instala Formularios, Respuestas, Tablero, Reglas, Catálogos y Datos de las personas con sus permisos en Empresa", () => {
     expect(formsRegistration.routes.map((entry) => [entry.access, entry.path])).toEqual([
       ["business", "/org/formularios"],
       ["business", "/org/formularios/nuevo"],
@@ -17,6 +17,7 @@ describe("registro de Formularios", () => {
       ["business", "/org/formularios/:id/cargar"],
       ["business", "/org/formularios/:id/respuestas/:recordId/completa"],
       ["business", "/org/formularios/:id/tablero"],
+      ["business", "/org/formularios/:id/reglas"],
       ["business", "/org/formularios/catalogos"],
       ["business", "/org/formularios/catalogos/nuevo"],
       ["business", "/org/formularios/catalogos/:id"],
@@ -100,6 +101,10 @@ describe("registro de Formularios", () => {
     expect(entryRoute.guard(business("formrecords.create"))).toBe("allowed");
     expect(entryRoute.guard(business("formrecords.read"))).toBe("forbidden");
     expect(entryRoute.guard({ ...business("formrecords.create"), features: [] })).toBe("unavailable");
+    const rulesRoute = route("/org/formularios/:id/reglas");
+    expect(rulesRoute.guard(business("formrules.manage"))).toBe("allowed");
+    expect(rulesRoute.guard(business("forms.manage", "formrecords.read"))).toBe("forbidden");
+    expect(rulesRoute.guard({ ...business("formrules.manage"), features: [] })).toBe("unavailable");
 
     for (const path of ["/org/formularios/catalogos", "/org/formularios/catalogos/:id"]) {
       expect(route(path).guard(business("formcatalogs.read"))).toBe("allowed");
