@@ -441,11 +441,6 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
-  "ConversationAgentResponse": {
-    "cases": {
-      "maxItems": 51
-    }
-  },
   "ConversationCaseAction": {
     "buttons": {
       "maxItems": 3
@@ -588,6 +583,11 @@ export const validationConstraints = {
     },
     "description": {
       "maxLength": 500
+    }
+  },
+  "CreateWhatsAppAgentHttpRequest": {
+    "name": {
+      "maxLength": 60
     }
   },
   "CreateWhatsAppBroadcastHttpRequest": {
@@ -3316,6 +3316,24 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "PagedResultOfWhatsAppAgentListItemResponse": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "PagedResultOfWhatsAppBroadcastResponse": {
     "page": {
       "minimum": -2147483648,
@@ -4436,6 +4454,34 @@ export const validationConstraints = {
       "maxLength": 254
     }
   },
+  "WhatsAppAgentDetailResponse": {
+    "cases": {
+      "maxItems": 51
+    }
+  },
+  "WhatsAppAgentFilterCountsResponse": {
+    "all": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "active": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "inactive": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "WhatsAppAgentListItemResponse": {
+    "teamCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "teams": {
+      "maxItems": 3
+    }
+  },
   "WhatsAppAssistantActionResponse": {
     "used": {
       "maxItems": 40
@@ -5272,7 +5318,10 @@ export const schemaEnums = {
     "business.whatsapp.agent",
     "business.whatsapp.attention",
     "business.whatsapp.unanswered",
-    "business.forms.missing"
+    "business.forms.missing",
+    "business.whatsapp.agents",
+    "business.whatsapp.agentDetails",
+    "business.whatsapp.teams"
   ],
   "AssistantToolState": [
     "running",

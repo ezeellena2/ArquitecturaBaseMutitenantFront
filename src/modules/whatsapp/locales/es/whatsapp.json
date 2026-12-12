@@ -56,5 +56,40 @@
       "name": "Atender consultas",
       "description": "Ver y responder las consultas que llegan al número de Plataforma."
     }
+  },
+  "agents": {
+    "title": "Asistentes",
+    "create": "Nuevo asistente",
+    "createSubmit": "Crear asistente",
+    "createHelp": "Empieza con la configuración del asistente principal.",
+    "name": "Asistente",
+    "nameField": "Nombre",
+    "nameRequired": "Escribí el nombre.",
+    "primary": "Principal",
+    "primaryYes": "Sí",
+    "status": "Estado",
+    "actions": "Acciones",
+    "actionsFor": "Acciones de {{name}}",
+    "edit": "Editar",
+    "deactivate": "Dar de baja",
+    "reactivate": "Reactivar",
+    "primaryCannotDeactivate": "El principal no se da de baja.",
+    "activeState": "Activo",
+    "inactiveState": "De baja",
+    "total_one": "asistente",
+    "total_other": "asistentes",
+    "inactiveCount": "de baja",
+    "search": "Buscar por nombre",
+    "filter": {
+      "all": "Todos",
+      "active": "Activos",
+      "inactive": "De baja"
+    },
+    "loadFailed": "No pudimos cargar los asistentes.",
+    "empty": "No hay asistentes para mostrar.",
+    "confirmDeactivate": "¿Dar de baja «{{name}}»?",
+    "deactivateHelp": "Deja de contestar. El principal pasa a contestar a sus equipos. Si lo reactivás, vuelve a contestarles.",
+    "deactivated": "Asistente dado de baja.",
+    "reactivated": "Asistente reactivado."
   }
 }

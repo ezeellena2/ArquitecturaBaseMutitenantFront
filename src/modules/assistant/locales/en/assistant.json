@@ -178,6 +178,9 @@
       },
       "whatsapp": {
         "agent": "View WhatsApp assistant",
+        "agents": "View WhatsApp assistants",
+        "agentDetails": "View WhatsApp assistants",
+        "teams": "View WhatsApp teams",
         "attention": "View attention settings",
         "unanswered": "View unanswered questions"
       }

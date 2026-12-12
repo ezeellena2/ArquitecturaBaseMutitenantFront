@@ -7,6 +7,7 @@ import type { ModuleContentProps } from "@/shared/modules/types";
 import { ConversationTopicsPage } from "@/shared/ui/ConversationTopicsPage";
 import { unansweredTopics } from "../api/unansweredTopics";
 import { dismissUnansweredTopicAction } from "../routes";
+import { assistantsPath } from "../paths";
 
 export function UnansweredTopicsPage({ me }: ModuleContentProps) {
   const { t } = useTranslation("whatsapp");
@@ -15,7 +16,7 @@ export function UnansweredTopicsPage({ me }: ModuleContentProps) {
   return <ConversationTopicsPage key={me.activeTenantId} api={unansweredTopics} scope={me.activeTenantId ?? null} title={t("topics.title")}
     help={t("topics.help")} empty={t("topics.empty")}
     requestsLabel={t("topics.questions")} lastLabel={t("topics.lastQuestion")}
-    nextAction={t("topics.completeKnowledge")} nextPath="/org/whatsapp/asistente?tab=conocimiento"
+    nextAction={t("topics.completeKnowledge")} nextPath={`${assistantsPath}?tab=conocimiento`}
     dismissAction={dismissUnansweredTopicAction}
     summarizeRequests={(count) => t("topics.summary", countOf(format, count))}
     afterChange={() => client.invalidateQueries({ queryKey: notificationsQueryKey })} />;

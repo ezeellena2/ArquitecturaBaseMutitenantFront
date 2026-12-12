@@ -249,7 +249,7 @@ export function ConversationView({ scope, id, links, back, phone }: {
     });
   }
   const attentionLabel = attentionMode
-    ? t(attentionMode === "Assistant" ? "chats.attention.assistant" : "chats.attention.person")
+    ? attentionMode === "Assistant" ? row.assistantName ?? t("chats.attention.assistant") : t("chats.attention.person")
     : null;
   const handoffNotice = needsPerson ? <ConversationAttentionNotice needsPerson={needsPerson} /> : null;
 

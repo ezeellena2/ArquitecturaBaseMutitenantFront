@@ -44,9 +44,9 @@ describe("enlaces del asistente", () => {
   it("abre Atención en su pestaña y comprueba la ruta y el permiso de WhatsApp", () => {
     const business = { ...context, scope: { ...context.scope, access: "business" as const } };
     const attention = link("business.whatsapp.attention");
-    expect(moduleLinkPath(attention.routeKey)).toBe("/org/whatsapp/asistente");
+    expect(moduleLinkPath(attention.routeKey)).toBe("/org/whatsapp/asistentes");
     expect(resolveAssistantLink(attention, { ...business, hasPermission: (permission) => permission === "whatsapp.manage" }))
-      .toEqual({ to: "/org/whatsapp/asistente?tab=atencion", labelKey: "links.business.whatsapp.attention" });
+      .toEqual({ to: "/org/whatsapp/asistentes?tab=atencion", labelKey: "links.business.whatsapp.attention" });
     expect(resolveAssistantLink(attention, { ...business, hasPermission: () => false })).toBeNull();
   });
   it("una organización personal exige membresía y flujo real inyectado; no inventa página", () => {

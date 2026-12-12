@@ -1,0 +1,5695 @@
+{
+  "version": 1,
+  "stage": "24",
+  "issuer": "http://127.0.0.1:5193",
+  "cases": [
+    {
+      "id": "wa-asistentes-varios",
+      "group": "asistentes",
+      "board": "WA-Asistentes",
+      "state": "Varios",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Varios"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Varios",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fasistentes",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T14:00:00Z",
+        "actions": [],
+        "readySelector": "main",
+        "readyTexts": [
+          "Delta",
+          "Delta Soporte",
+          "Delta Ventas"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formsuggestions.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms",
+                "assistant"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formsuggestions.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 1,
+              "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/assistant/agents",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002403",
+                  "name": "Delta",
+                  "isPrimary": true,
+                  "isActive": true,
+                  "teams": [],
+                  "teamCount": 0
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002405",
+                  "name": "Delta Ventas",
+                  "isPrimary": false,
+                  "isActive": true,
+                  "teams": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000002402",
+                      "name": "Ventas"
+                    }
+                  ],
+                  "teamCount": 1
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002404",
+                  "name": "Delta Soporte",
+                  "isPrimary": false,
+                  "isActive": true,
+                  "teams": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000002401",
+                      "name": "Soporte"
+                    }
+                  ],
+                  "teamCount": 1
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002406",
+                  "name": "Delta Catálogo",
+                  "isPrimary": false,
+                  "isActive": false,
+                  "teams": [],
+                  "teamCount": 0
+                }
+              ],
+              "page": 1,
+              "pageSize": 20,
+              "totalCount": 4,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/assistant/agents/filter-counts",
+            "status": 200,
+            "body": {
+              "all": 4,
+              "active": 3,
+              "inactive": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "m-wa-asistentes-varios",
+      "group": "asistentes",
+      "board": "M-WA-Asistentes",
+      "state": "Varios",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Varios"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "Varios",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fasistentes",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T14:00:00Z",
+        "actions": [],
+        "readySelector": "main",
+        "readyTexts": [
+          "Delta",
+          "Delta Soporte",
+          "Delta Ventas"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formsuggestions.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms",
+                "assistant"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formsuggestions.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 1,
+              "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/assistant/agents",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002403",
+                  "name": "Delta",
+                  "isPrimary": true,
+                  "isActive": true,
+                  "teams": [],
+                  "teamCount": 0
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002405",
+                  "name": "Delta Ventas",
+                  "isPrimary": false,
+                  "isActive": true,
+                  "teams": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000002402",
+                      "name": "Ventas"
+                    }
+                  ],
+                  "teamCount": 1
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002404",
+                  "name": "Delta Soporte",
+                  "isPrimary": false,
+                  "isActive": true,
+                  "teams": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000002401",
+                      "name": "Soporte"
+                    }
+                  ],
+                  "teamCount": 1
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002406",
+                  "name": "Delta Catálogo",
+                  "isPrimary": false,
+                  "isActive": false,
+                  "teams": [],
+                  "teamCount": 0
+                }
+              ],
+              "page": 1,
+              "pageSize": 20,
+              "totalCount": 4,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/assistant/agents/filter-counts",
+            "status": 200,
+            "body": {
+              "all": 4,
+              "active": 3,
+              "inactive": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "wa-asistentes-un-asistente-de-baja",
+      "group": "asistentes",
+      "board": "WA-Asistentes",
+      "state": "Un asistente de baja",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Un asistente de baja"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Un asistente de baja",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fasistentes",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T14:00:00Z",
+        "actions": [],
+        "readySelector": "main",
+        "readyTexts": [
+          "Delta Catálogo",
+          "De baja"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formsuggestions.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms",
+                "assistant"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formsuggestions.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 1,
+              "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/assistant/agents",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002403",
+                  "name": "Delta",
+                  "isPrimary": true,
+                  "isActive": true,
+                  "teams": [],
+                  "teamCount": 0
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002405",
+                  "name": "Delta Ventas",
+                  "isPrimary": false,
+                  "isActive": true,
+                  "teams": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000002402",
+                      "name": "Ventas"
+                    }
+                  ],
+                  "teamCount": 1
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002404",
+                  "name": "Delta Soporte",
+                  "isPrimary": false,
+                  "isActive": true,
+                  "teams": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000002401",
+                      "name": "Soporte"
+                    }
+                  ],
+                  "teamCount": 1
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002406",
+                  "name": "Delta Catálogo",
+                  "isPrimary": false,
+                  "isActive": false,
+                  "teams": [],
+                  "teamCount": 0
+                }
+              ],
+              "page": 1,
+              "pageSize": 20,
+              "totalCount": 4,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/assistant/agents/filter-counts",
+            "status": 200,
+            "body": {
+              "all": 4,
+              "active": 3,
+              "inactive": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "m-wa-asistentes-un-asistente-de-baja",
+      "group": "asistentes",
+      "board": "M-WA-Asistentes",
+      "state": "Un asistente de baja",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Un asistente de baja"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "Un asistente de baja",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fasistentes",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T14:00:00Z",
+        "actions": [],
+        "readySelector": "main",
+        "readyTexts": [
+          "Delta Catálogo",
+          "De baja"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formsuggestions.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms",
+                "assistant"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formsuggestions.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 1,
+              "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/assistant/agents",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002403",
+                  "name": "Delta",
+                  "isPrimary": true,
+                  "isActive": true,
+                  "teams": [],
+                  "teamCount": 0
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002405",
+                  "name": "Delta Ventas",
+                  "isPrimary": false,
+                  "isActive": true,
+                  "teams": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000002402",
+                      "name": "Ventas"
+                    }
+                  ],
+                  "teamCount": 1
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002404",
+                  "name": "Delta Soporte",
+                  "isPrimary": false,
+                  "isActive": true,
+                  "teams": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000002401",
+                      "name": "Soporte"
+                    }
+                  ],
+                  "teamCount": 1
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002406",
+                  "name": "Delta Catálogo",
+                  "isPrimary": false,
+                  "isActive": false,
+                  "teams": [],
+                  "teamCount": 0
+                }
+              ],
+              "page": 1,
+              "pageSize": 20,
+              "totalCount": 4,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/assistant/agents/filter-counts",
+            "status": 200,
+            "body": {
+              "all": 4,
+              "active": 3,
+              "inactive": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "wa-asistentes-un-solo-asistente",
+      "group": "asistentes",
+      "board": "WA-Asistentes",
+      "state": "Un solo asistente",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Un solo asistente"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Un solo asistente",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fasistentes",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T14:00:00Z",
+        "actions": [],
+        "readySelector": "main",
+        "readyTexts": [
+          "Delta"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formsuggestions.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms",
+                "assistant"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formsuggestions.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 1,
+              "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/assistant/agents",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002403",
+                  "name": "Delta",
+                  "isPrimary": true,
+                  "isActive": true,
+                  "teams": [],
+                  "teamCount": 0
+                }
+              ],
+              "page": 1,
+              "pageSize": 20,
+              "totalCount": 1,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/assistant/agents/filter-counts",
+            "status": 200,
+            "body": {
+              "all": 1,
+              "active": 1,
+              "inactive": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "wa-asistentes-nuevo-asistente",
+      "group": "asistentes",
+      "board": "WA-Asistentes",
+      "state": "Nuevo asistente",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Nuevo asistente"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Nuevo asistente",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fasistentes",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T14:00:00Z",
+        "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Nuevo asistente",
+            "exact": true
+          }
+        ],
+        "readySelector": "main",
+        "readyTexts": [
+          "Nuevo asistente"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formsuggestions.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms",
+                "assistant"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formsuggestions.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 1,
+              "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/assistant/agents",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002403",
+                  "name": "Delta",
+                  "isPrimary": true,
+                  "isActive": true,
+                  "teams": [],
+                  "teamCount": 0
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002405",
+                  "name": "Delta Ventas",
+                  "isPrimary": false,
+                  "isActive": true,
+                  "teams": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000002402",
+                      "name": "Ventas"
+                    }
+                  ],
+                  "teamCount": 1
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002404",
+                  "name": "Delta Soporte",
+                  "isPrimary": false,
+                  "isActive": true,
+                  "teams": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000002401",
+                      "name": "Soporte"
+                    }
+                  ],
+                  "teamCount": 1
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002406",
+                  "name": "Delta Catálogo",
+                  "isPrimary": false,
+                  "isActive": false,
+                  "teams": [],
+                  "teamCount": 0
+                }
+              ],
+              "page": 1,
+              "pageSize": 20,
+              "totalCount": 4,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/assistant/agents/filter-counts",
+            "status": 200,
+            "body": {
+              "all": 4,
+              "active": 3,
+              "inactive": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "wa-equipo-asistente-con-su-asistente",
+      "group": "equipos",
+      "board": "WA-Equipo-Asistente",
+      "state": "Con su asistente",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Con su asistente"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Con su asistente",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fequipos",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T14:00:00Z",
+        "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Acciones de Soporte",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "menuitem",
+            "name": "Editar",
+            "exact": true
+          }
+        ],
+        "readySelector": "[role='dialog']",
+        "readyTexts": [
+          "Asistente de este equipo"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formsuggestions.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms",
+                "assistant"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formsuggestions.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 1,
+              "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/teams",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002401",
+                  "name": "Soporte",
+                  "inbox": "Customers",
+                  "memberCount": 2,
+                  "memberPreview": [
+                    "Lucía Fernández",
+                    "Carolina Vega"
+                  ],
+                  "notifyAfterMinutes": 10,
+                  "version": 3,
+                  "assistantId": "00000000-0000-4000-8000-000000002404",
+                  "assistantName": "Delta Soporte"
+                }
+              ],
+              "page": 1,
+              "pageSize": 20,
+              "totalCount": 1,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/teams/00000000-0000-4000-8000-000000002401",
+            "status": 200,
+            "body": {
+              "id": "00000000-0000-4000-8000-000000002401",
+              "name": "Soporte",
+              "inbox": "Customers",
+              "memberCount": 2,
+              "memberPreview": [
+                "Lucía Fernández",
+                "Carolina Vega"
+              ],
+              "notifyAfterMinutes": 10,
+              "version": 3,
+              "assistantId": "00000000-0000-4000-8000-000000002404",
+              "assistantName": "Delta Soporte",
+              "members": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002407",
+                  "name": "Lucía Fernández"
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002408",
+                  "name": "Carolina Vega"
+                }
+              ]
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/teams/member-options",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002407",
+                  "name": "Lucía Fernández"
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002408",
+                  "name": "Carolina Vega"
+                }
+              ],
+              "page": 1,
+              "pageSize": 20,
+              "totalCount": 2,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/assistant/agents",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002403",
+                  "name": "Delta",
+                  "isPrimary": true,
+                  "isActive": true,
+                  "teams": [],
+                  "teamCount": 0
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002404",
+                  "name": "Delta Soporte",
+                  "isPrimary": false,
+                  "isActive": true,
+                  "teams": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000002401",
+                      "name": "Soporte"
+                    }
+                  ],
+                  "teamCount": 1
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002405",
+                  "name": "Delta Ventas",
+                  "isPrimary": false,
+                  "isActive": true,
+                  "teams": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000002402",
+                      "name": "Ventas"
+                    }
+                  ],
+                  "teamCount": 1
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002406",
+                  "name": "Delta Catálogo",
+                  "isPrimary": false,
+                  "isActive": false,
+                  "teams": [],
+                  "teamCount": 0
+                }
+              ],
+              "page": 1,
+              "pageSize": 20,
+              "totalCount": 4,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "m-wa-equipo-asistente-con-su-asistente",
+      "group": "equipos",
+      "board": "M-WA-Equipo-Asistente",
+      "state": "Con su asistente",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Con su asistente"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "Con su asistente",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fequipos",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T14:00:00Z",
+        "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Acciones de Soporte",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "menuitem",
+            "name": "Editar",
+            "exact": true
+          }
+        ],
+        "readySelector": "[role='dialog']",
+        "readyTexts": [
+          "Asistente de este equipo"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formsuggestions.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms",
+                "assistant"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formsuggestions.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 1,
+              "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/teams",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002401",
+                  "name": "Soporte",
+                  "inbox": "Customers",
+                  "memberCount": 2,
+                  "memberPreview": [
+                    "Lucía Fernández",
+                    "Carolina Vega"
+                  ],
+                  "notifyAfterMinutes": 10,
+                  "version": 3,
+                  "assistantId": "00000000-0000-4000-8000-000000002404",
+                  "assistantName": "Delta Soporte"
+                }
+              ],
+              "page": 1,
+              "pageSize": 20,
+              "totalCount": 1,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/teams/00000000-0000-4000-8000-000000002401",
+            "status": 200,
+            "body": {
+              "id": "00000000-0000-4000-8000-000000002401",
+              "name": "Soporte",
+              "inbox": "Customers",
+              "memberCount": 2,
+              "memberPreview": [
+                "Lucía Fernández",
+                "Carolina Vega"
+              ],
+              "notifyAfterMinutes": 10,
+              "version": 3,
+              "assistantId": "00000000-0000-4000-8000-000000002404",
+              "assistantName": "Delta Soporte",
+              "members": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002407",
+                  "name": "Lucía Fernández"
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002408",
+                  "name": "Carolina Vega"
+                }
+              ]
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/teams/member-options",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002407",
+                  "name": "Lucía Fernández"
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002408",
+                  "name": "Carolina Vega"
+                }
+              ],
+              "page": 1,
+              "pageSize": 20,
+              "totalCount": 2,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/assistant/agents",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002403",
+                  "name": "Delta",
+                  "isPrimary": true,
+                  "isActive": true,
+                  "teams": [],
+                  "teamCount": 0
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002404",
+                  "name": "Delta Soporte",
+                  "isPrimary": false,
+                  "isActive": true,
+                  "teams": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000002401",
+                      "name": "Soporte"
+                    }
+                  ],
+                  "teamCount": 1
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002405",
+                  "name": "Delta Ventas",
+                  "isPrimary": false,
+                  "isActive": true,
+                  "teams": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000002402",
+                      "name": "Ventas"
+                    }
+                  ],
+                  "teamCount": 1
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002406",
+                  "name": "Delta Catálogo",
+                  "isPrimary": false,
+                  "isActive": false,
+                  "teams": [],
+                  "teamCount": 0
+                }
+              ],
+              "page": 1,
+              "pageSize": 20,
+              "totalCount": 4,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "wa-equipo-asistente-sin-elegir-contesta-el-principal",
+      "group": "equipos",
+      "board": "WA-Equipo-Asistente",
+      "state": "Sin elegir: contesta el principal",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Sin elegir: contesta el principal"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Sin elegir: contesta el principal",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fequipos",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T14:00:00Z",
+        "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Acciones de Soporte",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "menuitem",
+            "name": "Editar",
+            "exact": true
+          }
+        ],
+        "readySelector": "[role='dialog']",
+        "readyTexts": [
+          "Asistente de este equipo"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formsuggestions.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms",
+                "assistant"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formsuggestions.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 1,
+              "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/teams",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002401",
+                  "name": "Soporte",
+                  "inbox": "Customers",
+                  "memberCount": 2,
+                  "memberPreview": [
+                    "Lucía Fernández",
+                    "Carolina Vega"
+                  ],
+                  "notifyAfterMinutes": 10,
+                  "version": 3,
+                  "assistantId": null,
+                  "assistantName": null
+                }
+              ],
+              "page": 1,
+              "pageSize": 20,
+              "totalCount": 1,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/teams/00000000-0000-4000-8000-000000002401",
+            "status": 200,
+            "body": {
+              "id": "00000000-0000-4000-8000-000000002401",
+              "name": "Soporte",
+              "inbox": "Customers",
+              "memberCount": 2,
+              "memberPreview": [
+                "Lucía Fernández",
+                "Carolina Vega"
+              ],
+              "notifyAfterMinutes": 10,
+              "version": 3,
+              "assistantId": null,
+              "assistantName": null,
+              "members": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002407",
+                  "name": "Lucía Fernández"
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002408",
+                  "name": "Carolina Vega"
+                }
+              ]
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/teams/member-options",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002407",
+                  "name": "Lucía Fernández"
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002408",
+                  "name": "Carolina Vega"
+                }
+              ],
+              "page": 1,
+              "pageSize": 20,
+              "totalCount": 2,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/assistant/agents",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002403",
+                  "name": "Delta",
+                  "isPrimary": true,
+                  "isActive": true,
+                  "teams": [],
+                  "teamCount": 0
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002404",
+                  "name": "Delta Soporte",
+                  "isPrimary": false,
+                  "isActive": true,
+                  "teams": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000002401",
+                      "name": "Soporte"
+                    }
+                  ],
+                  "teamCount": 1
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002405",
+                  "name": "Delta Ventas",
+                  "isPrimary": false,
+                  "isActive": true,
+                  "teams": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000002402",
+                      "name": "Ventas"
+                    }
+                  ],
+                  "teamCount": 1
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002406",
+                  "name": "Delta Catálogo",
+                  "isPrimary": false,
+                  "isActive": false,
+                  "teams": [],
+                  "teamCount": 0
+                }
+              ],
+              "page": 1,
+              "pageSize": 20,
+              "totalCount": 4,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "m-wa-equipo-asistente-sin-elegir-contesta-el-principal",
+      "group": "equipos",
+      "board": "M-WA-Equipo-Asistente",
+      "state": "Sin elegir: contesta el principal",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Sin elegir: contesta el principal"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "Sin elegir: contesta el principal",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fequipos",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T14:00:00Z",
+        "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Acciones de Soporte",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "menuitem",
+            "name": "Editar",
+            "exact": true
+          }
+        ],
+        "readySelector": "[role='dialog']",
+        "readyTexts": [
+          "Asistente de este equipo"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formsuggestions.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms",
+                "assistant"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formsuggestions.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 1,
+              "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/teams",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002401",
+                  "name": "Soporte",
+                  "inbox": "Customers",
+                  "memberCount": 2,
+                  "memberPreview": [
+                    "Lucía Fernández",
+                    "Carolina Vega"
+                  ],
+                  "notifyAfterMinutes": 10,
+                  "version": 3,
+                  "assistantId": null,
+                  "assistantName": null
+                }
+              ],
+              "page": 1,
+              "pageSize": 20,
+              "totalCount": 1,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/teams/00000000-0000-4000-8000-000000002401",
+            "status": 200,
+            "body": {
+              "id": "00000000-0000-4000-8000-000000002401",
+              "name": "Soporte",
+              "inbox": "Customers",
+              "memberCount": 2,
+              "memberPreview": [
+                "Lucía Fernández",
+                "Carolina Vega"
+              ],
+              "notifyAfterMinutes": 10,
+              "version": 3,
+              "assistantId": null,
+              "assistantName": null,
+              "members": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002407",
+                  "name": "Lucía Fernández"
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002408",
+                  "name": "Carolina Vega"
+                }
+              ]
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/teams/member-options",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002407",
+                  "name": "Lucía Fernández"
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002408",
+                  "name": "Carolina Vega"
+                }
+              ],
+              "page": 1,
+              "pageSize": 20,
+              "totalCount": 2,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/assistant/agents",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002403",
+                  "name": "Delta",
+                  "isPrimary": true,
+                  "isActive": true,
+                  "teams": [],
+                  "teamCount": 0
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002404",
+                  "name": "Delta Soporte",
+                  "isPrimary": false,
+                  "isActive": true,
+                  "teams": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000002401",
+                      "name": "Soporte"
+                    }
+                  ],
+                  "teamCount": 1
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002405",
+                  "name": "Delta Ventas",
+                  "isPrimary": false,
+                  "isActive": true,
+                  "teams": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000002402",
+                      "name": "Ventas"
+                    }
+                  ],
+                  "teamCount": 1
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002406",
+                  "name": "Delta Catálogo",
+                  "isPrimary": false,
+                  "isActive": false,
+                  "teams": [],
+                  "teamCount": 0
+                }
+              ],
+              "page": 1,
+              "pageSize": 20,
+              "totalCount": 4,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "wa-equipo-asistente-elegir-el-asistente",
+      "group": "equipos",
+      "board": "WA-Equipo-Asistente",
+      "state": "Elegir el asistente",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Elegir el asistente"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Elegir el asistente",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fequipos",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T14:00:00Z",
+        "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Acciones de Soporte",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "menuitem",
+            "name": "Editar",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Asistente de este equipo",
+            "exact": false
+          }
+        ],
+        "readySelector": "body",
+        "readyTexts": [
+          "Asistente de este equipo"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formsuggestions.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms",
+                "assistant"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formsuggestions.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 1,
+              "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/teams",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002401",
+                  "name": "Soporte",
+                  "inbox": "Customers",
+                  "memberCount": 2,
+                  "memberPreview": [
+                    "Lucía Fernández",
+                    "Carolina Vega"
+                  ],
+                  "notifyAfterMinutes": 10,
+                  "version": 3,
+                  "assistantId": "00000000-0000-4000-8000-000000002404",
+                  "assistantName": "Delta Soporte"
+                }
+              ],
+              "page": 1,
+              "pageSize": 20,
+              "totalCount": 1,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/teams/00000000-0000-4000-8000-000000002401",
+            "status": 200,
+            "body": {
+              "id": "00000000-0000-4000-8000-000000002401",
+              "name": "Soporte",
+              "inbox": "Customers",
+              "memberCount": 2,
+              "memberPreview": [
+                "Lucía Fernández",
+                "Carolina Vega"
+              ],
+              "notifyAfterMinutes": 10,
+              "version": 3,
+              "assistantId": "00000000-0000-4000-8000-000000002404",
+              "assistantName": "Delta Soporte",
+              "members": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002407",
+                  "name": "Lucía Fernández"
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002408",
+                  "name": "Carolina Vega"
+                }
+              ]
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/teams/member-options",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002407",
+                  "name": "Lucía Fernández"
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002408",
+                  "name": "Carolina Vega"
+                }
+              ],
+              "page": 1,
+              "pageSize": 20,
+              "totalCount": 2,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/assistant/agents",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002403",
+                  "name": "Delta",
+                  "isPrimary": true,
+                  "isActive": true,
+                  "teams": [],
+                  "teamCount": 0
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002404",
+                  "name": "Delta Soporte",
+                  "isPrimary": false,
+                  "isActive": true,
+                  "teams": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000002401",
+                      "name": "Soporte"
+                    }
+                  ],
+                  "teamCount": 1
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002405",
+                  "name": "Delta Ventas",
+                  "isPrimary": false,
+                  "isActive": true,
+                  "teams": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000002402",
+                      "name": "Ventas"
+                    }
+                  ],
+                  "teamCount": 1
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002406",
+                  "name": "Delta Catálogo",
+                  "isPrimary": false,
+                  "isActive": false,
+                  "teams": [],
+                  "teamCount": 0
+                }
+              ],
+              "page": 1,
+              "pageSize": 20,
+              "totalCount": 4,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "wa-chats-casos-24-eligio-soporte",
+      "group": "chats",
+      "board": "WA-Chats-Casos-24",
+      "state": "Eligió Soporte",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Eligió Soporte"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Eligió Soporte",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2F00000000-0000-4000-8000-000000002306",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T14:00:00Z",
+        "actions": [],
+        "readySelector": "main",
+        "readyTexts": [
+          "Delta Soporte"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formsuggestions.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms",
+                "assistant"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formsuggestions.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 2,
+              "internal": null
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations",
+            "status": 200,
+            "body": {
+              "conversations": {
+                "items": [
+                  {
+                    "id": "00000000-0000-4000-8000-000000002306",
+                    "inbox": "Customers",
+                    "contactId": "00000000-0000-4000-8000-000000002307",
+                    "contactName": "Martina López",
+                    "displayNumber": "+5491134567893",
+                    "tags": [
+                      "Mayorista"
+                    ],
+                    "linkedToAccount": false,
+                    "accountId": null,
+                    "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
+                    "lastMessageAtUtc": "2026-10-16T14:00:00Z",
+                    "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                    "readOnly": false,
+                    "unread": false,
+                    "assignedToMe": false,
+                    "assignee": null,
+                    "team": {
+                      "id": "00000000-0000-4000-8000-000000002401",
+                      "name": "Soporte"
+                    },
+                    "channel": {
+                      "id": "00000000-0000-4000-8000-000000002308",
+                      "displayNumber": "+5491134567890",
+                      "status": "Connected"
+                    },
+                    "version": 3,
+                    "attentionMode": "Assistant",
+                    "pinned": false,
+                    "assistantName": "Delta Soporte"
+                  }
+                ],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 1,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              },
+              "counts": {
+                "customers": 1,
+                "internal": 0,
+                "untaken": 1
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306",
+            "status": 200,
+            "body": {
+              "conversation": {
+                "id": "00000000-0000-4000-8000-000000002306",
+                "inbox": "Customers",
+                "contactId": "00000000-0000-4000-8000-000000002307",
+                "contactName": "Martina López",
+                "displayNumber": "+5491134567893",
+                "tags": [
+                  "Mayorista"
+                ],
+                "linkedToAccount": false,
+                "accountId": null,
+                "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
+                "lastMessageAtUtc": "2026-10-16T14:00:00Z",
+                "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                "readOnly": false,
+                "unread": false,
+                "assignedToMe": false,
+                "assignee": null,
+                "team": {
+                  "id": "00000000-0000-4000-8000-000000002401",
+                  "name": "Soporte"
+                },
+                "channel": {
+                  "id": "00000000-0000-4000-8000-000000002308",
+                  "displayNumber": "+5491134567890",
+                  "status": "Connected"
+                },
+                "version": 3,
+                "attentionMode": "Assistant",
+                "pinned": false,
+                "assistantName": "Delta Soporte"
+              },
+              "messages": {
+                "items": [
+                  {
+                    "id": "00000000-0000-4000-8000-000000002309",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "¿Hacen envíos a Córdoba?",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T14:00:00Z"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002310",
+                    "kind": "Text",
+                    "direction": "Outbound",
+                    "author": null,
+                    "text": "Sí, hacemos envíos a Córdoba.",
+                    "status": "Read",
+                    "createdAtUtc": "2026-10-16T14:00:00Z",
+                    "assistantActionId": "00000000-0000-4000-8000-000000002311",
+                    "assistantName": "Delta Soporte"
+                  }
+                ],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 2,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 0,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/inbox-teams",
+            "status": 200,
+            "body": {
+              "items": [],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 0,
+              "totalPages": 0,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/internal/inbox-teams",
+            "status": 200,
+            "body": {
+              "items": [],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 0,
+              "totalPages": 0,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306/actions/00000000-0000-4000-8000-000000002311",
+            "status": 200,
+            "body": {
+              "caseName": "Envíos",
+              "kind": "AnswerFromKnowledge",
+              "why": "Consultó la cobertura de envíos.",
+              "used": [],
+              "text": "Sí, hacemos envíos a Córdoba.",
+              "createdAtUtc": "2026-10-16T14:00:00Z",
+              "assistantName": "Delta Soporte"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "m-wa-chats-casos-24-eligio-soporte",
+      "group": "chats",
+      "board": "M-WA-Chats-Casos-24",
+      "state": "Eligió Soporte",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Eligió Soporte"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "Eligió Soporte",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2F00000000-0000-4000-8000-000000002306",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T14:00:00Z",
+        "actions": [],
+        "readySelector": "main",
+        "readyTexts": [
+          "Delta Soporte"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formsuggestions.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms",
+                "assistant"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formsuggestions.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 2,
+              "internal": null
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations",
+            "status": 200,
+            "body": {
+              "conversations": {
+                "items": [
+                  {
+                    "id": "00000000-0000-4000-8000-000000002306",
+                    "inbox": "Customers",
+                    "contactId": "00000000-0000-4000-8000-000000002307",
+                    "contactName": "Martina López",
+                    "displayNumber": "+5491134567893",
+                    "tags": [
+                      "Mayorista"
+                    ],
+                    "linkedToAccount": false,
+                    "accountId": null,
+                    "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
+                    "lastMessageAtUtc": "2026-10-16T14:00:00Z",
+                    "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                    "readOnly": false,
+                    "unread": false,
+                    "assignedToMe": false,
+                    "assignee": null,
+                    "team": {
+                      "id": "00000000-0000-4000-8000-000000002401",
+                      "name": "Soporte"
+                    },
+                    "channel": {
+                      "id": "00000000-0000-4000-8000-000000002308",
+                      "displayNumber": "+5491134567890",
+                      "status": "Connected"
+                    },
+                    "version": 3,
+                    "attentionMode": "Assistant",
+                    "pinned": false,
+                    "assistantName": "Delta Soporte"
+                  }
+                ],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 1,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              },
+              "counts": {
+                "customers": 1,
+                "internal": 0,
+                "untaken": 1
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306",
+            "status": 200,
+            "body": {
+              "conversation": {
+                "id": "00000000-0000-4000-8000-000000002306",
+                "inbox": "Customers",
+                "contactId": "00000000-0000-4000-8000-000000002307",
+                "contactName": "Martina López",
+                "displayNumber": "+5491134567893",
+                "tags": [
+                  "Mayorista"
+                ],
+                "linkedToAccount": false,
+                "accountId": null,
+                "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
+                "lastMessageAtUtc": "2026-10-16T14:00:00Z",
+                "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                "readOnly": false,
+                "unread": false,
+                "assignedToMe": false,
+                "assignee": null,
+                "team": {
+                  "id": "00000000-0000-4000-8000-000000002401",
+                  "name": "Soporte"
+                },
+                "channel": {
+                  "id": "00000000-0000-4000-8000-000000002308",
+                  "displayNumber": "+5491134567890",
+                  "status": "Connected"
+                },
+                "version": 3,
+                "attentionMode": "Assistant",
+                "pinned": false,
+                "assistantName": "Delta Soporte"
+              },
+              "messages": {
+                "items": [
+                  {
+                    "id": "00000000-0000-4000-8000-000000002309",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "¿Hacen envíos a Córdoba?",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T14:00:00Z"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002310",
+                    "kind": "Text",
+                    "direction": "Outbound",
+                    "author": null,
+                    "text": "Sí, hacemos envíos a Córdoba.",
+                    "status": "Read",
+                    "createdAtUtc": "2026-10-16T14:00:00Z",
+                    "assistantActionId": "00000000-0000-4000-8000-000000002311",
+                    "assistantName": "Delta Soporte"
+                  }
+                ],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 2,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 0,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/inbox-teams",
+            "status": 200,
+            "body": {
+              "items": [],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 0,
+              "totalPages": 0,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/internal/inbox-teams",
+            "status": 200,
+            "body": {
+              "items": [],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 0,
+              "totalPages": 0,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306/actions/00000000-0000-4000-8000-000000002311",
+            "status": 200,
+            "body": {
+              "caseName": "Envíos",
+              "kind": "AnswerFromKnowledge",
+              "why": "Consultó la cobertura de envíos.",
+              "used": [],
+              "text": "Sí, hacemos envíos a Córdoba.",
+              "createdAtUtc": "2026-10-16T14:00:00Z",
+              "assistantName": "Delta Soporte"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "wa-chats-casos-24-paso-a-ventas",
+      "group": "chats",
+      "board": "WA-Chats-Casos-24",
+      "state": "Pasó a Ventas",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Pasó a Ventas"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Pasó a Ventas",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2F00000000-0000-4000-8000-000000002306",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T14:00:00Z",
+        "actions": [],
+        "readySelector": "main",
+        "readyTexts": [
+          "Delta Ventas"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formsuggestions.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms",
+                "assistant"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formsuggestions.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 2,
+              "internal": null
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations",
+            "status": 200,
+            "body": {
+              "conversations": {
+                "items": [
+                  {
+                    "id": "00000000-0000-4000-8000-000000002306",
+                    "inbox": "Customers",
+                    "contactId": "00000000-0000-4000-8000-000000002307",
+                    "contactName": "Martina López",
+                    "displayNumber": "+5491134567893",
+                    "tags": [
+                      "Mayorista"
+                    ],
+                    "linkedToAccount": false,
+                    "accountId": null,
+                    "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
+                    "lastMessageAtUtc": "2026-10-16T14:00:00Z",
+                    "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                    "readOnly": false,
+                    "unread": false,
+                    "assignedToMe": false,
+                    "assignee": null,
+                    "team": {
+                      "id": "00000000-0000-4000-8000-000000002402",
+                      "name": "Ventas"
+                    },
+                    "channel": {
+                      "id": "00000000-0000-4000-8000-000000002308",
+                      "displayNumber": "+5491134567890",
+                      "status": "Connected"
+                    },
+                    "version": 3,
+                    "attentionMode": "Assistant",
+                    "pinned": false,
+                    "assistantName": "Delta Ventas"
+                  }
+                ],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 1,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              },
+              "counts": {
+                "customers": 1,
+                "internal": 0,
+                "untaken": 1
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306",
+            "status": 200,
+            "body": {
+              "conversation": {
+                "id": "00000000-0000-4000-8000-000000002306",
+                "inbox": "Customers",
+                "contactId": "00000000-0000-4000-8000-000000002307",
+                "contactName": "Martina López",
+                "displayNumber": "+5491134567893",
+                "tags": [
+                  "Mayorista"
+                ],
+                "linkedToAccount": false,
+                "accountId": null,
+                "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
+                "lastMessageAtUtc": "2026-10-16T14:00:00Z",
+                "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                "readOnly": false,
+                "unread": false,
+                "assignedToMe": false,
+                "assignee": null,
+                "team": {
+                  "id": "00000000-0000-4000-8000-000000002402",
+                  "name": "Ventas"
+                },
+                "channel": {
+                  "id": "00000000-0000-4000-8000-000000002308",
+                  "displayNumber": "+5491134567890",
+                  "status": "Connected"
+                },
+                "version": 3,
+                "attentionMode": "Assistant",
+                "pinned": false,
+                "assistantName": "Delta Ventas"
+              },
+              "messages": {
+                "items": [
+                  {
+                    "id": "00000000-0000-4000-8000-000000002309",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "¿Hacen envíos a Córdoba?",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T14:00:00Z"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002310",
+                    "kind": "Text",
+                    "direction": "Outbound",
+                    "author": null,
+                    "text": "Sí, hacemos envíos a Córdoba.",
+                    "status": "Read",
+                    "createdAtUtc": "2026-10-16T14:00:00Z",
+                    "assistantActionId": "00000000-0000-4000-8000-000000002311",
+                    "assistantName": "Delta Ventas"
+                  }
+                ],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 2,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 0,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/inbox-teams",
+            "status": 200,
+            "body": {
+              "items": [],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 0,
+              "totalPages": 0,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/internal/inbox-teams",
+            "status": 200,
+            "body": {
+              "items": [],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 0,
+              "totalPages": 0,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306/actions/00000000-0000-4000-8000-000000002311",
+            "status": 200,
+            "body": {
+              "caseName": "Envíos",
+              "kind": "AnswerFromKnowledge",
+              "why": "Consultó la cobertura de envíos.",
+              "used": [],
+              "text": "Sí, hacemos envíos a Córdoba.",
+              "createdAtUtc": "2026-10-16T14:00:00Z",
+              "assistantName": "Delta Ventas"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "m-wa-chats-casos-24-paso-a-ventas",
+      "group": "chats",
+      "board": "M-WA-Chats-Casos-24",
+      "state": "Pasó a Ventas",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Pasó a Ventas"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "Pasó a Ventas",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2F00000000-0000-4000-8000-000000002306",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T14:00:00Z",
+        "actions": [],
+        "readySelector": "main",
+        "readyTexts": [
+          "Delta Ventas"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formsuggestions.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms",
+                "assistant"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formsuggestions.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 2,
+              "internal": null
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations",
+            "status": 200,
+            "body": {
+              "conversations": {
+                "items": [
+                  {
+                    "id": "00000000-0000-4000-8000-000000002306",
+                    "inbox": "Customers",
+                    "contactId": "00000000-0000-4000-8000-000000002307",
+                    "contactName": "Martina López",
+                    "displayNumber": "+5491134567893",
+                    "tags": [
+                      "Mayorista"
+                    ],
+                    "linkedToAccount": false,
+                    "accountId": null,
+                    "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
+                    "lastMessageAtUtc": "2026-10-16T14:00:00Z",
+                    "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                    "readOnly": false,
+                    "unread": false,
+                    "assignedToMe": false,
+                    "assignee": null,
+                    "team": {
+                      "id": "00000000-0000-4000-8000-000000002402",
+                      "name": "Ventas"
+                    },
+                    "channel": {
+                      "id": "00000000-0000-4000-8000-000000002308",
+                      "displayNumber": "+5491134567890",
+                      "status": "Connected"
+                    },
+                    "version": 3,
+                    "attentionMode": "Assistant",
+                    "pinned": false,
+                    "assistantName": "Delta Ventas"
+                  }
+                ],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 1,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              },
+              "counts": {
+                "customers": 1,
+                "internal": 0,
+                "untaken": 1
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306",
+            "status": 200,
+            "body": {
+              "conversation": {
+                "id": "00000000-0000-4000-8000-000000002306",
+                "inbox": "Customers",
+                "contactId": "00000000-0000-4000-8000-000000002307",
+                "contactName": "Martina López",
+                "displayNumber": "+5491134567893",
+                "tags": [
+                  "Mayorista"
+                ],
+                "linkedToAccount": false,
+                "accountId": null,
+                "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
+                "lastMessageAtUtc": "2026-10-16T14:00:00Z",
+                "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                "readOnly": false,
+                "unread": false,
+                "assignedToMe": false,
+                "assignee": null,
+                "team": {
+                  "id": "00000000-0000-4000-8000-000000002402",
+                  "name": "Ventas"
+                },
+                "channel": {
+                  "id": "00000000-0000-4000-8000-000000002308",
+                  "displayNumber": "+5491134567890",
+                  "status": "Connected"
+                },
+                "version": 3,
+                "attentionMode": "Assistant",
+                "pinned": false,
+                "assistantName": "Delta Ventas"
+              },
+              "messages": {
+                "items": [
+                  {
+                    "id": "00000000-0000-4000-8000-000000002309",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "¿Hacen envíos a Córdoba?",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T14:00:00Z"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002310",
+                    "kind": "Text",
+                    "direction": "Outbound",
+                    "author": null,
+                    "text": "Sí, hacemos envíos a Córdoba.",
+                    "status": "Read",
+                    "createdAtUtc": "2026-10-16T14:00:00Z",
+                    "assistantActionId": "00000000-0000-4000-8000-000000002311",
+                    "assistantName": "Delta Ventas"
+                  }
+                ],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 2,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 0,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/inbox-teams",
+            "status": 200,
+            "body": {
+              "items": [],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 0,
+              "totalPages": 0,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/internal/inbox-teams",
+            "status": 200,
+            "body": {
+              "items": [],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 0,
+              "totalPages": 0,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306/actions/00000000-0000-4000-8000-000000002311",
+            "status": 200,
+            "body": {
+              "caseName": "Envíos",
+              "kind": "AnswerFromKnowledge",
+              "why": "Consultó la cobertura de envíos.",
+              "used": [],
+              "text": "Sí, hacemos envíos a Córdoba.",
+              "createdAtUtc": "2026-10-16T14:00:00Z",
+              "assistantName": "Delta Ventas"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "wa-chats-casos-24-por-que-respondio-esto",
+      "group": "chats",
+      "board": "WA-Chats-Casos-24",
+      "state": "Por qué respondió esto",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Por qué respondió esto"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Por qué respondió esto",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2F00000000-0000-4000-8000-000000002306",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T14:00:00Z",
+        "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Por qué respondió esto",
+            "exact": true
+          }
+        ],
+        "readySelector": "main",
+        "readyTexts": [
+          "Delta Soporte"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formsuggestions.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms",
+                "assistant"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formsuggestions.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 2,
+              "internal": null
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations",
+            "status": 200,
+            "body": {
+              "conversations": {
+                "items": [
+                  {
+                    "id": "00000000-0000-4000-8000-000000002306",
+                    "inbox": "Customers",
+                    "contactId": "00000000-0000-4000-8000-000000002307",
+                    "contactName": "Martina López",
+                    "displayNumber": "+5491134567893",
+                    "tags": [
+                      "Mayorista"
+                    ],
+                    "linkedToAccount": false,
+                    "accountId": null,
+                    "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
+                    "lastMessageAtUtc": "2026-10-16T14:00:00Z",
+                    "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                    "readOnly": false,
+                    "unread": false,
+                    "assignedToMe": false,
+                    "assignee": null,
+                    "team": {
+                      "id": "00000000-0000-4000-8000-000000002401",
+                      "name": "Soporte"
+                    },
+                    "channel": {
+                      "id": "00000000-0000-4000-8000-000000002308",
+                      "displayNumber": "+5491134567890",
+                      "status": "Connected"
+                    },
+                    "version": 3,
+                    "attentionMode": "Assistant",
+                    "pinned": false,
+                    "assistantName": "Delta Soporte"
+                  }
+                ],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 1,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              },
+              "counts": {
+                "customers": 1,
+                "internal": 0,
+                "untaken": 1
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306",
+            "status": 200,
+            "body": {
+              "conversation": {
+                "id": "00000000-0000-4000-8000-000000002306",
+                "inbox": "Customers",
+                "contactId": "00000000-0000-4000-8000-000000002307",
+                "contactName": "Martina López",
+                "displayNumber": "+5491134567893",
+                "tags": [
+                  "Mayorista"
+                ],
+                "linkedToAccount": false,
+                "accountId": null,
+                "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
+                "lastMessageAtUtc": "2026-10-16T14:00:00Z",
+                "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                "readOnly": false,
+                "unread": false,
+                "assignedToMe": false,
+                "assignee": null,
+                "team": {
+                  "id": "00000000-0000-4000-8000-000000002401",
+                  "name": "Soporte"
+                },
+                "channel": {
+                  "id": "00000000-0000-4000-8000-000000002308",
+                  "displayNumber": "+5491134567890",
+                  "status": "Connected"
+                },
+                "version": 3,
+                "attentionMode": "Assistant",
+                "pinned": false,
+                "assistantName": "Delta Soporte"
+              },
+              "messages": {
+                "items": [
+                  {
+                    "id": "00000000-0000-4000-8000-000000002309",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "¿Hacen envíos a Córdoba?",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T14:00:00Z"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002310",
+                    "kind": "Text",
+                    "direction": "Outbound",
+                    "author": null,
+                    "text": "Sí, hacemos envíos a Córdoba.",
+                    "status": "Read",
+                    "createdAtUtc": "2026-10-16T14:00:00Z",
+                    "assistantActionId": "00000000-0000-4000-8000-000000002311",
+                    "assistantName": "Delta Soporte"
+                  }
+                ],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 2,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 0,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/inbox-teams",
+            "status": 200,
+            "body": {
+              "items": [],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 0,
+              "totalPages": 0,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/internal/inbox-teams",
+            "status": 200,
+            "body": {
+              "items": [],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 0,
+              "totalPages": 0,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306/actions/00000000-0000-4000-8000-000000002311",
+            "status": 200,
+            "body": {
+              "caseName": "Envíos",
+              "kind": "AnswerFromKnowledge",
+              "why": "Consultó la cobertura de envíos.",
+              "used": [],
+              "text": "Sí, hacemos envíos a Córdoba.",
+              "createdAtUtc": "2026-10-16T14:00:00Z",
+              "assistantName": "Delta Soporte"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "wa-chats-casos-24-un-equipo-sin-asistente-el-principal",
+      "group": "chats",
+      "board": "WA-Chats-Casos-24",
+      "state": "Un equipo sin asistente: el principal",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Un equipo sin asistente: el principal"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Un equipo sin asistente: el principal",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2F00000000-0000-4000-8000-000000002306",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T14:00:00Z",
+        "actions": [],
+        "readySelector": "main",
+        "readyTexts": [
+          "Delta"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formsuggestions.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms",
+                "assistant"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formsuggestions.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 2,
+              "internal": null
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations",
+            "status": 200,
+            "body": {
+              "conversations": {
+                "items": [
+                  {
+                    "id": "00000000-0000-4000-8000-000000002306",
+                    "inbox": "Customers",
+                    "contactId": "00000000-0000-4000-8000-000000002307",
+                    "contactName": "Martina López",
+                    "displayNumber": "+5491134567893",
+                    "tags": [
+                      "Mayorista"
+                    ],
+                    "linkedToAccount": false,
+                    "accountId": null,
+                    "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
+                    "lastMessageAtUtc": "2026-10-16T14:00:00Z",
+                    "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                    "readOnly": false,
+                    "unread": false,
+                    "assignedToMe": false,
+                    "assignee": null,
+                    "team": {
+                      "id": "00000000-0000-4000-8000-000000002401",
+                      "name": "Soporte"
+                    },
+                    "channel": {
+                      "id": "00000000-0000-4000-8000-000000002308",
+                      "displayNumber": "+5491134567890",
+                      "status": "Connected"
+                    },
+                    "version": 3,
+                    "attentionMode": "Assistant",
+                    "pinned": false,
+                    "assistantName": "Delta"
+                  }
+                ],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 1,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              },
+              "counts": {
+                "customers": 1,
+                "internal": 0,
+                "untaken": 1
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306",
+            "status": 200,
+            "body": {
+              "conversation": {
+                "id": "00000000-0000-4000-8000-000000002306",
+                "inbox": "Customers",
+                "contactId": "00000000-0000-4000-8000-000000002307",
+                "contactName": "Martina López",
+                "displayNumber": "+5491134567893",
+                "tags": [
+                  "Mayorista"
+                ],
+                "linkedToAccount": false,
+                "accountId": null,
+                "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
+                "lastMessageAtUtc": "2026-10-16T14:00:00Z",
+                "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                "readOnly": false,
+                "unread": false,
+                "assignedToMe": false,
+                "assignee": null,
+                "team": {
+                  "id": "00000000-0000-4000-8000-000000002401",
+                  "name": "Soporte"
+                },
+                "channel": {
+                  "id": "00000000-0000-4000-8000-000000002308",
+                  "displayNumber": "+5491134567890",
+                  "status": "Connected"
+                },
+                "version": 3,
+                "attentionMode": "Assistant",
+                "pinned": false,
+                "assistantName": "Delta"
+              },
+              "messages": {
+                "items": [
+                  {
+                    "id": "00000000-0000-4000-8000-000000002309",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "¿Hacen envíos a Córdoba?",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T14:00:00Z"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002310",
+                    "kind": "Text",
+                    "direction": "Outbound",
+                    "author": null,
+                    "text": "Sí, hacemos envíos a Córdoba.",
+                    "status": "Read",
+                    "createdAtUtc": "2026-10-16T14:00:00Z",
+                    "assistantActionId": "00000000-0000-4000-8000-000000002311",
+                    "assistantName": "Delta"
+                  }
+                ],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 2,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 0,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/inbox-teams",
+            "status": 200,
+            "body": {
+              "items": [],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 0,
+              "totalPages": 0,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/internal/inbox-teams",
+            "status": 200,
+            "body": {
+              "items": [],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 0,
+              "totalPages": 0,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306/actions/00000000-0000-4000-8000-000000002311",
+            "status": 200,
+            "body": {
+              "caseName": "Envíos",
+              "kind": "AnswerFromKnowledge",
+              "why": "Consultó la cobertura de envíos.",
+              "used": [],
+              "text": "Sí, hacemos envíos a Córdoba.",
+              "createdAtUtc": "2026-10-16T14:00:00Z",
+              "assistantName": "Delta"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "m-wa-asistentes-varios-320",
+      "group": "asistentes",
+      "board": "M-WA-Asistentes",
+      "state": "Varios",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Varios"
+      },
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "Varios",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fasistentes",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T14:00:00Z",
+        "actions": [],
+        "readySelector": "main",
+        "readyTexts": [
+          "Delta",
+          "Delta Soporte",
+          "Delta Ventas"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formsuggestions.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms",
+                "assistant"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formsuggestions.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 1,
+              "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/assistant/agents",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002403",
+                  "name": "Delta",
+                  "isPrimary": true,
+                  "isActive": true,
+                  "teams": [],
+                  "teamCount": 0
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002405",
+                  "name": "Delta Ventas",
+                  "isPrimary": false,
+                  "isActive": true,
+                  "teams": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000002402",
+                      "name": "Ventas"
+                    }
+                  ],
+                  "teamCount": 1
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002404",
+                  "name": "Delta Soporte",
+                  "isPrimary": false,
+                  "isActive": true,
+                  "teams": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000002401",
+                      "name": "Soporte"
+                    }
+                  ],
+                  "teamCount": 1
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002406",
+                  "name": "Delta Catálogo",
+                  "isPrimary": false,
+                  "isActive": false,
+                  "teams": [],
+                  "teamCount": 0
+                }
+              ],
+              "page": 1,
+              "pageSize": 20,
+              "totalCount": 4,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/assistant/agents/filter-counts",
+            "status": 200,
+            "body": {
+              "all": 4,
+              "active": 3,
+              "inactive": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "m-wa-equipo-asistente-con-su-asistente-320",
+      "group": "equipos",
+      "board": "M-WA-Equipo-Asistente",
+      "state": "Con su asistente",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Con su asistente"
+      },
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "Con su asistente",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fequipos",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T14:00:00Z",
+        "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Acciones de Soporte",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "menuitem",
+            "name": "Editar",
+            "exact": true
+          }
+        ],
+        "readySelector": "[role='dialog']",
+        "readyTexts": [
+          "Asistente de este equipo"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formsuggestions.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms",
+                "assistant"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formsuggestions.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 1,
+              "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/teams",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002401",
+                  "name": "Soporte",
+                  "inbox": "Customers",
+                  "memberCount": 2,
+                  "memberPreview": [
+                    "Lucía Fernández",
+                    "Carolina Vega"
+                  ],
+                  "notifyAfterMinutes": 10,
+                  "version": 3,
+                  "assistantId": "00000000-0000-4000-8000-000000002404",
+                  "assistantName": "Delta Soporte"
+                }
+              ],
+              "page": 1,
+              "pageSize": 20,
+              "totalCount": 1,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/teams/00000000-0000-4000-8000-000000002401",
+            "status": 200,
+            "body": {
+              "id": "00000000-0000-4000-8000-000000002401",
+              "name": "Soporte",
+              "inbox": "Customers",
+              "memberCount": 2,
+              "memberPreview": [
+                "Lucía Fernández",
+                "Carolina Vega"
+              ],
+              "notifyAfterMinutes": 10,
+              "version": 3,
+              "assistantId": "00000000-0000-4000-8000-000000002404",
+              "assistantName": "Delta Soporte",
+              "members": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002407",
+                  "name": "Lucía Fernández"
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002408",
+                  "name": "Carolina Vega"
+                }
+              ]
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/teams/member-options",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002407",
+                  "name": "Lucía Fernández"
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002408",
+                  "name": "Carolina Vega"
+                }
+              ],
+              "page": 1,
+              "pageSize": 20,
+              "totalCount": 2,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/assistant/agents",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002403",
+                  "name": "Delta",
+                  "isPrimary": true,
+                  "isActive": true,
+                  "teams": [],
+                  "teamCount": 0
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002404",
+                  "name": "Delta Soporte",
+                  "isPrimary": false,
+                  "isActive": true,
+                  "teams": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000002401",
+                      "name": "Soporte"
+                    }
+                  ],
+                  "teamCount": 1
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002405",
+                  "name": "Delta Ventas",
+                  "isPrimary": false,
+                  "isActive": true,
+                  "teams": [
+                    {
+                      "id": "00000000-0000-4000-8000-000000002402",
+                      "name": "Ventas"
+                    }
+                  ],
+                  "teamCount": 1
+                },
+                {
+                  "id": "00000000-0000-4000-8000-000000002406",
+                  "name": "Delta Catálogo",
+                  "isPrimary": false,
+                  "isActive": false,
+                  "teams": [],
+                  "teamCount": 0
+                }
+              ],
+              "page": 1,
+              "pageSize": 20,
+              "totalCount": 4,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "m-wa-chats-casos-24-eligio-soporte-320",
+      "group": "chats",
+      "board": "M-WA-Chats-Casos-24",
+      "state": "Eligió Soporte",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Eligió Soporte"
+      },
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "label": "Eligió Soporte",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2F00000000-0000-4000-8000-000000002306",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T14:00:00Z",
+        "actions": [],
+        "readySelector": "main",
+        "readyTexts": [
+          "Delta Soporte"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formsuggestions.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms",
+                "assistant"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formsuggestions.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 2,
+              "internal": null
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations",
+            "status": 200,
+            "body": {
+              "conversations": {
+                "items": [
+                  {
+                    "id": "00000000-0000-4000-8000-000000002306",
+                    "inbox": "Customers",
+                    "contactId": "00000000-0000-4000-8000-000000002307",
+                    "contactName": "Martina López",
+                    "displayNumber": "+5491134567893",
+                    "tags": [
+                      "Mayorista"
+                    ],
+                    "linkedToAccount": false,
+                    "accountId": null,
+                    "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
+                    "lastMessageAtUtc": "2026-10-16T14:00:00Z",
+                    "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                    "readOnly": false,
+                    "unread": false,
+                    "assignedToMe": false,
+                    "assignee": null,
+                    "team": {
+                      "id": "00000000-0000-4000-8000-000000002401",
+                      "name": "Soporte"
+                    },
+                    "channel": {
+                      "id": "00000000-0000-4000-8000-000000002308",
+                      "displayNumber": "+5491134567890",
+                      "status": "Connected"
+                    },
+                    "version": 3,
+                    "attentionMode": "Assistant",
+                    "pinned": false,
+                    "assistantName": "Delta Soporte"
+                  }
+                ],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 1,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              },
+              "counts": {
+                "customers": 1,
+                "internal": 0,
+                "untaken": 1
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306",
+            "status": 200,
+            "body": {
+              "conversation": {
+                "id": "00000000-0000-4000-8000-000000002306",
+                "inbox": "Customers",
+                "contactId": "00000000-0000-4000-8000-000000002307",
+                "contactName": "Martina López",
+                "displayNumber": "+5491134567893",
+                "tags": [
+                  "Mayorista"
+                ],
+                "linkedToAccount": false,
+                "accountId": null,
+                "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
+                "lastMessageAtUtc": "2026-10-16T14:00:00Z",
+                "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                "readOnly": false,
+                "unread": false,
+                "assignedToMe": false,
+                "assignee": null,
+                "team": {
+                  "id": "00000000-0000-4000-8000-000000002401",
+                  "name": "Soporte"
+                },
+                "channel": {
+                  "id": "00000000-0000-4000-8000-000000002308",
+                  "displayNumber": "+5491134567890",
+                  "status": "Connected"
+                },
+                "version": 3,
+                "attentionMode": "Assistant",
+                "pinned": false,
+                "assistantName": "Delta Soporte"
+              },
+              "messages": {
+                "items": [
+                  {
+                    "id": "00000000-0000-4000-8000-000000002309",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "¿Hacen envíos a Córdoba?",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T14:00:00Z"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002310",
+                    "kind": "Text",
+                    "direction": "Outbound",
+                    "author": null,
+                    "text": "Sí, hacemos envíos a Córdoba.",
+                    "status": "Read",
+                    "createdAtUtc": "2026-10-16T14:00:00Z",
+                    "assistantActionId": "00000000-0000-4000-8000-000000002311",
+                    "assistantName": "Delta Soporte"
+                  }
+                ],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 2,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 0,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/inbox-teams",
+            "status": 200,
+            "body": {
+              "items": [],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 0,
+              "totalPages": 0,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/internal/inbox-teams",
+            "status": 200,
+            "body": {
+              "items": [],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 0,
+              "totalPages": 0,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306/actions/00000000-0000-4000-8000-000000002311",
+            "status": 200,
+            "body": {
+              "caseName": "Envíos",
+              "kind": "AnswerFromKnowledge",
+              "why": "Consultó la cobertura de envíos.",
+              "used": [],
+              "text": "Sí, hacemos envíos a Córdoba.",
+              "createdAtUtc": "2026-10-16T14:00:00Z",
+              "assistantName": "Delta Soporte"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "pending": [],
+  "evidence": "E24 · Tableros aprobados y pantallas con respuestas simuladas para comparar el diseño."
+}

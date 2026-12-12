@@ -322,7 +322,7 @@ export function recordActivityEvents(
       key: "sent" as const,
       what: t("forms:recordDetail.activity.sent"),
       atUtc: detail.sentBy.atUtc,
-      who: detail.sentBy.byAssistant ? t("forms:recordDetail.origin.assistant")
+      who: detail.sentBy.byAssistant ? detail.sentBy.assistantName ?? t("forms:recordDetail.origin.assistant")
         : formatRespondentCell({ kind: "Member", name: detail.sentBy.name }, t),
       channel,
     }] : []),

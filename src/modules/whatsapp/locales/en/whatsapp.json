@@ -56,5 +56,40 @@
       "name": "Answer inquiries",
       "description": "View and reply to the inquiries that reach the Platform number."
     }
+  },
+  "agents": {
+    "title": "Assistants",
+    "create": "New assistant",
+    "createSubmit": "Create assistant",
+    "createHelp": "Starts with the primary assistant's configuration.",
+    "name": "Assistant",
+    "nameField": "Name",
+    "nameRequired": "Enter a name.",
+    "primary": "Primary",
+    "primaryYes": "Yes",
+    "status": "Status",
+    "actions": "Actions",
+    "actionsFor": "Actions for {{name}}",
+    "edit": "Edit",
+    "deactivate": "Deactivate",
+    "reactivate": "Reactivate",
+    "primaryCannotDeactivate": "The primary assistant cannot be deactivated.",
+    "activeState": "Active",
+    "inactiveState": "Inactive",
+    "total_one": "assistant",
+    "total_other": "assistants",
+    "inactiveCount": "inactive",
+    "search": "Search by name",
+    "filter": {
+      "all": "All",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "loadFailed": "We couldn't load the assistants.",
+    "empty": "There are no assistants to show.",
+    "confirmDeactivate": "Deactivate “{{name}}”?",
+    "deactivateHelp": "It stops answering. The primary assistant answers for its teams until it is reactivated.",
+    "deactivated": "Assistant deactivated.",
+    "reactivated": "Assistant reactivated."
   }
 }

@@ -10,13 +10,15 @@ import { mountWhatsApp, whatsappMember } from "../../test/support";
 import type { SaveWhatsAppAgentRequest, TestWhatsAppAgentRequest, WhatsAppAgent, WhatsAppAttention } from "../api/agent";
 import { laterVersion } from "../lib/agentProposal";
 
-const location = "/org/whatsapp/asistente";
+const id = "00000000-0000-4000-8000-000000000301";
+const location = "/org/whatsapp/asistentes/" + id;
 const basePath = "/api/organization/whatsapp";
-const agentPath = `${basePath}/assistant/agent`;
+const agentPath = `${basePath}/assistant/agents/${id}`;
 const attentionPath = `${basePath}/attention`;
 const me = () => ({ ...whatsappMember("whatsapp.manage", "whatsapp.customers"), features: ["whatsapp", "assistant"] });
 const defaultLimit = { maxReplyLength: 400, repliesPerDay: 20, formOffersPerDay: 2 };
 const defaultAgent = (): WhatsAppAgent => ({
+  id, name: "Delta", isPrimary: true, isActive: true,
   profile: { name: "Delta", presentation: "Asistente de Delta", tone: "Breve", scope: "Ventas", boundaries: "", unknownResponse: "", handoffMessage: "" },
   cases: [], limits: { customers: defaultLimit, internal: defaultLimit }, version: 11, knowledgeVersion: 4,
   maximums: { maxReplyLength: 600, maxRepliesPerDay: 30, maxFormOffersPerDay: 50 },
@@ -28,8 +30,9 @@ const defaultAttention = (): WhatsAppAttention => ({
 
 function serveProposal(action: string, version: number, values: unknown[]) {
   const id = "agenda-proposal";
-  const target = { id: me().activeTenantId, label: "Grupo Delta", version };
-  const proposal = { id, kind: "action", conversationId: "c-1", action, version: 1, state: "new", target, baseVersion: version, values };
+  const actionVersion = action === "assistant.agent.edit" ? 2 : 1;
+  const target = { id: action === "assistant.agent.edit" ? defaultAgent().id : me().activeTenantId ?? "", label: "Grupo Delta", version };
+  const proposal = { id, kind: "action", conversationId: "c-1", action, version: actionVersion, state: "new", target, baseVersion: version, values };
   const reads: unknown[] = [];
   const applied: unknown[] = [];
   const path = "/api/organization/assistant/proposals/" + id;
@@ -38,16 +41,16 @@ function serveProposal(action: string, version: number, values: unknown[]) {
       applied.push(await request.json());
       return HttpResponse.json({ ...proposal, state: "applied" });
     }));
-  const adapter = whatsappRegistration.assistantActions?.find(({ action: key }) => key === action + "@1");
+  const adapter = whatsappRegistration.assistantActions?.find(({ action: key }) => key === `${action}@${actionVersion}`);
   expect(adapter).toBeDefined();
-  const href = adapter!.href({ id });
+  const href = action === "whatsappattention.edit" ? location + "?tab=atencion" : adapter!.href({ id, target });
   return { path: href + (href.includes("?") ? "&" : "?") + "proposal=" + id, applied, reads };
 }
 
 describe("Asistente de WhatsApp", () => {
   beforeEach(() => {
     server.use(http.get(`${basePath}/untaken`, () => HttpResponse.json({ customers: 0, internal: null })),
-      http.get(`${agentPath}/form-options`, () => HttpResponse.json({ items: [], page: 1, pageSize: 10, totalCount: 0 })));
+      http.get(`${basePath}/assistant/agent/form-options`, () => HttpResponse.json({ items: [], page: 1, pageSize: 10, totalCount: 0 })));
   });
 
   it("abre la propuesta del agente con un formulario resuelto y guarda ambos cambios con las versiones leídas", async () => {

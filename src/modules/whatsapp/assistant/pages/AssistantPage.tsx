@@ -2,7 +2,7 @@ import { hashKey, useMutation, useQuery, useQueryClient } from "@tanstack/react-
 import { FlaskConical } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useLocation, useSearchParams } from "react-router";
+import { useLocation, useParams, useSearchParams } from "react-router";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
 import { isPermissionLossError } from "@/shared/api/errorMessage";
 import { AssistantProposalMark, useAssistantProposal, useDropAssistantProposal, useLoadAssistantProposalOnce, type AssistantProposal } from "@/shared/assistant-actions";
@@ -22,7 +22,7 @@ import { PageLoading } from "@/shared/ui/PageLoading";
 import { toastSuccess } from "@/shared/ui/sonner";
 import {
   fetchWhatsAppAgent, fetchWhatsAppAttention, saveWhatsAppAgent, saveWhatsAppAttention,
-  whatsAppAgentQueryKey, whatsAppAttentionQueryKey, type SaveWhatsAppAgentRequest, type WhatsAppAgent, type WhatsAppAttention,
+  whatsAppAgentQueryKey, whatsAppAgentQueryRoot, whatsAppAttentionQueryKey, type SaveWhatsAppAgentRequest, type WhatsAppAgent, type WhatsAppAttention,
 } from "../api/agent";
 import { AgentAttentionFields } from "../components/AgentAttentionFields";
 import { AgentCaseFields } from "../components/AgentCaseFields";
@@ -35,6 +35,7 @@ import { useAgentTest } from "../hooks/useAgentTest";
 import { agentInboxes, toAgentDraft, toAgentWrite, type AgentDraft } from "../lib/agentDraft";
 import { laterVersion, prepareAgentProposal, prepareAttentionProposal, proposedFormNames } from "../lib/agentProposal";
 import { agentEditAction, attentionEditAction } from "../routes";
+import { assistantsPath } from "../paths";
 
 type Reads = { agent: WhatsAppAgent; attention: WhatsAppAttention };
 type ReviewedEdit = { kind: "agent" | "attention"; proposalId: string; markApplied: (version: number) => Promise<void> };
@@ -47,10 +48,11 @@ function currentProposal<T>(proposal: AssistantProposal<T>, tenantId: string | n
 }
 
 export function AssistantPage({ me }: ModuleContentProps) {
+  const { assistantId = "" } = useParams<"assistantId">();
   const scope = [me.activeTenantId ?? null, me.id] as const;
-  const agentKey = [...whatsAppAgentQueryKey, ...scope] as const;
+  const agentKey = whatsAppAgentQueryKey(scope[0], assistantId);
   const attentionKey = [...whatsAppAttentionQueryKey, ...scope] as const;
-  const agent = useQuery({ queryKey: agentKey, queryFn: ({ signal }) => fetchWhatsAppAgent(signal), meta: { silent: true, blocksView: true } });
+  const agent = useQuery({ queryKey: agentKey, queryFn: ({ signal }) => fetchWhatsAppAgent(assistantId, signal), meta: { silent: true, blocksView: true } });
   const attention = useQuery({ queryKey: attentionKey, queryFn: ({ signal }) => fetchWhatsAppAttention(signal), meta: { silent: true, blocksView: true } });
   const reload = async (): Promise<Reads | undefined> => {
     const [updatedAgent, updatedAttention] = await Promise.all([agent.refetch(), attention.refetch()]);
@@ -58,7 +60,7 @@ export function AssistantPage({ me }: ModuleContentProps) {
   };
   if ((!agent.data || !attention.data) && (agent.isError || attention.isError)) return <LoadErrorPage onRetry={() => { void reload(); }} />;
   if (!agent.data || !attention.data) return <PageLoading />;
-  return <AssistantEditor key={`${scope[0] ?? ""}:${scope[1]}`} me={me} latestAgent={agent.data} latestAttention={attention.data}
+  return <AssistantEditor key={`${scope[0] ?? ""}:${scope[1]}:${assistantId}`} me={me} latestAgent={agent.data} latestAttention={attention.data}
     agentKey={agentKey} attentionKey={attentionKey} reload={reload} recheckQuota={() => { void agent.refetch(); }} />;
 }
 
@@ -89,7 +91,7 @@ function AssistantEditor({ me, latestAgent, latestAttention, agentKey, attention
   const agentAdapter = useMemo(() => prepareAgentProposal(baseAgent), [baseAgent]);
   const attentionAdapter = useMemo(() => prepareAttentionProposal(baseAttention), [baseAttention]);
   const agentProposal = currentProposal(useAssistantProposal(agentEditAction, agentAdapter.toFormValues, agentAdapter.current),
-    me.activeTenantId, laterVersion(baseAgent.version, baseAgent.knowledgeVersion ?? 0));
+    baseAgent.id, laterVersion(baseAgent.version, baseAgent.knowledgeVersion ?? 0));
   const attentionProposal = currentProposal(useAssistantProposal(attentionEditAction, attentionAdapter.toFormValues, attentionAdapter.current, undefined, { readOnMount: false }),
     me.activeTenantId, laterVersion(baseAttention.customers.version, baseAttention.internal.version));
   const [loadedProposalId, setLoadedProposalId] = useState<string>();
@@ -104,7 +106,7 @@ function AssistantEditor({ me, latestAgent, latestAttention, agentKey, attention
   const knowledgeDirty = signature(draft.knowledge) !== signature(baseAgent.knowledge ?? null);
   const save = useMutation({
     mutationFn: ({ agent, attention: next, signal }: SaveAttempt) => Promise.allSettled([
-      agent ? saveWhatsAppAgent(agent, signal) : Promise.resolve(undefined),
+      agent ? saveWhatsAppAgent(baseAgent.id, agent, signal) : Promise.resolve(undefined),
       next ? saveWhatsAppAttention(next, signal) : Promise.resolve(undefined),
     ] as const),
     onSuccess: ([agent, updatedAttention], attempt) => {
@@ -117,7 +119,7 @@ function AssistantEditor({ me, latestAgent, latestAttention, agentKey, attention
         setBaseAgent(saved);
         setDraft(toAgentDraft(saved));
         client.setQueryData<WhatsAppAgent>(agentKey, (current) => current?.version === baseAgent.version ? saved : current);
-        void client.invalidateQueries({ queryKey: agentKey, exact: true });
+        void client.invalidateQueries({ queryKey: whatsAppAgentQueryRoot });
         if (attempt.proposal?.kind === "agent") applyProposal(attempt.proposal, laterVersion(saved.version, saved.knowledgeVersion ?? 0));
       }
       if (updatedAttention.status === "fulfilled" && updatedAttention.value) {
@@ -231,13 +233,13 @@ function AssistantEditor({ me, latestAgent, latestAttention, agentKey, attention
     const back = new URLSearchParams(params);
     back.delete("probar");
     const to = back.size ? `${pathname}?${back}` : pathname;
-    return <Page title={testLabel} phoneSubtitle={t("whatsapp:assistant.title")} backTo={{ to, label: t("common:actions.back") }}
+    return <Page title={testLabel} phoneSubtitle={baseAgent.name} backTo={{ to, label: t("common:actions.back") }}
       actions={<AgentTestSubmit test={test} />}>
       <section ref={testPane} tabIndex={-1} className="focus:outline-none"><AgentTestPanel agent={latestAgent} test={test} phone /></section>
     </Page>;
   }
   return <>
-    <Page title={t("whatsapp:assistant.title")} titleAside={activeProposal ? <AssistantProposalMark /> : undefined} actions={<>
+    <Page title={latestAgent.name} backTo={{ to: assistantsPath, label: t("whatsapp:agents.title") }} titleAside={activeProposal ? <AssistantProposalMark /> : undefined} actions={<>
       {phone ? null : <Button type="button" variant="outline" aria-expanded={testing} disabledReason={!testing ? testReason : undefined}
         onClick={() => testing ? updateQuery({ probar: undefined }) : openTest()}><FlaskConical aria-hidden="true" />
         {testing ? t("whatsapp:assistant.test.close") : testLabel}</Button>}

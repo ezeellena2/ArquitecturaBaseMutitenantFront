@@ -31,8 +31,8 @@ export function useAgentTest({ me, agent, dirty, recheckQuota }: {
     : quota && quota.used >= quota.limit ? t("assistant.test.daily", { organization,
       queries: format.formatInteger(quota.limit), date: date ?? "", time: time ?? "" }) : undefined;
   const reason = dirty ? t("assistant.test.saveFirst") : !canAttend(inbox) ? t("assistant.test.noInboxPermission") : quotaReason;
-  const configuration = `${agent.version}:${agent.knowledgeVersion}`;
-  const mutation = useMutation({ mutationFn: ({ request }: { request: TestWhatsAppAgentRequest; configuration: string }) => testWhatsAppAgent(request),
+  const configuration = `${agent.id}:${agent.version}:${agent.knowledgeVersion}`;
+  const mutation = useMutation({ mutationFn: ({ request }: { request: TestWhatsAppAgentRequest; configuration: string }) => testWhatsAppAgent(agent.id, request),
     meta: { handlesError: true }, onSettled: recheckQuota });
   const visible = !dirty && mutation.variables?.configuration === configuration ? mutation.data : undefined;
   return {

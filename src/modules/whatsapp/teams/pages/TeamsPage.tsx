@@ -2,9 +2,12 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useSearchParams } from "react-router";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { apiErrorMessage, toastActionError } from "@/shared/api/errorMessage";
+import { assistantActionKey, assistantProposalParam, useAssistantProposalQuery, useDropAssistantProposal } from "@/shared/assistant-actions";
 import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
+import type { ModuleContentProps } from "@/shared/modules/types";
 import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
@@ -24,10 +27,16 @@ type Editing = { team?: WhatsAppTeamResponse; returnFocusTo?: HTMLElement | null
 
 /// Tableros WA-Equipos y Plat-WA-Equipos (y sus M-*): la lista de equipos con cuántos son y el aviso por correo,
 /// «Crear equipo» en la banda (el «+» en el teléfono) y, en el ⋮ de cada uno, editarlo o borrarlo.
-function TeamsPage({ scope }: { scope: TeamScope }) {
+function TeamsPage({ scope, assistantTenantId }: { scope: TeamScope; assistantTenantId?: string }) {
   const { t } = useTranslation(["whatsapp", "common"]);
   const queryClient = useQueryClient();
   const [editing, setEditing] = useState<Editing | null>(null);
+  const [params] = useSearchParams();
+  const proposal = useAssistantProposalQuery(assistantTenantId ? params.get(assistantProposalParam) : null).data;
+  const closeProposal = useDropAssistantProposal();
+  const proposedTeamId = proposal?.kind === "action" && proposal.state === "new"
+    && assistantActionKey(proposal.action, proposal.version) === "whatsappteams.assistant.edit@1"
+    ? proposal.target?.id : undefined;
   const [deleting, setDeleting] = useState<{ team: WhatsAppTeamResponse; returnFocusTo: HTMLElement | null } | null>(null);
   const { pagination, result: teams, paginationProps } = usePagedQuery({ defaultSort: "name",
     filterKeys: noFilters,
@@ -69,7 +78,9 @@ function TeamsPage({ scope }: { scope: TeamScope }) {
         {paginationProps ? <Pagination {...paginationProps} /> : null}
       </Surface>
     </Page>
-    {editing ? <TeamDialog scope={scope} team={editing.team} returnFocusTo={editing.returnFocusTo} onClose={() => setEditing(null)} /> : null}
+    {editing ? <TeamDialog scope={scope} assistantTenantId={assistantTenantId} team={editing.team} returnFocusTo={editing.returnFocusTo} onClose={() => setEditing(null)} /> : null}
+    {!editing && proposedTeamId ? <TeamDialog key={proposedTeamId} scope={scope} assistantTenantId={assistantTenantId}
+      proposedTeamId={proposedTeamId} onClose={closeProposal} /> : null}
     <ConfirmDialog open={deleting !== null} onOpenChange={(open) => { if (!open) setDeleting(null); }}
       title={t("whatsapp:teams.confirmDelete", { name: deleting?.team.name ?? "" })} confirmLabel={t("whatsapp:teams.delete")} destructive
       returnFocusTo={deleting?.returnFocusTo} pending={remove.isPending} pendingLabel={t("whatsapp:teams.deleting")}
@@ -77,8 +88,8 @@ function TeamsPage({ scope }: { scope: TeamScope }) {
   </>;
 }
 
-export function OrganizationTeamsPage() {
-  return <TeamsPage scope="organization" />;
+export function OrganizationTeamsPage({ me }: ModuleContentProps) {
+  return <TeamsPage scope="organization" assistantTenantId={me.features.includes("assistant") ? me.activeTenantId ?? undefined : undefined} />;
 }
 
 export function PlatformTeamsPage() {

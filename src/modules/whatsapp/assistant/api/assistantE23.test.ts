@@ -3,13 +3,22 @@ import { describe, expect, it } from "vitest";
 import { assertE23TopicTransport } from "@/test/assistant-e23-transport";
 import { server } from "@/test/mocks/server";
 import { dismissAssistantSuggestion, pinConversation, sendAssistantSuggestion, type OrganizationChatsScope } from "../../chats/api/chats";
+import { assistantDetailPath, assistantsPath } from "../paths";
+import { agentCreateAction, whatsappAgentProposalActions } from "../routes";
 import { saveWhatsAppAgent, testWhatsAppAgent } from "./agent";
 import { unansweredTopics } from "./unansweredTopics";
 
 const whatsapp = "/api/organization/whatsapp";
-const agent = whatsapp + "/assistant/agent";
+const agentId = "00000000-0000-4000-8000-000000002401";
+const agent = `${whatsapp}/assistant/agents/${agentId}`;
 
 describe("transporte del asistente de WhatsApp", () => {
+  it("abre la ficha del asistente creado desde el enlace de la propuesta aplicada", () => {
+    const create = whatsappAgentProposalActions.find((adapter) => adapter.action === agentCreateAction);
+    expect(create?.appliedHref?.({ appliedLocation: agent })).toBe(assistantDetailPath(agentId));
+    expect(create?.appliedHref?.({ appliedLocation: assistantDetailPath(agentId) })).toBe(assistantDetailPath(agentId));
+    expect(create?.appliedHref?.({ appliedLocation: `${agent}/test` })).toBe(assistantsPath);
+  });
   it("envía las versiones y omite el conocimiento intacto, y prueba lo guardado por bandeja", async () => {
     const limits = { maxReplyLength: 400, repliesPerDay: 20, formOffersPerDay: 2 };
     const request = { profile: null, cases: [], limits: { customers: limits, internal: limits }, version: 8, knowledgeVersion: 2 };
@@ -23,8 +32,8 @@ describe("transporte del asistente de WhatsApp", () => {
         return HttpResponse.json({ actions: [{ preview: { kind: "ExactReply", text: "Desde las nueve." } }] });
       }),
     );
-    expect(await saveWhatsAppAgent(request)).toEqual({ version: 9, knowledgeVersion: 2 });
-    expect(await testWhatsAppAgent({ inbox: "Internal", messages: ["Hola", "¿A qué hora abren?"] })).toEqual({
+    expect(await saveWhatsAppAgent(agentId, request)).toEqual({ version: 9, knowledgeVersion: 2 });
+    expect(await testWhatsAppAgent(agentId, { inbox: "Internal", messages: ["Hola", "¿A qué hora abren?"] })).toEqual({
       actions: [{ preview: { kind: "ExactReply", text: "Desde las nueve." } }],
     });
   });

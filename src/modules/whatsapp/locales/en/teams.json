@@ -54,5 +54,12 @@
     "updated": "We saved the team “{{name}}”.",
     "deleted": "We deleted the team “{{name}}”."
   },
-  "deleting": "Deleting…"
+  "deleting": "Deleting…",
+  "assistant": {
+    "label": "Assistant for this team",
+    "primary": "The primary assistant answers",
+    "disabled": "This assistant is inactive. Reactivate it in Assistants to select it.",
+    "inactiveFallback": "This assistant is inactive. The primary assistant answers in the meantime.",
+    "onlyPrimary": "There is no other assistant to select."
+  }
 }

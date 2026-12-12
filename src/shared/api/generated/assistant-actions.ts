@@ -33,19 +33,19 @@ export interface AssistantActionContract {
 export const assistantActions: readonly AssistantActionContract[] = [
   {
     "id": "assistant.agent.edit",
-    "version": 1,
+    "version": 2,
     "kind": "edit",
     "requirement": {
       "kind": "organization",
       "permission": "whatsapp.manage"
     },
     "module": "whatsapp",
-    "saveRoute": "PUT api/organization/whatsapp/assistant/agent",
+    "saveRoute": "PUT api/organization/whatsapp/assistant/agents/{id}",
     "confirmation": "page",
-    "screen": "whatsAppAgent",
+    "screen": "whatsAppAgentDetails",
     "effect": "none",
     "target": {
-      "readRoute": "GET api/organization/whatsapp/assistant/agent"
+      "readRoute": "GET api/organization/whatsapp/assistant/agents/{id}"
     },
     "fieldsFromTarget": false,
     "fields": [
@@ -284,6 +284,48 @@ export const assistantActions: readonly AssistantActionContract[] = [
         "maxItems": 6
       }
     ]
+  },
+  {
+    "id": "assistants.create",
+    "version": 1,
+    "kind": "create",
+    "requirement": {
+      "kind": "organization",
+      "permission": "whatsapp.manage"
+    },
+    "module": "whatsapp",
+    "saveRoute": "POST api/organization/whatsapp/assistant/agents",
+    "confirmation": "dialog",
+    "screen": "whatsAppAgentCreate",
+    "effect": "none",
+    "fieldsFromTarget": false,
+    "fields": [
+      {
+        "name": "name",
+        "type": "text",
+        "required": true,
+        "maxLength": 60
+      }
+    ]
+  },
+  {
+    "id": "assistants.remove",
+    "version": 1,
+    "kind": "other",
+    "requirement": {
+      "kind": "organization",
+      "permission": "whatsapp.manage"
+    },
+    "module": "whatsapp",
+    "saveRoute": "POST api/organization/whatsapp/assistant/agents/{id}/deactivation",
+    "confirmation": "removeConfirmation",
+    "screen": "whatsAppAgents",
+    "effect": "none",
+    "target": {
+      "readRoute": "GET api/organization/whatsapp/assistant/agents/{id}"
+    },
+    "fieldsFromTarget": false,
+    "fields": []
   },
   {
     "id": "catalogoptions.edit",
@@ -782,12 +824,39 @@ export const assistantActions: readonly AssistantActionContract[] = [
         "maximum": 1440
       }
     ]
+  },
+  {
+    "id": "whatsappteams.assistant.edit",
+    "version": 1,
+    "kind": "edit",
+    "requirement": {
+      "kind": "organization",
+      "permission": "whatsapp.manage"
+    },
+    "module": "whatsapp",
+    "saveRoute": "PUT api/organization/whatsapp/teams/{id}/assistant",
+    "confirmation": "dialog",
+    "screen": "whatsAppTeamAssistant",
+    "effect": "none",
+    "target": {
+      "readRoute": "GET api/organization/whatsapp/teams/{id}"
+    },
+    "fieldsFromTarget": false,
+    "fields": [
+      {
+        "name": "assistantId",
+        "type": "choice",
+        "required": false
+      }
+    ]
   }
 ];
 
 /** Cada acción como `<id>@<versión>`, la clave de su adaptador. */
 export const assistantActionKeys = [
-  "assistant.agent.edit@1",
+  "assistant.agent.edit@2",
+  "assistants.create@1",
+  "assistants.remove@1",
   "catalogoptions.edit@1",
   "formpersondata.create@1",
   "formpersondata.edit@1",
@@ -804,7 +873,8 @@ export const assistantActionKeys = [
   "users.edit@1",
   "users.invite@1",
   "users.remove@1",
-  "whatsappattention.edit@1"
+  "whatsappattention.edit@1",
+  "whatsappteams.assistant.edit@1"
 ] as const;
 
 export type AssistantActionKey = (typeof assistantActionKeys)[number];

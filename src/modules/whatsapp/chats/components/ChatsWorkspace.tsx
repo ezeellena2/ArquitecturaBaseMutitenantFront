@@ -180,7 +180,8 @@ export function ChatsWorkspace({ me, variant }: { me: MeResponse; variant: Chats
       ? <EmptyState framed={false} title={t(filtered ? "chats.list.noMatches" : "chats.list.empty")} />
       : <ul aria-label={t("chats.list.label")} aria-busy={list.isFetching || undefined} className={phone ? undefined : "min-h-0 flex-1 overflow-y-auto"}>
         {rows.map((row) => <InboxRow key={row.id} row={row} to={conversationLink(row.id)} selected={row.id === selectedId} phone={phone}
-          needsPerson={assistantEnabled && Boolean(row.needsPerson)} />)}
+          needsPerson={assistantEnabled && Boolean(row.needsPerson)}
+          assistantName={assistantEnabled && row.attentionMode === "Assistant" ? row.assistantName : undefined} />)}
       </ul>}
     {!data ? <p role="status" className="px-4 py-3 text-[var(--t2)]">{t("common:states.loading")}</p> : null}
     {loadMore}
@@ -199,7 +200,9 @@ export function ChatsWorkspace({ me, variant }: { me: MeResponse; variant: Chats
 }
 
 /** Una fila de la bandeja: quién es, cuándo escribió, qué dijo y quién lo atiende. */
-function InboxRow({ row, to, selected, phone, needsPerson }: { row: WhatsAppConversationRowResponse; to: string; selected: boolean; phone: boolean; needsPerson: boolean }) {
+function InboxRow({ row, to, selected, phone, needsPerson, assistantName }: {
+  row: WhatsAppConversationRowResponse; to: string; selected: boolean; phone: boolean; needsPerson: boolean; assistantName?: string | null;
+}) {
   const { t } = useTranslation("whatsapp");
   const format = useFormat();
   const untaken = isUntaken(row);
@@ -207,6 +210,6 @@ function InboxRow({ row, to, selected, phone, needsPerson }: { row: WhatsAppConv
     avatar={<ChatAvatar name={row.contactName} size={phone ? "row" : "default"} />}
     title={row.contactName ?? phoneLabel(format, row.displayNumber)}
     time={format.isLoading ? null : <time dateTime={row.lastMessageAtUtc}>{chatTime(format, row.lastMessageAtUtc)}</time>}
-    preview={row.lastMessagePreview} lastForm={row.lastForm} assignment={rowAssignment(row, t("chats.list.untaken"))} assignmentTone={untaken ? "untaken" : undefined}
+    preview={row.lastMessagePreview} lastForm={row.lastForm} assignment={assistantName ?? rowAssignment(row, t("chats.list.untaken"))} assignmentTone={untaken && !assistantName ? "untaken" : undefined}
     badge={needsPerson ? <NeedsPersonLabel /> : undefined} />;
 }

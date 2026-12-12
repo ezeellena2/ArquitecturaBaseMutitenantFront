@@ -109,6 +109,7 @@ interface FilePreview {
 
 export function FormMessageCard({
   message,
+  assistantName,
   form,
   perspective,
   phone,
@@ -117,6 +118,7 @@ export function FormMessageCard({
   contactName,
 }: {
   readonly message: WhatsAppChatMessageResponse;
+  readonly assistantName?: string | null;
   readonly form: WhatsAppChatMessageFormResponse;
   readonly perspective: ThreadPerspective;
   readonly phone: boolean;
@@ -129,6 +131,7 @@ export function FormMessageCard({
     return (
       <SentFormBubble
         message={message}
+        assistantName={assistantName}
         form={form}
         perspective={perspective}
         phone={phone}
@@ -150,12 +153,14 @@ export function FormMessageCard({
 
 function SentFormBubble({
   message,
+  assistantName,
   form,
   perspective,
   phone,
   review,
 }: {
   readonly message: WhatsAppChatMessageResponse;
+  readonly assistantName?: string | null;
   readonly form: WhatsAppChatMessageFormResponse;
   readonly perspective: ThreadPerspective;
   readonly phone: boolean;
@@ -167,7 +172,7 @@ function SentFormBubble({
   const own = perspective.kind === "team" ? message.direction === "Outbound" : message.direction === "Inbound";
   const sender = perspective.kind === "person"
     ? own ? null : perspective.organizationName
-    : own ? message.author ?? t(message.sentFromPhone ? "chats.thread.sentFromPhone" : "chats.thread.automaticReply") : null;
+    : own ? assistantName ?? message.author ?? t(message.sentFromPhone ? "chats.thread.sentFromPhone" : "chats.thread.automaticReply") : null;
 
   const formTitle = form.formName ?? t("chats.formCard.form");
   const failed = message.status === "Failed";

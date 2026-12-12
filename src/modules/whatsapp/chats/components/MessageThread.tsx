@@ -100,6 +100,7 @@ function ThreadItem({ message, perspective, phone, review, onResendForm, contact
     return (
       <><FormMessageCard
         message={message}
+        assistantName={organizationScope ? message.assistantName : undefined}
         form={message.form}
         perspective={perspective}
         phone={phone}
@@ -127,7 +128,7 @@ function ThreadItem({ message, perspective, phone, review, onResendForm, contact
   const sender = perspective.kind === "person"
     ? own ? null : perspective.organizationName
     : notice ? t("chats.thread.formNotice.sender")
-      : own ? message.author ?? t(assistantAction ? "chats.attention.assistant" : message.sentFromPhone ? "chats.thread.sentFromPhone" : "chats.thread.automaticReply") : null;
+      : own ? (organizationChat ? message.assistantName : null) ?? message.author ?? t(assistantAction ? "chats.attention.assistant" : message.sentFromPhone ? "chats.thread.sentFromPhone" : "chats.thread.automaticReply") : null;
   const failed = message.status === "Failed";
   // «Sin confirmar» (WA-Chats-Base2 y Plat-WA-Chats-Base2, 0066): lo que salió sin que WhatsApp confirmara el envío lo ve el
   // equipo que atiende, con su (i) y «Marcar como revisado»; revisado, quién y cuándo en gris. Revisar no lo reenvía.

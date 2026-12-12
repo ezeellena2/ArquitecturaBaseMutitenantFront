@@ -1,3 +1,4 @@
+import type { components } from "@/shared/api/generated/schema";
 import { api } from "@/shared/api/httpClient";
 import { optionPage, type ResourceOptions } from "@/shared/api/resourceOptions";
 import { toSearch } from "@/shared/api/toSearch";
@@ -54,4 +55,8 @@ export function teamMemberOptions(scope: TeamScope): ResourceOptions<WhatsAppRef
     queryFn: (query = optionPage, signal) => api.get<PagedResultOfWhatsAppReferenceResponse>(
       `${base(scope)}/member-options${toSearch({ page: query.page, pageSize: query.pageSize, search: query.search }, true)}`, { signal }),
   };
+}
+
+export function setWhatsAppTeamAgent(id: string, request: components["schemas"]["SetWhatsAppTeamAgentHttpRequest"]): Promise<components["schemas"]["VersionResponse"]> {
+  return api.put(`${one("organization", id)}/assistant`, request);
 }

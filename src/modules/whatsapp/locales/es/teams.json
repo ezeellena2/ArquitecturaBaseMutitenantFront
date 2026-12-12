@@ -54,5 +54,12 @@
     "updated": "Guardamos el equipo «{{name}}».",
     "deleted": "Borramos el equipo «{{name}}»."
   },
-  "deleting": "Borrando…"
+  "deleting": "Borrando…",
+  "assistant": {
+    "label": "Asistente de este equipo",
+    "primary": "Contesta el principal",
+    "disabled": "Está de baja. Para elegirlo, reactivalo en Asistentes.",
+    "inactiveFallback": "Está de baja. Mientras tanto, contesta el principal.",
+    "onlyPrimary": "No hay otro asistente para elegir."
+  }
 }

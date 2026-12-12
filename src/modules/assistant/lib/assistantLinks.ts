@@ -20,8 +20,11 @@ export interface AssistantLinkContext {
 // La ficha de una respuesta requiere dos ids. Su adaptador toma ambos de la propuesta sellada.
 type RoutableRouteKey = Exclude<AssistantRouteKey, "business.forms.records">;
 const topicAndAgentRoutes = {
-  "business.whatsapp.agent": { access: "business", path: "/org/whatsapp/asistente", permission: "whatsapp.manage", module: true },
-  "business.whatsapp.attention": { access: "business", path: "/org/whatsapp/asistente", permission: "whatsapp.manage", module: true, query: { tab: "atencion" } },
+  "business.whatsapp.agent": { access: "business", path: "/org/whatsapp/asistentes", permission: "whatsapp.manage", module: true },
+  "business.whatsapp.agents": { access: "business", path: "/org/whatsapp/asistentes", permission: "whatsapp.manage", module: true },
+  "business.whatsapp.agentDetails": { access: "business", path: "/org/whatsapp/asistentes", permission: "whatsapp.manage", module: true },
+  "business.whatsapp.teams": { access: "business", path: "/org/whatsapp/equipos", permission: "whatsapp.manage", module: true },
+  "business.whatsapp.attention": { access: "business", path: "/org/whatsapp/asistentes", permission: "whatsapp.manage", module: true, query: { tab: "atencion" } },
   "business.whatsapp.unanswered": { access: "business", path: "/org/whatsapp/preguntas", permission: "whatsapp.manage", module: true },
   "business.forms.missing": { access: "business", path: "/org/formularios/faltan", permission: "forms.manage", module: true },
 } as const;

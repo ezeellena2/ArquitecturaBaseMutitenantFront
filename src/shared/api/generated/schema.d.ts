@@ -1,15 +1,21 @@
 export interface paths {
-    "/api/organization/whatsapp/assistant/agent": {
+    "/api/organization/whatsapp/assistant/agents": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** @description Configura el perfil, los casos, la información y los topes del asistente. */
+        /** @description Sin orden elegido: primero el principal, y después nombre e id. «Equipos» es una vista previa; el total está en teamCount. Lista los asistentes y crea uno a partir de la configuración del principal. */
         get: {
             parameters: {
-                query?: never;
+                query?: {
+                    page?: number;
+                    pageSize?: 10 | 20 | 50 | 100;
+                    search?: string;
+                    status?: "all" | "active" | "inactive";
+                    sort?: "name" | "-name" | "isPrimary" | "-isPrimary" | "status" | "-status";
+                };
                 header?: never;
                 path?: never;
                 cookie?: never;
@@ -22,9 +28,18 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "text/plain": components["schemas"]["ConversationAgentResponse"];
-                        "application/json": components["schemas"]["ConversationAgentResponse"];
-                        "text/json": components["schemas"]["ConversationAgentResponse"];
+                        "text/plain": components["schemas"]["PagedResultOfWhatsAppAgentListItemResponse"];
+                        "application/json": components["schemas"]["PagedResultOfWhatsAppAgentListItemResponse"];
+                        "text/json": components["schemas"]["PagedResultOfWhatsAppAgentListItemResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
                 /** @description Unauthorized; Http.Unauthorized */
@@ -76,34 +91,40 @@ export interface paths {
                 };
             };
         };
-        /** @description Configura el perfil, los casos, la información y los topes del asistente. */
-        put: {
+        put?: never;
+        /** @description Lista los asistentes y crea uno a partir de la configuración del principal. */
+        post: {
             parameters: {
                 query?: never;
-                header?: never;
+                header: {
+                    /** @description UUID por operación. Reusar la misma key y cuerpo para reintentar; otra key representa otra operación. */
+                    "Idempotency-Key": string;
+                };
                 path?: never;
                 cookie?: never;
             };
             requestBody: {
                 content: {
-                    "application/json": components["schemas"]["SaveWhatsAppAgentHttpRequest"];
-                    "text/json": components["schemas"]["SaveWhatsAppAgentHttpRequest"];
-                    "application/*+json": components["schemas"]["SaveWhatsAppAgentHttpRequest"];
+                    "application/json": components["schemas"]["CreateWhatsAppAgentHttpRequest"];
+                    "text/json": components["schemas"]["CreateWhatsAppAgentHttpRequest"];
+                    "application/*+json": components["schemas"]["CreateWhatsAppAgentHttpRequest"];
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Created */
+                201: {
                     headers: {
+                        /** @description Ruta de la ficha del asistente creado. */
+                        Location?: string;
                         [name: string]: unknown;
                     };
                     content: {
-                        "text/plain": components["schemas"]["ConversationAgentSavedResponse"];
-                        "application/json": components["schemas"]["ConversationAgentSavedResponse"];
-                        "text/json": components["schemas"]["ConversationAgentSavedResponse"];
+                        "text/plain": components["schemas"]["WhatsAppAgentDetailResponse"];
+                        "application/json": components["schemas"]["WhatsAppAgentDetailResponse"];
+                        "text/json": components["schemas"]["WhatsAppAgentDetailResponse"];
                     };
                 };
-                /** @description Bad Request; Validation.Failed; Assistant.Agent.Invalid; Assistant.Knowledge.Invalid */
+                /** @description Bad Request; Validation.Failed; Assistant.Agent.NameDuplicate */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -148,6 +169,292 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
+                /** @description Unprocessable Entity */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/whatsapp/assistant/agents/filter-counts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Devuelve los conteos por estado para la búsqueda actual. */
+        get: {
+            parameters: {
+                query?: {
+                    search?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["WhatsAppAgentFilterCountsResponse"];
+                        "application/json": components["schemas"]["WhatsAppAgentFilterCountsResponse"];
+                        "text/json": components["schemas"]["WhatsAppAgentFilterCountsResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/whatsapp/assistant/agents/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Configura el perfil, los casos, la información y los topes del asistente elegido. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["WhatsAppAgentDetailResponse"];
+                        "application/json": components["schemas"]["WhatsAppAgentDetailResponse"];
+                        "text/json": components["schemas"]["WhatsAppAgentDetailResponse"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Assistant.Agent.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        /** @description Configura el perfil, los casos, la información y los topes del asistente elegido. */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SaveWhatsAppAgentHttpRequest"];
+                    "text/json": components["schemas"]["SaveWhatsAppAgentHttpRequest"];
+                    "application/*+json": components["schemas"]["SaveWhatsAppAgentHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ConversationAgentSavedResponse"];
+                        "application/json": components["schemas"]["ConversationAgentSavedResponse"];
+                        "text/json": components["schemas"]["ConversationAgentSavedResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed; Assistant.Agent.Invalid; Assistant.Knowledge.Invalid; Assistant.Agent.NameDuplicate */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Assistant.Agent.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; General.ConcurrencyConflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
                 /** @description Security.RateLimit.Exceeded */
                 429: {
                     headers: {
@@ -171,6 +478,339 @@ export interface paths {
             };
         };
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/whatsapp/assistant/agents/{id}/deactivation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Da de baja el asistente y conserva las asignaciones de sus equipos. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ConversationVersionHttpRequest"];
+                    "text/json": components["schemas"]["ConversationVersionHttpRequest"];
+                    "application/*+json": components["schemas"]["ConversationVersionHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["VersionResponse"];
+                        "application/json": components["schemas"]["VersionResponse"];
+                        "text/json": components["schemas"]["VersionResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Assistant.Agent.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; General.ConcurrencyConflict; Assistant.Agent.PrimaryRequired */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/whatsapp/assistant/agents/{id}/reactivation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Reactiva el asistente para sus siguientes conversaciones. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ConversationVersionHttpRequest"];
+                    "text/json": components["schemas"]["ConversationVersionHttpRequest"];
+                    "application/*+json": components["schemas"]["ConversationVersionHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["VersionResponse"];
+                        "application/json": components["schemas"]["VersionResponse"];
+                        "text/json": components["schemas"]["VersionResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Assistant.Agent.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; General.ConcurrencyConflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/whatsapp/assistant/agents/{id}/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Requiere atender la bandeja del pedido. Sin Ver respuestas, el resultado omite la explicación y los datos usados. Prueba una ráfaga sin enviar mensajes. Además del permiso de gestión, pide poder atender la bandeja elegida. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["TestWhatsAppAgentHttpRequest"];
+                    "text/json": components["schemas"]["TestWhatsAppAgentHttpRequest"];
+                    "application/*+json": components["schemas"]["TestWhatsAppAgentHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ConversationAgentTestResponse"];
+                        "application/json": components["schemas"]["ConversationAgentTestResponse"];
+                        "text/json": components["schemas"]["ConversationAgentTestResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed; Assistant.Agent.Invalid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Tenancy.Access.Wrong */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Assistant.Agent.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Too Many Requests; Assistant.Limit.DailyReached; Assistant.Limit.MonthlyReached; Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Service Unavailable; Assistant.Agent.Unavailable; Assistant.Provider.Unavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
         delete?: never;
         options?: never;
         head?: never;
@@ -269,115 +909,6 @@ export interface paths {
         };
         put?: never;
         post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organization/whatsapp/assistant/agent/test": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** @description Prueba una ráfaga sin enviar mensajes. Además del permiso de gestión, pide poder atender la bandeja elegida. */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["TestWhatsAppAgentHttpRequest"];
-                    "text/json": components["schemas"]["TestWhatsAppAgentHttpRequest"];
-                    "application/*+json": components["schemas"]["TestWhatsAppAgentHttpRequest"];
-                };
-            };
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "text/plain": components["schemas"]["ConversationAgentTestResponse"];
-                        "application/json": components["schemas"]["ConversationAgentTestResponse"];
-                        "text/json": components["schemas"]["ConversationAgentTestResponse"];
-                    };
-                };
-                /** @description Bad Request; Validation.Failed; Assistant.Agent.Invalid */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Unauthorized; Http.Unauthorized */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Forbidden; Http.Forbidden; Tenancy.Access.Wrong */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Found; Http.NotFound */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Too Many Requests; Assistant.Limit.DailyReached; Assistant.Limit.MonthlyReached; Security.RateLimit.Exceeded */
-                429: {
-                    headers: {
-                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
-                        "Retry-After"?: number;
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Internal Server Error; General.Unexpected */
-                500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Service Unavailable; Assistant.Agent.Unavailable; Assistant.Provider.Unavailable */
-                503: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-            };
-        };
         delete?: never;
         options?: never;
         head?: never;
@@ -12899,6 +13430,117 @@ export interface paths {
                     };
                 };
                 /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/whatsapp/teams/{id}/assistant": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** @description La asignación requiere Asistente habilitado. AssistantId nulo desvincula al asistente; el equipo usa el principal. Asigna un asistente de la organización a un equipo. */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SetWhatsAppTeamAgentHttpRequest"];
+                    "text/json": components["schemas"]["SetWhatsAppTeamAgentHttpRequest"];
+                    "application/*+json": components["schemas"]["SetWhatsAppTeamAgentHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["VersionResponse"];
+                        "application/json": components["schemas"]["VersionResponse"];
+                        "text/json": components["schemas"]["VersionResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed; WhatsApp.Team.AssistantUnavailable */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; WhatsApp.Team.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; General.ConcurrencyConflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
                 500: {
                     headers: {
                         [name: string]: unknown;
@@ -50115,7 +50757,7 @@ export interface components {
         /** @enum {null|string} */
         AssistantReportUnavailableReason: "dataset" | "module" | "permission" | "subject" | null;
         /** @enum {string} */
-        AssistantRouteKey: "business.users" | "business.roles" | "business.companies" | "business.audit" | "business.home" | "platform.organizations" | "platform.accounts" | "platform.recoveries" | "platform.audit" | "platform.assistant.usage" | "personal.account" | "personal.organizations" | "business.forms.catalogs" | "business.forms.persondata" | "business.forms" | "business.forms.settings" | "business.forms.records" | "business.whatsapp.agent" | "business.whatsapp.attention" | "business.whatsapp.unanswered" | "business.forms.missing";
+        AssistantRouteKey: "business.users" | "business.roles" | "business.companies" | "business.audit" | "business.home" | "platform.organizations" | "platform.accounts" | "platform.recoveries" | "platform.audit" | "platform.assistant.usage" | "personal.account" | "personal.organizations" | "business.forms.catalogs" | "business.forms.persondata" | "business.forms" | "business.forms.settings" | "business.forms.records" | "business.whatsapp.agent" | "business.whatsapp.attention" | "business.whatsapp.unanswered" | "business.forms.missing" | "business.whatsapp.agents" | "business.whatsapp.agentDetails" | "business.whatsapp.teams";
         AssistantSecurityRowResponse: {
             /** Format: uuid */
             id: string;
@@ -50589,18 +51231,6 @@ export interface components {
             unknownResponse: string;
             handoffMessage: string;
         };
-        ConversationAgentResponse: {
-            profile?: null | components["schemas"]["ConversationAgentProfile"];
-            cases: components["schemas"]["ConversationAgentCase"][];
-            limits: components["schemas"]["ConversationAgentLimits"];
-            /** Format: uint32 */
-            version: number;
-            knowledge?: null | components["schemas"]["ConversationAgentKnowledge"];
-            /** Format: uint32 */
-            knowledgeVersion?: null | number;
-            conversationQuota?: null | components["schemas"]["ConversationQuotaResponse"];
-            maximums?: null | components["schemas"]["ConversationAgentMaximums"];
-        };
         ConversationAgentSavedResponse: {
             /** Format: uint32 */
             version: number;
@@ -50842,6 +51472,9 @@ export interface components {
             /** Format: uuid */
             companyId?: null | string;
             permissions?: null | string[];
+        };
+        CreateWhatsAppAgentHttpRequest: {
+            name?: null | string;
         };
         CreateWhatsAppBroadcastHttpRequest: {
             name?: null | string;
@@ -52819,6 +53452,7 @@ export interface components {
             /** Format: date-time */
             atUtc: string;
             byAssistant?: boolean;
+            assistantName?: null | string;
         };
         /** @enum {string} */
         FormRecordState: "Received" | "PendingApproval" | "Approved" | "Rejected" | "Voided" | "Superseded";
@@ -54950,6 +55584,20 @@ export interface components {
             hasNext?: boolean;
         };
         /** @description Representa una página y el total de resultados para que el consumidor pueda mostrar navegación anterior y siguiente. */
+        PagedResultOfWhatsAppAgentListItemResponse: {
+            items: components["schemas"]["WhatsAppAgentListItemResponse"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            totalCount: number;
+            /** Format: int32 */
+            totalPages?: number;
+            hasPrevious?: boolean;
+            hasNext?: boolean;
+        };
+        /** @description Representa una página y el total de resultados para que el consumidor pueda mostrar navegación anterior y siguiente. */
         PagedResultOfWhatsAppBroadcastResponse: {
             items: components["schemas"]["WhatsAppBroadcastResponse"][];
             /** Format: int32 */
@@ -55298,6 +55946,7 @@ export interface components {
             /** @description true en un mensaje saliente que la organización mandó desde la app WhatsApp Business del celular, en coexistencia; false en los demás. Un saliente sin author y sin sentFromPhone es la respuesta del bot. Puede faltar en una versión anterior: se lee como false. */
             sentFromPhone?: boolean;
             form?: null | components["schemas"]["PersonalWhatsAppChatMessageFormResponse"];
+            assistantName?: null | string;
         };
         PersonalWhatsAppChatResponse: {
             /** Format: uuid */
@@ -56276,6 +56925,12 @@ export interface components {
             /** Format: uint32 */
             version?: null | number;
         };
+        SetWhatsAppTeamAgentHttpRequest: {
+            /** Format: uuid */
+            assistantId?: null | string;
+            /** Format: uint32 */
+            version?: null | number;
+        };
         /** @description Exactamente uno de email/phone. Sin channel se conserva correo; email exige channel=email o ausente. Phone exige canal registrado de tipo Phone. País ISO desde referencias; número se interpreta como celular y se normaliza a E.164. */
         SignupHttpRequest: {
             email?: null | string;
@@ -56874,6 +57529,41 @@ export interface components {
             /** Format: uint32 */
             version: number;
         };
+        WhatsAppAgentDetailResponse: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            isPrimary: boolean;
+            isActive: boolean;
+            profile?: null | components["schemas"]["ConversationAgentProfile"];
+            cases: components["schemas"]["ConversationAgentCase"][];
+            limits: components["schemas"]["ConversationAgentLimits"];
+            /** Format: uint32 */
+            version: number;
+            knowledge?: null | components["schemas"]["ConversationAgentKnowledge"];
+            /** Format: uint32 */
+            knowledgeVersion?: null | number;
+            conversationQuota?: null | components["schemas"]["ConversationQuotaResponse"];
+            maximums?: null | components["schemas"]["ConversationAgentMaximums"];
+        };
+        WhatsAppAgentFilterCountsResponse: {
+            /** Format: int32 */
+            all: number;
+            /** Format: int32 */
+            active: number;
+            /** Format: int32 */
+            inactive: number;
+        };
+        WhatsAppAgentListItemResponse: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            isPrimary: boolean;
+            isActive: boolean;
+            /** Format: int32 */
+            teamCount: number;
+            teams: components["schemas"]["WhatsAppReferenceResponse"][];
+        };
         /** @description La fila apagada del selector para un formulario publicado explícitamente solo en la app. */
         WhatsAppAppOnlyFormResponse: {
             /** @enum {boolean} */
@@ -56891,6 +57581,7 @@ export interface components {
             text?: null | string;
             /** Format: date-time */
             createdAtUtc: string;
+            assistantName?: null | string;
         };
         WhatsAppAssistantDraftResponse: {
             /** Format: uuid */
@@ -57141,6 +57832,7 @@ export interface components {
             /** @description true en un mensaje saliente que la organización mandó desde la app WhatsApp Business del celular, en coexistencia; false en los demás. Un saliente sin author y sin sentFromPhone es la respuesta del bot. Puede faltar en una versión anterior: se lee como false. */
             sentFromPhone?: boolean;
             form?: null | components["schemas"]["WhatsAppChatMessageFormResponse"];
+            assistantName?: null | string;
             formNotice?: null | components["schemas"]["WhatsAppFormNoticeResponse"];
             file?: null | components["schemas"]["WhatsAppChatFileResponse"];
             locationRequest?: components["schemas"]["WhatsAppChatLocationRequestResponse"];
@@ -57281,6 +57973,7 @@ export interface components {
             channel: components["schemas"]["WhatsAppConversationChannelResponse"];
             assignedToMe: boolean;
             lastForm?: null | components["schemas"]["WhatsAppConversationLastFormResponse"];
+            assistantName?: null | string;
             attentionMode?: null | components["schemas"]["WhatsAppAttentionMode"];
             pinned?: null | boolean;
             needsPerson?: null | components["schemas"]["WhatsAppNeedsPersonResponse"];
@@ -57626,6 +58319,9 @@ export interface components {
             notifyAfterMinutes?: null | number;
             /** Format: uint32 */
             version: number;
+            /** Format: uuid */
+            assistantId?: null | string;
+            assistantName?: null | string;
         };
         /**
          * @description Un equipo: a quiénes les llegan los chats de una bandeja y cuándo se avisa por correo (null: no avisa). La vista previa
@@ -57643,6 +58339,9 @@ export interface components {
             notifyAfterMinutes?: null | number;
             /** Format: uint32 */
             version: number;
+            /** Format: uuid */
+            assistantId?: null | string;
+            assistantName?: null | string;
         };
         /** @enum {string} */
         WhatsAppTemplateCategory: "Utility" | "Marketing" | "Authentication";

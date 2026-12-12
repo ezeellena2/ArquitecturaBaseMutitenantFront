@@ -65,24 +65,27 @@ describe("MessageThread (multimedia con y sin texto adjunto)", () => {
     server.use(http.get(`/api/organization/whatsapp/customers/conversations/thread/actions/${id}`, () => {
       invoked();
       return HttpResponse.json({
-        caseName: "Horario", kind: "ExactReply", why: "Consultó el horario publicado", used: [],
+        assistantName: "Delta Soporte", caseName: "Horario", kind: "ExactReply", why: "Consultó el horario publicado", used: [],
         text: "Abrimos el lunes", createdAtUtc: "2026-10-12T13:39:00Z",
       });
     }));
-    const outbound = mediaMessage({ kind: "Text", direction: "Outbound", status: "Sent", text: "Abrimos el lunes", assistantActionId: id });
+    const outbound = mediaMessage({ kind: "Text", direction: "Outbound", status: "Sent", text: "Abrimos el lunes", assistantActionId: id, assistantName: "Delta Soporte" });
     const user = userEvent.setup();
     const { unmount } = mountThread([outbound]);
     const action = await screen.findByRole("button", { name: "Por qué respondió esto" });
+    expect(screen.getByText(/^Delta Soporte ·/)).toBeVisible();
     expect(invoked).not.toHaveBeenCalled();
     await user.click(action);
     const detail = await screen.findByRole("dialog", { name: "Por qué respondió esto" });
     expect(await within(detail).findByText("Consultó el horario publicado")).toBeVisible();
+    expect(within(detail).getByText("Delta Soporte")).toBeVisible();
     expect(invoked).toHaveBeenCalledTimes(1);
 
     unmount();
     mountThread([outbound], { kind: "person", organizationName: "Grupo Delta" });
     expect(await screen.findByText("Abrimos el lunes")).toBeVisible();
     expect(screen.queryByRole("button", { name: "Por qué respondió esto" })).not.toBeInTheDocument();
+    expect(screen.queryByText(/Delta Soporte/)).not.toBeInTheDocument();
     expect(invoked).toHaveBeenCalledTimes(1);
   });
 

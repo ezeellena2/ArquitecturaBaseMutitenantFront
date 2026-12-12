@@ -29,6 +29,7 @@ export function AssistantActionDetails({ scope, conversationId, actionId, phone 
   </button>;
   const action = !details.isError && !details.isFetching ? details.data : undefined;
   const body = action ? <DetailGrid layout="stacked" items={[
+    ...(action.assistantName ? [{ key: "assistant", label: t("chats.attention.assistant"), value: action.assistantName }] : []),
     ...(action.caseName ? [{ key: "case", label: t("chats.assistantAction.case"), value: action.caseName }] : []),
     ...(action.why ? [{ key: "why", label: t("chats.assistantAction.reason"), value: action.why, valueClassName: "whitespace-pre-wrap" }] : []),
     ...(action.used.length > 0 ? [{ key: "used", label: t("chats.assistantAction.used"),
