@@ -552,6 +552,37 @@
           }
         }
       },
+      "assistants": {
+        "create": {
+          "name": "Create a WhatsApp assistant",
+          "open": "Review and create assistant",
+          "applied": "The assistant was created.",
+          "noPermission": "You no longer have the Manage WhatsApp permission.",
+          "reviewLink": "View WhatsApp assistants",
+          "fields": { "name": "Name" }
+        },
+        "remove": {
+          "name": "Remove a WhatsApp assistant",
+          "open": "Review removal",
+          "applied": "The assistant was removed.",
+          "noPermission": "You no longer have the Manage WhatsApp permission.",
+          "target": "WhatsApp assistant",
+          "noTarget": "The assistant is no longer available."
+        }
+      },
+      "whatsappteams": {
+        "assistant": {
+          "edit": {
+            "name": "Change the WhatsApp team's assistant",
+            "open": "Review assistant change",
+            "applied": "The team's assistant was updated.",
+            "noPermission": "You no longer have the Manage WhatsApp permission.",
+            "target": "WhatsApp team",
+            "noTarget": "The team is no longer available.",
+            "fields": { "assistantId": "Assistant" }
+          }
+        }
+      },
       "missingforms": {
         "dismiss": {
           "name": "Dismiss a missing forms topic",

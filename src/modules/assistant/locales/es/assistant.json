@@ -552,6 +552,37 @@
           }
         }
       },
+      "assistants": {
+        "create": {
+          "name": "Crear un asistente de WhatsApp",
+          "open": "Revisar y crear asistente",
+          "applied": "Se creó el asistente.",
+          "noPermission": "Ya no tenés el permiso «Administrar WhatsApp».",
+          "reviewLink": "Ver asistentes de WhatsApp",
+          "fields": { "name": "Nombre" }
+        },
+        "remove": {
+          "name": "Dar de baja un asistente de WhatsApp",
+          "open": "Revisar la baja",
+          "applied": "Se dio de baja el asistente.",
+          "noPermission": "Ya no tenés el permiso «Administrar WhatsApp».",
+          "target": "Asistente de WhatsApp",
+          "noTarget": "El asistente ya no está disponible."
+        }
+      },
+      "whatsappteams": {
+        "assistant": {
+          "edit": {
+            "name": "Cambiar el asistente del equipo de WhatsApp",
+            "open": "Revisar el cambio de asistente",
+            "applied": "Se actualizó el asistente del equipo.",
+            "noPermission": "Ya no tenés el permiso «Administrar WhatsApp».",
+            "target": "Equipo de WhatsApp",
+            "noTarget": "El equipo ya no está disponible.",
+            "fields": { "assistantId": "Asistente" }
+          }
+        }
+      },
       "missingforms": {
         "dismiss": {
           "name": "Descartar un tema de formularios que faltan",
