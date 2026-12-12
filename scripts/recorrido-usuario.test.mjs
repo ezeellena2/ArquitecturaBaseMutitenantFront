@@ -7,7 +7,8 @@ import { baseUrl } from "./recorrido-usuario-entorno.mjs";
 import { execFileSync } from "node:child_process";
 import { e8Definitions, e8ManualChecks, e8SourceRevision, requireE8Control } from "./recorrido-usuario-whatsapp.mjs";
 import * as whatsappJourney from "./recorrido-usuario-whatsapp.mjs";
-import { requireSimulatedChannel } from "./recorrido-usuario-casos-asistente.mjs";
+import { casosAgentTarget, requireSimulatedChannel } from "./recorrido-usuario-casos-asistente.mjs";
+import { assertTeamReply } from "./recorrido-usuario-varios-asistentes.mjs";
 import { botOption, chatsInboxEndpoints, e11Definitions, e11ManualChecks, enterPersonalHome, nationalPhone, outboundCount, runE11Journey,
   untakenInInbox } from "./recorrido-usuario-e11.mjs";
 import { e9Definitions, e9ManualChecks, factorSecretMasks, newcomerOf, operatorNameOf, runE9Journey, waitForAuditList } from "./recorrido-usuario-e9.mjs";
@@ -123,6 +124,68 @@ test("el recorrido de una etapa corre solo sus pasos, con la clave de sus commit
   const { outboxValidityDefinitions, runOutboxValidityJourney } = await import("./recorrido-usuario-outbox-vigencia.mjs");
   assert.equal(stageJourneyOf("outbox-vigencia").definitions, outboxValidityDefinitions);
   assert.equal(stageJourneyOf("outbox-vigencia").run, runOutboxValidityJourney);
+});
+
+test("E24 registra el recorrido de los dos equipos y sus cinco pasos", () => {
+  assert.deepEqual(parseJourneyArguments(["--no-build", "--width=390", "--etapa=24-varios-asistentes"]),
+    { build: false, widths: [390], stage: "24-varios-asistentes" });
+  const stage = stageJourneyOf("24-varios-asistentes");
+  assert.equal(stage.definitions, whatsappJourney.variosAsistentesDefinitions);
+  assert.equal(stage.manual, whatsappJourney.variosAsistentesManualChecks);
+  assert.equal(stage.run, whatsappJourney.runVariosAsistentesJourney);
+  assert.deepEqual(stage.definitions.map(({ id }) => id), ["E24-01", "E24-02", "E24-03", "E24-04", "E24-05"]);
+  assert.ok(stage.definitions.every(({ recorrido }) => recorrido === "dos-equipos-con-su-asistente"));
+});
+
+test("E24 exige el proveedor simulado antes de tocar datos o páginas", async () => {
+  const calls = [];
+  const command = async (namespace, { id, kind }) => {
+    calls.push([namespace, kind]);
+    return { id, ok: true, data: { simulated: false, speechSimulated: true } };
+  };
+  await assert.rejects(() => whatsappJourney.runVariosAsistentesJourney({ env: { command } }), /canal simulado/u);
+  assert.deepEqual(calls, [["assistant", "channelReady"]]);
+});
+
+test("E24 comprueba el asistente real de cada respuesta, el equipo, el chat y el historial", () => {
+  const oldReply = { id: "old", text: "Primera respuesta", assistantName: "Soporte", direction: "Outbound" };
+  const newReply = { id: "new", text: "Respuesta nueva", assistantName: "Ventas", direction: "Outbound" };
+  const detail = { conversation: { id: "chat", team: { id: "sales" } }, messages: { items: [oldReply, newReply] } };
+  const expected = { chatId: "chat", teamId: "sales", assistant: "Ventas", reply: newReply.text, previous: oldReply };
+  assert.equal(assertTeamReply(detail, expected), newReply);
+  assert.throws(() => assertTeamReply(detail, { ...expected, chatId: "fresh" }), /identidad/u);
+  assert.throws(() => assertTeamReply(detail, { ...expected, teamId: null }), /equipo/u);
+  assert.throws(() => assertTeamReply(detail, { ...expected, assistant: "Soporte" }), /asistente/u);
+  assert.throws(() => assertTeamReply({ ...detail, messages: { items: [newReply] } }, expected), /historial/u);
+  assert.throws(() => assertTeamReply({ ...detail, messages: { items: [oldReply, newReply, newReply] } }, expected), /sola vez/u);
+});
+
+test("E23 resuelve la ruta singular del corte anterior y la plural del principal en E24", async () => {
+  const principal = { id: "00000000-0000-4000-8000-000000002401", isPrimary: true, isActive: true };
+  const path = "/api/organization/whatsapp/assistant/agents";
+  const reads = [];
+  const request = (reply) => async (input) => { reads.push(input); return reply; };
+  assert.deepEqual(await casosAgentTarget(request({ status: 404 })),
+    { route: "/org/whatsapp/asistente", path: "/api/organization/whatsapp/assistant/agent" });
+  assert.deepEqual(await casosAgentTarget(request({ status: 200, body: { items: [{ id: "other", isPrimary: false, isActive: true }, principal] } })),
+    { route: `/org/whatsapp/asistentes/${principal.id}`, path: `${path}/${principal.id}` });
+  await assert.rejects(casosAgentTarget(request({ status: 403 })), /lista de asistentes/u);
+  assert.deepEqual(reads, [{ route: path }, { route: path }, { route: path }]);
+});
+
+test("E23 inicializa una lista plural vacía y deja un solo asistente activo", async () => {
+  const path = "/api/organization/whatsapp/assistant/agents";
+  const principal = { id: "00000000-0000-4000-8000-000000002401", isPrimary: true, isActive: true };
+  const helper = { id: "00000000-0000-4000-8000-000000002402", isPrimary: false, version: 3 };
+  const replies = [{ status: 200, body: { items: [] } }, { status: 201, body: helper }, { status: 200 },
+    { status: 200, body: { items: [principal, { ...helper, isActive: false }] } }];
+  const calls = [];
+  const target = await casosAgentTarget(async (request) => { calls.push(request); return replies.shift(); });
+  assert.equal(target.path, `${path}/${principal.id}`);
+  assert.deepEqual(calls.map(({ method, route }) => [method ?? "GET", route]),
+    [["GET", path], ["POST", path], ["POST", `${path}/${helper.id}/deactivation`], ["GET", path]]);
+  assert.match(calls[1].key, /^[0-9a-f-]{36}$/u);
+  assert.equal(calls[2].body.version, helper.version);
 });
 
 test("Los casos del asistente exige un canal aislado antes de iniciar", async () => {

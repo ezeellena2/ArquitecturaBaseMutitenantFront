@@ -7,6 +7,7 @@ import { decideAfterRecoveryNotice, recoveryRow, selectRecovery } from "./test-e
 import { pickerButton } from "./e2e-pieza.mjs";
 
 export { casosAsistenteDefinitions, casosAsistenteManualChecks, runCasosAsistenteJourney } from "./recorrido-usuario-casos-asistente.mjs";
+export { variosAsistentesDefinitions, variosAsistentesManualChecks, runVariosAsistentesJourney } from "./recorrido-usuario-varios-asistentes.mjs";
 
 export const e8SourceRevision = "8a3ac6a57c6bb411bff13967ab74f4501b38b45e";
 export const e8ManualChecks = [

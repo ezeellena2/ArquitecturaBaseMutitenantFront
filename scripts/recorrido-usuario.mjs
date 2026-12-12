@@ -10,7 +10,7 @@ import { chromium } from "playwright";
 import { baseUrl, createEnvironment } from "./recorrido-usuario-entorno.mjs";
 import { expectRecoveryEmailInUse, fillOtp } from "./test-e2e-real-ui.mjs";
 import { pickupCode } from "./test-e2e-real-mail.mjs";
-import { casosAsistenteDefinitions, casosAsistenteManualChecks, e8Definitions, e8ManualChecks, e8SourceRevision, runCasosAsistenteJourney, runE8Journey } from "./recorrido-usuario-whatsapp.mjs";
+import { casosAsistenteDefinitions, casosAsistenteManualChecks, e8Definitions, e8ManualChecks, e8SourceRevision, runCasosAsistenteJourney, runE8Journey, runVariosAsistentesJourney, variosAsistentesDefinitions, variosAsistentesManualChecks } from "./recorrido-usuario-whatsapp.mjs";
 import { loadAssistantJourneyDefinitions } from "./recorrido-usuario-asistente.mjs";
 import { e11Definitions, e11ManualChecks, runE11Journey } from "./recorrido-usuario-e11.mjs";
 import { e9Definitions, e9ManualChecks, factorSecretMasks, runE9Journey } from "./recorrido-usuario-e9.mjs";
@@ -202,6 +202,8 @@ export const stageJourneys = Object.freeze([
     definitions: bibliotecaDefinitions, manual: bibliotecaManualChecks, run: runBibliotecaJourney }),
   Object.freeze({ claves: Object.freeze(["23-asistente"]), title: "23 · Los casos del asistente",
     definitions: casosAsistenteDefinitions, manual: casosAsistenteManualChecks, run: runCasosAsistenteJourney }),
+  Object.freeze({ claves: Object.freeze(["24-varios-asistentes"]), title: "24 · Varios asistentes",
+    definitions: variosAsistentesDefinitions, manual: variosAsistentesManualChecks, run: runVariosAsistentesJourney }),
   // Los reportes del asistente (KAN-335) también: su número y su cliente, que escribe para que haya un chat que contar, y las
   // órdenes del asistente del preparador. Prende WhatsApp por su cuenta, así corre sola o detrás de la E17.
   Object.freeze({ claves: Object.freeze(["catalogo-y-reportes"]), title: "Catálogo de capacidades y reportes",
@@ -719,6 +721,7 @@ async function runWidth({ width, context, env, record, output, signal, journey =
   await runReglasYAprobacionJourney({ page, platformPage, width, env, base: baseUrl, record, signOut, login, owner: businessEmail, organization, operator });
   await runBibliotecaJourney({ page, platformPage, width, env, base: baseUrl, record, signOut, login, owner: businessEmail, organization, operator });
   await runCasosAsistenteJourney({ page, platformPage, width, env, base: baseUrl, record, signOut, login, owner: businessEmail, organization, operator, signal });
+  await runVariosAsistentesJourney({ page, platformPage, width, env, base: baseUrl, record, signOut, login, owner: businessEmail, organization, operator, signal });
   await runReportesJourney({ page, platformPage, width, env, base: baseUrl, record, signOut, login, owner: businessEmail, organization, operator });
   // Salida real de la sesión de Plataforma, sin tocar cookies a mano entre recorridos.
   await platformPage.setViewportSize(viewport(1440)); await signOut(platformPage, "Plataforma");
@@ -736,10 +739,10 @@ export async function main({ build = true, widths: selectedWidths = widths, stag
   const steps = journey ? [...journey.definitions] : definitions.map(([id, title, expected]) => ({ id, title, expected }));
   if (!journey) {
     steps.splice(29, 0, ...e8Definitions);
-    steps.push(...await loadAssistantJourneyDefinitions(), ...e11Definitions, ...e9Definitions, ...base12Definitions, ...base12bDefinitions, ...accionesDefinitions, ...formsDefinitions, ...formulariosDefinitions, ...respuestasDefinitions, ...datosPersonasDefinitions, ...cicloDeVidaDefinitions, ...fotosYDocumentosDefinitions, ...condicionesCalculosLineasDefinitions, ...cargarWebDefinitions, ...reglasYAprobacionDefinitions, ...bibliotecaDefinitions, ...casosAsistenteDefinitions, ...reportesDefinitions);
+    steps.push(...await loadAssistantJourneyDefinitions(), ...e11Definitions, ...e9Definitions, ...base12Definitions, ...base12bDefinitions, ...accionesDefinitions, ...formsDefinitions, ...formulariosDefinitions, ...respuestasDefinitions, ...datosPersonasDefinitions, ...cicloDeVidaDefinitions, ...fotosYDocumentosDefinitions, ...condicionesCalculosLineasDefinitions, ...cargarWebDefinitions, ...reglasYAprobacionDefinitions, ...bibliotecaDefinitions, ...casosAsistenteDefinitions, ...variosAsistentesDefinitions, ...reportesDefinitions);
   }
-  const report = { date, stage: journey ? journey.title : "Etapas 7, 8, 8b, 11, 9 y base de la 12, con su segunda parte, acciones del asistente, 12 · Catálogos, 13 · Campos de los catálogos, 14 · Formularios, 15 · Respuestas, 16 · Datos de las personas y filtros, 17 · Ciclo de vida y copiar, 18 · Fotos y documentos, 19 · Condiciones, cálculos y líneas, 20 · Cargar desde la web, 21 · Reglas y aprobación, 22 · Biblioteca, 23 · Los casos del asistente y el catálogo de capacidades y reportes", widths: selectedWidths, sourceRevision: e8SourceRevision,
-    manual: journey ? [...journey.manual] : [...e8ManualChecks, "Anthropic real: cargar la clave y probar el proveedor externo.", ...e11ManualChecks, ...e9ManualChecks, ...base12ManualChecks, ...base12bManualChecks, ...accionesManualChecks, ...formsManualChecks, ...formulariosManualChecks, ...respuestasManualChecks, ...datosPersonasManualChecks, ...cicloDeVidaManualChecks, ...fotosYDocumentosManualChecks, ...condicionesCalculosLineasManualChecks, ...cargarWebManualChecks, ...reglasYAprobacionManualChecks, ...bibliotecaManualChecks, ...casosAsistenteManualChecks, ...reportesManualChecks], startedAtUtc: new Date(started).toISOString(), finished: false, cleanup: "pendiente", steps: steps.map((step) => ({ ...step, results: selectedWidths.map((width) => ({ width, status: "pending", actual: "Pendiente" })) })) };
+  const report = { date, stage: journey ? journey.title : "Etapas 7, 8, 8b, 11, 9 y base de la 12, con su segunda parte, acciones del asistente, 12 · Catálogos, 13 · Campos de los catálogos, 14 · Formularios, 15 · Respuestas, 16 · Datos de las personas y filtros, 17 · Ciclo de vida y copiar, 18 · Fotos y documentos, 19 · Condiciones, cálculos y líneas, 20 · Cargar desde la web, 21 · Reglas y aprobación, 22 · Biblioteca, 23 · Los casos del asistente, 24 · Varios asistentes y el catálogo de capacidades y reportes", widths: selectedWidths, sourceRevision: e8SourceRevision,
+    manual: journey ? [...journey.manual] : [...e8ManualChecks, "Anthropic real: cargar la clave y probar el proveedor externo.", ...e11ManualChecks, ...e9ManualChecks, ...base12ManualChecks, ...base12bManualChecks, ...accionesManualChecks, ...formsManualChecks, ...formulariosManualChecks, ...respuestasManualChecks, ...datosPersonasManualChecks, ...cicloDeVidaManualChecks, ...fotosYDocumentosManualChecks, ...condicionesCalculosLineasManualChecks, ...cargarWebManualChecks, ...reglasYAprobacionManualChecks, ...bibliotecaManualChecks, ...casosAsistenteManualChecks, ...variosAsistentesManualChecks, ...reportesManualChecks], startedAtUtc: new Date(started).toISOString(), finished: false, cleanup: "pendiente", steps: steps.map((step) => ({ ...step, results: selectedWidths.map((width) => ({ width, status: "pending", actual: "Pendiente" })) })) };
   const persist = async () => {
     await writeFile(path.join(output, "resultados.json"), `${JSON.stringify(report, null, 2)}\n`);
     await writeFile(path.join(output, "index.html"), renderIndex(report));
@@ -757,7 +760,7 @@ export async function main({ build = true, widths: selectedWidths = widths, stag
       console.info("Inicia entorno E2E aislado.");
       env = await createEnvironment({ build });
       const savedCookies = await env.oldSession();
-      const isolatedSession = stage === "23-asistente";
+      const isolatedSession = stage === "23-asistente" || stage === "24-varios-asistentes";
       async function openContext(directory) {
         context = await chromium.launchPersistentContext(path.join(env.directory, directory), {
           headless: true, ignoreHTTPSErrors: true, locale: "es-AR", viewport: viewport(1440),

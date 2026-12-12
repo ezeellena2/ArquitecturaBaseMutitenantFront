@@ -1,13 +1,16 @@
 import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
 import { setTimeout as wait } from "node:timers/promises";
 import { createAssistantControl } from "./assistant-real-control.mjs";
+import { assistantApi } from "./assistant-real-ui.mjs";
 import { cargarWebApi } from "./recorrido-usuario-cargar-web.mjs";
 import { chatLog, chatsApiOf, createForm, draftForm, formsApi, openChat, publishForm, saveForm, signOutOwnerFromHome } from "./recorrido-usuario-formularios.mjs";
 import { act, apiResponse, enableModule, formsModuleName, pick, sessionOf } from "./recorrido-usuario-forms.mjs";
 import { safeDiagnostic } from "./recorrido-usuario.mjs";
 
-const assistantRoute = "/org/whatsapp/asistente";
-const agentPath = "/api/organization/whatsapp/assistant/agent";
+const agentsPath = "/api/organization/whatsapp/assistant/agents";
+const legacyTarget = Object.freeze({ route: "/org/whatsapp/asistente", path: "/api/organization/whatsapp/assistant/agent" });
+const bootstrapName = "Auxiliar del recorrido E23";
 const attentionPath = "/api/organization/whatsapp/attention";
 const formName = "Pedido de service E23";
 const answer = "Sí, hacemos envíos a Córdoba.";
@@ -32,14 +35,36 @@ export const casosAsistenteManualChecks = Object.freeze([
   "La evaluación B13 con el modelo real requiere autorización para usar el proveedor externo.",
 ]);
 
-export async function requireSimulatedChannel(command) {
+export async function requireSimulatedChannel(command, stage = "E23") {
   const control = createAssistantControl(command);
   const { simulated, speechSimulated } = await control("channelReady");
-  assert.ok(simulated === true && speechSimulated === true, "El recorrido de E23 requiere el proveedor de canal simulado de Testing y su transcripción simulada.");
+  assert.ok(simulated === true && speechSimulated === true, `El recorrido de ${stage} requiere el proveedor de canal simulado de Testing y su transcripción simulada.`);
   return control;
 }
 
-async function readWhen(page, route, match, { signal, label }) {
+/** Resuelve la versión del contrato en el corte que está corriendo. Una negativa de permisos no se trata como ruta vieja. */
+export async function casosAgentTarget(request) {
+  let directory = await request({ route: agentsPath });
+  if (directory.status === 404) return legacyTarget;
+  assert.equal(directory.status, 200, "La lista de asistentes no está disponible.");
+  assert.ok(Array.isArray(directory.body?.items), "La lista de asistentes no tiene su forma publicada.");
+  if (directory.body.items.length === 0) {
+    // En una instalación nueva la primera alta crea también el principal. El auxiliar queda inactivo para mantener un solo asistente.
+    const created = await request({ route: agentsPath, method: "POST", key: randomUUID(), body: { name: bootstrapName } });
+    assert.equal(created.status, 201, "El recorrido no pudo inicializar la lista de asistentes.");
+    assert.ok(created.body?.id && created.body.isPrimary === false && Number.isSafeInteger(created.body.version));
+    const disabled = await request({ route: `${agentsPath}/${created.body.id}/deactivation`, method: "POST",
+      body: { version: created.body.version } });
+    assert.equal(disabled.status, 200, "El asistente auxiliar debería quedar de baja.");
+    directory = await request({ route: agentsPath });
+    assert.equal(directory.status, 200, "La lista no volvió después de inicializarse.");
+  }
+  const primary = directory.body.items.find((item) => item.isPrimary === true && item.isActive === true);
+  assert.match(primary?.id ?? "", /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/iu, "La lista no mostró el asistente principal activo.");
+  return { route: `/org/whatsapp/asistentes/${primary.id}`, path: `${agentsPath}/${primary.id}` };
+}
+
+export async function readWhen(page, route, match, { signal, label }) {
   const deadline = Date.now() + 45_000;
   while (Date.now() < deadline) {
     signal?.throwIfAborted();
@@ -56,7 +81,8 @@ export async function runCasosAsistenteJourney(ctx) {
   const phone = width === 390;
   const platformViewport = platformPage.viewportSize();
   const url = (path) => new URL(path, base).href;
-  const saveAgent = () => act(page, apiResponse("PUT", agentPath), () => button(page, "Guardar cambios").click(), { status: 200 });
+  let target;
+  const saveAgent = () => act(page, apiResponse("PUT", target.path), () => button(page, "Guardar cambios").click(), { status: 200 });
   assert.ok(width in phonesByWidth, "El recorrido de E23 corre a 1440 o a 390.");
   let ownerReady = false;
   let completed = false;
@@ -107,7 +133,8 @@ export async function runCasosAsistenteJourney(ctx) {
       await control("prepare", { email: owner, access: "business", tenantId });
       burstCustomer = await customer(0);
 
-      await page.goto(url(`${assistantRoute}?tab=perfil`));
+      target = await casosAgentTarget((request) => assistantApi(page, request));
+      await page.goto(url(`${target.route}?tab=perfil`));
       await role(page, "textbox", /^Nombre/u).fill("Asistente de Grupo Delta");
       await role(page, "textbox", /Mensaje fijo al derivar/u).fill("Te paso con una persona del equipo.");
       await role(page, "tab", "Casos").click();
@@ -118,11 +145,11 @@ export async function runCasosAsistenteJourney(ctx) {
       await pick(page, editor, "Qué hacer", "Responder con el conocimiento");
       await button(editor, "Confirmar").click();
       await saveAgent();
-      const saved = await cargarWebApi(page, agentPath);
+      const saved = await cargarWebApi(page, target.path);
       assert.ok(saved.cases.some((item) => item.name === "Envíos y pedidos" && item.active));
       await button(page, "Probar").click();
       await role(page, "textbox", /^Mensajes/u).fill("¿Hacen envíos a Córdoba?");
-      const response = await act(page, apiResponse("POST", `${agentPath}/test`), () => button(page, "Probar").click(), { status: 200 });
+      const response = await act(page, apiResponse("POST", `${target.path}/test`), () => button(page, "Probar").click(), { status: 200 });
       assert.equal((await response.json()).actions[0].preview.text, answer);
       await page.getByText("No se mandó nada.", { exact: true }).waitFor();
       return "El caso quedó guardado. La prueba mostró la respuesta que usaría sin enviarla.";
@@ -153,8 +180,8 @@ export async function runCasosAsistenteJourney(ctx) {
       return "El estado del chat pasó a atención por una persona y salió el mensaje fijo de derivación.";
     },
     async () => {
-      const agent = await cargarWebApi(page, agentPath);
-      await cargarWebApi(page, agentPath, { method: "PUT", body: { profile: agent.profile, cases: agent.cases, version: agent.version,
+      const agent = await cargarWebApi(page, target.path);
+      await cargarWebApi(page, target.path, { method: "PUT", body: { profile: agent.profile, cases: agent.cases, version: agent.version,
         limits: { ...agent.limits, customers: { ...agent.limits.customers, formOffersPerDay: 1 } },
       } });
       await draftForm(page, base, { name: formName, submitLabel: "Enviar pedido", prefix: "SVE23", audience: "Customers",

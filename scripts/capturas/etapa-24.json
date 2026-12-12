@@ -91,7 +91,8 @@
                   "formrecords.create",
                   "formrecords.read",
                   "formrecords.export",
-                  "formsuggestions.manage"
+                  "formsuggestions.manage",
+                  "formrules.manage"
                 ],
                 "companies": {}
               },
@@ -126,7 +127,8 @@
                 "formrecords.create",
                 "formrecords.read",
                 "formrecords.export",
-                "formsuggestions.manage"
+                "formsuggestions.manage",
+                "formrules.manage"
               ],
               "culture": "es-AR",
               "timeZoneId": "America/Argentina/Buenos_Aires",
@@ -150,6 +152,17 @@
           {
             "method": "GET",
             "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/missing/filter-counts",
             "status": 200,
             "body": {
               "pending": {
@@ -316,7 +329,8 @@
                   "formrecords.create",
                   "formrecords.read",
                   "formrecords.export",
-                  "formsuggestions.manage"
+                  "formsuggestions.manage",
+                  "formrules.manage"
                 ],
                 "companies": {}
               },
@@ -351,7 +365,8 @@
                 "formrecords.create",
                 "formrecords.read",
                 "formrecords.export",
-                "formsuggestions.manage"
+                "formsuggestions.manage",
+                "formrules.manage"
               ],
               "culture": "es-AR",
               "timeZoneId": "America/Argentina/Buenos_Aires",
@@ -375,6 +390,17 @@
           {
             "method": "GET",
             "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/missing/filter-counts",
             "status": 200,
             "body": {
               "pending": {
@@ -540,7 +566,8 @@
                   "formrecords.create",
                   "formrecords.read",
                   "formrecords.export",
-                  "formsuggestions.manage"
+                  "formsuggestions.manage",
+                  "formrules.manage"
                 ],
                 "companies": {}
               },
@@ -575,7 +602,8 @@
                 "formrecords.create",
                 "formrecords.read",
                 "formrecords.export",
-                "formsuggestions.manage"
+                "formsuggestions.manage",
+                "formrules.manage"
               ],
               "culture": "es-AR",
               "timeZoneId": "America/Argentina/Buenos_Aires",
@@ -599,6 +627,17 @@
           {
             "method": "GET",
             "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/missing/filter-counts",
             "status": 200,
             "body": {
               "pending": {
@@ -764,7 +803,8 @@
                   "formrecords.create",
                   "formrecords.read",
                   "formrecords.export",
-                  "formsuggestions.manage"
+                  "formsuggestions.manage",
+                  "formrules.manage"
                 ],
                 "companies": {}
               },
@@ -799,7 +839,8 @@
                 "formrecords.create",
                 "formrecords.read",
                 "formrecords.export",
-                "formsuggestions.manage"
+                "formsuggestions.manage",
+                "formrules.manage"
               ],
               "culture": "es-AR",
               "timeZoneId": "America/Argentina/Buenos_Aires",
@@ -823,6 +864,17 @@
           {
             "method": "GET",
             "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/missing/filter-counts",
             "status": 200,
             "body": {
               "pending": {
@@ -987,7 +1039,8 @@
                   "formrecords.create",
                   "formrecords.read",
                   "formrecords.export",
-                  "formsuggestions.manage"
+                  "formsuggestions.manage",
+                  "formrules.manage"
                 ],
                 "companies": {}
               },
@@ -1022,7 +1075,8 @@
                 "formrecords.create",
                 "formrecords.read",
                 "formrecords.export",
-                "formsuggestions.manage"
+                "formsuggestions.manage",
+                "formrules.manage"
               ],
               "culture": "es-AR",
               "timeZoneId": "America/Argentina/Buenos_Aires",
@@ -1046,6 +1100,17 @@
           {
             "method": "GET",
             "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/missing/filter-counts",
             "status": 200,
             "body": {
               "pending": {
@@ -1183,7 +1248,8 @@
                   "formrecords.create",
                   "formrecords.read",
                   "formrecords.export",
-                  "formsuggestions.manage"
+                  "formsuggestions.manage",
+                  "formrules.manage"
                 ],
                 "companies": {}
               },
@@ -1218,7 +1284,8 @@
                 "formrecords.create",
                 "formrecords.read",
                 "formrecords.export",
-                "formsuggestions.manage"
+                "formsuggestions.manage",
+                "formrules.manage"
               ],
               "culture": "es-AR",
               "timeZoneId": "America/Argentina/Buenos_Aires",
@@ -1242,6 +1309,17 @@
           {
             "method": "GET",
             "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/missing/filter-counts",
             "status": 200,
             "body": {
               "pending": {
@@ -1419,7 +1497,8 @@
                   "formrecords.create",
                   "formrecords.read",
                   "formrecords.export",
-                  "formsuggestions.manage"
+                  "formsuggestions.manage",
+                  "formrules.manage"
                 ],
                 "companies": {}
               },
@@ -1454,7 +1533,8 @@
                 "formrecords.create",
                 "formrecords.read",
                 "formrecords.export",
-                "formsuggestions.manage"
+                "formsuggestions.manage",
+                "formrules.manage"
               ],
               "culture": "es-AR",
               "timeZoneId": "America/Argentina/Buenos_Aires",
@@ -1478,6 +1558,17 @@
           {
             "method": "GET",
             "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/missing/filter-counts",
             "status": 200,
             "body": {
               "pending": {
@@ -1726,7 +1817,8 @@
                   "formrecords.create",
                   "formrecords.read",
                   "formrecords.export",
-                  "formsuggestions.manage"
+                  "formsuggestions.manage",
+                  "formrules.manage"
                 ],
                 "companies": {}
               },
@@ -1761,7 +1853,8 @@
                 "formrecords.create",
                 "formrecords.read",
                 "formrecords.export",
-                "formsuggestions.manage"
+                "formsuggestions.manage",
+                "formrules.manage"
               ],
               "culture": "es-AR",
               "timeZoneId": "America/Argentina/Buenos_Aires",
@@ -1785,6 +1878,17 @@
           {
             "method": "GET",
             "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/missing/filter-counts",
             "status": 200,
             "body": {
               "pending": {
@@ -2033,7 +2137,8 @@
                   "formrecords.create",
                   "formrecords.read",
                   "formrecords.export",
-                  "formsuggestions.manage"
+                  "formsuggestions.manage",
+                  "formrules.manage"
                 ],
                 "companies": {}
               },
@@ -2068,7 +2173,8 @@
                 "formrecords.create",
                 "formrecords.read",
                 "formrecords.export",
-                "formsuggestions.manage"
+                "formsuggestions.manage",
+                "formrules.manage"
               ],
               "culture": "es-AR",
               "timeZoneId": "America/Argentina/Buenos_Aires",
@@ -2092,6 +2198,17 @@
           {
             "method": "GET",
             "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/missing/filter-counts",
             "status": 200,
             "body": {
               "pending": {
@@ -2340,7 +2457,8 @@
                   "formrecords.create",
                   "formrecords.read",
                   "formrecords.export",
-                  "formsuggestions.manage"
+                  "formsuggestions.manage",
+                  "formrules.manage"
                 ],
                 "companies": {}
               },
@@ -2375,7 +2493,8 @@
                 "formrecords.create",
                 "formrecords.read",
                 "formrecords.export",
-                "formsuggestions.manage"
+                "formsuggestions.manage",
+                "formrules.manage"
               ],
               "culture": "es-AR",
               "timeZoneId": "America/Argentina/Buenos_Aires",
@@ -2399,6 +2518,17 @@
           {
             "method": "GET",
             "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/missing/filter-counts",
             "status": 200,
             "body": {
               "pending": {
@@ -2585,8 +2715,8 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Asistente de este equipo",
-            "exact": false
+            "name": "Asistente de este equipo Delta Soporte",
+            "exact": true
           }
         ],
         "readySelector": "body",
@@ -2653,7 +2783,8 @@
                   "formrecords.create",
                   "formrecords.read",
                   "formrecords.export",
-                  "formsuggestions.manage"
+                  "formsuggestions.manage",
+                  "formrules.manage"
                 ],
                 "companies": {}
               },
@@ -2688,7 +2819,8 @@
                 "formrecords.create",
                 "formrecords.read",
                 "formrecords.export",
-                "formsuggestions.manage"
+                "formsuggestions.manage",
+                "formrules.manage"
               ],
               "culture": "es-AR",
               "timeZoneId": "America/Argentina/Buenos_Aires",
@@ -2712,6 +2844,17 @@
           {
             "method": "GET",
             "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/missing/filter-counts",
             "status": 200,
             "body": {
               "pending": {
@@ -2885,7 +3028,7 @@
         "actions": [],
         "readySelector": "main",
         "readyTexts": [
-          "Delta Soporte"
+          "Pasanos el número de pedido que figura en el remito y lo buscamos."
         ],
         "responses": [
           {
@@ -2947,7 +3090,8 @@
                   "formrecords.create",
                   "formrecords.read",
                   "formrecords.export",
-                  "formsuggestions.manage"
+                  "formsuggestions.manage",
+                  "formrules.manage"
                 ],
                 "companies": {}
               },
@@ -2982,7 +3126,8 @@
                 "formrecords.create",
                 "formrecords.read",
                 "formrecords.export",
-                "formsuggestions.manage"
+                "formsuggestions.manage",
+                "formrules.manage"
               ],
               "culture": "es-AR",
               "timeZoneId": "America/Argentina/Buenos_Aires",
@@ -3023,7 +3168,7 @@
                     "accountId": null,
                     "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
                     "lastMessageAtUtc": "2026-10-16T14:00:00Z",
-                    "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                    "lastMessagePreview": "Pasanos el número de pedido que figura en el remito y lo buscamos.",
                     "readOnly": false,
                     "unread": false,
                     "assignedToMe": false,
@@ -3075,7 +3220,7 @@
                 "accountId": null,
                 "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
                 "lastMessageAtUtc": "2026-10-16T14:00:00Z",
-                "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                "lastMessagePreview": "Pasanos el número de pedido que figura en el remito y lo buscamos.",
                 "readOnly": false,
                 "unread": false,
                 "assignedToMe": false,
@@ -3097,29 +3242,53 @@
               "messages": {
                 "items": [
                   {
-                    "id": "00000000-0000-4000-8000-000000002309",
+                    "id": "00000000-0000-4000-8000-000000002420",
                     "kind": "Text",
                     "direction": "Inbound",
                     "author": null,
-                    "text": "¿Hacen envíos a Córdoba?",
+                    "text": "Hola, necesito ayuda.",
                     "status": "Received",
-                    "createdAtUtc": "2026-10-16T14:00:00Z"
+                    "createdAtUtc": "2026-10-16T14:00:00.000Z",
+                    "assistantName": null,
+                    "assistantActionId": null
                   },
                   {
-                    "id": "00000000-0000-4000-8000-000000002310",
+                    "id": "00000000-0000-4000-8000-000000002421",
                     "kind": "Text",
                     "direction": "Outbound",
                     "author": null,
-                    "text": "Sí, hacemos envíos a Córdoba.",
+                    "text": "Hola, gracias por escribir a Grupo Delta. ¿En qué te ayudamos?",
                     "status": "Read",
-                    "createdAtUtc": "2026-10-16T14:00:00Z",
+                    "createdAtUtc": "2026-10-16T14:00:30.000Z",
+                    "assistantActionId": null,
+                    "assistantName": null
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002422",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "Consultar un pedido",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T14:01:00.000Z",
+                    "assistantName": null,
+                    "assistantActionId": null
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002423",
+                    "kind": "Text",
+                    "direction": "Outbound",
+                    "author": null,
+                    "text": "Pasanos el número de pedido que figura en el remito y lo buscamos.",
+                    "status": "Read",
+                    "createdAtUtc": "2026-10-16T14:01:30.000Z",
                     "assistantActionId": "00000000-0000-4000-8000-000000002311",
                     "assistantName": "Delta Soporte"
                   }
                 ],
                 "page": 1,
-                "pageSize": 10,
-                "totalCount": 2,
+                "pageSize": 20,
+                "totalCount": 4,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -3176,13 +3345,35 @@
             "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306/actions/00000000-0000-4000-8000-000000002311",
             "status": 200,
             "body": {
-              "caseName": "Envíos",
+              "caseName": "Seguimiento de pedidos",
               "kind": "AnswerFromKnowledge",
-              "why": "Consultó la cobertura de envíos.",
+              "why": "Martina consultó por su pedido.",
               "used": [],
-              "text": "Sí, hacemos envíos a Córdoba.",
+              "text": "Pasanos el número de pedido que figura en el remito y lo buscamos.",
               "createdAtUtc": "2026-10-16T14:00:00Z",
               "assistantName": "Delta Soporte"
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/missing/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
             }
           }
         ]
@@ -3212,7 +3403,7 @@
         "actions": [],
         "readySelector": "main",
         "readyTexts": [
-          "Delta Soporte"
+          "Pasanos el número de pedido que figura en el remito y lo buscamos."
         ],
         "responses": [
           {
@@ -3274,7 +3465,8 @@
                   "formrecords.create",
                   "formrecords.read",
                   "formrecords.export",
-                  "formsuggestions.manage"
+                  "formsuggestions.manage",
+                  "formrules.manage"
                 ],
                 "companies": {}
               },
@@ -3309,7 +3501,8 @@
                 "formrecords.create",
                 "formrecords.read",
                 "formrecords.export",
-                "formsuggestions.manage"
+                "formsuggestions.manage",
+                "formrules.manage"
               ],
               "culture": "es-AR",
               "timeZoneId": "America/Argentina/Buenos_Aires",
@@ -3350,7 +3543,7 @@
                     "accountId": null,
                     "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
                     "lastMessageAtUtc": "2026-10-16T14:00:00Z",
-                    "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                    "lastMessagePreview": "Pasanos el número de pedido que figura en el remito y lo buscamos.",
                     "readOnly": false,
                     "unread": false,
                     "assignedToMe": false,
@@ -3402,7 +3595,7 @@
                 "accountId": null,
                 "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
                 "lastMessageAtUtc": "2026-10-16T14:00:00Z",
-                "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                "lastMessagePreview": "Pasanos el número de pedido que figura en el remito y lo buscamos.",
                 "readOnly": false,
                 "unread": false,
                 "assignedToMe": false,
@@ -3424,29 +3617,53 @@
               "messages": {
                 "items": [
                   {
-                    "id": "00000000-0000-4000-8000-000000002309",
+                    "id": "00000000-0000-4000-8000-000000002420",
                     "kind": "Text",
                     "direction": "Inbound",
                     "author": null,
-                    "text": "¿Hacen envíos a Córdoba?",
+                    "text": "Hola, necesito ayuda.",
                     "status": "Received",
-                    "createdAtUtc": "2026-10-16T14:00:00Z"
+                    "createdAtUtc": "2026-10-16T14:00:00.000Z",
+                    "assistantName": null,
+                    "assistantActionId": null
                   },
                   {
-                    "id": "00000000-0000-4000-8000-000000002310",
+                    "id": "00000000-0000-4000-8000-000000002421",
                     "kind": "Text",
                     "direction": "Outbound",
                     "author": null,
-                    "text": "Sí, hacemos envíos a Córdoba.",
+                    "text": "Hola, gracias por escribir a Grupo Delta. ¿En qué te ayudamos?",
                     "status": "Read",
-                    "createdAtUtc": "2026-10-16T14:00:00Z",
+                    "createdAtUtc": "2026-10-16T14:00:30.000Z",
+                    "assistantActionId": null,
+                    "assistantName": null
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002422",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "Consultar un pedido",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T14:01:00.000Z",
+                    "assistantName": null,
+                    "assistantActionId": null
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002423",
+                    "kind": "Text",
+                    "direction": "Outbound",
+                    "author": null,
+                    "text": "Pasanos el número de pedido que figura en el remito y lo buscamos.",
+                    "status": "Read",
+                    "createdAtUtc": "2026-10-16T14:01:30.000Z",
                     "assistantActionId": "00000000-0000-4000-8000-000000002311",
                     "assistantName": "Delta Soporte"
                   }
                 ],
                 "page": 1,
-                "pageSize": 10,
-                "totalCount": 2,
+                "pageSize": 20,
+                "totalCount": 4,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -3503,13 +3720,35 @@
             "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306/actions/00000000-0000-4000-8000-000000002311",
             "status": 200,
             "body": {
-              "caseName": "Envíos",
+              "caseName": "Seguimiento de pedidos",
               "kind": "AnswerFromKnowledge",
-              "why": "Consultó la cobertura de envíos.",
+              "why": "Martina consultó por su pedido.",
               "used": [],
-              "text": "Sí, hacemos envíos a Córdoba.",
+              "text": "Pasanos el número de pedido que figura en el remito y lo buscamos.",
               "createdAtUtc": "2026-10-16T14:00:00Z",
               "assistantName": "Delta Soporte"
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/missing/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
             }
           }
         ]
@@ -3539,7 +3778,7 @@
         "actions": [],
         "readySelector": "main",
         "readyTexts": [
-          "Delta Ventas"
+          "¿Es para tu casa o para tu comercio?"
         ],
         "responses": [
           {
@@ -3601,7 +3840,8 @@
                   "formrecords.create",
                   "formrecords.read",
                   "formrecords.export",
-                  "formsuggestions.manage"
+                  "formsuggestions.manage",
+                  "formrules.manage"
                 ],
                 "companies": {}
               },
@@ -3636,7 +3876,8 @@
                 "formrecords.create",
                 "formrecords.read",
                 "formrecords.export",
-                "formsuggestions.manage"
+                "formsuggestions.manage",
+                "formrules.manage"
               ],
               "culture": "es-AR",
               "timeZoneId": "America/Argentina/Buenos_Aires",
@@ -3677,7 +3918,7 @@
                     "accountId": null,
                     "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
                     "lastMessageAtUtc": "2026-10-16T14:00:00Z",
-                    "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                    "lastMessagePreview": "¿Es para tu casa o para tu comercio?",
                     "readOnly": false,
                     "unread": false,
                     "assignedToMe": false,
@@ -3729,7 +3970,7 @@
                 "accountId": null,
                 "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
                 "lastMessageAtUtc": "2026-10-16T14:00:00Z",
-                "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                "lastMessagePreview": "¿Es para tu casa o para tu comercio?",
                 "readOnly": false,
                 "unread": false,
                 "assignedToMe": false,
@@ -3751,29 +3992,97 @@
               "messages": {
                 "items": [
                   {
-                    "id": "00000000-0000-4000-8000-000000002309",
+                    "id": "00000000-0000-4000-8000-000000002420",
                     "kind": "Text",
                     "direction": "Inbound",
                     "author": null,
-                    "text": "¿Hacen envíos a Córdoba?",
+                    "text": "Hola, necesito ayuda.",
                     "status": "Received",
-                    "createdAtUtc": "2026-10-16T14:00:00Z"
+                    "createdAtUtc": "2026-10-16T14:00:00.000Z",
+                    "assistantName": null,
+                    "assistantActionId": null
                   },
                   {
-                    "id": "00000000-0000-4000-8000-000000002310",
+                    "id": "00000000-0000-4000-8000-000000002421",
                     "kind": "Text",
                     "direction": "Outbound",
                     "author": null,
-                    "text": "Sí, hacemos envíos a Córdoba.",
+                    "text": "Hola, gracias por escribir a Grupo Delta. ¿En qué te ayudamos?",
                     "status": "Read",
-                    "createdAtUtc": "2026-10-16T14:00:00Z",
+                    "createdAtUtc": "2026-10-16T14:00:30.000Z",
+                    "assistantActionId": null,
+                    "assistantName": null
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002422",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "Consultar un pedido",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T14:01:00.000Z",
+                    "assistantName": null,
+                    "assistantActionId": null
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002423",
+                    "kind": "Text",
+                    "direction": "Outbound",
+                    "author": null,
+                    "text": "Pasanos el número de pedido que figura en el remito y lo buscamos.",
+                    "status": "Read",
+                    "createdAtUtc": "2026-10-16T14:01:30.000Z",
+                    "assistantActionId": null,
+                    "assistantName": "Delta Soporte"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002424",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "Es el pedido 4032.",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T14:02:00.000Z",
+                    "assistantName": null,
+                    "assistantActionId": null
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002425",
+                    "kind": "Text",
+                    "direction": "Outbound",
+                    "author": null,
+                    "text": "Gracias, Martina. Lo busco y te escribo.",
+                    "status": "Read",
+                    "createdAtUtc": "2026-10-16T14:02:30.000Z",
+                    "assistantActionId": null,
+                    "assistantName": "Delta Soporte"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002426",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "Quiero hacer otro pedido.",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T14:03:00.000Z",
+                    "assistantName": null,
+                    "assistantActionId": null
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002427",
+                    "kind": "Text",
+                    "direction": "Outbound",
+                    "author": null,
+                    "text": "¿Es para tu casa o para tu comercio?",
+                    "status": "Read",
+                    "createdAtUtc": "2026-10-16T14:03:30.000Z",
                     "assistantActionId": "00000000-0000-4000-8000-000000002311",
                     "assistantName": "Delta Ventas"
                   }
                 ],
                 "page": 1,
-                "pageSize": 10,
-                "totalCount": 2,
+                "pageSize": 20,
+                "totalCount": 8,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -3830,13 +4139,35 @@
             "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306/actions/00000000-0000-4000-8000-000000002311",
             "status": 200,
             "body": {
-              "caseName": "Envíos",
+              "caseName": "Seguimiento de pedidos",
               "kind": "AnswerFromKnowledge",
-              "why": "Consultó la cobertura de envíos.",
+              "why": "Martina consultó por su pedido.",
               "used": [],
-              "text": "Sí, hacemos envíos a Córdoba.",
+              "text": "¿Es para tu casa o para tu comercio?",
               "createdAtUtc": "2026-10-16T14:00:00Z",
               "assistantName": "Delta Ventas"
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/missing/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
             }
           }
         ]
@@ -3866,7 +4197,7 @@
         "actions": [],
         "readySelector": "main",
         "readyTexts": [
-          "Delta Ventas"
+          "¿Es para tu casa o para tu comercio?"
         ],
         "responses": [
           {
@@ -3928,7 +4259,8 @@
                   "formrecords.create",
                   "formrecords.read",
                   "formrecords.export",
-                  "formsuggestions.manage"
+                  "formsuggestions.manage",
+                  "formrules.manage"
                 ],
                 "companies": {}
               },
@@ -3963,7 +4295,8 @@
                 "formrecords.create",
                 "formrecords.read",
                 "formrecords.export",
-                "formsuggestions.manage"
+                "formsuggestions.manage",
+                "formrules.manage"
               ],
               "culture": "es-AR",
               "timeZoneId": "America/Argentina/Buenos_Aires",
@@ -4004,7 +4337,7 @@
                     "accountId": null,
                     "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
                     "lastMessageAtUtc": "2026-10-16T14:00:00Z",
-                    "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                    "lastMessagePreview": "¿Es para tu casa o para tu comercio?",
                     "readOnly": false,
                     "unread": false,
                     "assignedToMe": false,
@@ -4056,7 +4389,7 @@
                 "accountId": null,
                 "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
                 "lastMessageAtUtc": "2026-10-16T14:00:00Z",
-                "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                "lastMessagePreview": "¿Es para tu casa o para tu comercio?",
                 "readOnly": false,
                 "unread": false,
                 "assignedToMe": false,
@@ -4078,28 +4411,443 @@
               "messages": {
                 "items": [
                   {
-                    "id": "00000000-0000-4000-8000-000000002309",
+                    "id": "00000000-0000-4000-8000-000000002420",
                     "kind": "Text",
                     "direction": "Inbound",
                     "author": null,
-                    "text": "¿Hacen envíos a Córdoba?",
+                    "text": "Hola, necesito ayuda.",
                     "status": "Received",
-                    "createdAtUtc": "2026-10-16T14:00:00Z"
+                    "createdAtUtc": "2026-10-16T14:00:00.000Z",
+                    "assistantName": null,
+                    "assistantActionId": null
                   },
                   {
-                    "id": "00000000-0000-4000-8000-000000002310",
+                    "id": "00000000-0000-4000-8000-000000002421",
                     "kind": "Text",
                     "direction": "Outbound",
                     "author": null,
-                    "text": "Sí, hacemos envíos a Córdoba.",
+                    "text": "Hola, gracias por escribir a Grupo Delta. ¿En qué te ayudamos?",
                     "status": "Read",
-                    "createdAtUtc": "2026-10-16T14:00:00Z",
+                    "createdAtUtc": "2026-10-16T14:00:30.000Z",
+                    "assistantActionId": null,
+                    "assistantName": null
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002422",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "Consultar un pedido",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T14:01:00.000Z",
+                    "assistantName": null,
+                    "assistantActionId": null
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002423",
+                    "kind": "Text",
+                    "direction": "Outbound",
+                    "author": null,
+                    "text": "Pasanos el número de pedido que figura en el remito y lo buscamos.",
+                    "status": "Read",
+                    "createdAtUtc": "2026-10-16T14:01:30.000Z",
+                    "assistantActionId": null,
+                    "assistantName": "Delta Soporte"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002424",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "Es el pedido 4032.",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T14:02:00.000Z",
+                    "assistantName": null,
+                    "assistantActionId": null
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002425",
+                    "kind": "Text",
+                    "direction": "Outbound",
+                    "author": null,
+                    "text": "Gracias, Martina. Lo busco y te escribo.",
+                    "status": "Read",
+                    "createdAtUtc": "2026-10-16T14:02:30.000Z",
+                    "assistantActionId": null,
+                    "assistantName": "Delta Soporte"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002426",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "Quiero hacer otro pedido.",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T14:03:00.000Z",
+                    "assistantName": null,
+                    "assistantActionId": null
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002427",
+                    "kind": "Text",
+                    "direction": "Outbound",
+                    "author": null,
+                    "text": "¿Es para tu casa o para tu comercio?",
+                    "status": "Read",
+                    "createdAtUtc": "2026-10-16T14:03:30.000Z",
                     "assistantActionId": "00000000-0000-4000-8000-000000002311",
                     "assistantName": "Delta Ventas"
                   }
                 ],
                 "page": 1,
+                "pageSize": 20,
+                "totalCount": 8,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "forms": {
+                "items": [],
+                "page": 1,
                 "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 0,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/inbox-teams",
+            "status": 200,
+            "body": {
+              "items": [],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 0,
+              "totalPages": 0,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/internal/inbox-teams",
+            "status": 200,
+            "body": {
+              "items": [],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 0,
+              "totalPages": 0,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306/actions/00000000-0000-4000-8000-000000002311",
+            "status": 200,
+            "body": {
+              "caseName": "Seguimiento de pedidos",
+              "kind": "AnswerFromKnowledge",
+              "why": "Martina consultó por su pedido.",
+              "used": [],
+              "text": "¿Es para tu casa o para tu comercio?",
+              "createdAtUtc": "2026-10-16T14:00:00Z",
+              "assistantName": "Delta Ventas"
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/missing/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "wa-chats-casos-24-un-chat-nuevo-el-menu",
+      "group": "chats",
+      "board": "WA-Chats-Casos-24",
+      "state": "Un chat nuevo: el menú",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Un chat nuevo: el menú"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Un chat nuevo: el menú",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2F00000000-0000-4000-8000-000000002306",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T14:00:00Z",
+        "actions": [],
+        "readySelector": "main",
+        "readyTexts": [
+          "Hola, gracias por escribir a Grupo Delta. ¿En qué te ayudamos?"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formsuggestions.manage",
+                  "formrules.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms",
+                "assistant"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formsuggestions.manage",
+                "formrules.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 2,
+              "internal": null
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations",
+            "status": 200,
+            "body": {
+              "conversations": {
+                "items": [
+                  {
+                    "id": "00000000-0000-4000-8000-000000002306",
+                    "inbox": "Customers",
+                    "contactId": "00000000-0000-4000-8000-000000002307",
+                    "contactName": "Martina López",
+                    "displayNumber": "+5491134567893",
+                    "tags": [
+                      "Mayorista"
+                    ],
+                    "linkedToAccount": false,
+                    "accountId": null,
+                    "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
+                    "lastMessageAtUtc": "2026-10-16T14:00:00Z",
+                    "lastMessagePreview": "Hola, gracias por escribir a Grupo Delta. ¿En qué te ayudamos?",
+                    "readOnly": false,
+                    "unread": false,
+                    "assignedToMe": false,
+                    "assignee": null,
+                    "team": null,
+                    "channel": {
+                      "id": "00000000-0000-4000-8000-000000002308",
+                      "displayNumber": "+5491134567890",
+                      "status": "Connected"
+                    },
+                    "version": 3,
+                    "attentionMode": "Assistant",
+                    "pinned": false,
+                    "assistantName": null
+                  }
+                ],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 1,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              },
+              "counts": {
+                "customers": 1,
+                "internal": 0,
+                "untaken": 1
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306",
+            "status": 200,
+            "body": {
+              "conversation": {
+                "id": "00000000-0000-4000-8000-000000002306",
+                "inbox": "Customers",
+                "contactId": "00000000-0000-4000-8000-000000002307",
+                "contactName": "Martina López",
+                "displayNumber": "+5491134567893",
+                "tags": [
+                  "Mayorista"
+                ],
+                "linkedToAccount": false,
+                "accountId": null,
+                "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
+                "lastMessageAtUtc": "2026-10-16T14:00:00Z",
+                "lastMessagePreview": "Hola, gracias por escribir a Grupo Delta. ¿En qué te ayudamos?",
+                "readOnly": false,
+                "unread": false,
+                "assignedToMe": false,
+                "assignee": null,
+                "team": null,
+                "channel": {
+                  "id": "00000000-0000-4000-8000-000000002308",
+                  "displayNumber": "+5491134567890",
+                  "status": "Connected"
+                },
+                "version": 3,
+                "attentionMode": "Assistant",
+                "pinned": false,
+                "assistantName": null
+              },
+              "messages": {
+                "items": [
+                  {
+                    "id": "00000000-0000-4000-8000-000000002420",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "Hola, necesito ayuda.",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T14:00:00.000Z",
+                    "assistantName": null,
+                    "assistantActionId": null
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002421",
+                    "kind": "Text",
+                    "direction": "Outbound",
+                    "author": null,
+                    "text": "Hola, gracias por escribir a Grupo Delta. ¿En qué te ayudamos?",
+                    "status": "Read",
+                    "createdAtUtc": "2026-10-16T14:00:30.000Z",
+                    "assistantActionId": null,
+                    "assistantName": null
+                  }
+                ],
+                "page": 1,
+                "pageSize": 20,
                 "totalCount": 2,
                 "totalPages": 1,
                 "hasPrevious": false,
@@ -4157,13 +4905,382 @@
             "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306/actions/00000000-0000-4000-8000-000000002311",
             "status": 200,
             "body": {
-              "caseName": "Envíos",
+              "caseName": "Seguimiento de pedidos",
               "kind": "AnswerFromKnowledge",
-              "why": "Consultó la cobertura de envíos.",
+              "why": "Martina consultó por su pedido.",
               "used": [],
-              "text": "Sí, hacemos envíos a Córdoba.",
+              "text": "Hola, gracias por escribir a Grupo Delta. ¿En qué te ayudamos?",
               "createdAtUtc": "2026-10-16T14:00:00Z",
-              "assistantName": "Delta Ventas"
+              "assistantName": null
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/missing/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "m-wa-chats-casos-24-un-chat-nuevo-el-menu",
+      "group": "chats",
+      "board": "M-WA-Chats-Casos-24",
+      "state": "Un chat nuevo: el menú",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Un chat nuevo: el menú"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "Un chat nuevo: el menú",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2F00000000-0000-4000-8000-000000002306",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T14:00:00Z",
+        "actions": [],
+        "readySelector": "main",
+        "readyTexts": [
+          "Hola, gracias por escribir a Grupo Delta. ¿En qué te ayudamos?"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formsuggestions.manage",
+                  "formrules.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms",
+                "assistant"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formsuggestions.manage",
+                "formrules.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 2,
+              "internal": null
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations",
+            "status": 200,
+            "body": {
+              "conversations": {
+                "items": [
+                  {
+                    "id": "00000000-0000-4000-8000-000000002306",
+                    "inbox": "Customers",
+                    "contactId": "00000000-0000-4000-8000-000000002307",
+                    "contactName": "Martina López",
+                    "displayNumber": "+5491134567893",
+                    "tags": [
+                      "Mayorista"
+                    ],
+                    "linkedToAccount": false,
+                    "accountId": null,
+                    "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
+                    "lastMessageAtUtc": "2026-10-16T14:00:00Z",
+                    "lastMessagePreview": "Hola, gracias por escribir a Grupo Delta. ¿En qué te ayudamos?",
+                    "readOnly": false,
+                    "unread": false,
+                    "assignedToMe": false,
+                    "assignee": null,
+                    "team": null,
+                    "channel": {
+                      "id": "00000000-0000-4000-8000-000000002308",
+                      "displayNumber": "+5491134567890",
+                      "status": "Connected"
+                    },
+                    "version": 3,
+                    "attentionMode": "Assistant",
+                    "pinned": false,
+                    "assistantName": null
+                  }
+                ],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 1,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              },
+              "counts": {
+                "customers": 1,
+                "internal": 0,
+                "untaken": 1
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306",
+            "status": 200,
+            "body": {
+              "conversation": {
+                "id": "00000000-0000-4000-8000-000000002306",
+                "inbox": "Customers",
+                "contactId": "00000000-0000-4000-8000-000000002307",
+                "contactName": "Martina López",
+                "displayNumber": "+5491134567893",
+                "tags": [
+                  "Mayorista"
+                ],
+                "linkedToAccount": false,
+                "accountId": null,
+                "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
+                "lastMessageAtUtc": "2026-10-16T14:00:00Z",
+                "lastMessagePreview": "Hola, gracias por escribir a Grupo Delta. ¿En qué te ayudamos?",
+                "readOnly": false,
+                "unread": false,
+                "assignedToMe": false,
+                "assignee": null,
+                "team": null,
+                "channel": {
+                  "id": "00000000-0000-4000-8000-000000002308",
+                  "displayNumber": "+5491134567890",
+                  "status": "Connected"
+                },
+                "version": 3,
+                "attentionMode": "Assistant",
+                "pinned": false,
+                "assistantName": null
+              },
+              "messages": {
+                "items": [
+                  {
+                    "id": "00000000-0000-4000-8000-000000002420",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "Hola, necesito ayuda.",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T14:00:00.000Z",
+                    "assistantName": null,
+                    "assistantActionId": null
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002421",
+                    "kind": "Text",
+                    "direction": "Outbound",
+                    "author": null,
+                    "text": "Hola, gracias por escribir a Grupo Delta. ¿En qué te ayudamos?",
+                    "status": "Read",
+                    "createdAtUtc": "2026-10-16T14:00:30.000Z",
+                    "assistantActionId": null,
+                    "assistantName": null
+                  }
+                ],
+                "page": 1,
+                "pageSize": 20,
+                "totalCount": 2,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "forms": {
+                "items": [],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 0,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/inbox-teams",
+            "status": 200,
+            "body": {
+              "items": [],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 0,
+              "totalPages": 0,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/internal/inbox-teams",
+            "status": 200,
+            "body": {
+              "items": [],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 0,
+              "totalPages": 0,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306/actions/00000000-0000-4000-8000-000000002311",
+            "status": 200,
+            "body": {
+              "caseName": "Seguimiento de pedidos",
+              "kind": "AnswerFromKnowledge",
+              "why": "Martina consultó por su pedido.",
+              "used": [],
+              "text": "Hola, gracias por escribir a Grupo Delta. ¿En qué te ayudamos?",
+              "createdAtUtc": "2026-10-16T14:00:00Z",
+              "assistantName": null
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/missing/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
             }
           }
         ]
@@ -4200,7 +5317,7 @@
         ],
         "readySelector": "main",
         "readyTexts": [
-          "Delta Soporte"
+          "Gracias, Martina. Lo busco y te escribo."
         ],
         "responses": [
           {
@@ -4262,7 +5379,8 @@
                   "formrecords.create",
                   "formrecords.read",
                   "formrecords.export",
-                  "formsuggestions.manage"
+                  "formsuggestions.manage",
+                  "formrules.manage"
                 ],
                 "companies": {}
               },
@@ -4297,7 +5415,8 @@
                 "formrecords.create",
                 "formrecords.read",
                 "formrecords.export",
-                "formsuggestions.manage"
+                "formsuggestions.manage",
+                "formrules.manage"
               ],
               "culture": "es-AR",
               "timeZoneId": "America/Argentina/Buenos_Aires",
@@ -4338,7 +5457,7 @@
                     "accountId": null,
                     "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
                     "lastMessageAtUtc": "2026-10-16T14:00:00Z",
-                    "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                    "lastMessagePreview": "Gracias, Martina. Lo busco y te escribo.",
                     "readOnly": false,
                     "unread": false,
                     "assignedToMe": false,
@@ -4390,7 +5509,7 @@
                 "accountId": null,
                 "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
                 "lastMessageAtUtc": "2026-10-16T14:00:00Z",
-                "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                "lastMessagePreview": "Gracias, Martina. Lo busco y te escribo.",
                 "readOnly": false,
                 "unread": false,
                 "assignedToMe": false,
@@ -4412,29 +5531,75 @@
               "messages": {
                 "items": [
                   {
-                    "id": "00000000-0000-4000-8000-000000002309",
+                    "id": "00000000-0000-4000-8000-000000002420",
                     "kind": "Text",
                     "direction": "Inbound",
                     "author": null,
-                    "text": "¿Hacen envíos a Córdoba?",
+                    "text": "Hola, necesito ayuda.",
                     "status": "Received",
-                    "createdAtUtc": "2026-10-16T14:00:00Z"
+                    "createdAtUtc": "2026-10-16T14:00:00.000Z",
+                    "assistantName": null,
+                    "assistantActionId": null
                   },
                   {
-                    "id": "00000000-0000-4000-8000-000000002310",
+                    "id": "00000000-0000-4000-8000-000000002421",
                     "kind": "Text",
                     "direction": "Outbound",
                     "author": null,
-                    "text": "Sí, hacemos envíos a Córdoba.",
+                    "text": "Hola, gracias por escribir a Grupo Delta. ¿En qué te ayudamos?",
                     "status": "Read",
-                    "createdAtUtc": "2026-10-16T14:00:00Z",
+                    "createdAtUtc": "2026-10-16T14:00:30.000Z",
+                    "assistantActionId": null,
+                    "assistantName": null
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002422",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "Consultar un pedido",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T14:01:00.000Z",
+                    "assistantName": null,
+                    "assistantActionId": null
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002423",
+                    "kind": "Text",
+                    "direction": "Outbound",
+                    "author": null,
+                    "text": "Pasanos el número de pedido que figura en el remito y lo buscamos.",
+                    "status": "Read",
+                    "createdAtUtc": "2026-10-16T14:01:30.000Z",
+                    "assistantActionId": null,
+                    "assistantName": "Delta Soporte"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002424",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "Es el pedido 4032.",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T14:02:00.000Z",
+                    "assistantName": null,
+                    "assistantActionId": null
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002425",
+                    "kind": "Text",
+                    "direction": "Outbound",
+                    "author": null,
+                    "text": "Gracias, Martina. Lo busco y te escribo.",
+                    "status": "Read",
+                    "createdAtUtc": "2026-10-16T14:02:30.000Z",
                     "assistantActionId": "00000000-0000-4000-8000-000000002311",
                     "assistantName": "Delta Soporte"
                   }
                 ],
                 "page": 1,
-                "pageSize": 10,
-                "totalCount": 2,
+                "pageSize": 20,
+                "totalCount": 6,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -4491,13 +5656,35 @@
             "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306/actions/00000000-0000-4000-8000-000000002311",
             "status": 200,
             "body": {
-              "caseName": "Envíos",
+              "caseName": "Seguimiento de pedidos",
               "kind": "AnswerFromKnowledge",
-              "why": "Consultó la cobertura de envíos.",
+              "why": "Martina consultó por su pedido.",
               "used": [],
-              "text": "Sí, hacemos envíos a Córdoba.",
+              "text": "Gracias, Martina. Lo busco y te escribo.",
               "createdAtUtc": "2026-10-16T14:00:00Z",
               "assistantName": "Delta Soporte"
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/missing/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
             }
           }
         ]
@@ -4527,7 +5714,7 @@
         "actions": [],
         "readySelector": "main",
         "readyTexts": [
-          "Delta"
+          "Sí, los sábados de 9 a 13."
         ],
         "responses": [
           {
@@ -4589,7 +5776,8 @@
                   "formrecords.create",
                   "formrecords.read",
                   "formrecords.export",
-                  "formsuggestions.manage"
+                  "formsuggestions.manage",
+                  "formrules.manage"
                 ],
                 "companies": {}
               },
@@ -4624,7 +5812,8 @@
                 "formrecords.create",
                 "formrecords.read",
                 "formrecords.export",
-                "formsuggestions.manage"
+                "formsuggestions.manage",
+                "formrules.manage"
               ],
               "culture": "es-AR",
               "timeZoneId": "America/Argentina/Buenos_Aires",
@@ -4665,14 +5854,14 @@
                     "accountId": null,
                     "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
                     "lastMessageAtUtc": "2026-10-16T14:00:00Z",
-                    "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                    "lastMessagePreview": "Sí, los sábados de 9 a 13.",
                     "readOnly": false,
                     "unread": false,
                     "assignedToMe": false,
                     "assignee": null,
                     "team": {
-                      "id": "00000000-0000-4000-8000-000000002401",
-                      "name": "Soporte"
+                      "id": "00000000-0000-4000-8000-000000002409",
+                      "name": "Atención general"
                     },
                     "channel": {
                       "id": "00000000-0000-4000-8000-000000002308",
@@ -4717,14 +5906,14 @@
                 "accountId": null,
                 "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
                 "lastMessageAtUtc": "2026-10-16T14:00:00Z",
-                "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                "lastMessagePreview": "Sí, los sábados de 9 a 13.",
                 "readOnly": false,
                 "unread": false,
                 "assignedToMe": false,
                 "assignee": null,
                 "team": {
-                  "id": "00000000-0000-4000-8000-000000002401",
-                  "name": "Soporte"
+                  "id": "00000000-0000-4000-8000-000000002409",
+                  "name": "Atención general"
                 },
                 "channel": {
                   "id": "00000000-0000-4000-8000-000000002308",
@@ -4739,28 +5928,399 @@
               "messages": {
                 "items": [
                   {
-                    "id": "00000000-0000-4000-8000-000000002309",
+                    "id": "00000000-0000-4000-8000-000000002420",
                     "kind": "Text",
                     "direction": "Inbound",
                     "author": null,
-                    "text": "¿Hacen envíos a Córdoba?",
+                    "text": "Hola, necesito ayuda.",
                     "status": "Received",
-                    "createdAtUtc": "2026-10-16T14:00:00Z"
+                    "createdAtUtc": "2026-10-16T14:00:00.000Z",
+                    "assistantName": null,
+                    "assistantActionId": null
                   },
                   {
-                    "id": "00000000-0000-4000-8000-000000002310",
+                    "id": "00000000-0000-4000-8000-000000002421",
                     "kind": "Text",
                     "direction": "Outbound",
                     "author": null,
-                    "text": "Sí, hacemos envíos a Córdoba.",
+                    "text": "Hola, gracias por escribir a Grupo Delta. ¿En qué te ayudamos?",
                     "status": "Read",
-                    "createdAtUtc": "2026-10-16T14:00:00Z",
+                    "createdAtUtc": "2026-10-16T14:00:30.000Z",
+                    "assistantActionId": null,
+                    "assistantName": null
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002422",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "¿Atienden los sábados?",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T14:01:00.000Z",
+                    "assistantName": null,
+                    "assistantActionId": null
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002423",
+                    "kind": "Text",
+                    "direction": "Outbound",
+                    "author": null,
+                    "text": "Sí, los sábados de 9 a 13.",
+                    "status": "Read",
+                    "createdAtUtc": "2026-10-16T14:01:30.000Z",
                     "assistantActionId": "00000000-0000-4000-8000-000000002311",
                     "assistantName": "Delta"
                   }
                 ],
                 "page": 1,
+                "pageSize": 20,
+                "totalCount": 4,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306/forms",
+            "status": 200,
+            "body": {
+              "available": true,
+              "forms": {
+                "items": [],
+                "page": 1,
                 "pageSize": 10,
+                "totalCount": 0,
+                "totalPages": 0,
+                "hasPrevious": false,
+                "hasNext": false
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/inbox-teams",
+            "status": 200,
+            "body": {
+              "items": [],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 0,
+              "totalPages": 0,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/internal/inbox-teams",
+            "status": 200,
+            "body": {
+              "items": [],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 0,
+              "totalPages": 0,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306/actions/00000000-0000-4000-8000-000000002311",
+            "status": 200,
+            "body": {
+              "caseName": "Seguimiento de pedidos",
+              "kind": "AnswerFromKnowledge",
+              "why": "Martina consultó por su pedido.",
+              "used": [],
+              "text": "Sí, los sábados de 9 a 13.",
+              "createdAtUtc": "2026-10-16T14:00:00Z",
+              "assistantName": "Delta"
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/missing/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "wa-chats-casos-24-un-solo-asistente-sin-menu",
+      "group": "chats",
+      "board": "WA-Chats-Casos-24",
+      "state": "Un solo asistente: sin menú",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Un solo asistente: sin menú"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Un solo asistente: sin menú",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fchats%2F00000000-0000-4000-8000-000000002306",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T14:00:00Z",
+        "actions": [],
+        "readySelector": "main",
+        "readyTexts": [
+          "¡Hola! Soy Delta. Contame cómo te puedo ayudar."
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formsuggestions.manage",
+                  "formrules.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms",
+                "assistant"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formsuggestions.manage",
+                "formrules.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 2,
+              "internal": null
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations",
+            "status": 200,
+            "body": {
+              "conversations": {
+                "items": [
+                  {
+                    "id": "00000000-0000-4000-8000-000000002306",
+                    "inbox": "Customers",
+                    "contactId": "00000000-0000-4000-8000-000000002307",
+                    "contactName": "Martina López",
+                    "displayNumber": "+5491134567893",
+                    "tags": [
+                      "Mayorista"
+                    ],
+                    "linkedToAccount": false,
+                    "accountId": null,
+                    "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
+                    "lastMessageAtUtc": "2026-10-16T14:00:00Z",
+                    "lastMessagePreview": "¡Hola! Soy Delta. Contame cómo te puedo ayudar.",
+                    "readOnly": false,
+                    "unread": false,
+                    "assignedToMe": false,
+                    "assignee": null,
+                    "team": null,
+                    "channel": {
+                      "id": "00000000-0000-4000-8000-000000002308",
+                      "displayNumber": "+5491134567890",
+                      "status": "Connected"
+                    },
+                    "version": 3,
+                    "attentionMode": "Assistant",
+                    "pinned": false,
+                    "assistantName": "Delta"
+                  }
+                ],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 1,
+                "totalPages": 1,
+                "hasPrevious": false,
+                "hasNext": false
+              },
+              "counts": {
+                "customers": 1,
+                "internal": 0,
+                "untaken": 1
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306",
+            "status": 200,
+            "body": {
+              "conversation": {
+                "id": "00000000-0000-4000-8000-000000002306",
+                "inbox": "Customers",
+                "contactId": "00000000-0000-4000-8000-000000002307",
+                "contactName": "Martina López",
+                "displayNumber": "+5491134567893",
+                "tags": [
+                  "Mayorista"
+                ],
+                "linkedToAccount": false,
+                "accountId": null,
+                "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
+                "lastMessageAtUtc": "2026-10-16T14:00:00Z",
+                "lastMessagePreview": "¡Hola! Soy Delta. Contame cómo te puedo ayudar.",
+                "readOnly": false,
+                "unread": false,
+                "assignedToMe": false,
+                "assignee": null,
+                "team": null,
+                "channel": {
+                  "id": "00000000-0000-4000-8000-000000002308",
+                  "displayNumber": "+5491134567890",
+                  "status": "Connected"
+                },
+                "version": 3,
+                "attentionMode": "Assistant",
+                "pinned": false,
+                "assistantName": "Delta"
+              },
+              "messages": {
+                "items": [
+                  {
+                    "id": "00000000-0000-4000-8000-000000002420",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "Hola, ¿me pueden ayudar?",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T14:00:00.000Z",
+                    "assistantName": null,
+                    "assistantActionId": null
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002421",
+                    "kind": "Text",
+                    "direction": "Outbound",
+                    "author": null,
+                    "text": "¡Hola! Soy Delta. Contame cómo te puedo ayudar.",
+                    "status": "Read",
+                    "createdAtUtc": "2026-10-16T14:00:30.000Z",
+                    "assistantActionId": "00000000-0000-4000-8000-000000002311",
+                    "assistantName": "Delta"
+                  }
+                ],
+                "page": 1,
+                "pageSize": 20,
                 "totalCount": 2,
                 "totalPages": 1,
                 "hasPrevious": false,
@@ -4818,13 +6378,35 @@
             "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306/actions/00000000-0000-4000-8000-000000002311",
             "status": 200,
             "body": {
-              "caseName": "Envíos",
+              "caseName": "Seguimiento de pedidos",
               "kind": "AnswerFromKnowledge",
-              "why": "Consultó la cobertura de envíos.",
+              "why": "Martina consultó por su pedido.",
               "used": [],
-              "text": "Sí, hacemos envíos a Córdoba.",
+              "text": "¡Hola! Soy Delta. Contame cómo te puedo ayudar.",
               "createdAtUtc": "2026-10-16T14:00:00Z",
               "assistantName": "Delta"
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/missing/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
             }
           }
         ]
@@ -4918,7 +6500,8 @@
                   "formrecords.create",
                   "formrecords.read",
                   "formrecords.export",
-                  "formsuggestions.manage"
+                  "formsuggestions.manage",
+                  "formrules.manage"
                 ],
                 "companies": {}
               },
@@ -4953,7 +6536,8 @@
                 "formrecords.create",
                 "formrecords.read",
                 "formrecords.export",
-                "formsuggestions.manage"
+                "formsuggestions.manage",
+                "formrules.manage"
               ],
               "culture": "es-AR",
               "timeZoneId": "America/Argentina/Buenos_Aires",
@@ -4977,6 +6561,17 @@
           {
             "method": "GET",
             "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/missing/filter-counts",
             "status": 200,
             "body": {
               "pending": {
@@ -5154,7 +6749,8 @@
                   "formrecords.create",
                   "formrecords.read",
                   "formrecords.export",
-                  "formsuggestions.manage"
+                  "formsuggestions.manage",
+                  "formrules.manage"
                 ],
                 "companies": {}
               },
@@ -5189,7 +6785,8 @@
                 "formrecords.create",
                 "formrecords.read",
                 "formrecords.export",
-                "formsuggestions.manage"
+                "formsuggestions.manage",
+                "formrules.manage"
               ],
               "culture": "es-AR",
               "timeZoneId": "America/Argentina/Buenos_Aires",
@@ -5213,6 +6810,17 @@
           {
             "method": "GET",
             "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/missing/filter-counts",
             "status": 200,
             "body": {
               "pending": {
@@ -5386,7 +6994,7 @@
         "actions": [],
         "readySelector": "main",
         "readyTexts": [
-          "Delta Soporte"
+          "Pasanos el número de pedido que figura en el remito y lo buscamos."
         ],
         "responses": [
           {
@@ -5448,7 +7056,8 @@
                   "formrecords.create",
                   "formrecords.read",
                   "formrecords.export",
-                  "formsuggestions.manage"
+                  "formsuggestions.manage",
+                  "formrules.manage"
                 ],
                 "companies": {}
               },
@@ -5483,7 +7092,8 @@
                 "formrecords.create",
                 "formrecords.read",
                 "formrecords.export",
-                "formsuggestions.manage"
+                "formsuggestions.manage",
+                "formrules.manage"
               ],
               "culture": "es-AR",
               "timeZoneId": "America/Argentina/Buenos_Aires",
@@ -5524,7 +7134,7 @@
                     "accountId": null,
                     "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
                     "lastMessageAtUtc": "2026-10-16T14:00:00Z",
-                    "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                    "lastMessagePreview": "Pasanos el número de pedido que figura en el remito y lo buscamos.",
                     "readOnly": false,
                     "unread": false,
                     "assignedToMe": false,
@@ -5576,7 +7186,7 @@
                 "accountId": null,
                 "windowOpenUntilUtc": "2026-10-17T13:00:00Z",
                 "lastMessageAtUtc": "2026-10-16T14:00:00Z",
-                "lastMessagePreview": "¿Hacen envíos a Córdoba?",
+                "lastMessagePreview": "Pasanos el número de pedido que figura en el remito y lo buscamos.",
                 "readOnly": false,
                 "unread": false,
                 "assignedToMe": false,
@@ -5598,29 +7208,53 @@
               "messages": {
                 "items": [
                   {
-                    "id": "00000000-0000-4000-8000-000000002309",
+                    "id": "00000000-0000-4000-8000-000000002420",
                     "kind": "Text",
                     "direction": "Inbound",
                     "author": null,
-                    "text": "¿Hacen envíos a Córdoba?",
+                    "text": "Hola, necesito ayuda.",
                     "status": "Received",
-                    "createdAtUtc": "2026-10-16T14:00:00Z"
+                    "createdAtUtc": "2026-10-16T14:00:00.000Z",
+                    "assistantName": null,
+                    "assistantActionId": null
                   },
                   {
-                    "id": "00000000-0000-4000-8000-000000002310",
+                    "id": "00000000-0000-4000-8000-000000002421",
                     "kind": "Text",
                     "direction": "Outbound",
                     "author": null,
-                    "text": "Sí, hacemos envíos a Córdoba.",
+                    "text": "Hola, gracias por escribir a Grupo Delta. ¿En qué te ayudamos?",
                     "status": "Read",
-                    "createdAtUtc": "2026-10-16T14:00:00Z",
+                    "createdAtUtc": "2026-10-16T14:00:30.000Z",
+                    "assistantActionId": null,
+                    "assistantName": null
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002422",
+                    "kind": "Text",
+                    "direction": "Inbound",
+                    "author": null,
+                    "text": "Consultar un pedido",
+                    "status": "Received",
+                    "createdAtUtc": "2026-10-16T14:01:00.000Z",
+                    "assistantName": null,
+                    "assistantActionId": null
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000002423",
+                    "kind": "Text",
+                    "direction": "Outbound",
+                    "author": null,
+                    "text": "Pasanos el número de pedido que figura en el remito y lo buscamos.",
+                    "status": "Read",
+                    "createdAtUtc": "2026-10-16T14:01:30.000Z",
                     "assistantActionId": "00000000-0000-4000-8000-000000002311",
                     "assistantName": "Delta Soporte"
                   }
                 ],
                 "page": 1,
-                "pageSize": 10,
-                "totalCount": 2,
+                "pageSize": 20,
+                "totalCount": 4,
                 "totalPages": 1,
                 "hasPrevious": false,
                 "hasNext": false
@@ -5677,13 +7311,35 @@
             "path": "/api/organization/whatsapp/customers/conversations/00000000-0000-4000-8000-000000002306/actions/00000000-0000-4000-8000-000000002311",
             "status": 200,
             "body": {
-              "caseName": "Envíos",
+              "caseName": "Seguimiento de pedidos",
               "kind": "AnswerFromKnowledge",
-              "why": "Consultó la cobertura de envíos.",
+              "why": "Martina consultó por su pedido.",
               "used": [],
-              "text": "Sí, hacemos envíos a Córdoba.",
+              "text": "Pasanos el número de pedido que figura en el remito y lo buscamos.",
               "createdAtUtc": "2026-10-16T14:00:00Z",
               "assistantName": "Delta Soporte"
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/unanswered-topics/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/missing/filter-counts",
+            "status": 200,
+            "body": {
+              "pending": {
+                "topics": 0,
+                "questions": 0
+              }
             }
           }
         ]
