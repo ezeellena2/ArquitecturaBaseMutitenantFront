@@ -17,7 +17,7 @@ test("la galería E21 se regenera y cada caso elige un estado real del lienzo", 
 
 test("la corrección a 320 conserva los mismos campos y navegación que a 390", () => {
   const manifest = buildGallery();
-  const narrow = manifest.cases.find((item) => item.viewport.width === 320);
+  const narrow = manifest.cases.find((item) => item.viewport.width === 320 && item.board === "M-FRM-Respuesta-Corregir");
   assert.ok(narrow.app.readyTexts.includes("Guardar corrección"));
   assert.deepEqual(narrow.app, manifest.cases.find((item) => `${item.id}-320` === narrow.id).app);
 });

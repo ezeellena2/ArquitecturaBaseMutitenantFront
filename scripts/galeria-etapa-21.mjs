@@ -69,7 +69,6 @@ const sheetCalls = [get(`${form}/records/columns`, columns), post(`${form}/recor
   post(`${record}/navigation`, { previousId: null, nextId: null, position: 1, total: 1 })];
 const queueCalls = [get(`${forms}/pending`, paged([{ id, name, pending: 1 }])), get(`${form}/approvals`, paged([approval])),
   get(`${form}/approvals/${taskId}/continuation`, { items: [], position: 1, total: 1 }), ...sheetCalls];
-const queueApp = app(`${sheet}?vista=por-aprobar`, queueCalls, [number, "Supervisión"]);
 const approvalApp = (confirm) => app(`${sheet}?vista=por-aprobar&respuesta=${taskId}`, queueCalls,
   confirm ? [`¿Aprobar ${number}?`, "Cancelar"] : [number, "Aprobar"], confirm ? [click("Aprobar")] : []);
 const correction = { name, versionId: id, versionNumber: 3, version: 4, submitLabel: "Enviar",
@@ -151,6 +150,131 @@ const template = { id: fieldId, name: "Comprobante", headerFormat: "Document", c
 const templateApp = app("/org/whatsapp/plantillas", [get(`${whatsApp}/templates`, { templates: paged([template]), approved: 1 })],
   ["Así llega", "Documento (el PDF)", `${number}.pdf`], [click("Acciones de Comprobante"), click("Duplicar", "menuitem")]);
 
+// La planilla con las vistas de la aprobación (FRM-Respuestas-21), con los datos del tablero: «Visita a cliente», versión 4,
+// 24 respuestas, tres por aprobar para Supervisor y dos con una acción por resolver.
+const board = (n) => `00000000-0000-4000-8000-0000000021${String(n).padStart(2, "0")}`;
+const [clientField, amountField, reasonField] = [10, 12, 13].map(board);
+const [newSale, followUp, complaint, warranty] = [14, 15, 16, 17].map(board);
+const supervisor = { id: board(18), name: "Supervisor" };
+const ownerRole = { id: board(19), name: "Dueño" };
+const noticeTemplate = { id: board(20), name: "Aviso de formulario", language: "es-AR", documentHeader: false, variables: [{ label: "respuesta" }] };
+const receiptTemplate = { id: board(21), name: "Comprobante", language: "es-AR", documentHeader: true, variables: [{ label: "respuesta" }] };
+const at = (day, time) => new Date(`2026-10-${day}T${time}:00-03:00`).toISOString();
+const reasons = { "Venta nueva": newSale, Seguimiento: followUp, Reclamo: complaint };
+const member = (n, name) => ({ kind: "Member", id: board(n), name });
+const people = { paula: member(30, "Paula Méndez"), florencia: member(31, "Florencia Fernández de la Fuente"), martin: member(32, "Martín Paz"),
+  marta: { kind: "Contact", id: board(33), name: "Marta Gil" }, tomas: member(34, "Tomás Acosta"), unknown: { kind: "Member", id: null, name: null } };
+function row(n, state, day, time, who, channel, client, amount, reason, extra = {}) {
+  return { id: board(40 + (n % 60)), displayNumber: `VIS-000${n}`, versionNumber: 4, submittedAtUtc: at(day, time), channel, respondent: people[who],
+    companies: [], state, hasPdf: state === "Approved", hasUnresolvedActions: false, ...extra, values: {
+      [clientField]: { kind: "text", text: client },
+      [amountField]: amount === null ? null : { kind: "number", number: String(amount) },
+      [reasonField]: { kind: "choices", choices: [{ id: reasons[reason], label: reason, fields: [] }] } } };
+}
+const allRows = [
+  row(130, "PendingApproval", 15, "16:20", "paula", "whatsapp", "Corralón El Puente", null, "Seguimiento"),
+  row(129, "Approved", 15, "11:47", "florencia", "whatsapp", "Obra Centro", 48000, "Venta nueva"),
+  row(128, "Approved", 14, "17:02", "martin", "web", "Distribuidora Norte", 212000, "Venta nueva"),
+  row(127, "PendingApproval", 14, "09:30", "marta", "whatsapp", "Ferretería Sur", 0, "Reclamo"),
+  row(126, "Approved", 13, "15:30", "tomas", "whatsapp", "Ferretería Rosales", 125500, "Venta nueva"),
+  row(125, "Rejected", 13, "14:10", "unknown", "whatsapp", "Obra Centro", null, "Seguimiento"),
+  row(124, "Approved", 13, "12:20", "paula", "whatsapp", "Corralón El Puente", 96300, "Venta nueva"),
+  row(123, "PendingApproval", 13, "11:04", "tomas", "whatsapp", "Ferretería Rosales", 0, "Seguimiento"),
+  row(122, "Received", 12, "17:40", "martin", "whatsapp", "Distribuidora Norte", 54200, "Venta nueva", { hasUnresolvedActions: true }),
+  row(121, "Received", 12, "10:02", "paula", "whatsapp", "Obra Centro", 15750, "Seguimiento"),
+];
+const unresolvedRows = [allRows[8], row(108, "Received", "02", "10:30", "tomas", "whatsapp", "Ferretería Sur", 12000, "Venta nueva",
+  { hasUnresolvedActions: true })];
+const voidedRows = [row(119, "Voided", 11, "16:12", "tomas", "whatsapp", "Ferretería Rosales", 125500, "Venta nueva")];
+const column = (fieldId, label, type, more = {}) => ({ key: `field:${fieldId}`, fieldId, label, type, retired: false, sortable: true, ...more });
+const boardColumns = { formName: name, prefix: "VIS", activeVersionNumber: 4, canLoad: true, versions: [4], searchLabels: [], approvals: true, unresolvedActionCount: 2,
+  columns: [column(clientField, "Cliente", "ShortText"),
+    column(amountField, "Monto estimado", "Number", { decimals: 2 }), column(reasonField, "Motivo", "Choice")] };
+const pagedOf = (items, totalCount = items.length) => ({ ...paged(items), totalCount, totalPages: Math.ceil(totalCount / 10), hasNext: totalCount > 10 });
+const boardFacets = (total) => ({ total, dimensions: [{ key: "channel", hasMore: false, options: [
+  { value: "whatsapp", label: "WhatsApp", count: total - 1, retired: false }, { value: "web", label: "App", count: 1, retired: false }] }] });
+const queued = [allRows[7], allRows[3], allRows[0]].map((item, index) => ({ recordId: item.id, taskId: board(70 + index),
+  displayNumber: item.displayNumber, submittedAtUtc: item.submittedAtUtc, roleName: supervisor.name, respondent: { kind: item.respondent.kind, name: item.respondent.name } }));
+function boardSheet(rows, total, actions = [], readyTexts = [rows[0].displayNumber], view = "todas", user = owner) {
+  return app(`${sheet}?vista=${view}`, [get(`${form}/records/columns`, boardColumns), post(`${form}/records/search`, pagedOf(rows, total)),
+    post(`${form}/records/facets`, boardFacets(24)), get(`${forms}/pending`, paged([{ id, name, pending: 3 }])),
+    get(`${form}/approvals`, paged(queued))], readyTexts, actions, user);
+}
+const queueBoardApp = boardSheet(allRows, 24, [], ["VIS-000123", "Supervisor"], "por-aprobar");
+const allBoardApp = boardSheet(allRows, 24, [], ["VIS-000130", "VIS-000121"]);
+const unresolvedBoardApp = boardSheet(unresolvedRows, 2, [], ["VIS-000108", "Por resolver"], "por-resolver");
+const voidedBoardApp = boardSheet(voidedRows, 1, [click("Filtros"), click("Estado de la respuesta", "tab"), clipped("Todos los estados"), click("Anulada", "option"), clipped("Filtros")], ["VIS-000119", "Anulada"]);
+const exportVoidedApp = app(`${sheet}?vista=todas`, [get(`${form}/records/columns`, boardColumns), post(`${form}/records/search`, pagedOf(allRows, 24)),
+  post(`${form}/records/facets`, boardFacets(24)), get(`${forms}/pending`, paged([{ id, name, pending: 3 }])), get(`${form}/approvals`, paged(queued))],
+["Exportar respuestas a Excel", "Incluir las anuladas"], [click("Exportar a Excel"), click("Incluir las anuladas", "checkbox")], owner, '[role="dialog"]');
+
+// La campana (Campana-21): por aprobar, un aviso que no salió y el aviso personal, sobre la lista de formularios.
+const summary = (n, formName, prefix, status, extra = {}) => ({ id: board(n), name: formName, prefix, audience: "Both", status, questionCount: 6,
+  updatedAtUtc: now, hasRecords: true, canLoad: true, appOnly: false, whatsAppConnected: true, ...extra });
+const boardForms = [
+  summary(1, name, "VIS", "Published", { id, activeVersionNumber: 4, recordCount: 24, pending: 3,
+    lastRecord: { id: allRows[0].id, displayNumber: "VIS-000130", submittedAtUtc: at(15, "16:20") } }),
+  summary(80, "Entrega de pedido", "ENT", "Published", { activeVersionNumber: 1, recordCount: 48, pending: 1,
+    lastRecord: { id: board(81), displayNumber: "ENT-000048", submittedAtUtc: at(14, "10:05") } }),
+  summary(82, "Control de vehículo", "VEH", "Published", { activeVersionNumber: 3, recordCount: 31,
+    publication: { state: "Failed", versionNumber: 4 }, lastRecord: { id: board(83), displayNumber: "VEH-000031", submittedAtUtc: at(12, "18:05") } }),
+  summary(84, "Pedido de materiales", "PED", "Published", { activeVersionNumber: 4, recordCount: 46, appOnly: true,
+    lastRecord: { id: board(85), displayNumber: "PED-000046", submittedAtUtc: at(15, "12:32") } }),
+  summary(86, "Reclamo", "REC", "Draft", { recordCount: 0, hasRecords: false }),
+];
+const bellItems = { unread: 3, items: [
+  { id: "formApprovals:21", kind: "formApprovals", params: { count: "3", formName: name }, occurredAtUtc: at(15, "16:20"),
+    link: `${sheet}?vista=por-aprobar`, read: false },
+  { id: "ruleNoticeFailed:21", kind: "ruleNoticeFailed", params: { displayNumber: "VIS-000126" }, occurredAtUtc: at(13, "16:05"),
+    link: `${sheet}/${allRows[4].id}/completa`, read: false },
+  { id: "personalLoginMethod", kind: "personalLoginMethod", params: {}, occurredAtUtc: "2026-09-20T13:12:00Z", link: "/cuenta", read: false },
+] };
+const bellCalls = [get("/api/notifications", bellItems), get(forms, pagedOf(boardForms)), get(`${forms}/filter-counts`, { all: 5, deactivated: 0 }),
+  get(`${forms}/pending`, paged([{ id, name, pending: 3 }, { id: board(80), name: "Entrega de pedido", pending: 1 }]))];
+const bellApp = app("/org/formularios", bellCalls, ["3 respuestas por aprobar en Visita a cliente", "No se pudo mandar el aviso de VIS-000126"],
+  [click("Avisos: 3")], owner, "body");
+const phoneBellApp = app("/avisos", bellCalls, ["3 respuestas por aprobar en Visita a cliente", "No se pudo mandar el aviso de VIS-000126"]);
+
+// Las reglas del tablero (FRM-Editor-Reglas): avisar al recibir, pedir aprobación con sus dos casillas, el PDF al aprobar, un
+// aviso al Dueño desde 100.000 y otro al rechazar.
+const boardQuestions = [{ fieldId: clientField, type: "ShortText", label: "Cliente" }, { fieldId: amountField, type: "Number", label: "Monto estimado" }, { fieldId: reasonField, type: "Choice", label: "Motivo",
+    choices: [{ choiceId: newSale, label: "Venta nueva" }, { choiceId: followUp, label: "Seguimiento" }, { choiceId: complaint, label: "Reclamo" }] }];
+const noticeAt = (templateId) => ({ templateId, variables: ["{number}"] });
+const receivedRule = (notifyRole) => ({ event: "Received", conditions: [], actions: [
+  { kind: "NotifySubmitter", text: "Recibimos {number}. Te avisamos cuando la aprueben.", template: noticeAt(noticeTemplate.id) },
+  ...(notifyRole ? [{ kind: "NotifyRole", roleId: supervisor.id, text: "Llegó {number}: esperá tu aprobación.", template: noticeAt(noticeTemplate.id) }] : []),
+  { kind: "RequestApproval", roleId: supervisor.id, submitterMayDecide: false, rejectReasonRequired: true }] });
+const approvedRule = { event: "Approved", conditions: [], actions: [{ kind: "BuildPdf" },
+  { kind: "NotifySubmitter", text: "Aprobaron {number}. Te mandamos el comprobante.", attachPdf: true, template: noticeAt(receiptTemplate.id) },
+  { kind: "SendEmail", emailRecipient: { kind: "Address", address: "administracion@delta.ejemplo.com" }, text: "Se aprobó {number}.", attachPdf: true }] };
+const bigSaleRule = (conditions) => ({ event: "Approved", conditions, actions: [{ kind: "NotifyRole", roleId: ownerRole.id,
+  text: `Se aprobó {number}, de {${clientField}}, por {${amountField}}.`, template: noticeAt(noticeTemplate.id) }] });
+const rejectedRule = { event: "Rejected", conditions: [], actions: [{ kind: "NotifySubmitter", text: "Rechazaron {number}: {reason}." }] };
+const fromAmount = { fieldId: amountField, operator: "gte", values: ["100000"] };
+function boardRules(rules, questionOptions = []) {
+  return { name, revision: 7, hasPublishedVersion: true, questions: boardQuestions, rules, selectedOptions: { roles: [supervisor, ownerRole],
+    members: [], templates: [noticeTemplate, receiptTemplate], questionOptions } };
+}
+function rulesBoardApp(rules, actions, readyTexts, extra = [], questionOptions = []) {
+  return app(`${route}/reglas`, [get(`${form}/rules`, boardRules(rules, questionOptions)), get(`${form}/rules/options/roles`, paged([supervisor, ownerRole])),
+    get(`${form}/rules/options/templates`, paged([noticeTemplate, receiptTemplate])), ...extra], readyTexts, actions);
+}
+const approvalRulesApp = rulesBoardApp([receivedRule(true), approvedRule, bigSaleRule([fromAmount]), rejectedRule], [click("Editar la regla 1")],
+  ["Puede decidir quien cargó", "Exigir motivo al rechazar"]);
+const phoneApprovalRulesApp = rulesBoardApp([receivedRule(false), approvedRule, bigSaleRule([fromAmount]), rejectedRule], [click("Editar la regla 1")],
+  ["Puede decidir quien cargó", "Exigir motivo al rechazar"]);
+const retiredOptionApp = rulesBoardApp([receivedRule(false), approvedRule,
+  bigSaleRule([fromAmount, { fieldId: reasonField, operator: "in", values: [warranty] }]), rejectedRule], [click("Editar la regla 3")],
+["«Garantía» ya no está disponible."], [], [{ fieldId: reasonField, id: warranty, label: "Garantía", available: false }]);
+const unattachedEmail = { ...approvedRule, actions: approvedRule.actions.map((action) => action.kind === "SendEmail" ? { ...action, attachPdf: false } : action) };
+const recordsRequired = api("PUT", `${form}/rules`, { code: "Forms.Rules.RecordsReadRequired",
+  detail: "No se guardaron las reglas: un aviso que cita preguntas o adjunta el PDF pide también «Ver respuestas».", traceId: "galeria-21" }, 403);
+// En el teléfono la regla se edita en su pantalla y «Reglas» vuelve a la lista sin perder lo editado.
+const withoutRecords = (done = []) => rulesBoardApp([receivedRule(false), unattachedEmail, bigSaleRule([fromAmount]), rejectedRule],
+  [click("Editar la regla 2"), { ...click("Adjuntar el PDF", "checkbox"), nth: 1 }, ...done, click("Guardar reglas")], ["Ver respuestas"], [recordsRequired]);
+const withoutRecordsApp = withoutRecords();
+const phoneWithoutRecordsApp = withoutRecords([click("Reglas", "link")]);
+
 export function buildGallery() {
   const cases = [];
   const add = (group, board, state, fixture, stateKey) => cases.push(galleryCase(group, board, state, fixture, { stateKey }));
@@ -162,7 +286,24 @@ export function buildGallery() {
   pair("reglas", "FRM-Editor-Reglas-Bloque", "M-FRM-Reglas-Bloque", "Las reglas", blockApp);
   add("pdf", "FRM-Pdf", "Estilo moderno", pdfApp);
   pair("lista", "FRM-Formularios-21", "M-FRM-Formularios-21", "Activos", listingApp);
-  pair("aprobacion", "FRM-Por-Aprobar", "M-FRM-Por-Aprobar", "Para mí", queueApp);
+  // El tablero se dibuja entero y la galería fotografía su primera pantalla: los dos se llevan a lo que muestra el estado.
+  const focused = (board, state, fixture, boardText, appActions = []) => cases.push(galleryCase("reglas", board, state,
+    { ...fixture, actions: [...fixture.actions, ...appActions] }, boardText ? { boardActions: [{ type: "scroll", selector: `text=${boardText}` }] } : {}));
+  const toApproval = [scroll("Puede decidir quien cargó", "checkbox")];
+  focused("FRM-Editor-Reglas", "Pedir aprobación", approvalRulesApp, "Puede decidir quien cargó", toApproval);
+  focused("M-FRM-Reglas", "Pedir aprobación", phoneApprovalRulesApp, "Puede decidir quien cargó", toApproval);
+  for (const board of ["FRM-Editor-Reglas", "M-FRM-Reglas"]) focused(board, "Una opción que ya no está", retiredOptionApp, "Esa opción ya no está: elegí otra.");
+  focused("FRM-Editor-Reglas", "Sin «Ver respuestas»", withoutRecordsApp);
+  focused("M-FRM-Reglas", "Sin «Ver respuestas»", phoneWithoutRecordsApp);
+  pair("respuestas", "FRM-Respuestas-21", "M-FRM-Respuestas-21", "Por aprobar", queueBoardApp);
+  pair("respuestas", "FRM-Respuestas-21", "M-FRM-Respuestas-21", "Por resolver", unresolvedBoardApp);
+  pair("respuestas", "FRM-Respuestas-21", "M-FRM-Respuestas-21", "Todas", allBoardApp);
+  add("respuestas", "FRM-Respuestas-21", "Estado: Anulada", voidedBoardApp);
+  cases.push(at320(cases.find((item) => item.board === "M-FRM-Respuestas-21" && item.state === "Todas")));
+  add("correccion", "FRM-Respuesta-Anular", "Exportar con las anuladas", exportVoidedApp);
+  add("campana", "Campana-21", "Con avisos", bellApp, "campana");
+  add("campana", "M-Campana-21", "Con avisos", phoneBellApp);
+  cases.push(at320(cases.find((item) => item.board === "M-Campana-21")));
   for (const confirmed of [false, true]) pair("aprobacion", "FRM-Respuesta-Aprobacion", "M-FRM-Respuesta-Aprobacion", confirmed ? "¿Aprobar?" : "Por aprobar", approvalApp(confirmed));
   pair("correccion", "FRM-Respuesta-Corregir", "M-FRM-Respuesta-Corregir", "Corregir", correctionApp);
   pair("correccion", "FRM-Respuesta-Anular", "M-FRM-Respuesta-Anular", "Anular", voidApp);
