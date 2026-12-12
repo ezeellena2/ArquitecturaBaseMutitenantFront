@@ -20,6 +20,7 @@ import type { FormRecordCorrected, FormRecordCorrection, FormRecordDetailRespons
 import { fetchFormRecordCorrection, fetchRecordCorrectionOptions, sameFormCorrectionOperation, sendFormCorrection } from "../../api/workflow";
 import { applyEntryDependentDefaults, useEntryDependentOptions } from "../../hooks/useEntryDependentOptions";
 import { maxAttachedBytes } from "../../hooks/useFormEntryUpload";
+import { changedEntryQuestions, useEntryServerErrors } from "../../hooks/useEntryServerErrors";
 import { refreshRecordWorkflow } from "../../hooks/useRecordWorkflow";
 import { entryProjection, entryRowValues, serializeEntry } from "../../lib/entryProjection";
 import { validateEntryDraft } from "../../lib/entrySubmission";
@@ -115,8 +116,8 @@ function CorrectionEditor({ formId, detail, scope, compact, entry, title, onCanc
   const dependent = useEntryDependentOptions(formId, entry.versionId, projection.shown, projection.values, source);
   const oldQuestions = useMemo(() => new Map(detail.questions.map((question) => [question.fieldId, question])), [detail.questions]);
   const wait = useRetryAfterOf(failure);
-  const fieldErrors = Object.fromEntries(Object.entries(failure?.errors ?? {}).flatMap(([field, messages]) =>
-    /^(?:questions|answers)\./.test(field) && messages[0] ? [[field, messages[0]]] : []));
+  const server = useEntryServerErrors(failure);
+  const fieldErrors = server.errors;
   const errors = attempted ? { ...validateEntryDraft(entry, draft, invalid, t, draft.retained), ...fieldErrors } : fieldErrors;
   // Los errores se rearman en cada cambio; el foco y las zonas se mueven solo con un intento o una respuesta nueva.
   const errorRequest = useMemo(() => ({ validation, error: upload.error }), [validation, upload.error]);
@@ -138,7 +139,10 @@ function CorrectionEditor({ formId, detail, scope, compact, entry, title, onCanc
   function update(change: Partial<CorrectionDraft>) {
     setDraft((current) => ({ ...current, ...change }));
     setDirty(true);
-    setDismissed(upload.error);
+    // Un error por pregunta se va al cambiar su pregunta; los demás, con cualquier cambio.
+    const questions = (["values", "files", "rows", "retained"] as const)
+      .flatMap((field) => field in change ? changedEntryQuestions(draft[field], change[field]) : []);
+    if (!server.hasErrors || server.clear(questions)) setDismissed(upload.error);
   }
 
   function requestClose() {

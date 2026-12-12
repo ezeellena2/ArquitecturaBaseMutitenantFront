@@ -30,6 +30,7 @@ import { EntrySent } from "../components/entry/EntrySent";
 import { RecordForm } from "../components/records/RecordForm";
 import { applyEntryDependentDefaults, useEntryDependentOptions } from "../hooks/useEntryDependentOptions";
 import { useFormEntryUpload } from "../hooks/useFormEntryUpload";
+import { changedEntryQuestions, useEntryServerErrors } from "../hooks/useEntryServerErrors";
 import { entryProjection, entryRowValues, serializeEntry } from "../lib/entryProjection";
 import { emptyEntryDraft, reconcileEntryDraft, validateEntryDraft, type EntryDraft } from "../lib/entrySubmission";
 import { recordsReturnHref } from "../lib/recordFilters";
@@ -136,10 +137,8 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
 
   const uploadError = upload.error !== dismissedError ? upload.error : null;
   const failure = unavailable(adoptError) || isNotFoundError(adoptError) ? adoptError : uploadError;
-  const serverErrors = useMemo(() => Object.fromEntries(Object.entries(failure?.errors ?? {})
-    .filter(([field, messages]) => /^(?:questions|answers)\./.test(field) && messages[0])
-    .map(([field, messages]) => [field, messages[0]])), [failure]);
-  const hasFieldErrors = Object.keys(serverErrors).length > 0;
+  const server = useEntryServerErrors(failure);
+  const { errors: serverErrors, hasErrors: hasFieldErrors } = server;
   const dirty = !sent && (isDirty || Object.values(files).some((items) => items.length > 0));
   const guard = useUnsavedChangesGuard(dirty || upload.isUploading);
   useLayoutEffect(() => { pageAtCompletion.current = page; }, [page]);
@@ -199,8 +198,9 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
   }, [defaults, entry.questions, getValues, setValue]);
 
   function update<K extends keyof EntryDraft>(field: K, value: FieldPathValue<EntryDraft, K>) {
+    const before = getValues(field);
     setValue(field, value, { shouldDirty: true });
-    if (hasFieldErrors) setDismissedError(upload.error);
+    if (hasFieldErrors && server.clear(changedEntryQuestions(before, value))) setDismissedError(upload.error);
   }
 
   function close() {
