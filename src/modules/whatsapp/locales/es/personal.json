@@ -17,5 +17,30 @@
   "continueOnWhatsApp": "Seguir en WhatsApp",
   "unlinking": "Desvinculando…",
   "lastForm": "Vos: Respondiste {{name}}",
-  "lastFormUnnamed": "Vos: Respondiste un formulario"
+  "lastFormUnnamed": "Vos: Respondiste un formulario",
+  "accountChats": {
+    "title": "Chat de WhatsApp",
+    "organization": "Organización",
+    "state": "Estado",
+    "empty": "Todavía no tenés chats con organizaciones",
+    "actions": "Acciones de {{name}}",
+    "link": "Vincular",
+    "open": "Abrir el chat",
+    "pagination": "Páginas de chats con organizaciones",
+    "states": { "Linked": "Vinculado", "Unlinked": "Sin vincular", "NoChat": "Sin chat todavía", "Suspended": "Suspendida" },
+    "notices": {
+      "label": "Avisos",
+      "about": "Avisos de {{name}}",
+      "off": "No llegan",
+      "until": "Llegan hasta el {{date}}",
+      "template": "Solo con plantilla",
+      "untilHelp": "Te llegan hasta 24 horas después de tu último mensaje a {{name}}.",
+      "templateHelp": "Pasaron 24 horas desde tu último mensaje a {{name}}. Te llegan solo los avisos con una plantilla aprobada. Si le escribís, vuelven a llegar todos."
+    },
+    "verify": {
+      "title": "Vincular Chat de WhatsApp",
+      "hint": "Te mandamos un código al número desde el que escribiste a {{name}}.",
+      "success": "Vinculaste el chat de WhatsApp."
+    }
+  }
 }

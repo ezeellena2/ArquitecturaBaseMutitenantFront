@@ -177,6 +177,8 @@ export interface ModuleRegistration {
   };
   routes: readonly ModuleRoute[];
   home?: { guard: ModuleGuard; Content: ComponentType<ModuleContentProps> };
+  /** Una zona del perfil personal que se muestra debajo de «Cómo entrás». */
+  account?: { guard: ModuleGuard; Content: ComponentType<ModuleContentProps> };
   /** El nombre del módulo en la ficha de una organización (Plataforma › Módulos), aunque no aporte acciones propias. */
   nameKey?: string;
   organizationUi?: { nameKey: string; guard: ModuleGuard; Content: ComponentType<ModuleOrganizationUiProps> };

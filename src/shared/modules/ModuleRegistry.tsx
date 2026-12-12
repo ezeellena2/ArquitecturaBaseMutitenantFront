@@ -10,6 +10,18 @@ import { ModuleRegistryContext, useModuleHome, useModuleRegistry } from "./useMo
 
 export const ModuleRegistryProvider = ModuleRegistryContext.Provider;
 
+export function ModuleAccount() {
+  const registry = useModuleRegistry();
+  const { data: me } = useCurrentUser();
+  if (!me || me.access !== "consumer") return null;
+  return registry.map((module) => {
+    const part = module.account;
+    if (!part || part.guard(me) !== "allowed") return null;
+    const Content = part.Content;
+    return <Suspense key={`${module.id}:${me.id}`} fallback={null}><Content me={me} /></Suspense>;
+  });
+}
+
 /** Se monta sólo para una fila real autorizada; el fallback conserva las acciones genéricas. */
 export function ModuleOrganizationUi({ moduleId, children, ...props }: Omit<ModuleOrganizationUiProps, "me"> & { moduleId: string }) {
   const registry = useModuleRegistry();

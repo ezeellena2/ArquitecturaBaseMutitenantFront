@@ -28,6 +28,7 @@ import { useFormat } from "@/shared/format/useFormat";
 import { AccountDeletionDialog } from "../components/AccountDeletionDialog";
 import { ImportantNotice } from "@/shared/ui/ImportantNotice";
 import { InfoButton } from "@/shared/ui/InfoButton";
+import { ModuleAccount } from "@/shared/modules/ModuleRegistry";
 
 export function AccountPage() {
   const { t } = useTranslation(["common", "account"]);
@@ -77,6 +78,7 @@ export function AccountPage() {
       {methods.error ? <div className="p-4"><FormError message={apiErrorMessage(methods.error, t)} /><Button type="button" onClick={() => { void methods.refetch(); }}>{t("actions.retry")}</Button></div> : null}
       {methods.data ? <LoginMethodsTable methods={methods.data.methods.filter((method) => method.type !== "Phone" || whatsApp)} canLinkGoogle={methods.data.canLinkGoogle} onAction={(action, method, returnFocus) => { if (action === "verify") setVerifyMethod(method); else setChange({ action, method, returnFocus }); }} /> : null}
     </Section>
+    <ModuleAccount />
     <Section title={t("account:privacy")}>
       <List label={t("account:privacy")}>
         <ListItem icon={<Trash2 aria-hidden="true" />} title={<span className="inline-flex items-center gap-1.5">{t("account:deletion")}

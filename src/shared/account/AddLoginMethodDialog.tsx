@@ -30,7 +30,23 @@ import { loginMethodErrorField } from "./errors";
 import { useHasLoginChannel } from "./useLoginChannels";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 
-interface Props { open: boolean; onOpenChange: (open: boolean) => void; onComplete: () => void; method?: AccountLoginMethod }
+interface AccountCodeVerification {
+  readonly id: string;
+  readonly title: string;
+  readonly description: string;
+  readonly successMessage: string;
+  sendCode(key: string): Promise<{ readonly resendAfterSeconds: number }>;
+  verifyCode(code: string, key: string): Promise<void>;
+}
+interface Props {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onComplete: () => void;
+  returnFocusTo?: HTMLElement | null;
+  method?: AccountLoginMethod;
+  /** Otro recorrido de verificación de WhatsApp comparte el diálogo, con su propio destinatario y operaciones. */
+  verification?: AccountCodeVerification;
+}
 const codeLength = 6;
 
 /// Ninguna elección se descarta en silencio (162): el correo y el número quedan escritos los dos mientras el diálogo está
@@ -66,12 +82,12 @@ function sameSend(a: SendOperation, b: SendOperation) {
 
 /** Un recorrido nuevo al abrir o cambiar de método; ningún dato personal sale de la memoria del diálogo. */
 export function AddLoginMethodDialog(props: Props) {
-  return props.open ? <AddLoginMethodFlow key={props.method?.id ?? "new"} {...props} /> : null;
+  return props.open ? <AddLoginMethodFlow key={props.verification?.id ?? props.method?.id ?? "new"} {...props} /> : null;
 }
 
-function AddLoginMethodFlow({ onOpenChange, onComplete, method }: Props) {
+function AddLoginMethodFlow({ onOpenChange, onComplete, method, verification, returnFocusTo }: Props) {
   const { t } = useTranslation(["account", "auth", "common", "errors"]);
-  const restoreFocus = useRestoreFocusOnClose();
+  const restoreFocus = useRestoreFocusOnClose(true, returnFocusTo);
   const whatsApp = useHasLoginChannel("whatsapp");
   const queryClient = useQueryClient();
   const { phone: isPhone } = useAppChrome();
@@ -89,6 +105,7 @@ function AddLoginMethodFlow({ onOpenChange, onComplete, method }: Props) {
   const revision = useRef(0);
   const alive = useRef(true);
   const started = useRef(false);
+  const existingId = verification?.id ?? method?.id;
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   // Los métodos, la cuenta y la campana, que pide un método propio mientras no lo hay.
   function refreshAccount() {
@@ -97,6 +114,7 @@ function AddLoginMethodFlow({ onOpenChange, onComplete, method }: Props) {
     void invalidateNotifications(queryClient);
   }
   const request = useIdempotentMutation(async (operation: SendOperation, key) => {
+    if (verification) return { methodId: verification.id, ...await verification.sendCode(key) };
     if (operation.destination === null) return sendLoginMethodCode(operation.methodId, key);
     if (operation.methodId) return sendLoginMethodCode(operation.methodId, key);
     const result = await addLoginMethod(operation.destination.type === "phone" ? { phone: operation.destination.phone, channel: "whatsapp" } : { email: operation.destination.email }, key);
@@ -105,28 +123,29 @@ function AddLoginMethodFlow({ onOpenChange, onComplete, method }: Props) {
   },
   { meta: { handlesError: true }, sameOperation: sameSend });
   const verify = useIdempotentMutation(async (operation: VerifyOperation, key) => {
+    if (verification) { await verification.verifyCode(operation.code, key); return; }
     await verifyLoginMethod(operation.methodId, { code: operation.code }, key);
     // Reconciliar antes de que el helper descarte la respuesta de un diálogo desmontado.
     refreshAccount();
   },
     { meta: { handlesError: true }, sameOperation: (a, b) => a.revision === b.revision && a.methodId === b.methodId && a.code === b.code });
   const busy = request.isPending || verify.isPending;
-  const phone = method?.type === "Phone" || (step?.destination?.type ?? type) === "phone";
+  const phone = Boolean(verification) || method?.type === "Phone" || (step?.destination?.type ?? type) === "phone";
   function current(operation: { revision: number }) { return alive.current && operation.revision === revision.current; }
   function edit() { revision.current++; form.clearErrors(); setFailure(null); }
   function close() { alive.current = false; revision.current++; onOpenChange(false); }
   function sendExisting() {
-    if (method) send({ revision: revision.current, methodId: method.id, destination: null });
+    if (existingId) send({ revision: revision.current, methodId: existingId, destination: null });
   }
 
   function sendRejected(error: unknown) {
     retry.startFromError(error);
-    if (!method && !step && error instanceof ApiError) {
+    if (!existingId && !step && error instanceof ApiError) {
       if (applyApiErrorToForm(error, form.setError, { email: "email", phone: "phone" })) return;
       // Con campos desconocidos, el error general también se muestra; nunca pisa el mensaje ya ubicado.
       if (error.errors?.phone?.[0] || error.errors?.email?.[0]) { setFailure(apiErrorMessage(error, t)); return; }
     }
-    if (!method && !step && loginMethodErrorField(error) === "phone") form.setError("phone", { type: "server", message: apiErrorMessage(error, t) });
+    if (!existingId && !step && loginMethodErrorField(error) === "phone") form.setError("phone", { type: "server", message: apiErrorMessage(error, t) });
     else setFailure(apiErrorMessage(error, t));
   }
   function send(operation: SendOperation) {
@@ -144,7 +163,7 @@ function AddLoginMethodFlow({ onOpenChange, onComplete, method }: Props) {
     });
   }
   useEffect(() => {
-    if (method && !started.current) {
+    if (existingId && !started.current) {
       started.current = true;
       // Un Phone pendiente ya fue normalizado: /code recibe sólo su id y no vuelve a validar países de alta.
       sendExisting();
@@ -158,7 +177,7 @@ function AddLoginMethodFlow({ onOpenChange, onComplete, method }: Props) {
       onSuccess: () => {
         if (!current(operation)) return;
         const value = phone ? maskPhone(destination) : destination;
-        toastSuccess(t(method ? "account:verifiedToast" : phone ? "account:phoneAdded" : "account:added", { value }));
+        toastSuccess(verification?.successMessage ?? t(method ? "account:verifiedToast" : phone ? "account:phoneAdded" : "account:added", { value }));
         onComplete(); close();
       },
       onError: (error) => {
@@ -171,16 +190,16 @@ function AddLoginMethodFlow({ onOpenChange, onComplete, method }: Props) {
     });
   }
   const destination = method?.value ?? (step?.destination?.type === "phone" ? step.destination.phone.number : step?.destination?.email ?? "");
-  const hint = t(phone ? "account:phoneSentHint" : "account:sentHint", { value: phone ? maskPhone(destination) : maskEmail(destination) });
+  const hint = verification?.description ?? t(phone ? "account:phoneSentHint" : "account:sentHint", { value: phone ? maskPhone(destination) : maskEmail(destination) });
   const resendAction = step ? <Button type="button" variant="link" className="self-start md:mr-auto" disabled={busy || resend.isRunning || retry.isRunning}
     onClick={() => send({ ...step, revision: revision.current })}>{retry.label ?? (resend.isRunning ? t("common:code.resendIn", { seconds: resend.seconds }) : t("common:code.resend"))}</Button> : null;
   return <Dialog open onOpenChange={(open) => { if (!open) close(); }}>
     <DialogContent size="sm" onCloseAutoFocus={restoreFocus} aria-describedby={step ? "method-code-hint" : undefined}>
       <form noValidate onSubmit={(event) => {
-        if (method && !step) { event.preventDefault(); sendExisting(); }
+        if (existingId && !step) { event.preventDefault(); sendExisting(); }
         else void (step ? codeForm.handleSubmit(confirm) : form.handleSubmit((values) => send({ destination: destinationOf(values), revision: revision.current })))(event);
       }}>
-        <DialogHeader><DialogTitle>{t(method || step ? phone ? "account:verifyPhoneTitle" : "account:verifyTitle" : whatsApp ? "account:add" : "account:addEmail")}</DialogTitle></DialogHeader>
+        <DialogHeader><DialogTitle>{verification?.title ?? t(method || step ? phone ? "account:verifyPhoneTitle" : "account:verifyTitle" : whatsApp ? "account:add" : "account:addEmail")}</DialogTitle></DialogHeader>
         <DialogBody>
           {step ? <>
             <DialogDescription id="method-code-hint">{hint}</DialogDescription>
@@ -188,7 +207,8 @@ function AddLoginMethodFlow({ onOpenChange, onComplete, method }: Props) {
               aria-describedby="method-code-hint" onChange={(value) => { revision.current++; code.field.onChange(value); codeForm.clearErrors("code"); setFailure(null); }} />
             {phone ? <p className="text-xs text-[var(--t3)]">{t("common:code.whatsappNotice")}</p> : null}
             {isPhone ? resendAction : null}
-          </> : method ? <DialogDescription>{request.isPending ? t("common:code.sending") : phone ? maskPhone(method.value ?? "") : maskEmail(method.value ?? "")}</DialogDescription> : <>
+          </> : existingId ? <DialogDescription>{request.isPending ? t("common:code.sending")
+            : verification?.description ?? (phone ? maskPhone(method?.value ?? "") : maskEmail(method?.value ?? ""))}</DialogDescription> : <>
             {/* 262: el correo o el teléfono se elige en la pieza, como todo lo que se elige de una lista. */}
             {whatsApp ? <FormField label={t("account:chooseMethod")}>
               <Picker disabled={busy} value={type} onChange={(choice) => { if (choice !== type) { edit(); form.setValue("type", choice as "email" | "phone"); } }}

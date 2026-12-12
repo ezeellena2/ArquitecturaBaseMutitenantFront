@@ -1,7 +1,7 @@
 import { lazy } from "react";
 import { WhatsAppIcon } from "@/shared/ui/icons";
 import type { ModuleGuard, ModuleRegistration, ModuleTexts, ModuleTextsLoader } from "@/shared/modules/types";
-import { platformWhatsAppPermissions, whatsappPermissions } from "./access";
+import { personalGuard, platformWhatsAppPermissions, whatsappPermissions } from "./access";
 import { botRoutes } from "./bot/routes";
 import { broadcastsRoutes } from "./broadcasts/routes";
 import { chatsRoutes } from "./chats/routes";
@@ -12,6 +12,8 @@ import { phonesRoutes, phonesUsersActions } from "./phones/routes";
 import { settingsRoutes } from "./settings/routes";
 import { teamsRoutes } from "./teams/routes";
 import { templatesRoutes } from "./templates/routes";
+
+const AccountChatsSection = lazy(() => import("./personal/components/AccountChatsSection").then((module) => ({ default: module.AccountChatsSection })));
 
 /** Las pantallas de Números: la tarjeta del Inicio y los pendientes llevan ahí. */
 export const numbersPath = "/org/whatsapp/numeros";
@@ -61,6 +63,7 @@ export const whatsappRegistration: ModuleRegistration = {
   nameKey: "whatsapp:title",
   resources: { es: { whatsapp: texts("es"), enums: enums("es") }, en: { whatsapp: texts("en"), enums: enums("en") } },
   permissions: { organization: whatsappPermissions, platform: platformWhatsAppPermissions },
+  account: { guard: personalGuard, Content: AccountChatsSection },
   // El orden es el del menú: el panel WhatsApp (Chats, Contactos y Difusiones) y Administración › WhatsApp (Números, Bot,
   // Equipos, Plantillas y Configuración); en Plataforma, Consultas y su Administración; en el perfil personal, Mensajes.
   routes: [...chatsRoutes, ...contactsRoutes, ...broadcastsRoutes, ...numbersRoutes, ...botRoutes, ...teamsRoutes, ...templatesRoutes,

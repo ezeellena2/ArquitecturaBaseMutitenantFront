@@ -17,5 +17,30 @@
   "continueOnWhatsApp": "Continue on WhatsApp",
   "unlinking": "Unlinking…",
   "lastForm": "You: Answered {{name}}",
-  "lastFormUnnamed": "You: Answered a form"
+  "lastFormUnnamed": "You: Answered a form",
+  "accountChats": {
+    "title": "WhatsApp chat",
+    "organization": "Organization",
+    "state": "Status",
+    "empty": "You don't have chats with organizations yet",
+    "actions": "Actions for {{name}}",
+    "link": "Link",
+    "open": "Open chat",
+    "pagination": "Pages of chats with organizations",
+    "states": { "Linked": "Linked", "Unlinked": "Unlinked", "NoChat": "No chat yet", "Suspended": "Suspended" },
+    "notices": {
+      "label": "Notifications",
+      "about": "Notifications from {{name}}",
+      "off": "Not delivered",
+      "until": "Delivered until {{date}}",
+      "template": "Templates only",
+      "untilHelp": "You can receive notifications for 24 hours after your last message to {{name}}.",
+      "templateHelp": "It's been 24 hours since your last message to {{name}}. You'll only receive notifications sent with an approved template. Send another message to reopen the window."
+    },
+    "verify": {
+      "title": "Link WhatsApp chat",
+      "hint": "We sent a code to the number you used to message {{name}}.",
+      "success": "You linked the WhatsApp chat."
+    }
+  }
 }
