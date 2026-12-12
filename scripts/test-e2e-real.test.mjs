@@ -23,6 +23,7 @@ import { runDatosPersonasRealE2E } from "./test-e2e-real-datos-personas.mjs";
 import { runCicloDeVidaRealE2E } from "./test-e2e-real-ciclo-de-vida.mjs";
 import { runFotosYDocumentosRealE2E } from "./test-e2e-real-fotos-y-documentos.mjs";
 import { runCondicionesCalculosLineasRealE2E } from "./test-e2e-real-condiciones-calculos-lineas.mjs";
+import { runCargarWebRealE2E } from "./test-e2e-real-cargar-web.mjs";
 import { runReportesRealE2E } from "./test-e2e-real-reportes.mjs";
 import { runMcpRealE2E } from "./e2e/mcp.mjs";
 import { acceptAssistantNoticeFromHome } from "./assistant-real-ui.mjs";
@@ -2742,6 +2743,10 @@ test("Fotos y documentos E18 en 1440: configuración, respuesta con archivos, re
 
 test("Condiciones, cálculos y líneas E19: publicar, recibir ítems y cálculo, exportar y copiar", { timeout: 1_800_000 }, async () => {
   await runCondicionesCalculosLineasRealE2E({ build: false });
+});
+
+test("Carga web E20: publicar, cargar con archivos, reintentar, conservar el borrador y leer lo propio", { timeout: 1_800_000 }, async () => {
+  await runCargarWebRealE2E({ build: false });
 });
 
 // Catálogo de capacidades y reportes (verificación, KAN-335): con el modelo falso, que pide el reporte y dice su catálogo, y el

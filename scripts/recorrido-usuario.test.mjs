@@ -71,6 +71,14 @@ test("el recorrido de una etapa corre solo sus pasos, con la clave de sus commit
   assert.equal(ciclo.manual, cicloDeVidaManualChecks);
   assert.equal(ciclo.run, runCicloDeVidaJourney);
   assert.notEqual(ciclo, datos);
+  const clave = "20-cargar-desde-la-web";
+  assert.deepEqual(parseJourneyArguments(["--no-build", "--etapa=" + clave]), { build: false, widths: [1440, 390], stage: clave });
+  const { cargarWebDefinitions, cargarWebManualChecks, runCargarWebJourney } = await import("./recorrido-usuario-cargar-web.mjs");
+  const carga = stageJourneyOf(clave);
+  assert.equal(carga.definitions, cargarWebDefinitions);
+  assert.equal(carga.manual, cargarWebManualChecks);
+  assert.equal(carga.run, runCargarWebJourney);
+  assert.ok(carga.definitions.every(({ recorrido }) => recorrido === "cargar-una-respuesta"));
   // Los reportes del asistente corren con `--etapa=catalogo-y-reportes`: pedir un reporte y descargarlo, con su número y su cliente.
   assert.deepEqual(parseJourneyArguments(["--no-build", "--width=390", "--etapa=catalogo-y-reportes"]),
     { build: false, widths: [390], stage: "catalogo-y-reportes" });
