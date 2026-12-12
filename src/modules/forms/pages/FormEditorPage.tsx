@@ -32,7 +32,7 @@ import { Section, SectionFields } from "@/shared/ui/Section";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { Textarea } from "@/shared/ui/textarea";
 import { homeOf } from "@/tenancy/access";
-import { checkFormPublication, createForm, fetchForm, formPublicationCheckQueryKey, formQueryKey, formsDefinitionsQueryRoot } from "../api/forms";
+import { createForm, fetchForm, formQueryKey, formsDefinitionsQueryRoot } from "../api/forms";
 import { fetchOrganizationFormSettings, organizationFormSettingsKey } from "../api/settings";
 import { fetchFormRecordFacets, formRecordFacetsQueryKey } from "../api/records";
 import type { CreateFormRequest, FormAudience, FormDetailResponse } from "../api/types";
@@ -50,6 +50,7 @@ import { PublicationBand, PublicationStatusHeader } from "../components/Publicat
 import { PublishDialog } from "../components/PublishDialog";
 import { QuestionEditor, type CatalogQuestionSlotProps } from "../components/QuestionEditor";
 import { formErrorField, formFieldErrors, isShownInFormField, type FormFieldError } from "../errors";
+import { useComponentCount } from "../hooks/useComponentCount";
 import { useFormPublicationTracking } from "../hooks/useFormPublicationTracking";
 import { useSavedFormDraft } from "../hooks/useSavedFormDraft";
 import {
@@ -671,13 +672,7 @@ function LoadedFormEditor({
         }
       : undefined;
 
-  // El diálogo dispara el chequeo; el editor solo muestra el último conteo que devolvió ese pedido.
-  const componentCount = useQuery({
-    queryKey: formPublicationCheckQueryKey(saved.id),
-    queryFn: ({ signal }) => checkFormPublication(saved.id, signal),
-    enabled: false,
-    select: (check) => check.componentCount,
-  }).data;
+  const componentCount = useComponentCount(saved, draft.appOnly ?? false);
   const designContent = (
     <>
       {phone && deactivated ? <DeactivationBarTool onOpen={() => setDeactivationOpen(true)} /> : null}
