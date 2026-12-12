@@ -112,7 +112,7 @@ function RuleActionFields({ id, action, references, tokens, pdfError, pdfDisable
     {email?.kind === "Address" && <FormField label={t("rules.emailAddress")}><EmailField value={email.address ?? null} disabled={disabled}
       onChange={(address) => onChange({ ...action, emailRecipient: { ...email, address } })} /></FormField>}
     {email?.kind === "Answer" && <FormField label={t("rules.chooseQuestion")}><Picker value={email.fieldId ?? null}
-      options={references.questions.filter(({ type }) => type === "Email").map(({ fieldId, label }) => ({ value: fieldId, label }))}
+      options={references.questions.filter(({ type, rowsOf }) => type === "Email" && !rowsOf).map(({ fieldId, label }) => ({ value: fieldId, label }))}
       disabled={disabled} onChange={(fieldId) => onChange({ ...action, emailRecipient: { ...email, fieldId } })} /></FormField>}
     {action.kind === "SendCustomerPdf" && <FormField label={t("rules.contact")}>
       <Picker value={action.fieldId ?? null} options={contacts.map(({ fieldId, label }) => ({ value: fieldId, label }))}

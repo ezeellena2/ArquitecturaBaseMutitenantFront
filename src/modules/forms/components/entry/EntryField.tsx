@@ -12,6 +12,7 @@ import { Picker, type PickerProps } from "@/shared/ui/Picker";
 import { ReadOnlyField } from "@/shared/ui/ReadOnlyField";
 import { Textarea } from "@/shared/ui/textarea";
 import { DateField } from "@/shared/ui/fields/DateField";
+import { EmailField } from "@/shared/ui/fields/EmailField";
 
 export interface EntryFieldProps {
   readonly question: FormEntryQuestion;
@@ -141,6 +142,11 @@ export function EntryField(props: EntryFieldProps) {
       return <FormField {...field}>
         <Input disabled={disabled} value={textValue} maxLength={question.maxLength ?? undefined}
           onChange={(event) => onChange(event.target.value)} />
+      </FormField>;
+    case "Email":
+      return <FormField {...field}>
+        <EmailField disabled={disabled} value={textValue || null} maxLength={question.maxLength ?? undefined}
+          onChange={(email) => onChange(email ?? undefined)} />
       </FormField>;
     default:
       return <ReadOnlyField label={question.label}>{t("forms:records.unanswered")}</ReadOnlyField>;

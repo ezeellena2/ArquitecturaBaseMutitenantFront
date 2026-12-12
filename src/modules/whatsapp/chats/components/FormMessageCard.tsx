@@ -354,6 +354,9 @@ function FormResponseBubble({
   const stackFileRejection = phone && fileRejection !== null;
   const fileField = form.canReadValues ? form.errorFieldLabel : null;
   const messageUnavailable = form.state === "Saved" && Boolean(form.errorCode);
+  const afterNotice = own ? undefined : form.after?.kind === "Corrected"
+    ? t("chats.formCard.correctedAfter", { number: form.after.displayNumber })
+    : form.after?.kind === "Voided" ? t("chats.formCard.voidedAfter", { number: form.after.displayNumber }) : undefined;
   const isReceivingFiles = !own && form.state === "Receiving";
   const receivingLabel = form.retrying
     ? t("chats.formCard.retrying")
@@ -437,6 +440,11 @@ function FormResponseBubble({
                 </span>
               </div>
             ) : null}
+
+            {afterNotice ? <div className="flex items-start gap-2 border-t border-[var(--borde)] px-3 py-2 text-[var(--t2)]">
+              <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[var(--t3)]" />
+              <span>{afterNotice}</span>
+            </div> : null}
 
             {messageUnavailable ? (
               <div className="flex items-start gap-2 border-t border-[var(--borde)] px-3 py-2 text-[var(--t2)]">

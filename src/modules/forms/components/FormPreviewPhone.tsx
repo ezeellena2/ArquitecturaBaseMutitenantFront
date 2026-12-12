@@ -94,7 +94,7 @@ function PreviewQuestionItem({ question, answer, onAnswer }: {
           </span>
         </>
       ) : null}
-      {type === "ShortText" ? <div className="h-[1.875rem] rounded-[0.5rem] border border-[var(--borde2)]" /> : null}
+      {type === "ShortText" || type === "Email" ? <div className="h-[1.875rem] rounded-[0.5rem] border border-[var(--borde2)]" /> : null}
       {type === "LongText" ? <div className="h-[3.25rem] rounded-[0.5rem] border border-[var(--borde2)]" /> : null}
       {isFileQuestion(type) ? (
         <div className="flex flex-col gap-1">

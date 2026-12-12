@@ -93,6 +93,7 @@ export function RecordValueField({ item, location, definition }: {
       );
 
     case "ShortText":
+    case "Email":
     case "LongText":
       return (
         <ReadOnlyField label={item.label} strong long={question.type === "LongText"}>

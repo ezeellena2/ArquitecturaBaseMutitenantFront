@@ -495,6 +495,7 @@
     "download": "Download PDF"
   },
   "recordEntry": {
+    "emailInvalid": "Enter a valid email address.",
     "newResponse": "New response",
     "fullScreen": "Full screen",
     "keepAnswers": "Keep answers for the next response",

@@ -4,6 +4,7 @@ import { useFormat } from "@/shared/format/useFormat";
 import { Button } from "@/shared/ui/button";
 import { DateField } from "@/shared/ui/fields/DateField";
 import { FormField } from "@/shared/ui/FormField";
+import { EmailField } from "@/shared/ui/fields/EmailField";
 import { IconButton } from "@/shared/ui/IconButton";
 import { TrashIcon } from "@/shared/ui/icons";
 import { Picker } from "@/shared/ui/Picker";
@@ -113,6 +114,9 @@ function ConditionValue({ source, condition, disabled, error, onChange }: {
   }
   if (source.kind === "Date") {
     return <FormField label={label}><DateField value={value} disabled={disabled} onChange={update} /></FormField>;
+  }
+  if (source.kind === "Email") {
+    return <FormField label={label} error={error}><EmailField value={value} disabled={disabled} onChange={update} /></FormField>;
   }
   return <FormField label={label} error={error}>
     <LogicChoicePicker source={source} values={condition.values} multiple={source.kind !== "YesNo"} disabled={disabled} onChange={onChange} />

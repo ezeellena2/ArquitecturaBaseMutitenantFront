@@ -53,6 +53,7 @@
   "FormQuestionType": {
     "Location": "Location",
     "ShortText": "Short text",
+    "Email": "Email",
     "LongText": "Long text",
     "Number": "Number",
     "Date": "Date",

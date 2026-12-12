@@ -29,6 +29,17 @@ function Editor({ questions, onValues }: {
 }
 
 describe("controles de carga de E20", () => {
+  it("carga y normaliza una pregunta Correo en una columna", async () => {
+    const user = userEvent.setup();
+    const changes: EntryValues[] = [];
+    renderWithProviders(<Editor questions={[{ fieldId: "email", type: "Email", label: "Correo de contacto", required: true }]}
+      onValues={(next) => changes.push(next)} />);
+    const field = screen.getByRole("textbox", { name: "Correo de contacto" });
+    expect(field).toHaveAttribute("type", "email");
+    await user.type(field, "Ventas@EJEMPLO.COM");
+    expect(changes.at(-1)?.email).toBe("ventas@ejemplo.com");
+  });
+
   it("consulta por página y busca en el servidor al abrir, con el origen elegido, y limpia al cambiarlo", async () => {
     const requests: URLSearchParams[] = [];
     server.use(http.get(path, ({ request }) => {

@@ -243,6 +243,8 @@
     "viewAll": "See all {{n}} responses",
     "showLess": "Show less",
     "savedAs": "Saved as",
+    "correctedAfter": "{{number}} was later replaced by a corrected version.",
+    "voidedAfter": "{{number}} was later voided.",
     "noPermission": "You don't have permission to view responses for this form.",
     "saving": "A form response arrived. We’re saving it…",
     "receiving": "We’re downloading the files from WhatsApp and saving the response…",

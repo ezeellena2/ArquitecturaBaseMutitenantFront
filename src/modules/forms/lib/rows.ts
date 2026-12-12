@@ -22,7 +22,7 @@ const entry = (question: FormQuestionDraft): FormEditorItem => ({ itemKind: "que
 const parent = (item: FormEditorItem | undefined) => item?.itemKind === "question" ? item.question.rowsOf : undefined;
 
 export function canEnterRows(question: FormQuestionDraft) {
-  return question.kind !== "Rows" && question.kind !== "MultiChoice" && question.kind !== "Location" && !isFileQuestion(question.kind);
+  return question.kind !== "Rows" && question.kind !== "MultiChoice" && question.kind !== "Location" && question.kind !== "Email" && !isFileQuestion(question.kind);
 }
 
 export function indexAfterBlock(items: readonly FormEditorItem[], block: FormQuestionDraft): number {

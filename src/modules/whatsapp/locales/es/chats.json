@@ -243,6 +243,8 @@
     "viewAll": "Ver las {{n}} respuestas",
     "showLess": "Mostrar menos",
     "savedAs": "Guardada como",
+    "correctedAfter": "Después se corrigió {{number}}. La respuesta quedó reemplazada por su corrección.",
+    "voidedAfter": "Después se anuló {{number}}.",
     "noPermission": "No tenés permiso para ver las respuestas de este formulario.",
     "saving": "Llegó una respuesta de formulario. La estamos guardando…",
     "receiving": "Estamos bajando los archivos de WhatsApp y guardando la respuesta…",

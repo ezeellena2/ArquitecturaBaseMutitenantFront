@@ -376,7 +376,7 @@ export function recordWorkflowColumns(
   approvals: boolean, unresolvedOnly: boolean, rows: readonly FormRecordRowResponse[],
 ) {
   return {
-    state: approvals || rows.some((row) => row.state === "Voided"),
+    state: approvals || rows.some(({ state }) => state != null && state !== "Received"),
     unresolvedActions: unresolvedOnly || rows.some((row) => row.hasUnresolvedActions),
     corrected: rows.some((row) => row.corrected),
     pdf: rows.some((row) => row.hasPdf),

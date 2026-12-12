@@ -42,6 +42,7 @@ const filterableQuestionTypes = new Set<FormQuestionType>([
   "Date",
   "ShortText",
   "LongText",
+  "Email",
   "Location",
 ]);
 

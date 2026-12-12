@@ -1,4 +1,5 @@
 import type { TFunction } from "i18next";
+import { z } from "zod";
 import type { FormEntry, FormEntryQuestion } from "../api/types";
 import { entryProjection, entryRowValues, initialEntryRowDrafts, type EntryRowDrafts } from "./entryProjection";
 import { isEntryAnswered, selectedEntryOptions, withRetainedEntryFiles, type EntryFiles, type EntryValues } from "./recordForm";
@@ -9,6 +10,8 @@ export interface EntryDraft {
   readonly files: EntryFiles;
   readonly rows: EntryRowDrafts;
 }
+
+const entryEmail = z.string().trim().toLowerCase().email({ pattern: z.regexes.unicodeEmail });
 
 export function emptyEntryDraft(entry: FormEntry): EntryDraft {
   return { values: {}, files: {}, rows: initialEntryRowDrafts(entry.questions) };
@@ -35,6 +38,7 @@ function answerIssue(question: FormEntryQuestion, values: EntryValues, invalid: 
   if (invalid) return t("forms:recordEntry.correctAnswer");
   const answered = isEntryAnswered(value);
   if (!answered && question.required) return t("forms:recordEntry.requiredAnswer");
+  if (answered && question.type === "Email" && !entryEmail.safeParse(value).success) return t("forms:recordEntry.emailInvalid");
   if (answered && question.type === "MultiChoice" && selectedEntryOptions(value).length < (question.minSelections ?? 0)) {
     return t("forms:recordEntry.correctAnswer");
   }

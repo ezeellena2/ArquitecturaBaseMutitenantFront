@@ -18,6 +18,7 @@ export function conditionOperators(question: FormQuestionDraft): readonly Condit
   switch (apiTypeOfQuestion(question)) {
     case "Number":
     case "Date": return rangeOperators;
+    case "Email": return ["equals", ...presenceOperators];
     case "YesNo":
     case "Choice": return choiceOperators;
     case "MultiChoice": return multipleOperators;
@@ -69,6 +70,7 @@ export function conditionMatches(
   }
   if (typeof answer !== "string" || !values[0]) return false;
   const target = values[0];
+  if (question.kind === "Email") return answer.trim().toLowerCase().normalize("NFC") === target.trim().toLowerCase().normalize("NFC");
   const order = question.kind === "Number" ? compareCanonicalDecimals(answer, target) : answer === target ? 0 : answer < target ? -1 : 1;
   if (operator === "gte") return order >= 0;
   if (operator === "lte") return order <= 0;

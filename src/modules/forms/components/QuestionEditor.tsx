@@ -57,6 +57,7 @@ import {
 const ownQuestionKinds: readonly FormQuestionType[] = [
   "ShortText",
   "LongText",
+  "Email",
   "Number",
   "Date",
   "YesNo",
@@ -502,7 +503,7 @@ function QuestionFieldsPanel({
       value: kind,
       label: format.formatEnum("FormQuestionType", kind),
       disabledReason: inRows && kind === "MultiChoice" ? t("formEditor.rows.singleOnly")
-          : inRows && isFileQuestion(kind) ? t("formEditor.rows.notRepeatable")
+          : inRows && (isFileQuestion(kind) || kind === "Email") ? t("formEditor.rows.notRepeatable")
           : isFileQuestion(kind) && !filesAvailable && question.kind !== kind
             ? t("forms:formEditor.questions.files.unavailable") : undefined,
     })),

@@ -495,6 +495,7 @@
     "download": "Bajar PDF"
   },
   "recordEntry": {
+    "emailInvalid": "Ingresá un correo válido.",
     "newResponse": "Nueva respuesta",
     "fullScreen": "Pantalla completa",
     "keepAnswers": "Mantener las respuestas para la siguiente",

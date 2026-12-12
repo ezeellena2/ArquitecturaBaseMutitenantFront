@@ -6,6 +6,7 @@ import { useFormat } from "@/shared/format/useFormat";
 import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
 import { cn } from "@/shared/lib/utils";
 import { DateField } from "@/shared/ui/fields/DateField";
+import { FormField } from "@/shared/ui/FormField";
 import { InfoTip } from "@/shared/ui/InfoTip";
 import { Input } from "@/shared/ui/input";
 import { Picker, type PickerOption } from "@/shared/ui/Picker";
@@ -302,7 +303,7 @@ export function RecordFacetControl({
   }
 
   return (
-    <TextContainsFilter
+    <TextRecordFilter
       key={`txt:${column.fieldId}:${view.resetSeq}`}
       column={column}
       label={dimension.label}
@@ -661,7 +662,7 @@ function RangeFilterGroup({
   );
 }
 
-function TextContainsFilter({
+function TextRecordFilter({
   column,
   label,
   scopeHelp,
@@ -676,8 +677,18 @@ function TextContainsFilter({
 }) {
   const { t } = useTranslation("forms");
   const inputId = useId();
-  const existing = view.conditions.find((c) => c.fieldId === column.fieldId && c.operator === "contains")?.values?.[0] ?? "";
-  const [text, setText] = useState(existing);
+  const email = column.type === "Email";
+  const existing = view.conditions.find((condition) => condition.fieldId === column.fieldId
+    && (condition.operator === "contains" || email && condition.operator === "equals"));
+  const [operator, setOperator] = useState<"contains" | "equals">(existing?.operator === "equals" ? "equals" : "contains");
+  const [text, setText] = useState(existing?.values?.[0] ?? "");
+  const labelOf = (mode: "contains" | "equals") => t(`forms:rules.operators.${mode}`);
+
+  function apply(next: string, mode: "contains" | "equals") {
+    const trimmed = next.trim();
+    const value = email ? trimmed.toLowerCase().normalize("NFC") : trimmed;
+    view.setFieldConditions(column.fieldId, value ? [{ fieldId: column.fieldId, operator: mode, values: [value] }] : []);
+  }
 
   return (
     <div className={cn("flex flex-col", phone ? "gap-2 px-4 pt-5" : "gap-2")}>
@@ -685,24 +696,29 @@ function TextContainsFilter({
         <span>{label}</span>
         {scopeHelp && !phone ? <InfoTip title={label} text={scopeHelp} /> : null}
       </div>
+      {email ? <FormField label={t("forms:formEditor.logic.condition")}>
+        <Picker value={operator} options={[
+          { value: "contains", label: labelOf("contains") }, { value: "equals", label: labelOf("equals") },
+        ]} onChange={(choice) => {
+          const next = choice === "equals" ? "equals" : "contains";
+          setOperator(next);
+          apply(text, next);
+        }} />
+      </FormField> : null}
       <div className="flex flex-col gap-1">
         <label htmlFor={inputId} className="text-[0.8125rem] text-[var(--t2)]">
-          {t("forms:records.filters.contains")}
+          {email ? t("forms:formEditor.logic.value") : t("forms:records.filters.contains")}
         </label>
         <Input
           id={inputId}
           type="text"
           value={text}
           maxLength={maxContainsLength}
-          placeholder={t("forms:records.filters.containsPlaceholder")}
+          placeholder={email ? undefined : t("forms:records.filters.containsPlaceholder")}
           onChange={(event) => {
             const next = event.target.value.slice(0, maxContainsLength);
             setText(next);
-            const trimmed = next.trim();
-            view.setFieldConditions(
-              column.fieldId,
-              trimmed ? [{ fieldId: column.fieldId, operator: "contains", values: [trimmed] }] : [],
-            );
+            apply(next, operator);
           }}
         />
       </div>

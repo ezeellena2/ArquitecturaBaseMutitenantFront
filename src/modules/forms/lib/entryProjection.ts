@@ -47,6 +47,7 @@ function itemAnswer(question: FormEntryQuestion, value: EntryValue | undefined):
     }
     case "ShortText":
     case "LongText":
+    case "Email":
     case "Date": return typeof value === "string" && value.trim() ? value : null;
     default: return null;
   }

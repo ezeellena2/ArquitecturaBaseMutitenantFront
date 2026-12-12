@@ -85,6 +85,21 @@ const fileAnswer: WhatsAppChatMessageFormResponse = {
 };
 
 describe("FormMessageCard en MessageThread (E14 · F8)", () => {
+  it.each([
+    ["Corrected", /Después se corrigió VIS-000126/u],
+    ["Voided", /Después se anuló VIS-000126/u],
+  ] as const)("conserva la copia recibida y muestra %s solo a la organización", async (kind, notice) => {
+    const message = formMessage({ state: "Saved", formName: "Visita", canReadValues: true, displayNumber: "VIS-000126",
+      after: { kind, displayNumber: "VIS-000126" }, values: [{ fieldId: "note", label: "Observaciones", type: "ShortText", value: "Respuesta original" }] });
+    const team = mountFormThread([message]);
+    expect(await screen.findByText(notice)).toBeVisible();
+    expect(screen.getByText("Respuesta original")).toBeVisible();
+    team.unmount();
+    mountFormThread([message], { perspective: { kind: "person", organizationName: "La organización" } });
+    expect(await screen.findByText("Respuesta original")).toBeVisible();
+    expect(screen.queryByText(notice)).not.toBeInTheDocument();
+  });
+
   it.each([true, false])("reserva una línea para el subtítulo de la respuesta del equipo solo en móvil (%s)", async (phone) => {
     mountFormThread([formMessage({ state: "Saved", canReadValues: true, formName: "Pedido de materiales" })], { phone });
     const title = await screen.findByText("Pedido de materiales");
