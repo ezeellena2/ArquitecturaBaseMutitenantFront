@@ -181,20 +181,23 @@ export function RulesSection({ id, me, data, reload, recordCount }: RulesProps) 
   if (phone && history) return <Page title={historyTitle} backTo={rulesBack}><RulesHistory id={id} />{pageEdit.leaveDialog}</Page>;
   if (phone && inline) return <Page title={t("forms:rules.name", { n: format.formatInteger(opened + 1) })} backTo={rulesBack}
     actions={saveButton} banner={pageEdit.banner}>{editRule(inline, opened)}{pageEdit.leaveDialog}</Page>;
-  const list = <Section title={t("forms:rules.title")} help={t("forms:rules.help")}>
+  const limitReason = rules.length >= ruleLimit ? t("forms:rules.limit", { n: format.formatInteger(ruleLimit) }) : undefined;
+  // Tablero FRM-Editor-Reglas (y su versión de E23): en la compu, «Historial», «Armar desde un texto», «Agregar regla» y
+  // «Guardar reglas» van en el encabezado de la caja; en el teléfono (M-FRM-Reglas), «Guardar reglas» va abajo, fijo.
+  const tools = <>
+    <Button variant="outline" asChild><Link to={formPdfDesignPath(id)}>{t("forms:pdf.title")}</Link></Button>
+    <Button type="button" variant="outline" disabledReason={historyDisabled}
+      onClick={() => setParams({ historial: "1" }, { replace: true })}>{t("forms:rules.history")}</Button>
+    {me.features.includes("assistant") ? <RuleProposalButton id={id} quota={data.conversationQuota} organization={activeOrganization(me)?.name}
+      disabledReason={limitReason} onProposed={(rule) => { update([...rules, rule]); select(rules.length); }} refreshQuota={() => { void reload(); }} /> : null}
+    <Button type="button" variant="outline" disabled={save.isPending} disabledReason={limitReason}
+      onClick={() => { update([...rules, { event: "Received", conditions: [], actions: [] }]); select(rules.length); }}>{t("forms:rules.add")}</Button>
+    {phone ? null : saveButton}
+  </>;
+  const list = <Section title={t("forms:rules.title")} help={t("forms:rules.help")} tools={phone ? undefined : tools}>
     <SectionFields className="flex flex-col gap-3">
       {pageEdit.formError}
-      <div className="flex flex-wrap gap-2">
-        <Button type="button" variant="outline" disabled={save.isPending}
-          disabledReason={rules.length >= ruleLimit ? t("forms:rules.limit", { n: format.formatInteger(ruleLimit) }) : undefined}
-          onClick={() => { update([...rules, { event: "Received", conditions: [], actions: [] }]); select(rules.length); }}>{t("forms:rules.add")}</Button>
-        {me.features.includes("assistant") ? <RuleProposalButton id={id} quota={data.conversationQuota} organization={activeOrganization(me)?.name}
-          disabledReason={rules.length >= ruleLimit ? t("forms:rules.limit", { n: format.formatInteger(ruleLimit) }) : undefined}
-          onProposed={(rule) => { update([...rules, rule]); select(rules.length); }} refreshQuota={() => { void reload(); }} /> : null}
-        <Button type="button" variant="outline" disabledReason={historyDisabled}
-          onClick={() => setParams({ historial: "1" }, { replace: true })}>{t("forms:rules.history")}</Button>
-        <Button variant="outline" asChild><Link to={formPdfDesignPath(id)}>{t("forms:pdf.title")}</Link></Button>
-      </div>
+      {phone ? <div className="flex flex-wrap gap-2">{tools}</div> : null}
       {rules.length === 0 ? <span>{t("forms:rules.empty")}</span> : null}
       {rules.map((rule, index) => {
         const n = format.formatInteger(index + 1);
@@ -217,7 +220,7 @@ export function RulesSection({ id, me, data, reload, recordCount }: RulesProps) 
   </Section>;
   const changeTab = (tab: FormTabKey) => { if (tab !== "rules") void navigate(formTabPath(id, tab)); };
   return <>
-    <Page title={data.name} backTo={back} actions={saveButton} banner={pageEdit.banner}
+    <Page title={data.name} backTo={back} actions={phone ? saveButton : undefined} banner={pageEdit.banner}
       tabs={createFormTabs(t, "rules", changeTab, { rules: list }, { canReadForms: canReadForms(me), canReadRecords: canReadFormRecords(me),
         canManageRules: true, canManageSuggestions: canManageFormSuggestions(me), hasPublishedVersion: data.hasPublishedVersion, recordCount })} />
     {pageEdit.leaveDialog}

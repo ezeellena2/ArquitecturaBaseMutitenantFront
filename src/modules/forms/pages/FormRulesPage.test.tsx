@@ -63,6 +63,21 @@ describe("Reglas de Formularios · E21 F2", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
+  it("lee cada regla en pasos con su ícono y guarda desde el encabezado de la caja, como el tablero", async () => {
+    setup({ ...initial, rules: [{ event: "Approved", conditions: [{ fieldId, operator: "answered", values: [] }],
+      actions: [{ kind: "BuildPdf" }, { kind: "NotifySubmitter", text: "Aprobada." }] }] });
+    mountForms(formsMember(["formrules.manage"], ["forms"]), path);
+    const box = await screen.findByRole("region", { name: "Reglas" });
+    expect(within(box).getByRole("button", { name: "Guardar reglas" })).toBeDisabled();
+    expect(within(box).getByRole("button", { name: "Historial" })).toBeVisible();
+    const steps = within(box).getAllByRole("list")[0];
+    const items = within(steps).getAllByRole("listitem").filter((item) => item.parentElement === steps);
+    expect(items.map((item) => item.querySelector("svg")?.getAttribute("class")?.split(" ").find((name) => name.startsWith("lucide-"))))
+      .toEqual(["lucide-check", "lucide-list-filter", "lucide-file", "lucide-message-square"]);
+    expect(items[0]).toHaveTextContent("Al aprobarla");
+    expect(items[3]).toHaveTextContent("Aprobada.");
+  });
+
   it("lee una revisión desde Historial sin cambiar las reglas actuales", async () => {
     setup();
     server.use(http.get(`${api}/revisions`, () => HttpResponse.json({

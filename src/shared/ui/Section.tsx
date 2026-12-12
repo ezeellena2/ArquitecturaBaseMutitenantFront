@@ -16,6 +16,9 @@ interface SectionProps {
     pending?: boolean; pendingLabel?: string };
   /** Lo que cuenta la caja, en gris a la derecha del título: «1 de 2 elegidos». */
   meta?: ReactNode;
+  /** Solo en la compu: varios botones a la derecha del encabezado, cuando el tablero los dibuja ahí (FRM-Editor-Reglas:
+   * «Historial», «Agregar regla» y «Guardar reglas»). En el teléfono la pantalla los pone donde dibuja su tablero. */
+  tools?: ReactNode;
   /** La ayuda que sirve (116): una (i) junto al título, con su tooltip; es la descripción de la caja. */
   help?: string;
   /** Agrupa controles relacionados dentro de otro formulario. */
@@ -35,7 +38,7 @@ const SectionPhoneContext = createContext<SectionPhone>("card");
 /// Una caja por tema («Criterio · Formularios»): en la compu, con el título en el encabezado arena de 40 y la acción
 /// chica a la derecha; en el teléfono (tableros M-*, .ap-gtit y .ap-grupo), el título gris arriba, la acción en texto
 /// y debajo una tarjeta blanca o los campos sueltos.
-export function Section({ title, action, meta, help, role, phone = "card", children }: SectionProps) {
+export function Section({ title, action, meta, tools, help, role, phone = "card", children }: SectionProps) {
   const id = useId();
   const helpId = `${id}-help`;
   const describedBy = help ? helpId : undefined;
@@ -80,6 +83,7 @@ export function Section({ title, action, meta, help, role, phone = "card", child
         {meta ? <span className="pr-3 text-[0.8125rem] font-medium text-[var(--t3)]">{meta}</span> : null}
         {action ? <Button type="button" variant="outline" size="sm" onClick={action.onClick} disabled={action.disabled} disabledReason={action.disabledReason}
           pending={action.pending} pendingLabel={action.pendingLabel}>{actionIcon}{action.label}</Button> : null}
+        {tools ? <span className="flex shrink-0 flex-wrap items-center justify-end gap-2 py-1.5 pr-1">{tools}</span> : null}
       </header>
       {body}
     </section>
