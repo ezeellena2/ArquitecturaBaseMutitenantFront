@@ -116,6 +116,7 @@ const formSummarySchema = z.strictObject({
   retirement: retirementSchema.nullable().optional(),
   canLoad: z.boolean().optional(),
   appOnly: z.boolean().optional(),
+  whatsAppConnected: z.boolean().optional(),
 }) satisfies z.ZodType<FormSummaryResponse>;
 
 const formOverviewSchema = z.strictObject({

@@ -82,6 +82,8 @@ const columnsResponseSchema: z.ZodType<FormRecordColumnsResponse> = z.strictObje
   columns: z.array(columnSchema),
   versions: z.array(z.number().int()),
   searchLabels: z.array(z.string()),
+  canLoad: z.boolean().optional(),
+  deactivatedAtUtc: z.iso.datetime().nullable().optional(),
 });
 
 const choiceFieldSchema: z.ZodType<FormRecordChoiceFieldResponse> = z.strictObject({

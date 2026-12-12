@@ -79,6 +79,25 @@ beforeEach(() => {
 });
 
 describe("FormEditorPage (E14 · F3)", { timeout: 15_000 }, () => {
+  it("permite guardar solo para clientes si el borrador era solo app y WhatsApp se desconectó", async () => {
+    const saved = makeForm({ appOnly: true, whatsAppConnected: false, hasConnectedNumber: false });
+    const writes: UpdateFormDraftRequest[] = [];
+    server.use(
+      http.get("/api/organization/forms/f-visita", () => HttpResponse.json(saved)),
+      http.put("/api/organization/forms/f-visita/draft", async ({ request }) => {
+        writes.push(await request.json() as UpdateFormDraftRequest);
+        return HttpResponse.json({ ...saved, audience: "Customers", appOnly: false, version: 4 });
+      }),
+    );
+    const { user } = mountForms(formDesigner, "/org/formularios/f-visita");
+    await screen.findByRole("heading", { level: 1, name: saved.name });
+    expect(screen.queryByRole("combobox", { name: /Dónde se completa/ })).not.toBeInTheDocument();
+    await choose(user, "Para quién es", "Clientes");
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(writes).toHaveLength(1));
+    expect(writes[0]).toMatchObject({ audience: "Customers", appOnly: false });
+  });
+
   it("bloquea el guardado con decimales de cálculo fuera de rango y envía solo la precisión corregida", async () => {
     const calculation = { decimals: 0, tokens: [{ kind: "number" as const, value: "2.5" }] };
     const saved = makeForm({ titles: [], questions: [{

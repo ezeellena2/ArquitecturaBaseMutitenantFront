@@ -190,7 +190,10 @@ function FormMetadataSection({
             value={draft.audience}
             disabled={!editable}
             options={audienceOptions}
-            onChange={(next) => onChange({ ...draft, audience: next as FormAudience })}
+            onChange={(next) => {
+              const audience = next as FormAudience;
+              onChange({ ...draft, audience, appOnly: audience === "Customers" ? false : draft.appOnly });
+            }}
           />
         </FormField>
       </SectionFields>
