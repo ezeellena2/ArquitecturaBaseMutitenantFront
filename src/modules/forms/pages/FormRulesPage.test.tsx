@@ -96,6 +96,26 @@ describe("Reglas de Formularios · E21 F2", () => {
     expect(message).toHaveTextContent("¡Gracias!");
   });
 
+  it.each([{ values: ["true"] }, { values: ["true", "false"] }])("conserva la condición Sí/No con in y $values al editar un aviso", async ({ values }) => {
+    const urgent = "10000000-0000-4000-8000-000000000003";
+    const writes = setup({ ...initial,
+      questions: [{ fieldId, type: "Rows", label: "Productos" }, { fieldId: urgent, type: "YesNo", label: "¿Urgente?", rowsOf: fieldId }],
+      rules: [{ event: "Received", conditions: [{ fieldId: urgent, operator: "in", values }],
+        actions: [{ kind: "NotifySubmitter", text: "Pedido recibido." }] }],
+    });
+    const { user } = mountForms(formsMember(["formrules.manage"], ["forms"]), path);
+    await user.click(await screen.findByRole("button", { name: "Editar la regla 1" }));
+    expect(screen.queryByText("Pregunta no disponible")).not.toBeInTheDocument();
+    const message = screen.getByRole("textbox", { name: "Mensaje" });
+    await user.clear(message);
+    await user.type(message, "Gracias por el pedido.");
+    await user.click(screen.getByRole("button", { name: "Guardar reglas" }));
+    await waitFor(() => expect(writes).toEqual([{ revision: 1, rules: [{
+      event: "Received", conditions: [{ fieldId: urgent, operator: "in", values }],
+      actions: [{ kind: "NotifySubmitter", text: "Gracias por el pedido." }],
+    }] }]));
+  });
+
   it("inserta un bloque como un solo dato y muestra sus ítems en renglones separados", async () => {
     const product = "10000000-0000-4000-8000-000000000003";
     const data: FormRulesResponse = { ...initial,

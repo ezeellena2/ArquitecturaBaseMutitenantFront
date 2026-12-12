@@ -38,10 +38,12 @@ function RuleChoices({ id, selected, condition, question, error, disabled, onCha
   const saved = selected.filter((option) => option.fieldId === question.fieldId);
   const known = new Map([...saved, ...page.knownItems].map((option) => [option.id, option.label]));
   const withdrawn = saved.find((option) => !option.available && condition.values.includes(option.id) && !options.some(({ value }) => value === option.id));
-  const selectedOptions = condition.values.map((value) => ({ value, label: known.get(value) ?? t("rules.missingQuestion") }));
+  const selectedOptions = condition.values.map((value) => ({
+    value, label: options.find((option) => option.value === value)?.label ?? known.get(value) ?? t("rules.missingQuestion"),
+  }));
   const common = { options, selectedOptions, disabled, remote: question.hasCatalogOptions ? page.remote : undefined, onOpenChange: setOpen };
   return <FormField label={t("formEditor.logic.value")} error={error ?? (withdrawn ? t("rules.unavailableOption", { name: withdrawn.label }) : undefined)}>
-    {question.type === "YesNo" ? <Picker {...common} value={condition.values[0] ?? null} onChange={(value) => onChange([value])} />
+    {question.type === "YesNo" && condition.operator !== "in" ? <Picker {...common} value={condition.values[0] ?? null} onChange={(value) => onChange([value])} />
       : <Picker {...common} multiple value={condition.values} onChange={onChange} />}
   </FormField>;
 }

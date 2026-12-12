@@ -88,9 +88,11 @@ export function prepareRules(rules: readonly FormRule[], questions: readonly For
   const prepared = rules.map((rule, ruleIndex): FormRule => {
     const conditions = rule.conditions.map((condition, index) => {
       const question = questionMap.get(condition.fieldId);
+      // El contrato también ofrece "in" para Sí/No, incluso con los dos valores.
+      const storedBooleanChoice = question?.type === "YesNo" && condition.operator === "in";
       const presence = locationPresenceOperators.some((operator) => operator === condition.operator);
       const values = presence ? [] : condition.values.map((value) => value.trim()).filter(Boolean);
-      if (!question || !conditionOperatorsForRule(question).includes(condition.operator) || (!presence && values.length === 0)) {
+      if (!question || (!storedBooleanChoice && !conditionOperatorsForRule(question).includes(condition.operator)) || (!presence && values.length === 0)) {
         issues.push({ rule: ruleIndex, condition: index, code: "invalidCondition" });
       }
       return { ...condition, values };
