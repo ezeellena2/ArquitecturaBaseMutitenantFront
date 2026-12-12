@@ -51,4 +51,11 @@ describe("Mostrar si", () => {
     expect(reason(conditional, "unanswered")).toBe("unansweredConditional");
     expect(whatsappConditionReason(conditional, { fieldId: "bool", operator: "answered", values: [] }, sources, 3)).toBe("chain");
   });
+
+  it("compara el correo canónico en App, incluidos los dominios internacionalizados", () => {
+    const email = question("Email", "email");
+    const equals = { fieldId: "email", operator: "equals", values: ["  Cuenta@Ñandú.com.ar "] } satisfies FormLogicCondition;
+    expect(conditionMatches(equals, email, "cuenta@xn--and-6ma2c.com.ar")).toBe(true);
+    expect(conditionMatches(equals, email, "cuenta@ñandú.com.ar/cualquier-ruta")).toBe(false);
+  });
 });
