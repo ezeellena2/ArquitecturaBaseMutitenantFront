@@ -3,6 +3,8 @@
 La fuente de cada pantalla es el [lienzo vigente "Sistema visual · Multitenant"](../design/lienzo/README.md): mandan los ocho tableros «Criterio» y, para cada pantalla, su tablero validado, sobre cualquier descripción textual. Estos tokens van en `src/index.css` como variables CSS, y los componentes los usan siempre por nombre, nunca con el valor. Reemplaza los colores, la marca y el menú lateral de `../ArquitecturaBaseFront/docs/design/visual-baseline.md`. La densidad compacta, la banda de título, los listados y las migas siguen como dice la sección "UI y pantallas" de [`frontend.md`](frontend.md).
 
 ## Colores
+
+Los tonos del selector de acento de `FRM-Pdf` reproducen el color del documento: azul (`--pdf-azul`), petróleo (`--pdf-petroleo`), bordó (`--pdf-bordo`) y gris (`--pdf-gris`). El verde usa `--marca`.
 Tonos cálidos para el contenido, verde pasto como marca y un **marco arena** en tono paja (menú lateral y barra superior), un tono más marcado que el centro para que se despegue. Es la paleta «Pradera» (decisión del usuario del 2026-11-04, elegida sobre la app real), que reemplaza al verde petróleo; por eso «pendiente» tiene su propio celeste, que no se confunde con el verde de la marca ni con el de «activo».
 
 **Que no parezca plantilla** (decisión 173 del 2026-11-07, que cambia el tema del 04/10): quedan la paleta y la densidad, y salen el degradé de la marca y del avatar, la pastilla del activo y las sombras fuera de los menús; el panel del ingreso queda liso (189, del 2026-11-08). Entró con la base de la 12, que retiró `--marca-2`, `--marca-sombra`, los `--auth-panel-*` y las sombras de tarjetas, diálogos, hojas y botones, y pasó el blanco de `--lado-activo` a `--superficie`.

@@ -198,7 +198,7 @@ export function TemplateDialog({ scope, original, onClose, returnFocusTo }: {
             {scope === "organization" && (body.trim() || withDocument) ? <section className="grid gap-1.5 md:col-span-2"
               aria-label={t("whatsapp:templates.form.preview")}>
               <h3 className="text-[0.78125rem] font-semibold text-[var(--t2)] max-md:text-[0.84375rem]">{t("whatsapp:templates.form.preview")}</h3>
-              <div className="flex min-w-0 max-w-105 flex-col gap-2 justify-self-start rounded-xl rounded-tl-sm bg-[var(--marca-t)] px-3.5 py-2.5 text-[0.84375rem] leading-normal text-[var(--marca-tx)] max-md:text-[0.9375rem]">
+              <div className="flex min-w-0 max-w-105 flex-col gap-2 justify-self-start rounded-xl rounded-tl-[0.25rem] bg-[var(--marca-t)] px-3.5 py-2.5 text-[0.84375rem] leading-normal text-[var(--marca-tx)] max-md:text-[0.9375rem]">
                 {withDocument ? <div className="flex min-w-0 items-center gap-2 rounded-md bg-[var(--superficie)] px-2.5 py-2">
                   <FileText className="size-4 shrink-0" aria-hidden="true" />
                   <span className="font-semibold break-all">{t("whatsapp:templates.form.sampleFile")}</span>

@@ -32,11 +32,16 @@ import { PdfPage } from "../components/pdf/PdfPage";
 import { formRulesPath } from "../registration";
 
 const styles = ["Classic", "Modern", "Compact"] as const satisfies readonly FormPdfDesign["style"][];
+// El contrato del PDF guarda el RGB, independiente del tema que pinta las muestras del selector.
 const colorOptions = [
-  { key: "green", value: "default", swatch: "var(--marca)" }, { key: "blue", value: "#255B9C", swatch: "#255B9C" },
-  { key: "teal", value: "#016869", swatch: "#016869" }, { key: "burgundy", value: "#8F2E3D", swatch: "#8F2E3D" },
-  { key: "gray", value: "#61666E", swatch: "#61666E" },
-] as const;
+  { key: "green", value: "default", swatch: "var(--marca)" },
+  ...[
+    { key: "blue", rgb: 0x255b9c, swatch: "var(--pdf-azul)" },
+    { key: "teal", rgb: 0x016869, swatch: "var(--pdf-petroleo)" },
+    { key: "burgundy", rgb: 0x8f2e3d, swatch: "var(--pdf-bordo)" },
+    { key: "gray", rgb: 0x61666e, swatch: "var(--pdf-gris)" },
+  ].map(({ key, rgb, swatch }) => ({ key, value: `#${rgb.toString(16).padStart(6, "0").toUpperCase()}`, swatch })),
+];
 const maxSignatures = validationConstraints.FormPdfDesign.signatures.maxItems;
 
 interface PdfEditorProps {

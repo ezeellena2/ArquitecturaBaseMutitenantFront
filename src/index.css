@@ -7,6 +7,10 @@
   --marca-h: oklch(0.43 0.115 140);
   --marca-t: oklch(0.955 0.035 130);
   --marca-tx: oklch(0.41 0.1 140);
+  --pdf-azul: #255b9c;
+  --pdf-petroleo: #016869;
+  --pdf-bordo: #8f2e3d;
+  --pdf-gris: #61666e;
   --fondo: oklch(0.985 0.005 95);
   --cab: oklch(0.945 0.027 95);
   --s2: oklch(0.97 0.009 95);

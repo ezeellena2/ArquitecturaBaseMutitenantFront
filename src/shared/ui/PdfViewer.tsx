@@ -101,7 +101,7 @@ function PdfCanvas({ document, page, label, unavailable }: {
 
   return <div className="min-h-0 flex-1 overflow-auto p-3">
     {!ready && <p role="status">{result === "failed" ? unavailable : t("states.loading")}</p>}
-    <canvas ref={canvas} role="img" aria-label={label} hidden={!ready} className="mx-auto h-auto max-w-full bg-white" />
+    <canvas ref={canvas} role="img" aria-label={label} hidden={!ready} className="mx-auto h-auto max-w-full bg-[var(--superficie)]" />
     {ready && result.text && <p className="sr-only">{result.text}</p>}
   </div>;
 }
