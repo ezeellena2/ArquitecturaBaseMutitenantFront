@@ -4122,6 +4122,11 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "UseFormTemplateHttpRequest": {
+    "name": {
+      "maxLength": 80
+    }
+  },
   "VerifyLoginCodeHttpRequest": {
     "email": {
       "maxLength": 254

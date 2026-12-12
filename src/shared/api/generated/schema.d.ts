@@ -24174,7 +24174,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Detalle del formulario con su borrador, su versión activa, la última publicación y los permisos de quien consulta. Suma deactivated {byName, atUtc} si está dado de baja, hasRecords y retirement (E17). Solo plantillas publicadas. Si la organización tiene copias vigentes, incluye la última y cuántas tiene. */
+        /** @description Solo plantillas publicadas. Si la organización tiene copias vigentes, incluye la última y cuántas tiene. */
         get: {
             parameters: {
                 query?: {
@@ -24207,7 +24207,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Unauthorized; Http.Unauthorized; Http.Unauthorized */
+                /** @description Unauthorized; Http.Unauthorized */
                 401: {
                     headers: {
                         [name: string]: unknown;
@@ -24216,7 +24216,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired; Http.Forbidden; Legal.AcceptanceRequired */
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -24225,7 +24225,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; Http.NotFound; Http.NotFound */
+                /** @description Not Found; Http.NotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -24245,17 +24245,8 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Internal Server Error; General.Unexpected; General.Unexpected */
+                /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -24280,7 +24271,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Detalle del formulario con su borrador, su versión activa, la última publicación y los permisos de quien consulta. Suma deactivated {byName, atUtc} si está dado de baja, hasRecords y retirement (E17). Categorías con alguna plantilla publicada paginadas por posición e Id. */
+        /** @description Categorías con alguna plantilla publicada paginadas por posición e Id. */
         get: {
             parameters: {
                 query?: {
@@ -24312,7 +24303,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Unauthorized; Http.Unauthorized; Http.Unauthorized */
+                /** @description Unauthorized; Http.Unauthorized */
                 401: {
                     headers: {
                         [name: string]: unknown;
@@ -24321,7 +24312,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired; Http.Forbidden; Legal.AcceptanceRequired */
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -24330,7 +24321,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; Http.NotFound; Http.NotFound */
+                /** @description Not Found; Http.NotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -24350,17 +24341,8 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Internal Server Error; General.Unexpected; General.Unexpected */
+                /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -24385,7 +24367,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Detalle del formulario con su borrador, su versión activa, la última publicación y los permisos de quien consulta. Suma deactivated {byName, atUtc} si está dado de baja, hasRecords y retirement (E17). Última versión publicada, con preguntas, catálogos y reglas de ejemplo del paquete. */
+        /** @description Última versión publicada, con preguntas, catálogos y reglas de ejemplo del paquete. */
         get: {
             parameters: {
                 query?: never;
@@ -24406,7 +24388,7 @@ export interface paths {
                         "application/json": components["schemas"]["FormLibraryDetailResponse"];
                     };
                 };
-                /** @description Unauthorized; Http.Unauthorized; Http.Unauthorized */
+                /** @description Unauthorized; Http.Unauthorized */
                 401: {
                     headers: {
                         [name: string]: unknown;
@@ -24415,7 +24397,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired; Http.Forbidden; Legal.AcceptanceRequired */
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -24424,7 +24406,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound; Http.NotFound; Forms.Template.NotFound */
+                /** @description Not Found; Http.NotFound; Forms.Template.NotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -24444,17 +24426,8 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Internal Server Error; General.Unexpected; General.Unexpected */
+                /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -24479,7 +24452,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Detalle del formulario con su borrador, su versión activa, la última publicación y los permisos de quien consulta. Suma deactivated {byName, atUtc} si está dado de baja, hasRecords y retirement (E17). Ofrece un prefijo libre en esta organización. */
+        /** @description Ofrece un prefijo libre en esta organización. */
         get: {
             parameters: {
                 query?: never;
@@ -24500,7 +24473,7 @@ export interface paths {
                         "application/json": components["schemas"]["FormTemplateUseProposalResponse"];
                     };
                 };
-                /** @description Unauthorized; Http.Unauthorized; Http.Unauthorized */
+                /** @description Unauthorized; Http.Unauthorized */
                 401: {
                     headers: {
                         [name: string]: unknown;
@@ -24509,7 +24482,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired; Http.Forbidden; Legal.AcceptanceRequired */
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -24518,7 +24491,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound; Http.NotFound; Forms.Template.NotFound */
+                /** @description Not Found; Http.NotFound; Forms.Template.NotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -24538,17 +24511,8 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Internal Server Error; General.Unexpected; General.Unexpected */
+                /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -24575,7 +24539,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Detalle del formulario con su borrador, su versión activa, la última publicación y los permisos de quien consulta. Suma deactivated {byName, atUtc} si está dado de baja, hasRecords y retirement (E17). Crea el borrador en esta organización desde la versión publicada. Si trae catálogos pide además formcatalogs.manage. */
+        /** @description Crea el borrador en esta organización desde la versión publicada. Si trae catálogos pide además formcatalogs.manage. */
         post: {
             parameters: {
                 query?: never;
@@ -24616,7 +24580,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Unauthorized; Http.Unauthorized; Http.Unauthorized */
+                /** @description Unauthorized; Http.Unauthorized */
                 401: {
                     headers: {
                         [name: string]: unknown;
@@ -24625,7 +24589,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired; Http.Forbidden; Legal.AcceptanceRequired; Forms.Template.CatalogPermissionRequired */
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired; Forms.Template.CatalogPermissionRequired */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -24634,7 +24598,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound; Http.NotFound; Forms.Template.NotFound */
+                /** @description Not Found; Http.NotFound; Forms.Template.NotFound; Forms.Definition.NotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -24672,17 +24636,8 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Internal Server Error; General.Unexpected; General.Unexpected */
+                /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -24961,15 +24916,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         put?: never;
@@ -25075,15 +25021,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         delete?: never;
@@ -25177,15 +25114,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         put?: never;
@@ -25264,15 +25192,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -25370,15 +25289,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -25496,15 +25406,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         post?: never;
@@ -25584,15 +25485,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -25709,15 +25601,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         delete?: never;
@@ -25827,15 +25710,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         delete?: never;
@@ -25923,15 +25797,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -26037,15 +25902,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -26161,15 +26017,6 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
             };
         };
         post?: never;
@@ -26256,15 +26103,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -26373,15 +26211,6 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Implemented; General.Contract.NotImplemented */
-                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -49730,6 +49559,8 @@ export interface components {
             usedByCount: number;
             /** Format: uint32 */
             version: number;
+            /** Format: date-time */
+            lastPublishedAtUtc?: null | string;
         };
         /** @description El paquete del editor usa identidades locales fijas para que los valores y las reglas se puedan copiar juntos. */
         FormTemplateDraft: {

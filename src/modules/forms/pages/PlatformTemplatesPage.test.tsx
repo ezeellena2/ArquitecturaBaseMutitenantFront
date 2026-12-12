@@ -161,6 +161,22 @@ it("previsualiza el PDF de ejemplo y lo guarda en el mismo borrador con la versi
   expect(writes[0]).toMatchObject({ version: 7, categoryId: category.id, draft: { pdfDesign: { name: "Visita", style: "Modern" } } });
 });
 
+it("muestra la última reactivación y conserva la fecha de la versión sellada", async () => {
+  const publishedAtUtc = "2026-12-12T13:10:00Z";
+  const lastPublishedAtUtc = "2026-12-12T17:25:00Z";
+  const version = { number: 1, publishedAtUtc, publishedBy: "Operadora" };
+  server.use(
+    http.get(path, () => HttpResponse.json({ ...draft, state: "Published", publishedVersion: version, lastPublishedAtUtc })),
+    http.get(path + "/versions", () => HttpResponse.json({ items: [{ ...version, reason: "Primera publicación" }], hasMore: false })),
+  );
+  const { user } = mountForms(operator, platformTemplatePath(id));
+  await user.click(await screen.findByRole("tab", { name: "Publicación" }));
+  const label = await screen.findByText("Última publicación");
+  await waitFor(() => expect(label.nextElementSibling?.querySelector("time")).toHaveAttribute("datetime", lastPublishedAtUtc));
+  const history = (await screen.findByText("Primera publicación")).closest("tr");
+  expect(history?.querySelector("time")).toHaveAttribute("datetime", publishedAtUtc);
+});
+
 it("conserva lo escrito ante un 409 hasta que la operadora confirma ver lo guardado", async () => {
   let current = draft;
   server.use(

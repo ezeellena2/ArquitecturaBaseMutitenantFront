@@ -30,7 +30,7 @@ export function TemplatePublication({ template }: { readonly template: PlatformT
   const format = useFormat();
   const history = useCursorList(platformTemplateVersionsQueryKey(template.id),
     (after, signal) => fetchPlatformTemplateVersions(template.id, { After: after ?? undefined }, signal), { meta: { silent: true } });
-  const last = template.publishedVersion;
+  const lastPublishedAt = template.lastPublishedAtUtc ?? template.publishedVersion?.publishedAtUtc;
   const retired = template.retired;
   const columns: Column<ApiSchemas["FormTemplateVersionResponse"]>[] = [
     { id: "number", header: t("formsLibrary:version"), type: "integer", value: (row) => row.number, mobile: "primary" },
@@ -42,7 +42,7 @@ export function TemplatePublication({ template }: { readonly template: PlatformT
     <Section title={t("formsLibrary:publication")}>
       <DetailGrid items={[
         { key: "used", label: t("formsLibrary:usedBy"), value: format.formatInteger(template.usedByCount) },
-        { key: "date", label: t("formsLibrary:lastPublished"), value: last ? <DateText value={last.publishedAtUtc} kind="dateTime" /> : t("formsLibrary:noPublication") },
+        { key: "date", label: t("formsLibrary:lastPublished"), value: lastPublishedAt ? <DateText value={lastPublishedAt} kind="dateTime" /> : t("formsLibrary:noPublication") },
         ...(retired ? [
           { key: "operator", label: t("formsLibrary:retiredBy"), value: retired.by },
           { key: "date-retired", label: t("formsLibrary:retiredAt"), value: <DateText value={retired.atUtc} kind="dateTime" /> },
