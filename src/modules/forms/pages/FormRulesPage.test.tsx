@@ -10,7 +10,7 @@ const roleId = "10000000-0000-4000-8000-000000000001";
 const fieldId = "10000000-0000-4000-8000-000000000002";
 const path = "/org/formularios/f-visita/reglas";
 const api = "/api/organization/forms/f-visita/rules";
-const initial: FormRulesResponse = { name: "Visita a cliente", revision: 1, rules: [],
+const initial: FormRulesResponse = { name: "Visita a cliente", revision: 1, hasPublishedVersion: true, rules: [],
   questions: [{ fieldId, type: "ShortText", label: "Observaciones" }],
   selectedOptions: { roles: [], members: [], templates: [], questionOptions: [] } };
 
@@ -31,6 +31,15 @@ function setup(data: FormRulesResponse = initial) {
 }
 
 describe("Reglas de Formularios · E21 F2", () => {
+  it("oculta Respuestas y Tablero en un borrador aunque ya tenga preguntas", async () => {
+    setup({ ...initial, hasPublishedVersion: false });
+    mountForms(formsMember(["formrules.manage", "formrecords.read", "forms.read"], ["forms"]), path);
+    expect(await screen.findByRole("tab", { name: "Reglas" })).toBeVisible();
+    expect(screen.getByRole("tab", { name: "Diseño" })).toBeVisible();
+    expect(screen.queryByRole("tab", { name: "Respuestas" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("tab", { name: "Tablero" })).not.toBeInTheDocument();
+  });
+
   it("guarda una regla de aprobación con el permiso propio y sella las dos opciones", async () => {
     const writes = setup();
     const { container, user } = mountForms(formsMember(["formrules.manage"], ["forms"]), path);

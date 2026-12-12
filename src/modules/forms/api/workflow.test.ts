@@ -25,6 +25,7 @@ const nullableText = z.string().nullable().optional();
 const ruleActionKind = z.enum(["RequestApproval", "BuildPdf", "NotifySubmitter", "NotifyRole", "NotifyMember", "SendEmail", "SendCustomerPdf"]);
 const formRules = revision.extend({
   name: z.string(),
+  hasPublishedVersion: z.boolean(),
   rules: z.array(z.strictObject({
     event: z.enum(["Received", "Approved", "Rejected"]),
     conditions: z.array(z.strictObject({ fieldId: z.guid(), operator: z.string(), values: z.array(z.string()) })),
@@ -78,7 +79,8 @@ describe("contrato HTTP de reglas, aprobación y corrección (E21 F1)", () => {
   });
 
   it("lee la revisión y pagina la búsqueda de miembros con el permiso de reglas", async () => {
-    const response = { name: "Visita", revision: 1, rules: [], questions: [], selectedOptions: { roles: [], members: [], templates: [], questionOptions: [] } };
+    const response = { name: "Visita", revision: 1, hasPublishedVersion: true, rules: [], questions: [],
+      selectedOptions: { roles: [], members: [], templates: [], questionOptions: [] } };
     const body = { revision: 1, rules: [{ event: "Received" as const, conditions: [], actions: [{ kind: "RequestApproval" as const,
       roleId: receipt.taskId, submitterMayDecide: true, rejectReasonRequired: false }] }] };
     server.use(

@@ -232,7 +232,7 @@ export function RulesSection({ id, me, data, reload, recordCount }: RulesProps) 
   return <>
     <Page title={data.name} backTo={back} actions={saveButton} banner={pageEdit.banner}
       tabs={createFormTabs(t, "rules", changeTab, { rules: list }, { canReadForms: canReadForms(me), canReadRecords: canReadFormRecords(me),
-        canManageRules: true, hasPublishedVersion: data.questions.length > 0, recordCount })} />
+        canManageRules: true, hasPublishedVersion: data.hasPublishedVersion, recordCount })} />
     {pageEdit.leaveDialog}
   </>;
 }
