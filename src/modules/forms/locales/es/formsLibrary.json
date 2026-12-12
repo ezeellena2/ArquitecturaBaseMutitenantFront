@@ -88,6 +88,7 @@
   "publication": "Publicación",
   "publicationDate": "Fecha de publicación",
   "version": "Versión",
+  "versionNumber": "Versión {{number}}",
   "operator": "Operador",
   "noPublication": "Todavía no se publicó.",
   "publish": "Publicar",

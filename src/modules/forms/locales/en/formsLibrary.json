@@ -88,6 +88,7 @@
   "publication": "Publication",
   "publicationDate": "Publication date",
   "version": "Version",
+  "versionNumber": "Version {{number}}",
   "operator": "Operator",
   "noPublication": "This template hasn't been published yet.",
   "publish": "Publish",

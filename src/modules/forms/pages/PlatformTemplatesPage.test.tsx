@@ -38,6 +38,7 @@ it("abre la Biblioteca desde los permisos de Plataforma y filtra sin pedir opcio
     http.get(root + "/template-categories", ({ request }) => { categories.push(request.url); return HttpResponse.json(page([category])); }),
   );
   const { user, container } = mountForms(operator, "/plataforma/formularios");
+  expect(await screen.findByRole("heading", { name: "Biblioteca de formularios" })).toBeVisible();
   expect(await screen.findByRole("link", { name: "Visita" })).toBeVisible();
   expect(requests[0].searchParams.get("sort")).toBe("name");
   expect(categories).toEqual([]);
@@ -175,6 +176,26 @@ it("muestra la última reactivación y conserva la fecha de la versión sellada"
   await waitFor(() => expect(label.nextElementSibling?.querySelector("time")).toHaveAttribute("datetime", lastPublishedAtUtc));
   const history = (await screen.findByText("Primera publicación")).closest("tr");
   expect(history?.querySelector("time")).toHaveAttribute("datetime", publishedAtUtc);
+});
+
+it("muestra la fecha, la operadora y el motivo de cada publicación en el teléfono", async () => {
+  const restore = asPhone();
+  try {
+    const version = { number: 1, publishedAtUtc: "2026-12-12T13:10:00Z", publishedBy: "Operadora" };
+    server.use(
+      http.get(path, () => HttpResponse.json({ ...draft, state: "Published", publishedVersion: version })),
+      http.get(path + "/versions", () => HttpResponse.json({ items: [{ ...version, reason: "Primera publicación" }], hasMore: false })),
+    );
+    const { user } = mountForms(operator, platformTemplatePath(id));
+    await user.click(await screen.findByRole("tab", { name: "Publicación" }));
+    const entry = (await screen.findByText("Versión 1")).closest("li")!;
+    expect(within(entry).getByText("Operadora")).toBeVisible();
+    expect(within(entry).getByText("Primera publicación")).toBeVisible();
+    expect(entry.querySelector("time")).toHaveAttribute("datetime", version.publishedAtUtc);
+    expect(screen.queryByRole("button", { name: "Guardar borrador" })).not.toBeInTheDocument();
+  } finally {
+    restore();
+  }
 });
 
 it("conserva lo escrito ante un 409 hasta que la operadora confirma ver lo guardado", async () => {

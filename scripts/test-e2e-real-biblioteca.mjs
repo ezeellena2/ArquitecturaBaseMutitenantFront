@@ -14,7 +14,7 @@ export const platformCategoryApi = "/api/platform/forms/template-categories";
 export const libraryApi = formsApi + "/templates";
 export const supervisorName = "Supervisor de visitas";
 const operatorEmail = "e2e-a1-operator@example.test";
-const siteLabel = "Sucursal de la visita";
+const siteLabel = "Sucursal de visita";
 const extraField = { key: "barrio", name: "Barrio", value: "Centro" };
 
 export function visitTemplateDraft(draft) {

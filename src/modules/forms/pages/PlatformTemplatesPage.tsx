@@ -53,7 +53,7 @@ export function PlatformTemplatesPage() {
   const filtered = Boolean(query.search || query.state || query.CategoryId || pagination.search);
   const empty = !filtered && !result.isPlaceholderData && result.data?.totalCount === 0;
 
-  const title = t("formsLibrary:library");
+  const title = t("formsLibrary:title");
   const used = (row: PlatformTemplateRow) => row.usedByCount ? format.formatInteger(row.usedByCount) : <EmptyValue />;
   const status = (row: PlatformTemplateRow) => <StatusDot tone={row.state === "Published" ? "success" : "neutral"} label={t(`formsLibrary:states.${row.state}`)} />;
   const link = (row: PlatformTemplateRow) => <Link className="font-semibold text-[var(--marca-tx)] hover:underline"

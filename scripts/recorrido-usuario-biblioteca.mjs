@@ -225,7 +225,9 @@ export async function runBibliotecaJourney(ctx) {
     },
     async () => {
       const response = await act(page, apiResponse("PUT", rulesPath()), () => button(page, "Guardar reglas").click(), { status: 200 });
-      const rules = await response.json();
+      const { revision } = await response.json();
+      assert.equal(revision, 1);
+      const rules = await cargarWebApi(page, rulesPath());
       assert.equal(rules.revision, 1);
       assert.equal(rules.rules[0].actions[0].roleId, roleId);
       assert.equal(rules.suggestedRules ?? null, null);
