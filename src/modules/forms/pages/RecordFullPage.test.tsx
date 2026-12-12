@@ -171,6 +171,9 @@ it("lee la planilla común, corrige lo propio en la misma pantalla y conserva ar
     }),
     http.get(`${origin}/records/${rec3}`, () => HttpResponse.json(detail({ id: rec3, corrected: true,
       correctedBy: { name: "Tomás Acosta", atUtc: "2026-12-11T14:35:00Z" }, version: 8 }))),
+    http.get(`${origin}/records/${rec3}/history`, () => HttpResponse.json({ items: [
+      { id: rec3, superseded: false, reason: "Nombre revisado" }, { id: rec2, superseded: true },
+    ] })),
   );
   const { user, router } = mountForms(formsMember(["formrecords.read", "formrecords.create"], ["forms"]), fullPath(rec2));
   await user.click(await screen.findByRole("button", { name: "Corregir" }));
@@ -199,6 +202,7 @@ it("lee la planilla común, corrige lo propio en la misma pantalla y conserva ar
   expect(writes[0]?.body.getAll("files")).toEqual([]);
   expect(writes[0]?.body.get("reason")).toBe("Nombre revisado");
   expect(await screen.findByText(/^La corrigió Tomás Acosta/u)).toBeVisible();
+  expect(await screen.findByText("Nombre revisado")).toBeVisible();
 });
 
 it("vuelve a leer después de un 409 y abre la versión que reemplazó la respuesta", async () => {

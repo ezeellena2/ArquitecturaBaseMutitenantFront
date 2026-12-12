@@ -186,6 +186,7 @@
     "previous": "Previous version",
     "previousNotice": "Previous version of {{number}}. A correction replaced it.",
     "viewCurrent": "View the current version",
+    "seePrevious": "View previous version",
     "correctedBy": "Corrected by {{name}}",
     "more": "More actions",
     "void": "Void",

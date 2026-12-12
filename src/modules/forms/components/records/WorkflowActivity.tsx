@@ -1,5 +1,5 @@
 import { isCancelledError, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Eye, FileDown, MessageSquare, RotateCw } from "lucide-react";
+import { Eye, FileDown, History, MessageSquare, RotateCw } from "lucide-react";
 import { useContext, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
@@ -19,11 +19,13 @@ import { Skeleton } from "@/shared/ui/skeleton";
 import { toastError, toastSuccess } from "@/shared/ui/sonner";
 import { StatusDot, type StatusTone } from "@/shared/ui/StatusDot";
 import type { FormRecordWorkflow } from "../../api/types";
-import { fetchFormRecordPdf, formRecordWorkflowQueryKey, retryFormExecution } from "../../api/workflow";
+import {
+  fetchFormRecordHistory, fetchFormRecordPdf, formRecordHistoryPage, formRecordHistoryQueryKey, formRecordWorkflowQueryKey, retryFormExecution,
+} from "../../api/workflow";
 import { FormRecordScopeContext } from "../../hooks/formRecordScope";
 import { refreshRecordWorkflow } from "../../hooks/useRecordWorkflow";
 import type { RecordActivityDetail } from "../../lib/recordForm";
-import { canManageFormRules } from "../../registration";
+import { canManageFormRules, formRecordFullPath } from "../../registration";
 import { PdfPage } from "../pdf/PdfPage";
 
 type WorkflowEvent = FormRecordWorkflow["activity"][number];
@@ -75,6 +77,21 @@ export function useWorkflowActivity(formId: string | undefined, detail: RecordAc
     staleTime: 0, gcTime: 0, meta: { silent: true },
   });
   const pdf = useQuery({ ...pdfOptions(copy?.documentId), enabled: Boolean(copy && id && recordId) });
+  const history = useQuery({
+    queryKey: formRecordHistoryQueryKey(id, recordId, scope),
+    queryFn: ({ signal }) => fetchFormRecordHistory(id, recordId, formRecordHistoryPage, signal, scope),
+    enabled: Boolean(id && recordId && (detail.correctedBy || workflow?.activity.some(({ kind }) => kind === "Correction"))),
+    meta: { silent: true },
+  });
+  const revisions = !history.error ? history.data?.items : undefined;
+  const revisionIndex = revisions?.findIndex(({ id }) => id === recordId) ?? -1;
+  const previous = revisionIndex >= 0 ? revisions?.[revisionIndex + 1] : undefined;
+  const revisionReason = revisionIndex >= 0 ? revisions?.[revisionIndex]?.reason : undefined;
+  const previousLabel = t("forms:correction.seePrevious");
+  const showPrevious: RowAction[] = previous ? [{
+    label: previousLabel, accessibleName: previousLabel, icon: History,
+    onSelect: () => void navigate(formRecordFullPath(id, previous.id)),
+  }] : [];
 
   async function retry(target: RetryTarget) {
     if (activeRetry) return;
@@ -147,10 +164,11 @@ export function useWorkflowActivity(formId: string | undefined, detail: RecordAc
   for (const [index, event] of (workflow?.activity ?? []).entries()) {
     const key = event.executionId ?? `${event.kind}:${index}`;
     const actions = event.documentId ? pdfActions(event.documentId) : [];
+    if (event.kind === "Correction") actions.push(...showPrevious);
     if (mayRetry && event.canRetry && event.executionId && event.version != null) {
       actions.push(retryAction({ executionId: event.executionId, version: event.version }, false));
     }
-    const reason = event.reason ?? (event.kind === "Decision" && (event.moment === "Rejected" || workflow?.approval?.state === "Rejected")
+    const reason = event.reason ?? (event.kind === "Correction" ? revisionReason : undefined) ?? (event.kind === "Decision" && (event.moment === "Rejected" || workflow?.approval?.state === "Rejected")
       ? t("forms:workflow.noReason") : event.roleName);
     rows.push({ key, moment: event.moment, atUtc: event.atUtc, what: what(event), who: event.actor, detail: reason,
       status: status(event.state ?? undefined), actions, pending: activeRetry?.executionId === event.executionId && !activeRetry?.recipientId });
@@ -166,7 +184,7 @@ export function useWorkflowActivity(formId: string | undefined, detail: RecordAc
     atUtc: detail.rejection?.atUtc, detail: detail.rejection?.reason ?? t("forms:workflow.noReason"), status: status() });
   if (scope === "own" && detail.state === "Approved") rows.push({ key: "own-approval", moment: "Approval", what: t("forms:recordStates.Approved"), status: status() });
   if (detail.correctedBy && !workflow?.activity.some(({ kind }) => kind === "Correction")) rows.push({ key: "corrected", moment: "Corrected",
-    what: t("forms:workflow.corrected"), atUtc: detail.correctedBy.atUtc, who: detail.correctedBy.name, status: status() });
+    what: t("forms:workflow.corrected"), atUtc: detail.correctedBy.atUtc, who: detail.correctedBy.name, detail: revisionReason, actions: showPrevious, status: status() });
   if (detail.voided && !workflow?.activity.some(({ kind }) => kind === "Void")) rows.push({ key: "voided", moment: "Voided",
     what: t("forms:recordStates.Voided"), atUtc: detail.voided.atUtc, who: detail.voided.name, detail: detail.voided.reason, status: status() });
   if ((workflow?.pdf || detail.hasPdf) && !workflow?.activity.some(({ documentId }) => documentId)) rows.push({ key: "pdf", moment: "Received",

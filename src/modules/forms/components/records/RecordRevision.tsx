@@ -3,9 +3,9 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { DateText } from "@/shared/ui/format/DateText";
 import { StatusDot } from "@/shared/ui/StatusDot";
-import { formRecordsByFormQueryRoot, type FormRecordScope } from "../../api/records";
+import type { FormRecordScope } from "../../api/records";
 import type { FormRecordDetailResponse } from "../../api/types";
-import { fetchFormRecordHistory } from "../../api/workflow";
+import { fetchFormRecordHistory, formRecordHistoryPage, formRecordHistoryQueryKey } from "../../api/workflow";
 import { recordFullHref } from "../../lib/recordFilters";
 
 export function RecordRevisionStatus({ detail }: { detail: FormRecordDetailResponse }) {
@@ -32,8 +32,8 @@ export function RecordRevisionNotice({ detail, formId, scope, currentSearch, cha
   const successor = detail.supersededBy;
   const previous = detail.state === "Superseded" || Boolean(successor);
   const history = useQuery({
-    queryKey: [...formRecordsByFormQueryRoot(formId, scope), "history", detail.id],
-    queryFn: ({ signal }) => fetchFormRecordHistory(formId, detail.id, { page: 1, pageSize: 10 }, signal, scope),
+    queryKey: formRecordHistoryQueryKey(formId, detail.id, scope),
+    queryFn: ({ signal }) => fetchFormRecordHistory(formId, detail.id, formRecordHistoryPage, signal, scope),
     enabled: Boolean(successor), meta: { silent: true },
   });
   const revision = history.data?.items.find(({ id }) => id === successor);
