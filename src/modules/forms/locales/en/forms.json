@@ -639,6 +639,19 @@
     "unsupported": "This browser doesn't provide the location. Open the form in another browser or on a phone."
   },
   "recordDetail": {
+    "origin": {
+      "title": "How it started",
+      "preparedBy": "Prepared by",
+      "assistant": "The assistant",
+      "showProposed": "View proposed values",
+      "hideProposed": "Hide proposed values",
+      "corrected": "Changed when completing the form",
+      "chain": "Related responses",
+      "number": "Number",
+      "form": "Form",
+      "relation": "Relationship",
+      "relations": { "Previous": "Previous", "Next": "Next" }
+    },
     "enteredBy": "{{person}} filled it in in the app on {{at}}",
     "rows": {
       "item": "Item {{n}}",

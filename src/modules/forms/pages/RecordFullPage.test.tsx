@@ -407,6 +407,23 @@ it("si la respuesta cambió, anular requiere volver a confirmar con la versión 
 });
 
 describe("La pantalla completa de una respuesta (E15 · F6 · KAN-362)", () => {
+  it("atribuye el envío al asistente y muestra las propuestas y los vínculos de la respuesta", async () => {
+    server.use(http.get(`/api/organization/forms/${formId}/records/${rec2}`, () => HttpResponse.json(detail({
+      sentBy: { name: null, atUtc: "2026-10-13T14:20:00Z", byAssistant: true },
+      origin: { proposed: [{ fieldId: qClient, value: { kind: "text", text: "Nombre propuesto" }, corrected: true }] },
+      chain: [{ recordId: rec1, definitionId: formId, displayNumber: "VIS-000130", formName: "Visita a cliente", relation: "Previous" }],
+    }))));
+    const { user } = mountForms(formsMember(["formrecords.read"], ["forms"]), fullPath(rec2));
+    const button = await screen.findByRole("button", { name: "Ver los datos propuestos" });
+    expect(button).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByText("Nombre propuesto")).not.toBeVisible();
+    await user.click(button);
+    expect(screen.getByText("Nombre propuesto")).toBeVisible();
+    expect(screen.getByText("Corregido al completar")).toBeVisible();
+    expect(screen.getByRole("link", { name: "VIS-000130" })).toHaveAttribute("href", fullPath(rec1));
+    expect(screen.getAllByText("El asistente")).toHaveLength(2);
+  });
+
   it.each(["records", "own-records"] as const)("descarga el documento en el alcance %s y respeta el nombre del servidor", async (scope) => {
     setupHandlers({ scope });
     const requests: string[] = [];

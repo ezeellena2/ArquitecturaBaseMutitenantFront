@@ -639,6 +639,19 @@
     "unsupported": "Este navegador no da la ubicación. Abrí el formulario en otro navegador o en el celular."
   },
   "recordDetail": {
+    "origin": {
+      "title": "Cómo empezó",
+      "preparedBy": "La preparó",
+      "assistant": "El asistente",
+      "showProposed": "Ver los datos propuestos",
+      "hideProposed": "Ocultar los datos propuestos",
+      "corrected": "Corregido al completar",
+      "chain": "Cadena de respuestas",
+      "number": "Número",
+      "form": "Formulario",
+      "relation": "Relación",
+      "relations": { "Previous": "Anterior", "Next": "Siguiente" }
+    },
     "enteredBy": "La cargó {{person}} en la app el {{at}}",
     "rows": {
       "item": "Ítem {{n}}",

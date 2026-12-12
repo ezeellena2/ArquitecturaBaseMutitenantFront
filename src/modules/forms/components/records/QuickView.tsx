@@ -20,6 +20,7 @@ import { RecordActivity } from "./RecordActivity";
 import { RecordCorrection } from "./RecordCorrection";
 import { RecordForm, RecordLoadingBars } from "./RecordForm";
 import { RecordIconLink, RecordNavButtons, RecordNavError } from "./RecordNavigation";
+import { RecordOrigin } from "./RecordOrigin";
 import { RecordRevisionNotice, RecordRevisionStatus } from "./RecordRevision";
 import { RecordVoidMenu } from "./VoidDialog";
 import { Workflow, WorkflowStatus } from "./Workflow";
@@ -150,7 +151,10 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
         value: tab,
         onValueChange: (next) => setTab(next === "activity" ? "activity" : "response"),
         items: [
-          { value: "response", label: t("forms:recordDetail.tabs.response"), content: <RecordForm detail={detail} formId={formId} scopeKey={scopeKey} compact /> },
+          { value: "response", label: t("forms:recordDetail.tabs.response"), content: <div className="grid gap-3">
+            <RecordForm detail={detail} formId={formId} scopeKey={scopeKey} compact />
+            <RecordOrigin key={detail.id} detail={detail} />
+          </div> },
           { value: "activity", label: t("forms:recordDetail.tabs.activity"), content: <RecordActivity key={detail.id} detail={detail} formId={formId} workflow={workflow} deliveryHistory={deliveryHistory} /> },
         ],
       } : undefined}

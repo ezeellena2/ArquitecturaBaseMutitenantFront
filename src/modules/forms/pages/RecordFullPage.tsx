@@ -18,6 +18,7 @@ import { RecordCorrection } from "../components/records/RecordCorrection";
 import { RecordForm, RecordLoadingBars } from "../components/records/RecordForm";
 import { RecordDownloadMenu } from "../components/records/RecordFiles";
 import { RecordNavButtons, RecordNavError } from "../components/records/RecordNavigation";
+import { RecordOrigin } from "../components/records/RecordOrigin";
 import { RecordRevisionNotice, RecordRevisionStatus } from "../components/records/RecordRevision";
 import { RecordVoidMenu, RecordVoidProposal } from "../components/records/VoidDialog";
 import { Workflow, WorkflowStatus } from "../components/records/Workflow";
@@ -225,6 +226,7 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
     body = phone ? <>
       <div className="flex flex-col gap-2.5 px-4 pt-3">
         {notice}{!retired && <WorkflowStatus approval={workflow?.approval} />}<RecordForm detail={detail} formId={formId} scopeKey={scopeKey} />
+        <RecordOrigin key={detail.id} detail={detail} />
       </div>
       <div className="px-4 pt-5 pb-6"><RecordActivitySection key={detail.id} detail={detail} formId={formId} workflow={workflow} deliveryHistory={deliveryHistory} /></div>
       {proposedVoid}
@@ -232,6 +234,7 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
       {notice}
       {!retired && <WorkflowStatus approval={workflow?.approval} />}
       <RecordForm detail={detail} formId={formId} scopeKey={scopeKey} />
+      <RecordOrigin key={detail.id} detail={detail} />
       <RecordActivitySection key={detail.id} detail={detail} formId={formId} workflow={workflow} deliveryHistory={deliveryHistory} />
       {proposedVoid}
     </>;
