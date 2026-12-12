@@ -83,6 +83,7 @@ export const formRecordFullPath = (id: string, recordId: string) =>
 /** El tablero de respuestas de un formulario publicado (E15). */
 export const formDashboardPath = (id: string) => `${formsPath}/${encodeURIComponent(id)}/tablero`;
 export const formRulesPath = (id: string) => `${formsPath}/${encodeURIComponent(id)}/reglas`;
+export const formPdfDesignPath = (id: string) => `${formsPath}/${encodeURIComponent(id)}/pdf`;
 /** El listado de catálogos y adonde vuelve su editor. */
 export const catalogsPath = "/org/formularios/catalogos";
 /** «Datos de las personas» (E16), en Administración. */
@@ -94,6 +95,7 @@ const LoadResponsePage = lazy(() => import("./pages/LoadResponsePage").then((mod
 const FormRecordFullPage = lazy(() => import("./pages/RecordFullPage").then((module) => ({ default: module.RecordFullPage })));
 const FormDashboardPage = lazy(() => import("./pages/FormRecordsPage").then((module) => ({ default: module.FormDashboardPage })));
 const FormRulesPage = lazy(() => import("./pages/FormRulesPage").then((module) => ({ default: module.FormRulesPage })));
+const PdfDesignPage = lazy(() => import("./pages/PdfDesignPage").then((module) => ({ default: module.PdfDesignPage })));
 const CatalogsPage = lazy(() => import("./pages/CatalogsPage").then((module) => ({ default: module.CatalogsPage })));
 const CatalogEditorPage = lazy(() => import("./pages/CatalogEditorPage").then((module) => ({ default: module.CatalogEditorPage })));
 const PersonDataPage = lazy(() => import("./pages/PersonDataPage").then((module) => ({ default: module.PersonDataPage })));
@@ -226,6 +228,7 @@ export const formsRegistration: ModuleRegistration = {
     { access: "business", path: `${formsPath}/:id/respuestas/:recordId/completa`, guard: readAnyFormRecords, Page: FormRecordFullPage },
     { access: "business", path: `${formsPath}/:id/tablero`, guard: readFormRecords, Page: FormDashboardPage },
     { access: "business", path: `${formsPath}/:id/reglas`, guard: formsGuard("formrules.manage"), Page: FormRulesPage },
+    { access: "business", path: `${formsPath}/:id/pdf`, guard: formsGuard("formrules.manage"), Page: PdfDesignPage },
     {
       access: "business",
       path: catalogsPath,

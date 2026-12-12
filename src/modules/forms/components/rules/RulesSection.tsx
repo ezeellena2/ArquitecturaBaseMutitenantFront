@@ -1,7 +1,7 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate, useSearchParams } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { useFormat } from "@/shared/format/useFormat";
@@ -25,7 +25,7 @@ import type { FormRule, FormRulesResponse } from "../../api/types";
 import { fetchFormRuleRevision, fetchFormRuleRevisions, formRulesQueryKey, updateFormRules } from "../../api/workflow";
 import { createFormTabs, formTabPath, type FormTabKey } from "../../lib/formTabs";
 import { pdfEvent, prepareRules, ruleEvents, ruleLimit, ruleMessageParts } from "../../lib/rules";
-import { canReadFormRecords, canReadForms, formsPath, formRulesPath } from "../../registration";
+import { canReadFormRecords, canReadForms, formPdfDesignPath, formsPath, formRulesPath } from "../../registration";
 import { RuleActions } from "./RuleActions";
 import { RuleConditions } from "./RuleConditions";
 
@@ -206,6 +206,7 @@ export function RulesSection({ id, me, data, reload, recordCount }: RulesProps) 
           onClick={() => { update([...rules, { event: "Received", conditions: [], actions: [] }]); select(rules.length); }}>{t("forms:rules.add")}</Button>
         <Button type="button" variant="outline" disabledReason={editor.version < 1 ? t("forms:rules.noHistory") : undefined}
           onClick={() => setParams({ historial: "1" }, { replace: true })}>{t("forms:rules.history")}</Button>
+        <Button variant="outline" asChild><Link to={formPdfDesignPath(id)}>{t("forms:pdf.title")}</Link></Button>
       </div>
       {rules.length === 0 ? <span>{t("forms:rules.empty")}</span> : null}
       {rules.map((rule, index) => {

@@ -18,6 +18,7 @@ describe("registro de Formularios", () => {
       ["business", "/org/formularios/:id/respuestas/:recordId/completa"],
       ["business", "/org/formularios/:id/tablero"],
       ["business", "/org/formularios/:id/reglas"],
+      ["business", "/org/formularios/:id/pdf"],
       ["business", "/org/formularios/catalogos"],
       ["business", "/org/formularios/catalogos/nuevo"],
       ["business", "/org/formularios/catalogos/:id"],
@@ -105,6 +106,9 @@ describe("registro de Formularios", () => {
     expect(rulesRoute.guard(business("formrules.manage"))).toBe("allowed");
     expect(rulesRoute.guard(business("forms.manage", "formrecords.read"))).toBe("forbidden");
     expect(rulesRoute.guard({ ...business("formrules.manage"), features: [] })).toBe("unavailable");
+    const pdfRoute = route("/org/formularios/:id/pdf");
+    expect(pdfRoute.guard(business("formrules.manage"))).toBe("allowed");
+    expect(pdfRoute.guard(business("formrecords.read"))).toBe("forbidden");
 
     for (const path of ["/org/formularios/catalogos", "/org/formularios/catalogos/:id"]) {
       expect(route(path).guard(business("formcatalogs.read"))).toBe("allowed");
