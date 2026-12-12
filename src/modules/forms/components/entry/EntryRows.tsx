@@ -28,6 +28,8 @@ interface Props {
   readonly disabled?: boolean;
   readonly receipt?: FormEntrySubmitted["calculations"];
   readonly errors?: EntryQuestionErrors;
+  /** Cambia solo con una validación nueva; sin él vale `errors`. */
+  readonly errorRequest?: object;
   readonly onChange: (rows: readonly EntryRowDraft[]) => void;
   readonly onValidityChange?: (key: string, valid: boolean) => void;
 }
@@ -58,14 +60,14 @@ function receiptCell(value: EntryValue | undefined, question: FormEntryQuestion,
 }
 
 /** Los IDs locales identifican el control que viaja con el ítem al cambiarlo de lugar. */
-export function EntryRows({ question, fields, draft, items, formId, versionId, optionSource, compact, disabled, errors, receipt, onChange, onValidityChange }: Props) {
+export function EntryRows({ question, fields, draft, items, formId, versionId, optionSource, compact, disabled, errors, errorRequest = errors, receipt, onChange, onValidityChange }: Props) {
   const { t } = useTranslation("forms");
   const format = useFormat();
   const labelId = useId();
   const container = useRef<HTMLDivElement>(null);
   const addButton = useRef<HTMLButtonElement>(null);
   const pending = useRef<FocusTarget | "add" | null>(null);
-  const previous = useRef<{ errors?: EntryQuestionErrors; compact: boolean }>({ compact });
+  const previous = useRef<{ request?: object; compact: boolean }>({ compact });
   const [announcement, setAnnouncement] = useState("");
   const minimum = question.rows?.minRows ?? 0;
   const maximum = question.rows?.maxRows ?? minimum;
@@ -80,8 +82,8 @@ export function EntryRows({ question, fields, draft, items, formId, versionId, o
   const errorField = issues[firstIssue]?.[0]?.fieldId;
 
   useLayoutEffect(() => {
-    const showError = errors !== previous.current.errors || (compact !== previous.current.compact && document.activeElement === document.body);
-    previous.current = { errors, compact };
+    const showError = errorRequest !== previous.current.request || (compact !== previous.current.compact && document.activeElement === document.body);
+    previous.current = { request: errorRequest, compact };
     const target = pending.current ?? (showError && errorRowId && errorField ? { rowId: errorRowId, fieldId: errorField } : null);
     pending.current = null;
     if (target === "add" || (target === null && showError && blockError)) {
@@ -93,7 +95,7 @@ export function EntryRows({ question, fields, draft, items, formId, versionId, o
         .find((element) => element.dataset.entryCell === target.fieldId) : row;
       cell?.querySelector<HTMLElement>(target.action ? `[data-entry-action=${target.action}]` : focusControl)?.focus();
     }
-  }, [draft, errors, errorRowId, errorField, blockError, compact]);
+  }, [draft, errorRequest, errorRowId, errorField, blockError, compact]);
 
   function add() {
     if (disabled || draft.length >= maximum) return;

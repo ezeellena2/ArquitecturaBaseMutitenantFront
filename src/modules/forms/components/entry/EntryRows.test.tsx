@@ -28,6 +28,18 @@ function Editor({ compact, showErrors }: { compact?: boolean; showErrors?: boole
     errors={showErrors ? { "questions.block.0.name": "Completá esta respuesta." } : undefined} />;
 }
 
+const withNotes: FormEntryQuestion[] = [{ fieldId: "notes", type: "ShortText", label: "Notas", required: false }, ...questions];
+
+/** Como la página después de un intento: los errores se vuelven a armar en cada cambio, con el mismo pedido de validación. */
+function RevalidatingEditor({ titles = [] }: { titles?: { titleId: string; text: string; start: number }[] }) {
+  const [values, setValues] = useState<EntryValues>({});
+  const [rows, setRows] = useState<EntryRowDrafts>(() => initialEntryRowDrafts(withNotes));
+  const [request] = useState(() => ({}));
+  return <RecordForm mode="entry" formId="order" entry={{ versionId: "v1", questions: withNotes, titles }}
+    values={values} onChange={setValues} rowDrafts={rows} onRowsChange={setRows} compact
+    errors={{ "questions.block.0.name": "Completá esta respuesta." }} errorRequest={request} />;
+}
+
 afterEach(() => { vi.restoreAllMocks(); });
 
 describe("el bloque de ítems en una carga", () => {
@@ -59,6 +71,29 @@ describe("el bloque de ítems en una carga", () => {
     await user.click(screen.getByRole("button", { name: "Quitar el ítem 1" }));
     expect(screen.getByRole("textbox", { name: "Producto" })).toHaveValue("Primero");
     expect(screen.getByRole("button", { name: "Quitar el ítem 1" })).toHaveFocus();
+  });
+
+  it("después de validar, escribir en otra pregunta no le devuelve el foco al ítem con error", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<RevalidatingEditor />);
+    const product = await screen.findByRole("textbox", { name: "Producto" });
+    expect(product).toHaveFocus();
+    const notes = screen.getByRole("textbox", { name: "Notas" });
+    await user.click(notes);
+    await user.type(notes, "abc");
+    expect(notes).toHaveValue("abc");
+    expect(notes).toHaveFocus();
+  });
+
+  it("después de validar, una zona plegada con un error sigue plegada al escribir en otra", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<RevalidatingEditor titles={[{ titleId: "materials", text: "Materiales", start: 1 }]} />);
+    const collapse = await screen.findByRole("button", { name: "Plegar Materiales" });
+    await user.click(collapse);
+    const notes = screen.getByRole("textbox", { name: "Notas" });
+    await user.type(notes, "abc");
+    expect(notes).toHaveValue("abc");
+    expect(screen.getByRole("button", { name: "Expandir Materiales" })).toHaveAttribute("aria-expanded", "false");
   });
 
   it("usa la tabla en la página, asocia el error debajo del ítem y mantiene el cálculo no editable", async () => {

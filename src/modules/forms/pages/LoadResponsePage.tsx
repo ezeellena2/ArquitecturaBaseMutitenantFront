@@ -170,6 +170,8 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
     );
   const errors = useMemo(() => attempted ? { ...validateEntryDraft(entry, { values, files, rows }, invalid, t), ...serverErrors } : serverErrors,
     [attempted, entry, values, files, rows, invalid, serverErrors, t]);
+  // Los errores se rearman en cada cambio; el foco y las zonas se mueven solo con un intento o una respuesta nueva.
+  const errorRequest = useMemo(() => ({ focusRequest, error: upload.error }), [focusRequest, upload.error]);
   const heading = t("forms:recordEntry.newResponse");
   const subtitle = `${entry.name} · ${t("forms:recordDetail.version", { n: format.formatInteger(entry.versionNumber) })}`;
 
@@ -316,7 +318,7 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
     {banner}
     <RecordForm mode="entry" formId={formId} entry={entry} compact={!page || phone} values={values} files={files} rowDrafts={rows}
       dependentOptions={dependentOptions.summaries}
-      errors={errors} onChange={(next) => update("values", next)} onFilesChange={(next) => update("files", next)}
+      errors={errors} errorRequest={errorRequest} onChange={(next) => update("values", next)} onFilesChange={(next) => update("files", next)}
       onRowsChange={(next) => update("rows", next)} onValidityChange={(fieldId, valid) => setInvalid((before) => {
         if (before.has(fieldId) === !valid) return before;
         const next = new Set(before);

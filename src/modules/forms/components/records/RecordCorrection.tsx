@@ -94,6 +94,7 @@ function CorrectionEditor({ formId, detail, scope, compact, entry, title, onCanc
   const [savingResult, setSavingResult] = useState(false);
   const [invalid, setInvalid] = useState<ReadonlySet<string>>(new Set());
   const [dismissed, setDismissed] = useState<ApiError | null>(null);
+  const [validation, setValidation] = useState<object>();
   const upload = useFileUpload({
     sameOperation: sameFormCorrectionOperation,
     maximumBytes: () => maxAttachedBytes,
@@ -117,6 +118,8 @@ function CorrectionEditor({ formId, detail, scope, compact, entry, title, onCanc
   const fieldErrors = Object.fromEntries(Object.entries(failure?.errors ?? {}).flatMap(([field, messages]) =>
     /^(?:questions|answers)\./.test(field) && messages[0] ? [[field, messages[0]]] : []));
   const errors = attempted ? { ...validateEntryDraft(entry, draft, invalid, t, draft.retained), ...fieldErrors } : fieldErrors;
+  // Los errores se rearman en cada cambio; el foco y las zonas se mueven solo con un intento o una respuesta nueva.
+  const errorRequest = useMemo(() => ({ validation, error: upload.error }), [validation, upload.error]);
   const reasonError = attempted && !draft.reason.trim() ? t("forms:workflow.reasonRequired") : failure?.errors?.reason?.[0];
   const missing = dependent.absent ?? projection.shown.find((question) => question.options?.missingData)?.options?.missingData;
   const blocked = missing ? t("forms:recordEntry.missingData", { name: missing })
@@ -150,6 +153,7 @@ function CorrectionEditor({ formId, detail, scope, compact, entry, title, onCanc
     const reason = draft.reason.trim();
     setAttempted(true);
     if (Object.keys(validateEntryDraft(entry, draft, invalid, t, draft.retained)).length || !reason) {
+      setValidation({});
       requestAnimationFrame(() => element.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
       return;
     }
@@ -178,7 +182,7 @@ function CorrectionEditor({ formId, detail, scope, compact, entry, title, onCanc
     {failure && !conflict && !Object.keys(fieldErrors).length && !reasonError ? <FormError message={apiErrorMessage(failure, t)} /> : null}
     {upload.exceededLimit ? <FormError message={t("forms:recordEntry.files.errors.totalSize", { totalSize: format.formatFileSize(upload.exceededLimit) })} /> : null}
     <RecordForm mode="correction" formId={formId} entry={entry} values={draft.values} files={draft.files} rowDrafts={draft.rows} retained={draft.retained}
-      disabled={busy} compact={compact} optionSource={source} dependentOptions={dependent.summaries} errors={errors}
+      disabled={busy} compact={compact} optionSource={source} dependentOptions={dependent.summaries} errors={errors} errorRequest={errorRequest}
       upload={upload.isUploading ? { progress: upload.progress } : undefined}
       onChange={(values) => update({ values })} onFilesChange={(files) => update({ files })} onRowsChange={(rows) => update({ rows })}
       onRemoveRetained={(id) => update({ retained: Object.fromEntries(Object.entries(draft.retained)

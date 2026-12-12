@@ -69,7 +69,7 @@ function RecordZone<Item extends { readonly key: string; readonly fullRow: boole
   readonly zone: RecordFormZone<Item>;
   readonly renderItem: (item: Item, columns: RecordZoneColumns) => ReactNode;
   readonly summary?: string;
-  readonly errorRequest?: EntryQuestionErrors;
+  readonly errorRequest?: object;
 }) {
   const { t } = useTranslation("forms");
   const format = useFormat();
@@ -143,6 +143,11 @@ export interface EntryRecordFormProps {
   readonly files?: EntryFiles;
   readonly rowDrafts?: EntryRowDrafts;
   readonly errors?: EntryQuestionErrors;
+  /**
+   * Cambia solo con una validación nueva (un intento de enviar o un error del servidor): abre las zonas con errores y lleva
+   * el foco al ítem con error. Sin él vale `errors`, que entonces tiene que cambiar solo con esa validación.
+   */
+  readonly errorRequest?: object;
   readonly compact?: boolean;
   readonly disabled?: boolean;
   readonly upload?: { readonly progress: number | null };
@@ -178,7 +183,7 @@ function ReadRecordForm({ detail, formId, scopeKey, compact = false }: ReadRecor
   );
 }
 
-function EntryRecordForm({ formId, entry, values, files, rowDrafts, errors, compact = false, disabled, upload, receipt, dependentOptions,
+function EntryRecordForm({ formId, entry, values, files, rowDrafts, errors, errorRequest = errors, compact = false, disabled, upload, receipt, dependentOptions,
   optionSource, retained, onRemoveRetained, before,
   onChange, onFilesChange, onRowsChange, onValidityChange, renderSpecial }: EntryRecordFormProps) {
   const { t } = useTranslation("forms");
@@ -209,16 +214,16 @@ function EntryRecordForm({ formId, entry, values, files, rowDrafts, errors, comp
       aria-label={t("forms:recordEntry.files.uploading")} />}
     {zones.map((zone) => {
       const fields = zone.groups.flatMap((group) => group.items);
-      const errorRequest = fields.some(({ key, question }) => errorFor(key) || (question.type === "Rows" &&
+      const zoneRequest = fields.some(({ key, question }) => errorFor(key) || (question.type === "Rows" &&
         Object.keys(errors ?? {}).some((path) => path.replace(/^(?:answers|questions)\./, "").startsWith(`${key}.`))))
-        ? errors : undefined;
+        ? errorRequest : undefined;
       const photos = fields.reduce((count, { question }) => count + (question.type === "Photo" ? attachments[question.fieldId]?.length ?? 0 : 0), 0);
       const documents = fields.reduce((count, { question }) => count + (question.type === "Document" ? attachments[question.fieldId]?.length ?? 0 : 0), 0);
       const fileSummary = [
         photos > 0 ? t("forms:records.files.photos", countOf(format, photos)) : null,
         documents > 0 ? t("forms:recordDetail.attachedFiles", countOf(format, documents)) : null,
       ].filter(Boolean).join(" · ");
-      return <RecordZone key={`${entry.versionId}:${zone.id}`} zone={zone} errorRequest={errorRequest}
+      return <RecordZone key={`${entry.versionId}:${zone.id}`} zone={zone} errorRequest={zoneRequest}
         summary={fileSummary || undefined} renderItem={({ question, key }, columns) => {
           const error = errorFor(key);
           if (question.type === "Location") {
@@ -258,7 +263,7 @@ function EntryRecordForm({ formId, entry, values, files, rowDrafts, errors, comp
           const block = projection.blocks.get(key);
           if (block && (onRowsChange || receipt)) {
             return <EntryRows question={question} formId={formId} versionId={entry.versionId} optionSource={optionSource} compact={compact || columns === 1}
-              fields={block.fields} items={block.items} draft={rowDrafts?.[key] ?? []} disabled={disabled} errors={errors} receipt={receipt}
+              fields={block.fields} items={block.items} draft={rowDrafts?.[key] ?? []} disabled={disabled} errors={errors} errorRequest={errorRequest} receipt={receipt}
               onChange={(next) => onRowsChange?.({ ...rowDrafts, [key]: next })} onValidityChange={onValidityChange} />;
           }
           return renderSpecial?.(question, error, compact || columns === 1) ?? <>
