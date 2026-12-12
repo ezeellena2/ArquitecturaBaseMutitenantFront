@@ -127,12 +127,14 @@ export function whatsappConditionReason(
 ): ChannelReason | null {
   const { operator, values, fieldId } = condition;
   if (isFileQuestion(source.kind)) return "file";
+  // Número y Elegir varias no se muestran en WhatsApp con ningún operador, tampoco «respondida» o «sin responder»: así lo
+  // frena el servidor al publicar, y el aviso tiene que decir lo mismo.
+  if (source.kind === "Number") return "number";
+  if (apiTypeOfQuestion(source) === "MultiChoice") return "multiple";
   if (operator === "unanswered" && source.visibleIf?.length) return "unansweredConditional";
   if (!isPresenceCondition(operator)) {
-    if (source.kind === "Number") return "number";
     if (source.kind === "Email" && operator === "equals") return "email";
     if (source.kind === "Date" && (operator === "gte" || operator === "lte")) return "date";
-    if (apiTypeOfQuestion(source) === "MultiChoice") return "multiple";
     if (source.kind === "Catalog" && values.length > 1) return "catalogValues";
   }
   return conditionCount + chainDepth(fieldId, earlier) > 3 ? "chain" : null;

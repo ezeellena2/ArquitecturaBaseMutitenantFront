@@ -44,6 +44,9 @@ describe("Mostrar si", () => {
       return whatsappConditionReason(source, condition, sources, 1);
     };
     expect(reason(number, "equals", ["0"])).toBe("number");
+    expect(reason(number, "answered")).toBe("number");
+    expect(reason(multiple, "unanswered")).toBe("multiple");
+    expect(reason(date, "answered")).toBeNull();
     expect(reason(date, "lte", ["2026-12-10"])).toBe("date");
     expect(reason(photo, "answered")).toBe("file");
     expect(reason(multiple, "anyOf", ["a"])).toBe("multiple");
