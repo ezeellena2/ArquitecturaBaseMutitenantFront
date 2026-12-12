@@ -162,11 +162,13 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
   const dependentOptions = useEntryDependentOptions(formId, entry.versionId,
     sent || blocked || versionChanged ? [] : projection.shown, projection.values);
   const absent = dependentOptions.absent ?? visibleFields.find(({ options }) => options?.missingData)?.options?.missingData;
+  const missingDataMessage = absent ? t("forms:recordEntry.missingData", { name: absent }) : undefined;
   const busy = upload.isUploading || switching;
   const saveDisabledReason = versionChanged ? t("forms:recordEntry.adoptVersion")
-    : absent ? t("forms:recordEntry.missingData", { name: absent })
-    : dependentOptions.pending ? t("common:states.loading")
-    : dependentOptions.failed ? t("common:picker.failed") : rateLimit.label ?? undefined;
+    : missingDataMessage ?? (
+      dependentOptions.pending ? t("common:states.loading")
+        : dependentOptions.failed ? t("common:picker.failed") : rateLimit.label ?? undefined
+    );
   const errors = useMemo(() => attempted ? { ...validateEntryDraft(entry, { values, files, rows }, invalid, t), ...serverErrors } : serverErrors,
     [attempted, entry, values, files, rows, invalid, serverErrors, t]);
   const heading = t("forms:recordEntry.newResponse");
@@ -281,14 +283,19 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
   if (sent) return <EntrySent entry={entry} formId={formId} response={sent.response} draft={sent.draft}
     onNext={() => { setSent(null); clearFeedback(); setFocusRequest({ kind: "first" }); }} />;
 
-  const actions = <div className="flex items-center justify-end gap-2.5 max-md:flex-wrap">
-    {!blocked && <label className="inline-flex items-center gap-2 text-sm max-md:w-full">
-      <input type="checkbox" checked={keep} disabled={busy} onChange={(event) => setKeep(event.target.checked)} />
-      {t("forms:recordEntry.keepAnswers")}
-    </label>}
+  const keepAnswers = !blocked && <label className="flex min-w-0 items-center gap-2.5 text-sm">
+    <input className="size-4 shrink-0 accent-[var(--marca)]" type="checkbox" checked={keep} disabled={busy}
+      onChange={(event) => setKeep(event.target.checked)} />
+    {t("forms:recordEntry.keepAnswers")}
+  </label>;
+  const sendButton = !blocked && <Button type="submit" form={formIdAttr} pending={upload.isUploading}
+    pendingLabel={t("forms:recordEntry.submitting")} disabledReason={saveDisabledReason} className={phone ? "w-full" : undefined}>
+    {entry.submitLabel}
+  </Button>;
+  const actions = <div className="flex items-center justify-end gap-2.5">
+    {keepAnswers}
     <Button type="button" variant="outline" onClick={close}>{t("common:actions.cancel")}</Button>
-    {!blocked && <Button type="submit" form={formIdAttr} pending={upload.isUploading} pendingLabel={t("forms:recordEntry.submitting")}
-      disabledReason={saveDisabledReason}>{entry.submitLabel}</Button>}
+    {sendButton}
   </div>;
   let banner: ReactNode;
   if (versionChanged) {
@@ -305,6 +312,8 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
     </>} />;
   } else if (upload.exceededLimit) {
     banner = <FormError message={t("forms:recordEntry.correctFiles")} />;
+  } else if (missingDataMessage) {
+    banner = <FormError tone="warning" message={missingDataMessage} />;
   } else if (dependentOptions.failed) {
     banner = <FormError message={<>
       <span>{t("common:picker.failed")}</span>
@@ -326,7 +335,8 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
       })} disabled={busy || blocked} upload={upload.isUploading ? { progress: upload.progress } : undefined} />
   </form>;
   return <>
-    {page ? <Page title={heading} status={subtitle} actions={actions} backTo={{ to: returnHref, label: t("forms:recordEntry.backToForms") }}>
+    {page ? <Page title={heading} status={subtitle} actions={phone ? sendButton : actions} actionsNotice={phone ? keepAnswers : undefined}
+      backTo={{ to: returnHref, label: t("forms:recordEntry.backToForms") }}>
       {content}
     </Page> : <EntryPanel subtitle={subtitle} busy={busy} onClose={close} actions={actions}
       onExpand={expand}>{content}</EntryPanel>}

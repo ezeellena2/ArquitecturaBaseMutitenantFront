@@ -287,7 +287,9 @@ export function createOwnEntryColumns(t: TFunction): Column<FormEntryListItem>[]
 }
 
 export function formOwnEntryPhoneRow(form: FormEntryListItem, t: TFunction, entry?: ReactNode): ReactNode {
-  return <ListCard key={form.id} to={formRecordsPath(form.id)} title={form.name} footer={entry} fields={[
+  return <ListCard key={form.id} to={formRecordsPath(form.id)} title={form.name}
+    trailing={entry ? <span className="mr-2">{entry}</span> : undefined}
+    className={entry ? "pr-24 [&_dl]:mt-4 [&_dl]:-mr-20" : undefined} fields={[
     { label: t("forms:forms.entries.count"), value: <NumberText value={form.ownCount} /> },
     { label: t("forms:forms.entries.last"), value: lastOwnEntryLink(form, t) },
     { label: t("forms:forms.columns.lastRecordAtUtc"), value: <DateText value={form.lastOwn?.submittedAtUtc ?? null} kind="dateTime" /> },
@@ -502,16 +504,18 @@ export function formRecordPhoneRow(row: FormRecordRowResponse, input: {
   readonly scope?: FormRecordScope;
   readonly currentSearch: string;
   readonly questions: readonly FormRecordColumnResponse[];
+  readonly showChannel: boolean;
   readonly format: FormatState;
   readonly t: TFunction;
 }): ReactNode {
-  const { formId, scope, currentSearch, questions, format, t } = input;
+  const { formId, scope, currentSearch, questions, showChannel, format, t } = input;
   const fields: ListCardField[] = [
     { label: t("forms:records.columns.submittedAtUtc"), value: <DateText value={row.submittedAtUtc} kind="dateTime" /> },
     ...(scope === "own" ? [] : [{ label: t("forms:records.columns.respondent"), value: formatRespondentCell(row.respondent, t) }]),
     row.respondent.kind === "Contact" && scope !== "own"
       ? { label: t("forms:records.columns.respondentKind"), value: formatCustomerCell("Contact") }
       : { label: t(scope === "own" ? "forms:records.filters.company" : "forms:records.columns.companies"), value: formatCompaniesCell(row.companies) },
+    ...(showChannel ? [{ label: t("forms:records.columns.channel"), value: formatChannel(row.channel, t) }] : []),
     ...questions.map((column) => ({ label: columnHeaderLabel(column), value: formatRecordCell(row, column, format, t) })),
   ];
   return (

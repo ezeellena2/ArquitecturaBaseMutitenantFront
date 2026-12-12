@@ -302,6 +302,7 @@
     "openSheet": "View in the response sheet",
     "loadAnother": "Add another",
     "saved": "Response {{number}} saved.",
+    "savedAt": "Saved on {{at}}",
     "leaveTitle": "Leave without sending?",
     "leaveDescription": "Your answers will be lost.",
     "leave": "Leave without sending",

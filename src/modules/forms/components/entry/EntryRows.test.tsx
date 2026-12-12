@@ -74,4 +74,15 @@ describe("el bloque de ítems en una carga", () => {
     expect(within(table).queryByRole("textbox", { name: "Ítem 1 · Total" })).not.toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });
+
+  it("en el recibo de teléfono muestra un solo rótulo por valor del ítem", async () => {
+    renderWithProviders(<RecordForm mode="entry" formId="order" entry={{ versionId: "v1", questions, titles: [] }}
+      values={{}} onChange={() => {}} rowDrafts={{ block: [{ id: "first", values: { name: "Caño", quantity: { kind: "decimal", text: "4", canonical: "4" } } }] }}
+      compact disabled receipt={[{ fieldId: "total", rowIndex: 0, value: { kind: "number", number: "4.00" } }]} />);
+    const card = (await screen.findByRole("heading", { name: "Ítem 1" })).closest("section")!;
+    expect(within(card).getAllByText("Cantidad")).toHaveLength(1);
+    expect(within(card).getByText("4")).toBeVisible();
+    expect(within(card).getByText("Caño")).toBeVisible();
+    expect(within(card).queryByRole("textbox")).not.toBeInTheDocument();
+  });
 });

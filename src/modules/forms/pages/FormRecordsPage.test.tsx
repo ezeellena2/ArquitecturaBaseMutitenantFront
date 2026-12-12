@@ -170,10 +170,14 @@ describe("FormRecordsPage (E15 · F3)", () => {
   it("quien solo carga lee columnas, facetas y planilla propias sin Cargó, exportación ni tablero", async () => {
     const own = `/api/organization/forms/${formId}/own-records`;
     const ownRows = { ...makeRows(false), totalCount: 2, totalPages: 1, hasNext: false };
+    const requests: SearchFormRecordsRequest[] = [];
     server.use(
       http.get(`${own}/columns`, () => HttpResponse.json({ ...columnsResponse, canLoad: true })),
       http.post(`${own}/facets`, () => HttpResponse.json({ total: 2, dimensions: [] })),
-      http.post(`${own}/search`, () => HttpResponse.json(ownRows)),
+      http.post(`${own}/search`, async ({ request }) => {
+        requests.push(await request.json() as SearchFormRecordsRequest);
+        return HttpResponse.json(ownRows);
+      }),
     );
     const { user } = mountForms(formsMember(["formrecords.create"]), `/org/formularios/${formId}/respuestas`);
     expect(await screen.findByRole("link", { name: "VIS-000130" })).toBeVisible();
@@ -184,6 +188,12 @@ describe("FormRecordsPage (E15 · F3)", () => {
     expect(screen.getByRole("button", { name: "Agregar respuesta" })).toBeEnabled();
     await user.click(screen.getByRole("button", { name: "Filtros" }));
     expect(screen.queryByRole("tab", { name: "Cargó" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("tab", { name: "Canal" })).not.toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    const filterBar = screen.getByRole("search");
+    await user.click(within(filterBar).getByRole("button", { name: "Canal" }));
+    await user.click(await screen.findByRole("option", { name: "App" }));
+    await waitFor(() => expect(requests.at(-1)?.filters).toEqual({ channel: ["web"] }));
   });
   it.each([false, true])("distingue el bloque, sus estados y un cálculo ordenable con modo teléfono %s", async (phone) => {
     const restore = phone ? asPhone() : () => undefined;
@@ -474,6 +484,7 @@ describe("FormRecordsPage (E15 · F3)", () => {
         ["Recibida", "15/10/2026, 16:20"],
         ["Cargó", "Paula Méndez"],
         ["Empresas", "Delta S.A."],
+        ["Canal", "WhatsApp"],
         ["Cliente", "Corralón El Puente"],
       ]);
       const customerCard = screen.getByRole("link", { name: "VIS-000127" });
@@ -481,6 +492,7 @@ describe("FormRecordsPage (E15 · F3)", () => {
         ["Recibida", "14/10/2026, 09:30"],
         ["Cargó", "Marta Gil"],
         ["Es cliente", "Sí"],
+        ["Canal", "WhatsApp"],
         ["Cliente", "Ferretería Sur"],
       ]);
       expect(await axe(container)).toHaveNoViolations();

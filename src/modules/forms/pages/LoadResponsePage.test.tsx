@@ -83,6 +83,7 @@ describe("listas dependientes en la carga", () => {
     await user.click(submit);
     response.resolve(HttpResponse.json({ code: "Forms.Offer.RecipientDataMissing", dataName: "Sucursal", status: 409 }, { status: 409 }));
     await waitFor(() => expect(submit).toHaveAccessibleDescription("Te falta el dato «Sucursal»."));
+    expect(screen.getByRole("alert")).toHaveTextContent("Te falta el dato «Sucursal».");
     expect(screen.getByRole("button", { name: /^Proveedor/u })).toHaveAccessibleDescription("Te falta el dato «Sucursal».");
     await user.click(submit);
     expect(posted).toEqual([]);
@@ -117,6 +118,7 @@ describe("listas dependientes en la carga", () => {
     await choose(user, /^Zona/u, "Norte");
     expect(screen.queryByRole("button", { name: /^Proveedor/u })).not.toBeInTheDocument();
     expect(calls).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: /¿Comprar\?.*Elegí una opción/u })).toBeVisible();
     await choose(user, /^¿Comprar\?/u, "Sí");
     expect(await screen.findByRole("button", { name: /Proveedor.*Aceros Rosario/u })).toBeVisible();
     expect(calls).toHaveBeenCalledTimes(1);
@@ -189,8 +191,18 @@ describe("carga de una respuesta · F8", () => {
     await waitFor(() => expect(router.state.location.pathname).toBe(`${path}/cargar`));
     expect(await screen.findByRole("textbox", { name: /Observaciones/ })).toHaveValue("Retira el cliente");
     expect(screen.queryByRole("heading", { name: "¿Salir sin enviar?" })).not.toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Enviar" }));
-    expect(await screen.findByRole("heading", { name: "Enviada" })).toBeVisible();
+    viewport.resize(320);
+    const submit = screen.getByRole("button", { name: "Enviar" });
+    expect(submit).toHaveClass("w-full");
+    expect(screen.getByRole("checkbox", { name: "Mantener las respuestas para la siguiente" })).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Cancelar" })).not.toBeInTheDocument();
+    await user.click(submit);
+    expect(await screen.findByRole("heading", { level: 1, name: "PED-000003" })).toBeVisible();
+    const confirmation = screen.getByRole("region", { name: "Enviada" });
+    expect(within(confirmation).getByText(/Se guardó el 11\/12\/2026,/)).toBeVisible();
+    const actions = screen.getByRole("button", { name: "Cargar otra" }).parentElement!;
+    expect(actions).toHaveClass("grid");
+    expect(Array.from(actions.children, (button) => button.textContent)).toEqual(["Cargar otra", "Volver a Formularios", "Ver en la planilla"]);
     expect(keys).toHaveLength(2);
     expect(keys[0]).not.toBeNull();
     expect(keys[1]).toBe(keys[0]);

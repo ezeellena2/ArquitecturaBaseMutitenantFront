@@ -129,6 +129,25 @@ describe("Formularios (FRM-Formularios y M-FRM-Formularios)", () => {
     expect(screen.getByRole("menuitem", { name: "Cargar" })).toHaveAttribute("aria-disabled", "true");
   });
 
+  it("en el teléfono pone Cargar en la cabecera de la tarjeta propia", async () => {
+    const restore = asPhone();
+    try {
+      server.use(http.get("/api/organization/forms/entry", () => HttpResponse.json({
+        items: [{ id: "f-propio", name: "Control de vehículo", ownCount: 0, canLoad: true }],
+        page: 1, pageSize: 10, totalCount: 1, totalPages: 1, hasPrevious: false, hasNext: false,
+      })));
+      mountForms(formsMember(["formrecords.create"]), listPath);
+      const add = await screen.findByRole("link", { name: "Cargar Control de vehículo" });
+      expect(add).toHaveAttribute("href", `${listPath}/f-propio/cargar`);
+      expect(add).toHaveClass("h-11");
+      const card = add.closest("li")!;
+      expect(card.lastElementChild).toHaveClass("absolute", "right-1");
+      expect(card.lastElementChild).toContainElement(add);
+    } finally {
+      restore();
+    }
+  });
+
   it.each([false, true])("muestra las columnas de Estado y Dónde se completa según la conexión %s", async (whatsAppConnected) => {
     const known = { ...row("f-propio", "Pedido de materiales", { appOnly: true, canLoad: true }), whatsAppConnected };
     serve(() => [known]);

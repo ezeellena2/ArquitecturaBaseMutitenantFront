@@ -90,12 +90,13 @@ function entryAction(
     disabledReason: form.canLoad ? undefined : t("forms:forms.reasons.entryOnlyCustomers") };
 }
 
-function entryPhoneButton(form: { id: string; name: string }, action: RowAction | undefined, t: TFunction): ReactNode {
+function entryPhoneButton(form: { id: string; name: string }, action: RowAction | undefined, t: TFunction, inHeader = false): ReactNode {
   if (!action) return undefined;
   const name = t("forms:forms.actions.entryForm", { name: form.name });
+  const className = inHeader ? "h-11 min-w-20 rounded-[0.625rem]" : undefined;
   return action.disabledReason
-    ? <Button type="button" variant="outline" aria-label={name} disabledReason={action.disabledReason}>{action.label}</Button>
-    : <Button variant="outline" asChild><Link to={formEntryPath(form.id)} aria-label={name}>{action.label}</Link></Button>;
+    ? <Button type="button" variant="outline" className={className} aria-label={name} disabledReason={action.disabledReason}>{action.label}</Button>
+    : <Button variant="outline" className={className} asChild><Link to={formEntryPath(form.id)} aria-label={name}>{action.label}</Link></Button>;
 }
 
 /** Lo elegido en el ⋮ de una fila que se abre sobre la lista (M-FRM-Formularios-17: «Copiar», «Dar de baja» y «Borrar»). */
@@ -487,7 +488,7 @@ function FormsOwnEntriesView() {
 
   return <FormsListLayout<FormEntryListItem>
     summary={summary} canDesign={false} columns={columns} rows={rows}
-    mobileRow={(form) => formOwnEntryPhoneRow(form, t, entryPhoneButton(form, entryAction(form, t, navigate), t))}
+    mobileRow={(form) => formOwnEntryPhoneRow(form, t, entryPhoneButton(form, entryAction(form, t, navigate), t, true))}
     sort={query.sort} onSortChange={pagination.setSort} searchValue={pagination.search ?? ""} onSearchChange={pagination.setSearch}
     filterItems={[statusFilterOf(t, query.status, (value) => filters.setFilter("status", value), [
       { value: "deactivated", label: t("forms:forms.filters.deactivated") },

@@ -302,6 +302,7 @@
     "openSheet": "Ver en la planilla",
     "loadAnother": "Cargar otra",
     "saved": "Respuesta {{number}} guardada.",
+    "savedAt": "Se guardó el {{at}}",
     "leaveTitle": "¿Salir sin enviar?",
     "leaveDescription": "Lo que cargaste se va a perder.",
     "leave": "Salir sin enviar",

@@ -5,7 +5,8 @@ import { FilterBar, type FilterBarChip, type FilterBarFilter, type FilterBarSort
 import type { FormRecordColumnsResponse, FormRecordFacetDimensionResponse } from "../../api/types";
 import type { FormRecordViewState } from "../../hooks/useFormRecordViewState";
 import type { RecordFilterDimension } from "../../lib/recordFilterChips";
-import { maxRecordSearchLength } from "../../lib/recordFilters";
+import { ALL_FILTER_OPTION, maxRecordSearchLength, recordChannels } from "../../lib/recordFilters";
+import { formatChannel } from "../../lib/values";
 import { RecordFiltersMenu, RecordPhoneFilters } from "./RecordFiltersMenu";
 
 export interface RecordsFilterBarProps {
@@ -44,9 +45,21 @@ export function RecordsFilterBar({
   const { t } = useTranslation(["forms", "common"]);
   const { phone } = useAppChrome();
   const hasLongTextSearch = columns.searchLabels.length > 0;
+  const filters = [companyFilter];
+  const channelDimension = dimensions.find(({ kind }) => kind === "channel");
+  if (!phone && channelDimension) filters.push({
+    key: channelDimension.key,
+    label: channelDimension.label,
+    menuLabel: channelDimension.label,
+    active: channelDimension.active,
+    value: view.channels[0] ?? "",
+    options: [{ value: ALL_FILTER_OPTION, label: t("forms:records.filters.allOptions") },
+      ...recordChannels.map((channel) => ({ value: channel, label: formatChannel(channel, t) }))],
+    onChange: (value) => view.setChannels(recordChannels.filter((channel) => channel === value)),
+  });
   const menuProps = {
     formId,
-    dimensions,
+    dimensions: phone ? dimensions : dimensions.filter(({ kind }) => kind !== "channel"),
     versions: columns.versions,
     facetsMap,
     facetsError,
@@ -62,7 +75,7 @@ export function RecordsFilterBar({
       searchMaxLength={maxRecordSearchLength}
       phoneTools={hasLongTextSearch ? "search-and-filter" : "filter"}
       screen={columns.formName}
-      filters={[companyFilter]}
+      filters={filters}
       extraFilters={!phone ? <RecordFiltersMenu {...menuProps} /> : undefined}
       phoneFiltersContent={<RecordPhoneFilters {...menuProps} />}
       extraChips={chips}

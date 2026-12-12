@@ -45,7 +45,8 @@ function EntryChoices({ props, choices, picker = {}, warning }: {
   const { t } = useTranslation("forms");
   const selected = selectedEntryOptions(props.value);
   const find = (id: string) => choices.find((choice) => choice.id === id) ?? selected.find((choice) => choice.id === id);
-  const common = { ...picker, options: choices.map(pickerOption), selectedOptions: selected.map(pickerOption), disabled: props.disabled };
+  const placeholder = picker.placeholder ?? (!props.disabled ? t("formEditor.preview.chooseOption") : undefined);
+  const common = { ...picker, placeholder, options: choices.map(pickerOption), selectedOptions: selected.map(pickerOption), disabled: props.disabled };
   return <FormField {...fieldProps(props)} warning={warning}>
     {props.question.type === "MultiChoice"
       ? <Picker {...common} multiple max={props.question.maxSelections ?? undefined} value={selected.map(({ id }) => id)}
@@ -110,6 +111,7 @@ export function EntryField(props: EntryFieldProps) {
     case "YesNo":
       return <FormField {...field}>
         <Picker disabled={disabled} value={typeof value === "boolean" ? String(value) : null}
+          placeholder={disabled ? undefined : t("forms:formEditor.preview.chooseOption")}
           options={[{ value: "true", label: t("format:boolean.true") }, { value: "false", label: t("format:boolean.false") }]}
           onChange={(choice) => onChange(choice === "true")} />
       </FormField>;

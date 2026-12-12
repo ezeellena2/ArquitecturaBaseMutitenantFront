@@ -1,14 +1,15 @@
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, Trash2 } from "lucide-react";
+import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { countOf } from "@/shared/format/countOf";
-import { useFormat } from "@/shared/format/useFormat";
+import { useFormat, type FormatState } from "@/shared/format/useFormat";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 import { IconButton } from "@/shared/ui/IconButton";
 import type { FormEntryQuestion, FormEntrySubmitted } from "../../api/types";
 import { newEntryRow, type EntryRowDraft } from "../../lib/entryProjection";
-import type { EntryQuestionErrors, EntryValue, EntryValues } from "../../lib/recordForm";
+import { isEntryAnswered, selectedEntryOptions, type EntryQuestionErrors, type EntryValue, type EntryValues } from "../../lib/recordForm";
 import { RecordRowsCards } from "../records/RecordRowsCards";
 import { RecordRowsTable } from "../records/RecordRowsTable";
 import { EntryField } from "./EntryField";
@@ -41,6 +42,17 @@ const focusControl = "input:not(:disabled),textarea:not(:disabled),button:not(:d
 function fieldError(errors: EntryQuestionErrors | undefined, block: string, position: number, field: string) {
   const path = `${block}.${position}.${field}`;
   return errors?.[path] ?? errors?.[`questions.${path}`] ?? errors?.[`answers.${path}`];
+}
+
+function receiptCell(value: EntryValue | undefined, question: FormEntryQuestion, format: FormatState, t: TFunction) {
+  if (!isEntryAnswered(value)) return formatRecordValue(null, question, format, t);
+  if (typeof value === "boolean") return formatRecordValue({ kind: "bool", bool: value }, question, format, t);
+  if (typeof value === "string") return question.type === "Date"
+    ? formatRecordValue({ kind: "date", date: value }, question, format, t) : value;
+  if (value && "kind" in value && value.canonical !== null) {
+    return formatRecordValue({ kind: "number", number: value.canonical }, question, format, t);
+  }
+  return selectedEntryOptions(value).map((option) => option.text).join(", ");
 }
 
 /** Los IDs locales identifican el control que viaja con el ítem al cambiarlo de lugar. */
@@ -135,6 +147,7 @@ export function EntryRows({ question, fields, draft, items, formId, versionId, c
               : currency ? format.formatMoneyDecimalText(value, currency, field.calculation?.decimals ?? 0) : format.formatDecimalText(value)}</span>
           </div>;
         }
+        if (receipt) return receiptCell(item?.values[field.fieldId], field, format, t);
         const describedBy = issues[position].find((issue) => issue.fieldId === field.fieldId)?.id;
         return <div key={field.fieldId} data-entry-cell={field.fieldId} className={cn("min-w-0", !compact && "[&_[data-slot=label]]:sr-only")}>
           <EntryField question={field} formId={formId} versionId={versionId} disabled={disabled}
