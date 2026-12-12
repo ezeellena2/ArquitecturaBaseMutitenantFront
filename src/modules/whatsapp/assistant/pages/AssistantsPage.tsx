@@ -29,7 +29,7 @@ import {
 } from "../api/agent";
 import { teamsQueryRoot } from "../../teams/api/teams";
 import { NewAssistantDialog } from "../components/NewAssistantDialog";
-import { assistantDetailPath } from "../paths";
+import { assistantDetailPath, primaryAssistantParam, principalPath } from "../paths";
 
 const statuses = ["all", "active", "inactive"] as const;
 const sorts = ["name", "-name", "isPrimary", "-isPrimary", "status", "-status"] as const;
@@ -123,10 +123,10 @@ export function AssistantsPage({ me }: ModuleContentProps) {
   const status = query.status ?? "all";
   const summary = counts ? <><span><NumberText value={counts.all} /> {t("whatsapp:agents.total", { count: counts.all })}</span>
     {counts.inactive > 0 ? <><SublineSeparator /><span><NumberText value={counts.inactive} /> {t("whatsapp:agents.inactiveCount")}</span></> : null}</> : undefined;
-  const tab = params.get("tab");
+  const tab = params.get("tab") ?? params.get(primaryAssistantParam);
   const principal = tab && !query.search && !query.status && !query.sort && query.page === 1
     ? result.data?.items.find(({ isPrimary }) => isPrimary) : undefined;
-  if (principal && !result.isPlaceholderData) return <Navigate to={`${assistantDetailPath(principal.id)}?${params}`} replace />;
+  if (principal && !result.isPlaceholderData) return <Navigate to={principalPath(principal.id, params)} replace />;
 
   const title = t("whatsapp:agents.title");
   return <>

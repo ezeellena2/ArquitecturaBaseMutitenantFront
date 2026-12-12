@@ -28,8 +28,15 @@ describe("Lista de asistentes de WhatsApp", () => {
     );
   });
 
-  it("redirige el enlace anterior a la lista y protege de bajas al principal", async () => {
-    const { container, user } = mountWhatsApp(me(), "/org/whatsapp/asistente");
+  it("abre el editor del principal desde el enlace anterior, aun sin pestaña", async () => {
+    server.use(http.get(agents + "/" + primary.id, () => new Promise<never>(() => undefined)));
+    const { router } = mountWhatsApp(me(), "/org/whatsapp/asistente?probar=1");
+    await waitFor(() => expect(router.state.location.pathname).toBe(assistantsPath + "/" + primary.id));
+    expect(router.state.location.search).toBe("?probar=1");
+  });
+
+  it("protege de bajas al principal", async () => {
+    const { container, user } = mountWhatsApp(me(), assistantsPath);
     const delta = await screen.findByRole("link", { name: "Delta" });
     expect(delta).toHaveAttribute("href", assistantsPath + "/" + primary.id);
     expect(await axe(container)).toHaveNoViolations();

@@ -20,7 +20,7 @@ export interface AssistantLinkContext {
 // La ficha de una respuesta requiere dos ids. Su adaptador toma ambos de la propuesta sellada.
 type RoutableRouteKey = Exclude<AssistantRouteKey, "business.forms.records">;
 const topicAndAgentRoutes = {
-  "business.whatsapp.agent": { access: "business", path: "/org/whatsapp/asistentes", permission: "whatsapp.manage", module: true },
+  "business.whatsapp.agent": { access: "business", path: "/org/whatsapp/asistentes", permission: "whatsapp.manage", module: true, query: { principal: "1" } },
   "business.whatsapp.agents": { access: "business", path: "/org/whatsapp/asistentes", permission: "whatsapp.manage", module: true },
   "business.whatsapp.agentDetails": { access: "business", path: "/org/whatsapp/asistentes", permission: "whatsapp.manage", module: true },
   "business.whatsapp.teams": { access: "business", path: "/org/whatsapp/equipos", permission: "whatsapp.manage", module: true },
