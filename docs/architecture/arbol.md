@@ -13,6 +13,7 @@ El árbol ubica responsabilidades. Solo enumera archivos que sirven como modelo 
 │   ├── rules/  fichas del arnés: README + 14 temas, incluida personal.md (receta front y ficha funcional del back)
 ├── public/
 ├── scripts/
+│   ├── e2e/  registro de rutas y reglas de los recorridos
 │   ├── capturas/  casos de cada etapa
 │   └── recorrido-lienzo/  recorrido del lienzo tablero por tablero (recorrido.mjs) y vista en vivo de una pantalla junto a su tablero (vivo.mjs)
 └── src/  ver abajo
@@ -117,6 +118,14 @@ El árbol ubica responsabilidades. Solo enumera archivos que sirven como modelo 
     │   ├── en/  mismos archivos
     │   └── es/
     ├── modules/
+    │   ├── integrations/  credenciales de Integraciones en organización y Plataforma
+    │   │   ├── api/
+    │   │   ├── components/
+    │   │   ├── lib/
+    │   │   ├── locales/
+    │   │   │   ├── en/
+    │   │   │   └── es/
+    │   │   └── pages/
     │   ├── assistant/
     │   │   ├── api/
     │   │   ├── components/
@@ -131,10 +140,11 @@ El árbol ubica responsabilidades. Solo enumera archivos que sirven como modelo 
     │   │   ├── settings/
     │   │   ├── test/  fixtures de pruebas y galería; registro sólo en DEV
     │   │   └── usage/
-    │   ├── forms/  Gestión de formularios (E12, Catálogos): registration.ts suma el panel, las rutas y la acción del asistente
+    │   ├── forms/  Gestión de formularios: registro, catálogos, editor y respuestas
     │   │   ├── api/
     │   │   ├── components/
     │   │   │   ├── catalog/  el editor de un catálogo: opciones, importar, filtros y vista previa
+    │   │   │   ├── entry/  carga web de respuestas: panel, controles, adjuntos y ubicación
     │   │   │   ├── logic/  los editores de condiciones, fórmulas y bloques de ítems (E19)
     │   │   │   ├── personData/  «Datos de las personas» (E16): las columnas de sus tablas y el diálogo del dato
     │   │   │   └── records/  las respuestas (E15): tablero, filtros, vista rápida, ficha, carga y exportación
@@ -272,7 +282,8 @@ Decisión del usuario (2026-10-11): cada raíz de capa, área, módulo, proyecto
 | `src/locales/` | Componentes y servicios de . | [docs/rules/textos-y-traducciones.md](../rules/textos-y-traducciones.md) | `src/locales/es/roles.json` | [AGENTS.md](../../src/locales/AGENTS.md) |
 | `src/modules/assistant/` | Componentes y servicios de assistant. | [docs/features/asistente.md](../../../ArquitecturaBaseMutitenant/docs/features/asistente.md) | `src/modules/assistant/registration.ts` | [AGENTS.md](../../src/modules/assistant/AGENTS.md) |
 | `src/modules/assistant/usage/` | Pantallas y componentes de uso del asistente. | [docs/features/asistente.md](../../../ArquitecturaBaseMutitenant/docs/features/asistente.md) | `src/modules/assistant/usage/AssistantUsagePage.tsx` | [AGENTS.md](../../src/modules/assistant/usage/AGENTS.md) |
-| `src/modules/forms/` | Catálogos de Formularios (E12): el registro del módulo, sus pantallas y sus textos; «Gestión de formularios» tiene solo «Catálogos». | [docs/plans/formularios/12-catalogos.md](../../../ArquitecturaBaseMutitenant/docs/plans/formularios/12-catalogos.md) | `src/modules/forms/registration.ts` | [AGENTS.md](../../src/modules/forms/AGENTS.md) |
+| `src/modules/forms/` | Registro, pantallas y textos de Formularios, Catálogos y respuestas. | [Formularios](../rules/formularios.md) | `src/modules/forms/registration.ts` | [AGENTS.md](../../src/modules/forms/AGENTS.md) |
+| `src/modules/forms/components/entry/` | Carga web de respuestas, con el mismo borrador en página y panel (E20). | [Formularios](../rules/formularios.md) | `src/modules/forms/components/entry/EntryField.tsx` | [AGENTS.md](../../src/modules/forms/components/entry/AGENTS.md) |
 | `src/modules/forms/components/logic/` | Editores de condiciones, fórmulas y bloques de ítems de Formularios (E19). | [Formularios](../rules/formularios.md), [Pantallas y UI](../rules/pantallas-y-ui.md) | `src/modules/forms/components/logic/ConditionsEditor.tsx` | [AGENTS.md](../../src/modules/forms/components/logic/AGENTS.md) |
 | `src/modules/integrations/` | Credenciales MCP, comentarios y avisos de vencimiento de la organización, y pestaña de administración en Plataforma. | [Integraciones MCP](../../../ArquitecturaBaseMutitenant/docs/features/mcp.md) | `src/modules/integrations/registration.ts` | [AGENTS.md](../../src/modules/integrations/AGENTS.md) |
 | `src/modules/whatsapp/` | Atención por WhatsApp (E11): números, chats, contactos, difusiones, bot, equipos, plantillas y Mensajes; cada área en su carpeta. | [docs/features/whatsapp.md](../../../ArquitecturaBaseMutitenant/docs/features/whatsapp.md) | `src/modules/whatsapp/registration.ts` | [AGENTS.md](../../src/modules/whatsapp/AGENTS.md) |
