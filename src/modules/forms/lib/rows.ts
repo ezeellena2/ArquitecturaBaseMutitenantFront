@@ -1,6 +1,6 @@
 import { createRequestUuid } from "@/shared/api/requestUuid";
 import { createEmptyQuestion, editorItemKey, isFileQuestion, type FormEditorItem, type FormQuestionDraft } from "./formDraft";
-import { questionReferenceId } from "./formDraftLogic";
+import { questionReferenceId, remapQuestionLogic } from "./formDraftLogic";
 
 export function rowsBlock(items: readonly FormEditorItem[]): FormQuestionDraft | undefined {
   for (const item of items) {
@@ -59,6 +59,30 @@ export function setBlockMembership(
   }
   const junction = indexAfterBlock(without, block);
   return [...without.slice(0, junction), entry(moved), ...without.slice(junction)];
+}
+
+/**
+ * Reemplaza un ítem de la lista. Si la pregunta cambia de identidad (por ejemplo, un cálculo que pasa a otra moneda),
+ * las condiciones, fórmulas y filtros de las demás que la nombraban pasan a la nueva, para no quedar rotos en silencio.
+ */
+export function replaceEditorItem(
+  items: readonly FormEditorItem[], key: string, updater: (current: FormEditorItem) => FormEditorItem,
+): FormEditorItem[] {
+  let before: FormEditorItem | undefined;
+  let after: FormEditorItem | undefined;
+  const updated = items.map((current) => {
+    if (editorItemKey(current) !== key) return current;
+    before = current;
+    after = updater(current);
+    return after;
+  });
+  if (before?.itemKind !== "question" || after?.itemKind !== "question") return updated;
+  const from = questionReferenceId(before.question);
+  const to = questionReferenceId(after.question);
+  if (from === to) return updated;
+  const fields = new Map([[from, to]]);
+  return updated.map((item) => item === after || item.itemKind !== "question" ? item
+    : { itemKind: "question", question: { ...item.question, ...remapQuestionLogic(item.question, fields, new Map()) } });
 }
 
 export function removeEditorItem(items: readonly FormEditorItem[], localKey: string): FormEditorItem[] {

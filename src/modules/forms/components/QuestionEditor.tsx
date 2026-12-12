@@ -51,7 +51,7 @@ import { CalculationEditor } from "./logic/CalculationEditor";
 import { RowsBlockEditor } from "./logic/RowsBlockEditor";
 import {
   appendRowsQuestion, canEnterRows, canMoveEditorItem, createRowsBlock, moveEditorItem,
-  removeEditorItem, rowsBlock, rowsChildren, setBlockMembership,
+  removeEditorItem, replaceEditorItem, rowsBlock, rowsChildren, setBlockMembership,
 } from "../lib/rows";
 
 const ownQuestionKinds: readonly FormQuestionType[] = [
@@ -831,7 +831,7 @@ export function QuestionEditor({
   const totalFiles = [...fileCounts.values()].reduce((total, count) => total + count, 0);
 
   const updateItemByKey = (key: string, updater: (current: FormEditorItem) => FormEditorItem) => {
-    onChange(items.map((current) => (editorItemKey(current) === key ? updater(current) : current)));
+    onChange(replaceEditorItem(items, key, updater));
   };
 
   const moveItem = (listIndex: number, delta: -1 | 1) => onChange(moveEditorItem(items, listIndex, delta));
