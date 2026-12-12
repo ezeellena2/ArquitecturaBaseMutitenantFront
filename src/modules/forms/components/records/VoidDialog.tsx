@@ -13,7 +13,7 @@ import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, Dia
 import { FormError } from "@/shared/ui/FormError";
 import { FormField } from "@/shared/ui/FormField";
 import { RowActions } from "@/shared/ui/RowActions";
-import { toastSuccess } from "@/shared/ui/sonner";
+import { toastError, toastSuccess } from "@/shared/ui/sonner";
 import { Textarea } from "@/shared/ui/textarea";
 import type { FormRecordScope } from "../../api/records";
 import type { FormRecordDetailResponse, FormRecordVoidRequest } from "../../api/types";
@@ -64,7 +64,10 @@ export function VoidDialog({ formId, detail, scope, returnFocusTo, initialReason
       await refresh;
     } catch (error) {
       if (error instanceof ApiError && error.status === 409 && error.code !== "Request.InProgress") {
+        setRefreshing(true);
         await refreshRecordWorkflow(client, formId);
+        onClose();
+        toastError(apiErrorMessage(error, t));
       }
     } finally { setRefreshing(false); }
   }
@@ -81,7 +84,7 @@ export function VoidDialog({ formId, detail, scope, returnFocusTo, initialReason
             <Textarea ref={input} maxLength={validationConstraints.FormRecordVoidHttpRequest.reason.maxLength} value={reason}
               disabled={pending} onChange={(event) => { setReason(event.target.value); if (mutation.error) mutation.reset(); }} />
           </FormField>
-          {mutation.error && !fieldError ? <FormError message={apiErrorMessage(mutation.error, t)} /> : null}
+          {mutation.error && !fieldError && !refreshing ? <FormError message={apiErrorMessage(mutation.error, t)} /> : null}
         </form>
       </DialogBody>
       <DialogFooter>

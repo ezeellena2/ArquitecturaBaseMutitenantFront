@@ -66,7 +66,7 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
   const reading = useRecordReading({ scopeKey, formId, recordId, apiSort, apiFilters, navigationReady: !approval });
   const { detail, navigation, notFound, loadError } = reading;
   const editing = editingId !== null && detail?.id === editingId;
-  const { workflow, task, forbidden } = useRecordWorkflow(formId, recordId ?? "", !editing && !reading.forbidden && scope === "all" && detail?.state != null, approval?.task);
+  const { workflow, task, forbidden, deliveryHistory } = useRecordWorkflow(formId, recordId ?? "", !editing && !reading.forbidden && scope === "all" && detail?.state != null, approval?.task);
   const open = recordId !== null && !reading.forbidden && !forbidden;
   const close = useCallback(() => {
     setTab("response");
@@ -151,7 +151,7 @@ export function QuickView({ scopeKey, formId, recordId, knownNumber, currentSear
         onValueChange: (next) => setTab(next === "activity" ? "activity" : "response"),
         items: [
           { value: "response", label: t("forms:recordDetail.tabs.response"), content: <RecordForm detail={detail} formId={formId} scopeKey={scopeKey} compact /> },
-          { value: "activity", label: t("forms:recordDetail.tabs.activity"), content: <RecordActivity key={detail.id} detail={detail} formId={formId} workflow={workflow} /> },
+          { value: "activity", label: t("forms:recordDetail.tabs.activity"), content: <RecordActivity key={detail.id} detail={detail} formId={formId} workflow={workflow} deliveryHistory={deliveryHistory} /> },
         ],
       } : undefined}
     >

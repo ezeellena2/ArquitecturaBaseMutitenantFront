@@ -158,6 +158,8 @@
     "retried": "Pedimos reintentar.",
     "retryChanged": "La acción cambió. Revisá su estado antes de reintentar.",
     "retryHelp": "Reintentar manda el aviso solo a esta persona. Revisá el WhatsApp vinculado y la ventana de 24 horas.",
+    "leftRole": "Ya no tiene el rol {{name}}.",
+    "leftRoleUnnamed": "Ya no tiene el rol.",
     "retryEmailTitle": "Reintentar el correo",
     "retryEmailConfirm": "Puede que ya le haya llegado. ¿Mandarlo otra vez?",
     "retryAt": "{{name}} pidió reintentar el {{at}}.",

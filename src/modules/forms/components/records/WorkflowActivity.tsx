@@ -18,12 +18,13 @@ import type { RowAction } from "@/shared/ui/RowActions";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { toastError, toastSuccess } from "@/shared/ui/sonner";
 import { StatusDot, type StatusTone } from "@/shared/ui/StatusDot";
-import type { FormRecordWorkflow } from "../../api/types";
+import type { FormRecordWorkflow, FormWorkflowDeliveryEvent } from "../../api/types";
 import {
   fetchFormRecordHistory, fetchFormRecordPdf, formRecordHistoryPage, formRecordHistoryQueryKey, formRecordWorkflowQueryKey, retryFormExecution,
 } from "../../api/workflow";
 import { FormRecordScopeContext } from "../../hooks/formRecordScope";
 import { refreshRecordWorkflow } from "../../hooks/useRecordWorkflow";
+import { mergeRecordDeliveryHistory } from "../../lib/recordDeliveryHistory";
 import type { RecordActivityDetail } from "../../lib/recordForm";
 import { canManageFormRules, formRecordFullPath } from "../../registration";
 import { PdfPage } from "../pdf/PdfPage";
@@ -53,7 +54,8 @@ const states = {
   Sent: "success", Delivered: "success", Read: "success", Unconfirmed: "warning",
 } satisfies Record<NonNullable<WorkflowEvent["state"]> | Recipient["state"], StatusTone>;
 
-export function useWorkflowActivity(formId: string | undefined, detail: RecordActivityDetail, workflow?: FormRecordWorkflow) {
+export function useWorkflowActivity(formId: string | undefined, detail: RecordActivityDetail, workflow?: FormRecordWorkflow,
+  deliveryEvents: readonly FormWorkflowDeliveryEvent[] = []) {
   const { t } = useTranslation(["forms", "common"]);
   const format = useFormat();
   const { data: currentUser } = useCurrentUser();
@@ -139,17 +141,21 @@ export function useWorkflowActivity(formId: string | undefined, detail: RecordAc
 
   function notice(event: WorkflowEvent, recipient: Recipient): ActivityRow {
     const unknownEmail = recipient.channel === "Email" && recipient.state === "Unconfirmed";
-    const actions: RowAction[] = mayRetry && recipient.canRetry
+    const canRetry = recipient.canRetry && recipient.state !== "NotApplicable";
+    const actions: RowAction[] = mayRetry && canRetry
       ? [retryAction({ executionId: recipient.executionId, recipientId: recipient.id, version: recipient.version }, unknownEmail)] : [];
     const inbox = recipient.kind === "Contact" ? "customers" : "internal";
     if (recipient.channel === "WhatsApp" && recipient.state === "Unconfirmed" && permissions.includes(`whatsapp.${inbox}`)) {
       const label = t("forms:workflow.reviewChat");
       actions.push({ label, accessibleName: label, icon: MessageSquare, onSelect: () => void navigate(`/org/whatsapp/chats?inbox=${inbox}`) });
     }
+    const leftRole = recipient.state === "NotApplicable" && recipient.failureCode === "NoLongerInRole";
+    const help = leftRole ? event.roleName ? t("forms:workflow.leftRole", { name: event.roleName }) : t("forms:workflow.leftRoleUnnamed")
+      : recipient.channel === "WhatsApp" && recipient.state === "Failed" && canRetry ? t("forms:workflow.retryHelp") : undefined;
     return {
       key: `recipient:${recipient.id}`, moment: event.moment, atUtc: event.atUtc, what: t("forms:workflow.recipient"),
       who: recipient.name ?? recipient.address, channel: t(`forms:workflow.channels.${recipient.channel}`), detail: event.roleName,
-      status: status(recipient.state, recipient.channel === "WhatsApp" && recipient.state === "Failed" && recipient.canRetry ? t("forms:workflow.retryHelp") : undefined),
+      status: status(recipient.state, help),
       actions, pending: activeRetry?.recipientId === recipient.id,
     };
   }
@@ -162,6 +168,7 @@ export function useWorkflowActivity(formId: string | undefined, detail: RecordAc
   }
 
   const rows: ActivityRow[] = [];
+  const recipients = new Map<string, Recipient>();
   for (const [index, event] of (workflow?.activity ?? []).entries()) {
     const key = event.executionId ?? `${event.kind}:${index}`;
     const actions = event.documentId ? pdfActions(event.documentId) : [];
@@ -174,12 +181,15 @@ export function useWorkflowActivity(formId: string | undefined, detail: RecordAc
     rows.push({ key, moment: event.moment, atUtc: event.atUtc, what: what(event), who: event.actor, detail: reason,
       status: status(event.state ?? undefined), actions, pending: activeRetry?.executionId === event.executionId && !activeRetry?.recipientId });
     for (const recipient of event.recipients) {
+      recipients.set(recipient.id, recipient);
       rows.push(notice(event, recipient));
-      if (recipient.review) rows.push({ key: `review:${recipient.id}`, moment: event.moment, atUtc: recipient.review.atUtc, who: recipient.review.by,
-        what: t("forms:workflow.reviewedAt", { name: recipient.review.by, at: format.formatDateTime(recipient.review.atUtc) }), status: status() });
     }
-    if (event.lastRequest) rows.push({ key: `retry:${key}`, moment: event.moment, atUtc: event.lastRequest.atUtc, who: event.lastRequest.by,
-      what: t("forms:workflow.retryAt", { name: event.lastRequest.by, at: format.formatDateTime(event.lastRequest.atUtc) }), status: status() });
+  }
+  for (const event of mergeRecordDeliveryHistory(workflow?.activity ?? [], deliveryEvents)) {
+    const target = event.recipientId ? recipients.get(event.recipientId) : undefined;
+    rows.push({ key: `delivery:${event.id}`, moment: event.moment, atUtc: event.atUtc, who: event.by,
+      what: t(event.kind === "Review" ? "forms:workflow.reviewedAt" : "forms:workflow.retryAt", { name: event.by, at: format.formatDateTime(event.atUtc) }),
+      channel: target ? t(`forms:workflow.channels.${target.channel}`) : undefined, detail: target?.name ?? target?.address, status: status() });
   }
   if (scope === "own" && detail.state === "Rejected") rows.push({ key: "own-rejection", moment: "Approval", what: t("forms:recordStates.Rejected"),
     atUtc: detail.rejection?.atUtc, detail: detail.rejection?.reason ?? t("forms:workflow.noReason"), status: status() });

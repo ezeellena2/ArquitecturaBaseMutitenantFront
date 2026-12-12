@@ -111,7 +111,7 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   const retired = superseded || detail?.state === "Voided";
   const currentView = taskId ? "?vista=todas" : location.search;
   const taskMatches = !approvals.detail.error && approvals.detail.data?.recordId.toLowerCase() === recordId.toLowerCase();
-  const { workflow, task, forbidden: workflowForbidden } = useRecordWorkflow(formId, recordId,
+  const { workflow, task, forbidden: workflowForbidden, deliveryHistory } = useRecordWorkflow(formId, recordId,
     scope === "all" && !editing && !reading.forbidden && detail?.state != null, taskId ? (taskMatches ? approvals.detail.data ?? null : null) : undefined);
   const decisions = !retired && task ? <Workflow key={task.taskId} formId={formId} task={task} canRead /> : undefined;
 
@@ -226,13 +226,13 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
       <div className="flex flex-col gap-2.5 px-4 pt-3">
         {notice}{!retired && <WorkflowStatus approval={workflow?.approval} />}<RecordForm detail={detail} formId={formId} scopeKey={scopeKey} />
       </div>
-      <div className="px-4 pt-5 pb-6"><RecordActivitySection key={detail.id} detail={detail} formId={formId} workflow={workflow} /></div>
+      <div className="px-4 pt-5 pb-6"><RecordActivitySection key={detail.id} detail={detail} formId={formId} workflow={workflow} deliveryHistory={deliveryHistory} /></div>
       {proposedVoid}
     </> : <>
       {notice}
       {!retired && <WorkflowStatus approval={workflow?.approval} />}
       <RecordForm detail={detail} formId={formId} scopeKey={scopeKey} />
-      <RecordActivitySection key={detail.id} detail={detail} formId={formId} workflow={workflow} />
+      <RecordActivitySection key={detail.id} detail={detail} formId={formId} workflow={workflow} deliveryHistory={deliveryHistory} />
       {proposedVoid}
     </>;
   } else if (reading.loadError) {

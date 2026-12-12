@@ -1,14 +1,20 @@
 import { useId, useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { apiErrorMessage } from "@/shared/api/errorMessage";
+import { useRetryAfterOf } from "@/shared/api/useRetryAfterCountdown";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
+import { Button } from "@/shared/ui/button";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { DateText } from "@/shared/ui/format/DateText";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
+import { FormError } from "@/shared/ui/FormError";
+import { LoadMore } from "@/shared/ui/LoadMore";
 import { RowActions } from "@/shared/ui/RowActions";
 import { StatusDot } from "@/shared/ui/StatusDot";
 import { useFormat } from "@/shared/format/useFormat";
 import type { FormRecordWorkflow } from "../../api/types";
+import type { RecordDeliveryHistory } from "../../hooks/useRecordWorkflow";
 import { recordActivityEvents, type RecordActivityDetail } from "../../lib/recordForm";
 import { useWorkflowActivity, type ActivityMoment, type ActivityRow } from "./WorkflowActivity";
 
@@ -16,6 +22,7 @@ interface ActivityProps {
   readonly detail: RecordActivityDetail;
   readonly formId?: string;
   readonly workflow?: FormRecordWorkflow;
+  readonly deliveryHistory?: RecordDeliveryHistory;
 }
 
 const moments: readonly ActivityMoment[] = ["Received", "Corrected", "Approval", "Approved", "Rejected", "Voided"];
@@ -26,10 +33,11 @@ const moments: readonly ActivityMoment[] = ["Received", "Corrected", "Approval",
  * datos con su nombre (`DetailGrid`, 291): la mandó, si salió de un envío, y la respondió, las dos por su canal y «Hecho».
  * El pedido de ubicación incluye el texto del mensaje.
  */
-function Activity({ detail, formId, workflow, table = false }: ActivityProps & { readonly table?: boolean }) {
-  const { t } = useTranslation("forms");
+function Activity({ detail, formId, workflow, deliveryHistory, table = false }: ActivityProps & { readonly table?: boolean }) {
+  const { t } = useTranslation(["forms", "common", "errors"]);
   const format = useFormat();
-  const activity = useWorkflowActivity(formId, detail, workflow);
+  const activity = useWorkflowActivity(formId, detail, workflow, deliveryHistory?.items);
+  const retry = useRetryAfterOf(deliveryHistory?.error);
   const events: ActivityRow[] = [
     ...recordActivityEvents(detail, t).map((event): ActivityRow => ({ ...event, moment: "Received",
       status: <StatusDot tone="success" label={t("forms:recordDetail.activity.statusDone")} /> })), ...activity.rows,
@@ -57,6 +65,12 @@ function Activity({ detail, formId, workflow, table = false }: ActivityProps & {
         </div>)}
       </section>)}
     </div>}
+    {deliveryHistory && (deliveryHistory.error ? <div className="flex flex-wrap items-center justify-center gap-3 border-t border-[var(--borde)] px-4 py-2">
+      <FormError message={apiErrorMessage(deliveryHistory.error, t)} />
+      <Button type="button" variant="outline" disabled={retry.isRunning || deliveryHistory.isLoading} onClick={deliveryHistory.loadMore}>
+        {retry.label ?? t("common:actions.retry")}
+      </Button>
+    </div> : <LoadMore hasMore={deliveryHistory.hasMore} isLoading={deliveryHistory.isLoading} onLoadMore={deliveryHistory.loadMore} />)}
     {activity.dialogs}
   </>;
 }

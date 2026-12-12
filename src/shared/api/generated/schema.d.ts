@@ -13702,7 +13702,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound */
+                /** @description Not Found; Http.NotFound; Forms.Approval.NotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -13788,7 +13788,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound; Forms.Approval.NotFound */
+                /** @description Not Found; Http.NotFound; Forms.Approval.NotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -13886,7 +13886,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound; Forms.Approval.NotFound */
+                /** @description Not Found; Http.NotFound; Forms.Approval.NotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -13965,7 +13965,7 @@ export interface paths {
                         "application/json": components["schemas"]["FormApprovalDecisionResponse"];
                     };
                 };
-                /** @description Bad Request; Validation.Failed; Request.IdempotencyKeyRequired; Forms.Approval.ReasonRequired; Forms.Record.ReasonTooLong */
+                /** @description Bad Request; Validation.Failed; Request.IdempotencyKeyRequired; Request.Invalid; Forms.Approval.ReasonRequired */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -13992,7 +13992,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Not Found; Http.NotFound; Forms.Record.NotFound; Forms.Approval.NotFound */
+                /** @description Not Found; Http.NotFound; Forms.Approval.NotFound */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -16120,7 +16120,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired; Forms.Record.NotAllowed */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -16138,7 +16138,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Conflict; Forms.Record.NotCorrectable; Forms.Record.Superseded; Forms.Record.AlreadyVoided */
+                /** @description Conflict; Forms.Record.Superseded; Forms.Record.AlreadyVoided; Forms.Definition.NotPublished */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -16248,7 +16248,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Conflict; Forms.Record.NotCorrectable; Forms.Record.Superseded; Forms.Record.AlreadyVoided; Forms.Definition.NotPublished; Forms.Offer.CatalogUnavailable; Forms.Offer.PresentationInvalid; Forms.Offer.FilterUnavailable; Forms.Offer.RecipientDataMissing */
+                /** @description Conflict; Forms.Record.Superseded; Forms.Record.AlreadyVoided; Forms.Definition.NotPublished; Forms.Offer.CatalogUnavailable; Forms.Offer.PresentationInvalid; Forms.Offer.FilterUnavailable; Forms.Offer.RecipientDataMissing */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -16343,7 +16343,7 @@ export interface paths {
                         "application/json": components["schemas"]["FormRecordCorrectedResponse"];
                     };
                 };
-                /** @description Bad Request; Validation.Failed; Request.IdempotencyKeyRequired; Forms.Record.ReasonRequired; Forms.Record.ReasonTooLong; Request.Invalid; Forms.Entry.UploadTimedOut; Forms.Entry.AnswersInvalid; Forms.Record.LocationInvalid; Users.Email.Invalid */
+                /** @description Bad Request; Request.Invalid; Request.IdempotencyKeyRequired; Forms.Record.ReasonRequired; Forms.Record.ReasonTooLong; Forms.Entry.UploadTimedOut; Forms.Entry.AnswersInvalid; Forms.Record.LocationInvalid; Users.Email.Invalid */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -16379,7 +16379,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Conflict; Request.InProgress; General.ConcurrencyConflict; Forms.Record.NotCorrectable; Forms.Record.Superseded; Forms.Record.AlreadyVoided; Forms.Definition.NotPublished; Forms.Entry.VersionChanged; Forms.Record.ReplayConflict; Forms.Record.OptionWithdrawn; Forms.Offer.RecipientDataMissing */
+                /** @description Conflict; Request.InProgress; General.ConcurrencyConflict; Forms.Record.Superseded; Forms.Record.AlreadyVoided; Forms.Definition.NotPublished; Forms.Entry.VersionChanged; Forms.Record.OptionWithdrawn; Forms.Offer.RecipientDataMissing */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -16474,7 +16474,7 @@ export interface paths {
                         "application/json": components["schemas"]["VersionResponse"];
                     };
                 };
-                /** @description Bad Request; Validation.Failed; Request.IdempotencyKeyRequired; Forms.Record.ReasonRequired; Forms.Record.ReasonTooLong */
+                /** @description Bad Request; Request.Invalid; Request.IdempotencyKeyRequired; Forms.Record.ReasonRequired; Forms.Record.ReasonTooLong */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -16492,7 +16492,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired; Forms.Record.NotAllowed */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -16510,7 +16510,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Conflict; Request.InProgress; General.ConcurrencyConflict; Forms.Record.NotCorrectable; Forms.Record.Superseded; Forms.Record.AlreadyVoided */
+                /** @description Conflict; Request.InProgress; General.ConcurrencyConflict; Forms.Record.Superseded; Forms.Record.AlreadyVoided */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -17842,7 +17842,7 @@ export interface paths {
                         "application/pdf": string;
                     };
                 };
-                /** @description Bad Request; Validation.Failed */
+                /** @description Bad Request; Request.Invalid */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -18044,7 +18044,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired; Forms.Record.NotAllowed */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -18062,7 +18062,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Conflict; Forms.Record.NotCorrectable; Forms.Record.Superseded; Forms.Record.AlreadyVoided */
+                /** @description Conflict; Forms.Record.NotCorrectable; Forms.Record.Superseded; Forms.Record.AlreadyVoided; Forms.Definition.NotPublished */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -18267,7 +18267,7 @@ export interface paths {
                         "application/json": components["schemas"]["FormRecordCorrectedResponse"];
                     };
                 };
-                /** @description Bad Request; Validation.Failed; Request.IdempotencyKeyRequired; Forms.Record.ReasonRequired; Forms.Record.ReasonTooLong; Request.Invalid; Forms.Entry.UploadTimedOut; Forms.Entry.AnswersInvalid; Forms.Record.LocationInvalid; Users.Email.Invalid */
+                /** @description Bad Request; Request.Invalid; Request.IdempotencyKeyRequired; Forms.Record.ReasonRequired; Forms.Record.ReasonTooLong; Forms.Entry.UploadTimedOut; Forms.Entry.AnswersInvalid; Forms.Record.LocationInvalid; Users.Email.Invalid */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -18303,7 +18303,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Conflict; Request.InProgress; General.ConcurrencyConflict; Forms.Record.NotCorrectable; Forms.Record.Superseded; Forms.Record.AlreadyVoided; Forms.Definition.NotPublished; Forms.Entry.VersionChanged; Forms.Record.ReplayConflict; Forms.Record.OptionWithdrawn; Forms.Offer.RecipientDataMissing */
+                /** @description Conflict; Request.InProgress; General.ConcurrencyConflict; Forms.Record.NotCorrectable; Forms.Record.Superseded; Forms.Record.AlreadyVoided; Forms.Definition.NotPublished; Forms.Entry.VersionChanged; Forms.Record.OptionWithdrawn; Forms.Offer.RecipientDataMissing */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -18398,7 +18398,7 @@ export interface paths {
                         "application/json": components["schemas"]["VersionResponse"];
                     };
                 };
-                /** @description Bad Request; Validation.Failed; Request.IdempotencyKeyRequired; Forms.Record.ReasonRequired; Forms.Record.ReasonTooLong */
+                /** @description Bad Request; Request.Invalid; Request.IdempotencyKeyRequired; Forms.Record.ReasonRequired; Forms.Record.ReasonTooLong */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -18416,7 +18416,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired; Forms.Record.NotAllowed */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -20525,10 +20525,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Revisión aplicada, tarea, actividad de la respuesta y copia PDF si ya quedó confirmada. */
+        /** @description Revisión aplicada, tarea, actividad y copia PDF confirmada. Los reintentos y las revisiones de entrega se devuelven por cursor, de los más nuevos a los más viejos. */
         get: {
             parameters: {
-                query?: never;
+                query?: {
+                    deliveryAfter?: string;
+                    deliveryLimit?: number;
+                };
                 header?: never;
                 path: {
                     id: string;
@@ -20545,6 +20548,15 @@ export interface paths {
                     };
                     content: {
                         "application/json": components["schemas"]["FormRecordWorkflowResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed; Request.Invalid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
                 /** @description Unauthorized; Http.Unauthorized */
@@ -20639,7 +20651,7 @@ export interface paths {
                         "application/pdf": string;
                     };
                 };
-                /** @description Bad Request; Validation.Failed */
+                /** @description Bad Request; Request.Invalid */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -20907,7 +20919,7 @@ export interface paths {
                         "application/json": components["schemas"]["FormRuleRevisionUpdatedResponse"];
                     };
                 };
-                /** @description Bad Request; Validation.Failed; Forms.Rules.Invalid; Forms.Rules.TooMany; Forms.Rules.PlaceholderInvalid; Forms.Rules.OptionUnavailable */
+                /** @description Bad Request; Request.Invalid; Forms.Rules.Invalid; Forms.Rules.TooMany; Forms.Rules.PlaceholderInvalid; Forms.Rules.OptionUnavailable */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -21661,7 +21673,7 @@ export interface paths {
                         "application/json": components["schemas"]["FormRuleRevisionUpdatedResponse"];
                     };
                 };
-                /** @description Bad Request; Validation.Failed; Forms.PdfDesign.Invalid */
+                /** @description Bad Request; Request.Invalid; Forms.PdfDesign.Invalid */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -21775,7 +21787,7 @@ export interface paths {
                         "application/pdf": string;
                     };
                 };
-                /** @description Bad Request; Validation.Failed; Forms.PdfDesign.Invalid */
+                /** @description Bad Request; Request.Invalid; Forms.PdfDesign.Invalid */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -21880,7 +21892,7 @@ export interface paths {
                         "application/json": components["schemas"]["VersionResponse"];
                     };
                 };
-                /** @description Bad Request; Validation.Failed; Request.IdempotencyKeyRequired */
+                /** @description Bad Request; Request.Invalid; Request.IdempotencyKeyRequired */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -22004,7 +22016,7 @@ export interface paths {
                         "application/json": components["schemas"]["VersionResponse"];
                     };
                 };
-                /** @description Bad Request; Validation.Failed; Request.IdempotencyKeyRequired */
+                /** @description Bad Request; Request.Invalid; Request.IdempotencyKeyRequired */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -45276,6 +45288,12 @@ export interface components {
             hasMore: boolean;
         };
         /** @description Resultado por cursor, sin conteo total sobre tablas que solo crecen. */
+        CursorResultOfFormWorkflowDeliveryEventResponse: {
+            items: components["schemas"]["FormWorkflowDeliveryEventResponse"][];
+            nextCursor?: null | string;
+            hasMore: boolean;
+        };
+        /** @description Resultado por cursor, sin conteo total sobre tablas que solo crecen. */
         CursorResultOfOrganizationAuditEntryResponse: {
             items: components["schemas"]["OrganizationAuditEntryResponse"][];
             nextCursor?: null | string;
@@ -45327,6 +45345,8 @@ export interface components {
             rowsPer?: "item" | "record";
             includeVoided?: null | boolean;
         };
+        /** @enum {string} */
+        FormActionDeliveryEventKind: "Retry" | "RetryRecipient" | "Review";
         /** @enum {null|string} */
         FormActionExecutionState: "NotApplicable" | "Pending" | "InProgress" | "Done" | "Failed" | "Uncertain" | null;
         /** @enum {string} */
@@ -46532,6 +46552,11 @@ export interface components {
             /** Format: date-time */
             expiresAtUtc: string;
         };
+        FormPreviousApprovalResponse: {
+            name?: null | string;
+            /** Format: date-time */
+            atUtc: string;
+        };
         /** @description La respuesta 202 al iniciar o repetir con la misma clave una publicación en WhatsApp (E14, §5). */
         FormPublicationAcceptedResponse: {
             /** Format: uuid */
@@ -46908,6 +46933,8 @@ export interface components {
             supersededBy?: null | string;
             /** Format: uuid */
             previousRevisionId?: null | string;
+            previousApproval?: null | components["schemas"]["FormPreviousApprovalResponse"];
+            previousHasPdf?: boolean;
             correctionReason?: null | string;
             voided?: null | components["schemas"]["FormRecordVoidedResponse"];
             canCorrect?: boolean;
@@ -47175,6 +47202,7 @@ export interface components {
             approval?: null | components["schemas"]["FormWorkflowApprovalResponse"];
             activity: components["schemas"]["FormWorkflowActivityResponse"][];
             pdf?: null | components["schemas"]["FormWorkflowPdfResponse"];
+            deliveryHistory?: null | components["schemas"]["CursorResultOfFormWorkflowDeliveryEventResponse"];
         };
         /**
          * @description Quién respondió un formulario (E14, §3 y T15): un miembro de la organización o un cliente de la bandeja Clientes.
@@ -47441,6 +47469,19 @@ export interface components {
             reasonRequired: boolean;
             decidedBy?: null | components["schemas"]["FormWorkflowActorResponse"];
             reason?: null | string;
+        };
+        FormWorkflowDeliveryEventResponse: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["FormActionDeliveryEventKind"];
+            moment: components["schemas"]["FormWorkflowMoment"];
+            /** Format: uuid */
+            executionId: string;
+            /** Format: uuid */
+            recipientId?: null | string;
+            by: string;
+            /** Format: date-time */
+            atUtc: string;
         };
         /** @enum {string} */
         FormWorkflowMoment: "Received" | "Approval" | "Approved" | "Rejected" | "Corrected" | "Voided";

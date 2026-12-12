@@ -158,6 +158,8 @@
     "retried": "A retry was requested.",
     "retryChanged": "The action changed. Review its status before trying again.",
     "retryHelp": "Retry sends the notice only to this person. Check the linked WhatsApp and the 24-hour window.",
+    "leftRole": "They no longer have the {{name}} role.",
+    "leftRoleUnnamed": "They no longer have the role.",
     "retryEmailTitle": "Retry the email",
     "retryEmailConfirm": "It may have already arrived. Send it again?",
     "retryAt": "{{name}} asked to retry on {{at}}.",

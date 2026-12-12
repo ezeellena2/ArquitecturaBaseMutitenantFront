@@ -344,6 +344,41 @@ it("anula con un motivo y mantiene la confirmación en el alcance de respuestas 
   expect(writes).toEqual([{ version: 4, reason: "Carga duplicada" }]);
 });
 
+it("si la respuesta cambió, anular requiere volver a confirmar con la versión nueva", async () => {
+  setupHandlers({ scope: "own-records" });
+  const path = `/api/organization/forms/${formId}/own-records/${rec2}`;
+  const writes: unknown[] = [];
+  let version = 4;
+  server.use(
+    http.get(path, () => HttpResponse.json(detail({ canVoid: true, version }))),
+    http.post(`${path}/void`, async ({ request }) => {
+      writes.push(await request.json());
+      if (version > 4) return HttpResponse.json({ version: 6 });
+      version = 5;
+      return HttpResponse.json({ status: 409, code: "General.ConcurrencyConflict", detail: "La respuesta cambió." }, { status: 409 });
+    }),
+  );
+  const { user } = mountForms(formsMember(["formrecords.create"], ["forms"]), fullPath(rec2));
+  async function openConfirmation() {
+    (await screen.findByRole("button", { name: "Más acciones" })).focus();
+    await user.keyboard("{Enter}");
+    await user.click(await screen.findByRole("menuitem", { name: "Anular" }));
+    return await screen.findByRole("dialog", { name: "¿Anular VIS-000126?" });
+  }
+  const first = await openConfirmation();
+  await user.type(within(first).getByRole("textbox", { name: "Motivo" }), "Carga duplicada");
+  await user.click(within(first).getByRole("button", { name: "Anular respuesta" }));
+  await waitFor(() => expect(first).not.toBeInTheDocument());
+  expect(await screen.findByText("La respuesta cambió.")).toBeVisible();
+  const next = await openConfirmation();
+  expect(within(next).getByRole("textbox", { name: "Motivo" })).toHaveValue("");
+  await user.type(within(next).getByRole("textbox", { name: "Motivo" }), "Carga duplicada revisada");
+  await user.click(within(next).getByRole("button", { name: "Anular respuesta" }));
+  await waitFor(() => expect(writes).toEqual([
+    { version: 4, reason: "Carga duplicada" }, { version: 5, reason: "Carga duplicada revisada" },
+  ]));
+});
+
 describe("La pantalla completa de una respuesta (E15 · F6 · KAN-362)", () => {
   it.each(["records", "own-records"] as const)("descarga el documento en el alcance %s y respeta el nombre del servidor", async (scope) => {
     setupHandlers({ scope });

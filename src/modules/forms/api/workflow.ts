@@ -2,7 +2,7 @@ import { api, type UploadProgress } from "@/shared/api/httpClient";
 import { formRecordPath, organizationFormPath, organizationFormsPath, type FormRecordScope } from "@/shared/api/recordFiles";
 import type { ResourceOptions } from "@/shared/api/resourceOptions";
 import { toSearch } from "@/shared/api/toSearch";
-import type { VersionResponse } from "@/shared/api/types";
+import type { ApiPaths, VersionResponse } from "@/shared/api/types";
 import { sameList } from "@/shared/lib/sameList";
 import { formsQueryRoot } from "./catalogs";
 import { formEntryData, sameFormEntryOperation, type SendFormEntryInput } from "./entry";
@@ -101,8 +101,10 @@ export function decideFormApproval(id: string, recordId: string, body: FormAppro
 
 export const formRecordWorkflowQueryKey = (id: string, recordId: string) => [...formRecordsByFormQueryRoot(id), "workflow", recordId] as const;
 
-export function fetchFormRecordWorkflow(id: string, recordId: string, signal?: AbortSignal): Promise<FormRecordWorkflow> {
-  return api.get(`${formRecordPath(id, recordId)}/workflow`, { signal });
+type WorkflowQuery = ApiPaths["/api/organization/forms/{id}/records/{recordId}/workflow"]["get"]["parameters"]["query"];
+
+export function fetchFormRecordWorkflow(id: string, recordId: string, query?: WorkflowQuery, signal?: AbortSignal): Promise<FormRecordWorkflow> {
+  return api.get(`${formRecordPath(id, recordId)}/workflow${toSearch(query ?? {}, true)}`, { signal });
 }
 
 export function retryFormExecution(id: string, recordId: string, executionId: string, version: number, key: string, recipientId?: string): Promise<VersionResponse> {

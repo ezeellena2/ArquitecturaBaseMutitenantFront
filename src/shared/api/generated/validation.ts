@@ -930,6 +930,9 @@ export const validationConstraints = {
     },
     "respondents": {
       "maxItems": 6
+    },
+    "states": {
+      "maxItems": 6
     }
   },
   "FormDashboardSettingsResponse": {
@@ -1107,6 +1110,9 @@ export const validationConstraints = {
     }
   },
   "FormPdfDesign": {
+    "sections": {
+      "maxItems": 40
+    },
     "signatures": {
       "maxItems": 3
     }
@@ -1121,6 +1127,11 @@ export const validationConstraints = {
     "revision": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    }
+  },
+  "FormPdfSection": {
+    "fieldIds": {
+      "maxItems": 41
     }
   },
   "FormPersonDataCatalogRow": {
@@ -1313,8 +1324,17 @@ export const validationConstraints = {
       "minimum": -2147483648,
       "maximum": 2147483647
     },
+    "questions": {
+      "maxItems": 41
+    },
+    "titles": {
+      "maxItems": 40
+    },
     "rows": {
       "maxItems": 100
+    },
+    "files": {
+      "maxItems": 10
     }
   },
   "FormRecordDetailResponse": {
@@ -1486,6 +1506,9 @@ export const validationConstraints = {
     "ruleRevision": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    },
+    "activity": {
+      "maxItems": 203
     }
   },
   "FormRowsRange": {
@@ -1506,6 +1529,16 @@ export const validationConstraints = {
       "maxItems": 10
     }
   },
+  "FormRuleCondition": {
+    "values": {
+      "maxItems": 100
+    }
+  },
+  "FormRuleQuestionResponse": {
+    "choices": {
+      "maxItems": 50
+    }
+  },
   "FormRuleRevisionResponse": {
     "revision": {
       "minimum": -2147483648,
@@ -1518,6 +1551,20 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "FormRuleSelectedOptionsResponse": {
+    "roles": {
+      "maxItems": 200
+    },
+    "members": {
+      "maxItems": 200
+    },
+    "templates": {
+      "maxItems": 200
+    },
+    "questionOptions": {
+      "maxItems": 20000
+    }
+  },
   "FormRulesResponse": {
     "revision": {
       "minimum": -2147483648,
@@ -1525,6 +1572,9 @@ export const validationConstraints = {
     },
     "rules": {
       "maxItems": 20
+    },
+    "questions": {
+      "maxItems": 41
     }
   },
   "FormRulesUpdateHttpRequest": {
@@ -4578,6 +4628,11 @@ export const schemaEnums = {
     "Thursday",
     "Friday",
     "Saturday"
+  ],
+  "FormActionDeliveryEventKind": [
+    "Retry",
+    "RetryRecipient",
+    "Review"
   ],
   "FormActionExecutionState": [
     "NotApplicable",

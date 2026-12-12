@@ -100,6 +100,47 @@ it("rechaza sólo después de completar el motivo cuando la tarea lo exige", asy
   await waitFor(() => expect(sent).toEqual([{ decision: "Reject", reason: "Falta la foto del frente.", version: 2 }]));
 });
 
+it("si pierde el permiso al decidir, cierra la confirmación y vuelve a leer los permisos y las tareas", async () => {
+  serveQueue(false);
+  let revoked = false;
+  let lists = 0;
+  let details = 0;
+  let sessions = 0;
+  const anonymousTasks = tasks.map((task) => ({ ...task, respondent: null }));
+  server.use(
+    http.get(`${root}/approvals`, () => {
+      lists++;
+      return revoked ? new HttpResponse(null, { status: 403 }) : HttpResponse.json(paged(anonymousTasks));
+    }),
+    http.get(`${root}/approvals/task-1`, () => {
+      details++;
+      return revoked ? new HttpResponse(null, { status: 403 })
+        : HttpResponse.json({ ...anonymousTasks[0], formName: "Visita a cliente", reasonRequired: true, version: 2 } satisfies FormApprovalDetail);
+    }),
+    http.post(`${root}/records/record-1/decision`, () => {
+      revoked = true;
+      return HttpResponse.json({ status: 403, code: "Authorization.Forbidden" }, { status: 403 });
+    }),
+  );
+  const me = formsMember(["formapprovals.decide"], ["forms"]);
+  const { user } = mountForms(me, `${planilla}?vista=por-aprobar&respuesta=task-1`);
+  const panel = await screen.findByRole("dialog", { name: /VIS-000130/u }, { timeout: 10_000 });
+  await user.click(await within(panel).findByRole("button", { name: "Aprobar" }));
+  const dialog = await screen.findByRole("dialog", { name: "¿Aprobar VIS-000130?" });
+  await waitFor(() => expect(lists).toBeGreaterThan(0));
+  const initial = { lists, details };
+  server.use(http.get("/api/me", () => {
+    sessions++;
+    return HttpResponse.json(me);
+  }));
+  await user.click(within(dialog).getByRole("button", { name: "Aprobar" }));
+  await waitFor(() => expect(dialog).not.toBeInTheDocument());
+  expect(sessions).toBe(1);
+  expect(lists).toBeGreaterThan(initial.lists);
+  expect(details).toBeGreaterThan(initial.details);
+  expect(screen.queryByRole("button", { name: "Aprobar" })).not.toBeInTheDocument();
+});
+
 function serveFullRecord(workflow: FormRecordWorkflow) {
   server.use(
     http.get(`${root}/records/columns`, () => HttpResponse.json(columns)),
@@ -157,6 +198,82 @@ it("para un correo sin confirmar pide decidir antes de reintentar sólo esa dire
   expect(requests).toEqual([]);
   await user.click(within(await screen.findByRole("dialog", { name: "Reintentar el correo" })).getByRole("button", { name: "Reintentar" }));
   await waitFor(() => expect(requests).toEqual([{ version: 8 }]));
+});
+
+it("explica por qué el aviso dejó de aplicar, con el nombre del rol cuando está disponible", async () => {
+  const notApplicable = { kind: "Member", channel: "WhatsApp", state: "NotApplicable", failureCode: "NoLongerInRole", canRetry: true, version: 3 } as const;
+  serveFullRecord({ activity: [
+    { moment: "Approved", kind: "Action", atUtc: tasks[0].submittedAtUtc, executionId: "exec-1", actionKind: "NotifyRole", roleName: "Supervisión", canRetry: false,
+      recipients: [{ ...notApplicable, id: "rec-1", executionId: "exec-1", name: "Ana Gómez" }] },
+    { moment: "Approved", kind: "Action", atUtc: tasks[0].submittedAtUtc, executionId: "exec-2", actionKind: "NotifyRole", canRetry: false,
+      recipients: [{ ...notApplicable, id: "rec-2", executionId: "exec-2", name: "Martín Paz" }] },
+  ] });
+  mountForms(formsMember(["formrecords.read", "formrules.manage"], ["forms"]), `${planilla}/record-1/completa`);
+  const named = await screen.findByRole("row", { name: /Ana Gómez/u });
+  const unnamed = screen.getByRole("row", { name: /Martín Paz/u });
+  expect(within(named).getByRole("button", { name: "Más información sobre No aplica" })).toHaveAccessibleDescription("Ya no tiene el rol Supervisión.");
+  expect(within(unnamed).getByRole("button", { name: "Más información sobre No aplica" })).toHaveAccessibleDescription("Ya no tiene el rol.");
+  expect(within(named).queryByRole("button", { name: "Acciones de Ana Gómez" })).not.toBeInTheDocument();
+  expect(within(unnamed).queryByRole("button", { name: "Acciones de Martín Paz" })).not.toBeInTheDocument();
+});
+
+it("carga el historial de entrega por cursor y conserva las filas anteriores ante una falla", async () => {
+  const retryAt = "2026-12-11T20:05:00Z";
+  const reviewAt = "2026-12-11T20:02:00Z";
+  const executionId = "exec-notice";
+  const activity: FormRecordWorkflow["activity"] = [{ moment: "Approved", kind: "Action", atUtc: tasks[0].submittedAtUtc, executionId,
+    actionKind: "NotifyRole", canRetry: false, lastRequest: { kind: "RetryRecipient", by: "Ana Gómez", atUtc: retryAt },
+    recipients: [
+      { id: "rec-1", executionId, kind: "Member", channel: "WhatsApp", name: "Tomás Acosta", state: "Sent", canRetry: false, version: 4,
+        review: { by: "Lucía Fernández", atUtc: reviewAt } },
+      { id: "rec-2", executionId, kind: "Member", channel: "WhatsApp", name: "Martín Paz", state: "Sent", canRetry: false, version: 2,
+        review: { by: "Revisión anterior", atUtc: "2026-12-11T19:45:00Z" } },
+    ] }];
+  const newest = { id: "retry-2", kind: "RetryRecipient", moment: "Approved", executionId, recipientId: "rec-1", by: "Ana Gómez", atUtc: retryAt };
+  const older = { id: "retry-1", kind: "Retry", moment: "Approved", executionId, by: "Miguel Ruiz", atUtc: "2026-12-11T19:40:00Z" };
+  const review = { id: "reviewed", kind: "Review", moment: "Approved", executionId, recipientId: "rec-1", by: "Lucía Fernández", atUtc: reviewAt };
+  serveFullRecord({ activity });
+  const cursors: (string | null)[] = [];
+  let failed = false;
+  server.use(http.get(`${root}/records/record-1/workflow`, ({ request }) => {
+    const cursor = new URL(request.url).searchParams.get("deliveryAfter");
+    cursors.push(cursor);
+    if (!cursor) return HttpResponse.json({ activity, deliveryHistory: { items: [newest, review], nextCursor: "cursor/+a=", hasMore: true } });
+    if (!failed) { failed = true; return new HttpResponse(null, { status: 500 }); }
+    return HttpResponse.json({ activity, deliveryHistory: { items: [review, older], hasMore: false } });
+  }));
+  const { user } = mountForms(formsMember(["formrecords.read"], ["forms"]), `${planilla}/record-1/completa`);
+  const panel = within(await screen.findByRole("region", { name: "Actividad" }));
+  expect(await panel.findByText(/^Ana Gómez pidió reintentar/u)).toBeVisible();
+  expect(panel.getAllByText(/^Ana Gómez pidió reintentar/u)).toHaveLength(1);
+  expect(panel.getAllByText(/^Lo revisó Lucía Fernández/u)).toHaveLength(1);
+  expect(panel.getByText(/^Lo revisó Revisión anterior/u)).toBeVisible();
+  await user.click(panel.getByRole("button", { name: "Cargar más" }));
+  expect(panel.getByText(/^Ana Gómez pidió reintentar/u)).toBeVisible();
+  await user.click(await panel.findByRole("button", { name: "Reintentar" }));
+  expect(await panel.findByText(/^Miguel Ruiz pidió reintentar/u)).toBeVisible();
+  expect(panel.getAllByText(/^Lo revisó Lucía Fernández/u)).toHaveLength(1);
+  expect(panel.getByText(/^Lo revisó Revisión anterior/u)).toBeVisible();
+  expect(panel.queryByRole("button", { name: "Cargar más" })).not.toBeInTheDocument();
+  expect(cursors).toEqual([null, "cursor/+a=", "cursor/+a="]);
+});
+
+it("una revocación al cargar otra tanda retira también el historial ya leído", async () => {
+  serveFullRecord({ activity: [] });
+  server.use(http.get(`${root}/records/record-1/workflow`, ({ request }) => {
+    if (new URL(request.url).searchParams.has("deliveryAfter")) return HttpResponse.json({
+      status: 403, code: "Authorization.Forbidden", detail: "No tenés permiso.",
+    }, { status: 403 });
+    return HttpResponse.json({ activity: [], deliveryHistory: { hasMore: true, nextCursor: "otra-tanda", items: [
+      { id: "reviewed", kind: "Review", moment: "Received", executionId: "exec-1", by: "Lucía Fernández", atUtc: tasks[0].submittedAtUtc },
+    ] } });
+  }));
+  const { user, client } = mountForms(formsMember(["formrecords.read"], ["forms"]), `${planilla}/record-1/completa`);
+  expect(await screen.findByText(/^Lo revisó Lucía Fernández/u)).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Cargar más" }));
+  expect(await screen.findByText("No tenés permiso.")).toBeVisible();
+  expect(screen.queryByText(/^Lo revisó Lucía Fernández/u)).not.toBeInTheDocument();
+  await waitFor(() => expect(client.getQueryCache().findAll({ queryKey: formRecordsByFormQueryRoot(formId) })).toEqual([]));
 });
 
 it("quien solo decide usa la cola y recorre las tareas sin abrir la respuesta", async () => {

@@ -252,6 +252,7 @@ export type FormApprovalContinuation = ApiSchemas["FormApprovalContinuationRespo
 export type FormApprovalDecisionRequest = ApiSchemas["FormApprovalDecisionHttpRequest"];
 export type FormApprovalDecisionResponse = ApiSchemas["FormApprovalDecisionResponse"];
 export type FormRecordWorkflow = ApiSchemas["FormRecordWorkflowResponse"];
+export type FormWorkflowDeliveryEvent = NonNullable<FormRecordWorkflow["deliveryHistory"]>["items"][number];
 export type FormWorkflowActivity = ApiSchemas["FormWorkflowActivityResponse"];
 export type FormRecordState = ApiSchemas["FormRecordState"];
 export type PagedFormRecordHistory = ApiSchemas["PagedResultOfFormRecordHistoryResponse"];

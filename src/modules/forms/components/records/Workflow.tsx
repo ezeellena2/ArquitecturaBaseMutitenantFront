@@ -2,7 +2,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useId, useRef, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiError } from "@/shared/api/ApiError";
-import { apiErrorMessage } from "@/shared/api/errorMessage";
+import { apiErrorMessage, isPermissionLossError } from "@/shared/api/errorMessage";
+import { currentUserQueryKey } from "@/shared/api/queryKeys";
 import { validationConstraints } from "@/shared/api/generated/validation";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { Button } from "@/shared/ui/button";
@@ -83,7 +84,19 @@ export function Workflow({ formId, task, canRead, onDecided }: {
       toastSuccess(t(`forms:recordStates.${result.state}`));
       onDecided?.();
     } catch (error) {
-      if (!(error instanceof ApiError) || error.status !== 409 || error.code === "Request.InProgress") return;
+      if (!(error instanceof ApiError)) return;
+      if (error.status === 403) {
+        setRefreshing(true);
+        const permissionLost = isPermissionLossError(error);
+        await Promise.all([
+          refreshRecordWorkflow(client, formId),
+          permissionLost && client.invalidateQueries({ queryKey: currentUserQueryKey }),
+        ]);
+        setAttempt(null);
+        if (!permissionLost) toastError(apiErrorMessage(error, t));
+        return;
+      }
+      if (error.status !== 409 || error.code === "Request.InProgress") return;
       setRefreshing(true);
       await refreshRecordWorkflow(client, formId);
       setAttempt(null);
