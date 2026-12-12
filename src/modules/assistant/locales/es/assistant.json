@@ -226,6 +226,18 @@
   "allowedModels": "Modelos que pueden elegir las organizaciones",
   "noModels": "Ninguno",
   "limits": "Topes",
+  "whatsappLimits": {
+    "title": "Máximos del asistente de WhatsApp",
+    "help": "Cada organización elige sus límites del asistente de WhatsApp dentro de estos máximos.",
+    "range": "De {{minimum}} a {{maximum}}. Si bajás el máximo, en cada organización vale el menor de los dos límites, sin cambiar lo que guardó.",
+    "invalid": "Ingresá un número entero dentro del rango indicado.",
+    "maxReplyLength": "Largo máximo de la respuesta",
+    "maxRepliesPerDay": "Respuestas por conversación y día",
+    "maxFormOffersPerDay": "Formularios que ofrece por conversación y día",
+    "characters": "caracteres",
+    "replies": "respuestas",
+    "offers": "ofrecimientos"
+  },
   "dailyLimit": "Consultas por persona por día",
   "monthlyBudget": "Tope del mes",
   "organizationBudget": "Tope del mes por organización",

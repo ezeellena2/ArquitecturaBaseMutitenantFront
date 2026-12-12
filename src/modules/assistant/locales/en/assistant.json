@@ -226,6 +226,18 @@
   "allowedModels": "Models organizations can choose",
   "noModels": "None",
   "limits": "Limits",
+  "whatsappLimits": {
+    "title": "WhatsApp assistant limits",
+    "help": "Each organization chooses its WhatsApp assistant limits within these maximums.",
+    "range": "{{minimum}} to {{maximum}}. Lowering a maximum applies the smaller of the two limits without changing what the organization saved.",
+    "invalid": "Enter a whole number within the indicated range.",
+    "maxReplyLength": "Maximum reply length",
+    "maxRepliesPerDay": "Replies per conversation per day",
+    "maxFormOffersPerDay": "Forms offered per conversation per day",
+    "characters": "characters",
+    "replies": "replies",
+    "offers": "offers"
+  },
   "dailyLimit": "Queries per person per day",
   "monthlyBudget": "Monthly budget",
   "organizationBudget": "Monthly budget per organization",
