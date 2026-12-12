@@ -25,6 +25,8 @@ export function EntryLocation({ question, value, error, disabled, onChange }: En
   const { t } = useTranslation("forms");
   const [pending, setPending] = useState(false);
   const [issue, setIssue] = useState<"permission" | "unavailable">();
+  // Una precisión fuera de lo que guarda el servidor (más de 100 km) no viaja, pero se muestra en ámbar con su aviso.
+  const [coarse, setCoarse] = useState<{ point: FormEntryLocation; meters: number }>();
   const mounted = useMountedRef();
   const requestRef = useRef(0);
   const restoreFocus = useRef(false);
@@ -57,7 +59,9 @@ export function EntryLocation({ question, value, error, disabled, onChange }: En
       const { minimum, maximum } = validationConstraints.FormEntryLocation.accuracyMeters;
       const accuracyMeters = coords.accuracy >= minimum && coords.accuracy <= maximum ? coords.accuracy : undefined;
       if (!value && (document.activeElement === requestButton.current || document.activeElement === document.body)) restoreFocus.current = true;
-      acceptLocation.current({ ...point, accuracyMeters });
+      const accepted = { ...point, accuracyMeters };
+      setCoarse(accuracyMeters === undefined && coords.accuracy > maximum ? { point: accepted, meters: coords.accuracy } : undefined);
+      acceptLocation.current(accepted);
     }, (failure) => {
       if (!stillCurrent()) return;
       setPending(false);
@@ -85,7 +89,8 @@ export function EntryLocation({ question, value, error, disabled, onChange }: En
     <LocationControl>
       {value && <div className="flex w-full min-w-0 items-center gap-2 rounded-lg border border-[var(--borde)] px-2.5 py-1.5">
         <MapPinIcon aria-hidden="true" className="size-4 shrink-0 text-[var(--marca-tx)]" />
-        <div className="min-w-0 flex-1"><LocationPoint point={value} label={question.label} warnApproximate /></div>
+        <div className="min-w-0 flex-1"><LocationPoint point={value} label={question.label} warnApproximate
+          coarseMeters={coarse?.point === value ? coarse.meters : undefined} /></div>
         <IconButton label={t("forms:location.remove")} disabled={disabled} className="text-[var(--peligro)]" onClick={removeLocation}>
           <CloseIcon className="size-4" />
         </IconButton>
@@ -114,16 +119,22 @@ export function ReadLocation({ point, label }: { point?: FormEntryLocation; labe
   </ReadOnlyField>;
 }
 
-function LocationPoint({ point, label, warnApproximate }: { point: FormEntryLocation; label: string; warnApproximate?: boolean }) {
+function LocationPoint({ point, label, warnApproximate, coarseMeters }: {
+  point: FormEntryLocation;
+  label: string;
+  warnApproximate?: boolean;
+  coarseMeters?: number;
+}) {
   const { t } = useTranslation("forms");
   const format = useFormat();
-  const approximate = warnApproximate && (point.accuracyMeters ?? 0) > 100;
+  const accuracy = point.accuracyMeters ?? coarseMeters;
+  const approximate = warnApproximate && (accuracy ?? 0) > 100;
   return <span className="flex flex-col gap-0.5">
     <span className="break-words tabular-nums">{locationCoordinates(point)}</span>
-    {point.accuracyMeters !== undefined && <span className={approximate
+    {accuracy !== undefined && <span className={approximate
       ? "flex items-center gap-1 text-xs font-medium tabular-nums text-[var(--alerta-tx)]"
       : "flex items-center gap-1 text-xs tabular-nums text-[var(--t3)]"}>
-      {format.isLoading ? <FormatLoading /> : t("forms:location.accuracy", { meters: format.formatInteger(Math.round(point.accuracyMeters)) })}
+      {format.isLoading ? <FormatLoading /> : t("forms:location.accuracy", { meters: format.formatInteger(Math.round(accuracy)) })}
       {approximate && <InfoTip title={label} text={t("forms:location.approximate")} />}
     </span>}
   </span>;

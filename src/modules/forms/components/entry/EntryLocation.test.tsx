@@ -26,8 +26,9 @@ afterEach(() => {
   else Reflect.deleteProperty(navigator, "geolocation");
 });
 
-function Capture({ otherField }: { otherField?: boolean }) {
+function Capture({ otherField, onValues }: { otherField?: boolean; onValues?: (values: EntryValues) => void }) {
   const [values, setValues] = useState<EntryValues>({});
+  onValues?.(values);
   const questions: FormEntry["questions"] = [question];
   if (otherField) questions.push({ fieldId: "note", type: "ShortText", label: "Nota", required: false });
   return <RecordForm mode="entry" formId="form" entry={{ versionId: "v1", questions, titles: [] }}
@@ -55,6 +56,18 @@ describe("Ubicación al cargar una respuesta", () => {
     expect(screen.queryByRole("link", { name: "Ver en el mapa" })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Usar mi ubicación" })).toHaveFocus();
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("con una precisión de más de 100 km la muestra en ámbar con su aviso, pero no la manda", async () => {
+    const coarse = { ...position, coords: { ...position.coords, accuracy: 150_000 } };
+    fakeLocation({ getCurrentPosition: vi.fn((success: PositionCallback) => success(coarse)), watchPosition: vi.fn(), clearWatch: vi.fn() });
+    const user = userEvent.setup();
+    let values: EntryValues = {};
+    renderWithProviders(<Capture onValues={(next) => { values = next; }} />);
+    await user.click(await screen.findByRole("button", { name: "Usar mi ubicación" }));
+    expect(await screen.findByText("± 150.000 m")).toBeVisible();
+    expect(screen.getByRole("button", { name: /Más información sobre Visita/ })).toBeVisible();
+    expect(values[fieldId]).toEqual({ latitude: point.latitude, longitude: point.longitude, accuracyMeters: undefined });
   });
 
   it("si el resultado tarda, preserva lo escrito y el foco del otro campo", async () => {
