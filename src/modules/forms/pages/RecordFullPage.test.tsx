@@ -348,6 +348,27 @@ it("vuelve a leer después de un 409 y abre la versión que reemplazó la respue
   expect(await screen.findByRole("link", { name: "Ver la actual" })).toHaveAttribute("href", fullPath(rec3));
 });
 
+it.each([
+  ["Forms.Record.OptionWithdrawn", "Elegiste una opción que se dio de baja."],
+  ["Forms.Entry.VersionChanged", "Hay una versión nueva del formulario."],
+])("con %s sigue en la corrección y conserva lo editado", async (code, detailText) => {
+  setupHandlers({ scope: "own-records" });
+  const base = `/api/organization/forms/${formId}/own-records`;
+  server.use(
+    http.get(`${base}/${rec2}`, () => HttpResponse.json(detail({ canCorrect: true, version: 7 }))),
+    http.get(`${base}/${rec2}/correction`, () => HttpResponse.json(editVersion)),
+    http.post(`${base}/${rec2}/corrections`, () =>
+      HttpResponse.json({ status: 409, code, detail: detailText }, { status: 409 })),
+  );
+  const { user } = mountForms(formsMember(["formrecords.create"], ["forms"]), fullPath(rec2));
+  await user.click(await screen.findByRole("button", { name: "Corregir" }));
+  await user.type(await screen.findByRole("textbox", { name: "Motivo de la corrección" }), "Dato revisado");
+  await user.click(screen.getByRole("button", { name: "Guardar corrección" }));
+  expect(await screen.findByText(detailText)).toBeVisible();
+  expect(screen.queryByText("Esta respuesta ya no se puede corregir.")).not.toBeInTheDocument();
+  expect(screen.getByRole("textbox", { name: "Motivo de la corrección" })).toHaveValue("Dato revisado");
+});
+
 it("anula con un motivo y mantiene la confirmación en el alcance de respuestas propias", async () => {
   setupHandlers({ scope: "own-records" });
   const base = `/api/organization/forms/${formId}/own-records`;

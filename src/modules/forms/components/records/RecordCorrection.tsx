@@ -51,8 +51,14 @@ interface Props {
 const correctionQueryKeys = ["vista", "respuesta"] as const;
 const reasonMaxLength = validationConstraints.FormRecordVoidHttpRequest.reason.maxLength;
 
+/** Los 409 que dejan corregir: los resuelve la misma pantalla, sin perder lo editado. */
+const editableConflicts = new Set([
+  "Request.InProgress", "Forms.Entry.VersionChanged", "Forms.Record.OptionWithdrawn", "Forms.Offer.RecipientDataMissing",
+]);
+
 function changedRecord(error: unknown): boolean {
-  return error instanceof ApiError && ([403, 404].includes(error.status) || error.status === 409 && error.code !== "Request.InProgress");
+  return error instanceof ApiError && ([403, 404].includes(error.status)
+    || error.status === 409 && !editableConflicts.has(error.code ?? ""));
 }
 
 /** La misma ficha vuelve a leer tras guardar o si la versión dejó de admitir cambios. */
