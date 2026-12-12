@@ -11,8 +11,8 @@ const organizationTeams = [
   team("team-pedidos", "Carga de pedidos", "Internal", ["Martín Paz"], 30),
 ];
 const platformTeams = [
-  team("team-soporte-plat", "Soporte", null, ["Martín Sosa", "Laura Díaz"], 10),
-  team("team-altas", "Altas", null, ["Laura Díaz"], 30),
+  team("team-soporte-plat", "Soporte", "Customers", ["Martín Sosa", "Laura Díaz"], 10),
+  team("team-altas", "Altas", "Customers", ["Laura Díaz"], 30),
 ];
 const person = (id: string, name: string): WhatsAppReferenceResponse => ({ id, name });
 // Por nombre, como las ordena el back: así lo elegido se lee «Carolina Vega, Paula Méndez», como el tablero.

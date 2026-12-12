@@ -1,9 +1,9 @@
-import type { paths } from "@/shared/api/generated/schema";
+import type { components, paths } from "@/shared/api/generated/schema";
 import { api, type UploadProgress } from "@/shared/api/httpClient";
 import type { PageSize } from "@/shared/api/pageSizes";
 import { offeredFormsQueryPart, type ResourceOptions } from "@/shared/api/resourceOptions";
 import { toSearch } from "@/shared/api/toSearch";
-import type { PagedRequest } from "@/shared/api/types";
+import type { PagedRequest, VersionResponse } from "@/shared/api/types";
 import type { inboxPermission } from "../../access";
 import type {
   AddWhatsAppNoteRequest,
@@ -39,6 +39,10 @@ export type ChatsScope = { readonly kind: "organization"; readonly inbox: InboxK
 
 /** Solo las bandejas de la organización (`customers` e `internal`): las Consultas de Plataforma no mandan formularios (E14). */
 export type OrganizationChatsScope = Extract<ChatsScope, { readonly kind: "organization" }>;
+type ChatSchemas = components["schemas"];
+export type WhatsAppAssistantAction = ChatSchemas["WhatsAppAssistantActionResponse"];
+type UpdateWhatsAppPin = ChatSchemas["UpdateWhatsAppPinHttpRequest"];
+type ConversationVersion = ChatSchemas["ConversationVersionHttpRequest"];
 
 export type SendableFormsQuery = Omit<PagedRequest, "sort">;
 
@@ -70,6 +74,33 @@ export function fetchConversations(scope: ChatsScope, query: ConversationsQuery,
 
 export function fetchConversation(scope: ChatsScope, id: string, page: PagedRequest, signal?: AbortSignal) {
   return api.get<WhatsAppConversationResponse>(withQuery(conversationPath(scope, id), page), { signal });
+}
+
+export function setConversationAssistantMode(scope: OrganizationChatsScope, id: string, request: UpdateWhatsAppPin): Promise<VersionResponse> {
+  return api.post(`${conversationPath(scope, id)}/assistant-mode`, request);
+}
+
+export function pinConversation(scope: OrganizationChatsScope, id: string, request: UpdateWhatsAppPin): Promise<VersionResponse> {
+  return api.post(`${conversationPath(scope, id)}/pin`, request);
+}
+
+export function resolveConversation(scope: OrganizationChatsScope, id: string, request: ConversationVersion): Promise<VersionResponse> {
+  return api.post(`${conversationPath(scope, id)}/resolve`, request);
+}
+
+export const assistantActionQueryKey = (scope: OrganizationChatsScope, id: string, actionId: string) =>
+  [...chatsScopeQueryRoot(scope), "action", id, actionId] as const;
+
+export function fetchAssistantAction(scope: OrganizationChatsScope, id: string, actionId: string, signal?: AbortSignal): Promise<WhatsAppAssistantAction> {
+  return api.get(`${conversationPath(scope, id)}/actions/${encodeURIComponent(actionId)}`, { signal });
+}
+
+export function sendAssistantSuggestion(scope: OrganizationChatsScope, id: string, suggestionId: string, key: string): Promise<void> {
+  return api.post(`${conversationPath(scope, id)}/suggestions/${encodeURIComponent(suggestionId)}/send`, undefined, idempotent(key));
+}
+
+export function dismissAssistantSuggestion(scope: OrganizationChatsScope, id: string, suggestionId: string): Promise<void> {
+  return api.post(`${conversationPath(scope, id)}/suggestions/${encodeURIComponent(suggestionId)}/dismiss`);
 }
 
 export function takeConversation(scope: ChatsScope, id: string) {
