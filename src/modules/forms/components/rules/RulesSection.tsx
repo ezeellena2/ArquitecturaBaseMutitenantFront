@@ -22,12 +22,14 @@ import { SidePanel } from "@/shared/ui/SidePanel";
 import { Section, SectionFields } from "@/shared/ui/Section";
 import { toastSuccess } from "@/shared/ui/sonner";
 import type { FormRule, FormRulesResponse } from "../../api/types";
+import type { FormTemplateRule } from "../../api/templates";
 import { fetchFormRuleRevision, fetchFormRuleRevisions, formRulesQueryKey, updateFormRules } from "../../api/workflow";
 import { createFormTabs, formTabPath, type FormTabKey } from "../../lib/formTabs";
-import { pdfEvent, prepareRules, ruleEvents, ruleLimit, ruleMessageParts } from "../../lib/rules";
+import { pdfEvent, prepareRules, ruleEvents, ruleLimit, unavailableSuggestionOptions } from "../../lib/rules";
 import { canReadFormRecords, canReadForms, formPdfDesignPath, formsPath, formRulesPath } from "../../registration";
 import { RuleActions } from "./RuleActions";
 import { RuleConditions } from "./RuleConditions";
+import { RuleSummary } from "./RuleSummary";
 
 interface RulesProps {
   readonly id: string;
@@ -49,45 +51,13 @@ function ruleErrorAt(error: unknown, index: number, part: "conditions" | "action
   return Object.fromEntries(entries) as Record<number, string>;
 }
 
-function RuleSummary({ rule, data }: { readonly rule: FormRule; readonly data: FormRulesResponse }) {
-  const { t } = useTranslation("forms");
-  const format = useFormat();
-  const map = new Map(data.questions.map((question) => [question.fieldId, question]));
-  const label = (key: string) => key === "number" ? t("rules.number") : key === "reason" ? t("rules.reason") : map.get(key)?.label ?? t("rules.missingQuestion");
-  return <div className="flex flex-col gap-3">
-    <p className="font-semibold">{t(`rules.event.${rule.event}`)}</p>
-    {rule.conditions.length > 0 && <ul className="m-0 flex list-none flex-col gap-1.5 pl-4">
-      {rule.conditions.map(({ fieldId, operator, values }, index) => {
-        const question = map.get(fieldId);
-        const block = question?.rowsOf ? map.get(question.rowsOf) : undefined;
-        const value = values.map((id) => {
-          const choice = question?.choices?.find(({ choiceId }) => choiceId === id)?.label
-            ?? data.selectedOptions.questionOptions.find((option) => option.fieldId === fieldId && option.id === id)?.label;
-          if (choice) return choice;
-          if (question?.type === "YesNo") return format.formatBoolean(id === "true");
-          if (question?.type === "Date") return format.formatDate(id);
-          if (question?.type === "Number" || question?.type === "Calculation") return format.formatDecimalText(id);
-          return id;
-        }).join(", ");
-        return <li key={index}>{block ? <>{t("rules.anyItem", { block: block.label })}{" "}</> : <>{t("rules.if")}{" "}</>}
-          <strong>{label(fieldId)}</strong>{" "}{t(`rules.operators.${operator}`)} {value ? <strong>{value}</strong> : null}</li>;
-      })}
-    </ul>}
-    {rule.actions.map((action, index) => {
-      const detail = data.selectedOptions.roles.find((role) => role.id === action.roleId)?.name
-        ?? data.selectedOptions.members.find((member) => member.userId === action.userId)?.name;
-      return <div className="flex flex-col gap-1.5 rounded-md border border-[var(--borde)] px-3 py-2" key={index}>
-        <div className="flex flex-wrap items-center gap-2">
-          <strong>{action.kind ? t(`rules.actionKinds.${action.kind}`) : t("rules.issues.actionRequired")}</strong>
-          {detail ? <span className="rounded bg-[var(--s2)] px-1.5">{detail}</span> : null}
-          {action.attachPdf ? <span className="rounded bg-[var(--s2)] px-1.5">{t("rules.attachmentTag")}</span> : null}
-        </div>
-        {action.text ? <div className="whitespace-pre-wrap break-words rounded bg-[var(--s2)] px-2 py-1.5">
-          {ruleMessageParts(action.text).map((part, position) => "text" in part ? part.text : <strong key={position}>{label(part.key)}</strong>)}
-        </div> : null}
-      </div>;
-    })}
-  </div>;
+function rulesToEdit(read: FormRulesResponse) {
+  if (read.revision > 0 || read.suggestedRules == null) return { rules: read.rules };
+  return { rules: read.suggestedRules.map(({ event, conditions, actions }: FormTemplateRule): FormRule => ({
+    event,
+    conditions: conditions.map(({ fieldId, operator, values }) => ({ fieldId, operator, values })),
+    actions,
+  })) };
 }
 
 function RulesHistory({ id }: { readonly id: string }) {
@@ -127,14 +97,15 @@ export function RulesSection({ id, me, data, reload, recordCount }: RulesProps) 
   const [params, setParams] = useSearchParams();
   const [attempted, setAttempted] = useState(false);
   const read = { ...data, version: data.revision };
-  const editor = useEditForm({ read, toValues: (read) => ({ rules: read.rules }) });
+  const editor = useEditForm({ read, toValues: rulesToEdit });
   const rules = editor.form.watch("rules");
   const isDirty = editor.form.formState.isDirty;
+  const fromTemplate = editor.version === 0 && data.suggestedRules != null;
   const current = params.get("regla");
   const opened = current != null ? Number(current) - 1 : -1;
   const inline = Number.isSafeInteger(opened) ? rules[opened] : undefined;
   const base = formRulesPath(id);
-  const history = params.get("historial") === "1";
+  const history = editor.version > 0 && params.get("historial") === "1";
   const select = (position: number | null) => setParams(position === null ? {} : { regla: String(position + 1) }, { replace: true });
   const save = useMutation({ mutationFn: (next: FormRule[]) => updateFormRules(id, { rules: next, revision: editor.version }), meta: { silent: true } });
   const loadLatest = () => {
@@ -152,7 +123,7 @@ export function RulesSection({ id, me, data, reload, recordCount }: RulesProps) 
   const historyTitle = t("forms:rules.historyTitle");
   const back = { to: formsPath, label: t("forms:form.backToList") };
   const rulesBack = { to: base, label: t("forms:rules.title") };
-  const prepared = prepareRules(rules, data.questions);
+  const prepared = prepareRules(rules, data.questions, fromTemplate ? unavailableSuggestionOptions(data) : undefined);
   function update(next: FormRule[]) {
     editor.form.setValue("rules", next, { shouldDirty: true });
     if (save.error) save.reset();
@@ -189,11 +160,12 @@ export function RulesSection({ id, me, data, reload, recordCount }: RulesProps) 
       <RuleConditions id={id} questions={data.questions} selected={data.selectedOptions.questionOptions} conditions={rule.conditions}
         disabled={save.isPending} errors={errors("condition")} onChange={(conditions) => replaceRule(index, { ...rule, conditions })} />
       <RuleActions id={id} rule={rule} references={data} allowedPdfEvent={pdfEvent(rules)} errors={errors("action")} disabled={save.isPending}
-        onChange={(next) => replaceRule(index, next)} />
+        fromTemplate={fromTemplate} onChange={(next) => replaceRule(index, next)} />
     </div>;
   }
 
-  const saveButton = <Button type="button" disabled={!isDirty} pending={save.isPending} onClick={persist}>{t("forms:rules.save")}</Button>;
+  const saveButton = <Button type="button" disabled={!isDirty && !fromTemplate} pending={save.isPending} onClick={persist}>{t("forms:rules.save")}</Button>;
+  const historyDisabled = fromTemplate ? t("forms:rules.templateHistory") : editor.version < 1 ? t("forms:rules.noHistory") : undefined;
   if (phone && history) return <Page title={historyTitle} backTo={rulesBack}><RulesHistory id={id} />{pageEdit.leaveDialog}</Page>;
   if (phone && inline) return <Page title={t("forms:rules.name", { n: format.formatInteger(opened + 1) })} backTo={rulesBack}
     actions={saveButton} banner={pageEdit.banner}>{editRule(inline, opened)}{pageEdit.leaveDialog}</Page>;
@@ -204,7 +176,7 @@ export function RulesSection({ id, me, data, reload, recordCount }: RulesProps) 
         <Button type="button" variant="outline" disabled={save.isPending}
           disabledReason={rules.length >= ruleLimit ? t("forms:rules.limit", { n: format.formatInteger(ruleLimit) }) : undefined}
           onClick={() => { update([...rules, { event: "Received", conditions: [], actions: [] }]); select(rules.length); }}>{t("forms:rules.add")}</Button>
-        <Button type="button" variant="outline" disabledReason={editor.version < 1 ? t("forms:rules.noHistory") : undefined}
+        <Button type="button" variant="outline" disabledReason={historyDisabled}
           onClick={() => setParams({ historial: "1" }, { replace: true })}>{t("forms:rules.history")}</Button>
         <Button variant="outline" asChild><Link to={formPdfDesignPath(id)}>{t("forms:pdf.title")}</Link></Button>
       </div>

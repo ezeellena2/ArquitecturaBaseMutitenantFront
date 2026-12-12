@@ -216,14 +216,14 @@ describe("Ficha de Cuenta de Plataforma", () => {
   });
   // R03 (ADR 0048) y 260 (Cuenta-Plat-Base2): «Cambiar permisos» ofrece el catálogo compuesto, núcleo y módulos instalados, en
   // áreas plegables (abiertas las que tienen algo), con lo incluido y lo que quien edita no puede dar apagados con su motivo.
-  it("cambiar permisos ofrece los catorce en áreas y guarda uno de un módulo", async () => {
+  it("cambiar permisos ofrece el catálogo en áreas y guarda uno de un módulo", async () => {
     data = platformAccountDetailFixture({ kind: "Operador" }); const bodies: unknown[] = [];
     server.use(http.put("/api/platform/accounts/:id/operator", async ({ request }) => { bodies.push(await request.json()); return HttpResponse.json({ version: 2 }); }),
       http.get("/api/platform/permissions", () => HttpResponse.json(platformPermissionsFixture(["platform.assistant.configure"]))));
     const user = userEvent.setup(); open(); await user.click(await screen.findByRole("button", { name: "Cambiar permisos" }));
     const table = await screen.findByRole("table", { name: "Permisos de plataforma" });
     const areas = within(table).getAllByRole("button", { name: /^Abrir o cerrar / }).map((area) => area.getAttribute("aria-label"));
-    expect(areas).toEqual(["Organizaciones", "Cuentas", "Recuperaciones", "Documentos legales", "Operadores", "Auditoría", "WhatsApp", "Asistente", "Integraciones", "Configuración"].map((name) => "Abrir o cerrar " + name));
+    expect(areas).toEqual(["Organizaciones", "Cuentas", "Recuperaciones", "Documentos legales", "Operadores", "Auditoría", "WhatsApp", "Formularios", "Asistente", "Integraciones", "Configuración"].map((name) => "Abrir o cerrar " + name));
     expect(within(table).getByRole("button", { name: "Abrir o cerrar Organizaciones" })).toHaveAttribute("aria-expanded", "true");
     expect(within(table).getByRole("button", { name: "Abrir o cerrar Cuentas" })).toHaveAttribute("aria-expanded", "false");
     await user.click(within(table).getByRole("button", { name: "Abrir o cerrar Cuentas" }));
@@ -238,6 +238,17 @@ describe("Ficha de Cuenta de Plataforma", () => {
     await reason(user, "Guardar cambios");
     await waitFor(() => expect(bodies).toHaveLength(1));
     expect(bodies[0]).toEqual({ version: 1, reason: "Revisión", permissions: ["platform.assistant.use", "platform.recoveries.manage", "platform.tenants.read"] });
+  });
+  it.each([false, true])("muestra el permiso de la biblioteca con su ayuda en la ficha del operador: teléfono %s", async (phone) => {
+    if (phone) asPhone();
+    const operator = platformAccountDetailFixture({ kind: "Operador" });
+    data = { ...operator, operatorPermissions: [...(operator.operatorPermissions ?? []), "platform.formtemplates.manage"] };
+    const { container } = open();
+    const area = await screen.findByRole("rowgroup", { name: "Formularios" });
+    expect(within(area).getByText("Administrar la biblioteca de formularios")).toBeVisible();
+    expect(within(area).getByRole("button", { name: "Más información sobre Formularios" }))
+      .toHaveAccessibleDescription(/Crear, editar, publicar y retirar/u);
+    expect(await axe(container)).toHaveNoViolations();
   });
   // M-Cuenta-Plat («Operador: acciones»): en el teléfono el ⋮ de la ficha abre una hoja desde abajo con el nombre de título,
   // como el ⋮ de una fila (RowActions); las de peligro van al final, después de la franja.

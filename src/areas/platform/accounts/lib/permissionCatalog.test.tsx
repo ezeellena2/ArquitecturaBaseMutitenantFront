@@ -17,36 +17,45 @@ beforeEach(async () => {
   await configureI18n(referenceDataFixture().cultures);
   await changeCulture("es-AR");
   await i18n.loadNamespaces("integrations");
+  await i18n.loadNamespaces("forms");
 });
 
 // R03 (ADR 0048): los permisos de un operador son los del núcleo y los de los módulos instalados, con los textos del módulo.
 describe("catálogo de permisos de un operador", () => {
-  it("con los módulos instalados son diecisiete, en el orden de Cuenta-Plat", () => {
+  it("con los módulos instalados son dieciocho, en el orden de Cuenta-Plat", () => {
     const codes = platformPermissionCatalog(moduleComposition).map((permission) => permission.code);
-    expect(codes).toHaveLength(17);
+    expect(codes).toHaveLength(18);
     expect(codes.slice(0, 8)).toEqual(platformPermissions.filter((code) => !code.startsWith("platform.settings.")));
     expect(codes.slice(-2)).toEqual(["platform.settings.read", "platform.settings.manage"]);
     expect(codes).toEqual(expect.arrayContaining(["platform.whatsapp.manage", "platform.whatsapp.attend", "platform.assistant.use", "platform.assistant.configure", "platform.assistant.read"]));
+    expect(codes).toContain("platform.formtemplates.manage");
   });
 
   it("sin un módulo, sus permisos no aparecen y el núcleo no tiene textos suyos", async () => {
-    const withoutWhatsApp = moduleComposition.filter((module) => module.id !== "whatsapp");
-    expect(platformPermissionCatalog(withoutWhatsApp).map((permission) => permission.code).filter((code) => code.startsWith("platform.whatsapp."))).toEqual([]);
+    const withoutModules = moduleComposition.filter((module) => module.id !== "whatsapp" && module.id !== "forms");
+    const registered = platformPermissionCatalog(withoutModules).map((permission) => permission.code);
+    expect(registered.some((code) => code.startsWith("platform.whatsapp.") || code === "platform.formtemplates.manage")).toBe(false);
     expect(platformPermissionCatalog([]).map((permission) => permission.code)).toEqual([...platformPermissions]);
     for (const catalog of [es.permissions, en.permissions]) expect(Object.keys(catalog).sort()).toEqual([...platformPermissions].sort());
 
-    renderWithProviders(<ModuleRegistryProvider value={withoutWhatsApp}><AccountPermissionsTab permissions={["platform.whatsapp.attend"]} /></ModuleRegistryProvider>);
+    renderWithProviders(<ModuleRegistryProvider value={withoutModules}>
+      <AccountPermissionsTab permissions={["platform.whatsapp.attend", "platform.formtemplates.manage"]} />
+    </ModuleRegistryProvider>);
     // Sin el módulo, la ficha no nombra sus permisos ni su área, aunque el operador los tenga guardados.
     expect(await screen.findByRole("table", { name: "Permisos" })).toBeVisible();
     expect(screen.queryByRole("button", { name: "Abrir o cerrar WhatsApp" })).not.toBeInTheDocument();
     expect(screen.queryByText("Atender consultas")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Abrir o cerrar Formularios" })).not.toBeInTheDocument();
   });
 
   // 260 (Cuentas-Base2 y Cuenta-Plat-Base2): las áreas, en el orden del catálogo, con los nombres del front y, del back, solo
   // lo que incluye cada permiso y si quien pide lo puede dar.
   it("arma las áreas de un operador con lo incluido y lo que se puede dar", () => {
     const groups = platformPermissionGroups(platformPermissionCatalog(moduleComposition), platformPermissionsFixture(["platform.settings.manage"]), i18n.t);
-    expect(groups.map((group) => group.name)).toEqual(["Organizaciones", "Cuentas", "Recuperaciones", "Documentos legales", "Operadores", "Auditoría", "WhatsApp", "Asistente", "Integraciones", "Configuración"]);
+    expect(groups.map((group) => group.name)).toEqual(["Organizaciones", "Cuentas", "Recuperaciones", "Documentos legales", "Operadores", "Auditoría", "WhatsApp", "Formularios", "Asistente", "Integraciones", "Configuración"]);
+    expect(groups.find((group) => group.area === "platform.formtemplates")?.permissions).toMatchObject([
+      { code: "platform.formtemplates.manage", name: "Administrar la biblioteca de formularios", includes: [] },
+    ]);
     const accounts = groups.find((group) => group.area === "platform.accounts")!;
     expect(accounts.permissions.map((permission) => [permission.name, permission.includes])).toEqual([["Ver cuentas", []], ["Administrar cuentas", ["platform.accounts.read"]]]);
     const integrations = groups.find((group) => group.area === "platform.integrations");

@@ -8,6 +8,18 @@ const business = (...organization: string[]): MeResponse => ({ ...businessWithou
 const route = (path: string) => formsRegistration.routes.find((entry) => entry.path === path)!;
 
 describe("registro de Formularios", () => {
+  it("limita Biblioteca a Diseñar formularios en una organización donde Formularios está activo", () => {
+    for (const path of ["/org/formularios/biblioteca", "/org/formularios/biblioteca/:id"]) {
+      expect(route(path).guard(business("forms.manage"))).toBe("allowed");
+      expect(route(path).guard(business("forms.read", "formcatalogs.manage"))).toBe("forbidden");
+      expect(route(path).guard({ ...business("forms.manage"), features: [] })).toBe("unavailable");
+      expect(route(path).guard(consumerWithoutOrganizations)).toBe("forbidden");
+    }
+    const library = route("/org/formularios/biblioteca");
+    expect(library.navigation).toMatchObject({ placement: "panel", panelGroup: "catalogs", labelKey: "forms:nav.templateLibrary" });
+    expect(formsRegistration.routes.indexOf(library)).toBeGreaterThan(formsRegistration.routes.indexOf(route("/org/formularios/catalogos")));
+  });
+
   it("habilita la cola para quien decide y conserva el permiso de lectura en la pantalla completa", () => {
     const me = business("formapprovals.decide");
     expect(route("/org/formularios").guard(me)).toBe("allowed");
@@ -35,9 +47,16 @@ describe("registro de Formularios", () => {
       ["business", "/org/formularios/catalogos"],
       ["business", "/org/formularios/catalogos/nuevo"],
       ["business", "/org/formularios/catalogos/:id"],
+      ["business", "/org/formularios/biblioteca"],
+      ["business", "/org/formularios/biblioteca/:id"],
       ["business", "/org/formularios/configuracion"],
       ["platform", "/plataforma/formularios/configuracion"],
       ["business", "/org/datos-de-las-personas"],
+      ["platform", "/plataforma/formularios"],
+      ["platform", "/plataforma/formularios/categorias"],
+      ["platform", "/plataforma/formularios/:id"],
+      ["platform", "/plataforma/formularios/:id/catalogos/:catalogRef"],
+      ["platform", "/plataforma/formularios/:id/pdf"],
     ]);
     expect(formsRegistration.permissions).toEqual({
       organization: [
@@ -54,10 +73,10 @@ describe("registro de Formularios", () => {
         "formrules.manage",
         "formapprovals.decide",
       ],
-      platform: [],
+      platform: ["platform.formtemplates.manage"],
     });
-    expect(Object.keys(formsRegistration.resources?.es ?? {})).toEqual(["forms", "enums", "notifications"]);
-    expect(Object.keys(formsRegistration.resources?.en ?? {})).toEqual(["forms", "enums", "notifications"]);
+    expect(Object.keys(formsRegistration.resources?.es ?? {})).toEqual(["forms", "formsLibrary", "enums", "notifications"]);
+    expect(Object.keys(formsRegistration.resources?.en ?? {})).toEqual(["forms", "formsLibrary", "enums", "notifications"]);
   });
 
   it("muestra Configuración en Administración con el permiso de su acceso", () => {

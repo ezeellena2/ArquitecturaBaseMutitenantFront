@@ -1,4 +1,4 @@
-import type { FormRule, FormRuleAction, FormRuleQuestion } from "../api/types";
+import type { FormRule, FormRuleAction, FormRuleQuestion, FormRulesResponse } from "../api/types";
 import { locationPresenceOperators } from "./recordFilters";
 import { isFileQuestion } from "./values";
 
@@ -72,7 +72,26 @@ interface RuleIssue {
   readonly code: string;
 }
 
-export function prepareRules(rules: readonly FormRule[], questions: readonly FormRuleQuestion[]) {
+/** En una revisión precargada un valor sin opción sigue pendiente mientras se conserve en la condición. */
+export function unavailableSuggestionOptions(data: Pick<FormRulesResponse, "suggestedRules" | "questions" | "selectedOptions">) {
+  const questions = new Map(data.questions.map((question) => [question.fieldId, question]));
+  const unavailable = new Map<string, Set<string>>();
+  for (const rule of data.suggestedRules ?? []) {
+    for (const condition of rule.conditions) {
+      const question = questions.get(condition.fieldId);
+      if (!condition.unavailable || !question) continue;
+      const valid = condition.catalogRef ? data.selectedOptions.questionOptions.filter(({ fieldId, available }) => fieldId === question.fieldId && available).map(({ id }) => id)
+        : (question.choices ?? []).map(({ choiceId }) => choiceId);
+      const missing = unavailable.get(question.fieldId) ?? new Set<string>();
+      for (const value of condition.values) if (!valid.includes(value)) missing.add(value);
+      unavailable.set(question.fieldId, missing);
+    }
+  }
+  return unavailable;
+}
+
+export function prepareRules(rules: readonly FormRule[], questions: readonly FormRuleQuestion[],
+  unavailableOptions?: ReadonlyMap<string, ReadonlySet<string>>) {
   const issues: RuleIssue[] = [];
   const questionMap = new Map(questions.map((question) => [question.fieldId, question]));
   const messageQuestions = new Set(ruleMessageQuestions(questions).map(({ fieldId }) => fieldId));
@@ -92,7 +111,9 @@ export function prepareRules(rules: readonly FormRule[], questions: readonly For
       const storedBooleanChoice = question?.type === "YesNo" && condition.operator === "in";
       const presence = locationPresenceOperators.some((operator) => operator === condition.operator);
       const values = presence ? [] : condition.values.map((value) => value.trim()).filter(Boolean);
-      if (!question || (!storedBooleanChoice && !conditionOperatorsForRule(question).includes(condition.operator)) || (!presence && values.length === 0)) {
+      const unavailable = unavailableOptions?.get(condition.fieldId);
+      if (!question || (!storedBooleanChoice && !conditionOperatorsForRule(question).includes(condition.operator)) ||
+        (!presence && (values.length === 0 || values.some((value) => unavailable?.has(value))))) {
         issues.push({ rule: ruleIndex, condition: index, code: "invalidCondition" });
       }
       return { ...condition, values };

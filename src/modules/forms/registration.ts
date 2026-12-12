@@ -1,10 +1,11 @@
-import { IdCard } from "lucide-react";
+import { BookOpen, IdCard } from "lucide-react";
 import { lazy } from "react";
 import type { MeResponse } from "@/shared/api/types";
 import type { AssistantActionAdapter } from "@/shared/assistant-actions";
 import type { ModuleGuard, ModuleNavigationPanel, ModuleNotificationKind, ModuleRegistration, ModuleUserDetailTab } from "@/shared/modules/types";
 import { CatalogsIcon, FormsIcon } from "./components/icons";
 import { proposedVoidTarget, recordVoidAction } from "./lib/recordVoidProposal";
+import { platformTemplatePermission, platformTemplateRoutes } from "./platformTemplateRegistration";
 
 /** La llave del módulo por organización (`[FeatureGate("forms")]`): apagada, las rutas son un 404. */
 export const formsFeature = "forms";
@@ -93,6 +94,8 @@ export const formRulesPath = (id: string) => `${formsPath}/${encodeURIComponent(
 export const formPdfDesignPath = (id: string) => `${formsPath}/${encodeURIComponent(id)}/pdf`;
 /** El listado de catálogos y adonde vuelve su editor. */
 export const catalogsPath = "/org/formularios/catalogos";
+export const templateLibraryPath = `${formsPath}/biblioteca`;
+export const templateLibraryDetailPath = (id: string) => `${templateLibraryPath}/${encodeURIComponent(id)}`;
 /** «Datos de las personas» (E16), en Administración. */
 export const personDataPath = "/org/datos-de-las-personas";
 
@@ -105,6 +108,8 @@ const FormRulesPage = lazy(() => import("./pages/FormRulesPage").then((module) =
 const PdfDesignPage = lazy(() => import("./pages/PdfDesignPage").then((module) => ({ default: module.PdfDesignPage })));
 const CatalogsPage = lazy(() => import("./pages/CatalogsPage").then((module) => ({ default: module.CatalogsPage })));
 const CatalogEditorPage = lazy(() => import("./pages/CatalogEditorPage").then((module) => ({ default: module.CatalogEditorPage })));
+const TemplateLibraryPage = lazy(() => import("./pages/TemplateLibraryPage").then((module) => ({ default: module.TemplateLibraryPage })));
+const TemplatePage = lazy(() => import("./pages/TemplatePage").then((module) => ({ default: module.TemplatePage })));
 const PersonDataPage = lazy(() => import("./pages/PersonDataPage").then((module) => ({ default: module.PersonDataPage })));
 const OrganizationFormSettingsPage = lazy(() => import("./settings/OrganizationFormSettingsPage").then((module) => ({ default: module.OrganizationFormSettingsPage })));
 const PlatformFormSettingsPage = lazy(() => import("./settings/PlatformFormSettingsPage").then((module) => ({ default: module.PlatformFormSettingsPage })));
@@ -241,16 +246,18 @@ export const formsRegistration: ModuleRegistration = {
   resources: {
     es: {
       forms: () => import("./locales/es/forms.json").then((texts) => texts.default),
+      formsLibrary: () => import("./locales/es/formsLibrary.json").then((texts) => texts.default),
       enums: () => import("./locales/es/enums.json").then((texts) => texts.default),
       notifications: () => import("./locales/es/notifications.json").then((texts) => texts.default),
     },
     en: {
       forms: () => import("./locales/en/forms.json").then((texts) => texts.default),
+      formsLibrary: () => import("./locales/en/formsLibrary.json").then((texts) => texts.default),
       enums: () => import("./locales/en/enums.json").then((texts) => texts.default),
       notifications: () => import("./locales/en/notifications.json").then((texts) => texts.default),
     },
   },
-  permissions: { organization: formsPermissions, platform: [] },
+  permissions: { organization: formsPermissions, platform: [platformTemplatePermission] },
   notifications: formsNotifications,
   businessHome: {
     cards: [{ key: formsFeature, titleKey: "forms:title", shortKey: "forms:title", detailKey: "forms:approval.homeGroup",
@@ -290,6 +297,14 @@ export const formsRegistration: ModuleRegistration = {
     { access: "business", path: `${catalogsPath}/:id`, guard: readCatalogs, Page: CatalogEditorPage },
     {
       access: "business",
+      path: templateLibraryPath,
+      guard: formsGuard("forms.manage"),
+      Page: TemplateLibraryPage,
+      navigation: { placement: "panel", panel: formsPanel, panelGroup: "catalogs", labelKey: "forms:nav.templateLibrary", icon: BookOpen },
+    },
+    { access: "business", path: `${templateLibraryPath}/:id`, guard: formsGuard("forms.manage"), Page: TemplatePage },
+    {
+      access: "business",
       path: organizationFormSettingsPath,
       guard: readForms,
       Page: OrganizationFormSettingsPage,
@@ -311,6 +326,7 @@ export const formsRegistration: ModuleRegistration = {
       Page: PersonDataPage,
       navigation: { placement: "administration", labelKey: "forms:nav.personData", icon: IdCard },
     },
+    ...platformTemplateRoutes,
   ],
   userDetailTabs: formsUserDetailTabs,
   assistantActions: formsAssistantActions,

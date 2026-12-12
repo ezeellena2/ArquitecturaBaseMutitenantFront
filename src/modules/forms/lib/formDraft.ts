@@ -241,7 +241,7 @@ function titleFromResponse(title: FormSectionTitleResponse): FormTitleDraft {
  * Combina `questions` y `titles` según `title.start`, la posición entre preguntas principales. Las preguntas de un bloque
  * siguen a su encabezado y no ocupan otra posición para un título.
  */
-export function draftFromFormDetail(detail: FormDetailResponse): FormDraftState {
+export function draftFromFormDetail(detail: Pick<FormDetailResponse, "name" | "prefix" | "audience" | "submitLabel" | "appOnly" | "questions" | "titles">): FormDraftState {
   const byStart = new Map<number, FormSectionTitleResponse[]>();
   const topLevelCount = detail.questions.filter((question) => !question.rowsOf).length;
   for (const title of detail.titles) {

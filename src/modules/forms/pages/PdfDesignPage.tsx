@@ -1,11 +1,8 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { ArrowDown, ArrowUp } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router";
 import { apiErrorMessage, isNotFoundError } from "@/shared/api/errorMessage";
-import { validationConstraints } from "@/shared/api/generated/validation";
-import { useFormat } from "@/shared/format/useFormat";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
 import { useEditForm } from "@/shared/hooks/useEditForm";
 import { useEditPage } from "@/shared/hooks/useEditPage";
@@ -15,8 +12,6 @@ import { CheckboxField } from "@/shared/ui/CheckboxField";
 import { FormError } from "@/shared/ui/FormError";
 import { FormField } from "@/shared/ui/FormField";
 import { FormSkeleton } from "@/shared/ui/FormSkeleton";
-import { IconButton } from "@/shared/ui/IconButton";
-import { TrashIcon } from "@/shared/ui/icons";
 import { Input } from "@/shared/ui/input";
 import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
 import { NotFoundPage } from "@/shared/ui/NotFoundPage";
@@ -29,6 +24,7 @@ import { homeOf } from "@/tenancy/access";
 import type { FormPdfDesign, FormPdfDesignResponse, FormRuleQuestion } from "../api/types";
 import { fetchFormPdfDesign, fetchFormRules, formPdfDesignQueryKey, formRulesQueryKey, previewFormPdf, updateFormPdfDesign } from "../api/workflow";
 import { PdfPage } from "../components/pdf/PdfPage";
+import { PdfDocumentStructure } from "../components/pdf/PdfDocumentStructure";
 import { formRulesPath } from "../registration";
 
 const styles = ["Classic", "Modern", "Compact"] as const satisfies readonly FormPdfDesign["style"][];
@@ -42,7 +38,6 @@ const colorOptions = [
     { key: "gray", rgb: 0x61666e, swatch: "var(--pdf-gris)" },
   ].map(({ key, rgb, swatch }) => ({ key, value: `#${rgb.toString(16).padStart(6, "0").toUpperCase()}`, swatch })),
 ];
-const maxSignatures = validationConstraints.FormPdfDesign.signatures.maxItems;
 
 interface PdfEditorProps {
   readonly id: string;
@@ -53,16 +48,8 @@ interface PdfEditorProps {
   readonly reload: () => Promise<FormPdfDesignResponse | undefined>;
 }
 
-function swap<T>(list: readonly T[], index: number, offset: -1 | 1): T[] {
-  const moved = [...list];
-  const next = index + offset;
-  if (next >= 0 && next < moved.length) [moved[index], moved[next]] = [moved[next], moved[index]];
-  return moved;
-}
-
 function PdfEditor({ id, formName, current, questions, canEditPublicPage, reload }: PdfEditorProps) {
   const { t } = useTranslation(["forms", "common", "errors"]);
-  const format = useFormat();
   const read = { ...current, version: current.revision };
   const editor = useEditForm({ read, toValues: (value) => ({ design: value.design }) });
   const { isDirty } = editor.form.formState;
@@ -153,52 +140,7 @@ function PdfEditor({ id, formName, current, questions, canEditPublicPage, reload
                 {canEditPublicPage ? <Link className="text-[var(--marca-tx)] hover:underline" to="/org/pagina">{t("forms:pdf.publicPage")}</Link> : null}
               </div>}
             </div>
-            <div className="flex flex-col gap-3">
-              <h3 className="font-semibold">{t("forms:pdf.sections")}</h3>
-              {draft.sections.map((section, index) => {
-                const n = format.formatInteger(index + 1);
-                const update = (next: typeof section) => change({ sections: draft.sections.map((item, position) => position === index ? next : item) });
-                return <div key={index} className="flex min-w-0 flex-col gap-3 rounded-lg border border-[var(--borde)] p-3">
-                  <div className="flex items-end gap-1.5">
-                    <div className="min-w-0 flex-1"><FormField label={t("forms:pdf.sectionName", { n })}>
-                      <Input value={section.title ?? ""} disabled={save.isPending} onChange={(event) => update({ ...section, title: event.target.value })} />
-                    </FormField></div>
-                    <IconButton label={t("forms:pdf.upSection", { n })} disabled={save.isPending || index === 0}
-                      onClick={() => change({ sections: swap(draft.sections, index, -1) })}><ArrowUp aria-hidden="true" /></IconButton>
-                    <IconButton label={t("forms:pdf.downSection", { n })} disabled={save.isPending || index === draft.sections.length - 1}
-                      onClick={() => change({ sections: swap(draft.sections, index, 1) })}><ArrowDown aria-hidden="true" /></IconButton>
-                    <IconButton label={t("forms:pdf.removeSection", { n })} disabled={save.isPending}
-                      onClick={() => change({ sections: draft.sections.filter((_, position) => index !== position) })}><TrashIcon /></IconButton>
-                  </div>
-                  <FormField label={t("forms:pdf.questions")}><Picker multiple options={fieldOptions} value={section.fieldIds}
-                    disabled={save.isPending} onChange={(fieldIds) => update({ ...section, fieldIds })} /></FormField>
-                </div>;
-              })}
-              <Button type="button" size="sm" variant="outline" className="self-start" disabled={save.isPending}
-                onClick={() => change({ sections: [...draft.sections, { title: null, fieldIds: [] }] })}>{t("forms:pdf.addSection")}</Button>
-            </div>
-            <div className="flex flex-col gap-1">
-              <CheckboxField label={t("forms:pdf.includePhotos")} checked={draft.includePhotos} disabled={save.isPending}
-                onCheckedChange={(includePhotos) => change({ includePhotos })} />
-              <CheckboxField label={t("forms:pdf.includeApprover")} checked={draft.includeApprover} disabled={save.isPending}
-                onCheckedChange={(includeApprover) => change({ includeApprover })} />
-            </div>
-            <div className="flex flex-col gap-2">
-              <h3 className="font-semibold">{t("forms:pdf.signatures")}</h3>
-              {draft.signatures.map((signature, index) => {
-                const n = format.formatInteger(index + 1);
-                return <div key={index} className="flex items-end gap-2">
-                  <div className="min-w-0 flex-1"><FormField label={t("forms:pdf.signature", { n })}>
-                    <Input value={signature} disabled={save.isPending} onChange={(event) => change({ signatures: draft.signatures.map((item, position) => position === index ? event.target.value : item) })} />
-                  </FormField></div>
-                  <IconButton label={t("forms:pdf.removeSignature", { n })} disabled={save.isPending}
-                    onClick={() => change({ signatures: draft.signatures.filter((_, position) => index !== position) })}><TrashIcon /></IconButton>
-                </div>;
-              })}
-              <Button type="button" size="sm" variant="outline" className="self-start" disabled={save.isPending}
-                disabledReason={draft.signatures.length >= maxSignatures ? t("forms:rules.limit", { n: format.formatInteger(maxSignatures) }) : undefined}
-                onClick={() => change({ signatures: [...draft.signatures, ""] })}>{t("forms:pdf.addSignature")}</Button>
-            </div>
+            <PdfDocumentStructure draft={draft} change={change} fieldOptions={fieldOptions} disabled={save.isPending} />
             <FormField label={t("forms:pdf.footer")}><Textarea value={draft.footer ?? ""} disabled={save.isPending}
               onChange={(event) => change({ footer: event.target.value })} /></FormField>
           </SectionFields>

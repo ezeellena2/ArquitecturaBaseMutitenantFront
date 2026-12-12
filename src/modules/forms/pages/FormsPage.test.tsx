@@ -140,6 +140,8 @@ describe("Formularios (FRM-Formularios y M-FRM-Formularios)", () => {
     const load = await screen.findByRole("menuitem", { name: "Cargar" });
     expect(load).toHaveAttribute("aria-disabled", "true");
     expect(load).toHaveAccessibleDescription("Es solo para clientes: se responde por WhatsApp.");
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("menu")).not.toBeInTheDocument());
   });
 
   it("en el teléfono pone Cargar en la cabecera de la tarjeta propia", async () => {
@@ -184,7 +186,11 @@ describe("Formularios (FRM-Formularios y M-FRM-Formularios)", () => {
     expect(await screen.findByRole("heading", { level: 1, name: "Formularios" })).toBeVisible();
     expect(await screen.findByText("4 activos")).toBeVisible();
     expect(await screen.findByRole("link", { name: "Control de vehículo" })).toHaveAttribute("href", `${listPath}/f-vehiculo`);
-    expect(screen.getByRole("link", { name: "Nuevo formulario" })).toHaveAttribute("href", `${listPath}/nuevo`);
+    screen.getByRole("button", { name: "Nuevo formulario" }).focus();
+    await user.keyboard("{ArrowDown}");
+    expect(await screen.findByRole("menuitem", { name: "Desde cero" })).toHaveAttribute("href", `${listPath}/nuevo`);
+    expect(screen.getByRole("menuitem", { name: "Desde una plantilla" })).toHaveAttribute("href", `${listPath}/biblioteca`);
+    await user.keyboard("{Escape}");
 
     const vehiculoRow = screen.getByRole("link", { name: "Control de vehículo" }).closest("tr")!;
     expect(within(vehiculoRow).getByText("No se pudo publicar")).toBeVisible();
@@ -313,7 +319,7 @@ describe("Formularios (FRM-Formularios y M-FRM-Formularios)", () => {
     serve();
     const readOnly = mountForms(formReader, listPath);
     expect(await screen.findByRole("link", { name: "Control de vehículo" })).toBeVisible();
-    expect(screen.queryByRole("link", { name: "Nuevo formulario" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Nuevo formulario" })).not.toBeInTheDocument();
     readOnly.unmount();
 
     const forbidden = mountForms(catalogsOnlyReader, listPath);
@@ -368,7 +374,7 @@ describe("Formularios (FRM-Formularios y M-FRM-Formularios)", () => {
     const restore390 = asPhone();
     try {
       serve();
-      const { container, unmount } = mountForms(formDesigner, listPath);
+      const { container, unmount, user } = mountForms(formDesigner, listPath);
       const card = await screen.findByRole("link", { name: /Control de vehículo/ });
       expect(card).toHaveAttribute("href", `${listPath}/f-vehiculo`);
       expect(cardData(card.closest("li")!).map(([label]) => label)).toEqual([
@@ -379,7 +385,11 @@ describe("Formularios (FRM-Formularios y M-FRM-Formularios)", () => {
       expect(within(card.closest("li")!).getByRole("img", { name: "La versión 2 publicada sigue activa." })).toBeVisible();
       expect(screen.getByRole("button", { name: "Buscar formulario" })).toBeVisible();
       expect(screen.getByRole("button", { name: "Filtros de formularios" })).toBeVisible();
-      expect(screen.getByRole("link", { name: "Nuevo formulario" })).toHaveAttribute("href", `${listPath}/nuevo`);
+      await user.click(screen.getByRole("button", { name: "Nuevo formulario" }));
+      const create = within(await screen.findByRole("dialog", { name: "Nuevo formulario" }));
+      expect(create.getByRole("link", { name: "Desde cero" })).toHaveAttribute("href", `${listPath}/nuevo`);
+      expect(create.getByRole("link", { name: "Desde una plantilla" })).toHaveAttribute("href", `${listPath}/biblioteca`);
+      await user.keyboard("{Escape}");
       expect(await axe(container)).toHaveNoViolations();
       unmount();
     } finally {
@@ -528,7 +538,7 @@ describe("Formularios (FRM-Formularios y M-FRM-Formularios)", () => {
     expect(overviewCalls.at(0)?.searchParams.get("sort")).toBe("name");
     expect(formsCalls).not.toHaveBeenCalled();
     expect(counts).not.toHaveBeenCalled();
-    expect(screen.queryByRole("link", { name: "Nuevo formulario" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Nuevo formulario" })).not.toBeInTheDocument();
     expect(screen.queryByRole("columnheader", { name: "En WhatsApp" })).not.toBeInTheDocument();
 
     const vehiculoLink = screen.getByRole("link", { name: "Control de vehículo" });
@@ -725,7 +735,7 @@ describe("Formularios: el ciclo de vida en la lista (E17)", () => {
     serve(() => lifecycleFixture);
     const publisher = mountForms(solelyPublisher, listPath);
     await screen.findByRole("link", { name: "Entrega de pedido" });
-    expect(screen.queryByRole("link", { name: "Nuevo formulario" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Nuevo formulario" })).not.toBeInTheDocument();
     expect(await openRowMenu(publisher.user, "Entrega de pedido")).toEqual([["Ver", null], ["Dar de baja", null]]);
     await closeRowMenu(publisher.user);
     expect(await openRowMenu(publisher.user, "Relevamiento de obra")).toEqual([["Ver", null], ["Reactivar", null]]);

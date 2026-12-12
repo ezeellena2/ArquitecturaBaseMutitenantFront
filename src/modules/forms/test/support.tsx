@@ -41,7 +41,8 @@ export function mountForms(me: MeResponse, path: string) {
   client.setQueryData(currentUserQueryKey, me);
   const router = createMemoryRouter(routesForHost(mainSiteHost), { initialEntries: [path] });
   const result = render(<PublicSiteHostContext.Provider value={mainSiteHost}>
-    <AppProviders client={client} authContext={fixtureAuth("business-e6-admin")} modules={moduleComposition}><RouterProvider router={router} /></AppProviders>
+    <AppProviders client={client} authContext={fixtureAuth(me.access === "platform" ? "platform-operator" : "business-e6-admin")}
+      modules={moduleComposition}><RouterProvider router={router} /></AppProviders>
   </PublicSiteHostContext.Provider>);
   return { ...result, client, router, user: userEvent.setup() };
 }

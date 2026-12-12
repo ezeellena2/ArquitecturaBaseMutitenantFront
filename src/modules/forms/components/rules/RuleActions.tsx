@@ -5,6 +5,7 @@ import type { ResourceOptions } from "@/shared/api/resourceOptions";
 import { locationCoordinates, locationMapHref } from "@/shared/format/location";
 import { useFormat } from "@/shared/format/useFormat";
 import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
+import { foldText } from "@/shared/lib/text";
 import { Button } from "@/shared/ui/button";
 import { CheckboxField } from "@/shared/ui/CheckboxField";
 import { FormField } from "@/shared/ui/FormField";
@@ -13,6 +14,7 @@ import { TrashIcon } from "@/shared/ui/icons";
 import { EmailField } from "@/shared/ui/fields/EmailField";
 import { Picker, type PickerOption } from "@/shared/ui/Picker";
 import type { FormRule, FormRuleAction, FormRulesResponse } from "../../api/types";
+import type { FormTemplateRule } from "../../api/templates";
 import { formRuleMemberOptions, formRuleRoleOptions, formRuleTemplateOptions } from "../../api/workflow";
 import { emailRecipientKinds, fixRulePdfOrder, ruleActionKinds, ruleAttachesPdf, ruleMessageQuestions, ruleNeedsMessage,
   rulePdfIssue, ruleStepLimit, ruleUsesTemplate } from "../../lib/rules";
@@ -21,29 +23,37 @@ import { RuleMessageField, type RuleMessageOption } from "./RuleMessageField";
 const noTemplate = "__no_template";
 const exampleLocation = { latitude: -34.603722, longitude: -58.381592 };
 type RulesReferences = Pick<FormRulesResponse, "questions" | "selectedOptions">;
+type SuggestedRole = Pick<FormTemplateRule["actions"][number], "roleHint">;
 
-function ResourcePicker<T extends { name: string }>({ label, value, resource, selected, disabled, onChange }: {
+function ResourcePicker<T extends { name: string }>({ label, value, resource, selected, disabled, roleHint, fromTemplate, onChange }: {
   readonly label: string;
   readonly value?: string | null;
   readonly resource: ResourceOptions<T>;
   readonly selected: readonly T[];
   readonly disabled?: boolean;
+  readonly roleHint?: string | null;
+  readonly fromTemplate?: boolean;
   readonly onChange: (id: string) => void;
 }) {
+  const { t } = useTranslation("forms");
   const [open, setOpen] = useState(false);
   const page = useResourceOptions(resource, open && !disabled);
-  const option = (item: T): PickerOption => ({ value: resource.id(item), label: item.name });
+  const suggestion = roleHint ? foldText(roleHint) : undefined;
+  const option = (item: T): PickerOption => ({ value: resource.id(item), label: item.name,
+    trailing: suggestion && suggestion === foldText(item.name) ? t("rules.suggestedRoleTag") : undefined });
   return <FormField label={label}><Picker value={value ?? null} options={page.items.map(option)}
     selectedOptions={[...selected, ...page.knownItems].map(option)} disabled={disabled} remote={page.remote}
+    placeholder={roleHint ? t("rules.suggestedRole", { role: roleHint }) : fromTemplate ? t("rules.templateChoose") : undefined}
     onOpenChange={setOpen} onChange={onChange} /></FormField>;
 }
 
-function TemplateFields({ id, action, references, tokens, disabled, onChange }: {
+function TemplateFields({ id, action, references, tokens, disabled, fromTemplate, onChange }: {
   readonly id: string;
   readonly action: FormRuleAction;
   readonly references: RulesReferences;
   readonly tokens: readonly RuleMessageOption[];
   readonly disabled?: boolean;
+  readonly fromTemplate?: boolean;
   readonly onChange: (action: FormRuleAction) => void;
 }) {
   const { t } = useTranslation("forms");
@@ -59,7 +69,8 @@ function TemplateFields({ id, action, references, tokens, disabled, onChange }: 
 
   return <div className="flex min-w-0 flex-col gap-2">
     <FormField label={t("rules.template")} error={needsDocument && selected && !selected.documentHeader ? t("rules.documentTemplate") : undefined}>
-      <Picker options={pickerOptions} value={action.template?.templateId ?? noTemplate}
+      <Picker options={pickerOptions} value={action.template?.templateId ?? (fromTemplate && action.template === undefined ? null : noTemplate)}
+        placeholder={fromTemplate ? t("rules.templateChoose") : undefined}
         first={{ value: noTemplate, label: t("rules.noTemplate") }} selectedOptions={selected ? [{ value: selected.id, label: selected.name }] : []}
         disabled={disabled} remote={options.remote} onOpenChange={setOpen}
         onChange={(templateId) => {
@@ -79,15 +90,16 @@ function TemplateFields({ id, action, references, tokens, disabled, onChange }: 
   </div>;
 }
 
-function RuleActionFields({ id, action, references, tokens, pdfError, pdfDisabledReason, fix, disabled, onChange }: {
+function RuleActionFields({ id, action, references, tokens, pdfError, pdfDisabledReason, fix, disabled, fromTemplate, onChange }: {
   readonly id: string;
-  readonly action: FormRuleAction;
+  readonly action: FormRuleAction & SuggestedRole;
   readonly references: RulesReferences;
   readonly tokens: readonly RuleMessageOption[];
   readonly pdfError?: string;
   readonly pdfDisabledReason?: string;
   readonly fix?: { readonly label: string; readonly disabledReason?: string; readonly run: () => void };
   readonly disabled?: boolean;
+  readonly fromTemplate?: boolean;
   readonly onChange: (action: FormRuleAction) => void;
 }) {
   const { t } = useTranslation("forms");
@@ -104,12 +116,13 @@ function RuleActionFields({ id, action, references, tokens, pdfError, pdfDisable
         if (kind) onChange({ ...action, emailRecipient: { ...email, kind } });
       }} /></FormField>}
     {(role || email?.kind === "Role") && <ResourcePicker label={t("rules.role")} value={email ? email.roleId : action.roleId}
-      resource={formRuleRoleOptions(id)} selected={references.selectedOptions.roles} disabled={disabled}
+      resource={formRuleRoleOptions(id)} selected={references.selectedOptions.roles} disabled={disabled} roleHint={action.roleHint} fromTemplate={fromTemplate}
       onChange={(roleId) => onChange(email ? { ...action, emailRecipient: { ...email, roleId } } : { ...action, roleId })} />}
     {(member || email?.kind === "Member") && <ResourcePicker label={t("rules.member")} value={email ? email.userId : action.userId}
-      resource={formRuleMemberOptions(id)} selected={references.selectedOptions.members} disabled={disabled}
+      resource={formRuleMemberOptions(id)} selected={references.selectedOptions.members} disabled={disabled} fromTemplate={fromTemplate}
       onChange={(userId) => onChange(email ? { ...action, emailRecipient: { ...email, userId } } : { ...action, userId })} />}
     {email?.kind === "Address" && <FormField label={t("rules.emailAddress")}><EmailField value={email.address ?? null} disabled={disabled}
+      placeholder={fromTemplate ? t("rules.templateAddress") : undefined}
       onChange={(address) => onChange({ ...action, emailRecipient: { ...email, address } })} /></FormField>}
     {email?.kind === "Answer" && <FormField label={t("rules.chooseQuestion")}><Picker value={email.fieldId ?? null}
       options={references.questions.filter(({ type, rowsOf }) => type === "Email" && !rowsOf).map(({ fieldId, label }) => ({ value: fieldId, label }))}
@@ -127,7 +140,8 @@ function RuleActionFields({ id, action, references, tokens, pdfError, pdfDisable
     </>}
     {ruleNeedsMessage(action.kind) && <RuleMessageField options={tokens} value={action.text ?? ""} disabled={disabled}
       onChange={(text) => onChange({ ...action, text })} />}
-    {ruleUsesTemplate(action.kind) && <TemplateFields id={id} action={action} references={references} tokens={tokens} disabled={disabled} onChange={onChange} />}
+    {ruleUsesTemplate(action.kind) && <TemplateFields id={id} action={action} references={references} tokens={tokens}
+      disabled={disabled} fromTemplate={fromTemplate} onChange={onChange} />}
     {useAttachment && <div data-rule-attachment><CheckboxField label={t("rules.attachPdf")} checked={action.attachPdf === true}
       disabled={disabled || pdfDisabledReason !== undefined} disabledReason={pdfDisabledReason}
       onCheckedChange={(attachPdf) => onChange({ ...action, attachPdf })} /></div>}
@@ -136,13 +150,14 @@ function RuleActionFields({ id, action, references, tokens, pdfError, pdfDisable
   </>;
 }
 
-export function RuleActions({ id, rule, references, allowedPdfEvent, errors, disabled, onChange }: {
+export function RuleActions({ id, rule, references, allowedPdfEvent, errors, disabled, fromTemplate, onChange }: {
   readonly id: string;
   readonly rule: FormRule;
   readonly references: RulesReferences;
   readonly allowedPdfEvent: FormRule["event"];
   readonly errors: Readonly<Record<number, string | undefined>>;
   readonly disabled?: boolean;
+  readonly fromTemplate?: boolean;
   readonly onChange: (rule: FormRule) => void;
 }) {
   const { t } = useTranslation("forms");
@@ -209,7 +224,7 @@ export function RuleActions({ id, rule, references, allowedPdfEvent, errors, dis
           <IconButton label={t("rules.removeAction", { n })} disabled={disabled}
             onClick={() => onChange({ ...rule, actions: rule.actions.filter((_, position) => position !== index) })}><TrashIcon /></IconButton>
         </div>
-        <RuleActionFields id={id} action={action} references={references} tokens={tokens} disabled={disabled}
+        <RuleActionFields id={id} action={action} references={references} tokens={tokens} disabled={disabled} fromTemplate={fromTemplate}
           pdfError={issue ? t(`rules.issues.${issue}`) : undefined} pdfDisabledReason={pdfDisabledReason} fix={fix} onChange={set} />
         {errors[index] && errors[index] !== (issue ? t(`rules.issues.${issue}`) : undefined)
           ? <p role="alert" className="text-sm text-[var(--peligro)]">{errors[index]}</p> : null}

@@ -60,7 +60,8 @@ export interface FilterBarProps {
   searchMaxLength?: number;
   /** Los tres primeros van a la vista; los demás, en un solo «Filtros» (144). */
   filters: readonly FilterBarFilter[];
-  clearLabel: string;
+  /** Texto para limpiar en la barra de escritorio. Se omite si el estado vacío ya ofrece esa acción. */
+  clearLabel?: string;
   onClear: () => void;
   className?: string;
   /** En el teléfono, los íconos de la barra según el tablero de la lista: lupa y filtro (M-Usuarios), solo el filtro
@@ -254,7 +255,7 @@ export function FilterBar({
           {shown.map((filter) => <FilterMenu key={filter.key} filter={filter} />)}
           {more.length > 0 ? <MoreFilters filters={more} applied={applied.length} /> : null}
           {extraFilters}
-          {hasFilters && !showDesktopChips ? <ClearButton onClick={onClear}>{clearLabel}</ClearButton> : null}
+          {clearLabel && hasFilters && !showDesktopChips ? <ClearButton onClick={onClear}>{clearLabel}</ClearButton> : null}
           {trailing ? <div className="flex items-center md:ml-auto">{trailing}</div> : null}
           {sort && sortableColumns(sort.columns).length > 0 ? <>
             {filters.length > 0 || Boolean(extraFilters) || Boolean(trailing) ? <span data-slot="sort-separator" aria-hidden="true" className="hidden w-px self-stretch bg-[var(--borde)] md:block" /> : null}

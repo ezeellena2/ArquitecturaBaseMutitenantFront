@@ -1,6 +1,6 @@
 import { useQuery, type UseQueryResult } from "@tanstack/react-query";
 import type { TFunction } from "i18next";
-import { Ban, Copy, Eye, FilePlus2, Pencil, Plus, RotateCcw, Trash2 } from "lucide-react";
+import { Ban, BookOpen, ChevronDown, Copy, Eye, FilePlus2, Pencil, Plus, RotateCcw, Trash2 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useSearchParams } from "react-router";
@@ -8,11 +8,14 @@ import { apiErrorMessage } from "@/shared/api/errorMessage";
 import { countOf } from "@/shared/format/countOf";
 import { useFormat } from "@/shared/format/useFormat";
 import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
+import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import type { ModuleContentProps } from "@/shared/modules/types";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { ListCard } from "@/shared/ui/app/ListRow";
 import { Button } from "@/shared/ui/button";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
+import { Dialog, DialogBody, DialogContent, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/shared/ui/dropdown-menu";
 import { FilterBar, type FilterBarFilter } from "@/shared/ui/FilterBar";
 import { Page, SublineSeparator } from "@/shared/ui/Page";
 import { Pagination, type PaginationProps } from "@/shared/ui/Pagination";
@@ -46,7 +49,8 @@ import {
 import { CopyFormDialog } from "../components/CopyFormDialog";
 import { DeactivateFormDialog, RemoveFormDialog, RemoveFormProposalDialog } from "../components/LifecycleDialogs";
 import { isFormActivePublished, isFormDeactivated, openPublicationReason, removeDisabledReason } from "../lib/formLifecycle";
-import { canCreateFormRecords, canDecideFormApprovals, canReadFormRecords, canReadForms, formApprovalQueuePath, formEntryPath, formsPath } from "../registration";
+import { canCreateFormRecords, canDecideFormApprovals, canReadFormRecords, canReadForms, formApprovalQueuePath, formEntryPath, formsPath,
+  templateLibraryPath } from "../registration";
 
 const formFilterKeys = ["status"] as const;
 const overviewFilterKeys = ["status"] as const;
@@ -217,6 +221,11 @@ function FormsListLayout<TRow extends { id: string }>({
 }) {
   const { t } = useTranslation(["forms", "common"]);
   const { phone } = useAppChrome();
+  const [chooseSource, setChooseSource] = useState(false);
+  const restoreFocus = useRestoreFocusOnClose(chooseSource);
+  const newLabel = t("forms:forms.new");
+  const fromScratch = t("forms:templateLibrary.fromScratch");
+  const fromTemplate = t("forms:templateLibrary.fromTemplate");
 
   return (
     <Page
@@ -224,17 +233,16 @@ function FormsListLayout<TRow extends { id: string }>({
       // Tablero FRM-Formularios «Cargando» y «Error»: sin resumen mientras la lista no llegó, aunque filter-counts respondiera.
       summary={result.isPending || result.error ? undefined : summary}
       phoneBody="flush"
-      fab={canDesign ? { label: t("forms:forms.new"), to: newFormPath } : undefined}
-      actions={
-        canDesign ? (
-          <Button asChild>
-            <Link to={newFormPath}>
-              <Plus aria-hidden="true" className="size-3.5" strokeWidth={2.25} />
-              {t("forms:forms.new")}
-            </Link>
-          </Button>
-        ) : undefined
-      }
+      fab={canDesign ? { label: newLabel, onClick: () => setChooseSource(true) } : undefined}
+      actions={canDesign ? <DropdownMenu>
+        <DropdownMenuTrigger asChild><Button type="button">
+          <Plus aria-hidden="true" className="size-3.5" strokeWidth={2.25} />{newLabel}<ChevronDown aria-hidden="true" className="size-3.5" />
+        </Button></DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuItem asChild><Link to={newFormPath}><FilePlus2 aria-hidden="true" />{fromScratch}</Link></DropdownMenuItem>
+          <DropdownMenuItem asChild><Link to={templateLibraryPath}><BookOpen aria-hidden="true" />{fromTemplate}</Link></DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu> : undefined}
     >
       <div className="flex flex-col gap-3 md:gap-3.5">
         {emptyList && !phone ? null : (
@@ -276,6 +284,15 @@ function FormsListLayout<TRow extends { id: string }>({
           {paginationProps && paginationProps.totalCount > 0 ? <Pagination {...paginationProps} /> : null}
         </Surface>
       </div>
+      {canDesign && phone ? <Dialog open={chooseSource} onOpenChange={setChooseSource}>
+        <DialogContent aria-describedby={undefined} onCloseAutoFocus={restoreFocus}>
+          <DialogHeader><DialogTitle>{newLabel}</DialogTitle></DialogHeader>
+          <DialogBody>
+            <Button asChild variant="outline"><Link to={newFormPath}>{fromScratch}</Link></Button>
+            <Button asChild variant="outline"><Link to={templateLibraryPath}>{fromTemplate}</Link></Button>
+          </DialogBody>
+        </DialogContent>
+      </Dialog> : null}
     </Page>
   );
 }
