@@ -27,14 +27,24 @@ export function fetchFormEntryOptions(
   return api.get(`${organizationFormPath(formId)}/entry/questions/${encodeURIComponent(fieldId)}/options${toSearch(query, true)}`, { signal });
 }
 
-export function formEntryOptionPages(formId: string, versionId: string, fieldId: string, dependsOn?: string): ResourceOptions<FormEntryOption> {
+export interface FormEntryOptionSource {
+  readonly queryKeyRoot: readonly unknown[];
+  readonly fetch: (fieldId: string, query: FormEntryOptionsQuery, signal?: AbortSignal) => Promise<PagedFormEntryOptions>;
+}
+
+export function formEntryOptionSource(formId: string, versionId: string): FormEntryOptionSource {
+  return { queryKeyRoot: formEntryOptionsQueryRoot(formId, versionId),
+    fetch: (fieldId, query, signal) => fetchFormEntryOptions(formId, fieldId, query, signal) };
+}
+
+export function formEntryOptionPages(source: FormEntryOptionSource, fieldId: string, dependsOn?: string): ResourceOptions<FormEntryOption> {
   const pageSize = 50;
   return {
-    queryKeyRoot: [...formEntryOptionsQueryRoot(formId, versionId), fieldId, dependsOn],
+    queryKeyRoot: [...source.queryKeyRoot, fieldId, dependsOn],
     pageSize,
     id: (item) => item.id,
     queryFn: async ({ page, search }, signal) => {
-      const response = await fetchFormEntryOptions(formId, fieldId, { page, pageSize, search: search ?? undefined, dependsOn }, signal);
+      const response = await source.fetch(fieldId, { page, pageSize, search: search ?? undefined, dependsOn }, signal);
       return { ...response, totalPages: response.totalPages ?? Math.ceil(response.totalCount / response.pageSize),
         hasPrevious: response.hasPrevious ?? response.page > 1,
         hasNext: response.hasNext ?? response.page * response.pageSize < response.totalCount };

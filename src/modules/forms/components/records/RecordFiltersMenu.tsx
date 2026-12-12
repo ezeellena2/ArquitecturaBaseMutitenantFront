@@ -136,6 +136,7 @@ export function RecordFiltersMenu({
                   id={`${baseId}-tab-${index}`}
                   type="button"
                   role="tab"
+                  aria-label={item.kind === "state" ? t("forms:correction.responseState") : undefined}
                   tabIndex={selected ? 0 : -1}
                   aria-selected={selected}
                   aria-controls={panelId}

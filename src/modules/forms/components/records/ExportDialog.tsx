@@ -9,6 +9,7 @@ import { useBlobDownload } from "@/shared/hooks/useBlobDownload";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Button } from "@/shared/ui/button";
+import { CheckboxField } from "@/shared/ui/CheckboxField";
 import { DetailGrid, type DetailGridItem } from "@/shared/ui/DetailGrid";
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/shared/ui/dialog";
 import { FilterChip } from "@/shared/ui/FilterChip";
@@ -77,6 +78,8 @@ export function ExportDialog({
   const limit = useRetryAfterCountdown();
   const [selection, setSelection] = useState<ExportColumns>("All");
   const [rowsPer, setRowsPer] = useState<ExportRows>("item");
+  const [includeVoided, setIncludeVoided] = useState(false);
+  const canIncludeVoided = !request.filters?.state?.length;
 
   const fileName = `${formName}-${format.getCurrentDate()}.xlsx`;
   // En el teléfono no hay «Columnas»: exporta todas las preguntas.
@@ -93,6 +96,7 @@ export function ExportDialog({
       columns,
       ...(columns === "Visible" ? { visibleKeys: [...visibleKeys] } : {}),
       ...(includedBlock ? { rowsPer } : {}),
+      ...(canIncludeVoided && includeVoided ? { includeVoided: true } : {}),
     };
     download.start(body, {
       onSaved: (savedName) => {
@@ -197,6 +201,10 @@ export function ExportDialog({
             </>
           )}
         </DialogBody>
+        {canIncludeVoided ? <DialogBody className="pt-0">
+          <CheckboxField label={t("forms:correction.includeVoided")} checked={includeVoided}
+            disabled={exporting} onCheckedChange={setIncludeVoided} />
+        </DialogBody> : null}
         <DialogFooter>
           <Button
             type="button"

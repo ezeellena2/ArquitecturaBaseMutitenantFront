@@ -14,9 +14,12 @@ import { Page } from "@/shared/ui/Page";
 import { fetchFormRecordColumns, formRecordColumnsQueryKey } from "../api/records";
 import type { FormRecordColumnResponse } from "../api/types";
 import { RecordActivitySection } from "../components/records/RecordActivity";
+import { RecordCorrection } from "../components/records/RecordCorrection";
 import { RecordForm, RecordLoadingBars } from "../components/records/RecordForm";
 import { RecordDownloadMenu } from "../components/records/RecordFiles";
 import { RecordNavButtons, RecordNavError } from "../components/records/RecordNavigation";
+import { RecordRevisionNotice, RecordRevisionStatus } from "../components/records/RecordRevision";
+import { RecordVoidMenu } from "../components/records/VoidDialog";
 import { Workflow, WorkflowStatus } from "../components/records/Workflow";
 import { clearFormRecordState, rememberRecordReturn, useFormRecordViewState } from "../hooks/useFormRecordViewState";
 import { FormRecordScopeContext } from "../hooks/formRecordScope";
@@ -66,6 +69,7 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   const location = useLocation();
   const queryClient = useQueryClient();
   const scope = useContext(FormRecordScopeContext);
+  const writeScope = me.effectivePermissions.organization.includes("formrecords.correct") ? "all" : "own";
   const scopeKey = recordScopeKey(me, scope);
   const params = new URLSearchParams(location.search);
   const requested = params.get("vista");
@@ -75,6 +79,8 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   const view = useFormRecordViewState(scopeKey, formId, unresolvedOnly);
   const linkState = readRecordLinkState(location.state);
   const [directEntry] = useState(!linkState.fromRecords);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [changedId, setChangedId] = useState<string | null>(null);
 
   // Las columnas traducen el orden de la dirección (`field:<id>`) al del contrato y dan el nombre del formulario.
   const columnsQuery = useQuery({
@@ -100,10 +106,14 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
     screenErrors: [columnsQuery.error],
   });
   const { detail, navigation } = reading;
+  const editing = editingId !== null && detail?.id === editingId;
+  const superseded = detail?.state === "Superseded" || Boolean(detail?.supersededBy);
+  const retired = superseded || detail?.state === "Voided";
+  const currentView = taskId ? "?vista=todas" : location.search;
   const taskMatches = !approvals.detail.error && approvals.detail.data?.recordId.toLowerCase() === recordId.toLowerCase();
   const { workflow, task, forbidden: workflowForbidden } = useRecordWorkflow(formId, recordId,
-    scope === "all" && !reading.forbidden && detail?.state != null, taskId ? (taskMatches ? approvals.detail.data ?? null : null) : undefined);
-  const decisions = task ? <Workflow key={task.taskId} formId={formId} task={task} canRead /> : undefined;
+    scope === "all" && !editing && !reading.forbidden && detail?.state != null, taskId ? (taskMatches ? approvals.detail.data ?? null : null) : undefined);
+  const decisions = !retired && task ? <Workflow key={task.taskId} formId={formId} task={task} canRead /> : undefined;
 
   // Una entrada directa no hereda la búsqueda, las personas ni las condiciones que quedaron en memoria: al volver, la
   // planilla muestra lo mismo que recorren ↑ ↓.
@@ -118,7 +128,7 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
 
   const formName = columnsQuery.data?.formName ?? cachedFormSummary(queryClient, formId, scope).name;
   const forbidden = reading.forbidden || workflowForbidden;
-  useBreadcrumbLeaf(forbidden ? undefined : formName);
+  useBreadcrumbLeaf(forbidden ? undefined : superseded ? t("forms:correction.previous") : formName);
 
   const goTo = useCallback((nextId: string) => {
     void navigate(recordFullHref(formId, nextId, location.search), { replace: true, state: directEntry ? undefined : recordLinkState() });
@@ -133,6 +143,22 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   if (forbidden) return null;
 
   const back = { to: taskId ? formApprovalQueuePath(formId) : recordsReturnHref(formId, location.search), label: t("forms:recordDetail.backToRecords") };
+
+  if (editing && detail) return <RecordCorrection key={detail.id} formId={formId} scope={writeScope} detail={detail} compact={phone}
+    onCancel={() => setEditingId(null)}
+    onChanged={() => { setEditingId(null); setChangedId(detail.id); reading.retry(); }}
+    onSaved={(result) => {
+      setEditingId(null);
+      setChangedId(null);
+      void navigate(recordFullHref(formId, result.recordId, currentView), { replace: true, state: recordLinkState(result.displayNumber) });
+    }}
+    shell={({ title, versionNumber, actions, content }) => {
+      const editedVersion = <span className="text-xs font-medium text-[var(--t2)]">
+        {t("forms:recordDetail.version", { n: format.formatInteger(versionNumber) })}
+      </span>;
+      return <Page title={title} titleAside={phone ? undefined : editedVersion} phoneTitleAside={editedVersion} backTo={back}
+        status={recordAnsweredLine(detail, t, format)} actions={actions}>{content}</Page>;
+    }} />;
 
   if (reading.notFound || isNotFoundError(columnsQuery.error)) {
     return (
@@ -154,8 +180,13 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
       {t("forms:recordDetail.version", { n: format.formatInteger(detail.versionNumber) })}
     </span>
     : null;
-  const answeredLine = detail ? recordAnsweredLine(detail, t, format) : null;
-  const chatHref = detail && detail.channel !== "web" ? recordConversationHref(detail.conversationId, detail.conversationInbox) : null;
+  const answeredLine = detail ? <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+    {recordAnsweredLine(detail, t, format)}<RecordRevisionStatus detail={detail} />
+  </span> : null;
+  const chatHref = detail && !superseded && detail.channel !== "web" ? recordConversationHref(detail.conversationId, detail.conversationInbox) : null;
+  const correctButton = detail?.canCorrect && !retired
+    ? <Button type="button" variant="outline" onClick={() => setEditingId(detail.id)}>{t("forms:correction.open")}</Button> : null;
+  const voidMenu = <RecordVoidMenu detail={detail} formId={formId} scope={writeScope} onVoided={() => void navigate(back.to, { replace: true })} />;
   const positionText = taskId ? approvalPosition(taskMatches ? approvals.position : undefined, format, t) : navigation
     ? t("forms:recordDetail.position", { position: format.formatInteger(navigation.position), total: format.formatInteger(navigation.total) })
     : null;
@@ -166,7 +197,7 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
     const value = detail.values[question.fieldId];
     return question.type === "Document" && value && "files" in value ? value.files : [];
   }) ?? [];
-  const download = detail && documentFiles.length > 0
+  const download = detail && !superseded && documentFiles.length > 0
     ? <RecordDownloadMenu key={detail.id} files={documentFiles}
         location={{ scopeKey, formId, recordId: detail.id, submittedAtUtc: detail.submittedAtUtc }} />
     : null;
@@ -175,7 +206,7 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
   const columnsError = detail && columnsQuery.data === undefined ? columnsQuery.error : null;
   const queueError = approvals.error ?? approvals.detail.error;
   const navigationError = taskId ? isNotFoundError(queueError) ? null : queueError : reading.navigationError;
-  const arrows = <>
+  const arrows = !superseded && <>
     {columnsError ? <RecordNavError error={columnsError} onRetry={() => { void columnsQuery.refetch(); }} />
       : navigationError ? <RecordNavError error={navigationError} onRetry={taskId ? () => {
         approvals.retry();
@@ -188,13 +219,15 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
 
   let body: ReactNode;
   if (detail) {
+    const notice = <RecordRevisionNotice detail={detail} formId={formId} scope={scope} currentSearch={currentView} changed={changedId === detail.id} />;
     body = phone ? <>
       <div className="flex flex-col gap-2.5 px-4 pt-3">
-        <WorkflowStatus approval={workflow?.approval} /><RecordForm detail={detail} formId={formId} scopeKey={scopeKey} />
+        {notice}{!retired && <WorkflowStatus approval={workflow?.approval} />}<RecordForm detail={detail} formId={formId} scopeKey={scopeKey} />
       </div>
       <div className="px-4 pt-5 pb-6"><RecordActivitySection key={detail.id} detail={detail} formId={formId} workflow={workflow} /></div>
     </> : <>
-      <WorkflowStatus approval={workflow?.approval} />
+      {notice}
+      {!retired && <WorkflowStatus approval={workflow?.approval} />}
       <RecordForm detail={detail} formId={formId} scopeKey={scopeKey} />
       <RecordActivitySection key={detail.id} detail={detail} formId={formId} workflow={workflow} />
     </>;
@@ -214,12 +247,14 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
             conversación, fijos mientras se lee. A 320 no entran en un renglón: «Abrir conversación» baja, entero y a la derecha,
             en vez de desplazar la pantalla de costado. */}
         <div className="sticky top-[calc(3.75rem+env(safe-area-inset-top))] z-10 border-b border-[var(--borde)] bg-[var(--superficie)]">
-          {answeredLine ? <p className="pr-4 pb-2.5 pl-13 text-[0.84375rem] text-[var(--t2)]">{answeredLine}</p> : null}
+          {answeredLine ? <div className="pr-4 pb-2.5 pl-13 text-[0.84375rem] text-[var(--t2)]">{answeredLine}</div> : null}
           <div className="flex min-h-14 flex-wrap items-center gap-2 px-4 py-2">
             {positionText ? <span className="mr-1 text-[0.875rem] whitespace-nowrap text-[var(--t2)] tabular-nums">{positionText}</span> : null}
             {arrows}
             {conversation}
             {download}
+            {correctButton}
+            {voidMenu}
           </div>
         </div>
         {body}
@@ -235,10 +270,12 @@ function RecordFullView({ me, formId }: { readonly me: ModuleContentProps["me"];
       backTo={back}
       actions={<>
         {decisions}
+        {correctButton}
         {conversation}
         {download}
         {positionText ? <span className="px-1 text-[0.8125rem] whitespace-nowrap text-[var(--t2)] tabular-nums">{positionText}</span> : null}
         <span className="flex items-center gap-1">{arrows}</span>
+        {voidMenu}
       </>}
     >
       {body}

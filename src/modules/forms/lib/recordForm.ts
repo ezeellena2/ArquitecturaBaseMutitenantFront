@@ -26,7 +26,11 @@ export interface EntryDecimal {
 
 export type EntryValue = string | boolean | FormEntryOption | readonly FormEntryOption[] | FormEntryLocation | EntryDecimal | null;
 export type EntryValues = Readonly<Record<string, EntryValue | undefined>>;
-export type EntryFiles = Readonly<Record<string, readonly File[]>>;
+export type EntryFiles<T = File> = Readonly<Record<string, readonly T[]>>;
+
+export function withRetainedEntryFiles<T extends { size: number }>(files: EntryFiles, retained: EntryFiles<T> = {}): EntryFiles<File | T> {
+  return { ...files, ...Object.fromEntries(Object.entries(retained).map(([fieldId, items]) => [fieldId, [...items, ...(files[fieldId] ?? [])]])) };
+}
 export type EntryQuestionErrors = Readonly<Record<string, string>>;
 
 export function selectedEntryOptions(value: EntryValue | undefined): readonly FormEntryOption[] {

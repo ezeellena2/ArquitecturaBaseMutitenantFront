@@ -137,7 +137,7 @@ describe("contrato HTTP de reglas, aprobación y corrección (E21 F1)", () => {
         expect(body.get("versionId")).toBe("v1");
         expect(body.get("version")).toBe("1");
         expect(body.get("reason")).toBe("Se midió de nuevo");
-        expect(body.getAll("keepFileIds")).toEqual([receipt.taskId, receipt.recordId]);
+        expect(body.getAll("keepFileIds[]")).toEqual([receipt.taskId, receipt.recordId]);
         expect(JSON.parse(String(body.get("answers")))).toEqual([{ fieldId: "field", value: "2" }]);
         return HttpResponse.json({ recordId: "r2", displayNumber: "VIS-000126", version: 2, calculations: [] });
       }),

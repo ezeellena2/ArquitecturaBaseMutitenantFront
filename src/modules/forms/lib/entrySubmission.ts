@@ -1,7 +1,7 @@
 import type { TFunction } from "i18next";
 import type { FormEntry, FormEntryQuestion } from "../api/types";
 import { entryProjection, entryRowValues, initialEntryRowDrafts, type EntryRowDrafts } from "./entryProjection";
-import { isEntryAnswered, selectedEntryOptions, type EntryFiles, type EntryValues } from "./recordForm";
+import { isEntryAnswered, selectedEntryOptions, withRetainedEntryFiles, type EntryFiles, type EntryValues } from "./recordForm";
 import { isFileQuestion } from "./values";
 
 export interface EntryDraft {
@@ -40,8 +40,11 @@ function answerIssue(question: FormEntryQuestion, values: EntryValues, invalid: 
   }
 }
 
-export function validateEntryDraft(entry: FormEntry, draft: EntryDraft, invalid: ReadonlySet<string>, t: TFunction) {
-  const projection = entryProjection(entry.questions, draft.values, draft.files, entryRowValues(draft.rows));
+export function validateEntryDraft(entry: Pick<FormEntry, "questions" | "maxFileBytes">, draft: EntryDraft, invalid: ReadonlySet<string>, t: TFunction,
+  retained?: EntryFiles<{ size: number }>,
+) {
+  const attachments = withRetainedEntryFiles(draft.files, retained);
+  const projection = entryProjection(entry.questions, draft.values, attachments, entryRowValues(draft.rows));
   const errors: Record<string, string> = {};
   for (const question of projection.shown) {
     const id = question.fieldId;
@@ -58,10 +61,10 @@ export function validateEntryDraft(entry: FormEntry, draft: EntryDraft, invalid:
         }
       });
     } else if (isFileQuestion(question.type)) {
-      const files = draft.files[id] ?? [];
+      const files = attachments[id] ?? [];
       const minimum = Math.max(question.required ? 1 : 0, question.minFiles ?? 0);
       if (files.length < minimum) errors[id] = t("forms:recordEntry.requiredAnswer");
-      else if (files.length > (question.maxFiles ?? 1) || files.some((file) => file.size > entry.maxFileBytes)) {
+      else if (files.length > (question.maxFiles ?? 1) || draft.files[id]?.some((file) => file.size > entry.maxFileBytes)) {
         errors[id] = t("forms:recordEntry.correctFiles");
       }
     } else if (question.type !== "Calculation") {

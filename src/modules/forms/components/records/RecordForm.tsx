@@ -9,12 +9,13 @@ import { FormatLoading } from "@/shared/ui/format/EmptyValue";
 import { loadingBlock } from "@/shared/ui/PageLoading";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/shared/ui/tooltip";
 import type { FormEntry, FormEntryQuestion, FormEntrySubmitted, FormRecordDetailResponse } from "../../api/types";
+import type { FormEntryOptionSource } from "../../api/entry";
 import { changeEntryValue } from "../../lib/entryDraft";
 import { entryProjection, entryRowValues, type EntryRowDrafts } from "../../lib/entryProjection";
 import { formatRecordValue, isFileQuestion } from "../../lib/values";
 import {
   buildEntryRecordZones, buildRecordZones, columnsForZoneWidth, packZoneRows, selectedEntryOptions,
-  type EntryFiles, type EntryQuestionErrors, type EntryValue, type EntryValues, type RecordFormZone, type RecordZoneColumns,
+  withRetainedEntryFiles, type EntryFiles, type EntryQuestionErrors, type EntryValue, type EntryValues, type RecordFormZone, type RecordZoneColumns,
 } from "../../lib/recordForm";
 import { EntryField } from "../entry/EntryField";
 import { EntryFiles as EntryFilesField } from "../entry/EntryFiles";
@@ -135,7 +136,7 @@ interface ReadRecordFormProps {
 }
 
 export interface EntryRecordFormProps {
-  readonly mode: "entry";
+  readonly mode: "entry" | "correction";
   readonly formId: string;
   readonly entry: Pick<FormEntry, "versionId" | "questions" | "titles"> & Partial<Pick<FormEntry, "maxFileBytes">>;
   readonly values: EntryValues;
@@ -147,6 +148,10 @@ export interface EntryRecordFormProps {
   readonly upload?: { readonly progress: number | null };
   readonly receipt?: FormEntrySubmitted["calculations"];
   readonly dependentOptions?: EntryDependentSummaries;
+  readonly optionSource?: FormEntryOptionSource;
+  readonly retained?: EntryFiles<{ id: string; name: string; size: number }>;
+  readonly onRemoveRetained?: (id: string) => void;
+  readonly before?: (question: FormEntryQuestion, value: EntryValue | undefined) => ReactNode;
   readonly onChange: (values: EntryValues) => void;
   readonly onFilesChange?: (files: EntryFiles) => void;
   readonly onRowsChange?: (rows: EntryRowDrafts) => void;
@@ -174,6 +179,7 @@ function ReadRecordForm({ detail, formId, scopeKey, compact = false }: ReadRecor
 }
 
 function EntryRecordForm({ formId, entry, values, files, rowDrafts, errors, compact = false, disabled, upload, receipt, dependentOptions,
+  optionSource, retained, onRemoveRetained, before,
   onChange, onFilesChange, onRowsChange, onValidityChange, renderSpecial }: EntryRecordFormProps) {
   const { t } = useTranslation("forms");
   const format = useFormat();
@@ -181,7 +187,8 @@ function EntryRecordForm({ formId, entry, values, files, rowDrafts, errors, comp
   const firstZoneTitle = t("forms:recordDetail.defaultZone");
   const filesZoneTitle = t("forms:recordDetail.filesZone");
   const rows = useMemo(() => entryRowValues(rowDrafts ?? {}), [rowDrafts]);
-  const projection = useMemo(() => entryProjection(entry.questions, values, files, rows), [entry.questions, values, files, rows]);
+  const attachments = useMemo(() => withRetainedEntryFiles(files ?? {}, retained), [files, retained]);
+  const projection = useMemo(() => entryProjection(entry.questions, values, attachments, rows), [entry.questions, values, attachments, rows]);
   const questions = useMemo(() => new Map(entry.questions.map((question) => [question.fieldId, question])), [entry.questions]);
   const zones = useMemo(() => buildEntryRecordZones(entry, projection.visible, projection.answeredFields, firstZoneTitle, filesZoneTitle),
     [entry, projection.visible, projection.answeredFields, firstZoneTitle, filesZoneTitle]);
@@ -205,8 +212,8 @@ function EntryRecordForm({ formId, entry, values, files, rowDrafts, errors, comp
       const errorRequest = fields.some(({ key, question }) => errorFor(key) || (question.type === "Rows" &&
         Object.keys(errors ?? {}).some((path) => path.replace(/^(?:answers|questions)\./, "").startsWith(`${key}.`))))
         ? errors : undefined;
-      const photos = fields.reduce((count, { question }) => count + (question.type === "Photo" ? files?.[question.fieldId]?.length ?? 0 : 0), 0);
-      const documents = fields.reduce((count, { question }) => count + (question.type === "Document" ? files?.[question.fieldId]?.length ?? 0 : 0), 0);
+      const photos = fields.reduce((count, { question }) => count + (question.type === "Photo" ? attachments[question.fieldId]?.length ?? 0 : 0), 0);
+      const documents = fields.reduce((count, { question }) => count + (question.type === "Document" ? attachments[question.fieldId]?.length ?? 0 : 0), 0);
       const fileSummary = [
         photos > 0 ? t("forms:records.files.photos", countOf(format, photos)) : null,
         documents > 0 ? t("forms:recordDetail.attachedFiles", countOf(format, documents)) : null,
@@ -218,7 +225,8 @@ function EntryRecordForm({ formId, entry, values, files, rowDrafts, errors, comp
             const selected = projection.values[key];
             const point = selected && typeof selected === "object" && "latitude" in selected ? selected : undefined;
             return receipt ? <ReadLocation label={question.label} point={point} />
-              : <EntryLocation question={question} value={point} error={error} disabled={disabled} onChange={(value) => change(key, value)} />;
+              : <><EntryLocation question={question} value={point} error={error} disabled={disabled} onChange={(value) => change(key, value)} />
+                {before?.(question, selected)}</>;
           }
           const source = question.dependsOnFieldId;
           const dependsOn = source ? {
@@ -241,26 +249,29 @@ function EntryRecordForm({ formId, entry, values, files, rowDrafts, errors, comp
             </ReadOnlyField>;
           }
           if (isFileQuestion(question.type) && (onFilesChange || receipt) && entry.maxFileBytes !== undefined) {
-            const otherFiles = projection.shown.flatMap((other) => other.fieldId === key ? [] : files?.[other.fieldId] ?? []);
+            const otherFiles = projection.shown.flatMap((other) => other.fieldId === key ? [] : attachments[other.fieldId] ?? []);
             return <EntryFilesField question={question} files={files?.[key] ?? []} otherFiles={otherFiles}
+              retained={retained?.[key]} onRemoveRetained={onRemoveRetained}
               maxFileBytes={entry.maxFileBytes} error={error} disabled={disabled} readOnly={!!receipt}
               onChange={(next) => onFilesChange?.({ ...files, [key]: next })} />;
           }
           const block = projection.blocks.get(key);
           if (block && (onRowsChange || receipt)) {
-            return <EntryRows question={question} formId={formId} versionId={entry.versionId} compact={compact || columns === 1}
+            return <EntryRows question={question} formId={formId} versionId={entry.versionId} optionSource={optionSource} compact={compact || columns === 1}
               fields={block.fields} items={block.items} draft={rowDrafts?.[key] ?? []} disabled={disabled} errors={errors} receipt={receipt}
               onChange={(next) => onRowsChange?.({ ...rowDrafts, [key]: next })} onValidityChange={onValidityChange} />;
           }
-          return renderSpecial?.(question, error, compact || columns === 1) ??
-            <EntryField question={question} formId={formId} versionId={entry.versionId} dependsOn={dependsOn}
+          return renderSpecial?.(question, error, compact || columns === 1) ?? <>
+            <EntryField question={question} formId={formId} versionId={entry.versionId} dependsOn={dependsOn} optionSource={optionSource}
               value={projection.values[key]} error={error} disabled={disabled}
-              onChange={(value) => change(key, value)} onValidityChange={(valid) => onValidityChange?.(key, valid)} />;
+              onChange={(value) => change(key, value)} onValidityChange={(valid) => onValidityChange?.(key, valid)} />
+            {before?.(question, projection.values[key])}
+          </>;
         }} />;
     })}
   </div>;
 }
 
 export function RecordForm(props: ReadRecordFormProps | EntryRecordFormProps) {
-  return props.mode === "entry" ? <EntryRecordForm key={props.entry.versionId} {...props} /> : <ReadRecordForm {...props} />;
+  return "detail" in props ? <ReadRecordForm {...props} /> : <EntryRecordForm key={props.entry.versionId} {...props} />;
 }

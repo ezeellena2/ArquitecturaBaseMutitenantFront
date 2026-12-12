@@ -30,7 +30,7 @@ import { FormDashboard } from "../components/records/FormDashboard";
 import { FormRecordsSheet } from "../components/records/FormRecordsSheet";
 import { RecordsFilterBar } from "../components/records/RecordsFilterBar";
 import { useFormRecordsData } from "../hooks/useFormRecordsData";
-import { FormRecordScopeContext } from "../hooks/formRecordScope";
+import { FormRecordScopeContext, FormRecordWriteScopeContext } from "../hooks/formRecordScope";
 import { rememberRecordReturn, useFormRecordViewState } from "../hooks/useFormRecordViewState";
 import { cachedFormSummary, createFormTabs, formTabPath, type FormTabKey } from "../lib/formTabs";
 import {
@@ -67,11 +67,12 @@ const noApprovalFilters = [] as const;
 function FormRecordsShell(props: FormRecordsShellProps) {
   const { id = "" } = useParams();
   const scope = canReadFormRecords(props.me) ? "all" : "own";
-  return <FormRecordScopeContext value={scope}>
+  const writeScope = props.me.effectivePermissions.organization.includes("formrecords.correct") ? "all" : "own";
+  return <FormRecordScopeContext value={scope}><FormRecordWriteScopeContext value={writeScope}>
     {props.activeTab === "records" && (canDecideFormApprovals(props.me) || (scope === "all" && canManageFormRules(props.me)))
       ? <WorkflowRecords key={`${id}:${scope}`} formId={id} {...props} />
       : <FormRecordsView key={`${id}:${scope}`} {...props} />}
-  </FormRecordScopeContext>;
+  </FormRecordWriteScopeContext></FormRecordScopeContext>;
 }
 
 function WorkflowRecords({ formId, ...props }: FormRecordsShellProps & { formId: string }) {

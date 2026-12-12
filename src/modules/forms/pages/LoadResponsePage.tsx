@@ -28,12 +28,11 @@ import type { FormEntry, FormEntrySubmitted } from "../api/types";
 import { EntryPanel } from "../components/entry/EntryPanel";
 import { EntrySent } from "../components/entry/EntrySent";
 import { RecordForm } from "../components/records/RecordForm";
-import { useEntryDependentOptions } from "../hooks/useEntryDependentOptions";
+import { applyEntryDependentDefaults, useEntryDependentOptions } from "../hooks/useEntryDependentOptions";
 import { useFormEntryUpload } from "../hooks/useFormEntryUpload";
 import { entryProjection, entryRowValues, serializeEntry } from "../lib/entryProjection";
 import { emptyEntryDraft, reconcileEntryDraft, validateEntryDraft, type EntryDraft } from "../lib/entrySubmission";
 import { recordsReturnHref } from "../lib/recordFilters";
-import { selectedEntryOptions, type EntryValue } from "../lib/recordForm";
 import { canCreateFormRecords, formEntryPath, formsPath } from "../registration";
 import { FormRecordsPage } from "./FormRecordsPage";
 
@@ -193,16 +192,8 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
     if (!defaults.length) return;
     const draft = getValues();
     const current = entryProjection(entry.questions, draft.values, draft.files);
-    const additions: Record<string, EntryValue> = {};
-    for (const { question, sourceFieldId, dependsOn, single } of defaults) {
-      const { fieldId, type } = question;
-      // En este intervalo la persona pudo cambiar el origen, ocultar la pregunta o vaciarla de forma explícita.
-      if (current.visible.has(fieldId) && draft.values[fieldId] === undefined
-        && selectedEntryOptions(current.values[sourceFieldId])[0]?.id === dependsOn) {
-        additions[fieldId] = type === "MultiChoice" ? [single] : single;
-      }
-    }
-    if (Object.keys(additions).length) setValue("values", { ...draft.values, ...additions });
+    const next = applyEntryDependentDefaults(defaults, current, draft.values);
+    if (next !== draft.values) setValue("values", next);
   }, [defaults, entry.questions, getValues, setValue]);
 
   function update<K extends keyof EntryDraft>(field: K, value: FieldPathValue<EntryDraft, K>) {

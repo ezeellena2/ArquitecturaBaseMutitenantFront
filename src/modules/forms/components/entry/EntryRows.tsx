@@ -7,6 +7,7 @@ import { useFormat, type FormatState } from "@/shared/format/useFormat";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 import { IconButton } from "@/shared/ui/IconButton";
+import type { FormEntryOptionSource } from "../../api/entry";
 import type { FormEntryQuestion, FormEntrySubmitted } from "../../api/types";
 import { newEntryRow, type EntryRowDraft } from "../../lib/entryProjection";
 import { isEntryAnswered, selectedEntryOptions, type EntryQuestionErrors, type EntryValue, type EntryValues } from "../../lib/recordForm";
@@ -22,6 +23,7 @@ interface Props {
   readonly items: readonly { values: EntryValues; numbers: ReadonlyMap<string, string | null> }[];
   readonly formId: string;
   readonly versionId: string;
+  readonly optionSource?: FormEntryOptionSource;
   readonly compact: boolean;
   readonly disabled?: boolean;
   readonly receipt?: FormEntrySubmitted["calculations"];
@@ -56,7 +58,7 @@ function receiptCell(value: EntryValue | undefined, question: FormEntryQuestion,
 }
 
 /** Los IDs locales identifican el control que viaja con el ítem al cambiarlo de lugar. */
-export function EntryRows({ question, fields, draft, items, formId, versionId, compact, disabled, errors, receipt, onChange, onValidityChange }: Props) {
+export function EntryRows({ question, fields, draft, items, formId, versionId, optionSource, compact, disabled, errors, receipt, onChange, onValidityChange }: Props) {
   const { t } = useTranslation("forms");
   const format = useFormat();
   const labelId = useId();
@@ -152,7 +154,7 @@ export function EntryRows({ question, fields, draft, items, formId, versionId, c
         return <div key={field.fieldId} data-entry-cell={field.fieldId} className={cn("min-w-0", !compact && "[&_[data-slot=label]]:sr-only")}>
           <EntryField question={field} formId={formId} versionId={versionId} disabled={disabled}
             label={compact ? field.label : t("forms:recordEntry.rows.cell", { n, label: field.label })}
-            describedBy={describedBy} value={item?.values[field.fieldId]}
+            describedBy={describedBy} value={item?.values[field.fieldId]} optionSource={optionSource}
             onChange={(value) => change(position, field.fieldId, value)}
             onValidityChange={(valid) => onValidityChange?.(`${blockId}.${id}.${field.fieldId}`, valid)} />
         </div>;

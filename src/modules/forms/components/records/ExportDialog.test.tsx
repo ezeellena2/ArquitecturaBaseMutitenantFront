@@ -167,6 +167,31 @@ async function openExport(user: ReturnType<typeof mountForms>["user"]) {
 }
 
 describe("Exportar respuestas a Excel (E15 · F7)", () => {
+  it("solo incluye anuladas por elección y oculta la casilla cuando la planilla filtra un estado", async () => {
+    const calls = serveExport(() => excel("Respuestas.xlsx"));
+    const { user } = mountForms(exporter, pagePath);
+    const dialog = await openExport(user);
+    const include = within(dialog).getByRole("checkbox", { name: "Incluir las anuladas" });
+    expect(include).not.toBeChecked();
+    await user.click(include);
+    await user.click(within(dialog).getByRole("button", { name: "Exportar a Excel" }));
+    await waitFor(() => expect(calls[0]?.body.includeVoided).toBe(true));
+    await waitFor(() => expect(dialog).not.toBeInTheDocument());
+
+    await user.click(screen.getByRole("button", { name: "Filtros" }));
+    const filters = await screen.findByRole("dialog", { name: "Filtros" });
+    await user.click(within(filters).getByRole("tab", { name: "Estado de la respuesta" }));
+    await user.click(within(filters).getByRole("button", { name: "Estado Todos los estados" }));
+    await user.click(await screen.findByRole("option", { name: "Anulada" }));
+    await user.keyboard("{Escape}");
+    if (screen.queryByRole("dialog", { name: "Filtros" })) await user.keyboard("{Escape}");
+    const filtered = await openExport(user);
+    expect(within(filtered).queryByRole("checkbox", { name: "Incluir las anuladas" })).not.toBeInTheDocument();
+    await user.click(within(filtered).getByRole("button", { name: "Exportar a Excel" }));
+    await waitFor(() => expect(calls[1]?.body.filters?.state).toEqual(["Voided"]));
+    expect(calls[1]?.body.includeVoided).toBeUndefined();
+  });
+
   it("propone una fila por ítem, muestra el ámbito del filtro y conserva el diálogo ante TooManyRows", async () => {
     const block = "00000000-0000-4000-8000-000000000950";
     const status = "00000000-0000-4000-8000-000000000951";

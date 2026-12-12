@@ -21,6 +21,7 @@ export interface SidePanelProps {
   readonly headerActions?: ReactNode;
   /** El tooltip de la ✕ («Cerrar (Esc)»); su nombre es siempre «Cerrar». */
   readonly closeTooltip?: string;
+  readonly showCloseButton?: boolean;
   /** La línea gris debajo de la banda («La respondió Tomás Acosta por WhatsApp el 13/10/2026, 15:30»). */
   readonly subheader?: ReactNode;
   /** Las pestañas de lo que se lee («Respuesta» y «Actividad»); sin pestañas, el contenido va en `children`. */
@@ -44,7 +45,7 @@ export interface SidePanelProps {
  * tenía. Arriba, la banda arena con el título y las acciones; debajo, la línea gris, las pestañas y el pie. Solo en la
  * compu: en el teléfono lo que se lee va en su pantalla.
  */
-export function SidePanel({ open, onClose, label, title, headerActions, closeTooltip, subheader, tabs, footer, returnFocusTo, children }: SidePanelProps) {
+export function SidePanel({ open, onClose, label, title, headerActions, closeTooltip, showCloseButton = true, subheader, tabs, footer, returnFocusTo, children }: SidePanelProps) {
   const { t } = useTranslation();
   const panelRef = useRef<HTMLDivElement>(null);
   // La fila que se lee cambia con ↑ ↓ mientras el panel sigue abierto: al cerrar vale la última.
@@ -88,7 +89,7 @@ export function SidePanel({ open, onClose, label, title, headerActions, closeToo
       <header className="flex min-h-14 shrink-0 items-center gap-2 border-b border-[var(--borde-cab)] bg-[var(--cab)] pr-3 pl-5">
         <div className="min-w-0 flex-1 py-2 wrap-break-word">{title}</div>
         {headerActions}
-        <TooltipProvider>
+        {showCloseButton ? <TooltipProvider>
           <Tooltip>
             <TooltipTrigger asChild>
               <button type="button" aria-label={closeLabel} onClick={onClose}
@@ -98,7 +99,7 @@ export function SidePanel({ open, onClose, label, title, headerActions, closeToo
             </TooltipTrigger>
             <TooltipContent side="bottom">{closeTooltip ?? closeLabel}</TooltipContent>
           </Tooltip>
-        </TooltipProvider>
+        </TooltipProvider> : null}
       </header>
       {subheader ? <div className="shrink-0 px-5 pt-3 text-[0.84375rem] leading-[1.4] text-[var(--t2)] wrap-break-word">{subheader}</div> : null}
       {tabs ? (

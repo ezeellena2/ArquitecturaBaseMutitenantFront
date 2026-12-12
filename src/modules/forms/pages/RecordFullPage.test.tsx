@@ -6,6 +6,7 @@ import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
 import type {
   FormRecordColumnsResponse,
+  FormRecordCorrection,
   FormRecordDetailResponse,
   FormRecordNavigationRequest,
   FormRecordNavigationResponse,
@@ -135,11 +136,115 @@ function setupHandlers({ onSearch, onNavigation, nav = defaultNav, scope = "reco
 const fullPath = (recordId: string, search = "") => `/org/formularios/${formId}/respuestas/${recordId}/completa${search}`;
 const reader = formsMember(["forms.read", "formrecords.read"]);
 const searchboxName = "Buscar en textos largos";
+const editVersion: FormRecordCorrection = {
+  versionId: "version-5", versionNumber: 5, version: 7, name: "Visita a cliente",
+  submitLabel: "Enviar", maxFileBytes: 400_000,
+  questions: [
+    { fieldId: qClient, type: "ShortText", label: "Cliente", required: true },
+    { fieldId: qNotes, type: "Choice", label: "Proveedor", catalogId: "proveedores", required: false },
+    { fieldId: "photo", type: "Photo", label: "Foto de la visita", required: true, maxFiles: 2 },
+  ],
+  titles: [], answers: { [qClient]: { kind: "text", text: "Ferretería Rosales" } }, rows: [],
+  files: [{ id: "previous-file", name: "foto.jpg", fieldId: "photo", kind: "Image", mediaType: "image/jpeg", size: 86_000, hasThumbnail: true }],
+};
 
 beforeEach(() => {
   clearAllFormRecordStates();
   window.localStorage.clear();
   window.sessionStorage.clear();
+});
+
+it("lee la planilla común, corrige lo propio en la misma pantalla y conserva archivos por id", async () => {
+  setupHandlers();
+  const origin = `/api/organization/forms/${formId}`;
+  const base = `${origin}/own-records`;
+  const writes: { body: FormData; key: string | null }[] = [];
+  server.use(
+    http.get(`${origin}/records/${rec2}`, () => HttpResponse.json(detail({ canCorrect: true, version: 7 }))),
+    http.get(`${base}/${rec2}/correction`, () => HttpResponse.json(editVersion)),
+    http.get(`${base}/${rec2}/correction/questions/${qNotes}/options`, () => HttpResponse.json({
+      items: [{ id: "supplier", text: "Sur S.A." }], page: 1, pageSize: 50, totalCount: 1,
+    })),
+    http.post(`${base}/${rec2}/corrections`, async ({ request }) => {
+      writes.push({ body: await request.formData(), key: request.headers.get("Idempotency-Key") });
+      return HttpResponse.json({ recordId: rec3, version: 8, displayNumber: "VIS-000126", submittedAtUtc: detail().submittedAtUtc, calculations: [] });
+    }),
+    http.get(`${origin}/records/${rec3}`, () => HttpResponse.json(detail({ id: rec3, corrected: true,
+      correctedBy: { name: "Tomás Acosta", atUtc: "2026-12-11T14:35:00Z" }, version: 8 }))),
+  );
+  const { user, router } = mountForms(formsMember(["formrecords.read", "formrecords.create"], ["forms"]), fullPath(rec2));
+  await user.click(await screen.findByRole("button", { name: "Corregir" }));
+  expect(await screen.findByRole("heading", { name: "Corregir VIS-000126" })).toBeVisible();
+  expect(router.state.location.pathname).toBe(fullPath(rec2));
+  expect(screen.queryByRole("button", { name: "Respuesta siguiente" })).not.toBeInTheDocument();
+  expect(await screen.findByText(/Ya cargado · 8[46]/u)).toBeVisible();
+  await user.click(await screen.findByRole("button", { name: "Guardar corrección" }));
+  expect(await screen.findByText("Escribí el motivo.")).toBeVisible();
+  expect(writes).toHaveLength(0);
+  const client = screen.getByRole("textbox", { name: "Cliente" });
+  await user.clear(client);
+  await user.type(client, "Ferretería Sur");
+  expect(screen.getByText("Ferretería Rosales").parentElement).toHaveTextContent("Antes:");
+  await user.click(screen.getByRole("button", { name: /^Proveedor/u }));
+  await user.click(await screen.findByRole("option", { name: "Sur S.A." }));
+  await user.click(screen.getByRole("button", { name: "Cancelar" }));
+  await user.click(within(await screen.findByRole("dialog", { name: "¿Descartar la corrección?" })).getByRole("button", { name: "Seguir corrigiendo" }));
+  expect(client).toHaveValue("Ferretería Sur");
+  await user.type(screen.getByRole("textbox", { name: "Motivo de la corrección" }), "Nombre revisado");
+  await user.click(screen.getByRole("button", { name: "Guardar corrección" }));
+  await waitFor(() => expect(router.state.location.pathname).toBe(fullPath(rec3)));
+  expect(writes[0]?.key).toBeTruthy();
+  expect(writes[0]?.body.get("versionId")).toBe("version-5");
+  expect(writes[0]?.body.getAll("keepFileIds[]")).toEqual(["previous-file"]);
+  expect(writes[0]?.body.getAll("files")).toEqual([]);
+  expect(writes[0]?.body.get("reason")).toBe("Nombre revisado");
+  expect(await screen.findByText(/^La corrigió Tomás Acosta/u)).toBeVisible();
+});
+
+it("vuelve a leer después de un 409 y abre la versión que reemplazó la respuesta", async () => {
+  setupHandlers({ scope: "own-records" });
+  const base = `/api/organization/forms/${formId}/own-records`;
+  let changed = false;
+  server.use(
+    http.get(`${base}/${rec2}`, () => HttpResponse.json(detail({
+      canCorrect: !changed, version: 7, ...(changed ? { state: "Superseded", supersededBy: rec3 } : {}),
+    }))),
+    http.get(`${base}/${rec2}/correction`, () => HttpResponse.json(editVersion)),
+    http.post(`${base}/${rec2}/corrections`, () => {
+      changed = true;
+      return HttpResponse.json({ status: 409, code: "Concurrency.Conflict" }, { status: 409 });
+    }),
+    http.get(`${base}/${rec2}/history`, () => HttpResponse.json({ items: [{ id: rec3, superseded: false }] })),
+  );
+  const { user } = mountForms(formsMember(["formrecords.create"], ["forms"]), fullPath(rec2));
+  await user.click(await screen.findByRole("button", { name: "Corregir" }));
+  await user.type(await screen.findByRole("textbox", { name: "Motivo de la corrección" }), "Dato revisado");
+  await user.click(screen.getByRole("button", { name: "Guardar corrección" }));
+  expect(await screen.findByText("Esta respuesta ya no se puede corregir.")).toBeVisible();
+  expect(await screen.findByRole("link", { name: "Ver la actual" })).toHaveAttribute("href", fullPath(rec3));
+});
+
+it("anula con un motivo y mantiene la confirmación en el alcance de respuestas propias", async () => {
+  setupHandlers({ scope: "own-records" });
+  const base = `/api/organization/forms/${formId}/own-records`;
+  const writes: unknown[] = [];
+  server.use(
+    http.get(`${base}/${rec2}`, () => HttpResponse.json(detail({ canVoid: true, version: 4 }))),
+    http.post(`${base}/${rec2}/void`, async ({ request }) => {
+      writes.push(await request.json());
+      return HttpResponse.json({ version: 5 });
+    }),
+  );
+  const { user, router } = mountForms(formsMember(["formrecords.create"], ["forms"]), fullPath(rec2));
+  (await screen.findByRole("button", { name: "Más acciones" })).focus();
+  await user.keyboard("{Enter}");
+  await user.click(await screen.findByRole("menuitem", { name: "Anular" }));
+  const dialog = await screen.findByRole("dialog", { name: "¿Anular VIS-000126?" });
+  expect(within(dialog).getByRole("button", { name: "Cancelar" })).toHaveFocus();
+  await user.type(within(dialog).getByRole("textbox", { name: "Motivo" }), "Carga duplicada");
+  await user.click(within(dialog).getByRole("button", { name: "Anular respuesta" }));
+  await waitFor(() => expect(router.state.location.pathname).toBe(`/org/formularios/${formId}/respuestas`));
+  expect(writes).toEqual([{ version: 4, reason: "Carga duplicada" }]);
 });
 
 describe("La pantalla completa de una respuesta (E15 · F6 · KAN-362)", () => {

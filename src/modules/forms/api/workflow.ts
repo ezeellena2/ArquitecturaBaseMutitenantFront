@@ -146,7 +146,7 @@ export function sendFormCorrection(input: SendFormCorrectionInput, key: string, 
   const body = formEntryData(input);
   body.append("version", String(input.version));
   body.append("reason", input.reason);
-  for (const id of input.keepFileIds) body.append("keepFileIds", id);
+  for (const id of input.keepFileIds) body.append("keepFileIds[]", id);
   return api.postForm(`${formRecordPath(input.formId, input.recordId, input.scope)}/corrections`, body, {
     headers: { "Idempotency-Key": key }, signal, onUploadProgress,
   });

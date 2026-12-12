@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { NumberAmbiguousError } from "@/shared/format/parsers";
 import { useFormat } from "@/shared/format/useFormat";
 import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
-import { formEntryOptionPages } from "../../api/entry";
+import { formEntryOptionPages, formEntryOptionSource, type FormEntryOptionSource } from "../../api/entry";
 import type { FormEntryOption, FormEntryQuestion } from "../../api/types";
 import { selectedEntryOptions, type EntryDecimal, type EntryValue } from "../../lib/recordForm";
 import { FormField } from "@/shared/ui/FormField";
@@ -22,6 +22,7 @@ export interface EntryFieldProps {
   readonly disabled?: boolean;
   readonly formId?: string;
   readonly versionId?: string;
+  readonly optionSource?: FormEntryOptionSource;
   readonly dependsOn?: { readonly label: string; readonly selected?: string; readonly changed?: boolean;
     readonly missingData?: string; readonly total?: number };
   readonly onChange: (value: EntryValue | undefined) => void;
@@ -57,7 +58,7 @@ function EntryChoices({ props, choices, picker = {}, warning }: {
   </FormField>;
 }
 
-function CatalogEntryField({ props, formId, versionId }: { props: EntryFieldProps; formId: string; versionId: string }) {
+function CatalogEntryField({ props, source }: { props: EntryFieldProps; source: FormEntryOptionSource }) {
   const { t } = useTranslation("forms");
   const [open, setOpen] = useState(false);
   const { dependsOn, question } = props;
@@ -65,7 +66,7 @@ function CatalogEntryField({ props, formId, versionId }: { props: EntryFieldProp
   const waiting = dependsOn !== undefined && !dependsOn.selected;
   const reason = missing ? t("forms:recordEntry.missingData", { name: missing })
     : waiting ? t("forms:recordEntry.chooseFirst", { name: dependsOn.label }) : undefined;
-  const page = useResourceOptions(formEntryOptionPages(formId, versionId, question.fieldId, dependsOn?.selected),
+  const page = useResourceOptions(formEntryOptionPages(source, question.fieldId, dependsOn?.selected),
     open && !reason && !props.disabled);
   const warning = dependsOn?.changed ? t("forms:recordEntry.sourceChanged", { name: dependsOn.label }) : undefined;
   return <EntryChoices props={props} choices={page.items} warning={warning}
@@ -104,6 +105,7 @@ function NumberEntryField(props: EntryFieldProps) {
 export function EntryField(props: EntryFieldProps) {
   const { t } = useTranslation(["forms", "format"]);
   const { question, value, disabled, onChange, onValidityChange, formId, versionId, dependsOn } = props;
+  const source = props.optionSource ?? (formId && versionId ? formEntryOptionSource(formId, versionId) : undefined);
   const field = fieldProps(props);
   const textValue = typeof value === "string" ? value : "";
 
@@ -117,8 +119,8 @@ export function EntryField(props: EntryFieldProps) {
       </FormField>;
     case "Choice":
     case "MultiChoice":
-      return question.catalogId && formId && versionId
-        ? <CatalogEntryField key={dependsOn?.selected ?? ""} props={props} formId={formId} versionId={versionId} />
+      return question.catalogId && source
+        ? <CatalogEntryField key={dependsOn?.selected ?? ""} props={props} source={source} />
         : <EntryChoices props={props} choices={question.choices?.map(({ choiceId, label }) => ({ id: choiceId, text: label })) ?? []} />;
     case "Number":
       return <NumberEntryField {...props} />;

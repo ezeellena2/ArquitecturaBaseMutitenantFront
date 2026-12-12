@@ -3,7 +3,7 @@ import type { FormEntryAnswer, FormEntryQuestion } from "../api/types";
 import { conditionMatches, type ConditionAnswer } from "./conditions";
 import { entryValuesWithDefaults } from "./entryDraft";
 import { evaluateFormula, type FormulaData } from "./formula";
-import { isEntryAnswered, selectedEntryOptions, type EntryFiles, type EntryValue, type EntryValues } from "./recordForm";
+import { isEntryAnswered, selectedEntryOptions, withRetainedEntryFiles, type EntryFiles, type EntryValue, type EntryValues } from "./recordForm";
 import { isFileQuestion } from "./values";
 
 export type EntryRows = Readonly<Record<string, readonly EntryValues[]>>;
@@ -52,13 +52,13 @@ function itemAnswer(question: FormEntryQuestion, value: EntryValue | undefined):
   }
 }
 
-function conditionAnswer(question: FormEntryQuestion, values: EntryValues, files: EntryFiles): ConditionAnswer | undefined {
+function conditionAnswer(question: FormEntryQuestion, values: EntryValues, files: EntryFiles<unknown>): ConditionAnswer | undefined {
   if (isFileQuestion(question.type)) return files[question.fieldId]?.length ? "true" : undefined;
   const value = itemAnswer(question, values[question.fieldId]);
   return typeof value === "boolean" ? String(value) : value ?? undefined;
 }
 
-function visibleTopQuestions(questions: readonly FormEntryQuestion[], values: EntryValues, files: EntryFiles) {
+function visibleTopQuestions(questions: readonly FormEntryQuestion[], values: EntryValues, files: EntryFiles<unknown>) {
   const previous = new Map<string, FormEntryQuestion>();
   const visible = new Set<string>();
   for (const question of questions) {
@@ -86,7 +86,7 @@ function computeNumbers(questions: readonly FormEntryQuestion[], values: EntryVa
   return numbers;
 }
 
-export function entryProjection(questions: readonly FormEntryQuestion[], values: EntryValues, files: EntryFiles = {}, rows: EntryRows = {}) {
+export function entryProjection(questions: readonly FormEntryQuestion[], values: EntryValues, files: EntryFiles<unknown> = {}, rows: EntryRows = {}) {
   const top = questions.filter((question) => !question.rowsOf);
   const answered = entryValuesWithDefaults(top, values);
   const visible = visibleTopQuestions(top, answered, files);
@@ -118,8 +118,10 @@ export function entryProjection(questions: readonly FormEntryQuestion[], values:
 }
 
 /** El envío sale de la misma proyección que ve la persona, con opciones únicas incluidas y sin los cálculos del cliente. */
-export function serializeEntry(questions: readonly FormEntryQuestion[], values: EntryValues, files: EntryFiles = {}, rows: EntryRows = {}) {
-  const projection = entryProjection(questions, values, files, rows);
+export function serializeEntry(questions: readonly FormEntryQuestion[], values: EntryValues, files: EntryFiles = {}, rows: EntryRows = {},
+  retained?: EntryFiles<{ size: number }>,
+) {
+  const projection = entryProjection(questions, values, withRetainedEntryFiles(files, retained), rows);
   const answers: FormEntryAnswer[] = [];
   const visibleFiles: { fieldId: string; file: File }[] = [];
   for (const question of projection.shown) {

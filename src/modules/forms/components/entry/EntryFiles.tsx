@@ -26,29 +26,32 @@ type FileIssue = "format" | "size" | "count" | "totalCount" | "totalSize";
 interface EntryFilesProps {
   readonly question: FormEntryQuestion;
   readonly files: readonly File[];
-  readonly otherFiles: readonly File[];
+  readonly retained?: readonly { id: string; name: string; size: number }[];
+  readonly otherFiles: readonly { size: number }[];
   readonly maxFileBytes: number;
   readonly error?: string;
   readonly disabled?: boolean;
   readonly readOnly?: boolean;
   readonly onChange: (files: readonly File[]) => void;
+  readonly onRemoveRetained?: (id: string) => void;
 }
 
-function sumBytes(files: readonly File[]): number {
+function sumBytes(files: readonly { size: number }[]): number {
   return files.reduce((total, file) => total + file.size, 0);
 }
 
 function checkSelection(props: EntryFilesProps, incoming: readonly File[], types: readonly string[]): FileIssue | undefined {
   if (incoming.some((file) => !types.includes(file.type))) return "format";
   if (incoming.some((file) => file.size === 0 || file.size > props.maxFileBytes)) return "size";
-  if (props.files.length + incoming.length > (props.question.maxFiles ?? 1)) return "count";
-  if (props.otherFiles.length + props.files.length + incoming.length > maxResponseFiles) return "totalCount";
-  if (sumBytes(props.otherFiles) + sumBytes(props.files) + sumBytes(incoming) > maxAttachedBytes) return "totalSize";
+  const current = [...props.files, ...(props.retained ?? [])];
+  if (current.length + incoming.length > (props.question.maxFiles ?? 1)) return "count";
+  if (props.otherFiles.length + current.length + incoming.length > maxResponseFiles) return "totalCount";
+  if (sumBytes(props.otherFiles) + sumBytes(current) + sumBytes(incoming) > maxAttachedBytes) return "totalSize";
 }
 
 /** Selecciona archivos en memoria. La página y el panel los envían con el mismo useFormEntryUpload. */
 export function EntryFiles(props: EntryFilesProps) {
-  const { question, files, disabled, readOnly, onChange, maxFileBytes } = props;
+  const { question, files, retained = [], disabled, readOnly, onChange, onRemoveRetained, maxFileBytes } = props;
   const { t } = useTranslation(["forms", "common"]);
   const format = useFormat();
   const isPhone = useMediaQuery("(max-width: 767px)");
@@ -62,14 +65,15 @@ export function EntryFiles(props: EntryFilesProps) {
   const types = photo ? photoTypes : documentTypes;
   const cameraOnly = photo && question.photoSource === "CameraOnly";
   const maximum = question.maxFiles ?? 1;
-  const full = files.length >= maximum;
+  const fileCount = retained.length + files.length;
+  const full = fileCount >= maximum;
   const canAdd = !disabled && !full;
   const browse = !cameraOnly;
   const capture = photo && (isPhone || cameraOnly);
   const formats = t(photo ? "forms:recordEntry.files.photoFormats" : "forms:recordEntry.files.documentFormats");
   const count = t(photo ? "forms:records.files.photos" : "forms:recordDetail.attachedFiles", countOf(format, maximum));
   const limit = format.formatFileSize(maxFileBytes);
-  const countText = t("forms:recordEntry.files.count", { current: format.formatInteger(files.length), maximum: format.formatInteger(maximum) });
+  const countText = t("forms:recordEntry.files.count", { current: format.formatInteger(fileCount), maximum: format.formatInteger(maximum) });
   const sizeHelp = t("forms:recordEntry.files.help", { count, formats, limit });
   const fullReason = full && !format.isLoading ? t("forms:recordEntry.files.errors.count", { count }) : undefined;
   const help = [question.help, format.isLoading ? undefined : sizeHelp].filter(Boolean).join(" ");
@@ -103,7 +107,15 @@ export function EntryFiles(props: EntryFilesProps) {
     <FileSelection onDrop={drop} canDrop={browse && canAdd} dragging={dragging} onDragging={setDragging}>
       {!readOnly && capture && <input ref={cameraInput} type="file" accept={types.join(",")} capture="environment" hidden disabled={!canAdd} onChange={pick} />}
       {!readOnly && browse && <input ref={browseInput} type="file" accept={types.join(",")} multiple={maximum > 1} hidden disabled={!canAdd} onChange={pick} />}
-      {items.length > 0 && <ul className="flex flex-wrap items-start gap-2">
+      {fileCount > 0 && <ul className="flex flex-wrap items-start gap-2">
+        {retained.map((file) => <li key={file.id} className="flex max-w-full items-center gap-1 rounded-lg border border-[var(--borde)] px-1.5 py-1">
+          <FileText aria-hidden="true" className="size-5 shrink-0 text-[var(--t2)]" />
+          <span className="min-w-0 break-all px-1">
+            {file.name}<span className="block text-xs text-[var(--t2)]">{t("forms:correction.retainedFile", { size: format.formatFileSize(file.size) })}</span>
+          </span>
+          {!readOnly && <IconButton label={t("forms:recordEntry.files.remove", { name: file.name })} disabled={disabled}
+            onClick={() => { setLocalIssue(undefined); onRemoveRetained?.(file.id); }}><CloseIcon aria-hidden="true" /></IconButton>}
+        </li>)}
         {items.map(({ id, file }, index) => <li key={id} className="flex max-w-full items-center gap-1 rounded-lg border border-[var(--borde)] px-1.5">
           {photo ? <Button type="button" variant="link" aria-label={t("common:files.show", { name: file.name })}
             className="h-auto min-w-0 flex-wrap justify-start py-1.5"
@@ -120,7 +132,7 @@ export function EntryFiles(props: EntryFilesProps) {
           </IconButton>}
         </li>)}
       </ul>}
-      {!readOnly && files.length > 0 && !format.isLoading && <p aria-live="polite" className="text-sm text-[var(--t2)]">{countText}</p>}
+      {!readOnly && fileCount > 0 && !format.isLoading && <p aria-live="polite" className="text-sm text-[var(--t2)]">{countText}</p>}
       {!readOnly && (capture || isPhone ? <div className="flex flex-wrap gap-2">
         {capture && <Button type="button" disabled={!canAdd} disabledReason={fullReason} onClick={() => cameraInput.current?.click()}>
           {t("forms:recordEntry.files.camera")}
@@ -129,7 +141,7 @@ export function EntryFiles(props: EntryFilesProps) {
           onClick={() => browseInput.current?.click()}>
           {t(photo ? "forms:recordEntry.files.gallery" : "forms:recordEntry.files.select")}
         </Button>}
-      </div> : files.length === 0 ? <div className="flex min-h-14 flex-wrap items-center justify-center gap-2 rounded-lg border border-dashed border-[var(--borde)] p-2 text-sm text-[var(--t2)]">
+      </div> : fileCount === 0 ? <div className="flex min-h-14 flex-wrap items-center justify-center gap-2 rounded-lg border border-dashed border-[var(--borde)] p-2 text-sm text-[var(--t2)]">
         <UploadCloud className="size-4" aria-hidden="true" />
         {t(photo ? "forms:recordEntry.files.dropPhotos" : "forms:recordEntry.files.dropDocuments")}
         <Button type="button" variant="outline" size="sm" disabled={!canAdd} onClick={() => browseInput.current?.click()}>
