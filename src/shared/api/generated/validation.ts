@@ -395,6 +395,90 @@ export const validationConstraints = {
       "maxLength": 32
     }
   },
+  "ConversationAgentCase": {
+    "position": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "ConversationAgentInboxLimits": {
+    "maxReplyLength": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "repliesPerDay": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "formOffersPerDay": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "reofferDeclinedAfterDays": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "allowedActions": {
+      "maxItems": 6
+    }
+  },
+  "ConversationAgentKnowledge": {
+    "faq": {
+      "maxItems": 20
+    }
+  },
+  "ConversationAgentMaximums": {
+    "maxReplyLength": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "maxRepliesPerDay": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "maxFormOffersPerDay": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "ConversationAgentResponse": {
+    "cases": {
+      "maxItems": 51
+    }
+  },
+  "ConversationCaseAction": {
+    "buttons": {
+      "maxItems": 3
+    }
+  },
+  "ConversationKnowledgeDay": {
+    "slots": {
+      "maxItems": 4
+    }
+  },
+  "ConversationKnowledgeHours": {
+    "days": {
+      "maxItems": 7
+    },
+    "specialDates": {
+      "maxItems": 32
+    }
+  },
+  "ConversationKnowledgeSpecialDate": {
+    "slots": {
+      "maxItems": 4
+    }
+  },
+  "ConversationQuotaResponse": {
+    "used": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "limit": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "CopyFormHttpRequest": {
     "name": {
       "maxLength": 80
@@ -1350,6 +1434,11 @@ export const validationConstraints = {
       "maxLength": 300
     }
   },
+  "FormRecordAssistantOriginResponse": {
+    "proposed": {
+      "maxItems": 40
+    }
+  },
   "FormRecordChoiceResponse": {
     "fields": {
       "maxItems": 20
@@ -1667,6 +1756,62 @@ export const validationConstraints = {
   },
   "FormSectionTitleResponse": {
     "start": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormSuggestion": {
+    "conditions": {
+      "maxItems": 10
+    },
+    "mappings": {
+      "maxItems": 40
+    }
+  },
+  "FormSuggestionQuestionsResponse": {
+    "questions": {
+      "maxItems": 41
+    }
+  },
+  "FormSuggestionRevisionResponse": {
+    "revision": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormSuggestionSelectionResponse": {
+    "selectedQuestions": {
+      "maxItems": 41
+    }
+  },
+  "FormSuggestionsHttpRequest": {
+    "revision": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "suggestions": {
+      "maxItems": 20
+    }
+  },
+  "FormSuggestionSourceResponse": {
+    "questions": {
+      "maxItems": 41
+    }
+  },
+  "FormSuggestionsResponse": {
+    "revision": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "suggestions": {
+      "maxItems": 20
+    },
+    "selectedDestinations": {
+      "maxItems": 20
+    }
+  },
+  "FormSuggestionsUpdatedResponse": {
+    "revision": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }
@@ -2730,6 +2875,42 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "PagedResultOfFormSuggestionDestinationResponse": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfFormSuggestionRevisionResponse": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "PagedResultOfFormSummaryResponse": {
     "page": {
       "minimum": -2147483648,
@@ -3073,6 +3254,42 @@ export const validationConstraints = {
     }
   },
   "PagedResultOfstring": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfStructuredOfferFormOption": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfUnansweredTopicResponse": {
     "page": {
       "minimum": -2147483648,
       "maximum": 2147483647
@@ -3454,6 +3671,18 @@ export const validationConstraints = {
     "version": {
       "minimum": 0,
       "maximum": 4294967295
+    },
+    "maxReplyLength": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "maxRepliesPerDay": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "maxFormOffersPerDay": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "PlatformAuditListResponse": {
@@ -3768,6 +3997,11 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "SaveWhatsAppAgentHttpRequest": {
+    "cases": {
+      "maxItems": 51
+    }
+  },
   "SearchFormRecordsHttpRequest": {
     "page": {
       "minimum": 1,
@@ -3823,8 +4057,33 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "TestWhatsAppAgentHttpRequest": {
+    "messages": {
+      "maxItems": 5
+    }
+  },
   "TimeZoneReferenceHttpResponse": {
     "sortOrder": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "UnansweredTopicCountResponse": {
+    "topics": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "questions": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "UnansweredTopicResponse": {
+    "questions": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "people": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }
@@ -3907,6 +4166,9 @@ export const validationConstraints = {
     },
     "titles": {
       "maxItems": 50
+    },
+    "offerWhen": {
+      "maxLength": 500
     }
   },
   "UpdateFormPersonDataHttpRequest": {
@@ -3981,6 +4243,18 @@ export const validationConstraints = {
     "version": {
       "minimum": 0,
       "maximum": 4294967295
+    },
+    "maxReplyLength": {
+      "minimum": 100,
+      "maximum": 1000
+    },
+    "maxRepliesPerDay": {
+      "minimum": 1,
+      "maximum": 50
+    },
+    "maxFormOffersPerDay": {
+      "minimum": 1,
+      "maximum": 50
     }
   },
   "UpdatePlatformFeatureHttpRequest": {
@@ -4146,6 +4420,11 @@ export const validationConstraints = {
   "VerifySignupHttpRequest": {
     "email": {
       "maxLength": 254
+    }
+  },
+  "WhatsAppAssistantActionResponse": {
+    "used": {
+      "maxItems": 40
     }
   },
   "WhatsAppAudienceInput": {
@@ -4350,6 +4629,18 @@ export const validationConstraints = {
       "maximum": 2147483647
     },
     "updated": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "WhatsAppInboxAttentionResponse": {
+    "idleMinutes": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "WhatsAppNeedsPersonResponse": {
+    "limit": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }
@@ -4991,6 +5282,35 @@ export const schemaEnums = {
     "Open",
     "Closed"
   ],
+  "ConversationActionKind": [
+    "OfferForm",
+    "ExactReply",
+    "AnswerFromKnowledge",
+    "AskButtons",
+    "Handoff",
+    "Ignore"
+  ],
+  "ConversationBusinessDayState": [
+    "Unknown",
+    "Open",
+    "Closed",
+    "AllDay"
+  ],
+  "ConversationBusinessLocationKind": [
+    "Unknown",
+    "Physical",
+    "Area"
+  ],
+  "ConversationCaseAudience": [
+    "Customers",
+    "Internal",
+    "Both"
+  ],
+  "ConversationInputKind": [
+    "Any",
+    "Text",
+    "Audio"
+  ],
   "DayOfWeek": [
     "Sunday",
     "Monday",
@@ -5214,6 +5534,10 @@ export const schemaEnums = {
     "answer",
     null
   ],
+  "FormRecordChainRelation": [
+    "Previous",
+    "Next"
+  ],
   "FormRecordExportColumns": [
     "All",
     "Visible",
@@ -5269,6 +5593,16 @@ export const schemaEnums = {
     "Deactivated",
     null,
     "pendingApproval"
+  ],
+  "FormSuggestionDestinationState": [
+    "Available",
+    "Deactivated",
+    "AppOnly",
+    "Unavailable"
+  ],
+  "FormSuggestionMode": [
+    "Assistant",
+    "Always"
   ],
   "FormTemplateChangeKind": [
     "added",
@@ -5425,6 +5759,11 @@ export const schemaEnums = {
     "Company",
     null
   ],
+  "StructuredFormAudience": [
+    "Employees",
+    "Customers",
+    "Both"
+  ],
   "StructuredRecordFileKind": [
     "Image",
     "Document"
@@ -5459,11 +5798,25 @@ export const schemaEnums = {
     "authenticator",
     "recoveryCode"
   ],
+  "UnansweredTopicState": [
+    "Unreviewed",
+    "Open",
+    "Dismissed"
+  ],
   "UserStatus": [
     "Active",
     "Suspended",
     "PendingDeletion",
     "Deleted"
+  ],
+  "WhatsAppAttentionMode": [
+    "Assistant",
+    "Person"
+  ],
+  "WhatsAppAttentionReturnRule": [
+    "Idle",
+    "Resolved",
+    "Never"
   ],
   "WhatsAppAudienceKind": [
     "AllAccepting",
@@ -5532,6 +5885,7 @@ export const schemaEnums = {
     "Untaken",
     "Mine",
     "All",
+    "NeedsPerson",
     null
   ],
   "WhatsAppConversationLastFormState": [
@@ -5566,8 +5920,7 @@ export const schemaEnums = {
   ],
   "WhatsAppInbox": [
     "Customers",
-    "Internal",
-    null
+    "Internal"
   ],
   "WhatsAppMediaKind": [
     "Image",
