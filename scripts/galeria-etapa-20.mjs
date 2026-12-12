@@ -66,7 +66,7 @@ const total = { ...blank, fieldId: identity(7), type: "Calculation", label: "Tot
 const photo = { ...attachment, label: "Fotos del remito" };
 const windowEntry = { ...entry, name: formName, submitLabel: label, questions: [gate, amount, supplier, block, quantity, subtotal, total, photo, location] };
 const listEntry = { ...windowEntry, questions: [zone, { ...supplier, dependsOnFieldId: zone.fieldId, options: undefined }] };
-const pictureEntry = { ...windowEntry, questions: [{ ...photo, photoSource: "CameraOrGallery", maxFiles: 2 }] };
+const pictureEntry = { ...windowEntry, questions: [{ ...photo, photoSource: "CameraOrGallery", maxFiles: 3 }] };
 const receipt = { ...proposal, displayNumber: "PED-000048", calculations: [
   { fieldId: subtotal.fieldId, value: { kind: "number", number: "4" }, rowIndex: 0 },
   { fieldId: subtotal.fieldId, value: { kind: "number", number: "6" }, rowIndex: 1 },
@@ -201,9 +201,11 @@ const singleList = entryApp({ model: { ...listEntry, questions: [{ ...supplier, 
   readyTexts: ["Aceros Rosario"] });
 const photoDesktop = entryApp({ model: pictureEntry, readyTexts: [photo.label, "Elegir fotos"] });
 const photoPhone = entryApp({ model: pictureEntry, readyTexts: [photo.label, "Tomar foto", "Elegir de la galería"] });
-const photoBytes = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jh5kAAAAASUVORK5CYII=";
-const photos = ["remito-frente.png", "remito-dorso.png"].map((name) => ({
-  name, mimeType: "image/png", base64: photoBytes, byteLength: Buffer.byteLength(photoBytes, "base64"),
+const photos = [
+  { name: "remito-frente.png", base64: "iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAIAAAB7QOjdAAAAD0lEQVR4nGN4YKDwwEABAAnXAmHOtsFRAAAAAElFTkSuQmCC" },
+  { name: "remito-dorso.png", base64: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAACCAIAAAAW4yFwAAAAEElEQVR4nGNQSDjAoJBwAAAIyAKBGdbgRAAAAABJRU5ErkJggg==" },
+].map(({ name, base64 }) => ({
+  name, mimeType: "image/png", base64, byteLength: Buffer.byteLength(base64, "base64"),
 }));
 const addPhotos = (phone) => ({
   ...click(phone ? "Elegir de la galería" : "Elegir fotos"), type: "upload", files: photos,
