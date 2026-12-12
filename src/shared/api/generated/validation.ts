@@ -461,6 +461,14 @@ export const validationConstraints = {
       "maxLength": 40
     }
   },
+  "CreateFormTemplateCategoryHttpRequest": {
+    "name": {
+      "maxLength": 40
+    },
+    "reason": {
+      "maxLength": 500
+    }
+  },
   "CreateIntegrationCredentialHttpRequest": {
     "name": {
       "maxLength": 80
@@ -549,6 +557,11 @@ export const validationConstraints = {
     "sortOrder": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    }
+  },
+  "DeleteFormTemplateCategoryHttpRequest": {
+    "reason": {
+      "maxLength": 500
     }
   },
   "ExportFormRecordsHttpRequest": {
@@ -958,6 +971,20 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "FormDraftChoice": {
+    "label": {
+      "maxLength": 200
+    }
+  },
+  "FormDraftTitle": {
+    "text": {
+      "maxLength": 80
+    },
+    "start": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "FormDraftUpdatedResponse": {
     "questions": {
       "maxItems": 41
@@ -1061,6 +1088,46 @@ export const validationConstraints = {
       "maximum": 2147483647
     },
     "deactivated": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormLibraryCategoryResponse": {
+    "position": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormLibraryDetailResponse": {
+    "versionNumber": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "description": {
+      "maxLength": 300
+    },
+    "questions": {
+      "maxItems": 41
+    },
+    "titles": {
+      "maxItems": 40
+    },
+    "catalogs": {
+      "maxItems": 40
+    },
+    "rules": {
+      "maxItems": 20
+    }
+  },
+  "FormLibraryItemResponse": {
+    "description": {
+      "maxLength": 300
+    },
+    "questionCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "catalogCount": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }
@@ -1575,6 +1642,9 @@ export const validationConstraints = {
     },
     "questions": {
       "maxItems": 41
+    },
+    "suggestedRules": {
+      "maxItems": 20
     }
   },
   "FormRulesUpdateHttpRequest": {
@@ -1625,6 +1695,197 @@ export const validationConstraints = {
       "maximum": 2147483647
     },
     "pending": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormTemplateCatalog": {
+    "fields": {
+      "maxItems": 20
+    },
+    "items": {
+      "maxItems": 200
+    }
+  },
+  "FormTemplateCatalogField": {
+    "maxLength": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormTemplateCatalogItem": {
+    "code": {
+      "maxLength": 40
+    },
+    "text": {
+      "maxLength": 30
+    },
+    "detail": {
+      "maxLength": 300
+    }
+  },
+  "FormTemplateCatalogPresentation": {
+    "title": {
+      "maxItems": 24
+    },
+    "description": {
+      "maxItems": 24
+    }
+  },
+  "FormTemplateDetailResponse": {
+    "usedByCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormTemplateDraft": {
+    "name": {
+      "maxLength": 80
+    },
+    "description": {
+      "maxLength": 300
+    },
+    "suggestedPrefix": {
+      "maxLength": 12
+    },
+    "submitLabel": {
+      "maxLength": 80
+    },
+    "questions": {
+      "maxItems": 41
+    },
+    "titles": {
+      "maxItems": 40
+    },
+    "catalogs": {
+      "maxItems": 40
+    },
+    "rules": {
+      "maxItems": 20
+    },
+    "format": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormTemplateFilterCountsResponse": {
+    "all": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "draft": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "published": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "retired": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormTemplateListItemResponse": {
+    "usedByCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormTemplatePdfDesign": {
+    "sections": {
+      "maxItems": 40
+    },
+    "signatures": {
+      "maxItems": 3
+    }
+  },
+  "FormTemplatePublicationCheckResponse": {
+    "nextVersionNumber": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "issues": {
+      "maxItems": 200
+    },
+    "changes": {
+      "maxItems": 200
+    }
+  },
+  "FormTemplatePublishedResponse": {
+    "number": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormTemplatePublishResponse": {
+    "versionNumber": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormTemplateQuestion": {
+    "label": {
+      "maxLength": 200
+    },
+    "help": {
+      "maxLength": 500
+    },
+    "maxLength": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "decimals": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "minSelections": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "maxSelections": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "options": {
+      "maxItems": 50
+    },
+    "recipientFilters": {
+      "maxItems": 20
+    },
+    "minFiles": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "maxFiles": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "visibleIf": {
+      "maxItems": 10
+    }
+  },
+  "FormTemplateRule": {
+    "conditions": {
+      "maxItems": 10
+    },
+    "actions": {
+      "maxItems": 10
+    }
+  },
+  "FormTemplateRuleCondition": {
+    "values": {
+      "maxItems": 100
+    }
+  },
+  "FormTemplateUseResponse": {
+    "count": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormTemplateVersionResponse": {
+    "number": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }
@@ -1692,6 +1953,11 @@ export const validationConstraints = {
     "currency": {
       "minLength": 3,
       "maxLength": 3
+    }
+  },
+  "MoveFormTemplateCategoryHttpRequest": {
+    "reason": {
+      "maxLength": 500
     }
   },
   "NotificationItem": {
@@ -2176,6 +2442,42 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "PagedResultOfFormLibraryCategoryResponse": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfFormLibraryItemResponse": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "PagedResultOfFormOverviewResponse": {
     "page": {
       "minimum": -2147483648,
@@ -2446,6 +2748,24 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "PagedResultOfFormTemplateListItemResponse": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "PagedResultOfIntegrationCompanyOption": {
     "page": {
       "minimum": -2147483648,
@@ -2663,6 +2983,24 @@ export const validationConstraints = {
     }
   },
   "PagedResultOfPlatformAuditOrganizationResponse": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfPlatformFormTemplateCategoryResponse": {
     "page": {
       "minimum": -2147483648,
       "maximum": 2147483647
@@ -3132,6 +3470,16 @@ export const validationConstraints = {
       "maxItems": 8
     }
   },
+  "PlatformFormTemplateCategoryResponse": {
+    "position": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "templateCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "PlatformLegalDocumentGroupResponse": {
     "currentVersion": {
       "minimum": -2147483648,
@@ -3331,6 +3679,11 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "PublishFormTemplateHttpRequest": {
+    "reason": {
+      "maxLength": 500
+    }
+  },
   "RateLimitQuotaInput": {
     "permitLimit": {
       "minimum": 1,
@@ -3370,6 +3723,11 @@ export const validationConstraints = {
   "RequestRecoveryCodeHttpRequest": {
     "email": {
       "maxLength": 254
+    }
+  },
+  "RetireFormTemplateHttpRequest": {
+    "reason": {
+      "maxLength": 500
     }
   },
   "RoleFilterCountsResponse": {
@@ -3564,6 +3922,14 @@ export const validationConstraints = {
     "version": {
       "minimum": 0,
       "maximum": 4294967295
+    }
+  },
+  "UpdateFormTemplateCategoryHttpRequest": {
+    "name": {
+      "maxLength": 40
+    },
+    "reason": {
+      "maxLength": 500
     }
   },
   "UpdateIntegrationCredentialHttpRequest": {
@@ -4898,6 +5264,24 @@ export const schemaEnums = {
     "Deactivated",
     null,
     "pendingApproval"
+  ],
+  "FormTemplateChangeKind": [
+    "added",
+    "changed",
+    "removed"
+  ],
+  "FormTemplateChangeTarget": [
+    "question",
+    "catalog",
+    "rule"
+  ],
+  "FormTemplateFilterMode": [
+    "answer"
+  ],
+  "FormTemplateState": [
+    "Draft",
+    "Published",
+    "Retired"
   ],
   "FormWorkflowActivityKind": [
     "Action",
