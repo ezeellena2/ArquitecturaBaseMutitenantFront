@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { api, at320, click, galleryApp, galleryCase, scroll } from "../src/test/gallery.ts";
+import { api, at320, click, fill, galleryApp, galleryCase, scroll } from "../src/test/gallery.ts";
 import { consumerWithoutOrganizations } from "../src/test/mocks/currentUsers.ts";
 import { meOwner } from "./galeria-etapa-17.mjs";
 
@@ -94,27 +94,45 @@ const retirement = app("/org/formularios", [...listingCalls, get(`${form}/lifecy
   recordCount: 24, hasFiles: true, loadsInApp: true, hasWorkflow: true, pendingApprovals: 3 })],
   ["Se conserva", "Aprobaciones pendientes", "No se carga más"], [click(`Acciones de ${name}`), click("Dar de baja", "menuitem")], owner, '[role="dialog"]');
 
-const samples = JSON.parse(readFileSync(new URL("../../ArquitecturaBaseMutitenant/docs/contracts/examples/whatsapp-form-logic.json", import.meta.url), "utf8")).examples;
-const storedChat = samples.find((example) => example.name === "Tarjeta de organización con bloque, ítem vacío y monto").body;
+function sample(file, name) {
+  const { examples } = JSON.parse(readFileSync(new URL(`../../ArquitecturaBaseMutitenant/docs/contracts/examples/${file}.json`, import.meta.url), "utf8"));
+  const example = examples.find((item) => item.name === name);
+  if (!example) throw new Error(`Falta el ejemplo «${name}».`);
+  return example.body;
+}
+
+const editor = sample("forms", "Leer la definición con condiciones, cálculos y bloque");
+const email = { fieldId, label: "Correo", type: "Email", required: true };
+function editorApp(deactivated = false) {
+  const model = { ...editor, id, name, prefix: "VIS", whatsAppConnected: true, appOnly: false,
+    questions: [{ ...email, options: [] }], titles: [],
+    ...(deactivated ? { deactivated: { atUtc: now, byName: "Lucía Fernández" } } : {}) };
+  return app(route, [get(form, model), get(`${forms}/settings`, { maxFileMiB: 7, platformMaxFileMiB: 20, version: 1 }),
+    get(`${forms}/catalogs`, paged([])), get(`${forms}/catalogs/filter-counts`, { all: 0, active: 0 }), ...sheetCalls,
+    get(`${form}/lifecycle`, { openSends: 2, loadsInApp: true, recordCount: 24 })], [name, deactivated ? "Dado de baja" : "Correo"]);
+}
+const entry = { ...sample("forms", "Versión activa con bloque para cargar"), name, submitLabel: "Enviar", questions: [email], titles: [] };
+function entryApp(invalid = false) {
+  return app(`${route}/cargar`, [get(`${form}/entry`, entry)], ["Correo", invalid ? "Ingresá un correo válido." : "Enviar"],
+    invalid ? [fill("Correo", "lucia@"), click("Enviar")] : []);
+}
+
+const storedChat = sample("whatsapp-form-logic", "Tarjeta de organización con bloque, ítem vacío y monto");
 const conversation = { ...storedChat.conversation, contactName: "Tomás Acosta", windowOpenUntilUtc: "2026-10-17T12:00:00Z" };
 const customers = `${whatsApp}/customers/conversations`;
 const messagesApi = `${customers}/${conversation.id}`;
 const notice = { id: taskId, kind: "Text", direction: "Outbound", author: null, text: "Recibimos VIS-000126. Te avisamos cuando la aprueben.",
   mediaKind: null, status: "Read", failureReason: null, createdAtUtc: now, formNotice: { kind: "Rule", formName: name } };
-function chatApp(stalled = false) {
-  const message = stalled ? { ...notice, text: "Tu respuesta quedó frenada. Ya le avisamos a quien la administra.",
-    formNotice: { kind: "Stalled", formName: "Pedido de materiales" } } : notice;
+function chatApp(messages, readyTexts) {
   return app(`/org/whatsapp/chats/${conversation.id}`, [get(customers, { conversations: paged([conversation]), counts: { customers: 1, internal: 0, untaken: 0 } }),
-    get(messagesApi, { conversation, messages: paged([...storedChat.messages.items, message]) }), get(`${messagesApi}/forms`, { available: true, forms: paged([]) }),
-    get(`${whatsApp}/customers/inbox-teams`, paged([])), get(`${whatsApp}/internal/inbox-teams`, paged([]))],
-  [stalled ? "Regla frenada" : "Acción del formulario", "Automático"]);
+    get(messagesApi, { conversation, messages: paged(messages) }), get(`${messagesApi}/forms`, { available: true, forms: paged([]) }),
+    get(`${whatsApp}/customers/inbox-teams`, paged([])), get(`${whatsApp}/internal/inbox-teams`, paged([]))], readyTexts);
 }
-
+const ruleNoticeApp = chatApp([...storedChat.messages.items, notice], ["Acción del formulario", "Automático"]);
+const stalledNoticeApp = chatApp([...storedChat.messages.items, { ...notice, text: "Tu respuesta quedó frenada. Ya le avisamos a quien la administra.",
+  formNotice: { kind: "Stalled", formName: "Pedido de materiales" } }], ["Regla frenada", "Automático"]);
 const updatedCard = storedChat.messages.items.find((message) => message.form?.state === "Saved");
 const correctedCard = { ...updatedCard, form: { ...updatedCard.form, after: { kind: "Corrected", displayNumber: "VIS-000126" } } };
-const correctedChatApp = app(`/org/whatsapp/chats/${conversation.id}`, [get(customers, { conversations: paged([conversation]), counts: { customers: 1, internal: 0, untaken: 0 } }),
-  get(messagesApi, { conversation, messages: paged([correctedCard]) }), get(`${messagesApi}/forms`, { available: true, forms: paged([]) }),
-  get(`${whatsApp}/customers/inbox-teams`, paged([])), get(`${whatsApp}/internal/inbox-teams`, paged([]))], ["Después se corrigió"]);
 
 const publicNumber = "+5491155550100";
 function accountApp(mode, actions = []) {
@@ -148,11 +166,15 @@ export function buildGallery() {
   pair("correccion", "FRM-Respuesta-Anular", "M-FRM-Respuesta-Anular", "Anular", voidApp);
   cases.push(at320(cases.find((item) => item.board === "M-FRM-Respuesta-Corregir")));
   add("baja", "FRM-Dar-De-Baja-21", "Con envíos abiertos", retirement);
+  add("baja", "FRM-Editor-Baja-21", "De baja", editorApp(true));
+  add("correo", "FRM-Editor-21", "El tipo «Correo»", editorApp());
+  pair("correo", "FRM-Cargar-Respuesta-21", "M-FRM-Cargar-Respuesta-21", "Nueva respuesta", entryApp());
+  pair("correo", "FRM-Cargar-Respuesta-21", "M-FRM-Cargar-Respuesta-21", "Un correo mal escrito", entryApp(true));
   pair("tablero", "FRM-Tablero-21", "M-FRM-Tablero-21", "Por día", dashboardApp);
   pair("propias", "FRM-Respuestas-Propias-21", "M-FRM-Respuestas-Propias-21", "Lo suyo", ownApp);
-  add("whatsapp", "WA-Chats-Respuesta-21", "Después se corrigió", correctedChatApp);
-  pair("whatsapp", "WA-Chats-Avisos", "M-WA-Conversacion-Avisos", "Al recibirla", chatApp(), "Al aprobarla");
-  pair("whatsapp", "WA-Chats-Avisos", "M-WA-Conversacion-Avisos", "Su regla se frenó", chatApp(true));
+  add("whatsapp", "WA-Chats-Respuesta-21", "Después se corrigió", chatApp([correctedCard], ["Después se corrigió"]));
+  pair("whatsapp", "WA-Chats-Avisos", "M-WA-Conversacion-Avisos", "Al recibirla", ruleNoticeApp, "Al aprobarla");
+  pair("whatsapp", "WA-Chats-Avisos", "M-WA-Conversacion-Avisos", "Su regla se frenó", stalledNoticeApp);
   for (const [state, mode] of [["Con el chat vinculado", "Linked"], ["Pasadas las 24 horas", "expired"], ["Sin vincular", "Unlinked"], ["Sin chat todavía", "NoChat"]]) {
     const fixture = accountApp(mode, [scroll("Chat de WhatsApp", "heading", "start")]);
     add("cuenta", "Cuenta-21", state, fixture, "chat");

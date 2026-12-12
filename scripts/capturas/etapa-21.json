@@ -6140,6 +6140,1471 @@
       }
     },
     {
+      "id": "frm-editor-baja-21-de-baja",
+      "group": "baja",
+      "board": "FRM-Editor-Baja-21",
+      "state": "De baja",
+      "stateKey": "estado",
+      "props": {
+        "estado": "De baja"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "De baja",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2F00000000-0000-4000-8000-000000002101",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T12:00:00Z",
+        "actions": [],
+        "readySelector": "main",
+        "readyTexts": [
+          "Visita a cliente",
+          "Dado de baja"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formrecords.correct",
+                  "formrules.manage",
+                  "formapprovals.decide"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formrecords.correct",
+                "formrules.manage",
+                "formapprovals.decide"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 0,
+              "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101",
+            "status": 200,
+            "body": {
+              "id": "00000000-0000-4000-8000-000000002101",
+              "name": "Visita a cliente",
+              "prefix": "VIS",
+              "prefixLocked": true,
+              "audience": "Employees",
+              "submitLabel": "Enviar",
+              "questions": [
+                {
+                  "fieldId": "00000000-0000-4000-8000-000000002103",
+                  "label": "Correo",
+                  "type": "Email",
+                  "required": true,
+                  "options": []
+                }
+              ],
+              "titles": [],
+              "activeVersion": {
+                "id": "00000000-0000-4000-8000-000000000081",
+                "number": 2,
+                "publishedAtUtc": "2026-11-27T12:00:00Z"
+              },
+              "publication": {
+                "id": "00000000-0000-4000-8000-000000000080",
+                "state": "Published",
+                "versionNumber": 2,
+                "flowName": "Pedido de materiales · v2 · 00000000",
+                "errorCode": null,
+                "issues": null,
+                "requestedBy": null
+              },
+              "canManage": true,
+              "canPublish": true,
+              "hasConnectedNumber": true,
+              "modifiedAtUtc": "2026-11-27T12:00:00Z",
+              "modifiedBy": null,
+              "version": 27,
+              "deactivated": {
+                "atUtc": "2026-10-16T12:00:00Z",
+                "byName": "Lucía Fernández"
+              },
+              "hasRecords": false,
+              "retirement": null,
+              "maxFileMiB": 7,
+              "whatsAppConnected": true,
+              "appOnly": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/settings",
+            "status": 200,
+            "body": {
+              "maxFileMiB": 7,
+              "platformMaxFileMiB": 20,
+              "version": 1
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/catalogs",
+            "status": 200,
+            "body": {
+              "items": [],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 0,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/catalogs/filter-counts",
+            "status": 200,
+            "body": {
+              "all": 0,
+              "active": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/records/columns",
+            "status": 200,
+            "body": {
+              "formName": "Visita a cliente",
+              "prefix": "VIS",
+              "columns": [],
+              "versions": [
+                3
+              ],
+              "searchLabels": [],
+              "activeVersionNumber": 3,
+              "approvals": true,
+              "unresolvedActionCount": 1
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/records/search",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002104",
+                  "displayNumber": "VIS-000130",
+                  "submittedAtUtc": "2026-10-16T12:00:00Z",
+                  "respondent": {
+                    "kind": "Member",
+                    "name": "Tomás Acosta"
+                  },
+                  "formName": "Visita a cliente",
+                  "versionNumber": 3,
+                  "version": 4,
+                  "channel": "web",
+                  "state": "PendingApproval",
+                  "canCorrect": true,
+                  "canVoid": true,
+                  "questions": [
+                    {
+                      "fieldId": "00000000-0000-4000-8000-000000002103",
+                      "type": "ShortText",
+                      "label": "Cliente"
+                    }
+                  ],
+                  "titles": [],
+                  "companies": [],
+                  "values": {
+                    "00000000-0000-4000-8000-000000002103": {
+                      "kind": "text",
+                      "text": "Ferretería Rosales"
+                    }
+                  }
+                }
+              ],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 1,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/records/facets",
+            "status": 200,
+            "body": {
+              "total": 1,
+              "dimensions": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/records/00000000-0000-4000-8000-000000002104",
+            "status": 200,
+            "body": {
+              "id": "00000000-0000-4000-8000-000000002104",
+              "displayNumber": "VIS-000130",
+              "submittedAtUtc": "2026-10-16T12:00:00Z",
+              "respondent": {
+                "kind": "Member",
+                "name": "Tomás Acosta"
+              },
+              "formName": "Visita a cliente",
+              "versionNumber": 3,
+              "version": 4,
+              "channel": "web",
+              "state": "PendingApproval",
+              "canCorrect": true,
+              "canVoid": true,
+              "questions": [
+                {
+                  "fieldId": "00000000-0000-4000-8000-000000002103",
+                  "type": "ShortText",
+                  "label": "Cliente"
+                }
+              ],
+              "titles": [],
+              "companies": [],
+              "values": {
+                "00000000-0000-4000-8000-000000002103": {
+                  "kind": "text",
+                  "text": "Ferretería Rosales"
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/records/00000000-0000-4000-8000-000000002104/workflow",
+            "status": 200,
+            "body": {
+              "ruleRevision": 3,
+              "approval": {
+                "taskId": "00000000-0000-4000-8000-000000002105",
+                "state": "Open",
+                "canDecide": true,
+                "requestedAtUtc": "2026-10-16T12:00:00Z",
+                "reasonRequired": true,
+                "roleName": "Supervisión"
+              },
+              "activity": []
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/records/00000000-0000-4000-8000-000000002104/navigation",
+            "status": 200,
+            "body": {
+              "previousId": null,
+              "nextId": null,
+              "position": 1,
+              "total": 1
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/lifecycle",
+            "status": 200,
+            "body": {
+              "openSends": 2,
+              "loadsInApp": true,
+              "recordCount": 24
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "frm-editor-21-el-tipo-correo",
+      "group": "correo",
+      "board": "FRM-Editor-21",
+      "state": "El tipo «Correo»",
+      "stateKey": "estado",
+      "props": {
+        "estado": "El tipo «Correo»"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "El tipo «Correo»",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2F00000000-0000-4000-8000-000000002101",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T12:00:00Z",
+        "actions": [],
+        "readySelector": "main",
+        "readyTexts": [
+          "Visita a cliente",
+          "Correo"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formrecords.correct",
+                  "formrules.manage",
+                  "formapprovals.decide"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formrecords.correct",
+                "formrules.manage",
+                "formapprovals.decide"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 0,
+              "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101",
+            "status": 200,
+            "body": {
+              "id": "00000000-0000-4000-8000-000000002101",
+              "name": "Visita a cliente",
+              "prefix": "VIS",
+              "prefixLocked": true,
+              "audience": "Employees",
+              "submitLabel": "Enviar",
+              "questions": [
+                {
+                  "fieldId": "00000000-0000-4000-8000-000000002103",
+                  "label": "Correo",
+                  "type": "Email",
+                  "required": true,
+                  "options": []
+                }
+              ],
+              "titles": [],
+              "activeVersion": {
+                "id": "00000000-0000-4000-8000-000000000081",
+                "number": 2,
+                "publishedAtUtc": "2026-11-27T12:00:00Z"
+              },
+              "publication": {
+                "id": "00000000-0000-4000-8000-000000000080",
+                "state": "Published",
+                "versionNumber": 2,
+                "flowName": "Pedido de materiales · v2 · 00000000",
+                "errorCode": null,
+                "issues": null,
+                "requestedBy": null
+              },
+              "canManage": true,
+              "canPublish": true,
+              "hasConnectedNumber": true,
+              "modifiedAtUtc": "2026-11-27T12:00:00Z",
+              "modifiedBy": null,
+              "version": 27,
+              "deactivated": null,
+              "hasRecords": false,
+              "retirement": null,
+              "maxFileMiB": 7,
+              "whatsAppConnected": true,
+              "appOnly": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/settings",
+            "status": 200,
+            "body": {
+              "maxFileMiB": 7,
+              "platformMaxFileMiB": 20,
+              "version": 1
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/catalogs",
+            "status": 200,
+            "body": {
+              "items": [],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 0,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/catalogs/filter-counts",
+            "status": 200,
+            "body": {
+              "all": 0,
+              "active": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/records/columns",
+            "status": 200,
+            "body": {
+              "formName": "Visita a cliente",
+              "prefix": "VIS",
+              "columns": [],
+              "versions": [
+                3
+              ],
+              "searchLabels": [],
+              "activeVersionNumber": 3,
+              "approvals": true,
+              "unresolvedActionCount": 1
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/records/search",
+            "status": 200,
+            "body": {
+              "items": [
+                {
+                  "id": "00000000-0000-4000-8000-000000002104",
+                  "displayNumber": "VIS-000130",
+                  "submittedAtUtc": "2026-10-16T12:00:00Z",
+                  "respondent": {
+                    "kind": "Member",
+                    "name": "Tomás Acosta"
+                  },
+                  "formName": "Visita a cliente",
+                  "versionNumber": 3,
+                  "version": 4,
+                  "channel": "web",
+                  "state": "PendingApproval",
+                  "canCorrect": true,
+                  "canVoid": true,
+                  "questions": [
+                    {
+                      "fieldId": "00000000-0000-4000-8000-000000002103",
+                      "type": "ShortText",
+                      "label": "Cliente"
+                    }
+                  ],
+                  "titles": [],
+                  "companies": [],
+                  "values": {
+                    "00000000-0000-4000-8000-000000002103": {
+                      "kind": "text",
+                      "text": "Ferretería Rosales"
+                    }
+                  }
+                }
+              ],
+              "page": 1,
+              "pageSize": 10,
+              "totalCount": 1,
+              "totalPages": 1,
+              "hasPrevious": false,
+              "hasNext": false
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/records/facets",
+            "status": 200,
+            "body": {
+              "total": 1,
+              "dimensions": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/records/00000000-0000-4000-8000-000000002104",
+            "status": 200,
+            "body": {
+              "id": "00000000-0000-4000-8000-000000002104",
+              "displayNumber": "VIS-000130",
+              "submittedAtUtc": "2026-10-16T12:00:00Z",
+              "respondent": {
+                "kind": "Member",
+                "name": "Tomás Acosta"
+              },
+              "formName": "Visita a cliente",
+              "versionNumber": 3,
+              "version": 4,
+              "channel": "web",
+              "state": "PendingApproval",
+              "canCorrect": true,
+              "canVoid": true,
+              "questions": [
+                {
+                  "fieldId": "00000000-0000-4000-8000-000000002103",
+                  "type": "ShortText",
+                  "label": "Cliente"
+                }
+              ],
+              "titles": [],
+              "companies": [],
+              "values": {
+                "00000000-0000-4000-8000-000000002103": {
+                  "kind": "text",
+                  "text": "Ferretería Rosales"
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/records/00000000-0000-4000-8000-000000002104/workflow",
+            "status": 200,
+            "body": {
+              "ruleRevision": 3,
+              "approval": {
+                "taskId": "00000000-0000-4000-8000-000000002105",
+                "state": "Open",
+                "canDecide": true,
+                "requestedAtUtc": "2026-10-16T12:00:00Z",
+                "reasonRequired": true,
+                "roleName": "Supervisión"
+              },
+              "activity": []
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/records/00000000-0000-4000-8000-000000002104/navigation",
+            "status": 200,
+            "body": {
+              "previousId": null,
+              "nextId": null,
+              "position": 1,
+              "total": 1
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/lifecycle",
+            "status": 200,
+            "body": {
+              "openSends": 2,
+              "loadsInApp": true,
+              "recordCount": 24
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "frm-cargar-respuesta-21-nueva-respuesta",
+      "group": "correo",
+      "board": "FRM-Cargar-Respuesta-21",
+      "state": "Nueva respuesta",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Nueva respuesta"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Nueva respuesta",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2F00000000-0000-4000-8000-000000002101%2Fcargar",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T12:00:00Z",
+        "actions": [],
+        "readySelector": "main",
+        "readyTexts": [
+          "Correo",
+          "Enviar"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formrecords.correct",
+                  "formrules.manage",
+                  "formapprovals.decide"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formrecords.correct",
+                "formrules.manage",
+                "formapprovals.decide"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 0,
+              "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/entry",
+            "status": 200,
+            "body": {
+              "versionId": "00000000-0000-4000-8000-000000000136",
+              "versionNumber": 1,
+              "name": "Visita a cliente",
+              "submitLabel": "Enviar",
+              "maxFileBytes": 7340032,
+              "questions": [
+                {
+                  "fieldId": "00000000-0000-4000-8000-000000002103",
+                  "label": "Correo",
+                  "type": "Email",
+                  "required": true
+                }
+              ],
+              "titles": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "m-frm-cargar-respuesta-21-nueva-respuesta",
+      "group": "correo",
+      "board": "M-FRM-Cargar-Respuesta-21",
+      "state": "Nueva respuesta",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Nueva respuesta"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "Nueva respuesta",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2F00000000-0000-4000-8000-000000002101%2Fcargar",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T12:00:00Z",
+        "actions": [],
+        "readySelector": "main",
+        "readyTexts": [
+          "Correo",
+          "Enviar"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formrecords.correct",
+                  "formrules.manage",
+                  "formapprovals.decide"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formrecords.correct",
+                "formrules.manage",
+                "formapprovals.decide"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 0,
+              "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/entry",
+            "status": 200,
+            "body": {
+              "versionId": "00000000-0000-4000-8000-000000000136",
+              "versionNumber": 1,
+              "name": "Visita a cliente",
+              "submitLabel": "Enviar",
+              "maxFileBytes": 7340032,
+              "questions": [
+                {
+                  "fieldId": "00000000-0000-4000-8000-000000002103",
+                  "label": "Correo",
+                  "type": "Email",
+                  "required": true
+                }
+              ],
+              "titles": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "frm-cargar-respuesta-21-un-correo-mal-escrito",
+      "group": "correo",
+      "board": "FRM-Cargar-Respuesta-21",
+      "state": "Un correo mal escrito",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Un correo mal escrito"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Un correo mal escrito",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2F00000000-0000-4000-8000-000000002101%2Fcargar",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T12:00:00Z",
+        "actions": [
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Correo",
+            "value": "lucia@",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Enviar",
+            "exact": true
+          }
+        ],
+        "readySelector": "main",
+        "readyTexts": [
+          "Correo",
+          "Ingresá un correo válido."
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formrecords.correct",
+                  "formrules.manage",
+                  "formapprovals.decide"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formrecords.correct",
+                "formrules.manage",
+                "formapprovals.decide"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 0,
+              "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/entry",
+            "status": 200,
+            "body": {
+              "versionId": "00000000-0000-4000-8000-000000000136",
+              "versionNumber": 1,
+              "name": "Visita a cliente",
+              "submitLabel": "Enviar",
+              "maxFileBytes": 7340032,
+              "questions": [
+                {
+                  "fieldId": "00000000-0000-4000-8000-000000002103",
+                  "label": "Correo",
+                  "type": "Email",
+                  "required": true
+                }
+              ],
+              "titles": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "m-frm-cargar-respuesta-21-un-correo-mal-escrito",
+      "group": "correo",
+      "board": "M-FRM-Cargar-Respuesta-21",
+      "state": "Un correo mal escrito",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Un correo mal escrito"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "Un correo mal escrito",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fformularios%2F00000000-0000-4000-8000-000000002101%2Fcargar",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-16T12:00:00Z",
+        "actions": [
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Correo",
+            "value": "lucia@",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Enviar",
+            "exact": true
+          }
+        ],
+        "readySelector": "main",
+        "readyTexts": [
+          "Correo",
+          "Ingresá un correo válido."
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage",
+                  "formcatalogs.read",
+                  "formcatalogs.manage",
+                  "forms.read",
+                  "forms.manage",
+                  "forms.publish",
+                  "formrecords.create",
+                  "formrecords.read",
+                  "formrecords.export",
+                  "formrecords.correct",
+                  "formrules.manage",
+                  "formapprovals.decide"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp",
+                "forms"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage",
+                "formcatalogs.read",
+                "formcatalogs.manage",
+                "forms.read",
+                "forms.manage",
+                "forms.publish",
+                "formrecords.create",
+                "formrecords.read",
+                "formrecords.export",
+                "formrecords.correct",
+                "formrules.manage",
+                "formapprovals.decide"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": [],
+              "moduleCapabilities": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 0,
+              "internal": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/entry",
+            "status": 200,
+            "body": {
+              "versionId": "00000000-0000-4000-8000-000000000136",
+              "versionNumber": 1,
+              "name": "Visita a cliente",
+              "submitLabel": "Enviar",
+              "maxFileBytes": 7340032,
+              "questions": [
+                {
+                  "fieldId": "00000000-0000-4000-8000-000000002103",
+                  "label": "Correo",
+                  "type": "Email",
+                  "required": true
+                }
+              ],
+              "titles": []
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "frm-tablero-21-por-dia",
       "group": "tablero",
       "board": "FRM-Tablero-21",
