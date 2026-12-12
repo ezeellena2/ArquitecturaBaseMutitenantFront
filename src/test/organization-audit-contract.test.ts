@@ -27,7 +27,7 @@ describe("contrato de auditoría de organización entre back y front", () => {
     expect(models).toContain("string? AffectedDisplayName, string WhereText");
     expect(reader).toContain("displayData[entry.Id].AffectedDisplayName");
     expect(reader).toContain("displayData[entry.Id].CompanyName");
-    expect(builder).toContain("AuditTexts.Summary(row.Action, row.EntityType, affected, Variant(row, changes))");
+    expect(builder).toContain("AuditTexts.Summary(row.Action, row.EntityType, affected, Variant(row, changes), moduleTexts)");
     expect(builder).toContain("row.CompanyName ?? AuditTexts.WholeOrganization()");
     // Tablero Auditoria-Org: «Roles en la empresa: Sin roles → Solo lectura»; el detalle llega por nombre, sin ids.
     expect(builder).toContain("AuditTexts.NoRoles()");

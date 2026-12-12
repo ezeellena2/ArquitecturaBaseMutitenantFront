@@ -246,6 +246,11 @@ const recordDetailSchema: z.ZodType<FormRecordDetailResponse> = z.strictObject({
   corrected: z.boolean().optional(),
   correctedBy: workflowActor.nullable().optional(),
   previousRevisionId: z.guid().nullable().optional(),
+  previousApproval: z.strictObject({
+    name: z.string().nullable().optional(),
+    atUtc: z.iso.datetime({ offset: true }),
+  }).nullable().optional(),
+  previousHasPdf: z.boolean().optional(),
   correctionReason: z.string().nullable().optional(),
   supersededBy: z.guid().nullable().optional(),
   voided: workflowActor.extend({ reason: z.string() }).nullable().optional(),
