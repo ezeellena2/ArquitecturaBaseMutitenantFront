@@ -34,6 +34,14 @@
     "contactName": "Contact name",
     "contactNameLabel": "name",
     "otherData": "Other data",
+    "header": "Header",
+    "headerHelp": "The app creates the sample PDF Meta asks for when reviewing the template.",
+    "headers": {
+      "None": "No header",
+      "Document": "Document (PDF)"
+    },
+    "preview": "Message preview",
+    "sampleFile": "VIS-000130.pdf",
     "variablesFull_one": "The template already has {{n}} data field, the most it can have.",
     "variablesFull_other": "The template already has {{n}} data fields, the most it can have.",
     "variableLabel": "Data {{number}}",

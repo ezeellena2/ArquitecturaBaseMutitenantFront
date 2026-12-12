@@ -20,11 +20,6 @@ export function broadcastDate(broadcast: WhatsAppBroadcastResponse): string | nu
   return broadcast.sentAtUtc ?? broadcast.scheduledAtUtc;
 }
 
-/** La vista previa del mensaje: cada `{{n}}` de la plantilla con lo que se escribió en su variable. */
-export function fillTemplate(body: string, values: readonly string[]): string {
-  return body.replace(/\{\{(\d+)\}\}/g, (placeholder, index: string) => values[Number(index) - 1]?.trim() || placeholder);
-}
-
 type PauseFormat = Pick<FormatState, "isLoading" | "formatPhone" | "formatDate">;
 
 function formatPauseMessage(pause: WhatsAppBroadcastPauseResponse, scope: "reason" | "disabled", format: PauseFormat, t: TFunction): string {

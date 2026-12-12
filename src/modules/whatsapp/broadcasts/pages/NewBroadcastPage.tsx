@@ -37,7 +37,7 @@ import { broadcastPath, broadcastsPath, duplicateSource } from "../columns";
 import { ConfirmBroadcastDialog } from "../components/ConfirmBroadcastDialog";
 import { EstimateLine, EstimateSummary, MessageBubble } from "../components/BroadcastPreview";
 import { broadcastErrorField } from "../errors";
-import { fillTemplate } from "../lib/broadcastText";
+import { fillTemplate } from "../../lib/templateText";
 
 const variableLimit = validationConstraints.CreateWhatsAppBroadcastHttpRequest.variables.items.maxLength;
 
@@ -237,7 +237,7 @@ function BroadcastEditor({ initial, initialTemplate }: { initial: BroadcastForm;
   </SectionFields>;
 
   const preview = template ? <div className="grid items-start gap-4 px-5 pt-4 pb-5 md:grid-cols-2 max-md:px-0 max-md:pt-0">
-    <MessageBubble text={fillTemplate(template.body, variables ?? [])} />
+    <MessageBubble text={fillTemplate(template.body, (number) => variables?.[number - 1])} />
     {!phone && estimateData ? <EstimateSummary estimate={estimateData} kind={kind} tag={tag} /> : null}
   </div> : null;
 

@@ -110,6 +110,51 @@ describe("Plantillas de la organización", () => {
     expect(screen.queryByText("Algo salió mal. Probá de nuevo en un rato.")).not.toBeInTheDocument();
   });
 
+  it("mantiene el documento al duplicar y cambia la clave de envío al cambiar el encabezado", async () => {
+    const body = "Aprobaron {{1}}. Te mandamos el comprobante.";
+    const document = template({
+      name: "Comprobante",
+      headerFormat: "Document",
+      body,
+      variables: [{ label: "respuesta", example: "VIS-000130" }],
+    });
+    const requests: { key: string | null; headerFormat?: string | null }[] = [];
+    server.use(
+      http.get("/api/organization/whatsapp/templates", () => HttpResponse.json({ templates: page([document]), approved: 1 })),
+      http.post("/api/organization/whatsapp/templates", async ({ request }) => {
+        const input = await request.json() as { headerFormat?: string | null };
+        requests.push({ ...input, key: request.headers.get("Idempotency-Key") });
+        return HttpResponse.json({ code: "WhatsApp.Number.MetaRejected", detail: "Meta no aceptó la plantilla." }, { status: 503 });
+      }),
+    );
+    const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/plantillas");
+    await openActions(user, "Comprobante");
+    await user.click(await screen.findByRole("menuitem", { name: "Duplicar" }));
+    const dialog = await screen.findByRole("dialog", { name: "Nueva plantilla" });
+    const heading = within(dialog).getByRole("button", { name: pickerName("Encabezado") });
+    expect(heading).toHaveTextContent("Documento (el PDF)");
+    const preview = within(dialog).getByRole("region", { name: "Así llega" });
+    const pdf = within(preview).getByText("VIS-000130.pdf");
+    const message = within(preview).getByText("Aprobaron VIS-000130. Te mandamos el comprobante.");
+    expect(pdf.compareDocumentPosition(message) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    const submit = within(dialog).getByRole("button", { name: "Mandar a Meta" });
+    await user.click(submit);
+    await within(dialog).findByText("Meta no aceptó la plantilla.");
+    await user.click(submit);
+    await waitFor(() => expect(requests).toHaveLength(2));
+    expect(requests[0]).toMatchObject({ headerFormat: "Document", key: expect.any(String) });
+    expect(requests[1]?.key).toBe(requests[0]?.key);
+
+    await user.click(heading);
+    await user.click(await screen.findByRole("option", { name: "Sin encabezado" }));
+    expect(preview).not.toHaveTextContent(".pdf");
+    await user.click(submit);
+    await waitFor(() => expect(requests).toHaveLength(3));
+    expect(requests[2]?.headerFormat).toBeUndefined();
+    expect(requests[2]?.key).not.toBe(requests[0]?.key);
+  });
+
   // 211: con los 10 datos que admite una plantilla, los dos botones que suman uno quedan apagados y dicen por qué.
   it("con el máximo de datos, «Nombre del contacto» y «Otro dato» se apagan con su motivo", async () => {
     const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/plantillas");

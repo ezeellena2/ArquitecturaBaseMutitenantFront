@@ -34,6 +34,14 @@
     "contactName": "Nombre del contacto",
     "contactNameLabel": "nombre",
     "otherData": "Otro dato",
+    "header": "Encabezado",
+    "headerHelp": "La app arma el PDF de ejemplo que Meta pide para revisar la plantilla.",
+    "headers": {
+      "None": "Sin encabezado",
+      "Document": "Documento (el PDF)"
+    },
+    "preview": "Así llega",
+    "sampleFile": "VIS-000130.pdf",
     "variablesFull_one": "La plantilla ya tiene {{n}} dato, el máximo.",
     "variablesFull_other": "La plantilla ya tiene {{n}} datos, el máximo.",
     "variableLabel": "Dato {{number}}",

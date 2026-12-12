@@ -1,12 +1,11 @@
 import type { WhatsAppTemplateVariableInput } from "../../api/types";
+import { templatePlaceholder } from "../../lib/templateText";
 
 /// Meta numera los datos de una plantilla en el texto: «Hola {{1}}, tu pedido {{2}} está listo». Cada número es una
 /// variable del pedido, en orden: `variables[0]` es la de `{{1}}`, con su nombre y un ejemplo para que Meta la revise.
-const placeholder = /\{\{\s*(\d+)\s*\}\}/g;
-
 /** Los números que aparecen en el texto, sin repetir y en orden. */
 export function placeholderNumbers(body: string): number[] {
-  return [...new Set([...body.matchAll(placeholder)].map((match) => Number(match[1])))].sort((left, right) => left - right);
+  return [...new Set([...body.matchAll(templatePlaceholder)].map((match) => Number(match[1])))].sort((left, right) => left - right);
 }
 
 /** El que sigue al más alto del texto: el de un dato nuevo. */
