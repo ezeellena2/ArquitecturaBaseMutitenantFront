@@ -54,6 +54,7 @@ function inbox(conversation: WhatsAppConversationRowResponse, messages?: WhatsAp
   const requested: string[] = [];
   server.use(
     http.get(`${org}/untaken`, () => HttpResponse.json({ customers: 2, internal: 0 })),
+    http.get(`${org}/unanswered-topics/filter-counts`, () => HttpResponse.json({ pending: { topics: 0, questions: 0 } })),
     http.get(`${org}/:inbox/inbox-teams`, ({ params }) => { requested.push(`${String(params.inbox)}/inbox-teams`); return HttpResponse.json(paged([{ id: "team-ventas", name: "Ventas" }])); }),
     http.get(`${org}/:inbox/conversations`, ({ params }) => { requested.push(String(params.inbox)); return HttpResponse.json(list([conversation])); }),
     http.get(`${org}/:inbox/conversations/:id`, () => HttpResponse.json(detail(conversation, messages))),
@@ -62,6 +63,26 @@ function inbox(conversation: WhatsAppConversationRowResponse, messages?: WhatsAp
 }
 
 describe("Chats de la organización", () => {
+  it("muestra quién atiende y habilita el compositor al tomar la atención manual", async () => {
+    let conversation = row({ attentionMode: "Assistant", assistantName: "Delta Soporte" });
+    inbox(conversation);
+    server.use(
+      http.get(`${org}/:inbox/conversations/:id`, () => HttpResponse.json(detail(conversation))),
+      http.post(`${org}/:inbox/conversations/:id/take`, () => {
+        conversation = { ...conversation, attentionMode: "Person", version: conversation.version + 1 };
+        return HttpResponse.json(conversation);
+      }),
+    );
+    const me = { ...whatsappOwner, features: [...new Set([...whatsappOwner.features, "assistant"])] };
+    const { user } = mountWhatsApp(me, "/org/whatsapp/chats/c-martina");
+    expect(await screen.findByText("Delta Soporte", { selector: "header span" })).toBeVisible();
+    expect(screen.queryByRole("textbox", { name: "Mensaje" })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Tomar atención manual" }));
+    expect(await screen.findByRole("textbox", { name: "Mensaje" })).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Tomar atención manual" })).not.toBeInTheDocument();
+  });
+
   it("cambia a Asistente, fija el modo y resuelve con la versión leída de la conversación", async () => {
     let conversation = row({ attentionMode: "Person", pinned: false, needsPerson: { atUtc: open, reason: "DailyReplyLimit", limit: 20 } });
     inbox(conversation);
@@ -89,7 +110,8 @@ describe("Chats de la organización", () => {
       ["Fijar el modo Asistente", "Fijada"],
       ["Marcar como resuelta", null],
     ] as const) {
-      await user.click(screen.getByRole("button", { name: "Acciones de Martina López" }));
+      screen.getByRole("button", { name: "Acciones de Martina López" }).focus();
+      await user.keyboard("{Enter}");
       await user.click(await screen.findByRole("menuitem", { name: label }));
       if (ready) expect(await screen.findByText(ready, { selector: "header span" })).toBeVisible();
     }

@@ -12,6 +12,8 @@
     "pinned": "Pinned",
     "needsPerson": "Needs a person",
     "takeManually": "Switch to manual mode",
+    "assistantAttending": "The assistant is handling this conversation.",
+    "takeOver": "Take over manually",
     "setAssistant": "Switch to Assistant mode",
     "pinPerson": "Pin manual mode",
     "pinAssistant": "Pin Assistant mode",

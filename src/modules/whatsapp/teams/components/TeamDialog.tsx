@@ -169,6 +169,8 @@ function TeamFormBody({ scope, team, assistantTenantId, proposed, onClose }: {
   });
   const organization = scope === "organization";
   const { errors, dirtyFields } = form.formState;
+  const isDirty = form.formState.isDirty || Boolean(loaded);
+  const isPending = Boolean(proposed && !loaded);
 
   // El nombre repetido va debajo del nombre (`errors.ts`); lo demás, como el 409 de otra persona, en la franja.
   function rejected(error: unknown) {
@@ -245,7 +247,7 @@ function TeamFormBody({ scope, team, assistantTenantId, proposed, onClose }: {
     </DialogBody>
     <DialogFooter>
       <Button type="button" variant="outline" onClick={close}>{t("common:actions.cancel")}</Button>
-      <Button type="submit" disabled={proposed ? !loaded : Boolean(team) && !form.formState.isDirty} pending={create.isPending || update.isPending}>
+      <Button type="submit" disabled={Boolean(team) && !isDirty || isPending} pending={create.isPending || update.isPending}>
         {t(team ? "whatsapp:teams.save" : "whatsapp:teams.create")}
       </Button>
     </DialogFooter>

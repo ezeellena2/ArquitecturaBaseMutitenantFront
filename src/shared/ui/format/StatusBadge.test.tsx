@@ -3,6 +3,9 @@ import { describe, expect, it, vi } from "vitest";
 import type { StatusTone, StatusTones } from "@/shared/format/statusTones";
 import { StatusBadge, StatusMark } from "./StatusBadge";
 
+// El arnés carga módulos compartidos antes de registrar los mocks de este archivo.
+vi.hoisted(() => vi.resetModules());
+
 vi.mock("@/shared/format/useFormat", () => ({
   useFormat: () => ({ isLoading: false, formatEnum: (name: string, value: string) => `${name} ${value}`, formatEmpty: () => "—" }),
 }));

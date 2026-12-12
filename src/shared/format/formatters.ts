@@ -366,12 +366,13 @@ export function createFormatters({ referenceData, culture, timeZone, now, transl
   }
   function formatEmpty(): string { return translate("format:empty"); }
   function formatText(value: string): string { return value; }
+  function formatList(values: readonly string[]): string { return new Intl.ListFormat(culture).format(values); }
 
   return {
     formatMonth, formatWeek, getMonthOptions, getAdjacentMonthYear, getCurrentMonth, getCurrentDate,
     formatDate, formatDateTime, formatTime, formatDateRange,
     formatInteger, formatDecimalText, formatDecimal, formatQuantity, formatPercent, formatMoney, formatMoneyDecimalText, formatTariff, formatTariffAmount, formatCompact,
     formatFileSize, formatDuration, formatPhone, formatTimeZone, formatTimeZoneOffset, formatCulture, formatTaxId,
-    formatEmail, formatEnum, formatBoolean, formatEmpty, formatText,
+    formatEmail, formatEnum, formatBoolean, formatEmpty, formatText, formatList,
   };
 }

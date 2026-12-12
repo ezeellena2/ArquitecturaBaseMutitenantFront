@@ -4,6 +4,9 @@ import { axe } from "vitest-axe";
 import { PhoneText } from "./PhoneText";
 
 const formatPhone = vi.hoisted(() => vi.fn(() => "011 15-2345-6789"));
+// El arnés carga módulos compartidos antes de registrar los mocks de este archivo.
+vi.hoisted(() => vi.resetModules());
+
 vi.mock("@/shared/format/useFormat", () => ({
   useFormat: () => ({ isLoading: false, formatPhone, formatEmpty: () => "—" }),
 }));

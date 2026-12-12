@@ -2,6 +2,9 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { MoneyText } from "./MoneyText";
 
+// El arnés carga módulos compartidos antes de registrar los mocks de este archivo.
+vi.hoisted(() => vi.resetModules());
+
 vi.mock("@/shared/format/useFormat", () => ({
   useFormat: () => ({ formatMoney: () => "$ 1.234,50", formatEmpty: () => "—" }),
 }));

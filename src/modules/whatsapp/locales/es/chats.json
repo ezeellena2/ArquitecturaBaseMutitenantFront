@@ -12,6 +12,8 @@
     "pinned": "Fijada",
     "needsPerson": "Necesita una persona",
     "takeManually": "Pasar a atención manual",
+    "assistantAttending": "El asistente atiende esta conversación.",
+    "takeOver": "Tomar atención manual",
     "setAssistant": "Pasar a modo Asistente",
     "pinPerson": "Fijar la atención manual",
     "pinAssistant": "Fijar el modo Asistente",

@@ -7,6 +7,7 @@ const form = "/api/organization/forms";
 const whatsapp = "/api/organization/whatsapp";
 const chat = `${whatsapp}/customers/conversations/{id}`;
 const agent = `${whatsapp}/assistant/agent`;
+const agentDetail = `${whatsapp}/assistant/agents/{id}`;
 const suggestions = `${form}/{id}/suggestions`;
 const version = z.strictObject({ version: z.number().int().nonnegative() });
 const revision = z.strictObject({ revision: z.number().int().nonnegative() });
@@ -38,6 +39,7 @@ const knowledge = z.strictObject({
 const agentWrite = version.extend({ profile: profile.nullish(), cases: z.array(agentCase).nullable(), limits: limitConfig,
   knowledge: knowledge.nullish(), knowledgeVersion: count.nullish() });
 const agentView = agentWrite.extend({
+  id, name: z.string(), isPrimary: z.boolean(), isActive: z.boolean(),
   cases: z.array(agentCase),
   conversationQuota: z.strictObject({ used: count, limit: count, resetsAtUtc: utc, timeZoneId: z.string(), monthlyExhausted: z.boolean() }).nullish(),
   maximums: z.strictObject({ maxReplyLength: count, maxRepliesPerDay: count, maxFormOffersPerDay: count }).nullish(),
@@ -107,10 +109,10 @@ describe("contrato publicado del asistente de WhatsApp y de Formularios", () => 
       checkExample(operation.responses["200"], response, `${method} ${route}`);
       if (request) checkExample(operation.requestBody, request, `${method} ${route} body`);
     };
-    check(agent, "get", agentView);
-    check(agent, "put", version.extend({ knowledgeVersion: count }), agentWrite);
+    check(agentDetail, "get", agentView);
+    check(agentDetail, "put", version.extend({ knowledgeVersion: count }), agentWrite);
     check(`${agent}/form-options`, "get", page(named.extend({ audience: z.enum(["Employees", "Customers", "Both"]) })));
-    check(`${agent}/test`, "post", agentTest, z.strictObject({ inbox: z.enum(["Customers", "Internal"]), messages: z.array(z.string()).min(1).max(5) }));
+    check(`${agentDetail}/test`, "post", agentTest, z.strictObject({ inbox: z.enum(["Customers", "Internal"]), messages: z.array(z.string()).min(1).max(5) }));
     check(`${whatsapp}/attention`, "get", attentionConfig);
     check(`${whatsapp}/attention`, "put", attentionConfig, attentionConfig);
     check(`${chat}/assistant-mode`, "post", version, pin);

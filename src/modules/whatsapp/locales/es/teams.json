@@ -57,6 +57,7 @@
   "deleting": "Borrando…",
   "assistant": {
     "label": "Asistente de este equipo",
+    "help": "Si dejás el equipo sin asignar, contesta el asistente principal.",
     "primary": "Contesta el principal",
     "disabled": "Está de baja. Para elegirlo, reactivalo en Asistentes.",
     "inactiveFallback": "Está de baja. Mientras tanto, contesta el principal.",

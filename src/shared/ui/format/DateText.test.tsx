@@ -2,6 +2,9 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { DateText } from "./DateText";
 
+// El arnés carga módulos compartidos antes de registrar los mocks de este archivo.
+vi.hoisted(() => vi.resetModules());
+
 vi.mock("@/shared/format/useFormat", () => ({
   useFormat: () => ({
     formatDate: () => "27/09/2026",

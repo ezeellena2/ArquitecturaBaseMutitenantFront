@@ -65,6 +65,7 @@ const unavailableFormatters: Formatters = {
   formatBoolean: emptyText,
   formatEmpty: emptyText,
   formatText: emptyText,
+  formatList: emptyText,
 };
 
 const loadingState: FormatState = {

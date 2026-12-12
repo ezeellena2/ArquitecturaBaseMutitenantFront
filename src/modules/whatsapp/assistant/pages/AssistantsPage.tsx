@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router";
 import { apiErrorMessage, toastActionError } from "@/shared/api/errorMessage";
 import { AssistantProposalMark, useAssistantProposal, useAssistantProposalConfirmation } from "@/shared/assistant-actions";
+import { useFormat } from "@/shared/format/useFormat";
 import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
 import type { ModuleContentProps } from "@/shared/modules/types";
 import { ListCard } from "@/shared/ui/app/ListRow";
@@ -38,7 +39,8 @@ const confirmRemoval = () => true;
 
 export function AssistantsPage({ me }: ModuleContentProps) {
   const tenantId = me.activeTenantId ?? null;
-  const { t, i18n } = useTranslation(["whatsapp", "common"]);
+  const { t } = useTranslation(["whatsapp", "common"]);
+  const { formatList } = useFormat();
   const client = useQueryClient();
   const navigate = useNavigate();
   const [params] = useSearchParams();
@@ -106,9 +108,8 @@ export function AssistantsPage({ me }: ModuleContentProps) {
   const stateMark = (item: WhatsAppAgentListItem) => <StatusDot tone={item.isActive ? "success" : "neutral"}
     label={t(item.isActive ? "whatsapp:agents.activeState" : "whatsapp:agents.inactiveState")} />;
   const primaryMark = (item: WhatsAppAgentListItem) => item.isPrimary ? t("whatsapp:agents.primaryYes") : <EmptyValue />;
-  const teamNames = new Intl.ListFormat(i18n.resolvedLanguage);
   const teamsLabel = (item: WhatsAppAgentListItem) => {
-    const list = teamNames.format(item.teams.map(({ name }) => name));
+    const list = formatList(item.teams.map(({ name }) => name));
     return list ? <>{list}{item.teamCount > item.teams.length ? <>{" +"}<NumberText value={item.teamCount - item.teams.length} /></> : null}</> : <EmptyValue />;
   };
   const columns: Column<WhatsAppAgentListItem>[] = [

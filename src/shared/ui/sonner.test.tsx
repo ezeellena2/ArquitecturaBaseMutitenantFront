@@ -10,6 +10,9 @@ const css = readFileSync(path.resolve(import.meta.dirname, "../../index.css"), "
 const phoneCss = css.slice(css.indexOf("/* En el teléfono, los avisos suben"), css.indexOf("@media (min-width: 768px)"));
 const desktopCss = css.slice(css.indexOf("@media (min-width: 768px)"));
 
+// El arnés carga módulos compartidos antes de registrar los mocks de este archivo.
+vi.hoisted(() => vi.resetModules());
+
 vi.mock("sonner", async (importOriginal) => {
   const actual = await importOriginal<typeof import("sonner")>();
   return {

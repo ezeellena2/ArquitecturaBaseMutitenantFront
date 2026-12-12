@@ -10,6 +10,9 @@ const formatDecimal = vi.hoisted(() => vi.fn(() => "12,50"));
 const formatPercent = vi.hoisted(() => vi.fn(() => "12,5%"));
 const formatEnum = vi.hoisted(() => vi.fn(() => "Activo"));
 
+// El arnés carga módulos compartidos antes de registrar los mocks de este archivo.
+vi.hoisted(() => vi.resetModules());
+
 vi.mock("@/shared/format/useFormat", () => ({
   useFormat: () => ({
     isLoading: false,

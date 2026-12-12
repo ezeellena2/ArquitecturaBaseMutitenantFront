@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Bot } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router";
@@ -251,6 +252,12 @@ export function ConversationView({ scope, id, links, back, phone }: {
   const attentionLabel = attentionMode
     ? attentionMode === "Assistant" ? row.assistantName ?? t("chats.attention.assistant") : t("chats.attention.person")
     : null;
+  const assistantAttending = attentionMode === "Assistant";
+  const attentionMark = attentionLabel && (assistantAttending
+    ? <span className="inline-flex max-w-full items-center gap-1 rounded-sm bg-[var(--marca-suave)] px-1.5 py-0.5 text-xs font-medium text-[var(--marca-tx)]">
+      <Bot aria-hidden="true" className="size-3.5 shrink-0" />
+      <span className="min-w-0 break-words">{attentionLabel}</span>
+    </span> : <span>{attentionLabel}</span>);
   const handoffNotice = needsPerson ? <ConversationAttentionNotice needsPerson={needsPerson} /> : null;
 
   const onSend = (text: string, done: () => void) => send.mutate({ text, done });
@@ -294,7 +301,14 @@ export function ConversationView({ scope, id, links, back, phone }: {
         conversationId={row.id} suggestion={suggestion} contactName={name}
         disabledReason={sendFormDisabledReason} onRefresh={refresh} />)}
     </div> : null;
-  const composer = <ChatComposer key={scopeId} state={state} phone={phone} sendPending={send.isPending} notePending={note.isPending}
+  const composer = assistantAttending && !readOnly
+    ? <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-[var(--borde)] bg-[var(--superficie)] px-3 py-2">
+      <span className="inline-flex min-w-0 flex-1 items-center gap-1.5 text-xs text-[var(--t2)]">
+        <Bot aria-hidden="true" className="size-4 shrink-0" />{t("chats.attention.assistantAttending")}
+      </span>
+      <Button type="button" size="sm" pending={take.isPending} onClick={() => take.mutate()}>{t("chats.attention.takeOver")}</Button>
+    </div>
+    : <ChatComposer key={scopeId} state={state} phone={phone} sendPending={send.isPending} notePending={note.isPending}
     sendFormAction={sendFormAction} attachmentDisabledReason={blockedSendReason}
     assistantDraft={attentionMode === "Person" ? data.assistantDraft : undefined}
     onAttach={(file, trigger) => setAttachment({ scopeId, file, trigger })}
@@ -317,7 +331,7 @@ export function ConversationView({ scope, id, links, back, phone }: {
     return <Page title={name} backTo={back} phoneBody="flush"
       phoneSubtitle={attentionLabel ? <span className="flex flex-wrap items-center gap-1.5">
         {subtitle ? <span className={untaken ? "text-[var(--alerta)]" : undefined}>{subtitle}</span> : null}
-        <span>{attentionLabel}</span>
+        {attentionMark}
         {row.pinned ? <span>{t("chats.attention.pinned")}</span> : null}
         {needsPerson ? <NeedsPersonLabel /> : null}
       </span> : untaken ? <span className="text-[var(--alerta)]">{subtitle}</span> : subtitle || undefined}
@@ -348,11 +362,11 @@ export function ConversationView({ scope, id, links, back, phone }: {
         {subtitle ? <span className="wrap-break-word text-[0.78125rem] text-[var(--t3)]">{subtitle}</span> : null}
       </div>
       <div className="flex shrink-0 items-center gap-2">
-        {attentionLabel ? <span className="text-xs text-[var(--t2)]">{attentionLabel}</span> : null}
+        {attentionMark ? <div className="text-xs text-[var(--t2)]">{attentionMark}</div> : null}
         {attentionLabel && row.pinned ? <span className="text-xs text-[var(--t2)]">{t("chats.attention.pinned")}</span> : null}
         {needsPerson ? <NeedsPersonLabel /> : null}
         {accountPath ? <Button asChild variant="outline" size="sm"><Link to={accountPath}>{t("chats.header.viewAccount")}</Link></Button> : null}
-        {readOnly ? null : untaken
+        {readOnly ? null : untaken && !assistantAttending
           ? <Button type="button" size="sm" pending={take.isPending} pendingLabel={t("chats.header.taking")} onClick={() => take.mutate()}>{t("chats.header.take")}</Button>
           : <TransferDropdown scope={scope} row={row} pending={transfer.isPending} onTransfer={onTransfer} />}
         <HeaderMenu name={row.contactName ? t("chats.header.actionsOf", { name }) : t("chats.header.chatActions")} pending={attentionPending}

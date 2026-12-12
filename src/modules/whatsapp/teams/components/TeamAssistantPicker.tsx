@@ -22,7 +22,7 @@ export function TeamAssistantPicker({ tenantId, value, assigned, onChange, error
   const selected = chosen ? mapOption(chosen)
     : assigned ? { value: assigned.id, label: assigned.name } : undefined;
   return <FormField label={label} error={error}
-    help={chosen && !chosen.isActive ? t("teams.assistant.inactiveFallback") : undefined}>
+    help={t(chosen && !chosen.isActive ? "teams.assistant.inactiveFallback" : "teams.assistant.help")}>
     <Picker value={value ?? principal} first={{ value: principal, label: t("teams.assistant.primary"), description: primary?.name }}
       remote={options.remote} options={options.items.filter(({ isPrimary }) => !isPrimary).map(mapOption)}
       selectedOptions={selected ? [selected] : undefined}
