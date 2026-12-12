@@ -185,8 +185,10 @@ export function AssistantActionCard({ proposal: summary }: { proposal: MessagePr
   const phone = useMediaQuery("(max-width: 767px)", { ignorePrint: true });
   const client = useQueryClient();
   const query = useAssistantProposalQuery(summary.id);
-  const adapter = useAssistantActionAdapter(summary.action, summary.version);
-  const contract = assistantActions.find((candidate) => assistantActionKey(candidate.id, candidate.version) === assistantActionKey(summary.action, summary.version));
+  const { action, version } = summary;
+  const adapter = useAssistantActionAdapter(action, version);
+  const contract = action == null || version == null ? undefined
+    : assistantActions.find((candidate) => assistantActionKey(candidate.id, candidate.version) === assistantActionKey(action, version));
 
   // El mensaje trae el estado nuevo (otra propuesta la reemplazó, otra pestaña la guardó): se vuelve a leer la propuesta.
   const seenState = useRef(summary.state);

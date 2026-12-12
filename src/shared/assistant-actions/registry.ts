@@ -54,6 +54,8 @@ export const AssistantActionRegistryProvider = AssistantActionRegistryContext.Pr
 
 export const useAssistantActionAdapters = () => useContext(AssistantActionRegistryContext);
 
-export function useAssistantActionAdapter(action: string, version: number): AssistantActionAdapter | undefined {
-  return findAssistantActionAdapter(useAssistantActionAdapters(), action, version);
+export function useAssistantActionAdapter(action: string | null | undefined, version: number | null | undefined): AssistantActionAdapter | undefined {
+  const adapters = useAssistantActionAdapters();
+  if (action == null || version == null) return undefined;
+  return findAssistantActionAdapter(adapters, action, version);
 }

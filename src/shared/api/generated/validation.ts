@@ -27,6 +27,15 @@ export const validationConstraints = {
       "maximum": 4294967295
     }
   },
+  "AssistantAudioRecordingResponse": {
+    "mediaTypes": {
+      "maxItems": 2
+    },
+    "maxBytes": {
+      "minimum": 1,
+      "maximum": 1000000
+    }
+  },
   "AssistantConversationSummaryResponse": {
     "version": {
       "minimum": 0,
@@ -677,6 +686,17 @@ export const validationConstraints = {
       "maxLength": 500
     }
   },
+  "FormAuthoringFormContent": {
+    "questions": {
+      "maxItems": 40
+    },
+    "titles": {
+      "maxItems": 40
+    },
+    "samples": {
+      "maxItems": 40
+    }
+  },
   "FormCalculation": {
     "tokens": {
       "maxItems": 16384
@@ -1051,6 +1071,70 @@ export const validationConstraints = {
       "maxItems": 50
     },
     "maxFileMiB": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormDocumentDetailResponse": {
+    "fields": {
+      "maxItems": 40
+    },
+    "candidateForms": {
+      "maxItems": 100
+    }
+  },
+  "FormDocumentFacetCountResponse": {
+    "count": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormDocumentFacetsResponse": {
+    "total": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "states": {
+      "maxItems": 6
+    }
+  },
+  "FormDocumentFiltersHttpRequest": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormDocumentRowResponse": {
+    "reasonLimit": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormDocumentSenderOptionsHttpRequest": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "search": {
+      "maxLength": 100
+    }
+  },
+  "FormDocumentSimilarTemplateResponse": {
+    "versionNumber": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormDocumentStateCountResponse": {
+    "count": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }
@@ -1431,6 +1515,61 @@ export const validationConstraints = {
     },
     "visibleIf": {
       "maxItems": 10
+    }
+  },
+  "FormReadingFieldHttpInput": {
+    "validations": {
+      "maxItems": 5
+    }
+  },
+  "FormReadingFieldResponse": {
+    "validations": {
+      "maxItems": 5
+    }
+  },
+  "FormReadingHttpInput": {
+    "fields": {
+      "maxItems": 40
+    },
+    "duplicateFieldIds": {
+      "maxItems": 40
+    }
+  },
+  "FormReadingPrecisionResponse": {
+    "read": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "confirmed": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "corrected": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "FormReadingResponse": {
+    "fields": {
+      "maxItems": 40
+    },
+    "duplicateFieldIds": {
+      "maxItems": 40
+    }
+  },
+  "FormReadingStatsResponse": {
+    "confirmedRun": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "precision": {
+      "maxItems": 40
+    }
+  },
+  "FormReadingTemplateResponse": {
+    "version": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "FormRecipientFilterHttpInput": {
@@ -2560,6 +2699,42 @@ export const validationConstraints = {
       "maximum": 2147483647
     }
   },
+  "PagedResultOfFormDocumentRowResponse": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfFormDocumentSenderOptionResponse": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "PagedResultOfFormEntryListItemResponse": {
     "page": {
       "minimum": -2147483648,
@@ -2723,6 +2898,24 @@ export const validationConstraints = {
     }
   },
   "PagedResultOfFormPersonDataValuesRow": {
+    "page": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pageSize": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "totalPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "PagedResultOfFormReadingExampleResponse": {
     "page": {
       "minimum": -2147483648,
       "maximum": 2147483647
@@ -4075,6 +4268,16 @@ export const validationConstraints = {
       "maxLength": 254
     }
   },
+  "StringSegment": {
+    "offset": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "length": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "SubmitAccountRecoveryHttpRequest": {
     "email": {
       "maxLength": 254
@@ -4934,7 +5137,15 @@ export const schemaEnumValues = {
       "image/png",
       "image/jpeg",
       "image/webp",
-      "application/pdf"
+      "application/pdf",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "text/csv"
+    ]
+  },
+  "AssistantProposalResponse": {
+    "kind": [
+      "action"
     ]
   },
   "AssistantStreamHttpResponseAssistantDeltaStreamHttpResponse": {
@@ -5214,6 +5425,11 @@ export const schemaEnums = {
     "Approved",
     "Rejected"
   ],
+  "AssistantAudioState": [
+    "Pending",
+    "Ready",
+    "Failed"
+  ],
   "AssistantBudgetStatus": [
     "WithinLimit",
     "NearLimit",
@@ -5259,7 +5475,10 @@ export const schemaEnums = {
     "OwnKey"
   ],
   "AssistantProposalKind": [
-    "action"
+    "action",
+    "form",
+    "catalog",
+    "catalogImport"
   ],
   "AssistantProposalState": [
     "new",
@@ -5391,7 +5610,8 @@ export const schemaEnums = {
   "ConversationInputKind": [
     "Any",
     "Text",
-    "Audio"
+    "Audio",
+    "Document"
   ],
   "DayOfWeek": [
     "Sunday",
@@ -5492,6 +5712,10 @@ export const schemaEnums = {
     "TitleTooLong",
     "DescriptionTooLong"
   ],
+  "FormCatalogProposalChannel": [
+    "home",
+    "whatsApp"
+  ],
   "FormCatalogSource": [
     "Manual",
     "Members",
@@ -5529,6 +5753,33 @@ export const schemaEnums = {
     "Week",
     "Month"
   ],
+  "FormDocumentDiscardReason": [
+    "Manual",
+    "Expired",
+    null
+  ],
+  "FormDocumentFieldState": [
+    "Read",
+    "Review",
+    "Unread",
+    "Invalid"
+  ],
+  "FormDocumentState": [
+    "Received",
+    "Proposed",
+    "Unclassified",
+    "Confirmed",
+    "AutoLoaded",
+    "Discarded"
+  ],
+  "FormDocumentUnreadReason": [
+    "Protected",
+    "DailyLimit",
+    "TooManyPages",
+    "RereadLimit",
+    "Unreadable",
+    null
+  ],
   "FormEmailRecipientKind": [
     "Submitter",
     "Role",
@@ -5539,6 +5790,13 @@ export const schemaEnums = {
   "FormExecutionLastRequestKind": [
     "Retry",
     "RetryRecipient"
+  ],
+  "FormFixedValidation": [
+    "CbuCvu",
+    "TaxId",
+    "BankFromAccount",
+    "Amount",
+    "Date"
   ],
   "FormOverviewStatusFilter": [
     "Active",
@@ -5613,8 +5871,7 @@ export const schemaEnums = {
   "FormRecipientFilterMode": [
     "fixed",
     "recipient",
-    "answer",
-    null
+    "answer"
   ],
   "FormRecordChainRelation": [
     "Previous",
@@ -5708,7 +5965,8 @@ export const schemaEnums = {
     "Action",
     "Decision",
     "Correction",
-    "Void"
+    "Void",
+    "DocumentPass"
   ],
   "FormWorkflowMoment": [
     "Received",
@@ -5978,6 +6236,11 @@ export const schemaEnums = {
     "Saved",
     "NotSaved",
     "Unrecognized"
+  ],
+  "WhatsAppDocumentAction": [
+    "Proposed",
+    "Asked",
+    null
   ],
   "WhatsAppFormNoticeKind": [
     "Rule",

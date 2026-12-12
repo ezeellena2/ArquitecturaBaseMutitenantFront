@@ -88,6 +88,7 @@
     "anyInput": "Any",
     "textInput": "Text",
     "audioInput": "Audio",
+    "documentInput": "Document",
     "action": "Action",
     "active": "Active",
     "actions": "Actions",

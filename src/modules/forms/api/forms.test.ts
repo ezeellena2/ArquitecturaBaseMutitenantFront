@@ -173,7 +173,7 @@ const formQuestionSchema = z.strictObject({
   recipientFilters: z.array(z.strictObject({
     fieldId: z.guid(),
     fieldName: z.string(),
-    mode: z.enum(["fixed", "recipient", "answer"]).nullable(),
+    mode: z.enum(["fixed", "recipient", "answer"]),
     sourceFieldId: z.guid().optional(),
     personDataId: z.guid().nullable().optional(),
     personDataName: z.string().nullable().optional(),
@@ -188,6 +188,28 @@ const formQuestionSchema = z.strictObject({
   rows: z.strictObject({ minRows: z.number().int().min(0).max(100), maxRows: z.number().int().min(1).max(100) }).optional(),
   rowsOf: z.guid().optional(),
 }) satisfies z.ZodType<FormQuestionResponse>;
+
+const formReadingSchema = z.strictObject({
+  recognition: z.string(),
+  writtenByAi: z.boolean(),
+  fields: z.array(z.strictObject({
+    fieldId: z.guid(),
+    data: z.string(),
+    validations: z.array(z.enum(["CbuCvu", "TaxId", "BankFromAccount", "Amount", "Date"])).max(5),
+    catalogMatch: z.strictObject({
+      catalogId: z.guid(),
+      catalogFieldId: z.guid().nullable().optional(),
+    }).nullable().optional(),
+  })),
+  duplicateFieldIds: z.array(z.guid()),
+  attachmentFieldId: z.guid().nullable().optional(),
+});
+
+const formReadingTemplateSchema = z.strictObject({
+  id: z.guid(),
+  version: z.number().int(),
+  name: z.string().nullable().optional(),
+});
 
 const formDetailSchema = z.strictObject({
   id: z.guid(),
@@ -221,6 +243,10 @@ const formDetailSchema = z.strictObject({
   whatsAppConnected: z.boolean().optional(),
   appOnly: z.boolean().optional(),
   offerWhen: z.string().nullable().optional(),
+  reading: formReadingSchema.nullable().optional(),
+  readingTemplate: formReadingTemplateSchema.nullable().optional(),
+  autoLoad: z.boolean().optional(),
+  autoLoadBlockedReason: z.string().nullable().optional(),
 }) satisfies z.ZodType<FormDetailResponse>;
 
 const publicationCheckSchema = z.strictObject({
@@ -283,6 +309,8 @@ const componentSchemas: ReadonlyArray<readonly [string, z.ZodObject]> = [
   ["FormOverviewResponse", formOverviewSchema],
   ["FormFilterCountsResponse", filterCountsSchema],
   ["FormDetailResponse", formDetailSchema],
+  ["FormReadingResponse", formReadingSchema],
+  ["FormReadingTemplateResponse", formReadingTemplateSchema],
   ["FormQuestionResponse", formQuestionSchema],
   ["FormPublicationIssueResponse", issueSchema],
   ["FormDeactivatedResponse", deactivatedSchema],

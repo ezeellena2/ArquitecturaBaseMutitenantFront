@@ -12,6 +12,7 @@ export const audienceLabels: Record<AgentCase["audience"], string> = {
 
 export const inputLabels: Record<AgentCase["input"], string> = {
   Any: "assistant.cases.anyInput", Text: "assistant.cases.textInput", Audio: "assistant.cases.audioInput",
+  Document: "assistant.cases.documentInput",
 };
 
 export const hourStateLabels: Record<AgentHoursDay["state"], string> = {

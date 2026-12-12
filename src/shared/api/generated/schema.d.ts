@@ -16956,6 +16956,863 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/organization/forms/assistant-proposals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Lecturas y propuestas del Asistente en la organización del token. */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /** @description UUID por operación. Reusar la misma key y cuerpo para reintentar; otra key representa otra operación. */
+                    "Idempotency-Key": string;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CreateFormFromAssistantHttpRequest"];
+                    "text/json": components["schemas"]["CreateFormFromAssistantHttpRequest"];
+                    "application/*+json": components["schemas"]["CreateFormFromAssistantHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormDetailResponse"];
+                    };
+                };
+                /** @description Bad Request; Forms.Proposal.NameInUse; Forms.Draft.CatalogUnavailable; Request.IdempotencyKeyRequired */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Proposal.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; Forms.Proposal.Replaced; Forms.Definition.PrefixTaken; Request.InProgress */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unprocessable Entity; Request.IdempotencyKeyReused */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/catalogs/assistant-proposals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Lecturas y propuestas del Asistente en la organización del token. */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /** @description UUID por operación. Reusar la misma key y cuerpo para reintentar; otra key representa otra operación. */
+                    "Idempotency-Key": string;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CreateFormFromAssistantHttpRequest"];
+                    "text/json": components["schemas"]["CreateFormFromAssistantHttpRequest"];
+                    "application/*+json": components["schemas"]["CreateFormFromAssistantHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormCatalogResponse"];
+                    };
+                };
+                /** @description Bad Request; Forms.Proposal.NameInUse; Request.IdempotencyKeyRequired */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Proposal.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; Forms.Proposal.Replaced; Request.InProgress */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unprocessable Entity; Request.IdempotencyKeyReused */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/catalogs/{id}/approval": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Lecturas y propuestas del Asistente en la organización del token. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ApproveProposedCatalogHttpRequest"];
+                    "text/json": components["schemas"]["ApproveProposedCatalogHttpRequest"];
+                    "application/*+json": components["schemas"]["ApproveProposedCatalogHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VersionResponse"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Catalog.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; Forms.Catalog.NotProposed; General.ConcurrencyConflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/catalogs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Catálogos de Formularios (E12). La organización sale del token; un catálogo ajeno o con forms apagada es 404. Detalle con los nombres de los roles y las empresas del filtro, la persona o el cliente de ejemplo, canManage, itemCounts y quién lo guardó por última vez. Desde la E13, fields (los campos en su orden, también los quitados, con valuesCount y, desde la E16, role: Data o Filter, ausente es Data), presentation y presentationIssues ({count, examples}, hasta tres). */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormCatalogResponse"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Catalog.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        /** @description Catálogos de Formularios (E12). La organización sale del token; un catálogo ajeno o con forms apagada es 404. Guarda todo junto con su versión (C3): items solo con lo nuevo o cambiado (con el delta de sus fields: ausente conserva y null limpia), moves, sort o deleteItems (hasta 500), que no se combinan entre sí. sort.column es Text, Code o el id de un campo activo guardado. fields es la lista entera de los campos activos si cambió, con id o localId y su role (Data o Filter, E16; sin él, Data); confirmedFieldRemovals, los campos con valores que se quitan; presentation, qué va en WhatsApp (E13). Un campo que usa un filtro no se quita ni cambia de papel, tipo o fuente (FieldInUse con filters en uses); una opción que nombra un filtro fijo o que tiene una persona en sus datos no se borra (ItemInUse con forms o people en uses), y un catálogo fuente de un dato activo de las personas no se da de baja (SourceInUse) (E16). Devuelve la versión y los mapas de ids de las opciones y de los campos nuevos. */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateFormCatalogHttpRequest"];
+                    "text/json": components["schemas"]["UpdateFormCatalogHttpRequest"];
+                    "application/*+json": components["schemas"]["UpdateFormCatalogHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormCatalogUpdatedResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed; Forms.Catalog.SampleRequired; Forms.Catalog.FiltersInvalid; Forms.Catalog.SampleMemberNotFound; Forms.Catalog.SampleContactNotFound; Forms.Catalog.DuplicateCode; Forms.Catalog.ValueRequired; Forms.Catalog.ValueInvalid; Forms.Catalog.ItemTextTooLong; Forms.Catalog.ItemDetailTooLong; Forms.Catalog.TooManyFields; Forms.Catalog.FieldKeyDuplicate; Forms.Catalog.FieldInvalid; Forms.Catalog.PresentationInvalid; Forms.Catalog.FieldRemovalNotConfirmed; Forms.Catalog.FieldTypeNotConvertible; Forms.Catalog.FieldValuesIncompatible; Forms.Catalog.FieldValuesMissing; Forms.Catalog.FieldValueInvalid; Forms.Catalog.FieldValueRequired; Forms.Catalog.FieldValueDuplicate */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Catalog.NotFound; Forms.Catalog.ItemNotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; General.ConcurrencyConflict; Forms.Catalog.WrongSource; Forms.Catalog.ItemInUse; Forms.Catalog.MoveOutOfRange; Forms.Catalog.Inactive; Forms.Catalog.TooManyItems; Forms.Catalog.SourceInUse; Forms.Catalog.FieldInUse */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Payload Too Large; Request.Invalid */
+                413: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        /** @description Lecturas y propuestas del Asistente en la organización del token. */
+        delete: {
+            parameters: {
+                query?: {
+                    version?: number;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Catalog.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; Forms.Catalog.NotProposed; General.ConcurrencyConflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/{id}/reading/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Lecturas y propuestas del Asistente en la organización del token. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormReadingStatsResponse"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/{id}/reading/examples": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Lecturas y propuestas del Asistente en la organización del token. */
+        get: {
+            parameters: {
+                query?: {
+                    Page?: number;
+                    PageSize?: 10 | 20 | 50 | 100;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PagedResultOfFormReadingExampleResponse"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Definition.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/organization/forms/catalogs": {
         parameters: {
             query?: never;
@@ -17243,193 +18100,6 @@ export interface paths {
             };
         };
         put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organization/forms/catalogs/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description Catálogos de Formularios (E12). La organización sale del token; un catálogo ajeno o con forms apagada es 404. Detalle con los nombres de los roles y las empresas del filtro, la persona o el cliente de ejemplo, canManage, itemCounts y quién lo guardó por última vez. Desde la E13, fields (los campos en su orden, también los quitados, con valuesCount y, desde la E16, role: Data o Filter, ausente es Data), presentation y presentationIssues ({count, examples}, hasta tres). */
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["FormCatalogResponse"];
-                    };
-                };
-                /** @description Unauthorized; Http.Unauthorized */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Found; Http.NotFound; Forms.Catalog.NotFound */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Security.RateLimit.Exceeded */
-                429: {
-                    headers: {
-                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
-                        "Retry-After"?: number;
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Internal Server Error; General.Unexpected */
-                500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-            };
-        };
-        /** @description Catálogos de Formularios (E12). La organización sale del token; un catálogo ajeno o con forms apagada es 404. Guarda todo junto con su versión (C3): items solo con lo nuevo o cambiado (con el delta de sus fields: ausente conserva y null limpia), moves, sort o deleteItems (hasta 500), que no se combinan entre sí. sort.column es Text, Code o el id de un campo activo guardado. fields es la lista entera de los campos activos si cambió, con id o localId y su role (Data o Filter, E16; sin él, Data); confirmedFieldRemovals, los campos con valores que se quitan; presentation, qué va en WhatsApp (E13). Un campo que usa un filtro no se quita ni cambia de papel, tipo o fuente (FieldInUse con filters en uses); una opción que nombra un filtro fijo o que tiene una persona en sus datos no se borra (ItemInUse con forms o people en uses), y un catálogo fuente de un dato activo de las personas no se da de baja (SourceInUse) (E16). Devuelve la versión y los mapas de ids de las opciones y de los campos nuevos. */
-        put: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["UpdateFormCatalogHttpRequest"];
-                    "text/json": components["schemas"]["UpdateFormCatalogHttpRequest"];
-                    "application/*+json": components["schemas"]["UpdateFormCatalogHttpRequest"];
-                };
-            };
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["FormCatalogUpdatedResponse"];
-                    };
-                };
-                /** @description Bad Request; Validation.Failed; Forms.Catalog.SampleRequired; Forms.Catalog.FiltersInvalid; Forms.Catalog.SampleMemberNotFound; Forms.Catalog.SampleContactNotFound; Forms.Catalog.DuplicateCode; Forms.Catalog.ValueRequired; Forms.Catalog.ValueInvalid; Forms.Catalog.ItemTextTooLong; Forms.Catalog.ItemDetailTooLong; Forms.Catalog.TooManyFields; Forms.Catalog.FieldKeyDuplicate; Forms.Catalog.FieldInvalid; Forms.Catalog.PresentationInvalid; Forms.Catalog.FieldRemovalNotConfirmed; Forms.Catalog.FieldTypeNotConvertible; Forms.Catalog.FieldValuesIncompatible; Forms.Catalog.FieldValuesMissing; Forms.Catalog.FieldValueInvalid; Forms.Catalog.FieldValueRequired; Forms.Catalog.FieldValueDuplicate */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Unauthorized; Http.Unauthorized */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Not Found; Http.NotFound; Forms.Catalog.NotFound; Forms.Catalog.ItemNotFound */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Conflict; General.ConcurrencyConflict; Forms.Catalog.WrongSource; Forms.Catalog.ItemInUse; Forms.Catalog.MoveOutOfRange; Forms.Catalog.Inactive; Forms.Catalog.TooManyItems; Forms.Catalog.SourceInUse; Forms.Catalog.FieldInUse */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Payload Too Large; Request.Invalid */
-                413: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Security.RateLimit.Exceeded */
-                429: {
-                    headers: {
-                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
-                        "Retry-After"?: number;
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-                /** @description Internal Server Error; General.Unexpected */
-                500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
-                    };
-                };
-            };
-        };
         post?: never;
         delete?: never;
         options?: never;
@@ -19498,6 +20168,1364 @@ export interface paths {
                 };
                 /** @description Internal Server Error; General.Unexpected */
                 500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/documents/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Documentos recibidos en la organización del token. Para revisar se comprueba el permiso de atender la bandeja del documento. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["FormDocumentFiltersHttpRequest"];
+                    "text/json": components["schemas"]["FormDocumentFiltersHttpRequest"];
+                    "application/*+json": components["schemas"]["FormDocumentFiltersHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PagedResultOfFormDocumentRowResponse"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/documents/facets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Documentos recibidos en la organización del token. Para revisar se comprueba el permiso de atender la bandeja del documento. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["FormDocumentFiltersHttpRequest"];
+                    "text/json": components["schemas"]["FormDocumentFiltersHttpRequest"];
+                    "application/*+json": components["schemas"]["FormDocumentFiltersHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormDocumentFacetsResponse"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/documents/options/senders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Documentos recibidos en la organización del token. Para revisar se comprueba el permiso de atender la bandeja del documento. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["FormDocumentSenderOptionsHttpRequest"];
+                    "text/json": components["schemas"]["FormDocumentSenderOptionsHttpRequest"];
+                    "application/*+json": components["schemas"]["FormDocumentSenderOptionsHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        "Cache-Control"?: "no-store";
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PagedResultOfFormDocumentSenderOptionResponse"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/documents/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Documentos recibidos en la organización del token. Para revisar se comprueba el permiso de atender la bandeja del documento. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        "Cache-Control"?: "no-store";
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormDocumentDetailResponse"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Document.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        /** @description Documentos recibidos en la organización del token. Para revisar se comprueba el permiso de atender la bandeja del documento. */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SaveFormDocumentHttpRequest"];
+                    "text/json": components["schemas"]["SaveFormDocumentHttpRequest"];
+                    "application/*+json": components["schemas"]["SaveFormDocumentHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VersionResponse"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired; Forms.Document.InboxForbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Document.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; General.ConcurrencyConflict; Forms.Document.AlreadyResolved */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/documents/{id}/content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Documentos recibidos en la organización del token. Para revisar se comprueba el permiso de atender la bandeja del documento. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        "Cache-Control"?: "no-store";
+                        "X-Content-Type-Options"?: "nosniff";
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/octet-stream": string;
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Document.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/documents/{id}/reading": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Documentos recibidos en la organización del token. Para revisar se comprueba el permiso de atender la bandeja del documento. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ReadFormDocumentHttpRequest"];
+                    "text/json": components["schemas"]["ReadFormDocumentHttpRequest"];
+                    "application/*+json": components["schemas"]["ReadFormDocumentHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VersionResponse"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired; Forms.Document.InboxForbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Document.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; General.ConcurrencyConflict; Forms.Document.AlreadyResolved; Forms.Document.BudgetExhausted */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/documents/{id}/discard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Documentos recibidos en la organización del token. Para revisar se comprueba el permiso de atender la bandeja del documento. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ChangeFormDocumentHttpRequest"];
+                    "text/json": components["schemas"]["ChangeFormDocumentHttpRequest"];
+                    "application/*+json": components["schemas"]["ChangeFormDocumentHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VersionResponse"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired; Forms.Document.InboxForbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Document.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; General.ConcurrencyConflict; Forms.Document.AlreadyResolved */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/documents/{id}/reopen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Documentos recibidos en la organización del token. Para revisar se comprueba el permiso de atender la bandeja del documento. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ChangeFormDocumentHttpRequest"];
+                    "text/json": components["schemas"]["ChangeFormDocumentHttpRequest"];
+                    "application/*+json": components["schemas"]["ChangeFormDocumentHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VersionResponse"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired; Forms.Document.InboxForbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Document.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; General.ConcurrencyConflict; Forms.Document.NotDiscarded */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/documents/{id}/record": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Documentos recibidos en la organización del token. Para revisar se comprueba el permiso de atender la bandeja del documento. */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /** @description UUID por operación. Reusar la misma key y cuerpo para reintentar; otra key representa otra operación. */
+                    "Idempotency-Key": string;
+                };
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            /** @description El transporte multipart admite 101 MiB; los archivos sumados admiten hasta 100 MiB. */
+            requestBody: {
+                content: {
+                    "multipart/form-data": {
+                        /** Format: int32 */
+                        version: number;
+                        /**
+                         * @description JSON serializado de respuestas visibles: valores, ubicación o bloque de ítems ([] para un ítem vacío). No incluye cálculos.
+                         * @example [{"fieldId":"10000000-0000-4000-8000-000000000001","value":"12.5"},{"fieldId":"10000000-0000-4000-8000-000000000002","rows":[[{"fieldId":"10000000-0000-4000-8000-000000000003","value":true}],[]]},{"fieldId":"10000000-0000-4000-8000-000000000004","value":{"latitude":-34.603722,"longitude":-58.381592,"accuracyMeters":15}}]
+                         */
+                        answers: string;
+                        /** @description Confirma cargar el documento vinculado a una respuesta repetida. */
+                        confirmRepeated?: boolean;
+                    } & {
+                        [key: string]: string[];
+                    };
+                    "application/json": {
+                        /** Format: int32 */
+                        version: number;
+                        /** @description Confirma cargar el documento vinculado a una respuesta repetida. */
+                        confirmRepeated?: boolean;
+                    };
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormDocumentRecordedResponse"];
+                    };
+                };
+                /** @description Bad Request; Forms.Document.ValidationFailed; Request.Invalid; Forms.Entry.UploadTimedOut; Forms.Entry.AnswersInvalid; Forms.Record.LocationInvalid; Users.Email.Invalid */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired; Forms.Document.InboxForbidden; Forms.Record.NotAllowed */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Document.NotFound; Forms.Record.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; General.ConcurrencyConflict; Forms.Document.AlreadyResolved; Forms.Document.Duplicate; Forms.Definition.NotPublished; Forms.Entry.Deactivated; Forms.Entry.NotForEmployees; Forms.Entry.VersionChanged; Forms.Record.ReplayConflict; Forms.Record.OptionWithdrawn; Forms.Offer.RecipientDataMissing */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Payload Too Large; Forms.Entry.TooLarge */
+                413: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unprocessable Entity */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Too Many Requests; Forms.Entry.UploadBusy; Forms.Entry.UploadQueueFull; Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/documents/{id}/form-proposal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Documentos recibidos en la organización del token. Para revisar se comprueba el permiso de atender la bandeja del documento. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormDocumentBuildProposalResponse"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Document.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; Forms.Document.BudgetExhausted */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/forms/documents/{id}/form-drafts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Documentos recibidos en la organización del token. Para revisar se comprueba el permiso de atender la bandeja del documento. */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /** @description UUID por operación. Reusar la misma key y cuerpo para reintentar; otra key representa otra operación. */
+                    "Idempotency-Key": string;
+                };
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CreateFormDocumentDraftHttpRequest"];
+                    "text/json": components["schemas"]["CreateFormDocumentDraftHttpRequest"];
+                    "application/*+json": components["schemas"]["CreateFormDocumentDraftHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FormDetailResponse"];
+                    };
+                };
+                /** @description Bad Request; Forms.Proposal.NameInUse; Request.IdempotencyKeyRequired */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Forms.Document.NotFound; Forms.Proposal.NotFound; Forms.Template.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; Forms.Proposal.Replaced; Forms.Definition.PrefixTaken; Request.InProgress */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unprocessable Entity; Request.IdempotencyKeyReused */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -30317,6 +32345,359 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/assistant/audio": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Asistente privado con consultas fijas, turnos durables por SSE, archivos privados y exportación. Identidad, acceso y organización se derivan del contexto firmado. JSON estricto; UTC con Z; versiones uint/xmin. Recibe una grabación para transcribirla con el cupo de IA de la organización. El mismo requestId y los mismos bytes reutilizan la transcripción. */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /** @description UUID por operación. Reusar la misma key y cuerpo para reintentar; otra key representa otra operación. */
+                    "Idempotency-Key": string;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "multipart/form-data": {
+                        /** Format: uuid */
+                        requestId: string;
+                        /**
+                         * Format: binary
+                         * @description Grabación WebM o MP4 comprobada por sus bytes. Hasta 1000000 bytes.
+                         */
+                        file: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Accepted */
+                202: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AssistantAudioAcceptedResponse"];
+                    };
+                };
+                /** @description Bad Request; Validation.Failed; Request.IdempotencyKeyRequired; Assistant.Attachment.UploadTimedOut; Assistant.Audio.Unreadable */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; Request.InProgress; General.ConcurrencyConflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Payload Too Large; Request.Invalid */
+                413: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unprocessable Entity; Request.IdempotencyKeyReused */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Too Many Requests; Assistant.Limit.DailyReached; Assistant.Limit.MonthlyReached; Assistant.Attachment.UploadBusy; Assistant.Attachment.UploadQueueFull; Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/assistant/audio/{requestId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Asistente privado con consultas fijas, turnos durables por SSE, archivos privados y exportación. Identidad, acceso y organización se derivan del contexto firmado. JSON estricto; UTC con Z; versiones uint/xmin. Lee el estado o el archivo privado de una grabación de quien pide, en la misma organización. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    requestId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        "Cache-Control"?: "no-store";
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AssistantAudioStatusResponse"];
+                    };
+                };
+                /** @description Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Assistant.Audio.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/assistant/audio/{requestId}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Asistente privado con consultas fijas, turnos durables por SSE, archivos privados y exportación. Identidad, acceso y organización se derivan del contexto firmado. JSON estricto; UTC con Z; versiones uint/xmin. Lee el estado o el archivo privado de una grabación de quien pide, en la misma organización. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    requestId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        "Cache-Control"?: "no-store";
+                        "X-Content-Type-Options"?: "nosniff";
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "audio/webm": string;
+                        "audio/mp4": string;
+                    };
+                };
+                /** @description Validation.Failed */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized; Http.Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden; Http.Forbidden; Legal.AcceptanceRequired */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; Http.NotFound; Assistant.Audio.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error; General.Unexpected */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Implemented; General.Contract.NotImplemented */
+                501: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -50295,16 +52676,35 @@ export interface components {
         AddWhatsAppNoteHttpRequest: {
             text?: null | string;
         };
+        ApproveProposedCatalogHttpRequest: {
+            /** Format: uint32 */
+            version: number;
+        };
         AssistantAttachmentSummaryResponse: {
             /** Format: uuid */
             id: string;
             fileName: string;
             /** @enum {string} */
-            mediaType: "image/png" | "image/jpeg" | "image/webp" | "application/pdf";
+            mediaType: "image/png" | "image/jpeg" | "image/webp" | "application/pdf" | "application/vnd.openxmlformats-officedocument.wordprocessingml.document" | "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" | "text/csv";
             /** Format: int64 */
             byteLength: number;
             /** Format: uint32 */
             version: number;
+        };
+        AssistantAudioAcceptedResponse: {
+            state: components["schemas"]["AssistantAudioState"];
+        };
+        AssistantAudioRecordingResponse: {
+            mediaTypes: ("audio/webm" | "audio/mp4")[];
+            /** Format: int32 */
+            maxBytes: number;
+        };
+        /** @enum {string} */
+        AssistantAudioState: "Pending" | "Ready" | "Failed";
+        AssistantAudioStatusResponse: {
+            state: components["schemas"]["AssistantAudioState"];
+            transcript?: null | string;
+            error?: null | string;
         };
         AssistantAuditRowResponse: {
             /** Format: uuid */
@@ -50445,6 +52845,11 @@ export interface components {
             isVerified: boolean;
             isUsable: boolean;
         };
+        AssistantMessageAudioResponse: {
+            /** Format: uuid */
+            requestId: string;
+            transcript: string;
+        };
         /**
          * @description Lo que el mensaje del historial y del SSE dice de su propuesta, con su estado guardado (nueva, reemplazada o aplicada); lo
          *     demás, también «no disponible» y «Sin confirmar», lo calcula el GET de la propuesta.
@@ -50453,10 +52858,22 @@ export interface components {
             /** Format: uuid */
             id: string;
             kind: components["schemas"]["AssistantProposalKind"];
-            action: string;
+            action?: null | string;
             /** Format: int32 */
-            version: number;
+            version?: null | number;
             state: components["schemas"]["AssistantProposalState"];
+            /**
+             * Format: uuid
+             * @description El turno sellado de autoría, visible solo para su dueño autorizado.
+             */
+            turnId?: null | string;
+            /** Format: uuid */
+            createdId?: null | string;
+            /** Format: uuid */
+            catalogId?: null | string;
+            /** @description Contenido de la propuesta de autoría. Los formularios comparten la forma de FormAuthoringFormContent. */
+            content?: Record<string, never>;
+            unavailableReason?: null | components["schemas"]["AssistantProposalUnavailableReason"];
         };
         /**
          * @description Lo que el mensaje del historial y del SSE dice de su reporte, con su nombre para que la tarjeta lo muestre mientras carga o si
@@ -50489,6 +52906,7 @@ export interface components {
             rating?: null | components["schemas"]["AssistantRating"];
             proposal?: null | components["schemas"]["AssistantMessageProposalResponse"];
             report?: null | components["schemas"]["AssistantMessageReportResponse"];
+            audio?: null | components["schemas"]["AssistantMessageAudioResponse"];
         };
         /** @enum {string} */
         AssistantMessageRole: "user" | "assistant";
@@ -50602,7 +53020,7 @@ export interface components {
             idempotencyKey: string;
         };
         /** @enum {string} */
-        AssistantProposalKind: "action";
+        AssistantProposalKind: "action" | "form" | "catalog" | "catalogImport";
         /**
          * @description La propuesta de un turno (ADR 0068 §8 y §9), leída por id desde la pantalla que la confirma. El estado y los nombres se
          *     calculan en cada lectura, con los permisos de ese momento y en la empresa de la acción; nunca se guardan. `BaseVersion`
@@ -50613,7 +53031,8 @@ export interface components {
             id: string;
             /** Format: uuid */
             conversationId: string;
-            kind: components["schemas"]["AssistantProposalKind"];
+            /** @enum {string} */
+            kind: "action";
             action: string;
             /** Format: int32 */
             version: number;
@@ -50807,6 +53226,7 @@ export interface components {
             monthlyLimitReached: boolean;
             /** Format: date-time */
             monthlyResetAtUtc: null | string;
+            audioRecording?: null | components["schemas"]["AssistantAudioRecordingResponse"];
         };
         AssistantStreamHttpResponse: components["schemas"]["AssistantStreamHttpResponseAssistantStartStreamHttpResponse"] | components["schemas"]["AssistantStreamHttpResponseAssistantDeltaStreamHttpResponse"] | components["schemas"]["AssistantStreamHttpResponseAssistantToolStreamHttpResponse"] | components["schemas"]["AssistantStreamHttpResponseAssistantTitleStreamHttpResponse"] | components["schemas"]["AssistantStreamHttpResponseAssistantDoneStreamHttpResponse"] | components["schemas"]["AssistantStreamHttpResponseAssistantErrorStreamHttpResponse"];
         AssistantStreamHttpResponseAssistantDeltaStreamHttpResponse: {
@@ -51006,6 +53426,10 @@ export interface components {
             version?: null | number;
         };
         ChangeConversationTopicHttpRequest: {
+            /** Format: uint32 */
+            version: number;
+        };
+        ChangeFormDocumentHttpRequest: {
             /** Format: uint32 */
             version: number;
         };
@@ -51274,7 +53698,7 @@ export interface components {
             formId?: null | string;
         };
         /** @enum {string} */
-        ConversationInputKind: "Any" | "Text" | "Audio";
+        ConversationInputKind: "Any" | "Text" | "Audio" | "Document";
         ConversationKnowledgeBusiness: {
             name: string;
             description: string;
@@ -51401,6 +53825,20 @@ export interface components {
             sampleContactId?: null | string;
             fields?: null | components["schemas"]["FormCatalogFieldHttpInput"][];
             presentation?: null | components["schemas"]["FormCatalogPresentationHttpInput"];
+        };
+        CreateFormDocumentDraftHttpRequest: {
+            /** Format: uuid */
+            proposalId?: null | string;
+            /** Format: uuid */
+            templateId?: null | string;
+            name?: null | string;
+            prefix?: null | string;
+        };
+        CreateFormFromAssistantHttpRequest: {
+            /** Format: uuid */
+            turnId: string;
+            /** Format: uuid */
+            proposalId: string;
         };
         /**
          * @description Crear un formulario con su primer borrador (E14, K1): igual que «Guardar borrador» del editor. Sin `prefix`, el servidor
@@ -51601,6 +54039,10 @@ export interface components {
         };
         /** @description Correo normalizado para comparar y enviar; el dominio IDN se guarda en ASCII. */
         Email: null | string;
+        EntityTagHeaderValue: {
+            tag?: components["schemas"]["StringSegment"];
+            isWeak?: boolean;
+        };
         /** @description Exportación de hasta 10.000 respuestas filtradas y ordenadas a Excel (E15). */
         ExportFormRecordsHttpRequest: {
             filters?: null | components["schemas"]["FormRecordFiltersHttpRequest"];
@@ -51617,6 +54059,14 @@ export interface components {
              */
             rowsPer?: "item" | "record";
             includeVoided?: null | boolean;
+        };
+        FileResult: {
+            contentType?: string;
+            fileDownloadName?: string;
+            /** Format: date-time */
+            lastModified?: null | string;
+            entityTag?: null | components["schemas"]["EntityTagHeaderValue"];
+            enableRangeProcessing?: boolean;
         };
         /** @enum {string} */
         FormActionDeliveryEventKind: "Retry" | "RetryRecipient" | "Review";
@@ -51706,6 +54156,16 @@ export interface components {
          * @enum {string}
          */
         FormAudience: "Employees" | "Customers" | "Both";
+        FormAuthoringFormContent: {
+            name: string;
+            prefix: string;
+            submitLabel: string;
+            audience: components["schemas"]["FormAudience"];
+            questions: components["schemas"]["FormQuestionResponse"][];
+            titles: components["schemas"]["FormSectionTitleResponse"][];
+            reading?: null | components["schemas"]["FormReadingResponse"];
+            samples?: null | components["schemas"]["FormDocumentFieldResponse"][];
+        };
         FormCalculation: {
             /** @description Piezas de la fórmula. El máximo se deriva del tamaño permitido al guardar el borrador. */
             tokens: components["schemas"]["FormFormulaToken"][];
@@ -52082,6 +54542,14 @@ export interface components {
             /** @enum {null|string} */
             restrictedReason?: "Forms.Catalog.CustomersPermissionRequired" | "Forms.Catalog.MembersPreviewPermissionRequired" | null;
         };
+        /** @enum {string} */
+        FormCatalogProposalChannel: "home" | "whatsApp";
+        FormCatalogProposalResponse: {
+            requestedBy?: null | string;
+            channel: components["schemas"]["FormCatalogProposalChannel"];
+            /** Format: date-time */
+            requestedAtUtc: string;
+        };
         /** @description Un id con su nombre: un rol o una empresa del filtro, o una fila de esas listas. */
         FormCatalogReference: {
             /** Format: uuid */
@@ -52121,6 +54589,7 @@ export interface components {
             presentationIssues: components["schemas"]["FormCatalogPresentationIssues"];
             /** Format: int32 */
             usedByCount?: null | number;
+            proposal?: null | components["schemas"]["FormCatalogProposalResponse"];
         };
         /**
          * @description Una fila del listado. int? FormCatalogRow.OptionsCount: en uno a mano, todas sus opciones, también las dadas de baja, aunque no se
@@ -52140,6 +54609,7 @@ export interface components {
             unusableReason?: null | components["schemas"]["FormCatalogUnusableReason"];
             /** Format: int32 */
             usedByCount?: null | number;
+            isProposal?: boolean;
         };
         FormCatalogSample: {
             /** Format: uuid */
@@ -52392,9 +54862,154 @@ export interface components {
             /** @description El borrador se completa solo en la app. Se omite para false. */
             appOnly?: boolean;
             offerWhen?: null | string;
+            reading?: null | components["schemas"]["FormReadingResponse"];
+            readingTemplate?: null | components["schemas"]["FormReadingTemplateResponse"];
+            autoLoad?: boolean;
+            autoLoadBlockedReason?: null | string;
             /** @description Hay un número de WhatsApp conectado. */
             whatsAppConnected?: boolean;
         };
+        FormDocumentBuildProposalResponse: {
+            /** Format: uuid */
+            proposalId: string;
+            content: components["schemas"]["FormAuthoringFormContent"];
+            similarTemplate?: null | components["schemas"]["FormDocumentSimilarTemplateResponse"];
+        };
+        FormDocumentDetailResponse: {
+            document: components["schemas"]["FormDocumentRowResponse"];
+            /** Format: uuid */
+            definitionId?: null | string;
+            /** Format: uuid */
+            versionId?: null | string;
+            why?: null | string;
+            fields: components["schemas"]["FormDocumentFieldResponse"][];
+            duplicateOf?: null | components["schemas"]["FormDocumentRecordResponse"];
+            candidateForms: components["schemas"]["FormDocumentReferenceResponse"][];
+            entry?: null | components["schemas"]["FormEntryResponse"];
+            isReading: boolean;
+            requiresEntry: boolean;
+            /** Format: uuid */
+            attachmentFieldId?: null | string;
+            /** Format: int64 */
+            attachmentBytes?: null | number;
+        };
+        /** @enum {null|string} */
+        FormDocumentDiscardReason: "Manual" | "Expired" | null;
+        FormDocumentFacetCountResponse: {
+            /** Format: uuid */
+            id?: null | string;
+            label?: null | string;
+            /** Format: int32 */
+            count: number;
+        };
+        FormDocumentFacetsResponse: {
+            /** Format: int32 */
+            total: number;
+            states: components["schemas"]["FormDocumentStateCountResponse"][];
+            forms: components["schemas"]["FormDocumentFacetCountResponse"][];
+            companies: components["schemas"]["FormDocumentFacetCountResponse"][];
+        };
+        FormDocumentFieldResponse: {
+            /** Format: uuid */
+            fieldId: string;
+            label: string;
+            state: components["schemas"]["FormDocumentFieldState"];
+            proposed?: null | components["schemas"]["FormRecordValueResponse"];
+            current?: null | components["schemas"]["FormRecordValueResponse"];
+            validationCodes: string[];
+        };
+        /** @enum {string} */
+        FormDocumentFieldState: "Read" | "Review" | "Unread" | "Invalid";
+        FormDocumentFiltersHttpRequest: {
+            /** Format: uuid */
+            form?: null | string;
+            senders?: null | components["schemas"]["FormRecordRespondentFilterHttpInput"][];
+            received?: null | components["schemas"]["FormRecordReceivedFilterHttpInput"];
+            states?: null | components["schemas"]["FormDocumentState"][];
+            companies?: null | string[];
+            search?: null | string;
+            /** Format: int32 */
+            page?: null | number;
+            /** Format: int32 */
+            pageSize?: null | number;
+            sort?: null | string;
+        };
+        FormDocumentRecordedResponse: {
+            /** Format: uuid */
+            recordId: string;
+            displayNumber: string;
+            /** Format: uint32 */
+            version: number;
+        };
+        FormDocumentRecordResponse: {
+            /** Format: uuid */
+            definitionId: string;
+            /** Format: uuid */
+            id: string;
+            displayNumber: string;
+            /** Format: date-time */
+            submittedAtUtc: string;
+        };
+        FormDocumentReferenceResponse: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
+        FormDocumentRowResponse: {
+            /** Format: uuid */
+            id: string;
+            fileName: string;
+            mediaType: string;
+            formName?: null | string;
+            sender: components["schemas"]["FormRecordRespondentResponse"];
+            /** Format: date-time */
+            receivedAtUtc: string;
+            state: components["schemas"]["FormDocumentState"];
+            summary?: null | string;
+            record?: null | components["schemas"]["FormDocumentRecordResponse"];
+            /** Format: date-time */
+            deleteAtUtc?: null | string;
+            /** Format: date-time */
+            expiresAtUtc?: null | string;
+            company?: null | components["schemas"]["FormRecordCompanyResponse"];
+            unreadReason?: null | components["schemas"]["FormDocumentUnreadReason"];
+            discardReason?: null | components["schemas"]["FormDocumentDiscardReason"];
+            /** Format: int32 */
+            reasonLimit?: null | number;
+            canReview: boolean;
+            /** Format: uint32 */
+            version: number;
+        };
+        FormDocumentSenderOptionResponse: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["FormRespondentKind"];
+            label: string;
+        };
+        /** @description La página y la búsqueda por nombre entre quienes mandaron documentos visibles. */
+        FormDocumentSenderOptionsHttpRequest: {
+            /** Format: int32 */
+            page?: null | number;
+            /** Format: int32 */
+            pageSize?: null | number;
+            search?: null | string;
+        };
+        FormDocumentSimilarTemplateResponse: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** Format: int32 */
+            versionNumber: number;
+        };
+        /** @enum {string} */
+        FormDocumentState: "Received" | "Proposed" | "Unclassified" | "Confirmed" | "AutoLoaded" | "Discarded";
+        FormDocumentStateCountResponse: {
+            state: components["schemas"]["FormDocumentState"];
+            /** Format: int32 */
+            count: number;
+        };
+        /** @enum {null|string} */
+        FormDocumentUnreadReason: "Protected" | "DailyLimit" | "TooManyPages" | "RereadLimit" | "Unreadable" | null;
         /** @description Una opción propia de una pregunta de selección (E14, §3). */
         FormDraftChoice: {
             /** Format: uuid */
@@ -52567,6 +55182,8 @@ export interface components {
             /** Format: int32 */
             deactivated: number;
         };
+        /** @enum {string} */
+        FormFixedValidation: "CbuCvu" | "TaxId" | "BankFromAccount" | "Amount" | "Date";
         FormFormulaCatalogFieldToken: {
             /** Format: uuid */
             fieldId: string;
@@ -52643,6 +55260,7 @@ export interface components {
             rules: components["schemas"]["FormTemplateRule"][];
             hasPdfDesign: boolean;
             usedIn?: null | components["schemas"]["FormTemplateUseResponse"];
+            reading?: null | components["schemas"]["FormReadingResponse"];
         };
         FormLibraryItemResponse: {
             /** Format: uuid */
@@ -53066,6 +55684,75 @@ export interface components {
          * @enum {string}
          */
         FormQuestionType: "ShortText" | "LongText" | "Number" | "Date" | "YesNo" | "Choice" | "MultiChoice" | "Photo" | "Document" | "Calculation" | "Rows" | "Location" | "Email";
+        FormReadingCatalogMatch: {
+            /** Format: uuid */
+            catalogId: string;
+            /** Format: uuid */
+            catalogFieldId?: null | string;
+        };
+        FormReadingExampleResponse: {
+            /** Format: uuid */
+            documentId: string;
+            /** Format: uuid */
+            fieldId: string;
+            proposed?: null | components["schemas"]["FormRecordValueResponse"];
+            confirmed?: null | components["schemas"]["FormRecordValueResponse"];
+            correctedBy?: null | string;
+            /** Format: date-time */
+            correctedAtUtc: string;
+        };
+        FormReadingFieldHttpInput: {
+            /** Format: uuid */
+            fieldId: string;
+            data?: null | string;
+            validations?: null | components["schemas"]["FormFixedValidation"][];
+            catalogMatch?: null | components["schemas"]["FormReadingCatalogMatch"];
+        };
+        FormReadingFieldResponse: {
+            /** Format: uuid */
+            fieldId: string;
+            data: string;
+            validations: components["schemas"]["FormFixedValidation"][];
+            catalogMatch?: null | components["schemas"]["FormReadingCatalogMatch"];
+        };
+        FormReadingHttpInput: {
+            recognition?: null | string;
+            fields?: null | components["schemas"]["FormReadingFieldHttpInput"][];
+            duplicateFieldIds?: null | string[];
+            /** Format: uuid */
+            attachmentFieldId?: null | string;
+        };
+        FormReadingPrecisionResponse: {
+            /** Format: uuid */
+            fieldId: string;
+            label: string;
+            /** Format: int32 */
+            read: number;
+            /** Format: int32 */
+            confirmed: number;
+            /** Format: int32 */
+            corrected: number;
+        };
+        FormReadingResponse: {
+            recognition: string;
+            writtenByAi: boolean;
+            fields: components["schemas"]["FormReadingFieldResponse"][];
+            duplicateFieldIds: string[];
+            /** Format: uuid */
+            attachmentFieldId?: null | string;
+        };
+        FormReadingStatsResponse: {
+            /** Format: int32 */
+            confirmedRun: number;
+            precision: components["schemas"]["FormReadingPrecisionResponse"][];
+        };
+        FormReadingTemplateResponse: {
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            version: number;
+            name?: null | string;
+        };
         /**
          * @description Un filtro por destinatario (E16): el campo con papel «Filtro» y, con `fixed`, su `value` (el valor canónico del
          *     campo; en uno «De un catálogo», la identidad de la opción) o, con `recipient`, el dato de la persona (`personDataId`).
@@ -53083,8 +55770,12 @@ export interface components {
              */
             sourceFieldId?: string;
         };
-        /** @enum {null|string} */
-        FormRecipientFilterMode: "fixed" | "recipient" | "answer" | null;
+        /**
+         * @description Cómo filtra una pregunta «De un catálogo» las opciones de un campo con papel «Filtro» (E16): con un valor fijo o con el dato de
+         *     la persona que lo recibe.
+         * @enum {string}
+         */
+        FormRecipientFilterMode: "fixed" | "recipient" | "answer";
         /**
          * @description Un filtro de una pregunta al leer el borrador (E16), con los nombres del campo, del dato y del valor, porque con solo
          *     `forms.read` no se llega a `/person-data/options`.
@@ -53263,6 +55954,7 @@ export interface components {
             /** @enum {null|string} */
             conversationInbox?: "customers" | "internal" | null;
             enteredBy?: components["schemas"]["FormRecordEnteredByResponse"];
+            sourceDocument?: null | components["schemas"]["FormRecordSourceDocumentResponse"];
             /** Format: date-time */
             locationRequested?: string;
             /** Format: date-time */
@@ -53453,6 +56145,12 @@ export interface components {
             atUtc: string;
             byAssistant?: boolean;
             assistantName?: null | string;
+        };
+        FormRecordSourceDocumentResponse: {
+            /** Format: uuid */
+            id: string;
+            fileName: string;
+            reviewedBy?: null | string;
         };
         /** @enum {string} */
         FormRecordState: "Received" | "PendingApproval" | "Approved" | "Rejected" | "Voided" | "Superseded";
@@ -53957,6 +56655,7 @@ export interface components {
              * @default 1
              */
             format: number;
+            reading?: null | components["schemas"]["FormReadingResponse"];
         };
         FormTemplateEmailRecipient: {
             kind: components["schemas"]["FormEmailRecipientKind"];
@@ -54103,7 +56802,7 @@ export interface components {
             reason: string;
         };
         /** @enum {string} */
-        FormWorkflowActivityKind: "Action" | "Decision" | "Correction" | "Void";
+        FormWorkflowActivityKind: "Action" | "Decision" | "Correction" | "Void" | "DocumentPass";
         FormWorkflowActivityResponse: {
             moment: components["schemas"]["FormWorkflowMoment"];
             /** Format: date-time */
@@ -54996,6 +57695,34 @@ export interface components {
             hasNext?: boolean;
         };
         /** @description Representa una página y el total de resultados para que el consumidor pueda mostrar navegación anterior y siguiente. */
+        PagedResultOfFormDocumentRowResponse: {
+            items: components["schemas"]["FormDocumentRowResponse"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            totalCount: number;
+            /** Format: int32 */
+            totalPages?: number;
+            hasPrevious?: boolean;
+            hasNext?: boolean;
+        };
+        /** @description Representa una página y el total de resultados para que el consumidor pueda mostrar navegación anterior y siguiente. */
+        PagedResultOfFormDocumentSenderOptionResponse: {
+            items: components["schemas"]["FormDocumentSenderOptionResponse"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            totalCount: number;
+            /** Format: int32 */
+            totalPages?: number;
+            hasPrevious?: boolean;
+            hasNext?: boolean;
+        };
+        /** @description Representa una página y el total de resultados para que el consumidor pueda mostrar navegación anterior y siguiente. */
         PagedResultOfFormEntryListItemResponse: {
             items: components["schemas"]["FormEntryListItemResponse"][];
             /** Format: int32 */
@@ -55124,6 +57851,20 @@ export interface components {
         /** @description Representa una página y el total de resultados para que el consumidor pueda mostrar navegación anterior y siguiente. */
         PagedResultOfFormPersonDataValuesRow: {
             items: components["schemas"]["FormPersonDataValuesRow"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            totalCount: number;
+            /** Format: int32 */
+            totalPages?: number;
+            hasPrevious?: boolean;
+            hasNext?: boolean;
+        };
+        /** @description Representa una página y el total de resultados para que el consumidor pueda mostrar navegación anterior y siguiente. */
+        PagedResultOfFormReadingExampleResponse: {
+            items: components["schemas"]["FormReadingExampleResponse"][];
             /** Format: int32 */
             page: number;
             /** Format: int32 */
@@ -55947,6 +58688,7 @@ export interface components {
             sentFromPhone?: boolean;
             form?: null | components["schemas"]["PersonalWhatsAppChatMessageFormResponse"];
             assistantName?: null | string;
+            documentAction?: null | components["schemas"]["WhatsAppDocumentAction"];
         };
         PersonalWhatsAppChatResponse: {
             /** Format: uuid */
@@ -56619,6 +59361,7 @@ export interface components {
             /** Format: int32 */
             count?: null | number;
             dataName?: null | string;
+            record?: components["schemas"]["FormDocumentRecordResponse"];
         };
         /**
          * @description Lo que muestra el diálogo «Publicar en WhatsApp» (E14, §5 y T25): no escribe nada y devuelve el string PublicationCheckResponse.ContentHash del
@@ -56717,6 +59460,12 @@ export interface components {
              * @description Duración de la ventana fija UTC, en segundos.
              */
             windowSeconds: number;
+        };
+        ReadFormDocumentHttpRequest: {
+            /** Format: uuid */
+            formId: string;
+            /** Format: uint32 */
+            version: number;
         };
         /**
          * @description Adapta los cinco catálogos de referencia al contrato JSON de la API. Cada FromModel copia explícitamente
@@ -56853,6 +59602,13 @@ export interface components {
             version?: null | number;
             reason?: null | string;
         };
+        SaveFormDocumentHttpRequest: {
+            values?: null | {
+                [key: string]: (null | boolean | string) | string[] | components["schemas"]["FormEntryLocation"];
+            };
+            /** Format: uint32 */
+            version: number;
+        };
         SaveFormTemplateDraftHttpRequest: {
             draft: components["schemas"]["FormTemplateDraft"];
             /** Format: uuid */
@@ -56894,6 +59650,8 @@ export interface components {
             attachmentIds?: null | string[];
             /** Format: uint32 */
             conversationVersion?: null | number;
+            /** Format: uuid */
+            audioRequestId?: null | string;
         };
         /** @description Mandar un formulario desde una conversación de la organización (E14, §5); `text` en `null` usa el mensaje por defecto (T10). */
         SendWhatsAppFormHttpRequest: {
@@ -56945,6 +59703,15 @@ export interface components {
             phone: components["schemas"]["PhoneInputHttpRequest"];
         });
         StopAssistantTurnHttpRequest: Record<string, never>;
+        StringSegment: {
+            buffer?: null | string;
+            /** Format: int32 */
+            offset?: number;
+            /** Format: int32 */
+            length?: number;
+            value?: null | string;
+            hasValue?: boolean;
+        };
         /**
          * @description A qué tipo de destinatario está dirigido un formulario estructurado.
          * @enum {string}
@@ -57174,6 +59941,8 @@ export interface components {
             /** @description true publica solo en la app; false vuelve a habilitar WhatsApp. Si se omite, conserva el ajuste del borrador. */
             appOnly?: boolean;
             offerWhen?: null | string;
+            reading?: null | components["schemas"]["FormReadingHttpInput"];
+            autoLoad?: null | boolean;
         };
         /**
          * @description Guardar un dato de las personas con la versión leída (E16): la clave no viaja, porque no cambia. Cambiar el tipo o el catálogo
@@ -57582,6 +60351,7 @@ export interface components {
             /** Format: date-time */
             createdAtUtc: string;
             assistantName?: null | string;
+            documentReason?: null | components["schemas"]["WhatsAppDocumentReasonResponse"];
         };
         WhatsAppAssistantDraftResponse: {
             /** Format: uuid */
@@ -57839,6 +60609,7 @@ export interface components {
             location?: components["schemas"]["WhatsAppChatLocationResponse"];
             /** Format: uuid */
             assistantActionId?: null | string;
+            documentAction?: null | components["schemas"]["WhatsAppDocumentAction"];
             transcript?: null | string;
             transcriptionFailed?: null | boolean;
         };
@@ -57977,6 +60748,14 @@ export interface components {
             attentionMode?: null | components["schemas"]["WhatsAppAttentionMode"];
             pinned?: null | boolean;
             needsPerson?: null | components["schemas"]["WhatsAppNeedsPersonResponse"];
+        };
+        /** @enum {null|string} */
+        WhatsAppDocumentAction: "Proposed" | "Asked" | null;
+        WhatsAppDocumentReasonResponse: {
+            recognized?: null | string;
+            read?: null | string;
+            uncertain?: null | string;
+            verified?: null | string;
         };
         /** @enum {string} */
         WhatsAppFormNoticeKind: "Rule" | "Stalled";

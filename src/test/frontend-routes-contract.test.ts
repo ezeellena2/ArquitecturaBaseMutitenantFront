@@ -25,6 +25,8 @@ it("el inventario del backend coincide con las rutas reales del router y sus mó
     routes.add("/org/formularios/:id/pdf");
     routes.add("/org/formularios/:id/reglas");
   }
+  // K1 publica la ruta antes de registrar la pantalla de E25 F2.
+  if (!isStageClosed(25)) routes.add("/org/formularios/documentos");
   const expected = [...routes].sort();
   // Regeneración explícita del contrato, igual que npm run contracts; la verificación normal sólo lee.
   if (process.env.UPDATE_FRONTEND_ROUTES === "1") writeFileSync(inventory, `${JSON.stringify(expected, null, 2)}\n`, "utf8");
