@@ -254,7 +254,7 @@ export function ConversationView({ scope, id, links, back, phone }: {
     : null;
   const assistantAttending = attentionMode === "Assistant";
   const attentionMark = attentionLabel && (assistantAttending
-    ? <span className="inline-flex max-w-full items-center gap-1 rounded-sm bg-[var(--marca-suave)] px-1.5 py-0.5 text-xs font-medium text-[var(--marca-tx)]">
+    ? <span className="inline-flex max-w-full items-center gap-1 rounded-md bg-[var(--marca-t)] px-1.5 py-0.5 text-xs font-medium text-[var(--marca-tx)]">
       <Bot aria-hidden="true" className="size-3.5 shrink-0" />
       <span className="min-w-0 break-words">{attentionLabel}</span>
     </span> : <span>{attentionLabel}</span>);

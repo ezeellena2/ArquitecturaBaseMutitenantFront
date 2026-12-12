@@ -1,6 +1,7 @@
 import { act, screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { now as serverNow } from "@/shared/time/serverClock";
 import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
@@ -283,7 +284,8 @@ describe("OfficialPreviewDialog + «Ver vista oficial» (E14 · F6)", () => {
         if (calls === 1) {
           return HttpResponse.json<FormPreviewLinkResponse>({
             url: previewUrl,
-            expiresAtUtc: new Date(Date.now() + 80).toISOString(),
+            // El mismo reloj que el diálogo: el del servidor puede ir hasta un segundo atrás del de la máquina.
+            expiresAtUtc: new Date(serverNow() + 80).toISOString(),
           });
         }
         return HttpResponse.json<FormPreviewLinkResponse>({

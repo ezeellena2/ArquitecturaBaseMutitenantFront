@@ -56,7 +56,7 @@ describe("Assistant archivos privados", () => {
     expect(exported.headers.get("content-disposition")).toContain("result.pdf");
     await deleteAssistantAttachment(scope, "chat/a", "attachment/a", 91);
     expect(seen).toEqual([
-      { method: "GET", path: "/api/me/assistant/conversations/chat%2Fa/attachments/attachment%2Fa", bearer: "Bearer private", cache: "no-store", accept: "image/png, image/jpeg, image/webp, application/pdf", body: "" },
+      { method: "GET", path: "/api/me/assistant/conversations/chat%2Fa/attachments/attachment%2Fa", bearer: "Bearer private", cache: "no-store", accept: "image/png, image/jpeg, image/webp, application/pdf, application/vnd.openxmlformats-officedocument.wordprocessingml.document, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, text/csv", body: "" },
       { method: "GET", path: "/api/me/assistant/conversations/chat%2Fa/export?format=pdf", bearer: "Bearer private", cache: "no-store", accept: "text/markdown, application/pdf", body: "" },
       { method: "DELETE", path: "/api/me/assistant/conversations/chat%2Fa/attachments/attachment%2Fa?version=91", bearer: "Bearer private", cache: "default", accept: "application/json", body: "" },
     ]);
