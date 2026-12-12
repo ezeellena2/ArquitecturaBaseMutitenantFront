@@ -136,11 +136,13 @@ describe("Formularios (FRM-Formularios y M-FRM-Formularios)", () => {
     expect(screen.getByRole("columnheader", { name: "Mis cargas" })).toBeVisible();
     expect(screen.getAllByText("Todavía no cargaste")).toHaveLength(2);
     expect(screen.queryByRole("columnheader", { name: "Respuestas" })).not.toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Acciones de Encuesta de clientes" }));
+    screen.getByRole("button", { name: "Acciones de Encuesta de clientes" }).focus();
+    await user.keyboard("{Enter}");
     const load = await screen.findByRole("menuitem", { name: "Cargar" });
     expect(load).toHaveAttribute("aria-disabled", "true");
     expect(load).toHaveAccessibleDescription("Es solo para clientes: se responde por WhatsApp.");
-    await user.keyboard("{Escape}");
+    // El foco abre la ayuda del motivo. Escape la cierra primero y después sale del menú.
+    await user.keyboard("{Escape}{Escape}");
     await waitFor(() => expect(screen.queryByRole("menu")).not.toBeInTheDocument());
   });
 

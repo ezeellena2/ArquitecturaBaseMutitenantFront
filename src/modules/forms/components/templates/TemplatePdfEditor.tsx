@@ -5,6 +5,7 @@ import { validationConstraints } from "@/shared/api/generated/validation";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 import { CheckboxField } from "@/shared/ui/CheckboxField";
+import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { FormField } from "@/shared/ui/FormField";
 import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { Input } from "@/shared/ui/input";
@@ -70,9 +71,9 @@ export function TemplatePdfEditor({ design, title, questions, editable, onChange
           <h3 className="my-3 text-xl font-semibold">{sample.name}</h3>
           {sample.sections.length ? sample.sections.map(({ fieldIds, title: group }, index) => <section key={index} className="my-2">
             {group ? <h4 className="font-semibold">{group}</h4> : null}
-            <dl>{fieldIds.map((id) => <div key={id} className="flex justify-between gap-2 border-b border-[var(--borde)] py-1">
-              <dt>{questionsById.get(id)?.label ?? t("forms:rules.missingQuestion")}</dt><dd><EmptyValue /></dd>
-            </div>)}</dl>
+            <DetailGrid flush items={fieldIds.map((id) => ({
+              key: id, label: questionsById.get(id)?.label ?? t("forms:rules.missingQuestion"), value: <EmptyValue />,
+            }))} />
           </section>) : <p className="text-sm text-[var(--t2)]">{t("formsLibrary:pdfNoFields")}</p>}
           {sample.includePhotos ? <div className="my-3 rounded border border-dashed border-[var(--borde)] p-3">{t("formsLibrary:pdfPhotoPlaceholder")}</div> : null}
           {sample.includeApprover ? <p className="my-2">{t("forms:pdf.includeApprover")} <EmptyValue /></p> : null}
