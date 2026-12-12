@@ -268,3 +268,60 @@ it("edita reglas de texto y Sí o No sin perder los valores o mensajes al volver
   await waitFor(() => expect(writes).toHaveLength(1));
   expect(writes[0].draft?.rules[0].actions[0]).toEqual({ kind: "NotifySubmitter", text: "Hay una visita pendiente." });
 });
+
+it("ordena el listado por categoría y por última publicación desde el encabezado", async () => {
+  const requests: URL[] = [];
+  server.use(
+    http.get(root + "/templates", ({ request }) => {
+      requests.push(new URL(request.url));
+      return HttpResponse.json(page([
+        { id, name: "Visita", category, state: "Published", usedByCount: 2, lastPublishedAtUtc: "2026-12-12T13:10:00Z" },
+      ]));
+    }),
+    http.get(root + "/templates/filter-counts", () => HttpResponse.json({ all: 1, draft: 0, published: 1, retired: 0 })),
+  );
+  const { user } = mountForms(operator, "/plataforma/formularios");
+  await screen.findByRole("link", { name: "Visita" });
+  await user.click(within(screen.getByRole("columnheader", { name: /Categoría/u })).getByRole("button"));
+  await waitFor(() => expect(requests.at(-1)?.searchParams.get("sort")).toBe("category"));
+  await user.click(within(screen.getByRole("columnheader", { name: /Última publicación/u })).getByRole("button"));
+  await waitFor(() => expect(requests.at(-1)?.searchParams.get("sort")).toBe("-lastPublishedAtUtc"));
+});
+
+it("pide confirmación antes de descartar y no deja retirar con cambios sin guardar", async () => {
+  const published: PlatformTemplate = { ...draft, state: "Published", hasUnpublishedChanges: false,
+    publishedVersion: { number: 1, publishedAtUtc: "2026-12-12T13:10:00Z", publishedBy: "Operadora" } };
+  let retires = 0;
+  server.use(
+    http.get(path, () => HttpResponse.json(published)),
+    http.post(path + "/retire", () => { retires += 1; return HttpResponse.json({ version: 8 }); }),
+  );
+  const { user } = mountForms(operator, platformTemplatePdfPath(id));
+  const input = await screen.findByRole("textbox", { name: "Nombre del PDF" });
+  await user.clear(input);
+  await user.type(input, "Comprobante local");
+
+  await user.click(screen.getByRole("button", { name: "Descartar" }));
+  const dialog = await screen.findByRole("dialog", { name: "¿Descartar los cambios?" });
+  await user.click(within(dialog).getByRole("button", { name: "Cancelar" }));
+  expect(input).toHaveValue("Comprobante local");
+
+  await user.click(screen.getByRole("button", { name: "Descartar" }));
+  await user.click(within(await screen.findByRole("dialog", { name: "¿Descartar los cambios?" })).getByRole("button", { name: "Descartar cambios" }));
+  await waitFor(() => expect(input).toHaveValue("Visita"));
+  expect(retires).toBe(0);
+});
+
+it("apaga Retirar mientras la plantilla tiene cambios sin guardar", async () => {
+  const published: PlatformTemplate = { ...draft, state: "Published", hasUnpublishedChanges: false,
+    publishedVersion: { number: 1, publishedAtUtc: "2026-12-12T13:10:00Z", publishedBy: "Operadora" } };
+  server.use(
+    http.get(path, () => HttpResponse.json(published)),
+    http.get(path + "/versions", () => HttpResponse.json({ items: [], hasMore: false })),
+  );
+  const { user } = mountForms(operator, platformTemplatePath(id));
+  const description = await screen.findByRole("textbox", { name: "Descripción" });
+  await user.type(description, " nueva");
+  await user.click(screen.getByRole("button", { name: "Más acciones" }));
+  expect(await screen.findByRole("menuitem", { name: /Retirar/u })).toHaveAttribute("aria-disabled", "true");
+});

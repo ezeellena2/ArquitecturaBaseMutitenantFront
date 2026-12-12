@@ -60,10 +60,10 @@ export function PlatformTemplatesPage() {
     to={platformTemplatePath(row.id)}>{row.name}</Link>;
   const columns: Column<PlatformTemplateRow>[] = [
     { id: "name", header: t("formsLibrary:template"), type: "custom", sortable: true, mobile: "primary", cell: link },
-    { id: "category", header: t("formsLibrary:category"), type: "text", value: (row) => row.category.name },
+    { id: "category", header: t("formsLibrary:category"), type: "text", sortable: true, value: (row) => row.category.name },
     { id: "state", header: t("formsLibrary:state"), type: "custom", sortable: true, sortAs: "status", cell: status },
     { id: "usedByCount", header: t("formsLibrary:usedBy"), type: "custom", sortable: true, sortAs: "number", cell: used },
-    { id: "lastPublishedAtUtc", header: t("formsLibrary:lastPublished"), type: "dateTime", value: (row) => row.lastPublishedAtUtc },
+    { id: "lastPublishedAtUtc", header: t("formsLibrary:lastPublished"), type: "dateTime", sortable: true, value: (row) => row.lastPublishedAtUtc },
   ];
   const summary = counts.data && !result.error && !result.isPending && !empty ? <>
     <span>{t("formsLibrary:total", countOf(format, counts.data.all))}</span><SublineSeparator />

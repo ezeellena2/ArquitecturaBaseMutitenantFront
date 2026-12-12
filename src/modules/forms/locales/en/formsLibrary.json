@@ -97,6 +97,7 @@
   "retiredBy": "Retired by",
   "retiredAt": "Retired on",
   "retire": "Retire",
+  "retireUnsaved": "Save or discard your changes before retiring it.",
   "retireQuestion": "Retire {{name}}?",
   "retireExplanation": "This removes the template from the library. Forms already made from it stay as they are.",
   "retired": "Template retired.",

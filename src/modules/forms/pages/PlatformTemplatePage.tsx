@@ -13,6 +13,7 @@ import { useEditPage } from "@/shared/hooks/useEditPage";
 import { ReasonDialog } from "@/shared/platform/ReasonDialog";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Button } from "@/shared/ui/button";
+import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
 import { FormField } from "@/shared/ui/FormField";
 import { FormError } from "@/shared/ui/FormError";
 import { FormSkeleton } from "@/shared/ui/FormSkeleton";
@@ -77,6 +78,7 @@ function TemplateEditor({ read, catalogRef, pdf, reload }: {
   const [localCatalog, setLocalCatalog] = useState<string | null>(null);
   const [dialog, setDialog] = useState<"publish" | "retire" | null>(null);
   const [attemptedSave, setAttemptedSave] = useState(false);
+  const [discardOpen, setDiscardOpen] = useState(false);
   const form = useEditForm({ read, toValues: templateEditorValues });
   const values = form.form.watch();
   const { draft, items, categoryId, categoryName } = values;
@@ -194,7 +196,7 @@ function TemplateEditor({ read, catalogRef, pdf, reload }: {
       backTo={back} banner={edit.banner}
       status={<StatusDot tone={read.state === "Published" ? "success" : "neutral"} label={t(`formsLibrary:states.${read.state}`)} />}
       actions={phone ? undefined : <>
-        <Button type="button" variant="outline" disabled={!dirty || save.isPending} onClick={() => void reset()}>{t("formsLibrary:discard")}</Button>
+        <Button type="button" variant="outline" disabled={!dirty || save.isPending} onClick={() => setDiscardOpen(true)}>{t("formsLibrary:discard")}</Button>
         <Button type="button" variant={subpage ? "default" : "outline"} disabled={!dirty} pending={save.isPending} pendingLabel={t("formsLibrary:saving")}
           onClick={saveDraft}>{t("formsLibrary:saveDraft")}</Button>
         {subpage ? null : <Button type="button" disabled={!canPublish} onClick={() => { setTab("publication"); setDialog("publish"); }}>
@@ -202,7 +204,7 @@ function TemplateEditor({ read, catalogRef, pdf, reload }: {
         </Button>}
       </>}
       moreActions={!readonly && !subpage && read.state === "Published" ? { label: t("forms:correction.more"), items: [
-        { label: t("formsLibrary:retire"), destructive: true, icon: TrashIcon, onSelect: () => { setTab("publication"); setDialog("retire"); } },
+        { label: t("formsLibrary:retire"), destructive: true, icon: TrashIcon, disabledReason: dirty ? t("formsLibrary:retireUnsaved") : undefined, onSelect: () => { setTab("publication"); setDialog("retire"); } },
       ] } : undefined}
       tabs={view ? undefined : { label: t("formsLibrary:template"), value: tab, onValueChange: setTab, items: [
         { value: "template", label: t("formsLibrary:template"), content: <>{edit.formError}{template}</> },
@@ -214,6 +216,10 @@ function TemplateEditor({ read, catalogRef, pdf, reload }: {
       {view ? <>{edit.formError}{pendingFilters ? <FormError message={t("formsLibrary:finishFilters")} /> : null}{view}</> : null}
     </Page>
     {edit.leaveDialog}
+    <ConfirmDialog open={discardOpen} onOpenChange={setDiscardOpen} destructive
+      title={t("forms:formEditor.discardDialog.title")} description={t("forms:formEditor.discardDialog.description")}
+      confirmLabel={t("forms:formEditor.discardDialog.confirm")}
+      onConfirm={() => { setDiscardOpen(false); void reset(); }} />
     {dialog === "publish" ? <TemplatePublishDialog template={read} onClose={closePublication}
       onPublished={() => finishPublication(t("formsLibrary:publishedToast"))} /> : null}
     {dialog === "retire" ? <ReasonDialog title={t("formsLibrary:retireQuestion", { name: read.draft.name })}

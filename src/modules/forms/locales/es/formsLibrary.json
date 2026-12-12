@@ -97,6 +97,7 @@
   "retiredBy": "Retirada por",
   "retiredAt": "Retirada el",
   "retire": "Retirar",
+  "retireUnsaved": "Guardá o descartá los cambios antes de retirarla.",
   "retireQuestion": "¿Retirar «{{name}}»?",
   "retireExplanation": "La plantilla deja de estar disponible en la biblioteca. Las copias ya hechas siguen iguales.",
   "retired": "Se retiró la plantilla.",
