@@ -47,7 +47,7 @@ export interface ActivityRow {
 }
 
 interface RetryTarget { readonly executionId: string; readonly recipientId?: string; readonly version: number; }
-type Copy = { readonly documentId?: string; readonly opener: HTMLElement | null };
+type Copy = { readonly documentId?: string; readonly recordId: string; readonly opener: HTMLElement | null };
 
 const states = {
   NotApplicable: "neutral", Pending: "pending", InProgress: "pending", Done: "success", Failed: "danger", Uncertain: "warning",
@@ -73,12 +73,12 @@ export function useWorkflowActivity(formId: string | undefined, detail: RecordAc
     sameOperation: (first, second) => first.executionId === second.executionId && first.recipientId === second.recipientId && first.version === second.version,
     meta: { handlesError: true }, gcTime: 0,
   });
-  const pdfOptions = (documentId?: string) => ({
-    queryKey: [...formRecordWorkflowQueryKey(id, recordId), "pdf", scope, documentId],
-    queryFn: async ({ signal }: { signal: AbortSignal }) => (await fetchFormRecordPdf(id, recordId, signal, scope, documentId)).blob(),
+  const pdfOptions = (targetId: string, documentId?: string) => ({
+    queryKey: [...formRecordWorkflowQueryKey(id, targetId), "pdf", scope, documentId],
+    queryFn: async ({ signal }: { signal: AbortSignal }) => (await fetchFormRecordPdf(id, targetId, signal, scope, documentId)).blob(),
     staleTime: 0, gcTime: 0, meta: { silent: true },
   });
-  const pdf = useQuery({ ...pdfOptions(copy?.documentId), enabled: Boolean(copy && id && recordId) });
+  const pdf = useQuery({ ...pdfOptions(copy?.recordId ?? "", copy?.documentId), enabled: Boolean(copy && id) });
   const needsLegacyHistory = detail.previousRevisionId === undefined && detail.correctionReason === undefined;
   const history = useQuery({
     queryKey: formRecordHistoryQueryKey(id, recordId, scope),
@@ -113,16 +113,16 @@ export function useWorkflowActivity(formId: string | undefined, detail: RecordAc
     } finally { setActiveRetry(null); }
   }
 
-  async function download(documentId?: string) {
-    try { saveBlobAs(await client.fetchQuery(pdfOptions(documentId)), `${detail.displayNumber ?? id}.pdf`); }
+  async function download(targetId: string, documentId?: string) {
+    try { saveBlobAs(await client.fetchQuery(pdfOptions(targetId, documentId)), `${detail.displayNumber ?? id}.pdf`); }
     catch (error) { if (!isCancelledError(error)) toastError(apiErrorMessage(error, t)); }
   }
 
-  function pdfActions(documentId?: string): RowAction[] {
-    return id && recordId ? [{ label: t("forms:workflow.viewPdf"), accessibleName: t("forms:workflow.viewPdf"), icon: Eye,
-      onSelect: (opener) => setCopy({ documentId, opener }) },
+  function pdfActions(documentId?: string, targetId = recordId): RowAction[] {
+    return id && targetId ? [{ label: t("forms:workflow.viewPdf"), accessibleName: t("forms:workflow.viewPdf"), icon: Eye,
+      onSelect: (opener) => setCopy({ documentId, recordId: targetId, opener }) },
     { label: t("forms:workflow.downloadPdf"), accessibleName: t("forms:workflow.downloadPdf"), icon: FileDown,
-      onSelect: () => { void download(documentId); } }] : [];
+      onSelect: () => { void download(targetId, documentId); } }] : [];
   }
 
   function retryAction(target: RetryTarget, confirm: boolean): RowAction {
@@ -168,11 +168,16 @@ export function useWorkflowActivity(formId: string | undefined, detail: RecordAc
   }
 
   const rows: ActivityRow[] = [];
+  const archivedPdf = previousId && detail.previousHasPdf ? pdfActions(undefined, previousId) : [];
+  const correctionActions = [...showPrevious, ...archivedPdf];
+  if (detail.previousApproval) rows.push({ key: "previous-approval", moment: "Corrected",
+    atUtc: detail.previousApproval.atUtc, who: detail.previousApproval.name,
+    what: t("forms:recordStates.Approved"), status: status(), actions: archivedPdf });
   const recipients = new Map<string, Recipient>();
   for (const [index, event] of (workflow?.activity ?? []).entries()) {
     const key = event.executionId ?? `${event.kind}:${index}`;
     const actions = event.documentId ? pdfActions(event.documentId) : [];
-    if (event.kind === "Correction") actions.push(...showPrevious);
+    if (event.kind === "Correction") actions.push(...correctionActions);
     if (mayRetry && event.canRetry && event.executionId && event.version != null) {
       actions.push(retryAction({ executionId: event.executionId, version: event.version }, false));
     }
@@ -195,7 +200,10 @@ export function useWorkflowActivity(formId: string | undefined, detail: RecordAc
     atUtc: detail.rejection?.atUtc, detail: detail.rejection?.reason ?? t("forms:workflow.noReason"), status: status() });
   if (scope === "own" && detail.state === "Approved") rows.push({ key: "own-approval", moment: "Approval", what: t("forms:recordStates.Approved"), status: status() });
   if ((detail.correctedBy || revisionReason || previousId) && !workflow?.activity.some(({ kind }) => kind === "Correction")) rows.push({ key: "corrected", moment: "Corrected",
-    what: t("forms:workflow.corrected"), atUtc: detail.correctedBy?.atUtc, who: detail.correctedBy?.name, detail: revisionReason, actions: showPrevious, status: status() });
+    what: t("forms:workflow.corrected"), atUtc: detail.correctedBy?.atUtc, who: detail.correctedBy?.name, detail: revisionReason, actions: correctionActions, status: status() });
+  if (detail.previousApproval && detail.state === "PendingApproval") rows.push({ key: "approval-again", moment: "Corrected",
+    what: t("forms:workflow.approvalAgain"), atUtc: workflow?.approval?.requestedAtUtc,
+    detail: t("forms:workflow.newPdfOnApproval"), status: status("Pending") });
   if (detail.voided && !workflow?.activity.some(({ kind }) => kind === "Void")) rows.push({ key: "voided", moment: "Voided",
     what: t("forms:recordStates.Voided"), atUtc: detail.voided.atUtc, who: detail.voided.name, detail: detail.voided.reason, status: status() });
   if ((workflow?.pdf || detail.hasPdf) && !workflow?.activity.some(({ documentId }) => documentId)) rows.push({ key: "pdf", moment: "Received",

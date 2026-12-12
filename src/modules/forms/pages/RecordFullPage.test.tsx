@@ -298,6 +298,33 @@ it("muestra el motivo y abre la revisión previa sin depender de la primera pág
   expect(historyReads).toBe(0);
 });
 
+it("conserva la aprobación y el PDF de la respuesta anterior cuando vuelve a aprobación", async () => {
+  setupHandlers({ scope: "own-records" });
+  const base = `/api/organization/forms/${formId}/own-records`;
+  const pdfReads: string[] = [];
+  server.use(
+    http.get(`${base}/${rec2}`, () => HttpResponse.json(detail({
+      state: "PendingApproval", corrected: true, previousRevisionId: rec1, previousHasPdf: true,
+      previousApproval: { atUtc: "2026-10-13T19:00:00Z" }, correctionReason: "Corregí los datos del pedido",
+    }))),
+    http.get(`${base}/:id/pdf`, ({ params }) => {
+      pdfReads.push(String(params.id));
+      return HttpResponse.json({ status: 404, code: "Forms.Pdf.NotFound" }, { status: 404 });
+    }),
+  );
+  const { user } = mountForms(formsMember(["formrecords.create"], ["forms"]), fullPath(rec2));
+  const activity = within(await screen.findByRole("region", { name: "Actividad" }));
+  expect(await activity.findByText("Aprobada")).toBeVisible();
+  expect(activity.getByText("Por aprobar otra vez")).toBeVisible();
+  expect(activity.getByText("El PDF nuevo sale al aprobarla.")).toBeVisible();
+  const row = activity.getByText("Corregí los datos del pedido").closest("tr");
+  expect(row).not.toBeNull();
+  within(row!).getByRole("button", { name: /^Acciones de/ }).focus();
+  await user.keyboard("{Enter}");
+  await user.click(await screen.findByRole("menuitem", { name: "Ver PDF" }));
+  await waitFor(() => expect(pdfReads).toEqual([rec1]));
+});
+
 it("vuelve a leer después de un 409 y abre la versión que reemplazó la respuesta", async () => {
   setupHandlers({ scope: "own-records" });
   const base = `/api/organization/forms/${formId}/own-records`;

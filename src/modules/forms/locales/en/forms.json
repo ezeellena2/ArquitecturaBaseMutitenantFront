@@ -153,6 +153,8 @@
     "recipient": "Notice",
     "noReason": "No reason",
     "corrected": "Corrected",
+    "approvalAgain": "Awaiting approval again",
+    "newPdfOnApproval": "The new PDF will be ready after approval.",
     "retry": "Retry",
     "retrying": "Retrying…",
     "retried": "A retry was requested.",

@@ -16385,7 +16385,55 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                        "application/problem+json": {
+                            type?: null | string;
+                            title?: null | string;
+                            /** Format: int32 */
+                            status?: null | number;
+                            detail?: null | string;
+                            instance?: null | string;
+                            code: string;
+                            traceId: string;
+                            errors?: {
+                                [key: string]: string[];
+                            };
+                            /** Format: int32 */
+                            retryAfter?: null | number;
+                            /** Format: int32 */
+                            attemptsLeft?: null | number;
+                            dailyLimit?: null | number;
+                            /** Format: date-time */
+                            dailyResetAtUtc?: null | string;
+                            /** Format: date-time */
+                            monthlyResetAtUtc?: null | string;
+                            /** Format: int32 */
+                            n?: null | number;
+                            uses?: null | string[];
+                            /** Format: int32 */
+                            invalidCount?: null | number;
+                            invalidRows?: null | {
+                                /** Format: int32 */
+                                position: number;
+                                /** Format: uuid */
+                                itemId: string;
+                                text: string;
+                                /** @enum {string} */
+                                reason: "required" | "range" | "length" | "invalid";
+                            }[];
+                            /** Format: int32 */
+                            limit?: number;
+                            /** Format: int32 */
+                            length?: number;
+                            /** Format: uuid */
+                            publicationId?: null | string;
+                            forms?: null | components["schemas"]["FormCatalogFieldUsage"][];
+                            issues?: null | components["schemas"]["FormPublicationIssueResponse"][];
+                            /** Format: int32 */
+                            count?: null | number;
+                            dataName?: null | string;
+                            /** @description Etiqueta de la pregunta cuya opción fue retirada, si está disponible. */
+                            fieldLabel?: string;
+                        };
                     };
                 };
                 /** @description Payload Too Large; Forms.Entry.TooLarge */
@@ -18309,7 +18357,55 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                        "application/problem+json": {
+                            type?: null | string;
+                            title?: null | string;
+                            /** Format: int32 */
+                            status?: null | number;
+                            detail?: null | string;
+                            instance?: null | string;
+                            code: string;
+                            traceId: string;
+                            errors?: {
+                                [key: string]: string[];
+                            };
+                            /** Format: int32 */
+                            retryAfter?: null | number;
+                            /** Format: int32 */
+                            attemptsLeft?: null | number;
+                            dailyLimit?: null | number;
+                            /** Format: date-time */
+                            dailyResetAtUtc?: null | string;
+                            /** Format: date-time */
+                            monthlyResetAtUtc?: null | string;
+                            /** Format: int32 */
+                            n?: null | number;
+                            uses?: null | string[];
+                            /** Format: int32 */
+                            invalidCount?: null | number;
+                            invalidRows?: null | {
+                                /** Format: int32 */
+                                position: number;
+                                /** Format: uuid */
+                                itemId: string;
+                                text: string;
+                                /** @enum {string} */
+                                reason: "required" | "range" | "length" | "invalid";
+                            }[];
+                            /** Format: int32 */
+                            limit?: number;
+                            /** Format: int32 */
+                            length?: number;
+                            /** Format: uuid */
+                            publicationId?: null | string;
+                            forms?: null | components["schemas"]["FormCatalogFieldUsage"][];
+                            issues?: null | components["schemas"]["FormPublicationIssueResponse"][];
+                            /** Format: int32 */
+                            count?: null | number;
+                            dataName?: null | string;
+                            /** @description Etiqueta de la pregunta cuya opción fue retirada, si está disponible. */
+                            fieldLabel?: string;
+                        };
                     };
                 };
                 /** @description Payload Too Large; Forms.Entry.TooLarge */
@@ -46885,7 +46981,7 @@ export interface components {
             questions: components["schemas"]["FormEntryQuestionResponse"][];
             titles: components["schemas"]["FormSectionTitleResponse"][];
             answers: {
-                [key: string]: components["schemas"]["FormRecordValueResponse"];
+                [key: string]: components["schemas"]["FormRecordValueResponse"] | null;
             };
             rows: components["schemas"]["FormRecordRowItem"][];
             files: components["schemas"]["StructuredRecordFileResponse"][];

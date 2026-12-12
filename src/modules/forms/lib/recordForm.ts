@@ -303,7 +303,8 @@ export interface RecordActivityEvent {
 export type RecordActivityDetail = Pick<FormRecordDetailResponse,
   "submittedAtUtc" | "channel" | "respondent" | "sentBy" | "enteredBy" |
   "locationRequested" | "locationReceived" | "locationSkipped"> & Partial<Pick<FormRecordDetailResponse,
-    "id" | "displayNumber" | "formName" | "state" | "rejection" | "correctedBy" | "previousRevisionId" | "correctionReason" | "voided" | "hasPdf">>;
+    "id" | "displayNumber" | "formName" | "state" | "rejection" | "correctedBy" | "previousRevisionId" | "previousApproval" |
+    "previousHasPdf" | "correctionReason" | "voided" | "hasPdf">>;
 
 /**
  * Los renglones del momento «Al recibirla» (267), los mismos en recuadros y en la tabla de ocho columnas: la mandó, si salió

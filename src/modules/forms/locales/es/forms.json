@@ -153,6 +153,8 @@
     "recipient": "Aviso",
     "noReason": "Sin motivo",
     "corrected": "Corregida",
+    "approvalAgain": "Por aprobar otra vez",
+    "newPdfOnApproval": "El PDF nuevo sale al aprobarla.",
     "retry": "Reintentar",
     "retrying": "Reintentando…",
     "retried": "Pedimos reintentar.",
