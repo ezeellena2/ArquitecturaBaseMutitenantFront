@@ -99,8 +99,8 @@ export function createPrivateCommand(readyFile, { wait = (file) => waitFile(file
 // E14: `orgDeliver` despacha lo pendiente del chat y devuelve el último formulario enviado; `orgFormReply` lo responde
 // con las respuestas por pregunta (su id o `field_<id>`), como lo manda WhatsApp.
 const organizationOrders = {
-  orgNumber: ["tenantId"], orgInbound: ["text", "reply"], orgProcess: [], orgOutbound: [], orgDeliver: [],
-  orgFormReply: ["answers", "flowIndex", "files"], orgInboundPhoto: [], orgLostFormReply: [],
+  orgNumber: ["tenantId", "reuseScenario"], orgInbound: ["text", "reply"], orgProcess: [], orgOutbound: [], orgDeliver: [],
+  orgFormReply: ["answers", "flowIndex", "files"], orgInboundPhoto: [], orgInboundAudio: [], orgLostFormReply: [],
 };
 const botButtons = ["bot.link", "bot.promotions.yes", "bot.promotions.no", "bot.unsubscribe"];
 
@@ -135,7 +135,11 @@ function formAnswer(value) {
 
 function organizationOrder(kind, scenario, extra) {
   assert.ok(scenario.length <= 40, "El escenario de una organización va hasta 40 caracteres.");
-  if (kind === "orgNumber") assert.ok(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(extra.tenantId ?? ""), "La organización no es válida.");
+  if (kind === "orgNumber") {
+    assert.ok(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(extra.tenantId ?? ""), "La organización no es válida.");
+    assert.ok(extra.reuseScenario === undefined || typeof extra.reuseScenario === "string"
+      && /^[A-Za-z0-9_-]{1,40}$/.test(extra.reuseScenario) && extra.reuseScenario !== scenario, "El escenario que originó el número no es válido.");
+  }
   if (kind === "orgFormReply") {
     const { answers, flowIndex, files } = extra;
     assert.ok(answers !== null && typeof answers === "object" && !Array.isArray(answers), "Las respuestas van por pregunta.");

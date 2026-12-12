@@ -6,6 +6,8 @@ import { navigationResponses, reloadResponse, responsesForAction, safeActionErro
 import { decideAfterRecoveryNotice, recoveryRow, selectRecovery } from "./test-e2e-real-whatsapp-recovery.mjs";
 import { pickerButton } from "./e2e-pieza.mjs";
 
+export { casosAsistenteDefinitions, casosAsistenteManualChecks, runCasosAsistenteJourney } from "./recorrido-usuario-casos-asistente.mjs";
+
 export const e8SourceRevision = "8a3ac6a57c6bb411bff13967ab74f4501b38b45e";
 export const e8ManualChecks = [
   "Google: completar el ingreso con una cuenta del proveedor; el recorrido sólo verifica el destino OAuth.",

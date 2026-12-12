@@ -7,6 +7,7 @@ import { baseUrl } from "./recorrido-usuario-entorno.mjs";
 import { execFileSync } from "node:child_process";
 import { e8Definitions, e8ManualChecks, e8SourceRevision, requireE8Control } from "./recorrido-usuario-whatsapp.mjs";
 import * as whatsappJourney from "./recorrido-usuario-whatsapp.mjs";
+import { requireSimulatedChannel } from "./recorrido-usuario-casos-asistente.mjs";
 import { botOption, chatsInboxEndpoints, e11Definitions, e11ManualChecks, enterPersonalHome, nationalPhone, outboundCount, runE11Journey,
   untakenInInbox } from "./recorrido-usuario-e11.mjs";
 import { e9Definitions, e9ManualChecks, factorSecretMasks, newcomerOf, operatorNameOf, runE9Journey, waitForAuditList } from "./recorrido-usuario-e9.mjs";
@@ -94,6 +95,14 @@ test("el recorrido de una etapa corre solo sus pasos, con la clave de sus commit
   assert.deepEqual(biblioteca.definitions.map(({ recorrido }) => recorrido),
     [...Array(8).fill("armar-una-plantilla"), ...Array(9).fill("usar-una-plantilla")]);
   assert.equal(new Set(biblioteca.definitions.map(({ id }) => id)).size, 17);
+  const { casosAsistenteDefinitions, runCasosAsistenteJourney } = whatsappJourney;
+  const e23 = stageJourneyOf("23-asistente");
+  assert.deepEqual(parseJourneyArguments(["--no-build", "--etapa=23-asistente"]),
+    { build: false, widths: [1440, 390], stage: "23-asistente" });
+  assert.equal(e23.definitions, casosAsistenteDefinitions);
+  assert.equal(e23.run, runCasosAsistenteJourney);
+  assert.deepEqual(new Set(e23.definitions.map(({ recorrido }) => recorrido)), new Set(["los-casos-del-asistente"]));
+  assert.equal(new Set(e23.definitions.map(({ id }) => id)).size, e23.definitions.length);
   // Los reportes del asistente corren con `--etapa=catalogo-y-reportes`: pedir un reporte y descargarlo, con su número y su cliente.
   assert.deepEqual(parseJourneyArguments(["--no-build", "--width=390", "--etapa=catalogo-y-reportes"]),
     { build: false, widths: [390], stage: "catalogo-y-reportes" });
@@ -114,6 +123,16 @@ test("el recorrido de una etapa corre solo sus pasos, con la clave de sus commit
   const { outboxValidityDefinitions, runOutboxValidityJourney } = await import("./recorrido-usuario-outbox-vigencia.mjs");
   assert.equal(stageJourneyOf("outbox-vigencia").definitions, outboxValidityDefinitions);
   assert.equal(stageJourneyOf("outbox-vigencia").run, runOutboxValidityJourney);
+});
+
+test("Los casos del asistente exige un canal aislado antes de iniciar", async () => {
+  const command = (simulated) => async (namespace, { id, kind }) => {
+    assert.equal(namespace, "assistant");
+    assert.equal(kind, "channelReady");
+    return { id, ok: true, data: { simulated, speechSimulated: simulated } };
+  };
+  assert.equal(typeof await requireSimulatedChannel(command(true)), "function");
+  await assert.rejects(() => whatsappJourney.runCasosAsistenteJourney({ env: { command: command(false) } }), /proveedor de canal simulado/u);
 });
 
 test("el índice de una corrida móvil cuenta sólo sus 55 pasos y no inventa desktop pendiente", () => {

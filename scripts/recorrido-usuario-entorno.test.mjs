@@ -186,6 +186,22 @@ test("las órdenes de la E11 llevan solo la organización, un texto o una respue
   assert.equal(calls.length, sent + 1);
 });
 
+test("E23 mantiene el cursor de cada persona al reutilizar el número aislado y admite el audio sintético", async () => {
+  const orders = [];
+  const control = environment.createWhatsAppControl(async (_namespace, order) => { orders.push(order); return { ok: true }; });
+  const primary = "walkthrough-e23-390-0";
+  const current = "walkthrough-e23-390-1";
+  const tenantId = "34bf984e-0758-4320-9f7e-d05b948f3ad2";
+  const chat = await control.begin(current, "+5491134567854");
+  await chat("orgNumber", { tenantId, reuseScenario: primary });
+  await chat("orgInboundAudio");
+  assert.deepEqual(orders[1], { kind: "orgNumber", tenantId, reuseScenario: primary, scenario: current, phone: "+5491134567854" });
+  assert.deepEqual(orders[2], { kind: "orgInboundAudio", scenario: current, phone: "+5491134567854" });
+  await assert.rejects(() => chat("orgNumber", { tenantId, reuseScenario: current }), /escenario/u);
+  await assert.rejects(() => chat("orgNumber", { tenantId, reuseScenario: "fixture/acceso" }), /escenario/u);
+  await assert.rejects(() => chat("orgInboundAudio", { phone: "+5491134567853" }), /parámetros/u);
+});
+
 test("las órdenes de la E14 entregan el formulario y lo responden solo con respuestas por pregunta", async () => {
   const calls = [];
   const whatsapp = environment.createWhatsAppControl(async (suffix, request) => { calls.push(request); return { ok: true }; });
