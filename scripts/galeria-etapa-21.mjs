@@ -65,9 +65,10 @@ const detail = { id: recordId, displayNumber: number, submittedAtUtc: now, respo
 const workflow = { ruleRevision: 3, approval: { taskId, state: "Open", canDecide: true, requestedAtUtc: now, reasonRequired: true, roleName: approval.roleName }, activity: [] };
 const sheetCalls = [get(`${form}/records/columns`, columns), post(`${form}/records/search`, paged([detail])),
   post(`${form}/records/facets`, { total: 1, dimensions: [] }), get(record, detail), get(`${record}/workflow`, workflow),
+  get(`${form}/approvals/${taskId}`, approval),
   post(`${record}/navigation`, { previousId: null, nextId: null, position: 1, total: 1 })];
 const queueCalls = [get(`${forms}/pending`, paged([{ id, name, pending: 1 }])), get(`${form}/approvals`, paged([approval])),
-  get(`${form}/approvals/${taskId}`, approval), get(`${form}/approvals/${taskId}/continuation`, { items: [], position: 1, total: 1 }), ...sheetCalls];
+  get(`${form}/approvals/${taskId}/continuation`, { items: [], position: 1, total: 1 }), ...sheetCalls];
 const queueApp = app(`${sheet}?vista=por-aprobar`, queueCalls, [number, "Supervisión"]);
 const approvalApp = (confirm) => app(`${sheet}?vista=por-aprobar&respuesta=${taskId}`, queueCalls,
   confirm ? [`¿Aprobar ${number}?`, "Cancelar"] : [number, "Aprobar"], confirm ? [click("Aprobar")] : []);
@@ -109,7 +110,8 @@ function editorApp(deactivated = false) {
     ...(deactivated ? { deactivated: { atUtc: now, byName: "Lucía Fernández" } } : {}) };
   return app(route, [get(form, model), get(`${forms}/settings`, { maxFileMiB: 7, platformMaxFileMiB: 20, version: 1 }),
     get(`${forms}/catalogs`, paged([])), get(`${forms}/catalogs/filter-counts`, { all: 0, active: 0 }), ...sheetCalls,
-    get(`${form}/lifecycle`, { openSends: 2, loadsInApp: true, recordCount: 24 })], [name, deactivated ? "Dado de baja" : "Correo"]);
+    get(`${form}/lifecycle`, { openSends: 2, loadsInApp: true, recordCount: 24 })],
+  [name, deactivated ? `De baja · versión ${model.activeVersion.number}` : "Correo"]);
 }
 const entry = { ...sample("forms", "Versión activa con bloque para cargar"), name, submitLabel: "Enviar", questions: [email], titles: [] };
 function entryApp(invalid = false) {

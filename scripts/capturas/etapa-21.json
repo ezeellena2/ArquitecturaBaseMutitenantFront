@@ -1387,25 +1387,6 @@
           },
           {
             "method": "GET",
-            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
-            "status": 200,
-            "body": {
-              "recordId": "00000000-0000-4000-8000-000000002104",
-              "taskId": "00000000-0000-4000-8000-000000002105",
-              "submittedAtUtc": "2026-10-16T12:00:00Z",
-              "displayNumber": "VIS-000130",
-              "reasonRequired": true,
-              "version": 4,
-              "formName": "Visita a cliente",
-              "respondent": {
-                "kind": "Member",
-                "name": "Tomás Acosta"
-              },
-              "roleName": "Supervisión"
-            }
-          },
-          {
-            "method": "GET",
             "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105/continuation",
             "status": 200,
             "body": {
@@ -1537,6 +1518,25 @@
                 "roleName": "Supervisión"
               },
               "activity": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
+            "status": 200,
+            "body": {
+              "recordId": "00000000-0000-4000-8000-000000002104",
+              "taskId": "00000000-0000-4000-8000-000000002105",
+              "submittedAtUtc": "2026-10-16T12:00:00Z",
+              "displayNumber": "VIS-000130",
+              "reasonRequired": true,
+              "version": 4,
+              "formName": "Visita a cliente",
+              "respondent": {
+                "kind": "Member",
+                "name": "Tomás Acosta"
+              },
+              "roleName": "Supervisión"
             }
           },
           {
@@ -1789,25 +1789,6 @@
           },
           {
             "method": "GET",
-            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
-            "status": 200,
-            "body": {
-              "recordId": "00000000-0000-4000-8000-000000002104",
-              "taskId": "00000000-0000-4000-8000-000000002105",
-              "submittedAtUtc": "2026-10-16T12:00:00Z",
-              "displayNumber": "VIS-000130",
-              "reasonRequired": true,
-              "version": 4,
-              "formName": "Visita a cliente",
-              "respondent": {
-                "kind": "Member",
-                "name": "Tomás Acosta"
-              },
-              "roleName": "Supervisión"
-            }
-          },
-          {
-            "method": "GET",
             "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105/continuation",
             "status": 200,
             "body": {
@@ -1939,6 +1920,25 @@
                 "roleName": "Supervisión"
               },
               "activity": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
+            "status": 200,
+            "body": {
+              "recordId": "00000000-0000-4000-8000-000000002104",
+              "taskId": "00000000-0000-4000-8000-000000002105",
+              "submittedAtUtc": "2026-10-16T12:00:00Z",
+              "displayNumber": "VIS-000130",
+              "reasonRequired": true,
+              "version": 4,
+              "formName": "Visita a cliente",
+              "respondent": {
+                "kind": "Member",
+                "name": "Tomás Acosta"
+              },
+              "roleName": "Supervisión"
             }
           },
           {
@@ -2152,25 +2152,6 @@
           },
           {
             "method": "GET",
-            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
-            "status": 200,
-            "body": {
-              "recordId": "00000000-0000-4000-8000-000000002104",
-              "taskId": "00000000-0000-4000-8000-000000002105",
-              "submittedAtUtc": "2026-10-16T12:00:00Z",
-              "displayNumber": "VIS-000130",
-              "reasonRequired": true,
-              "version": 4,
-              "formName": "Visita a cliente",
-              "respondent": {
-                "kind": "Member",
-                "name": "Tomás Acosta"
-              },
-              "roleName": "Supervisión"
-            }
-          },
-          {
-            "method": "GET",
             "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105/continuation",
             "status": 200,
             "body": {
@@ -2302,6 +2283,25 @@
                 "roleName": "Supervisión"
               },
               "activity": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
+            "status": 200,
+            "body": {
+              "recordId": "00000000-0000-4000-8000-000000002104",
+              "taskId": "00000000-0000-4000-8000-000000002105",
+              "submittedAtUtc": "2026-10-16T12:00:00Z",
+              "displayNumber": "VIS-000130",
+              "reasonRequired": true,
+              "version": 4,
+              "formName": "Visita a cliente",
+              "respondent": {
+                "kind": "Member",
+                "name": "Tomás Acosta"
+              },
+              "roleName": "Supervisión"
             }
           },
           {
@@ -2515,25 +2515,6 @@
           },
           {
             "method": "GET",
-            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
-            "status": 200,
-            "body": {
-              "recordId": "00000000-0000-4000-8000-000000002104",
-              "taskId": "00000000-0000-4000-8000-000000002105",
-              "submittedAtUtc": "2026-10-16T12:00:00Z",
-              "displayNumber": "VIS-000130",
-              "reasonRequired": true,
-              "version": 4,
-              "formName": "Visita a cliente",
-              "respondent": {
-                "kind": "Member",
-                "name": "Tomás Acosta"
-              },
-              "roleName": "Supervisión"
-            }
-          },
-          {
-            "method": "GET",
             "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105/continuation",
             "status": 200,
             "body": {
@@ -2665,6 +2646,25 @@
                 "roleName": "Supervisión"
               },
               "activity": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
+            "status": 200,
+            "body": {
+              "recordId": "00000000-0000-4000-8000-000000002104",
+              "taskId": "00000000-0000-4000-8000-000000002105",
+              "submittedAtUtc": "2026-10-16T12:00:00Z",
+              "displayNumber": "VIS-000130",
+              "reasonRequired": true,
+              "version": 4,
+              "formName": "Visita a cliente",
+              "respondent": {
+                "kind": "Member",
+                "name": "Tomás Acosta"
+              },
+              "roleName": "Supervisión"
             }
           },
           {
@@ -2878,25 +2878,6 @@
           },
           {
             "method": "GET",
-            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
-            "status": 200,
-            "body": {
-              "recordId": "00000000-0000-4000-8000-000000002104",
-              "taskId": "00000000-0000-4000-8000-000000002105",
-              "submittedAtUtc": "2026-10-16T12:00:00Z",
-              "displayNumber": "VIS-000130",
-              "reasonRequired": true,
-              "version": 4,
-              "formName": "Visita a cliente",
-              "respondent": {
-                "kind": "Member",
-                "name": "Tomás Acosta"
-              },
-              "roleName": "Supervisión"
-            }
-          },
-          {
-            "method": "GET",
             "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105/continuation",
             "status": 200,
             "body": {
@@ -3028,6 +3009,25 @@
                 "roleName": "Supervisión"
               },
               "activity": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
+            "status": 200,
+            "body": {
+              "recordId": "00000000-0000-4000-8000-000000002104",
+              "taskId": "00000000-0000-4000-8000-000000002105",
+              "submittedAtUtc": "2026-10-16T12:00:00Z",
+              "displayNumber": "VIS-000130",
+              "reasonRequired": true,
+              "version": 4,
+              "formName": "Visita a cliente",
+              "respondent": {
+                "kind": "Member",
+                "name": "Tomás Acosta"
+              },
+              "roleName": "Supervisión"
             }
           },
           {
@@ -3241,25 +3241,6 @@
           },
           {
             "method": "GET",
-            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
-            "status": 200,
-            "body": {
-              "recordId": "00000000-0000-4000-8000-000000002104",
-              "taskId": "00000000-0000-4000-8000-000000002105",
-              "submittedAtUtc": "2026-10-16T12:00:00Z",
-              "displayNumber": "VIS-000130",
-              "reasonRequired": true,
-              "version": 4,
-              "formName": "Visita a cliente",
-              "respondent": {
-                "kind": "Member",
-                "name": "Tomás Acosta"
-              },
-              "roleName": "Supervisión"
-            }
-          },
-          {
-            "method": "GET",
             "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105/continuation",
             "status": 200,
             "body": {
@@ -3391,6 +3372,25 @@
                 "roleName": "Supervisión"
               },
               "activity": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
+            "status": 200,
+            "body": {
+              "recordId": "00000000-0000-4000-8000-000000002104",
+              "taskId": "00000000-0000-4000-8000-000000002105",
+              "submittedAtUtc": "2026-10-16T12:00:00Z",
+              "displayNumber": "VIS-000130",
+              "reasonRequired": true,
+              "version": 4,
+              "formName": "Visita a cliente",
+              "respondent": {
+                "kind": "Member",
+                "name": "Tomás Acosta"
+              },
+              "roleName": "Supervisión"
             }
           },
           {
@@ -3611,25 +3611,6 @@
           },
           {
             "method": "GET",
-            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
-            "status": 200,
-            "body": {
-              "recordId": "00000000-0000-4000-8000-000000002104",
-              "taskId": "00000000-0000-4000-8000-000000002105",
-              "submittedAtUtc": "2026-10-16T12:00:00Z",
-              "displayNumber": "VIS-000130",
-              "reasonRequired": true,
-              "version": 4,
-              "formName": "Visita a cliente",
-              "respondent": {
-                "kind": "Member",
-                "name": "Tomás Acosta"
-              },
-              "roleName": "Supervisión"
-            }
-          },
-          {
-            "method": "GET",
             "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105/continuation",
             "status": 200,
             "body": {
@@ -3761,6 +3742,25 @@
                 "roleName": "Supervisión"
               },
               "activity": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
+            "status": 200,
+            "body": {
+              "recordId": "00000000-0000-4000-8000-000000002104",
+              "taskId": "00000000-0000-4000-8000-000000002105",
+              "submittedAtUtc": "2026-10-16T12:00:00Z",
+              "displayNumber": "VIS-000130",
+              "reasonRequired": true,
+              "version": 4,
+              "formName": "Visita a cliente",
+              "respondent": {
+                "kind": "Member",
+                "name": "Tomás Acosta"
+              },
+              "roleName": "Supervisión"
             }
           },
           {
@@ -3981,25 +3981,6 @@
           },
           {
             "method": "GET",
-            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
-            "status": 200,
-            "body": {
-              "recordId": "00000000-0000-4000-8000-000000002104",
-              "taskId": "00000000-0000-4000-8000-000000002105",
-              "submittedAtUtc": "2026-10-16T12:00:00Z",
-              "displayNumber": "VIS-000130",
-              "reasonRequired": true,
-              "version": 4,
-              "formName": "Visita a cliente",
-              "respondent": {
-                "kind": "Member",
-                "name": "Tomás Acosta"
-              },
-              "roleName": "Supervisión"
-            }
-          },
-          {
-            "method": "GET",
             "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105/continuation",
             "status": 200,
             "body": {
@@ -4131,6 +4112,25 @@
                 "roleName": "Supervisión"
               },
               "activity": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
+            "status": 200,
+            "body": {
+              "recordId": "00000000-0000-4000-8000-000000002104",
+              "taskId": "00000000-0000-4000-8000-000000002105",
+              "submittedAtUtc": "2026-10-16T12:00:00Z",
+              "displayNumber": "VIS-000130",
+              "reasonRequired": true,
+              "version": 4,
+              "formName": "Visita a cliente",
+              "respondent": {
+                "kind": "Member",
+                "name": "Tomás Acosta"
+              },
+              "roleName": "Supervisión"
             }
           },
           {
@@ -4424,6 +4424,25 @@
                 "roleName": "Supervisión"
               },
               "activity": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
+            "status": 200,
+            "body": {
+              "recordId": "00000000-0000-4000-8000-000000002104",
+              "taskId": "00000000-0000-4000-8000-000000002105",
+              "submittedAtUtc": "2026-10-16T12:00:00Z",
+              "displayNumber": "VIS-000130",
+              "reasonRequired": true,
+              "version": 4,
+              "formName": "Visita a cliente",
+              "respondent": {
+                "kind": "Member",
+                "name": "Tomás Acosta"
+              },
+              "roleName": "Supervisión"
             }
           },
           {
@@ -4746,6 +4765,25 @@
                 "roleName": "Supervisión"
               },
               "activity": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
+            "status": 200,
+            "body": {
+              "recordId": "00000000-0000-4000-8000-000000002104",
+              "taskId": "00000000-0000-4000-8000-000000002105",
+              "submittedAtUtc": "2026-10-16T12:00:00Z",
+              "displayNumber": "VIS-000130",
+              "reasonRequired": true,
+              "version": 4,
+              "formName": "Visita a cliente",
+              "respondent": {
+                "kind": "Member",
+                "name": "Tomás Acosta"
+              },
+              "roleName": "Supervisión"
             }
           },
           {
@@ -5076,6 +5114,25 @@
             }
           },
           {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
+            "status": 200,
+            "body": {
+              "recordId": "00000000-0000-4000-8000-000000002104",
+              "taskId": "00000000-0000-4000-8000-000000002105",
+              "submittedAtUtc": "2026-10-16T12:00:00Z",
+              "displayNumber": "VIS-000130",
+              "reasonRequired": true,
+              "version": 4,
+              "formName": "Visita a cliente",
+              "respondent": {
+                "kind": "Member",
+                "name": "Tomás Acosta"
+              },
+              "roleName": "Supervisión"
+            }
+          },
+          {
             "method": "POST",
             "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/records/00000000-0000-4000-8000-000000002104/navigation",
             "status": 200,
@@ -5374,6 +5431,25 @@
             }
           },
           {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
+            "status": 200,
+            "body": {
+              "recordId": "00000000-0000-4000-8000-000000002104",
+              "taskId": "00000000-0000-4000-8000-000000002105",
+              "submittedAtUtc": "2026-10-16T12:00:00Z",
+              "displayNumber": "VIS-000130",
+              "reasonRequired": true,
+              "version": 4,
+              "formName": "Visita a cliente",
+              "respondent": {
+                "kind": "Member",
+                "name": "Tomás Acosta"
+              },
+              "roleName": "Supervisión"
+            }
+          },
+          {
             "method": "POST",
             "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/records/00000000-0000-4000-8000-000000002104/navigation",
             "status": 200,
@@ -5664,6 +5740,25 @@
                 "roleName": "Supervisión"
               },
               "activity": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
+            "status": 200,
+            "body": {
+              "recordId": "00000000-0000-4000-8000-000000002104",
+              "taskId": "00000000-0000-4000-8000-000000002105",
+              "submittedAtUtc": "2026-10-16T12:00:00Z",
+              "displayNumber": "VIS-000130",
+              "reasonRequired": true,
+              "version": 4,
+              "formName": "Visita a cliente",
+              "respondent": {
+                "kind": "Member",
+                "name": "Tomás Acosta"
+              },
+              "roleName": "Supervisión"
             }
           },
           {
@@ -5959,25 +6054,6 @@
           },
           {
             "method": "GET",
-            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
-            "status": 200,
-            "body": {
-              "recordId": "00000000-0000-4000-8000-000000002104",
-              "taskId": "00000000-0000-4000-8000-000000002105",
-              "submittedAtUtc": "2026-10-16T12:00:00Z",
-              "displayNumber": "VIS-000130",
-              "reasonRequired": true,
-              "version": 4,
-              "formName": "Visita a cliente",
-              "respondent": {
-                "kind": "Member",
-                "name": "Tomás Acosta"
-              },
-              "roleName": "Supervisión"
-            }
-          },
-          {
-            "method": "GET",
             "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105/continuation",
             "status": 200,
             "body": {
@@ -6112,6 +6188,25 @@
             }
           },
           {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
+            "status": 200,
+            "body": {
+              "recordId": "00000000-0000-4000-8000-000000002104",
+              "taskId": "00000000-0000-4000-8000-000000002105",
+              "submittedAtUtc": "2026-10-16T12:00:00Z",
+              "displayNumber": "VIS-000130",
+              "reasonRequired": true,
+              "version": 4,
+              "formName": "Visita a cliente",
+              "respondent": {
+                "kind": "Member",
+                "name": "Tomás Acosta"
+              },
+              "roleName": "Supervisión"
+            }
+          },
+          {
             "method": "POST",
             "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/records/00000000-0000-4000-8000-000000002104/navigation",
             "status": 200,
@@ -6164,7 +6259,7 @@
         "readySelector": "main",
         "readyTexts": [
           "Visita a cliente",
-          "Dado de baja"
+          "De baja · versión 2"
         ],
         "responses": [
           {
@@ -6325,7 +6420,7 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-11-27T12:00:00Z",
               "modifiedBy": null,
-              "version": 27,
+              "version": 29,
               "deactivated": {
                 "atUtc": "2026-10-16T12:00:00Z",
                 "byName": "Lucía Fernández"
@@ -6493,6 +6588,25 @@
                 "roleName": "Supervisión"
               },
               "activity": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
+            "status": 200,
+            "body": {
+              "recordId": "00000000-0000-4000-8000-000000002104",
+              "taskId": "00000000-0000-4000-8000-000000002105",
+              "submittedAtUtc": "2026-10-16T12:00:00Z",
+              "displayNumber": "VIS-000130",
+              "reasonRequired": true,
+              "version": 4,
+              "formName": "Visita a cliente",
+              "respondent": {
+                "kind": "Member",
+                "name": "Tomás Acosta"
+              },
+              "roleName": "Supervisión"
             }
           },
           {
@@ -6705,7 +6819,7 @@
               "hasConnectedNumber": true,
               "modifiedAtUtc": "2026-11-27T12:00:00Z",
               "modifiedBy": null,
-              "version": 27,
+              "version": 29,
               "deactivated": null,
               "hasRecords": false,
               "retirement": null,
@@ -6870,6 +6984,25 @@
                 "roleName": "Supervisión"
               },
               "activity": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
+            "status": 200,
+            "body": {
+              "recordId": "00000000-0000-4000-8000-000000002104",
+              "taskId": "00000000-0000-4000-8000-000000002105",
+              "submittedAtUtc": "2026-10-16T12:00:00Z",
+              "displayNumber": "VIS-000130",
+              "reasonRequired": true,
+              "version": 4,
+              "formName": "Visita a cliente",
+              "respondent": {
+                "kind": "Member",
+                "name": "Tomás Acosta"
+              },
+              "roleName": "Supervisión"
             }
           },
           {
@@ -7801,25 +7934,6 @@
           },
           {
             "method": "GET",
-            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
-            "status": 200,
-            "body": {
-              "recordId": "00000000-0000-4000-8000-000000002104",
-              "taskId": "00000000-0000-4000-8000-000000002105",
-              "submittedAtUtc": "2026-10-16T12:00:00Z",
-              "displayNumber": "VIS-000130",
-              "reasonRequired": true,
-              "version": 4,
-              "formName": "Visita a cliente",
-              "respondent": {
-                "kind": "Member",
-                "name": "Tomás Acosta"
-              },
-              "roleName": "Supervisión"
-            }
-          },
-          {
-            "method": "GET",
             "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105/continuation",
             "status": 200,
             "body": {
@@ -7951,6 +8065,25 @@
                 "roleName": "Supervisión"
               },
               "activity": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
+            "status": 200,
+            "body": {
+              "recordId": "00000000-0000-4000-8000-000000002104",
+              "taskId": "00000000-0000-4000-8000-000000002105",
+              "submittedAtUtc": "2026-10-16T12:00:00Z",
+              "displayNumber": "VIS-000130",
+              "reasonRequired": true,
+              "version": 4,
+              "formName": "Visita a cliente",
+              "respondent": {
+                "kind": "Member",
+                "name": "Tomás Acosta"
+              },
+              "roleName": "Supervisión"
             }
           },
           {
@@ -8221,25 +8354,6 @@
           },
           {
             "method": "GET",
-            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
-            "status": 200,
-            "body": {
-              "recordId": "00000000-0000-4000-8000-000000002104",
-              "taskId": "00000000-0000-4000-8000-000000002105",
-              "submittedAtUtc": "2026-10-16T12:00:00Z",
-              "displayNumber": "VIS-000130",
-              "reasonRequired": true,
-              "version": 4,
-              "formName": "Visita a cliente",
-              "respondent": {
-                "kind": "Member",
-                "name": "Tomás Acosta"
-              },
-              "roleName": "Supervisión"
-            }
-          },
-          {
-            "method": "GET",
             "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105/continuation",
             "status": 200,
             "body": {
@@ -8371,6 +8485,25 @@
                 "roleName": "Supervisión"
               },
               "activity": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/forms/00000000-0000-4000-8000-000000002101/approvals/00000000-0000-4000-8000-000000002105",
+            "status": 200,
+            "body": {
+              "recordId": "00000000-0000-4000-8000-000000002104",
+              "taskId": "00000000-0000-4000-8000-000000002105",
+              "submittedAtUtc": "2026-10-16T12:00:00Z",
+              "displayNumber": "VIS-000130",
+              "reasonRequired": true,
+              "version": 4,
+              "formName": "Visita a cliente",
+              "respondent": {
+                "kind": "Member",
+                "name": "Tomás Acosta"
+              },
+              "roleName": "Supervisión"
             }
           },
           {
