@@ -25,6 +25,7 @@ import { cicloDeVidaDefinitions, cicloDeVidaManualChecks, runCicloDeVidaJourney 
 import { fotosYDocumentosDefinitions, fotosYDocumentosManualChecks, runFotosYDocumentosJourney } from "./recorrido-usuario-fotos-y-documentos.mjs";
 import { condicionesCalculosLineasDefinitions, condicionesCalculosLineasManualChecks, runCondicionesCalculosLineasJourney } from "./recorrido-usuario-condiciones-calculos-lineas.mjs";
 import { cargarWebDefinitions, cargarWebManualChecks, runCargarWebJourney } from "./recorrido-usuario-cargar-web.mjs";
+import { reglasYAprobacionDefinitions, reglasYAprobacionManualChecks, runReglasYAprobacionJourney } from "./recorrido-usuario-reglas-y-aprobacion.mjs";
 import { reportesDefinitions, reportesManualChecks, runReportesJourney } from "./recorrido-usuario-reportes.mjs";
 import { mcpDefinitions, runMcpJourney } from "./recorrido-usuario-mcp.mjs";
 import { outboxValidityDefinitions, runOutboxValidityJourney } from "./recorrido-usuario-outbox-vigencia.mjs";
@@ -194,6 +195,8 @@ export const stageJourneys = Object.freeze([
     definitions: condicionesCalculosLineasDefinitions, manual: condicionesCalculosLineasManualChecks, run: runCondicionesCalculosLineasJourney }),
   Object.freeze({ claves: Object.freeze(["20-cargar-desde-la-web"]), title: "20 · Cargar desde la web",
     definitions: cargarWebDefinitions, manual: cargarWebManualChecks, run: runCargarWebJourney }),
+  Object.freeze({ claves: Object.freeze(["21-reglas-y-aprobacion"]), title: "21 · Reglas y aprobación",
+    definitions: reglasYAprobacionDefinitions, manual: reglasYAprobacionManualChecks, run: runReglasYAprobacionJourney }),
   // Los reportes del asistente (KAN-335) también: su número y su cliente, que escribe para que haya un chat que contar, y las
   // órdenes del asistente del preparador. Prende WhatsApp por su cuenta, así corre sola o detrás de la E17.
   Object.freeze({ claves: Object.freeze(["catalogo-y-reportes"]), title: "Catálogo de capacidades y reportes",
@@ -706,6 +709,7 @@ async function runWidth({ width, context, env, record, output, signal, journey =
   // Reportes del asistente (catalogo-y-reportes, verificación): la Dueña pide los chats por equipo y descarga el Excel y el CSV.
   await runCondicionesCalculosLineasJourney({ page, platformPage, width, env, base: baseUrl, record, signOut, login, owner: businessEmail, organization, operator });
   await runCargarWebJourney({ page, platformPage, width, env, base: baseUrl, record, signOut, login, owner: businessEmail, organization, operator });
+  await runReglasYAprobacionJourney({ page, platformPage, width, env, base: baseUrl, record, signOut, login, owner: businessEmail, organization, operator });
   await runReportesJourney({ page, platformPage, width, env, base: baseUrl, record, signOut, login, owner: businessEmail, organization, operator });
   // Salida real de la sesión de Plataforma, sin tocar cookies a mano entre recorridos.
   await platformPage.setViewportSize(viewport(1440)); await signOut(platformPage, "Plataforma");
@@ -723,10 +727,10 @@ export async function main({ build = true, widths: selectedWidths = widths, stag
   const steps = journey ? [...journey.definitions] : definitions.map(([id, title, expected]) => ({ id, title, expected }));
   if (!journey) {
     steps.splice(29, 0, ...e8Definitions);
-    steps.push(...await loadAssistantJourneyDefinitions(), ...e11Definitions, ...e9Definitions, ...base12Definitions, ...base12bDefinitions, ...accionesDefinitions, ...formsDefinitions, ...formulariosDefinitions, ...respuestasDefinitions, ...datosPersonasDefinitions, ...cicloDeVidaDefinitions, ...fotosYDocumentosDefinitions, ...condicionesCalculosLineasDefinitions, ...cargarWebDefinitions, ...reportesDefinitions);
+    steps.push(...await loadAssistantJourneyDefinitions(), ...e11Definitions, ...e9Definitions, ...base12Definitions, ...base12bDefinitions, ...accionesDefinitions, ...formsDefinitions, ...formulariosDefinitions, ...respuestasDefinitions, ...datosPersonasDefinitions, ...cicloDeVidaDefinitions, ...fotosYDocumentosDefinitions, ...condicionesCalculosLineasDefinitions, ...cargarWebDefinitions, ...reglasYAprobacionDefinitions, ...reportesDefinitions);
   }
-  const report = { date, stage: journey ? journey.title : "Etapas 7, 8, 8b, 11, 9 y base de la 12, con su segunda parte, acciones del asistente, 12 · Catálogos, 13 · Campos de los catálogos, 14 · Formularios, 15 · Respuestas, 16 · Datos de las personas y filtros, 17 · Ciclo de vida y copiar, 18 · Fotos y documentos, 19 · Condiciones, cálculos y líneas, 20 · Cargar desde la web y el catálogo de capacidades y reportes", widths: selectedWidths, sourceRevision: e8SourceRevision,
-    manual: journey ? [...journey.manual] : [...e8ManualChecks, "Anthropic real: cargar la clave y probar el proveedor externo.", ...e11ManualChecks, ...e9ManualChecks, ...base12ManualChecks, ...base12bManualChecks, ...accionesManualChecks, ...formsManualChecks, ...formulariosManualChecks, ...respuestasManualChecks, ...datosPersonasManualChecks, ...cicloDeVidaManualChecks, ...fotosYDocumentosManualChecks, ...condicionesCalculosLineasManualChecks, ...cargarWebManualChecks, ...reportesManualChecks], startedAtUtc: new Date(started).toISOString(), finished: false, cleanup: "pendiente", steps: steps.map((step) => ({ ...step, results: selectedWidths.map((width) => ({ width, status: "pending", actual: "Pendiente" })) })) };
+  const report = { date, stage: journey ? journey.title : "Etapas 7, 8, 8b, 11, 9 y base de la 12, con su segunda parte, acciones del asistente, 12 · Catálogos, 13 · Campos de los catálogos, 14 · Formularios, 15 · Respuestas, 16 · Datos de las personas y filtros, 17 · Ciclo de vida y copiar, 18 · Fotos y documentos, 19 · Condiciones, cálculos y líneas, 20 · Cargar desde la web, 21 · Reglas y aprobación y el catálogo de capacidades y reportes", widths: selectedWidths, sourceRevision: e8SourceRevision,
+    manual: journey ? [...journey.manual] : [...e8ManualChecks, "Anthropic real: cargar la clave y probar el proveedor externo.", ...e11ManualChecks, ...e9ManualChecks, ...base12ManualChecks, ...base12bManualChecks, ...accionesManualChecks, ...formsManualChecks, ...formulariosManualChecks, ...respuestasManualChecks, ...datosPersonasManualChecks, ...cicloDeVidaManualChecks, ...fotosYDocumentosManualChecks, ...condicionesCalculosLineasManualChecks, ...cargarWebManualChecks, ...reglasYAprobacionManualChecks, ...reportesManualChecks], startedAtUtc: new Date(started).toISOString(), finished: false, cleanup: "pendiente", steps: steps.map((step) => ({ ...step, results: selectedWidths.map((width) => ({ width, status: "pending", actual: "Pendiente" })) })) };
   const persist = async () => {
     await writeFile(path.join(output, "resultados.json"), `${JSON.stringify(report, null, 2)}\n`);
     await writeFile(path.join(output, "index.html"), renderIndex(report));

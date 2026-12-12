@@ -79,6 +79,11 @@ test("el recorrido de una etapa corre solo sus pasos, con la clave de sus commit
   assert.equal(carga.manual, cargarWebManualChecks);
   assert.equal(carga.run, runCargarWebJourney);
   assert.ok(carga.definitions.every(({ recorrido }) => recorrido === "cargar-una-respuesta"));
+  const reglas = stageJourneyOf("21-reglas-y-aprobacion");
+  assert.deepEqual(parseJourneyArguments(["--no-build", "--etapa=21-reglas-y-aprobacion"]),
+    { build: false, widths: [1440, 390], stage: "21-reglas-y-aprobacion" });
+  assert.deepEqual([...new Set(reglas.definitions.map(({ recorrido }) => recorrido))], ["armar-las-reglas", "aprobar-o-rechazar"]);
+  assert.ok(reglas.manual.some((step) => step.includes("WhatsApp real")));
   // Los reportes del asistente corren con `--etapa=catalogo-y-reportes`: pedir un reporte y descargarlo, con su número y su cliente.
   assert.deepEqual(parseJourneyArguments(["--no-build", "--width=390", "--etapa=catalogo-y-reportes"]),
     { build: false, widths: [390], stage: "catalogo-y-reportes" });
