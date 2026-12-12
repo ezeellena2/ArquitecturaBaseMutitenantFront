@@ -84,6 +84,16 @@ test("el recorrido de una etapa corre solo sus pasos, con la clave de sus commit
     { build: false, widths: [1440, 390], stage: "21-reglas-y-aprobacion" });
   assert.deepEqual([...new Set(reglas.definitions.map(({ recorrido }) => recorrido))], ["armar-las-reglas", "aprobar-o-rechazar"]);
   assert.ok(reglas.manual.some((step) => step.includes("WhatsApp real")));
+  assert.deepEqual(parseJourneyArguments(["--no-build", "--etapa=22-biblioteca"]),
+    { build: false, widths: [1440, 390], stage: "22-biblioteca" });
+  const { bibliotecaDefinitions, bibliotecaManualChecks, runBibliotecaJourney } = await import("./recorrido-usuario-biblioteca.mjs");
+  const biblioteca = stageJourneyOf("22-biblioteca");
+  assert.equal(biblioteca.definitions, bibliotecaDefinitions);
+  assert.equal(biblioteca.manual, bibliotecaManualChecks);
+  assert.equal(biblioteca.run, runBibliotecaJourney);
+  assert.deepEqual(biblioteca.definitions.map(({ recorrido }) => recorrido),
+    [...Array(8).fill("armar-una-plantilla"), ...Array(9).fill("usar-una-plantilla")]);
+  assert.equal(new Set(biblioteca.definitions.map(({ id }) => id)).size, 17);
   // Los reportes del asistente corren con `--etapa=catalogo-y-reportes`: pedir un reporte y descargarlo, con su número y su cliente.
   assert.deepEqual(parseJourneyArguments(["--no-build", "--width=390", "--etapa=catalogo-y-reportes"]),
     { build: false, widths: [390], stage: "catalogo-y-reportes" });
