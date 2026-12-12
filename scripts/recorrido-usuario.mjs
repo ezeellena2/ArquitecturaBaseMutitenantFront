@@ -215,7 +215,7 @@ export function stageJourneyOf(clave) {
   return stageJourneys.find((journey) => journey.claves.includes(clave)) ?? null;
 }
 
-async function runWidth({ width, context, env, record, output, signal, journey = null }) {
+async function runWidth({ width, context, env, record, output, signal, journey = null, isolatedSession = false }) {
   const page = await context.newPage();
   await page.setViewportSize(viewport(width));
   page.setDefaultTimeout(30_000);
@@ -387,8 +387,10 @@ async function runWidth({ width, context, env, record, output, signal, journey =
     await signOut(page, organization);
     await openPlatform();
     await journey.run({ page, platformPage, width, env, base: baseUrl, record, signOut, awaitApp, login, requestCode, verify,
-      owner: businessEmail, organization, operator, signal });
-    await platformPage.setViewportSize(viewport(1440)); await signOut(platformPage, "Plataforma");
+      owner: businessEmail, organization, operator, signal, isolatedSession });
+    if (!isolatedSession) {
+      await platformPage.setViewportSize(viewport(1440)); await signOut(platformPage, "Plataforma");
+    }
     await platformPage.close(); await page.close();
     return;
   }
@@ -755,11 +757,15 @@ export async function main({ build = true, widths: selectedWidths = widths, stag
       console.info("Inicia entorno E2E aislado.");
       env = await createEnvironment({ build });
       const savedCookies = await env.oldSession();
-      context = await chromium.launchPersistentContext(path.join(env.directory, "perfil-browser"), {
-        headless: true, ignoreHTTPSErrors: true, locale: "es-AR", viewport: viewport(1440),
-      });
-      await context.addCookies(savedCookies);
-      assert.ok((await context.cookies(baseUrl.href)).some((cookie) => cookie.name === ".AspNetCore.Identity.Application"));
+      const isolatedSession = stage === "23-asistente";
+      async function openContext(directory) {
+        context = await chromium.launchPersistentContext(path.join(env.directory, directory), {
+          headless: true, ignoreHTTPSErrors: true, locale: "es-AR", viewport: viewport(1440),
+        });
+        await context.addCookies(savedCookies);
+        assert.ok((await context.cookies(baseUrl.href)).some((cookie) => cookie.name === ".AspNetCore.Identity.Application"));
+      }
+      await openContext("perfil-browser");
       console.info("Un contexto persistente listo con la sesión anterior guardada.");
       // La disponibilidad de /alive no visita una puerta ni altera la sesión guardada.
       for (let attempt = 0; ; attempt++) {
@@ -786,7 +792,13 @@ export async function main({ build = true, widths: selectedWidths = widths, stag
         } });
         console.info(`PASÓ ${activeStep}`);
       };
-      for (const width of selectedWidths) await runWidth({ width, context, env, record, output, signal: cancellation.signal, journey });
+      for (const [index, width] of selectedWidths.entries()) {
+        if (isolatedSession && index > 0) {
+          await context.close();
+          await openContext(`perfil-browser-${width}`);
+        }
+        await runWidth({ width, context, env, record, output, signal: cancellation.signal, journey, isolatedSession });
+      }
       report.finished = true;
     }, [
       async () => { await context?.close(); },

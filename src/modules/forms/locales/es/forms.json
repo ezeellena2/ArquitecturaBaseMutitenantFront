@@ -5,6 +5,7 @@
     "forms": "Formularios",
     "catalogs": "Catálogos",
     "templateLibrary": "Biblioteca",
+    "missing": "Formularios que faltan",
     "personData": "Datos de las personas"
   },
   "platformPermissionArea": "Formularios",

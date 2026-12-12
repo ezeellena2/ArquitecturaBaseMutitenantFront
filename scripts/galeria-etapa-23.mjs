@@ -2,6 +2,7 @@ import { writeFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { api, at320, click, fill, galleryApp, galleryCase, scroll } from "../src/test/gallery.ts";
 import { visualOperator } from "../src/test/mocks/currentUsers.ts";
+import { referenceDataFixture } from "../src/test/mocks/handlers.ts";
 import { meOwner, rows, surveyDetail } from "./galeria-etapa-17.mjs";
 
 const now = "2026-10-16T14:00:00Z";
@@ -11,15 +12,18 @@ const id = (value) => `00000000-0000-4000-8000-${String(2300 + value).padStart(1
 const paged = (items) => ({ items, page: 1, pageSize: 10, totalCount: items.length, totalPages: items.length ? 1 : 0, hasPrevious: false, hasNext: false });
 const get = (path, body, query) => api("GET", path, body, 200, query);
 const post = (path, body) => api("POST", path, body);
-const permissions = [...new Set([...meOwner.effectivePermissions.organization, "whatsapp.manage", "whatsapp.customers", "formsuggestions.manage"])];
+const permissions = [...new Set([...meOwner.effectivePermissions.organization, "whatsapp.manage", "whatsapp.customers", "formsuggestions.manage", "formrules.manage"])];
 const owner = { ...meOwner, features: ["whatsapp", "forms", "assistant"], permissions,
   effectivePermissions: { ...meOwner.effectivePermissions, organization: permissions } };
 const withoutAssistant = { ...owner, features: ["whatsapp", "forms"] };
 const operator = { ...visualOperator, moduleCapabilities: [{ key: "assistant", available: false, canConfigure: true, canReadUsage: false }] };
 
 function app(route, fixtures, readyTexts, actions = [], user = owner, readySelector = "main") {
+  const topicsBadge = { pending: { topics: 0, questions: 0 } };
+  const badges = user.access === "business" && user.features?.includes("assistant")
+    ? [get(`${wa}/unanswered-topics/filter-counts`, topicsBadge), get(`${formRoot}/missing/filter-counts`, topicsBadge)] : [];
   return galleryApp(user.access === "platform" ? "visual-operator" : "visual-owner", route, [get("/api/me", user),
-    ...(user.access === "platform" ? [] : [get(`${wa}/untaken`, { customers: 2, internal: null })]), ...fixtures],
+    ...(user.access === "platform" ? [] : [get(`${wa}/untaken`, { customers: 2, internal: null })]), ...fixtures, ...badges],
   { now, readyTexts, actions, readySelector });
 }
 
@@ -110,7 +114,11 @@ const model = { id: id(31), name: "Sonnet", provider: "Anthropic", providerModel
 const settings = { unsupportedProvider: false, defaultModelId: model.id, allowedModelIds: [model.id], effort: "medium", dailyMessageLimit: 50,
   monthlyOrganizationBudget: { amount: 100, currency: "USD" }, monthlyPersonalBudget: { amount: 50, currency: "USD" }, personalEnabled: false,
   retentionDays: 30, hasKey: true, maskedKeySuffix: "…efgh", version: 20, maxReplyLength: 600, maxRepliesPerDay: 30, maxFormOffersPerDay: 50 };
-const platformSettings = app("/plataforma/asistente/configuracion", [get(`${platforms}/settings`, settings), get(`${platforms}/models`, paged([model]))],
+const reference = referenceDataFixture();
+const platformReference = { ...reference, currencies: [...reference.currencies,
+  { code: "USD", name: "Dólar estadounidense", displaySymbol: "USD", symbol: "$", minorUnits: 2 }] };
+const platformSettings = app("/plataforma/asistente/configuracion", [get(`${platforms}/settings`, settings),
+  get(`${platforms}/models`, paged([model])), get("/api/reference-data", platformReference)],
   ["Máximos del asistente de WhatsApp"], [], operator);
 
 const q = { fieldId: id(39), type: "ShortText", label: "Cliente", maxLength: 80, decimals: null, catalogFields: null };
@@ -190,7 +198,9 @@ export function buildGallery() {
   const alert = { id: "assistantUnanswered:5", kind: "assistantUnanswered", params: { count: "3" }, occurredAtUtc: now,
     link: topicRoutes.whatsapp[1], read: false };
   const notifications = [get("/api/notifications", { items: [alert], unread: 1 })];
-  add("temas", "Campana-23", "Con avisos", app("/org", notifications, ["3 preguntas sin respuesta del asistente"], [click("Avisos: 1")], owner, "body"), { stateKey: "campana" });
+  const home = get("/api/home", { organization: { users: { total: 11 }, roles: { total: 7 }, companies: { total: 3 },
+    publicPage: { state: "Published" }, settings: { domain: "delta.ejemplo.com" }, audit: { lastChangeAtUtc: now } }, companies: [], pending: [] });
+  add("temas", "Campana-23", "Con avisos", app("/org", [...notifications, home], ["3 preguntas sin respuesta del asistente"], [click("Avisos: 1")], owner, "body"), { stateKey: "campana" });
   add("temas", "M-Campana-23", "Con avisos", app("/avisos", notifications, ["3 preguntas sin respuesta del asistente"]));
 
   add("formularios", "FRM-Editor-Asistente", "Con «Cuándo lo ofrece»", formEditor("", ["Cuándo lo ofrece el asistente"]));

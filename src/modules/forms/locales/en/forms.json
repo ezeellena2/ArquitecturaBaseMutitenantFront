@@ -5,6 +5,7 @@
     "forms": "Forms",
     "catalogs": "Catalogs",
     "templateLibrary": "Library",
+    "missing": "Missing forms",
     "personData": "People data"
   },
   "platformPermissionArea": "Forms",

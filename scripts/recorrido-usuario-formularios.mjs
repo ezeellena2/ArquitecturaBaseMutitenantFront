@@ -110,10 +110,15 @@ async function waitValue(locator, expected, timeout = 10_000) {
 
 // ── El editor ───────────────────────────────────────────────────────────────────────────────────────────────────────────
 /** «Formularios» por su dirección; devuelve el listado. */
+function newFormControls(page) {
+  return page.getByRole("button", { name: "Nuevo formulario", exact: true })
+    .or(page.getByRole("link", { name: "Nuevo formulario", exact: true }));
+}
+
 export async function openForms(page, base) {
   const [list] = await Promise.all([page.waitForResponse(apiResponse("GET", formsApi)), page.goto(new URL(formsRoute, base).href)]);
   assert.equal(list.status(), 200, `El listado de formularios respondió ${list.status()}.`);
-  await visibleFirst(page.getByRole("link", { name: "Nuevo formulario", exact: true })).waitFor();
+  await visibleFirst(newFormControls(page)).waitFor();
   return list.json();
 }
 
@@ -136,7 +141,11 @@ export async function formDetail(page, formId) {
 export async function startForm(page, base, { name, submitLabel, prefix, audience }) {
   assert.ok(name && (!audience || audience in audienceLabels), "Un formulario con su nombre y para quién es.");
   await openForms(page, base);
-  await visibleFirst(page.getByRole("link", { name: "Nuevo formulario", exact: true })).click();
+  const newForm = visibleFirst(newFormControls(page));
+  const opensMenu = await newForm.evaluate((element) => element.tagName === "BUTTON");
+  await newForm.click();
+  if (opensMenu) await visibleFirst(page.getByRole("menuitem", { name: "Desde cero", exact: true })
+    .or(page.getByRole("link", { name: "Desde cero", exact: true }))).click();
   await visibleFirst(page.getByRole("heading", { name: "Nuevo formulario", exact: true })).waitFor();
   await page.getByRole("textbox", { name: fieldName("Nombre") }).fill(name);
   if (submitLabel) await page.getByRole("textbox", { name: fieldName("Texto del botón final") }).fill(submitLabel);

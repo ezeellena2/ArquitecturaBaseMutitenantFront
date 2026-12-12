@@ -324,7 +324,7 @@ export const formsRegistration: ModuleRegistration = {
     },
     { access: "business", path: `${templateLibraryPath}/:id`, guard: formsGuard("forms.manage"), Page: TemplatePage },
     { access: "business", path: missingFormsPath, guard: manageMissingForms, Page: MissingFormsPage,
-      navigation: { placement: "panel", panel: formsPanel, panelGroup: "catalogs", labelKey: "formsTopics:title", icon: FileQuestion, Badge: MissingFormsBadge } },
+      navigation: { placement: "panel", panel: formsPanel, panelGroup: "catalogs", labelKey: "forms:nav.missing", icon: FileQuestion, Badge: MissingFormsBadge } },
     {
       access: "business",
       path: organizationFormSettingsPath,

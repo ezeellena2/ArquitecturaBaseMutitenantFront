@@ -4,6 +4,7 @@ import { createAssistantControl } from "./assistant-real-control.mjs";
 import { cargarWebApi } from "./recorrido-usuario-cargar-web.mjs";
 import { chatLog, chatsApiOf, createForm, draftForm, formsApi, openChat, publishForm, saveForm, signOutOwnerFromHome } from "./recorrido-usuario-formularios.mjs";
 import { act, apiResponse, enableModule, formsModuleName, pick, sessionOf } from "./recorrido-usuario-forms.mjs";
+import { safeDiagnostic } from "./recorrido-usuario.mjs";
 
 const assistantRoute = "/org/whatsapp/asistente";
 const agentPath = "/api/organization/whatsapp/assistant/agent";
@@ -58,6 +59,7 @@ export async function runCasosAsistenteJourney(ctx) {
   const saveAgent = () => act(page, apiResponse("PUT", agentPath), () => button(page, "Guardar cambios").click(), { status: 200 });
   assert.ok(width in phonesByWidth, "El recorrido de E23 corre a 1440 o a 390.");
   let ownerReady = false;
+  let completed = false;
   let form;
   let tenantId;
   let burstCustomer;
@@ -156,7 +158,7 @@ export async function runCasosAsistenteJourney(ctx) {
         limits: { ...agent.limits, customers: { ...agent.limits.customers, formOffersPerDay: 1 } },
       } });
       await draftForm(page, base, { name: formName, submitLabel: "Enviar pedido", prefix: "SVE23", audience: "Customers",
-        questions: [{ label: "Qué necesitás reparar", type: "ShortText" }],
+        questions: [{ label: "Qué hay que reparar", type: "ShortText" }],
       }, { phone });
       form = await createForm(page);
       await role(page, "textbox", /Cuándo lo ofrece el asistente/u).fill("Cuando solicitan cargar un pedido de servicio técnico.");
@@ -211,8 +213,9 @@ export async function runCasosAsistenteJourney(ctx) {
     },
     async () => {
       const rulesPath = `${formsApi}/${form.id}/rules`;
-      await page.goto(url(`/org/formularios/${form.id}/reglas`));
-      const before = await cargarWebApi(page, rulesPath);
+      const loaded = await act(page, apiResponse("GET", rulesPath),
+        () => page.goto(url(`/org/formularios/${form.id}/reglas`)), { status: 200 });
+      const before = await loaded.json();
       await button(page, "Armar desde un texto").click();
       const proposal = role(page, "dialog", "Armar desde un texto");
       await role(proposal, "textbox", "Qué tiene que pasar").fill("Cuando llegue una respuesta, prepará el PDF.");
@@ -224,9 +227,17 @@ export async function runCasosAsistenteJourney(ctx) {
   ];
 
   try {
-    for (const [index, step] of steps.entries()) await record(casosAsistenteDefinitions[index].id, width, () => page, step);
+    for (const [index, step] of steps.entries()) {
+      await record(casosAsistenteDefinitions[index].id, width, () => page, step, (error) => safeDiagnostic(error.message));
+    }
+    completed = true;
   } finally {
     await platformPage.setViewportSize(platformViewport);
-    if (ownerReady) await signOutOwnerFromHome(ctx);
+    if (ownerReady && completed && !ctx.isolatedSession) {
+      // La propuesta quedó sin guardar a propósito. La salida del recorrido confirma solo ese descarte.
+      const discardDraft = (dialog) => dialog.type() === "beforeunload" ? dialog.accept() : dialog.dismiss();
+      page.on("dialog", discardDraft);
+      try { await signOutOwnerFromHome(ctx); } finally { page.off("dialog", discardDraft); }
+    }
   }
 }

@@ -20,7 +20,7 @@ export function AgentAttentionFields({ attention, onChange }: { attention: Whats
   return <>
     <div className="max-w-xs"><AgentInboxPicker inbox={inbox} onChange={setInbox} /></div>
     <Section title={t("assistant.attention.title")} phone="inset">
-      <SectionFields className="grid gap-4 md:grid-cols-2">
+      <SectionFields className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
         <FormField label={t("assistant.attention.who")}>
           <Picker value={row.mode} options={modes.map(({ value, label }) => ({ value, label: t(label) }))} onChange={(mode) => {
             if (mode === "Assistant" || mode === "Person") update({ mode });
