@@ -238,7 +238,7 @@ function makePreviewPages(items: readonly FormEditorItem[], block: FormQuestionD
   });
 }
 
-function PreviewSheet({ draft, framed }: { draft: FormDraftState; framed: boolean }) {
+function PreviewSheet({ draft, framed, focusRows = false }: { draft: FormDraftState; framed: boolean; focusRows?: boolean }) {
   const { t } = useTranslation("forms");
   const format = useFormat();
   const [page, setPage] = useState(0);
@@ -249,6 +249,13 @@ function PreviewSheet({ draft, framed }: { draft: FormDraftState; framed: boolea
   const interactive = new Set(questions.flatMap((question) => (question.visibleIf ?? []).map((condition) => condition.fieldId)));
   const visible = evaluateVisibility(questions, answers);
   const pages = makePreviewPages(draft.items, rowsBlock(draft.items), visible);
+  // Al abrir el bloque en el editor, el teléfono pasa a la pantalla de un ítem (y vuelve al principio al cerrarlo).
+  const [seenFocus, setSeenFocus] = useState(focusRows);
+  if (focusRows !== seenFocus) {
+    setSeenFocus(focusRows);
+    setPage(focusRows ? Math.max(0, pages.findIndex((next) => next.kind === "row")) : 0);
+    setTrail([]);
+  }
   const current = Math.min(page, pages.length - 1);
   const view = pages[current];
   const items = view?.items ?? [];
@@ -337,7 +344,7 @@ function PreviewSheet({ draft, framed }: { draft: FormDraftState; framed: boolea
  * «Así lo ve quien lo recibe» al costado del editor (`FRM-Editor`, `.pv .tel`): dibuja en vivo el nombre del formulario, los
  * subtítulos de sección, cada pregunta con su tipo y ayuda, «(opcional)» y el texto del botón final.
  */
-export function FormPreviewPhone({ draft, expanded = false }: { draft: FormDraftState; expanded?: boolean }) {
+export function FormPreviewPhone({ draft, expanded = false, focusRows = false }: { draft: FormDraftState; expanded?: boolean; focusRows?: boolean }) {
   const { t } = useTranslation("forms");
   return (
     <div
@@ -351,7 +358,7 @@ export function FormPreviewPhone({ draft, expanded = false }: { draft: FormDraft
       )}
     >
       <div aria-hidden="true" className="h-[2.125rem] shrink-0" />
-      <PreviewSheet draft={draft} framed />
+      <PreviewSheet draft={draft} framed focusRows={focusRows} />
     </div>
   );
 }

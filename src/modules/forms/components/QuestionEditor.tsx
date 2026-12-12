@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUp, Plus } from "lucide-react";
-import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Fragment, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { createRequestUuid } from "@/shared/api/requestUuid";
 import { useFormat } from "@/shared/format/useFormat";
@@ -48,6 +48,7 @@ import { formLimits } from "../lib/formLimits";
 import { conditionSources, hasBrokenConditions } from "../lib/conditions";
 import { hasBrokenFormula } from "../lib/formula";
 import { ConditionsEditor } from "./logic/ConditionsEditor";
+import { PreviewRowsFocusContext } from "./previewRowsFocus";
 import { CalculationEditor } from "./logic/CalculationEditor";
 import { RowsBlockEditor } from "./logic/RowsBlockEditor";
 import {
@@ -789,6 +790,14 @@ export function QuestionEditor({
   const [pendingTypeChange, setPendingTypeChange] = useState<PendingTypeChange | null>(null);
   const [pendingRowsMove, setPendingRowsMove] = useState<{ question: FormQuestionDraft; inSheet: boolean } | null>(null);
   const restoreSheetFocus = useRestoreFocusOnClose(sheetDraft !== null);
+
+  const setRowsFocus = useContext(PreviewRowsFocusContext);
+  const openQuestion = items.find((item) => editorItemKey(item) === openKey);
+  const rowsOpen = openQuestion?.itemKind === "question" && (openQuestion.question.kind === "Rows" || Boolean(openQuestion.question.rowsOf));
+  useEffect(() => {
+    setRowsFocus(rowsOpen);
+    return () => setRowsFocus(false);
+  }, [rowsOpen, setRowsFocus]);
 
   if (openRequest && openRequest.round !== seenRound) {
     setSeenRound(openRequest.round);

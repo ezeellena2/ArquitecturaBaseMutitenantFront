@@ -43,6 +43,7 @@ import { CopyFormDialog } from "../components/CopyFormDialog";
 import { DeactivationDetailsDialog } from "../components/DeactivationDetailsDialog";
 import { FormConflictDialog } from "../components/FormConflictDialog";
 import { FormPreviewDialog, FormPreviewPhone } from "../components/FormPreviewPhone";
+import { PreviewRowsFocusContext } from "../components/previewRowsFocus";
 import { FormWhatsAppStatus } from "../components/FormWhatsAppStatus";
 import { RemoveFormDialog } from "../components/LifecycleDialogs";
 import { OfficialPreviewDialog } from "../components/OfficialPreviewDialog";
@@ -227,17 +228,20 @@ function FormDesignColumns({
   children: ReactNode;
 }) {
   const { t } = useTranslation("forms");
+  const [rowsOpen, setRowsOpen] = useState(false);
   const expandedPreview = draft.items.some((item) => item.itemKind === "question"
     && (item.question.kind === "Rows" || item.question.kind === "Calculation" || Boolean(item.question.visibleIf?.length)));
   return (
     <div data-slot="form-design" className={cn("grid gap-3.5 lg:grid-cols-[minmax(0,1fr)_18.75rem]",
       expandedPreview && "xl:pointer-fine:grid-cols-[minmax(0,1fr)_25rem]")}>
-      <div className="flex min-w-0 flex-col gap-3.5">{children}</div>
+      <div className="flex min-w-0 flex-col gap-3.5">
+        <PreviewRowsFocusContext value={setRowsOpen}>{children}</PreviewRowsFocusContext>
+      </div>
       {phone ? null : (
         <aside aria-label={t("forms:catalog.preview.title")} className="lg:sticky lg:top-0 lg:self-start">
           <div className="flex flex-col gap-2">
             <h2 className="text-[0.8125rem] font-semibold text-[var(--t2)]">{t("forms:catalog.preview.title")}</h2>
-            <FormPreviewPhone draft={draft} expanded={expandedPreview} />
+            <FormPreviewPhone draft={draft} expanded={expandedPreview} focusRows={rowsOpen} />
           </div>
         </aside>
       )}

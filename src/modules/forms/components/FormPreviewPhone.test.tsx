@@ -189,6 +189,27 @@ it("navega desde un ítem final al cierre si se elige No y puede volver al mismo
   expect(screen.getByText("Productos · ítem 1")).toBeVisible();
 });
 
+it("con el bloque abierto en el editor muestra la pantalla de un ítem, y al cerrarlo vuelve al principio", async () => {
+  const products = { ...createRowsBlock("Productos"), rows: { minRows: 0, maxRows: 2 } };
+  const draft: FormDraftState = { ...emptyNewFormDraft("Enviar"), name: "Pedido", items: [
+    { itemKind: "question", question: { ...createEmptyQuestion("ShortText"), label: "Cliente" } },
+    { itemKind: "question", question: products },
+    { itemKind: "question", question: { ...createEmptyQuestion("Number"), label: "Cantidad", rowsOf: questionReferenceId(products) } },
+  ] };
+  const client = createQueryClient({ queries: { retry: false } });
+  const phone = (focusRows: boolean) => <AppProviders client={client} modules={moduleComposition}>
+    <FormPreviewPhone draft={draft} focusRows={focusRows} />
+  </AppProviders>;
+  const { rerender } = render(phone(false));
+  expect(await screen.findByText("Cliente (opcional)")).toBeVisible();
+
+  rerender(phone(true));
+  expect(screen.getByText("Productos · ítem 1")).toBeVisible();
+
+  rerender(phone(false));
+  expect(screen.getByText("Cliente (opcional)")).toBeVisible();
+});
+
 it.each(["Photo", "Document"] as const)("termina en la pantalla de cierre con o sin el archivo final %s", async (kind) => {
   const user = userEvent.setup();
   const attach = { ...createEmptyQuestion("YesNo"), label: "¿Adjuntás un comprobante?" };
