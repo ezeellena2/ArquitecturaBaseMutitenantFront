@@ -22,7 +22,8 @@ export interface EntryFieldProps {
   readonly disabled?: boolean;
   readonly formId?: string;
   readonly versionId?: string;
-  readonly dependsOn?: { readonly label: string; readonly selected?: string; readonly changed?: boolean };
+  readonly dependsOn?: { readonly label: string; readonly selected?: string; readonly changed?: boolean;
+    readonly missingData?: string; readonly total?: number };
   readonly onChange: (value: EntryValue | undefined) => void;
   readonly onValidityChange?: (valid: boolean) => void;
 }
@@ -59,7 +60,7 @@ function CatalogEntryField({ props, formId, versionId }: { props: EntryFieldProp
   const { t } = useTranslation("forms");
   const [open, setOpen] = useState(false);
   const { dependsOn, question } = props;
-  const missing = question.options?.missingData;
+  const missing = dependsOn?.missingData ?? question.options?.missingData;
   const waiting = dependsOn !== undefined && !dependsOn.selected;
   const reason = missing ? t("forms:recordEntry.missingData", { name: missing })
     : waiting ? t("forms:recordEntry.chooseFirst", { name: dependsOn.label }) : undefined;
@@ -69,7 +70,7 @@ function CatalogEntryField({ props, formId, versionId }: { props: EntryFieldProp
   return <EntryChoices props={props} choices={page.items} warning={warning}
     picker={{ disabledReason: reason, remote: page.remote, onOpenChange: setOpen,
       placeholder: missing ? t("forms:recordEntry.listUnavailable") : reason,
-      total: page.remote.search ? undefined : page.remote.total ?? question.options?.total }} />;
+      total: page.remote.search ? undefined : page.remote.total ?? dependsOn?.total ?? question.options?.total }} />;
 }
 
 function NumberEntryField(props: EntryFieldProps) {

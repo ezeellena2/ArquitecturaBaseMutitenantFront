@@ -1,5 +1,6 @@
 import { useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useTranslation } from "react-i18next";
+import type { EntryDependentSummaries } from "../../hooks/useEntryDependentOptions";
 import { countOf } from "@/shared/format/countOf";
 import { useFormat } from "@/shared/format/useFormat";
 import { cn } from "@/shared/lib/utils";
@@ -145,6 +146,7 @@ export interface EntryRecordFormProps {
   readonly disabled?: boolean;
   readonly upload?: { readonly progress: number | null };
   readonly receipt?: FormEntrySubmitted["calculations"];
+  readonly dependentOptions?: EntryDependentSummaries;
   readonly onChange: (values: EntryValues) => void;
   readonly onFilesChange?: (files: EntryFiles) => void;
   readonly onRowsChange?: (rows: EntryRowDrafts) => void;
@@ -171,7 +173,7 @@ function ReadRecordForm({ detail, formId, scopeKey, compact = false }: ReadRecor
   );
 }
 
-function EntryRecordForm({ formId, entry, values, files, rowDrafts, errors, compact = false, disabled, upload, receipt,
+function EntryRecordForm({ formId, entry, values, files, rowDrafts, errors, compact = false, disabled, upload, receipt, dependentOptions,
   onChange, onFilesChange, onRowsChange, onValidityChange, renderSpecial }: EntryRecordFormProps) {
   const { t } = useTranslation("forms");
   const format = useFormat();
@@ -222,7 +224,9 @@ function EntryRecordForm({ formId, entry, values, files, rowDrafts, errors, comp
           const dependsOn = source ? {
             label: questions.get(source)?.label ?? "",
             selected: selectedEntryOptions(projection.values[source])[0]?.id,
-            changed: cleared.has(key),
+            changed: cleared.has(key) && !projection.answeredFields.has(key),
+            missingData: dependentOptions?.get(key)?.missingData,
+            total: dependentOptions?.get(key)?.total,
           } : undefined;
           if (question.type === "Calculation") {
             if (receipt) return <ReadOnlyField label={question.label} narrow>

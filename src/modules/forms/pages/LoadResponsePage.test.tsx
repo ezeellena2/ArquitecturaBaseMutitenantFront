@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
 import { emulatedScreen } from "@/test/utils/printMedia";
-import type { FormEntry, FormEntrySubmitted, FormRecordDetailResponse, FormRecordNavigationRequest, SearchFormRecordsRequest } from "../api/types";
+import type { FormEntry, FormEntryOption, FormEntryQuestion, FormEntrySubmitted, FormRecordDetailResponse, FormRecordNavigationRequest, SearchFormRecordsRequest } from "../api/types";
 import { clearAllFormRecordStates } from "../hooks/useFormRecordViewState";
 import { formsMember, mountForms } from "../test/support";
 
@@ -20,6 +20,122 @@ const entry: FormEntry = {
   versionId, name: "Pedido de materiales", versionNumber: 4, submitLabel: "Enviar", maxFileBytes: 5000000, titles: [],
   questions: [{ fieldId: notes, label: "Observaciones", type: "ShortText", required: true }],
 };
+
+const zone = "10000000-0000-4000-8000-000000000016";
+const north = "10000000-0000-4000-8000-000000000017";
+const south = "10000000-0000-4000-8000-000000000018";
+const price = "10000000-0000-4000-8000-000000000019";
+const gate = "10000000-0000-4000-8000-000000000020";
+const aceros = { id: "10000000-0000-4000-8000-000000000021", text: "Aceros Rosario", fields: { [price]: "42.5" } } satisfies FormEntryOption;
+const metal = { ...aceros, id: "10000000-0000-4000-8000-000000000022", text: "Metal del Sur" };
+const dependentEntry: FormEntry = { ...entry, questions: [
+  { fieldId: zone, type: "Choice", label: "Zona", required: true, choices: [{ choiceId: north, label: "Norte" }, { choiceId: south, label: "Sur" }] },
+  { fieldId: supplier, type: "Choice", label: "Proveedor", required: false, catalogId: supplier, dependsOnFieldId: zone },
+  { fieldId: amount, type: "Calculation", label: "Importe", required: false,
+    calculation: { tokens: [{ kind: "catalogField", fieldId: supplier, catalogFieldId: price }], decimals: 2 } },
+] };
+const optionResult = (item: FormEntryOption, pageSize = 1) => HttpResponse.json({ items: [item], page: 1, pageSize, totalCount: 1 });
+const choose = async (user: ReturnType<typeof mountForms>["user"], label: RegExp, item: string) => {
+  await user.click(await screen.findByRole("button", { name: label }));
+  await user.click(await screen.findByRole("option", { name: item }));
+};
+
+function deferred<T>() {
+  let resolve!: (value: T) => void;
+  const promise = new Promise<T>((complete) => { resolve = complete; });
+  return { promise, resolve };
+}
+
+describe("listas dependientes en la carga", () => {
+  function capture(posted: unknown[]) {
+    return http.post(`${api}/records`, async ({ request }) => {
+      posted.push(JSON.parse(String((await request.formData()).get("answers"))));
+      return HttpResponse.json({ recordId: id, displayNumber: "PED-000015", submittedAtUtc: "2026-12-11T12:20:00Z", calculations: [] }, { status: 201 });
+    });
+  }
+
+  function open(options: (url: URL) => Response | Promise<Response>, definition = dependentEntry) {
+    const posted: unknown[] = [];
+    server.use(http.get(`${api}/entry`, () => HttpResponse.json(definition)),
+      http.get(`${api}/entry/questions/${supplier}/options`, ({ request }) => options(new URL(request.url))), capture(posted));
+    return { ...mountForms(formsMember(["formrecords.create"], ["forms"]), `${path}/cargar`), posted };
+  }
+
+  it("elige y calcula la única opción antes de abrir el Picker normal, y envía su id", async () => {
+    const calls: URL[] = [];
+    const { user, posted } = open((url) => { calls.push(url); return optionResult(aceros); });
+    await choose(user, /^Zona/u, "Norte");
+    expect(await screen.findByRole("button", { name: /Proveedor.*Aceros Rosario/u })).toBeVisible();
+    expect(await screen.findByText("42,50")).toBeVisible();
+    expect(calls).toHaveLength(1);
+    expect(Object.fromEntries(calls[0].searchParams)).toEqual({ page: "1", pageSize: "1", dependsOn: north });
+    await user.click(screen.getByRole("button", { name: "Enviar" }));
+    expect(await screen.findByRole("heading", { name: "Enviada" })).toBeVisible();
+    expect(posted).toEqual([[{ fieldId: zone, value: north }, { fieldId: supplier, value: aceros.id }]]);
+  });
+
+  it("avisa el dato que falta y bloquea el envío desde que tiene un origen seleccionado", async () => {
+    const response = deferred<Response>();
+    const { user, posted } = open(() => response.promise);
+    await choose(user, /^Zona/u, "Norte");
+    const submit = screen.getByRole("button", { name: "Enviar" });
+    expect(submit).toHaveAttribute("aria-disabled", "true");
+    await user.click(submit);
+    response.resolve(HttpResponse.json({ code: "Forms.Offer.RecipientDataMissing", dataName: "Sucursal", status: 409 }, { status: 409 }));
+    await waitFor(() => expect(submit).toHaveAccessibleDescription("Te falta el dato «Sucursal»."));
+    expect(screen.getByRole("button", { name: /^Proveedor/u })).toHaveAccessibleDescription("Te falta el dato «Sucursal».");
+    await user.click(submit);
+    expect(posted).toEqual([]);
+  });
+
+  it("descarta una respuesta tardía de la zona anterior", async () => {
+    const started = deferred<void>();
+    const late = deferred<Response>();
+    const { user, posted } = open((url) => {
+      if (url.searchParams.get("dependsOn") !== north) return optionResult(metal);
+      started.resolve();
+      return late.promise;
+    });
+    await choose(user, /^Zona/u, "Norte");
+    await started.promise;
+    await choose(user, /^Zona/u, "Sur");
+    expect(await screen.findByRole("button", { name: /Proveedor.*Metal del Sur/u })).toBeVisible();
+    late.resolve(optionResult(aceros));
+    await user.click(screen.getByRole("button", { name: "Enviar" }));
+    expect(await screen.findByRole("heading", { name: "Enviada" })).toBeVisible();
+    expect(posted).toEqual([[{ fieldId: zone, value: south }, { fieldId: supplier, value: metal.id }]]);
+  });
+
+  it("no consulta la dependiente oculta y la consulta al mostrarla con su origen elegido", async () => {
+    const calls = vi.fn(() => optionResult(aceros));
+    const { user, posted } = open(calls, { ...dependentEntry, questions: [
+      { fieldId: gate, type: "YesNo", label: "¿Comprar?", required: false },
+      ...dependentEntry.questions.map<FormEntryQuestion>((question) => question.fieldId !== supplier ? question : { ...question,
+        visibleIf: [{ fieldId: gate, operator: "in", values: ["true"] }],
+      }),
+    ] });
+    await choose(user, /^Zona/u, "Norte");
+    expect(screen.queryByRole("button", { name: /^Proveedor/u })).not.toBeInTheDocument();
+    expect(calls).not.toHaveBeenCalled();
+    await choose(user, /^¿Comprar\?/u, "Sí");
+    expect(await screen.findByRole("button", { name: /Proveedor.*Aceros Rosario/u })).toBeVisible();
+    expect(calls).toHaveBeenCalledTimes(1);
+    await choose(user, /^¿Comprar\?/u, "No");
+    await user.click(screen.getByRole("button", { name: "Enviar" }));
+    expect(await screen.findByRole("heading", { name: "Enviada" })).toBeVisible();
+    expect(posted).toEqual([[{ fieldId: gate, value: false }, { fieldId: zone, value: north }]]);
+  });
+
+  it("conserva el vaciado explícito de la opción única al renderizar y enviar", async () => {
+    const { user, posted } = open((url) => optionResult(aceros, Number(url.searchParams.get("pageSize"))));
+    await choose(user, /^Zona/u, "Norte");
+    await choose(user, /Proveedor.*Aceros Rosario/u, "Sin respuesta");
+    expect(screen.queryByRole("button", { name: /Proveedor.*Aceros Rosario/u })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Enviar" }));
+    expect(await screen.findByRole("heading", { name: "Enviada" })).toBeVisible();
+    expect(posted).toEqual([[{ fieldId: zone, value: north }]]);
+  });
+});
 
 function setupRecords() {
   const own = `${api}/own-records`;
@@ -78,6 +194,29 @@ describe("carga de una respuesta · F8", () => {
     expect(keys).toHaveLength(2);
     expect(keys[0]).not.toBeNull();
     expect(keys[1]).toBe(keys[0]);
+  });
+
+  it("muestra el recibo en la página cuando el panel se amplía durante el envío", async () => {
+    const viewport = emulatedScreen(1440);
+    const started = deferred<void>();
+    const receipt = deferred<Response>();
+    setupRecords();
+    server.use(http.get(`${api}/entry`, () => HttpResponse.json(entry)),
+      http.post(`${api}/records`, () => { started.resolve(); return receipt.promise; }));
+    const { user, router } = mountForms(formsMember(["formrecords.create"], ["forms"]), `${path}/respuestas`);
+    await user.click(await screen.findByRole("button", { name: "Agregar respuesta" }));
+    const panel = await screen.findByRole("dialog", { name: "Nueva respuesta" });
+    await user.type(await within(panel).findByRole("textbox", { name: /Observaciones/ }), "Retira el cliente");
+    await user.click(within(panel).getByRole("button", { name: "Enviar" }));
+    await started.promise;
+    viewport.resize(390);
+    await waitFor(() => expect(router.state.location.pathname).toBe(`${path}/cargar`));
+    receipt.resolve(HttpResponse.json({
+      recordId: id, displayNumber: "PED-000004", submittedAtUtc: "2026-12-11T12:20:00Z", calculations: [],
+    } satisfies FormEntrySubmitted, { status: 201 }));
+    expect(await screen.findByRole("heading", { name: "Enviada" })).toBeVisible();
+    expect(screen.getByRole("textbox", { name: /Observaciones/ })).toHaveValue("Retira el cliente");
+    expect(screen.queryByRole("button", { name: "Enviar" })).not.toBeInTheDocument();
   });
 
   it("abre la respuesta fuera del filtro en la vista rápida y mantiene el filtro de la planilla", async () => {

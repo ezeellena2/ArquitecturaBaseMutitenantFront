@@ -11,6 +11,7 @@ import type {
 export const formEntryQueryRoot = [...formsQueryRoot, "entry"] as const;
 export const formEntriesQueryKey = (query: FormEntryListQuery) => [...formEntryQueryRoot, "list", query] as const;
 export const formEntryQueryKey = (formId: string) => [...formEntryQueryRoot, "detail", formId] as const;
+export const formEntryOptionsQueryRoot = (formId: string, versionId: string) => [...formEntryQueryKey(formId), "options", versionId] as const;
 
 export function fetchFormEntries(query: FormEntryListQuery, signal?: AbortSignal): Promise<PagedFormEntries> {
   return api.get(`${organizationFormsPath}/entry${toSearch(query, true)}`, { signal });
@@ -29,7 +30,7 @@ export function fetchFormEntryOptions(
 export function formEntryOptionPages(formId: string, versionId: string, fieldId: string, dependsOn?: string): ResourceOptions<FormEntryOption> {
   const pageSize = 50;
   return {
-    queryKeyRoot: [...formEntryQueryKey(formId), "options", versionId, fieldId, dependsOn],
+    queryKeyRoot: [...formEntryOptionsQueryRoot(formId, versionId), fieldId, dependsOn],
     pageSize,
     id: (item) => item.id,
     queryFn: async ({ page, search }, signal) => {

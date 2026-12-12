@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useEffectEvent, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { FieldPathValue } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation, useMatch, useNavigate, useParams } from "react-router";
@@ -21,17 +21,19 @@ import { NotFoundPage } from "@/shared/ui/NotFoundPage";
 import { Page } from "@/shared/ui/Page";
 import { toastSuccess } from "@/shared/ui/sonner";
 import { homeOf } from "@/tenancy/access";
-import { fetchFormEntry, formEntryQueryKey, formEntryQueryRoot } from "../api/entry";
+import { fetchFormEntry, formEntryOptionsQueryRoot, formEntryQueryKey, formEntryQueryRoot } from "../api/entry";
 import { formsDefinitionsQueryRoot } from "../api/forms";
 import { formRecordsByFormQueryRoot } from "../api/records";
 import type { FormEntry, FormEntrySubmitted } from "../api/types";
 import { EntryPanel } from "../components/entry/EntryPanel";
 import { EntrySent } from "../components/entry/EntrySent";
 import { RecordForm } from "../components/records/RecordForm";
+import { useEntryDependentOptions } from "../hooks/useEntryDependentOptions";
 import { useFormEntryUpload } from "../hooks/useFormEntryUpload";
 import { entryProjection, entryRowValues, serializeEntry } from "../lib/entryProjection";
 import { emptyEntryDraft, reconcileEntryDraft, validateEntryDraft, type EntryDraft } from "../lib/entrySubmission";
 import { recordsReturnHref } from "../lib/recordFilters";
+import { selectedEntryOptions, type EntryValue } from "../lib/recordForm";
 import { canCreateFormRecords, formEntryPath, formsPath } from "../registration";
 import { FormRecordsPage } from "./FormRecordsPage";
 
@@ -115,6 +117,7 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
   const queryClient = useQueryClient();
   const formIdAttr = useId();
   const element = useRef<HTMLFormElement>(null);
+  const pageAtCompletion = useRef(page);
   const [entry, setEntry] = useState(initial);
   const { form, resetTo } = useEditForm({ read: { ...initial, version: initial.versionNumber }, toValues: emptyEntryDraft });
   const { watch, getValues, setValue, reset, formState: { isDirty } } = form;
@@ -140,7 +143,9 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
   const hasFieldErrors = Object.keys(serverErrors).length > 0;
   const dirty = !sent && (isDirty || Object.values(files).some((items) => items.length > 0));
   const guard = useUnsavedChangesGuard(dirty || upload.isUploading);
+  useLayoutEffect(() => { pageAtCompletion.current = page; }, [page]);
   function expand() {
+    pageAtCompletion.current = true;
     guard.allowNextNavigation();
     onExpand();
   }
@@ -152,12 +157,16 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
   const projection = useMemo(() => entryProjection(entry.questions, values, files, entryRowValues(rows)),
     [entry.questions, values, files, rows]);
   const visibleFields = [...projection.shown, ...Array.from(projection.blocks.values()).flatMap(({ fields, items }) => items.length ? fields : [])];
-  const absent = visibleFields.find(({ options }) => options?.missingData)?.options?.missingData;
   const versionChanged = failure?.code === "Forms.Entry.VersionChanged";
   const blocked = unavailable(failure) || isNotFoundError(failure);
+  const dependentOptions = useEntryDependentOptions(formId, entry.versionId,
+    sent || blocked || versionChanged ? [] : projection.shown, projection.values);
+  const absent = dependentOptions.absent ?? visibleFields.find(({ options }) => options?.missingData)?.options?.missingData;
   const busy = upload.isUploading || switching;
   const saveDisabledReason = versionChanged ? t("forms:recordEntry.adoptVersion")
-    : absent ? t("forms:recordEntry.missingData", { name: absent }) : rateLimit.label ?? undefined;
+    : absent ? t("forms:recordEntry.missingData", { name: absent })
+    : dependentOptions.pending ? t("common:states.loading")
+    : dependentOptions.failed ? t("common:picker.failed") : rateLimit.label ?? undefined;
   const errors = useMemo(() => attempted ? { ...validateEntryDraft(entry, { values, files, rows }, invalid, t), ...serverErrors } : serverErrors,
     [attempted, entry, values, files, rows, invalid, serverErrors, t]);
   const heading = t("forms:recordEntry.newResponse");
@@ -173,9 +182,26 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
 
   useEffect(() => {
     if (uploadError?.code === "Forms.Record.OptionWithdrawn") {
-      void queryClient.invalidateQueries({ queryKey: [...formEntryQueryKey(formId), "options", entry.versionId] });
+      void queryClient.invalidateQueries({ queryKey: formEntryOptionsQueryRoot(formId, entry.versionId) });
     }
   }, [uploadError, queryClient, formId, entry.versionId]);
+
+  const { defaults } = dependentOptions;
+  useEffect(() => {
+    if (!defaults.length) return;
+    const draft = getValues();
+    const current = entryProjection(entry.questions, draft.values, draft.files);
+    const additions: Record<string, EntryValue> = {};
+    for (const { question, sourceFieldId, dependsOn, single } of defaults) {
+      const { fieldId, type } = question;
+      // En este intervalo la persona pudo cambiar el origen, ocultar la pregunta o vaciarla de forma explícita.
+      if (current.visible.has(fieldId) && draft.values[fieldId] === undefined
+        && selectedEntryOptions(current.values[sourceFieldId])[0]?.id === dependsOn) {
+        additions[fieldId] = type === "MultiChoice" ? [single] : single;
+      }
+    }
+    if (Object.keys(additions).length) setValue("values", { ...draft.values, ...additions });
+  }, [defaults, entry.questions, getValues, setValue]);
 
   function update<K extends keyof EntryDraft>(field: K, value: FieldPathValue<EntryDraft, K>) {
     setValue(field, value, { shouldDirty: true });
@@ -224,7 +250,7 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
   }
 
   async function submit() {
-    if (blocked || busy || versionChanged || absent || rateLimit.isRunning) return;
+    if (blocked || busy || saveDisabledReason || rateLimit.isRunning) return;
     const draft = getValues();
     setAttempted(true);
     if (Object.keys(validateEntryDraft(entry, draft, invalid, t)).length) {
@@ -239,9 +265,10 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
     void queryClient.invalidateQueries({ queryKey: formRecordsByFormQueryRoot(formId) });
     void queryClient.invalidateQueries({ queryKey: formsDefinitionsQueryRoot });
     void queryClient.invalidateQueries({ queryKey: [...formEntryQueryRoot, "list"] });
-    if (!page || keep) {
+    const inPage = pageAtCompletion.current;
+    if (!inPage || keep) {
       toastSuccess(t("forms:recordEntry.saved", { number: response.displayNumber }));
-      if (!page) onPanelSaved(response.recordId, !keep);
+      if (!inPage) onPanelSaved(response.recordId, !keep);
       reset({ ...draft, files: {} });
       clearFeedback();
       setFocusRequest({ kind: "first" });
@@ -278,11 +305,17 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
     </>} />;
   } else if (upload.exceededLimit) {
     banner = <FormError message={t("forms:recordEntry.correctFiles")} />;
+  } else if (dependentOptions.failed) {
+    banner = <FormError message={<>
+      <span>{t("common:picker.failed")}</span>
+      <Button type="button" variant="outline" onClick={dependentOptions.retry}>{t("common:actions.retry")}</Button>
+    </>} />;
   }
   const content = <form id={formIdAttr} className="flex min-w-0 flex-col gap-3" noValidate ref={element}
     onSubmit={(event) => { event.preventDefault(); void submit(); }}>
     {banner}
     <RecordForm mode="entry" formId={formId} entry={entry} compact={!page || phone} values={values} files={files} rowDrafts={rows}
+      dependentOptions={dependentOptions.summaries}
       errors={errors} onChange={(next) => update("values", next)} onFilesChange={(next) => update("files", next)}
       onRowsChange={(next) => update("rows", next)} onValidityChange={(fieldId, valid) => setInvalid((before) => {
         if (before.has(fieldId) === !valid) return before;

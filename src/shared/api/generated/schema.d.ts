@@ -15463,12 +15463,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Página de opciones elegibles de un catálogo (50), incluidas las preguntas de un bloque y sus filtros dependientes. */
+        /** @description Formularios y respuestas de la organización (E14, E15 y E17). La organización sale del token; un formulario o respuesta ajenos, borrados o con forms apagada responden 404. Opciones elegibles de un catálogo, incluidas las preguntas de un bloque y sus filtros dependientes. */
         get: {
             parameters: {
                 query?: {
                     page?: number;
-                    pageSize?: 50;
+                    pageSize?: 1 | 50;
                     search?: string;
                     dependsOn?: string;
                 };
