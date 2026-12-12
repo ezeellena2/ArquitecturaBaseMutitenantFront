@@ -146,8 +146,10 @@ El árbol ubica responsabilidades. Solo enumera archivos que sirven como modelo 
     │   │   │   ├── catalog/  el editor de un catálogo: opciones, importar, filtros y vista previa
     │   │   │   ├── entry/  carga web de respuestas: panel, controles, adjuntos y ubicación
     │   │   │   ├── logic/  los editores de condiciones, fórmulas y bloques de ítems (E19)
+    │   │   │   ├── pdf/  vista previa y descarga de documentos de respuestas
     │   │   │   ├── personData/  «Datos de las personas» (E16): las columnas de sus tablas y el diálogo del dato
-    │   │   │   └── records/  las respuestas (E15): tablero, filtros, vista rápida, ficha, carga y exportación
+    │   │   │   ├── records/  las respuestas (E15): tablero, filtros, vista rápida, ficha, carga y exportación
+    │   │   │   └── rules/  editor y revisiones de reglas de Formularios
     │   │   ├── hooks/
     │   │   ├── lib/
     │   │   ├── locales/  textos y enums propios, aportados por registration.ts
@@ -285,6 +287,8 @@ Decisión del usuario (2026-10-11): cada raíz de capa, área, módulo, proyecto
 | `src/modules/forms/` | Registro, pantallas y textos de Formularios, Catálogos y respuestas. | [Formularios](../rules/formularios.md) | `src/modules/forms/registration.ts` | [AGENTS.md](../../src/modules/forms/AGENTS.md) |
 | `src/modules/forms/components/entry/` | Carga web de respuestas, con el mismo borrador en página y panel (E20). | [Formularios](../rules/formularios.md) | `src/modules/forms/components/entry/EntryField.tsx` | [AGENTS.md](../../src/modules/forms/components/entry/AGENTS.md) |
 | `src/modules/forms/components/logic/` | Editores de condiciones, fórmulas y bloques de ítems de Formularios (E19). | [Formularios](../rules/formularios.md), [Pantallas y UI](../rules/pantallas-y-ui.md) | `src/modules/forms/components/logic/ConditionsEditor.tsx` | [AGENTS.md](../../src/modules/forms/components/logic/AGENTS.md) |
+| `src/modules/forms/components/pdf/` | Vista previa y descarga de PDF de Formularios (E21). | [Formularios](../rules/formularios.md) | `src/modules/forms/components/pdf/PdfPage.tsx` | [AGENTS.md](../../src/modules/forms/components/pdf/AGENTS.md) |
+| `src/modules/forms/components/rules/` | Editor de reglas, acciones, condiciones e historial (E21). | [Formularios](../rules/formularios.md) | `src/modules/forms/components/rules/RulesSection.tsx` | [AGENTS.md](../../src/modules/forms/components/rules/AGENTS.md) |
 | `src/modules/integrations/` | Credenciales MCP, comentarios y avisos de vencimiento de la organización, y pestaña de administración en Plataforma. | [Integraciones MCP](../../../ArquitecturaBaseMutitenant/docs/features/mcp.md) | `src/modules/integrations/registration.ts` | [AGENTS.md](../../src/modules/integrations/AGENTS.md) |
 | `src/modules/whatsapp/` | Atención por WhatsApp (E11): números, chats, contactos, difusiones, bot, equipos, plantillas y Mensajes; cada área en su carpeta. | [docs/features/whatsapp.md](../../../ArquitecturaBaseMutitenant/docs/features/whatsapp.md) | `src/modules/whatsapp/registration.ts` | [AGENTS.md](../../src/modules/whatsapp/AGENTS.md) |
 | `src/shared/` | Componentes, hooks y servicios comunes a todas las áreas. | [docs/rules/estructura-y-features.md](../rules/estructura-y-features.md) | `src/shared/account/AddLoginMethodDialog.tsx` | [AGENTS.md](../../src/shared/AGENTS.md) |

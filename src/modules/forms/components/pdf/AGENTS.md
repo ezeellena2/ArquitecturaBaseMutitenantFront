@@ -1,0 +1,1 @@
+La vista previa y la descarga de PDF comparten `PdfPage.tsx`. Leé [Formularios](../../../../../docs/rules/formularios.md) y la [spec de E21](../../../../../../ArquitecturaBaseMutitenant/docs/plans/formularios/21-reglas-y-aprobacion.md). Leé los bytes con la sesión y respetá la política de contenido de la app.

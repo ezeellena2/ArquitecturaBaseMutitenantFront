@@ -1,0 +1,1 @@
+Editor y revisiones de reglas. Leé [Formularios](../../../../../docs/rules/formularios.md) y la [spec de E21](../../../../../../ArquitecturaBaseMutitenant/docs/plans/formularios/21-reglas-y-aprobacion.md). Usá `RulesSection.tsx`, los selectores paginados del contrato y la revisión de lectura al guardar.
