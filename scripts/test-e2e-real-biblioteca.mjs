@@ -106,7 +106,7 @@ async function saveSuggestedRules(owner, id) {
 }
 
 async function prepareOtherOrganization(env, browser, platform, options) {
-  const email = `e2e-biblioteca-${randomUUID()}@example.test`;
+  const email = `e2e-rep-bib-${randomUUID()}@example.test`;
   const created = await env.command("reports", { kind: "secondOrganization", email, name: "Otra organización de visitas" });
   const other = await browser.newPage(options);
   other.setDefaultTimeout(30_000);

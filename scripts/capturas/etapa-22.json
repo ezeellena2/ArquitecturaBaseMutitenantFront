@@ -11363,6 +11363,113 @@
               ],
               "organizations": []
             }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/permissions",
+            "status": 200,
+            "body": [
+              {
+                "code": "platform.tenants.read",
+                "includes": [],
+                "grantable": true
+              },
+              {
+                "code": "platform.tenants.manage",
+                "includes": [
+                  "platform.tenants.read"
+                ],
+                "grantable": true
+              },
+              {
+                "code": "platform.accounts.read",
+                "includes": [],
+                "grantable": true
+              },
+              {
+                "code": "platform.accounts.manage",
+                "includes": [
+                  "platform.accounts.read"
+                ],
+                "grantable": true
+              },
+              {
+                "code": "platform.recoveries.manage",
+                "includes": [],
+                "grantable": true
+              },
+              {
+                "code": "platform.legal.manage",
+                "includes": [],
+                "grantable": true
+              },
+              {
+                "code": "platform.operators.manage",
+                "includes": [],
+                "grantable": true
+              },
+              {
+                "code": "platform.audit.read",
+                "includes": [],
+                "grantable": true
+              },
+              {
+                "code": "platform.whatsapp.manage",
+                "includes": [],
+                "grantable": false
+              },
+              {
+                "code": "platform.whatsapp.attend",
+                "includes": [],
+                "grantable": false
+              },
+              {
+                "code": "platform.formtemplates.manage",
+                "includes": [],
+                "grantable": true
+              },
+              {
+                "code": "platform.assistant.use",
+                "includes": [],
+                "grantable": false
+              },
+              {
+                "code": "platform.assistant.configure",
+                "includes": [
+                  "platform.assistant.read"
+                ],
+                "grantable": false
+              },
+              {
+                "code": "platform.assistant.read",
+                "includes": [],
+                "grantable": false
+              },
+              {
+                "code": "platform.integrations.read",
+                "includes": [],
+                "grantable": false
+              },
+              {
+                "code": "platform.integrations.manage",
+                "includes": [
+                  "platform.integrations.read"
+                ],
+                "grantable": false
+              },
+              {
+                "code": "platform.settings.read",
+                "includes": [],
+                "grantable": true
+              },
+              {
+                "code": "platform.settings.manage",
+                "includes": [
+                  "platform.settings.read"
+                ],
+                "grantable": true
+              }
+            ]
           }
         ]
       }
@@ -11482,6 +11589,113 @@
               ],
               "organizations": []
             }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/permissions",
+            "status": 200,
+            "body": [
+              {
+                "code": "platform.tenants.read",
+                "includes": [],
+                "grantable": true
+              },
+              {
+                "code": "platform.tenants.manage",
+                "includes": [
+                  "platform.tenants.read"
+                ],
+                "grantable": true
+              },
+              {
+                "code": "platform.accounts.read",
+                "includes": [],
+                "grantable": true
+              },
+              {
+                "code": "platform.accounts.manage",
+                "includes": [
+                  "platform.accounts.read"
+                ],
+                "grantable": true
+              },
+              {
+                "code": "platform.recoveries.manage",
+                "includes": [],
+                "grantable": true
+              },
+              {
+                "code": "platform.legal.manage",
+                "includes": [],
+                "grantable": true
+              },
+              {
+                "code": "platform.operators.manage",
+                "includes": [],
+                "grantable": true
+              },
+              {
+                "code": "platform.audit.read",
+                "includes": [],
+                "grantable": true
+              },
+              {
+                "code": "platform.whatsapp.manage",
+                "includes": [],
+                "grantable": false
+              },
+              {
+                "code": "platform.whatsapp.attend",
+                "includes": [],
+                "grantable": false
+              },
+              {
+                "code": "platform.formtemplates.manage",
+                "includes": [],
+                "grantable": true
+              },
+              {
+                "code": "platform.assistant.use",
+                "includes": [],
+                "grantable": false
+              },
+              {
+                "code": "platform.assistant.configure",
+                "includes": [
+                  "platform.assistant.read"
+                ],
+                "grantable": false
+              },
+              {
+                "code": "platform.assistant.read",
+                "includes": [],
+                "grantable": false
+              },
+              {
+                "code": "platform.integrations.read",
+                "includes": [],
+                "grantable": false
+              },
+              {
+                "code": "platform.integrations.manage",
+                "includes": [
+                  "platform.integrations.read"
+                ],
+                "grantable": false
+              },
+              {
+                "code": "platform.settings.read",
+                "includes": [],
+                "grantable": true
+              },
+              {
+                "code": "platform.settings.manage",
+                "includes": [
+                  "platform.settings.read"
+                ],
+                "grantable": true
+              }
+            ]
           }
         ]
       }
@@ -12594,6 +12808,113 @@
               ],
               "organizations": []
             }
+          },
+          {
+            "method": "GET",
+            "path": "/api/platform/permissions",
+            "status": 200,
+            "body": [
+              {
+                "code": "platform.tenants.read",
+                "includes": [],
+                "grantable": true
+              },
+              {
+                "code": "platform.tenants.manage",
+                "includes": [
+                  "platform.tenants.read"
+                ],
+                "grantable": true
+              },
+              {
+                "code": "platform.accounts.read",
+                "includes": [],
+                "grantable": true
+              },
+              {
+                "code": "platform.accounts.manage",
+                "includes": [
+                  "platform.accounts.read"
+                ],
+                "grantable": true
+              },
+              {
+                "code": "platform.recoveries.manage",
+                "includes": [],
+                "grantable": true
+              },
+              {
+                "code": "platform.legal.manage",
+                "includes": [],
+                "grantable": true
+              },
+              {
+                "code": "platform.operators.manage",
+                "includes": [],
+                "grantable": true
+              },
+              {
+                "code": "platform.audit.read",
+                "includes": [],
+                "grantable": true
+              },
+              {
+                "code": "platform.whatsapp.manage",
+                "includes": [],
+                "grantable": false
+              },
+              {
+                "code": "platform.whatsapp.attend",
+                "includes": [],
+                "grantable": false
+              },
+              {
+                "code": "platform.formtemplates.manage",
+                "includes": [],
+                "grantable": true
+              },
+              {
+                "code": "platform.assistant.use",
+                "includes": [],
+                "grantable": false
+              },
+              {
+                "code": "platform.assistant.configure",
+                "includes": [
+                  "platform.assistant.read"
+                ],
+                "grantable": false
+              },
+              {
+                "code": "platform.assistant.read",
+                "includes": [],
+                "grantable": false
+              },
+              {
+                "code": "platform.integrations.read",
+                "includes": [],
+                "grantable": false
+              },
+              {
+                "code": "platform.integrations.manage",
+                "includes": [
+                  "platform.integrations.read"
+                ],
+                "grantable": false
+              },
+              {
+                "code": "platform.settings.read",
+                "includes": [],
+                "grantable": true
+              },
+              {
+                "code": "platform.settings.manage",
+                "includes": [
+                  "platform.settings.read"
+                ],
+                "grantable": true
+              }
+            ]
           }
         ]
       }
