@@ -333,11 +333,15 @@ export async function runDocumentosJourney(ctx) {
       assert.equal((await preview.json()).rowsRead, 2);
       await act(page, apiResponse("POST", imports), () => button(importDialog, "Aplicar").click(), { status: 200 });
       await heading(page, catalogName).waitFor();
-      await page.getByText("Por aprobar", { exact: true }).filter({ visible: true }).first().waitFor();
-      await act(page, apiResponse("POST", `${catalog}/${id}/approval`), () => button(page, "Aprobar y activar").click(), { status: 200 });
-      await page.getByText("Por aprobar", { exact: true }).filter({ visible: true }).first().waitFor({ state: "hidden" });
+      const pending = await cargarWebApi(page, `${catalog}/${id}`);
+      assert.equal(pending.isProposal, true);
+      assert.equal(pending.isActive, false);
+      const approve = button(page, "Aprobar y activar");
+      await act(page, apiResponse("POST", `${catalog}/${id}/approval`), () => approve.click(), { status: 200 });
+      await approve.waitFor({ state: "hidden" });
       const saved = await cargarWebApi(page, `${catalog}/${id}`);
       assert.equal(saved.name, catalogName);
+      assert.equal(saved.isProposal ?? false, false);
       assert.equal(saved.isActive, true);
       assert.equal(saved.usable, true);
       const rows = await cargarWebApi(page, `${catalog}/${id}/items?page=1&pageSize=10`);
