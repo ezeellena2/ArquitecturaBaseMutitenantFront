@@ -81,3 +81,36 @@ it("conserva los valores editados tras el 409 y adopta los tres máximos al eleg
   await waitFor(() => expect(updates).toHaveLength(2));
   expect(updates[1]).toMatchObject({ maxReplyLength: 700, maxRepliesPerDay: 40, maxFormOffersPerDay: 50, version: 31 });
 });
+
+it("muestra las consultas a la vez y las guarda dentro de sus rangos (KAN-708)", async () => {
+  settingsHandlers(undefined, { ...initial(), maxConcurrentTurnsPerOrganization: 10, maxConcurrentPlatformKeyTurns: 50 });
+  const updates: UpdatePlatformAssistantSettingsRequest[] = [];
+  server.use(http.put(settingsPath, async ({ request }) => {
+    updates.push(await request.json() as UpdatePlatformAssistantSettingsRequest);
+    return HttpResponse.json({ version: 21 });
+  }));
+  const app = mountSettings(platformManager);
+  const section = await screen.findByRole("region", { name: "Consultas a la vez" });
+  const perOrganization = within(section).getByRole("textbox", { name: "Por organización" });
+  const platformKey = within(section).getByRole("textbox", { name: "Con la clave de Plataforma, entre todas" });
+  await waitFor(() => expect(perOrganization).toHaveValue("10"));
+  expect(platformKey).toHaveValue("50");
+
+  fireEvent.change(perOrganization, { target: { value: "0" } });
+  await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+  expect(await within(section).findByText("Ingresá un número entero dentro del rango indicado.")).toBeVisible();
+  expect(updates).toHaveLength(0);
+
+  fireEvent.change(perOrganization, { target: { value: "3" } });
+  fireEvent.change(platformKey, { target: { value: "5" } });
+  await app.user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+  await waitFor(() => expect(updates).toHaveLength(1));
+  expect(updates[0]).toMatchObject({ maxConcurrentTurnsPerOrganization: 3, maxConcurrentPlatformKeyTurns: 5 });
+});
+
+it("sin los topes en la respuesta (un back anterior) no muestra la sección ni los manda", async () => {
+  settingsHandlers(undefined, initial());
+  mountSettings(platformManager);
+  await screen.findByRole("region", { name: "Máximos del asistente de WhatsApp" });
+  expect(screen.queryByRole("region", { name: "Consultas a la vez" })).not.toBeInTheDocument();
+});

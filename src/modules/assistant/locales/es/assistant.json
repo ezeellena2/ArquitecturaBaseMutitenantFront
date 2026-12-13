@@ -118,6 +118,9 @@
     "writing": "Escribiendo…",
     "consulting": "Consultando…",
     "readingDocument": "Leyendo el documento…",
+    "queued_zero": "Tu consulta está en espera; es la próxima.",
+    "queued_one": "Tu consulta está en espera, hay {{count}} antes.",
+    "queued_other": "Tu consulta está en espera, hay {{count}} antes.",
     "stopped": "Detuviste la respuesta.",
     "failed": "El asistente no responde ahora."
   },
@@ -258,6 +261,14 @@
   "allowedModels": "Modelos que pueden elegir las organizaciones",
   "noModels": "Ninguno",
   "limits": "Topes",
+  "turnPlaces": {
+    "title": "Consultas a la vez",
+    "help": "Cuántas consultas al asistente responde a la vez. Las que pasan el tope esperan su turno y la persona ve cuántas tiene antes.",
+    "perOrganization": "Por organización",
+    "platformKey": "Con la clave de Plataforma, entre todas",
+    "range": "De {{minimum}} a {{maximum}}.",
+    "queries": "consultas"
+  },
   "whatsappLimits": {
     "title": "Máximos del asistente de WhatsApp",
     "help": "Cada organización elige sus límites del asistente de WhatsApp dentro de estos máximos.",

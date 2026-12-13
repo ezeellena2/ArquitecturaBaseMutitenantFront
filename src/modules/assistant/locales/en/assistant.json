@@ -118,6 +118,9 @@
     "writing": "Writing…",
     "consulting": "Checking…",
     "readingDocument": "Reading the document…",
+    "queued_zero": "Your question is waiting; it is next.",
+    "queued_one": "Your question is waiting, {{count}} ahead of it.",
+    "queued_other": "Your question is waiting, {{count}} ahead of it.",
     "stopped": "You stopped the response.",
     "failed": "The assistant is not responding right now."
   },
@@ -258,6 +261,14 @@
   "allowedModels": "Models organizations can choose",
   "noModels": "None",
   "limits": "Limits",
+  "turnPlaces": {
+    "title": "Questions at a time",
+    "help": "How many assistant questions are answered at the same time. The ones over the limit wait their turn and the person sees how many are ahead.",
+    "perOrganization": "Per organization",
+    "platformKey": "With the Platform key, across all",
+    "range": "From {{minimum}} to {{maximum}}.",
+    "queries": "questions"
+  },
   "whatsappLimits": {
     "title": "WhatsApp assistant limits",
     "help": "Each organization chooses its WhatsApp assistant limits within these maximums.",

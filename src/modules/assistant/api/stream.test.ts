@@ -104,6 +104,13 @@ describe("Assistant wire SSE", () => {
     await expect(collect(source)).resolves.toEqual([{ event: "delta", data: delta }, { event: "done", data: result }]);
   });
 
+  it("la espera de su lugar llega tipada y no es terminal (KAN-708)", async () => {
+    const waiting = { turnId: "turn", waiting: true, ahead: 4 };
+    const events = await collect(response(frame("queue", waiting) + frame("queue", { ...waiting, waiting: false, ahead: 0 }) + frame("done", result)));
+    expect(events).toEqual([{ event: "queue", data: waiting }, { event: "queue", data: { turnId: "turn", waiting: false, ahead: 0 } }, { event: "done", data: result }]);
+    await expect(collect(response(frame("queue", { ...waiting, ahead: -1 }) + frame("done", result)))).rejects.toBeInstanceOf(AssistantStreamError);
+  });
+
   it("un evento desconocido sin terminal sigue pidiendo releer", async () => {
     await expect(collect(response('event: surprise\ndata: {}\n\n'))).rejects.toMatchObject({ code: "Assistant.Stream.Incomplete" });
   });

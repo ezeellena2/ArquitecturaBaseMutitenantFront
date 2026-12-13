@@ -50,6 +50,7 @@ export function ToolStatus({ turn, pending }: { turn: AssistantTurnState | null;
       {row.state === "complete" ? <CheckIcon className="size-3.5 text-[var(--ok)]" /> : row.state === "running" ? <Spinner decorative className="inline-flex shrink-0 [&>span]:size-3 [&>span]:border-[var(--borde2)] [&>span]:border-t-[var(--marca)]" /> : null}
       {row.label}
     </p>)}
-    {pending && rows.length === 0 ? <p role="status">{t(initialStatus)}</p> : null}
+    {pending && rows.length === 0 ? <p role="status">{turn?.queue?.waiting
+      ? t("status.queued", { count: turn.queue.ahead }) : t(initialStatus)}</p> : null}
   </div>;
 }
