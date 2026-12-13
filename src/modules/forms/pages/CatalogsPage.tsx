@@ -14,7 +14,6 @@ import { FilterBar } from "@/shared/ui/FilterBar";
 import { Page, SublineSeparator } from "@/shared/ui/Page";
 import { Pagination } from "@/shared/ui/Pagination";
 import { Surface } from "@/shared/ui/Surface";
-import { homeOf } from "@/tenancy/access";
 import { catalogFilterCountsQueryKey, catalogsQueryKey, fetchCatalogFilterCounts, fetchCatalogs, type CatalogsQuery } from "../api/catalogs";
 import type { FormCatalogSource } from "../api/types";
 import { canStartAuthoring, startAuthoring } from "../assistant/startAuthoring";
@@ -68,13 +67,13 @@ export function CatalogsPage({ me }: ModuleContentProps) {
     fab={canManage ? { label: t("forms:catalogs.new"), to: newCatalogPath } : undefined}
     actions={canManage ? <>
       {canStartAuthoring(me, "formcatalogs.manage") ? <Button asChild variant="outline">
-        <Link to={homeOf("business")} {...startAuthoring(t("forms:authoring.catalogPrompt"), "Catalog")}>{t("forms:authoring.start")}</Link>
+        <Link {...startAuthoring(phone, t("forms:authoring.catalogPrompt"), "Catalog")}>{t("forms:authoring.start")}</Link>
       </Button> : null}
       <Button asChild><Link to={newCatalogPath}><Plus aria-hidden="true" className="size-3.5" strokeWidth={2.25} />{t("forms:catalogs.new")}</Link></Button>
     </> : undefined}>
     <div className="flex flex-col gap-3 md:gap-3.5">
       {phone && canStartAuthoring(me, "formcatalogs.manage") ? <Button asChild variant="outline" className="mx-4 self-start">
-        <Link to={homeOf("business")} {...startAuthoring(t("forms:authoring.catalogPrompt"), "Catalog")}>{t("forms:authoring.start")}</Link>
+        <Link {...startAuthoring(phone, t("forms:authoring.catalogPrompt"), "Catalog")}>{t("forms:authoring.start")}</Link>
       </Button> : null}
       {emptyList && !phone ? null : <FilterBar sort={emptyList ? undefined : { columns, value: pagination.sort, onChange: pagination.setSort }} screen={t("forms:nav.catalogs")}
         label={t("forms:catalogs.filters.label")} searchLabel={t("forms:catalogs.filters.search")}

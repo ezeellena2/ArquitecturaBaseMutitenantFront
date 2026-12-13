@@ -51,6 +51,22 @@ beforeEach(() => {
 });
 
 describe("Catálogos", () => {
+  it("abre el chat del Asistente desde Armar con la IA en el teléfono", async () => {
+    const restore = asPhone();
+    try {
+      serve();
+      const author = formsMember(["forms.read", "formcatalogs.read", "formcatalogs.manage"]);
+      mountForms({
+        ...author,
+        features: [...author.features, "assistant"],
+        effectivePermissions: { ...author.effectivePermissions, organization: [...author.effectivePermissions.organization, "assistant.use"] },
+      }, listPath);
+
+      const actions = await screen.findAllByRole("link", { name: "Armar con la IA" });
+      for (const action of actions) expect(action).toHaveAttribute("href", "/org/asistente");
+    } finally { restore(); }
+  });
+
   it("muestra el resumen de filter-counts y lleva «Origen» y «Estado», en la pieza y sin cantidades, a la URL y a la consulta", async () => {
     serve();
     const { container, router, user } = mountForms(ownerWithForms, listPath);

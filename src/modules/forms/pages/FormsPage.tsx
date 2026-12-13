@@ -21,7 +21,6 @@ import { Page, SublineSeparator } from "@/shared/ui/Page";
 import { Pagination, type PaginationProps } from "@/shared/ui/Pagination";
 import { RowActions, type RowAction } from "@/shared/ui/RowActions";
 import { Surface } from "@/shared/ui/Surface";
-import { homeOf } from "@/tenancy/access";
 import { fetchFormEntries, formEntriesQueryKey } from "../api/entry";
 import {
   fetchFormFilterCounts,
@@ -231,7 +230,7 @@ function FormsListLayout<TRow extends { id: string }>({
   const fromScratch = t("forms:templateLibrary.fromScratch");
   const fromTemplate = t("forms:templateLibrary.fromTemplate");
   const authoring = canAuthor ? <Button asChild variant="outline">
-    <Link to={homeOf("business")} {...startAuthoring(t("forms:authoring.formPrompt"), "Form")}>{t("forms:authoring.start")}</Link>
+    <Link {...startAuthoring(phone, t("forms:authoring.formPrompt"), "Form")}>{t("forms:authoring.start")}</Link>
   </Button> : null;
 
   return (
