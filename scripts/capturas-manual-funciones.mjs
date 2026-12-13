@@ -31,6 +31,36 @@ export const cases = [
   ["plataforma/index", "base-12", "organizaciones-lista"],
   ["plataforma/organizaciones", "mcp", "organizacion-mcp-modulos"],
   ["plataforma/recuperaciones", "base-12", "recuperaciones-pedidos"],
+  ["identidad/avisos", "base-12", "campana-con-avisos"],
+  ["organizacion/empresas", "base-12b", "empresa-miembros"],
+  ["organizacion/configuracion", "base-12b", "configuracion-la-zona-horaria-cerrada"],
+  ["organizacion/auditoria", "base-12", "inicio-org-con-pendientes"],
+  ["plataforma/entrar", "9", "ingreso-operador-configurar-el-autenticador"],
+  ["plataforma/operadores", "base-12b", "cuentas-invitar-operador"],
+  ["plataforma/cuentas", "base-12b", "cuenta-plat-operador-sus-permisos"],
+  ["plataforma/modulos", "mcp", "organizacion-mcp-modulos"],
+  ["plataforma/moderacion-y-dominios", "base-12", "organizacion-suspendida"],
+  ["plataforma/documentos-legales", "base-12b", "legales-tablero"],
+  ["plataforma/auditoria", "base-12b", "auditoria-plat-tablero"],
+  ["plataforma/configuracion", "base-12b", "config-plat-sin-cambios"],
+  ["formularios/datos-de-las-personas", "16", "frm-datos-personas-los-datos"],
+  ["formularios/dar-de-baja-y-copiar", "17", "frm-dar-de-baja-sin-envios-abiertos"],
+  ["formularios/biblioteca", "22", "frm-biblioteca-con-plantillas"],
+  ["formularios/corregir-y-anular", "21", "frm-respuesta-corregir-corregir"],
+  ["formularios/sugerencias", "23", "frm-editor-sugerencias-sugerencias"],
+  ["formularios/configuracion", "18", "frm-config-org-sin-cambios"],
+  ["whatsapp/conectar-un-numero", "11", "wa-admin-menu-del-numero"],
+  ["whatsapp/bot-y-equipos", "11", "wa-equipos-lista"],
+  ["whatsapp/contactos", "11", "wa-contactos-lista"],
+  ["whatsapp/plantillas", "11", "wa-plantillas-lista"],
+  ["whatsapp/cargar-telefonos", "11", "wa-telefonos-revisar"],
+  ["whatsapp/mensajes", "14", "wa-mensajes-14-conversacion"],
+  ["whatsapp/configuracion", "14", "wa-config-base2-sin-cambios"],
+  ["whatsapp/whatsapp-de-la-plataforma", "11", "plat-wa-numero-conectado"],
+  ["asistente/preguntar", "25", "asistente-org-25-pedido-con-un-texto"],
+  ["asistente/conversaciones", "acciones-del-asistente", "asistente-org-acciones-invitacion-enviada"],
+  ["asistente/topes-y-uso", "base-12b", "asistente-uso-org-por-persona"],
+  ["asistente/configurar", "8b", "asistente-config-org-con-la-clave-de-la-plataforma"],
 ];
 export function selectCases(names) {
   const pages = new Set(names);
@@ -59,6 +89,23 @@ async function main(args) {
         { method: "GET", path: "/api/platform/whatsapp/untaken", status: 200, body: { untaken: 0 } },
       );
       if (name === "organizacion/index") entry.app.readyTexts = ["Para resolver", "Invitaciones vencidas"];
+      if (name === "organizacion/auditoria") {
+        entry.app.path = "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fauditoria";
+        entry.app.readyTexts = ["Creó un rol", "Invitó a una persona"];
+        const who = (actorId, displayName) => ({ actorId, actorKind: "Person", actorText: displayName, displayName });
+        const row = (id, action, actionText, at, person) => ({ ...who(person[0], person[1]), id, action, actionText,
+          occurredAtUtc: at, whereText: "Organización", actorDisplayName: person[1], changes: [] });
+        const owner = ["p-1", "Martín Pérez"], admin = ["p-2", "Lucía Gómez"];
+        entry.app.responses.push(
+          { method: "GET", path: "/api/organization/audit", status: 200, body: { hasMore: false, nextCursor: null, items: [
+            row("a-1", "InvitationCreated", "Invitó a una persona", "2026-12-12T14:05:00Z", owner),
+            row("a-2", "RoleCreated", "Creó un rol", "2026-12-11T18:30:00Z", admin),
+            row("a-3", "CompanyCreated", "Creó una empresa", "2026-12-10T12:00:00Z", owner),
+          ] } },
+          { method: "GET", path: "/api/organization/audit/actors/paged", status: 200, body: { items: [who(...owner), who(...admin)],
+            page: 1, pageSize: 10, totalCount: 2, totalPages: 1, hasPrevious: false, hasNext: false } },
+        );
+      }
       if (name === "organizacion/pagina-publica") {
         entry.app.path = "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fpagina";
         entry.app.readyTexts = ["Publicada", "Ver página", "Correo de contacto"];
