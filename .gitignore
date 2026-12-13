@@ -431,3 +431,10 @@ FodyWeavers.xsd
 
 # Salidas locales: capturas, corridas y copias de trabajo (no se versionan)
 .local/
+
+# Secretos: variantes de .env y claves privadas (KAN-684)
+.env.*
+!.env.example
+*.pem
+*.key
+client_secret_*.json
