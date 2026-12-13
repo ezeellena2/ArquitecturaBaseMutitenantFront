@@ -46,7 +46,7 @@ export function RecordOrigin({ detail }: { readonly detail: FormRecordDetailResp
     { id: "relation", header: t("recordDetail.origin.relation"), type: "text", value: (item) => t(`recordDetail.origin.relations.${item.relation}`) },
   ];
   return <Section title={t("recordDetail.origin.title")} phone="inset">
-    {assistant ? <DetailGrid flush items={[{ key: "assistant", label: t("recordDetail.origin.preparedBy"), value: t("recordDetail.origin.assistant") }]} /> : null}
+    {assistant ? <DetailGrid flush items={[{ key: "assistant", label: t("recordDetail.origin.preparedBy"), value: detail.sentBy?.assistantName ?? t("recordDetail.origin.assistant") }]} /> : null}
     {rows.length > 0 ? <SectionFields className="grid gap-2">
       <Button type="button" variant="link" className="w-fit px-0" aria-controls={proposedId} aria-expanded={expanded}
         onClick={() => setExpanded((value) => !value)}>{t(expanded ? "recordDetail.origin.hideProposed" : "recordDetail.origin.showProposed")}</Button>
