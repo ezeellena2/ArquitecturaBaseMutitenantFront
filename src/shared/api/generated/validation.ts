@@ -596,7 +596,7 @@ export const validationConstraints = {
   },
   "CreateWhatsAppAgentHttpRequest": {
     "name": {
-      "maxLength": 60
+      "maxLength": 120
     }
   },
   "CreateWhatsAppBroadcastHttpRequest": {

@@ -304,7 +304,7 @@ export const assistantActions: readonly AssistantActionContract[] = [
         "name": "name",
         "type": "text",
         "required": true,
-        "maxLength": 60
+        "maxLength": 120
       }
     ]
   },

@@ -53756,9 +53756,10 @@ export interface components {
             timeZoneId: string;
             monthlyExhausted: boolean;
         };
+        /** @description La versión es obligatoria: sin ella responde 400 en `version`, no 409 (concurrencia). */
         ConversationVersionHttpRequest: {
             /** Format: uint32 */
-            version: number;
+            version?: null | number;
         };
         /**
          * @description Copiar un formulario (E17): el nombre y el prefijo de la copia, que nace en borrador con el borrador idéntico al del original y
