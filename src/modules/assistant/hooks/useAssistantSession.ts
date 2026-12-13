@@ -1,15 +1,16 @@
-import { useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { MessageNotSentError } from "@assistant-ui/react";
-import type { AssistantAttachmentSummaryResponse, AssistantConversationSummaryResponse, AssistantMessageResponse, SendAssistantMessageRequest } from "@/modules/assistant/api/types";
+import type { AssistantAuthoringKind, AssistantAttachmentSummaryResponse, AssistantConversationSummaryResponse, AssistantMessageResponse, SendAssistantMessageRequest } from "@/modules/assistant/api/types";
 import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage, isConcurrencyConflict } from "@/shared/api/errorMessage";
 import { toastError } from "@/shared/ui/sonner";
 import type { RowAction } from "@/shared/ui/RowActions";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { useFormat } from "@/shared/format/useFormat";
+import { useModuleAssistantProposal } from "@/shared/modules/useModules";
 import { CopyIcon, PencilIcon, TrashIcon } from "@/shared/ui/icons";
 import { useRestoreFocusOnClose } from "@/shared/hooks/useRestoreFocusOnClose";
 import { acceptAssistantNotice, assistantConversationQueryKey, assistantQueryKeyRoot, createAssistantConversation, deleteAssistantConversation, fetchAssistantConversation, runAssistantQuick, setAssistantFeedback, updateAssistantConversation } from "../api/assistant";
@@ -18,7 +19,10 @@ import { exportAssistantConversation } from "../api/export";
 import { useAssistantRuntime } from "../runtime/useAssistantRuntime";
 import { useAssistantOperations, type AssistantOperationContext, type AssistantConversationOperationContext } from "../hooks/useAssistantOperations";
 import { saveAssistantDownload } from "../lib/privateDownload";
-import { assistantAttachmentTypes, validateAssistantFiles, type PendingAssistantFile } from "../lib/assistantFiles";
+import {
+  assistantDownloadTypes, assistantFileAccept, isAllowedAssistantFile, isAssistantFormExample, isAuthoringAttachment, validateAssistantFiles,
+  type PendingAssistantFile,
+} from "../lib/assistantFiles";
 import { type ConversationDialogState } from "../components/ConversationDialog";
 import type { AssistantHomeProps } from "../pages/assistantHomeProps";
 import { assistantLimitRefusal, assistantUploadRefusal, type AssistantLimitRefusal } from "../errors";
@@ -29,6 +33,8 @@ export function useAssistantSession(props: AssistantHomeProps) {
   const scope = useMemo(() => ({ access, tenantId, userId }), [access, tenantId, userId]);
   const { t } = useTranslation("assistant");
   const format = useFormat();
+  const { allowAuthoring } = useModuleAssistantProposal();
+  const canAuthor = access === "business" && allowAuthoring;
   const client = useQueryClient();
   const { phone } = useAppChrome();
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -48,6 +54,15 @@ export function useAssistantSession(props: AssistantHomeProps) {
   useLayoutEffect(() => { dialogRef.current = dialog; }, [dialog]);
   const [files, setFiles] = useState<PendingAssistantFile[]>([]);
   const filesRef = useRef(files);
+  const authoringDraft = useRef<{ kind: AssistantAuthoringKind } | undefined>(undefined);
+  const audioSend = useRef<{ generation: number } | null>(null);
+  const prepareAuthoring = useCallback((prompt: string, kind: AssistantAuthoringKind) => {
+    if (!canAuthor) return;
+    authoringDraft.current = { kind };
+    latest.current.runtime.thread.composer.setText(prompt);
+  }, [canAuthor]);
+  function clearAuthoring() { authoringDraft.current = undefined; }
+  function currentAuthoringKind() { return canAuthor ? authoringDraft.current?.kind : undefined; }
   function changeFiles(items: PendingAssistantFile[]) { filesRef.current = items; setFiles(items); }
   const [fileError, setFileError] = useState<string | AssistantLimitRefusal | null>(null);
   // El archivo que se está subiendo dice «Subiendo…» en su lugar de la caja (0064 §4, «Una subida a la vez»).
@@ -61,17 +76,21 @@ export function useAssistantSession(props: AssistantHomeProps) {
       const current = latest.current;
       if (!operations.lifetime.getSnapshot() || !current.state.data?.configured || !current.state.data.noticeAccepted || current.state.data.remainingMessages === 0 || current.state.data.monthlyBudgetProgress?.status === "LimitReached" || current.state.data.monthlyLimitReached || current.detail.data?.conversation.hasDeletedAccount || current.isPending || operations.pending) throw new MessageNotSentError();
       const text = message.content.filter((part) => part.type === "text").map((part) => part.text).join("\n").trim();
-      if (!text || !await send(text, (message.attachments ?? []).map((item) => item.id))) throw new MessageNotSentError();
+      if (!text || !await send(text, (message.attachments ?? []).map((item) => item.id), undefined, currentAuthoringKind())) throw new MessageNotSentError();
     },
     adapters: {
       attachments: {
-        accept: assistantAttachmentTypes.join(","),
+        accept: assistantFileAccept(canAuthor),
         add: async ({ file }) => {
           operations.lifetime.assertActive();
           const limits = latest.current.state.data;
           if (!limits) throw new MessageNotSentError();
+          const current = filesRef.current;
+          const issue = validateAssistantFiles([file], current.length, limits, canAuthor,
+            current.some((item) => isAuthoringAttachment(item.file)));
+          if (issue && issue !== "tooLarge") throw new MessageNotSentError();
           const id = crypto.randomUUID();
-          changeFiles([...filesRef.current, { id, file, ...(validateAssistantFiles([file], 0, limits) === "tooLarge" ? { invalid: "tooLarge" as const } : {}) }]);
+          changeFiles([...current, { id, file, ...(issue === "tooLarge" ? { invalid: "tooLarge" as const } : {}) }]);
           return { id, file, name: file.name, contentType: file.type, type: file.type.startsWith("image/") ? "image" : "document", status: { type: "requires-action", reason: "composer-send" } };
         },
         // Los bytes se suben una sola vez, con la versión releída, en send.
@@ -91,7 +110,7 @@ export function useAssistantSession(props: AssistantHomeProps) {
   const root = assistantQueryKeyRoot(scope);
   const pendingKey = (id: string) => [...root, "pendingAttachments", id] as const;
   useEffect(() => operations.lifetime.subscribe(() => {
-    if (!operations.lifetime.getSnapshot()) { changeFiles([]); void latest.current.runtime.thread.composer.reset(); setDialog(null); dialogSubmission.current = null; setDialogPending(false); setPhoneActions(null); setFileError(null); setUploadingId(null); }
+    if (!operations.lifetime.getSnapshot()) { clearAuthoring(); changeFiles([]); void latest.current.runtime.thread.composer.reset(); setDialog(null); dialogSubmission.current = null; setDialogPending(false); setPhoneActions(null); setFileError(null); setUploadingId(null); }
   }), [operations.lifetime]);
   useEffect(() => () => { client.removeQueries({ queryKey: assistantQueryKeyRoot(scope) }); }, [client, scope]);
   function select(id: string | null) {
@@ -153,11 +172,12 @@ export function useAssistantSession(props: AssistantHomeProps) {
       await invalidateHistory(context);
     }, selectedId);
   }
-  async function send(text: string, attachmentIds: readonly string[]): Promise<boolean> {
+  async function send(text: string, attachmentIds: readonly string[], audioRequestId?: string, authoringKind?: AssistantAuthoringKind): Promise<boolean> {
+    const sentDraft = authoringDraft.current;
     const chosen = filesRef.current.filter((item) => attachmentIds.includes(item.id));
     const limits = latest.current.state.data;
     if (!limits) return false;
-    const issue = validateAssistantFiles(chosen.map((item) => item.file), 0, limits);
+    const issue = validateAssistantFiles(chosen.map((item) => item.file), 0, limits, canAuthor);
     if (issue) { setFileError(invalidFiles.length ? null : t(`attachments.${issue}`, { count: limits.maxAttachments, maxFiles: format.formatInteger(limits.maxAttachments), size: format.formatFileSize(limits.maxAttachmentBytes) })); return false; }
     setFileError(null);
     let id = selectedId;
@@ -185,13 +205,18 @@ export function useAssistantSession(props: AssistantHomeProps) {
         }
         context.assertActive();
         if (!delivered) {
-          const request: SendAssistantMessageRequest = { text, attachmentIds: uploads.flatMap((item) => item.attachmentId ? [item.attachmentId] : []), conversationVersion: current.conversation.version };
+          const request: SendAssistantMessageRequest = { text, attachmentIds: uploads.flatMap((item) => item.attachmentId ? [item.attachmentId] : []),
+            conversationVersion: current.conversation.version, ...(audioRequestId ? { audioRequestId } : {}), ...(authoringKind ? { authoringKind } : {}) };
           const sentIds = new Set(chosen.map((item) => item.id));
+          const uploaded = client.getQueryData<Record<string, AssistantAttachmentSummaryResponse>>(pendingKey(id));
+          const pickedId = chosen.length === 1 ? chosen[0]?.id : undefined;
+          const example = isAssistantFormExample(authoringKind, pickedId ? uploaded?.[pickedId]?.mediaType : undefined);
           // El envío tiene su propio Retry inmutable en el runtime. El Retry de
           // preparar/adjuntar jamás vuelve a emitir un mensaje ya entregado.
           try { await latest.current.send(request, () => {
             context.assertActive();
             delivered = true;
+            if (authoringDraft.current === sentDraft) clearAuthoring();
             changeFiles(filesRef.current.filter((item) => !sentIds.has(item.id)));
             client.removeQueries({ queryKey: pendingKey(id!), exact: true });
             // Retry de red pudo devolver el borrador al SDK. La admisión quita
@@ -200,7 +225,7 @@ export function useAssistantSession(props: AssistantHomeProps) {
             if (composer.getState().text.trim() === text) composer.setText("");
             const attachments = composer.getState().attachments;
             for (let index = attachments.length - 1; index >= 0; index--) if (sentIds.has(attachments[index]!.id)) void composer.getAttachmentByIndex(index).remove().catch(() => undefined);
-          }); }
+          }, example); }
           catch { context.assertActive(); return; }
           context.assertActive();
         }
@@ -234,6 +259,7 @@ export function useAssistantSession(props: AssistantHomeProps) {
   }
   function retryFailed() {
     const original = runtime.messages.findLast((message) => message.role === "user");
+    const authoringKind = canAuthor ? runtime.turn?.request.authoringKind ?? undefined : undefined;
     if (!selectedId || !original?.text || !runtime.canSend || operations.pending) return;
     const id = selectedId;
     const copies = original.attachments.map((attachment) => ({ attachment, key: crypto.randomUUID(), version: undefined as number | undefined, uploadedId: undefined as string | undefined }));
@@ -244,10 +270,11 @@ export function useAssistantSession(props: AssistantHomeProps) {
         const response = await downloadAssistantAttachment(scope, id, copy.attachment.id, context.signal);
         context.assertActive();
         const mediaType = response.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase();
-        if (mediaType !== copy.attachment.mediaType || !(assistantAttachmentTypes as readonly string[]).includes(mediaType)) throw ApiError.client(422, "Assistant.Attachment.UnsupportedType");
+        if (mediaType !== copy.attachment.mediaType) throw ApiError.client(422, "Assistant.Attachment.UnsupportedType");
         const bytes = await response.arrayBuffer();
         context.assertActive();
         const file = new File([bytes], copy.attachment.fileName, { type: mediaType });
+        if (!isAllowedAssistantFile(file, canAuthor)) throw ApiError.client(422, "Assistant.Attachment.UnsupportedType");
         copy.version ??= current.conversation.version;
         const attachment = await uploadRefused(null, () => uploadAssistantAttachment(scope, id, { file, conversationVersion: copy.version! }, copy.key, context.signal), context);
         if (!attachment) return;
@@ -256,7 +283,9 @@ export function useAssistantSession(props: AssistantHomeProps) {
       }
       // Ni una descarga ni una subida fallida entrega sólo el texto. El Retry
       // de red del POST final conserva su propio cuerpo y clave en el runtime.
-      try { await latest.current.retryFailed({ text: original.text, attachmentIds: copies.map((copy) => copy.uploadedId!), conversationVersion: current.conversation.version }); }
+      const example = isAssistantFormExample(authoringKind, copies.length === 1 ? copies[0]?.attachment.mediaType : undefined);
+      try { await latest.current.retryFailed({ text: original.text, attachmentIds: copies.map((copy) => copy.uploadedId!),
+        conversationVersion: current.conversation.version, ...(original.audio ? { audioRequestId: original.audio.requestId } : {}), ...(authoringKind ? { authoringKind } : {}) }, example); }
       catch { context.assertActive(); return; }
       context.assertActive();
       await invalidateHistory(context);
@@ -276,7 +305,7 @@ export function useAssistantSession(props: AssistantHomeProps) {
     fire(async (context) => {
       const response = await downloadAssistantAttachment(scope, id, attachment.id, context.signal);
       context.assertActive();
-      await saveAssistantDownload(response, attachment.fileName, assistantAttachmentTypes, context);
+      await saveAssistantDownload(response, attachment.fileName, assistantDownloadTypes, context);
     }, id);
   }
   function exportConversation(conversation: AssistantConversationSummaryResponse, format: "markdown" | "pdf") {
@@ -369,5 +398,15 @@ export function useAssistantSession(props: AssistantHomeProps) {
   useEffect(() => client.getQueryCache().subscribe((event) => {
     if (event.type === "updated" && event.action.type === "error") recoverConversation(event.query.queryKey, event.query.state.error);
   }), [client]);
-  return { scope, t, format, phone, selectedId, generation, collapsed, setCollapsed, historyOpen, setHistoryOpen, retentionOpen, setRetentionOpen, phoneActions, setPhoneActions, historyTrigger, restoreHistory, restoreRetention, restoreActions, dialog, dialogPending, files, fileError, fileErrorId, invalidFiles, hasAttachmentError, uploadingId, operations, runtime, state, select, quick, actions, download, retryFailed, acceptNotice, confirmDialog, closeDialog, unavailable, setFileError };
+  function sendAudio(audioRequestId: string, authoringKind?: AssistantAuthoringKind) {
+    if (access !== "business" || !state?.audioRecording || !operations.lifetime.getSnapshot() || runtime.isPending
+      || operations.pending || filesRef.current.length > 0 || audioSend.current?.generation === generation) return Promise.resolve(false);
+    const attempt = { generation };
+    audioSend.current = attempt;
+    return send(runtime.runtime.thread.composer.getState().text.trim(), [], audioRequestId, canAuthor ? authoringKind : undefined).finally(() => {
+      if (audioSend.current === attempt) audioSend.current = null;
+    });
+  }
+
+  return { scope, t, format, phone, selectedId, generation, collapsed, setCollapsed, historyOpen, setHistoryOpen, retentionOpen, setRetentionOpen, phoneActions, setPhoneActions, historyTrigger, restoreHistory, restoreRetention, restoreActions, dialog, dialogPending, files, fileError, fileErrorId, invalidFiles, hasAttachmentError, uploadingId, operations, runtime, state, select, quick, actions, download, retryFailed, acceptNotice, confirmDialog, closeDialog, unavailable, setFileError, canAuthor, prepareAuthoring, clearAuthoring, currentAuthoringKind, sendAudio };
 }

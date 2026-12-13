@@ -100,6 +100,9 @@ export const validationConstraints = {
     "version": {
       "minimum": 0,
       "maximum": 4294967295
+    },
+    "changedQuestionIds": {
+      "maxItems": 41
     }
   },
   "AssistantMessageReportResponse": {
@@ -428,7 +431,7 @@ export const validationConstraints = {
       "maximum": 2147483647
     },
     "allowedActions": {
-      "maxItems": 6
+      "maxItems": 7
     }
   },
   "ConversationAgentKnowledge": {
@@ -686,9 +689,24 @@ export const validationConstraints = {
       "maxLength": 500
     }
   },
+  "FormAuthoringCatalogContent": {
+    "fields": {
+      "maxItems": 20
+    },
+    "columns": {
+      "maxItems": 24
+    },
+    "rows": {
+      "maxItems": 3
+    },
+    "total": {
+      "minimum": 0,
+      "maximum": 2147483647
+    }
+  },
   "FormAuthoringFormContent": {
     "questions": {
-      "maxItems": 40
+      "maxItems": 41
     },
     "titles": {
       "maxItems": 40
@@ -1116,8 +1134,8 @@ export const validationConstraints = {
   },
   "FormDocumentSenderOptionsHttpRequest": {
     "page": {
-      "minimum": -2147483648,
-      "maximum": 2147483647
+      "minimum": 1,
+      "maximum": 1000000
     },
     "pageSize": {
       "minimum": -2147483648,
@@ -1336,6 +1354,54 @@ export const validationConstraints = {
     "platformMaxFileMiB": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    },
+    "loadsPerSpreadsheet": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pdfPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "rereadsPerPersonPerDay": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "similarDocumentsToSuggest": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "proposedExpiryDays": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "discardedRetentionDays": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "platformLoadsPerSpreadsheet": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "platformPdfPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "platformRereadsPerPersonPerDay": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "platformSimilarDocumentsToSuggest": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "platformProposedExpiryDays": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "platformDiscardedRetentionDays": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "FormOverviewResponse": {
@@ -1400,6 +1466,30 @@ export const validationConstraints = {
   },
   "FormPlatformSettingsResponse": {
     "maxFileMiB": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "loadsPerSpreadsheet": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pdfPages": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "rereadsPerPersonPerDay": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "similarDocumentsToSuggest": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "proposedExpiryDays": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "discardedRetentionDays": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }
@@ -1524,6 +1614,9 @@ export const validationConstraints = {
   },
   "FormReadingFieldResponse": {
     "validations": {
+      "maxItems": 5
+    },
+    "lockedValidations": {
       "maxItems": 5
     }
   },
@@ -4268,16 +4361,6 @@ export const validationConstraints = {
       "maxLength": 254
     }
   },
-  "StringSegment": {
-    "offset": {
-      "minimum": -2147483648,
-      "maximum": 2147483647
-    },
-    "length": {
-      "minimum": -2147483648,
-      "maximum": 2147483647
-    }
-  },
   "SubmitAccountRecoveryHttpRequest": {
     "email": {
       "maxLength": 254
@@ -4419,6 +4502,30 @@ export const validationConstraints = {
     "version": {
       "minimum": 0,
       "maximum": 4294967295
+    },
+    "loadsPerSpreadsheet": {
+      "minimum": 1,
+      "maximum": 10
+    },
+    "pdfPages": {
+      "minimum": 1,
+      "maximum": 10
+    },
+    "rereadsPerPersonPerDay": {
+      "minimum": 1,
+      "maximum": 100
+    },
+    "similarDocumentsToSuggest": {
+      "minimum": 2,
+      "maximum": 20
+    },
+    "proposedExpiryDays": {
+      "minimum": 1,
+      "maximum": 3650
+    },
+    "discardedRetentionDays": {
+      "minimum": 1,
+      "maximum": 3650
     }
   },
   "UpdateFormTemplateCategoryHttpRequest": {
@@ -4849,6 +4956,15 @@ export const validationConstraints = {
       "items": {
         "maxLength": 40
       }
+    }
+  },
+  "WhatsAppFormDocumentPrefillResponse": {
+    "fieldCount": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "fieldLabels": {
+      "maxItems": 40
     }
   },
   "WhatsAppFormOfferProblemResponse": {
@@ -5430,6 +5546,11 @@ export const schemaEnums = {
     "Ready",
     "Failed"
   ],
+  "AssistantAuthoringKind": [
+    "Form",
+    "Catalog",
+    null
+  ],
   "AssistantBudgetStatus": [
     "WithinLimit",
     "NearLimit",
@@ -5540,7 +5661,8 @@ export const schemaEnums = {
     "business.forms.missing",
     "business.whatsapp.agents",
     "business.whatsapp.agentDetails",
-    "business.whatsapp.teams"
+    "business.whatsapp.teams",
+    "business.forms.documents"
   ],
   "AssistantToolState": [
     "running",
@@ -5589,7 +5711,8 @@ export const schemaEnums = {
     "AnswerFromKnowledge",
     "AskButtons",
     "Handoff",
-    "Ignore"
+    "Ignore",
+    "ProposeAuthoring"
   ],
   "ConversationBusinessDayState": [
     "Unknown",
@@ -5952,7 +6075,8 @@ export const schemaEnums = {
     "question",
     "catalog",
     "rule",
-    "setting"
+    "setting",
+    "reading"
   ],
   "FormTemplateFilterMode": [
     "answer"

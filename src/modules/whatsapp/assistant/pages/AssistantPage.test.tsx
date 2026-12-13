@@ -1,6 +1,6 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import { server } from "@/test/mocks/server";
 import { asPhone } from "@/test/utils/phone";
@@ -48,9 +48,23 @@ function serveProposal(action: string, version: number, values: unknown[]) {
 }
 
 describe("Asistente de WhatsApp", () => {
+  beforeAll(async () => { await import("./AssistantPage"); });
   beforeEach(() => {
     server.use(http.get(`${basePath}/untaken`, () => HttpResponse.json({ customers: 0, internal: null })),
+      http.get(`${basePath}/unanswered-topics/filter-counts`, () => HttpResponse.json({ pending: { topics: 0, questions: 0 } })),
       http.get(`${basePath}/assistant/agent/form-options`, () => HttpResponse.json({ items: [], page: 1, pageSize: 10, totalCount: 0 })));
+  });
+
+  it("muestra el bloque fijo de armar antes de los casos y sin controles de edición", async () => {
+    server.use(http.get(agentPath, () => HttpResponse.json(defaultAgent())),
+      http.get(attentionPath, () => HttpResponse.json(defaultAttention())));
+    const viewer = { ...me(), features: ["whatsapp", "assistant", "forms"] };
+    mountWhatsApp(viewer, location + "?tab=casos");
+    const fixed = await screen.findByRole("region", { name: "Armar formularios y catálogos" });
+    expect(within(fixed).getByText("Pide que arme un formulario o un catálogo")).toBeVisible();
+    expect(within(fixed).queryByRole("button", { name: /editar|borrar|agregar/i })).not.toBeInTheDocument();
+    const cases = screen.getByRole("region", { name: "Casos" });
+    expect(fixed.compareDocumentPosition(cases)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 
   it("abre la propuesta del agente con un formulario resuelto y guarda ambos cambios con las versiones leídas", async () => {

@@ -1,4 +1,21 @@
 {
+  "authoring": {
+    "formPrompt": "Armame un formulario para…",
+    "catalogPrompt": "Armame un catálogo con una planilla…"
+  },
+  "audio": {
+    "record": "Grabar audio",
+    "stop": "Detener",
+    "discard": "Descartar",
+    "recording": "Grabando · {{duration}}",
+    "cancelTranscription": "Cancelar la transcripción",
+    "cancelRecording": "Cancelar la grabación",
+    "remove": "Quitar el audio",
+    "play": "Reproducir audio",
+    "error": "No pudimos transcribir el audio.",
+    "microphoneError": "No pudimos usar el micrófono.",
+    "tooLarge": "El audio supera el máximo permitido. Probá con uno más corto."
+  },
   "usage": {
     "summary": "Resumen de uso",
     "queriesNoun_one": "consulta",
@@ -100,6 +117,7 @@
   "status": {
     "writing": "Escribiendo…",
     "consulting": "Consultando…",
+    "readingDocument": "Leyendo el documento…",
     "stopped": "Detuviste la respuesta.",
     "failed": "El asistente no responde ahora."
   },
@@ -116,6 +134,10 @@
     "organization": "tu organización"
   },
   "attachments": {
+    "legacySpreadsheet": "Excel .xls no se puede usar. Guardá la planilla como .xlsx o .csv y adjuntala otra vez.",
+    "oneDocument": "Adjuntá un solo documento para armar un formulario o un catálogo.",
+    "addAuthoring": "Adjuntar un archivo",
+    "authoringHint": "Adjuntá imágenes o PDF, o un solo documento DOCX, XLSX o CSV. Hasta {{size}} por archivo.",
     "add": "Adjuntar imágenes o PDF",
     "remove": "Quitar {{name}}",
     "hint": "Imágenes o PDF, hasta {{size}} y {{maxFiles}} por consulta",
@@ -170,6 +192,7 @@
       "audit": "Ver auditoría",
       "home": "Ir al inicio",
       "forms": {
+        "documents": "Abrir Documentos recibidos",
         "list": "Ver formularios",
         "catalogs": "Ver catálogos",
         "persondata": "Ver datos de las personas",
@@ -516,6 +539,24 @@
       "subject": "La cuenta de esa persona se dio de baja."
     },
     "actions": {
+      "formdocuments": {
+        "discard": {
+          "name": "Descartar un documento recibido",
+          "open": "Revisar y descartar",
+          "applied": "Documento descartado",
+          "target": "Documento recibido",
+          "noPermission": "Ya no tenés el permiso «Ver respuestas».",
+          "noTarget": "El documento ya no está disponible."
+        },
+        "record": {
+          "name": "Pasar un documento al formulario",
+          "open": "Revisar y pasar al formulario",
+          "applied": "Documento pasado al formulario",
+          "target": "Documento recibido",
+          "noPermission": "Ya no tenés el permiso «Ver respuestas».",
+          "noTarget": "El documento ya no está disponible."
+        }
+      },
       "assistant": {
         "agent": {
           "edit": {
@@ -694,6 +735,7 @@
         "settings": {
           "edit": {
             "name": "Cambio del tamaño máximo de un archivo",
+            "v2Name": "Cambio de configuración de Formularios",
             "open": "Revisar configuración",
             "applied": "Configuración guardada",
             "appliedLink": "Ver configuración",
@@ -701,9 +743,25 @@
             "noPermission": "Ya no tenés el permiso «Diseñar formularios».",
             "noTarget": "La configuración de Formularios ya no está disponible.",
             "fields": {
-              "maxFileMiB": "Tamaño máximo de un archivo"
+              "maxFileMiB": "Tamaño máximo de un archivo",
+              "loadsPerSpreadsheet": "Formularios por planilla",
+              "pdfPages": "Páginas de un PDF",
+              "rereadsPerPersonPerDay": "Relecturas por persona y día",
+              "similarDocumentsToSuggest": "Parecidos para sugerir un formulario",
+              "proposedExpiryDays": "Vencer los propuestos sin revisar",
+              "discardedRetentionDays": "Borrar los descartados"
             }
           }
+        }
+      },
+      "formcatalogs": {
+        "discard": {
+          "name": "Descarte de un catálogo propuesto",
+          "open": "Revisar y descartar",
+          "applied": "Propuesta descartada",
+          "target": "Catálogo",
+          "noPermission": "Ya no tenés el permiso «Administrar catálogos».",
+          "noTarget": "El catálogo ya no está disponible para descartar."
         }
       },
       "catalogoptions": {

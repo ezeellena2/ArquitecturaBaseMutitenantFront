@@ -1,5 +1,8 @@
 import { Trans, useTranslation } from "react-i18next";
 import { AssistantRuntimeProvider } from "@assistant-ui/react";
+import { useEffect, useRef, useState } from "react";
+import type { AssistantAuthoringKind } from "@/modules/assistant/api/types";
+import { useLocation } from "react-router";
 import { ApiError } from "@/shared/api/ApiError";
 import { actionErrorMessage, apiErrorMessage, isRateLimitError } from "@/shared/api/errorMessage";
 import { useRetryAfterOf } from "@/shared/api/useRetryAfterCountdown";
@@ -16,7 +19,10 @@ import { ChevronLeftIcon } from "@/shared/ui/icons";
 import { AssistantNotice } from "./AssistantNotice";
 import { AssistantThread } from "./AssistantThread";
 import { AttachmentComposer } from "./AttachmentComposer";
-import { assistantAttachmentTypes, validateAssistantFiles } from "../lib/assistantFiles";
+import { AudioRecorder } from "./AudioRecorder";
+import { AssistantAudioMessage } from "./AssistantAudioMessage";
+import { audioRecordingType, type DraftAudio } from "../lib/audioRecording";
+import { isAllowedAssistantFile, isAuthoringAttachment, validateAssistantFiles } from "../lib/assistantFiles";
 import { ConversationList } from "./ConversationList";
 import { ConversationDialog } from "./ConversationDialog";
 import { LimitReached, LimitReachedText } from "./LimitReached";
@@ -31,7 +37,13 @@ import type { useAssistantSession } from "../hooks/useAssistantSession";
 
 export function AssistantWorkspace({ props, session, state }: { props: AssistantHomeProps; session: ReturnType<typeof useAssistantSession>; state: AssistantStateResponse }) {
   const { t } = useTranslation("assistant");
-  const { scope, format, phone, selectedId, generation, collapsed, setCollapsed, historyOpen, setHistoryOpen, retentionOpen, setRetentionOpen, phoneActions, setPhoneActions, historyTrigger, restoreHistory, restoreRetention, restoreActions, dialog, dialogPending, files, fileError, fileErrorId, invalidFiles, hasAttachmentError, uploadingId, operations, runtime, select, quick, actions, download, retryFailed, acceptNotice, confirmDialog, closeDialog, setFileError } = session;
+  const { scope, format, phone, selectedId, generation, collapsed, setCollapsed, historyOpen, setHistoryOpen, retentionOpen, setRetentionOpen, phoneActions, setPhoneActions, historyTrigger, restoreHistory, restoreRetention, restoreActions, dialog, dialogPending, files, fileError, fileErrorId, invalidFiles, hasAttachmentError, uploadingId, operations, runtime, select, quick, actions, download, retryFailed, acceptNotice, confirmDialog, closeDialog, setFileError, prepareAuthoring, clearAuthoring, currentAuthoringKind } = session;
+  const location = useLocation();
+  const prefilled = useRef<string | undefined>(undefined);
+  const [recorded, setRecorded] = useState<{ generation: number; audio: DraftAudio; authoringKind?: AssistantAuthoringKind }>();
+  const recordingIntent = useRef<{ generation: number; kind?: AssistantAuthoringKind } | undefined>(undefined);
+  const [recordingGeneration, setRecordingGeneration] = useState<number>();
+  const audio = scope.access === "business" && state.audioRecording && recorded?.generation === generation ? recorded.audio : undefined;
   const code = runtime.blockedCode ?? (operations.error instanceof ApiError ? operations.error.code : null);
   const configured = state.configured && code !== "Assistant.Settings.NotConfigured";
   const personal = scope.access === "consumer";
@@ -45,6 +57,21 @@ export function AssistantWorkspace({ props, session, state }: { props: Assistant
   const readOnlyDeleted = !!selectedId && runtime.detail.data?.conversation.hasDeletedAccount === true;
   const notice = configured && (!state.noticeAccepted || code === "Assistant.Notice.AcceptanceRequired");
   const busy = operations.pending || runtime.isPending;
+  const recordingType = scope.access === "business" ? audioRecordingType(state.audioRecording) : undefined;
+  const recordingBusy = !!recordingType && recordingGeneration === generation;
+  const navigation: unknown = location.state;
+  const prefill = navigation && typeof navigation === "object" && "authoringPrompt" in navigation
+    ? navigation.authoringPrompt : null;
+  const prefillKind = navigation && typeof navigation === "object" && "authoringKind" in navigation
+    ? navigation.authoringKind : null;
+  useEffect(() => {
+    if (!session.canAuthor || !configured || notice || prefilled.current === location.key || typeof prefill !== "string" || !prefill.trim()) return;
+    prefilled.current = location.key;
+    const input = runtime.runtime.thread.composer;
+    if (input.getState().text.trim()) return;
+    if (prefillKind === "Form" || prefillKind === "Catalog") prepareAuthoring(prefill, prefillKind);
+    else input.setText(prefill);
+  }, [configured, location.key, notice, prefill, prefillKind, prepareAuthoring, runtime.runtime, session.canAuthor]);
   const actionError = actionErrorMessage(operations.error, t);
   // P2 (E9, Asistente-Org «Demasiadas consultas seguidas»): el aviso va arriba de la caja con la cuenta, porque mandar es un
   // ícono; lo escrito queda y mandar vuelve a mano cuando termina.
@@ -58,16 +85,37 @@ export function AssistantWorkspace({ props, session, state }: { props: Assistant
   const history = <ConversationList scope={scope} lifetime={operations.lifetime} enabled={operations.active && state.noticeAccepted && code !== "Assistant.Notice.AcceptanceRequired"} selectedId={selectedId} retentionDays={state.retentionDays} onNew={() => select(null)} onSelect={select} actions={actions}
     onRetentionInfo={() => { setHistoryOpen(false); setRetentionOpen(true); }}
     onActions={phone ? (conversation) => { setHistoryOpen(false); setPhoneActions({ title: assistantConversationTitle(conversation, t), items: actions(conversation) }); } : undefined} />;
-  // Con una propuesta en el hilo (Asistente-Org-Acciones), el campo invita a pedir un cambio; en el teléfono sigue corto.
-  const proposing = !!selectedId && runtime.messages.some((message) => message.proposal?.kind === "action");
-  const placeholder = phone ? t("composer.phonePlaceholder") : proposing ? t("composer.proposalPlaceholder")
+  const editingProposal = !!selectedId && runtime.messages.some(({ proposal }) => proposal &&
+    (proposal.kind === "action" ? !phone : proposal.state === "new"));
+  const placeholder = editingProposal ? t("composer.proposalPlaceholder") : phone ? t("composer.phonePlaceholder")
     : t(`composer.${scope.access}Placeholder`, { organization: props.organizationName ?? t("composer.organization") });
-  const composer = <><AttachmentComposer key={generation} limits={state} files={files} errorId={hasAttachmentError ? fileErrorId : undefined} placeholder={placeholder} unavailable={!configured || limited || notice || !!selectedId && !runtime.canSend && !runtime.isPending} sendBlocked={limit.isRunning} pending={busy} canStop={runtime.canStop} uploadingId={uploadingId}
+  const unavailable = !configured || limited || notice || !!selectedId && !runtime.canSend && !runtime.isPending;
+  const composer = <><AttachmentComposer key={generation} limits={state} files={files} errorId={hasAttachmentError ? fileErrorId : undefined}
+    placeholder={placeholder} unavailable={unavailable} sendBlocked={limit.isRunning || recordingBusy} pending={busy} canStop={runtime.canStop}
+    uploadingId={uploadingId} allowAuthoring={session.canAuthor}
+    audioControls={!audio && recordingType && state.audioRecording ? <AudioRecorder
+      mimeType={recordingType} maxBytes={state.audioRecording.maxBytes} disabled={unavailable || busy || files.length > 0}
+      onBusyChange={(active) => setRecordingGeneration((current) => active ? generation : current === generation ? undefined : current)}
+      onStart={() => { recordingIntent.current = { generation, kind: currentAuthoringKind() }; }}
+      onReady={(recording) => {
+        const kind = recordingIntent.current?.generation === generation ? recordingIntent.current.kind : undefined;
+        setRecorded({ generation, audio: recording, authoringKind: kind });
+      }} onError={setFileError} /> : undefined}
+    blockAttachments={recordingBusy}
+    audioDraft={audio ? <div className="flex flex-wrap items-start gap-2 rounded-lg border border-[var(--borde)] p-2">
+      <div className="min-w-0 flex-1"><AssistantAudioMessage key={audio.requestId} audio={audio} focusOnPlay /></div>
+      <Button type="button" variant="outline" size="sm" disabled={busy} onClick={() => setRecorded(undefined)}>{t("audio.remove")}</Button>
+    </div> : undefined}
+    onClearDraft={clearAuthoring}
+    onSendAudio={audio ? () => { void session.sendAudio(audio.requestId, recorded?.authoringKind).then((sent) => {
+      if (sent) setRecorded((current) => current?.audio.requestId === audio.requestId ? undefined : current);
+    }); } : undefined}
     onFiles={(chosen) => {
-      const issue = validateAssistantFiles(chosen, files.length, state);
+      const issue = validateAssistantFiles(chosen, files.length, state, session.canAuthor,
+        files.some((item) => isAuthoringAttachment(item.file)));
       // El exceso permitido queda local para corregirlo; no admite un MIME
       // rechazado que la prioridad tooLarge de la validación de lote ocultó.
-      const retainOversized = issue === "tooLarge" && chosen.every((file) => (assistantAttachmentTypes as readonly string[]).includes(file.type));
+      const retainOversized = issue === "tooLarge" && chosen.every((file) => isAllowedAssistantFile(file, session.canAuthor));
       setFileError(issue && !retainOversized ? t(`attachments.${issue}`, { count: state.maxAttachments, maxFiles: format.formatInteger(state.maxAttachments), size: format.formatFileSize(state.maxAttachmentBytes) }) : null);
       if (!issue || retainOversized) for (const file of chosen) void runtime.runtime.thread.composer.addAttachment(file).catch(() => undefined);
     }}
@@ -81,7 +129,17 @@ export function AssistantWorkspace({ props, session, state }: { props: Assistant
     </>;
   // «Conversación no disponible» (0064 §6): esta versión no la puede leer; se dice en el hilo, sin la caja, y se borra desde su ⋮.
   const unreadable = !!selectedId && isUnavailableConversation(runtime.detail.error);
-  const queries = <QuickQueries scope={scope} queries={state.quickQueries} disabled={busy || notice} onSelect={quick} />;
+  const prompts: { label: string; kind: AssistantAuthoringKind }[] = session.canAuthor ? [
+    ...(props.hasPermission("forms.manage") ? [{ label: t("authoring.formPrompt"), kind: "Form" as const }] : []),
+    ...(props.hasPermission("formcatalogs.manage") ? [{ label: t("authoring.catalogPrompt"), kind: "Catalog" as const }] : []),
+  ] : [];
+  const queries = <>
+    <QuickQueries scope={scope} queries={state.quickQueries} disabled={busy || notice} onSelect={quick} />
+    {prompts.length > 0 && !notice && !limited ? <div className="flex flex-wrap gap-2 justify-center">
+      {prompts.map(({ label, kind }) => <Button key={kind} type="button" variant="outline" size="sm" disabled={busy}
+        onClick={() => prepareAuthoring(label, kind)}>{label}</Button>)}
+    </div> : null}
+  </>;
   return <AssistantRuntimeProvider runtime={runtime.runtime}><div className="relative flex min-h-0 flex-1 overflow-hidden text-[var(--t1)]">
     {!phone ? <aside aria-label={t("history.title")} className={`${collapsed ? "w-14" : "w-66"} shrink-0 border-r border-[var(--borde)] bg-[var(--superficie)]`}>
       <Button variant="icon" size="icon" className={`absolute top-5 z-10 size-7 rounded-full border border-[var(--borde2)] bg-[var(--superficie)] ${collapsed ? "left-10.5" : "left-62.5"}`} aria-label={t(collapsed ? "history.show" : "history.hide")} aria-expanded={!collapsed} onClick={() => setCollapsed(!collapsed)}><ChevronLeftIcon className={`size-4.5 ${collapsed ? "rotate-180" : ""}`} /></Button>

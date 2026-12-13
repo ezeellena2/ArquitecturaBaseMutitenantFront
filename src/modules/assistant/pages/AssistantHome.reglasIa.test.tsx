@@ -81,6 +81,22 @@ describe("las reglas de toda la IA en el Inicio", () => {
     await waitFor(() => expect(screen.getByRole("textbox", { name: "Tu consulta" })).toHaveAttribute("placeholder", phone ? "Preguntá algo" : "Pedí un cambio o hacé otra consulta…"));
   });
 
+  it.each([false, true])("invita a corregir un formulario propuesto también en el teléfono %s", async (phone) => {
+    const proposed = chat();
+    proposed.messages.items = [{
+      id: "m-form", role: "assistant", text: "Armé un formulario de recepción.", status: "Complete",
+      version: 1, createdAtUtc: "2026-10-10T12:00:00Z", attachments: [], links: [],
+      proposal: { id: "proposal-form", turnId: "turn-form", kind: "form", state: "new" },
+    }];
+    const app = setup(phone, [chat().conversation]);
+    server.use(http.get("/api/organization/assistant/conversations/chat", () => HttpResponse.json(proposed)));
+
+    if (phone) await app.user.click(await screen.findByRole("button", { name: "Conversaciones" }));
+    await app.user.click(await screen.findByRole("button", { name: "Mi consulta" }));
+    await screen.findByText("Armé un formulario de recepción.");
+    expect(screen.getByRole("textbox", { name: "Tu consulta" })).toHaveAttribute("placeholder", "Pedí un cambio o hacé otra consulta…");
+  });
+
   it("muestra la propuesta en vivo al llegar done del stream sin esperar al GET de reconciliación", async () => {
     let releaseReconcile!: () => void;
     const reconcileGate = new Promise<void>((resolve) => { releaseReconcile = resolve; });

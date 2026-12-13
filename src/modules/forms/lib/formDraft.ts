@@ -1,3 +1,5 @@
+import type { FormReading } from "../documents/types";
+import { readingRequest, readingWithoutRemovedQuestions } from "../documents/lib/documentReading";
 import type { TFunction } from "i18next";
 import { createRequestUuid } from "@/shared/api/requestUuid";
 import type { FormatState } from "@/shared/format/useFormat";
@@ -93,6 +95,8 @@ export interface FormDraftState {
   readonly audience: FormAudience;
   readonly appOnly?: boolean;
   readonly offerWhen?: string;
+  readonly reading?: FormReading | null;
+  readonly autoLoad?: boolean;
   readonly submitLabel: string;
   readonly items: readonly FormEditorItem[];
 }
@@ -242,7 +246,7 @@ function titleFromResponse(title: FormSectionTitleResponse): FormTitleDraft {
  * Combina `questions` y `titles` según `title.start`, la posición entre preguntas principales. Las preguntas de un bloque
  * siguen a su encabezado y no ocupan otra posición para un título.
  */
-export function draftFromFormDetail(detail: Pick<FormDetailResponse, "name" | "prefix" | "audience" | "submitLabel" | "appOnly" | "offerWhen" | "questions" | "titles">): FormDraftState {
+export function draftFromFormDetail(detail: Pick<FormDetailResponse, "name" | "prefix" | "audience" | "submitLabel" | "appOnly" | "offerWhen" | "reading" | "autoLoad" | "questions" | "titles">): FormDraftState {
   const byStart = new Map<number, FormSectionTitleResponse[]>();
   const topLevelCount = detail.questions.filter((question) => !question.rowsOf).length;
   for (const title of detail.titles) {
@@ -272,6 +276,8 @@ export function draftFromFormDetail(detail: Pick<FormDetailResponse, "name" | "p
     audience: detail.audience,
     ...(detail.appOnly !== undefined ? { appOnly: detail.appOnly } : {}),
     ...(detail.offerWhen != null ? { offerWhen: detail.offerWhen } : {}),
+    ...(detail.reading !== undefined ? { reading: detail.reading } : {}),
+    ...(detail.autoLoad !== undefined ? { autoLoad: detail.autoLoad } : {}),
     submitLabel: detail.submitLabel,
     items,
   };
@@ -379,6 +385,8 @@ export function toUpdateDraftRequest(draft: FormDraftState, version: number, loc
     audience: draft.audience,
     ...(draft.appOnly !== undefined ? { appOnly: draft.appOnly } : {}),
     ...(draft.offerWhen !== undefined && draft.offerWhen.trim() !== (savedOfferWhen ?? "") ? { offerWhen: draft.offerWhen.trim() } : {}),
+    ...(draft.reading !== undefined ? { reading: readingRequest(draft.reading, questions) } : {}),
+    ...(draft.autoLoad !== undefined ? { autoLoad: draft.autoLoad } : {}),
     submitLabel: draft.submitLabel.trim(),
     questions: questionInputs,
     titles: titleInputs,
@@ -468,6 +476,16 @@ export function matchesSavedContentIgnoringIds(sent: UpdateFormDraftRequest, fre
   }
   const aliases = new Map(sentQuestions.flatMap((question, index) =>
     question.clientFieldId && fresh.questions[index] ? [[question.clientFieldId, fresh.questions[index].fieldId]] : []));
+  const freshDraft = draftFromFormDetail(fresh);
+  const canonicalReading = freshDraft.reading == null ? null : readingRequest(freshDraft.reading, splitEditorItems(freshDraft.items).questions);
+  const adjustedReading = sent.reading && {
+    ...sent.reading,
+    fields: sent.reading.fields?.map((field) => ({ ...field, fieldId: aliases.get(field.fieldId) ?? field.fieldId })),
+    duplicateFieldIds: sent.reading.duplicateFieldIds?.map((id) => aliases.get(id) ?? id),
+    attachmentFieldId: sent.reading.attachmentFieldId ? aliases.get(sent.reading.attachmentFieldId) ?? sent.reading.attachmentFieldId : null,
+  };
+  if (sent.reading !== undefined && JSON.stringify(adjustedReading) !== JSON.stringify(canonicalReading)) return false;
+  if (sent.autoLoad != null && sent.autoLoad !== Boolean(fresh.autoLoad)) return false;
   if (!sentQuestions.every((q, index) => fresh.questions[index] !== undefined && sameQuestionContent({
     ...q,
     recipientFilters: q.recipientFilters?.map((filter) => filter.sourceFieldId
@@ -557,12 +575,17 @@ export function applyDraftUpdated(
   });
 
   const offerWhen = sent.offerWhen ?? saved.offerWhen;
+  const reading = draft.reading == null ? draft.reading === null ? null : saved.reading
+    : readingWithoutRemovedQuestions(draft.reading, splitEditorItems(draft.items).questions);
+  const autoLoad = sent.autoLoad ?? saved.autoLoad;
   const normalizedDraft: FormDraftState = {
     name: sent.name ?? draft.name.trim(),
     prefix: sent.prefix ?? draft.prefix.trim(),
     audience: sent.audience ?? draft.audience,
     ...((sent.appOnly !== undefined || updated.appOnly !== undefined) ? { appOnly: updated.appOnly ?? false } : {}),
     ...(offerWhen ? { offerWhen } : {}),
+    ...(reading !== undefined ? { reading } : {}),
+    ...(autoLoad !== undefined ? { autoLoad } : {}),
     submitLabel: sent.submitLabel ?? draft.submitLabel.trim(),
     items: nextItems,
   };
@@ -574,6 +597,8 @@ export function applyDraftUpdated(
     audience: normalizedDraft.audience,
     appOnly: normalizedDraft.appOnly ?? saved.appOnly,
     ...(offerWhen !== undefined ? { offerWhen: offerWhen || null } : {}),
+    reading,
+    autoLoad,
     whatsAppConnected: updated.whatsAppConnected ?? saved.whatsAppConnected,
     submitLabel: normalizedDraft.submitLabel,
     questions: updated.questions,

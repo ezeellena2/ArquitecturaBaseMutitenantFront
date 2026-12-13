@@ -315,6 +315,19 @@ export async function openBoard(context, canvasUrl, entry) {
   return page;
 }
 
+function installVisualMicrophone() {
+  class VisualMediaRecorder {
+    static isTypeSupported(type) { return type === "audio/webm"; }
+    state = "inactive";
+    start() { this.state = "recording"; }
+    stop() { this.state = "inactive"; this.onstop?.(); }
+  }
+  Object.defineProperty(navigator, "mediaDevices", {
+    configurable: true, value: { getUserMedia: async () => ({ getTracks: () => [{ stop() {} }] }) },
+  });
+  globalThis.MediaRecorder = VisualMediaRecorder;
+}
+
 /// Abre la app en su estado: datos de prueba, pasos y espera de lo que tiene que verse.
 export async function openApp(context, appUrl, entry, openStream) {
   const { app } = entry;
@@ -327,8 +340,12 @@ export async function openApp(context, appUrl, entry, openStream) {
     await context.route(`**${hang.path}`, (route) => !hang.method || route.request().method() === hang.method ? new Promise(() => {}) : route.fallback());
   }
   // `now`: la hora de la app, la del tablero (una invitación que el tablero dibuja pendiente no tiene que haber vencido hoy).
-  if (app.now) await context.clock.setFixedTime(new Date(app.now));
+  if (app.now && app.recordingElapsedMs === undefined) await context.clock.setFixedTime(new Date(app.now));
   const page = await context.newPage();
+  if (app.recordingElapsedMs !== undefined) {
+    await page.addInitScript(installVisualMicrophone);
+    await page.clock.install({ time: new Date(app.now) });
+  }
   await page.goto(new URL(app.path, appUrl).href, { waitUntil: "domcontentloaded" });
   // Un paso puede pedir `waitFor`: esperar un texto antes de hacerlo (por ejemplo, que la dirección figure disponible).
   for (const action of app.actions ?? []) {
@@ -336,6 +353,7 @@ export async function openApp(context, appUrl, entry, openStream) {
     await runAppActions(page, [action]);
   }
   await page.locator(app.readySelector ?? "main").filter({ visible: true }).first().waitFor();
+  if (app.recordingElapsedMs !== undefined) await page.clock.fastForward(app.recordingElapsedMs);
   if (app.readyHeading) await page.getByRole("heading", { name: app.readyHeading }).first().waitFor();
   // Como el test de la galería, los textos de listo se comprueban presentes: una opción de un desplegable nativo no se ve.
   if (app.readyText) await page.getByText(app.readyText, { exact: false }).first().waitFor({ state: "attached" });
@@ -389,6 +407,8 @@ export function validateManifest(manifest, canvasRoot = canvas) {
     const choices = boardChoices(boardFile);
     for (const [key, value] of Object.entries(entry.props ?? {})) if (!choices[key]?.includes(value)) throw new Error(entry.id + ": estado ajeno al lienzo");
     if (entry.app && (entry.app.captureMode !== "harness" || !entry.app.path?.startsWith("/src/test/") || !entry.app.readySelector)) throw new Error(entry.id + ": fixture visual inválido");
+    if (entry.app?.recordingElapsedMs !== undefined && (!Number.isSafeInteger(entry.app.recordingElapsedMs) || entry.app.recordingElapsedMs < 0))
+      throw new Error(entry.id + ": duración de grabación inválida");
     if (!entry.app && !entry.reason) throw new Error(entry.id + ": pendiente sin motivo");
   }
   return manifest;
@@ -407,6 +427,10 @@ export async function main(args) {
   if (!selected.length) throw new Error("Selección vacía");
   const appUrl = option(args, "--app-url") ?? manifest.issuer;
   if (new URL(appUrl).origin !== manifest.issuer) throw new Error("Origen distinto al de los casos");
+  const navigationTimeout = Number(option(args, "--navigation-timeout") ?? 30_000);
+  if (!Number.isSafeInteger(navigationTimeout) || navigationTimeout <= 0) throw new Error("Plazo de navegación inválido");
+  const actionTimeout = Number(option(args, "--action-timeout") ?? 30_000);
+  if (!Number.isSafeInteger(actionTimeout) || actionTimeout <= 0) throw new Error("Plazo de acciones inválido");
   const base = path.join(root, "docs/design/capturas/etapa-" + manifest.stage);
   const target = path.resolve(root, option(args, "--out") ?? base);
   const relative = path.relative(root, target);
@@ -417,10 +441,13 @@ export async function main(args) {
   const server = await startCanvasServer(canvas);
   let browser;
   const captured = [];
+  const failed = [];
   try {
     browser = await chromium.launch({ headless: true, args: ["--no-proxy-server", "--host-resolver-rules=MAP localtest.me 127.0.0.1", "--unsafely-treat-insecure-origin-as-secure=" + manifest.issuer], ...(option(args, "--browser-path") ? { executablePath: option(args, "--browser-path") } : { channel: "chrome" }) });
     for (const entry of selected) {
       const context = await browser.newContext({ ...appContextOptions(entry.viewport), locale: "es-AR" });
+      context.setDefaultNavigationTimeout(navigationTimeout);
+      context.setDefaultTimeout(actionTimeout);
       const boardContext = await browser.newContext({ viewport: boardViewport(entry), deviceScaleFactor: 1, locale: "es-AR" });
       let stream;
       const failures = [];
@@ -439,6 +466,12 @@ export async function main(args) {
         mkdirSync(path.dirname(files.app), { recursive: true });
         await board.screenshot({ path: files.board }); await app.screenshot({ path: files.app });
         if (failures.length) throw new Error(entry.id + ": " + failures.join("; "));
+      } catch (error) {
+        if (!args.includes("--continue-on-error")) throw error;
+        const message = error instanceof Error ? error.message : String(error);
+        failed.push(entry.id);
+        console.error(entry.id + ": " + [message, ...failures].join("\n"));
+        continue;
       } finally { try { await boardContext.close(); await context.close(); } finally { await stream?.close(); } }
       const comparison = sideBySideFile(entry, target);
       await composeSideBySide(browser, entry, files, comparison);
@@ -448,6 +481,7 @@ export async function main(args) {
     const escape = s => String(s).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
     writeFileSync(path.join(target, "index.html"), '<!doctype html><html lang="es"><meta charset="utf-8"><title>Galería etapa ' + manifest.stage + '</title><style>body{font:16px system-ui;margin:24px;background:#faf7f2}img{max-width:100%;height:auto}figure{margin:24px 0}</style><h1>Etapa ' + manifest.stage + '</h1><p>' + escape(manifest.evidence) + '</p>' + captured.map(c => '<figure><figcaption>' + escape(c.id) + '</figcaption><img loading="lazy" src="' + escape(c.file) + '"></figure>').join("") + '</html>');
     console.log(captured.length + " casos capturados; galería: " + path.relative(root, target));
+    if (failed.length) throw new Error(failed.length + " casos sin capturar: " + failed.join(", "));
   } finally { try { await browser?.close(); } finally { await server.close(); } }
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main(process.argv.slice(2));

@@ -238,7 +238,11 @@ function makePreviewPages(items: readonly FormEditorItem[], block: FormQuestionD
   });
 }
 
-function PreviewSheet({ draft, framed, focusRows = false }: { draft: FormDraftState; framed: boolean; focusRows?: boolean }) {
+export function FormPreviewSheet({ draft, framed = false, focusRows = false }: {
+  draft: FormDraftState;
+  framed?: boolean;
+  focusRows?: boolean;
+}) {
   const { t } = useTranslation("forms");
   const format = useFormat();
   const [page, setPage] = useState(0);
@@ -358,7 +362,7 @@ export function FormPreviewPhone({ draft, expanded = false, focusRows = false }:
       )}
     >
       <div aria-hidden="true" className="h-[2.125rem] shrink-0" />
-      <PreviewSheet draft={draft} framed focusRows={focusRows} />
+      <FormPreviewSheet draft={draft} framed focusRows={focusRows} />
     </div>
   );
 }
@@ -382,7 +386,7 @@ export function FormPreviewDialog({
           <DialogTitle>{t("forms:catalog.preview.title")}</DialogTitle>
         </DialogHeader>
         <DialogBody>
-          <PreviewSheet draft={draft} framed={false} />
+          <FormPreviewSheet draft={draft} />
         </DialogBody>
       </DialogContent>
     </Dialog>

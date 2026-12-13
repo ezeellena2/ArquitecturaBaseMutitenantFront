@@ -1,4 +1,21 @@
 {
+  "authoring": {
+    "formPrompt": "Build me a form for…",
+    "catalogPrompt": "Build me a catalog from a spreadsheet…"
+  },
+  "audio": {
+    "record": "Record audio",
+    "stop": "Stop",
+    "discard": "Discard",
+    "recording": "Recording · {{duration}}",
+    "cancelTranscription": "Cancel transcription",
+    "cancelRecording": "Cancel recording",
+    "remove": "Remove audio",
+    "play": "Play audio",
+    "error": "We couldn't transcribe the audio.",
+    "microphoneError": "We couldn't use the microphone.",
+    "tooLarge": "The recording exceeds the maximum size. Try recording a shorter clip."
+  },
   "usage": {
     "summary": "Usage summary",
     "queriesNoun_one": "query",
@@ -100,6 +117,7 @@
   "status": {
     "writing": "Writing…",
     "consulting": "Checking…",
+    "readingDocument": "Reading the document…",
     "stopped": "You stopped the response.",
     "failed": "The assistant is not responding right now."
   },
@@ -116,6 +134,10 @@
     "organization": "your organization"
   },
   "attachments": {
+    "legacySpreadsheet": "Excel .xls isn't supported. Save the spreadsheet as .xlsx or .csv and attach it again.",
+    "oneDocument": "Attach a single document to build a form or catalog.",
+    "addAuthoring": "Attach a file",
+    "authoringHint": "Attach images or PDFs, or a single DOCX, XLSX or CSV document. Up to {{size}} per file.",
     "add": "Attach images or PDF",
     "remove": "Remove {{name}}",
     "hint": "Images or PDF, up to {{size}} and {{maxFiles}} per query",
@@ -170,6 +192,7 @@
       "audit": "View audit",
       "home": "Go home",
       "forms": {
+        "documents": "Open received documents",
         "list": "View forms",
         "catalogs": "View catalogs",
         "persondata": "View people data",
@@ -516,6 +539,24 @@
       "subject": "That person's account was closed."
     },
     "actions": {
+      "formdocuments": {
+        "discard": {
+          "name": "Discard a received document",
+          "open": "Review and discard",
+          "applied": "Document discarded",
+          "target": "Received document",
+          "noPermission": "You no longer have the View records permission.",
+          "noTarget": "The document is no longer available."
+        },
+        "record": {
+          "name": "Submit a document to the form",
+          "open": "Review and submit to the form",
+          "applied": "Document submitted to the form",
+          "target": "Received document",
+          "noPermission": "You no longer have the View records permission.",
+          "noTarget": "The document is no longer available."
+        }
+      },
       "assistant": {
         "agent": {
           "edit": {
@@ -694,6 +735,7 @@
         "settings": {
           "edit": {
             "name": "Maximum file size change",
+            "v2Name": "Change to form settings",
             "open": "Review settings",
             "applied": "Settings saved",
             "appliedLink": "View settings",
@@ -701,9 +743,25 @@
             "noPermission": "You no longer have the “Design forms” permission.",
             "noTarget": "Form settings are no longer available.",
             "fields": {
-              "maxFileMiB": "Maximum file size"
+              "maxFileMiB": "Maximum file size",
+              "loadsPerSpreadsheet": "Forms per spreadsheet",
+              "pdfPages": "Pages per PDF",
+              "rereadsPerPersonPerDay": "Re-reads per person per day",
+              "similarDocumentsToSuggest": "Similar documents before suggesting a form",
+              "proposedExpiryDays": "Expire unreviewed proposals",
+              "discardedRetentionDays": "Delete discarded documents"
             }
           }
+        }
+      },
+      "formcatalogs": {
+        "discard": {
+          "name": "Discard proposed catalog",
+          "open": "Review and discard",
+          "applied": "Proposal discarded",
+          "target": "Catalog",
+          "noPermission": "You no longer have the Manage catalogs permission.",
+          "noTarget": "The catalog is no longer available to discard."
         }
       },
       "catalogoptions": {

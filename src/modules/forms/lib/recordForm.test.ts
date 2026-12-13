@@ -1,7 +1,7 @@
 import type { TFunction } from "i18next";
 import { describe, expect, it } from "vitest";
 import type { FormRecordDetailResponse } from "../api/types";
-import { buildRecordZones, columnsForZoneWidth, isQuestionAnswered, packZoneRows, recordActivityEvents } from "./recordForm";
+import { buildRecordZones, columnsForZoneWidth, isQuestionAnswered, packZoneRows, recordActivityEvents, recordAnsweredLine } from "./recordForm";
 
 const qClient = "00000000-0000-4000-8000-000000000101";
 const qDate = "00000000-0000-4000-8000-000000000102";
@@ -178,6 +178,39 @@ it("nombra App en la actividad y dice quién cargó la respuesta", () => {
     enteredBy: { name: "Lucía", atUtc },
   }, translate)).toEqual([{ key: "answered", channel: "forms:records.channels.App",
     what: "forms:recordDetail.activity.entered", who: "Lucía", atUtc }]);
+});
+
+it("muestra la procedencia y el revisor que pasó la respuesta desde un documento", () => {
+  const translate = ((key: string) => key) as TFunction;
+  const atUtc = "2026-12-11T12:00:00Z";
+  const sourceDocument = { id: "doc", fileName: "comprobante.pdf", reviewedBy: "Lucía" };
+  const activities = recordActivityEvents({
+    channel: "web", submittedAtUtc: atUtc, respondent: { kind: "Member", name: "Tomás" }, sourceDocument,
+  }, translate);
+  expect(activities).toContainEqual({ key: "passedFromDocument", channel: "forms:records.channels.App",
+    what: "forms:recordDetail.activity.passedFromDocument", who: "Lucía", atUtc, detail: "comprobante.pdf" });
+  expect(activities.some((event) => event.key === "answered")).toBe(false);
+});
+
+it("atribuye la carga automática a WhatsApp y conserva el enlace al documento", () => {
+  const translate = ((key: string) => key) as TFunction;
+  const atUtc = "2026-12-11T12:00:00Z";
+  const detail = {
+    channel: "whatsapp", submittedAtUtc: atUtc, respondent: { kind: "Member" as const, name: "Tomás" },
+    sourceDocument: { id: "doc", fileName: "captura.jpg", autoLoadedAtUtc: "2026-12-11T12:01:00Z" },
+  };
+  expect(recordActivityEvents(detail, translate)).toEqual([{
+    key: "automaticallyLoaded", channel: "forms:records.channels.WhatsApp",
+    what: "forms:recordDetail.activity.automaticallyLoaded", who: null, atUtc: "2026-12-11T12:01:00Z", detail: "captura.jpg",
+  }]);
+  const format = { formatDateTime: (value: string) => value };
+  expect(recordAnsweredLine(detail, translate, format)).toBe("forms:recordDetail.sentByRespondent");
+  const oldDetail = { ...detail, sourceDocument: { id: "doc", fileName: "captura.jpg" } };
+  expect(recordAnsweredLine(oldDetail, translate, format)).toBe("forms:recordDetail.answeredBy");
+  expect(recordActivityEvents(oldDetail, translate)).toEqual([{
+    key: "answered", channel: "forms:records.channels.WhatsApp",
+    what: "forms:recordDetail.activity.answered", who: "Tomás", atUtc,
+  }]);
 });
 
 it.each(["locationReceived", "locationSkipped"] as const)("agrega el pedido y su desenlace %s antes de la respuesta", (event) => {

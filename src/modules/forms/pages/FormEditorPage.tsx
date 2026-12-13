@@ -1,3 +1,7 @@
+import { DocumentReadingSection } from "../documents/components/DocumentReadingSection";
+import { canAttachOriginal, canReadQuestion, readingQuestionId, unavailableAutoLoad } from "../documents/lib/documentReading";
+import { recordScopeKey } from "../lib/recordFilters";
+import { apiTypeOfQuestion } from "../lib/formDraft";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Copy, RotateCcw, Trash2 } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
@@ -677,6 +681,13 @@ function LoadedFormEditor({
       : undefined;
 
   const componentCount = useComponentCount(saved, draft.appOnly ?? false);
+  const readingQuestions = draft.items.flatMap((item) => item.itemKind === "question" ? [item.question] : []);
+  const documentReading = draft.reading;
+  const readingAttachments = readingQuestions.filter(canAttachOriginal).map((question) => ({
+    id: readingQuestionId(question), label: question.label,
+  }));
+  const readingBlocked = documentReading && unavailableAutoLoad(readingQuestions, documentReading)
+    ? t("forms:documents.autoLoadBlocked") : saved.autoLoadBlockedReason ?? undefined;
   const designContent = (
     <>
       {phone && deactivated ? <DeactivationBarTool onOpen={() => setDeactivationOpen(true)} /> : null}
@@ -718,6 +729,18 @@ function LoadedFormEditor({
           openRequest={editor.openRequest}
           onChange={(items) => editor.change({ ...draft, items })}
         />
+        {(documentReading || me?.features.includes("assistant")) && <DocumentReadingSection
+          reading={documentReading} source={saved.readingTemplate}
+          questions={readingQuestions.filter(canReadQuestion).map((question) => ({
+            id: readingQuestionId(question), label: question.label, type: apiTypeOfQuestion(question), required: question.required,
+            ...(question.catalogId && { catalog: { id: question.catalogId, label: question.catalogName ?? question.label } }),
+          }))}
+          attachments={readingAttachments}
+          allowCatalogLookup={me?.effectivePermissions.organization.includes("formcatalogs.read")}
+          onChange={editable ? (reading) => editor.change({ ...draft, reading, ...(!reading && { autoLoad: false }) }) : undefined}
+          autoLoad={{ enabled: draft.autoLoad === true, blockedReason: readingBlocked,
+            onChange: editable ? (autoLoad) => editor.change({ ...draft, autoLoad }) : undefined }}
+          form={hasActiveVersion && me ? { id: saved.id, scope: recordScopeKey(me), canReadExamples: canReadFormRecords(me) } : undefined} />}
       </FormDesignColumns>
     </>
   );

@@ -30,6 +30,14 @@
     }
   },
   "assistantAction": {
+    "whyProposed": "Why it suggested this",
+    "whyAsked": "Why it asked",
+    "document": {
+      "recognized": "Recognized",
+      "read": "Read",
+      "uncertain": "Uncertain",
+      "verified": "Validated"
+    },
     "title": "Why the assistant replied this way",
     "case": "Case",
     "reason": "Reason",
@@ -78,6 +86,7 @@
     "viewAccount": "View account"
   },
   "thread": {
+    "sharedContact": "Shared contact",
     "location": {
       "request": "Location request",
       "Waiting": "Waiting for the location",
@@ -286,6 +295,10 @@
     "version": "Version",
     "buttonLabel": "Button",
     "openButton": "Open form",
+    "prefill": "Prefilled",
+    "withDocument": "With the document",
+    "prefilledFields_one": "{{n}} field",
+    "prefilledFields_other": "{{n}} fields",
     "read": "Read",
     "expiredUnanswered": "Expired without response",
     "responseSubtitle": "Form response",

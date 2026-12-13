@@ -20,6 +20,60 @@ const proposal: AssistantProposalResponse = {
 };
 
 describe("Configuración de Formularios (E18)", () => {
+  it("aplica el máximo de Plataforma a lo editado y conserva los otros topes que exceden el máximo nuevo", async () => {
+    const received = { maxFileMiB: 12, platformMaxFileMiB: 15, version: 8, pdfPages: 3,
+      platformPdfPages: 5, loadsPerSpreadsheet: 5, platformLoadsPerSpreadsheet: 3 };
+    const put = vi.fn();
+    server.use(
+      http.get(orgApi, () => HttpResponse.json(received)),
+      http.put(orgApi, async ({ request }) => {
+        put(await request.json());
+        received.version += 1;
+        received.pdfPages = 4;
+        return HttpResponse.json({ version: received.version });
+      }),
+    );
+    const { user } = mountForms(formsMember(["forms.read", "forms.manage"]), orgRoute);
+    const pdf = await screen.findByRole("textbox", { name: "Páginas de un PDF" });
+    expect(screen.getByText("Hoy vale 3, el máximo que puso Plataforma.")).toBeVisible();
+    await user.clear(pdf);
+    await user.type(pdf, "6");
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    expect(await screen.findByText("Elegí un valor entre 1 y 5.")).toBeVisible();
+    expect(put).not.toHaveBeenCalled();
+    await user.clear(pdf);
+    await user.type(pdf, "4");
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(put).toHaveBeenCalledExactlyOnceWith({ maxFileMiB: 12, version: 8, pdfPages: 4 }));
+  });
+
+  it("abre el dato nuevo de una propuesta v2 y aplica el cambio después del guardado", async () => {
+    const documentProposal = { ...proposal, version: 2, values: [{ field: "pdfPages", value: 4 }] };
+    const read = { maxFileMiB: 12, platformMaxFileMiB: 15, version: 8, pdfPages: 3, platformPdfPages: 5 };
+    const put = vi.fn();
+    const applied = vi.fn();
+    server.use(
+      http.get(orgApi, () => HttpResponse.json(read)),
+      http.get(proposalApi, () => HttpResponse.json(documentProposal)),
+      http.put(orgApi, async ({ request }) => {
+        put(await request.json());
+        read.version += 1;
+        read.pdfPages = 4;
+        return HttpResponse.json({ version: read.version });
+      }),
+      http.post(`${proposalApi}/applied`, async ({ request }) => {
+        applied(await request.json());
+        return HttpResponse.json({ ...documentProposal, state: "applied" });
+      }),
+    );
+    const { user } = mountForms(formsMember(["forms.read", "forms.manage"]), proposalRoute);
+    await waitFor(() => expect(screen.getByRole("textbox", { name: "Páginas de un PDF" })).toHaveValue("4"));
+    expect(put).not.toHaveBeenCalled();
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+    await waitFor(() => expect(put).toHaveBeenCalledExactlyOnceWith({ maxFileMiB: 12, version: 8, pdfPages: 4 }));
+    await waitFor(() => expect(applied).toHaveBeenCalledExactlyOnceWith({ version: 9 }));
+  });
+
   it("con forms.read muestra el límite efectivo sin permitir escribir", async () => {
     const put = vi.fn();
     const readProposal = vi.fn();

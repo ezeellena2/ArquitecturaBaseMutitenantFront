@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { Link, useLocation, useMatch, useNavigate, useParams } from "react-router";
 import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage, isNotFoundError } from "@/shared/api/errorMessage";
+import { AssistantProposalMark, useAssistantProposal, useDropAssistantProposal } from "@/shared/assistant-actions";
 import { useRetryAfterOf } from "@/shared/api/useRetryAfterCountdown";
 import { useFormat } from "@/shared/format/useFormat";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
@@ -29,16 +30,23 @@ import { EntryPanel } from "../components/entry/EntryPanel";
 import { EntrySent } from "../components/entry/EntrySent";
 import { RecordForm } from "../components/records/RecordForm";
 import { applyEntryDependentDefaults, useEntryDependentOptions } from "../hooks/useEntryDependentOptions";
-import { useFormEntryUpload } from "../hooks/useFormEntryUpload";
+import { useDocumentEntryUpload, useFormEntryUpload } from "../hooks/useFormEntryUpload";
 import { changedEntryQuestions, useEntryServerErrors } from "../hooks/useEntryServerErrors";
 import { entryProjection, entryRowValues, serializeEntry } from "../lib/entryProjection";
 import { emptyEntryDraft, reconcileEntryDraft, validateEntryDraft, type EntryDraft } from "../lib/entrySubmission";
-import { recordsReturnHref } from "../lib/recordFilters";
-import { canCreateFormRecords, formEntryPath, formsPath } from "../registration";
+import { documentDetailKey, documentsQueryKey, fetchDocument } from "../documents/api";
+import { duplicateDocumentRecord } from "../documents/lib/duplicateDocument";
+import { documentEntryAvailable, documentEntryDraft, retainedDocumentFile } from "../documents/lib/documentEntry";
+import type { FormDocumentDetail, FormDocumentRecorded } from "../documents/types";
+import { noDocumentProposalFields, recordDocumentAction, reviewedDocumentProposal, type ReadyDocumentProposal } from "../documents/lib/documentProposal";
+import { recordScopeKey, recordsReturnHref } from "../lib/recordFilters";
+import { canCreateFormRecords, formDocumentsPath, formEntryPath, formsPath } from "../registration";
 import { FormRecordsPage } from "./FormRecordsPage";
 
 export function LoadResponsePage({ me }: ModuleContentProps) {
-  const { id = "" } = useParams();
+  const { id = "", documentId } = useParams();
+  const scope = recordScopeKey(me);
+  if (documentId) return <DocumentEntryOpening key={scope + ":" + documentId} scope={scope} id={documentId} />;
   return <EntryWorkspace key={id} formId={id} me={me} />;
 }
 
@@ -104,12 +112,35 @@ function EntryOpening(props: FlowProps) {
   return <Page title={title} backTo={back}>{content}</Page>;
 }
 
+function DocumentEntryOpening({ scope, id }: { scope: string; id: string }) {
+  const { t } = useTranslation(["forms", "common", "errors"]);
+  const query = useQuery({ queryKey: documentDetailKey(scope, id), queryFn: ({ signal }) => fetchDocument(id, signal),
+    gcTime: 0, refetchOnWindowFocus: false, refetchOnReconnect: false, meta: { silent: true, deferLiveRefresh: true } });
+  const detail = query.isError ? undefined : query.data;
+  const proposal = useAssistantProposal(recordDocumentAction, noDocumentProposalFields);
+  const proposedEntry = reviewedDocumentProposal(proposal, detail?.document);
+  const title = t("forms:documents.pass");
+  const back = { to: formDocumentsPath, label: t("forms:documents.back") };
+  if (query.isPending || proposal.status === "loading") return <Page title={title} backTo={back}><FormSkeleton zones={2} /></Page>;
+  if (isNotFoundError(query.error) || detail && !documentEntryAvailable(detail)) {
+    return <NotFoundPage homePath={homeOf("business")} screen={title} back={back} />;
+  }
+  if (!detail?.entry || !detail.definitionId) {
+    return <LoadErrorPage screen={title} back={back} onRetry={() => void query.refetch()} />;
+  }
+  return <EntryComposer formId={detail.definitionId} page initial={detail.entry} returnHref={formDocumentsPath}
+    documentSource={{ detail, scope }} proposedDocument={proposedEntry} onExpand={() => undefined} onPanelClose={() => undefined} onPanelSaved={() => undefined}
+    reload={async () => (await query.refetch()).data?.entry ?? undefined} />;
+}
+
 type ComposerProps = FlowProps & {
   readonly initial: FormEntry;
+  readonly documentSource?: { readonly detail: FormDocumentDetail; readonly scope: string };
+  readonly proposedDocument?: ReadyDocumentProposal;
   readonly reload: () => Promise<FormEntry | undefined>;
 };
 
-function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, onPanelClose, onPanelSaved }: ComposerProps) {
+function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, onPanelClose, onPanelSaved, documentSource, proposedDocument }: ComposerProps) {
   const { t } = useTranslation(["forms", "common", "errors"]);
   const { phone } = useAppChrome();
   const format = useFormat();
@@ -119,7 +150,11 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
   const element = useRef<HTMLFormElement>(null);
   const pageAtCompletion = useRef(page);
   const [entry, setEntry] = useState(initial);
-  const { form, resetTo } = useEditForm({ read: { ...initial, version: initial.versionNumber }, toValues: emptyEntryDraft });
+  const [reviewedDocument] = useState(documentSource);
+  const [reviewedProposal] = useState(proposedDocument);
+  const dropProposal = useDropAssistantProposal();
+  const { form, resetTo } = useEditForm({ read: { ...initial, version: initial.versionNumber }, toValues: (entry) =>
+    reviewedDocument ? documentEntryDraft(reviewedDocument.detail, entry, format.formatDecimalText) : emptyEntryDraft(entry) });
   const { watch, getValues, setValue, reset, formState: { isDirty } } = form;
   const values = watch("values");
   const files = watch("files");
@@ -132,11 +167,18 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
   const [confirmPanel, setConfirmPanel] = useState(false);
   const [adoptError, setAdoptError] = useState<ApiError | null>(null);
   const [switching, setSwitching] = useState(false);
-  const [sent, setSent] = useState<{ response: FormEntrySubmitted; draft: EntryDraft } | null>(null);
-  const upload = useFormEntryUpload();
+  const [sent, setSent] = useState<{ response: FormEntrySubmitted | FormDocumentRecorded; draft: EntryDraft } | null>(null);
+  const [confirmDocument, setConfirmDocument] = useState<"first" | "duplicate" | null>(null);
+  const retained = useMemo(() => reviewedDocument ? retainedDocumentFile(reviewedDocument.detail) : undefined, [reviewedDocument]);
+  const formUpload = useFormEntryUpload();
+  const documentUpload = useDocumentEntryUpload();
+  const upload = documentSource ? documentUpload : formUpload;
 
   const uploadError = upload.error !== dismissedError ? upload.error : null;
-  const failure = unavailable(adoptError) || isNotFoundError(adoptError) ? adoptError : uploadError;
+  const duplicate = uploadError?.code === "Forms.Document.Duplicate";
+  const documentConfirmation = confirmDocument ?? (duplicate && reviewedDocument ? "duplicate" : null);
+  const previousDocumentRecord = duplicateDocumentRecord(uploadError);
+  const failure = unavailable(adoptError) || isNotFoundError(adoptError) ? adoptError : duplicate ? null : uploadError;
   const server = useEntryServerErrors(failure);
   const { errors: serverErrors, hasErrors: hasFieldErrors } = server;
   const dirty = !sent && (isDirty || Object.values(files).some((items) => items.length > 0));
@@ -155,23 +197,24 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
   const projection = useMemo(() => entryProjection(entry.questions, values, files, entryRowValues(rows)),
     [entry.questions, values, files, rows]);
   const visibleFields = [...projection.shown, ...Array.from(projection.blocks.values()).flatMap(({ fields, items }) => items.length ? fields : [])];
-  const versionChanged = failure?.code === "Forms.Entry.VersionChanged";
+  const versionChanged = !documentSource && failure?.code === "Forms.Entry.VersionChanged";
+  const documentChanged = documentSource && failure?.status === 409;
   const blocked = unavailable(failure) || isNotFoundError(failure);
   const dependentOptions = useEntryDependentOptions(formId, entry.versionId,
     sent || blocked || versionChanged ? [] : projection.shown, projection.values);
   const absent = dependentOptions.absent ?? visibleFields.find(({ options }) => options?.missingData)?.options?.missingData;
   const missingDataMessage = absent ? t("forms:recordEntry.missingData", { name: absent }) : undefined;
   const busy = upload.isUploading || switching;
-  const saveDisabledReason = versionChanged ? t("forms:recordEntry.adoptVersion")
+  const saveDisabledReason = documentChanged ? t("forms:documents.reload") : versionChanged ? t("forms:recordEntry.adoptVersion")
     : missingDataMessage ?? (
       dependentOptions.pending ? t("common:states.loading")
         : dependentOptions.failed ? t("common:picker.failed") : rateLimit.label ?? undefined
     );
-  const errors = useMemo(() => attempted ? { ...validateEntryDraft(entry, { values, files, rows }, invalid, t), ...serverErrors } : serverErrors,
-    [attempted, entry, values, files, rows, invalid, serverErrors, t]);
+  const errors = useMemo(() => attempted ? { ...validateEntryDraft(entry, { values, files, rows }, invalid, t, retained), ...serverErrors } : serverErrors,
+    [attempted, entry, values, files, rows, invalid, serverErrors, t, retained]);
   // Los errores se rearman en cada cambio; el foco y las zonas se mueven solo con un intento o una respuesta nueva.
   const errorRequest = useMemo(() => ({ focusRequest, error: upload.error }), [focusRequest, upload.error]);
-  const heading = t("forms:recordEntry.newResponse");
+  const heading = documentSource ? t("forms:documents.pass") : t("forms:recordEntry.newResponse");
   const subtitle = `${entry.name} · ${t("forms:recordDetail.version", { n: format.formatInteger(entry.versionNumber) })}`;
 
   useEffect(() => {
@@ -244,18 +287,43 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
     }
   }
 
-  async function submit() {
+  async function submit(confirmRepeated?: boolean) {
     if (blocked || busy || saveDisabledReason || rateLimit.isRunning) return;
     const draft = getValues();
     setAttempted(true);
-    if (Object.keys(validateEntryDraft(entry, draft, invalid, t)).length) {
+    if (Object.keys(validateEntryDraft(entry, draft, invalid, t, retained)).length) {
       setFocusRequest({ kind: "invalid" });
+      return;
+    }
+    if (documentSource && confirmRepeated === undefined) {
+      setConfirmDocument("first");
       return;
     }
     setAdoptError(null);
     setDismissedError(upload.error);
-    const payload = serializeEntry(entry.questions, draft.values, draft.files, entryRowValues(draft.rows));
-    const response = await upload.start({ formId, versionId: entry.versionId, ...payload });
+    const payload = serializeEntry(entry.questions, draft.values, draft.files, entryRowValues(draft.rows), retained);
+    const input = { formId, versionId: entry.versionId, ...payload };
+    if (reviewedDocument) {
+      if (confirmRepeated) setConfirmDocument("duplicate");
+      const { detail, scope } = reviewedDocument;
+      const response = await documentUpload.start({ documentId: detail.document.id, version: detail.document.version,
+        confirmRepeated, entry: input });
+      setConfirmDocument(null);
+      if (!response) return;
+      void queryClient.invalidateQueries({ queryKey: formRecordsByFormQueryRoot(formId) });
+      void queryClient.invalidateQueries({ queryKey: formsDefinitionsQueryRoot });
+      // Evita volver a leer el documento ya cargado mientras el recibo lo muestra.
+      await queryClient.invalidateQueries({ queryKey: documentsQueryKey(scope), refetchType: "inactive" });
+      setSent({ response, draft });
+      reset(emptyEntryDraft(entry));
+      if (reviewedProposal) {
+        guard.allowNextNavigation();
+        dropProposal();
+        void reviewedProposal.markApplied(response.version);
+      }
+      return;
+    }
+    const response = await formUpload.start(input);
     if (!response) return;
     void queryClient.invalidateQueries({ queryKey: formRecordsByFormQueryRoot(formId) });
     void queryClient.invalidateQueries({ queryKey: formsDefinitionsQueryRoot });
@@ -273,17 +341,17 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
     }
   }
 
-  if (sent) return <EntrySent entry={entry} formId={formId} response={sent.response} draft={sent.draft}
+  if (sent) return <EntrySent entry={entry} formId={formId} response={sent.response} draft={sent.draft} retained={retained} documentEntry={!!documentSource}
     onNext={() => { setSent(null); clearFeedback(); setFocusRequest({ kind: "first" }); }} />;
 
-  const keepAnswers = !blocked && <label className="flex min-w-0 items-center gap-2.5 text-sm">
+  const keepAnswers = !blocked && !documentSource && <label className="flex min-w-0 items-center gap-2.5 text-sm">
     <input className="size-4 shrink-0 accent-[var(--marca)]" type="checkbox" checked={keep} disabled={busy}
       onChange={(event) => setKeep(event.target.checked)} />
     {t("forms:recordEntry.keepAnswers")}
   </label>;
   const sendButton = !blocked && <Button type="submit" form={formIdAttr} pending={upload.isUploading}
     pendingLabel={t("forms:recordEntry.submitting")} disabledReason={saveDisabledReason} className={phone ? "w-full" : undefined}>
-    {entry.submitLabel}
+    {documentSource ? t("forms:documents.pass") : entry.submitLabel}
   </Button>;
   const actions = <div className="flex items-center justify-end gap-2.5">
     {keepAnswers}
@@ -301,6 +369,7 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
     banner = <FormError message={<>
       <span>{failure.isNetworkError ? t("forms:recordEntry.network") : apiErrorMessage(failure, t)}</span>
       {rateLimit.label && <span className="ml-2">{rateLimit.label}</span>}
+      {documentChanged && <Button variant="outline" asChild><Link to={formDocumentsPath}>{t("forms:documents.back")}</Link></Button>}
       {blocked && <Button variant="outline" asChild><Link to={formsPath}>{t("forms:recordEntry.backToForms")}</Link></Button>}
     </>} />;
   } else if (upload.exceededLimit) {
@@ -316,7 +385,7 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
   const content = <form id={formIdAttr} className="flex min-w-0 flex-col gap-3" noValidate ref={element}
     onSubmit={(event) => { event.preventDefault(); void submit(); }}>
     {banner}
-    <RecordForm mode="entry" formId={formId} entry={entry} compact={!page || phone} values={values} files={files} rowDrafts={rows}
+    <RecordForm mode="entry" formId={formId} entry={entry} compact={!page || phone} values={values} files={files} rowDrafts={rows} retained={retained}
       dependentOptions={dependentOptions.summaries}
       errors={errors} errorRequest={errorRequest} onChange={(next) => update("values", next)} onFilesChange={(next) => update("files", next)}
       onRowsChange={(next) => update("rows", next)} onValidityChange={(fieldId, valid) => setInvalid((before) => {
@@ -328,11 +397,24 @@ function EntryComposer({ formId, page, initial, reload, returnHref, onExpand, on
       })} disabled={busy || blocked} upload={upload.isUploading ? { progress: upload.progress } : undefined} />
   </form>;
   return <>
-    {page ? <Page title={heading} status={subtitle} actions={phone ? sendButton : actions} actionsNotice={phone ? keepAnswers : undefined}
-      backTo={{ to: returnHref, label: t("forms:recordEntry.backToForms") }}>
+    {page ? <Page title={heading} titleAside={reviewedProposal ? <AssistantProposalMark /> : undefined} status={subtitle} actions={phone ? sendButton : actions} actionsNotice={phone ? keepAnswers : undefined}
+      backTo={{ to: returnHref, label: documentSource ? t("forms:documents.back") : t("forms:recordEntry.backToForms") }}>
       {content}
     </Page> : <EntryPanel subtitle={subtitle} busy={busy} onClose={close} actions={actions}
       onExpand={expand}>{content}</EntryPanel>}
+    <ConfirmDialog open={documentConfirmation !== null}
+      titleAside={reviewedProposal ? <AssistantProposalMark /> : undefined}
+      title={documentConfirmation === "duplicate" ? t("forms:documents.duplicateTitle") : t("forms:documents.passTitle")}
+      description={documentConfirmation === "duplicate" ? previousDocumentRecord ? t("forms:documents.duplicateDescription", {
+        number: previousDocumentRecord.displayNumber, date: format.formatDateTime(previousDocumentRecord.submittedAtUtc),
+      }) : uploadError?.detail : t("forms:documents.passDescription")}
+      confirmLabel={documentConfirmation === "duplicate" ? t("forms:documents.passAnyway") : t("forms:documents.pass")}
+      onOpenChange={(open) => {
+        if (open) return;
+        if (duplicate) setDismissedError(upload.error);
+        setConfirmDocument(null);
+      }}
+      onConfirm={() => void submit(documentConfirmation === "duplicate")} pending={upload.isUploading} />
     <ConfirmDialog open={guard.isBlocked || confirmPanel} title={t("forms:recordEntry.leaveTitle")}
       description={t("forms:recordEntry.leaveDescription")} confirmLabel={t("forms:recordEntry.leave")}
       cancelLabel={t("forms:recordEntry.continue")} destructive

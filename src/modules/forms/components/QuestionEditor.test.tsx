@@ -390,7 +390,7 @@ describe("Cálculo (E19 · F3)", () => {
       expect(screen.queryByRole("option", { name: "Cantidad" })).not.toBeInTheDocument();
       await user.click(screen.getByRole("option", { name: "Descuento" }));
 
-      await user.click(screen.getByRole("button", { name: "Sumar" }));
+      await user.click(screen.getByRole("button", { name: "Suma" }));
       await choose(user, "Agregar dato", "La suma de una pregunta del bloque");
       await choose(user, "La suma de una pregunta del bloque", "Suma de Productos · Cantidad");
       expect(within(screen.getByRole("group", { name: "Fórmula" })).getByText("Suma de Productos · Cantidad")).toBeVisible();
@@ -458,7 +458,7 @@ describe("Cálculo (E19 · F3)", () => {
     await user.click(await screen.findByRole("button", { name: "Editar Total" }));
     await choose(user, "Agregar dato", "Pregunta");
     await choose(user, "Pregunta", "Monto");
-    await user.click(screen.getByRole("button", { name: "Sumar" }));
+    await user.click(screen.getByRole("button", { name: "Suma" }));
     expect(screen.getByText("Falta un dato después de «+».")).toBeVisible();
     await choose(user, "Agregar dato", "Un número");
     const fixed = screen.getByRole("textbox", { name: "Un número" });

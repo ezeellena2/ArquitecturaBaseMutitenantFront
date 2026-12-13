@@ -7,6 +7,7 @@ import { DataTable, type Column } from "@/shared/ui/DataTable";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { Section, SectionFields } from "@/shared/ui/Section";
 import type { FormRecordDetailResponse } from "../../api/types";
+import { SourceDocumentLink } from "../../documents/components/SourceDocumentLink";
 import { recordFullHref } from "../../lib/recordFilters";
 import { formatRecordValue } from "../../lib/values";
 
@@ -20,7 +21,8 @@ export function RecordOrigin({ detail }: { readonly detail: FormRecordDetailResp
   const proposed = detail.origin?.proposed ?? [];
   const chain = detail.chain ?? [];
   const assistant = detail.sentBy?.byAssistant === true;
-  if (!assistant && proposed.length === 0 && chain.length === 0) return null;
+  const sourceDocument = detail.sourceDocument;
+  if (!assistant && !sourceDocument && proposed.length === 0 && chain.length === 0) return null;
 
   const questions = new Map(detail.questions.map((question) => [question.fieldId, question]));
   const rows = proposed.flatMap(({ fieldId, value, corrected }) => {
@@ -46,6 +48,10 @@ export function RecordOrigin({ detail }: { readonly detail: FormRecordDetailResp
     { id: "relation", header: t("recordDetail.origin.relation"), type: "text", value: (item) => t(`recordDetail.origin.relations.${item.relation}`) },
   ];
   return <Section title={t("recordDetail.origin.title")} phone="inset">
+    {sourceDocument ? <DetailGrid flush items={[
+      { key: "document", label: t("recordDetail.origin.document"), value: <SourceDocumentLink {...sourceDocument} /> },
+      ...(sourceDocument.reviewedBy ? [{ key: "reviewer", label: t("recordDetail.origin.reviewedBy"), value: sourceDocument.reviewedBy }] : []),
+    ]} /> : null}
     {assistant ? <DetailGrid flush items={[{ key: "assistant", label: t("recordDetail.origin.preparedBy"), value: detail.sentBy?.assistantName ?? t("recordDetail.origin.assistant") }]} /> : null}
     {rows.length > 0 ? <SectionFields className="grid gap-2">
       <Button type="button" variant="link" className="w-fit px-0" aria-controls={proposedId} aria-expanded={expanded}

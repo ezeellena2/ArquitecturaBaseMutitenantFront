@@ -21,7 +21,7 @@ import { NumberText } from "./format/NumberText";
 import { StatusBadge } from "./format/StatusBadge";
 import { Page, SublineSeparator } from "./Page";
 import { Pagination } from "./Pagination";
-import { RowActions } from "./RowActions";
+import { RowActions, type RowAction } from "./RowActions";
 import { toastSuccess } from "./sonner";
 import { Surface } from "./Surface";
 
@@ -39,11 +39,13 @@ type TopicTarget = Pick<ConversationTopic, "id" | "topic" | "version">;
 type DismissProposal = { readonly proposalId: string; readonly item: TopicTarget; readonly markApplied: () => Promise<void> };
 const confirmProposal = () => true;
 
-export function ConversationTopicsPage({ api, scope, title, help, empty, requestsLabel, lastLabel, nextAction, nextPath, summarizeRequests, dismissAction, afterChange }: {
+export function ConversationTopicsPage({ api, scope, title, help, empty, requestsLabel, lastLabel, nextAction, nextPath,
+  summarizeRequests, dismissAction, afterChange, additionalActions }: {
   api: ReturnType<typeof conversationTopicsApi>; scope: string | null; title: string; help: string; empty: string;
   requestsLabel: string; lastLabel: string; nextAction: string; nextPath: string; summarizeRequests: (count: number) => ReactNode;
   dismissAction: AssistantActionKey;
   afterChange?: () => Promise<void>;
+  additionalActions?: (item: ConversationTopic) => readonly RowAction[];
 }) {
   const { t } = useTranslation(["common", "errors"]);
   const client = useQueryClient();
@@ -100,6 +102,7 @@ export function ConversationTopicsPage({ api, scope, title, help, empty, request
       { label: t("common:conversationTopics.review"), accessibleName: t("common:conversationTopics.review"), icon: Check,
         hidden: item.state !== "Unreviewed", onSelect: () => change.mutate({ item, action: "review" }) },
       { label: nextAction, accessibleName: nextAction, icon: ExternalLink, onSelect: () => navigate(nextPath) },
+      ...(additionalActions?.(item) ?? []),
       { label: t("common:conversationTopics.dismiss"), accessibleName: t("common:conversationTopics.dismiss"), icon: Trash2,
         destructive: true, onSelect: (trigger) => setDismiss({ item, trigger }) },
     ]} /> : null;

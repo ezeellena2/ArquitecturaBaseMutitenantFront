@@ -6,11 +6,39 @@ import { axe } from "vitest-axe";
 import es from "@/modules/assistant/locales/es/assistant.json";
 import en from "@/modules/assistant/locales/en/assistant.json";
 import type { AssistantToolEventResponse } from "@/modules/assistant/api/types";
+import { isAssistantFormExample } from "../lib/assistantFiles";
 import { beginAssistantTurn, reduceAssistantTurn } from "../runtime/assistantTurnState";
 import { ToolStatus } from "./ToolStatus";
 
 const event = (labelKey: string, state: AssistantToolEventResponse["state"] = "running", toolKey = labelKey): AssistantToolEventResponse => ({ turnId: "turn", toolKey, labelKey, state });
 const started = () => reduceAssistantTurn(beginAssistantTurn("chat", { text: "Consulta" }), { event: "start", data: { turnId: "turn", userMessageId: "user", assistantMessageId: "answer", conversationVersion: 1 } });
+
+it("dice que lee sólo durante la consulta inicial con un archivo de ejemplo del formulario", async () => {
+  const instance = createInstance();
+  await instance.init({ lng: "es", resources: { es: { assistant: es } } });
+  const view = (turn: ReturnType<typeof started>, pending = true) => <I18nextProvider i18n={instance}><ToolStatus turn={turn} pending={pending} /></I18nextProvider>;
+  const beginning = started();
+  const app = render(view(beginning));
+  expect(screen.getByRole("status")).toHaveTextContent("Consultando…");
+  const reading = { ...beginning, documentExample: isAssistantFormExample("Form", "application/pdf") };
+  app.rerender(view(reading));
+  expect(screen.getByRole("status")).toHaveTextContent("Leyendo el documento…");
+  const writing = reduceAssistantTurn(reading, { event: "delta", data: { turnId: "turn", sequence: 1, text: "Preparé" } });
+  app.rerender(view(writing));
+  expect(screen.getByRole("status")).not.toHaveTextContent("Leyendo el documento");
+  app.rerender(view(writing, false));
+  expect(screen.queryByRole("status")).not.toBeInTheDocument();
+});
+
+it("sólo identifica como ejemplo el PDF o foto de autoría y el Word que admite el motor de Formularios", () => {
+  const word = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+  for (const type of ["image/jpeg", "image/png", "application/pdf", word]) expect(isAssistantFormExample("Form", type)).toBe(true);
+  expect(isAssistantFormExample(undefined, word)).toBe(true);
+  expect(isAssistantFormExample(undefined, "application/pdf")).toBe(false);
+  expect(isAssistantFormExample("Form", "image/webp")).toBe(false);
+  expect(isAssistantFormExample("Catalog", word)).toBe(false);
+  expect(isAssistantFormExample("Catalog", "text/csv")).toBe(false);
+});
 async function mount(tools: AssistantToolEventResponse[], language = "es") {
   const instance = createInstance();
   await instance.init({ lng: language, fallbackLng: false, resources: { es: { assistant: es }, en: { assistant: en } }, interpolation: { escapeValue: false } });

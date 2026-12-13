@@ -222,6 +222,7 @@ function AssistantEditor({ me, latestAgent, latestAttention, agentKey, attention
     { value: "perfil", label: t("whatsapp:assistant.tabs.profile"), content: tabContent(<AgentProfileFields profile={draft.profile} onChange={(profile) => change({ profile })} />) },
     { value: "conocimiento", label: t("whatsapp:assistant.tabs.knowledge"), content: tabContent(<AgentKnowledgeFields knowledge={draft.knowledge} onChange={(knowledge) => change({ knowledge })} />) },
     { value: "casos", label: t("whatsapp:assistant.tabs.cases"), content: tabContent(<AgentCaseFields value={draft.cases} hasProfile={draft.profile !== null}
+      supportsDocuments={me.features.includes("forms") && me.features.includes("assistant")}
       tenantId={me.activeTenantId ?? null} proposedForms={proposedFormNames(activeAgent?.changes)} onChange={(cases) => change({ cases })} />) },
     { value: "limites", label: t("whatsapp:assistant.tabs.limits"), content: tabContent(<AgentLimitFields value={draft.limits} maximums={latestAgent.maximums}
       onChange={(limits) => change({ limits })} />) },

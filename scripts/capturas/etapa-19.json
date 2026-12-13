@@ -16699,7 +16699,7 @@
         "readySelector": "main",
         "readyTexts": [
           "Un número",
-          "La suma de una pregunta del bloque"
+          "Suma del bloque"
         ],
         "responses": [
           {
@@ -20498,13 +20498,13 @@
           {
             "type": "click",
             "role": "option",
-            "name": "La suma de una pregunta del bloque",
+            "name": "Suma del bloque",
             "exact": true
           },
           {
             "type": "click",
             "role": "button",
-            "name": "La suma de una pregunta del bloque",
+            "name": "Suma del bloque",
             "exact": true
           }
         ],

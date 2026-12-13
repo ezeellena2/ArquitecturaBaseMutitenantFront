@@ -1,8 +1,10 @@
-import { createContext, useContext } from "react";
+import { createContext, useContext, type ComponentType } from "react";
 import { MessagePrimitive, ThreadPrimitive, useAuiState } from "@assistant-ui/react";
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import type { AssistantAttachmentSummaryResponse, AssistantMessageResponse, AssistantRouteKey } from "@/modules/assistant/api/types";
+import { useModuleAssistantProposal } from "@/shared/modules/useModules";
+import type { ModuleAssistantProposalProps } from "@/shared/modules/types";
 import { Button } from "@/shared/ui/button";
 import { Sparkles, TriangleAlert } from "lucide-react";
 import { AssistantMarkdown } from "./AssistantMarkdown";
@@ -13,6 +15,7 @@ import type { AssistantTurnState } from "../runtime/assistantTurnState";
 import { assistantStreamErrorMessage } from "../errors";
 import { AssistantRetryButton } from "./AssistantRetryButton";
 import { AssistantActionCard } from "./AssistantActionCard";
+import { AssistantAudioMessage } from "./AssistantAudioMessage";
 import { AssistantReportCard } from "./AssistantReportCard";
 
 interface MessageContextValue {
@@ -27,7 +30,7 @@ interface MessageContextValue {
   onDownload: (attachment: AssistantAttachmentSummaryResponse) => void;
   retry?: { messageId: string; retryAfter?: number | null; onRetry: () => void };
 }
-const MessageContext = createContext<MessageContextValue | null>(null);
+const MessageContext = createContext<(MessageContextValue & { AuthoredProposal?: ComponentType<ModuleAssistantProposalProps> }) | null>(null);
 function MarkdownPart() {
   const id = useAuiState((state) => state.message.id);
   const role = useAuiState((state) => state.message.role);
@@ -43,13 +46,18 @@ function Message() {
   const status = useAuiState((state) => state.message.status);
   const context = useContext(MessageContext)!;
   const durable = context.messages.find((message) => message.id === id);
+  const { AuthoredProposal } = context;
+  const proposal = durable?.proposal;
   const streamError = context.turn?.start?.assistantMessageId === id ? context.turn.error : undefined;
   return <MessagePrimitive.Root className={`flex gap-3 ${role === "user" ? "ml-auto max-w-[76%] rounded-[1rem_1rem_0.25rem_1rem] bg-[var(--marca-t)] px-3.5 py-2.5" : "w-full"}`}>
     {role === "assistant" ? <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--marca-t)] text-[var(--marca-tx)]"><Sparkles className="size-4" aria-hidden="true" /></span> : null}
     <div className="flex min-w-0 flex-1 flex-col gap-1.5">
     {role === "assistant" && context.turn?.start?.assistantMessageId === id ? <ToolStatus turn={context.turn} pending={context.turnPending} /> : null}
     <MessagePrimitive.Parts components={{ Text: MarkdownPart }} />
-    {role === "assistant" && durable?.proposal?.kind === "action" ? <AssistantActionCard proposal={durable.proposal} /> : null}
+    {role === "user" && durable?.audio && context.links.scope.access === "business"
+      ? <AssistantAudioMessage key={durable.audio.requestId} audio={durable.audio} /> : null}
+    {role === "assistant" && proposal ? proposal.kind === "action" ? <AssistantActionCard proposal={proposal} />
+      : AuthoredProposal && context.links.scope.access === "business" ? <AuthoredProposal proposal={proposal} /> : null : null}
     {role === "assistant" && durable?.report && context.links.scope.access === "business" ? <AssistantReportCard report={durable.report} scope={context.links.scope} /> : null}
     {durable?.attachments.map((attachment) => <Button key={attachment.id} variant="outline" onClick={() => context.onDownload(attachment)}>{attachment.fileName}</Button>)}
     {durable?.links.map((link, index) => {
@@ -68,7 +76,8 @@ function Message() {
 
 export function AssistantThread(context: MessageContextValue) {
   const { t } = useTranslation("assistant");
-  return <MessageContext.Provider value={context}>
+  const { Content: AuthoredProposal } = useModuleAssistantProposal();
+  return <MessageContext.Provider value={{ ...context, AuthoredProposal }}>
     <ThreadPrimitive.Root className="flex min-h-0 flex-1 flex-col" role="group" aria-label={t("title")}>
       <ThreadPrimitive.Viewport className="flex min-h-0 flex-1 flex-col gap-6 overflow-auto p-5 md:px-8 md:py-6">
         <div className="mx-auto mt-auto flex w-full max-w-190 shrink-0 flex-col gap-6"><ThreadPrimitive.Messages components={{ Message }} />{context.turnPending && !context.turn?.start ? <ToolStatus turn={null} pending /> : null}</div>

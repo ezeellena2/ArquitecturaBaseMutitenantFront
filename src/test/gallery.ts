@@ -22,6 +22,8 @@ export type GalleryBoardAction = { type: "click"; selector: string } | { type: "
 export interface GalleryApp {
   path: string; captureMode: "harness"; site: "main"; userFixture: CurrentUserFixture | "anonymous";
   responses: GalleryApiResponse[]; actions: GalleryAction[]; readySelector: string; readyText?: string; readyTexts?: string[]; now: string;
+  /** Activa el micrófono de prueba y adelanta su reloj al captar el estado de grabación. */
+  recordingElapsedMs?: number;
 }
 export interface GalleryCase {
   id: string; group: string; board: string; state: string; stateKey: string; props: Record<string, string>;

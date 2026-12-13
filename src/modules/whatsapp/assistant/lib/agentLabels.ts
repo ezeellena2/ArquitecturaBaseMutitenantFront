@@ -4,6 +4,7 @@ export const actionLabels: Record<AgentActionKind, string> = {
   OfferForm: "assistant.actions.OfferForm", ExactReply: "assistant.actions.ExactReply",
   AnswerFromKnowledge: "assistant.actions.AnswerFromKnowledge", AskButtons: "assistant.actions.AskButtons",
   Handoff: "assistant.actions.Handoff", Ignore: "assistant.actions.Ignore",
+  ProposeAuthoring: "assistant.cases.authoring.title",
 };
 
 export const audienceLabels: Record<AgentCase["audience"], string> = {

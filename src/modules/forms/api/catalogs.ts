@@ -108,23 +108,30 @@ export function activeCatalogItemOptions(id: string): ResourceOptions<FormCatalo
 }
 
 /** La revisión de importar: el archivo (o lo pegado, como CSV), el modo, la versión y la página de sus listas. */
-export interface CatalogImportPreviewInput {
-  file: File;
+export interface CatalogImportProposalSource {
+  readonly turnId: string;
+  readonly proposalId: string;
+}
+
+export type CatalogImportPayload =
+  | { readonly file: File; readonly source?: never }
+  | { readonly file?: never; readonly source: CatalogImportProposalSource };
+
+export type CatalogImportPreviewInput = CatalogImportPayload & {
   mode: NonNullable<FormCatalogImportMode>;
   version: number;
   page?: number;
   pageSize?: number;
-}
+};
 
 /** Aplicar: el mismo archivo con el `sha256` de la revisión y lo que se confirmó. */
-export interface CatalogImportInput {
-  file: File;
+export type CatalogImportInput = CatalogImportPayload & {
   mode: NonNullable<FormCatalogImportMode>;
   version: number;
   sha256: string;
   skipErrorRows: boolean;
   confirmedDeactivations: number;
-}
+};
 
 function importForm(fields: Record<string, string | number | boolean | File | undefined>): FormData {
   const form = new FormData();
@@ -135,12 +142,15 @@ function importForm(fields: Record<string, string | number | boolean | File | un
 }
 
 /** Lo que haría la importación, sin guardar. */
-export function previewCatalogImport(id: string, { file, mode, version, page, pageSize }: CatalogImportPreviewInput): Promise<FormCatalogImportPreviewResponse> {
-  return api.postForm(`${catalogPath(id)}/imports/previews`, importForm({ file, mode, version, page, pageSize }));
+export function previewCatalogImport(id: string, { file, source, mode, version, page, pageSize }: CatalogImportPreviewInput): Promise<FormCatalogImportPreviewResponse> {
+  return api.postForm(`${catalogPath(id)}/imports/previews`,
+    importForm({ file, "source.turnId": source?.turnId, "source.proposalId": source?.proposalId, mode, version, page, pageSize }));
 }
 
-export function importCatalog(id: string, { file, mode, version, sha256, skipErrorRows, confirmedDeactivations }: CatalogImportInput, idempotencyKey: string): Promise<VersionResponse> {
-  return api.postForm(`${catalogPath(id)}/imports`, importForm({ file, mode, version, sha256, skipErrorRows, confirmedDeactivations }), { headers: { "Idempotency-Key": idempotencyKey } });
+export function importCatalog(id: string, { file, source, mode, version, sha256, skipErrorRows, confirmedDeactivations }: CatalogImportInput, idempotencyKey: string): Promise<VersionResponse> {
+  return api.postForm(`${catalogPath(id)}/imports`,
+    importForm({ file, "source.turnId": source?.turnId, "source.proposalId": source?.proposalId, mode, version, sha256, skipErrorRows, confirmedDeactivations }),
+    { headers: { "Idempotency-Key": idempotencyKey } });
 }
 
 /** El `.xlsx` del catálogo: binario, sin leer el cuerpo acá. */
