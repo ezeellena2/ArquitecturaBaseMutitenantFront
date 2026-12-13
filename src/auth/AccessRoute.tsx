@@ -8,31 +8,46 @@ import { LazyBusinessLayout, LazyPersonalLayout } from "@/layouts/lazyLayouts";
 import { homeOf, isSelectable, parseAccess, type Access } from "@/tenancy/access";
 import { useCurrentUser } from "./useCurrentUser";
 
+const organizationId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const isPerson = (access: Access): access is "consumer" | "business" => access === "consumer" || access === "business";
 
 export function AccessRoute({ access }: { access: Access }) {
   const auth = useAuth();
+  const location = useLocation();
   const currentAccess = parseAccess(auth.user?.profile.access);
+  const hints = access === "business" ? new URLSearchParams(location.search).getAll("tenant") : [];
+  const [hint] = hints;
+  const requestedOrganization = hints.length === 1 && hint && organizationId.test(hint) ? hint.toLowerCase() : null;
 
   // ProtectedRoute conserva el árbol durante la recuperación tras F5.
   if (!auth.user) return <Outlet />;
   // 290: sin un acceso válido en el token se muestra «No tenés permiso.» en su misma URL, sin redirigir a /sin-permiso.
   if (!currentAccess) return <ForbiddenPage homePath={homeOf("consumer")} standalone />;
-  if (currentAccess === access) return <Outlet />;
-  return <OtherAccessRoute access={access} currentAccess={currentAccess} />;
+  if (currentAccess === access && (!requestedOrganization || requestedOrganization === auth.user.profile.tenant_id)) return <Outlet />;
+  return <OtherAccessRoute access={access} currentAccess={currentAccess} requestedOrganization={requestedOrganization} />;
 }
 
 /// F7 (tableros Otro-Acceso y Otro-Acceso-Persona; accesos-y-permisos.md): un link del otro acceso de una persona no la
 /// manda al inicio sin decir nada; dice de quién es y ofrece entrar con ese acceso, y al entrar abre el link. Si la cuenta
 /// no tiene ese acceso (Plataforma, o una empresa sin organizaciones para elegir), el link no existe para ella. El inicio
 /// personal («/») es el inicio de siempre, no un link, y un operador sigue yendo al inicio de Plataforma.
-function OtherAccessRoute({ access, currentAccess }: { access: Access; currentAccess: Access }) {
+function OtherAccessRoute({ access, currentAccess, requestedOrganization }: {
+  access: Access;
+  currentAccess: Access;
+  requestedOrganization: string | null;
+}) {
   const location = useLocation();
-  const { data: me } = useCurrentUser();
+  const { data: me, isPending } = useCurrentUser();
 
   if (!isPerson(currentAccess) || location.pathname === homeOf("consumer")) return <Navigate to={homeOf(currentAccess)} replace />;
   const frame = (content: ReactNode) => currentAccess === "consumer" ? <LazyPersonalLayout>{content}</LazyPersonalLayout> : <LazyBusinessLayout>{content}</LazyBusinessLayout>;
-  const organizations = (me?.organizations ?? []).filter(isSelectable);
+  const organizations = (me?.organizations ?? []).filter((organization) =>
+    isSelectable(organization) && (!requestedOrganization || organization.id.toLowerCase() === requestedOrganization));
+  if (requestedOrganization && isPending) return frame(null);
   if (!isPerson(access) || (access === "business" && organizations.length === 0)) return frame(<NotFoundPage homePath={homeOf(currentAccess)} />);
-  return frame(<OtherAccessPage target={access} returnTo={`${location.pathname}${location.search}${location.hash}`} organizations={organizations} />);
+  const search = new URLSearchParams(location.search);
+  if (requestedOrganization) search.delete("tenant");
+  const query = requestedOrganization && search.size ? `?${search.toString()}` : requestedOrganization ? "" : location.search;
+  const returnTo = `${location.pathname}${query}${location.hash}`;
+  return frame(<OtherAccessPage key={requestedOrganization ?? access} target={access} returnTo={returnTo} organizations={organizations} />);
 }

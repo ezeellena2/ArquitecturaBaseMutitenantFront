@@ -34,7 +34,8 @@ function mediaMessage(overrides: Partial<WhatsAppChatMessageResponse> = {}): Wha
 
 const fileLocation: ChatFileLocation = { scope: { kind: "organization", inbox: "customers" }, conversationId: "thread" };
 
-function mountThread(messages: readonly WhatsAppChatMessageResponse[], perspective: ThreadPerspective = { kind: "team" }) {
+function mountThread(messages: readonly WhatsAppChatMessageResponse[], perspective: ThreadPerspective = { kind: "team" },
+  location = fileLocation, phone = false) {
   server.use(meHandlerFor(whatsappOwner));
   const client = createQueryClient({ queries: { retry: false }, mutations: { retry: false } });
   client.setQueryData(currentUserQueryKey, whatsappOwner);
@@ -45,11 +46,11 @@ function mountThread(messages: readonly WhatsAppChatMessageResponse[], perspecti
           messages={messages}
           perspective={perspective}
           label="Mensajes"
-          phone={false}
+          phone={phone}
           hasEarlier={false}
           loadingEarlier={false}
           onLoadEarlier={() => {}}
-          fileLocation={fileLocation}
+          fileLocation={location}
         />
       </AppProviders>
     </MemoryRouter>,
@@ -58,6 +59,48 @@ function mountThread(messages: readonly WhatsAppChatMessageResponse[], perspecti
 
 describe("MessageThread (multimedia con y sin texto adjunto)", () => {
   afterEach(() => { vi.restoreAllMocks(); resetHttpClient(); });
+
+  it("muestra la tarjeta de un contacto recibido sólo en el chat de la organización", async () => {
+    const incoming = mediaMessage({ mediaKind: "Other", sharedContact: { name: "Carlos Ibáñez", phone: "+5491155557788" } });
+    const { unmount } = mountThread([incoming], { kind: "team" }, fileLocation, true);
+    const card = await screen.findByRole("group", { name: "Contacto compartido" });
+    expect(within(card).getByText("Carlos Ibáñez")).toBeVisible();
+    expect(await within(card).findByText(/7788$/)).toBeVisible();
+    expect(within(card).queryByText("+5491155557788")).not.toBeInTheDocument();
+    unmount();
+
+    const personal = mountThread([incoming], { kind: "person", organizationName: "Grupo Delta" });
+    expect(screen.queryByText("Carlos Ibáñez")).not.toBeInTheDocument();
+    personal.unmount();
+    mountThread([incoming], { kind: "team" }, { ...fileLocation, scope: { kind: "platform" } });
+    expect(screen.queryByText("Carlos Ibáñez")).not.toBeInTheDocument();
+  });
+
+  it("lee el motivo documental solo al abrirlo y lo conserva fuera del chat personal", async () => {
+    const id = "019b1d8c-c6c2-7000-8000-000000000025";
+    const invoked = vi.fn();
+    server.use(http.get(`/api/organization/whatsapp/customers/conversations/thread/actions/${id}`, ({ request }) => {
+      invoked(request.cache);
+      return HttpResponse.json({ kind: "ExactReply", used: [], createdAtUtc: "2026-10-12T13:39:00Z",
+        documentReason: { recognized: "Recibo de materiales", read: "14 de 16 datos" } });
+    }));
+    const inbound = mediaMessage({ mediaKind: "Document", assistantActionId: id, documentAction: "Proposed" });
+    const outbound = mediaMessage({ id: "ask", kind: "Text", direction: "Outbound", text: "¿De qué obra es?", assistantActionId: id,
+      documentAction: "Asked" });
+    const { unmount } = mountThread([inbound, outbound]);
+    await screen.findByRole("button", { name: "Por qué preguntó" });
+    expect(invoked).not.toHaveBeenCalled();
+    await userEvent.setup().click(screen.getByRole("button", { name: "Por qué lo propuso" }));
+    const detail = await screen.findByRole("dialog", { name: "Por qué lo propuso" });
+    expect(await within(detail).findByText("Recibo de materiales")).toBeVisible();
+    expect(within(detail).getByText("14 de 16 datos")).toBeVisible();
+    expect(invoked).toHaveBeenCalledExactlyOnceWith("no-store");
+    unmount();
+    mountThread([inbound, outbound], { kind: "person", organizationName: "Grupo Delta" });
+    await screen.findByText("¿De qué obra es?");
+    expect(screen.queryByRole("button", { name: "Por qué preguntó" })).not.toBeInTheDocument();
+    expect(invoked).toHaveBeenCalledTimes(1);
+  });
 
   it("carga el motivo de una respuesta solo al abrirlo en el chat de la organización", async () => {
     const id = "019b1d8c-c6c2-7000-8000-000000000001";

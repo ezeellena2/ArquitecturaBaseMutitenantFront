@@ -144,9 +144,9 @@ export function useCatalogSave(id: string | undefined, data: CatalogData, draft:
     if (target !== undefined) setVersion(target);
   }
 
-  function discard() {
+  function discard(nextVersion?: number) {
     if (update.isPending || activation.isPending) return;
-    resetDraft();
+    resetDraft(nextVersion);
   }
 
   /** «Ver lo nuevo»: relee el catálogo y su página y suelta lo escrito, con la versión nueva; devuelve lo leído. */

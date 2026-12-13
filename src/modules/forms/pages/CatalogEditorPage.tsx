@@ -1,12 +1,14 @@
-import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { Ban, RotateCcw } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate, useParams } from "react-router";
+import { useLocation, useNavigate, useParams } from "react-router";
 import { useCurrentUser } from "@/auth/useCurrentUser";
 import { actionErrorMessage, isNotFoundError } from "@/shared/api/errorMessage";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
-import { AssistantProposalChangesSection, AssistantProposalMark } from "@/shared/assistant-actions";
+import {
+  AssistantProposalChangesSection, AssistantProposalMark, useAssistantProposal, useAssistantProposalConfirmation,
+} from "@/shared/assistant-actions";
 import { countOf } from "@/shared/format/countOf";
 import { useFormat } from "@/shared/format/useFormat";
 import { useBreadcrumbLeaf } from "@/shared/hooks/useBreadcrumbLeaf";
@@ -33,8 +35,9 @@ import { toastSuccess } from "@/shared/ui/sonner";
 import { Spinner } from "@/shared/ui/Spinner";
 import { Textarea } from "@/shared/ui/textarea";
 import { homeOf } from "@/tenancy/access";
-import { catalogsQueryRoot, createCatalog } from "../api/catalogs";
-import type { CreateFormCatalogRequest, FormCatalogPresentationIssues, FormCatalogRow } from "../api/types";
+import { catalogQueryKey, catalogsQueryRoot, createCatalog } from "../api/catalogs";
+import type { CreateFormCatalogRequest, FormCatalogPresentationIssues, FormCatalogResponse, FormCatalogRow } from "../api/types";
+import { catalogImportAt, withoutCatalogImportReference } from "../assistant/catalogImportLocation";
 import { CatalogBandStatus } from "../components/catalog/CatalogCells";
 import { CatalogConflictDialog } from "../components/catalog/CatalogConflictDialog";
 import { CatalogOriginFields, type CatalogOrigin } from "../components/catalog/CatalogOriginFields";
@@ -45,6 +48,7 @@ import { FiltersPreview } from "../components/catalog/FiltersPreview";
 import { ImportDialog } from "../components/catalog/ImportDialog";
 import { OptionsSection } from "../components/catalog/OptionsSection";
 import { PresentationEditor } from "../components/catalog/PresentationEditor";
+import { approveProposedCatalog, discardProposedCatalog } from "../documents/api";
 import { catalogFieldErrors, isCatalogConflict } from "../errors";
 import { catalogQueryOptions } from "../hooks/useCatalogData";
 import { useCatalogEditor, type CatalogEditor, type CatalogSaveExtra } from "../hooks/useCatalogEditor";
@@ -79,6 +83,7 @@ const shownInPlace = (error: unknown, editor: CatalogEditor) =>
   || (!editor.hiddenRowErrors && catalogFieldErrors(error).some((item) => item.field === "field" ? editor.fieldIssue !== null : item.field !== "fields"));
 
 const noIssues: FormCatalogPresentationIssues = { count: 0, examples: [] };
+const discardWithoutFields = () => true as const;
 
 /**
  * Lo que ve quien lo recibe, armado con «En WhatsApp» (E13): el título y la descripción de cada opción activa del borrador, como
@@ -187,40 +192,95 @@ function LoadedCatalogEditor({ id, targets }: { id: string; targets: CatalogProp
   const format = useFormat();
   const { phone } = useAppChrome();
   const me = useCurrentUser();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const client = useQueryClient();
   const canReadForms = me.data?.effectivePermissions.organization.includes("forms.read") ?? false;
   const editor = useCatalogEditor(id, { extraRows: targets.rows });
   // Las migas terminan en el nombre del catálogo, como en Rol y Usuario.
   useBreadcrumbLeaf(editor.saved?.name);
   const [confirmDeactivate, setConfirmDeactivate] = useState(false);
+  const [discardVersion, setDiscardVersion] = useState<number | null>(null);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [importing, setImporting] = useState(false);
   const { saved } = editor;
   const filters = useCatalogFilters({ source: saved?.source ?? "Manual", saved, canManage: saved?.canManage ?? false, error: editor.saveError,
     sampleRequiredMessage: t("forms:catalog.errors.sampleRequired") });
-  const editableNow = Boolean(saved?.canManage && saved.isActive);
+  const editableNow = Boolean(saved?.canManage && (saved.isActive || saved.isProposal));
   const optionsActions = useOptionsActions(editor, { editable: editableNow, isNew: false });
   const proposal = useCatalogProposal(editor, targets);
   const presentationView = useCatalogPresentationView(editor);
   const isDirty = editableNow && (editor.isDirty || filters.isDirty);
+  // SavedCatalogEditor ya pidió la propuesta mientras cargaba la ficha.
+  const proposedDiscard = useAssistantProposal("formcatalogs.discard@1", discardWithoutFields, undefined, undefined, { readOnMount: false });
+  const discardConfirmation = useAssistantProposalConfirmation(proposedDiscard.status === "ready" ? proposedDiscard : undefined);
+  const reviewedDiscard = discardConfirmation.open && saved?.canManage && saved.isProposal
+    && discardConfirmation.open.proposal.target?.id === id && discardConfirmation.open.proposal.target.version === saved.version
+    ? discardConfirmation.open : undefined;
+  const decision = useMutation({
+    mutationFn: async ({ kind, version }: {
+      kind: "approve" | "discard"; version: number; reviewed?: typeof reviewedDiscard;
+    }) => {
+      if (kind === "approve") return await approveProposedCatalog(id, { version });
+      await discardProposedCatalog(id, version);
+      return undefined;
+    },
+    meta: { handlesError: true },
+    onSuccess: (result, { version, reviewed }) => {
+      if (!edit.canAct()) return;
+      if (result) {
+        client.setQueryData<FormCatalogResponse>(catalogQueryKey(id), (current) => {
+          if (!current || current.version !== version) return current;
+          const { isProposal: _isProposal, ...catalog } = current;
+          return { ...catalog, isActive: true, usable: !catalog.unusableReason, version: result.version };
+        });
+        editor.discard(result.version);
+        toastSuccess(t("forms:catalog.proposed.approved", { name: saved?.name }));
+      } else {
+        edit.allowNextNavigation();
+        if (reviewed) void reviewed.markApplied();
+        void navigate(catalogsPath, { replace: true });
+        toastSuccess(t("forms:catalog.proposed.discarded"));
+      }
+      void client.invalidateQueries({ queryKey: catalogsQueryRoot });
+    },
+    onSettled: (_result, error, { reviewed }) => {
+      setDiscardVersion(null);
+      if (error && reviewed) discardConfirmation.close(reviewed.proposalId);
+    },
+  });
   // El 409 se lee en la revisión lado a lado; si lo guardado ahora no se pudo leer, en el cartel de siempre.
   const conflictInDialog = isCatalogConflict(editor.saveError) && !editor.conflictUnreadable;
-  const seeNew = async () => { const fresh = await editor.seeNew(); filters.reset(fresh); };
+  const seeNew = async () => {
+    const fresh = await editor.seeNew();
+    filters.reset(fresh);
+    decision.reset();
+  };
   // «Descartar» vuelve a lo guardado; también descarta la propuesta.
   const discard = () => { editor.discard(); filters.reset(); proposal.drop?.(); };
   const edit = useEditPage({
     isDirty,
-    error: conflictInDialog ? undefined : editor.saveError,
+    error: decision.error ?? (conflictInDialog ? undefined : editor.saveError),
     onSeeNew: () => { void seeNew(); },
-    onContinueEditing: editor.continueEditing,
+    onContinueEditing: () => { decision.reset(); editor.continueEditing(); },
     // Un error de un campo va debajo de lo que lo causó; el resto, en la franja.
-    errorMessage: (error) => shownInPlace(error, editor) ? null : actionErrorMessage(error, t),
+    errorMessage: (error) => error !== decision.error && shownInPlace(error, editor) ? null : actionErrorMessage(error, t),
   });
 
   // La ficha ya está leída: sin ella, `SavedCatalogEditor` muestra la carga o su error.
   if (!saved) return null;
 
-  const editable = saved.canManage && saved.isActive;
+  const pendingProposal = saved.isProposal === true;
+  const editable = editableNow && !decision.isPending;
+  const source = saved.proposal;
   const manual = saved.source === "Manual";
+  const authoringImport = editableNow && manual ? catalogImportAt(location.state, id, location.search) : undefined;
+  const importOpen = importing || !!authoringImport;
+  const closeImport = () => {
+    setImporting(false);
+    if (authoringImport) void navigate({ pathname: location.pathname, search: withoutCatalogImportReference(location.search), hash: location.hash },
+      { replace: true, state: null });
+  };
   // Los filtros viajan solo si cambiaron: cambiar el nombre no vuelve a validarlos. `false`: falta la persona de ejemplo.
   const filtersExtra = (): CatalogSaveExtra | undefined | false => {
     const withFilters = filters.isDirty ? filters.request() : null;
@@ -250,12 +310,12 @@ function LoadedCatalogEditor({ id, targets }: { id: string; targets: CatalogProp
   };
   // El ⋮ de la banda: «Dar de baja» o «Reactivar», una opción común (el rojo va en su confirmación, FRM-Catalogo). En el
   // teléfono suma, antes, lo de «Opciones»: «Exportar», la plantilla, «Ordenar por…» y los códigos (M-FRM-Catalogo).
-  const savingAny = editor.saving || editor.activating;
+  const savingAny = editor.saving || editor.activating || decision.isPending;
   const statusDisabledReason = editor.saving ? t("forms:catalog.reasons.waitSaving") : undefined;
   const statusItem = saved.isActive
     ? { label: t(phone ? "forms:catalog.actions.deactivateCatalog" : "forms:catalog.actions.deactivate"), icon: Ban, disabledReason: statusDisabledReason, onSelect: () => setConfirmDeactivate(true) }
     : { label: t("forms:catalog.actions.reactivateCatalog"), icon: RotateCcw, disabledReason: statusDisabledReason, onSelect: () => { setActive(true); } };
-  const bandItems = [...(phone && manual ? optionsActions.bandItems : []), ...(saved.canManage ? [statusItem] : [])];
+  const bandItems = [...(phone && manual ? optionsActions.bandItems : []), ...(saved.canManage && !pendingProposal ? [statusItem] : [])];
   const activeCount = saved.itemCounts.active
     + editor.rows.filter((row) => row.isNew && row.draft.isActive).length
     - editor.rows.filter((row) => !row.isNew && row.pendingDelete && row.draft.isActive).length;
@@ -263,21 +323,37 @@ function LoadedCatalogEditor({ id, targets }: { id: string; targets: CatalogProp
   return <>
     <Page banner={edit.banner}
       title={saved.name}
-      titleAside={proposal.proposing ? <AssistantProposalMark /> : undefined}
+      titleAside={pendingProposal || proposal.proposing ? <AssistantProposalMark /> : undefined}
       backTo={back(t)}
       status={(saved.usedByCount ?? 0) > 0 ? <>
         <span>{t("forms:catalog.usedBy.band", countOf(format, saved.usedByCount!))}</span>
         <SublineSeparator />
         <CatalogBandStatus catalog={saved} phone={phone} />
       </> : <CatalogBandStatus catalog={saved} phone={phone} />}
-      actions={editable ? <>
-        <Button type="button" variant="outline" disabled={savingAny} onClick={discard}>{t("forms:catalog.discard")}</Button>
-        <Button type="button" disabled={!isDirty || editor.activating} pending={editor.saving} pendingLabel={t("common:states.saving")} onClick={save}>{t("forms:catalog.save")}</Button>
+      actions={editableNow ? <>
+        {pendingProposal && <Button type="button" variant="outline" disabled={savingAny}
+          onClick={() => setDiscardVersion(saved.version)}>{t("forms:catalog.proposed.discard")}</Button>}
+        <Button type="button" variant="outline" disabled={savingAny || pendingProposal && !isDirty} onClick={discard}>
+          {t("forms:catalog.discard")}
+        </Button>
+        <Button type="button" variant={pendingProposal ? "outline" : "default"} disabled={!isDirty || editor.activating || decision.isPending}
+          pending={editor.saving} pendingLabel={t("common:states.saving")} onClick={save}>{t("forms:catalog.save")}</Button>
+        {pendingProposal && <Button type="button" pending={decision.isPending && decision.variables?.kind === "approve"}
+          disabled={savingAny || importOpen} disabledReason={isDirty ? t("forms:catalog.proposed.saveFirst") : undefined}
+          onClick={() => {
+            if (!savingAny && !isDirty && !importOpen && edit.canAct()) decision.mutate({ kind: "approve", version: saved.version });
+          }}>{t("forms:catalog.proposed.approve")}</Button>}
       </> : undefined}
       moreActions={bandItems.length ? { label: t("forms:catalog.actions.catalogMore", { name: saved.name }), pending: editor.activating, items: bandItems } : undefined}
     >
       {phone ? <PreviewBarButton onOpen={() => setPreviewOpen(true)} /> : null}
       {edit.formError}
+      {pendingProposal && source ? <Banner tone="info">
+        {t(source.requestedBy ? "forms:catalog.proposed.attribution" : "forms:catalog.proposed.attributionUnknown", {
+          name: source.requestedBy, channel: t(`forms:catalog.proposed.channels.${source.channel}`),
+          at: format.formatDateTime(source.requestedAtUtc),
+        })}
+      </Banner> : null}
       {/* FRM-Catalogo-Opciones-Propuesta: si falta alguna opción o falla su lectura, se avisa; si cambió desde la propuesta,
           lo dice arriba; «Lo que cambia», arriba de todo, ya va sobre lo de ahora. */}
       {proposal.unavailable === "missing" ? <Banner tone="warning">{t("forms:catalog.proposal.unavailable")}</Banner> : null}
@@ -319,10 +395,26 @@ function LoadedCatalogEditor({ id, targets }: { id: string; targets: CatalogProp
     </Page>
     {edit.leaveDialog}
     {phone ? <PhonePreviewDialog options={presentationView.options} filters={filters} open={previewOpen} onOpenChange={setPreviewOpen} /> : null}
-    {importing ? <ImportDialog catalog={saved} onClose={() => setImporting(false)} onCatalogChanged={() => { void editor.seeNew(); }} /> : null}
+    {importOpen ? <ImportDialog catalog={saved} authoring={authoringImport} onClose={closeImport}
+      onCatalogChanged={() => { void editor.seeNew(); }} /> : null}
     <CatalogConflictDialog conflict={editor.conflict} name={editor.name} rows={editor.rows} total={editor.total} active={activeCount}
       valueType={editor.valueType} savedRow={editor.savedRow} fields={editor.fields.fields} savedFields={saved.fields}
       presentation={manual ? editor.presentation : undefined} onContinue={editor.continueEditing} onSeeNew={() => { void seeNew(); }} />
+    <ConfirmDialog open={discardVersion !== null || !!reviewedDiscard} onOpenChange={(open) => {
+      if (open) return;
+      setDiscardVersion(null);
+      if (reviewedDiscard) discardConfirmation.close(reviewedDiscard.proposalId);
+    }}
+      titleAside={reviewedDiscard ? <AssistantProposalMark /> : undefined}
+      title={t("forms:catalog.proposed.discardTitle", { name: saved.name })}
+      description={t("forms:catalog.proposed.discardDescription")} confirmLabel={t("forms:catalog.proposed.discard")}
+      destructive pending={decision.isPending && decision.variables?.kind === "discard"}
+      onConfirm={() => {
+        const version = reviewedDiscard ? saved.version : discardVersion;
+        if (version !== null && saved.canManage && pendingProposal && !savingAny && edit.canAct()) {
+          decision.mutate({ kind: "discard", version, reviewed: reviewedDiscard });
+        }
+      }} />
     <ConfirmDialog open={confirmDeactivate} onOpenChange={setConfirmDeactivate}
       title={t("forms:catalog.deactivateDialog.title", { name: saved.name })}
       description={(saved.usedByCount ?? 0) > 0 ? t("forms:catalog.deactivateDialog.usedDescription") : t("forms:catalog.deactivateDialog.description")}

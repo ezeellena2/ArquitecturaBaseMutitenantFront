@@ -1,4 +1,4 @@
-import { FileText, Image as ImageIcon, MapPin, Mic, Paperclip, Sticker, Video, type LucideIcon } from "lucide-react";
+import { ContactRound, FileText, Image as ImageIcon, MapPin, Mic, Paperclip, Sticker, Video, type LucideIcon } from "lucide-react";
 import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { locationCoordinates, locationMapHref } from "@/shared/format/location";
@@ -7,6 +7,7 @@ import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 import { DetailGrid } from "@/shared/ui/DetailGrid";
 import { InfoTip } from "@/shared/ui/InfoTip";
+import { PhoneText } from "@/shared/ui/format/PhoneText";
 import { StatusDot } from "@/shared/ui/StatusDot";
 import type { WhatsAppChatMessageResponse, WhatsAppMediaKind } from "../../api/types";
 import { chatDay } from "../lib/conversation";
@@ -93,7 +94,8 @@ function ThreadItem({ message, perspective, phone, review, onResendForm, contact
   const time = format.formatTime(message.createdAtUtc);
   const organizationScope = perspective.kind === "team" && fileLocation?.scope.kind === "organization" ? fileLocation.scope : null;
   const assistantAction = organizationScope && message.assistantActionId && fileLocation
-    ? <AssistantActionDetails scope={organizationScope} conversationId={fileLocation.conversationId} actionId={message.assistantActionId} phone={phone} />
+    ? <AssistantActionDetails scope={organizationScope} conversationId={fileLocation.conversationId}
+      actionId={message.assistantActionId} documentAction={message.documentAction} phone={phone} />
     : null;
 
   if (message.kind === "Form" && message.form) {
@@ -142,7 +144,8 @@ function ThreadItem({ message, perspective, phone, review, onResendForm, contact
   const request = organizationChat && message.kind === "LocationRequest" ? message.locationRequest : null;
   const point = organizationChat && message.kind === "Location" ? message.location : null;
   const mapHref = point && locationMapHref(point);
-  const MediaIcon = message.kind === "Media" ? mediaIcons[message.mediaKind ?? "Other"] : null;
+  const sharedContact = organizationChat && message.direction === "Inbound" && message.kind === "Media" ? message.sharedContact : null;
+  const MediaIcon = message.kind === "Media" && !sharedContact ? mediaIcons[message.mediaKind ?? "Other"] : null;
   const mediaText = MediaIcon ? t(`chats.thread.media.${message.mediaKind ?? "Other"}`) : null;
   const file = perspective.kind === "team" && fileLocation && message.file ? (
     <ChatMessageFile file={message.file} location={fileLocation} sentAt={message.createdAtUtc} outbound={message.direction === "Outbound"} />
@@ -168,6 +171,11 @@ function ThreadItem({ message, perspective, phone, review, onResendForm, contact
           <span>{locationCoordinates(point)}</span>
           <a className="font-medium text-[var(--marca-tx)] underline"
             href={mapHref} target="_blank" rel="noopener noreferrer">{t("chats.thread.location.viewMap")}</a>
+        </span>
+      </div> : sharedContact ? <div role="group" aria-label={t("chats.thread.sharedContact")} className="flex items-start gap-2">
+        <ContactRound aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+        <span className="min-w-0">
+          <strong>{sharedContact.name}</strong>{" · "}<PhoneText value={sharedContact.phone} className="text-[var(--t2)]" />
         </span>
       </div> : file ? <>{file}{message.text ? <span>{message.text}</span> : null}</> : MediaIcon
         ? message.text

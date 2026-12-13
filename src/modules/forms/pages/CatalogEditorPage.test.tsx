@@ -57,6 +57,65 @@ beforeAll(async () => { await import("./CatalogEditorPage"); });
 beforeEach(() => serve());
 
 describe("CatalogEditorPage (FRM-Catalogo)", () => {
+  it("edita un catálogo pendiente sin activarlo y solo lo aprueba con la revisión guardada", async () => {
+    const initial = catalog({ isActive: false, usable: false, isProposal: true,
+      proposal: { channel: "home", requestedAtUtc: "2026-12-10T13:30:00Z", requestedBy: "Lucía" } });
+    let detail = initial;
+    const approved = vi.fn();
+    serve({ detail: initial, put: () => {
+      detail = { ...detail, name: "Motivos corregidos", version: 8 };
+      return HttpResponse.json({ version: 8, itemIdentityMap: [] });
+    } });
+    server.use(
+      http.get(`${base}/c-motivos`, () => HttpResponse.json(detail)),
+      http.post(`${base}/c-motivos/approval`, async ({ request }) => {
+        approved(await request.json());
+        detail = { ...detail, isProposal: undefined, isActive: true, usable: true, version: 9 };
+        return HttpResponse.json({ version: 9 });
+      }),
+    );
+    const { user, router } = await openEditor();
+    expect(screen.getByText("Por aprobar")).toBeVisible();
+    expect(screen.getByText(/La pidió Lucía en el chat del Inicio/)).toBeVisible();
+    const name = textbox("Nombre");
+    await user.clear(name);
+    await user.type(name, "Motivos corregidos");
+    const approve = screen.getByRole("button", { name: "Aprobar y activar" });
+    expect(approve).toHaveAttribute("aria-disabled", "true");
+    await user.click(approve);
+    expect(approved).not.toHaveBeenCalled();
+    await user.click(saveButton());
+    await waitFor(() => expect(puts).toContainEqual(expect.objectContaining({ version: 7, isActive: false })));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Aprobar y activar" })).not.toHaveAttribute("aria-disabled", "true"));
+    await user.click(screen.getByRole("button", { name: "Aprobar y activar" }));
+    await waitFor(() => expect(approved).toHaveBeenCalledExactlyOnceWith({ version: 8 }));
+    await waitFor(() => expect(screen.queryByText("Por aprobar")).not.toBeInTheDocument());
+    expect(router.state.location.pathname).toBe(path);
+  });
+
+  it("confirma el descarte con la versión leída y lo oculta a quien no puede administrar", async () => {
+    const detail = catalog({ isActive: false, usable: false, isProposal: true, canManage: false });
+    serve({ detail });
+    const { unmount } = mountForms(formsReader, path);
+    expect(await screen.findByText("Por aprobar")).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Descartar propuesta" })).not.toBeInTheDocument();
+    unmount();
+
+    const removed = vi.fn();
+    serve({ detail: { ...detail, canManage: true } });
+    server.use(http.delete(`${base}/c-motivos`, ({ request }) => {
+      removed(new URL(request.url).searchParams.get("version"));
+      return new HttpResponse(null, { status: 204 });
+    }));
+    const { user, router } = await openEditor();
+    await user.click(screen.getByRole("button", { name: "Descartar propuesta" }));
+    const confirm = await screen.findByRole("dialog", { name: "¿Descartar la propuesta «Motivos de visita»?" });
+    expect(removed).not.toHaveBeenCalled();
+    await user.click(within(confirm).getByRole("button", { name: "Descartar propuesta" }));
+    await waitFor(() => expect(removed).toHaveBeenCalledExactlyOnceWith("7"));
+    await waitFor(() => expect(router.state.location.pathname).toBe("/org/formularios/catalogos"));
+  });
+
   it("abre con «El catálogo», la vista previa y la tabla editable, sin cambios para guardar y sin problemas de accesibilidad", async () => {
     const { container } = await openEditor();
     const catalogSection = screen.getByRole("region", { name: "El catálogo" });

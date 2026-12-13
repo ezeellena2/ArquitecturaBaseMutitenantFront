@@ -60,7 +60,8 @@
     "help": "Si dejás el equipo sin asignar, contesta el asistente principal.",
     "primary": "Contesta el principal",
     "disabled": "Está de baja. Para elegirlo, reactivalo en Asistentes.",
-    "inactiveFallback": "Está de baja. Mientras tanto, contesta el principal.",
+    "inactiveFallback": "Está de baja: mientras tanto contesta el principal. Si lo reactivás en Asistentes, vuelve a contestar en este equipo.",
+    "answersIn": "Contesta en {{teams}}",
     "onlyPrimary": "No hay otro asistente para elegir."
   }
 }

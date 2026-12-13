@@ -47,6 +47,13 @@ export function ImportOrigin({ imp, valueType, columnLabel }: {
   const { sheet, originError, locked } = imp;
   const lockedReason = locked ? t("forms:catalog.import.originLocked") : undefined;
   const fromId = `${id}-from`, fileId = `${id}-file`, originErrorId = `${id}-origin-error`, pasteNoteId = `${id}-paste-note`;
+  if (imp.authoring) return <>
+    <ImportBand>{t("forms:catalog.import.origin")}</ImportBand>
+    <OriginRow labelId={`${fromId}-label`} label={t("forms:catalog.import.from")} help={t("forms:authoring.importHelp")}
+      helpId={`${fromId}-help`} error={originError} errorId={originErrorId}>
+      <span>{t("forms:authoring.importSource")}</span>
+    </OriginRow>
+  </>;
 
   const template = <Button type="button" size="sm" variant="link" onClick={imp.downloadTemplate}>
     <FileText aria-hidden="true" className="size-3.5" />{t("forms:catalog.import.template")}

@@ -1,10 +1,13 @@
-import { BookOpen, FileQuestion, IdCard } from "lucide-react";
+import { BookOpen, FileQuestion, FileText, IdCard } from "lucide-react";
 import { lazy } from "react";
 import type { MeResponse } from "@/shared/api/types";
 import type { AssistantActionAdapter } from "@/shared/assistant-actions";
 import type { ModuleGuard, ModuleNavigationPanel, ModuleNotificationKind, ModuleRegistration, ModuleUserDetailTab } from "@/shared/modules/types";
+import { canStartAuthoring } from "./assistant/startAuthoring";
 import { CatalogsIcon, FormsIcon } from "./components/icons";
+import { DocumentBadge } from "./documents/components/DocumentBadge";
 import { MissingFormsBadge } from "./components/MissingFormsBadge";
+import { discardDocumentAction, recordDocumentAction } from "./documents/lib/documentProposal";
 import { proposedVoidTarget, recordVoidAction } from "./lib/recordVoidProposal";
 import { platformTemplatePermission, platformTemplateRoutes } from "./platformTemplateRegistration";
 
@@ -77,11 +80,22 @@ export function formsGuard(permission: FormsPermission): ModuleGuard {
 
 export const catalogsGuard = formsGuard;
 
+const buildFormFromDocumentGuard: ModuleGuard = (me) => {
+  const access = formsGuard("forms.manage")(me);
+  if (access !== "allowed") return access;
+  if (!me.features.includes("assistant")) return "unavailable";
+  return canReadFormRecords(me) ? "allowed" : "forbidden";
+};
+
 /// El panel «Gestión de formularios» (34, 78, 79 y 275): dos grupos separados por una línea sin título, «Formularios» arriba y «Catálogos» abajo.
 export const formsPanel: ModuleNavigationPanel = { labelKey: "forms:nav.management", icon: FormsIcon };
 
 /** El listado de formularios y adonde vuelve cada ficha. */
 export const formsPath = "/org/formularios";
+export const formDocumentsPath = formsPath + "/documentos";
+export const formDocumentBuildPath = (id: string) => formDocumentsPath + "/" + encodeURIComponent(id) + "/armar";
+export const formDocumentEntryPath = (id: string) => formDocumentsPath + "/" + encodeURIComponent(id) + "/cargar";
+export const formDocumentReviewPath = (id: string) => formDocumentsPath + "?documento=" + encodeURIComponent(id);
 const organizationFormSettingsPath = `${formsPath}/configuracion`;
 export const formEntryPath = (id: string) => `${formsPath}/${encodeURIComponent(id)}/cargar`;
 /** La planilla de respuestas de un formulario publicado (E15). */
@@ -108,6 +122,8 @@ export const templateLibraryDetailPath = (id: string) => `${templateLibraryPath}
 /** «Datos de las personas» (E16), en Administración. */
 export const personDataPath = "/org/datos-de-las-personas";
 
+const BuildFormPage = lazy(() => import("./documents/pages/BuildFormPage").then((module) => ({ default: module.BuildFormPage })));
+const FormDocumentsPage = lazy(() => import("./documents/pages/DocumentsPage").then((module) => ({ default: module.DocumentsPage })));
 const FormsPage = lazy(() => import("./pages/FormsPage").then((module) => ({ default: module.FormsPage })));
 const FormPage = lazy(() => import("./pages/FormPage").then((module) => ({ default: module.FormPage })));
 const LoadResponsePage = lazy(() => import("./pages/LoadResponsePage").then((module) => ({ default: module.LoadResponsePage })));
@@ -142,7 +158,7 @@ const manageMissingForms: ModuleGuard = (me) => {
   const access = manageForms(me);
   return access === "allowed" && !me.features.includes("assistant") ? "unavailable" : access;
 };
-const catalogPath = (id: string) => `${catalogsPath}/${encodeURIComponent(id)}`;
+export const catalogPath = (id: string) => `${catalogsPath}/${encodeURIComponent(id)}`;
 /** La ficha de una persona, en Usuarios, donde está la pestaña «Datos»; sin destino, la lista. */
 const memberPath = (target: { readonly id: string } | null | undefined) =>
   target ? `/org/usuarios/${encodeURIComponent(target.id)}` : "/org/usuarios";
@@ -167,6 +183,9 @@ export const formsUserDetailTabs: readonly ModuleUserDetailTab[] = [
  */
 export const formsAssistantActions: readonly AssistantActionAdapter[] = [
   { action: dismissMissingFormAction, href: () => missingFormsPath },
+  { action: discardDocumentAction, href: ({ target }) => target ? formDocumentReviewPath(target.id) : formDocumentsPath },
+  { action: recordDocumentAction, href: ({ target }) => target ? formDocumentReviewPath(target.id) : formDocumentsPath,
+    appliedHref: ({ target }) => target ? formDocumentReviewPath(target.id) : undefined },
   {
     action: "catalogoptions.edit@1",
     href: (proposal) => (proposal.target ? catalogPath(proposal.target.id) : catalogsPath),
@@ -212,10 +231,43 @@ export const formsAssistantActions: readonly AssistantActionAdapter[] = [
     href: () => organizationFormSettingsPath,
     appliedHref: () => organizationFormSettingsPath,
   },
+  {
+    action: "forms.settings.edit@2",
+    href: () => organizationFormSettingsPath,
+    appliedHref: () => organizationFormSettingsPath,
+  },
+  {
+    action: "formcatalogs.discard@1",
+    href: (proposal) => proposal.target ? catalogPath(proposal.target.id) : catalogsPath,
+  },
 ];
 
 /** Avisos de Formularios en la campana. */
 export const formsNotifications: readonly ModuleNotificationKind[] = [
+  {
+    kind: "documentsToReview",
+    guard: formsGuard("formrecords.read"),
+    describe: (item, t) => {
+      const count = Number(item.params.count);
+      return {
+        text: Number.isSafeInteger(count) && count > 0 ? t("notifications:forms.documentsToReview", { count })
+          : t("notifications:forms.documentsToReviewGeneric"),
+        tone: "waiting",
+      };
+    },
+  },
+  {
+    kind: "documentsSuggestion",
+    guard: formsGuard("formrecords.read"),
+    describe: (item, t) => {
+      const count = Number(item.params.count);
+      return {
+        text: Number.isSafeInteger(count) && count > 0
+          ? t("notifications:forms.documentsSuggestion", { count }) : t("notifications:forms.documentsSuggestionGeneric"),
+        tone: "waiting",
+      };
+    },
+  },
   {
     kind: "formApprovals",
     guard: formsGuard("formapprovals.decide"),
@@ -258,6 +310,10 @@ export const formsNotifications: readonly ModuleNotificationKind[] = [
 
 export const formsRegistration: ModuleRegistration = {
   id: "forms",
+  assistantProposal: {
+    canAuthor: canStartAuthoring,
+    Content: lazy(() => import("./assistant/ProposalCard").then((module) => ({ default: module.ProposalCard }))),
+  },
   nameKey: "forms:title",
   // Los textos llegan al pedirlos (KAN-91): con import() quedan fuera de la carga pública.
   resources: {
@@ -296,6 +352,10 @@ export const formsRegistration: ModuleRegistration = {
       Page: FormsPage,
       navigation: { placement: "panel", panel: formsPanel, panelGroup: "forms", labelKey: "forms:nav.forms", icon: FormsIcon },
     },
+    { access: "business", path: formDocumentsPath, guard: formsGuard("formrecords.read"), Page: FormDocumentsPage,
+      navigation: { placement: "panel", panel: formsPanel, panelGroup: "forms", labelKey: "forms:documents.title", icon: FileText, Badge: DocumentBadge } },
+    { access: "business", path: formDocumentsPath + "/:id/armar", guard: buildFormFromDocumentGuard, Page: BuildFormPage },
+    { access: "business", path: formDocumentsPath + "/:documentId/cargar", guard: formsGuard("formrecords.read"), Page: LoadResponsePage },
     // «Nuevo formulario» abre el alta, cuyo POST pide «Diseñar formularios» (`forms.manage`), igual que «Nuevo catálogo» y «Nuevo rol».
     { access: "business", path: `${formsPath}/nuevo`, guard: formsGuard("forms.manage"), Page: FormPage },
     { access: "business", path: `${formsPath}/:id`, guard: readForms, Page: FormPage },

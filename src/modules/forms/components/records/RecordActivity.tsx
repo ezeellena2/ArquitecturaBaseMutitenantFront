@@ -14,6 +14,7 @@ import { RowActions } from "@/shared/ui/RowActions";
 import { StatusDot } from "@/shared/ui/StatusDot";
 import { useFormat } from "@/shared/format/useFormat";
 import type { FormRecordWorkflow } from "../../api/types";
+import { SourceDocumentLink } from "../../documents/components/SourceDocumentLink";
 import type { RecordDeliveryHistory } from "../../hooks/useRecordWorkflow";
 import { recordActivityEvents, type RecordActivityDetail } from "../../lib/recordForm";
 import { useWorkflowActivity, type ActivityMoment, type ActivityRow } from "./WorkflowActivity";
@@ -38,8 +39,13 @@ function Activity({ detail, formId, workflow, deliveryHistory, table = false }: 
   const format = useFormat();
   const activity = useWorkflowActivity(formId, detail, workflow, deliveryHistory?.items);
   const retry = useRetryAfterOf(deliveryHistory?.error);
+  const hasDocumentPass = workflow?.activity.some((event) => event.kind === "DocumentPass") ?? false;
   const events: ActivityRow[] = [
-    ...recordActivityEvents(detail, t).map((event): ActivityRow => ({ ...event, moment: "Received",
+    ...recordActivityEvents(detail, t).filter((event) => !hasDocumentPass || (event.key !== "passedFromDocument" && event.key !== "answered"))
+      .map((event): ActivityRow => ({ ...event, moment: "Received",
+      detail: event.key === "automaticallyLoaded" && detail.sourceDocument
+        ? <><SourceDocumentLink {...detail.sourceDocument} /><br />{t("forms:recordDetail.activity.automaticallyLoadedDetail")}</>
+        : event.key === "passedFromDocument" && detail.sourceDocument ? <SourceDocumentLink {...detail.sourceDocument} /> : event.detail,
       status: <StatusDot tone="success" label={t("forms:recordDetail.activity.statusDone")} /> })), ...activity.rows,
   ];
   const groups = moments.map((moment) => ({ key: moment, title: t(`forms:workflow.moment.${moment}`), rows: events.filter((event) => event.moment === moment) }))

@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "
 import { IconButton } from "@/shared/ui/IconButton";
 import { CloseIcon } from "@/shared/ui/icons";
 import type { FormCatalogResponse } from "../../api/types";
+import type { CatalogImportProposalSource } from "../../api/catalogs";
 import { useCatalogImport } from "../../hooks/useCatalogImport";
 import type { CatalogImportColumn } from "../../lib/catalogImport";
 import { ImportConfirmations } from "./ImportConfirmations";
@@ -19,8 +20,9 @@ import { ImportReview } from "./ImportReview";
  * (`ImportConfirmations`); lo que hace cada botón está en `useCatalogImport`. Si otra persona guardó, «Revisar de nuevo», y
  * con otra importación en curso, solo «Cerrar». No va en el teléfono.
  */
-export function ImportDialog({ catalog, onClose, onCatalogChanged }: {
+export function ImportDialog({ catalog, onClose, onCatalogChanged, authoring }: {
   catalog: FormCatalogResponse;
+  authoring?: CatalogImportProposalSource;
   onClose: () => void;
   /** El catálogo cambió (se importó, u otra persona lo guardó): el editor vuelve a leerlo, con su versión. */
   onCatalogChanged: () => void;
@@ -28,7 +30,7 @@ export function ImportDialog({ catalog, onClose, onCatalogChanged }: {
   const { t } = useTranslation(["forms", "common"]);
   const format = useFormat();
   const restoreFocus = useRestoreFocusOnClose();
-  const imp = useCatalogImport(catalog, { onClose, onCatalogChanged });
+  const imp = useCatalogImport(catalog, { onClose, onCatalogChanged, authoring });
   const { review, applying } = imp;
   const columnLabel = (column: CatalogImportColumn) => column === "value" && catalog.valueType !== "Text"
     ? t(`forms:catalog.optionsDialog.value.${catalog.valueType}`) : t(`forms:catalog.columns.${column}`);

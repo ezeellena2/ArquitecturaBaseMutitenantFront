@@ -34,6 +34,7 @@ import {
 } from "../api/forms";
 import type { FormEntryListItem, FormEntryListQuery, FormOverviewResponse, FormSummaryResponse, FormWorkflowSearchQuery, PagedPendingFormApprovals } from "../api/types";
 import { fetchPendingFormApprovals, pendingFormApprovalsQueryKey } from "../api/workflow";
+import { canStartAuthoring, startAuthoring } from "../assistant/startAuthoring";
 import {
   createFormColumns,
   createFormOverviewColumns,
@@ -187,6 +188,7 @@ function statusFilterOf(
 function FormsListLayout<TRow extends { id: string }>({
   summary,
   canDesign,
+  canAuthor,
   columns,
   rows,
   mobileRow,
@@ -204,6 +206,7 @@ function FormsListLayout<TRow extends { id: string }>({
 }: {
   summary: ReactNode;
   canDesign: boolean;
+  canAuthor?: boolean;
   columns: readonly Column<TRow>[];
   rows: readonly TRow[];
   mobileRow: (row: TRow) => ReactNode;
@@ -226,6 +229,9 @@ function FormsListLayout<TRow extends { id: string }>({
   const newLabel = t("forms:forms.new");
   const fromScratch = t("forms:templateLibrary.fromScratch");
   const fromTemplate = t("forms:templateLibrary.fromTemplate");
+  const authoring = canAuthor ? <Button asChild variant="outline">
+    <Link {...startAuthoring(phone, t("forms:authoring.formPrompt"), "Form")}>{t("forms:authoring.start")}</Link>
+  </Button> : null;
 
   return (
     <Page
@@ -234,7 +240,7 @@ function FormsListLayout<TRow extends { id: string }>({
       summary={result.isPending || result.error ? undefined : summary}
       phoneBody="flush"
       fab={canDesign ? { label: newLabel, onClick: () => setChooseSource(true) } : undefined}
-      actions={canDesign ? <DropdownMenu>
+      actions={canDesign ? <>{authoring}<DropdownMenu>
         <DropdownMenuTrigger asChild><Button type="button">
           <Plus aria-hidden="true" className="size-3.5" strokeWidth={2.25} />{newLabel}<ChevronDown aria-hidden="true" className="size-3.5" />
         </Button></DropdownMenuTrigger>
@@ -242,7 +248,7 @@ function FormsListLayout<TRow extends { id: string }>({
           <DropdownMenuItem asChild><Link to={newFormPath}><FilePlus2 aria-hidden="true" />{fromScratch}</Link></DropdownMenuItem>
           <DropdownMenuItem asChild><Link to={templateLibraryPath}><BookOpen aria-hidden="true" />{fromTemplate}</Link></DropdownMenuItem>
         </DropdownMenuContent>
-      </DropdownMenu> : undefined}
+      </DropdownMenu></> : undefined}
     >
       <div className="flex flex-col gap-3 md:gap-3.5">
         {emptyList && !phone ? null : (
@@ -289,6 +295,7 @@ function FormsListLayout<TRow extends { id: string }>({
           <DialogHeader><DialogTitle>{newLabel}</DialogTitle></DialogHeader>
           <DialogBody>
             <Button asChild variant="outline"><Link to={newFormPath}>{fromScratch}</Link></Button>
+            {authoring}
             <Button asChild variant="outline"><Link to={templateLibraryPath}>{fromTemplate}</Link></Button>
           </DialogBody>
         </DialogContent>
@@ -382,6 +389,7 @@ function FormsDefinitionsView({ me }: ModuleContentProps) {
     <FormsListLayout<FormSummaryResponse>
       summary={summary}
       canDesign={canDesign}
+      canAuthor={canStartAuthoring(me, "forms.manage")}
       columns={columns}
       rows={forms.data?.items ?? []}
       mobileRow={(form) => formPhoneRow(form, t, { canReadRecords, canDecide, whatsAppConnected, actions: rowActions(form, true), entry: entryPhoneButton(form, entryOf(form), t) })}

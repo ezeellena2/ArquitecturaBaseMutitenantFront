@@ -1,3 +1,4 @@
+import { DocumentReadingSection } from "../documents/components/DocumentReadingSection";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -173,6 +174,17 @@ function TemplateEditor({ read, catalogRef, pdf, reload }: {
           onChange={(next) => form.form.setValue("items", fillTemplateIds(next), { shouldDirty: true })}
           renderCatalogFields={(slot) => <TemplateCatalogQuestion {...slot} catalogs={draft.catalogs} />} /></SectionFields>
       </Section>
+      <DocumentReadingSection reading={draft.reading} lockAll={readonly}
+        questions={questions.filter((question) => !question.rowsOf && !question.visibleIf?.length
+          && !["Calculation", "Rows", "Document", "Photo", "Location", "MultiChoice"].includes(question.type)).map((question) => {
+          const catalog = draft.catalogs.find(({ catalogRef }) => catalogRef === question.catalogRef);
+          return { id: question.fieldId, label: question.label, type: question.type, required: question.required,
+            catalog: catalog ? { id: catalog.catalogRef, label: catalog.name,
+              fields: catalog.fields.map(({ id, name }) => ({ id, label: name })) } : undefined };
+        })}
+        attachments={questions.filter((question) => !question.rowsOf && !question.visibleIf?.length
+          && (question.type === "Document" || question.type === "Photo")).map(({ fieldId, label }) => ({ id: fieldId, label }))}
+        onChange={readonly ? undefined : (reading) => update({ reading })} />
       <Section title={t("formsLibrary:rules")}>
         <SectionFields className="flex flex-col gap-3">
           <Button variant="outline" className="self-start" asChild><Link to={platformTemplatePdfPath(read.id)}>{t("formsLibrary:viewPdfDesign")}</Link></Button>

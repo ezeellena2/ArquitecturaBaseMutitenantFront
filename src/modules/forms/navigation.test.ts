@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, within } from "@testing-library/react";
 import { createElement } from "react";
 import { MemoryRouter } from "react-router";
@@ -46,7 +47,7 @@ describe("navegación de Formularios con el registro real", () => {
     const nav = compose(businessNavigation, withForms(whatsappOwner, "forms.read", "formrecords.read", "formrecords.export", "formcatalogs.read"));
     expect(panels(nav)).toEqual([
       ["whatsapp:title", ["/org/whatsapp/chats", "/org/whatsapp/contactos", "/org/whatsapp/difusiones"]],
-      ["forms:nav.management", ["/org/formularios", "/org/formularios/catalogos"]],
+      ["forms:nav.management", ["/org/formularios", "/org/formularios/documentos", "/org/formularios/catalogos"]],
     ]);
     // En el teléfono, Formularios y Catálogos van en el grupo «Gestión de formularios» de Más, no en la barra inferior.
     expect(nav.bottomSections?.map((section) => section.link.path)).not.toContain("/org/formularios");
@@ -55,16 +56,17 @@ describe("navegación de Formularios con el registro real", () => {
 
     const formsPanel = nav.panels?.find((entry) => entry.labelKey === "forms:nav.management") ?? null;
     const { container, unmount } = render(
-      createElement(MemoryRouter, { initialEntries: ["/org/formularios"] },
-        createElement(AdminPanel, { panel: formsPanel, open: true, onClose: vi.fn() })),
+      createElement(QueryClientProvider, { client: new QueryClient() }, createElement(MemoryRouter, { initialEntries: ["/org/formularios"] },
+        createElement(AdminPanel, { panel: formsPanel, open: true, onClose: vi.fn() }))),
     );
     const panelNav = screen.getByRole("navigation");
     const formsLink = within(panelNav).getByRole("link", { name: /Formularios|forms:nav\.forms/ });
+    const documentsLink = within(panelNav).getByRole("link", { name: /Documentos recibidos|forms:documents\.title/ });
     const catalogsLink = within(panelNav).getByRole("link", { name: /Catálogos|forms:nav\.catalogs/ });
     const separator = within(panelNav).getByRole("separator");
     expect(formsLink).toHaveAttribute("aria-current", "page");
     expect(catalogsLink).not.toHaveAttribute("aria-current");
-    expect(formsLink.compareDocumentPosition(separator) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(documentsLink.compareDocumentPosition(separator) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(separator.compareDocumentPosition(catalogsLink) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(await axe(container)).toHaveNoViolations();
     unmount();
@@ -79,12 +81,12 @@ describe("navegación de Formularios con el registro real", () => {
     const onlyRecords = compose(businessNavigation, withForms(whatsappOwner, "formrecords.read"));
     expect(panels(onlyRecords)).toEqual([
       ["whatsapp:title", ["/org/whatsapp/chats", "/org/whatsapp/contactos", "/org/whatsapp/difusiones"]],
-      ["forms:nav.management", ["/org/formularios"]],
+      ["forms:nav.management", ["/org/formularios", "/org/formularios/documentos"]],
     ]);
     const onlyExport = compose(businessNavigation, withForms(whatsappOwner, "formrecords.export"));
     expect(panels(onlyExport)).toEqual([
       ["whatsapp:title", ["/org/whatsapp/chats", "/org/whatsapp/contactos", "/org/whatsapp/difusiones"]],
-      ["forms:nav.management", ["/org/formularios"]],
+      ["forms:nav.management", ["/org/formularios", "/org/formularios/documentos"]],
     ]);
     const singlePanel = onlyForms.panels?.find((entry) => entry.labelKey === "forms:nav.management") ?? null;
     const { unmount } = render(

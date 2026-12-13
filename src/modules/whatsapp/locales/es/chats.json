@@ -31,6 +31,14 @@
   },
   "assistantAction": {
     "title": "Por qué respondió esto",
+    "whyProposed": "Por qué lo propuso",
+    "whyAsked": "Por qué preguntó",
+    "document": {
+      "recognized": "Reconoció",
+      "read": "Leyó",
+      "uncertain": "Dudoso",
+      "verified": "Validó"
+    },
     "case": "Caso",
     "reason": "Por qué",
     "used": "Qué usó",
@@ -78,6 +86,7 @@
     "viewAccount": "Ver la cuenta"
   },
   "thread": {
+    "sharedContact": "Contacto compartido",
     "location": {
       "request": "Pedido de ubicación",
       "Waiting": "Esperando la ubicación",
@@ -286,6 +295,10 @@
     "version": "Versión",
     "buttonLabel": "Botón",
     "openButton": "Abrir formulario",
+    "prefill": "Prellenado",
+    "withDocument": "Con el documento",
+    "prefilledFields_one": "{{n}} campo",
+    "prefilledFields_other": "{{n}} campos",
     "read": "Leído",
     "expiredUnanswered": "Venció sin respuesta",
     "responseSubtitle": "Respuesta del formulario",

@@ -19,7 +19,9 @@ import { fieldDraftText, type FieldValue } from "../../lib/catalogValues";
 
 /// Tableros FRM-Catalogos y M-FRM-Catalogos: activo en verde, de baja en gris y «No se puede usar» en rojo, con su motivo
 /// en la (i). La palabra sale de `enums.FormCatalogStatus`, que no es un enum del contrato: lo arma `catalogStatus`.
-const catalogStatusTones: StatusTones<CatalogStatus> = { enum: "FormCatalogStatus", tones: { Active: "success", Inactive: "neutral", Unusable: "danger" } };
+const catalogStatusTones: StatusTones<CatalogStatus> = {
+  enum: "FormCatalogStatus", tones: { Proposed: "pending", Active: "success", Inactive: "neutral", Unusable: "danger" },
+};
 
 export function CatalogStatusText({ catalog }: { catalog: FormCatalogRow }) {
   const format = useFormat();
@@ -33,7 +35,10 @@ export function CatalogStatusText({ catalog }: { catalog: FormCatalogRow }) {
 
 /// El estado en la banda del editor (FRM-Catalogo, .bnd .res): en la compu, el punto y la palabra, «● No se puede usar» en
 /// rojo con su motivo en la (i); en la barra del teléfono (M-FRM-Catalogo), la palabra gris de la línea de abajo, sin punto.
-export function CatalogBandStatus({ catalog, phone }: { catalog: Pick<FormCatalogRow, "isActive" | "usable" | "unusableReason">; phone: boolean }) {
+export function CatalogBandStatus({ catalog, phone }: {
+  catalog: Pick<FormCatalogRow, "isActive" | "usable" | "unusableReason" | "isProposal">;
+  phone: boolean;
+}) {
   const format = useFormat();
   const status = catalogStatus(catalog);
   const text = format.formatEnum("FormCatalogStatus", status);

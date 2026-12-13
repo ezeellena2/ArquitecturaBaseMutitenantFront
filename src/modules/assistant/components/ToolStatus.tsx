@@ -29,6 +29,8 @@ const publishedLabels = new Set([
 
 export function ToolStatus({ turn, pending }: { turn: AssistantTurnState | null; pending: boolean }) {
   const { t } = useTranslation("assistant");
+  const initialStatus = turn?.phase === "consulting" && turn.documentExample ? "status.readingDocument"
+    : turn?.phase === "writing" ? "status.writing" : "status.consulting";
   const tools = turn?.tools ?? [];
   const rows: { key: string; state: "running" | "complete" | "failed"; label: string }[] = [];
   for (let index = 0; index < tools.length; index++) {
@@ -48,6 +50,6 @@ export function ToolStatus({ turn, pending }: { turn: AssistantTurnState | null;
       {row.state === "complete" ? <CheckIcon className="size-3.5 text-[var(--ok)]" /> : row.state === "running" ? <Spinner decorative className="inline-flex shrink-0 [&>span]:size-3 [&>span]:border-[var(--borde2)] [&>span]:border-t-[var(--marca)]" /> : null}
       {row.label}
     </p>)}
-    {pending && rows.length === 0 ? <p role="status">{t(turn?.phase === "writing" ? "status.writing" : "status.consulting")}</p> : null}
+    {pending && rows.length === 0 ? <p role="status">{t(initialStatus)}</p> : null}
   </div>;
 }

@@ -168,6 +168,7 @@ const formQuestionSchema = z.strictObject({
   minSelections: z.number().int().nullable().optional(),
   maxSelections: z.number().int().nullable().optional(),
   catalogId: z.guid().nullable().optional(),
+  catalogName: z.string().nullable().optional(),
   presentation: z.strictObject({ title: z.array(z.string()), description: z.array(z.string()) }).nullable().optional(),
   options: z.array(z.strictObject({ choiceId: z.guid(), label: z.string() })),
   recipientFilters: z.array(z.strictObject({

@@ -87,6 +87,85 @@ describe("Lista de asistentes de WhatsApp", () => {
     await waitFor(() => expect(writes).toEqual([{ version: 7 }, {}]));
   });
 
+  it("no deja confirmar una baja propuesta sobre una versión vieja y lo dice en la franja", async () => {
+    const url = "/api/organization/assistant/proposals/retire-old";
+    const proposal = { id: "retire-old", kind: "action", conversationId: "c-1", action: "assistants.remove", version: 1,
+      state: "new", target: { id: support.id, label: support.name, version: 7 }, baseVersion: 7, values: [] };
+    const writes: unknown[] = [];
+    server.use(http.get(url, () => HttpResponse.json(proposal)),
+      http.get(agents + "/" + support.id, () => HttpResponse.json({ ...support, version: 9 })),
+      http.post(agents + "/" + support.id + "/deactivation", async ({ request }) => {
+        writes.push(await request.json());
+        return HttpResponse.json({ version: 10 });
+      }));
+    mountWhatsApp(me(), assistantsPath + "?proposal=retire-old");
+    const dialog = within(await screen.findByRole("dialog", { name: /Dar de baja.*Delta Soporte/ }));
+    expect(await dialog.findByText("Otra persona cambió esto mientras lo editabas.")).toBeVisible();
+    expect(dialog.getByRole("button", { name: "Dar de baja" })).toBeDisabled();
+    expect(writes).toEqual([]);
+  });
+
+  it("reactiva en un clic con la versión de su ficha", async () => {
+    const retired = { ...support, id: "s-3", name: "Delta Obras", isActive: false };
+    const writes: unknown[] = [];
+    server.use(http.get(agents, () => HttpResponse.json(page([primary, retired]))),
+      http.get(agents + "/" + retired.id, () => HttpResponse.json({ ...retired, version: 4 })),
+      http.post(agents + "/" + retired.id + "/reactivation", async ({ request }) => {
+        writes.push(await request.json());
+        return HttpResponse.json({ version: 5 });
+      }));
+    const { user } = mountWhatsApp(me(), assistantsPath);
+    (await screen.findByRole("button", { name: "Acciones de Delta Obras" })).focus();
+    await user.keyboard("{Enter}");
+    await user.click(await screen.findByRole("menuitem", { name: "Reactivar" }));
+    await waitFor(() => expect(writes).toEqual([{ version: 4 }]));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("no reactiva si otra persona ya lo reactivó: lo avisa como un cambio ajeno y relee la lista", async () => {
+    const retired = { ...support, id: "s-3", name: "Delta Obras", isActive: false };
+    let lists = 0;
+    const writes: unknown[] = [];
+    server.use(http.get(agents, () => { lists++; return HttpResponse.json(page([primary, retired])); }),
+      http.get(agents + "/" + retired.id, () => HttpResponse.json({ ...retired, isActive: true, version: 5 })),
+      http.post(agents + "/" + retired.id + "/reactivation", async ({ request }) => {
+        writes.push(await request.json());
+        return HttpResponse.json({ version: 6 });
+      }));
+    const { user } = mountWhatsApp(me(), assistantsPath);
+    (await screen.findByRole("button", { name: "Acciones de Delta Obras" })).focus();
+    await user.keyboard("{Enter}");
+    const before = lists;
+    await user.click(await screen.findByRole("menuitem", { name: "Reactivar" }));
+    expect(await screen.findByText("Otra persona cambió esto mientras lo editabas.")).toBeVisible();
+    await waitFor(() => expect(lists).toBeGreaterThan(before));
+    expect(writes).toEqual([]);
+  });
+
+  it("ante un 409 al reactivar, avisa con el texto del back y relee la lista", async () => {
+    const retired = { ...support, id: "s-3", name: "Delta Obras", isActive: false };
+    server.use(http.get(agents, () => HttpResponse.json(page([primary, retired]))),
+      http.get(agents + "/" + retired.id, () => HttpResponse.json({ ...retired, version: 4 })),
+      http.post(agents + "/" + retired.id + "/reactivation", () => HttpResponse.json(
+        { code: "General.ConcurrencyConflict", detail: "Otra persona cambió este asistente." }, { status: 409 })));
+    const { user } = mountWhatsApp(me(), assistantsPath);
+    (await screen.findByRole("button", { name: "Acciones de Delta Obras" })).focus();
+    await user.keyboard("{Enter}");
+    await user.click(await screen.findByRole("menuitem", { name: "Reactivar" }));
+    expect(await screen.findByText("Otra persona cambió este asistente.")).toBeVisible();
+  });
+
+  it("el alta dice «Creando…» mientras espera", async () => {
+    server.use(http.post(agents, () => new Promise<never>(() => undefined)));
+    mountWhatsApp(me(), assistantsPath);
+    fireEvent.click(await screen.findByRole("button", { name: "Nuevo asistente" }));
+    const form = within(await screen.findByRole("dialog", { name: "Nuevo asistente" }));
+    fireEvent.change(form.getByRole("textbox", { name: "Nombre" }), { target: { value: "Delta Obras" } });
+    fireEvent.click(form.getByRole("button", { name: "Crear asistente" }));
+    expect(await form.findByText("Creando…")).toBeVisible();
+    expect(form.queryByText("Guardando…")).not.toBeInTheDocument();
+  });
+
   it("en teléfono pide el nombre y deja corregir un nombre repetido sin cerrar el alta", async () => {
     restorePhone = asPhone();
     let writes = 0;

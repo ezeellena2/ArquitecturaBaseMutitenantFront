@@ -11,6 +11,7 @@
     "Date": "Date"
   },
   "FormCatalogStatus": {
+    "Proposed": "Awaiting approval",
     "Active": "Active",
     "Inactive": "Deactivated",
     "Unusable": "Can't be used"

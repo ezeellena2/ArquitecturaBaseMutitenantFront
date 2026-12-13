@@ -92,7 +92,7 @@ export const assistantActionQueryKey = (scope: OrganizationChatsScope, id: strin
   [...chatsScopeQueryRoot(scope), "action", id, actionId] as const;
 
 export function fetchAssistantAction(scope: OrganizationChatsScope, id: string, actionId: string, signal?: AbortSignal): Promise<WhatsAppAssistantAction> {
-  return api.get(`${conversationPath(scope, id)}/actions/${encodeURIComponent(actionId)}`, { signal });
+  return api.get(`${conversationPath(scope, id)}/actions/${encodeURIComponent(actionId)}`, { signal, cache: "no-store" });
 }
 
 export function sendAssistantSuggestion(scope: OrganizationChatsScope, id: string, suggestionId: string, key: string,

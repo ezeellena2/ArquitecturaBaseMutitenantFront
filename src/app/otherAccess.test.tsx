@@ -65,6 +65,31 @@ describe("Otro acceso", () => {
     await waitFor(() => expect(signinSilent).toHaveBeenCalledWith(expect.objectContaining({ extraQueryParams: { access: "business", tenant: "empresa-b" } })));
   });
 
+  it.each(["consumer-with-organizations", "business-admin"] as const)("un link a otra organización para %s usa sólo la organización del enlace", async (access) => {
+    const original = access === "business-admin" ? businessUser : consumerWithOrganizations;
+    const [first] = original.organizations;
+    const target = "af2bbe65-1229-45ad-9fe5-873cef64a706";
+    const catalog = "/org/formularios/catalogos/57c0bb0f-22f8-49c3-8873-b1f1eacd1444";
+    const me = { ...original, organizations: [first, { ...first, id: target, name: "Beta S.R.L." }] };
+    const { router, signinSilent, user } = mount(`${catalog}?tenant=${target}`, access, me);
+
+    expect(await screen.findByRole("heading", { name: "Este link es de Beta S.R.L." })).toBeVisible();
+    expect(screen.queryByRole("button", { name: pickerName("Organización") })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Entrar como empresa" }));
+
+    await waitFor(() => expect(signinSilent).toHaveBeenCalledWith(expect.objectContaining({ extraQueryParams: { access: "business", tenant: target } })));
+    await waitFor(() => expect(where(router)).toBe(catalog));
+  });
+
+  it("no ofrece entrar a la organización del enlace cuando la cuenta no tiene acceso", async () => {
+    const target = "af2bbe65-1229-45ad-9fe5-873cef64a706";
+    const { signinSilent } = mount(`/org/formularios/57c0bb0f-22f8-49c3-8873-b1f1eacd1444?tenant=${target}`, "business-admin", businessUser);
+
+    expect(await screen.findByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Entrar como empresa" })).not.toBeInTheDocument();
+    expect(signinSilent).not.toHaveBeenCalled();
+  });
+
   it("como empresa, un link del perfil personal entra como persona al link", async () => {
     const { router, signinSilent, user } = mount("/asistente", "business-admin", businessUser);
 

@@ -13,7 +13,18 @@ import { AppChromeProvider } from "@/shared/ui/app/AppChrome";
 import { File as FetchFile } from "node:buffer";
 import { AssistantPhonePage } from "./AssistantPhonePage";
 import { changeCulture, configureI18n } from "@/shared/i18n";
+import * as modules from "@/shared/modules/useModules";
 import { referenceDataFixture } from "@/test/mocks/handlers";
+
+vi.mock("../lib/audioRecording", () => ({
+  audioRecordingType: (available: unknown) => available ? "audio/webm" : undefined,
+}));
+vi.mock("../components/AudioRecorder", () => ({
+  AudioRecorder: ({ onStart, onReady }: { onStart: () => void; onReady: (audio: { requestId: string; transcript: string }) => void }) => <>
+    <button type="button" onClick={onStart}>{"Empezar audio de prueba"}</button>
+    <button type="button" onClick={() => onReady({ requestId: "audio-1", transcript: "Para recibir mercadería" })}>{"Terminar audio de prueba"}</button>
+  </>,
+}));
 
 const state: AssistantStateResponse = { configured: true, canConfigure: true, models: [], quickQueries: [{ key: "active_users", labelKey: "unknown" }], dailyLimit: 50,
   dailyResetAtUtc: "2026-10-10T21:00:00Z", dailyResetTimeZoneId: "America/Argentina/Buenos_Aires", remainingMessages: 40, noticeVersion: "v1", noticeAccepted: true, retentionDays: 30, maxAttachmentBytes: 10 * 1024 * 1024, maxAttachments: 5, monthlyBudgetProgress: null, monthlyLimitReached: false, monthlyResetAtUtc: null };
@@ -52,9 +63,75 @@ function failTurn(app: ReturnType<typeof setup>, code: string, start = true) {
   }));
 }
 beforeEach(async () => { await configureI18n(referenceDataFixture().cultures); await changeCulture("es-AR"); Element.prototype.scrollTo = vi.fn(); URL.createObjectURL = vi.fn(() => "blob:private"); URL.revokeObjectURL = vi.fn(); });
-afterEach(() => { resetHttpClient(); vi.unstubAllGlobals(); });
+afterEach(() => { vi.restoreAllMocks(); resetHttpClient(); vi.unstubAllGlobals(); });
 
 describe("interfaz del asistente", () => {
+  it.each([
+    ["Armame un formulario para…", "Form"],
+    ["Armame un catálogo con una planilla…", "Catalog"],
+  ])("envía la intención explícita de la sugerencia %s una sola vez", async (label, kind) => {
+    vi.spyOn(modules, "useModuleAssistantProposal").mockReturnValue({ Content: undefined, allowAuthoring: true });
+    const app = setup();
+    await app.user.click(await screen.findByRole("button", { name: label }));
+    await app.user.click(screen.getByRole("button", { name: "Enviar" }));
+    await waitFor(() => expect(app.requests[0]?.authoringKind).toBe(kind));
+    const input = screen.getByRole("textbox", { name: "Tu consulta" });
+    await waitFor(() => expect(input).toBeEnabled());
+    await app.user.type(input, "¿Cuántos somos?");
+    await app.user.click(screen.getByRole("button", { name: "Enviar" }));
+    await waitFor(() => expect(app.requests).toHaveLength(2));
+    expect(app.requests[1]).not.toHaveProperty("authoringKind");
+  });
+
+  it("borrar el pedido escrito quita la intención explícita", async () => {
+    vi.spyOn(modules, "useModuleAssistantProposal").mockReturnValue({ Content: undefined, allowAuthoring: true });
+    const app = setup();
+    await app.user.click(await screen.findByRole("button", { name: "Armame un formulario para…" }));
+    const input = screen.getByRole("textbox", { name: "Tu consulta" });
+    await app.user.clear(input);
+    await app.user.type(input, "¿Cuántos somos?");
+    await app.user.click(screen.getByRole("button", { name: "Enviar" }));
+    await waitFor(() => expect(app.requests[0]?.text).toBe("¿Cuántos somos?"));
+    expect(app.requests[0]).not.toHaveProperty("authoringKind");
+  });
+
+  it("el dictado iniciado desde la sugerencia conserva su intención con el identificador de audio", async () => {
+    vi.spyOn(modules, "useModuleAssistantProposal").mockReturnValue({ Content: undefined, allowAuthoring: true });
+    const app = setup({ ...state, audioRecording: { mediaTypes: ["audio/webm"], maxBytes: 1024 } }, true);
+    const playback = vi.fn();
+    server.use(http.get("/api/organization/assistant/audio/audio-1/file", () => {
+      playback();
+      return playback.mock.calls.length === 1
+        ? HttpResponse.json({ status: 503 }, { status: 503 })
+        : new HttpResponse("audio", { headers: { "Content-Type": "audio/webm" } });
+    }));
+    await app.user.click(await screen.findByRole("button", { name: "Armame un formulario para…" }));
+    await app.user.click(screen.getByRole("button", { name: "Empezar audio de prueba" }));
+    await app.user.clear(screen.getByRole("textbox", { name: "Tu consulta" }));
+    await app.user.click(screen.getByRole("button", { name: "Terminar audio de prueba" }));
+    const play = await screen.findByRole("button", { name: "Reproducir audio" });
+    expect(play).toHaveFocus();
+    await app.user.click(play);
+    await screen.findByRole("alert");
+    await app.user.click(play);
+    await waitFor(() => expect(URL.createObjectURL).toHaveBeenCalledTimes(1));
+    expect(screen.getByLabelText("Reproducir audio")).toHaveFocus();
+    expect(playback).toHaveBeenCalledTimes(2);
+    expect(app.requests).toHaveLength(0);
+    await app.user.click(screen.getByRole("button", { name: "Enviar" }));
+    await waitFor(() => expect(app.requests[0]).toMatchObject({ text: "", audioRequestId: "audio-1", authoringKind: "Form" }));
+  });
+  it("explica cómo convertir un Excel .xls y no inicia un turno ni guarda el archivo", async () => {
+    const app = setup();
+    const input = await screen.findByLabelText("Adjuntar imágenes o PDF", { selector: "input" });
+    const legacy = new File(["datos"], "resumen.xls", { type: "application/vnd.ms-excel" });
+    await userEvent.setup({ applyAccept: false }).upload(input, legacy);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Guardá la planilla como .xlsx o .csv");
+    expect(screen.queryByRole("button", { name: "Quitar resumen.xls" })).not.toBeInTheDocument();
+    expect(app.created()).toBe(0);
+    expect(app.requests).toHaveLength(0);
+  });
+
   it("State fallido usa la pantalla común, sin detalle privado, y reintenta por UI", async () => {
     const app = setup();
     await screen.findByRole("textbox", { name: "Tu consulta" });

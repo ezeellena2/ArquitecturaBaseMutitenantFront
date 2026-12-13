@@ -1,6 +1,6 @@
 import type { TFunction } from "i18next";
 import type { ComponentType, ReactNode } from "react";
-import type { MeResponse, NotificationItem, PendingItem, PlatformFeatureResponse, PlatformTenantDetailResponse } from "@/shared/api/types";
+import type { ApiSchemas, MeResponse, NotificationItem, PendingItem, PlatformFeatureResponse, PlatformTenantDetailResponse } from "@/shared/api/types";
 import type { AssistantActionAdapter } from "@/shared/assistant-actions";
 import type { RowAction } from "@/shared/ui/RowActions";
 import type { IconComponent } from "@/shared/ui/icons";
@@ -18,6 +18,10 @@ export interface ModuleContentProps {
   /** Devuelve al núcleo si el módulo dejó de estar disponible durante la sesión. */
   onUnavailable?: () => void;
   children?: ReactNode;
+}
+
+export interface ModuleAssistantProposalProps {
+  readonly proposal: ApiSchemas["AssistantMessageProposalResponse"];
 }
 /**
  * Un contador del menú (los chats sin tomar): el módulo lo lee y le pasa la cantidad a quien lo dibuja. Sin nada que
@@ -197,6 +201,8 @@ export interface ModuleRegistration {
   platformOrganizationTabs?: readonly ModulePlatformOrganizationTab[];
   /** Los adaptadores de las acciones del asistente que se confirman en sus pantallas (ADR 0068): los lee `app/assistantActionComposition.ts`. */
   assistantActions?: readonly AssistantActionAdapter[];
+  /** Tarjeta de propuesta de autoría y guarda de los adjuntos que la pueden originar. */
+  assistantProposal?: { readonly canAuthor: (me: MeResponse) => boolean; readonly Content: ComponentType<ModuleAssistantProposalProps> };
 }
 
 /**
