@@ -1,0 +1,48 @@
+# Reglas de gitleaks para este repo (KAN-684). Parte de las reglas que trae la herramienta.
+# Una excepción nueva va acotada por regla, ruta y valor exacto, con su motivo. Nunca una carpeta entera ni una
+# excepción sin regla. Un secreto real no se exceptúa: se rota.
+title = "ArquitecturaBaseMultitenantFront"
+
+# Las rutas aceptan "b/" adelante: con --diff-merges=remerge, gitleaks informa así las de un merge.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Claves de integración y de IA inventadas para mostrar la pantalla en tests y galerías"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = [
+  '''^(?:b/)?scripts/capturas/etapa-mcp\.json$''',
+  '''^(?:b/)?scripts/galeria-etapa-mcp\.mjs$''',
+  '''^(?:b/)?src/modules/integrations/(Organization|Platform)Integrations\.test\.tsx$''',
+  '''^(?:b/)?src/test/etapa8bVisualFixtures\.ts$''',
+  '''^(?:b/)?src/test/etapa7VisualApp\.tsx$''',
+]
+regexes = [
+  '''^abmi_7Kq2xR9m_Zr4V1tXw8bN3pLq6sYc0dFh2jKm5nPq7rSt9uVwe41b$''',
+  '''^abmi_8cZR6fEs_secret_visible_una_vez$''',
+  '''^abmi_secret_f2$''',
+  '''^e8b-fictitious-write-only-key$''',
+  '''^visual-etapa7-personal$''',
+]
+
+[[allowlists]]
+description = "Secreto TOTP de ejemplo (1234567890 en base32) e identificadores de los guiones E2E"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = [
+  '''^(?:b/)?scripts/platform-factor-real\.test\.mjs$''',
+  '''^(?:b/)?scripts/e2e-completo-(contrato-complemento|cuota-whatsapp)\.test\.mjs$''',
+]
+regexes = [
+  '''^GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ$''',
+  '''^60c031f6-c011-43d7-abd3-65a84daebded$''',
+  '''^18349a2b-e7ed-48ee-8d62-7434b5ad2f8f$''',
+]
+
+[[allowlists]]
+description = "Huella SHA-256 del contrato anotada en el informe de la galería de la E8"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^(?:b/)?docs/design/capturas/etapa-8/informe\.md$''']
+regexes = ['''^9BB3828BCB0EBE4E3217B8B70E3E153BD618E857CBB4223234C5C70967FC4078$''']
