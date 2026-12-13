@@ -294,14 +294,23 @@ export async function runDocumentosJourney(ctx) {
       await notice.or(composer).first().waitFor();
       if (await notice.isVisible()) await notice.click();
       await composer.waitFor();
-      const upload = page.waitForResponse((reply) => reply.request().method() === "POST"
-        && /\/assistant\/conversations\/[^/]+\/attachments$/u.test(new URL(reply.url()).pathname));
-      void upload.catch(() => {});
-      const chooser = page.waitForEvent("filechooser");
-      await button(page, "Adjuntar un archivo").click();
-      await (await chooser).setFiles(recorridoCatalogUpload);
-      assert.equal((await upload).status(), 201, "El XLSX llegó al almacenamiento real de la conversación.");
-      await askAssistant(page, catalogPrompt, "Preparé el catálogo a partir de la planilla.");
+      await page.getByLabel("Adjuntar un archivo", { exact: true }).and(page.locator('input[type="file"]'))
+        .setInputFiles(recorridoCatalogUpload);
+      await button(page, `Quitar ${recorridoCatalogUpload.name}`).waitFor();
+      const send = Promise.all([
+        page.waitForResponse((reply) => reply.request().method() === "POST"
+          && /\/assistant\/conversations\/[^/]+\/attachments$/u.test(new URL(reply.url()).pathname)),
+        askAssistant(page, catalogPrompt, "Preparé el catálogo a partir de la planilla."),
+      ]);
+      const rejected = page.waitForResponse((reply) => reply.request().method() === "POST"
+        && new URL(reply.url()).pathname.includes("/assistant/") && reply.status() >= 400).then(async (reply) => {
+        const path = new URL(reply.url()).pathname;
+        const body = await reply.json().catch(() => null);
+        const code = typeof body?.code === "string" && /^[A-Za-z0-9.]+$/u.test(body.code) ? body.code : "";
+        throw new Error(`La autoría desde Excel recibió HTTP ${reply.status()} en ${path} ${code}.`);
+      });
+      const [upload] = await Promise.race([send, rejected]);
+      assert.equal(upload.status(), 201, "El XLSX llegó al almacenamiento real de la conversación.");
       await page.getByText(catalogName, { exact: true }).filter({ visible: true }).first().waitFor();
       await button(page, "Ver cómo queda").click();
       const sample = visible(page, "dialog", `Cómo queda · ${catalogName}`);
