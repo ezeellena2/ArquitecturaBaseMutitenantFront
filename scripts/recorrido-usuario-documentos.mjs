@@ -135,8 +135,12 @@ async function inspectDocument(page, name) {
     const route = new URL(response.url()).pathname;
     return response.request().method() === "GET" && route.startsWith(documents + "/")
       && /^[0-9a-f-]{36}$/iu.test(route.slice(documents.length + 1));
-  }, () => button(page, name).click(), { status: 200 });
+  }, () => documentButton(page, name).click(), { status: 200 });
   return detail.json();
+}
+
+function documentButton(page, name) {
+  return page.getByRole("button").filter({ has: page.getByText(name, { exact: true }), visible: true }).first();
 }
 
 async function setupReceiptForm(page, base, phone, width) {
@@ -213,7 +217,7 @@ export async function runDocumentosJourney(ctx) {
       await readWhen(page, `${chatsApiOf()}?${query}`, ({ conversations }) => conversations.items.some((row) =>
         row.channel.id === numberId && row.displayNumber === number && row.attentionMode === "Assistant"),
       { signal, label: "El comprobante no abrió el chat de Clientes en modo Asistente para el número del escenario." });
-      await button(page, receiptFile).waitFor({ timeout: 45_000 });
+      await documentButton(page, receiptFile).waitFor({ timeout: 45_000 });
       const flow = await waitFor(async () => readSourceOfFlow(await cursor("orgDeliver")), signal, "El comprobante no generó el Flow r14.");
 
       const before = await inspectDocument(page, receiptFile);
@@ -250,7 +254,7 @@ export async function runDocumentosJourney(ctx) {
       const { cursor } = await customer(1);
       await inbound(cursor, "orgInbound", { text: "Hola, te comparto un documento." });
       await inbound(cursor, "orgInboundUnknownDocument");
-      await button(page, unknownFile).waitFor({ timeout: 45_000 });
+      await documentButton(page, unknownFile).waitFor({ timeout: 45_000 });
       await page.getByText("Sin clasificar", { exact: true }).filter({ visible: true }).first().waitFor({ timeout: 45_000 });
       const detail = await inspectDocument(page, unknownFile);
       assert.equal(detail.document.state, "Unclassified");
