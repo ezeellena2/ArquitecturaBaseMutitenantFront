@@ -5,6 +5,7 @@ export interface AssistantTurnState {
   conversationId: string;
   request: SendAssistantMessageRequest;
   phase: "sending" | "consulting" | "writing" | "reconciling" | "Complete" | "Stopped" | "Failed";
+  documentExample?: boolean;
   start?: AssistantStartEventResponse;
   text: string;
   sequence: number;
@@ -14,8 +15,8 @@ export interface AssistantTurnState {
   error?: AssistantErrorEventResponse;
 }
 
-export function beginAssistantTurn(conversationId: string, request: SendAssistantMessageRequest): AssistantTurnState {
-  return { conversationId, request, phase: "sending", text: "", sequence: -1, tools: [] };
+export function beginAssistantTurn(conversationId: string, request: SendAssistantMessageRequest, documentExample = false): AssistantTurnState {
+  return { conversationId, request, ...(documentExample && { documentExample }), phase: "sending", text: "", sequence: -1, tools: [] };
 }
 
 export function isAssistantTurnPending(turn: AssistantTurnState | null | undefined): boolean {

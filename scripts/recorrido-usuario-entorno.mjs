@@ -100,7 +100,7 @@ export function createPrivateCommand(readyFile, { wait = (file) => waitFile(file
 // con las respuestas por pregunta (su id o `field_<id>`), como lo manda WhatsApp.
 const organizationOrders = {
   orgNumber: ["tenantId", "reuseScenario"], orgInbound: ["text", "reply"], orgProcess: [], orgOutbound: [], orgDeliver: [],
-  orgFormReply: ["answers", "flowIndex", "files"], orgInboundPhoto: [], orgInboundAudio: [], orgLostFormReply: [],
+  orgFormReply: ["answers", "flowIndex", "files"], orgInboundPhoto: [], orgInboundAudio: [], orgInboundReceipt: [], orgInboundUnknownDocument: [], orgLostFormReply: [],
 };
 const botButtons = ["bot.link", "bot.promotions.yes", "bot.promotions.no", "bot.unsubscribe"];
 

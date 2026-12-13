@@ -273,7 +273,7 @@ export function recordConversationHref(
  * una sola frase con el momento en el formato del front.
  */
 export function recordAnsweredLine(
-  detail: Pick<FormRecordDetailResponse, "respondent" | "channel" | "submittedAtUtc" | "enteredBy">,
+  detail: Pick<FormRecordDetailResponse, "respondent" | "channel" | "submittedAtUtc" | "enteredBy" | "sourceDocument">,
   t: TFunction,
   format: Pick<FormatState, "formatDateTime">,
 ): string {
@@ -283,7 +283,7 @@ export function recordAnsweredLine(
       at: format.formatDateTime(detail.enteredBy?.atUtc ?? detail.submittedAtUtc),
     });
   }
-  return t("forms:recordDetail.answeredBy", {
+  return t(detail.sourceDocument?.autoLoadedAtUtc ? "forms:recordDetail.sentByRespondent" : "forms:recordDetail.answeredBy", {
     person: formatRespondentName(detail.respondent, t),
     channel: formatChannel(detail.channel, t),
     at: format.formatDateTime(detail.submittedAtUtc),
@@ -292,7 +292,7 @@ export function recordAnsweredLine(
 
 /** Un renglón de la actividad (267): qué pasó, cuándo, quién y por qué canal. */
 export interface RecordActivityEvent {
-  readonly key: "sent" | "answered" | "locationRequested" | "locationReceived" | "locationSkipped";
+  readonly key: "sent" | "answered" | "locationRequested" | "locationReceived" | "locationSkipped" | "passedFromDocument" | "automaticallyLoaded";
   readonly what: string;
   readonly atUtc: string;
   readonly who: ReactNode;
@@ -304,7 +304,7 @@ export type RecordActivityDetail = Pick<FormRecordDetailResponse,
   "submittedAtUtc" | "channel" | "respondent" | "sentBy" | "enteredBy" |
   "locationRequested" | "locationReceived" | "locationSkipped"> & Partial<Pick<FormRecordDetailResponse,
     "id" | "displayNumber" | "formName" | "state" | "rejection" | "correctedBy" | "previousRevisionId" | "previousApproval" |
-    "previousHasPdf" | "correctionReason" | "voided" | "hasPdf">>;
+    "previousHasPdf" | "correctionReason" | "voided" | "hasPdf" | "sourceDocument">>;
 
 /**
  * Los renglones del momento «Al recibirla» (267), los mismos en recuadros y en la tabla de ocho columnas: la mandó, si salió
@@ -334,7 +334,21 @@ export function recordActivityEvents(
         who: requested ? null : respondent,
         detail: requested && detail.formName ? t("forms:recordDetail.activity.locationMessage", { name: detail.formName }) : undefined }];
     }),
-    {
+    ...(detail.sourceDocument?.autoLoadedAtUtc ? [{
+      key: "automaticallyLoaded" as const,
+      what: t("forms:recordDetail.activity.automaticallyLoaded"),
+      atUtc: detail.sourceDocument.autoLoadedAtUtc,
+      who: null,
+      channel,
+      detail: detail.sourceDocument.fileName,
+    }] : detail.sourceDocument?.reviewedBy ? [{
+      key: "passedFromDocument" as const,
+      what: t("forms:recordDetail.activity.passedFromDocument"),
+      atUtc: detail.enteredBy?.atUtc ?? detail.submittedAtUtc,
+      who: detail.sourceDocument.reviewedBy,
+      channel,
+      detail: detail.sourceDocument.fileName,
+    }] : [{
       key: "answered" as const,
       what: t(detail.channel === "web" ? "forms:recordDetail.activity.entered" : "forms:recordDetail.activity.answered"),
       atUtc: detail.channel === "web" ? detail.enteredBy?.atUtc ?? detail.submittedAtUtc : detail.submittedAtUtc,
@@ -342,6 +356,6 @@ export function recordActivityEvents(
         ? formatRespondentCell({ kind: detail.respondent.kind, name: detail.enteredBy.name ?? null }, t)
         : respondent,
       channel,
-    },
+    }]),
   ];
 }

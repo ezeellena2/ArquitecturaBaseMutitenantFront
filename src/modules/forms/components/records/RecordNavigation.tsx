@@ -39,19 +39,21 @@ export function RecordIconLink({ to, label, icon: Icon, state }: {
  * `keyboardHint` suma el atajo al tooltip («Anterior (↑)»), solo donde el teclado también recorre. `touch`, en el
  * teléfono, las agranda a 40 para tocarlas (M-FRM-Respuesta, .tr-nav .ap-ib).
  */
-export function RecordNavButtons({ previousId, nextId, onSelect, keyboardHint = false, touch = false }: {
+export function RecordNavButtons({ previousId, nextId, onSelect, keyboardHint = false, touch = false, subject = "record" }: {
   readonly previousId: string | null;
   readonly nextId: string | null;
   readonly onSelect: (recordId: string) => void;
   readonly keyboardHint?: boolean;
   readonly touch?: boolean;
+  readonly subject?: "record" | "document";
 }) {
   const { t } = useTranslation("forms");
+  const text = subject === "document" ? "documents" : "recordDetail";
   const arrows = [
-    { key: "previous", target: previousId, Icon: ArrowPreviousIcon, label: t("forms:recordDetail.previous"),
-      tooltip: t(keyboardHint ? "forms:recordDetail.previousTooltip" : "forms:recordDetail.previous") },
-    { key: "next", target: nextId, Icon: ArrowNextIcon, label: t("forms:recordDetail.next"),
-      tooltip: t(keyboardHint ? "forms:recordDetail.nextTooltip" : "forms:recordDetail.next") },
+    { key: "previous", target: previousId, Icon: ArrowPreviousIcon, label: t(`forms:${text}.previous`),
+      tooltip: t(`forms:${text}.${keyboardHint ? "previousTooltip" : "previous"}`) },
+    { key: "next", target: nextId, Icon: ArrowNextIcon, label: t(`forms:${text}.next`),
+      tooltip: t(`forms:${text}.${keyboardHint ? "nextTooltip" : "next"}`) },
   ];
 
   return (

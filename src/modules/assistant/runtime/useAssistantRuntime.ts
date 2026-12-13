@@ -51,6 +51,7 @@ interface SendOperation {
   scope: AssistantScope;
   conversationId: string;
   request: SendAssistantMessageRequest;
+  documentExample: boolean;
   lifetime: AssistantLifetime;
   idempotencyKey?: string;
   admitted?: boolean;
@@ -397,7 +398,7 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
     readerRef.current = { controller, operation };
     const previous = client.getQueryData<AssistantTurnState>(turnKey);
     setRuntimeData(client, turnKey, previous?.request === operation.request && previous.start
-      ? { ...previous, phase: "reconciling" } : beginAssistantTurn(operation.conversationId, operation.request));
+      ? { ...previous, phase: "reconciling" } : beginAssistantTurn(operation.conversationId, operation.request, operation.documentExample));
     let admitted = false;
     try {
       const response = await sendAssistantMessageResponse(operation.scope, operation.conversationId, operation.request, operation.idempotencyKey, controller.signal);
@@ -466,10 +467,10 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
     && state.data.remainingMessages !== 0 && state.data.monthlyBudgetProgress?.status !== "LimitReached" && !state.data.monthlyLimitReached
     && !pendingMutations && !isAssistantTurnPending(turn) && !durablePending && !blockedCode;
 
-  const send = (request: SendAssistantMessageRequest, onAdmitted?: () => void) => {
+  const send = (request: SendAssistantMessageRequest, onAdmitted?: () => void, documentExample = false) => {
     if (!lifetime.getSnapshot() || !canSend || !conversationId || flightRef.current?.lifetime === lifetime) return Promise.reject(ApiError.client(409, "Assistant.Runtime.SendDisabled"));
     const operation: SendOperation = {
-      operationId: globalThis.crypto.randomUUID(), scope: identity, conversationId, lifetime,
+      operationId: globalThis.crypto.randomUUID(), scope: identity, conversationId, lifetime, documentExample,
       request: { ...request, attachmentIds: request.attachmentIds ? [...request.attachmentIds] : request.attachmentIds },
     };
     lastOperation.current = operation;
@@ -503,12 +504,12 @@ export function useAssistantRuntime({ scope, conversationId, enabled, ui }: Assi
     }
     return Promise.reject(ApiError.client(409, "Assistant.Turn.NotGenerating"));
   };
-  const retryFailed = (request: SendAssistantMessageRequest) => {
+  const retryFailed = (request: SendAssistantMessageRequest, documentExample = false) => {
     const durableFailed = durableMessages.findLast((message) => message.role === "assistant")?.status === "Failed";
     if ((turn && turn.phase !== "Failed") || (!turn?.error && !durableFailed)) {
       return Promise.reject(ApiError.client(409, "Assistant.Runtime.NoFailedRetry"));
     }
-    return send(request);
+    return send(request, undefined, documentExample);
   };
   const refreshState = async () => {
     lifetime.assertActive();

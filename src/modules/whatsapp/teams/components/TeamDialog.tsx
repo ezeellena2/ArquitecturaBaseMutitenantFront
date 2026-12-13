@@ -35,6 +35,7 @@ import { noNotice, noticeFieldValue, noticeMinutes, noticeMinutesFrom } from "..
 const inboxes = ["Customers", "Internal"] as const;
 const nameMaxLength = validationConstraints.CreateWhatsAppTeamHttpRequest.name.maxLength;
 const maxMembers = validationConstraints.CreateWhatsAppTeamHttpRequest.memberIds.maxItems;
+const assistantUnavailable = "WhatsApp.Team.AssistantUnavailable";
 
 /// La edición del equipo requiere integrantes. La asignación sola también funciona sobre un equipo que ya está vacío.
 function teamFormSchema(t: TFunction, scope: TeamScope, team?: WhatsAppTeamDetailResponse) {
@@ -165,6 +166,10 @@ function TeamFormBody({ scope, team, assistantTenantId, proposed, onClose }: {
         void queryClient.invalidateQueries({ queryKey: whatsAppAgentQueryRoot });
         return result.version;
       }
+    },
+    // El asistente elegido se dio de baja mientras tanto: el selector vuelve a leerlo para mostrarlo apagado.
+    onError: (error) => {
+      if (error instanceof ApiError && error.code === assistantUnavailable) void queryClient.invalidateQueries({ queryKey: whatsAppAgentQueryRoot });
     },
   });
   const organization = scope === "organization";

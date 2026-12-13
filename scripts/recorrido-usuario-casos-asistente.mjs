@@ -6,7 +6,7 @@ import { assistantApi } from "./assistant-real-ui.mjs";
 import { cargarWebApi } from "./recorrido-usuario-cargar-web.mjs";
 import { chatLog, chatsApiOf, createForm, draftForm, formsApi, openChat, publishForm, saveForm, signOutOwnerFromHome } from "./recorrido-usuario-formularios.mjs";
 import { act, apiResponse, enableModule, formsModuleName, pick, sessionOf } from "./recorrido-usuario-forms.mjs";
-import { safeDiagnostic } from "./recorrido-usuario.mjs";
+import { safeDiagnostic } from "./recorrido-diagnostico.mjs";
 
 const agentsPath = "/api/organization/whatsapp/assistant/agents";
 const legacyTarget = Object.freeze({ route: "/org/whatsapp/asistente", path: "/api/organization/whatsapp/assistant/agent" });

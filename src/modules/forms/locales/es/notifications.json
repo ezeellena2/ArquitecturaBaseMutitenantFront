@@ -1,5 +1,11 @@
 {
   "forms": {
+    "documentsToReview_one": "{{count}} documento por revisar",
+    "documentsToReview_other": "{{count}} documentos por revisar",
+    "documentsToReviewGeneric": "Hay documentos por revisar",
+    "documentsSuggestion_one": "Llegó un documento parecido",
+    "documentsSuggestion_other": "Llegaron {{count}} documentos parecidos",
+    "documentsSuggestionGeneric": "Llegaron documentos parecidos",
     "publicationFailed": "WhatsApp rechazó la versión {{version}} de {{name}}",
     "publicationFailedUnnamed": "WhatsApp rechazó la versión {{version}} de un formulario",
     "publicationFailedNoVersion": "WhatsApp rechazó la publicación de {{name}}",

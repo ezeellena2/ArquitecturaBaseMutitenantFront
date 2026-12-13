@@ -89,6 +89,14 @@
     "textInput": "Text",
     "audioInput": "Audio",
     "documentInput": "Document",
+    "authoring": {
+      "title": "Build forms and catalogs",
+      "help": "This runs before the cases. A linked account with permission to design forms or manage catalogs can review a proposal and create it with a button.",
+      "when": "Asks to build a form or catalog",
+      "audience": "Linked accounts with permission",
+      "input": "Text or audio",
+      "action": "Propose and create it with a button"
+    },
     "action": "Action",
     "active": "Active",
     "actions": "Actions",

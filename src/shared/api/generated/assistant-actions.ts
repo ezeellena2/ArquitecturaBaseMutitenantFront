@@ -275,13 +275,13 @@ export const assistantActions: readonly AssistantActionContract[] = [
         "name": "customersAllowedActions",
         "type": "choices",
         "required": false,
-        "maxItems": 6
+        "maxItems": 7
       },
       {
         "name": "internalAllowedActions",
         "type": "choices",
         "required": false,
-        "maxItems": 6
+        "maxItems": 7
       }
     ]
   },
@@ -304,7 +304,7 @@ export const assistantActions: readonly AssistantActionContract[] = [
         "name": "name",
         "type": "text",
         "required": true,
-        "maxLength": 60
+        "maxLength": 120
       }
     ]
   },
@@ -344,6 +344,63 @@ export const assistantActions: readonly AssistantActionContract[] = [
       "readRoute": "GET api/organization/forms/catalogs/{id}"
     },
     "fieldsFromTarget": true,
+    "fields": []
+  },
+  {
+    "id": "formcatalogs.discard",
+    "version": 1,
+    "kind": "remove",
+    "requirement": {
+      "kind": "organization",
+      "permission": "formcatalogs.manage"
+    },
+    "module": "forms",
+    "saveRoute": "DELETE api/organization/forms/catalogs/{id}",
+    "confirmation": "removeConfirmation",
+    "screen": "catalogEditor",
+    "effect": "none",
+    "target": {
+      "readRoute": "GET api/organization/forms/catalogs/{id}"
+    },
+    "fieldsFromTarget": false,
+    "fields": []
+  },
+  {
+    "id": "formdocuments.discard",
+    "version": 1,
+    "kind": "other",
+    "requirement": {
+      "kind": "organization",
+      "permission": "formrecords.read"
+    },
+    "module": "forms",
+    "saveRoute": "POST api/organization/forms/documents/{id}/discard",
+    "confirmation": "removeConfirmation",
+    "screen": "formDocuments",
+    "effect": "none",
+    "target": {
+      "readRoute": "GET api/organization/forms/documents/{id}"
+    },
+    "fieldsFromTarget": false,
+    "fields": []
+  },
+  {
+    "id": "formdocuments.record",
+    "version": 1,
+    "kind": "other",
+    "requirement": {
+      "kind": "organization",
+      "permission": "formrecords.read"
+    },
+    "module": "forms",
+    "saveRoute": "POST api/organization/forms/documents/{id}/record",
+    "confirmation": "page",
+    "screen": "formDocuments",
+    "effect": "sendsMessage",
+    "target": {
+      "readRoute": "GET api/organization/forms/documents/{id}"
+    },
+    "fieldsFromTarget": false,
     "fields": []
   },
   {
@@ -540,6 +597,75 @@ export const assistantActions: readonly AssistantActionContract[] = [
         "required": true,
         "minimum": 1,
         "maximum": 25
+      }
+    ]
+  },
+  {
+    "id": "forms.settings.edit",
+    "version": 2,
+    "kind": "edit",
+    "requirement": {
+      "kind": "organization",
+      "permission": "forms.manage"
+    },
+    "module": "forms",
+    "saveRoute": "PUT api/organization/forms/settings",
+    "confirmation": "page",
+    "screen": "formSettings",
+    "effect": "none",
+    "target": {
+      "readRoute": "GET api/organization/forms/settings"
+    },
+    "fieldsFromTarget": false,
+    "fields": [
+      {
+        "name": "maxFileMiB",
+        "type": "integer",
+        "required": true,
+        "minimum": 1,
+        "maximum": 25
+      },
+      {
+        "name": "loadsPerSpreadsheet",
+        "type": "integer",
+        "required": false,
+        "minimum": 1,
+        "maximum": 10
+      },
+      {
+        "name": "pdfPages",
+        "type": "integer",
+        "required": false,
+        "minimum": 1,
+        "maximum": 10
+      },
+      {
+        "name": "rereadsPerPersonPerDay",
+        "type": "integer",
+        "required": false,
+        "minimum": 1,
+        "maximum": 100
+      },
+      {
+        "name": "similarDocumentsToSuggest",
+        "type": "integer",
+        "required": false,
+        "minimum": 2,
+        "maximum": 20
+      },
+      {
+        "name": "proposedExpiryDays",
+        "type": "integer",
+        "required": false,
+        "minimum": 1,
+        "maximum": 3650
+      },
+      {
+        "name": "discardedRetentionDays",
+        "type": "integer",
+        "required": false,
+        "minimum": 1,
+        "maximum": 3650
       }
     ]
   },
@@ -858,6 +984,9 @@ export const assistantActionKeys = [
   "assistants.create@1",
   "assistants.remove@1",
   "catalogoptions.edit@1",
+  "formcatalogs.discard@1",
+  "formdocuments.discard@1",
+  "formdocuments.record@1",
   "formpersondata.create@1",
   "formpersondata.edit@1",
   "formpersondata.values.edit@1",
@@ -865,6 +994,7 @@ export const assistantActionKeys = [
   "forms.deactivate@1",
   "forms.remove@1",
   "forms.settings.edit@1",
+  "forms.settings.edit@2",
   "missingforms.dismiss@1",
   "roles.create@1",
   "roles.edit@1",

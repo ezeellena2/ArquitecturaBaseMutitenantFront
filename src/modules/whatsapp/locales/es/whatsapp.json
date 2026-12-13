@@ -61,6 +61,7 @@
     "title": "Asistentes",
     "create": "Nuevo asistente",
     "createSubmit": "Crear asistente",
+    "creating": "Creando…",
     "createHelp": "Empieza con la configuración del asistente principal.",
     "name": "Asistente",
     "nameField": "Nombre",

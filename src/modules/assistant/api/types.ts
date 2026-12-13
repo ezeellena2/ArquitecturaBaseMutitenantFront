@@ -87,6 +87,7 @@ export type AssistantModelPricePageResponse = ApiSchemas["PagedResultOfAssistant
 export type AssistantUsageRowPageResponse = ApiSchemas["PagedResultOfAssistantUsageRowResponse"];
 export type PlatformAssistantSettingsResponse = ApiSchemas["PlatformAssistantSettingsResponse"];
 export type SendAssistantMessageRequest = ApiSchemas["SendAssistantMessageHttpRequest"];
+export type AssistantAuthoringKind = NonNullable<SendAssistantMessageRequest["authoringKind"]>;
 export type StopAssistantTurnRequest = ApiSchemas["StopAssistantTurnHttpRequest"];
 export type UpdateAssistantConversationRequest = ApiSchemas["UpdateAssistantConversationHttpRequest"];
 export type UpdateAssistantModelRequest = ApiSchemas["UpdateAssistantModelHttpRequest"];

@@ -9,12 +9,14 @@ interface Props {
   readonly blob: Blob;
   readonly title: string;
   readonly unavailable: string;
+  readonly zoom?: number;
+  readonly rotation?: number;
 }
 
 type OpenDocument = { blob: Blob; document: PDFDocumentProxy | null };
 
 /** Muestra bytes ya autorizados por quien lo llama y conserva una sola página dibujada. */
-export function PdfViewer({ blob, title, unavailable }: Props) {
+export function PdfViewer({ blob, title, unavailable, zoom = 1, rotation = 0 }: Props) {
   const { t } = useTranslation();
   const [opened, setOpened] = useState<OpenDocument | null>(null);
 
@@ -38,12 +40,12 @@ export function PdfViewer({ blob, title, unavailable }: Props) {
   const current = opened?.blob === blob ? opened : null;
   return <section aria-label={title} className="flex h-[min(70vh,54rem)] min-h-80 w-full flex-col rounded-md border border-[var(--borde)] bg-[var(--s2)]">
     {!current ? <p role="status" className="p-3">{t("states.loading")}</p>
-      : current.document ? <PdfPages document={current.document} unavailable={unavailable} />
+      : current.document ? <PdfPages document={current.document} unavailable={unavailable} zoom={zoom} rotation={rotation} />
         : <p role="status" className="p-3">{unavailable}</p>}
   </section>;
 }
 
-function PdfPages({ document, unavailable }: { readonly document: PDFDocumentProxy; readonly unavailable: string }) {
+function PdfPages({ document, unavailable, zoom, rotation }: { readonly document: PDFDocumentProxy; readonly unavailable: string; readonly zoom: number; readonly rotation: number }) {
   const { t } = useTranslation();
   const { formatInteger } = useFormat();
   const [page, setPage] = useState(1);
@@ -59,15 +61,17 @@ function PdfPages({ document, unavailable }: { readonly document: PDFDocumentPro
         <ChevronRightIcon />
       </IconButton>
     </nav>}
-    <PdfCanvas key={page} document={document} page={page} label={label} unavailable={unavailable} />
+    <PdfCanvas key={page} document={document} page={page} label={label} unavailable={unavailable} zoom={zoom} rotation={rotation} />
   </>;
 }
 
-function PdfCanvas({ document, page, label, unavailable }: {
+function PdfCanvas({ document, page, label, unavailable, zoom, rotation }: {
   readonly document: PDFDocumentProxy;
   readonly page: number;
   readonly label: string;
   readonly unavailable: string;
+  readonly zoom: number;
+  readonly rotation: number;
 }) {
   const { t } = useTranslation();
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -101,7 +105,7 @@ function PdfCanvas({ document, page, label, unavailable }: {
 
   return <div className="min-h-0 flex-1 overflow-auto p-3">
     {!ready && <p role="status">{result === "failed" ? unavailable : t("states.loading")}</p>}
-    <canvas ref={canvas} role="img" aria-label={label} hidden={!ready} className="mx-auto h-auto max-w-full bg-[var(--superficie)]" />
+    <canvas style={{ zoom, rotate: rotation + "deg" }} ref={canvas} role="img" aria-label={label} hidden={!ready} className="mx-auto h-auto max-w-full bg-[var(--superficie)]" />
     {ready && result.text && <p className="sr-only">{result.text}</p>}
   </div>;
 }

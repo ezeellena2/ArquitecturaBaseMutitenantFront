@@ -9,7 +9,7 @@ export interface CorrectionDraft extends EntryDraft {
   readonly reason: string;
 }
 
-function correctionValue(value: FormRecordValueResponse | null | undefined, question: Pick<FormEntryQuestion, "type">,
+export function entryValueFromRecord(value: FormRecordValueResponse | null | undefined, question: Pick<FormEntryQuestion, "type">,
   previous: FormRecordVersionQuestionResponse | undefined, formatDecimal: (canonical: string) => string,
 ): EntryValue | undefined {
   if (!value || value.kind === "hidden") return undefined;
@@ -40,7 +40,7 @@ export function initialCorrectionDraft(entry: FormRecordCorrection, original: re
   const previous = new Map(original.map((question) => [question.fieldId, question]));
   const read = (questions: readonly FormEntryQuestion[], answers: Readonly<Record<string, FormRecordValueResponse | null>>) =>
     Object.fromEntries(questions.map((question) => [question.fieldId,
-      correctionValue(answers[question.fieldId], question, previous.get(question.fieldId), formatDecimal)]));
+      entryValueFromRecord(answers[question.fieldId], question, previous.get(question.fieldId), formatDecimal)]));
   const block = entry.questions.find((question) => question.type === "Rows");
   const blockFields = block ? entry.questions.filter((question) => question.rowsOf === block.fieldId) : [];
   const rows = block ? { [block.fieldId]: entry.rows.toSorted((a, b) => a.position - b.position)
@@ -63,7 +63,7 @@ function comparable(value: EntryValue | undefined) {
 export function originalCorrectionValue(question: FormEntryQuestion, current: EntryValue | undefined,
   original: FormRecordVersionQuestionResponse | undefined, answer: FormRecordValueResponse | null | undefined,
 ) {
-  const before = correctionValue(answer, original ?? question, original, (raw) => raw);
+  const before = entryValueFromRecord(answer, original ?? question, original, (raw) => raw);
   return JSON.stringify(comparable(before)) !== JSON.stringify(comparable(current)) ? (answer ?? null) : undefined;
 }
 

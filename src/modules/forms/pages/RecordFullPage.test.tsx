@@ -482,6 +482,16 @@ describe("La pantalla completa de una respuesta (E15 · F6 · KAN-362)", () => {
     expect(screen.getAllByText("El asistente")).toHaveLength(2);
   });
 
+  it("«Cómo empezó» nombra al asistente que la preparó, como «La mandó»", async () => {
+    server.use(http.get(`/api/organization/forms/${formId}/records/${rec2}`, () => HttpResponse.json(detail({
+      sentBy: { name: null, atUtc: "2026-10-13T14:20:00Z", byAssistant: true, assistantName: "Delta Soporte" },
+    }))));
+    mountForms(formsMember(["formrecords.read"], ["forms"]), fullPath(rec2));
+    expect(await screen.findByText("La preparó")).toBeVisible();
+    expect(screen.getAllByText("Delta Soporte")).toHaveLength(2);
+    expect(screen.queryByText("El asistente")).not.toBeInTheDocument();
+  });
+
   it.each(["records", "own-records"] as const)("descarga el documento en el alcance %s y respeta el nombre del servidor", async (scope) => {
     setupHandlers({ scope });
     const requests: string[] = [];

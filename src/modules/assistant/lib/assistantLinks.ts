@@ -37,6 +37,7 @@ const routes: Record<RoutableRouteKey, { access: AssistantScope["access"]; path:
   "business.audit": { access: "business", path: "/org/auditoria", permission: "audit.read" },
   "business.home": { access: "business", path: homeOf("business") },
   "business.forms": { access: "business", path: "/org/formularios", permission: "forms.read", module: true, label: "links.business.forms.list" },
+  "business.forms.documents": { access: "business", path: "/org/formularios/documentos", permission: "formrecords.read", module: true },
   "business.forms.catalogs": { access: "business", path: "/org/formularios/catalogos", permission: "formcatalogs.read", module: true },
   "business.forms.persondata": { access: "business", path: "/org/datos-de-las-personas", permission: "formpersondata.manage", module: true },
   "business.forms.settings": { access: "business", path: "/org/formularios/configuracion", permission: "forms.read", module: true },
@@ -72,7 +73,7 @@ export function resolveAssistantLink(link: AssistantLinkResponse, context: Assis
   const id = route.id ? link.parameters[route.id] : null;
   if (id && !uuid.test(id)) return null;
   const query: Record<string, string | number> = { ...route.query };
-  if (!id) {
+  if (!id && link.routeKey !== "business.forms.documents") {
     const status = link.query.status;
     if (link.routeKey === "business.users" && status) query.state = status === "Pending" ? "Invited" : status;
     if (link.routeKey === "platform.organizations" && status) query.status = status === "Pending" ? "PendingApproval" : status;

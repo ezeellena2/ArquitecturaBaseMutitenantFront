@@ -7,7 +7,10 @@ import { pageSizes } from "@/shared/api/pageSizes";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
 import { useDialogFailure } from "@/shared/hooks/useDialogFailure";
 import { toastSuccess } from "@/shared/ui/sonner";
-import { catalogQueryKey, catalogsQueryRoot, importCatalog, previewCatalogImport, type CatalogImportInput } from "../api/catalogs";
+import {
+  catalogQueryKey, catalogsQueryRoot, importCatalog, previewCatalogImport,
+  type CatalogImportInput, type CatalogImportPayload, type CatalogImportProposalSource,
+} from "../api/catalogs";
 import type { FormCatalogImportMode, FormCatalogImportPreviewResponse, FormCatalogResponse } from "../api/types";
 import { catalogErrorField, catalogFieldErrors, isCatalogConflict } from "../errors";
 import { catalogImportColumns, maxImportFileBytes, pastedCsv, readPaste, type PastedSheet } from "../lib/catalogImport";
@@ -19,12 +22,11 @@ export type ImportListTab = "errors" | "added" | "changed" | "deactivated";
 export const importListTabs: readonly ImportListTab[] = ["errors", "added", "changed", "deactivated"];
 
 /** Lo que se revisa: el archivo elegido, o lo pegado como CSV, con su modo. Desde «Revisar», el origen no cambia. */
-export interface ImportSubject {
-  readonly file: File;
+export type ImportSubject = CatalogImportPayload & {
   /** El nombre que se ve en la revisión: el del archivo; lo pegado no tiene. */
   readonly fileName: string | null;
   readonly mode: NonNullable<FormCatalogImportMode>;
-}
+};
 
 export function importListOf(preview: FormCatalogImportPreviewResponse, tab: ImportListTab) {
   return tab === "errors" ? preview.errors : tab === "added" ? preview.added : tab === "changed" ? preview.changed : preview.deactivated;
@@ -45,6 +47,7 @@ function firstTab(preview: FormCatalogImportPreviewResponse): ImportListTab {
 }
 
 const sameApply = (previous: CatalogImportInput, next: CatalogImportInput) => previous.file === next.file && previous.sha256 === next.sha256
+  && previous.source?.turnId === next.source?.turnId && previous.source?.proposalId === next.source?.proposalId
   && previous.version === next.version && previous.skipErrorRows === next.skipErrorRows && previous.confirmedDeactivations === next.confirmedDeactivations;
 
 /**
@@ -54,7 +57,9 @@ const sameApply = (previous: CatalogImportInput, next: CatalogImportInput) => pr
  * en el aviso de abajo. Si otra persona guardó, «Revisar de nuevo» con la versión de ahora; con otra importación en curso,
  * solo «Cerrar».
  */
-export function useCatalogImport(catalog: FormCatalogResponse, { onClose, onCatalogChanged }: { onClose: () => void; onCatalogChanged: () => void }) {
+export function useCatalogImport(catalog: FormCatalogResponse, { onClose, onCatalogChanged, authoring }: {
+  onClose: () => void; onCatalogChanged: () => void; authoring?: CatalogImportProposalSource;
+}) {
   const { t } = useTranslation(["forms", "common"]);
   const queryClient = useQueryClient();
   const columns = catalogImportColumns(catalog.valueType, catalog.fields);
@@ -104,7 +109,7 @@ export function useCatalogImport(catalog: FormCatalogResponse, { onClose, onCata
 
   function run(next: ImportSubject, nextVersion: number, page: number, pageSize: number, first: boolean) {
     failures.clear();
-    preview.mutate({ file: next.file, mode: next.mode, version: nextVersion, page, pageSize }, {
+    preview.mutate({ ...next, version: nextVersion, page, pageSize }, {
       onSuccess: (response) => {
         setReview(response);
         if (first) {
@@ -119,6 +124,12 @@ export function useCatalogImport(catalog: FormCatalogResponse, { onClose, onCata
 
   function submitReview() {
     setOriginError(undefined);
+    if (authoring) {
+      const next: ImportSubject = { source: authoring, fileName: null, mode: "Replace" };
+      setSubject(next);
+      run(next, version, 1, pageSizes[0], true);
+      return;
+    }
     if (source === "file") {
       if (!file) { setOriginError(t("forms:catalog.import.fileRequired")); return; }
       if (file.size > maxImportFileBytes) { setOriginError(t("forms:catalog.import.fileTooLarge")); return; }
@@ -167,7 +178,7 @@ export function useCatalogImport(catalog: FormCatalogResponse, { onClose, onCata
     if (!subject || !review) return;
     failures.clear();
     apply.mutate({
-      file: subject.file, mode: subject.mode, version: review.version, sha256: review.sha256,
+      ...subject, version: review.version, sha256: review.sha256,
       skipErrorRows: importErrorRows(review) > 0,
       confirmedDeactivations: review.confirmDeactivations && confirmDeactivations ? review.deactivated.totalCount : 0,
     }, {
@@ -192,6 +203,7 @@ export function useCatalogImport(catalog: FormCatalogResponse, { onClose, onCata
   return {
     columns,
     source,
+    authoring,
     chooseSource: (next: ImportSource) => { if (next !== source) { setSource(next); setOriginError(undefined); } },
     file,
     chooseFile: (chosen: File) => { setFile(chosen); setOriginError(undefined); },

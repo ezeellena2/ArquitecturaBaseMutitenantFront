@@ -113,8 +113,8 @@ export function EntryFiles(props: EntryFilesProps) {
           <span className="min-w-0 break-all px-1">
             {file.name}<span className="block text-xs text-[var(--t2)]">{t("forms:correction.retainedFile", { size: format.formatFileSize(file.size) })}</span>
           </span>
-          {!readOnly && <IconButton label={t("forms:recordEntry.files.remove", { name: file.name })} disabled={disabled}
-            onClick={() => { setLocalIssue(undefined); onRemoveRetained?.(file.id); }}><CloseIcon aria-hidden="true" /></IconButton>}
+          {!readOnly && onRemoveRetained && <IconButton label={t("forms:recordEntry.files.remove", { name: file.name })} disabled={disabled}
+            onClick={() => { setLocalIssue(undefined); onRemoveRetained(file.id); }}><CloseIcon aria-hidden="true" /></IconButton>}
         </li>)}
         {items.map(({ id, file }, index) => <li key={id} className="flex max-w-full items-center gap-1 rounded-lg border border-[var(--borde)] px-1.5">
           {photo ? <Button type="button" variant="link" aria-label={t("common:files.show", { name: file.name })}

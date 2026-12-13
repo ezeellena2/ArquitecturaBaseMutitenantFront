@@ -126,6 +126,7 @@ export async function askAssistant(page, text, reply) {
     assert.ok(Date.now() < deadline, `La IA no contestó «${reply}».`);
     await pause(250);
   }
+  return admitted;
 }
 
 /**

@@ -8,6 +8,33 @@ const business = (...organization: string[]): MeResponse => ({ ...businessWithou
 const route = (path: string) => formsRegistration.routes.find((entry) => entry.path === path)!;
 
 describe("registro de Formularios", () => {
+  it("reserva Documentos y Pasar al formulario a quien puede leer respuestas", () => {
+    for (const path of ["/org/formularios/documentos", "/org/formularios/documentos/:documentId/cargar"]) {
+      expect(route(path).guard(business("formrecords.read"))).toBe("allowed");
+      expect(route(path).guard(business("formrecords.create"))).toBe("forbidden");
+      expect(route(path).guard(consumerWithoutOrganizations)).toBe("forbidden");
+    }
+  });
+
+  it("reserva Armar con IA desde Documentos a quien puede leer la bandeja y diseñar formularios con el módulo activo", () => {
+    const build = route("/org/formularios/documentos/:id/armar");
+    const designer = { ...business("forms.manage", "formrecords.read"), features: ["forms", "assistant"] };
+    expect(build.guard(designer)).toBe("allowed");
+    expect(build.guard(business("forms.manage", "formrecords.read"))).toBe("unavailable");
+    expect(build.guard({ ...business("formrecords.read"), features: designer.features })).toBe("forbidden");
+    expect(build.guard({ ...business("forms.manage"), features: designer.features })).toBe("forbidden");
+  });
+
+  it("reserva los dos avisos de Documentos a quien puede leer respuestas en la organización activa", () => {
+    for (const kind of ["documentsToReview", "documentsSuggestion"]) {
+      const notice = formsRegistration.notifications?.find((entry) => entry.kind === kind);
+      expect(notice?.guard?.(business("formrecords.read"))).toBe("allowed");
+      expect(notice?.guard?.({ ...business("formrecords.read"), features: [] })).toBe("unavailable");
+      expect(notice?.guard?.(business("forms.read"))).toBe("forbidden");
+      expect(notice?.guard?.(consumerWithoutOrganizations)).toBe("forbidden");
+    }
+  });
+
   it("limita Biblioteca a Diseñar formularios en una organización donde Formularios está activo", () => {
     for (const path of ["/org/formularios/biblioteca", "/org/formularios/biblioteca/:id"]) {
       expect(route(path).guard(business("forms.manage"))).toBe("allowed");
@@ -47,6 +74,9 @@ describe("registro de Formularios", () => {
   it("instala Formularios, Respuestas, Tablero, Reglas, Catálogos y Datos de las personas con sus permisos en Empresa", () => {
     expect(formsRegistration.routes.map((entry) => [entry.access, entry.path])).toEqual([
       ["business", "/org/formularios"],
+      ["business", "/org/formularios/documentos"],
+      ["business", "/org/formularios/documentos/:id/armar"],
+      ["business", "/org/formularios/documentos/:documentId/cargar"],
       ["business", "/org/formularios/nuevo"],
       ["business", "/org/formularios/:id"],
       ["business", "/org/formularios/:id/respuestas"],

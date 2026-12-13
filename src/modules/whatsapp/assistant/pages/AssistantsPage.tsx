@@ -22,7 +22,7 @@ import { Pagination } from "@/shared/ui/Pagination";
 import { RowActions } from "@/shared/ui/RowActions";
 import { StatusDot } from "@/shared/ui/StatusDot";
 import { Surface } from "@/shared/ui/Surface";
-import { toastSuccess } from "@/shared/ui/sonner";
+import { toastError, toastSuccess } from "@/shared/ui/sonner";
 import {
   fetchWhatsAppAgent, fetchWhatsAppAgentCounts, fetchWhatsAppAgents, setWhatsAppAgentActive,
   whatsAppAgentCountKey, whatsAppAgentDirectoryKey, whatsAppAgentQueryKey, whatsAppAgentQueryRoot, type WhatsAppAgentListItem, type WhatsAppAgentListQuery,
@@ -36,10 +36,12 @@ const sorts = ["name", "-name", "isPrimary", "-isPrimary", "status", "-status"] 
 const filterKeys = ["status"] as const;
 type SelectedAgent = { item: Pick<WhatsAppAgentListItem, "id" | "name">; trigger: HTMLElement | null };
 const confirmRemoval = () => true;
+/** La fila mostraba otro estado: alguien ya lo cambió, como un 409. */
+const staleRow = new Error("stale-row");
 
 export function AssistantsPage({ me }: ModuleContentProps) {
   const tenantId = me.activeTenantId ?? null;
-  const { t } = useTranslation(["whatsapp", "common"]);
+  const { t } = useTranslation(["whatsapp", "common", "errors"]);
   const { formatList } = useFormat();
   const client = useQueryClient();
   const navigate = useNavigate();
@@ -72,12 +74,19 @@ export function AssistantsPage({ me }: ModuleContentProps) {
     queryFn: ({ signal }) => fetchWhatsAppAgent(selected?.item.id ?? "", signal),
     enabled: selected !== undefined, staleTime: 0, meta: { silent: true },
   });
+  // Reactivar es un clic sin confirmación (§9): la lista no trae la versión, así que se lee la ficha en ese momento y se
+  // manda la suya; si ya no está de baja, otra persona se adelantó y se avisa como un 409, sin escribir.
+  const shownVersion = async (id: string, active: boolean) => {
+    const current = await client.fetchQuery({
+      queryKey: whatsAppAgentQueryKey(tenantId, id), queryFn: ({ signal }) => fetchWhatsAppAgent(id, signal), staleTime: 0,
+    });
+    if (current.isActive === active) throw staleRow;
+    return current.version;
+  };
   const changeActive = useMutation({
     meta: { handlesError: true },
-    mutationFn: async ({ item, active, version }: { item: SelectedAgent["item"]; active: boolean; version?: number; confirmed?: typeof reviewed }) => {
-      const currentVersion = version ?? (await fetchWhatsAppAgent(item.id)).version;
-      return setWhatsAppAgentActive(item.id, active, currentVersion);
-    },
+    mutationFn: async ({ item, active, version }: { item: SelectedAgent["item"]; active: boolean; version?: number; confirmed?: typeof reviewed }) =>
+      setWhatsAppAgentActive(item.id, active, version ?? await shownVersion(item.id, active)),
     onSuccess: async (_, { active, confirmed }) => {
       await confirmed?.markApplied();
       if (!active) closeDeactivation();
@@ -87,11 +96,15 @@ export function AssistantsPage({ me }: ModuleContentProps) {
     },
     onError: (error, { active }) => {
       if (!active) closeDeactivation();
-      toastActionError(error, t);
+      if (error === staleRow) toastError(t("errors:concurrency.banner"));
+      else toastActionError(error, t);
       void client.invalidateQueries({ queryKey: whatsAppAgentQueryRoot });
     },
   });
 
+  // Como en TeamDialog: la propuesta se armó sobre otra versión que la que se acaba de leer; confirmarla daría un 409.
+  const staleProposal = !deactivation && Boolean(reviewed) && detail.data !== undefined && !detail.isFetching
+    && target?.version !== detail.data.version;
   const labels = {
     name: t("whatsapp:agents.name"), principal: t("whatsapp:agents.primary"), teams: t("whatsapp:teams.title"), status: t("whatsapp:agents.status"),
   };
@@ -155,8 +168,9 @@ export function AssistantsPage({ me }: ModuleContentProps) {
       titleAside={!deactivation && reviewed ? <AssistantProposalMark /> : undefined}
       description={t("whatsapp:agents.deactivateHelp")} confirmLabel={t("whatsapp:agents.deactivate")} destructive
       returnFocusTo={selected?.trigger} pending={changeActive.isPending && Boolean(selected)}
-      confirmDisabled={!detail.data || detail.isFetching || detail.data.isPrimary || !detail.data.isActive || detail.isError}
-      banner={detail.error ? <p role="alert">{apiErrorMessage(detail.error, t)}</p> : undefined}
+      confirmDisabled={!detail.data || detail.isFetching || detail.data.isPrimary || !detail.data.isActive || detail.isError || staleProposal}
+      banner={detail.error ? <p role="alert">{apiErrorMessage(detail.error, t)}</p>
+        : staleProposal ? <p role="alert">{t("errors:concurrency.banner")}</p> : undefined}
       onConfirm={() => {
         if (!selected || !detail.data) return;
         changeActive.mutate({ item: selected.item, active: false, version: deactivation ? detail.data.version : target?.version ?? undefined,

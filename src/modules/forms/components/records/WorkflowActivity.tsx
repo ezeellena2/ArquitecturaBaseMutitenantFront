@@ -23,6 +23,7 @@ import {
   fetchFormRecordHistory, fetchFormRecordPdf, formRecordHistoryPage, formRecordHistoryQueryKey, formRecordWorkflowQueryKey, retryFormExecution,
 } from "../../api/workflow";
 import { FormRecordScopeContext } from "../../hooks/formRecordScope";
+import { SourceDocumentLink } from "../../documents/components/SourceDocumentLink";
 import { refreshRecordWorkflow } from "../../hooks/useRecordWorkflow";
 import { mergeRecordDeliveryHistory } from "../../lib/recordDeliveryHistory";
 import type { RecordActivityDetail } from "../../lib/recordForm";
@@ -40,7 +41,7 @@ export interface ActivityRow {
   readonly atUtc?: string;
   readonly who?: ReactNode;
   readonly channel?: string;
-  readonly detail?: string | null;
+  readonly detail?: ReactNode;
   readonly status: ReactNode;
   readonly actions?: readonly RowAction[];
   readonly pending?: boolean;
@@ -176,6 +177,16 @@ export function useWorkflowActivity(formId: string | undefined, detail: RecordAc
   const recipients = new Map<string, Recipient>();
   for (const [index, event] of (workflow?.activity ?? []).entries()) {
     const key = event.executionId ?? `${event.kind}:${index}`;
+    if (event.kind === "DocumentPass") {
+      const document = detail.sourceDocument;
+      rows.push({
+        key, moment: event.moment, atUtc: event.atUtc, who: event.actor,
+        what: t("forms:recordDetail.activity.passedFromDocument"),
+        channel: t("forms:records.channels.App"), status: status(),
+        detail: document && document.id === event.documentId ? <SourceDocumentLink {...document} /> : undefined,
+      });
+      continue;
+    }
     const actions = event.documentId ? pdfActions(event.documentId) : [];
     if (event.kind === "Correction") actions.push(...correctionActions);
     if (mayRetry && event.canRetry && event.executionId && event.version != null) {

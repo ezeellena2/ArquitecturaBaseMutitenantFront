@@ -203,7 +203,8 @@ export function AssistantActionCard({ proposal: summary }: { proposal: MessagePr
   // Una acción que este front no conoce (otra versión del contrato) no tiene con qué nombrarse.
   if (!contract) return null;
   const texts = `actionCard.actions.${contract.id}`;
-  const name = t(`${texts}.name`);
+  const versionName = `${texts}.v${contract.version}Name`;
+  const name = t(i18n.exists(versionName, { ns: "assistant" }) ? versionName : `${texts}.name`);
   // Mientras se lee la propuesta, la tarjeta ocupa su lugar con el aro; si la lectura falla, lo dice ahí mismo.
   if (!proposal) {
     return query.isError

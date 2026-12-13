@@ -1,3 +1,4 @@
+import { DocumentReadingSection } from "../documents/components/DocumentReadingSection";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -134,6 +135,10 @@ function TemplateContent({ template, canManageCatalogs }: {
           ]} />
         </Section>
         <TemplateQuestions questions={template.questions} />
+        <DocumentReadingSection reading={template.reading} lockAll
+          questions={template.questions.map(({ fieldId, label, type, required }) => ({ id: fieldId, label, type, required }))}
+          attachments={template.questions.filter(({ type }) => type === "Document" || type === "Photo")
+            .map(({ fieldId, label }) => ({ id: fieldId, label }))} />
         <TemplateCatalogs catalogs={template.catalogs} />
         <TemplateExamples template={template} />
       </div>
