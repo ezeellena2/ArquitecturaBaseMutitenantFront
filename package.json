@@ -11,6 +11,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "mutantes": "stryker run",
+    "tamano": "node scripts/tamano.mjs",
     "test:e2e:real": "node --test scripts/test-e2e-real.test.mjs",
     "contracts": "node scripts/generate-contracts.mjs",
     "contracts:check": "node scripts/check-contracts.mjs"
