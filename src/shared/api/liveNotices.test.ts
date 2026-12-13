@@ -60,6 +60,31 @@ describe("avisos en vivo", () => {
     }
   });
 
+  it("recarga documentos y Campana cuando termina una lectura", async () => {
+    const stream = streaming();
+    stubFetch(stream.response);
+    const client = new QueryClient();
+    const documents = ["forms", "documents", "org-1", "detail", "document"];
+    const notifications = ["notifications"];
+    const definitions = ["forms", "definitions"];
+    const keys = [documents, notifications, definitions];
+    for (const key of keys) client.setQueryData(key, {});
+    remember(client, business);
+    const stop = watchLiveNotices(client, business);
+    try {
+      await vi.waitFor(() => expect(client.getQueryState(definitions)?.isInvalidated).toBe(true));
+      for (const key of keys) client.setQueryData(key, {});
+      stream.send('event: notice\ndata: {"topic":"form-documents","id":"org-1"}\n\n');
+      await vi.waitFor(() => {
+        expect(client.getQueryState(documents)?.isInvalidated).toBe(true);
+        expect(client.getQueryState(notifications)?.isInvalidated).toBe(true);
+      });
+      expect(client.getQueryState(definitions)?.isInvalidated).toBe(false);
+    } finally {
+      stop();
+    }
+  });
+
   it("cancela el stream al limpiar la caché, espera la identidad vigente y usa solo cookie en Plataforma", async () => {
     const fetch = stubFetch(streaming().response, streaming().response);
     const client = new QueryClient();

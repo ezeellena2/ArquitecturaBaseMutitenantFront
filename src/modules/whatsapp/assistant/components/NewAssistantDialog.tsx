@@ -91,7 +91,7 @@ export function NewAssistantDialog({ onClose, returnFocusTo, onSaved, proposal }
         </DialogBody>
         <DialogFooter>
           <Button type="button" variant="outline" onClick={close}>{t("common:actions.cancel")}</Button>
-          <Button type="submit" pending={create.isPending}>{t("whatsapp:agents.createSubmit")}</Button>
+          <Button type="submit" pending={create.isPending} pendingLabel={t("whatsapp:agents.creating")}>{t("whatsapp:agents.createSubmit")}</Button>
         </DialogFooter>
       </form>
     </DialogContent>

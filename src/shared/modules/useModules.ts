@@ -8,6 +8,13 @@ import type { ModuleRegistration } from "./types";
 export const ModuleRegistryContext = createContext<readonly ModuleRegistration[]>([]);
 export const useModuleRegistry = () => useContext(ModuleRegistryContext);
 
+export function useModuleAssistantProposal() {
+  const registry = useModuleRegistry();
+  const { data: me } = useCurrentUser();
+  const proposal = me?.access === "business" ? registry.find((module) => module.assistantProposal)?.assistantProposal : undefined;
+  return { Content: proposal?.Content, allowAuthoring: !!(proposal && me && proposal.canAuthor(me)) };
+}
+
 /** Los textos de los módulos instalados, cuyo namespace es su id (`whatsapp`, `forms`, `assistant`). El marco privado los
  *  pide antes de pintar: el menú, Más, las migas, el Inicio, Usuarios y Plataforma traducen claves de los módulos con la
  *  clave en una variable (`labelKey`, `titleKey`, `nameKey`), sin declarar su namespace. Con Suspense espera a que

@@ -181,11 +181,16 @@ function SentFormBubble({
   const pending = message.status === "Pending" && perspective.kind === "team";
   const read = message.status === "Read" && perspective.kind === "team" && !unanswered;
 
+  const prefill = perspective.kind === "team" ? form.documentPrefill : null;
+  const prefilled = prefill?.originalAttached ? t("chats.formCard.withDocument")
+    : prefill && prefill.fieldLabels.length === prefill.fieldCount ? format.formatList(prefill.fieldLabels)
+    : prefill ? t("chats.formCard.prefilledFields", countOf(format, prefill.fieldCount)) : null;
   const gridItems: DetailGridItem[] = [
     ...(form.versionNumber != null
       ? [{ key: "version", label: t("chats.formCard.version"), value: format.formatInteger(form.versionNumber) }]
       : []),
     { key: "button", label: t("chats.formCard.buttonLabel"), value: t("chats.formCard.openButton") },
+    ...(prefilled ? [{ key: "prefill", label: t("chats.formCard.prefill"), value: prefilled }] : []),
   ];
 
   const footerParts = [

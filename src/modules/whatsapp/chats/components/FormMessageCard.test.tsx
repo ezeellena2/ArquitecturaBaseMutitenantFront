@@ -85,6 +85,29 @@ const fileAnswer: WhatsAppChatMessageFormResponse = {
 };
 
 describe("FormMessageCard en MessageThread (E14 · F8)", () => {
+  it.each([false, true])("muestra el documento prellenado al equipo en desktop y teléfono (%s)", async (phone) => {
+    const message = formMessage({ state: "Waiting", canReadValues: false, formName: "Cobro a cliente",
+      documentPrefill: { originalAttached: true, fieldCount: 1, fieldLabels: ["Monto"] } });
+    const team = mountFormThread([message], { phone });
+    expect(await screen.findByText("Con el documento")).toBeVisible();
+    expect(screen.getByText("Prellenado")).toBeVisible();
+    expect(screen.getByText("Abrir formulario")).toBeVisible();
+    team.unmount();
+    mountFormThread([message], { phone, perspective: { kind: "person", organizationName: "La organización" } });
+    await screen.findByText("Cobro a cliente");
+    expect(screen.queryByText("Prellenado")).not.toBeInTheDocument();
+  });
+
+  it("usa las etiquetas selladas y admite un envío anterior con sólo el conteo", async () => {
+    const form: WhatsAppChatMessageFormResponse = { state: "Waiting", canReadValues: false, formName: "Cobro a cliente",
+      documentPrefill: { originalAttached: false, fieldCount: 2, fieldLabels: ["Importe", "Fecha"] } };
+    const named = mountFormThread([formMessage(form)]);
+    expect(await screen.findByText("Importe y Fecha")).toBeVisible();
+    named.unmount();
+    mountFormThread([formMessage({ ...form, documentPrefill: { originalAttached: false, fieldCount: 2, fieldLabels: [] } })]);
+    expect(await screen.findByText("2 campos")).toBeVisible();
+  });
+
   it.each([
     ["Corrected", /Después se corrigió VIS-000126/u],
     ["Voided", /Después se anuló VIS-000126/u],

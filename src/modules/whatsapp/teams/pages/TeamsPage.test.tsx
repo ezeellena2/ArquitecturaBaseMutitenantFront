@@ -111,13 +111,17 @@ describe("Equipos de la organización", () => {
 
   it("elige un asistente activo y reintenta la asignación con la versión del cambio de equipo ya guardado", async () => {
     const writes: { kind: string; body: unknown }[] = [];
-    const main = { id: "principal", name: "Delta", isPrimary: true, isActive: true };
-    const secondary = { id: "s-1", name: "Delta Ventas", isPrimary: false, isActive: true };
-    const retired = { id: "d-1", name: "Delta Obras", isPrimary: false, isActive: false };
+    const main = { id: "principal", name: "Delta", isPrimary: true, isActive: true, teams: [], teamCount: 0 };
+    const secondary = { id: "s-1", name: "Delta Ventas", isPrimary: false, isActive: true, teams: [{ id: "team-1", name: "Ventas" }], teamCount: 1 };
+    const support = { id: "s-2", name: "Delta Soporte", isPrimary: false, isActive: true,
+      teams: [{ id: "team-3", name: "Soporte" }], teamCount: 3 };
+    const retired = { id: "d-1", name: "Delta Obras", isPrimary: false, isActive: false, teams: [], teamCount: 0 };
     const teamPath = "/api/organization/whatsapp/teams/team-1";
+    let unavailable = false;
     server.use(
       http.get("/api/organization/whatsapp/unanswered-topics/filter-counts", () => HttpResponse.json({ pending: { topics: 0, questions: 0 } })),
-      http.get("/api/organization/whatsapp/assistant/agents", () => HttpResponse.json(page([main, secondary, retired]))),
+      http.get("/api/organization/whatsapp/assistant/agents", () => HttpResponse.json(page([main,
+        unavailable ? { ...secondary, isActive: false } : secondary, support, retired]))),
       http.get(teamPath, () => HttpResponse.json({ ...sales, members: [{ id: "member-1", name: "Carolina Vega" }] })),
       http.put(teamPath, async ({ request }) => {
         writes.push({ kind: "team", body: await request.json() });
@@ -125,9 +129,11 @@ describe("Equipos de la organización", () => {
       }),
       http.put(teamPath + "/assistant", async ({ request }) => {
         writes.push({ kind: "assistant", body: await request.json() });
-        return writes.length === 2
-          ? HttpResponse.json({ code: "WhatsApp.Team.AssistantUnavailable", detail: "La selección necesita revisión." }, { status: 400 })
-          : HttpResponse.json({ version: 5 });
+        if (writes.length > 2) return HttpResponse.json({ version: 5 });
+        unavailable = true;
+        // La forma real: `FieldErrors.On(..., "assistantId")` en WhatsAppTeamService.
+        return HttpResponse.json({ code: "WhatsApp.Team.AssistantUnavailable", detail: "La selección necesita revisión.",
+          errors: { assistantId: ["Ese asistente está de baja. Elegí otro."] } }, { status: 400 });
       }),
     );
     const { user } = mountWhatsApp({ ...whatsappOwner, features: ["whatsapp", "assistant"] }, "/org/whatsapp/equipos");
@@ -139,17 +145,53 @@ describe("Equipos de la organización", () => {
     expect(assistant).toHaveTextContent("Contesta el principal");
     await user.click(assistant);
     expect(await screen.findByRole("option", { name: "Delta Obras" })).toHaveAttribute("aria-disabled", "true");
-    await user.click(await screen.findByRole("option", { name: "Delta Ventas" }));
+    // WA-Equipo-Asistente: debajo de cada uno, dónde contesta; con más equipos que los que trae la fila, «+N».
+    expect(screen.getByRole("option", { name: "Delta Ventas" })).toHaveTextContent("Contesta en Ventas");
+    expect(screen.getByRole("option", { name: "Delta Soporte" })).toHaveTextContent("Contesta en Soporte +2");
+    await user.click(screen.getByRole("option", { name: "Delta Ventas" }));
     await user.click(dialog.getByRole("button", { name: pickerName("Aviso por correo si nadie lo toma") }));
     await user.click(await screen.findByRole("option", { name: "A los 30 minutos" }));
     await user.click(dialog.getByRole("button", { name: "Guardar cambios" }));
-    expect(await dialog.findByText("La selección necesita revisión.")).toBeVisible();
+    expect(await dialog.findByText("Ese asistente está de baja. Elegí otro.")).toBeVisible();
+    expect(dialog.getByRole("button", { name: pickerName("Asistente de este equipo") })).toHaveAttribute("aria-invalid", "true");
+    // El selector se relee: el que se dio de baja aparece apagado.
+    await user.click(dialog.getByRole("button", { name: pickerName("Asistente de este equipo") }));
+    await waitFor(() => expect(screen.getByRole("option", { name: "Delta Ventas" })).toHaveAttribute("aria-disabled", "true"));
+    await user.click(screen.getByRole("option", { name: "Delta Soporte" }));
     await user.click(dialog.getByRole("button", { name: "Guardar cambios" }));
     await waitFor(() => expect(writes).toEqual([
       { kind: "team", body: { name: "Ventas", memberIds: ["member-1"], notifyAfterMinutes: 30, version: 3 } },
       { kind: "assistant", body: { assistantId: "s-1", version: 4 } },
-      { kind: "assistant", body: { assistantId: "s-1", version: 4 } },
+      { kind: "assistant", body: { assistantId: "s-2", version: 4 } },
     ]));
+  });
+
+  it("avisa que el asistente del equipo está de baja aunque no esté en la primera página de opciones", async () => {
+    const reads: string[] = [];
+    const teamPath = "/api/organization/whatsapp/teams/team-1";
+    const listed = Array.from({ length: 10 }, (_, index) => ({ id: `a-${index}`, name: `Asistente ${index}`, isPrimary: index === 0,
+      isActive: true, teams: [], teamCount: 0 }));
+    server.use(
+      http.get("/api/organization/whatsapp/unanswered-topics/filter-counts", () => HttpResponse.json({ pending: { topics: 0, questions: 0 } })),
+      http.get("/api/organization/whatsapp/assistant/agents", () => HttpResponse.json({ ...page(listed), totalCount: 30, totalPages: 3, hasNext: true })),
+      http.get("/api/organization/whatsapp/assistant/agents/:id", ({ params }) => {
+        reads.push(String(params.id));
+        return HttpResponse.json({ id: "d-9", name: "Delta Archivo", isPrimary: false, isActive: false, cases: [], limits: {}, version: 2 });
+      }),
+      http.get(teamPath, () => HttpResponse.json({ ...sales, assistantId: "d-9", assistantName: "Delta Archivo",
+        members: [{ id: "member-1", name: "Carolina Vega" }] })),
+    );
+    const { user } = mountWhatsApp({ ...whatsappOwner, features: ["whatsapp", "assistant"] }, "/org/whatsapp/equipos");
+    (await screen.findByRole("button", { name: "Acciones de Ventas" })).focus();
+    await user.keyboard("{Enter}");
+    await user.click(await screen.findByRole("menuitem", { name: "Editar" }));
+    const dialog = within(await screen.findByRole("dialog", { name: "Editar equipo" }));
+    const picker = await dialog.findByRole("button", { name: pickerName("Asistente de este equipo") });
+    expect(picker).toHaveTextContent("Delta Archivo");
+    // El aviso va en la ayuda del campo (el «i» junto al nombre, como el tooltip del tablero) y la oye el lector.
+    await waitFor(() => expect(picker).toHaveAccessibleDescription(expect.stringContaining(
+      "Está de baja: mientras tanto contesta el principal. Si lo reactivás en Asistentes, vuelve a contestar en este equipo.")));
+    expect(reads).toEqual(["d-9"]);
   });
 
   it.each([{ label: "vacío", teamMembers: [] }, { label: "con integrantes", teamMembers: members.items }])(

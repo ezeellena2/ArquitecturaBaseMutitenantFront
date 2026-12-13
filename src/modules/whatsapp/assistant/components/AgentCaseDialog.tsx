@@ -17,11 +17,11 @@ import { actionKinds, type AgentAction, type AgentCase } from "../lib/agentDraft
 import { actionLabels, audienceLabels, inputLabels } from "../lib/agentLabels";
 
 const audiences = ["Customers", "Internal", "Both"] as const;
-const inputKinds = ["Any", "Text", "Audio"] as const;
+const inputKinds = ["Any", "Text", "Audio", "Document"] as const;
 const maxButtons = validationConstraints.ConversationCaseAction.buttons.maxItems;
 
-export function AgentCaseDialog({ initial, tenantId, proposedForms, trigger, onSave, onClose }: {
-  initial: AgentCase; tenantId: string | null; proposedForms?: ReadonlyMap<string, string>; trigger: HTMLElement | null;
+export function AgentCaseDialog({ initial, supportsDocuments, tenantId, proposedForms, trigger, onSave, onClose }: {
+  initial: AgentCase; supportsDocuments: boolean; tenantId: string | null; proposedForms?: ReadonlyMap<string, string>; trigger: HTMLElement | null;
   onSave: (draft: AgentCase) => void; onClose: () => void;
 }) {
   const { t } = useTranslation("whatsapp");
@@ -30,6 +30,8 @@ export function AgentCaseDialog({ initial, tenantId, proposedForms, trigger, onS
   const actions = useRef(new Map([[initial.action.kind, initial.action]]));
   const restore = useRestoreFocusOnClose(true, trigger);
   const action = item.action;
+  const inputOptions = supportsDocuments || initial.input === "Document" ? inputKinds
+    : inputKinds.filter((value) => value !== "Document");
   const buttons = action.buttons ?? [];
   const change = (patch: Partial<AgentCase>) => { setInvalid(false); setItem((previous) => ({ ...previous, ...patch })); };
   const changeAction = (patch: Partial<AgentAction>) => change({ action: { ...action, ...patch } });
@@ -54,8 +56,8 @@ export function AgentCaseDialog({ initial, tenantId, proposedForms, trigger, onS
             onChange={(value) => { const audience = audiences.find((choice) => choice === value); if (audience) change({ audience }); }} />
         </FormField>
         <FormField label={t("assistant.cases.input")}>
-          <Picker value={item.input} options={inputKinds.map((value) => ({ value, label: t(inputLabels[value]) }))}
-            onChange={(value) => { const input = inputKinds.find((choice) => choice === value); if (input) change({ input }); }} />
+          <Picker value={item.input} options={inputOptions.map((value) => ({ value, label: t(inputLabels[value]) }))}
+            onChange={(value) => { const input = inputOptions.find((choice) => choice === value); if (input) change({ input }); }} />
         </FormField>
       </> : null}
       <FormField label={t("assistant.cases.action")}>

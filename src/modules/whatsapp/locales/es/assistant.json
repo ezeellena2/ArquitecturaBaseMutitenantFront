@@ -89,6 +89,14 @@
     "textInput": "Texto",
     "audioInput": "Audio",
     "documentInput": "Documento",
+    "authoring": {
+      "title": "Armar formularios y catálogos",
+      "help": "Se atiende antes de los casos. Una cuenta vinculada con permiso para diseñar formularios o administrar catálogos puede revisar la propuesta y crearla con un botón.",
+      "when": "Pide que arme un formulario o un catálogo",
+      "audience": "Cuentas vinculadas con permiso",
+      "input": "Texto o audio",
+      "action": "Proponer y crearlo con un botón"
+    },
     "action": "Qué hacer",
     "active": "Activo",
     "actions": "Acciones",

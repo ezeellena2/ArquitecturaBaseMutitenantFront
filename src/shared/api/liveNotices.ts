@@ -8,7 +8,7 @@ import { invalidateOfferedForms } from "./resourceOptions";
 import { SseFrames } from "./sse";
 import type { MeResponse } from "./types";
 
-const topics = ["whatsapp", "assistant", "forms", "notifications"] as const;
+const topics = ["whatsapp", "assistant", "forms", "form-documents", "notifications"] as const;
 type LiveNoticeTopic = typeof topics[number];
 
 export interface LiveNoticeScope {
@@ -44,10 +44,12 @@ export async function invalidateLiveNotices(client: QueryClient, scope: LiveNoti
     whatsapp: [["whatsapp", "chats"], ["whatsapp", "personal"], ["whatsapp", "untaken"], ["whatsapp", "platform", "untaken"]],
     assistant: ["state", "conversations", "detail"].map((part) => [...assistant, part]),
     forms: [["forms", "definitions"]],
+    "form-documents": [["forms", "documents"]],
     notifications: [notificationsQueryKey],
   };
   const requests = (topic ? [topic] : topics).flatMap((affected) => keys[affected].map((queryKey) => refresh(client, queryKey, signal)));
   if (!topic || topic === "forms") requests.push(invalidateOfferedForms(client));
+  if (topic === "form-documents") requests.push(refresh(client, notificationsQueryKey, signal));
   await Promise.all(requests);
 }
 

@@ -1,5 +1,7 @@
 # ArquitecturaBaseMutitenantFront: reglas para agentes
 
+**Tickets KAN individuales, para cualquier agente.** Antes de tomar o editar, leé la [guía única del back](../ArquitecturaBaseMutitenant/.agents/skills/ticket/SKILL.md). Desde el back ejecutá `node scripts/arneses/coordinador/ticket.mjs preparar KAN-<n>` y seguí su reserva, revisión y verificación, también para un cambio solo de front. [Comandos y límites](../ArquitecturaBaseMutitenant/scripts/arneses/README.md#flujo-de-un-ticket).
+
 SPA del multitenant. La arquitectura canónica está en [`docs/architecture/frontend.md`](docs/architecture/frontend.md). La fuente de las pantallas es el [lienzo versionado](docs/design/lienzo/README.md) (tableros `.dc.html`; su README dice la versión vigente; se programa solo lo validado), junto con la sección [«UI y pantallas» de `frontend.md`](docs/architecture/frontend.md#ui-y-pantallas) y el [tema](docs/architecture/tema.md). El tablero manda sobre descripciones de forma; las ADR y decisiones posteriores del usuario mandan sobre conducta, como indica el complemento E8/E8b. Estos reemplazan los colores, la marca azul, los tokens `--color-*`, la banda de título y el menú de `../ArquitecturaBaseFront/docs/design/visual-baseline.md`, que no se copian. El backend y el plan de desarrollo están en `../ArquitecturaBaseMutitenant/docs/`.
 
 ## Antes de escribir código: el arnés

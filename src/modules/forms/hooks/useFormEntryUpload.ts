@@ -1,3 +1,4 @@
+import { sameDocumentOperation, sendDocument } from "../documents/api";
 import { useFileUpload } from "@/shared/hooks/useFileUpload";
 import { sameFormEntryOperation, sendFormEntry } from "../api/entry";
 
@@ -10,5 +11,14 @@ export function useFormEntryUpload() {
     maximumBytes: () => maxAttachedBytes,
     sameOperation: sameFormEntryOperation,
     send: (input, key, { signal, onProgress }) => sendFormEntry(input, key, signal, onProgress),
+  });
+}
+
+export function useDocumentEntryUpload() {
+  return useFileUpload({
+    files: (input) => input.entry?.files.map(({ file }) => file) ?? [],
+    maximumBytes: () => maxAttachedBytes,
+    sameOperation: sameDocumentOperation,
+    send: (input, key, { signal, onProgress }) => sendDocument(input, key, signal, onProgress),
   });
 }

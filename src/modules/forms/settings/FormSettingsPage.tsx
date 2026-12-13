@@ -29,14 +29,12 @@ import {
   platformFormSettingsKey, updateOrganizationFormSettings, updatePlatformFormSettings,
 } from "../api/settings";
 import { formsDefinitionsQueryRoot } from "../api/forms";
-import { toProposedFileLimit } from "../lib/settingsProposal";
+import { toProposedDocumentLimits, toProposedFileLimit, type ProposedSettings } from "../lib/settingsProposal";
+import { documentLimitKeys, getDocumentLimitRange, settingsKeys, toValues, type Settings } from "./documentLimits";
 import type { ModuleContentProps } from "@/shared/modules/types";
-import type { FormOrganizationSettingsResponse, FormPlatformSettingsResponse, UpdateFormSettingsRequest } from "../api/types";
+import type { UpdateFormSettingsRequest } from "../api/types";
 
-type Settings = FormOrganizationSettingsResponse | FormPlatformSettingsResponse;
-type Values = { maxFileMiB: number | null };
 const limit = validationConstraints.UpdateFormSettingsHttpRequest.maxFileMiB;
-const toValues = (settings: Settings): Values => ({ maxFileMiB: settings.maxFileMiB });
 
 export function FormSettingsPage({ platform, me }: ModuleContentProps & { platform: boolean }) {
   const { t } = useTranslation("forms");
@@ -52,7 +50,7 @@ export function FormSettingsPage({ platform, me }: ModuleContentProps & { platfo
   };
 
   if (!query.data && query.isError) return <LoadErrorPage screen={t("settings.title")} onRetry={() => { void refresh(); }} />;
-  if (!query.data) return <Page title={t("settings.title")}><FormSkeleton zones={1} /></Page>;
+  if (!query.data) return <Page title={t("settings.title")}><FormSkeleton zones={2} /></Page>;
 
   const canEdit = platform
     ? me.effectivePermissions.platform.includes("platform.settings.manage")
@@ -64,8 +62,10 @@ export function FormSettingsPage({ platform, me }: ModuleContentProps & { platfo
     : <SettingsEditor key={key} {...editor} />;
 }
 
-type ReadyProposal = Extract<AssistantProposal<number>, { status: "ready" }>;
-type SaveAttempt = UpdateFormSettingsRequest & { reviewedProposal?: Pick<ReadyProposal, "proposalId" | "markApplied"> };
+type ReadyProposal = Extract<AssistantProposal<ProposedSettings>, { status: "ready" }>;
+type SaveAttempt = Pick<UpdateFormSettingsRequest, "maxFileMiB" | "version"> & ProposedSettings & {
+  reviewedProposal?: Pick<ReadyProposal, "proposalId" | "markApplied">;
+};
 type EditorProps = {
   settings: Settings;
   canEdit: boolean;
@@ -74,10 +74,15 @@ type EditorProps = {
 };
 
 function OrganizationProposalEditor({ organizationId, ...editor }: EditorProps & { organizationId: string }) {
-  const { maxFileMiB } = editor.settings;
-  const current = useMemo(() => ({ fields: { maxFileMiB: { value: maxFileMiB } }, lists: {}, rows: {} }), [maxFileMiB]);
-  const proposal = useAssistantProposal("forms.settings.edit@1", toProposedFileLimit, current);
-  const ready = proposal.status === "ready" && proposal.proposal.target?.id === organizationId ? proposal : undefined;
+  const current = useMemo(() => ({
+    fields: Object.fromEntries(Object.entries(toValues(editor.settings)).map(([key, value]) => [key, { value }])),
+    lists: {},
+    rows: {},
+  }), [editor.settings]);
+  const filesProposal = useAssistantProposal("forms.settings.edit@1", toProposedFileLimit, current);
+  const documentProposal = useAssistantProposal("forms.settings.edit@2", toProposedDocumentLimits, current);
+  const ready = [documentProposal, filesProposal].find((proposal): proposal is ReadyProposal =>
+    proposal.status === "ready" && proposal.proposal.target?.id === organizationId);
   return <SettingsEditor {...editor} proposal={ready} />;
 }
 
@@ -92,17 +97,17 @@ function SettingsEditor({ settings, canEdit, platform, refresh, proposal }: Edit
   const [fieldRevision, setFieldRevision] = useState(0);
   const [loadedProposalId, setLoadedProposalId] = useState<string>();
   const save = useMutation({
-    mutationFn: ({ maxFileMiB, version }: SaveAttempt) => {
+    mutationFn: ({ reviewedProposal: _reviewedProposal, ...body }: SaveAttempt) => {
       const saveSettings = platform ? updatePlatformFormSettings : updateOrganizationFormSettings;
-      return saveSettings({ maxFileMiB, version });
+      return saveSettings(body);
     },
-    onSuccess: (result, { maxFileMiB, version: sentVersion, reviewedProposal }) => {
+    onSuccess: (result, { reviewedProposal, version: sentVersion, ...body }) => {
       if (!mounted.current || !edit.canAct()) return;
       void reviewedProposal?.markApplied(result.version);
+      const saved = { ...settings, ...body, version: result.version };
       client.setQueryData<Settings>(queryKey, (current) => current?.version === sentVersion
-        ? { ...current, maxFileMiB, version: result.version } : current);
-      const saved = { ...settings, maxFileMiB, version: result.version };
-      if (form.getValues("maxFileMiB") === maxFileMiB) resetEditor(saved);
+        ? { ...current, ...body, version: result.version } : current);
+      if (settingsKeys.every((key) => form.getValues(key) === saved[key])) resetEditor(saved);
       else wrote(sentVersion, result.version, saved);
       setFailure(null);
       if (reviewedProposal && activeProposal?.proposalId === reviewedProposal.proposalId) closeProposal();
@@ -113,7 +118,13 @@ function SettingsEditor({ settings, canEdit, platform, refresh, proposal }: Edit
     onError: (error) => {
       if (!mounted.current || !edit.canAct()) return;
       if (error instanceof ApiError && error.code === "Forms.Settings.Invalid") {
-        form.setError("maxFileMiB", { type: "server", message: error.detail || t("forms:settings.invalid", range) });
+        const fieldsWithErrors = settingsKeys.filter((key) => !!error.errors?.[key]?.[0]);
+        for (const key of fieldsWithErrors) {
+          form.setError(key, { type: "server", message: error.errors?.[key]?.[0] });
+        }
+        if (fieldsWithErrors.length === 0) {
+          form.setError("maxFileMiB", { type: "server", message: error.detail || t("forms:settings.invalid", range) });
+        }
         return;
       }
       setFailure(error);
@@ -123,8 +134,12 @@ function SettingsEditor({ settings, canEdit, platform, refresh, proposal }: Edit
   const maximum = Math.min(platformMaximum ?? limit.maximum, limit.maximum);
   const dropProposal = useDropAssistantProposal();
   useLoadAssistantProposalOnce(form.formState.isDirty || save.isPending ? undefined : proposal, (ready) => {
-    form.setValue("maxFileMiB", ready.formValues, { shouldDirty: true });
-    form.clearErrors("maxFileMiB");
+    for (const key of settingsKeys) {
+      const proposed = ready.formValues[key];
+      if (proposed === undefined || settings[key] === undefined) continue;
+      form.setValue(key, proposed, { shouldDirty: true });
+      form.clearErrors(key);
+    }
     setLoadedProposalId(ready.proposalId);
     setFieldRevision((revision) => revision + 1);
   });
@@ -133,7 +148,8 @@ function SettingsEditor({ settings, canEdit, platform, refresh, proposal }: Edit
   const changedSinceProposal = proposalRevision != null && proposalRevision !== version;
   const review = useAssistantProposalFieldReview();
   const value = form.watch("maxFileMiB");
-  const proposedReview = activeProposal && value === activeProposal.formValues ? review([activeProposal.doubtOf("maxFileMiB")]) : undefined;
+  const proposedReview = activeProposal && value === activeProposal.formValues.maxFileMiB
+    ? review([activeProposal.doubtOf("maxFileMiB")]) : undefined;
   const range = { min: format.formatInteger(limit.minimum), max: format.formatInteger(maximum) };
   const label = t("forms:settings.maximumFile");
   const platformLabel = t("forms:settings.platformMaximum");
@@ -170,14 +186,30 @@ function SettingsEditor({ settings, canEdit, platform, refresh, proposal }: Edit
     onContinueEditing: () => setFailure(null),
   });
 
-  const submit = form.handleSubmit(({ maxFileMiB }) => {
+  const submit = form.handleSubmit(({ maxFileMiB, ...values }) => {
     if (!canEdit || save.isPending || !edit.canAct()) return;
     if (maxFileMiB == null || !Number.isInteger(maxFileMiB) || maxFileMiB < limit.minimum || maxFileMiB > maximum) {
       form.setError("maxFileMiB", { type: "range", message: t("forms:settings.invalid", range) });
       return;
     }
+    const changed: Partial<Record<(typeof documentLimitKeys)[number], number>> = {};
+    let valid = true;
+    for (const key of documentLimitKeys) {
+      const next = values[key];
+      if (next === undefined || next === settings[key]) continue;
+      const { minimum, maximum } = getDocumentLimitRange(settings, key);
+      if (next == null || !Number.isInteger(next) || next < minimum || next > maximum) {
+        form.setError(key, { type: "range", message: t("forms:settings.documents.invalid", {
+          min: format.formatInteger(minimum), max: format.formatInteger(maximum),
+        }) });
+        valid = false;
+        continue;
+      }
+      changed[key] = next;
+    }
+    if (!valid) return;
     if (!isConcurrencyConflict(failure)) setFailure(null);
-    save.mutate({ maxFileMiB, version, reviewedProposal: activeProposal });
+    save.mutate({ maxFileMiB, ...changed, version, reviewedProposal: activeProposal });
   });
 
   const actions = canEdit ? <>
@@ -214,6 +246,45 @@ function SettingsEditor({ settings, canEdit, platform, refresh, proposal }: Edit
             ) : null}
           </SectionFields>
         </Section>
+        {documentLimitKeys.some((key) => typeof settings[key] === "number") ? (
+          <Section title={t("forms:settings.documents.title")} phone="inset">
+            <SectionFields className="grid items-start gap-3.5 md:grid-cols-2">
+              {documentLimitKeys.map((key) => {
+                const configured = settings[key];
+                if (typeof configured !== "number") return null;
+                const { minimum, maximum, hardMaximum } = getDocumentLimitRange(settings, key);
+                const numberRange = { min: format.formatInteger(minimum), max: format.formatInteger(maximum) };
+                const details = platform ? t("forms:settings.documents.range", numberRange) :
+                  t("forms:settings.documents.organizationRange", {
+                    ...numberRange, hardMax: format.formatInteger(hardMaximum),
+                  });
+                return <Controller key={key} control={form.control} name={key} render={({ field, fieldState }) => {
+                  const proposed = activeProposal?.formValues[key];
+                  const note = proposed !== undefined && proposed === field.value && activeProposal
+                    ? review([activeProposal.doubtOf(key)]) : undefined;
+                  const selected = field.value;
+                  const warning = !platform && configured > maximum ? t("forms:settings.documents.lowered", numberRange)
+                    : platform && selected != null && selected >= minimum && selected < configured
+                      ? t("forms:settings.documents.lowering", { max: format.formatInteger(selected) }) : note?.warning;
+                  return (
+                    <FormField label={t(`forms:settings.documents.fields.${key}.label`)}
+                      help={t(`forms:settings.documents.fields.${key}.help`, { details })} error={fieldState.error?.message}
+                      warning={warning} aside={note?.adornment}>
+                      <NumberField key={fieldRevision} value={canEdit ? selected ?? null : configured}
+                        unit={t(`forms:settings.documents.fields.${key}.unit`)} disabled={!canEdit || save.isPending}
+                        disabledReason={!canEdit ? t("forms:settings.readOnly") : undefined}
+                        onChange={(next) => {
+                          field.onChange(next);
+                          form.clearErrors(key);
+                          setFailure((current: unknown) => isConcurrencyConflict(current) ? current : null);
+                        }} />
+                    </FormField>
+                  );
+                }} />;
+              })}
+            </SectionFields>
+          </Section>
+        ) : null}
       </form>
       {edit.leaveDialog}
     </Page>

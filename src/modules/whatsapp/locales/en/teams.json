@@ -60,7 +60,8 @@
     "help": "If you leave the team unassigned, the primary assistant answers.",
     "primary": "The primary assistant answers",
     "disabled": "This assistant is inactive. Reactivate it in Assistants to select it.",
-    "inactiveFallback": "This assistant is inactive. The primary assistant answers in the meantime.",
+    "inactiveFallback": "This assistant is inactive: the primary assistant answers in the meantime. If you reactivate it in Assistants, it answers in this team again.",
+    "answersIn": "Answers in {{teams}}",
     "onlyPrimary": "There is no other assistant to select."
   }
 }

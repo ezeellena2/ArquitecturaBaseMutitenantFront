@@ -25,7 +25,11 @@ import { formTabPath } from "../../lib/formTabs";
 import { templateLibraryPath } from "../../registration";
 import { MaxLengthInput } from "../catalog/CatalogCells";
 
-export function UseTemplateDialog({ template, onClose }: { readonly template: FormLibraryDetail; readonly onClose: () => void }) {
+export function UseTemplateDialog({ template, onClose, create }: {
+  readonly template: FormLibraryDetail;
+  readonly onClose: () => void;
+  readonly create?: (body: TemplateUseProposal, key: string) => ReturnType<typeof createFromTemplate>;
+}) {
   const { t } = useTranslation(["forms", "common", "errors"]);
   const client = useQueryClient();
   const navigate = useNavigate();
@@ -41,7 +45,7 @@ export function UseTemplateDialog({ template, onClose }: { readonly template: Fo
   const proposal = useQuery({ queryKey: templateUseProposalQueryKey(template.id),
     queryFn: ({ signal }) => fetchTemplateUseProposal(template.id, signal), staleTime: 0, meta: { silent: true } });
   const { isPending } = proposal;
-  const copy = useIdempotentMutation((body: TemplateUseProposal, key) => createFromTemplate(template.id, body, key), {
+  const copy = useIdempotentMutation((body: TemplateUseProposal, key) => create ? create(body, key) : createFromTemplate(template.id, body, key), {
     sameOperation: (first, second) => first.name === second.name && first.prefix === second.prefix,
     meta: { handlesError: true }, gcTime: 0,
   });
@@ -114,7 +118,7 @@ export function UseTemplateDialog({ template, onClose }: { readonly template: Fo
         </>}
       </DialogBody>
       <DialogFooter>
-        {unavailable ? <Button asChild><Link to={templateLibraryPath} replace
+        {unavailable ? create ? <Button type="button" onClick={onClose}>{t("common:actions.close")}</Button> : <Button asChild><Link to={templateLibraryPath} replace
           onClick={() => void client.invalidateQueries({ queryKey: templatesQueryRoot, refetchType: "none" })}>{t("forms:templateLibrary.back")}</Link></Button> : <>
           <Button type="button" variant="outline" disabled={copy.isPending} onClick={onClose}>{t("common:actions.cancel")}</Button>
           {readError ? null : <Button form={form} type="submit" disabled={isPending || wait.isRunning} pending={copy.isPending}

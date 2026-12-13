@@ -1,3 +1,4 @@
+import { readingWithoutRemovedQuestions } from "../documents/lib/documentReading";
 import { createRequestUuid } from "@/shared/api/requestUuid";
 import type { FormTemplateDraft, FormTemplateQuestion, PlatformTemplate } from "../api/platformTemplates";
 import type { FormQuestionResponse } from "../api/types";
@@ -59,6 +60,8 @@ export function templateDraftBody(values: TemplateEditorValues): FormTemplateDra
       rows: question.rows, rowsOf: question.rowsOf,
     };
   });
+  const reading = values.draft.reading;
   return { ...values.draft, format: 1, questions: ready,
+    ...(reading ? { reading: readingWithoutRemovedQuestions(reading, questions) } : {}),
     titles: titles.map(({ titleId, text, start }) => ({ titleId: titleId ?? createRequestUuid(), text: text.trim(), start })) };
 }

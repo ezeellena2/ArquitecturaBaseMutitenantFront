@@ -10,7 +10,7 @@ export function laterVersion(first: number, second: number): number {
 const profileFields = ["name", "presentation", "tone", "scope", "boundaries", "unknownResponse", "handoffMessage"] as const;
 const locations = ["Unknown", "Physical", "Area"] as const;
 const audiences = ["Customers", "Internal", "Both"] as const;
-const inputs = ["Any", "Text", "Audio"] as const;
+const inputs = ["Any", "Text", "Audio", "Document"] as const;
 const modes = ["Assistant", "Person"] as const;
 const returnRules = ["Idle", "Resolved", "Never"] as const;
 
