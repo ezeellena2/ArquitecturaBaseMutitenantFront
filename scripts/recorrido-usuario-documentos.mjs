@@ -321,9 +321,14 @@ export async function runDocumentosJourney(ctx) {
         () => button(page, "Crear catálogo").click(), { status: 201 });
       const { id } = await response.json();
       assert.match(id, /^[0-9a-f-]{36}$/iu);
+      const imports = `${catalog}/${id}/imports`;
+      const importDialog = visible(page, "dialog", `Importar opciones a «${catalogName}»`);
+      await importDialog.getByText("Planilla del chat del Inicio", { exact: true }).waitFor();
+      const preview = await act(page, apiResponse("POST", imports + "/previews"),
+        () => button(importDialog, "Revisar").click(), { status: 200 });
+      assert.equal((await preview.json()).rowsRead, 2);
+      await act(page, apiResponse("POST", imports), () => button(importDialog, "Aplicar").click(), { status: 200 });
       await heading(page, catalogName).waitFor();
-      await page.getByText("Planilla del chat del Inicio", { exact: true }).filter({ visible: true }).first().waitFor();
-      await act(page, apiResponse("POST", `${catalog}/${id}/imports`), () => button(page, "Aplicar").click(), { status: 200 });
       await page.getByText("Por aprobar", { exact: true }).filter({ visible: true }).first().waitFor();
       await act(page, apiResponse("POST", `${catalog}/${id}/approval`), () => button(page, "Aprobar y activar").click(), { status: 200 });
       await page.getByText("Por aprobar", { exact: true }).filter({ visible: true }).first().waitFor({ state: "hidden" });
