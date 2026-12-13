@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# El manual y el verificador viven en el repo hermano, igual que el contrato HTTP.
+unset GIT_DIR GIT_WORK_TREE
+node ../ArquitecturaBaseMutitenant/scripts/docs-site/impacto.mjs front --mensaje "$1"

@@ -53,7 +53,7 @@ El aspecto sigue «Criterio · Tablas y listas»: encabezado arena de 40 px, tex
 
 ## Lo verifica
 - `pageSizes.test.ts` (E0). `DataTable.test.tsx`, `FilterBar.test.tsx` y `tableSort.test.ts` (264): el encabezado con ↑ ↓ y ↕, el sentido útil de cada tipo, «Ordenar por» con «Columna» y «Orden» en la compu y en el teléfono, y una tabla entera con lo vacío al final, también en una página (los Dueños de `OrganizationPage.test.tsx`). `EditableTable.test.tsx` (E12) se desplaza a lo ancho sin aplastarse, con las fijas corridas lo que ocupan las de antes y la línea entre columnas también en ellas.
-- `option-pagination.test.ts` y `RemoteOptions.test.tsx` (E4), correctivo C2: prohíben el corte fijo en 100 y eligen recursos fuera de la primera página con búsqueda remota.
+- `option-pagination.test.ts` y `RemoteOptions.test.tsx` (E4), correctivo C2: prohíben el corte fijo en 100 y eligen recursos fuera de la primera página con búsqueda remota. `src/test/search-debounce.test.ts` (E0, KAN-691): ninguna consulta recibe lo que se está escribiendo (`pagination.search` o el estado de un campo de texto) sin `useDebouncedValue`; sigue los valores dentro de cada archivo, no los que viajan como prop. `shared/hooks/searchDebounce.test.tsx`: cinco letras seguidas, un pedido.
 - `src/test/filter-counts.test.tsx` (base de la 12, E12; Empresas con la N30): los conteos del resumen se piden una vez, sin la búsqueda ni los filtros, en las seis listas.
 
 ## Detalle
