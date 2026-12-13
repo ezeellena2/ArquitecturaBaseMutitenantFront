@@ -8,7 +8,7 @@ import { execFileSync } from "node:child_process";
 import { e8Definitions, e8ManualChecks, e8SourceRevision, requireE8Control } from "./recorrido-usuario-whatsapp.mjs";
 import * as whatsappJourney from "./recorrido-usuario-whatsapp.mjs";
 import { casosAgentTarget, requireSimulatedChannel } from "./recorrido-usuario-casos-asistente.mjs";
-import { assertTeamReply } from "./recorrido-usuario-varios-asistentes.mjs";
+import { assertRepliesOnce, assertReplyAuthor, assertTeamReply } from "./recorrido-usuario-varios-asistentes.mjs";
 import { botOption, chatsInboxEndpoints, e11Definitions, e11ManualChecks, enterPersonalHome, nationalPhone, outboundCount, runE11Journey,
   untakenInInbox } from "./recorrido-usuario-e11.mjs";
 import { e9Definitions, e9ManualChecks, factorSecretMasks, newcomerOf, operatorNameOf, runE9Journey, waitForAuditList } from "./recorrido-usuario-e9.mjs";
@@ -126,14 +126,14 @@ test("el recorrido de una etapa corre solo sus pasos, con la clave de sus commit
   assert.equal(stageJourneyOf("outbox-vigencia").run, runOutboxValidityJourney);
 });
 
-test("E24 registra el recorrido de los dos equipos y sus cinco pasos", () => {
+test("E24 registra el recorrido de los dos equipos y sus ocho pasos", () => {
   assert.deepEqual(parseJourneyArguments(["--no-build", "--width=390", "--etapa=24-varios-asistentes"]),
     { build: false, widths: [390], stage: "24-varios-asistentes" });
   const stage = stageJourneyOf("24-varios-asistentes");
   assert.equal(stage.definitions, whatsappJourney.variosAsistentesDefinitions);
   assert.equal(stage.manual, whatsappJourney.variosAsistentesManualChecks);
   assert.equal(stage.run, whatsappJourney.runVariosAsistentesJourney);
-  assert.deepEqual(stage.definitions.map(({ id }) => id), ["E24-01", "E24-02", "E24-03", "E24-04", "E24-05"]);
+  assert.deepEqual(stage.definitions.map(({ id }) => id), ["E24-01", "E24-02", "E24-03", "E24-04", "E24-05", "E24-06", "E24-07", "E24-08"]);
   assert.ok(stage.definitions.every(({ recorrido }) => recorrido === "dos-equipos-con-su-asistente"));
 });
 
@@ -150,7 +150,7 @@ test("E24 exige el proveedor simulado antes de tocar datos o páginas", async ()
 test("E24 comprueba el asistente real de cada respuesta, el equipo, el chat y el historial", () => {
   const oldReply = { id: "old", text: "Primera respuesta", assistantName: "Soporte", direction: "Outbound" };
   const newReply = { id: "new", text: "Respuesta nueva", assistantName: "Ventas", direction: "Outbound" };
-  const detail = { conversation: { id: "chat", team: { id: "sales" } }, messages: { items: [oldReply, newReply] } };
+  const detail = { conversation: { id: "chat", team: { id: "sales" }, assistantName: "Ventas" }, messages: { items: [oldReply, newReply] } };
   const expected = { chatId: "chat", teamId: "sales", assistant: "Ventas", reply: newReply.text, previous: oldReply };
   assert.equal(assertTeamReply(detail, expected), newReply);
   assert.throws(() => assertTeamReply(detail, { ...expected, chatId: "fresh" }), /identidad/u);
@@ -158,6 +158,26 @@ test("E24 comprueba el asistente real de cada respuesta, el equipo, el chat y el
   assert.throws(() => assertTeamReply(detail, { ...expected, assistant: "Soporte" }), /asistente/u);
   assert.throws(() => assertTeamReply({ ...detail, messages: { items: [newReply] } }, expected), /historial/u);
   assert.throws(() => assertTeamReply({ ...detail, messages: { items: [oldReply, newReply, newReply] } }, expected), /sola vez/u);
+  // La cabecera y la lista: un chat que sigue nombrando al asistente anterior no pasa aunque la respuesta sea la correcta.
+  assert.throws(() => assertTeamReply({ ...detail, conversation: { ...detail.conversation, assistantName: "Soporte" } }, expected), /cabecera/u);
+});
+
+test("E24 comprueba en el hilo el autor visible de la respuesta", () => {
+  assert.doesNotThrow(() => assertReplyAuthor("Asistente Ventas E24 · 14:35", "Asistente Ventas E24"));
+  assert.throws(() => assertReplyAuthor("Asistente Soporte E24 · 14:35", "Asistente Ventas E24"), /hilo muestra/u);
+  assert.throws(() => assertReplyAuthor("Pendiente · 14:35", "Asistente Ventas E24"), /hilo muestra/u);
+  assert.throws(() => assertReplyAuthor(null, "Asistente Ventas E24"), /hilo muestra/u);
+});
+
+test("E24 vuelve a contar al final cada respuesta del chat con su autor", () => {
+  const support = { id: "a", text: "Soporte", assistantName: "Soporte", direction: "Outbound" };
+  const sales = { id: "b", text: "Ventas", assistantName: "Ventas", direction: "Outbound" };
+  const inbound = { id: "c", text: "Ventas", direction: "Inbound" };
+  const replies = [["Soporte", "Soporte"], ["Ventas", "Ventas"]];
+  assert.doesNotThrow(() => assertRepliesOnce({ messages: { items: [support, sales, inbound] } }, replies));
+  assert.throws(() => assertRepliesOnce({ messages: { items: [support, sales, { ...sales, id: "d" }] } }, replies), /una sola vez/u);
+  assert.throws(() => assertRepliesOnce({ messages: { items: [support] } }, replies), /una sola vez/u);
+  assert.throws(() => assertRepliesOnce({ messages: { items: [support, { ...sales, assistantName: "Principal" }] } }, replies), /asistente/u);
 });
 
 test("E23 resuelve la ruta singular del corte anterior y la plural del principal en E24", async () => {
