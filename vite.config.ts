@@ -68,6 +68,15 @@ export default defineConfig(({ mode }) => ({
     globals: true,
     setupFiles: "./src/test/setup.ts",
     css: false,
+    // KAN-686: informe sin umbral; `npm test -- --coverage` lo deja en .local/cobertura.
+    coverage: {
+      provider: "v8",
+      include: ["src/**/*.{ts,tsx}"],
+      exclude: ["src/**/*.test.{ts,tsx}", "src/test/**", "src/shared/api/generated/**", "src/**/*.d.ts"],
+      reporter: ["text-summary", "json-summary", "cobertura"],
+      reportsDirectory: ".local/cobertura",
+      reportOnFailure: true,
+    },
     // Claude Code arma sus worktrees dentro de .claude/, así que ahí hay copias enteras del proyecto con sus
     // propios tests. Sin esta exclusión, "npm run test" corre también los de otra sesión y falla por eso.
     // Las pruebas Playwright usan node:test y navegador real, no el entorno jsdom de Vitest.

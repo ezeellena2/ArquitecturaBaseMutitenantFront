@@ -72,3 +72,47 @@ jobs:
         # Corre aunque falle un paso anterior: un rojo de los tests no tapa un aviso nuevo.
         if: ${{ !cancelled() }}
         run: npm audit --audit-level=high
+
+  # KAN-686: la cobertura va aparte, sin umbral y sin frenar nada. Instrumentar tarda cerca del doble y hace vencer tests,
+  # así que corre solo en main (no demora ningún PR), con más tiempo por test; quien dice si los tests pasan es el de arriba.
+  cobertura:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          path: ArquitecturaBaseMutitenantFront
+          persist-credentials: false
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: ${{ env.BACKEND_REPOSITORY }}
+          ref: main
+          path: ArquitecturaBaseMutitenant
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: ArquitecturaBaseMutitenantFront/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Medir la cobertura
+        continue-on-error: true
+        run: npm test -- --coverage --testTimeout=60000 --hookTimeout=60000
+
+      - name: Resumir la cobertura
+        run: node scripts/cobertura-resumen.mjs .local/cobertura/coverage-summary.json >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Guardar la cobertura
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: cobertura-front
+          path: ArquitecturaBaseMutitenantFront/.local/cobertura/*.*
+          # .local/ es una carpeta oculta: sin esto la subida la saltea.
+          include-hidden-files: true
+          retention-days: 14
