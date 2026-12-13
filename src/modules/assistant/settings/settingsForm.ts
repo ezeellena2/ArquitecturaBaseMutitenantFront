@@ -17,9 +17,18 @@ export const whatsappLimitFields = [
   { name: "maxRepliesPerDay", label: "assistant:settings.whatsappLimits.maxRepliesPerDay", unit: "assistant:settings.whatsappLimits.replies" },
   { name: "maxFormOffersPerDay", label: "assistant:settings.whatsappLimits.maxFormOffersPerDay", unit: "assistant:settings.whatsappLimits.offers" },
 ] as const;
+/** KAN-708: las consultas al Asistente a la vez, por organización y con la clave de IA de Plataforma. */
+export const turnPlaceConstraints = {
+  maxConcurrentTurnsPerOrganization: platformConstraints.maxConcurrentTurnsPerOrganization,
+  maxConcurrentPlatformKeyTurns: platformConstraints.maxConcurrentPlatformKeyTurns,
+};
+export const turnPlaceFields = [
+  { name: "maxConcurrentTurnsPerOrganization", label: "assistant:settings.turnPlaces.perOrganization", unit: "assistant:settings.turnPlaces.queries" },
+  { name: "maxConcurrentPlatformKeyTurns", label: "assistant:settings.turnPlaces.platformKey", unit: "assistant:settings.turnPlaces.queries" },
+] as const;
 const moneySchema = (t: TFunction) => z.object({ amount: z.number(), currency: z.string() }).refine((value) => value.amount >= validationConstraints.AssistantInputMoney.amount.minimum && value.amount < validationConstraints.AssistantInputMoney.amount.exclusiveMaximum && value.currency.length > 0, t("assistant:settings.validation.money"));
 export const assistantMoneySchema = (t: TFunction) => moneySchema(t).nullable().refine((value) => value !== null, t("assistant:settings.validation.money"));
-export function settingsSchema(t: TFunction, platform: boolean, showWhatsAppLimits: boolean) {
+export function settingsSchema(t: TFunction, platform: boolean, showWhatsAppLimits: boolean, showTurnPlaces = false) {
   const positiveInteger = z.number().int(t("assistant:settings.validation.limit")).min(1, t("assistant:settings.validation.limit")).max(validationConstraints.UpdatePlatformAssistantSettingsHttpRequest.dailyMessageLimit.maximum, t("assistant:settings.validation.limit")).nullable();
   const whatsappLimitError = t("assistant:settings.whatsappLimits.invalid");
   const whatsappLimit = ({ minimum, maximum }: { minimum: number; maximum: number }) => z.number()
@@ -34,6 +43,8 @@ export function settingsSchema(t: TFunction, platform: boolean, showWhatsAppLimi
     maxReplyLength: whatsappLimit(whatsappLimitConstraints.maxReplyLength),
     maxRepliesPerDay: whatsappLimit(whatsappLimitConstraints.maxRepliesPerDay),
     maxFormOffersPerDay: whatsappLimit(whatsappLimitConstraints.maxFormOffersPerDay),
+    maxConcurrentTurnsPerOrganization: whatsappLimit(turnPlaceConstraints.maxConcurrentTurnsPerOrganization),
+    maxConcurrentPlatformKeyTurns: whatsappLimit(turnPlaceConstraints.maxConcurrentPlatformKeyTurns),
     keyAction: z.enum(["keep", "replace", "clear"]),
   }).superRefine((value, ctx) => {
     if (!value.modelId) ctx.addIssue({ code: "custom", path: ["modelId"], message: t("assistant:settings.validation.model") });
@@ -46,12 +57,20 @@ export function settingsSchema(t: TFunction, platform: boolean, showWhatsAppLimi
         if (value[name] === null) ctx.addIssue({ code: "custom", path: [name], message: whatsappLimitError });
       }
     }
+    if (showTurnPlaces) {
+      for (const { name } of turnPlaceFields) {
+        if (value[name] === null) ctx.addIssue({ code: "custom", path: [name], message: whatsappLimitError });
+      }
+    }
   });
 }
 export type SettingsValues = z.infer<ReturnType<typeof settingsSchema>>;
 export type SettingsRead = OrganizationAssistantSettingsResponse | PlatformAssistantSettingsResponse;
 export function whatsAppMaximums(values: SettingsValues) {
   return { maxReplyLength: values.maxReplyLength, maxRepliesPerDay: values.maxRepliesPerDay, maxFormOffersPerDay: values.maxFormOffersPerDay };
+}
+export function turnPlaces(values: SettingsValues) {
+  return { maxConcurrentTurnsPerOrganization: values.maxConcurrentTurnsPerOrganization, maxConcurrentPlatformKeyTurns: values.maxConcurrentPlatformKeyTurns };
 }
 export function settingsValues(settings: SettingsRead): SettingsValues {
   const platform = "defaultModelId" in settings;
@@ -65,5 +84,7 @@ export function settingsValues(settings: SettingsRead): SettingsValues {
     retentionDays: settings.retentionDays, keyAction: "keep",
     maxReplyLength: platform ? settings.maxReplyLength ?? null : null,
     maxRepliesPerDay: platform ? settings.maxRepliesPerDay ?? null : null,
-    maxFormOffersPerDay: platform ? settings.maxFormOffersPerDay ?? null : null };
+    maxFormOffersPerDay: platform ? settings.maxFormOffersPerDay ?? null : null,
+    maxConcurrentTurnsPerOrganization: platform ? settings.maxConcurrentTurnsPerOrganization ?? null : null,
+    maxConcurrentPlatformKeyTurns: platform ? settings.maxConcurrentPlatformKeyTurns ?? null : null };
 }

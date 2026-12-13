@@ -52959,6 +52959,17 @@ export interface components {
         };
         /** @enum {string} */
         AssistantProvider: "Anthropic" | "OpenAI";
+        /**
+         * @description El evento `queue` del stream (KAN-708): la consulta espera un lugar y tiene Ahead antes; sale otra vez
+         *     con Waiting en false cuando deja de esperar.
+         */
+        AssistantQueueEventResponse: {
+            /** Format: uuid */
+            turnId: string;
+            waiting: boolean;
+            /** Format: int32 */
+            ahead: number;
+        };
         AssistantQuickDataResponse: components["schemas"]["AssistantQuickDataResponseAssistantPeopleQuickDataResponse"] | components["schemas"]["AssistantQuickDataResponseAssistantInvitationsQuickDataResponse"] | components["schemas"]["AssistantQuickDataResponseAssistantAuditQuickDataResponse"] | components["schemas"]["AssistantQuickDataResponseAssistantOrganizationsQuickDataResponse"] | components["schemas"]["AssistantQuickDataResponseAssistantRecoveriesQuickDataResponse"] | components["schemas"]["AssistantQuickDataResponseAssistantSecurityQuickDataResponse"] | components["schemas"]["AssistantQuickDataResponseAssistantUsageQuickDataResponse"] | components["schemas"]["AssistantQuickDataResponseAssistantAccountQuickDataResponse"] | components["schemas"]["AssistantQuickDataResponseAssistantInteractionsQuickDataResponse"];
         AssistantQuickDataResponseAssistantAccountQuickDataResponse: {
             displayName?: null | string;
@@ -53121,7 +53132,7 @@ export interface components {
             monthlyResetAtUtc: null | string;
             audioRecording?: null | components["schemas"]["AssistantAudioRecordingResponse"];
         };
-        AssistantStreamHttpResponse: components["schemas"]["AssistantStreamHttpResponseAssistantStartStreamHttpResponse"] | components["schemas"]["AssistantStreamHttpResponseAssistantDeltaStreamHttpResponse"] | components["schemas"]["AssistantStreamHttpResponseAssistantToolStreamHttpResponse"] | components["schemas"]["AssistantStreamHttpResponseAssistantTitleStreamHttpResponse"] | components["schemas"]["AssistantStreamHttpResponseAssistantDoneStreamHttpResponse"] | components["schemas"]["AssistantStreamHttpResponseAssistantErrorStreamHttpResponse"];
+        AssistantStreamHttpResponse: components["schemas"]["AssistantStreamHttpResponseAssistantStartStreamHttpResponse"] | components["schemas"]["AssistantStreamHttpResponseAssistantQueueStreamHttpResponse"] | components["schemas"]["AssistantStreamHttpResponseAssistantDeltaStreamHttpResponse"] | components["schemas"]["AssistantStreamHttpResponseAssistantToolStreamHttpResponse"] | components["schemas"]["AssistantStreamHttpResponseAssistantTitleStreamHttpResponse"] | components["schemas"]["AssistantStreamHttpResponseAssistantDoneStreamHttpResponse"] | components["schemas"]["AssistantStreamHttpResponseAssistantErrorStreamHttpResponse"];
         AssistantStreamHttpResponseAssistantDeltaStreamHttpResponse: {
             /**
              * @description discriminator enum property added by openapi-typescript
@@ -53145,6 +53156,14 @@ export interface components {
              */
             event: "error";
             data: components["schemas"]["AssistantErrorEventResponse"];
+        };
+        AssistantStreamHttpResponseAssistantQueueStreamHttpResponse: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            event: "queue";
+            data: components["schemas"]["AssistantQueueEventResponse"];
         };
         AssistantStreamHttpResponseAssistantStartStreamHttpResponse: {
             /**
@@ -58844,6 +58863,16 @@ export interface components {
             maxRepliesPerDay?: null | number;
             /** Format: int32 */
             maxFormOffersPerDay?: null | number;
+            /**
+             * Format: int32
+             * @description KAN-708: las consultas de una organización que corren a la vez.
+             */
+            maxConcurrentTurnsPerOrganization?: null | number;
+            /**
+             * Format: int32
+             * @description KAN-708: las consultas con la clave de Plataforma que corren a la vez, entre todas las organizaciones.
+             */
+            maxConcurrentPlatformKeyTurns?: null | number;
         };
         /** @description Una fila de la auditoría ya traducida: qué pasó, sobre qué, quién y con qué motivo. */
         PlatformAuditEventResponse: {
@@ -60007,6 +60036,10 @@ export interface components {
             maxRepliesPerDay?: null | number;
             /** Format: int32 */
             maxFormOffersPerDay?: null | number;
+            /** Format: int32 */
+            maxConcurrentTurnsPerOrganization?: null | number;
+            /** Format: int32 */
+            maxConcurrentPlatformKeyTurns?: null | number;
         };
         UpdatePlatformFeatureHttpRequest: {
             enabled?: null | boolean;

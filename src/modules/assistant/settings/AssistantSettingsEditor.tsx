@@ -43,13 +43,14 @@ import { assistantSettingsKey, updateAssistantSettings } from "../api/settings";
 import { ModelCatalog } from "./ModelCatalog";
 import { ModelEditorDialog } from "./ModelEditorDialog";
 import { ModelSelect } from "./ModelSelect";
-import { assistantKeyMaxLength, settingsSchema, settingsValues, whatsappLimitConstraints, whatsappLimitFields, whatsAppMaximums, type SettingsRead, type SettingsValues } from "./settingsForm";
+import { assistantKeyMaxLength, settingsSchema, settingsValues, turnPlaceConstraints, turnPlaceFields, turnPlaces, whatsappLimitConstraints, whatsappLimitFields, whatsAppMaximums, type SettingsRead, type SettingsValues } from "./settingsForm";
 import { usePrivateSettingsOperation } from "./usePrivateSettingsOperation";
 
 const tabKeys = ["tab"] as const;
 const fieldMap: Record<string, keyof SettingsValues> = { mode: "mode", modelId: "modelId", defaultModelId: "modelId", effort: "effort", dailyMessageLimit: "dailyMessageLimit",
   monthlyBudget: "monthlyBudget", monthlyOrganizationBudget: "monthlyBudget", monthlyPersonalBudget: "monthlyPersonalBudget", allowedModelIds: "allowedModelIds", personalEnabled: "personalEnabled", retentionDays: "retentionDays", keyAction: "keyAction", apiKey: "keyAction",
-  maxReplyLength: "maxReplyLength", maxRepliesPerDay: "maxRepliesPerDay", maxFormOffersPerDay: "maxFormOffersPerDay" };
+  maxReplyLength: "maxReplyLength", maxRepliesPerDay: "maxRepliesPerDay", maxFormOffersPerDay: "maxFormOffersPerDay",
+  maxConcurrentTurnsPerOrganization: "maxConcurrentTurnsPerOrganization", maxConcurrentPlatformKeyTurns: "maxConcurrentPlatformKeyTurns" };
 /// Cada falla del proveedor en su lugar (0064 §6 y §7, Asistente-Config-Org y Plat-Asistente-Config): la clave rechazada
 /// o ilegible, en la clave; el modelo no aceptado, en el modelo; lo demás, en la banda. El back manda solo la que arregla
 /// quien mira, según quién paga; un código que esta versión no conoce no se muestra.
@@ -65,6 +66,8 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
   const { t } = useTranslation(["assistant", "common", "enums"]); const client = useQueryClient(); const format = useFormat(); const { phone } = useAppChrome();
   const platform = "defaultModelId" in settings;
   const showWhatsAppLimits = platform && whatsappLimitFields.every(({ name }) => settings[name] != null);
+  // KAN-708: una versión del back que todavía no los publica no los muestra ni los manda.
+  const showTurnPlaces = platform && turnPlaceFields.every(({ name }) => settings[name] != null);
   const scope = { access: me.access, tenantId: me.activeTenantId ?? null, userId: me.id };
   const settingsKey = assistantSettingsKey(scope);
   const navigation = useNavigation(); const location = useLocation();
@@ -81,7 +84,7 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
     meta: { silent: true },
   });
   const catalogError = catalog.error ?? savedModels.error;
-  const schema = useMemo(() => settingsSchema(t, platform, showWhatsAppLimits), [t, platform, showWhatsAppLimits]);
+  const schema = useMemo(() => settingsSchema(t, platform, showWhatsAppLimits, showTurnPlaces), [t, platform, showWhatsAppLimits, showTurnPlaces]);
   const { form, version, wrote, resetTo } = useEditForm({ read: settings, toValues: settingsValues, resolver: zodResolver(schema) });
   const values = useWatch({ control: form.control });
   const ownKey = !platform && values.mode === "OwnKey";
@@ -151,7 +154,8 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
       const clean = { ...sent.values, keyAction: "keep" as const }; form.reset(clean); resetFields();
       const saved: SettingsRead = "defaultModelId" in sent.read
         ? { ...sent.read, defaultModelId: clean.modelId, allowedModelIds: clean.allowedModelIds, effort: clean.effort, dailyMessageLimit: clean.dailyMessageLimit!, monthlyOrganizationBudget: clean.monthlyBudget!, monthlyPersonalBudget: clean.monthlyPersonalBudget!, personalEnabled: clean.personalEnabled, retentionDays: clean.retentionDays!,
-          ...("maxReplyLength" in sent.request ? whatsAppMaximums(clean) : {}), version: response.version }
+          ...("maxReplyLength" in sent.request ? whatsAppMaximums(clean) : {}),
+          ...("maxConcurrentTurnsPerOrganization" in sent.request ? turnPlaces(clean) : {}), version: response.version }
         : { ...sent.read, mode: clean.mode, modelId: clean.modelId, effort: clean.effort, ...(clean.mode === "OwnKey" ? { dailyMessageLimit: clean.dailyMessageLimit!, monthlyBudget: clean.monthlyBudget } : {}), version: response.version };
       if (sent.request.keyAction !== "keep") { saved.hasKey = sent.request.keyAction === "replace"; saved.maskedKeySuffix = null; }
       setOwnRead((previous) => ({ replacedVersions: new Set([...(previous?.replacedVersions ?? []), sent.request.version!]), saved }));
@@ -225,7 +229,7 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
       }
       const request: SettingsOperation["request"] = platform
         ? { defaultModelId: sent.modelId, allowedModelIds: [...sent.allowedModelIds], effort: sent.effort, dailyMessageLimit: sent.dailyMessageLimit, monthlyOrganizationBudget: sent.monthlyBudget, monthlyPersonalBudget: sent.monthlyPersonalBudget, personalEnabled: sent.personalEnabled, retentionDays: sent.retentionDays,
-          ...(showWhatsAppLimits ? whatsAppMaximums(sent) : {}), keyAction, apiKey, version }
+          ...(showWhatsAppLimits ? whatsAppMaximums(sent) : {}), ...(showTurnPlaces ? turnPlaces(sent) : {}), keyAction, apiKey, version }
         : { mode: sent.mode, modelId: sent.modelId, effort: sent.effort, ...(sent.mode === "OwnKey" ? { dailyMessageLimit: sent.dailyMessageLimit, monthlyBudget: sent.monthlyBudget } : {}), keyAction, apiKey, version };
       // Congela también la metadata confirmada (hasKey/suffix) de la versión editada.
       sendSettings({ request, values: sent, read: ownSaved && ownSaved.version === version ? ownSaved : settings });
@@ -313,6 +317,17 @@ export function AssistantSettingsEditor({ me, settings, loadError, reload }: {
           render={({ field }) => <FormField label={t(label)} required error={errors[name]?.message} help={t("assistant:settings.whatsappLimits.range", {
             minimum: format.formatQuantity(whatsappLimitConstraints[name].minimum),
             maximum: format.formatQuantity(whatsappLimitConstraints[name].maximum),
+          })}>
+            <NumberField key={formEpoch} required value={field.value} unit={t(unit)} onChange={(value) => { changed(name); field.onChange(value); }} />
+          </FormField>} />)}
+      </SectionFields>
+    </Section> : null}
+    {showTurnPlaces ? <Section title={t("assistant:settings.turnPlaces.title")} help={t("assistant:settings.turnPlaces.help")} phone="inset">
+      <SectionFields className="grid gap-3.5 md:grid-cols-2 md:gap-x-5">
+        {turnPlaceFields.map(({ name, label, unit }) => <Controller key={name} control={form.control} name={name}
+          render={({ field }) => <FormField label={t(label)} required error={errors[name]?.message} help={t("assistant:settings.turnPlaces.range", {
+            minimum: format.formatQuantity(turnPlaceConstraints[name].minimum),
+            maximum: format.formatQuantity(turnPlaceConstraints[name].maximum),
           })}>
             <NumberField key={formEpoch} required value={field.value} unit={t(unit)} onChange={(value) => { changed(name); field.onChange(value); }} />
           </FormField>} />)}

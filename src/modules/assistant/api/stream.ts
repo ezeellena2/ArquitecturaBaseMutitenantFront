@@ -2,7 +2,7 @@ import { SseFrames } from "@/shared/api/sse";
 import { assistantAttachmentTypes } from "../lib/assistantFiles";
 import { schemaEnums, validationConstraints } from "@/shared/api/generated/validation";
 import { z } from "zod";
-import type { AssistantAttachmentSummaryResponse, AssistantDeltaEventResponse, AssistantErrorEventResponse, AssistantLinkResponse, AssistantMessageProposalResponse, AssistantMessageResponse, AssistantStartEventResponse, AssistantStreamHttpResponse, AssistantTitleEventResponse, AssistantToolEventResponse, AssistantTurnResultResponse, AssistantTurnUsageResponse } from "@/modules/assistant/api/types";
+import type { AssistantAttachmentSummaryResponse, AssistantDeltaEventResponse, AssistantErrorEventResponse, AssistantLinkResponse, AssistantMessageProposalResponse, AssistantMessageResponse, AssistantQueueEventResponse, AssistantStartEventResponse, AssistantStreamHttpResponse, AssistantTitleEventResponse, AssistantToolEventResponse, AssistantTurnResultResponse, AssistantTurnUsageResponse } from "@/modules/assistant/api/types";
 
 export class AssistantStreamError extends Error {
   readonly code: "Assistant.Stream.Protocol" | "Assistant.Stream.Incomplete";
@@ -52,6 +52,7 @@ const delta: z.ZodType<AssistantDeltaEventResponse> = z.object({ turnId: z.strin
 const tool: z.ZodType<AssistantToolEventResponse> = z.object({
   turnId: z.string(), toolKey: z.string(), state: z.enum(["running", "complete", "failed"]), labelKey: z.string(),
 });
+const queue: z.ZodType<AssistantQueueEventResponse> = z.object({ turnId: z.string(), waiting: z.boolean(), ahead: integer.min(0) });
 const title: z.ZodType<AssistantTitleEventResponse> = z.object({ conversationId: z.string(), title: z.string(), version });
 const failed: z.ZodType<AssistantErrorEventResponse> = z.object({
   turnId: z.string().nullish(), code: z.string(), traceId: z.string(), retryAfter: integer.nullish(), status: z.literal("Failed"),
@@ -79,6 +80,7 @@ function parseEvent(event: string, text: string): AssistantStreamHttpResponse | 
     case "start": return { event, data: validate(start, parseJson(text)) };
     case "delta": return { event, data: validate(delta, parseJson(text)) };
     case "tool": return { event, data: validate(tool, parseJson(text)) };
+    case "queue": return { event, data: validate(queue, parseJson(text)) };
     case "title": return { event, data: validate(title, parseJson(text)) };
     case "error": return { event, data: validate(failed, parseJson(text)) };
     case "done": return { event, data: validate(turn, parseJson(text)) };

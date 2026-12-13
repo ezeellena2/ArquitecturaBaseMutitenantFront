@@ -69,6 +69,7 @@ export type AssistantStartStreamHttpResponse = ApiSchemas["AssistantStreamHttpRe
 export type AssistantTitleStreamHttpResponse = ApiSchemas["AssistantStreamHttpResponseAssistantTitleStreamHttpResponse"];
 export type AssistantToolStreamHttpResponse = ApiSchemas["AssistantStreamHttpResponseAssistantToolStreamHttpResponse"];
 export type AssistantTitleEventResponse = ApiSchemas["AssistantTitleEventResponse"];
+export type AssistantQueueEventResponse = ApiSchemas["AssistantQueueEventResponse"];
 export type AssistantToolEventResponse = ApiSchemas["AssistantToolEventResponse"];
 export type AssistantToolState = ApiSchemas["AssistantToolState"];
 export type AssistantTurnResultResponse = ApiSchemas["AssistantTurnResultResponse"];

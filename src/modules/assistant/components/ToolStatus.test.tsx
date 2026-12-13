@@ -30,6 +30,29 @@ it("dice que lee sólo durante la consulta inicial con un archivo de ejemplo del
   expect(screen.queryByRole("status")).not.toBeInTheDocument();
 });
 
+it("dice cuántas consultas tiene antes mientras espera su lugar y lo deja al empezar (KAN-708)", async () => {
+  const instance = createInstance();
+  await instance.init({ lng: "es", resources: { es: { assistant: es }, en: { assistant: en } } });
+  const view = (turn: ReturnType<typeof started>) => <I18nextProvider i18n={instance}><ToolStatus turn={turn} pending /></I18nextProvider>;
+  const queue = (waiting: boolean, ahead: number, turnId = "turn") => ({ event: "queue" as const, data: { turnId, waiting, ahead } });
+  const waiting = reduceAssistantTurn(started(), queue(true, 3));
+  const app = render(view(waiting));
+  expect(screen.getByRole("status")).toHaveTextContent("Tu consulta está en espera, hay 3 antes.");
+  app.rerender(view(reduceAssistantTurn(waiting, queue(true, 1))));
+  expect(screen.getByRole("status")).toHaveTextContent("Tu consulta está en espera, hay 1 antes.");
+  app.rerender(view(reduceAssistantTurn(waiting, queue(true, 0))));
+  expect(screen.getByRole("status")).toHaveTextContent("Tu consulta está en espera; es la próxima.");
+  expect(reduceAssistantTurn(waiting, queue(true, 5, "other"))).toBe(waiting);
+  const startedAgain = reduceAssistantTurn(waiting, queue(false, 0));
+  expect(startedAgain.queue).toBeUndefined();
+  app.rerender(view(startedAgain));
+  expect(screen.getByRole("status")).toHaveTextContent("Consultando…");
+  expect(reduceAssistantTurn(waiting, { event: "delta", data: { turnId: "turn", sequence: 1, text: "Hola" } }).queue).toBeUndefined();
+  await instance.changeLanguage("en");
+  app.rerender(view(reduceAssistantTurn(waiting, queue(true, 2))));
+  expect(screen.getByRole("status")).toHaveTextContent("Your question is waiting, 2 ahead of it.");
+});
+
 it("sólo identifica como ejemplo el PDF o foto de autoría y el Word que admite el motor de Formularios", () => {
   const word = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
   for (const type of ["image/jpeg", "image/png", "application/pdf", word]) expect(isAssistantFormExample("Form", type)).toBe(true);

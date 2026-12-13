@@ -193,6 +193,12 @@ export const validationConstraints = {
       "maximum": 4294967295
     }
   },
+  "AssistantQueueEventResponse": {
+    "ahead": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
   "AssistantQuickDataResponseAssistantInvitationsQuickDataResponse": {
     "totalCount": {
       "minimum": -2147483648,
@@ -3996,6 +4002,14 @@ export const validationConstraints = {
     "maxFormOffersPerDay": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    },
+    "maxConcurrentTurnsPerOrganization": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "maxConcurrentPlatformKeyTurns": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "PlatformAuditListResponse": {
@@ -4597,6 +4611,14 @@ export const validationConstraints = {
     "maxFormOffersPerDay": {
       "minimum": 1,
       "maximum": 50
+    },
+    "maxConcurrentTurnsPerOrganization": {
+      "minimum": 1,
+      "maximum": 200
+    },
+    "maxConcurrentPlatformKeyTurns": {
+      "minimum": 1,
+      "maximum": 2000
     }
   },
   "UpdatePlatformFeatureHttpRequest": {
@@ -5277,6 +5299,11 @@ export const schemaEnumValues = {
   "AssistantStreamHttpResponseAssistantErrorStreamHttpResponse": {
     "event": [
       "error"
+    ]
+  },
+  "AssistantStreamHttpResponseAssistantQueueStreamHttpResponse": {
+    "event": [
+      "queue"
     ]
   },
   "AssistantStreamHttpResponseAssistantStartStreamHttpResponse": {
