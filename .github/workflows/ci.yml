@@ -69,4 +69,6 @@ jobs:
 
       # KAN-683: una falla alta o crítica conocida frena. Va al final: un aviso nuevo no tapa el resultado de los tests.
       - name: Buscar dependencias con fallas conocidas
+        # Corre aunque falle un paso anterior: un rojo de los tests no tapa un aviso nuevo.
+        if: ${{ !cancelled() }}
         run: npm audit --audit-level=high
