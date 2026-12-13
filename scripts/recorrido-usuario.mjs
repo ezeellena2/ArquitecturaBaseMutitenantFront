@@ -1,5 +1,6 @@
 // node scripts/recorrido-usuario.mjs [--no-build] [--width=1440|--width=390] [--etapa=<clave>]
 // Requiere Docker/Aspire y npm install. Base propia, correos pickup y un solo perfil Chromium temporal.
+import { safeDiagnostic } from "./recorrido-diagnostico.mjs";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -52,12 +53,7 @@ export function journeyDate(now = new Date()) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Argentina/Buenos_Aires", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
 }
 
-export function safeDiagnostic(message) {
-  // eslint-disable-next-line no-control-regex -- ESC es intencional para quitar el formato ANSI del diagnóstico.
-  return String(message).replace(/\u001b\[[0-9;]*m/g, "").replace(/https?:\/\/[^\s"'<>]+/g, (url) => {
-    try { const value = new URL(url); return `${value.origin}${value.pathname}`; } catch { return "[URL]"; }
-  }).replace(/\babmi_[A-Za-z0-9_-]+/gu, "[secreto]").replace(/\b\d{6}\b/g, "[código]").replace(/[A-Za-z0-9_.-]{80,}/g, "[dato omitido]").slice(0, 800);
-}
+export { safeDiagnostic };
 
 export function journeyFailure(activeStep, errors) {
   // Assert y Playwright pueden incluir un OTP, fragmento o cuerpo HTTP en su mensaje.
