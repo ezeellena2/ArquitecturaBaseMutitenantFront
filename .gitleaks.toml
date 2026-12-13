@@ -44,4 +44,4 @@ description = "Huella SHA-256 del contrato anotada en el informe de la galería 
 targetRules = ["generic-api-key"]
 condition = "AND"
 paths = ['''^docs/design/capturas/etapa-8/informe\.md$''']
-regexes = ['''^[0-9A-F]{64}$''']
+regexes = ['''^9BB3828BCB0EBE4E3217B8B70E3E153BD618E857CBB4223234C5C70967FC4078$''']
