@@ -25,6 +25,8 @@
 - **Público/Personal:** probar la lógica importante, sin un caso por estado visual: clasificación exacta de hosts/puertos, rutas privadas ausentes, scope exacto del 404 público, API/URL/paginado del directorio, retorno OIDC propio, recuperación Consumer sin creación silenciosa, sesión/CTA/menú y gates Personal. La galería y el recorrido real comprueban los tableros aprobados; una prueba visual no sustituye aislamiento backend ni OIDC real.
 
 - Galería: `node scripts/capturar-etapa.mjs --casos scripts/capturas/etapa-8b.json --app-url http://localtest.me:5192`. La app se fotografía en el tamaño de su tablero (1440, 390, o 320 al lado del de 390) con escala 1: desde la v166 el lienzo dibuja la compu en la escala que se ve en pantalla (decisión 180), la misma que da la app. Casos y pendientes van en datos; PNG e index.html en docs/design/capturas/etapa-<n>/. No lleva tests propios ni recibos/hashes; sólo capturar lo nuevo o cambiado.
+- **Cobertura y mutantes:** en cada push a `main`, el trabajo `cobertura` del CI deja la tabla por carpeta en su resumen y el artefacto `cobertura-front` (en local, `npm test -- --coverage`, a `.local/cobertura/`); sin umbral. Instrumentar tarda el doble y hace vencer tests: ese trabajo no frena nada y la cifra es un piso. `npm run mutantes` (Stryker sobre `src/shared/lib`, solo con los tests de esa carpeta; en CI, semanal o a pedido) deja `.local/mutantes/mutantes.html`: un mutante que sobrevive es un cambio de conducta que ningún test notó, y `no coverage`, código que ninguno ejecuta.
+
 ## Prohibido
 - `getByTestId` si existe un rol accesible.
 - Snapshots de pantallas enteras.

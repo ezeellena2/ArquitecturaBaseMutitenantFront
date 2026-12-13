@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "vitest",
+  "vitest": { "dir": "src/shared/lib" },
+  "concurrency": 4,
+  "mutate": ["src/shared/lib/**/*.ts", "!src/shared/lib/**/*.test.ts"],
+  "reporters": ["html", "json", "clear-text", "progress"],
+  "htmlReporter": { "fileName": ".local/mutantes/mutantes.html" },
+  "jsonReporter": { "fileName": ".local/mutantes/mutantes.json" },
+  "tempDirName": ".local/stryker-tmp",
+  "ignorePatterns": [".local", ".claude", "dist"],
+  "thresholds": { "high": 80, "low": 60, "break": null }
+}
