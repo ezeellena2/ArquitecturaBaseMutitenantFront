@@ -3,6 +3,7 @@
 # excepción sin regla. Un secreto real no se exceptúa: se rota.
 title = "ArquitecturaBaseMultitenantFront"
 
+# Las rutas aceptan "b/" adelante: con --diff-merges=remerge, gitleaks informa así las de un merge.
 [extend]
 useDefault = true
 
@@ -11,11 +12,11 @@ description = "Claves de integración y de IA inventadas para mostrar la pantall
 targetRules = ["generic-api-key"]
 condition = "AND"
 paths = [
-  '''^scripts/capturas/etapa-mcp\.json$''',
-  '''^scripts/galeria-etapa-mcp\.mjs$''',
-  '''^src/modules/integrations/(Organization|Platform)Integrations\.test\.tsx$''',
-  '''^src/test/etapa8bVisualFixtures\.ts$''',
-  '''^src/test/etapa7VisualApp\.tsx$''',
+  '''^(?:b/)?scripts/capturas/etapa-mcp\.json$''',
+  '''^(?:b/)?scripts/galeria-etapa-mcp\.mjs$''',
+  '''^(?:b/)?src/modules/integrations/(Organization|Platform)Integrations\.test\.tsx$''',
+  '''^(?:b/)?src/test/etapa8bVisualFixtures\.ts$''',
+  '''^(?:b/)?src/test/etapa7VisualApp\.tsx$''',
 ]
 regexes = [
   '''^abmi_7Kq2xR9m_Zr4V1tXw8bN3pLq6sYc0dFh2jKm5nPq7rSt9uVwe41b$''',
@@ -30,8 +31,8 @@ description = "Secreto TOTP de ejemplo (1234567890 en base32) e identificadores 
 targetRules = ["generic-api-key"]
 condition = "AND"
 paths = [
-  '''^scripts/platform-factor-real\.test\.mjs$''',
-  '''^scripts/e2e-completo-(contrato-complemento|cuota-whatsapp)\.test\.mjs$''',
+  '''^(?:b/)?scripts/platform-factor-real\.test\.mjs$''',
+  '''^(?:b/)?scripts/e2e-completo-(contrato-complemento|cuota-whatsapp)\.test\.mjs$''',
 ]
 regexes = [
   '''^GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ$''',
@@ -43,5 +44,5 @@ regexes = [
 description = "Huella SHA-256 del contrato anotada en el informe de la galería de la E8"
 targetRules = ["generic-api-key"]
 condition = "AND"
-paths = ['''^docs/design/capturas/etapa-8/informe\.md$''']
+paths = ['''^(?:b/)?docs/design/capturas/etapa-8/informe\.md$''']
 regexes = ['''^9BB3828BCB0EBE4E3217B8B70E3E153BD618E857CBB4223234C5C70967FC4078$''']
