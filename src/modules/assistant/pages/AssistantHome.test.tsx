@@ -144,6 +144,31 @@ describe("interfaz del asistente", () => {
     expect(await screen.findByRole("textbox", { name: "Tu consulta" })).toBeEnabled();
     expect(calls).toBe(2);
   });
+  it("en una tableta arranca con el historial plegado y permite abrirlo", async () => {
+    const original = globalThis.matchMedia;
+    const media = vi.spyOn(globalThis, "matchMedia").mockImplementation((query) =>
+      query === "(max-width: 1023px)" ? { ...original(query), matches: true } : original(query));
+    try {
+      const app = setup();
+      await app.user.click(await screen.findByRole("button", { name: "Mostrar las conversaciones" }));
+      expect(screen.getByRole("button", { name: "Ocultar las conversaciones" })).toHaveAttribute("aria-expanded", "true");
+    } finally { media.mockRestore(); }
+  });
+
+  it("separa el botón de nueva conversación del control para plegar el historial", async () => {
+    const app = setup();
+    const create = await screen.findByRole("button", { name: "Nueva conversación" });
+    const hide = screen.getByRole("button", { name: "Ocultar las conversaciones" });
+    expect(create.parentElement).toContainElement(hide);
+    expect(create.parentElement).toHaveClass("flex", "gap-2", "shrink-0");
+    await app.user.click(hide);
+    const show = screen.getByRole("button", { name: "Mostrar las conversaciones" });
+    expect(show).toHaveFocus();
+    await app.user.click(show);
+    expect(screen.getByRole("button", { name: "Ocultar las conversaciones" })).toHaveFocus();
+    expect(screen.getByRole("button", { name: "Nueva conversación" })).toBeEnabled();
+  });
+
   it("primera vez muestra un solo vacío de historial sin encabezados de grupos", async () => {
     setup();
     expect(await screen.findByText("Todavía no hay conversaciones")).toBeVisible();

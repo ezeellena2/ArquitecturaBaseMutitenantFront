@@ -110,6 +110,8 @@ export interface DataTableProps<TRow> {
   onSortChange?: (sort: string) => void;
   /** En el teléfono, cada fila es una fila de borde a borde (`ListRow`) en lugar de una fila de tabla (tableros M-*). */
   mobileRow?: (row: TRow) => ReactNode;
+  /** Permite usar la misma fila en un panel de escritorio estrecho. */
+  preferList?: boolean;
   /** Vistas previas: un encabezado de columnas y grupos con su total y salida al listado completo. */
   rowGroups?: readonly { key: string; rows: readonly TRow[]; header: ReactNode; footer?: ReactNode }[];
   /**
@@ -225,6 +227,7 @@ export function DataTable<TRow>({
   sort,
   onSortChange,
   mobileRow,
+  preferList,
   rowGroups,
   openRowKey,
 }: DataTableProps<TRow>) {
@@ -233,7 +236,7 @@ export function DataTable<TRow>({
   const limit = useRetryAfterOf(failure);
   assertOneMobilePrimary(columns);
 
-  const list = phone && mobileRow;
+  const list = (phone || preferList) && mobileRow;
   const firstLoad = !error && isLoading === true;
   // El aviso de una lista vacía o que no cargó. En la compu va en la tabla, debajo de sus encabezados y sin recuadro
   // propio («Criterio · Tablas», «Ninguno coincide»; tablero Roles); en una lista del teléfono, solo.

@@ -478,18 +478,22 @@ body,
 .menu-lateral .menu-activo { position: static; }
 
 /* Un trazo de un píxel pierde opacidad antes de llegar a los bordes. */
-.menu-lista > li, .menu-pie { position: relative; }
+.menu-lista > li, .menu-pie, .menu-principal { position: relative; }
+.menu-principal:not(:empty)::before, .menu-principal:not(:empty)::after,
 .menu-lista > li + li::after, .menu-pie::after, .menu-separador {
   height: 1px;
   background-color: var(--lado-guia);
   mask-image: linear-gradient(to right, transparent, currentColor 40% 60%, transparent);
 }
+.menu-principal:not(:empty)::before, .menu-principal:not(:empty)::after,
 .menu-lista > li + li::after, .menu-pie::after {
   content: "";
   pointer-events: none;
   position: absolute;
   inset: 0 8% auto;
 }
+.menu-principal:not(:empty)::after { inset-block: auto 0; }
+.menu-principal:not(:empty)::before, .menu-principal:not(:empty)::after,
 .menu-lateral .menu-lista > li + li::after, .menu-lateral .menu-pie::after {
   background-color: var(--lateral-separador);
 }

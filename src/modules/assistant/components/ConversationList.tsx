@@ -1,5 +1,6 @@
 import { AssistantRuntimeProvider, ThreadListItemPrimitive, ThreadListPrimitive, useExternalStoreRuntime, type ThreadMessageLike } from "@assistant-ui/react";
-import { Plus } from "lucide-react";
+import type { ReactNode } from "react";
+import { MessagesSquare, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { AssistantConversationSummaryResponse } from "@/modules/assistant/api/types";
 import { apiErrorMessage } from "@/shared/api/errorMessage";
@@ -18,6 +19,7 @@ export interface ConversationListProps {
   onSelect: (id: string) => void; onNew: () => void; actions: (conversation: AssistantConversationSummaryResponse) => readonly RowAction[];
   onActions?: (conversation: AssistantConversationSummaryResponse) => void;
   onRetentionInfo: () => void;
+  toggle?: ReactNode;
 }
 function useConversationGroup(props: ConversationListProps, saved: boolean) {
   return useCursorList([...assistantConversationsQueryKey(props.scope, { saved }), "pages"],
@@ -66,10 +68,21 @@ export function ConversationList(props: ConversationListProps) {
     threads: conversations.filter((item, index) => conversations.findIndex((other) => other.id === item.id) === index).map((item) => ({ id: item.id, remoteId: item.id, status: "regular", title: assistantConversationTitle(item, t) })),
     onSwitchToNewThread: props.onNew, onSwitchToThread: props.onSelect,
   } } });
-  return <AssistantRuntimeProvider runtime={runtime}><ThreadListPrimitive.Root className="flex min-h-0 flex-col overflow-auto p-3">
-    {/* «Criterio · Botones»: el único ícono es el «+» de agregar, crear o invitar (Asistente-Org, -Personal y -Plat). */}
-    <ThreadListPrimitive.New asChild><Button variant="outline"><Plus aria-hidden="true" className="size-3.5" strokeWidth={2.25} />{t("history.new")}</Button></ThreadListPrimitive.New>
-    {saved.isSuccess && recent.isSuccess && conversations.length === 0 ? <p className="px-2.5 py-4 text-[0.84375rem] text-[var(--t3)]">{t("history.empty")}</p>
-      : <><Group {...props} query={saved} saved /><Group {...props} query={recent} saved={false} /></>}
+  return <AssistantRuntimeProvider runtime={runtime}><ThreadListPrimitive.Root className="flex min-h-0 flex-1 flex-col">
+    <div className="flex shrink-0 items-center gap-2 border-b border-[var(--borde)] px-2.5 py-3">
+      <ThreadListPrimitive.New asChild>
+        <Button type="button" variant="outline" className="h-auto min-h-9 min-w-0 flex-1 border-[var(--marca)] px-1.5 py-1.5 text-center text-[0.8125rem] whitespace-normal text-[var(--marca-tx)] hover:bg-[var(--marca-t)]">
+          <Plus aria-hidden="true" className="size-4" strokeWidth={2.25} />{t("history.new")}
+        </Button>
+      </ThreadListPrimitive.New>
+      {props.toggle}
+    </div>
+    <div className="min-h-0 flex-1 overflow-auto px-3 pb-3">
+      {saved.isSuccess && recent.isSuccess && conversations.length === 0
+        ? <p className="flex flex-col items-center gap-2 px-2 py-6 text-center text-[0.84375rem] text-balance text-[var(--t3)]">
+          <MessagesSquare className="size-5" aria-hidden="true" />{t("history.empty")}
+        </p>
+        : <><Group {...props} query={saved} saved /><Group {...props} query={recent} saved={false} /></>}
+    </div>
   </ThreadListPrimitive.Root></AssistantRuntimeProvider>;
 }

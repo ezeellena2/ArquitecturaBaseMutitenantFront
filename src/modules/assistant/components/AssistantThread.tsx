@@ -80,7 +80,7 @@ export function AssistantThread(context: MessageContextValue) {
   return <MessageContext.Provider value={{ ...context, AuthoredProposal }}>
     <ThreadPrimitive.Root className="flex min-h-0 flex-1 flex-col" role="group" aria-label={t("title")}>
       <ThreadPrimitive.Viewport className="flex min-h-0 flex-1 flex-col gap-6 overflow-auto p-5 md:px-8 md:py-6">
-        <div className="mx-auto mt-auto flex w-full max-w-190 shrink-0 flex-col gap-6"><ThreadPrimitive.Messages components={{ Message }} />{context.turnPending && !context.turn?.start ? <ToolStatus turn={null} pending /> : null}</div>
+        <div className="mt-auto flex w-full min-w-0 shrink-0 flex-col gap-6"><ThreadPrimitive.Messages components={{ Message }} />{context.turnPending && !context.turn?.start ? <ToolStatus turn={null} pending /> : null}</div>
       </ThreadPrimitive.Viewport>
     </ThreadPrimitive.Root>
   </MessageContext.Provider>;

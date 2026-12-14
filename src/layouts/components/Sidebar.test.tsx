@@ -118,7 +118,7 @@ describe("Sidebar", () => {
     const props = { account: null, context: null, collapsed: false, onToggleAdministration: vi.fn(), onToggleCollapsed: vi.fn() };
     const { rerender } = render(<MemoryRouter initialEntries={["/"]}><Sidebar {...props} navigation={personalNavigation} administrationOpen={false} /></MemoryRouter>);
     const items = screen.getAllByRole("listitem");
-    expect(items[0].parentElement).toHaveClass("menu-lista");
+    expect(items[0].parentElement).toHaveClass("menu-lista", "menu-principal");
     expect(items[0]).not.toHaveClass("before:h-px");
     expect(items[1]).toHaveClass("px-2", "py-3.5");
 

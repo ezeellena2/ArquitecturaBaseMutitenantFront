@@ -1,7 +1,7 @@
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { http, HttpResponse } from "msw";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { AppProviders } from "@/app/providers";
 import { currentUserQueryKey } from "@/auth/useCurrentUser";
 import { createQueryClient } from "@/shared/api/queryClient";
@@ -23,6 +23,21 @@ function mount(permissions = platformOperator.effectivePermissions.platform) {
 const recoveryPage = (items: ApiSchemas["PlatformRecoveryResponse"][]): ApiSchemas["PagedResultOfPlatformRecoveryResponse"] => ({ items, page: 1, pageSize: 100, totalCount: items.length, totalPages: items.length ? 1 : 0, hasPrevious: false, hasNext: false });
 
 describe("Para resolver del núcleo de Plataforma", () => {
+  it("en pantalla angosta conserva la fecha y la acción de cada pendiente en una lista", async () => {
+    const original = globalThis.matchMedia;
+    const media = vi.spyOn(globalThis, "matchMedia").mockImplementation((query) =>
+      query === "(max-width: 1023px)" ? { ...original(query), matches: true } : original(query));
+    try {
+      const tenant = platformTenantRows[0]!;
+      server.use(http.get("/api/platform/tenants/paged", () => HttpResponse.json(platformTenantsPage([tenant], 100))));
+      mount(["platform.tenants.read"]);
+      const link = await screen.findByRole("link", { name: "Revisar" });
+      expect(link).toHaveAttribute("href", "/plataforma/organizaciones/" + tenant.id);
+      expect(screen.queryByRole("table")).not.toBeInTheDocument();
+      await waitFor(() => expect(link.closest("li")?.querySelector("time")).toHaveAttribute("datetime", tenant.createdAtUtc));
+    } finally { media.mockRestore(); }
+  });
+
   it.each([{ permissions: [] }, { permissions: ["platform.tenants.read"] }, { permissions: ["platform.recoveries.manage"] }])("$permissions consulta sólo las áreas permitidas", async ({ permissions }) => {
     const requests: string[] = [];
     server.use(http.get("/api/platform/tenants/paged", ({ request }) => { requests.push("organizations"); expect(new URL(request.url).searchParams.get("status")).toBe("PendingApproval"); return HttpResponse.json(platformTenantsPage([platformTenantRows[0]!], 100)); }),

@@ -82,7 +82,20 @@ export function AssistantWorkspace({ props, session, state }: { props: Assistant
     ? runtime.error instanceof ApiError ? apiErrorMessage(runtime.error, t)
       : runtime.turn?.start ? null : assistantStreamErrorMessage(runtime.error, t, state.canConfigure) : null;
   const canViewUsage = scope.access === "business" ? props.hasPermission("assistant.configure") : scope.access === "platform" && props.hasPermission("platform.assistant.read");
-  const history = <ConversationList scope={scope} lifetime={operations.lifetime} enabled={operations.active && state.noticeAccepted && code !== "Assistant.Notice.AcceptanceRequired"} selectedId={selectedId} retentionDays={state.retentionDays} onNew={() => select(null)} onSelect={select} actions={actions}
+  const restoreToggle = useRef(false);
+  const toggleLabel = t(collapsed ? "history.show" : "history.hide");
+  const historyToggle = <Button type="button" variant="icon" size="icon" className="size-9"
+    ref={(node) => {
+      if (node && restoreToggle.current) {
+        restoreToggle.current = false;
+        node.focus();
+      }
+    }}
+    aria-label={toggleLabel} title={toggleLabel} aria-expanded={!collapsed}
+    onClick={() => { restoreToggle.current = true; setCollapsed(!collapsed); }}>
+    <ChevronLeftIcon className={collapsed ? "size-4.5 rotate-180" : "size-4.5"} />
+  </Button>;
+  const history = <ConversationList toggle={phone ? undefined : historyToggle} scope={scope} lifetime={operations.lifetime} enabled={operations.active && state.noticeAccepted && code !== "Assistant.Notice.AcceptanceRequired"} selectedId={selectedId} retentionDays={state.retentionDays} onNew={() => select(null)} onSelect={select} actions={actions}
     onRetentionInfo={() => { setHistoryOpen(false); setRetentionOpen(true); }}
     onActions={phone ? (conversation) => { setHistoryOpen(false); setPhoneActions({ title: assistantConversationTitle(conversation, t), items: actions(conversation) }); } : undefined} />;
   const editingProposal = !!selectedId && runtime.messages.some(({ proposal }) => proposal &&
@@ -141,23 +154,25 @@ export function AssistantWorkspace({ props, session, state }: { props: Assistant
     </div> : null}
   </>;
   return <AssistantRuntimeProvider runtime={runtime.runtime}><div className="relative flex min-h-0 flex-1 overflow-hidden text-[var(--t1)]">
-    {!phone ? <aside aria-label={t("history.title")} className={`${collapsed ? "w-14" : "w-66"} shrink-0 border-r border-[var(--borde)] bg-[var(--superficie)]`}>
-      <Button variant="icon" size="icon" className={`absolute top-5 z-10 size-7 rounded-full border border-[var(--borde2)] bg-[var(--superficie)] ${collapsed ? "left-10.5" : "left-62.5"}`} aria-label={t(collapsed ? "history.show" : "history.hide")} aria-expanded={!collapsed} onClick={() => setCollapsed(!collapsed)}><ChevronLeftIcon className={`size-4.5 ${collapsed ? "rotate-180" : ""}`} /></Button>
-      {collapsed ? <Button variant="icon" size="icon" className="m-3 mt-14" aria-label={t("history.new")} onClick={() => select(null)}><Plus className="size-4.5" /></Button> : history}
+    {!phone ? <aside aria-label={t("history.title")} className={`flex min-h-0 shrink-0 flex-col border-r border-[var(--borde)] bg-[var(--superficie)] ${collapsed ? "w-15" : "w-66"}`}>
+      {collapsed ? <div className="flex flex-col items-center gap-2 py-3">
+        {historyToggle}
+        <Button variant="icon" size="icon" className="size-9" aria-label={t("history.new")} title={t("history.new")} onClick={() => select(null)}><Plus className="size-4.5" /></Button>
+      </div> : history}
     </aside> : null}
     <section aria-label={t("title")} className="flex min-h-0 min-w-0 flex-1 flex-col">
       {props.banner}
       {phone ? <><AppBarTools placement="leading"><AppIconButton ref={historyTrigger} label={t("history.title")} onClick={() => setHistoryOpen(true)}><Menu className="size-5.5" /></AppIconButton></AppBarTools><AppBarTools><AppIconButton label={t("history.new")} onClick={() => select(null)}><SquarePen className="size-5.5" /></AppIconButton></AppBarTools></> : null}
-      {!configured ? <div className="min-h-0 flex-1 overflow-auto px-5 py-7 md:px-8"><div className="mx-auto flex max-w-190 flex-col gap-3.5 max-md:h-full max-md:justify-center"><NotConfigured canConfigure={state.canConfigure} onConfigure={props.onConfigure} />{props.children}</div></div> : <>
+      {!configured ? <div className="min-h-0 flex-1 overflow-auto px-5 py-7 md:px-8"><div className="flex w-full min-w-0 flex-col gap-3.5 max-md:min-h-full max-md:justify-center"><NotConfigured canConfigure={state.canConfigure} onConfigure={props.onConfigure} />{props.children}</div></div> : <>
         {unreadable ? <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto px-5 py-7 md:px-8"><Surface role="alert" className="flex max-w-120 flex-col items-center gap-3 p-7 text-center">
           <span className="flex size-9 items-center justify-center rounded-full bg-[var(--s2)] text-[var(--t3)]"><Sparkles className="size-5" aria-hidden="true" /></span>
           <strong className="text-[1.0625rem] font-semibold text-balance">{t("history.unavailableBody")}</strong>
         </Surface></div> : selectedId ? <>
-          {readOnlyDeleted ? <div className="mx-auto w-full max-w-206 shrink-0 px-5 pt-4 md:px-8"><Banner tone="info">{t("history.deletedAccountNotice")}</Banner></div> : null}
+          {readOnlyDeleted ? <div className="w-full min-w-0 shrink-0 px-5 pt-4 md:px-8"><Banner tone="info">{t("history.deletedAccountNotice")}</Banner></div> : null}
           <AssistantThread turn={runtime.turn} turnPending={runtime.isPending} messages={runtime.messages} links={{ scope, hasPermission: props.hasPermission, organizationIds: props.organizationIds, organizationNames: props.organizationNames, onOpenOrganization: props.onOpenOrganization }} canOpenLink={props.canOpenLink} pending={busy} canConfigure={state.canConfigure}
             onDownload={download} retry={runtime.messages.at(-1)?.status === "Failed" && runtime.canSend && canRetryAssistantFailure(runtime.turn?.error) ? { messageId: runtime.messages.at(-1)!.id, retryAfter: runtime.turn?.error?.retryAfter, onRetry: retryFailed } : undefined} />
-        </> : <div className="min-h-0 flex-1 overflow-auto px-5 py-7 md:px-8"><div className="mx-auto flex max-w-190 flex-col gap-3.5 max-md:min-h-full max-md:justify-center"><div className="mb-1 flex items-center justify-center gap-3 max-md:flex-col"><span className="flex size-9 items-center justify-center rounded-full bg-[var(--marca-t)] text-[var(--marca-tx)]"><Sparkles className="size-5" aria-hidden="true" /></span><h2 className="text-center text-[1.625rem] font-semibold">{t("welcome")}</h2></div>{props.welcome}{!phone ? limited ? <LimitReached organizationName={props.organizationName} inOrganization={scope.access === "business"} personal={personal} monthly={monthly} state={limitState} onUsage={canViewUsage ? props.onUsage : undefined} /> : <>{limitNotice}{composer}</> : null}{queries}{props.children}</div></div>}
-        {(selectedId || phone) && !unreadable && !readOnlyDeleted ? <div className="mx-auto flex w-full max-w-206 shrink-0 flex-col gap-3 px-5 pb-4 md:px-8">{limited ? <LimitReached organizationName={props.organizationName} inOrganization={scope.access === "business"} personal={personal} monthly={monthly} state={limitState} onUsage={canViewUsage ? props.onUsage : undefined} /> : <>{limitNotice}{composer}</>}</div> : null}
+        </> : <div className="min-h-0 flex-1 overflow-auto px-5 py-7 md:px-8"><div className="flex w-full min-w-0 flex-col gap-3.5 max-md:min-h-full max-md:justify-center"><div className="mb-1 flex items-center justify-center gap-3 max-md:flex-col"><span className="flex size-9 items-center justify-center rounded-full bg-[var(--marca-t)] text-[var(--marca-tx)]"><Sparkles className="size-5" aria-hidden="true" /></span><h2 className="text-center text-[1.625rem] font-semibold">{t("welcome")}</h2></div>{props.welcome}{!phone ? limited ? <LimitReached organizationName={props.organizationName} inOrganization={scope.access === "business"} personal={personal} monthly={monthly} state={limitState} onUsage={canViewUsage ? props.onUsage : undefined} /> : <>{limitNotice}{composer}</> : null}{queries}{props.children}</div></div>}
+        {(selectedId || phone) && !unreadable && !readOnlyDeleted ? <div className="flex w-full min-w-0 shrink-0 flex-col gap-3 px-5 pb-4 md:px-8">{limited ? <LimitReached organizationName={props.organizationName} inOrganization={scope.access === "business"} personal={personal} monthly={monthly} state={limitState} onUsage={canViewUsage ? props.onUsage : undefined} /> : <>{limitNotice}{composer}</>}</div> : null}
       </>}
       {actionError && !dialog && !notice ? <p role="alert" className="px-5 pb-3 text-[var(--peligro)]">{actionError}</p> : null}
       {runtimeError ? <p role="alert" className="px-5 pb-3 text-[var(--peligro)]">{runtimeError}</p> : null}

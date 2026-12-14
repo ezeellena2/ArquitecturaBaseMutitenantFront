@@ -77,7 +77,7 @@ export function Sidebar({ navigation, account, context, collapsed, managementOpe
       {!home ? <div className={cn("mb-0.5 flex", collapsed ? "justify-center" : "justify-end")}>
         <CollapseButton collapsed={collapsed} onClick={onToggleCollapsed} />
       </div> : null}
-      <ul className={menuListClass}>
+      <ul className={cn(menuListClass, "menu-principal")}>
         {/* «Criterio · Menús» (Plat-WA-Chats): Inicio, Gestión y después las opciones y los paneles de los módulos. */}
         {[...(home ? [home] : []), ...(navigation.management ? ["management" as const] : []), ...others, ...(navigation.panels ?? [])].map((entry) => {
           if (entry === "management") {

@@ -8,6 +8,7 @@ import { ApiError } from "@/shared/api/ApiError";
 import { apiErrorMessage, isConcurrencyConflict } from "@/shared/api/errorMessage";
 import { toastError } from "@/shared/ui/sonner";
 import type { RowAction } from "@/shared/ui/RowActions";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { useFormat } from "@/shared/format/useFormat";
 import { useModuleAssistantProposal } from "@/shared/modules/useModules";
@@ -39,7 +40,9 @@ export function useAssistantSession(props: AssistantHomeProps) {
   const { phone } = useAppChrome();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [generation, setGeneration] = useState(0);
-  const [collapsed, setCollapsed] = useState(false);
+  const narrow = useMediaQuery("(max-width: 1023px)", { ignorePrint: true });
+  const [historyPreference, setCollapsed] = useState<boolean>();
+  const collapsed = historyPreference ?? narrow;
   const [historyOpen, setHistoryOpen] = useState(false);
   const [retentionOpen, setRetentionOpen] = useState(false);
   const [phoneActions, setPhoneActions] = useState<{ title: string | null; items: RowAction[] } | null>(null);
