@@ -35,6 +35,26 @@ function show(url = "/registro", completeAuthorization?: (url: string) => void) 
 describe("SignupPage", () => {
   const authorizeReturn = "/connect/authorize?client_id=web&redirect_uri=https%3A%2F%2Fgrupo-delta.localtest.me%3A5174%2Fauth%2Fcallback&state=public-state&code_challenge=pkce&access=consumer";
 
+  it("el enlace de Google conserva el retorno y pide los términos sin volver a pedir el correo", async () => {
+    show("/registro?channel=google&returnUrl=" + encodeURIComponent(authorizeReturn));
+    const google = await screen.findByRole("button", { name: "Registrarte con Google" });
+    await waitFor(() => expect(google).toBeEnabled());
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    expect(screen.getByRole("checkbox")).not.toBeChecked();
+    expect((google as HTMLButtonElement).form?.elements.namedItem("returnTo")).toHaveValue(authorizeReturn);
+    fireEvent.click(google);
+    expect(await screen.findByRole("alert")).toBeVisible();
+    fireEvent.click(screen.getByRole("link", { name: "Usar otro método" }));
+    expect(await screen.findByRole("textbox", { name: "Correo electrónico" })).toBeVisible();
+  });
+
+  it("si Google no está disponible el enlace permite registrarse con correo", async () => {
+    server.use(http.get("/api/auth/methods", () => HttpResponse.json({ channels: [{ key: "email", countries: [] }] })));
+    show("/registro?channel=google");
+    expect(await screen.findByRole("textbox", { name: "Correo electrónico" })).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Registrarte con Google" })).not.toBeInTheDocument();
+  });
+
   it("tras verificar el registro continúa la autorización original, preservando callback, PKCE y state del subdominio", async () => {
     const completeAuthorization = vi.fn();
     signinRedirect.mockClear();

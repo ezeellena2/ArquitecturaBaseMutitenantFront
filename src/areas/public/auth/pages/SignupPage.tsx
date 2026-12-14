@@ -29,7 +29,7 @@ import { requestSignup, verifySignup } from "../api/signup";
 import { AuthStatus } from "../components/AuthStatus";
 import { AuthCodeStep } from "../components/AuthCodeStep";
 import { AuthLink, AuthLinkRow } from "../components/AuthLink";
-import { GoogleButton } from "../components/GoogleButton";
+import { GoogleButton, OtherSignupMethods } from "../components/GoogleButton";
 import { loginCodeErrorMessage, loginCodeMessage } from "../errors";
 import { loginReturnUrl, safeReturnUrl } from "../lib/returnUrl";
 import { SessionStatusPage } from "@/auth/SessionStatusPage";
@@ -166,22 +166,24 @@ export function SignupPage({ completeAuthorization = followAuthorize }: { comple
       </label>
       {errors.acceptedTerms ? <p role="alert" className="text-[0.8125rem] text-[var(--peligro)]">{errors.acceptedTerms.message ?? t("signup.acceptRequired")}</p> : null}
       <GoogleButton mode="signup" acceptedTerms={acceptedTerms} onTermsRequired={requireTerms} returnTo={authorizeReturn ?? returnTo} />
-      <div className="flex items-center gap-3 text-[0.8125rem] text-[var(--t3)]"><span className="h-px flex-1 bg-[var(--borde)]" /><span>{t("login.or")}</span><span className="h-px flex-1 bg-[var(--borde)]" /></div>
-      <form noValidate onSubmit={(event) => {
-        if (!acceptedTerms) { event.preventDefault(); requireTerms(); return; }
-        void handleSubmit(begin)(event);
-      }} className="flex flex-col gap-5.5">
-        <div className="flex flex-col gap-1.5">
-          <AuthDestinationField phoneLabel={t("signup.phoneLabel")} channel={channel} email={email} phone={phone} phoneUsage="whatsapp"
-            onChannelChange={(value) => { preferredWhatsApp.current = false; setJourney((previous) => previous + 1); setValue("channel", value); clearErrors(); setEmailTaken(false); setError(null); }}
-            onEmailChange={(value) => { preferredWhatsApp.current = false; setValue("email", value); clearErrors("email"); setEmailTaken(false); }}
-            onPhoneChange={(value) => { setValue("phone", value); clearErrors("phone"); setEmailTaken(false); }}
-            error={channel === "phone" && hasWhatsApp ? errors.phone?.message : errors.email?.message} />
-          {emailTaken ? <AuthLink className="self-start text-[0.875rem]!" to={loginHref} state={destinationNavigationState(destinationFromFields(getValues()))}>{t("signup.enter")}</AuthLink> : null}
-        </div>
-        <FormError message={error ? loginCodeErrorMessage(error, t) : null} />
-        <Button type="submit" size="lg" className="w-full" disabled={retry.isRunning} pending={request.isPending} pendingLabel={t("common:code.sending")}>{retry.label ?? t("signup.create")}</Button>
-      </form>
+      <OtherSignupMethods>
+        <div className="flex items-center gap-3 text-[0.8125rem] text-[var(--t3)]"><span className="h-px flex-1 bg-[var(--borde)]" /><span>{t("login.or")}</span><span className="h-px flex-1 bg-[var(--borde)]" /></div>
+        <form noValidate onSubmit={(event) => {
+          if (!acceptedTerms) { event.preventDefault(); requireTerms(); return; }
+          void handleSubmit(begin)(event);
+        }} className="flex flex-col gap-5.5">
+          <div className="flex flex-col gap-1.5">
+            <AuthDestinationField phoneLabel={t("signup.phoneLabel")} channel={channel} email={email} phone={phone} phoneUsage="whatsapp"
+              onChannelChange={(value) => { preferredWhatsApp.current = false; setJourney((previous) => previous + 1); setValue("channel", value); clearErrors(); setEmailTaken(false); setError(null); }}
+              onEmailChange={(value) => { preferredWhatsApp.current = false; setValue("email", value); clearErrors("email"); setEmailTaken(false); }}
+              onPhoneChange={(value) => { setValue("phone", value); clearErrors("phone"); setEmailTaken(false); }}
+              error={channel === "phone" && hasWhatsApp ? errors.phone?.message : errors.email?.message} />
+            {emailTaken ? <AuthLink className="self-start text-[0.875rem]!" to={loginHref} state={destinationNavigationState(destinationFromFields(getValues()))}>{t("signup.enter")}</AuthLink> : null}
+          </div>
+          <FormError message={error ? loginCodeErrorMessage(error, t) : null} />
+          <Button type="submit" size="lg" className="w-full" disabled={retry.isRunning} pending={request.isPending} pendingLabel={t("common:code.sending")}>{retry.label ?? t("signup.create")}</Button>
+        </form>
+      </OtherSignupMethods>
       {/* Tablero Registro: los dos enlaces a 22 entre sí, como el resto de la columna (en Ingreso van a 8). */}
       <div className="flex flex-col gap-5.5">
         <AuthLinkRow>{t("signup.haveAccount")}<AuthLink to={loginHref}>{t("signup.login")}</AuthLink></AuthLinkRow>

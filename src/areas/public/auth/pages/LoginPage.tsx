@@ -21,7 +21,7 @@ import { PlatformAccessResult } from "../components/PlatformAccessResult";
 import { AuthCodeStep } from "../components/AuthCodeStep";
 import { AuthLink, AuthLinkRow } from "../components/AuthLink";
 import { EmailCodeForm } from "../components/EmailCodeForm";
-import { GoogleButton } from "../components/GoogleButton";
+import { GoogleButton, GoogleSignupLink } from "../components/GoogleButton";
 import { loginCodeMessage } from "../errors";
 import { carriedLoginRedirectError, carryLoginRedirectError, forgetLoginRedirectError } from "../lib/loginRedirectError";
 import { phoneFromNavigation } from "../lib/authDestinationForm";
@@ -85,7 +85,10 @@ export function LoginPage({ access, completeLogin = followAuthorize }: LoginPage
   const [googleProofExpired, setGoogleProofExpired] = useState(false);
   const googleProofRequested = useRef(false);
   const googleNotice = googleError === accountErrorCodes.googleAccountNotFound
-    ? { text: t("login.googleMissing"), details: [t(access === "business" ? "login.googleMissingBusiness" : "login.googleMissingPersonal")] }
+    ? { text: t("login.googleMissing"), details: [
+      ...(access === "business" ? [t("login.googleMissingBusiness")] : []),
+      <GoogleSignupLink key="signup" access={access} returnUrl={originalReturn} />,
+    ] }
     : googleError ? { text: t("login.googleError"), details: [t("login.googleErrorHelp")] } : undefined;
   const googlePending = googleError === accountErrorCodes.pendingDeletion && !googleProofExpired;
   const cancel = useIdempotentMutation((ticket: string, key) => cancelAccountDeletion(ticket, key), { meta: { handlesError: true } });

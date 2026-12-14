@@ -46,7 +46,7 @@ import { AuthStatus } from "../components/AuthStatus";
 import { AuthCodeStep } from "../components/AuthCodeStep";
 import { AuthLink, AuthLinkRow } from "../components/AuthLink";
 import { AuthMessage } from "../components/AuthMessage";
-import { GoogleButton } from "../components/GoogleButton";
+import { GoogleButton, OtherSignupMethods } from "../components/GoogleButton";
 import { businessSignupErrorField, loginCodeErrorMessage, loginCodeMessage } from "../errors";
 import { homeOf, loginPathOf } from "@/tenancy/access";
 import { publicSiteSuffix } from "@/tenancy/publicSite";
@@ -288,19 +288,21 @@ export function BusinessSignupPage() {
             </label>
             {termsError ? <p role="alert" className="-mt-4 text-[0.8125rem] text-[var(--peligro)]">{termsError}</p> : null}
             <GoogleButton mode="signup" access="business" acceptedTerms={acceptedTerms} onTermsRequired={requireTerms} returnTo="/registro/empresa" />
-            <div className="flex items-center gap-3 text-[0.8125rem] text-[var(--t3)]"><span className="h-px flex-1 bg-[var(--borde)]" /><span>{t("businessSignup.or")}</span><span className="h-px flex-1 bg-[var(--borde)]" /></div>
-            <form noValidate className="flex flex-col gap-5.5" onSubmit={(event) => {
-              if (!acceptedTerms) { event.preventDefault(); requireTerms(); return; }
-              void sendCode(event);
-            }}>
-              <AuthDestinationField emailLabel={t("businessSignup.email")} channel={channel} email={draftEmail} phone={phone} phoneUsage="mobile"
-                onChannelChange={(value) => { setJourney((previous) => previous + 1); emailForm.setValue("channel", value); emailForm.clearErrors(); setRequestError(null); }}
-                onEmailChange={(value) => { emailForm.setValue("email", value); emailForm.clearErrors("email"); setRequestError(null); }}
-                onPhoneChange={(value) => { emailForm.setValue("phone", value); emailForm.clearErrors("phone"); setRequestError(null); }}
-                error={channel === "phone" && hasWhatsApp ? emailForm.formState.errors.phone?.message : emailForm.formState.errors.email?.message} />
-              <FormError message={requestErrorText} />
-              <Button type="submit" size="lg" className="w-full" disabled={retry.isRunning} pending={requestCode.isPending} pendingLabel={t("common:code.sending")}>{retry.label ?? t("businessSignup.continue")}</Button>
-            </form>
+            <OtherSignupMethods>
+              <div className="flex items-center gap-3 text-[0.8125rem] text-[var(--t3)]"><span className="h-px flex-1 bg-[var(--borde)]" /><span>{t("businessSignup.or")}</span><span className="h-px flex-1 bg-[var(--borde)]" /></div>
+              <form noValidate className="flex flex-col gap-5.5" onSubmit={(event) => {
+                if (!acceptedTerms) { event.preventDefault(); requireTerms(); return; }
+                void sendCode(event);
+              }}>
+                <AuthDestinationField emailLabel={t("businessSignup.email")} channel={channel} email={draftEmail} phone={phone} phoneUsage="mobile"
+                  onChannelChange={(value) => { setJourney((previous) => previous + 1); emailForm.setValue("channel", value); emailForm.clearErrors(); setRequestError(null); }}
+                  onEmailChange={(value) => { emailForm.setValue("email", value); emailForm.clearErrors("email"); setRequestError(null); }}
+                  onPhoneChange={(value) => { emailForm.setValue("phone", value); emailForm.clearErrors("phone"); setRequestError(null); }}
+                  error={channel === "phone" && hasWhatsApp ? emailForm.formState.errors.phone?.message : emailForm.formState.errors.email?.message} />
+                <FormError message={requestErrorText} />
+                <Button type="submit" size="lg" className="w-full" disabled={retry.isRunning} pending={requestCode.isPending} pendingLabel={t("common:code.sending")}>{retry.label ?? t("businessSignup.continue")}</Button>
+              </form>
+            </OtherSignupMethods>
             <AuthLinkRow>{t("businessSignup.alreadyRegistered")}<AuthLink to={loginPathOf("business")} state={channel === "phone" && phone ? destinationNavigationState({ type: "phone", phone }) : undefined}>{t("businessSignup.loginBusiness")}</AuthLink></AuthLinkRow>
           </section>
             : step === "code" ? <AuthCodeStep destination={email} phone={destination.type === "phone" ? destination.phone : undefined} code={code} onBack={() => { setJourney((previous) => previous + 1); setStep("email"); setCode(""); setRequestError(null); }}

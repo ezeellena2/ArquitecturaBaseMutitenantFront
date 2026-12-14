@@ -224,6 +224,16 @@ describe("BusinessSignupPage", () => {
     expect(screen.getByRole("textbox", { name: "Código 1" })).toHaveAttribute("aria-invalid", "true");
   });
 
+  it("desde el aviso de ingreso ofrece solo el alta con Google y conserva el acceso de empresa", async () => {
+    server.use(http.get("/api/auth/methods", () => HttpResponse.json({ channels: [{ key: "google", countries: [] }] })));
+    show("/registro/empresa?channel=google");
+    const google = await screen.findByRole("button", { name: "Seguir con Google" });
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    expect(screen.getByRole("checkbox")).not.toBeChecked();
+    expect((google as HTMLButtonElement).form?.elements.namedItem("access")).toHaveValue("business");
+    expect(screen.getByRole("link", { name: "Usar otro método" })).toHaveAttribute("href", "/registro/empresa");
+  });
+
   it("después de Google, «Recibimos el pedido» dice el correo al que avisamos, en negrita como el tablero", async () => {
     server.use(
       http.get("/api/public-site/slug-availability", () => HttpResponse.json({ slug: "acme", availability: "Available" })),
