@@ -262,7 +262,7 @@ function pickerTrigger({ props, choice, multiple, open, phone, uid, nameId, valu
     : props.trigger === "button"
     // «Criterio · Elegir»: en la barra de un listado, el filtro conserva su botón; con algo elegido, en el color de la marca.
     ? <Button {...triggerProps} variant="outline" className={cn("group h-8 gap-1.5 rounded-[0.5rem] px-3 text-[0.8125rem] shadow-none",
-      props.active ? "border-[var(--marca)] bg-[var(--marca-t)] font-medium text-[var(--marca-tx)]" : "border-[var(--borde)] bg-[var(--superficie)] font-normal text-[var(--t2)]",
+      props.active ? "border-[var(--marca)] bg-[var(--marca-t)] font-medium text-[var(--marca-tx)]" : "border-[var(--borde2)] bg-[var(--superficie)] font-normal text-[var(--t1)]",
       props.className)}>
       {props.triggerLabel !== undefined ? <span className="truncate">{props.triggerLabel}</span>
         : <span aria-hidden="true" className="truncate">{single?.short ?? spoken}</span>}

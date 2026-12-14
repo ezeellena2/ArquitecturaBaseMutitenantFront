@@ -52,9 +52,9 @@ export function AccessMenu() {
   return <DropdownMenu open={open} onOpenChange={setOpen}>
     <DropdownMenuTrigger asChild>
       {/* «Criterio · Menús»: tu inicial, tu nombre en 13 y negrita y el perfil en gris de 12; abierto, en blanco con borde. */}
-      <button type="button" aria-label={`${nameLabel}, ${activeName}`} className="inline-flex h-10 items-center gap-2.5 rounded-[0.625rem] border border-transparent bg-transparent py-0 pl-1 pr-2 text-left hover:border-[var(--borde)] hover:bg-[var(--superficie)] data-[state=open]:border-[var(--borde)] data-[state=open]:bg-[var(--superficie)]">
+      <button type="button" aria-label={`${nameLabel}, ${activeName}`} className="inline-flex min-h-10 min-w-0 items-center gap-2.5 rounded-[0.625rem] border border-transparent bg-transparent py-0 pl-1 pr-2 text-left hover:border-[var(--borde)] hover:bg-[var(--superficie)] data-[state=open]:border-[var(--borde)] data-[state=open]:bg-[var(--superficie)]">
         <Avatar initials={avatarInitials} muted={avatarMuted} />
-        <span className="flex flex-col leading-[1.25]"><span className="text-[0.8125rem] font-bold text-[var(--t1)]">{nameLabel}</span><span className="text-[0.75rem] text-[var(--t2)]">{activeName}</span></span>
+        <span className="flex min-w-0 flex-col wrap-anywhere leading-[1.25]"><span className="text-[0.8125rem] font-bold text-[var(--t1)]">{nameLabel}</span><span className="text-[0.75rem] text-[var(--t2)]">{activeName}</span></span>
         <ChevronDownIcon strokeWidth={2} className="size-3.5 text-[var(--t3)]" />
       </button>
     </DropdownMenuTrigger>

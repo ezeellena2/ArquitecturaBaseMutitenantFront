@@ -1,0 +1,53 @@
+/* Tinta compacta, paleta Petróleo. Medidas efectivas del marco a 1366 × 768. */
+.crit :is(.app,.lat) { background:#f6f8fc; color:#17253a; font-size:13px; border-color:#dfe5ed; }
+.crit :is(.app,.lat) .sb {
+  --t1:#fff; --t2:#dee0e2; --t3:#c6c8ca; --borde:#434b55;
+  width:222px; background:#232a32; color:var(--t1); font-size:14px; border-color:var(--borde);
+}
+.crit .lat .sb.chico { width:56px; }
+.crit .lat .sb.chico .marca2:after { content:"AB"; }
+.crit :is(.app,.lat) .sb :is(.mk,.marca2,.cx,.ctx,.abajo,.ab,.us,.pie3) { border-color:#434b55; padding:12px 16px; }
+.crit :is(.app,.lat) .sb :is(.mk,.marca2) { color:#a3c9c5; font-size:18px; height:52px; letter-spacing:-.04em; }
+.crit :is(.app,.lat) .sb :is(.ctx,.cx) span, .crit .lat .sb .pie3 .tx span { font-size:12px; white-space:normal; overflow-wrap:anywhere; }
+.crit .lat .sb.chico .abajo { padding-inline:4px; }
+.crit :is(.app,.lat) .sb .ln { color:#dee0e2; }
+.crit :is(.app,.lat) .sb .ln.on { background:#1c4948 !important; color:#e6fffa !important; box-shadow:none !important; }
+.crit :is(.app,.lat) .sb .av { background:#a3c9c5 !important; color:#232a32; }
+.crit :is(.app,.lat) .sb .t19-mc { background:transparent; color:#dee0e2; }
+.crit .lat .panel { width:230px; font-size:14px; background:white; border-color:#d4dde9; }
+.crit .lat .panel .pc, .crit .app .tb { background:white; border-color:#d4dde9; height:52px; padding-inline:20px; }
+.crit .lat .panel .pc { font-size:16px; }
+.crit .lat .panel .ln { color:#46556c; }
+.crit .lat .panel .ln.on { background:#e5f0ef !important; color:#00695e !important; box-shadow:none !important; }
+.crit .lat .panel .hijos { border-color:#c9d3e1; margin-block:0 10px; }
+.crit .t19-lats .lat { height:480px; }
+.crit .lat .sb nav { gap:24px; padding-block:12px; }
+.crit .lat .panel nav { gap:14px; }
+.crit .lat .panel .hijos { gap:10px; }
+.crit :is(.lat,.app) .ln.on { position:relative; }
+.crit :is(.lat,.app) .ln.on::after { content:""; position:absolute; left:0; top:calc(50% - 10px); width:3px; height:20px; border-radius:0 3px 3px 0; background:#00695e; }
+.crit :is(.lat,.app) .sb .ln.on::after { left:-6px; background:#a3c9c5; }
+.crit :is(.lat,.app) .sb .abajo { border-top:0; position:relative; }
+.crit :is(.lat,.app) .sb .abajo::before { content:""; position:absolute; top:0; height:1px; }
+.crit :is(.app,.lat) :is(.sb,.panel) .ln { min-height:36px; font-size:14px; border-radius:5px; gap:10px; }
+.crit .lat nav .ln + .ln::before, .crit .lat nav .hijos + .ln::before, .crit :is(.lat,.app) .sb .abajo::before {
+  left:8%; right:8%; background:#c9d3de; mask-image:linear-gradient(to right, transparent, currentColor 40% 60%, transparent);
+}
+.crit .lat .panel nav .ln + .ln::before, .crit .lat .panel nav .hijos + .ln::before { top:-7px; }
+.crit .lat .panel .hijos .ln + .ln::before { top:-5px; }
+.crit .lat .sb nav .ln + .ln::before { top:-12px; background:#55626c; }
+.crit :is(.lat,.app) .sb .abajo::before { background:#55626c; }
+.crit .lat .sb .tip { background:#17253a; color:white; }
+.crit .lat .sb .ln { min-height:38px; gap:5px; padding-inline:5px; letter-spacing:-.02em; }
+.crit .lat .sb .cantidad { margin-left:auto; color:#a3c9c5; font-size:13px; font-weight:600; }
+.crit .app .sb .mk { box-sizing:border-box; }
+.crit .app .co :is(.caja,.tr,.fil,.bar,.pi,.bnd) { border-color:#dfe5ed; }
+.crit .app .co .tr { height:34px; }
+.crit .app .co .tr:nth-child(odd), .crit .app .co .bar { background:#f6f8fb; }
+.crit .app .co .tr span { background:#dbe3ef; }
+.crit .app .co .cb-pri { height:34px; background:#00695e !important; border-radius:5px; font-size:14px; }
+.crit .lat .t19-pan { top:66px; width:26px; height:26px; border-radius:50%; right:-13px; border-color:#818ea0; }
+.crit .app .bnd { min-height:66px; }
+.crit .app .bnd h3 { font-size:22px; }
+.crit .app .co .av, .crit .app .co .pri { background:#00695e !important; }
+.crit .app .co .th { background:#edf2f9; }

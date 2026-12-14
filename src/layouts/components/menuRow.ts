@@ -1,21 +1,18 @@
-// «Criterio · Menús y desplegables»: el menú lateral y el panel de Administración usan las mismas opciones, de 32 con
-// ícono de 18; la opción en la que estás lleva una barra de 2 en la marca, sobre el hover del marco, y la letra verde en
-// 600 (173), y las demás van en el gris del marco. Un nombre largo baja de renglón (174).
-const rowBase = "flex min-h-8 items-center gap-2.5 rounded-[0.5rem] px-2.5 text-[0.8125rem] [overflow-wrap:anywhere]";
+// Tinta compacta. La misma fila en el menú y su panel, con el color del contexto y espacio para dos líneas.
+const rowBase = "menu-opcion flex min-h-[2.57rem] items-center gap-2.5 rounded-[0.5rem] px-3 py-2 text-sm leading-[1.3] tracking-[-0.01em] [overflow-wrap:anywhere]";
 
 export const menuRowClass = (active: boolean) => `${rowBase} ${active
-  ? "bg-[var(--lado-hover)] font-semibold text-[var(--marca-tx)] shadow-[inset_2px_0_0_var(--marca)]"
-  : "text-[var(--lado-t2)] hover:bg-[var(--lado-hover)] hover:text-[var(--t1)]"}`;
+  ? "menu-activo bg-[var(--lado-hover)] font-semibold text-[var(--marca-tx)]"
+  : "font-medium text-[var(--lado-t2)] hover:bg-[var(--lado-hover)] hover:text-[var(--t1)]"}`;
 
 /// El grupo que se despliega en el lugar («Gestión de usuarios»), en negrita y en el color del texto.
 export const menuGroupClass = `${rowBase} font-semibold text-[var(--t1)] hover:bg-[var(--lado-hover)]`;
 
-/// Una línea fina entre cada opción, como la que separa Administración. Va adentro de los 2 px que separan las opciones
-/// (la lista lleva `gap-0.5`), así que no suma alto: 34 de una opción a la otra (v92).
-export const menuLineClass = (index: number) => index > 0
-  ? "relative before:absolute before:inset-x-0 before:-top-0.5 before:h-px before:bg-[var(--lado-borde)]"
-  : "";
+/// Los ítems del lateral tienen el mismo espacio que Administración. La línea se desvanece en los extremos.
+export const menuListClass = "menu-lista flex flex-col";
+export const sidebarItemClass = "relative px-2 py-3.5";
+export const panelItemClass = "px-2.5 py-2";
 
-/// La flecha que cierra un panel abierto junto al menú («Criterio · Menús», decisión 292): blanca, redonda, de 28, con
-/// borde arena y sin sombra (173), sobre el borde derecho del panel, a 64 de arriba. Cierra solo el panel; el menú queda como estaba.
-export const panelEdgeButtonClass = "absolute -right-3.5 top-16 z-30 flex size-7 items-center justify-center rounded-full border border-[var(--borde2)] bg-[var(--superficie)] text-[var(--t1)] hover:text-[var(--marca)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]";
+/// La flecha que cierra un panel abierto junto al menú («Criterio · Menús», decisión 292): blanca y redonda, con
+/// borde gris y sin sombra (173), sobre el borde derecho del panel, junto a la primera opción. Cierra solo el panel; el menú queda como estaba.
+export const panelEdgeButtonClass = "absolute -right-3.75 top-18 z-30 flex size-7.5 items-center justify-center rounded-full border border-[var(--borde2)] bg-[var(--superficie)] text-[var(--t1)] hover:text-[var(--marca)] focus-visible:outline-2 focus-visible:outline-[var(--foco)]";

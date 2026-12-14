@@ -503,7 +503,7 @@ La versión 166, del 7/11, pasa el lienzo a la escala de ArquitecturaBase (decis
 En los 37 tableros que otras sesiones estaban rehaciendo ese día (la E22, la E23 y los del núcleo), la 167 publica lo de la 166 con esos dos arreglos; lo nuevo de cada uno llega con su tanda.
 
 La versión 165, del 7/11, es la tanda «a» del traspaso 10 (§4.3 de su evaluación, retirada el 2026-11-08 en el back): las reglas visuales de toda la app, en las piezas compartidas de los 410 tableros vivos, con `generadores/traspaso10_piezas_1004.py`, que corre al final de todo:
-- que no parezca plantilla (173): la marca es el nombre, sin cuadrado ni degradé; la banda, sin ícono; el avatar, un cuadrado chico con la inicial; el activo del menú, una barra de 2 px; los filtros y las etiquetas, con el radio de un control, y los contadores, como texto; el principal, sólido, y sin sombras salvo en menús, desplegables y tooltips;
+- que no parezca plantilla (173): la marca es el nombre, sin cuadrado ni degradé; la banda, sin ícono; el avatar, un cuadrado chico con la inicial; el activo del menú, una barra de 3 px; los filtros y las etiquetas, con el radio de un control, y los contadores, como texto; el principal, sólido, y sin sombras salvo en menús, desplegables y tooltips;
 - la línea entre columnas (137) en las tablas que no la tenían; los filtros sin cantidades ni el total en la barra, y «Filtros» en lugar de «Más filtros» (143 y 144); la primera carga de un listado con su encabezado y el aro en el alto de ocho filas (160), y el texto largo entero, que baja de renglón (174);
 - los ocho «Criterio», con `generadores/reglas_7_11_1004.py` (la 160 a la 164 y la 173 a la 175) y la sección «Traspaso 10 · 07/11» de `criterio_decisiones.py`, que marca lo que esas decisiones reemplazan y pasa a seis columnas.
 
@@ -604,11 +604,13 @@ Todo tablero, toda pantalla y todo diálogo pasan estas trece preguntas antes de
 
 ## Criterio, en corto
 
+**Ajuste local del 13/12/2026 aprobado sobre la app.** Tinta compacta con paleta Petróleo. En todos los tableros prevalecen el marco, los colores y las medidas de [Tema](../../architecture/tema.md) sobre las referencias anteriores (180). Ver la muestra actualizada en Criterio · Marco y Criterio · Menús. Se mantienen la estructura de navegación, los chevrones de la 292 y el teléfono. La versión remota sigue sin cambios.
+
 Lo que manda son los tableros «Criterio · …». Estas son las decisiones que más se repiten:
 
-- **Compacto, con la escala de ArquitecturaBase** (180, desde la versión 166). Letra de 10,7, nunca menos de 10,5. Botones de 27, y de 24 los chicos; el ingreso y el registro usan 33. Campos de 27 y filas de 30; esquinas de 3 como mucho. El teléfono conserva 44 × 44.
+- **Tinta compacta.** Letra de 13 en la tabla y 14 en el menú. Filas de 34 y 38, respectivamente. Las opciones del lateral dejan 12 px de aire a cada lado del separador difuminado.
 - **Sin plantilla** (173, desde la versión 165): la marca es el nombre, sin cuadrado; el avatar, un cuadrado chico; el activo del menú, una barra de 2 px; el principal, sólido; sin pastillas ni sombras, salvo en menús, desplegables y tooltips; el panel del ingreso, liso (189). El texto largo se ve entero (174), salvo la vista previa de la lista de chats (188), y lo que carga no salta (160).
-- **Encabezados con color arena:** tablas, cajas y diálogos (`oklch(0.945 0.027 95)`, el paja de la paleta «Pradera»). Filas alternadas, sin mayúsculas.
+- **Encabezados gris frío** en tablas, cajas y diálogos. Filas alternadas, sin mayúsculas.
 - **Nada de texto explicativo en la pantalla** (regla del 2026-10-02).
   - El estado se dice una sola vez, arriba, con color y palabra corta: «● Despublicada por la plataforma».
   - El detalle (cuándo, el motivo, qué hacer) va detrás de un ⓘ, que abre un diálogo de aviso importante. Ese diálogo tiene el motivo destacado en rojo suave y «Qué podés hacer» en pasos numerados.
@@ -616,7 +618,7 @@ Lo que manda son los tableros «Criterio · …». Estas son las decisiones que 
   - El estado va en la segunda línea, como punto de color y palabra.
   - Lo que estaba al lado del título va en la segunda línea de la banda, separado por «·».
 - **Formularios:**
-  - una caja por tema, con encabezado arena;
+  - una caja por tema, con encabezado gris frío;
   - rótulo arriba;
   - dentro de una caja, todas las filas comparten las mismas columnas, en general dos iguales, y **ocupan todo el ancho de la caja**; un texto largo ocupa las dos (regla del 2026-10-02, que reemplaza a «cada campo del ancho de su dato»);
   - sin ayudas debajo;

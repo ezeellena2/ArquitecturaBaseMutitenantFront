@@ -23,7 +23,7 @@ describe("Page", () => {
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
   });
 
-  it("uses the static 64 px band and shared page padding", () => {
+  it("uses the compact title band and shared page padding", () => {
     const { container } = renderWithProviders(
       <Page title="Usuarios">
         <p>{"contenido"}</p>
@@ -32,11 +32,11 @@ describe("Page", () => {
 
     const band = screen.getByRole("heading", { level: 1 }).closest("header");
     const body = container.querySelector('[class~="p-4"]');
-    // «Criterio · Marco» (.bnd): 64 de alto con 10 arriba y abajo; con la segunda línea, 65 (los tableros de edición, 64).
-    expect(band).toHaveClass("min-h-16", "py-2.5");
-    expect(band).not.toHaveClass("py-3");
+    // La banda crece si el título ocupa más de una línea.
+    expect(band).toHaveClass("min-h-[4.71rem]", "py-3");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveClass("titulo-pagina");
     expect(band).not.toHaveClass("sticky");
-    expect(body).toHaveClass("p-4", "lg:px-6", "lg:py-5", "text-[0.8125rem]", "flex", "flex-col", "gap-3.5");
+    expect(body).toHaveClass("p-4", "lg:px-6", "lg:py-4", "text-[0.8125rem]", "flex", "flex-col", "gap-3.5");
   });
 
   // 173 («Criterio · Marco», Que no parezca plantilla): la banda va sin el ícono de la sección ni su cuadradito.
@@ -88,7 +88,7 @@ describe("Page", () => {
     // en la compu sigue todo en una fila. El definitivo (barra de app) es el paquete 4 de la alineación.
     const band = screen.getByRole("heading", { level: 1 }).closest("header");
     const titleBlock = band?.firstElementChild;
-    expect(band).toHaveClass("flex-wrap", "md:flex-nowrap");
+    expect(band).toHaveClass("flex-wrap", "lg:flex-nowrap");
     expect(titleBlock).toHaveClass("flex-[1_1_12rem]", "md:flex-1");
   });
 

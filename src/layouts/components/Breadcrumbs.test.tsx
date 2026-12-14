@@ -57,8 +57,8 @@ describe("Breadcrumbs", () => {
     ["/org/usuarios", "Inicio/Gestión de usuarios/Usuarios", "Usuarios"],
   ])("en %s muestra «%s»", (path, text, current) => {
     expect(crumbs(path)).toHaveTextContent(text);
-    // «Criterio · Marco»: todo el camino en el mismo gris, también la pantalla en la que estás.
-    expect(screen.getByText(current, { selector: "[aria-current=page]" })).not.toHaveClass("font-medium", "font-semibold", "text-[var(--t1)]");
+    expect(screen.getByText(current, { selector: "[aria-current=page]" })).toBeVisible();
+    expect(screen.getByRole("list")).toHaveClass("[&_[aria-current]]:font-semibold", "[&_[aria-current]]:text-[var(--t1)]");
   });
 
   it("en una ficha suma la opción como enlace y el nombre al final", () => {
@@ -69,8 +69,7 @@ describe("Breadcrumbs", () => {
 
   it("en una ficha de Gestión de usuarios pasa por la sección y la opción", () => {
     expect(crumbs("/org/usuarios/abc", "Tomás Acosta")).toHaveTextContent("Inicio/Gestión de usuarios/Usuarios/Tomás Acosta");
-    // «Criterio · Marco» (.tb): la barra con un espacio a cada lado (0,28 em), no con 6 px.
-    expect(screen.getByRole("list")).toHaveClass("gap-[0.28em]");
+    expect(screen.getByRole("list")).toHaveClass("gap-[0.65em]");
     expect(screen.getByRole("list")).not.toHaveClass("gap-1.5");
     // 174: un nombre largo baja de renglón, sin «…».
     expect(screen.getByText("Tomás Acosta")).not.toHaveClass("truncate"); expect(screen.getByRole("list")).toHaveClass("flex-wrap");

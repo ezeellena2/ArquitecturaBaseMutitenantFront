@@ -33,8 +33,8 @@ describe("navegación por acceso en 3a", () => {
     expect(personalNavigation.links.map((entry) => entry.path)).toEqual(["/", "/cuenta"]);
     expect(personalNavigation.administration).toBeNull();
     render(<MemoryRouter><PersonalLayout><h1>{"Inicio personal"}</h1></PersonalLayout></MemoryRouter>);
-    expect(screen.getByRole("complementary", { name: "Navegación principal" })).toHaveClass("w-58");
-    expect(screen.getByRole("banner")).toHaveClass("h-13");
+    expect(screen.getByRole("complementary", { name: "Navegación principal" })).toHaveClass("w-[15.875rem]");
+    expect(screen.getByRole("banner")).toHaveClass("min-h-[3.71rem]");
     expect(screen.getByRole("link", { name: "Inicio" })).toHaveAttribute("href", "/");
     expect(screen.getByText("Tu perfil personal")).toBeVisible();
     expect(screen.getByRole("link", { name: "Mi cuenta" })).toHaveAttribute("href", "/cuenta");

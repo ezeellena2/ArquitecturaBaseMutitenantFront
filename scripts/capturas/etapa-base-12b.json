@@ -50057,6 +50057,7 @@
               ],
               "chatRetentionDays": 90,
               "maxOrganizationChatRetentionDays": 3650,
+              "maxFlowSessionHours": 168,
               "version": 1
             }
           },

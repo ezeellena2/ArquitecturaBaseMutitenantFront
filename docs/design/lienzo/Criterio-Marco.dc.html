@@ -1033,6 +1033,7 @@
 .t19-mc:hover { background: color-mix(in oklab, var(--lado-borde, oklch(0.865 0.04 95)) 60%, transparent); color: var(--lado-t1, var(--t1)); }
 .app .sb > .ln.v191-ini { position: relative; }
 </style>
+<link rel="stylesheet" href="ds/tinta-compacta.css">
 </helmet>
 
 <div class="crit">
@@ -1066,10 +1067,10 @@
       <span class="num" style="left: 760px; top: 103.6px/*140px*/;">4</span>
     </div>
     <ul class="reglas2 dos" style="margin-top: 10.1px/*14px*/;">
-      <li><strong>1 · Menú lateral:</strong> arena, igual en los tres perfiles. Ver «Menús y desplegables».</li>
-      <li><strong>2 · Barra de arriba:</strong> arena. Las migas a la izquierda y tu menú a la derecha, con tu inicial en un cuadrado chico del color de la marca, igual que en el pie del menú y en el teléfono. Nada más: sin ☰.</li>
+      <li><strong>1 · Menú lateral:</strong> grafito, igual en los tres perfiles. Ver «Menús y desplegables».</li>
+      <li><strong>2 · Barra de arriba:</strong> blanca. Las migas a la izquierda y tu menú a la derecha, con tu inicial en un cuadrado chico del color de la marca, igual que en el pie del menú y en el teléfono. Nada más: sin ☰.</li>
       <li><strong>3 · Banda de la página:</strong> blanca. Título, resumen y las acciones de la página, sin ícono.</li>
-      <li><strong>4 · Contenido:</strong> a todo el ancho, con 17 px de margen. Cada cosa en su caja: filtros por un lado, tabla por otro.</li>
+      <li><strong>4 · Contenido:</strong> a todo el ancho, con 21 px de margen. Cada cosa en su caja: filtros por un lado, tabla por otro.</li>
     </ul>
   </section>
 
@@ -1145,24 +1146,24 @@
   <section data-reglas="7-11-escala">
     <h2>La escala</h2>
     <div class="r711-esc">
-      <div class="c"><span>Pieza</span><span>Antes</span><span>Con la escala</span></div>
-      <div class="f"><b>Letra del cuerpo, de las filas y de los menús</b><span>13</span><span>10,7 (unos 11)</span></div>
-      <div class="f"><b>Letra de un botón</b><span>14</span><span>11,5</span></div>
-      <div class="f"><b>Título de la banda</b><span>18</span><span>14,8</span></div>
-      <div class="f"><b>Botón normal, chico y grande</b><span>36, 32 y 44</span><span>27, 24 y 33</span></div>
-      <div class="f"><b>Campo</b><span>36 (44 en el ingreso)</span><span>27 (33)</span></div>
-      <div class="f"><b>Fila y encabezado de una tabla</b><span>40 (la planilla, 44)</span><span>30 (33)</span></div>
-      <div class="f"><b>Banda de la página</b><span>64</span><span>47</span></div>
-      <div class="f"><b>Barra de arriba</b><span>52</span><span>38,5 (unos 39)</span></div>
-      <div class="f"><b>Opción del menú lateral</b><span>32</span><span>24</span></div>
-      <div class="f"><b>Relleno del cuerpo y de una caja</b><span>24; 16 y 20</span><span>17; 12 y 14</span></div>
-      <div class="f"><b>Esquinas</b><span>de 6 a 16; pastillas</span><span>3 como mucho, también pastillas y avatares</span></div>
+      <div class="c"><span>Pieza</span><span>Antes</span><span>Tinta compacta</span></div>
+      <div class="f"><b>Letra del cuerpo, de las filas y de los menús</b><span>13</span><span>13 en el cuerpo y 14 en el menú</span></div>
+      <div class="f"><b>Letra de un botón</b><span>14</span><span>14</span></div>
+      <div class="f"><b>Título de la banda</b><span>18</span><span>22</span></div>
+      <div class="f"><b>Botón normal, chico y grande</b><span>36, 32 y 44</span><span>34, 28 y 38,5</span></div>
+      <div class="f"><b>Campo</b><span>36 (44 en el ingreso)</span><span>34 (38,5)</span></div>
+      <div class="f"><b>Fila y encabezado de una tabla</b><span>40 (la planilla, 44)</span><span>34 y 36</span></div>
+      <div class="f"><b>Banda de la página</b><span>64</span><span>66 como mínimo</span></div>
+      <div class="f"><b>Barra de arriba</b><span>52</span><span>52 como mínimo</span></div>
+      <div class="f"><b>Opción del menú lateral</b><span>32</span><span>38 en el lateral y 36 en el panel</span></div>
+      <div class="f"><b>Relleno del cuerpo y de una caja</b><span>24; 16 y 20</span><span>21 de margen lateral</span></div>
+      <div class="f"><b>Esquinas</b><span>de 6 a 16; pastillas</span><span>5 en controles y 7 en cajas</span></div>
       <div class="f"><b>Teléfono</b><span>controles de 44 a 50, letra de 16</span><span>igual: conserva sus medidas para el dedo</span></div>
     </div>
     <ul class="reglas2" style="margin-top: 10.1px/*14px*/;">
-      <li><strong>La de ArquitecturaBase, elegida por el usuario</strong> viendo la misma planilla en tres escalas (180): la letra × 0,82, sin bajar de 10,5; los altos de 18 a 72 × 0,74; los rellenos y las separaciones × 0,72, y las esquinas de 3 como mucho. Sin sombras, salvo en menús, desplegables y tooltips (173).</li>
-      <li><strong>Los anchos no cambian:</strong> el menú lateral y su panel siguen en 232; los diálogos, en 420, 560 y 640, y las columnas de una tabla, en lo suyo. Lo cuadrado (un avatar, un botón de ícono) sigue cuadrado.</li>
-      <li><strong>Los colores siguen siendo los de Pradera.</strong> El lienzo dibuja lo que se ve; en la app entra con la base de la 12 (ver el tema del front).</li>
+      <li><strong>Tinta compacta.</strong> En escritorio con mouse, la raíz es del 87,5 % y la letra mínima mide 12,25 px. Los textos largos bajan de línea.</li>
+      <li>Con 1366 px de ancho, el lateral mide 222 y el panel contiguo 230. Los tres chevrones contraen el menú sin cerrar el panel.</li>
+      <li>Las líneas finas se desvanecen en los extremos. Cada opción del lateral deja 12 px de aire arriba y abajo.</li>
     </ul>
   </section>
 
@@ -1172,12 +1173,12 @@
       <li><b>La marca</b><span>El nombre, en negrita, sin cuadrado ni degradé. <span class="no">El logo en un cuadrado</span></span></li>
       <li><b>La banda</b><span>Título, resumen y acciones, sin ícono de la sección. <span class="no">El ícono en su cuadradito</span></span></li>
       <li><b>Tu inicial</b><span>Un cuadrado chico, del color de la marca, en la barra y en el pie del menú. <span class="no">El círculo con degradé</span></span></li>
-      <li><b>El activo del menú</b><span>Una barra de 2 px de la marca y la letra en negrita. <span class="no">La pastilla blanca</span></span></li>
+      <li><b>El activo del menú</b><span>Una barra de 3 px en petróleo y la letra en negrita. <span class="no">La pastilla blanca</span></span></li>
       <li><b>Filtros y etiquetas</b><span>Con el radio de un control; un contador, como texto. <span class="no">Las pastillas</span></span></li>
       <li><b>Sombras</b><span>Solo en menús, desplegables y tooltips: lo demás va con su borde. <span class="no">Tarjetas, botones y diálogos con sombra</span></span></li>
     </ul>
     <ul class="reglas2" style="margin-top: 10.1px/*14px*/;">
-      <li><strong>Quedan la paleta Pradera y la densidad:</strong> el marco paja, el verde pasto, las cajas con encabezado arena y las medidas compactas (173).</li>
+      <li><strong>Paleta Petróleo.</strong> Lateral grafito, barra superior y panel blancos, encabezados gris frío.</li>
       <li><strong>El principal es sólido,</strong> del color de la marca, sin degradé ni sombra. Ver «Botones».</li>
     </ul>
   </section>

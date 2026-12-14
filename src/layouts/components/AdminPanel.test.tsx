@@ -39,22 +39,20 @@ describe("AdminPanel", () => {
   it("con un panel configurado abre y cierra con ‹", async () => {
     const onClose = vi.fn();
     render(<MemoryRouter><AdminPanel panel={futurePanel} open onClose={onClose} /></MemoryRouter>);
-    expect(screen.getByRole("navigation", { name: "Administración" })).toHaveClass("w-58", "bg-[var(--panel)]", "print:hidden");
-    expect(screen.getByRole("button", { name: "Cerrar Administración" })).toHaveClass("size-7");
+    expect(screen.getByRole("navigation", { name: "Administración" })).toHaveClass("w-[16.4375rem]", "bg-[var(--panel)]", "print:hidden");
+    expect(screen.getByRole("button", { name: "Cerrar Administración" })).toHaveClass("size-7.5");
     expect(screen.queryByRole("link", { name: "Usuarios" })).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Cerrar Administración" }));
     expect(onClose).toHaveBeenCalledOnce();
   });
 
-  // Tablero Usuarios: cada opción con su ícono de 18 y una línea fina entre opciones; la sección en la que estás, en
-  // blanco. «Criterio · Menús» (v92): 2 px entre opciones, con la línea fina adentro de ese espacio.
   it("marca la sección activa, con ícono en cada opción y una línea fina entre ellas", () => {
     render(<MemoryRouter initialEntries={["/org/auditoria"]}><AdminPanel panel={businessNavigation.administration} open onClose={vi.fn()} /></MemoryRouter>);
     const panel = screen.getByRole("navigation", { name: "Administración" });
     const audit = within(panel).getByRole("link", { name: "Auditoría" });
     expect(audit).toHaveAttribute("aria-current", "page");
-    // 173 («Criterio · Menús»): el activo lleva una barra de 2 en la marca y la letra en 600, sin la pastilla blanca.
-    expect(audit).toHaveClass("bg-[var(--lado-hover)]", "font-semibold", "text-[var(--marca-tx)]", "shadow-[inset_2px_0_0_var(--marca)]");
+    // La marca de selección es independiente del foco de teclado.
+    expect(audit).toHaveClass("bg-[var(--lado-hover)]", "font-semibold", "text-[var(--marca-tx)]", "menu-activo");
     expect(audit).not.toHaveClass("bg-[var(--superficie)]", "ring-1", "shadow-sm");
     expect(within(panel).getByRole("link", { name: "Empresas" })).not.toHaveAttribute("aria-current");
     for (const name of ["Gestión de usuarios", "Empresas", "Configuración", "Página pública", "Auditoría"]) {
@@ -62,15 +60,14 @@ describe("AdminPanel", () => {
     }
     const [first, ...rest] = within(panel).getAllByRole("listitem");
     expect(first).not.toHaveClass("before:h-px");
-    expect(first.parentElement).toHaveClass("gap-0.5");
+    expect(first.parentElement).toHaveClass("menu-lista");
     for (const item of rest) {
-      expect(item).toHaveClass("before:absolute", "before:-top-0.5", "before:h-px", "before:bg-[var(--lado-borde)]");
-      expect(item).not.toHaveClass("border-t");
+      expect(item).toHaveClass("px-2.5", "py-2");
     }
   });
 
   // Lienzo v102 («Criterio · Menús»): un grupo arranca abierto solo si estás en una de sus pantallas; si no, cerrado,
-  // con la flechita a la derecha, y lleva a su primera opción. Los hijos van con 18 de sangría y 10 de relleno, 2 px
+  // con la flechita a la derecha, y lleva a su primera opción. Los hijos van con 18 de sangría y 10 de relleno, 8 px
   // debajo del grupo.
   it("abre solo el grupo de la pantalla en la que estás; los demás llevan a su primera opción", () => {
     const { unmount } = render(<MemoryRouter initialEntries={["/org/usuarios"]}><AdminPanel panel={businessNavigation.administration} open onClose={vi.fn()} /></MemoryRouter>);
@@ -78,7 +75,7 @@ describe("AdminPanel", () => {
     expect(group).toHaveAttribute("aria-expanded", "true");
     expect(group).toHaveClass("font-semibold", "text-[var(--t1)]");
     const children = screen.getByRole("link", { name: "Roles y permisos" }).closest("ul");
-    expect(children).toHaveClass("mt-0.5", "ml-4.5", "gap-0.5", "pl-2.5");
+    expect(children).toHaveClass("mt-2", "ml-4.5", "menu-lista", "pl-2.5");
     unmount();
 
     render(<MemoryRouter initialEntries={["/org/empresas"]}><AdminPanel panel={businessNavigation.administration} open onClose={vi.fn()} /></MemoryRouter>);

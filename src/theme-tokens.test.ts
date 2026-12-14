@@ -135,6 +135,20 @@ describe("tema aprobado", () => {
     expect(contrast("--marca", "--marca-t")).toBeGreaterThanOrEqual(3);
   });
 
+  it("mantiene el contraste del menú grafito, la selección, el foco y la tabla", () => {
+    for (const background of ["--lateral", "--lateral-hover", "--lateral-activo"]) {
+      for (const foreground of ["--lateral-texto", "--lateral-tenue", "--lateral-acento", "--lateral-seleccion"]) {
+        expect(contrast(foreground, background), foreground + " / " + background).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+    expect(contrast("--marca-tx", "--fila-hover")).toBeGreaterThanOrEqual(4.5);
+    expect(contrast("--marca-tx", "--lado-hover")).toBeGreaterThanOrEqual(4.5);
+    expect(contrast("--foco", "--panel")).toBeGreaterThanOrEqual(3);
+    expect(contrast("--borde2", "--s2")).toBeGreaterThanOrEqual(3);
+    expect(token("--pdf-verde")).toBe("oklch(0.48 0.115 140)");
+    expect(token("--marca")).not.toBe(token("--pdf-verde"));
+  });
+
   it("ignora los artefactos de dist incluso antes de generarlos", () => {
     const root = path.resolve(srcDir, "..");
     expect(spawnSync("git", ["check-ignore", "-q", "dist/probe.js"], { cwd: root }).status).toBe(0);
@@ -214,7 +228,7 @@ describe("tema aprobado", () => {
 
   // La raíz de la compu achica lo que mide en rem: una medida en px quedaría grande al lado de todo lo demás.
   it("mide en rem para que la raíz de la compu achique la app entera", () => {
-    expect(css).toMatch(/@media \(min-width: 64rem\) and \(pointer: fine\) \{\s*html \{\s*font-size: 75%;/);
+    expect(css).toMatch(/@media \(min-width: 64rem\) and \(pointer: fine\) \{\s*html \{\s*font-size: 87\.5%;/);
     const sourceFiles = filesIn(srcDir).filter((file) => /\.(?:ts|tsx|css)$/.test(file) && !/\.test\.(?:ts|tsx)$/.test(file)
       && !file.includes(`${path.sep}test${path.sep}`) && !file.endsWith("schema.d.ts"));
     const comments = /\/\*[\s\S]*?\*\/|(?<![:"'`])\/\/.*$/gm;
@@ -261,14 +275,12 @@ describe("tema aprobado", () => {
     expect(css).toMatch(/\.auth-brand-panel \{\s*background: var\(--marca\);\s*\}/);
   });
 
-  // 180 («Criterio · Marco», La escala): en la compu, la letra a × 0,82 de la nominal sin bajar de 10,5 y las esquinas en 3
-  // como mucho. Cada clase de letra y de esquina que usa el código tiene su regla generada en index.css.
   it("cubre con la escala de la compu cada letra y cada esquina que usa el código", () => {
-    const scale = css.split("/* 180 · La escala de ArquitecturaBase en la compu")[1] ?? "";
+    const scale = css.split("/* Tinta compacta · Escala de escritorio")[1] ?? "";
     expect(scale).toMatch(/^[\s\S]*@media \(min-width: 64rem\) and \(pointer: fine\)/);
-    expect(scale).toContain('[class~="text-[0.8125rem]"] { font-size: 0.8883rem; }');
+    expect(scale).toContain('[class~="text-[0.8125rem]"] { font-size: 0.9286rem; }');
     expect(scale).toContain('[class~="text-[0.75rem]"] { font-size: 0.875rem; }');
-    expect(scale).toContain('[class~="rounded-[0.5rem]"] { border-radius: 0.25rem; }');
+    expect(scale).toContain('[class~="rounded-[0.5rem]"] { border-radius: 0.3571rem; }');
     const sourceFiles = filesIn(srcDir).filter((file) => /\.(?:ts|tsx)$/.test(file) && !/\.(?:test|d)\.(?:ts|tsx)$/.test(file));
     const texts = /(?<![\w:\-[])((?:md|lg):)?text-(\[(?:\d*\.)?\d+rem\]|xs|sm|base|lg|xl|2xl|3xl)(?![\w\-\]])/g;
     const corners = /(?<![\w:\-[])((?:md|lg):)?rounded(-(?:t|b|l|r|tl|tr|bl|br))?-(\[(?:\d*\.)?\d+rem\]|sm|md|lg|xl|2xl|3xl)(?![\w\-\]])/g;
@@ -284,11 +296,11 @@ describe("tema aprobado", () => {
     expect([...missing], "Falta su medida en la escala de la compu: volvé a generarla").toEqual([]);
   });
 
-  // 187: a 390, lo que se toca sigue en 44 × 44. La raíz al 75 % y la escala de letras y esquinas viven solo en la compu
+  // 187: a 390, lo que se toca sigue en 44 × 44. La raíz al 87,5 % y la escala de letras y esquinas viven solo en la compu
   // (pantalla ancha y mouse): no cambian un alto, un ancho ni un relleno, y el teléfono y la tablet conservan sus medidas.
   it("deja el teléfono con sus medidas: lo que se toca sigue en 44 × 44", () => {
-    expect(css.match(/font-size: 75%/g)).toHaveLength(1);
-    const scale = css.split("/* 180 · La escala de ArquitecturaBase en la compu")[1]?.split("\n}\n")[0] ?? "";
+    expect(css.match(/font-size: 87\.5%/g)).toHaveLength(1);
+    const scale = css.split("/* Tinta compacta · Escala de escritorio")[1]?.split("\n}\n")[0] ?? "";
     expect(scale).toMatch(/^[^@]*@media \(min-width: 64rem\) and \(pointer: fine\) \{/);
     const properties = [...scale.matchAll(/\{([^{}]*)\}/g)]
       .flatMap((block) => block[1].split(";"))

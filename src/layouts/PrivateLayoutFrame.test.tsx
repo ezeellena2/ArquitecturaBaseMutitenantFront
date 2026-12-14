@@ -29,8 +29,8 @@ afterEach(() => { viewport.mobile = false; session.permissions = []; session.pla
 describe("PrivateLayoutFrame", () => {
   it("muestra el contexto de empresa sin enlaces de Administración de etapas futuras", () => {
     render(<MemoryRouter initialEntries={["/org"]}><PrivateLayoutFrame navigation={businessNavigation} scope="business"><h1>{"Inicio"}</h1></PrivateLayoutFrame></MemoryRouter>);
-    expect(screen.getByRole("banner")).toHaveClass("h-13");
-    expect(screen.getByRole("complementary", { name: "Navegación principal" })).toHaveClass("w-58");
+    expect(screen.getByRole("banner")).toHaveClass("min-h-[3.71rem]");
+    expect(screen.getByRole("complementary", { name: "Navegación principal" })).toHaveClass("w-[15.875rem]");
     expect(screen.getByRole("main")).toHaveClass("bg-[var(--fondo)]");
     expect(screen.getByText("Empresa A")).toBeVisible();
     expect(screen.getByText("Organización")).toBeVisible();
@@ -75,14 +75,14 @@ describe("PrivateLayoutFrame", () => {
     const sidebar = screen.getByRole("complementary", { name: "Navegación principal" });
     const panel = screen.getByRole("navigation", { name: "Administración" });
     const closePanel = screen.getByRole("button", { name: "Cerrar Administración" });
-    expect(closePanel).toHaveClass("absolute", "-right-3.5", "top-16", "size-7", "rounded-full");
+    expect(closePanel).toHaveClass("absolute", "-right-3.75", "top-18", "size-7.5", "rounded-full");
     expect(closePanel.closest("nav")).toBe(panel);
 
     const collapse = within(sidebar).getByRole("button", { name: "Contraer el menú" });
     collapse.focus();
     await userEvent.keyboard("{Enter}");
     expect(sidebar).toHaveClass("w-16");
-    expect(screen.getByRole("navigation", { name: "Administración" })).toHaveClass("w-58");
+    expect(screen.getByRole("navigation", { name: "Administración" })).toHaveClass("w-[16.4375rem]");
     expect(within(sidebar).getByRole("button", { name: "Expandir el menú" })).toHaveFocus();
 
     await userEvent.click(screen.getByRole("button", { name: "Cerrar Administración" }));
@@ -90,7 +90,7 @@ describe("PrivateLayoutFrame", () => {
     expect(sidebar).toHaveClass("w-16");
 
     await userEvent.click(within(sidebar).getByRole("button", { name: "Expandir el menú" }));
-    expect(sidebar).toHaveClass("w-58");
+    expect(sidebar).toHaveClass("w-[15.875rem]");
   });
 
   it("en Inicio arranca con el panel cerrado", () => {

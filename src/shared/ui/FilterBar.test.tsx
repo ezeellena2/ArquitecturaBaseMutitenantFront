@@ -36,9 +36,9 @@ describe("FilterBar", () => {
     expect(bar).toHaveClass("md:px-3", "md:py-2.5");
     expect(searchContainer.parentElement).toHaveClass("flex-col", "md:flex-row");
     expect(searchContainer.parentElement!.firstElementChild).toBe(searchContainer);
-    // Lienzo v104: el buscador de 36 × 360, con el borde claro, la lupa de 16 a 12 del borde, el texto a 36 y letra de 13.
-    expect(searchContainer).toHaveClass("w-full", "md:w-90");
-    expect(search).toHaveClass("h-9", "pl-9", "text-[0.8125rem]", "rounded-[0.5rem]", "border-[var(--borde)]");
+    // El ancho acompaña la ventana sin achicar la zona para escribir.
+    expect(searchContainer).toHaveClass("w-full", "md:w-[clamp(16rem,22vw,27rem)]");
+    expect(search).toHaveClass("h-9", "pl-10", "text-[0.8125rem]", "rounded-[0.5rem]", "border-[var(--borde2)]");
     // 173: los filtros, de 32, sin negrita y con el radio de un control, nunca en pastilla.
     expect(filterTrigger).toHaveClass("h-8", "font-normal", "rounded-[0.5rem]");
     expect(filterTrigger).not.toHaveClass("rounded-full");

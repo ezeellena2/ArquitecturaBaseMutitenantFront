@@ -236,7 +236,7 @@ export function FilterBar({
     >
       <div className={cn("flex flex-col items-stretch gap-2 md:flex-row md:items-center", singleRow ? "md:flex-nowrap" : "md:flex-wrap")}>
         {hasSearchControl ? (
-          <div className={cn("relative w-full", singleRow ? "md:w-auto md:min-w-25 md:flex-1" : "md:w-90")}>
+          <div className={cn("relative w-full", singleRow ? "md:w-auto md:min-w-25 md:flex-1" : "md:w-[clamp(16rem,22vw,27rem)]")}>
             <SearchIcon
               className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[var(--t3)]"
             />
@@ -247,7 +247,7 @@ export function FilterBar({
               onChange={(event) => onSearchChange!(event.target.value)}
               aria-label={searchLabel}
               placeholder={searchLabel}
-              className="h-9 rounded-[0.5rem] border-[var(--borde)] bg-[var(--s2)] pl-9 text-[0.8125rem]"
+              className="h-9 rounded-[0.5rem] border-[var(--borde2)] bg-[var(--s2)] pl-10 text-[0.8125rem]"
             />
           </div>
         ) : null}
@@ -286,7 +286,7 @@ const filterButtonClass = (active: boolean) => cn(
   "h-8 rounded-[0.5rem] px-3 text-[0.8125rem] shadow-none",
   active
     ? "border-[var(--marca)] bg-[var(--marca-t)] font-medium text-[var(--marca-tx)]"
-    : "border-[var(--borde)] bg-[var(--superficie)] font-normal text-[var(--t2)]",
+    : "border-[var(--borde2)] bg-[var(--superficie)] font-normal text-[var(--t1)]",
 );
 
 /// Un filtro de opciones es la pieza para elegir (262) con su botón de la barra: cerrado dice «Estado: todos» o la elegida;

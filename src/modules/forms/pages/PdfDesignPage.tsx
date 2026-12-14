@@ -30,7 +30,7 @@ import { formRulesPath } from "../registration";
 const styles = ["Classic", "Modern", "Compact"] as const satisfies readonly FormPdfDesign["style"][];
 // El contrato del PDF guarda el RGB, independiente del tema que pinta las muestras del selector.
 const colorOptions = [
-  { key: "green", value: "default", swatch: "var(--marca)" },
+  { key: "green", value: "default", swatch: "var(--pdf-verde)" },
   ...[
     { key: "blue", rgb: 0x255b9c, swatch: "var(--pdf-azul)" },
     { key: "teal", rgb: 0x016869, swatch: "var(--pdf-petroleo)" },

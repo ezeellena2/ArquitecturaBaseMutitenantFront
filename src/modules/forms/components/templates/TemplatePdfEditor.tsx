@@ -65,7 +65,7 @@ export function TemplatePdfEditor({ design, title, questions, editable, onChange
         <Button type="button" variant="outline" className="self-start" disabled={!draft.name.trim()}
           onClick={() => setSample(draft)}>{t("forms:pdf.preview")}</Button>
         {sample ? <article className={cn("aspect-[210/297] min-w-0 break-words rounded border border-[var(--borde)] bg-[var(--superficie)] p-5",
-          sample.style === "Modern" && "border-t-4 border-t-[var(--marca)]", sample.style === "Compact" && "p-3 text-sm")}
+          sample.style === "Modern" && "border-t-4 border-t-[var(--pdf-verde)]", sample.style === "Compact" && "p-3 text-sm")}
           aria-label={t("forms:pdf.previewTitle")}>
           {sample.includeOrganizationHeader ? <OrganizationHeader /> : null}
           <h3 className="my-3 text-xl font-semibold">{sample.name}</h3>

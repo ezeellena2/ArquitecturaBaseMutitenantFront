@@ -39,7 +39,7 @@ describe("Sidebar", () => {
     const administration = screen.getByRole("button", { name: "Administración" });
     expect(management).toHaveAttribute("aria-expanded", "true");
     expect(management.querySelector(".lucide-chevron-right")).not.toBeNull();
-    expect(administration.parentElement).toHaveClass("mt-auto");
+    expect(administration.parentElement).toHaveClass("menu-pie", "mt-auto", "px-2", "py-3.5");
     expect(screen.queryByText("WhatsApp")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Contraer el menú" })).toBeVisible();
     await userEvent.click(management);
@@ -57,10 +57,10 @@ describe("Sidebar", () => {
     const { container } = render(<MemoryRouter initialEntries={["/org"]}>
       <Sidebar navigation={businessNavigation} account={accountIdentity({ displayName: "Ana", email: "ana@example.com" })} context={{ title: "Empresa A", detail: "Organización" }} collapsed={false} administrationOpen={false} onToggleAdministration={onToggleAdministration} onToggleCollapsed={onToggleCollapsed} />
     </MemoryRouter>);
-    expect(screen.getByRole("complementary", { name: "Navegación principal" })).toHaveClass("w-58", "print:hidden");
+    expect(screen.getByRole("complementary", { name: "Navegación principal" })).toHaveClass("w-[15.875rem]", "print:hidden");
     expect(screen.getByRole("link", { name: "Inicio" })).toHaveAttribute("aria-current", "page");
-    // 173 («Criterio · Menús»): el activo lleva una barra de 2 en la marca y la letra en 600, sin la pastilla blanca.
-    expect(screen.getByRole("link", { name: "Inicio" })).toHaveClass("bg-[var(--lado-hover)]", "font-semibold", "text-[var(--marca-tx)]", "shadow-[inset_2px_0_0_var(--marca)]");
+    // La marca de selección es independiente del foco de teclado.
+    expect(screen.getByRole("link", { name: "Inicio" })).toHaveClass("bg-[var(--lado-hover)]", "font-semibold", "text-[var(--marca-tx)]", "menu-activo");
     expect(screen.getByRole("link", { name: "Inicio" })).not.toHaveClass("bg-[var(--superficie)]", "ring-1", "shadow-sm");
     const collapse = screen.getByRole("button", { name: "Contraer el menú" });
     expect(collapse).toHaveAttribute("title", "Contraer el menú");
@@ -114,16 +114,13 @@ describe("Sidebar", () => {
     expect(await axe(container, { rules: { region: { enabled: false } } })).toHaveNoViolations();
   });
 
-  // «Criterio · Menús» (v92): opciones de 32 separadas por 2 px, con la línea fina adentro de ese espacio (34 de una a
-  // otra); Administración con su escudo y ›; abierta, en blanco con ‹, como la opción en la que estás.
   it("separa las opciones con una línea fina en el espacio entre ellas y marca Administración abierta", () => {
     const props = { account: null, context: null, collapsed: false, onToggleAdministration: vi.fn(), onToggleCollapsed: vi.fn() };
     const { rerender } = render(<MemoryRouter initialEntries={["/"]}><Sidebar {...props} navigation={personalNavigation} administrationOpen={false} /></MemoryRouter>);
     const items = screen.getAllByRole("listitem");
-    expect(items[0].parentElement).toHaveClass("gap-0.5");
+    expect(items[0].parentElement).toHaveClass("menu-lista");
     expect(items[0]).not.toHaveClass("before:h-px");
-    expect(items[1]).toHaveClass("relative", "before:absolute", "before:-top-0.5", "before:h-px", "before:bg-[var(--lado-borde)]");
-    expect(items[1]).not.toHaveClass("border-t", "pt-0.5");
+    expect(items[1]).toHaveClass("px-2", "py-3.5");
 
     rerender(<MemoryRouter initialEntries={["/org"]}><Sidebar {...props} navigation={businessNavigation} administrationOpen={false} /></MemoryRouter>);
     const closed = screen.getByRole("button", { name: "Administración" });
@@ -131,12 +128,12 @@ describe("Sidebar", () => {
     expect(closed.querySelector('path[d="M12 3.5 5 6v5.5c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6Z"]')).not.toBeNull();
     expect(closed.querySelector(".lucide-chevron-right")).not.toBeNull();
     // Las opciones que no están activas van en el gris del marco (--lado-t2), como en el lienzo.
-    expect(closed).toHaveClass("min-h-8", "text-[var(--lado-t2)]");
+    expect(closed).toHaveClass("min-h-[2.57rem]", "text-[var(--lado-t2)]");
 
     rerender(<MemoryRouter initialEntries={["/org"]}><Sidebar {...props} navigation={businessNavigation} administrationOpen /></MemoryRouter>);
     const open = screen.getByRole("button", { name: "Administración" });
-    // 173 («Criterio · Menús»): el activo lleva una barra de 2 en la marca y la letra en 600, sin la pastilla blanca.
-    expect(open).toHaveClass("bg-[var(--lado-hover)]", "font-semibold", "text-[var(--marca-tx)]", "shadow-[inset_2px_0_0_var(--marca)]");
+    // 173 («Criterio · Menús»): el activo lleva una barra de 3 en la marca y la letra en 600, sin la pastilla blanca.
+    expect(open).toHaveClass("bg-[var(--lado-hover)]", "font-semibold", "text-[var(--marca-tx)]", "menu-activo");
     expect(open).not.toHaveClass("bg-[var(--superficie)]", "ring-1", "shadow-sm");
     expect(open.querySelector(".lucide-chevron-left")).not.toBeNull();
   });

@@ -144,7 +144,7 @@ export function Page({
   banner,
   tabs,
   children,
-  bodyClassName = "flex flex-col gap-3.5 p-4 text-[0.8125rem] lg:px-6 lg:py-5",
+  bodyClassName = "flex flex-col gap-3.5 p-4 text-[0.8125rem] lg:px-6 lg:py-4",
   phoneSubtitle,
   phoneTitleAside,
   fab,
@@ -257,8 +257,8 @@ export function Page({
 
   return withTabs(
     <>
-      {/* «Criterio · Marco», La banda de la página (.bnd): 64 de alto, con 10 arriba y abajo; con la segunda línea, 65. */}
-      <header className="flex min-h-16 flex-wrap items-center justify-between gap-4 border-b border-[var(--borde)] bg-[var(--superficie)] px-4 py-2.5 md:flex-nowrap md:px-6">
+      {/* «Criterio · Marco», La banda de la página (.bnd): el título crece con el contenido. */}
+      <header className="flex min-h-[4.71rem] flex-wrap items-center justify-between gap-4 border-b border-[var(--borde)] bg-[var(--superficie)] px-4 py-3 lg:flex-nowrap lg:px-6">
         <div className="flex min-w-0 flex-[1_1_12rem] items-center gap-3 md:flex-1">
           {backTo ? (
             <Link
@@ -272,15 +272,15 @@ export function Page({
           ) : null}
           <div className="min-w-0">
             {info ? <span className="flex min-w-0 items-center gap-1.5">
-              <h1 aria-describedby={helpId} className="min-w-0 wrap-break-word text-[1.125rem] font-bold leading-tight tracking-[-0.015em] text-[var(--t1)]">{title}</h1>
+              <h1 aria-describedby={helpId} className="min-w-0 wrap-break-word titulo-pagina text-[1.125rem] font-bold leading-tight tracking-[-0.03em] text-[var(--t1)]">{title}</h1>
               {info}
             </span> : titleAside
               // Tableros *-Propuesta (.acc-tit): el título y, a 12, lo que va al lado; si no entra, abajo.
               ? <span className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
-                <h1 className="min-w-0 wrap-break-word text-[1.125rem] font-bold leading-tight tracking-[-0.015em] text-[var(--t1)]">{title}</h1>
+                <h1 className="min-w-0 wrap-break-word titulo-pagina text-[1.125rem] font-bold leading-tight tracking-[-0.03em] text-[var(--t1)]">{title}</h1>
                 {titleAside}
               </span>
-              : <h1 className="wrap-break-word text-[1.125rem] font-bold leading-tight tracking-[-0.015em] text-[var(--t1)]">{title}</h1>}
+              : <h1 className="wrap-break-word titulo-pagina text-[1.125rem] font-bold leading-tight tracking-[-0.03em] text-[var(--t1)]">{title}</h1>}
             {summary === null || summary === undefined ? (
               status ? <p data-slot="page-subline" className="mt-0.5 wrap-break-word text-[0.8125rem] text-[var(--t2)]">{status}</p> : null
             ) : (
