@@ -151,7 +151,14 @@ describe("tema aprobado", () => {
       }
     }
     if (brand === "del-sud") {
-      expect(contrast("--lateral", "--marca", palette)).toBe(1);
+      expect(token("--lateral", palette)).toBe(token("--superficie", palette));
+      expect(token("--panel", palette)).toBe(token("--superficie", palette));
+      expect(token("--cabecera-fondo", palette)).toBe(token("--marca", palette));
+      for (const background of ["--cabecera-fondo", "--cabecera-hover"]) {
+        for (const text of ["--cabecera-texto", "--cabecera-tenue", "--cabecera-acento"]) {
+          expect(contrast(text, background, palette), text + " / " + background).toBeGreaterThanOrEqual(4.5);
+        }
+      }
       expect(contrast("--lateral-titulo", "--lateral", palette)).toBeGreaterThanOrEqual(4.5);
     }
     if (brand === "nexobyte") expect(contrast("--detalle", "--portada", palette)).toBeGreaterThanOrEqual(4.5);

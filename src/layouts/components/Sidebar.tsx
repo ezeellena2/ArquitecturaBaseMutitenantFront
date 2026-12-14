@@ -65,7 +65,7 @@ export function Sidebar({ navigation, account, context, collapsed, managementOpe
   const collapsedRow = collapsed ? "mx-auto w-11 justify-center px-0" : undefined;
 
   return <aside aria-label={t("layout.sidebar.navigation")} className={`menu-lateral relative flex h-full shrink-0 flex-col border-r border-[var(--lado-borde)] bg-[var(--lateral)] print:hidden ${collapsed ? "w-16" : "w-[15.875rem] max-lg:w-46"}`}>
-    <div className={cn("flex min-h-[3.71rem] shrink-0 items-center border-b border-[var(--lado-borde)] text-lg font-bold tracking-[-0.04em] text-[var(--marca-tx)]",
+    <div className={cn("menu-cabecera flex min-h-[3.71rem] shrink-0 items-center border-b border-[var(--lado-borde)] text-lg font-bold tracking-[-0.04em] text-[var(--marca-tx)]",
       collapsed ? "justify-center" : "px-5.5 max-lg:px-4 max-lg:text-base")}>
       {brand ? <BrandLogo sidebar collapsed={!showLabels} /> : showLabels ? <span className="wrap-anywhere">{t("app.name")}</span> : <span aria-hidden="true">{t("app.name").replace(/[^A-Z]/g, "").slice(0, 2) || t("app.name").slice(0, 1)}</span>}
     </div>
