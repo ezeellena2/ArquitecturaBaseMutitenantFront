@@ -170,16 +170,16 @@
     --marca: #00529a;
     --marca-h: #00417a;
     --marca-t: #e1f6fe;
-    --lateral: #fff;
-    --lateral-titulo: #00417a;
-    --lateral-texto: #334a66;
-    --lateral-tenue: #55687d;
-    --lateral-borde: #c8ddeb;
-    --lateral-hover: #edf8ff;
-    --lateral-activo: #dbf6fc;
-    --lateral-seleccion: #00467e;
-    --lateral-separador: #acc6da;
-    --lateral-acento: #006c96;
+    --lateral: #00529a;
+    --lateral-titulo: #fff;
+    --lateral-texto: #f2f9ff;
+    --lateral-tenue: #c7e6ff;
+    --lateral-borde: #3277af;
+    --lateral-hover: #004984;
+    --lateral-activo: #003e75;
+    --lateral-seleccion: #fff;
+    --lateral-separador: #66afd7;
+    --lateral-acento: #83f5ff;
     --fila-hover: #edfaff;
     --portada: #003767;
     --detalle: #19c2d8;
@@ -191,7 +191,49 @@
     --lado-hover: var(--marca-t);
     --foco-halo: color-mix(in srgb, var(--marca) 28%, transparent);
   }
-  [data-brand="del-sud"] .menu-lateral { border-top: .25rem solid var(--detalle); }
+  [data-brand="del-sud"] :is(.app-topbar, .portal-header, .menu-panel) {
+    background-color: var(--lateral);
+    border-color: var(--lateral-borde);
+    --t1: var(--lateral-titulo);
+    --t2: var(--lateral-texto);
+    --t3: var(--lateral-tenue);
+    --marca-tx: var(--lateral-acento);
+    --lado-hover: var(--lateral-hover);
+    --lado-borde: var(--lateral-borde);
+    --foco: var(--lateral-acento);
+  }
+  [data-brand="del-sud"] :is(.menu-lateral, .portal-header) .brand-logo img { filter: brightness(0) invert(1); }
+  [data-brand="del-sud"] :is(.app-topbar, .portal-header) .brand-selector {
+    --t1: var(--marca-h);
+    --t2: var(--marca);
+    --foco: var(--marca);
+  }
+  [data-brand="del-sud"] .portal-header :is(a, button:not([aria-pressed])) {
+    --s2: var(--lateral-hover);
+    --s3: var(--lateral-hover);
+  }
+  [data-brand="del-sud"] .app-topbar button[aria-haspopup="menu"] {
+    --superficie: var(--lateral-hover);
+    --borde: var(--lateral-borde);
+  }
+  [data-brand="del-sud"] .app-topbar [data-slot="avatar"] {
+    background-color: var(--lateral-acento);
+    color: var(--lateral-activo);
+  }
+  [data-brand="del-sud"] .app-topbar button[aria-haspopup="dialog"] {
+    --marca: var(--lateral-acento);
+    --superficie: var(--lateral-activo);
+  }
+  [data-brand="del-sud"] .menu-panel {
+    --lado-t2: var(--lateral-texto);
+    --lado-guia: var(--lateral-separador);
+    --superficie: var(--lateral-hover);
+    --marca: var(--lateral-acento);
+  }
+  [data-brand="del-sud"] .menu-panel .menu-activo {
+    background-color: var(--lateral-activo);
+    color: var(--lateral-seleccion);
+  }
   [data-brand="tower-travel"] .menu-lateral .menu-activo svg:first-child { color: var(--lateral-acento); }
   [data-brand="del-sud"] .auth-column { box-shadow: inset .55rem 0 var(--detalle); }
   [data-brand] .auth-content { max-width: 28rem; }
@@ -393,7 +435,7 @@ body,
   height: 100%;
 }
 
-/* Solo el marco lateral hereda el grafito. La barra superior y el panel usan las superficies claras. */
+/* Marco lateral común. Del Sud extiende su paleta a las barras y al panel. */
 .menu-lateral {
   --t1: var(--lateral-titulo);
   --t3: var(--lateral-tenue);

@@ -66,7 +66,7 @@ export function AdminPanel({ panel, open, onClose, currentLink }: { panel: Navig
     </li>
   );
 
-  return <nav aria-label={t(panel.labelKey)} className="relative flex h-full w-[16.4375rem] max-lg:w-48 shrink-0 flex-col border-r border-[var(--lado-borde)] bg-[var(--panel)] print:hidden">
+  return <nav aria-label={t(panel.labelKey)} className="menu-panel relative flex h-full w-[16.4375rem] max-lg:w-48 shrink-0 flex-col border-r border-[var(--lado-borde)] bg-[var(--panel)] print:hidden">
     <div className="flex min-h-[3.71rem] shrink-0 items-center border-b border-[var(--lado-borde)] px-5.5 py-2 text-base font-bold tracking-[-0.025em] wrap-anywhere text-[var(--t1)]">{t(panel.labelKey)}</div>
     <button type="button" aria-label={t("layout.sidebar.closePanel", { name: t(panel.labelKey) })} onClick={onClose} className={panelEdgeButtonClass}>
       <ChevronLeft className="size-4.5" strokeWidth={1.75} aria-hidden="true" />

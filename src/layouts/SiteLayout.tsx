@@ -1,3 +1,4 @@
+import { BrandSelector } from "./components/BrandSelector";
 import { BrandLogo } from "./components/BrandLogo";
 import { useBrand } from "./brandContext";
 import { useRef, useState, type ReactNode } from "react";
@@ -77,10 +78,14 @@ function MobileSiteMenu({ directory }: { directory: boolean }) {
 export function SiteLayout({ children, variant = "landing", publicSiteName = null }: SiteLayoutProps) {
   const { t } = useTranslation(["site", "storefront"]);
   const phone = useMediaQuery("(max-width: 767px)");
+  const narrow = useMediaQuery("(max-width: 1099px)");
   const brand = useBrand();
   const legal = variant === "legal";
   const storefront = variant === "storefront";
   const directory = variant === "directory";
+  const portal = directory || variant === "landing";
+  const menu = portal && (phone || narrow);
+  const stackSelector = portal && phone && brand !== null;
   const loginClass = "inline-flex h-8 items-center rounded-[0.5rem] border border-transparent bg-[var(--marca)] hover:bg-[var(--marca-h)] px-3 text-[var(--superficie)] hover:brightness-105 md:h-9 md:bg-none md:bg-transparent md:px-3.5 md:text-[var(--t2)] md:shadow-none md:hover:bg-[var(--s2)] md:hover:brightness-100";
 
   return <div className={cn("min-h-screen bg-[var(--superficie)] text-[var(--t1)]", variant !== "landing" ? "flex flex-col" : "", storefront || directory ? "min-h-dvh" : "")}>
@@ -91,23 +96,25 @@ export function SiteLayout({ children, variant = "landing", publicSiteName = nul
         </a>
         <PublicAccessMenu />
       </div>
-    </header> : <header className="h-15.25 shrink-0 border-b border-[var(--borde)] md:h-18.25">
-      <div className="mx-auto flex h-full max-w-320 items-center gap-0 px-4 md:gap-8 md:px-10">
+    </header> : <header className={cn("shrink-0 border-b border-[var(--borde)]", portal && "portal-header", !stackSelector && "h-15.25 md:h-18.25")}>
+      <div className="mx-auto flex h-15 max-w-320 items-center px-4 md:h-18 md:gap-6 md:px-10 xl:gap-8">
         <Link to="/" className="inline-flex shrink-0 items-center gap-2.5 text-base font-bold tracking-[-0.01em] text-[var(--t1)] no-underline md:text-lg">
           {brand ? <BrandLogo /> : t("brand")}
         </Link>
-        {!legal && !phone ? <nav aria-label={t("navigation.label")} className="flex items-center gap-7 text-[0.9375rem] font-medium">
+        {portal && !menu ? <nav aria-label={t("navigation.label")} className="flex items-center gap-7 text-[0.9375rem] font-medium">
           <SectionLinks directory={directory} />
         </nav> : null}
         {/* Portada/directorio conservan estas puertas aunque haya sesión (decisión 8); legales conserva su marco. */}
         <div className="ml-auto flex items-center gap-2.5 text-[0.8125rem] font-semibold md:text-[0.875rem]">
-          {legal || !phone ? <Link to={loginPathOf("business")} aria-label={t("navigation.businessLogin")} className="inline-flex h-8 items-center rounded-[0.5rem] border border-transparent px-3 text-[var(--t2)] hover:bg-[var(--s2)] md:h-9 md:px-3.5">
+          {portal && !phone ? <BrandSelector compact /> : null}
+          {!menu ? <Link to={loginPathOf("business")} aria-label={t("navigation.businessLogin")} className="inline-flex h-8 items-center rounded-[0.5rem] border border-transparent px-3 text-[var(--t2)] hover:bg-[var(--s2)] md:h-9 md:px-3.5">
             <span className="hidden md:inline">{t("navigation.businessLogin")}</span><span className="md:hidden">{t("navigation.businesses")}</span>
           </Link> : null}
           <Link to="/login" className={cn(loginClass, !legal && phone ? "h-9" : "")}>{t("navigation.login")}</Link>
-          {!legal && phone ? <MobileSiteMenu directory={directory} /> : null}
+          {menu ? <MobileSiteMenu directory={directory} /> : null}
         </div>
       </div>
+      {stackSelector ? <div className="flex justify-center px-4 pb-3"><BrandSelector /></div> : null}
     </header>}
     <main className={cn(variant !== "landing" ? "flex-1" : "", storefront ? "flex min-h-0 flex-col" : "", directory ? "bg-[var(--fondo)]" : "")}>{children}</main>
     <footer className={cn("border-t border-[var(--borde)] text-[var(--t3)]",

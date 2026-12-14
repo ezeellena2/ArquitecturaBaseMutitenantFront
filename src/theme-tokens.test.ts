@@ -150,6 +150,10 @@ describe("tema aprobado", () => {
         expect(contrast(text, background, palette), text + " / " + background).toBeGreaterThanOrEqual(4.5);
       }
     }
+    if (brand === "del-sud") {
+      expect(contrast("--lateral", "--marca", palette)).toBe(1);
+      expect(contrast("--lateral-titulo", "--lateral", palette)).toBeGreaterThanOrEqual(4.5);
+    }
     if (brand === "nexobyte") expect(contrast("--detalle", "--portada", palette)).toBeGreaterThanOrEqual(4.5);
   });
 

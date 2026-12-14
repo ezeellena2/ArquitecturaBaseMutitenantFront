@@ -1,20 +1,45 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { MemoryRouter } from "react-router";
+import { MemoryRouter, Route, Routes } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { configureI18n } from "@/shared/i18n";
 import { asPhone } from "@/test/utils/phone";
 import { renderWithProviders } from "@/test/utils/renderWithProviders";
+import { BrandProvider } from "./BrandProvider";
 import { SiteLayout } from "./SiteLayout";
 
 beforeEach(async () => {
   await configureI18n([{ code: "es-AR", languageCode: "es", fallbackCulture: null, isEnabled: true, isDefault: true }]);
 });
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => { vi.unstubAllGlobals(); sessionStorage.clear(); });
 
 describe("SiteLayout", () => {
+  it.each(["landing", "directory"] as const)("permite cambiar el estilo en %s y conservarlo al ingresar", async (variant) => {
+    if (variant === "directory") asPhone();
+    const user = userEvent.setup();
+    render(<MemoryRouter><BrandProvider><Routes>
+      <Route path="/" element={<SiteLayout variant={variant}><h1>{"Portal"}</h1></SiteLayout>} />
+      <Route path="/login" element={<h1>{"Ingreso"}</h1>} />
+    </Routes></BrandProvider></MemoryRouter>);
+    const header = within(screen.getByRole("banner"));
+    const picker = within(header.getByRole("group", { name: "Marca visual" }));
+    expect(picker.getAllByRole("button")).toHaveLength(4);
+    expect(picker.getByRole("button", { name: "Genérico" })).toHaveAttribute("aria-pressed", "true");
+    await user.click(picker.getByRole("button", { name: "Tower Travel" }));
+    expect(header.getByRole("img", { name: "Tower Travel" })).toBeVisible();
+    expect(picker.getByRole("button", { name: "Tower Travel" })).toHaveAttribute("aria-pressed", "true");
+    await user.click(header.getByRole("link", { name: "Ingresar" }));
+    expect(screen.getByRole("heading", { name: "Ingreso" })).toBeVisible();
+    expect(document.documentElement).toHaveAttribute("data-brand", "tower-travel");
+  });
+
+  it("mantiene el sitio de la organización sin selector de marcas del portal", () => {
+    renderWithProviders(<MemoryRouter><BrandProvider><SiteLayout variant="storefront"><h1>{"Organización"}</h1></SiteLayout></BrandProvider></MemoryRouter>);
+    expect(screen.queryByRole("group", { name: "Marca visual" })).not.toBeInTheDocument();
+  });
+
   it("tiene marca, navegación pública, puertas de ingreso y enlaces legales", async () => {
     const { container } = render(<MemoryRouter><SiteLayout><h1>{"Portada"}</h1></SiteLayout></MemoryRouter>);
 
