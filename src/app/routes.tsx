@@ -8,6 +8,7 @@ import { AccessRoute } from "@/auth/AccessRoute";
 import { LazyBusinessLayout, LazyPersonalLayout, LazyPlatformLayout } from "@/layouts/lazyLayouts";
 import { SiteLayout } from "@/layouts/SiteLayout";
 import { AppErrorPage } from "@/layouts/AppErrorBoundary";
+import { BrandProvider } from "@/layouts/BrandProvider";
 import { AppShell } from "@/layouts/AppShell";
 import { businessRoutes } from "@/layouts/navigation/business";
 import { notificationsPath, platformNotificationsPath } from "@/layouts/notifications/paths";
@@ -113,7 +114,7 @@ export function createPlatformPageRoutes(pages: PlatformPages): RouteObject[] {
 }
 
 export const routes: RouteObject[] = [
-  { element: <AppShell />, errorElement: <AppErrorPage />, children: [
+  { element: <BrandProvider><AppShell /></BrandProvider>, errorElement: <AppErrorPage />, children: [
   { path: "/login", lazy: lazyPage(() => import("@/areas/public/auth/pages/LoginPage"), (page) => () => <page.LoginPage access="consumer" />), errorElement: <AppErrorPage /> },
   { path: loginPathOf("business"), lazy: lazyPage(() => import("@/areas/public/auth/pages/LoginPage"), (page) => () => <page.LoginPage access="business" />), errorElement: <AppErrorPage /> },
   { path: "/registro", lazy: lazyPage(() => import("@/areas/public/auth/pages/SignupPage"), (page) => page.SignupPage), errorElement: <AppErrorPage /> },

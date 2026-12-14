@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
+import { brands } from "./shared/lib/brand";
 import { describe, expect, it } from "vitest";
 
 const srcDir = import.meta.dirname;
@@ -9,15 +10,15 @@ const readText = (file: string) => readFileSync(file, "utf8").replace(/\r\n/g, "
 const css = readText(path.join(srcDir, "index.css"));
 const theme = readText(path.resolve(srcDir, "../docs/architecture/tema.md"));
 
-function token(name: string): string {
-  const value = new RegExp(`^\\s*${name}:\\s*([^;]+);`, "m").exec(css)?.[1].trim();
+function token(name: string, palette = css): string {
+  const value = new RegExp(`^\\s*${name}:\\s*([^;]+);`, "m").exec(palette)?.[1].trim();
   if (!value) throw new Error(`Falta el token ${name}`);
   const alias = /^var\((--[a-z0-9-]+)\)$/.exec(value);
-  return alias ? token(alias[1]) : value;
+  return alias ? token(alias[1], palette) : value;
 }
 
-function luminance(name: string): number {
-  const hex = /^#([\da-f]{3}|[\da-f]{6})$/i.exec(token(name))?.[1];
+function luminance(name: string, palette: string): number {
+  const hex = /^#([\da-f]{3}|[\da-f]{6})$/i.exec(token(name, palette))?.[1];
   if (hex) {
     const digits = hex.length === 3 ? [...hex].map((digit) => digit + digit) : hex.match(/../g)!;
     const [red, green, blue] = digits.map((pair) => {
@@ -26,7 +27,7 @@ function luminance(name: string): number {
     });
     return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
   }
-  const match = /^oklch\(([\d.]+) ([\d.]+) ([\d.]+)\)$/.exec(token(name));
+  const match = /^oklch\(([\d.]+) ([\d.]+) ([\d.]+)\)$/.exec(token(name, palette));
   if (!match) throw new Error(`${name} debe ser un color OKLCH opaco`);
   const [, lightness, chroma, hue] = match;
   const radians = Number(hue) * Math.PI / 180;
@@ -42,8 +43,8 @@ function luminance(name: string): number {
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
 }
 
-function contrast(first: string, second: string): number {
-  const values = [luminance(first), luminance(second)].sort((left, right) => right - left);
+function contrast(first: string, second: string, palette = css): number {
+  const values = [luminance(first, palette), luminance(second, palette)].sort((left, right) => right - left);
   return (values[0] + 0.05) / (values[1] + 0.05);
 }
 
@@ -133,6 +134,22 @@ describe("tema aprobado", () => {
     expect(contrast("--t2", "--superficie")).toBeGreaterThanOrEqual(4.5);
     expect(contrast("--marca-tx", "--marca-t")).toBeGreaterThanOrEqual(4.5);
     expect(contrast("--marca", "--marca-t")).toBeGreaterThanOrEqual(3);
+  });
+
+  it.each(brands)("mantiene el contraste de %s sin tocar estados ni PDF", (brand) => {
+    const overrides = css.split(`:root[data-brand="${brand}"] {`)[1]?.split("}")[0];
+    expect(overrides).toContain("--marca:");
+    expect(overrides).not.toMatch(/--(?:pdf-|ok|alerta|peligro)/);
+    const palette = overrides + "\n" + css;
+    for (const background of ["--superficie", "--marca-t", "--fila-hover"]) {
+      expect(contrast("--marca", background, palette)).toBeGreaterThanOrEqual(4.5);
+    }
+    for (const background of ["--lateral", "--lateral-hover", "--lateral-activo"]) {
+      for (const text of ["--lateral-texto", "--lateral-tenue", "--lateral-acento", "--lateral-seleccion"]) {
+        expect(contrast(text, background, palette), text + " / " + background).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+    if (brand === "nexobyte") expect(contrast("--detalle", "--portada", palette)).toBeGreaterThanOrEqual(4.5);
   });
 
   it("mantiene el contraste del menú grafito, la selección, el foco y la tabla", () => {

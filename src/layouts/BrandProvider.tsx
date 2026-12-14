@@ -1,0 +1,43 @@
+import { useLayoutEffect, useState, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
+import { useLocation, useSearchParams } from "react-router";
+import { asBrand, rememberBrand, tabBrand, type Brand } from "@/shared/lib/brand";
+import { loginPathOf } from "@/tenancy/access";
+import { BrandContext } from "./brandContext";
+
+export function BrandProvider({ children }: { children: ReactNode }) {
+  const { t } = useTranslation("common");
+  const { pathname, state } = useLocation();
+  const [params, setParams] = useSearchParams();
+  const login = pathname === loginPathOf("consumer") || pathname === loginPathOf("business");
+  const requested = login ? asBrand(params.get("marca")) : null;
+  const [choice, setChoice] = useState(() => ({ requested, brand: requested ?? tabBrand() }));
+  // Sigue los enlaces y el historial sin remontar el formulario al pasar de una marca a otra.
+  if (choice.requested !== requested) setChoice({ requested, brand: requested ?? choice.brand });
+  const { brand } = choice;
+
+  useLayoutEffect(() => {
+    if (!brand) return;
+    const originalTitle = document.title;
+    document.title = t(`branding.${brand}.name`);
+    rememberBrand(brand);
+    document.documentElement.dataset.brand = brand;
+    return () => {
+      delete document.documentElement.dataset.brand;
+      document.title = originalTitle;
+    };
+  }, [brand, t]);
+
+  function select(next: Brand) {
+    if (next === brand) return;
+    if (login) {
+      const search = new URLSearchParams(params);
+      search.set("marca", next);
+      setParams(search, { replace: true, state, preventScrollReset: true });
+    } else {
+      setChoice({ requested: null, brand: next });
+    }
+  }
+
+  return <BrandContext.Provider value={{ brand, select }}>{children}</BrandContext.Provider>;
+}

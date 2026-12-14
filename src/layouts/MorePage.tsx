@@ -1,3 +1,4 @@
+import { BrandSelector } from "./components/BrandSelector";
 import { initials } from "@/shared/lib/initials";
 import { Check } from "lucide-react";
 import { LogOutIcon } from "@/shared/ui/icons";
@@ -53,6 +54,7 @@ export function MorePage() {
   // Como en Page: la caja no se encoge al alto del marco, así la barra de arriba queda fija hasta el final de «Más».
   return <div className="flex min-h-full shrink-0 flex-col bg-[var(--s2)]">
     <AppBar title={t("navigation.more")} subtitle={subtitle} />
+    <BrandSelector />
     <div className="flex items-center gap-3.5 px-5 pt-2 pb-1">
       <Avatar size="profile" initials={avatarInitials} muted={avatarMuted} />
       <span className="flex min-w-0 flex-col leading-[normal]">

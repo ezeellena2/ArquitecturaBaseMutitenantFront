@@ -3,6 +3,8 @@ import { useAuth } from "react-oidc-context";
 import { useTranslation } from "react-i18next";
 import { useLocation, useSearchParams } from "react-router";
 import { carriedLoginEmail, carryLoginEmail, emailFromNavigation, forgetLoginEmail } from "../lib/loginEmail";
+import { useBrand } from "@/layouts/brandContext";
+import { AccessTabs } from "../components/AccessTabs";
 import { AuthLayout } from "@/layouts/AuthLayout";
 import { takeExpiredSessionNotice } from "@/auth/sessionExpiredNotice";
 import { ApiError } from "@/shared/api/ApiError";
@@ -44,6 +46,7 @@ const followAuthorize = (url: string) => globalThis.location.assign(url);
 
 export function LoginPage({ access, completeLogin = followAuthorize }: LoginPageProps) {
   const { t } = useTranslation(["auth", "errors"]);
+  const brand = useBrand();
   const auth = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
@@ -219,6 +222,7 @@ export function LoginPage({ access, completeLogin = followAuthorize }: LoginPage
           : isUnavailableCode(result) ? <BusinessAccessResult status={result} organizationName={organizationName} />
             : step === null ? <div className="flex flex-col gap-5.5">
       <h1 className="text-[1.5rem] leading-[1.2] font-bold tracking-[-0.02em]">{access === "business" ? t("login.businessTitle") : t("login.personalTitle")}</h1>
+      <AccessTabs access={access} />
       {/* Tableros Ingreso y M-Ingreso («Tu sesión venció», .msj.info): la franja de los mensajes, en verde y con el reloj. */}
       {sessionExpired ? <FormError tone="info" icon={ClockIcon} message={t("login.sessionExpired")} /> : null}
       <GoogleButton mode="login" access={access} returnUrl={originalReturn ?? loginPathOf(access)} />
@@ -227,10 +231,10 @@ export function LoginPage({ access, completeLogin = followAuthorize }: LoginPage
       <div className="flex flex-col gap-2">
         {access === "consumer" ? <>
           <AuthLinkRow>{t("login.noAccount")}<AuthLink to={signupHref ?? "/registro"}>{t("login.createOne")}</AuthLink></AuthLinkRow>
-          <AuthLinkRow>{t("login.haveBusiness")}<AuthLink to={loginPathOf("business")}>{t("login.enterAsBusiness")}</AuthLink></AuthLinkRow>
+          {!brand && <AuthLinkRow>{t("login.haveBusiness")}<AuthLink to={loginPathOf("business")}>{t("login.enterAsBusiness")}</AuthLink></AuthLinkRow>}
         </> : <>
           <AuthLinkRow>{t("login.businessNotRegistered")}<AuthLink to="/registro/empresa">{t("login.registerIt")}</AuthLink></AuthLinkRow>
-          <AuthLinkRow>{t("login.enterAsPersonQuestion")}<AuthLink to="/login">{t("login.enterHere")}</AuthLink></AuthLinkRow>
+          {!brand && <AuthLinkRow>{t("login.enterAsPersonQuestion")}<AuthLink to="/login">{t("login.enterHere")}</AuthLink></AuthLinkRow>}
         </>}
       </div>
       <AuthLinkRow>{t("recovery.cannotSignIn")}<AuthLink to="/recuperar">{t("recovery.link")}</AuthLink></AuthLinkRow>

@@ -1,3 +1,5 @@
+import { BrandLogo } from "./BrandLogo";
+import { useBrand } from "../brandContext";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router";
@@ -51,6 +53,7 @@ export interface SidebarProps {
 /// El menú lateral de la compu. En el teléfono no existe: la app lleva la barra de abajo y «Más» (tableros M-*).
 export function Sidebar({ navigation, account, context, collapsed, managementOpen = false, onToggleManagement, administrationOpen, onToggleAdministration, openModulePanel = null, onToggleModulePanel, onToggleCollapsed }: SidebarProps) {
   const { t } = useTranslation();
+  const brand = useBrand();
   const { pathname } = useLocation();
   const showLabels = !collapsed;
   // «Criterio · Menús» (Plat-WA-Chats): Inicio, Gestión y después las opciones de los módulos («WhatsApp»).
@@ -64,7 +67,7 @@ export function Sidebar({ navigation, account, context, collapsed, managementOpe
   return <aside aria-label={t("layout.sidebar.navigation")} className={`menu-lateral relative flex h-full shrink-0 flex-col border-r border-[var(--lado-borde)] bg-[var(--lateral)] print:hidden ${collapsed ? "w-16" : "w-[15.875rem] max-lg:w-46"}`}>
     <div className={cn("flex min-h-[3.71rem] shrink-0 items-center border-b border-[var(--lado-borde)] text-lg font-bold tracking-[-0.04em] text-[var(--marca-tx)]",
       collapsed ? "justify-center" : "px-5.5 max-lg:px-4 max-lg:text-base")}>
-      {showLabels ? <span className="wrap-anywhere">{t("app.name")}</span> : <span aria-hidden="true">{t("app.name").replace(/[^A-Z]/g, "").slice(0, 2) || t("app.name").slice(0, 1)}</span>}
+      {brand ? <BrandLogo sidebar collapsed={!showLabels} /> : showLabels ? <span className="wrap-anywhere">{t("app.name")}</span> : <span aria-hidden="true">{t("app.name").replace(/[^A-Z]/g, "").slice(0, 2) || t("app.name").slice(0, 1)}</span>}
     </div>
     {context && showLabels ? <div className="flex shrink-0 flex-col gap-0.5 px-5.5 pt-5 pb-4 wrap-anywhere leading-[1.35]">
       <span className="text-[0.875rem] font-bold text-[var(--t1)]">{context.title}</span>

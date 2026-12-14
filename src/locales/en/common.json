@@ -1,4 +1,29 @@
 {
+  "branding": {
+    "choose": "Visual brand",
+    "shortSouth": "Del Sud",
+    "access": "Access type",
+    "consumer": "Personal",
+    "business": "Business",
+    "nexobyte": {
+      "name": "Nexobyte",
+      "initials": "NB",
+      "tag": "Agricultural technology",
+      "title": "From field to office, all connected."
+    },
+    "tower-travel": {
+      "name": "Tower Travel",
+      "initials": "TT",
+      "tag": "Travel",
+      "title": "Your next trip starts here."
+    },
+    "del-sud": {
+      "name": "Droguería del Sud",
+      "initials": "DS",
+      "tag": "Droguería del Sud",
+      "title": "Closer to your pharmacy."
+    }
+  },
   "conversationTopics": {
     "search": "Search by topic",
     "topic": "Topic",

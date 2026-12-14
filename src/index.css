@@ -125,6 +125,207 @@
 
 .auth-brand-panel > * { position: relative; }
 
+/* Identidad de la interfaz. La base petróleo, la impresión y el diseño de PDF son independientes. */
+@media screen {
+  :root[data-brand="nexobyte"] {
+    --marca: #476d09;
+    --marca-h: #365407;
+    --marca-t: #eef6db;
+    --lateral: #222e27;
+    --lateral-borde: #3f5143;
+    --lateral-hover: #304031;
+    --lateral-activo: #3b5226;
+    --lateral-seleccion: #f4ffdf;
+    --lateral-separador: #687963;
+    --lateral-acento: #b9e15b;
+    --fila-hover: #eff7df;
+    --portada: #0a1a12;
+    --detalle: #a3ce31;
+    --titulo-ingreso: #202c24;
+    --logo-ancho: 15rem;
+  }
+  :root[data-brand="tower-travel"] {
+    --marca: #163675;
+    --marca-h: #101d47;
+    --marca-t: #e6ecff;
+    --lateral: #122256;
+    --lateral-borde: #32447b;
+    --lateral-hover: #21376a;
+    --lateral-activo: #344479;
+    --lateral-seleccion: #fff;
+    --lateral-separador: #5c71a0;
+    --lateral-acento: #ff9cc6;
+    --fila-hover: #eef2ff;
+    --portada: #0d1c48;
+    --detalle: #ed287d;
+    --titulo-ingreso: #122256;
+    --logo-ancho: 11rem;
+  }
+  :root[data-brand="del-sud"] {
+    --marca: #00529a;
+    --marca-h: #00417a;
+    --marca-t: #e1f6fe;
+    --lateral: #fff;
+    --lateral-titulo: #00417a;
+    --lateral-texto: #334a66;
+    --lateral-tenue: #55687d;
+    --lateral-borde: #c8ddeb;
+    --lateral-hover: #edf8ff;
+    --lateral-activo: #dbf6fc;
+    --lateral-seleccion: #00467e;
+    --lateral-separador: #acc6da;
+    --lateral-acento: #006c96;
+    --fila-hover: #edfaff;
+    --portada: #003767;
+    --detalle: #19c2d8;
+    --titulo-ingreso: #00467e;
+    --logo-ancho: 11.5rem;
+  }
+  :root[data-brand] {
+    --marca-tx: var(--marca);
+    --lado-hover: var(--marca-t);
+    --foco-halo: color-mix(in srgb, var(--marca) 28%, transparent);
+  }
+  [data-brand="del-sud"] .menu-lateral { border-top: .25rem solid var(--detalle); }
+  [data-brand="tower-travel"] .menu-lateral .menu-activo svg:first-child { color: var(--lateral-acento); }
+  [data-brand="del-sud"] .auth-column { box-shadow: inset .55rem 0 var(--detalle); }
+  [data-brand] .auth-content { max-width: 28rem; }
+  [data-brand] .auth-content h1 {
+    color: var(--titulo-ingreso);
+    font-size: clamp(1.75rem, 2.4vw, 2.4rem);
+    letter-spacing: -.04em;
+  }
+  [data-brand="del-sud"] .auth-content h1 { font-weight: 520; }
+  [data-brand] .auth-content [data-size="lg"] { min-height: 3.15rem; }
+  [data-brand="nexobyte"] .auth-content [data-variant="default"] {
+    background: var(--detalle);
+    color: var(--portada);
+  }
+  [data-brand="tower-travel"] .auth-content [data-variant="default"] { background: var(--lateral); }
+  [data-brand="del-sud"] .auth-content [data-variant="default"] { border-radius: 3rem; }
+  [data-brand] .auth-content [data-variant="default"]:hover { filter: brightness(.94); }
+}
+
+.brand-selector, .brand-access {
+  display: flex;
+  align-items: center;
+  gap: .2rem;
+  border-radius: .75rem;
+  background: var(--s2);
+  padding: .25rem;
+}
+.brand-selector { width: fit-content; max-width: 100%; align-self: center; flex-shrink: 0; }
+.app-topbar {
+  container: app-topbar / inline-size;
+  flex-wrap: wrap;
+  row-gap: .25rem;
+}
+.app-topbar > :first-child { flex: 1 1 0; }
+.app-topbar > :last-child { flex-shrink: 0; }
+@container app-topbar (max-width: 40rem) {
+  .app-topbar > :first-child { flex-basis: 100%; margin-top: .6rem; }
+  .app-topbar > :last-child { max-width: none; flex: 1 1 0; justify-content: flex-end; }
+  .app-topbar > .brand-selector { margin-bottom: .4rem; }
+}
+.brand-selector button, .brand-access > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  padding-inline: .75rem;
+  border: 1px solid transparent;
+  border-radius: .55rem;
+  color: var(--t2);
+  font-size: .9375rem;
+  font-weight: 560;
+  cursor: pointer;
+}
+.brand-selector button:is(:hover, [aria-pressed="true"]), .brand-access [aria-current] {
+  border-color: var(--borde);
+  background: var(--superficie);
+  color: var(--t1);
+}
+.brand-access > * { flex: 1; }
+.brand-access [aria-current] { color: var(--marca); cursor: default; }
+.brand-selector button[aria-pressed="true"] { border-color: var(--marca); }
+.brand-selector button:focus-visible, .brand-access a:focus-visible { outline: 2px solid var(--foco); outline-offset: 1px; }
+.brand-access a:hover { text-decoration: underline; }
+.brand-swatch { width: 1.2rem; height: 1.2rem; flex: none; border-radius: 50%; }
+[data-swatch="nexobyte"] { background: linear-gradient(110deg, #222e27 50%, #a3ce31 50%); }
+[data-swatch="tower-travel"] { background: linear-gradient(110deg, #122256 50%, #e82173 50%); }
+[data-swatch="del-sud"] { background: linear-gradient(110deg, #00529a 50%, #19c2d8 50%); }
+.compact.brand-selector button { width: 2.35rem; min-height: 2.35rem; padding: 0; }
+.brand-logo { display: block; position: relative; width: min(var(--logo-ancho), 54vw); }
+.brand-logo img { display: block; width: 100%; }
+.sidebar-logo, header .brand-logo { width: min(9.6rem, 28vw); max-width: 100%; }
+:is([data-brand="tower-travel"],[data-brand="del-sud"]) :is(.sidebar-logo, header .brand-logo) { width: min(7.4rem, 25vw); }
+.brand-logo:not(.sidebar-logo)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--titulo-ingreso);
+  display: none;
+}
+[data-brand="tower-travel"] .brand-logo:not(.sidebar-logo)::after {
+  display: block;
+  mask: url("/brands/tower-travel.svg") center / contain no-repeat;
+  clip-path: inset(0 0 0 28%);
+}
+[data-brand="nexobyte"] .brand-logo:not(.sidebar-logo)::after {
+  display: block;
+  mask: url("/brands/nexobyte.png") center / contain no-repeat;
+  clip-path: polygon(20% 0,61% 0,61% 71%,71% 71%,71% 100%,20% 100%);
+}
+.auth-brand-panel > .brand-cover {
+  position: absolute;
+  inset: 0;
+  background: var(--portada);
+}
+.brand-cover img { width: 100%; height: 100%; object-fit: cover; }
+[data-brand="nexobyte"] .brand-cover img { object-position: 63% center; }
+[data-brand="del-sud"] .brand-cover img { object-position: center 25%; }
+.brand-cover > div {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 24% 9% clamp(3rem, 7vh, 7rem);
+  background: linear-gradient(transparent, color-mix(in srgb, var(--portada) 77%, transparent) 55%, var(--portada));
+}
+.brand-cover span {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  font-size: .9286rem;
+  font-weight: 650;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.brand-cover span::before { content: ""; width: 2.4rem; height: .22rem; background: var(--detalle); }
+.brand-cover h2 {
+  margin-top: 1.25rem;
+  font-size: clamp(2rem, 3.7vw, 5rem);
+  font-weight: 600;
+  letter-spacing: -.044em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.auth-column main { padding-block: 1.6rem; }
+.auth-content { min-width: 0; }
+@media (max-width: 64rem) {
+  .auth-column { padding-inline: 1rem; }
+  .brand-selector:not(.compact) button { gap: .3rem; font-size: .8125rem; padding-inline: .45rem; }
+  .brand-selector:not(.compact) .brand-swatch { width: .9rem; height: .9rem; }
+}
+@media (max-width: 47.99rem) {
+  [data-brand] .auth-column { box-shadow: inset 0 .25rem var(--detalle); }
+  .auth-column { padding-top: .8rem; }
+}
+@media (max-width: 24rem) {
+  .brand-selector:not(.compact) button { font-size: .75rem; padding-inline: .3rem; }
+  .brand-selector:not(.compact) .brand-swatch { display: none; }
+}
+@media print { .brand-selector { display: none; } }
+
 @theme inline {
   --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);

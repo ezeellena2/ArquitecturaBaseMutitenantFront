@@ -8,6 +8,22 @@ La composición **Tinta** usa la paleta **Petróleo**. El lateral grafito identi
 
 El color de la interfaz se define en `src/index.css`, para los tres accesos. Cambiá el grupo de marca y el de lateral juntos y comprobá los contrastes en `theme-tokens.test.ts`. No hay una preferencia de cuenta u organización. El logo de cada organización viene de su página pública. El selector de **Diseño del PDF** guarda el color del documento, con verde por defecto (valor nulo). Sus muestras y la vista de plantilla tienen tokens propios. La impresión mantiene la paleta anterior.
 
+### Marcas de ingreso
+
+La primera visita sin marca conserva Tinta con Petróleo. En la pestaña actual podés elegir una marca en el ingreso, el registro y la recuperación. Dentro de la aplicación usá las muestras junto a la campana o, en el teléfono, **Más**.
+
+| Marca | Enlace personal | Enlace de empresa | Menú y acento |
+|---|---|---|---|
+| Nexobyte | `/login?marca=nexobyte` | `/login/empresa?marca=nexobyte` | Grafito verdoso y lima |
+| Tower Travel | `/login?marca=tower-travel` | `/login/empresa?marca=tower-travel` | Azul marino y fucsia |
+| Droguería del Sud | `/login?marca=del-sud` | `/login/empresa?marca=del-sud` | Blanco, azul y celeste |
+
+`BrandProvider` solo se monta en el dominio principal. Lee el catálogo cerrado de `src/shared/lib/brand.ts` en ambas rutas de ingreso y conserva el identificador en `sessionStorage` con la clave `arquitecturabasemt.brand` para el regreso de la autorización. Si el navegador bloquea el almacenamiento, conserva la selección en memoria hasta recargar. Cada pestaña mantiene su elección. La marca no modifica el acceso, la organización, el retorno, los documentos ni la página pública del subdominio.
+
+`src/index.css` agrupa las variantes de pantalla bajo `data-brand`. El selector usa muestras bicolor. Las portadas usan `--portada` para el contraste, `--detalle` para el acento y `--titulo-ingreso` para el encabezado. Los logotipos y las portadas se sirven desde `public/brands/`. La portada de Tower Travel es una ilustración propia. Las otras dos portadas y los logos corresponden a las referencias de marca aprobadas.
+
+### Paleta base
+
 | Token | Valor | Uso |
 |---|---|---|
 | `--lateral` | `#232a32` | fondo del menú principal, también contraído |

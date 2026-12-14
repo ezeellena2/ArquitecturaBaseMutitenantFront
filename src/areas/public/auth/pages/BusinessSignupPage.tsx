@@ -12,6 +12,7 @@ import { PlatformAccessResult } from "../components/PlatformAccessResult";
 import { Check } from "lucide-react";
 import { z } from "zod";
 import { ClockIcon, LockIcon } from "@/shared/ui/icons";
+import { AccessTabs } from "../components/AccessTabs";
 import { AuthLayout } from "@/layouts/AuthLayout";
 import { ApiError } from "@/shared/api/ApiError";
 import { useIdempotentMutation } from "@/shared/api/useIdempotentMutation";
@@ -279,6 +280,7 @@ export function BusinessSignupPage() {
           actions={<Button asChild variant="outline" size="lg"><Link to="/">{t("businessSignup.backHome")}</Link></Button>} />
           : step === "email" ? <section className="flex flex-col gap-5.5">
             <h1 className="text-[1.5rem] leading-[1.2] font-bold tracking-[-0.02em]">{t("businessSignup.title")}</h1>
+            <AccessTabs access="business" signup />
             <label className="flex items-center gap-2.5 text-[0.875rem] text-[var(--t1)]">
               <input type="checkbox" {...emailForm.register("acceptedTerms", { onChange: () => emailForm.clearErrors("acceptedTerms") })}
                 className="size-4.5 shrink-0 accent-[var(--marca)]" />

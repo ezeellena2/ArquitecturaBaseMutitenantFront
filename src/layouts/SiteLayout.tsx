@@ -1,3 +1,5 @@
+import { BrandLogo } from "./components/BrandLogo";
+import { useBrand } from "./brandContext";
 import { useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
@@ -75,6 +77,7 @@ function MobileSiteMenu({ directory }: { directory: boolean }) {
 export function SiteLayout({ children, variant = "landing", publicSiteName = null }: SiteLayoutProps) {
   const { t } = useTranslation(["site", "storefront"]);
   const phone = useMediaQuery("(max-width: 767px)");
+  const brand = useBrand();
   const legal = variant === "legal";
   const storefront = variant === "storefront";
   const directory = variant === "directory";
@@ -91,7 +94,7 @@ export function SiteLayout({ children, variant = "landing", publicSiteName = nul
     </header> : <header className="h-15.25 shrink-0 border-b border-[var(--borde)] md:h-18.25">
       <div className="mx-auto flex h-full max-w-320 items-center gap-0 px-4 md:gap-8 md:px-10">
         <Link to="/" className="inline-flex shrink-0 items-center gap-2.5 text-base font-bold tracking-[-0.01em] text-[var(--t1)] no-underline md:text-lg">
-          {t("brand")}
+          {brand ? <BrandLogo /> : t("brand")}
         </Link>
         {!legal && !phone ? <nav aria-label={t("navigation.label")} className="flex items-center gap-7 text-[0.9375rem] font-medium">
           <SectionLinks directory={directory} />
