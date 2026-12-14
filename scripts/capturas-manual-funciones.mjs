@@ -61,6 +61,9 @@ export const cases = [
   ["asistente/conversaciones", "acciones-del-asistente", "asistente-org-acciones-invitacion-enviada"],
   ["asistente/topes-y-uso", "base-12b", "asistente-uso-org-por-persona"],
   ["asistente/configurar", "8b", "asistente-config-org-con-la-clave-de-la-plataforma"],
+  ["whatsapp/asistentes", "24", "wa-asistentes-varios"],
+  ["whatsapp/preguntas-sin-respuesta", "23", "wa-preguntas-sin-respuesta-pendientes"],
+  ["plataforma/biblioteca-de-formularios", "22", "plat-frm-biblioteca-todas"],
 ];
 export function selectCases(names) {
   const pages = new Set(names);
