@@ -15,6 +15,7 @@ export const cases = [
   ["organizacion/roles", "base-12", "roles-lista"],
   ["organizacion/pagina-publica", "base-12", "inicio-org-con-pendientes"],
   ["organizacion/integraciones", "mcp", "mcp-integraciones-org-con-integraciones"],
+  ["organizacion/conectar-un-cliente-mcp", "mcp", "mcp-integracion-comentarios-con-comentarios"],
   ["formularios/index", "21", "frm-formularios-21-activos"],
   ["formularios/catalogos", "13", "frm-catalogo-13-campos"],
   ["formularios/publicar", "20", "frm-editor-20-en-la-app-y-por-whatsapp"],
@@ -64,6 +65,10 @@ export const cases = [
   ["whatsapp/asistentes", "24", "wa-asistentes-varios"],
   ["whatsapp/preguntas-sin-respuesta", "23", "wa-preguntas-sin-respuesta-pendientes"],
   ["plataforma/biblioteca-de-formularios", "22", "plat-frm-biblioteca-todas"],
+  ["formularios/condiciones-y-calculos", "19", "frm-editor-calculo-la-suma-de-una-pregunta-del-bloque"],
+  ["formularios/condiciones-y-calculos-mostrar-si", "19", "frm-editor-condiciones-elegir-los-valores"],
+  ["formularios/por-whatsapp", "19", "wa-chats-respuesta-19-con-items-y-el-total"],
+  ["formularios/por-whatsapp-enviar", "14", "wa-chats-formulario-elegir-el-formulario"],
 ];
 export function selectCases(names) {
   const pages = new Set(names);
@@ -91,6 +96,11 @@ async function main(args) {
         { method: "POST", path: "/api/organization/forms/documents/facets", status: 200, body: { total: 0, states: [], forms: [], companies: [] } },
         { method: "GET", path: "/api/platform/whatsapp/untaken", status: 200, body: { untaken: 0 } },
       );
+      // El editor consulta la publicación en segundo plano; el caso de la galería no la trae.
+      if (name.startsWith("formularios/condiciones-y-calculos")) entry.app.responses.push({ method: "POST",
+        path: "/api/organization/forms/00000000-0000-4000-8000-000000000066/publication-checks", status: 200, body: {
+          contentHash: "b".repeat(64), canPublish: true, nextVersionNumber: 3, hasConnectedNumber: true, hasAccountWithoutFlow: false,
+          issues: [], changes: [], warnings: [], nextRecordNumber: "PED-000046", reactivates: false, componentCount: 9 } });
       if (name === "organizacion/index") entry.app.readyTexts = ["Para resolver", "Invitaciones vencidas"];
       if (name === "organizacion/auditoria") {
         entry.app.path = "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fauditoria";
