@@ -127,6 +127,11 @@
 
 /* Identidad de la interfaz. La base petróleo, la impresión y el diseño de PDF son independientes. */
 @media screen {
+  :root[data-brand="generico"] {
+    --portada: #072e35;
+    --detalle: #84e3ce;
+    --titulo-ingreso: #14343a;
+  }
   :root[data-brand="nexobyte"] {
     --marca: #476d09;
     --marca-h: #365407;
@@ -252,10 +257,27 @@
 .brand-selector button:focus-visible, .brand-access a:focus-visible { outline: 2px solid var(--foco); outline-offset: 1px; }
 .brand-access a:hover { text-decoration: underline; }
 .brand-swatch { width: 1.2rem; height: 1.2rem; flex: none; border-radius: 50%; }
+[data-swatch="generico"] { background: linear-gradient(110deg, #232a32 50%, #24ad98 50%); }
 [data-swatch="nexobyte"] { background: linear-gradient(110deg, #222e27 50%, #a3ce31 50%); }
 [data-swatch="tower-travel"] { background: linear-gradient(110deg, #122256 50%, #e82173 50%); }
 [data-swatch="del-sud"] { background: linear-gradient(110deg, #00529a 50%, #19c2d8 50%); }
 .compact.brand-selector button { width: 2.35rem; min-height: 2.35rem; padding: 0; }
+@container app-topbar (max-width: 23rem) {
+  .compact.brand-selector { gap: 0; }
+  .compact.brand-selector button { width: 1.95rem; }
+}
+.portal-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  color: var(--marca);
+  font-weight: 685;
+  font-size: 1.35rem;
+  letter-spacing: -.04em;
+}
+.portal-logo svg { width: 1.45em; height: 1.45em; }
+.auth-content .portal-logo { font-size: 1.8rem; }
+.brand-selector:not(.compact) button { min-width: 2.75rem; }
 .brand-logo { display: block; position: relative; width: min(var(--logo-ancho), 54vw); }
 .brand-logo img { display: block; width: 100%; }
 .sidebar-logo, header .brand-logo { width: min(9.6rem, 28vw); max-width: 100%; }
@@ -321,8 +343,7 @@
   .auth-column { padding-top: .8rem; }
 }
 @media (max-width: 24rem) {
-  .brand-selector:not(.compact) button { font-size: .75rem; padding-inline: .3rem; }
-  .brand-selector:not(.compact) .brand-swatch { display: none; }
+  .brand-selector:not(.compact) button { font-size: .75rem; padding-inline: .15rem; }
 }
 @media print { .brand-selector { display: none; } }
 

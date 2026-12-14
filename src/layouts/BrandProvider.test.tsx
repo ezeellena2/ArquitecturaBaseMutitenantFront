@@ -21,6 +21,26 @@ function show(url: string) {
   </MemoryRouter>);
 }
 
+it("empieza en Genérico y permite volver sin recargar ni perder el paso", () => {
+  const first = show("/login");
+  const generic = screen.getByRole("button", { name: "Genérico" });
+  expect(generic).toHaveAttribute("aria-pressed", "true");
+  expect(screen.queryByText("Nexobyte")).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Nexobyte" }));
+  expect(document.documentElement).toHaveAttribute("data-brand", "nexobyte");
+  fireEvent.click(generic);
+  expect(screen.getByRole("status")).toHaveTextContent("/login?marca=generico");
+  first.unmount();
+  show("/registro");
+  expect(document.documentElement).toHaveAttribute("data-brand", "generico");
+});
+
+it("el enlace genérico prevalece sobre la marca elegida en esta pestaña", () => {
+  show("/login/empresa?marca=del-sud").unmount();
+  show("/login/empresa?marca=generico");
+  expect(screen.getByRole("button", { name: "Genérico" })).toHaveAttribute("aria-pressed", "true");
+});
+
 it.each([["nexobyte", "Nexobyte"], ["tower-travel", "Tower Travel"], ["del-sud", "Droguería del Sud"]])(
   "recuerda %s al volver de la autorización en la misma pestaña", (key, name) => {
     const first = show("/login?marca=" + key);
@@ -47,6 +67,6 @@ it("cambia solo la marca, conserva el destino y el formulario, incluso sin almac
 it.each(["/login?marca=constructor", "/login?marca=https://otro.test", "/org?marca=nexobyte"])(
   "no aplica marcas ajenas al catálogo o fuera del ingreso en %s", (url) => {
     show(url);
-    expect(document.documentElement).not.toHaveAttribute("data-brand");
+    expect(document.documentElement).toHaveAttribute("data-brand", "generico");
   },
 );

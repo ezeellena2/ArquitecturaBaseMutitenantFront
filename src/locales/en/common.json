@@ -5,6 +5,12 @@
     "access": "Access type",
     "consumer": "Personal",
     "business": "Business",
+    "portal": "Portal",
+    "generico": {
+      "name": "Generic",
+      "tag": "Passwordless access",
+      "title": "One account for you and your team."
+    },
     "nexobyte": {
       "name": "Nexobyte",
       "initials": "NB",

@@ -66,7 +66,7 @@ export function AuthLayout({ access, children, brandPanel = "content", brandPane
     </div>
     <aside data-testid="auth-brand-panel" aria-hidden="true" className="auth-brand-panel relative hidden flex-col justify-center gap-5 overflow-hidden px-14 text-[var(--superficie)] md:flex">
       {brandPanelContent ?? (brand && brandPanel === "content" ? <div className="brand-cover">
-        <img alt="" loading="lazy" src={`/brands/${brand}-cover.${brand === "tower-travel" ? "svg" : "png"}`} />
+        <img alt="" loading="lazy" src={`/brands/${brand}-cover.${brand === "tower-travel" || brand === "generico" ? "svg" : "png"}`} />
         <div>
           <span>{t(`common:branding.${brand}.tag`)}</span>
           <h2>{t(`common:branding.${brand}.title`)}</h2>

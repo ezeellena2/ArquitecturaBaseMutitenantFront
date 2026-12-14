@@ -604,7 +604,7 @@ Todo tablero, toda pantalla y todo diálogo pasan estas trece preguntas antes de
 
 ## Criterio, en corto
 
-**Marcas aprobadas el 14/12/2026.** En Ingreso y Registro, el selector de Nexobyte, Tower Travel y Droguería del Sud va sobre el formulario. Al elegir una marca, el logo y las opciones Persona y Empresa acompañan el título. La portada ocupa la mitad derecha en escritorio y se oculta en el teléfono. Este ajuste reemplaza el panel liso de la decisión 189 cuando hay marca. El marco privado conserva Tinta compacta y los separadores difuminados, con las [variantes de color y enlaces de ingreso](../../architecture/tema.md#marcas-de-ingreso).
+**Marcas aprobadas el 14/12/2026.** En Ingreso y Registro, el selector de cuatro estilos va sobre el formulario. Genérico es el predeterminado y la referencia del manual. El estilo activo se identifica por su nombre y el contorno. El logo y las opciones Persona y Empresa acompañan el título. La portada ocupa la mitad derecha en escritorio y se oculta en el teléfono. Este ajuste reemplaza el panel liso de la decisión 189 cuando hay marca. El marco privado conserva Tinta compacta y los separadores difuminados, con las [variantes de color y enlaces de ingreso](../../architecture/tema.md#marcas-de-ingreso).
 
 **Ajuste local del 13/12/2026 aprobado sobre la app.** Tinta compacta con paleta Petróleo. En todos los tableros prevalecen el marco, los colores y las medidas de [Tema](../../architecture/tema.md) sobre las referencias anteriores (180). Ver la muestra actualizada en Criterio · Marco y Criterio · Menús. Se mantienen la estructura de navegación, los chevrones de la 292 y el teléfono. La versión remota sigue sin cambios.
 

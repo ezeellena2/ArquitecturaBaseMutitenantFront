@@ -1,4 +1,5 @@
-export const brands = ["nexobyte", "tower-travel", "del-sud"] as const;
+export const defaultBrand = "generico";
+export const brands = [defaultBrand, "nexobyte", "tower-travel", "del-sud"] as const;
 export type Brand = typeof brands[number];
 
 export function asBrand(value: string | null): Brand | null {

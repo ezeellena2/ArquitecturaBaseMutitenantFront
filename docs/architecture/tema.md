@@ -10,17 +10,13 @@ El color de la interfaz se define en `src/index.css`, para los tres accesos. Cam
 
 ### Marcas de ingreso
 
-La primera visita sin marca conserva Tinta con Petróleo. En la pestaña actual podés elegir una marca en el ingreso, el registro y la recuperación. Dentro de la aplicación usá las muestras junto a la campana o, en el teléfono, **Más**.
+**Genérico** es el estilo predeterminado. Usa Tinta con Petróleo, el nombre Portal y una ilustración de paisaje sin marcas comerciales. El primer círculo permite volver a este estilo. Para las capturas del manual usá una pestaña limpia o elegí **Genérico** antes de empezar. Dentro de la aplicación usá las muestras junto a la campana o, en el teléfono, **Más**.
 
-| Marca | Enlace personal | Enlace de empresa | Menú y acento |
-|---|---|---|---|
-| Nexobyte | `/login?marca=nexobyte` | `/login/empresa?marca=nexobyte` | Grafito verdoso y lima |
-| Tower Travel | `/login?marca=tower-travel` | `/login/empresa?marca=tower-travel` | Azul marino y fucsia |
-| Droguería del Sud | `/login?marca=del-sud` | `/login/empresa?marca=del-sud` | Blanco, azul y celeste |
+Los enlaces personales usan `/login?marca=generico` y los de empresa `/login/empresa?marca=generico`. Para abrir otro estilo, reemplazá el valor de `marca` por su identificador del catálogo. Los enlaces sin parámetro conservan la elección de la pestaña.
 
 `BrandProvider` solo se monta en el dominio principal. Lee el catálogo cerrado de `src/shared/lib/brand.ts` en ambas rutas de ingreso y conserva el identificador en `sessionStorage` con la clave `arquitecturabasemt.brand` para el regreso de la autorización. Si el navegador bloquea el almacenamiento, conserva la selección en memoria hasta recargar. Cada pestaña mantiene su elección. La marca no modifica el acceso, la organización, el retorno, los documentos ni la página pública del subdominio.
 
-`src/index.css` agrupa las variantes de pantalla bajo `data-brand`. El selector usa muestras bicolor. Las portadas usan `--portada` para el contraste, `--detalle` para el acento y `--titulo-ingreso` para el encabezado. Los logotipos y las portadas se sirven desde `public/brands/`. La portada de Tower Travel es una ilustración propia. Las otras dos portadas y los logos corresponden a las referencias de marca aprobadas.
+`src/index.css` agrupa las variantes de pantalla bajo `data-brand`. El selector usa muestras bicolor. Las portadas usan `--portada` para el contraste, `--detalle` para el acento y `--titulo-ingreso` para el encabezado. Los logotipos y las portadas se sirven desde `public/brands/`. La ilustración genérica y la de viajes son propias. Los demás recursos pertenecen a las referencias visuales aprobadas.
 
 ### Paleta base
 

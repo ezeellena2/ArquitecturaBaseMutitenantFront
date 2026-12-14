@@ -138,7 +138,8 @@ describe("tema aprobado", () => {
 
   it.each(brands)("mantiene el contraste de %s sin tocar estados ni PDF", (brand) => {
     const overrides = css.split(`:root[data-brand="${brand}"] {`)[1]?.split("}")[0];
-    expect(overrides).toContain("--marca:");
+    expect(overrides).toContain("--portada:");
+    if (brand !== "generico") expect(overrides).toContain("--marca:");
     expect(overrides).not.toMatch(/--(?:pdf-|ok|alerta|peligro)/);
     const palette = overrides + "\n" + css;
     for (const background of ["--superficie", "--marca-t", "--fila-hover"]) {

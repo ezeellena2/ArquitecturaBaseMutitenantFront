@@ -1,7 +1,7 @@
 import { useLayoutEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useSearchParams } from "react-router";
-import { asBrand, rememberBrand, tabBrand, type Brand } from "@/shared/lib/brand";
+import { asBrand, defaultBrand, rememberBrand, tabBrand, type Brand } from "@/shared/lib/brand";
 import { loginPathOf } from "@/tenancy/access";
 import { BrandContext } from "./brandContext";
 
@@ -14,19 +14,18 @@ export function BrandProvider({ children }: { children: ReactNode }) {
   const [choice, setChoice] = useState(() => ({ requested, brand: requested ?? tabBrand() }));
   // Sigue los enlaces y el historial sin remontar el formulario al pasar de una marca a otra.
   if (choice.requested !== requested) setChoice({ requested, brand: requested ?? choice.brand });
-  const { brand } = choice;
+  const brand = choice.brand ?? defaultBrand;
 
   useLayoutEffect(() => {
-    if (!brand) return;
     const originalTitle = document.title;
     document.title = t(`branding.${brand}.name`);
-    rememberBrand(brand);
+    if (choice.brand) rememberBrand(choice.brand);
     document.documentElement.dataset.brand = brand;
     return () => {
       delete document.documentElement.dataset.brand;
       document.title = originalTitle;
     };
-  }, [brand, t]);
+  }, [brand, choice.brand, t]);
 
   function select(next: Brand) {
     if (next === brand) return;

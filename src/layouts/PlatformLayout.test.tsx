@@ -31,7 +31,7 @@ describe("PlatformLayout desktop", () => {
     const buttons = within(sidebar).getAllByRole("button", { name: /^(Gestión|Administración)$/ });
     expect(buttons.map((button) => button.getAttribute("aria-label"))).toEqual(["Gestión", "Administración"]);
     expect(buttons.every((button) => button.querySelector(".lucide-chevron-right"))).toBe(true);
-    expect(buttons[1].parentElement).toHaveClass("mt-auto", "border-t");
+    expect(buttons[1].parentElement).toHaveClass("mt-auto", "menu-pie");
     expect(screen.getByRole("navigation", { name: panelName })).toBeVisible();
     expect(screen.queryByRole("navigation", { name: panelName === "Gestión" ? "Administración" : "Gestión" })).not.toBeInTheDocument();
     expect(within(screen.getByRole("navigation", { name: panelName })).getByRole("link", { name: option })).toHaveAttribute("aria-current", "page");

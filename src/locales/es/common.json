@@ -5,6 +5,12 @@
     "access": "Tipo de acceso",
     "consumer": "Persona",
     "business": "Empresa",
+    "portal": "Portal",
+    "generico": {
+      "name": "Genérico",
+      "tag": "Acceso sin contraseña",
+      "title": "Una cuenta para vos y tu equipo."
+    },
     "nexobyte": {
       "name": "Nexobyte",
       "initials": "NB",
