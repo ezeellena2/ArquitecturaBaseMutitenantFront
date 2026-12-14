@@ -1,0 +1,359 @@
+{
+  "date": "2026-12-12",
+  "stage": "22 · Biblioteca",
+  "widths": [
+    1440,
+    390
+  ],
+  "sourceRevision": "8a3ac6a57c6bb411bff13967ab74f4501b38b45e",
+  "manual": [
+    "La publicación y respuesta de la copia con WhatsApp real se comprueban en la I1 de la Etapa 10."
+  ],
+  "startedAtUtc": "2026-12-12T22:39:25.629Z",
+  "finished": true,
+  "cleanup": "apagado",
+  "steps": [
+    {
+      "id": "E22-01",
+      "recorrido": "armar-una-plantilla",
+      "title": "Abre la biblioteca",
+      "expected": "La biblioteca de Plataforma abre el alta desde Nueva plantilla.",
+      "results": [
+        {
+          "width": 1440,
+          "status": "passed",
+          "actual": "La biblioteca abre el alta desde Nueva plantilla.",
+          "image": "E22-01-1440.png"
+        },
+        {
+          "width": 390,
+          "status": "passed",
+          "actual": "Plataforma abre la edición en escritorio; la organización hará sus pasos en teléfono.",
+          "image": "E22-01-390.png"
+        }
+      ]
+    },
+    {
+      "id": "E22-02",
+      "recorrido": "armar-una-plantilla",
+      "title": "Le pone nombre y categoría",
+      "expected": "La plantilla nace como borrador en la categoría elegida.",
+      "results": [
+        {
+          "width": 1440,
+          "status": "passed",
+          "actual": "La nueva plantilla está en borrador dentro de la categoría elegida.",
+          "image": "E22-02-1440.png"
+        },
+        {
+          "width": 390,
+          "status": "passed",
+          "actual": "La nueva plantilla está en borrador dentro de la categoría elegida.",
+          "image": "E22-02-390.png"
+        }
+      ]
+    },
+    {
+      "id": "E22-03",
+      "recorrido": "armar-una-plantilla",
+      "title": "Arma la plantilla",
+      "expected": "En «Catálogos» agrega un catálogo escrito a mano con su opción. En «Plantilla» escribe la descripción y el prefijo sugerido y agrega la pregunta que elige de ese catálogo. «Guardar borrador» conserva todo.",
+      "results": [
+        {
+          "width": 1440,
+          "status": "passed",
+          "actual": "El borrador guardó el catálogo con su opción y la pregunta que elige de ese catálogo, con la descripción y el prefijo.",
+          "image": "E22-03-1440.png"
+        },
+        {
+          "width": 390,
+          "status": "passed",
+          "actual": "El borrador guardó el catálogo con su opción y la pregunta que elige de ese catálogo, con la descripción y el prefijo.",
+          "image": "E22-03-390.png"
+        }
+      ]
+    },
+    {
+      "id": "E22-04",
+      "recorrido": "armar-una-plantilla",
+      "title": "Las reglas de ejemplo",
+      "expected": "Arma la regla que pide aprobación con el rol sugerido y la que arma el PDF al aprobarla. Guardadas, la aprobación muestra el rol sugerido y el diseño del PDF se abre desde la plantilla.",
+      "results": [
+        {
+          "width": 1440,
+          "status": "passed",
+          "actual": "La regla de aprobación guardada muestra el rol sugerido, la del PDF va al aprobarla y el diseño se abre desde la plantilla.",
+          "image": "E22-04-1440.png"
+        },
+        {
+          "width": 390,
+          "status": "passed",
+          "actual": "La regla de aprobación guardada muestra el rol sugerido, la del PDF va al aprobarla y el diseño se abre desde la plantilla.",
+          "image": "E22-04-390.png"
+        }
+      ]
+    },
+    {
+      "id": "E22-05",
+      "recorrido": "armar-una-plantilla",
+      "title": "La base del PDF",
+      "expected": "Arma el PDF con su nombre, una sección con la pregunta y quién la aprobó. La vista previa los muestra con los marcadores propios de cada organización y el borrador los guarda.",
+      "results": [
+        {
+          "width": 1440,
+          "status": "passed",
+          "actual": "El PDF guardó su sección con la pregunta y la vista previa muestra el logo y el nombre de cada organización.",
+          "image": "E22-05-1440.png"
+        },
+        {
+          "width": 390,
+          "status": "passed",
+          "actual": "El PDF guardó su sección con la pregunta y la vista previa muestra el logo y el nombre de cada organización.",
+          "image": "E22-05-390.png"
+        }
+      ]
+    },
+    {
+      "id": "E22-06",
+      "recorrido": "armar-una-plantilla",
+      "title": "La comprobación",
+      "expected": "La comprobación marca el texto obligatorio que falta y bloquea publicar hasta completarlo.",
+      "results": [
+        {
+          "width": 1440,
+          "status": "passed",
+          "actual": "La comprobación bloqueó la publicación hasta completar el texto del botón final.",
+          "image": "E22-06-1440.png"
+        },
+        {
+          "width": 390,
+          "status": "passed",
+          "actual": "La comprobación bloqueó la publicación hasta completar el texto del botón final.",
+          "image": "E22-06-390.png"
+        }
+      ]
+    },
+    {
+      "id": "E22-07",
+      "recorrido": "armar-una-plantilla",
+      "title": "Publica con un motivo",
+      "expected": "La publicación pide un motivo y publica la primera versión.",
+      "results": [
+        {
+          "width": 1440,
+          "status": "passed",
+          "actual": "El motivo fue obligatorio. La plantilla quedó publicada en su primera versión.",
+          "image": "E22-07-1440.png"
+        },
+        {
+          "width": 390,
+          "status": "passed",
+          "actual": "El motivo fue obligatorio. La plantilla quedó publicada en su primera versión.",
+          "image": "E22-07-390.png"
+        }
+      ]
+    },
+    {
+      "id": "E22-08",
+      "recorrido": "armar-una-plantilla",
+      "title": "Queda la versión nueva",
+      "expected": "Publicación conserva la versión y el motivo. En teléfono se consulta sin acciones de edición.",
+      "results": [
+        {
+          "width": 1440,
+          "status": "passed",
+          "actual": "Se ve la versión 1 con su motivo en Publicación.",
+          "image": "E22-08-1440.png"
+        },
+        {
+          "width": 390,
+          "status": "passed",
+          "actual": "El teléfono muestra la publicación y su motivo sin acciones de edición.",
+          "image": "E22-08-390.png"
+        }
+      ]
+    },
+    {
+      "id": "E22-09",
+      "recorrido": "usar-una-plantilla",
+      "title": "Empieza un formulario nuevo",
+      "expected": "Nuevo formulario permite empezar desde una plantilla.",
+      "results": [
+        {
+          "width": 1440,
+          "status": "passed",
+          "actual": "Nuevo formulario ofrece Desde cero o Desde una plantilla.",
+          "image": "E22-09-1440.png"
+        },
+        {
+          "width": 390,
+          "status": "passed",
+          "actual": "Nuevo formulario ofrece Desde cero o Desde una plantilla.",
+          "image": "E22-09-390.png"
+        }
+      ]
+    },
+    {
+      "id": "E22-10",
+      "recorrido": "usar-una-plantilla",
+      "title": "Mira la biblioteca",
+      "expected": "La organización encuentra la plantilla publicada dentro de su categoría.",
+      "results": [
+        {
+          "width": 1440,
+          "status": "passed",
+          "actual": "La plantilla publicada aparece en el grupo de su categoría.",
+          "image": "E22-10-1440.png"
+        },
+        {
+          "width": 390,
+          "status": "passed",
+          "actual": "La plantilla publicada aparece en el grupo de su categoría.",
+          "image": "E22-10-390.png"
+        }
+      ]
+    },
+    {
+      "id": "E22-11",
+      "recorrido": "usar-una-plantilla",
+      "title": "Revisa qué trae",
+      "expected": "La ficha muestra las reglas de ejemplo y ofrece usar la plantilla.",
+      "results": [
+        {
+          "width": 1440,
+          "status": "passed",
+          "actual": "La ficha permite revisar el ejemplo y usarlo para armar una copia.",
+          "image": "E22-11-1440.png"
+        },
+        {
+          "width": 390,
+          "status": "passed",
+          "actual": "La ficha permite revisar el ejemplo y usarlo para armar una copia.",
+          "image": "E22-11-390.png"
+        }
+      ]
+    },
+    {
+      "id": "E22-12",
+      "recorrido": "usar-una-plantilla",
+      "title": "Crea su copia",
+      "expected": "Confirma el nombre y prefijo sugerido y llega a un borrador propio.",
+      "results": [
+        {
+          "width": 1440,
+          "status": "passed",
+          "actual": "La copia conserva el prefijo propuesto y llega a la organización en borrador.",
+          "image": "E22-12-1440.png"
+        },
+        {
+          "width": 390,
+          "status": "passed",
+          "actual": "La copia conserva el prefijo propuesto y llega a la organización en borrador.",
+          "image": "E22-12-390.png"
+        }
+      ]
+    },
+    {
+      "id": "E22-13",
+      "recorrido": "usar-una-plantilla",
+      "title": "El formulario, en borrador",
+      "expected": "La pestaña Reglas abre desde el borrador sin publicar el formulario.",
+      "results": [
+        {
+          "width": 1440,
+          "status": "passed",
+          "actual": "Se accede a las reglas precargadas antes de publicar el formulario.",
+          "image": "E22-13-1440.png"
+        },
+        {
+          "width": 390,
+          "status": "passed",
+          "actual": "Se accede a las reglas precargadas antes de publicar el formulario.",
+          "image": "E22-13-390.png"
+        }
+      ]
+    },
+    {
+      "id": "E22-14",
+      "recorrido": "usar-una-plantilla",
+      "title": "Las reglas llegan sin guardar",
+      "expected": "Historial está deshabilitado y el rol sugerido no está asignado.",
+      "results": [
+        {
+          "width": 1440,
+          "status": "passed",
+          "actual": "Hay una sugerencia de rol. Todavía no existe una revisión de las reglas.",
+          "image": "E22-14-1440.png"
+        },
+        {
+          "width": 390,
+          "status": "passed",
+          "actual": "Hay una sugerencia de rol. Todavía no existe una revisión de las reglas.",
+          "image": "E22-14-390.png"
+        }
+      ]
+    },
+    {
+      "id": "E22-15",
+      "recorrido": "usar-una-plantilla",
+      "title": "Elige el rol",
+      "expected": "El Picker identifica el rol sugerido y la dueña puede elegirlo.",
+      "results": [
+        {
+          "width": 1440,
+          "status": "passed",
+          "actual": "El Picker identifica la opción sugerida sin preseleccionarla.",
+          "image": "E22-15-1440.png"
+        },
+        {
+          "width": 390,
+          "status": "passed",
+          "actual": "El Picker identifica la opción sugerida sin preseleccionarla.",
+          "image": "E22-15-390.png"
+        }
+      ]
+    },
+    {
+      "id": "E22-16",
+      "recorrido": "usar-una-plantilla",
+      "title": "Lo que falta, marcado",
+      "expected": "El intento de guardar sin rol muestra qué dato falta. Elegirlo conserva la regla.",
+      "results": [
+        {
+          "width": 1440,
+          "status": "passed",
+          "actual": "Guardar sin rol marcó el dato obligatorio. La dueña eligió el rol de su organización.",
+          "image": "E22-16-1440.png"
+        },
+        {
+          "width": 390,
+          "status": "passed",
+          "actual": "Guardar sin rol marcó el dato obligatorio. La dueña eligió el rol de su organización.",
+          "image": "E22-16-390.png"
+        }
+      ]
+    },
+    {
+      "id": "E22-17",
+      "recorrido": "usar-una-plantilla",
+      "title": "Quedan andando",
+      "expected": "La primera revisión aparece en Historial y la sugerencia desaparece.",
+      "results": [
+        {
+          "width": 1440,
+          "status": "passed",
+          "actual": "La primera revisión quedó guardada con el rol elegido y figura en Historial.",
+          "image": "E22-17-1440.png"
+        },
+        {
+          "width": 390,
+          "status": "passed",
+          "actual": "La primera revisión quedó guardada con el rol elegido y figura en Historial.",
+          "image": "E22-17-390.png"
+        }
+      ]
+    }
+  ],
+  "finishedAtUtc": "2026-12-12T22:43:19.224Z",
+  "durationMs": 233595
+}
