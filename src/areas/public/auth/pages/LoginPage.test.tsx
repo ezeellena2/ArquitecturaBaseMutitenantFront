@@ -259,8 +259,14 @@ describe("LoginPage", () => {
     }
   });
 
-  it("muestra el aviso aprobado cuando falla Google sin crear una cuenta en Ingreso", async () => {
-    show("consumer", `${loginUrl}&error=Auth.Google.AccountNotFound`);
+  it.each(["consumer", "business"] as const)("orienta al registro si falta la cuenta de Google en %s", async (access) => {
+    show(access, loginUrl + "&error=Auth.Google.AccountNotFound");
+    expect(await screen.findByText("No encontramos una cuenta vinculada a este correo de Google.")).toBeVisible();
+    expect(screen.getByText(access === "consumer" ? "Si es tu primera vez, creá tu cuenta con Google." : "Si te invitaron, usá el correo de la invitación. Si es tu empresa, podés registrarla.")).toBeVisible();
+  });
+
+  it("conserva el aviso general para otros errores de Google", async () => {
+    show("consumer", loginUrl + "&error=Auth.ExternalLogin.Failed");
     expect(await screen.findByText("No pudimos completar el ingreso con Google.")).toBeVisible();
     expect(screen.getByText("Probá de nuevo o entrá con tu correo.")).toBeVisible();
     // Tablero Ingreso: la franja de error con su segunda línea más clara.

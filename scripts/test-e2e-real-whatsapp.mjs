@@ -35,7 +35,7 @@ async function clickHttp(page, button, endpoint, status, method = "POST") {
   return response;
 }
 async function whatsapp(page, phone, label = /^(Tu )?número de WhatsApp$/i) {
-  await pickerButton(page, "Método de ingreso").click(); await page.getByRole("option", { name: "WhatsApp", exact: true }).click();
+  await page.getByRole("button", { name: "Usar WhatsApp", exact: true }).click();
   await page.getByRole("textbox", { name: label }).fill(phone);
 }
 async function authenticated(page, width, organization = "Personal") {

@@ -255,7 +255,7 @@ async function uploadPreview(page, dialog, file, status = 200) {
 }
 async function registerPhone(h, page, phone, cursor) {
   await page.goto(new URL("/registro", h.base).href);
-  await pickerButton(page, "Método de ingreso").click(); await page.getByRole("option", { name: "WhatsApp", exact: true }).click();
+  await page.getByRole("button", { name: "Usar WhatsApp", exact: true }).click();
   await page.getByRole("textbox", { name: /^(Tu )?número de WhatsApp$/iu }).fill(nationalPhone(phone));
   await mark(page, page.getByRole("checkbox", { name: /Acepto los Términos/ }), true);
   await sendWithCooldown(() => clickForResponse(page, page.getByRole("button", { name: "Crear cuenta", exact: true }), "/api/auth/signup", "POST", null));

@@ -121,7 +121,7 @@ export async function runE11Journey({ page, platformPage, width, env, base, reco
     await page.getByRole("menuitem", { name: label, exact: true }).click();
   };
   const channel = async (destination) => {
-    await pickerButton(page, "Método de ingreso").click(); await page.getByRole("option", { name: "WhatsApp", exact: true }).click();
+    await page.getByRole("button", { name: "Usar WhatsApp", exact: true }).click();
     await page.getByRole("textbox", { name: /^(Tu )?número de WhatsApp$/i }).fill(destination);
   };
   const sendCode = (button, endpoint) => sendWithCooldown(async () => (await responsesForAction(page, [responseFor(endpoint, "POST")], () => button.click()))[0],

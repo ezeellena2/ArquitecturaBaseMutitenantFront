@@ -103,7 +103,7 @@ async function click(page, button, route, status = 200, method = "POST") {
   assert.equal(response.status(), 202); return response;
 }
 async function choosePhone(page, phone, label = /^(Tu )?número de WhatsApp$/iu) {
-  await pickerButton(page, "Método de ingreso").click(); await page.getByRole("option", { name: "WhatsApp", exact: true }).click();
+  await page.getByRole("button", { name: "Usar WhatsApp", exact: true }).click();
   await page.getByRole("textbox", { name: label }).fill(nationalPhone(phone));
 }
 function publicIdentityFrame(page) {

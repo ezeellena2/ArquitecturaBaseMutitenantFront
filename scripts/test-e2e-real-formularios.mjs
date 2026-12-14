@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { assistantApi, assistantLogin } from "./assistant-real-ui.mjs";
-import { pickerButton } from "./e2e-pieza.mjs";
 import { baseUrl, createEnvironment } from "./recorrido-usuario-entorno.mjs";
 import {
   act, addOptions, apiResponse, createCatalog, enableModule, formsModuleName, openCatalog, openCatalogs, saveCatalog, sessionOf, startCatalog,
@@ -93,8 +92,7 @@ async function englishCustomer(browser, env, phone, scenario) {
     person.setDefaultTimeout(30_000);
     const signup = await env.whatsapp.begin(scenario, phone);
     await person.goto(new URL("/registro", baseUrl).href);
-    await pickerButton(person, "Método de ingreso").click();
-    await person.getByRole("option", { name: "WhatsApp", exact: true }).click();
+    await person.getByRole("button", { name: "Usar WhatsApp", exact: true }).click();
     await person.getByRole("textbox", { name: /^(Tu )?número de WhatsApp$/iu }).fill(phone);
     await person.getByRole("checkbox", { name: /Acepto los Términos/u }).check();
     await sendWithCooldown(async () => (await responsesForAction(person, [apiResponse("POST", "/api/auth/signup")],

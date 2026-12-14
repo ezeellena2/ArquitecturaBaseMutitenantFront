@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import tailwindcss from "@tailwindcss/vite";
@@ -29,7 +30,15 @@ export function backendProxy(mode: string) {
   };
 }
 
-export default defineConfig(({ mode }) => ({
+// Aspire usa su certificado de localhost si no hay uno específico para localtest.me.
+function localHttps() {
+  const profile = process.env.LOCALAPPDATA;
+  if (!profile || process.env.MT_E2E_ISOLATED !== "0") return undefined;
+  const pfx = path.join(profile, "ArquitecturaBaseMultitenant", "https", "localtest.me.pfx");
+  return fs.existsSync(pfx) ? { pfx, passphrase: "" } : undefined;
+}
+
+export default defineConfig(({ command, mode }) => ({
   plugins: [react(), tailwindcss()],
   build: {
     rolldownOptions: {
@@ -53,6 +62,7 @@ export default defineConfig(({ mode }) => ({
     alias: { "@": path.resolve(import.meta.dirname, "./src") },
   },
   server: {
+    https: command === "serve" && mode === "development" ? localHttps() : undefined,
     // El recorrido genera HTML/capturas mientras navega. HMR y la optimización de dependencias
     // pueden recargar la pestaña en medio del ingreso o logout; en el E2E se conserva la navegación.
     hmr: process.env.MT_E2E_ISOLATED === "1" ? false : undefined,

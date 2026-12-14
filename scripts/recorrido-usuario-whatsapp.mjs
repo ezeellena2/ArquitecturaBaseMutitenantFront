@@ -144,10 +144,13 @@ export async function runE8Journey({ page, platformPage, width, env, base, site,
     assert.equal(reply.status(), status); return reply;
   };
   const channel = async (target, destination, label = /^(Tu )?número de WhatsApp$/i) => {
-    // La pieza para elegir (262): en el ingreso, «Método de ingreso»; en «Agregar correo o teléfono», «Qué querés agregar».
-    const root = typeof target.page === "function" ? target.page() : target;
-    await pickerButton(target, label === "Número" ? "Qué querés agregar" : "Método de ingreso").click();
-    await root.getByRole("option", { name: "WhatsApp", exact: true }).click();
+    if (label === "Número") {
+      const root = typeof target.page === "function" ? target.page() : target;
+      await pickerButton(target, "Qué querés agregar").click();
+      await root.getByRole("option", { name: "WhatsApp", exact: true }).click();
+    } else {
+      await target.getByRole("button", { name: "Usar WhatsApp", exact: true }).click();
+    }
     await target.getByRole("textbox", { name: label }).fill(destination);
   };
   const assertOidc = (since, access = "consumer") => {

@@ -84,6 +84,9 @@ export function LoginPage({ access, completeLogin = followAuthorize }: LoginPage
   const [cancelFailure, setCancelFailure] = useState<string | null>(null);
   const [googleProofExpired, setGoogleProofExpired] = useState(false);
   const googleProofRequested = useRef(false);
+  const googleNotice = googleError === accountErrorCodes.googleAccountNotFound
+    ? { text: t("login.googleMissing"), details: [t(access === "business" ? "login.googleMissingBusiness" : "login.googleMissingPersonal")] }
+    : googleError ? { text: t("login.googleError"), details: [t("login.googleErrorHelp")] } : undefined;
   const googlePending = googleError === accountErrorCodes.pendingDeletion && !googleProofExpired;
   const cancel = useIdempotentMutation((ticket: string, key) => cancelAccountDeletion(ticket, key), { meta: { handlesError: true } });
 
@@ -227,7 +230,7 @@ export function LoginPage({ access, completeLogin = followAuthorize }: LoginPage
       {sessionExpired ? <FormError tone="info" icon={ClockIcon} message={t("login.sessionExpired")} /> : null}
       <GoogleButton mode="login" access={access} returnUrl={originalReturn ?? loginPathOf(access)} />
       <div className="flex items-center gap-3 text-[0.8125rem] text-[var(--t3)]"><span className="h-px flex-1 bg-[var(--borde)]" /><span>{t("login.or")}</span><span className="h-px flex-1 bg-[var(--borde)]" /></div>
-      <EmailCodeForm access={access} initialEmail={lastDestination?.type === "email" ? lastDestination.email : initialEmail} initialPhone={lastDestination?.type === "phone" ? lastDestination.phone : lastDestination ? null : initialPhone} signupHref={signupHref} onCodeRequested={startCode} onSubmitStart={dismissGoogleError} notice={googleError ? { text: t("login.googleError"), details: [t("login.googleErrorHelp")] } : undefined} />
+      <EmailCodeForm access={access} initialEmail={lastDestination?.type === "email" ? lastDestination.email : initialEmail} initialPhone={lastDestination?.type === "phone" ? lastDestination.phone : lastDestination ? null : initialPhone} signupHref={signupHref} onCodeRequested={startCode} onSubmitStart={dismissGoogleError} notice={googleNotice} />
       <div className="flex flex-col gap-2">
         {access === "consumer" ? <>
           <AuthLinkRow>{t("login.noAccount")}<AuthLink to={signupHref ?? "/registro"}>{t("login.createOne")}</AuthLink></AuthLinkRow>

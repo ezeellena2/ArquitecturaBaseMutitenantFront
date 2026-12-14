@@ -200,7 +200,7 @@ async function notice(env, email, before, predicate) {
   throw new Error("No llegó el aviso esperado al pickup propio.");
 }
 async function whatsapp(page, phone, label = /^(Tu )?número de WhatsApp$/iu) {
-  await pickerButton(page, "Método de ingreso").click(); await page.getByRole("option", { name: "WhatsApp", exact: true }).click();
+  await page.getByRole("button", { name: "Usar WhatsApp", exact: true }).click();
   await page.getByRole("textbox", { name: label }).fill(phone);
 }
 async function inviteOperator(h, page, email, status = 201) {

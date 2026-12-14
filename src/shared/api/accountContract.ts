@@ -26,6 +26,7 @@ export const accountErrorCodes = {
   phoneNotMobile: "Users.Phone.NotMobile",
   phoneCountryNotAllowed: "WhatsApp.Phone.CountryNotAllowed",
   signupPhoneTaken: "Auth.Signup.PhoneTaken",
+  googleAccountNotFound: "Auth.Google.AccountNotFound",
   phoneAccountNotFound: "Auth.LoginCode.PhoneAccountNotFound",
   channelUnavailable: "Auth.LoginMethod.ChannelUnavailable",
 } as const;
