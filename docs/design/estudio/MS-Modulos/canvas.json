@@ -1,0 +1,364 @@
+{
+  "v": 3,
+  "title": "Módulos y suscripciones · D1–D7",
+  "launch": {
+    "view": "canvas",
+    "page": "org"
+  },
+  "pages": [
+    {
+      "id": "org",
+      "name": "Organización · Contratación y salida"
+    },
+    {
+      "id": "plat",
+      "name": "Plataforma · Gestión comercial"
+    },
+    {
+      "id": "correo",
+      "name": "Avisos · Correo y WhatsApp"
+    }
+  ],
+  "boards": {
+    "MS-Modulos.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "page": "org",
+      "title": "Módulos · Escritorio",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "M-MS-Modulos.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "org",
+      "title": "Módulos · Teléfono",
+      "w": 390,
+      "x": 1500,
+      "y": 0
+    },
+    "MS-Suscribir.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "page": "org",
+      "title": "Suscribirme · Escritorio",
+      "w": 1440,
+      "x": 2080,
+      "y": 0
+    },
+    "M-MS-Suscribir.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "org",
+      "title": "Suscribirme · Teléfono",
+      "w": 390,
+      "x": 3580,
+      "y": 0
+    },
+    "MS-Pedir.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "page": "org",
+      "title": "Pedir un módulo · Escritorio",
+      "w": 1440,
+      "x": 0,
+      "y": 1050
+    },
+    "M-MS-Pedir.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "org",
+      "title": "Pedir un módulo · Teléfono",
+      "w": 390,
+      "x": 1500,
+      "y": 1050
+    },
+    "MS-Confirmar.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "page": "org",
+      "title": "Prueba y baja · Escritorio",
+      "w": 1440,
+      "x": 2080,
+      "y": 1050
+    },
+    "M-MS-Confirmar.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "org",
+      "title": "Prueba y baja · Teléfono",
+      "w": 390,
+      "x": 3580,
+      "y": 1050
+    },
+    "MS-Exportar.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "page": "org",
+      "title": "Exportar datos · Escritorio",
+      "w": 1440,
+      "x": 0,
+      "y": 2100
+    },
+    "M-MS-Exportar.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "org",
+      "title": "Exportar datos · Teléfono",
+      "w": 390,
+      "x": 1500,
+      "y": 2100
+    },
+    "MS-Catalogo.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "page": "plat",
+      "title": "Catálogo · Escritorio",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "M-MS-Catalogo.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "plat",
+      "title": "Catálogo · Teléfono",
+      "w": 390,
+      "x": 1500,
+      "y": 0
+    },
+    "MS-Ficha.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "page": "plat",
+      "title": "Ficha del módulo · Escritorio",
+      "w": 1440,
+      "x": 2080,
+      "y": 0
+    },
+    "M-MS-Ficha.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "plat",
+      "title": "Ficha del módulo · Teléfono",
+      "w": 390,
+      "x": 3580,
+      "y": 0
+    },
+    "MS-Precio.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "page": "plat",
+      "title": "Nuevo precio · Escritorio",
+      "w": 1440,
+      "x": 0,
+      "y": 1050
+    },
+    "M-MS-Precio.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "plat",
+      "title": "Nuevo precio · Teléfono",
+      "w": 390,
+      "x": 1500,
+      "y": 1050
+    },
+    "MS-Pedidos.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "page": "plat",
+      "title": "Pedidos · Escritorio",
+      "w": 1440,
+      "x": 2080,
+      "y": 1050
+    },
+    "M-MS-Pedidos.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "plat",
+      "title": "Pedidos · Teléfono",
+      "w": 390,
+      "x": 3580,
+      "y": 1050
+    },
+    "MS-Suscripciones.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "page": "plat",
+      "title": "Suscripciones · Escritorio",
+      "w": 1440,
+      "x": 0,
+      "y": 2100
+    },
+    "M-MS-Suscripciones.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "plat",
+      "title": "Suscripciones · Teléfono",
+      "w": 390,
+      "x": 1500,
+      "y": 2100
+    },
+    "MS-Organizacion.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "page": "plat",
+      "title": "Módulos y topes · Escritorio",
+      "w": 1440,
+      "x": 2080,
+      "y": 2100
+    },
+    "M-MS-Organizacion.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "plat",
+      "title": "Módulos y topes · Teléfono",
+      "w": 390,
+      "x": 3580,
+      "y": 2100
+    },
+    "MS-Configuracion.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "page": "plat",
+      "title": "Configuración de cobros · Escritorio",
+      "w": 1440,
+      "x": 0,
+      "y": 3150
+    },
+    "M-MS-Configuracion.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "plat",
+      "title": "Configuración de cobros · Teléfono",
+      "w": 390,
+      "x": 1500,
+      "y": 3150
+    },
+    "MS-Mensajes.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "page": "correo",
+      "title": "Avisos de módulos · Escritorio",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "M-MS-Mensajes.dc.html": {
+      "w": 390,
+      "h": 844,
+      "x": 1500,
+      "y": 0,
+      "page": "correo",
+      "title": "Avisos de módulos · Teléfono",
+      "is_interactive": true
+    }
+  },
+  "notes": {
+    "MS-Modulos": {
+      "page": "org",
+      "x": 0,
+      "y": 925,
+      "w": 1840,
+      "h": 95,
+      "text": "Base v4 · MOD-Modulos.dc.html · Oferta retirada · Acceso por dos vías · Consulta del asistente · Diseño en revisión"
+    },
+    "MS-Suscribir": {
+      "page": "org",
+      "x": 2080,
+      "y": 925,
+      "w": 1840,
+      "h": 95,
+      "text": "Base v4 · MOD-Suscribir.dc.html · Primer cobro individual · Pago sin confirmar · Cotización vencida · Diseño en revisión"
+    },
+    "MS-Pedir": {
+      "page": "org",
+      "x": 0,
+      "y": 1975,
+      "w": 1840,
+      "h": 95,
+      "text": "Base v4 · MOD-Pedir.dc.html · Propuesta sin autorización · Oferta retirada antes de confirmar · Diseño en revisión"
+    },
+    "MS-Confirmar": {
+      "page": "org",
+      "x": 2080,
+      "y": 1975,
+      "w": 1840,
+      "h": 95,
+      "text": "Base v4 · MOD-Confirmar.dc.html · Cortesía finalizada · Baja durante la prueba · Baja sin período pago · Diseño en revisión"
+    },
+    "MS-Exportar": {
+      "page": "org",
+      "x": 0,
+      "y": 3025,
+      "w": 1840,
+      "h": 95,
+      "text": "Base v4 · MOD-Exportar.dc.html · Archivo de otro administrador · Eliminación en curso · Reactivación antes del borrado · Diseño en revisión"
+    },
+    "MS-Catalogo": {
+      "page": "plat",
+      "x": 0,
+      "y": 925,
+      "w": 1840,
+      "h": 95,
+      "text": "Base v4 · Plat-MOD-Catalogo.dc.html · Retiro con contratos activos · Diseño en revisión"
+    },
+    "MS-Ficha": {
+      "page": "plat",
+      "x": 2080,
+      "y": 925,
+      "w": 1840,
+      "h": 95,
+      "text": "Base v4 · Plat-MOD-Modulo.dc.html · Cobertura del aumento · Diseño en revisión"
+    },
+    "MS-Precio": {
+      "page": "plat",
+      "x": 0,
+      "y": 1975,
+      "w": 1840,
+      "h": 95,
+      "text": "Base v4 · Plat-MOD-Precio.dc.html · Preaviso insuficiente · Diseño en revisión"
+    },
+    "MS-Pedidos": {
+      "page": "plat",
+      "x": 2080,
+      "y": 1975,
+      "w": 1840,
+      "h": 95,
+      "text": "Base v4 · Plat-MOD-Pedidos.dc.html · Rechazo con motivo público · Pedido resuelto en otra sesión · Diseño en revisión"
+    },
+    "MS-Suscripciones": {
+      "page": "plat",
+      "x": 0,
+      "y": 3025,
+      "w": 1840,
+      "h": 95,
+      "text": "Base v4 · Plat-MOD-Suscripciones.dc.html · Contracargo · Devolución registrada · Eliminación bloqueada · Diseño en revisión"
+    },
+    "MS-Organizacion": {
+      "page": "plat",
+      "x": 2080,
+      "y": 3025,
+      "w": 1840,
+      "h": 95,
+      "text": "Base v4 · Plat-Org-Modulos.dc.html · Fuentes independientes · Excepción vencida · Diseño en revisión"
+    },
+    "MS-Configuracion": {
+      "page": "plat",
+      "x": 0,
+      "y": 4075,
+      "w": 1840,
+      "h": 95,
+      "text": "Base v4 · Config-Plat-Modulos.dc.html · Rotación con pendientes · Facturación pendiente · Diseño en revisión"
+    },
+    "MS-Mensajes": {
+      "page": "correo",
+      "x": 0,
+      "y": 925,
+      "w": 1840,
+      "h": 95,
+      "text": "Base v4 · Mensajes-Modulos.dc.html · Precio diferido · Vigencia por cortesía · Diseño en revisión"
+    }
+  }
+}

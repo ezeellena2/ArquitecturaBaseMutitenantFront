@@ -1,0 +1,87 @@
+/* Variantes del lienzo de Módulos. Los tokens de cada marca los suministra el Estudio. */
+html body .ab-root.ab-app-shell, html body .ap, html body .msg-root {width:100vw!important;max-width:100%;height:100dvh!important}
+html body .mod-pagina, .ap .ap-cuerpo {min-width:0;overflow:auto}
+html body .ap .ap-cuerpo {background:var(--fondo)}
+html body .ap :is(.mod-card,.mod-ttarj,.ap-hoja,.ap-est),.mod-pagina .tarjeta {background:var(--superficie,#fff);color:var(--t1)}
+html body .ap .ap-bar .sub {color:inherit;opacity:.92}
+html body .ap .ap-bar .ap-ib {color:inherit}
+html body .mod-card dt {background:var(--fondo)!important;color:var(--t2)}
+html body :is(.tt-h,.tt-f,.mod-card,.ev,.mod-ttarj,.tarjeta,.dlg) {border-color:var(--borde)!important}
+html body .mod-pagina .tt-h {background:var(--s2);color:var(--t2)}
+html body :is(.mod-pagina,.ap) :is(button,a,[role=menuitem]){cursor:pointer}
+html body :focus-visible {outline:3px solid var(--marca);outline-offset:2px}
+html body :is(.mod-card,.ap-hoja,.mod-ttarj,.dlg,.tt-f) :is(span,dd,dt,div){overflow-wrap:anywhere;min-width:0}
+html body .ap :is(.ap-ib,.op,.cb,button){min-width:44px;min-height:44px}
+html body .ap .ap-hoja {max-width:100%;max-height:94dvh;overflow-y:auto}
+html body :is(.dlg-f,.hp){flex-wrap:wrap}
+html body .ab-app-shell__column {min-width:0}
+html body .ab-root .ab-sidebar__link[aria-current=page]{font-weight:650}
+.ms-panel{border:1px solid var(--borde);color:var(--t1);background:var(--superficie,#fff);width:min(486px,94vw);max-width:100%;box-sizing:border-box;border-radius:7px;box-shadow:0 12px 48px #101b3230;padding:0;font:14px/1.45 Inter,system-ui,sans-serif;overflow:auto;max-height:94dvh}
+.ms-panel::backdrop{background:#10182968}
+.ms-panel *{box-sizing:border-box}
+.ms-panel header,.ms-panel footer {display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid var(--borde)}
+.ms-panel footer{justify-content:flex-end;border-top:1px solid var(--borde);border-bottom:0;flex-wrap:wrap}
+.ms-panel header button {margin-left:auto;font-size:22px;border:0;padding:0;min-width:34px}
+.ms-panel h2{font-size:17px;line-height:1.3;margin:0;font-weight:620}
+.ms-panel dl{display:grid;grid-template-columns:minmax(0,43%) minmax(0,1fr);margin:18px;border:1px solid var(--borde);border-radius:5px;overflow:hidden}
+.ms-panel dt,.ms-panel dd{margin:0;padding:9px 12px;border-bottom:1px solid var(--borde);overflow-wrap:anywhere}
+.ms-panel dt{background:var(--fondo);color:var(--t2);border-right:1px solid var(--borde)}
+.ms-panel dl :nth-last-child(-n+2){border-bottom:0}
+.ms-panel p{margin:16px 18px;color:var(--t2)}
+.ms-panel label{display:grid;gap:6px;margin:14px 18px;font-weight:550}
+.ms-panel textarea{resize:vertical;font:inherit;font-weight:400;background:var(--superficie,#fff);color:var(--t1);padding:8px;border:1px solid var(--borde2);border-radius:4px}
+.ms-panel button,.ms-choice{cursor:pointer;background:var(--superficie,#fff);color:var(--t1);font:inherit;font-weight:550;min-height:34px;padding:6px 14px;border-radius:5px;border:1px solid var(--borde2)}
+.ms-panel button.ms-next{background:var(--marca);border-color:var(--marca);color:var(--sobre-marca,#fff)}
+.ms-panel button.ms-danger{background:var(--peligro);color:white;border-color:var(--peligro)}
+.ms-choice{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;margin:10px 18px}
+.ms-choice::after{content:"›";color:var(--marca);font-size:18px}
+.ms-panel button:hover,.ms-choice:hover{filter:brightness(.95)}
+.ms-panel button:disabled{opacity:.55;cursor:default}
+@media(max-width:1023px){.ab-root.ab-app-shell :is(.ab-sidebar,.adm-panel,.ab-sidebar__toggle,.adm-plegar){display:none!important}
+html body .ab-root.ab-app-shell {display:flex!important}
+html body .ab-app-shell__column{width:100%!important;flex:1 1 100%!important;margin-left:0!important}
+html body .mod-pagina .tt-f,html body .mod-pagina .tt-h{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none!important;font-size:12px}
+html body .mod-pagina .tt-f>*,html body .mod-pagina .tt-h>*{white-space:normal!important;padding-inline:4px!important;overflow-wrap:anywhere;min-width:0}
+html body .mod-pagina .tt-f,html body .mod-pagina .tt-h{height:auto;min-height:36px}
+}
+@media(max-width:550px){.ms-panel{width:100%;margin:auto 0 0;border-radius:16px 16px 0 0;font-size:15px;padding-bottom:12px}
+.ms-panel header:before{content:"";position:absolute;top:8px;height:4px;border-radius:6px;width:36px;background:var(--borde2);left:calc(50% - 18px)}
+.ms-panel button,.ms-choice{min-height:44px;min-width:44px}
+.ms-panel dt,.ms-panel dd{padding:9px}
+.ms-panel footer{gap:6px;padding:12px}
+.ms-panel header{padding:16px 12px 6px 18px}
+.ap .ap-nav{max-width:100%}
+.ap .ap-cuerpo,.ap .ap-hoja,.ap .mod-card,.ap .mod-ttarj,.ap .ap-bar,.ap .ap-nav,.ap .ap-est,.ap .ap-velo{max-width:100vw!important;box-sizing:border-box}
+html body .ap .ev.tel{grid-template-columns:minmax(0,39%) minmax(0,1fr)!important}
+html body .ap .ev.tel>*{overflow-wrap:anywhere;white-space:normal}
+html body .ap :is(.ap-cuerpo,.ap-hoja) :is(input,textarea,select){min-width:0;max-width:100%;box-sizing:border-box}
+}
+.ms-panel h2:focus {outline:none}
+.ms-mail{max-width:540px;margin:auto;background:var(--superficie,#fff);padding:20px;border-radius:6px;color:var(--t1)}
+.ms-mail dl{display:grid;grid-template-columns:40% 1fr;gap:8px}
+.ms-mail dd{margin:0}
+@media(max-width:850px){
+html body .msg-root {display:block}
+.msg-lado{display:none!important}
+.msg-root .msg-der {height:100dvh}
+.msg-root .msg-barra {height:auto;min-height:56px;flex-wrap:wrap;padding:10px 14px}
+.msg-root .msg-vista {padding:8px;overflow:auto;min-height:0}
+.msg-root .msg-vista * {box-sizing:border-box;overflow-wrap:anywhere;max-width:100%;min-width:0;white-space:normal}
+.msg-root .mail-de{flex-wrap:wrap}
+.msg-root .mail-de .hora{margin:0}
+.msg-root .mail-cuerpo,.msg-root .mail-cab,.msg-root .mail-cuerpo>div {padding:12px}
+.msg-root .msg-vista :is(p,dd,dt){font-size:14px}
+.msg-root button{min-height:44px}
+}
+:root[data-brand] body :is(.dlg-h,.mod-zona>.cab,.mod-plazos .f.h,.msg-barra,.msg-lado-cab,.hoja h2,.mod-pagina .tt-h){background:var(--s2,var(--fondo))!important;color:var(--t1)!important;border-color:var(--borde)!important}
+:root[data-brand] body .msg-root :is(.mail-cuerpo a,.mail-cuerpo .btn,.mail-cuerpo .cta){background-color:var(--marca)!important;color:var(--sobre-marca,#fff)!important}
+html body .mod-acepto{cursor:pointer}
+html body button:disabled{opacity:.6;cursor:default}
+html body .mod-tip{max-width:min(220px,70vw)!important;white-space:normal!important;overflow-wrap:anywhere}
+html body .ap .mod-i:has(.mod-tip){position:relative}
+@media(max-width:550px){
+html body .ap .mod-i .mod-tip,html body .ap .mod-tip{display:none}
+html body .ap :focus-visible>.mod-tip,html body .ap :hover>.mod-tip{display:block;position:fixed!important;left:12px!important;right:12px!important;top:auto!important;bottom:85px!important;width:auto!important;max-width:none!important;transform:none!important}
+html body .ap .mod-i:focus-visible,.ap .mod-i:focus{z-index:101}
+html body .ap .mod-acepto {min-height:44px}
+}

@@ -1,0 +1,680 @@
+{
+  "id": "ms-suscripciones-telefono",
+  "titulo": "Módulos y suscripciones · Teléfono",
+  "orden": 691,
+  "resumen": "D1–D7 · Contratación, continuidad, salida y avisos. Muestra ficticia.",
+  "pasos": [
+    {
+      "tablero": "M-MS-Modulos",
+      "tweaks": {
+        "estado": "Apagado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Revisá las acciones de Formularios.",
+      "titulo": "Módulos · Apagado",
+      "texto": "Abrí Módulos con el perfil indicado.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "M-MS-Modulos",
+      "tweaks": {
+        "estado": "Oferta retirada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Tu suscripción sigue vigente. Podés cambiar la tarjeta o darla de baja.",
+      "titulo": "Módulos · Oferta retirada",
+      "texto": "Revisá «Formularios» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "M-MS-Modulos",
+      "tweaks": {
+        "estado": "Acceso por dos vías"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Conservás el acceso por la cortesía aunque termine la gracia.",
+      "titulo": "Módulos · Acceso por dos vías",
+      "texto": "Revisá «Formularios» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "M-MS-Modulos",
+      "tweaks": {
+        "estado": "Consulta del asistente"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Podés usar Formularios hasta el 26 de diciembre. Tu límite actual es de 500 respuestas por día.",
+      "titulo": "Módulos · Consulta del asistente",
+      "texto": "Revisá «¿Hasta cuándo puedo usar Formularios?» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "M-MS-Suscribir",
+      "tweaks": {
+        "estado": "En prueba: el primer cobro al terminarla"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Comprobá la fecha y el consentimiento vacío.",
+      "titulo": "Suscribirme · En prueba: el primer cobro al terminarla",
+      "texto": "Abrí Suscribirme con el perfil indicado.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/org/modulos · Suscribirme"
+    },
+    {
+      "tablero": "M-MS-Suscribir",
+      "tweaks": {
+        "estado": "Primer cobro individual"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Conservás los diez días que te quedan de prueba.",
+      "titulo": "Suscribirme · Primer cobro individual",
+      "texto": "Revisá «Formularios» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/org/modulos · Suscribirme"
+    },
+    {
+      "tablero": "M-MS-Suscribir",
+      "tweaks": {
+        "estado": "Pago sin confirmar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Ya recibimos tu solicitud. No vuelvas a ingresar la tarjeta.",
+      "titulo": "Suscribirme · Pago sin confirmar",
+      "texto": "Revisá «Estamos confirmando el pago» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/org/modulos · Suscribirme"
+    },
+    {
+      "tablero": "M-MS-Suscribir",
+      "tweaks": {
+        "estado": "Cotización vencida"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Revisá el precio actualizado y aceptalo para continuar.",
+      "titulo": "Suscribirme · Cotización vencida",
+      "texto": "Revisá «Cambió el precio» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/org/modulos · Suscribirme"
+    },
+    {
+      "tablero": "M-MS-Pedir",
+      "tweaks": {
+        "estado": "Propuesta del asistente"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Revisá el módulo que propone el asistente.",
+      "titulo": "Pedir un módulo · Propuesta del asistente",
+      "texto": "Abrí Pedir un módulo con el perfil indicado.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/org/modulos · Pedir"
+    },
+    {
+      "tablero": "M-MS-Pedir",
+      "tweaks": {
+        "estado": "Propuesta sin autorización"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Tu permiso cambió desde que el asistente preparó el pedido.",
+      "titulo": "Pedir un módulo · Propuesta sin autorización",
+      "texto": "Revisá «No se pudo enviar el pedido» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/org/modulos · Pedir"
+    },
+    {
+      "tablero": "M-MS-Pedir",
+      "tweaks": {
+        "estado": "Oferta retirada antes de confirmar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Se retiró la oferta mientras revisabas la propuesta.",
+      "titulo": "Pedir un módulo · Oferta retirada antes de confirmar",
+      "texto": "Revisá «Formularios ya no está disponible» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/org/modulos · Pedir"
+    },
+    {
+      "tablero": "M-MS-Confirmar",
+      "tweaks": {
+        "estado": "Probar gratis"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Verificá la duración de la prueba.",
+      "titulo": "Prueba y baja · Probar gratis",
+      "texto": "Abrí Prueba y baja con el perfil indicado.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/org/modulos · Confirmar"
+    },
+    {
+      "tablero": "M-MS-Confirmar",
+      "tweaks": {
+        "estado": "Cortesía finalizada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La cortesía no consumió tu prueba.",
+      "titulo": "Prueba y baja · Cortesía finalizada",
+      "texto": "Revisá «¿Probar Formularios?» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/org/modulos · Confirmar"
+    },
+    {
+      "tablero": "M-MS-Confirmar",
+      "tweaks": {
+        "estado": "Baja durante la prueba"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Podés seguir usando la prueba. La baja no se puede deshacer.",
+      "titulo": "Prueba y baja · Baja durante la prueba",
+      "texto": "Revisá «¿Dar de baja Formularios?» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/org/modulos · Confirmar"
+    },
+    {
+      "tablero": "M-MS-Confirmar",
+      "tweaks": {
+        "estado": "Baja sin período pago"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Tus datos se guardan durante 90 días.",
+      "titulo": "Prueba y baja · Baja sin período pago",
+      "texto": "Revisá «¿Dar de baja Formularios?» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/org/modulos · Confirmar"
+    },
+    {
+      "tablero": "M-MS-Exportar",
+      "tweaks": {
+        "estado": "Lista para descargar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Comprobá el vencimiento del archivo.",
+      "titulo": "Exportar datos · Lista para descargar",
+      "texto": "Abrí Exportar datos con el perfil indicado.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/org/modulos · Exportar"
+    },
+    {
+      "tablero": "M-MS-Exportar",
+      "tweaks": {
+        "estado": "Archivo de otro administrador"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Solo quien pidió el archivo puede descargarlo. Podés generar el tuyo.",
+      "titulo": "Exportar datos · Archivo de otro administrador",
+      "texto": "Revisá «Exportar Formularios» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/org/modulos · Exportar"
+    },
+    {
+      "tablero": "M-MS-Exportar",
+      "tweaks": {
+        "estado": "Eliminación en curso"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Ya no se puede restaurar la información. Cuando termine, podés volver a contratar sin datos anteriores.",
+      "titulo": "Exportar datos · Eliminación en curso",
+      "texto": "Revisá «Eliminando los datos» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/org/modulos · Exportar"
+    },
+    {
+      "tablero": "M-MS-Exportar",
+      "tweaks": {
+        "estado": "Reactivación antes del borrado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Volvé al módulo para consultar tus datos.",
+      "titulo": "Exportar datos · Reactivación antes del borrado",
+      "texto": "Revisá «Formularios vuelve a estar disponible» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/org/modulos · Exportar"
+    },
+    {
+      "tablero": "M-MS-Catalogo",
+      "tweaks": {
+        "estado": "Catálogo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "Compará disponibilidad y suscripciones.",
+      "titulo": "Catálogo · Catálogo",
+      "texto": "Abrí Catálogo con el perfil indicado.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/plataforma/modulos"
+    },
+    {
+      "tablero": "M-MS-Catalogo",
+      "tweaks": {
+        "estado": "Retiro con contratos activos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "Las organizaciones conservan la gestión de sus contratos y archivos.",
+      "titulo": "Catálogo · Retiro con contratos activos",
+      "texto": "Revisá «¿Dejar de ofrecer Formularios?» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/plataforma/modulos"
+    },
+    {
+      "tablero": "M-MS-Ficha",
+      "tweaks": {
+        "estado": "Ficha"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "Revisá el precio vigente y el próximo.",
+      "titulo": "Ficha del módulo · Ficha",
+      "texto": "Abrí Ficha del módulo con el perfil indicado.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/plataforma/modulos · Ficha"
+    },
+    {
+      "tablero": "M-MS-Ficha",
+      "tweaks": {
+        "estado": "Cobertura del aumento"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "Grupo Delta mantiene su precio anterior en la próxima cuota.",
+      "titulo": "Ficha del módulo · Cobertura del aumento",
+      "texto": "Revisá «Precio de Formularios» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/plataforma/modulos · Ficha"
+    },
+    {
+      "tablero": "M-MS-Precio",
+      "tweaks": {
+        "estado": "Nuevo precio"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "Controlá fecha, topes, motivo e importe.",
+      "titulo": "Nuevo precio · Nuevo precio",
+      "texto": "Abrí Nuevo precio con el perfil indicado.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/plataforma/modulos · Precios"
+    },
+    {
+      "tablero": "M-MS-Precio",
+      "tweaks": {
+        "estado": "Preaviso insuficiente"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "La próxima cuota conserva el precio anterior. El aumento se reprograma con el aviso completo.",
+      "titulo": "Nuevo precio · Preaviso insuficiente",
+      "texto": "Revisá «Aumento diferido» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/plataforma/modulos · Precios"
+    },
+    {
+      "tablero": "M-MS-Pedidos",
+      "tweaks": {
+        "estado": "Pedidos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "Filtrá por organización.",
+      "titulo": "Pedidos · Pedidos",
+      "texto": "Abrí Pedidos con el perfil indicado.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "M-MS-Pedidos",
+      "tweaks": {
+        "estado": "Rechazo con motivo público"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "La organización recibe únicamente el motivo del rechazo.",
+      "titulo": "Pedidos · Rechazo con motivo público",
+      "texto": "Revisá «Rechazar el pedido» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "M-MS-Pedidos",
+      "tweaks": {
+        "estado": "Pedido resuelto en otra sesión"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "Actualizamos la bandeja. No se aplicó una segunda decisión.",
+      "titulo": "Pedidos · Pedido resuelto en otra sesión",
+      "texto": "Revisá «El pedido ya está resuelto» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "M-MS-Suscripciones",
+      "tweaks": {
+        "estado": "Suscripciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "Buscá Grupo Delta.",
+      "titulo": "Suscripciones · Suscripciones",
+      "texto": "Abrí Suscripciones con el perfil indicado.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/plataforma/modulos/suscripciones"
+    },
+    {
+      "tablero": "M-MS-Suscripciones",
+      "tweaks": {
+        "estado": "Contracargo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "La incidencia queda para revisión de Plataforma. La cortesía sigue vigente.",
+      "titulo": "Suscripciones · Contracargo",
+      "texto": "Revisá «Cobro en revisión» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/plataforma/modulos/suscripciones"
+    },
+    {
+      "tablero": "M-MS-Suscripciones",
+      "tweaks": {
+        "estado": "Devolución registrada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "La devolución ya está registrada. No la repitas.",
+      "titulo": "Suscripciones · Devolución registrada",
+      "texto": "Revisá «Pago devuelto» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/plataforma/modulos/suscripciones"
+    },
+    {
+      "tablero": "M-MS-Suscripciones",
+      "tweaks": {
+        "estado": "Eliminación bloqueada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "Revisá los responsables antes de reprogramar el aviso.",
+      "titulo": "Suscripciones · Eliminación bloqueada",
+      "texto": "Revisá «Sin destino autorizado» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/plataforma/modulos/suscripciones"
+    },
+    {
+      "tablero": "M-MS-Organizacion",
+      "tweaks": {
+        "estado": "Módulos y topes"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "Compará orígenes, topes y excepción.",
+      "titulo": "Módulos y topes · Módulos y topes",
+      "texto": "Abrí Módulos y topes con el perfil indicado.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "Plataforma · Organización · Módulos"
+    },
+    {
+      "tablero": "M-MS-Organizacion",
+      "tweaks": {
+        "estado": "Fuentes independientes"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "El fin de la gracia conserva el acceso por cortesía.",
+      "titulo": "Módulos y topes · Fuentes independientes",
+      "texto": "Revisá «Formularios · Grupo Delta» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "Plataforma · Organización · Módulos"
+    },
+    {
+      "tablero": "M-MS-Organizacion",
+      "tweaks": {
+        "estado": "Excepción vencida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "La excepción terminó el 15/12/2026. Vuelve a regir el plan.",
+      "titulo": "Módulos y topes · Excepción vencida",
+      "texto": "Revisá «Respuestas por día» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "Plataforma · Organización · Módulos"
+    },
+    {
+      "tablero": "M-MS-Configuracion",
+      "tweaks": {
+        "estado": "Sin cambios"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "Revisá plazos y credenciales enmascaradas.",
+      "titulo": "Configuración de cobros · Sin cambios",
+      "texto": "Abrí Configuración de cobros con el perfil indicado.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "Plataforma · Configuración · Cobros"
+    },
+    {
+      "tablero": "M-MS-Configuracion",
+      "tweaks": {
+        "estado": "Rotación con pendientes"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "Esperá a que se confirmen antes de quitar la conexión.",
+      "titulo": "Configuración de cobros · Rotación con pendientes",
+      "texto": "Revisá «Hay cobros por confirmar» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "Plataforma · Configuración · Cobros"
+    },
+    {
+      "tablero": "M-MS-Configuracion",
+      "tweaks": {
+        "estado": "Facturación pendiente"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "Para habilitar cobros reales, Plataforma debe poder emitir una factura por cada cobro.",
+      "titulo": "Configuración de cobros · Facturación pendiente",
+      "texto": "Revisá «Modo real todavía no disponible» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "Plataforma · Configuración · Cobros"
+    },
+    {
+      "tablero": "M-MS-Mensajes",
+      "tweaks": {
+        "estado": "Precio nuevo"
+      },
+      "actor": "Lucía Fernández · destinataria",
+      "resultado": "Compará fecha e importe del comunicado.",
+      "titulo": "Avisos de módulos · Precio nuevo",
+      "texto": "Abrí Avisos de módulos con el perfil indicado.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "Avisos operativos · Vista previa"
+    },
+    {
+      "tablero": "M-MS-Mensajes",
+      "tweaks": {
+        "estado": "Precio diferido"
+      },
+      "actor": "Lucía Fernández · destinataria",
+      "resultado": "Te vamos a avisar con 30 días de anticipación cuándo empieza a regir el nuevo importe.",
+      "titulo": "Avisos de módulos · Precio diferido",
+      "texto": "Revisá «Tu próxima cuota mantiene el precio» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "Avisos operativos · Vista previa"
+    },
+    {
+      "tablero": "M-MS-Mensajes",
+      "tweaks": {
+        "estado": "Vigencia por cortesía"
+      },
+      "actor": "Lucía Fernández · destinataria",
+      "resultado": "La cortesía sigue activa. Tus datos se conservan.",
+      "titulo": "Avisos de módulos · Vigencia por cortesía",
+      "texto": "Revisá «Seguís teniendo acceso a Formularios» y comprobá qué queda disponible.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "Avisos operativos · Vista previa"
+    },
+    {
+      "tablero": "M-MS-Mensajes",
+      "tweaks": {
+        "estado": "Pedido de un módulo: aprobado"
+      },
+      "actor": "Lucía Fernández · destinataria",
+      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "titulo": "Avisos de módulos · Pedido de un módulo: aprobado",
+      "texto": "Verificá la plantilla sin enviar mensajes.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "Avisos operativos · Vista previa"
+    },
+    {
+      "tablero": "M-MS-Mensajes",
+      "tweaks": {
+        "estado": "Pedido de un módulo: aprobado · WhatsApp"
+      },
+      "actor": "Lucía Fernández · destinataria",
+      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "titulo": "Avisos de módulos · Pedido de un módulo: aprobado · WhatsApp",
+      "texto": "Verificá la plantilla sin enviar mensajes.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "Avisos operativos · Vista previa"
+    },
+    {
+      "tablero": "M-MS-Mensajes",
+      "tweaks": {
+        "estado": "Pedido de un módulo: rechazado"
+      },
+      "actor": "Lucía Fernández · destinataria",
+      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "titulo": "Avisos de módulos · Pedido de un módulo: rechazado",
+      "texto": "Verificá la plantilla sin enviar mensajes.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "Avisos operativos · Vista previa"
+    },
+    {
+      "tablero": "M-MS-Mensajes",
+      "tweaks": {
+        "estado": "Pedido de un módulo: rechazado · WhatsApp"
+      },
+      "actor": "Lucía Fernández · destinataria",
+      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "titulo": "Avisos de módulos · Pedido de un módulo: rechazado · WhatsApp",
+      "texto": "Verificá la plantilla sin enviar mensajes.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "Avisos operativos · Vista previa"
+    },
+    {
+      "tablero": "M-MS-Mensajes",
+      "tweaks": {
+        "estado": "La prueba terminó"
+      },
+      "actor": "Lucía Fernández · destinataria",
+      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "titulo": "Avisos de módulos · La prueba terminó",
+      "texto": "Verificá la plantilla sin enviar mensajes.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "Avisos operativos · Vista previa"
+    },
+    {
+      "tablero": "M-MS-Mensajes",
+      "tweaks": {
+        "estado": "La prueba terminó · WhatsApp"
+      },
+      "actor": "Lucía Fernández · destinataria",
+      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "titulo": "Avisos de módulos · La prueba terminó · WhatsApp",
+      "texto": "Verificá la plantilla sin enviar mensajes.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "Avisos operativos · Vista previa"
+    },
+    {
+      "tablero": "M-MS-Mensajes",
+      "tweaks": {
+        "estado": "Cobro rechazado"
+      },
+      "actor": "Lucía Fernández · destinataria",
+      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "titulo": "Avisos de módulos · Cobro rechazado",
+      "texto": "Verificá la plantilla sin enviar mensajes.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "Avisos operativos · Vista previa"
+    },
+    {
+      "tablero": "M-MS-Mensajes",
+      "tweaks": {
+        "estado": "Cobro rechazado · WhatsApp"
+      },
+      "actor": "Lucía Fernández · destinataria",
+      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "titulo": "Avisos de módulos · Cobro rechazado · WhatsApp",
+      "texto": "Verificá la plantilla sin enviar mensajes.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "Avisos operativos · Vista previa"
+    },
+    {
+      "tablero": "M-MS-Mensajes",
+      "tweaks": {
+        "estado": "Módulo suspendido"
+      },
+      "actor": "Lucía Fernández · destinataria",
+      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "titulo": "Avisos de módulos · Módulo suspendido",
+      "texto": "Verificá la plantilla sin enviar mensajes.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "Avisos operativos · Vista previa"
+    },
+    {
+      "tablero": "M-MS-Mensajes",
+      "tweaks": {
+        "estado": "Módulo suspendido · WhatsApp"
+      },
+      "actor": "Lucía Fernández · destinataria",
+      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "titulo": "Avisos de módulos · Módulo suspendido · WhatsApp",
+      "texto": "Verificá la plantilla sin enviar mensajes.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "Avisos operativos · Vista previa"
+    },
+    {
+      "tablero": "M-MS-Mensajes",
+      "tweaks": {
+        "estado": "Datos por borrar"
+      },
+      "actor": "Lucía Fernández · destinataria",
+      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "titulo": "Avisos de módulos · Datos por borrar",
+      "texto": "Verificá la plantilla sin enviar mensajes.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "Avisos operativos · Vista previa"
+    },
+    {
+      "tablero": "M-MS-Mensajes",
+      "tweaks": {
+        "estado": "Datos por borrar · WhatsApp"
+      },
+      "actor": "Lucía Fernández · destinataria",
+      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "titulo": "Avisos de módulos · Datos por borrar · WhatsApp",
+      "texto": "Verificá la plantilla sin enviar mensajes.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "Avisos operativos · Vista previa"
+    },
+    {
+      "tablero": "M-MS-Mensajes",
+      "tweaks": {
+        "estado": "Precio nuevo · WhatsApp"
+      },
+      "actor": "Lucía Fernández · destinataria",
+      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "titulo": "Avisos de módulos · Precio nuevo · WhatsApp",
+      "texto": "Verificá la plantilla sin enviar mensajes.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "Avisos operativos · Vista previa"
+    },
+    {
+      "tablero": "M-MS-Mensajes",
+      "tweaks": {
+        "estado": "Baja de una suscripción"
+      },
+      "actor": "Lucía Fernández · destinataria",
+      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "titulo": "Avisos de módulos · Baja de una suscripción",
+      "texto": "Verificá la plantilla sin enviar mensajes.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "Avisos operativos · Vista previa"
+    },
+    {
+      "tablero": "M-MS-Mensajes",
+      "tweaks": {
+        "estado": "Exportación lista"
+      },
+      "actor": "Lucía Fernández · destinataria",
+      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "titulo": "Avisos de módulos · Exportación lista",
+      "texto": "Verificá la plantilla sin enviar mensajes.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "Avisos operativos · Vista previa"
+    }
+  ]
+}
