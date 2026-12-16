@@ -1,0 +1,570 @@
+{
+  "v": 3,
+  "title": "Soporte · Propuesta",
+  "launch": {
+    "view": "canvas",
+    "page": "s1"
+  },
+  "pages": [
+    {
+      "id": "s1",
+      "name": "S1 · Pedir ayuda"
+    },
+    {
+      "id": "s2",
+      "name": "S2 · Seguir el pedido"
+    },
+    {
+      "id": "s3",
+      "name": "S3 · Video y conservación"
+    },
+    {
+      "id": "s4",
+      "name": "S4 · Sumarse"
+    },
+    {
+      "id": "s5",
+      "name": "S5 · Clasificación"
+    },
+    {
+      "id": "s6",
+      "name": "S6 · Resolver"
+    },
+    {
+      "id": "s7",
+      "name": "S7 · WhatsApp"
+    }
+  ],
+  "boards": {
+    "SO-Pedidos.dc.html": {
+      "page": "s1",
+      "x": 60,
+      "y": 165,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Soporte · Escritorio"
+    },
+    "SO-Nuevo.dc.html": {
+      "page": "s1",
+      "x": 60,
+      "y": 1205,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Nuevo pedido · Escritorio"
+    },
+    "SO-Inicio.dc.html": {
+      "page": "s1",
+      "x": 60,
+      "y": 2245,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Inicio · Escritorio"
+    },
+    "M-SO-Pedidos.dc.html": {
+      "page": "s1",
+      "x": 1580,
+      "y": 165,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Soporte · Teléfono"
+    },
+    "M-SO-Nuevo.dc.html": {
+      "page": "s1",
+      "x": 1580,
+      "y": 1205,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Nuevo pedido · Teléfono"
+    },
+    "M-SO-Inicio.dc.html": {
+      "page": "s1",
+      "x": 1580,
+      "y": 2245,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Inicio · Teléfono"
+    },
+    "SO-Detalle.dc.html": {
+      "page": "s2",
+      "x": 60,
+      "y": 165,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Pedido · Escritorio"
+    },
+    "SO-Avisos.dc.html": {
+      "page": "s2",
+      "x": 60,
+      "y": 1205,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Avisos · Escritorio"
+    },
+    "SO-Preferencias.dc.html": {
+      "page": "s2",
+      "x": 60,
+      "y": 2245,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Preferencias de avisos · Escritorio"
+    },
+    "M-SO-Detalle.dc.html": {
+      "page": "s2",
+      "x": 1580,
+      "y": 165,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Pedido · Teléfono"
+    },
+    "M-SO-Avisos.dc.html": {
+      "page": "s2",
+      "x": 1580,
+      "y": 1205,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Avisos · Teléfono"
+    },
+    "M-SO-Preferencias.dc.html": {
+      "page": "s2",
+      "x": 1580,
+      "y": 2245,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Preferencias de avisos · Teléfono"
+    },
+    "SO-Grabacion.dc.html": {
+      "page": "s3",
+      "x": 60,
+      "y": 165,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Grabación de pantalla · Escritorio"
+    },
+    "SO-Video.dc.html": {
+      "page": "s3",
+      "x": 60,
+      "y": 1205,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Video del pedido · Escritorio"
+    },
+    "SO-Limites.dc.html": {
+      "page": "s3",
+      "x": 60,
+      "y": 2245,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Configuración de Soporte · Escritorio"
+    },
+    "SO-Borrar.dc.html": {
+      "page": "s3",
+      "x": 60,
+      "y": 3285,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Eliminar pedido · Escritorio"
+    },
+    "M-SO-Grabacion.dc.html": {
+      "page": "s3",
+      "x": 1580,
+      "y": 165,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Grabación de pantalla · Teléfono"
+    },
+    "M-SO-Video.dc.html": {
+      "page": "s3",
+      "x": 1580,
+      "y": 1205,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Video del pedido · Teléfono"
+    },
+    "M-SO-Limites.dc.html": {
+      "page": "s3",
+      "x": 1580,
+      "y": 2245,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Configuración de Soporte · Teléfono"
+    },
+    "M-SO-Borrar.dc.html": {
+      "page": "s3",
+      "x": 1580,
+      "y": 3285,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Eliminar pedido · Teléfono"
+    },
+    "SO-Similares.dc.html": {
+      "page": "s4",
+      "x": 60,
+      "y": 165,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Pedidos parecidos · Escritorio"
+    },
+    "SO-Adhesion.dc.html": {
+      "page": "s4",
+      "x": 60,
+      "y": 1205,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Sumarse a un pedido · Escritorio"
+    },
+    "M-SO-Similares.dc.html": {
+      "page": "s4",
+      "x": 1580,
+      "y": 165,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Pedidos parecidos · Teléfono"
+    },
+    "M-SO-Adhesion.dc.html": {
+      "page": "s4",
+      "x": 1580,
+      "y": 1205,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Sumarse a un pedido · Teléfono"
+    },
+    "SO-Clasificacion.dc.html": {
+      "page": "s5",
+      "x": 60,
+      "y": 165,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Clasificación del pedido · Escritorio"
+    },
+    "M-SO-Clasificacion.dc.html": {
+      "page": "s5",
+      "x": 1580,
+      "y": 165,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Clasificación del pedido · Teléfono"
+    },
+    "SO-Falla.dc.html": {
+      "page": "s6",
+      "x": 60,
+      "y": 165,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Reportar un problema · Escritorio"
+    },
+    "SO-Sistema.dc.html": {
+      "page": "s6",
+      "x": 60,
+      "y": 1205,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Pedidos del sistema · Escritorio"
+    },
+    "SO-Resolucion.dc.html": {
+      "page": "s6",
+      "x": 60,
+      "y": 2245,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Confirmar la solución · Escritorio"
+    },
+    "M-SO-Falla.dc.html": {
+      "page": "s6",
+      "x": 1580,
+      "y": 165,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Reportar un problema · Teléfono"
+    },
+    "M-SO-Sistema.dc.html": {
+      "page": "s6",
+      "x": 1580,
+      "y": 1205,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Pedidos del sistema · Teléfono"
+    },
+    "M-SO-Resolucion.dc.html": {
+      "page": "s6",
+      "x": 1580,
+      "y": 2245,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Confirmar la solución · Teléfono"
+    },
+    "SO-WhatsApp.dc.html": {
+      "page": "s7",
+      "x": 60,
+      "y": 165,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Soporte por WhatsApp · Escritorio"
+    },
+    "SO-Agente.dc.html": {
+      "page": "s7",
+      "x": 60,
+      "y": 1205,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Casos del asistente · Escritorio"
+    },
+    "M-SO-WhatsApp.dc.html": {
+      "page": "s7",
+      "x": 1580,
+      "y": 165,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Soporte por WhatsApp · Teléfono"
+    },
+    "M-SO-Agente.dc.html": {
+      "page": "s7",
+      "x": 1580,
+      "y": 1205,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Casos del asistente · Teléfono"
+    }
+  },
+  "order": [
+    "SO-Pedidos.dc.html",
+    "SO-Nuevo.dc.html",
+    "SO-Inicio.dc.html",
+    "M-SO-Pedidos.dc.html",
+    "M-SO-Nuevo.dc.html",
+    "M-SO-Inicio.dc.html",
+    "SO-Detalle.dc.html",
+    "SO-Avisos.dc.html",
+    "SO-Preferencias.dc.html",
+    "M-SO-Detalle.dc.html",
+    "M-SO-Avisos.dc.html",
+    "M-SO-Preferencias.dc.html",
+    "SO-Grabacion.dc.html",
+    "SO-Video.dc.html",
+    "SO-Limites.dc.html",
+    "SO-Borrar.dc.html",
+    "M-SO-Grabacion.dc.html",
+    "M-SO-Video.dc.html",
+    "M-SO-Limites.dc.html",
+    "M-SO-Borrar.dc.html",
+    "SO-Similares.dc.html",
+    "SO-Adhesion.dc.html",
+    "M-SO-Similares.dc.html",
+    "M-SO-Adhesion.dc.html",
+    "SO-Clasificacion.dc.html",
+    "M-SO-Clasificacion.dc.html",
+    "SO-Falla.dc.html",
+    "SO-Sistema.dc.html",
+    "SO-Resolucion.dc.html",
+    "M-SO-Falla.dc.html",
+    "M-SO-Sistema.dc.html",
+    "M-SO-Resolucion.dc.html",
+    "SO-WhatsApp.dc.html",
+    "SO-Agente.dc.html",
+    "M-SO-WhatsApp.dc.html",
+    "M-SO-Agente.dc.html"
+  ],
+  "notes": {
+    "s1": {
+      "page": "s1",
+      "x": 60,
+      "y": 10,
+      "w": 1780,
+      "color": "blue",
+      "text": "S1 · Pedir ayuda · Propuesta para revisar en cuatro marcas. Usuarios y M-Usuarios, FRM-Editor e Inicio · SO1–5 y SO30-B. Marco Tinta compacto y navegación móvil. Usá Estados para comparar y Probar para interactuar. Datos ficticios, sin envíos ni grabación real."
+    },
+    "s2": {
+      "page": "s2",
+      "x": 60,
+      "y": 10,
+      "w": 1780,
+      "color": "blue",
+      "text": "S2 · Seguir el pedido · Propuesta para revisar en cuatro marcas. Campana-25, NT-Bandeja y NT-Preferencias, SidePanel · SO6–8. Marco Tinta compacto y navegación móvil. Usá Estados para comparar y Probar para interactuar. Datos ficticios, sin envíos ni grabación real."
+    },
+    "s3": {
+      "page": "s3",
+      "x": 60,
+      "y": 10,
+      "w": 1780,
+      "color": "blue",
+      "text": "S3 · Video y conservación · Propuesta para revisar en cuatro marcas. FRM-Editor y configuración de Plataforma · SO30–35. Marco Tinta compacto y navegación móvil. Usá Estados para comparar y Probar para interactuar. Datos ficticios, sin envíos ni grabación real."
+    },
+    "s4": {
+      "page": "s4",
+      "x": 60,
+      "y": 10,
+      "w": 1780,
+      "color": "blue",
+      "text": "S4 · Sumarse · Propuesta para revisar en cuatro marcas. Usuarios y diálogos del sistema · SO40–43. Marco Tinta compacto y navegación móvil. Usá Estados para comparar y Probar para interactuar. Datos ficticios, sin envíos ni grabación real."
+    },
+    "s5": {
+      "page": "s5",
+      "x": 60,
+      "y": 10,
+      "w": 1780,
+      "color": "blue",
+      "text": "S5 · Clasificación · Propuesta para revisar en cuatro marcas. Detalle del alta y DetailGrid · SO50-A. Marco Tinta compacto y navegación móvil. Usá Estados para comparar y Probar para interactuar. Datos ficticios, sin envíos ni grabación real."
+    },
+    "s6": {
+      "page": "s6",
+      "x": 60,
+      "y": 10,
+      "w": 1780,
+      "color": "blue",
+      "text": "S6 · Resolver · Propuesta para revisar en cuatro marcas. Avisos, Formularios y conversación · SO60–64. Marco Tinta compacto y navegación móvil. Usá Estados para comparar y Probar para interactuar. Datos ficticios, sin envíos ni grabación real."
+    },
+    "s7": {
+      "page": "s7",
+      "x": 60,
+      "y": 10,
+      "w": 1780,
+      "color": "blue",
+      "text": "S7 · WhatsApp · Propuesta para revisar en cuatro marcas. WhatsApp, Asistente y Casos · SO70–72. Marco Tinta compacto y navegación móvil. Usá Estados para comparar y Probar para interactuar. Datos ficticios, sin envíos ni grabación real."
+    }
+  },
+  "controles": {
+    "SO-Pedidos": {
+      "spec": "soporte.md · S1",
+      "ruta": "/soporte",
+      "control": "Se conservan la selección y los filtros. «Míos» reúne autoría y seguimiento del período actual.",
+      "limite": "Una nueva membresía empieza vacía. Compará con Reactivación y De todos."
+    },
+    "SO-Nuevo": {
+      "spec": "soporte.md · S1",
+      "ruta": "/soporte/nuevo",
+      "control": "El aviso cambia con la audiencia. La aceptación local puede no tener número.",
+      "limite": "Solo autor y lectura total en la organización. Sin coincidencias ni adhesión."
+    },
+    "SO-Inicio": {
+      "spec": "soporte.md · S1",
+      "ruta": "Inicio · Asistente",
+      "control": "Se abre el alta manual con datos editables. Solo la persona envía.",
+      "limite": "Un botón anterior no permite enviar."
+    },
+    "SO-Detalle": {
+      "spec": "soporte.md · S2",
+      "ruta": "/soporte/{id}",
+      "control": "El detalle diferencia al autor, los seguidores y Soporte. Solo se acusa lo mostrado.",
+      "limite": "Conservar pendientes sin borrar ni repetir. Compará con Eliminación confirmada."
+    },
+    "SO-Avisos": {
+      "spec": "soporte.md · S2",
+      "ruta": "/avisos",
+      "control": "Respuesta y resolución comparten entrega. Una novedad posterior conserva su propia entrada.",
+      "limite": "Antes de autorizar el cambio no se revela el contenido. Cancelar mantiene el acceso."
+    },
+    "SO-Preferencias": {
+      "spec": "soporte.md · S2",
+      "ruta": "/avisos/preferencias",
+      "control": "La bandeja sigue disponible y el número pertenece a Plataforma.",
+      "limite": "Las opciones de una membresía anterior no vuelven."
+    },
+    "SO-Grabacion": {
+      "spec": "soporte.md · S3",
+      "ruta": "Formularios · Grabación",
+      "control": "La barra visible vuelve al borrador con la vista previa. En teléfono se ofrece cámara o galería.",
+      "limite": "Cambiar de acceso descarta el contexto. Cancelar lo conserva."
+    },
+    "SO-Video": {
+      "spec": "soporte.md · S3",
+      "ruta": "/soporte/nuevo · Archivos",
+      "control": "Se puede quitar el único video, reanudar la carga o renovar el permiso.",
+      "limite": "Renovar conserva el avance válido. Ante pérdida de acceso se cierra el visor."
+    },
+    "SO-Limites": {
+      "spec": "soporte.md · S3",
+      "ruta": "Plataforma · Configuración",
+      "control": "El operador revisa captura, video, cuotas, confirmación y retención.",
+      "limite": "Compará la versión más reciente antes de guardar."
+    },
+    "SO-Borrar": {
+      "spec": "soporte.md · S3",
+      "ruta": "/soporte/{id} · Cierre",
+      "control": "El borrado local de un pedido cerrado incluye archivos y no afecta Jira.",
+      "limite": "La operación queda bloqueada mientras se concilia el envío."
+    },
+    "SO-Similares": {
+      "spec": "soporte.md · S4",
+      "ruta": "/soporte/nuevo · Sugerencias",
+      "control": "Solo aparecen abiertos humanos compartidos y recibidos de la organización.",
+      "limite": "Los casos privados no se proponen a terceros."
+    },
+    "SO-Adhesion": {
+      "spec": "soporte.md · S4",
+      "ruta": "/soporte/{id} · Compañero",
+      "control": "El pedido aparece en Míos y admite respuestas sin poder confirmar por el autor.",
+      "limite": "La adhesión no se duplica. Se conserva el borrador."
+    },
+    "SO-Clasificacion": {
+      "spec": "soporte.md · S5",
+      "ruta": "/soporte/nuevo · Orden",
+      "control": "Se identifica quién ordena el pedido cuando corresponde.",
+      "limite": "No se muestran clasificación interna, componentes, prioridad ni motivo."
+    },
+    "SO-Falla": {
+      "spec": "soporte.md · S6",
+      "ruta": "Formularios · Error",
+      "control": "El código se conserva para el proveedor y cancelar vuelve al origen.",
+      "limite": "El borrador previo queda protegido."
+    },
+    "SO-Sistema": {
+      "spec": "soporte.md · S6",
+      "ruta": "/soporte · De todos",
+      "control": "La lectura total solo permite ver referencia, fecha, estado y resumen de su organización.",
+      "limite": "Solo lectura por permiso actual. La autoría anterior no habilita acciones."
+    },
+    "SO-Resolucion": {
+      "spec": "soporte.md · S6",
+      "ruta": "/soporte/{id} · Resolución",
+      "control": "La pregunta es exclusiva del solicitante dentro del plazo de esa resolución.",
+      "limite": "Cada resolución permite volver a confirmar. Compará con Plazo vencido."
+    },
+    "SO-WhatsApp": {
+      "spec": "soporte.md · S7",
+      "ruta": "WhatsApp · Número de Plataforma",
+      "control": "El acuse puede llegar sin clave. El enlace exige acceso actual.",
+      "limite": "No se reutilizan botones anteriores. El operador tiene prioridad."
+    },
+    "SO-Agente": {
+      "spec": "soporte.md · S7",
+      "ruta": "Plataforma · WhatsApp · Asistente",
+      "control": "La entrada requiere elegir Soporte. La atención humana conserva el turno.",
+      "limite": "El resto de los casos y el ingreso continúan disponibles."
+    }
+  }
+}

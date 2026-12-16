@@ -1,0 +1,61 @@
+{
+  "id": "soporte-s04-telefono",
+  "titulo": "Soporte · S4 · Sumarse · Teléfono",
+  "etapa": "S4",
+  "orden": 1309,
+  "resumen": "Usuarios y diálogos del sistema · SO40–43 · Propuesta pendiente de aprobación.",
+  "pasos": [
+    {
+      "tablero": "M-SO-Similares",
+      "tweaks": {
+        "estado": "Coincidencias"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Solo aparecen abiertos humanos compartidos y recibidos de la organización.",
+      "titulo": "Pedidos parecidos · Coincidencias",
+      "texto": "Abrí un pedido parecido y volvé al borrador.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "/soporte/nuevo · Sugerencias",
+      "accion": "Abrí un pedido parecido y volvé al borrador."
+    },
+    {
+      "tablero": "M-SO-Similares",
+      "tweaks": {
+        "estado": "Borrador privado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Los casos privados no se proponen a terceros.",
+      "titulo": "Pedidos parecidos · Borrador privado",
+      "texto": "Compará «Borrador privado» con la vista inicial.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "/soporte/nuevo · Sugerencias",
+      "accion": "Compará «Borrador privado» con la vista inicial."
+    },
+    {
+      "tablero": "M-SO-Adhesion",
+      "tweaks": {
+        "estado": "Compañero"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "El pedido aparece en Míos y admite respuestas sin poder confirmar por el autor.",
+      "titulo": "Sumarse a un pedido · Compañero",
+      "texto": "Elegí «A mí también me pasa» y agregá un comentario opcional.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "/soporte/{id} · Compañero",
+      "accion": "Elegí «A mí también me pasa» y agregá un comentario opcional."
+    },
+    {
+      "tablero": "M-SO-Adhesion",
+      "tweaks": {
+        "estado": "Cierre concurrente"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La adhesión no se duplica. Se conserva el borrador.",
+      "titulo": "Sumarse a un pedido · Cierre concurrente",
+      "texto": "Compará «Cierre concurrente» con la vista inicial.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "/soporte/{id} · Compañero",
+      "accion": "Compará «Cierre concurrente» con la vista inicial."
+    }
+  ]
+}

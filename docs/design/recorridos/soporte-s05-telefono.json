@@ -1,0 +1,35 @@
+{
+  "id": "soporte-s05-telefono",
+  "titulo": "Soporte · S5 · Clasificación · Teléfono",
+  "etapa": "S5",
+  "orden": 1311,
+  "resumen": "Detalle del alta y DetailGrid · SO50-A · Propuesta pendiente de aprobación.",
+  "pasos": [
+    {
+      "tablero": "M-SO-Clasificacion",
+      "tweaks": {
+        "estado": "Con IA"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Se identifica quién ordena el pedido cuando corresponde.",
+      "titulo": "Clasificación del pedido · Con IA",
+      "texto": "Compará el aviso antes de enviar con y sin clasificación automática.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "/soporte/nuevo · Orden",
+      "accion": "Compará el aviso antes de enviar con y sin clasificación automática."
+    },
+    {
+      "tablero": "M-SO-Clasificacion",
+      "tweaks": {
+        "estado": "Sin IA"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "No se muestran clasificación interna, componentes, prioridad ni motivo.",
+      "titulo": "Clasificación del pedido · Sin IA",
+      "texto": "Compará «Sin IA» con la vista inicial.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "/soporte/nuevo · Orden",
+      "accion": "Compará «Sin IA» con la vista inicial."
+    }
+  ]
+}

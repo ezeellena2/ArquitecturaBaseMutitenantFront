@@ -1,0 +1,87 @@
+{
+  "id": "soporte-s06-escritorio",
+  "titulo": "Soporte · S6 · Resolver · Escritorio",
+  "etapa": "S6",
+  "orden": 1312,
+  "resumen": "Avisos, Formularios y conversación · SO60–64 · Propuesta pendiente de aprobación.",
+  "pasos": [
+    {
+      "tablero": "SO-Falla",
+      "tweaks": {
+        "estado": "Aviso con código"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "El código se conserva para el proveedor y cancelar vuelve al origen.",
+      "titulo": "Reportar un problema · Aviso con código",
+      "texto": "Desde el error, prepará el pedido y cancelá.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "Formularios · Error",
+      "accion": "Desde el error, prepará el pedido y cancelá."
+    },
+    {
+      "tablero": "SO-Falla",
+      "tweaks": {
+        "estado": "Borrador existente"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "El borrador previo queda protegido.",
+      "titulo": "Reportar un problema · Borrador existente",
+      "texto": "Compará «Borrador existente» con la vista inicial.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "Formularios · Error",
+      "accion": "Compará «Borrador existente» con la vista inicial."
+    },
+    {
+      "tablero": "SO-Sistema",
+      "tweaks": {
+        "estado": "Resumen seguro"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La lectura total solo permite ver referencia, fecha, estado y resumen de su organización.",
+      "titulo": "Pedidos del sistema · Resumen seguro",
+      "texto": "Inspeccioná la falla desde De todos.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "/soporte · De todos",
+      "accion": "Inspeccioná la falla desde De todos."
+    },
+    {
+      "tablero": "SO-Sistema",
+      "tweaks": {
+        "estado": "Historial privado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Solo lectura por permiso actual. La autoría anterior no habilita acciones.",
+      "titulo": "Pedidos del sistema · Historial privado",
+      "texto": "Compará «Historial privado» con la vista inicial.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "/soporte · De todos",
+      "accion": "Compará «Historial privado» con la vista inicial."
+    },
+    {
+      "tablero": "SO-Resolucion",
+      "tweaks": {
+        "estado": "Pregunta"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La pregunta es exclusiva del solicitante dentro del plazo de esa resolución.",
+      "titulo": "Confirmar la solución · Pregunta",
+      "texto": "Elegí «Sigue pasando» y describí el problema antes de reabrir.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "/soporte/{id} · Resolución",
+      "accion": "Elegí «Sigue pasando» y describí el problema antes de reabrir."
+    },
+    {
+      "tablero": "SO-Resolucion",
+      "tweaks": {
+        "estado": "Nueva resolución"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Cada resolución permite volver a confirmar. Compará con Plazo vencido.",
+      "titulo": "Confirmar la solución · Nueva resolución",
+      "texto": "Compará «Nueva resolución» con la vista inicial.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "/soporte/{id} · Resolución",
+      "accion": "Compará «Nueva resolución» con la vista inicial."
+    }
+  ]
+}

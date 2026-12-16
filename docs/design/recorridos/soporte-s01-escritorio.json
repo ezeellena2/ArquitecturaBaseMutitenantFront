@@ -1,0 +1,87 @@
+{
+  "id": "soporte-s01-escritorio",
+  "titulo": "Soporte · S1 · Pedir ayuda · Escritorio",
+  "etapa": "S1",
+  "orden": 1302,
+  "resumen": "Usuarios y M-Usuarios, FRM-Editor e Inicio · SO1–5 y SO30-B · Propuesta pendiente de aprobación.",
+  "pasos": [
+    {
+      "tablero": "SO-Pedidos",
+      "tweaks": {
+        "estado": "Míos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Se conservan la selección y los filtros. «Míos» reúne autoría y seguimiento del período actual.",
+      "titulo": "Soporte · Míos",
+      "texto": "Buscá «saldo», abrí el pedido y volvé a la lista.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "/soporte",
+      "accion": "Buscá «saldo», abrí el pedido y volvé a la lista."
+    },
+    {
+      "tablero": "SO-Pedidos",
+      "tweaks": {
+        "estado": "Reingreso"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Una nueva membresía empieza vacía. Compará con Reactivación y De todos.",
+      "titulo": "Soporte · Reingreso",
+      "texto": "Compará «Reingreso» con la vista inicial.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "/soporte",
+      "accion": "Compará «Reingreso» con la vista inicial."
+    },
+    {
+      "tablero": "SO-Nuevo",
+      "tweaks": {
+        "estado": "Compartido"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "El aviso cambia con la audiencia. La aceptación local puede no tener número.",
+      "titulo": "Nuevo pedido · Compartido",
+      "texto": "Alterná Privado y revisá los datos que recibe el proveedor antes de enviar.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "/soporte/nuevo",
+      "accion": "Alterná Privado y revisá los datos que recibe el proveedor antes de enviar."
+    },
+    {
+      "tablero": "SO-Nuevo",
+      "tweaks": {
+        "estado": "Privado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Solo autor y lectura total en la organización. Sin coincidencias ni adhesión.",
+      "titulo": "Nuevo pedido · Privado",
+      "texto": "Compará «Privado» con la vista inicial.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "/soporte/nuevo",
+      "accion": "Compará «Privado» con la vista inicial."
+    },
+    {
+      "tablero": "SO-Inicio",
+      "tweaks": {
+        "estado": "Propuesta"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Se abre el alta manual con datos editables. Solo la persona envía.",
+      "titulo": "Inicio · Propuesta",
+      "texto": "Revisá el borrador del asistente.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "Inicio · Asistente",
+      "accion": "Revisá el borrador del asistente."
+    },
+    {
+      "tablero": "SO-Inicio",
+      "tweaks": {
+        "estado": "Propuesta vencida"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Un botón anterior no permite enviar.",
+      "titulo": "Inicio · Propuesta vencida",
+      "texto": "Compará «Propuesta vencida» con la vista inicial.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "Inicio · Asistente",
+      "accion": "Compará «Propuesta vencida» con la vista inicial."
+    }
+  ]
+}

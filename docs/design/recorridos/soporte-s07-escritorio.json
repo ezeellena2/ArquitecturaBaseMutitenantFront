@@ -1,0 +1,61 @@
+{
+  "id": "soporte-s07-escritorio",
+  "titulo": "Soporte · S7 · WhatsApp · Escritorio",
+  "etapa": "S7",
+  "orden": 1314,
+  "resumen": "WhatsApp, Asistente y Casos · SO70–72 · Propuesta pendiente de aprobación.",
+  "pasos": [
+    {
+      "tablero": "SO-WhatsApp",
+      "tweaks": {
+        "estado": "Elegir organización"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "El acuse puede llegar sin clave. El enlace exige acceso actual.",
+      "titulo": "Soporte por WhatsApp · Elegir organización",
+      "texto": "Entrá a Soporte, elegí organización y privacidad y revisá antes de confirmar.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "WhatsApp · Número de Plataforma",
+      "accion": "Entrá a Soporte, elegí organización y privacidad y revisá antes de confirmar."
+    },
+    {
+      "tablero": "SO-WhatsApp",
+      "tweaks": {
+        "estado": "Propuesta vencida"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "No se reutilizan botones anteriores. El operador tiene prioridad.",
+      "titulo": "Soporte por WhatsApp · Propuesta vencida",
+      "texto": "Compará «Propuesta vencida» con la vista inicial.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "WhatsApp · Número de Plataforma",
+      "accion": "Compará «Propuesta vencida» con la vista inicial."
+    },
+    {
+      "tablero": "SO-Agente",
+      "tweaks": {
+        "estado": "Caso fijo"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "resultado": "La entrada requiere elegir Soporte. La atención humana conserva el turno.",
+      "titulo": "Casos del asistente · Caso fijo",
+      "texto": "Inspeccioná el caso fijo y la acción de un caso propio.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "Plataforma · WhatsApp · Asistente",
+      "accion": "Inspeccioná el caso fijo y la acción de un caso propio."
+    },
+    {
+      "tablero": "SO-Agente",
+      "tweaks": {
+        "estado": "Sin Soporte"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "resultado": "El resto de los casos y el ingreso continúan disponibles.",
+      "titulo": "Casos del asistente · Sin Soporte",
+      "texto": "Compará «Sin Soporte» con la vista inicial.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "Plataforma · WhatsApp · Asistente",
+      "accion": "Compará «Sin Soporte» con la vista inicial."
+    }
+  ]
+}

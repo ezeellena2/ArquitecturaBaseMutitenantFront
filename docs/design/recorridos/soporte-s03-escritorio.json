@@ -1,0 +1,113 @@
+{
+  "id": "soporte-s03-escritorio",
+  "titulo": "Soporte · S3 · Video y conservación · Escritorio",
+  "etapa": "S3",
+  "orden": 1306,
+  "resumen": "FRM-Editor y configuración de Plataforma · SO30–35 · Propuesta pendiente de aprobación.",
+  "pasos": [
+    {
+      "tablero": "SO-Grabacion",
+      "tweaks": {
+        "estado": "Grabando"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La barra visible vuelve al borrador con la vista previa. En teléfono se ofrece cámara o galería.",
+      "titulo": "Grabación de pantalla · Grabando",
+      "texto": "Detené la grabación desde otra pantalla.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "Formularios · Grabación",
+      "accion": "Detené la grabación desde otra pantalla."
+    },
+    {
+      "tablero": "SO-Grabacion",
+      "tweaks": {
+        "estado": "Cambio de organización"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Cambiar de acceso descarta el contexto. Cancelar lo conserva.",
+      "titulo": "Grabación de pantalla · Cambio de organización",
+      "texto": "Compará «Cambio de organización» con la vista inicial.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "Formularios · Grabación",
+      "accion": "Compará «Cambio de organización» con la vista inicial."
+    },
+    {
+      "tablero": "SO-Video",
+      "tweaks": {
+        "estado": "Vista previa"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Se puede quitar el único video, reanudar la carga o renovar el permiso.",
+      "titulo": "Video del pedido · Vista previa",
+      "texto": "Abrí la vista previa. Probá una carga interrumpida.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "/soporte/nuevo · Archivos",
+      "accion": "Abrí la vista previa. Probá una carga interrumpida."
+    },
+    {
+      "tablero": "SO-Video",
+      "tweaks": {
+        "estado": "Permiso vencido"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Renovar conserva el avance válido. Ante pérdida de acceso se cierra el visor.",
+      "titulo": "Video del pedido · Permiso vencido",
+      "texto": "Compará «Permiso vencido» con la vista inicial.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "/soporte/nuevo · Archivos",
+      "accion": "Compará «Permiso vencido» con la vista inicial."
+    },
+    {
+      "tablero": "SO-Limites",
+      "tweaks": {
+        "estado": "Topes"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "resultado": "El operador revisa captura, video, cuotas, confirmación y retención.",
+      "titulo": "Configuración de Soporte · Topes",
+      "texto": "Ajustá los límites de video y los días de confirmación.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "Plataforma · Configuración",
+      "accion": "Ajustá los límites de video y los días de confirmación."
+    },
+    {
+      "tablero": "SO-Limites",
+      "tweaks": {
+        "estado": "Conflicto"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "resultado": "Compará la versión más reciente antes de guardar.",
+      "titulo": "Configuración de Soporte · Conflicto",
+      "texto": "Compará «Conflicto» con la vista inicial.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "Plataforma · Configuración",
+      "accion": "Compará «Conflicto» con la vista inicial."
+    },
+    {
+      "tablero": "SO-Borrar",
+      "tweaks": {
+        "estado": "Confirmación"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "El borrado local de un pedido cerrado incluye archivos y no afecta Jira.",
+      "titulo": "Eliminar pedido · Confirmación",
+      "texto": "Revisá el alcance del borrado y cancelá.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "/soporte/{id} · Cierre",
+      "accion": "Revisá el alcance del borrado y cancelá."
+    },
+    {
+      "tablero": "SO-Borrar",
+      "tweaks": {
+        "estado": "Envío pendiente"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La operación queda bloqueada mientras se concilia el envío.",
+      "titulo": "Eliminar pedido · Envío pendiente",
+      "texto": "Compará «Envío pendiente» con la vista inicial.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "/soporte/{id} · Cierre",
+      "accion": "Compará «Envío pendiente» con la vista inicial."
+    }
+  ]
+}

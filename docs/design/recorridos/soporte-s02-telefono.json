@@ -1,0 +1,87 @@
+{
+  "id": "soporte-s02-telefono",
+  "titulo": "Soporte · S2 · Seguir el pedido · Teléfono",
+  "etapa": "S2",
+  "orden": 1305,
+  "resumen": "Campana-25, NT-Bandeja y NT-Preferencias, SidePanel · SO6–8 · Propuesta pendiente de aprobación.",
+  "pasos": [
+    {
+      "tablero": "M-SO-Detalle",
+      "tweaks": {
+        "estado": "Conversación"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "El detalle diferencia al autor, los seguidores y Soporte. Solo se acusa lo mostrado.",
+      "titulo": "Pedido · Conversación",
+      "texto": "Leé el hilo y respondé. Cerrá para volver al listado.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "/soporte/{id}",
+      "accion": "Leé el hilo y respondé. Cerrá para volver al listado."
+    },
+    {
+      "tablero": "M-SO-Detalle",
+      "tweaks": {
+        "estado": "Acceso sin verificar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Conservar pendientes sin borrar ni repetir. Compará con Eliminación confirmada.",
+      "titulo": "Pedido · Acceso sin verificar",
+      "texto": "Compará «Acceso sin verificar» con la vista inicial.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "/soporte/{id}",
+      "accion": "Compará «Acceso sin verificar» con la vista inicial."
+    },
+    {
+      "tablero": "M-SO-Avisos",
+      "tweaks": {
+        "estado": "Episodio agrupado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Respuesta y resolución comparten entrega. Una novedad posterior conserva su propia entrada.",
+      "titulo": "Avisos · Episodio agrupado",
+      "texto": "Abrí el episodio desde la campana y volvé a Avisos.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "/avisos",
+      "accion": "Abrí el episodio desde la campana y volvé a Avisos."
+    },
+    {
+      "tablero": "M-SO-Avisos",
+      "tweaks": {
+        "estado": "Otra organización"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Antes de autorizar el cambio no se revela el contenido. Cancelar mantiene el acceso.",
+      "titulo": "Avisos · Otra organización",
+      "texto": "Compará «Otra organización» con la vista inicial.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "/avisos",
+      "accion": "Compará «Otra organización» con la vista inicial."
+    },
+    {
+      "tablero": "M-SO-Preferencias",
+      "tweaks": {
+        "estado": "Canal activo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La bandeja sigue disponible y el número pertenece a Plataforma.",
+      "titulo": "Preferencias de avisos · Canal activo",
+      "texto": "Elegí qué recibir por WhatsApp en Grupo Delta.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "/avisos/preferencias",
+      "accion": "Elegí qué recibir por WhatsApp en Grupo Delta."
+    },
+    {
+      "tablero": "M-SO-Preferencias",
+      "tweaks": {
+        "estado": "Reingreso"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Las opciones de una membresía anterior no vuelven.",
+      "titulo": "Preferencias de avisos · Reingreso",
+      "texto": "Compará «Reingreso» con la vista inicial.",
+      "avanzar": "Continuá con la siguiente escena.",
+      "ruta": "/avisos/preferencias",
+      "accion": "Compará «Reingreso» con la vista inicial."
+    }
+  ]
+}
