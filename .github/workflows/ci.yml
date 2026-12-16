@@ -23,6 +23,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           path: ArquitecturaBaseMutitenantFront
+          fetch-depth: 2
           persist-credentials: false
 
       # Un cambio que toca los dos repos lleva la misma rama en cada uno: si el back la tiene, se prueba contra ella.
@@ -54,6 +55,12 @@ jobs:
 
       - name: Instalar dependencias
         run: npm ci
+
+      - name: Revisar reglas del cambio del front
+        run: node scripts/reglas/cambio.mjs --ultimo
+
+      - name: Probar el arnés del cambio
+        run: node --test scripts/reglas/cambio.test.mjs
 
       - name: Verificar contratos generados
         run: npm run contracts:check

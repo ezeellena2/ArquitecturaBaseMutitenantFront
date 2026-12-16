@@ -1,0 +1,124 @@
+import { execFileSync } from "node:child_process";
+import { appendFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+import { revisarFuente } from "./fuente.mjs";
+import { detector } from "./copias.mjs";
+
+const idioma = /^(src\/(?:modules\/[^/]+\/)?locales\/)(es|en)(\/[^/]+\.json)$/;
+const git = (cwd, args) => execFileSync("git", ["-c","core.quotepath=false",...args],
+  { cwd, encoding:"utf8", maxBuffer:128*1024*1024, windowsHide:true });
+
+function archivosDelCambio(raiz, revision) {
+  const diff = git(raiz, ["diff","--no-color","--no-textconv","--no-ext-diff","--no-renames",
+    "--src-prefix=a/","--dst-prefix=b/","-U9999999", ...(revision ? [revision+"^",revision] : ["--cached"]),
+    "--","src/*.ts","src/*.tsx","src/locales/*.json","src/modules/*/locales/*.json",":(exclude)src/shared/api/generated/**"]);
+  const archivos = [];
+  for (const parche of diff.split(/^diff --git /m)) {
+    const indice = parche.indexOf("\n@@ ");
+    if (indice < 0) continue;
+    const cabecera = parche.slice(0,indice);
+    const alta = /^\+\+\+ b\/([^\t\r\n]+)/m.exec(cabecera)?.[1];
+    const ruta = alta ?? /^--- a\/([^\t\r\n]+)/m.exec(cabecera)?.[1];
+    if (!ruta || (!alta && !idioma.test(ruta))) continue;
+    archivos.push({ruta,diff:parche});
+  }
+  return archivos;
+}
+
+// Tanto el hook como el coordinador entregan un diff con todo el contexto del archivo.
+// El coordinador también pasa archivos nuevos que todavía no tienen parche.
+function versiones(a) {
+  if (!a.diff) return a;
+  const indice = a.diff.indexOf("\n@@ ");
+  const cabecera = a.diff.slice(0,indice);
+  const antes = [], despues = [], lineas = new Set();
+  let retiro;
+  for (const l of a.diff.slice(indice).split(/\r?\n/).slice(2)) {
+    if (l[0] === "-" || l[0] === " ") antes.push(l.slice(1));
+    if (l[0] === "+" || l[0] === " ") despues.push(l.slice(1));
+    if (l[0] === "+") lineas.add(despues.length);
+    if (l[0] === "-") retiro ??= despues.length+1;
+  }
+  return {ruta:a.ruta, antes:antes.join("\n"), texto:/^\+\+\+ \/dev\/null/m.test(cabecera) ? null : despues.join("\n"),
+    lineas, retiro, nuevo:/^--- \/dev\/null/m.test(cabecera)};
+}
+
+function claves(texto) {
+  const mapa = new Map();
+  function visitar(obj, prefijo) {
+    if (typeof obj === "string" && prefijo) mapa.set(prefijo,obj);
+    else if (obj && typeof obj === "object" && !Array.isArray(obj))
+      for (const [k,v] of Object.entries(obj)) visitar(v,prefijo ? prefijo+"."+k : k);
+    else throw new Error("Valor de traducción inválido");
+  }
+  if (texto != null) visitar(JSON.parse(texto), "");
+  return mapa;
+}
+
+function idiomas(raiz, cambios, revision, salida) {
+  const vistos = new Set();
+  for (const [ruta, actual] of cambios) {
+    const m = idioma.exec(ruta);
+    if (!m || vistos.has(ruta)) continue;
+    const pareja = m[1]+(m[2]==="es" ? "en" : "es")+m[3];
+    vistos.add(pareja);
+    const otro = cambios.get(pareja);
+    let previo, a, b, previoOtro;
+    const error = (archivo,real) => salida.push({ruta:archivo.ruta, linea:archivo.lineas?.values().next().value ?? archivo.retiro ?? 1,
+      tema:"textos-y-traducciones", aviso:false, real});
+    try { a = claves(actual.texto); }
+    catch { error(actual,"Usá un JSON de traducciones con valores de texto."); continue; }
+    try { previo = claves(actual.antes || null); } catch { previo = new Map(); }
+    if (otro) {
+      try { b = claves(otro.texto); }
+      catch { error(otro,"Usá un JSON de traducciones con valores de texto."); continue; }
+      try { previoOtro = claves(otro.antes || null); } catch { previoOtro = new Map(); }
+    } else {
+      const lista = revision ? ["ls-tree","--name-only",revision] : ["ls-files"];
+      const existe = git(raiz,["--literal-pathspecs",...lista,"--",pareja]).trim();
+      const texto = existe ? git(raiz,["show",revision+":"+pareja]) : null;
+      try { b = claves(texto); }
+      catch { error(actual,"Revisá el JSON de "+pareja+"."); continue; }
+      previoOtro = b;
+    }
+    for (const k of new Set([...previo.keys(),...previoOtro.keys(),...a.keys(),...b.keys()])) {
+      const cambia = previo.get(k) !== a.get(k);
+      if (a.has(k) === b.has(k) || (!cambia && previoOtro.get(k) === b.get(k))) continue;
+      error(cambia ? actual : otro, "Sincronizá la clave "+JSON.stringify(k)+" con "+(cambia ? pareja : ruta)+".");
+    }
+  }
+}
+
+export function revisarCambio(raiz, archivos, revision = "HEAD") {
+  const salida = [], copias = detector();
+  const traducciones = new Map();
+  for (const archivo of archivos) {
+    const a = versiones(archivo);
+    if (idioma.test(a.ruta)) {
+      traducciones.set(a.ruta,a);
+      continue;
+    }
+    if (a.texto == null || !/^src\/.*\.tsx?$/.test(a.ruta) || a.ruta.startsWith("src/shared/api/generated/")) continue;
+    revisarFuente(a, salida, copias);
+  }
+  idiomas(raiz,traducciones,revision,salida);
+  return salida;
+}
+
+export function controlar(raiz, revision = "") {
+  return revisarCambio(raiz,archivosDelCambio(raiz,revision),revision);
+}
+
+export const describir = h => (h.aviso ? "Aviso" : "Error")+" · "+h.ruta+":"+h.linea+" · "+h.tema+" · "+h.real+" (docs/rules/"+h.tema+".md)";
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  const ultimo = process.argv[2] === "--ultimo";
+  const salida = controlar(process.cwd(),ultimo ? "HEAD" : "");
+  const mensajes = salida.map(describir);
+  for (const mensaje of mensajes) console.error(mensaje);
+  if (ultimo && process.env.GITHUB_STEP_SUMMARY) {
+    const resumen = mensajes.length ? mensajes.map(m=>"    "+m).join("\n") : "Sin hallazgos en el cambio.";
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY,"### Reglas del cambio del front\n\n"+resumen+"\n");
+  }
+  if (salida.some(h=>!h.aviso)) process.exitCode = 1;
+}

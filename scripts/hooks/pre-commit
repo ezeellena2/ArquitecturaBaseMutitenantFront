@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if git diff --cached --quiet -- 'src/*.ts' 'src/*.tsx' 'src/locales/*.json' 'src/modules/*/locales/*.json' ':(exclude)src/shared/api/generated/**'; then
+  exit 0
+fi
+node scripts/reglas/cambio.mjs

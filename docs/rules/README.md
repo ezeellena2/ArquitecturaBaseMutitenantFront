@@ -2,6 +2,8 @@
 
 Mismo formato que las del back: **Regla · Cómo se hace · Prohibido · Copiá de · Lo verifica · Detalle**. Un "Copiá de" marcado `(E#)` nombra un archivo que nace en esa etapa del plan.
 
+El [arnés del cambio](../architecture/arnes.md#reglas-del-cambio) avisa antes del commit y en CI. La [guía con ejemplos](../../../ArquitecturaBaseMutitenant/docs/guides/reglas-del-cambio.md) distingue qué controla de cada ficha y qué se comprueba al ejecutar la app.
+
 | Ficha | Tema |
 |---|---|
 | [estructura-y-features](estructura-y-features.md) | áreas, features, qué va en cada carpeta |
@@ -17,5 +19,5 @@ Mismo formato que las del back: **Regla · Cómo se hace · Prohibido · Copiá 
 | [personal](personal.md) | receta de módulos B2C, navegación declarativa y límites de interacción con empresas |
 | [pantallas-y-ui](pantallas-y-ui.md) | `Page`, reglas de pantallas, tokens, shadcn |
 | [tests](tests.md) | Vitest, MSW, qué probar por pantalla |
-| [accesibilidad](accesibilidad.md) | WCAG AA, axe en cada test de pantalla, teclado y foco |
+| [accesibilidad](accesibilidad.md) | WCAG AA, axe en cada archivo de pruebas de pantalla, teclado y foco |
 | [responsive](responsive.md) | computadora, tablet y teléfono; qué columnas quedan en el teléfono (`mobile`) |

@@ -54,7 +54,7 @@
 - `theme-tokens.test.ts` (E0): los tokens; que las medidas estén en `rem`; y que todo color, también entre corchetes (`bg-[var(--…)]`, `bg-(--…)`), en un estilo en línea, en un atributo de SVG o en otra hoja de estilos, sea un token de tema.md, sin alias de shadcn, variables sueltas ni colores con nombre (`red`, `white`)
 - `DetailGrid.test.tsx` (E5, 291): la pieza única de etiqueta y valor (`1fr/2fr` en la compu, `2fr/3fr` en el teléfono y `flush`), con axe
 - `FilterBar.test.tsx` (E1), `SegmentedControl.test.tsx` (E1) y `AdminPanel.test.tsx` (E3): los filtros con «Limpiar», las dos vistas y el segundo panel
-- `harness.test.ts` (E11): solo `src/shared/ui/Page.tsx` importa `shared/ui/tabs`; `ui-usage.test.ts` (E12, 291): nunca `alert`, `confirm` ni `prompt` del navegador, y fuera de `shared/ui` ni Radix, vaul o cmdk, ni `createPortal`, ni `<table>`, `<select>`, `<dialog>`, `<dl>` o un `role="dialog"` a mano (la excepción, con su motivo, está en el test)
+- `harness.test.ts` (E11) limita la importación de `shared/ui/tabs` a `Page`, `SidePanel` e `ImportReview`. `ui-usage.test.ts` (E12, 291) controla `alert`, `confirm` y `prompt` del navegador y, fuera de `shared/ui`, Radix, vaul, cmdk, `createPortal`, `<table>`, `<select>`, `<dialog>`, `<dl>` y `role="dialog"`. Las excepciones están justificadas en el test.
 
 ## Detalle
 [frontend.md §4, "UI y pantallas"](../architecture/frontend.md#ui-y-pantallas) · [tema.md](../architecture/tema.md) · [responsive](responsive.md) · tableros `Criterio-Marco`, `Criterio-Botones`, `Criterio-Formularios`, `Criterio-Tablas`, `Criterio-Dialogos`, `Criterio-Menus`, `Criterio-Avisos` y `Criterio-Decisiones`.

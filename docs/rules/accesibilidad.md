@@ -1,9 +1,9 @@
 # Accesibilidad
 
-**Regla:** toda pantalla cumple WCAG 2.2 AA. Cada test de pantalla corre **axe** y falla con cualquier violación. Lo que axe no ve en jsdom (teclado, foco, contraste real) lo cubren las piezas de `shared/ui` y los tokens de color, definidos con contraste AA.
+**Regla:** toda pantalla cumple WCAG 2.2 AA. En cada archivo de pruebas de una pantalla se ejecuta **axe** sobre la pantalla cargada y se exige que pase. Verificá también teclado, foco y contraste real en el navegador.
 
 ## Cómo se hace
-- **En cada test de pantalla**, al final del caso de carga:
+- **En cada archivo de pantalla** (`pages/*Page.test.tsx`), al final del caso de carga y en estados que cambien la interacción:
   ```ts
   import { axe } from "vitest-axe";
   expect(await axe(container)).toHaveNoViolations();

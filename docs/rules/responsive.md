@@ -42,7 +42,7 @@ Las pestañas copian la distribución móvil del tablero: `PageTabs.phoneColumns
 - Anchos fijos en px en un contenedor de página.
 - Scroll de costado: solo pueden desplazarse unas pestañas, dentro de su caja.
 - Esconder una acción en el teléfono sin que quede en el ⋮, en la barra o abajo.
-- Un `DataTable` sin una columna `mobile: "primary"`.
+- Un `DataTable` sin exactamente una columna `mobile: "primary"`, incluso si declara `mobileRow`. El componente verifica la cantidad al renderizar.
 
 ## Copiá de
 - `src/areas/business/roles/pages/RolesPage.tsx` y `roles/columns.tsx` (`rolePhoneRow`) (E4) · `src/areas/business/roles/pages/RoleEditorPage.tsx` (E4: los datos sueltos y los botones fijos abajo de M-Rol) · `src/shared/ui/Page.tsx` · los tableros M-* del [lienzo vigente](../design/lienzo/README.md).

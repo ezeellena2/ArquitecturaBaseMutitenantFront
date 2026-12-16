@@ -13,6 +13,18 @@
 
 Para una pantalla, el **«Copiá de» es el [tablero correspondiente del lienzo versionado](../design/lienzo/README.md)**; prevalece sobre cualquier descripción textual. Los archivos de código de la columna «Copiá de» muestran la convención de implementación cuando ya existen.
 
+## Reglas del cambio
+
+Antes del commit, `scripts/hooks/pre-commit` ejecuta `node scripts/reglas/cambio.mjs`. Para activar los hooks en otro clon usá `git config core.hooksPath scripts/hooks` y las dependencias del proyecto. La salida distingue errores que frenan y avisos con archivo, línea y ficha.
+
+| Caso | Qué se inspecciona | Prueba |
+|---|---|---|
+| Commit parcial | Las líneas preparadas de TypeScript y TSX en `src/`, con el contexto del archivo del índice. Los tests tienen controles propios. El contrato generado queda fuera | `scripts/reglas/cambio.test.mjs` |
+| Traducción | Claves cambiadas en JSON del núcleo y de módulos contra su pareja es/en del mismo corte | `scripts/reglas/cambio.test.mjs` |
+| CI | El último commit contra su primer padre, con resumen en GitHub Actions | `node scripts/reglas/cambio.mjs --ultimo` |
+
+El control rápido no arma el sitio, levanta la app ni ejecuta la suite. Las pruebas generales conservan la comparación de todo el árbol, la paridad de idiomas y el control de accesibilidad. El comportamiento con teclado y el diseño a distintos anchos se verifican en el navegador. Ver la [guía de los dos repos](../../../ArquitecturaBaseMutitenant/docs/guides/reglas-del-cambio.md).
+
 ## 2. Mapa de carpetas → punteros
 
 El mapa de responsabilidades y punteros vive en [arbol.md](arbol.md#mapa-de-carpetas--punteros).
