@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "estudio": "node scripts/estudio-diseno/servidor.mjs",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",

@@ -16,6 +16,7 @@ SPA del multitenant. La arquitectura canónica está en [`docs/architecture/fron
 | pedir o mostrar un teléfono | [telefonos](docs/rules/telefonos.md) |
 | pedir un correo, un CUIT o DNI; evitar duplicados; manejar ediciones simultáneas | [formularios](docs/rules/formularios.md), [datos-y-api](docs/rules/datos-y-api.md) |
 | mostrar algo solo si la organización tiene el módulo | [accesos-y-permisos](docs/rules/accesos-y-permisos.md) |
+| crear o comparar lienzos de diseño | [Estudio](scripts/estudio-diseno/README.md) y [skill de Diseño](../ArquitecturaBaseMutitenant/.agents/skills/diseno-multitenant/SKILL.md) |
 | que se use con teclado y lector de pantalla | [accesibilidad](docs/rules/accesibilidad.md) |
 | que funcione en el teléfono | [responsive](docs/rules/responsive.md) |
 | llamar a la API o tipar un dato | [datos-y-api](docs/rules/datos-y-api.md) |

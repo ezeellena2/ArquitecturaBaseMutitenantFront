@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estudio · Multitenant</title>
+  <link rel="stylesheet" href="/estudio.css">
+</head>
+<body>
+  <header>
+    <button data-do="library" title="Biblioteca" aria-label="Biblioteca" class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M9 3v18"/></svg></button>
+    <b class="wordmark">Estudio</b><i class="sep"></i>
+    <strong id="title">Cargando lienzos…</strong>
+    <div class="spacer"></div>
+    <label class="style"><i id="swatch"></i><select id="brand" aria-label="Diseño"></select></label>
+    <button data-do="compare" id="compare">Comparar</button>
+    <button data-do="play" id="play" title="Interactuar con el tablero">▷ Probar</button>
+    <button data-do="export" class="primary">Exportar</button>
+    <button data-do="details" title="Inspector" aria-label="Inspector" class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M15 3v18"/></svg></button>
+  </header>
+  <aside id="library">
+    <div class="block">
+      <div class="line"><h2>Biblioteca</h2><button data-do="create" title="Nuevo lienzo desde esta pantalla">＋ Nuevo</button></div>
+      <select id="group" aria-label="Lienzo"></select>
+      <div class="line"><select id="page" aria-label="Página"></select><button data-do="page" title="Nueva página" aria-label="Nueva página">＋</button></div>
+      <input id="search" type="search" placeholder="Buscar en todos los lienzos" aria-label="Buscar en todos los lienzos">
+      <div class="line"><select id="size" aria-label="Dispositivo"><option value="">Todos los tamaños</option><option value="desk">Escritorio</option><option value="phone">Teléfono</option></select><small id="count"></small></div>
+    </div>
+    <div id="boards"></div>
+    <div class="block bottom"><button data-do="tour">▷ Recorridos</button><button data-do="import">Importar</button></div>
+  </aside>
+  <main id="stage" tabindex="0" aria-label="Lienzo de trabajo">
+    <div id="world"></div>
+    <div id="tools">
+      <button data-do="prev" title="Anterior">←</button><button data-do="next" title="Siguiente">→</button>
+      <i class="sep"></i><button data-do="out" aria-label="Alejar">−</button>
+      <button data-do="actual" id="scale" title="Tamaño real">100%</button><button data-do="in" aria-label="Acercar">＋</button>
+      <button data-do="fit" title="Centrar selección">Ajustar</button>
+      <button data-do="all" title="Ver todos los tableros de la página">Mapa</button>
+    </div>
+    <div id="toast" role="status" hidden></div>
+  </main>
+  <aside id="details"></aside>
+  <dialog id="dialog"><div id="form"></div></dialog>
+  <input id="upload" type="file" accept=".json" hidden>
+  <script type="module" src="/estudio.js"></script>
+</body></html>

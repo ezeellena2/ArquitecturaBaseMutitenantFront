@@ -1,0 +1,66 @@
+/* Adaptadores para las familias históricas del lienzo. El modo Original omite este archivo. */
+html[data-brand] body {color:var(--t1);background:var(--fondo)}
+:root[data-brand] :is(.w-app,.ab-root,.app,.lat,.w-body,.co,.ap-cuerpo) {color:var(--t1)!important}
+:root[data-brand] :is(.w-app,.ab-root,.w-body,.app>.co,.lat>.co) {background:var(--fondo)!important}
+:root[data-brand] :is(.w-panel,.adm-panel,.wa-panel,.app>.panel,.lat>.panel,.adm-cab,.w-panel .pc,.w-tb,.ab-topbar,.app .tb-top,.lat .tb-top,.w-bnd,.ap-bar,.ap-nav) {
+  background:var(--superficie)!important;color:var(--t1)!important;border-color:var(--borde)!important
+}
+:root[data-brand] :is(.w-sb,.ab-sidebar,.app>.sb,.lat>.sb) {
+  --t1:var(--lateral-titulo);--t2:var(--lateral-texto);--t3:var(--lateral-tenue);--lado-t2:var(--lateral-texto);
+  --lado-borde:var(--lateral-borde);--borde:var(--lateral-borde);--lado-hover:var(--lateral-hover);
+  background:var(--lateral)!important;color:var(--t1)!important;border-color:var(--lateral-borde)!important
+}
+:root[data-brand] :is(.w-sb,.ab-sidebar,.app>.sb,.lat>.sb) :is(.w-ln,.ab-sidebar__link,.ab-sidebar__branch,.ln,.t19-mc,.adm-btn,.wa-btn,.w-mk,.w-cx,.w-us,.ab-sidebar__footer,.w-abajo,.w-us .tx b,.w-cx b,.w-cx span,.w-us .tx span) {
+  background:transparent!important;color:var(--lateral-texto)!important;border-color:var(--lateral-borde)!important
+}
+:root[data-brand] :is(.w-sb,.ab-sidebar,.app>.sb,.lat>.sb) :is(.cnt,.fl,.ab-sidebar__badge,.w-av) {color:var(--lateral-acento)!important}
+:root[data-brand] :is(.w-sb,.ab-sidebar) :is(.avatar,.w-av){background:var(--lateral-acento)!important;color:var(--lateral)!important}
+:root[data-brand] :is(.w-panel,.adm-panel,.wa-panel,.app>.panel,.lat>.panel) :is(.w-ln,.ln,.ab-sidebar__link,.ab-sidebar__branch,.pc) {
+ color:var(--t1)!important;border-color:var(--borde)!important
+}
+:root[data-brand] :is(.w-panel,.adm-panel,.wa-panel,.app>.panel,.lat>.panel) :is(.w-ln.on,.ln.on,.ab-sidebar__link--active) {
+ background:var(--marca-t)!important;color:var(--marca-tx)!important;box-shadow:inset 3px 0 var(--marca)!important
+}
+:root[data-brand] :is(.w-sb,.ab-sidebar,.app>.sb,.lat>.sb) :is(.w-ln.on,.ln.on,.ab-sidebar__link--active,.adm-btn.on,.wa-btn.on) {
+ background:var(--lateral-activo)!important;color:var(--lateral-seleccion)!important;box-shadow:inset 3px 0 var(--lateral-acento)!important
+}
+:root[data-brand] :is(.w-tb,.w-mk,.w-panel .pc,.ab-topbar,.adm-cab,.ab-sidebar__brand) {min-height:50px;box-sizing:border-box}
+:root[data-brand] :is(.w-ln,.ab-sidebar__link,.ab-sidebar__branch){min-height:32px;font-size:13px}
+:root[data-brand] .studio-logo{display:flex;align-items:center;font-weight:700;gap:8px;font-size:17px;letter-spacing:-.04em;color:var(--lateral-acento)}
+.studio-logo svg{width:25px;height:25px}.studio-logo img{max-height:32px;max-width:148px;object-fit:contain}
+:root[data-brand="del-sud"] :is(.w-tb,.w-sb .w-mk,.ab-sidebar__brand,.ab-topbar,.ap-bar,.app>.sb .mk,.lat>.sb .marca2) {
+ background:var(--cabecera-fondo)!important;color:var(--cabecera-texto)!important;border-color:var(--cabecera-borde)!important;
+ --t1:var(--superficie);--t2:var(--cabecera-texto);--t3:var(--cabecera-tenue);
+}
+:root[data-brand="del-sud"] .studio-logo img{filter:brightness(0) invert(1)}
+:root[data-brand="del-sud"] :is(.w-tb,.ab-topbar,.ap-bar) :is(.um,.w-campana,.ap-ib,.sub,.tit,.ab-breadcrumbs,.ab-breadcrumbs__list,h1){color:var(--cabecera-texto)!important}
+:root[data-brand="del-sud"] .cmp-lista{--t1:#17253a;--t2:#46556c;--t3:#606d81;color:var(--t1)}
+:root[data-brand] :is(.w-th,.tt-h,.ab-table thead th,thead th,.th){background:var(--cab)!important;border-color:var(--borde-cab)!important;color:var(--t2)!important}
+:root[data-brand] :is(.w-tr,.tt-f,tbody tr){background:var(--superficie)!important;border-color:var(--borde)!important}
+:root[data-brand] :is(.w-tr:nth-child(odd),.tt-f:nth-child(odd),tbody tr:nth-child(even)){background:var(--fila-alterna)!important}
+:root[data-brand] :is(.w-tr,.tt-f,tbody tr):hover{background:var(--fila-hover)!important}
+:root[data-brand] :is(.cb-pri,.ab-button--primary,.ap-fab,.w-campana .n,.cmp-punto,.ap-nav .b,.ap-nav .yo,.w-umd .w-av){background:var(--marca)!important;color:white!important}
+:root[data-brand] :is(.w-caja,.w-pil,.w-bus,.cmp-lista,.ab-card,.ap-tabs,.ap-nav){border-color:var(--borde)!important}
+:root[data-brand] :is(.ap-tabs .on,.ap-nav .on){color:var(--marca-tx)!important;border-color:var(--marca)!important}
+:root[data-brand] :is(.w-caja,.ab-card){border-radius:8px!important}
+:root[data-brand] :is(.w-bus,.w-pil,.cb-pri,.cb-sec){border-radius:5px!important}
+:root[data-brand] :is(.w-caja,.w-body,.ab-root){font-size:12.25px}
+:root[data-brand] .w-tr{min-height:34px}
+:root[data-brand] .w-bnd h1{font-size:18px}
+:root[data-brand] .w-bnd{min-height:56px}
+:root[data-brand] .w-plegar{top:59px!important}
+:root[data-brand] .auth-top .studio-logo{color:var(--marca)}
+:root[data-brand] .auth-top .studio-logo img{filter:none}
+:root[data-brand] .auth-top .studio-logo{position:relative}
+:root:is([data-brand="tower-travel"],[data-brand="nexobyte"]) .auth-top .studio-logo::after{
+ content:"";position:absolute;inset:0;background:var(--titulo-ingreso);
+ mask:var(--estudio-logo) center/contain no-repeat;clip-path:inset(0 0 0 28%)
+}
+:root[data-brand="nexobyte"] .auth-top .studio-logo::after{clip-path:polygon(20% 0,61% 0,61% 71%,71% 71%,71% 100%,20% 100%)}
+:root[data-brand] .auth-marca :is(h2,p,.kicker){color:white!important}
+:root[data-brand] .auth-caja h1{color:var(--titulo-ingreso)!important}
+:root[data-brand="del-sud"] .auth-form{box-shadow:inset 8px 0 var(--detalle)}
+:root[data-brand="del-sud"] .auth-form .cb-pri{border-radius:40px!important}
+:root[data-brand] .ab-sidebar__head{height:50px!important}
+:root[data-brand] [data-portal]::after,:root[data-brand] [data-portal]::before{display:none!important}
+:root[data-brand] .w-sb .w-nav .w-ln.on{background:var(--lateral-activo)!important;color:var(--lateral-seleccion)!important}
