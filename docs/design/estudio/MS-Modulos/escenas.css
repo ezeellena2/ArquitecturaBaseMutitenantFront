@@ -85,3 +85,40 @@ html body .ap :focus-visible>.mod-tip,html body .ap :hover>.mod-tip{display:bloc
 html body .ap .mod-i:focus-visible,.ap .mod-i:focus{z-index:101}
 html body .ap .mod-acepto {min-height:44px}
 }
+
+/* MS 02, 08 y 12. La ayuda se consulta desde el control y reserva su lugar en el teléfono. */
+html body.ms-ayudas .mod-tip {display:none!important}
+html body.ms-ayudas :is(:hover,:focus-within) > .mod-tip {display:block!important}
+html body.ms-ayudas .mod-btn-apag:has(button[aria-disabled="false"]) > .mod-tip,
+html body.ms-ayudas .mod-apag:has(button[aria-disabled="false"]) > .mod-tip {display:none!important}
+html body.ms-ayudas .banda-pag .mod-btn-apag .mod-tip {top:calc(100% + .5rem);bottom:auto}
+html body.ms-ayudas .mod-tip::before {display:none}
+html body.ms-ayudas .dlg-f .mod-btn-apag .mod-tip {
+  inset:auto calc(100% + 6rem) auto auto;
+  align-self:center;
+  max-width:15rem!important;
+  padding:.25rem .5rem;
+}
+html body.ms-ayudas .mod-plazos .mod-i .mod-tip {
+  left:calc(100% + .5rem);
+  top:-.375rem;
+}
+html body.ms-ayudas .mod-plazos .f:has(.mod-i:is(:hover,:focus-within) .mod-tip) {padding-bottom:2rem}
+@media(max-width:360px){
+  html body.ms-ayudas .ap .ap-fijo {gap:.375rem;padding-inline:.5rem}
+  html body.ms-ayudas .ap .ap-fijo .cb {padding-inline:.25rem;font-size:.875rem;white-space:normal}
+}
+@media(min-width:551px) and (max-width:1250px){
+  html body.ms-ayudas .mod-plazos .mod-i {display:inline}
+  html body.ms-ayudas .mod-plazos .mod-i .mod-tip {position:static;width:auto}
+}
+html body.ms-ayudas .ap .ap-fijo .mod-apag {flex-direction:column-reverse}
+html body.ms-ayudas .ap .ap-fijo .mod-apag .cb {flex:none}
+html body.ms-ayudas .ap .mod-plazo-t .mod-i {display:inline}
+html body.ms-ayudas .ap :is(.mod-plazo-t,.ap-fijo) .mod-tip {
+  position:static!important;
+  width:auto!important;
+  max-width:100%!important;
+  transform:none!important;
+  margin:.375rem 0;
+}

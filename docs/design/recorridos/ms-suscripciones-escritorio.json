@@ -58,7 +58,7 @@
         "estado": "En prueba: el primer cobro al terminarla"
       },
       "actor": "Lucía Fernández · Grupo Delta",
-      "resultado": "Comprobá la fecha y el consentimiento vacío.",
+      "resultado": "Revisá el primer importe, el preaviso del aumento y la casilla sin marcar.",
       "titulo": "Suscribirme · En prueba: el primer cobro al terminarla",
       "texto": "Abrí Suscribirme con el perfil indicado.",
       "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
@@ -70,7 +70,7 @@
         "estado": "Primer cobro individual"
       },
       "actor": "Lucía Fernández · Grupo Delta",
-      "resultado": "Conservás los diez días que te quedan de prueba.",
+      "resultado": "Compará la fecha del primer cobro con la vigencia publicada y la cuota que admite el aumento.",
       "titulo": "Suscribirme · Primer cobro individual",
       "texto": "Revisá «Formularios» y comprobá qué queda disponible.",
       "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
@@ -286,7 +286,7 @@
         "estado": "Nuevo precio"
       },
       "actor": "Martín Sosa · Plataforma",
-      "resultado": "Controlá fecha, topes, motivo e importe.",
+      "resultado": "Consultá por qué no se puede guardar sin perder de vista el aviso a las organizaciones.",
       "titulo": "Nuevo precio · Nuevo precio",
       "texto": "Abrí Nuevo precio con el perfil indicado.",
       "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
@@ -430,7 +430,7 @@
         "estado": "Sin cambios"
       },
       "actor": "Martín Sosa · Plataforma",
-      "resultado": "Revisá plazos y credenciales enmascaradas.",
+      "resultado": "Consultá la ayuda de la prueba y el motivo de Guardar cambios sin tapar otros plazos.",
       "titulo": "Configuración de cobros · Sin cambios",
       "texto": "Abrí Configuración de cobros con el perfil indicado.",
       "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
