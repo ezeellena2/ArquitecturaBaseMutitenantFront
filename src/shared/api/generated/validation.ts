@@ -4851,6 +4851,10 @@ export const validationConstraints = {
     "recipients": {
       "minimum": -2147483648,
       "maximum": 2147483647
+    },
+    "maxValidityHours": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
     }
   },
   "WhatsAppBroadcastListResponse": {
@@ -4899,6 +4903,22 @@ export const validationConstraints = {
       "maximum": 2147483647
     },
     "sent": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "maxValidityHours": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "scheduleRevision": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "pending": {
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "queued": {
       "minimum": -2147483648,
       "maximum": 2147483647
     }
@@ -6322,7 +6342,8 @@ export const schemaEnums = {
     "ChannelReconnectRequired",
     "ChannelPaymentMissing",
     "ChannelRestricted",
-    "ChannelUnavailable"
+    "ChannelUnavailable",
+    "WindowExpired"
   ],
   "WhatsAppBroadcastStatus": [
     "Scheduled",
@@ -6470,7 +6491,8 @@ export const schemaEnums = {
     "Replied",
     "Unsubscribed",
     "Failed",
-    "Uncertain"
+    "Uncertain",
+    "Queued"
   ],
   "WhatsAppTemplateCategory": [
     "Utility",
