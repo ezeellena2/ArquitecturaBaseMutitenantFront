@@ -238,10 +238,10 @@
         "estado": "Catálogo"
       },
       "actor": "Martín Sosa · Plataforma",
-      "resultado": "Compará disponibilidad y suscripciones.",
+      "resultado": "Formularios permite prueba y suscripción. El pedido está cerrado para nuevas solicitudes.",
       "titulo": "Catálogo · Catálogo",
-      "texto": "Abrí Catálogo con el perfil indicado.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Compará las tres ofertas y la cantidad de contratos activos.",
+      "avanzar": "Abrí el menú de Formularios y elegí Cambiar oferta.",
       "ruta": "/plataforma/modulos"
     },
     {
@@ -250,10 +250,10 @@
         "estado": "Retiro con contratos activos"
       },
       "actor": "Martín Sosa · Plataforma",
-      "resultado": "Las organizaciones conservan la gestión de sus contratos y archivos.",
+      "resultado": "Se conservan la gestión de cinco suscripciones y la exportación de datos.",
       "titulo": "Catálogo · Retiro con contratos activos",
-      "texto": "Revisá «¿Dejar de ofrecer Formularios?» y comprobá qué queda disponible.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Revisá las consecuencias de retirar Formularios.",
+      "avanzar": "Compará el cierre de altas con los contratos ya vigentes.",
       "ruta": "/plataforma/modulos"
     },
     {
@@ -262,10 +262,10 @@
         "estado": "Ficha"
       },
       "actor": "Martín Sosa · Plataforma",
-      "resultado": "Revisá el precio vigente y el próximo.",
+      "resultado": "El precio pasa de $ 25.000 a $ 28.000 en el catálogo el 01/01/2027.",
       "titulo": "Ficha del módulo · Ficha",
-      "texto": "Abrí Ficha del módulo con el perfil indicado.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Revisá la oferta y el historial de Formularios.",
+      "avanzar": "Desplegá el motivo y abrí el precio por regir.",
       "ruta": "/plataforma/modulos · Ficha"
     },
     {
@@ -274,10 +274,10 @@
         "estado": "Cobertura del aumento"
       },
       "actor": "Martín Sosa · Plataforma",
-      "resultado": "Grupo Delta mantiene su precio anterior en la próxima cuota.",
+      "resultado": "El 05/01 conserva $ 25.000. Febrero requiere confirmación remota a tiempo.",
       "titulo": "Ficha del módulo · Cobertura del aumento",
-      "texto": "Revisá «Precio de Formularios» y comprobá qué queda disponible.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Revisá el calendario de Grupo Delta.",
+      "avanzar": "Compará el aviso del 16/12 con los cobros de enero y febrero.",
       "ruta": "/plataforma/modulos · Ficha"
     },
     {
@@ -286,10 +286,10 @@
         "estado": "Nuevo precio"
       },
       "actor": "Martín Sosa · Plataforma",
-      "resultado": "Consultá por qué no se puede guardar sin perder de vista el aviso a las organizaciones.",
+      "resultado": "La ayuda no tapa la advertencia sobre las cinco organizaciones ni el carácter definitivo del precio.",
       "titulo": "Nuevo precio · Nuevo precio",
-      "texto": "Abrí Nuevo precio con el perfil indicado.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Revisá importe, fecha, topes y motivo.",
+      "avanzar": "Cerrá y abrí Requisitos. Comprobá la posición del aviso.",
       "ruta": "/plataforma/modulos · Precios"
     },
     {
@@ -298,10 +298,10 @@
         "estado": "Preaviso insuficiente"
       },
       "actor": "Martín Sosa · Plataforma",
-      "resultado": "La próxima cuota conserva el precio anterior. El aumento se reprograma con el aviso completo.",
+      "resultado": "El aumento se difiere. La cuota del 05/01/2027 mantiene el importe anterior.",
       "titulo": "Nuevo precio · Preaviso insuficiente",
-      "texto": "Revisá «Aumento diferido» y comprobá qué queda disponible.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Compará la fecha del aviso con la cuota individual.",
+      "avanzar": "Revisá el preaviso insuficiente.",
       "ruta": "/plataforma/modulos · Precios"
     },
     {
@@ -310,10 +310,10 @@
         "estado": "Pedidos"
       },
       "actor": "Martín Sosa · Plataforma",
-      "resultado": "Filtrá por organización.",
+      "resultado": "Se conserva el filtro. El vencimiento es opcional. La aprobación no inicia un cobro.",
       "titulo": "Pedidos · Pedidos",
-      "texto": "Abrí Pedidos con el perfil indicado.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Filtrá por Pendiente y buscá Grupo Delta.",
+      "avanzar": "Abrí el pedido de Formularios y revisá Aprobar. Volvé a la lista.",
       "ruta": "/plataforma/modulos/pedidos"
     },
     {
@@ -322,10 +322,10 @@
         "estado": "Rechazo con motivo público"
       },
       "actor": "Martín Sosa · Plataforma",
-      "resultado": "La organización recibe únicamente el motivo del rechazo.",
+      "resultado": "Solo se comunica el motivo público. La maqueta no envía mensajes.",
       "titulo": "Pedidos · Rechazo con motivo público",
-      "texto": "Revisá «Rechazar el pedido» y comprobá qué queda disponible.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Revisá el rechazo del pedido de Formularios.",
+      "avanzar": "Leé el texto para la organización antes de confirmar.",
       "ruta": "/plataforma/modulos/pedidos"
     },
     {
@@ -334,10 +334,10 @@
         "estado": "Pedido resuelto en otra sesión"
       },
       "actor": "Martín Sosa · Plataforma",
-      "resultado": "Actualizamos la bandeja. No se aplicó una segunda decisión.",
+      "resultado": "La operación concurrente prevalece. No se aplica una segunda decisión.",
       "titulo": "Pedidos · Pedido resuelto en otra sesión",
-      "texto": "Revisá «El pedido ya está resuelto» y comprobá qué queda disponible.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Revisá el aviso de resolución en otra sesión.",
+      "avanzar": "Volvé a la bandeja sin repetir la acción.",
       "ruta": "/plataforma/modulos/pedidos"
     },
     {
