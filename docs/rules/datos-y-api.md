@@ -41,6 +41,7 @@
 - Arrays de monedas, países, zonas, culturas o tipos fiscales en el front; solo se consumen del catálogo.
 - Guardar datos del servidor en `useState` o en localStorage.
 - Tokens fuera de memoria, `EventSource` con token en URL, `refetchInterval` para simular tiempo real o `for (page++)` para bajar todas las páginas (E18).
+- El [arnés del cambio](../architecture/arnes.md#reglas-del-cambio) frena parámetros explícitos de autenticación en la URL de `new EventSource`, incluso en plantillas y concatenaciones. Si la dirección se construye en otro lugar, revisá el transporte. El diagnóstico omite la URL.
 
 ## Copiá de
 - `src/areas/business/roles/api/roles.ts` (E4)

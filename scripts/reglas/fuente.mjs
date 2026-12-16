@@ -56,6 +56,43 @@ function jsx(ruta,n,marcar) {
   }
 }
 
+function componenteDeAtributo(n) {
+  const atributo = ts.isJsxExpression(n.parent) ? n.parent.parent : n.parent;
+  return ts.isJsxAttribute(atributo) ? atributo.parent.parent.tagName.getText() : "";
+}
+
+function listaDeReferencia(n,marcar) {
+  const padre = n.parent;
+  const nombre = ts.isVariableDeclaration(padre) || ts.isPropertyAssignment(padre)
+    ? padre.name.getText() : componenteDeAtributo(n);
+  if (!/(?:currenc|countries|country|cultures?|timezones?|taxidtypes?|monedas|paises|zonas)/i.test(nombre)) return;
+  for (const item of n.elements) {
+    const valor = ts.isObjectLiteralExpression(item)
+      ? item.properties.find(p=>ts.isPropertyAssignment(p) && /^(?:code|value|id)$/.test(p.name.text))?.initializer
+      : item;
+    if (/^(?:[A-Z]{2,3}(?:-[A-Z]{2,5})?|[a-z]{2}-[A-Z]{2}|[A-Za-z]+\/[A-Za-z_/]+)$/.test(literal(valor) ?? "") &&
+        marcar(valor,"formatos","Revisá si la lista de opciones debe venir de shared/referenceData.",true)) return;
+  }
+}
+
+function tokenEnUrl(n) {
+  if (ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.PlusToken)
+    return tokenEnUrl(n.left) || tokenEnUrl(n.right);
+  const partes = ts.isTemplateExpression(n) ? [n.head,...n.templateSpans.map(s=>s.literal)] : [n];
+  return partes.some(p=>(ts.isStringLiteralLike(p) || ts.isTemplateLiteralToken(p)) &&
+    /[?&](?:access_?token|token|id_token|refresh_token)=/i.test(p.text));
+}
+
+function tieneApertura(n) {
+  for (let p=n.parent; p; p=p.parent) {
+    if (ts.isFunctionLike(p))
+      return p.parameters.some(arg=>/\b(?:open|isOpen)\b/.test(arg.name.getText())) ||
+        p.body?.statements?.some(s=>ts.isVariableStatement(s) &&
+          s.declarationList.declarations.some(d=>/\b(?:open|isOpen|\w+Open)\b/.test(d.name.getText())));
+  }
+  return false;
+}
+
 function llamada(n,ruta,marcar) {
   const expresion = n.expression;
   const nombre = expresion.getText().replace(/\s/g,"");
@@ -68,6 +105,9 @@ function llamada(n,ruta,marcar) {
     marcar(expresion,"errores","Decidí por error.code.");
   if (nombre === "useInfiniteQuery" && ruta !== "src/shared/hooks/useCursorList.ts")
     marcar(expresion,"paginado-y-listados","Canalizá el cursor por useCursorList.");
+  if (nombre === "useResourceOptions" && (!n.arguments[1] || n.arguments[1].kind === ts.SyntaxKind.TrueKeyword ||
+      n.arguments[1].getText() === "undefined") && tieneApertura(n))
+    marcar(n,"paginado-y-listados","Si el selector sigue montado al cerrar, condicioná la consulta a su apertura.",true);
   if (!ruta.startsWith("src/shared/time/") && (/^Date\.(now|parse)$/.test(nombre) ||
       (!ruta.startsWith("src/shared/format/") && /\.(toFixed|toLocaleDateString|toLocaleString)$/.test(nombre))))
     marcar(expresion,"formatos","Usá shared/time para el reloj y shared/format para la presentación.");
@@ -97,7 +137,7 @@ export function revisarFuente({ruta,texto,antes,lineas,retiro,nuevo},salida,copi
     for (let i=linea(n.getStart(fuente)); i<=fin; i++) {
       if (!lineas || lineas.has(i)) {
         salida.push({ruta,linea:i,tema,real,aviso});
-        break;
+        return true;
       }
     }
   }
@@ -117,7 +157,14 @@ export function revisarFuente({ruta,texto,antes,lineas,retiro,nuevo},salida,copi
     } else if (ts.isCallExpression(n)) {
       if (n.expression.kind === ts.SyntaxKind.ImportKeyword && n.arguments.length) importar(ruta,n.arguments[0],marcar);
       else llamada(n,ruta,marcar);
-    } else if (ts.isJsxOpeningElement(n) || ts.isJsxSelfClosingElement(n)) jsx(ruta,n,marcar);
+    } else if (ts.isArrayLiteralExpression(n)) listaDeReferencia(n,marcar);
+    else if (ts.isNewExpression(n) && /^(?:(?:window|globalThis)\.)?EventSource$/.test(n.expression.getText()) &&
+        n.arguments?.length && tokenEnUrl(n.arguments[0]))
+      marcar(n.arguments[0],"datos-y-api","Quitá el token de la URL. Usá el transporte autenticado compartido.");
+    else if ((ts.isStringLiteralLike(n) || ts.isJsxText(n)) && /\p{Regional_Indicator}{2}/u.test(n.text) &&
+        (/phone|countryflag/i.test(ruta) || /phone|countryflag/i.test(componenteDeAtributo(n))))
+      marcar(n,"telefonos","Usá CountryFlag con el código de país para mostrar una bandera accesible.");
+    else if (ts.isJsxOpeningElement(n) || ts.isJsxSelfClosingElement(n)) jsx(ruta,n,marcar);
     else if (ts.isJsxText(n) && /\p{L}{2}/u.test(n.text))
       marcar(n,"textos-y-traducciones","Usá una clave de i18n para el texto visible.");
     else if (ts.isNewExpression(n) && n.expression.getText()==="ApiError" && !ruta.startsWith("src/shared/api/"))

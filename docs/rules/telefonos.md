@@ -38,7 +38,7 @@
 
 ## Prohibido
 - Un `<input type="tel">` suelto, o una lista fija de países, prefijos o prioridades en el código.
-- Emojis de banderas.
+- Emojis de banderas. El [arnés del cambio](../architecture/arnes.md#reglas-del-cambio) frena pares de indicadores regionales en literales de teléfono y en atributos de `PhoneField` o `CountryFlag`. Usá el componente SVG y su respaldo accesible.
 - Mandar al backend el número ya "limpio", armado por el front (manda país + número tal cual).
 - Mostrar el E.164 crudo.
 - `libphonenumber-js` fuera de `shared/phone` y `shared/format`.

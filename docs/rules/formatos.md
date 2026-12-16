@@ -55,6 +55,6 @@
 ## Copiá de
 - `src/areas/business/roles/columns.tsx` (E4), `src/shared/ui/format/` y `src/shared/ui/fields/` (E1).
 ## Lo verifica
-- `format-usage.test.ts` (E1), `statusTones.test.ts` (E7), `countdown.test.ts` (la espera larga, base de la 12)
+- `format-usage.test.ts` (E1) detecta listas y switch con códigos fijos. El [arnés del cambio](../architecture/arnes.md#reglas-del-cambio) avisa por códigos literales en listas de referencia, incluidas opciones con `value`, `id` o `code`. También verifican `statusTones.test.ts` (E7) y `countdown.test.ts` (E12).
 ## Detalle
 [Datos de referencia](../../../ArquitecturaBaseMutitenant/docs/architecture/datos-de-referencia.md) y [números y moneda](../../../ArquitecturaBaseMutitenant/docs/rules/numeros-y-moneda.md).

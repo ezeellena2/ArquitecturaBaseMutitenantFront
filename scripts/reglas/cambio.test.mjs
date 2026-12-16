@@ -44,6 +44,42 @@ test("controles por ficha, incluso con llamadas partidas y rutas relativas", () 
   assert.deepEqual(cubiertas, new Set(fichas));
 });
 
+test("listas de referencia y banderas de teléfono sin confundir opciones locales con catálogos", () => {
+  for (const codigo of ['const currencies = ["ARS","USD"]','const countries = [{code:"AR"},{code:"BR"}]',
+    'const cultures = ["es-AR","en-US"]','<TimeZoneSelect options={["America/Lima"]} />',
+    'const taxIdTypes = ["AR-CUIT"]'])
+    assert.deepEqual(temas(archivo(pagina,codigo)),[["formatos",true]],codigo);
+  const tel = "src/shared/phone/CountryFlag.tsx";
+  assert.deepEqual(temas(archivo(tel,'const flag = "🇦🇷"')),[["telefonos",false]]);
+  assert.deepEqual(temas(archivo(pagina,'<PhoneField prefix="🇦🇷" />')),[["telefonos",false]]);
+  assert.deepEqual(temas(archivo(pagina,'<PhoneField prefix={"🇦🇷"} />')),[["telefonos",false]]);
+  const texto = 'const countries = [\n"AR",\n"BR"\n];\nrender()';
+  assert.deepEqual(revisarCambio(".",[{ruta:pagina,texto,lineas:new Set([3])}]).map(h=>h.linea),[3]);
+  assert.deepEqual(revisarCambio(".",[{ruta:pagina,texto,lineas:new Set([5])}]),[]);
+  for (const codigo of ['const status = ["OK","NO"]','const codes = ["a","b"]',
+    'const countries = data.countries','const currencies = [preferred, ...all]','const reaction = "🇦🇷"'])
+    assert.deepEqual(temas(archivo(pagina,codigo)),[]);
+  assert.deepEqual(temas(archivo(tel,'// 🇦🇷\nconst flag = <Flag code={code} />')),[]);
+});
+
+test("selector oculto avisa y EventSource con token explícito frena sin mostrarlo", () => {
+  for (const valor of ["useResourceOptions(options)", "useResourceOptions(options, true)"])
+    assert.deepEqual(temas(archivo(pagina,"function Panel({open}) { return "+valor+" }")),[["paginado-y-listados",true]]);
+  for (const valor of ['new EventSource("/api?access_token=privado")',
+    'new window.EventSource("/api?x=1&token=" + secret)',
+    'new EventSource(`/api?accessToken=${key}`)']) {
+    const salida = revisarCambio(".",[archivo(pagina,valor)]);
+    assert.deepEqual(salida.map(h=>[h.tema,h.aviso]),[["datos-y-api",false]]);
+    assert.doesNotMatch(JSON.stringify(salida),/privado|secret/);
+  }
+  for (const codigo of ['useResourceOptions(options)', 'useResourceOptions(options, canRead && open)',
+    'new EventSource("/api?pageToken=cursor")','new EventSource(url, {withCredentials:true})',
+    'const example = "new EventSource(url?token=ejemplo)"'])
+    assert.deepEqual(temas(archivo(pagina,codigo)),[]);
+  const texto = 'function Panel({open}) {\nuseResourceOptions(options)\nreturn null\n}';
+  assert.deepEqual(revisarCambio(".",[{ruta:pagina,texto,lineas:new Set([3])}]),[]);
+});
+
 test("excluye literales, comentarios, piezas compartidas, tests y generados según el caso", () => {
   assert.deepEqual(temas(
     archivo(pagina, '// fetch(url)\nconst a = "new Date()"; useQuery({refetchInterval:false})'),

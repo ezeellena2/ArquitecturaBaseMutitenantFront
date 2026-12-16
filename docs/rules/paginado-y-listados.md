@@ -41,7 +41,7 @@ El aspecto sigue «Criterio · Tablas y listas»: encabezado arena de 40 px, tex
 - Guardar la página o los filtros en `useState`.
 - Escribir la URL fuera de `useQueryUpdate`.
 - Armar a mano el texto "1–10 de 1.234": lo hace `Pagination` con `useFormat`.
-- `useInfiniteQuery` fuera de `useCursorList`.
+- `useInfiniteQuery` fuera de `useCursorList` o pedir opciones de un selector cerrado. Si sigue montado, pasá su condición de apertura a `useResourceOptions`. Si solo se monta al abrir, alcanza con eso. El [arnés](../architecture/arnes.md#reglas-del-cambio) avisa cuando reconoce estado de apertura y una consulta incondicional.
 - Filas esqueleto en la primera carga (160), la cantidad en las opciones de un filtro (143), «Más filtros» o el total en la barra de filtros (144).
 
 ## Copiá de
