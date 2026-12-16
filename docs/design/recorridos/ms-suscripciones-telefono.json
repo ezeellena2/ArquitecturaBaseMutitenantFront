@@ -58,10 +58,10 @@
         "estado": "En prueba: el primer cobro al terminarla"
       },
       "actor": "Lucía Fernández · Grupo Delta",
-      "resultado": "Revisá el primer importe, el preaviso del aumento y la casilla sin marcar.",
+      "resultado": "Hoy no se cobra la cuota. El primer cobro es de $ 25.000 el 26/12/2026. La casilla está vacía y el botón deshabilitado.",
       "titulo": "Suscribirme · En prueba: el primer cobro al terminarla",
-      "texto": "Abrí Suscribirme con el perfil indicado.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Revisá la tarjeta de Formularios, los beneficios y el calendario de Grupo Delta.",
+      "avanzar": "Compará el primer cobro con el precio publicado para el 01/01/2027.",
       "ruta": "/org/modulos · Suscribirme"
     },
     {
@@ -70,10 +70,10 @@
         "estado": "Primer cobro individual"
       },
       "actor": "Lucía Fernández · Grupo Delta",
-      "resultado": "Compará la fecha del primer cobro con la vigencia publicada y la cuota que admite el aumento.",
+      "resultado": "Se abre el checkout ilustrativo. El alta no pide tarjeta dentro de la aplicación. Volver sin confirmar permite revisar la propuesta.",
       "titulo": "Suscribirme · Primer cobro individual",
-      "texto": "Revisá «Formularios» y comprobá qué queda disponible.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Verificá los 30 días de aviso para aplicar $ 28.000. En Probar, marcá la casilla y elegí «Continuar con Mercado Pago».",
+      "avanzar": "Probá volver sin confirmar. Volvé a abrir el checkout y elegí «Simular regreso a Grupo Delta».",
       "ruta": "/org/modulos · Suscribirme"
     },
     {
@@ -82,10 +82,10 @@
         "estado": "Pago sin confirmar"
       },
       "actor": "Lucía Fernández · Grupo Delta",
-      "resultado": "Ya recibimos tu solicitud. No vuelvas a ingresar la tarjeta.",
+      "resultado": "Se mantiene la prueba hasta el 26/12/2026. El regreso no acredita un pago y no se ofrece otra alta.",
       "titulo": "Suscribirme · Pago sin confirmar",
-      "texto": "Revisá «Estamos confirmando el pago» y comprobá qué queda disponible.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Revisá el regreso desde Mercado Pago con la confirmación pendiente.",
+      "avanzar": "Volvé a Módulos. En el siguiente caso la cotización vence antes de autorizar el alta.",
       "ruta": "/org/modulos · Suscribirme"
     },
     {
@@ -94,10 +94,10 @@
         "estado": "Cotización vencida"
       },
       "actor": "Lucía Fernández · Grupo Delta",
-      "resultado": "Revisá el precio actualizado y aceptalo para continuar.",
+      "resultado": "La aceptación anterior ya no vale. Hay que volver a Módulos, revisar la cotización vigente y aceptar de nuevo.",
       "titulo": "Suscribirme · Cotización vencida",
-      "texto": "Revisá «Cambió el precio» y comprobá qué queda disponible.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Revisá el cambio de $ 25.000 a $ 28.000 en una cotización vencida.",
+      "avanzar": "Volvé a Módulos y avanzá al pedido.",
       "ruta": "/org/modulos · Suscribirme"
     },
     {

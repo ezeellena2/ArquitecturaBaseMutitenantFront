@@ -1,0 +1,148 @@
+# Modernización visual · Inventario de partida
+
+**Corte del 16/12/2026.** El plan de Diseño vive en el back, en `docs/plans/2026-12-16-modernizacion-visual.md`. Esta lista permite localizar cada fuente incluso cuando se renueva la navegación. Para abrir una, buscá el ID en el Estudio. El prefijo `M-` identifica su vista de teléfono por convención. No deducir la aprobación, el acceso ni la existencia de una ruta por el nombre.
+
+## Fuentes del Estudio
+
+828 tableros y 124 recorridos en el catálogo. Cada ID aparece una vez. **×2** indica ambos IDs del par. Un nombre sin esa marca requiere comprobar si existe una contraparte con otra convención, si es una pieza auxiliar o si falta diseñarla. El conteo corresponde a tableros, incluidos mapas y antecedentes.
+
+**Referencia** agrupa material que sirve para comparar. **Control** agrupa criterios, guías e índices que deben seguir la decisión al cerrar una tanda. Las letras V agrupan tareas de diseño según el plan. La única renovación aprobada de esta iniciativa es V0, el alta de Suscribirme. Conservar las aprobaciones anteriores hasta que exista un reemplazo explícito.
+
+| Tanda | Página del catálogo | Tableros | Identificadores |
+| --- | --- | ---: | --- |
+| Control | Criterio de diseño | 8 | `Criterio-Botones`, `Criterio-Tablas`, `Criterio-Dialogos`, `Criterio-Formularios`, `Criterio-Avisos`, `Criterio-Menus`, `Criterio-Marco`, `Criterio-Decisiones` |
+| Control | Índice y mapas | 8 | `Recorridos`, `Mapa-Ingreso`, `Indice-llega`, `Indice-entra`, `Indice-persona`, `Indice-empresa`, `Indice-equipo`, `Indice-administra` |
+| Control | Índice y mapas | 6 | `Indice-whatsapp`, `Indice-asistente`, `Indice-formularios`, `Indice-plataforma`, `Indice-manda`, `Indice` |
+| Control | Segunda parte de la base | 2 | `Criterio-Tablas-Base2`, `Criterio-Elegir` |
+| V6 | Segunda parte de la base | 15 | `Rol-Base2` ×2, `Usuarios-Base2` ×2, `Usuario-Base2` ×2, `Empresa-Base2` ×2, `Cuentas-Base2` ×2, `Cuenta-Plat-Base2` ×2, `Auditoria-Plat-Base2` ×2, `WA-Chats-Base2` |
+| V6 | Segunda parte de la base | 13 | `M-WA-Conversacion-Base2`, `Plat-WA-Chats-Base2`, `M-Plat-WA-Conversacion-Base2`, `WA-Difusion-Resultados-Base2` ×2, `Config-Plat-Base2` ×2, `WA-Config-Base2` ×2, `Asistente-Org-Base2` ×2, `Asistente-Personal-Base2` ×2 |
+| V6 | Segunda parte de la base | 11 | `Asistente-Plat-Base2` ×2, `Cuenta-Base2` ×2, `Configuracion-Base2` ×2, `WA-Respuestas-Base2` ×2, `Legales-Base2`, `WA-Difusiones-Base2`, `M-Filas-Base2` |
+| V5 | Sitio público | 6 | `Landing`, `Landing-Movil`, `Pagina-Publica` ×2, `Directorio` ×2 |
+| V5 | Ingreso y registro | 16 | `Ingreso` ×2, `Registro` ×2, `Registro-Empresa` ×2, `Invitacion` ×2, `Sesion` ×2, `Perfil-Suspendido` ×2, `Recuperar` ×2, `Legal` ×2 |
+| V5 | Ingreso y registro | 6 | `Aceptar-Terminos` ×2, `Otro-Acceso-Persona` ×2, `Otro-Acceso` ×2 |
+| V5 | Perfil personal | 15 | `Inicio-Personal` ×2, `Cuenta` ×2, `Cuenta-Agregar` ×2, `Cuenta-Verificar` ×2, `Cuenta-Baja` ×2, `M-Mas-Personal`, `Cuenta-Metodo` ×2, `Asistente-Personal` ×2 |
+| V5 | Perfil personal | 1 | `M-Campana-Personal` |
+| V2 | Organización | 16 | `Inicio-Org` ×2, `Usuarios` ×2, `Usuario` ×2, `Roles` ×2, `Rol` ×2, `Empresas` ×2, `Empresa` ×2, `Configuracion` ×2 |
+| V2 | Organización | 16 | `Auditoria-Org` ×2, `Inicio-Miembro` ×2, `Error-Org` ×2, `Pagina-Org` ×2, `Avisos` ×2, `Configuracion-Dominio` ×2, `Configuracion-Verificar` ×2, `Configuracion-Quitar` ×2 |
+| V2 | Organización | 11 | `Pagina-Org-Despublicar`, `M-Usuarios-Invitar`, `M-Usuario-Empresa`, `Asistente-Org` ×2, `Asistente-Config-Org` ×2, `Asistente-Uso-Org` ×2, `Campana` ×2 |
+| V3 | Organización · Acciones del asistente | 13 | `Asistente-Org-Acciones` ×2, `Usuarios-Invitar-Propuesta` ×2, `Usuario-Propuesta` ×2, `Rol-Propuesta` ×2, `Confirmar-Propuesta` ×2, `Asistente-Org-Reporte` ×2, `M320-Asistente-Org-Reporte` |
+| V3 | Organización · WhatsApp | 13 | `WA-Chats` ×2, `WA-Contacto` ×2, `WA-Admin` ×2, `WA-Admin-Vacio` ×2, `WA-Alta` ×2, `WA-Alta-Meta`, `WA-Alta-Coexistencia`, `WA-Admin-Editar` |
+| V3 | Organización · WhatsApp | 12 | `M-WA-Conversacion`, `M-WA-24h`, `M-WA-Editar`, `WA-Contactos` ×2, `WA-Respuestas` ×2, `WA-Plantillas` ×2, `M-WA-Menu`, `WA-Chats-SinTomar` ×2 |
+| V3 | Organización · WhatsApp | 15 | `WA-Chats-Pasar` ×2, `WA-Chats-Nota` ×2, `WA-Chats-24h`, `WA-Chats-Plantilla` ×2, `WA-Contactos-Importar` ×2, `WA-Difusiones` ×2, `WA-Difusion-Nueva` ×2, `WA-Difusion-Resultados` ×2 |
+| V3 | Organización · WhatsApp | 15 | `WA-Admin-Pago` ×2, `WA-Bot-Recorrido` ×2, `WA-Equipos` ×2, `WA-Equipos-Crear` ×2, `WA-Plantilla-Nueva` ×2, `WA-Telefonos` ×2, `WA-Mensajes` ×2, `M-WA-Mensaje` |
+| V4 | Organización · Formularios | 13 | `FRM-Publicar`, `WA-Chats-Formulario` ×2, `WA-Chats-Respuesta`, `M-WA-Conversacion-Respuesta`, `FRM-Catalogos` ×2, `FRM-Catalogo` ×2, `FRM-Catalogo-Filtros` ×2, `FRM-Biblioteca` ×2 |
+| V4 | Organización · Formularios | 13 | `FRM-Plantilla` ×2, `FRM-Plantilla-Usar`, `FRM-Editor` ×2, `FRM-Publicando`, `FRM-Vista-Oficial` ×2, `WA-Chats-Visor` ×2, `FRM-Respuestas` ×2, `FRM-Respuestas-Filtros` |
+| V4 | Organización · Formularios | 10 | `FRM-Respuesta` ×2, `FRM-Respuestas-Exportar`, `FRM-Editor-Reglas`, `FRM-Editor-Reglas-Bloque`, `FRM-Pdf`, `FRM-Respuesta-Aprobacion` ×2, `WA-Chats-Avisos`, `WA-Chats-Respuesta-21` |
+| V4 | Organización · Formularios | 9 | `WA-Plantilla-Nueva-21` ×2, `M-FRM-Reglas`, `M-FRM-Reglas-Bloque`, `M-WA-Conversacion-Avisos`, `M-WA-Conversacion-Respuesta-21`, `WA-Chats-Asistente`, `WA-Chats-Sugerencia`, `WA-Chats-Audio` |
+| V4 | Organización · Formularios | 10 | `FRM-Faltan` ×2, `FRM-Editor-Asistente`, `FRM-Editor-Sugerencias`, `FRM-Respuesta-Cadena`, `M-WA-Conversacion-Asistente`, `FRM-Editor-Reglas-Plantilla`, `M-FRM-Reglas-Plantilla`, `Campana-14` ×2 |
+| V4 | Organización · Formularios | 15 | `FRM-Catalogo-13` ×2, `FRM-Catalogo-14` ×2, `FRM-Catalogo-Contactos` ×2, `FRM-Catalogo-Importar`, `FRM-Catalogo-Ordenar` ×2, `FRM-Catalogo-Opciones-Propuesta` ×2, `FRM-Catalogo-Opciones-13` ×2, `FRM-Catalogo-Ordenar-13` ×2 |
+| V4 | Organización · Formularios | 14 | `FRM-Catalogo-Opciones` ×2, `FRM-Catalogos-14` ×2, `FRM-Copiar`, `FRM-Dar-De-Baja`, `FRM-Editor-18` ×2, `FRM-Editor-Baja` ×2, `FRM-Formularios-15` ×2, `FRM-Formularios-17` ×2 |
+| V4 | Organización · Formularios | 12 | `FRM-Formularios-21` ×2, `FRM-Formularios-22` ×2, `FRM-Formularios` ×2, `FRM-Publicar-18`, `FRM-Reactivar-Eliminar`, `FRM-Respuesta-Completa`, `FRM-Tablero` ×2, `M-WA-Conversacion-Respuesta-18` |
+| V4 | Organización · Formularios | 13 | `M-WA-Mensaje-14`, `WA-Chats-Formulario-Cliente` ×2, `WA-Chats-Respuesta-18`, `WA-Mensajes-14`, `FRM-Datos-Personas` ×2, `FRM-Usuario-Datos` ×2, `FRM-Catalogo-16` ×2, `FRM-Editor-16` ×2 |
+| V4 | Organización · Formularios | 13 | `FRM-Publicar-16`, `WA-Chats-Formulario-16` ×2, `FRM-Respuestas-16` ×2, `FRM-Catalogo-Campos` ×2, `FRM-Respuestas-18` ×2, `FRM-Respuesta-18` ×2, `FRM-Respuesta-Completa-18`, `FRM-Dar-De-Baja-18` |
+| V4 | Organización · Formularios | 14 | `WA-Chats-Adjuntos` ×2, `FRM-Editor-Condiciones` ×2, `FRM-Editor-Calculo` ×2, `FRM-Editor-Lineas` ×2, `FRM-Respuestas-19` ×2, `FRM-Respuestas-Exportar-19`, `FRM-Respuesta-19` ×2, `WA-Chats-Respuesta-19` |
+| V4 | Organización · Formularios | 13 | `M-WA-Conversacion-Respuesta-19`, `FRM-Tablero-19` ×2, `FRM-Publicar-19`, `FRM-Formularios-20` ×2, `FRM-Cargar-Respuesta` ×2, `FRM-Cargar-Panel`, `FRM-Cargar-Lista` ×2, `FRM-Cargar-Archivos` ×2 |
+| V4 | Organización · Formularios | 16 | `FRM-Cargar-Enviada` ×2, `FRM-Respuestas-20` ×2, `FRM-Respuesta-20` ×2, `FRM-Respuestas-Propias` ×2, `FRM-Editor-Listas` ×2, `FRM-Publicar-20` ×2, `WA-Chats-Formulario-20` ×2, `FRM-Editor-Ubicacion` ×2 |
+| V4 | Organización · Formularios | 16 | `FRM-Editor-20` ×2, `FRM-Respuestas-21` ×2, `FRM-Tablero-21` ×2, `FRM-Respuesta-Corregir` ×2, `FRM-Respuesta-Anular` ×2, `FRM-Respuestas-Propias-21` ×2, `FRM-Editor-21` ×2, `FRM-Cargar-Respuesta-21` ×2 |
+| V4 | Organización · Formularios | 11 | `FRM-Dar-De-Baja-21`, `FRM-Editor-Baja-21`, `Campana-21` ×2, `Cuenta-21` ×2, `WA-Asistente` ×2, `WA-Asistente-Casos`, `WA-Asistente-Probar`, `WA-Asistente-Limites` |
+| V4 | Organización · Formularios | 12 | `WA-Modo-Atencion` ×2, `WA-Preguntas-Sin-Respuesta` ×2, `WA-Chats-Casos` ×2, `FRM-Editor-Reglas-23`, `M-FRM-Reglas-23`, `FRM-Dar-De-Baja-23`, `FRM-Editor-Baja-23`, `Campana-23` ×2 |
+| V4 | Organización · Formularios | 16 | `WA-Asistentes` ×2, `WA-Equipo-Asistente` ×2, `WA-Chats-Casos-24` ×2, `FRM-Documentos` ×2, `Campana-25` ×2, `WA-Chats-Documento` ×2, `FRM-Armar-Con-IA` ×2, `FRM-Respuesta-25` ×2 |
+| V4 | Organización · Formularios | 11 | `FRM-Editor-Lectura` ×2, `FRM-Plantilla-25` ×2, `WA-Asistente-Casos-25`, `Asistente-Org-25` ×2, `FRM-Catalogo-Propuesta-25`, `FRM-Formularios-25`, `FRM-Catalogos-25`, `FRM-Faltan-25` |
+| V4 | Organización · Formularios | 5 | `M-WA-Flow-Prellenado`, `M-WA-Armar-Con-IA`, `FRM-Config-Org` ×2, `FRM-Config-Plat` |
+| V2 | Plataforma | 16 | `Organizaciones` ×2, `Organizacion` ×2, `Cuentas` ×2, `Auditoria-Plat` ×2, `Config-Plat` ×2, `Cuenta-Plat` ×2, `Recuperaciones` ×2, `Legales` ×2 |
+| V2 | Plataforma | 13 | `M-Mas-Plat`, `M-Auditoria-Plat-Detalle`, `Plat-WA-Chats` ×2, `Plat-WA-Numero` ×2, `Plat-WA-Alta` ×2, `Plat-WA-Bot` ×2, `Plat-WA-Bot-Recorrido`, `Plat-WA-Equipos` ×2 |
+| V2 | Plataforma | 11 | `Plat-WA-Plantillas` ×2, `M-Plat-WA-Conversacion`, `Asistente-Plat` ×2, `Plat-Asistente-Config` ×2, `Plat-Asistente-Uso` ×2, `Campana-Plat` ×2 |
+| V4 | Plataforma · Formularios | 9 | `Plat-FRM-Biblioteca` ×2, `Plat-FRM-Plantilla-Nueva`, `Plat-FRM-Plantilla`, `Plat-FRM-Publicar`, `Plat-FRM-Retirar`, `Plat-FRM-Categorias`, `Plat-FRM-Plantilla-Reglas`, `Plat-FRM-Plantilla-Lectura` |
+| V4 | Plataforma · Formularios | 3 | `Plat-FRM-Pdf`, `Plat-Asistente-Config-23` ×2 |
+| Control | Textos y mensajes | 2 | `Palabras`, `Mensajes` |
+| V6 | Propuesta · Bases externas | 16 | `BX-Configuracion` ×2, `BX-Conexion` ×2, `BX-Probar` ×2, `Organizacion-BX` ×2, `Plat-BX-Consulta` ×2, `Config-Plat-BX` ×2, `Rol-BX` ×2, `Cuenta-Plat-BX` ×2 |
+| V6 | Propuesta · Vigencias e integraciones MCP | 16 | `Config-Plat-MCP` ×2, `MCP-Integraciones-Org` ×2, `MCP-Integracion-Alta` ×2, `MCP-Integracion-Secreto` ×2, `MCP-Integracion-Rotar` ×2, `MCP-Integracion-Baja` ×2, `MCP-Integracion-Comentarios` ×2, `MCP-Cliente` ×2 |
+| V6 | Propuesta · Vigencias e integraciones MCP | 12 | `MCP-Cliente-Alta` ×2, `MCP-Cliente-Probar` ×2, `Organizacion-MCP` ×2, `Campana-MCP` ×2, `Rol-MCP` ×2, `Cuenta-Plat-MCP` ×2 |
+| Referencia | Módulos y suscripciones | 15 | `Indice-modulos`, `MOD-Modulos` ×2, `MOD-Suscribir` ×2, `MOD-Pedir` ×2, `MOD-Confirmar` ×2, `MOD-Exportar` ×2, `Plat-MOD-Catalogo` ×2, `Plat-MOD-Modulo` ×2 |
+| Referencia | Módulos y suscripciones | 11 | `Plat-MOD-Precio` ×2, `Plat-MOD-Pedidos` ×2, `Plat-MOD-Suscripciones` ×2, `Plat-Org-Modulos` ×2, `Config-Plat-Modulos` ×2, `Mensajes-Modulos` |
+| Referencia | Fuera de los índices | 12 | `Enlace` ×2, `FRM-Catalogo-Filtros-v128` ×2, `FRM-Catalogo-Nuevo-v128`, `FRM-Catalogo-Nuevo`, `FRM-Catalogo-Opcion` ×2, `FRM-Catalogo-Propuesta`, `FRM-Catalogo-Tipo`, `FRM-Catalogo-v128` ×2 |
+| Referencia | Fuera de los índices | 13 | `FRM-Catalogos-23`, `FRM-Catalogos-v128` ×2, `FRM-Ficha` ×2, `FRM-Ingles`, `FRM-Listado-v127` ×2, `FRM-Listado` ×2, `FRM-Nuevo`, `FRM-Por-Aprobar` ×2 |
+| Referencia | Fuera de los índices | 9 | `FRM-Prefijo`, `FRM-Pregunta` ×2, `FRM-Publicacion`, `FRM-Publicar-v127`, `M-WA-Conversacion-Respuesta-v127`, `WA-Chats-Formulario-v127` ×2, `WA-Chats-Respuesta-v127` |
+| V1 | Organización · Contratación y salida | 8 | `MS-Modulos` ×2, `MS-Pedir` ×2, `MS-Confirmar` ×2, `MS-Exportar` ×2 |
+| V0 | Organización · Contratación y salida | 2 | `MS-Suscribir` ×2 |
+| V1 | Plataforma · Gestión comercial | 14 | `MS-Catalogo` ×2, `MS-Ficha` ×2, `MS-Precio` ×2, `MS-Pedidos` ×2, `MS-Suscripciones` ×2, `MS-Organizacion` ×2, `MS-Configuracion` ×2 |
+| V1 | Avisos · Correo y WhatsApp | 2 | `MS-Mensajes` ×2 |
+| V3 | N1 · Bandeja y preferencias | 6 | `NT-Bandeja` ×2, `NT-Preferencias` ×2, `NT-Abrir` ×2 |
+| V3 | N2 · Recordatorios y reglas | 12 | `NT-Recordatorios` ×2, `NT-Recordatorio` ×2, `NT-Reglas` ×2, `NT-Regla` ×2, `NT-Simulacion` ×2, `NT-Agenda` ×2 |
+| V3 | N3 · Correo y diagnóstico | 10 | `NT-Resumen` ×2, `NT-Entregas` ×2, `NT-Diagnostico` ×2, `NT-Revision` ×2, `Plat-NT-Remitentes` ×2 |
+| V3 | N4 · Políticas y aprobación | 16 | `Plat-NT-Politicas` ×2, `NT-Politicas` ×2, `NT-Plantillas` ×2, `NT-Plantilla` ×2, `Plat-NT-Plantillas` ×2, `NT-Aprobaciones` ×2, `Plat-NT-Aprobaciones` ×2, `NT-Ensayo` ×2 |
+| V3 | N5 · Comunicados de Plataforma | 10 | `Plat-NT-Comunicados` ×2, `Plat-NT-Editor` ×2, `Plat-NT-Resultado` ×2, `NT-Responsables` ×2, `NT-Comunicado-Lectura` ×2 |
+| V3 | N6 · Públicos y campañas | 16 | `NT-Publicos` ×2, `NT-Campana` ×2, `NT-Campana-Revision` ×2, `NT-Consentimientos` ×2, `NT-Importacion` ×2, `NT-Suscripciones-Organizaciones` ×2, `NT-Baja` ×2, `NT-Dominio` ×2 |
+| V3 | N7 · WhatsApp y conversaciones | 6 | `NT-WhatsApp` ×2, `NT-Canal-Estado` ×2, `NT-Conversacion` ×2 |
+| V3 | N8 · Secuencias y calendario | 12 | `NT-Origenes` ×2, `NT-Secuencia` ×2, `NT-Calendario` ×2, `NT-Simulacion-Temporal` ×2, `NT-Empresa` ×2, `NT-Seguimiento` ×2 |
+| V3 | N9 · Asistente y MCP | 6 | `NT-Asistente` ×2, `NT-Integraciones` ×2, `NT-Ejecucion` ×2 |
+| V3 | N10 · Conexiones externas | 8 | `NT-Fuente-Externa` ×2, `NT-Mapeo` ×2, `NT-Sincronizacion` ×2, `NT-Entrada` ×2 |
+| V3 | N11 · Canales y dispositivos | 12 | `Plat-NT-Canales` ×2, `NT-Canales` ×2, `NT-Canal` ×2, `NT-Dispositivos` ×2, `NT-Preferencia-Canal` ×2, `NT-Aviso-Interno` ×2 |
+| V3 | N12 · Resultados y operación | 8 | `NT-Resultados` ×2, `Plat-NT-Operacion` ×2, `NT-Detalle-Ejecucion` ×2, `Plat-NT-Recuperacion` ×2 |
+| V3 | S1 · Pedir ayuda | 6 | `SO-Pedidos` ×2, `SO-Nuevo` ×2, `SO-Inicio` ×2 |
+| V3 | S2 · Seguir el pedido | 6 | `SO-Detalle` ×2, `SO-Avisos` ×2, `SO-Preferencias` ×2 |
+| V3 | S3 · Video y conservación | 8 | `SO-Grabacion` ×2, `SO-Video` ×2, `SO-Limites` ×2, `SO-Borrar` ×2 |
+| V3 | S4 · Sumarse | 4 | `SO-Similares` ×2, `SO-Adhesion` ×2 |
+| V3 | S5 · Clasificación | 2 | `SO-Clasificacion` ×2 |
+| V3 | S6 · Resolver | 6 | `SO-Falla` ×2, `SO-Sistema` ×2, `SO-Resolucion` ×2 |
+| V3 | S7 · WhatsApp | 4 | `SO-WhatsApp` ×2, `SO-Agente` ×2 |
+| V4 | 317 · Formularios por WhatsApp | 8 | `T22-Modalidad` ×2, `T22-Participante` ×2, `T22-Carga` ×2, `T22-Limites` ×2 |
+| V6 | 318 · Proveedores y modelos | 4 | `T22-Proveedor` ×2, `T22-Modelos` ×2 |
+| V2 | 319 · Tareas de Plataforma | 4 | `T22-Tareas` ×2, `T22-Horario` ×2 |
+| V4 | 320 · Catálogos | 2 | `T22-Catalogos` ×2 |
+| V3 | 321 · Fuera de las 24 horas | 2 | `T22-Plantilla` ×2 |
+| V6 | 322 · KAN-784 · Bases externas | 6 | `T22-Bases` ×2, `T22-Conexion` ×2, `T22-Asistencia` ×2 |
+| V3 | 323 · KAN-825 · Reactivación | 4 | `T22-Reactivar` ×2, `T22-Pendientes` ×2 |
+| V4 | 324 · KAN-664 · Fotos | 2 | `T22-Visor` ×2 |
+
+## Contraste con la aplicación
+
+97 archivos con sufijo `Page.tsx` bajo `src/`. Son candidatos para cruzar con las rutas, incluyendo contenedores y piezas compartidas. Completar con diálogos, hojas, componentes registrados por módulos y pantallas con otro sufijo antes de cerrar cada tanda. Una vista con varios accesos se prueba por separado.
+
+| Carpeta desde src | Archivos sin el sufijo Page.tsx |
+| --- | --- |
+| `areas/business/audit/pages` | Audit |
+| `areas/business/companies/pages` | Companies, CompanyDetail |
+| `areas/business/home/pages` | BusinessHome |
+| `areas/business/public-page/pages` | PublicPage |
+| `areas/business/roles/pages` | RoleEditor, Roles |
+| `areas/business/settings/pages` | Settings |
+| `areas/business/users/pages` | UserDetail, Users |
+| `areas/personal/account/components` | DeletionRequested |
+| `areas/personal/account/pages` | Account |
+| `areas/personal/home/pages` | PersonalHome |
+| `areas/platform/accounts/pages` | Account, Accounts |
+| `areas/platform/audit/pages` | SecurityAudit |
+| `areas/platform/home/pages` | PlatformHome |
+| `areas/platform/legal/pages` | LegalDocuments, PublishLegalVersion |
+| `areas/platform/recoveries/pages` | Recoveries |
+| `areas/platform/settings/pages` | PlatformSettings |
+| `areas/platform/tenants/pages` | Organization, Organizations |
+| `areas/public/auth/pages` | BusinessSignup, Callback, Invitation, Login, RecoverAccount, Signup |
+| `areas/public/errors/pages` | Forbidden, NotFound, OrganizationUnavailable, OtherAccess |
+| `areas/public/legal/pages` | AcceptTerms, LegalDocument |
+| `areas/public/site/pages` | Directory, Landing |
+| `areas/storefront/site/pages` | Public, StorefrontUnavailable |
+| `auth` | SessionStatus |
+| `layouts` | More |
+| `layouts/notifications` | Notifications |
+| `modules/assistant/pages` | AssistantPhone |
+| `modules/assistant/settings` | OrganizationAssistantSettings, PlatformAssistantSettings |
+| `modules/assistant/usage` | AssistantUsage, OrganizationAssistantUsage, PlatformAssistantUsage |
+| `modules/forms/components/pdf` | Pdf |
+| `modules/forms/documents/pages` | BuildForm, Documents |
+| `modules/forms/pages` | CatalogEditor, Catalogs, FormEditor, Form, FormRecords, FormRules, FormSuggestions, Forms, LoadResponse, MissingForms, PdfDesign, PersonData, PlatformTemplateCategories, PlatformTemplate, PlatformTemplates, RecordFull, TemplateLibrary, Template |
+| `modules/forms/settings` | FormSettings, OrganizationFormSettings, PlatformFormSettings |
+| `modules/whatsapp/assistant/pages` | Assistant, Assistants, LegacyAssistant, UnansweredTopics |
+| `modules/whatsapp/bot/pages` | Bot, PlatformBot |
+| `modules/whatsapp/broadcasts/pages` | Broadcast, Broadcasts, NewBroadcast |
+| `modules/whatsapp/chats/pages` | Chats |
+| `modules/whatsapp/contacts/pages` | Contact, Contacts |
+| `modules/whatsapp/numbers/pages` | Numbers, PlatformNumber |
+| `modules/whatsapp/personal/pages` | Messages |
+| `modules/whatsapp/phones/pages` | LoadPhones |
+| `modules/whatsapp/settings/pages` | WhatsAppSettings |
+| `modules/whatsapp/teams/pages` | Teams |
+| `modules/whatsapp/templates/pages` | Templates |
+| `shared/hooks` | useEdit |
+| `shared/ui` | ConversationTopics, Forbidden, LoadError, NotFound, Page.tsx |
