@@ -1216,7 +1216,7 @@ export interface paths {
                         "text/json": components["schemas"]["WhatsAppBroadcastResponse"];
                     };
                 };
-                /** @description Bad Request; WhatsApp.Broadcast.NoRecipients */
+                /** @description Bad Request; WhatsApp.Broadcast.NoRecipients; WhatsApp.Broadcast.InvalidWindow */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -1891,7 +1891,130 @@ export interface paths {
                         "application/problem+json": components["schemas"]["ProblemDetails"];
                     };
                 };
-                /** @description Conflict; WhatsApp.Broadcast.NotPaused; WhatsApp.Template.NotApproved; WhatsApp.Broadcast.TemplateWithoutUnsubscribe; WhatsApp.Conversation.PaymentRequired; WhatsApp.Conversation.ReconnectRequired; WhatsApp.Conversation.NumberRestricted */
+                /** @description Conflict; WhatsApp.Broadcast.WindowExpired; WhatsApp.Broadcast.NotPaused; WhatsApp.Template.NotApproved; WhatsApp.Broadcast.TemplateWithoutUnsubscribe; WhatsApp.Conversation.PaymentRequired; WhatsApp.Conversation.ReconnectRequired; WhatsApp.Conversation.NumberRestricted */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unprocessable Entity */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Security.RateLimit.Exceeded */
+                429: {
+                    headers: {
+                        /** @description Opcional: segundos iguales a retryAfter cuando la respuesta incluye esa metadata entera. Identity.Account.LockedOut no incluye plazo ni este encabezado. */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organization/whatsapp/broadcasts/{id}/reschedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Atención por WhatsApp (ADR 0038). La organización sale del token y el número de Meta; nunca del cuerpo. Un destinatario suma Uncertain («Sin confirmar», decisión 255): no cuenta como enviado ni como «No llegó», sin revisión. */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /** @description UUID por operación. Reusar la misma key y cuerpo para reintentar; otra key representa otra operación. */
+                    "Idempotency-Key": string;
+                };
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["RescheduleWhatsAppBroadcastHttpRequest"];
+                    "text/json": components["schemas"]["RescheduleWhatsAppBroadcastHttpRequest"];
+                    "application/*+json": components["schemas"]["RescheduleWhatsAppBroadcastHttpRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["WhatsAppBroadcastResponse"];
+                        "application/json": components["schemas"]["WhatsAppBroadcastResponse"];
+                        "text/json": components["schemas"]["WhatsAppBroadcastResponse"];
+                    };
+                };
+                /** @description Bad Request; WhatsApp.Broadcast.InvalidWindow */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Not Found; WhatsApp.Broadcast.NotFound */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict; WhatsApp.Broadcast.NoEligibleRecipients; WhatsApp.Broadcast.NotPaused; WhatsApp.Template.NotApproved; WhatsApp.Broadcast.TemplateWithoutUnsubscribe; WhatsApp.Conversation.PaymentRequired; WhatsApp.Conversation.ReconnectRequired; WhatsApp.Conversation.NumberRestricted */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -53844,6 +53967,8 @@ export interface components {
             audience?: null | components["schemas"]["WhatsAppAudienceInput"];
             /** Format: date-time */
             scheduledAtUtc?: null | string;
+            /** Format: date-time */
+            sendUntilUtc?: null | string;
         };
         /** @description Plataforma no elige bandeja: sus equipos son de operadores (accountId); en la organización memberIds son miembros (memberId). */
         CreateWhatsAppTeamHttpRequest: {
@@ -59510,6 +59635,14 @@ export interface components {
         } | {
             phone: components["schemas"]["PhoneInputHttpRequest"];
         });
+        RescheduleWhatsAppBroadcastHttpRequest: {
+            /** Format: uint32 */
+            version?: null | number;
+            /** Format: date-time */
+            scheduledAtUtc?: null | string;
+            /** Format: date-time */
+            sendUntilUtc?: null | string;
+        };
         /** @description Resolver manualmente una publicación en `NeedsReview`: `Published` («Salió») o `NotPublished` («No salió», E14, 175). */
         ResolveFormPublicationHttpRequest: {
             outcome?: null | components["schemas"]["FormPublicationResolutionOutcome"];
@@ -60446,6 +60579,8 @@ export interface components {
             estimatedCost?: null | components["schemas"]["Money"];
             country?: null | string;
             isApproximate: boolean;
+            /** Format: int32 */
+            maxValidityHours: number;
         };
         WhatsAppBroadcastListResponse: {
             broadcasts: components["schemas"]["PagedResultOfWhatsAppBroadcastResponse"];
@@ -60461,7 +60596,7 @@ export interface components {
          * @description Motivo operativo por el que una difusión en curso quedó en pausa.
          * @enum {string}
          */
-        WhatsAppBroadcastPauseReason: "ChannelReconnectRequired" | "ChannelPaymentMissing" | "ChannelRestricted" | "ChannelUnavailable";
+        WhatsAppBroadcastPauseReason: "ChannelReconnectRequired" | "ChannelPaymentMissing" | "ChannelRestricted" | "ChannelUnavailable" | "WindowExpired";
         /** @description Detalle operativo de una difusión en pausa para mostrar el motivo, si se puede reanudar y el plazo si está restringida. */
         WhatsAppBroadcastPauseResponse: {
             reason: components["schemas"]["WhatsAppBroadcastPauseReason"];
@@ -60511,6 +60646,32 @@ export interface components {
              */
             sent: number;
             pause?: null | components["schemas"]["WhatsAppBroadcastPauseResponse"];
+            /** Format: date-time */
+            sendUntilUtc?: null | string;
+            /** Format: date-time */
+            effectiveSendUntilUtc?: null | string;
+            /**
+             * Format: int32
+             * @default 0
+             */
+            maxValidityHours: number;
+            /**
+             * Format: int32
+             * @default 0
+             */
+            scheduleRevision: number;
+            /** @default false */
+            canReschedule: boolean;
+            /**
+             * Format: int32
+             * @default 0
+             */
+            pending: number;
+            /**
+             * Format: int32
+             * @default 0
+             */
+            queued: number;
         };
         /** @enum {string} */
         WhatsAppBroadcastStatus: "Scheduled" | "Sending" | "Paused" | "Sent" | "Cancelled";
@@ -61055,7 +61216,7 @@ export interface components {
          * @description `Uncertain` («Sin confirmar», decisión 255) se deriva al leer, desde la cola: no cuenta como enviado ni como «No llegó».
          * @enum {string}
          */
-        WhatsAppRecipientStatus: "Pending" | "Sent" | "Delivered" | "Read" | "Replied" | "Unsubscribed" | "Failed" | "Uncertain";
+        WhatsAppRecipientStatus: "Pending" | "Sent" | "Delivered" | "Read" | "Replied" | "Unsubscribed" | "Failed" | "Uncertain" | "Queued";
         WhatsAppReferenceResponse: {
             /** Format: uuid */
             id: string;

@@ -19266,20 +19266,30 @@
               "broadcasts": {
                 "items": [
                   {
+                    "queued": 0,
+                    "pending": 0,
+                    "maxValidityHours": 24,
+                    "scheduleRevision": 1,
+                    "canReschedule": false,
+                    "sendUntilUtc": null,
+                    "effectiveSendUntilUtc": null,
                     "variables": [],
                     "status": "Sent",
                     "scheduledAtUtc": null,
                     "sentAtUtc": "2026-09-25T12:00:00Z",
+                    "sent": 124,
                     "delivered": 118,
                     "read": 86,
                     "replied": 12,
                     "unsubscribed": 2,
                     "failed": 6,
+                    "uncertain": 0,
                     "estimatedCost": {
                       "amount": 7.66,
                       "currency": "USD"
                     },
                     "version": 5,
+                    "pause": null,
                     "id": "broadcast-empanadas",
                     "name": "20 % en empanadas",
                     "template": {
@@ -19293,20 +19303,30 @@
                     "recipients": 124
                   },
                   {
+                    "queued": 0,
+                    "pending": 48,
+                    "maxValidityHours": 24,
+                    "scheduleRevision": 1,
+                    "canReschedule": false,
+                    "sendUntilUtc": null,
+                    "effectiveSendUntilUtc": null,
                     "variables": [],
                     "status": "Scheduled",
                     "scheduledAtUtc": "2026-12-20T12:00:00Z",
                     "sentAtUtc": null,
+                    "sent": 0,
                     "delivered": 0,
                     "read": 0,
                     "replied": 0,
                     "unsubscribed": 0,
                     "failed": 0,
+                    "uncertain": 0,
                     "estimatedCost": {
                       "amount": 2.97,
                       "currency": "USD"
                     },
                     "version": 2,
+                    "pause": null,
                     "id": "broadcast-fiestas",
                     "name": "Horario de fiestas",
                     "template": {
@@ -19320,20 +19340,30 @@
                     "recipients": 48
                   },
                   {
+                    "queued": 0,
+                    "pending": 0,
+                    "maxValidityHours": 24,
+                    "scheduleRevision": 1,
+                    "canReschedule": false,
+                    "sendUntilUtc": null,
+                    "effectiveSendUntilUtc": null,
                     "variables": [],
                     "status": "Sent",
                     "scheduledAtUtc": null,
                     "sentAtUtc": "2026-09-02T13:00:00Z",
+                    "sent": 48,
                     "delivered": 47,
                     "read": 40,
                     "replied": 3,
                     "unsubscribed": 0,
                     "failed": 1,
+                    "uncertain": 0,
                     "estimatedCost": {
                       "amount": 2.97,
                       "currency": "USD"
                     },
                     "version": 4,
+                    "pause": null,
                     "id": "broadcast-novedades",
                     "name": "Nuevos productos",
                     "template": {
@@ -19354,7 +19384,8 @@
                 "hasPrevious": false,
                 "hasNext": false
               },
-              "scheduled": 1
+              "scheduled": 1,
+              "paused": 0
             }
           },
           {
@@ -19495,20 +19526,30 @@
               "broadcasts": {
                 "items": [
                   {
+                    "queued": 0,
+                    "pending": 0,
+                    "maxValidityHours": 24,
+                    "scheduleRevision": 1,
+                    "canReschedule": false,
+                    "sendUntilUtc": null,
+                    "effectiveSendUntilUtc": null,
                     "variables": [],
                     "status": "Sent",
                     "scheduledAtUtc": null,
                     "sentAtUtc": "2026-09-25T12:00:00Z",
+                    "sent": 124,
                     "delivered": 118,
                     "read": 86,
                     "replied": 12,
                     "unsubscribed": 2,
                     "failed": 6,
+                    "uncertain": 0,
                     "estimatedCost": {
                       "amount": 7.66,
                       "currency": "USD"
                     },
                     "version": 5,
+                    "pause": null,
                     "id": "broadcast-empanadas",
                     "name": "20 % en empanadas",
                     "template": {
@@ -19522,20 +19563,30 @@
                     "recipients": 124
                   },
                   {
+                    "queued": 0,
+                    "pending": 48,
+                    "maxValidityHours": 24,
+                    "scheduleRevision": 1,
+                    "canReschedule": false,
+                    "sendUntilUtc": null,
+                    "effectiveSendUntilUtc": null,
                     "variables": [],
                     "status": "Scheduled",
                     "scheduledAtUtc": "2026-12-20T12:00:00Z",
                     "sentAtUtc": null,
+                    "sent": 0,
                     "delivered": 0,
                     "read": 0,
                     "replied": 0,
                     "unsubscribed": 0,
                     "failed": 0,
+                    "uncertain": 0,
                     "estimatedCost": {
                       "amount": 2.97,
                       "currency": "USD"
                     },
                     "version": 2,
+                    "pause": null,
                     "id": "broadcast-fiestas",
                     "name": "Horario de fiestas",
                     "template": {
@@ -19549,20 +19600,30 @@
                     "recipients": 48
                   },
                   {
+                    "queued": 0,
+                    "pending": 0,
+                    "maxValidityHours": 24,
+                    "scheduleRevision": 1,
+                    "canReschedule": false,
+                    "sendUntilUtc": null,
+                    "effectiveSendUntilUtc": null,
                     "variables": [],
                     "status": "Sent",
                     "scheduledAtUtc": null,
                     "sentAtUtc": "2026-09-02T13:00:00Z",
+                    "sent": 48,
                     "delivered": 47,
                     "read": 40,
                     "replied": 3,
                     "unsubscribed": 0,
                     "failed": 1,
+                    "uncertain": 0,
                     "estimatedCost": {
                       "amount": 2.97,
                       "currency": "USD"
                     },
                     "version": 4,
+                    "pause": null,
                     "id": "broadcast-novedades",
                     "name": "Nuevos productos",
                     "template": {
@@ -19583,7 +19644,8 @@
                 "hasPrevious": false,
                 "hasNext": false
               },
-              "scheduled": 1
+              "scheduled": 1,
+              "paused": 0
             }
           },
           {
@@ -19730,20 +19792,30 @@
               "broadcasts": {
                 "items": [
                   {
+                    "queued": 0,
+                    "pending": 0,
+                    "maxValidityHours": 24,
+                    "scheduleRevision": 1,
+                    "canReschedule": false,
+                    "sendUntilUtc": null,
+                    "effectiveSendUntilUtc": null,
                     "variables": [],
                     "status": "Sent",
                     "scheduledAtUtc": null,
                     "sentAtUtc": "2026-09-25T12:00:00Z",
+                    "sent": 124,
                     "delivered": 118,
                     "read": 86,
                     "replied": 12,
                     "unsubscribed": 2,
                     "failed": 6,
+                    "uncertain": 0,
                     "estimatedCost": {
                       "amount": 7.66,
                       "currency": "USD"
                     },
                     "version": 5,
+                    "pause": null,
                     "id": "broadcast-empanadas",
                     "name": "20 % en empanadas",
                     "template": {
@@ -19757,20 +19829,30 @@
                     "recipients": 124
                   },
                   {
+                    "queued": 0,
+                    "pending": 48,
+                    "maxValidityHours": 24,
+                    "scheduleRevision": 1,
+                    "canReschedule": false,
+                    "sendUntilUtc": null,
+                    "effectiveSendUntilUtc": null,
                     "variables": [],
                     "status": "Scheduled",
                     "scheduledAtUtc": "2026-12-20T12:00:00Z",
                     "sentAtUtc": null,
+                    "sent": 0,
                     "delivered": 0,
                     "read": 0,
                     "replied": 0,
                     "unsubscribed": 0,
                     "failed": 0,
+                    "uncertain": 0,
                     "estimatedCost": {
                       "amount": 2.97,
                       "currency": "USD"
                     },
                     "version": 2,
+                    "pause": null,
                     "id": "broadcast-fiestas",
                     "name": "Horario de fiestas",
                     "template": {
@@ -19784,20 +19866,30 @@
                     "recipients": 48
                   },
                   {
+                    "queued": 0,
+                    "pending": 0,
+                    "maxValidityHours": 24,
+                    "scheduleRevision": 1,
+                    "canReschedule": false,
+                    "sendUntilUtc": null,
+                    "effectiveSendUntilUtc": null,
                     "variables": [],
                     "status": "Sent",
                     "scheduledAtUtc": null,
                     "sentAtUtc": "2026-09-02T13:00:00Z",
+                    "sent": 48,
                     "delivered": 47,
                     "read": 40,
                     "replied": 3,
                     "unsubscribed": 0,
                     "failed": 1,
+                    "uncertain": 0,
                     "estimatedCost": {
                       "amount": 2.97,
                       "currency": "USD"
                     },
                     "version": 4,
+                    "pause": null,
                     "id": "broadcast-novedades",
                     "name": "Nuevos productos",
                     "template": {
@@ -19818,7 +19910,8 @@
                 "hasPrevious": false,
                 "hasNext": false
               },
-              "scheduled": 1
+              "scheduled": 1,
+              "paused": 0
             }
           },
           {
@@ -19951,20 +20044,30 @@
               "broadcasts": {
                 "items": [
                   {
+                    "queued": 0,
+                    "pending": 0,
+                    "maxValidityHours": 24,
+                    "scheduleRevision": 1,
+                    "canReschedule": false,
+                    "sendUntilUtc": null,
+                    "effectiveSendUntilUtc": null,
                     "variables": [],
                     "status": "Sent",
                     "scheduledAtUtc": null,
                     "sentAtUtc": "2026-09-25T12:00:00Z",
+                    "sent": 124,
                     "delivered": 118,
                     "read": 86,
                     "replied": 12,
                     "unsubscribed": 2,
                     "failed": 6,
+                    "uncertain": 0,
                     "estimatedCost": {
                       "amount": 7.66,
                       "currency": "USD"
                     },
                     "version": 5,
+                    "pause": null,
                     "id": "broadcast-empanadas",
                     "name": "20 % en empanadas",
                     "template": {
@@ -19978,20 +20081,30 @@
                     "recipients": 124
                   },
                   {
+                    "queued": 0,
+                    "pending": 48,
+                    "maxValidityHours": 24,
+                    "scheduleRevision": 1,
+                    "canReschedule": false,
+                    "sendUntilUtc": null,
+                    "effectiveSendUntilUtc": null,
                     "variables": [],
                     "status": "Cancelled",
                     "scheduledAtUtc": "2026-12-20T12:00:00Z",
                     "sentAtUtc": null,
+                    "sent": 0,
                     "delivered": 0,
                     "read": 0,
                     "replied": 0,
                     "unsubscribed": 0,
                     "failed": 0,
+                    "uncertain": 0,
                     "estimatedCost": {
                       "amount": 2.97,
                       "currency": "USD"
                     },
                     "version": 3,
+                    "pause": null,
                     "id": "broadcast-fiestas",
                     "name": "Horario de fiestas",
                     "template": {
@@ -20005,20 +20118,30 @@
                     "recipients": 48
                   },
                   {
+                    "queued": 0,
+                    "pending": 0,
+                    "maxValidityHours": 24,
+                    "scheduleRevision": 1,
+                    "canReschedule": false,
+                    "sendUntilUtc": null,
+                    "effectiveSendUntilUtc": null,
                     "variables": [],
                     "status": "Sent",
                     "scheduledAtUtc": null,
                     "sentAtUtc": "2026-09-02T13:00:00Z",
+                    "sent": 48,
                     "delivered": 47,
                     "read": 40,
                     "replied": 3,
                     "unsubscribed": 0,
                     "failed": 1,
+                    "uncertain": 0,
                     "estimatedCost": {
                       "amount": 2.97,
                       "currency": "USD"
                     },
                     "version": 4,
+                    "pause": null,
                     "id": "broadcast-novedades",
                     "name": "Nuevos productos",
                     "template": {
@@ -20039,7 +20162,8 @@
                 "hasPrevious": false,
                 "hasNext": false
               },
-              "scheduled": 0
+              "scheduled": 0,
+              "paused": 0
             }
           },
           {
@@ -20172,20 +20296,30 @@
               "broadcasts": {
                 "items": [
                   {
+                    "queued": 0,
+                    "pending": 0,
+                    "maxValidityHours": 24,
+                    "scheduleRevision": 1,
+                    "canReschedule": false,
+                    "sendUntilUtc": null,
+                    "effectiveSendUntilUtc": null,
                     "variables": [],
                     "status": "Sent",
                     "scheduledAtUtc": null,
                     "sentAtUtc": "2026-09-25T12:00:00Z",
+                    "sent": 124,
                     "delivered": 118,
                     "read": 86,
                     "replied": 12,
                     "unsubscribed": 2,
                     "failed": 6,
+                    "uncertain": 0,
                     "estimatedCost": {
                       "amount": 7.66,
                       "currency": "USD"
                     },
                     "version": 5,
+                    "pause": null,
                     "id": "broadcast-empanadas",
                     "name": "20 % en empanadas",
                     "template": {
@@ -20199,20 +20333,30 @@
                     "recipients": 124
                   },
                   {
+                    "queued": 0,
+                    "pending": 48,
+                    "maxValidityHours": 24,
+                    "scheduleRevision": 1,
+                    "canReschedule": false,
+                    "sendUntilUtc": null,
+                    "effectiveSendUntilUtc": null,
                     "variables": [],
                     "status": "Scheduled",
                     "scheduledAtUtc": "2026-12-20T12:00:00Z",
                     "sentAtUtc": null,
+                    "sent": 0,
                     "delivered": 0,
                     "read": 0,
                     "replied": 0,
                     "unsubscribed": 0,
                     "failed": 0,
+                    "uncertain": 0,
                     "estimatedCost": {
                       "amount": 2.97,
                       "currency": "USD"
                     },
                     "version": 2,
+                    "pause": null,
                     "id": "broadcast-fiestas",
                     "name": "Horario de fiestas",
                     "template": {
@@ -20226,20 +20370,30 @@
                     "recipients": 48
                   },
                   {
+                    "queued": 0,
+                    "pending": 0,
+                    "maxValidityHours": 24,
+                    "scheduleRevision": 1,
+                    "canReschedule": false,
+                    "sendUntilUtc": null,
+                    "effectiveSendUntilUtc": null,
                     "variables": [],
                     "status": "Sent",
                     "scheduledAtUtc": null,
                     "sentAtUtc": "2026-09-02T13:00:00Z",
+                    "sent": 48,
                     "delivered": 47,
                     "read": 40,
                     "replied": 3,
                     "unsubscribed": 0,
                     "failed": 1,
+                    "uncertain": 0,
                     "estimatedCost": {
                       "amount": 2.97,
                       "currency": "USD"
                     },
                     "version": 4,
+                    "pause": null,
                     "id": "broadcast-novedades",
                     "name": "Nuevos productos",
                     "template": {
@@ -20260,7 +20414,8 @@
                 "hasPrevious": false,
                 "hasNext": false
               },
-              "scheduled": 1
+              "scheduled": 1,
+              "paused": 0
             }
           },
           {
@@ -20401,20 +20556,30 @@
               "broadcasts": {
                 "items": [
                   {
+                    "queued": 0,
+                    "pending": 0,
+                    "maxValidityHours": 24,
+                    "scheduleRevision": 1,
+                    "canReschedule": false,
+                    "sendUntilUtc": null,
+                    "effectiveSendUntilUtc": null,
                     "variables": [],
                     "status": "Sent",
                     "scheduledAtUtc": null,
                     "sentAtUtc": "2026-09-25T12:00:00Z",
+                    "sent": 124,
                     "delivered": 118,
                     "read": 86,
                     "replied": 12,
                     "unsubscribed": 2,
                     "failed": 6,
+                    "uncertain": 0,
                     "estimatedCost": {
                       "amount": 7.66,
                       "currency": "USD"
                     },
                     "version": 5,
+                    "pause": null,
                     "id": "broadcast-empanadas",
                     "name": "20 % en empanadas",
                     "template": {
@@ -20428,20 +20593,30 @@
                     "recipients": 124
                   },
                   {
+                    "queued": 0,
+                    "pending": 48,
+                    "maxValidityHours": 24,
+                    "scheduleRevision": 1,
+                    "canReschedule": false,
+                    "sendUntilUtc": null,
+                    "effectiveSendUntilUtc": null,
                     "variables": [],
                     "status": "Scheduled",
                     "scheduledAtUtc": "2026-12-20T12:00:00Z",
                     "sentAtUtc": null,
+                    "sent": 0,
                     "delivered": 0,
                     "read": 0,
                     "replied": 0,
                     "unsubscribed": 0,
                     "failed": 0,
+                    "uncertain": 0,
                     "estimatedCost": {
                       "amount": 2.97,
                       "currency": "USD"
                     },
                     "version": 2,
+                    "pause": null,
                     "id": "broadcast-fiestas",
                     "name": "Horario de fiestas",
                     "template": {
@@ -20455,20 +20630,30 @@
                     "recipients": 48
                   },
                   {
+                    "queued": 0,
+                    "pending": 0,
+                    "maxValidityHours": 24,
+                    "scheduleRevision": 1,
+                    "canReschedule": false,
+                    "sendUntilUtc": null,
+                    "effectiveSendUntilUtc": null,
                     "variables": [],
                     "status": "Sent",
                     "scheduledAtUtc": null,
                     "sentAtUtc": "2026-09-02T13:00:00Z",
+                    "sent": 48,
                     "delivered": 47,
                     "read": 40,
                     "replied": 3,
                     "unsubscribed": 0,
                     "failed": 1,
+                    "uncertain": 0,
                     "estimatedCost": {
                       "amount": 2.97,
                       "currency": "USD"
                     },
                     "version": 4,
+                    "pause": null,
                     "id": "broadcast-novedades",
                     "name": "Nuevos productos",
                     "template": {
@@ -20489,7 +20674,8 @@
                 "hasPrevious": false,
                 "hasNext": false
               },
-              "scheduled": 1
+              "scheduled": 1,
+              "paused": 0
             }
           },
           {
@@ -20636,20 +20822,30 @@
               "broadcasts": {
                 "items": [
                   {
+                    "queued": 0,
+                    "pending": 0,
+                    "maxValidityHours": 24,
+                    "scheduleRevision": 1,
+                    "canReschedule": false,
+                    "sendUntilUtc": null,
+                    "effectiveSendUntilUtc": null,
                     "variables": [],
                     "status": "Sent",
                     "scheduledAtUtc": null,
                     "sentAtUtc": "2026-09-25T12:00:00Z",
+                    "sent": 124,
                     "delivered": 118,
                     "read": 86,
                     "replied": 12,
                     "unsubscribed": 2,
                     "failed": 6,
+                    "uncertain": 0,
                     "estimatedCost": {
                       "amount": 7.66,
                       "currency": "USD"
                     },
                     "version": 5,
+                    "pause": null,
                     "id": "broadcast-empanadas",
                     "name": "20 % en empanadas",
                     "template": {
@@ -20663,20 +20859,30 @@
                     "recipients": 124
                   },
                   {
+                    "queued": 0,
+                    "pending": 48,
+                    "maxValidityHours": 24,
+                    "scheduleRevision": 1,
+                    "canReschedule": false,
+                    "sendUntilUtc": null,
+                    "effectiveSendUntilUtc": null,
                     "variables": [],
                     "status": "Scheduled",
                     "scheduledAtUtc": "2026-12-20T12:00:00Z",
                     "sentAtUtc": null,
+                    "sent": 0,
                     "delivered": 0,
                     "read": 0,
                     "replied": 0,
                     "unsubscribed": 0,
                     "failed": 0,
+                    "uncertain": 0,
                     "estimatedCost": {
                       "amount": 2.97,
                       "currency": "USD"
                     },
                     "version": 2,
+                    "pause": null,
                     "id": "broadcast-fiestas",
                     "name": "Horario de fiestas",
                     "template": {
@@ -20690,20 +20896,30 @@
                     "recipients": 48
                   },
                   {
+                    "queued": 0,
+                    "pending": 0,
+                    "maxValidityHours": 24,
+                    "scheduleRevision": 1,
+                    "canReschedule": false,
+                    "sendUntilUtc": null,
+                    "effectiveSendUntilUtc": null,
                     "variables": [],
                     "status": "Sent",
                     "scheduledAtUtc": null,
                     "sentAtUtc": "2026-09-02T13:00:00Z",
+                    "sent": 48,
                     "delivered": 47,
                     "read": 40,
                     "replied": 3,
                     "unsubscribed": 0,
                     "failed": 1,
+                    "uncertain": 0,
                     "estimatedCost": {
                       "amount": 2.97,
                       "currency": "USD"
                     },
                     "version": 4,
+                    "pause": null,
                     "id": "broadcast-novedades",
                     "name": "Nuevos productos",
                     "template": {
@@ -20724,7 +20940,8 @@
                 "hasPrevious": false,
                 "hasNext": false
               },
-              "scheduled": 1
+              "scheduled": 1,
+              "paused": 0
             }
           },
           {
@@ -20857,20 +21074,30 @@
               "broadcasts": {
                 "items": [
                   {
+                    "queued": 0,
+                    "pending": 0,
+                    "maxValidityHours": 24,
+                    "scheduleRevision": 1,
+                    "canReschedule": false,
+                    "sendUntilUtc": null,
+                    "effectiveSendUntilUtc": null,
                     "variables": [],
                     "status": "Sent",
                     "scheduledAtUtc": null,
                     "sentAtUtc": "2026-09-25T12:00:00Z",
+                    "sent": 124,
                     "delivered": 118,
                     "read": 86,
                     "replied": 12,
                     "unsubscribed": 2,
                     "failed": 6,
+                    "uncertain": 0,
                     "estimatedCost": {
                       "amount": 7.66,
                       "currency": "USD"
                     },
                     "version": 5,
+                    "pause": null,
                     "id": "broadcast-empanadas",
                     "name": "20 % en empanadas",
                     "template": {
@@ -20884,20 +21111,30 @@
                     "recipients": 124
                   },
                   {
+                    "queued": 0,
+                    "pending": 48,
+                    "maxValidityHours": 24,
+                    "scheduleRevision": 1,
+                    "canReschedule": false,
+                    "sendUntilUtc": null,
+                    "effectiveSendUntilUtc": null,
                     "variables": [],
                     "status": "Cancelled",
                     "scheduledAtUtc": "2026-12-20T12:00:00Z",
                     "sentAtUtc": null,
+                    "sent": 0,
                     "delivered": 0,
                     "read": 0,
                     "replied": 0,
                     "unsubscribed": 0,
                     "failed": 0,
+                    "uncertain": 0,
                     "estimatedCost": {
                       "amount": 2.97,
                       "currency": "USD"
                     },
                     "version": 3,
+                    "pause": null,
                     "id": "broadcast-fiestas",
                     "name": "Horario de fiestas",
                     "template": {
@@ -20911,20 +21148,30 @@
                     "recipients": 48
                   },
                   {
+                    "queued": 0,
+                    "pending": 0,
+                    "maxValidityHours": 24,
+                    "scheduleRevision": 1,
+                    "canReschedule": false,
+                    "sendUntilUtc": null,
+                    "effectiveSendUntilUtc": null,
                     "variables": [],
                     "status": "Sent",
                     "scheduledAtUtc": null,
                     "sentAtUtc": "2026-09-02T13:00:00Z",
+                    "sent": 48,
                     "delivered": 47,
                     "read": 40,
                     "replied": 3,
                     "unsubscribed": 0,
                     "failed": 1,
+                    "uncertain": 0,
                     "estimatedCost": {
                       "amount": 2.97,
                       "currency": "USD"
                     },
                     "version": 4,
+                    "pause": null,
                     "id": "broadcast-novedades",
                     "name": "Nuevos productos",
                     "template": {
@@ -20945,7 +21192,8 @@
                 "hasPrevious": false,
                 "hasNext": false
               },
-              "scheduled": 0
+              "scheduled": 0,
+              "paused": 0
             }
           },
           {
@@ -21157,7 +21405,8 @@
                   "estimatedCost": {
                     "amount": 0.0618,
                     "currency": "USD"
-                  }
+                  },
+                  "isApproximate": false
                 }
               ],
               "page": 1,
@@ -21195,7 +21444,9 @@
                 "amount": 2.97,
                 "currency": "USD"
               },
-              "country": "AR"
+              "country": "AR",
+              "maxValidityHours": 24,
+              "isApproximate": false
             },
             "query": {
               "kind": "Tag",
@@ -21212,7 +21463,9 @@
                 "amount": 19.28,
                 "currency": "USD"
               },
-              "country": "AR"
+              "country": "AR",
+              "maxValidityHours": 24,
+              "isApproximate": false
             }
           },
           {
@@ -21522,7 +21775,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Programar",
+            "name": "Revisar programación",
             "exact": true
           }
         ],
@@ -21546,7 +21799,8 @@
                   "estimatedCost": {
                     "amount": 0.0618,
                     "currency": "USD"
-                  }
+                  },
+                  "isApproximate": false
                 }
               ],
               "page": 1,
@@ -21584,7 +21838,9 @@
                 "amount": 2.97,
                 "currency": "USD"
               },
-              "country": "AR"
+              "country": "AR",
+              "maxValidityHours": 24,
+              "isApproximate": false
             },
             "query": {
               "kind": "Tag",
@@ -21601,7 +21857,9 @@
                 "amount": 19.28,
                 "currency": "USD"
               },
-              "country": "AR"
+              "country": "AR",
+              "maxValidityHours": 24,
+              "isApproximate": false
             }
           },
           {
@@ -21933,7 +22191,8 @@
                   "estimatedCost": {
                     "amount": 0.0618,
                     "currency": "USD"
-                  }
+                  },
+                  "isApproximate": false
                 }
               ],
               "page": 1,
@@ -21971,7 +22230,9 @@
                 "amount": 2.97,
                 "currency": "USD"
               },
-              "country": "AR"
+              "country": "AR",
+              "maxValidityHours": 24,
+              "isApproximate": false
             },
             "query": {
               "kind": "Tag",
@@ -21988,7 +22249,9 @@
                 "amount": 19.28,
                 "currency": "USD"
               },
-              "country": "AR"
+              "country": "AR",
+              "maxValidityHours": 24,
+              "isApproximate": false
             }
           },
           {
@@ -22298,7 +22561,7 @@
           {
             "type": "click",
             "role": "button",
-            "name": "Programar",
+            "name": "Revisar programación",
             "exact": true
           }
         ],
@@ -22322,7 +22585,8 @@
                   "estimatedCost": {
                     "amount": 0.0618,
                     "currency": "USD"
-                  }
+                  },
+                  "isApproximate": false
                 }
               ],
               "page": 1,
@@ -22360,7 +22624,9 @@
                 "amount": 2.97,
                 "currency": "USD"
               },
-              "country": "AR"
+              "country": "AR",
+              "maxValidityHours": 24,
+              "isApproximate": false
             },
             "query": {
               "kind": "Tag",
@@ -22377,7 +22643,9 @@
                 "amount": 19.28,
                 "currency": "USD"
               },
-              "country": "AR"
+              "country": "AR",
+              "maxValidityHours": 24,
+              "isApproximate": false
             }
           },
           {
@@ -22628,20 +22896,30 @@
             "status": 200,
             "body": {
               "broadcast": {
+                "queued": 0,
+                "pending": 0,
+                "maxValidityHours": 24,
+                "scheduleRevision": 1,
+                "canReschedule": false,
+                "sendUntilUtc": null,
+                "effectiveSendUntilUtc": null,
                 "variables": [],
                 "status": "Sent",
                 "scheduledAtUtc": null,
                 "sentAtUtc": "2026-09-25T12:00:00Z",
+                "sent": 124,
                 "delivered": 118,
                 "read": 86,
                 "replied": 12,
                 "unsubscribed": 2,
                 "failed": 6,
+                "uncertain": 0,
                 "estimatedCost": {
                   "amount": 7.66,
                   "currency": "USD"
                 },
                 "version": 5,
+                "pause": null,
                 "id": "broadcast-empanadas",
                 "name": "20 % en empanadas",
                 "template": {
@@ -22844,6 +23122,1035 @@
       }
     },
     {
+      "id": "wa-difusion-resultados-pausada-por-vencimiento",
+      "group": "difusiones",
+      "board": "WA-Difusion-Resultados",
+      "state": "Pausada por vencimiento",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Resultados"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Pausada por vencimiento",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fdifusiones%2Fbroadcast-empanadas",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-13T14:00:00Z",
+        "actions": [],
+        "readySelector": "main",
+        "readyText": "Quedan 18 destinatarios pendientes",
+        "readyTexts": [
+          "Aceptados sin entrega",
+          "En revisión",
+          "Reprogramar pendientes"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/broadcasts/broadcast-empanadas",
+            "status": 200,
+            "body": {
+              "broadcast": {
+                "queued": 0,
+                "pending": 18,
+                "maxValidityHours": 24,
+                "scheduleRevision": 1,
+                "canReschedule": true,
+                "sendUntilUtc": "2026-09-25T17:00:00Z",
+                "effectiveSendUntilUtc": "2026-09-25T17:00:00Z",
+                "variables": [],
+                "status": "Paused",
+                "scheduledAtUtc": "2026-09-25T12:00:00Z",
+                "sentAtUtc": null,
+                "sent": 80,
+                "delivered": 76,
+                "read": 50,
+                "replied": 12,
+                "unsubscribed": 0,
+                "failed": 0,
+                "uncertain": 2,
+                "estimatedCost": {
+                  "amount": 7.66,
+                  "currency": "USD"
+                },
+                "version": 5,
+                "pause": {
+                  "reason": "WindowExpired",
+                  "canResume": false,
+                  "pausedAtUtc": "2026-09-25T17:05:00Z"
+                },
+                "id": "broadcast-empanadas",
+                "name": "20 % en empanadas",
+                "template": {
+                  "id": "template-promo",
+                  "name": "Promo semanal"
+                },
+                "audience": {
+                  "kind": "Tag",
+                  "tag": "Minorista"
+                },
+                "recipients": 100
+              },
+              "recipients": {
+                "items": [
+                  {
+                    "contactId": "contact-laura",
+                    "contactName": "Laura Méndez",
+                    "displayNumber": "+5491155553378",
+                    "status": "Replied",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T13:12:00Z"
+                  },
+                  {
+                    "contactId": "contact-lucas",
+                    "contactName": "Lucas Benítez",
+                    "displayNumber": "+5491155554410",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:48:00Z"
+                  },
+                  {
+                    "contactId": "contact-carla",
+                    "contactName": "Carla Ruiz",
+                    "displayNumber": "+5491155551146",
+                    "status": "Pending",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:40:00Z"
+                  },
+                  {
+                    "contactId": "contact-valeria",
+                    "contactName": "Valeria Sosa",
+                    "displayNumber": "+5491155556120",
+                    "status": "Delivered",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:31:00Z"
+                  },
+                  {
+                    "contactId": "contact-6650",
+                    "contactName": null,
+                    "displayNumber": "+5491155556650",
+                    "status": "Uncertain",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:30:00Z"
+                  },
+                  {
+                    "contactId": "contact-paula",
+                    "contactName": "Paula Herrera",
+                    "displayNumber": "+5491155557731",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:29:00Z"
+                  },
+                  {
+                    "contactId": "contact-matias",
+                    "contactName": "Matías Ortiz",
+                    "displayNumber": "+5491155552264",
+                    "status": "Delivered",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:27:00Z"
+                  },
+                  {
+                    "contactId": "contact-sofia",
+                    "contactName": "Sofía Castro",
+                    "displayNumber": "+5491155559418",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:25:00Z"
+                  },
+                  {
+                    "contactId": "contact-nicolas",
+                    "contactName": "Nicolás Vega",
+                    "displayNumber": "+5491155550875",
+                    "status": "Delivered",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:22:00Z"
+                  },
+                  {
+                    "contactId": "contact-julieta",
+                    "contactName": "Julieta Ramos",
+                    "displayNumber": "+5491155553042",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:20:00Z"
+                  }
+                ],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 100,
+                "totalPages": 10,
+                "hasPrevious": false,
+                "hasNext": true
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 2,
+              "internal": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "wa-difusion-resultados-confirmar-reprogramacion",
+      "group": "difusiones",
+      "board": "WA-Difusion-Resultados",
+      "state": "Confirmar reprogramación",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Resultados"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Confirmar reprogramación",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fdifusiones%2Fbroadcast-empanadas",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-13T14:00:00Z",
+        "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Reprogramar pendientes",
+            "exact": true
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Nuevo inicio",
+            "value": "20/12/2026, 09:00",
+            "exact": true
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Enviar hasta (opcional)",
+            "value": "20/12/2026, 11:00",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Revisar reprogramación",
+            "exact": true
+          }
+        ],
+        "readySelector": "[role=dialog]",
+        "readyText": "Confirmar reprogramación",
+        "readyTexts": [
+          "Reprogramar 18 pendientes",
+          "Máximo permitido hasta"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/broadcasts/broadcast-empanadas",
+            "status": 200,
+            "body": {
+              "broadcast": {
+                "queued": 0,
+                "pending": 18,
+                "maxValidityHours": 24,
+                "scheduleRevision": 1,
+                "canReschedule": true,
+                "sendUntilUtc": "2026-09-25T17:00:00Z",
+                "effectiveSendUntilUtc": "2026-09-25T17:00:00Z",
+                "variables": [],
+                "status": "Paused",
+                "scheduledAtUtc": "2026-09-25T12:00:00Z",
+                "sentAtUtc": null,
+                "sent": 80,
+                "delivered": 76,
+                "read": 50,
+                "replied": 12,
+                "unsubscribed": 0,
+                "failed": 0,
+                "uncertain": 2,
+                "estimatedCost": {
+                  "amount": 7.66,
+                  "currency": "USD"
+                },
+                "version": 5,
+                "pause": {
+                  "reason": "WindowExpired",
+                  "canResume": false,
+                  "pausedAtUtc": "2026-09-25T17:05:00Z"
+                },
+                "id": "broadcast-empanadas",
+                "name": "20 % en empanadas",
+                "template": {
+                  "id": "template-promo",
+                  "name": "Promo semanal"
+                },
+                "audience": {
+                  "kind": "Tag",
+                  "tag": "Minorista"
+                },
+                "recipients": 100
+              },
+              "recipients": {
+                "items": [
+                  {
+                    "contactId": "contact-laura",
+                    "contactName": "Laura Méndez",
+                    "displayNumber": "+5491155553378",
+                    "status": "Replied",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T13:12:00Z"
+                  },
+                  {
+                    "contactId": "contact-lucas",
+                    "contactName": "Lucas Benítez",
+                    "displayNumber": "+5491155554410",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:48:00Z"
+                  },
+                  {
+                    "contactId": "contact-carla",
+                    "contactName": "Carla Ruiz",
+                    "displayNumber": "+5491155551146",
+                    "status": "Pending",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:40:00Z"
+                  },
+                  {
+                    "contactId": "contact-valeria",
+                    "contactName": "Valeria Sosa",
+                    "displayNumber": "+5491155556120",
+                    "status": "Delivered",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:31:00Z"
+                  },
+                  {
+                    "contactId": "contact-6650",
+                    "contactName": null,
+                    "displayNumber": "+5491155556650",
+                    "status": "Uncertain",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:30:00Z"
+                  },
+                  {
+                    "contactId": "contact-paula",
+                    "contactName": "Paula Herrera",
+                    "displayNumber": "+5491155557731",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:29:00Z"
+                  },
+                  {
+                    "contactId": "contact-matias",
+                    "contactName": "Matías Ortiz",
+                    "displayNumber": "+5491155552264",
+                    "status": "Delivered",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:27:00Z"
+                  },
+                  {
+                    "contactId": "contact-sofia",
+                    "contactName": "Sofía Castro",
+                    "displayNumber": "+5491155559418",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:25:00Z"
+                  },
+                  {
+                    "contactId": "contact-nicolas",
+                    "contactName": "Nicolás Vega",
+                    "displayNumber": "+5491155550875",
+                    "status": "Delivered",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:22:00Z"
+                  },
+                  {
+                    "contactId": "contact-julieta",
+                    "contactName": "Julieta Ramos",
+                    "displayNumber": "+5491155553042",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:20:00Z"
+                  }
+                ],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 100,
+                "totalPages": 10,
+                "hasPrevious": false,
+                "hasNext": true
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 2,
+              "internal": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "wa-difusion-resultados-reprogramada",
+      "group": "difusiones",
+      "board": "WA-Difusion-Resultados",
+      "state": "Reprogramada",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Resultados"
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "Reprogramada",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fdifusiones%2Fbroadcast-empanadas",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-13T14:00:00Z",
+        "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Reprogramar pendientes",
+            "exact": true
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Nuevo inicio",
+            "value": "20/12/2026, 09:00",
+            "exact": true
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Enviar hasta (opcional)",
+            "value": "20/12/2026, 11:00",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Revisar reprogramación",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Confirmar reprogramación",
+            "exact": true
+          }
+        ],
+        "readySelector": "main",
+        "readyText": "20/12/2026, 11:00",
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/broadcasts/broadcast-empanadas",
+            "status": 200,
+            "body": {
+              "broadcast": {
+                "queued": 0,
+                "pending": 18,
+                "maxValidityHours": 24,
+                "scheduleRevision": 2,
+                "canReschedule": false,
+                "sendUntilUtc": "2026-12-20T14:00:00Z",
+                "effectiveSendUntilUtc": "2026-12-20T14:00:00Z",
+                "variables": [],
+                "status": "Scheduled",
+                "scheduledAtUtc": "2026-12-20T12:00:00Z",
+                "sentAtUtc": null,
+                "sent": 80,
+                "delivered": 76,
+                "read": 50,
+                "replied": 12,
+                "unsubscribed": 0,
+                "failed": 0,
+                "uncertain": 2,
+                "estimatedCost": {
+                  "amount": 7.66,
+                  "currency": "USD"
+                },
+                "version": 6,
+                "pause": null,
+                "id": "broadcast-empanadas",
+                "name": "20 % en empanadas",
+                "template": {
+                  "id": "template-promo",
+                  "name": "Promo semanal"
+                },
+                "audience": {
+                  "kind": "Tag",
+                  "tag": "Minorista"
+                },
+                "recipients": 100
+              },
+              "recipients": {
+                "items": [
+                  {
+                    "contactId": "contact-laura",
+                    "contactName": "Laura Méndez",
+                    "displayNumber": "+5491155553378",
+                    "status": "Replied",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T13:12:00Z"
+                  },
+                  {
+                    "contactId": "contact-lucas",
+                    "contactName": "Lucas Benítez",
+                    "displayNumber": "+5491155554410",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:48:00Z"
+                  },
+                  {
+                    "contactId": "contact-carla",
+                    "contactName": "Carla Ruiz",
+                    "displayNumber": "+5491155551146",
+                    "status": "Pending",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:40:00Z"
+                  },
+                  {
+                    "contactId": "contact-valeria",
+                    "contactName": "Valeria Sosa",
+                    "displayNumber": "+5491155556120",
+                    "status": "Delivered",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:31:00Z"
+                  },
+                  {
+                    "contactId": "contact-6650",
+                    "contactName": null,
+                    "displayNumber": "+5491155556650",
+                    "status": "Uncertain",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:30:00Z"
+                  },
+                  {
+                    "contactId": "contact-paula",
+                    "contactName": "Paula Herrera",
+                    "displayNumber": "+5491155557731",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:29:00Z"
+                  },
+                  {
+                    "contactId": "contact-matias",
+                    "contactName": "Matías Ortiz",
+                    "displayNumber": "+5491155552264",
+                    "status": "Delivered",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:27:00Z"
+                  },
+                  {
+                    "contactId": "contact-sofia",
+                    "contactName": "Sofía Castro",
+                    "displayNumber": "+5491155559418",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:25:00Z"
+                  },
+                  {
+                    "contactId": "contact-nicolas",
+                    "contactName": "Nicolás Vega",
+                    "displayNumber": "+5491155550875",
+                    "status": "Delivered",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:22:00Z"
+                  },
+                  {
+                    "contactId": "contact-julieta",
+                    "contactName": "Julieta Ramos",
+                    "displayNumber": "+5491155553042",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:20:00Z"
+                  }
+                ],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 100,
+                "totalPages": 10,
+                "hasPrevious": false,
+                "hasNext": true
+              }
+            },
+            "afterResponse": {
+              "method": "POST",
+              "path": "/api/organization/whatsapp/broadcasts/broadcast-empanadas/reschedule"
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/broadcasts/broadcast-empanadas",
+            "status": 200,
+            "body": {
+              "broadcast": {
+                "queued": 0,
+                "pending": 18,
+                "maxValidityHours": 24,
+                "scheduleRevision": 1,
+                "canReschedule": true,
+                "sendUntilUtc": "2026-09-25T17:00:00Z",
+                "effectiveSendUntilUtc": "2026-09-25T17:00:00Z",
+                "variables": [],
+                "status": "Paused",
+                "scheduledAtUtc": "2026-09-25T12:00:00Z",
+                "sentAtUtc": null,
+                "sent": 80,
+                "delivered": 76,
+                "read": 50,
+                "replied": 12,
+                "unsubscribed": 0,
+                "failed": 0,
+                "uncertain": 2,
+                "estimatedCost": {
+                  "amount": 7.66,
+                  "currency": "USD"
+                },
+                "version": 5,
+                "pause": {
+                  "reason": "WindowExpired",
+                  "canResume": false,
+                  "pausedAtUtc": "2026-09-25T17:05:00Z"
+                },
+                "id": "broadcast-empanadas",
+                "name": "20 % en empanadas",
+                "template": {
+                  "id": "template-promo",
+                  "name": "Promo semanal"
+                },
+                "audience": {
+                  "kind": "Tag",
+                  "tag": "Minorista"
+                },
+                "recipients": 100
+              },
+              "recipients": {
+                "items": [
+                  {
+                    "contactId": "contact-laura",
+                    "contactName": "Laura Méndez",
+                    "displayNumber": "+5491155553378",
+                    "status": "Replied",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T13:12:00Z"
+                  },
+                  {
+                    "contactId": "contact-lucas",
+                    "contactName": "Lucas Benítez",
+                    "displayNumber": "+5491155554410",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:48:00Z"
+                  },
+                  {
+                    "contactId": "contact-carla",
+                    "contactName": "Carla Ruiz",
+                    "displayNumber": "+5491155551146",
+                    "status": "Pending",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:40:00Z"
+                  },
+                  {
+                    "contactId": "contact-valeria",
+                    "contactName": "Valeria Sosa",
+                    "displayNumber": "+5491155556120",
+                    "status": "Delivered",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:31:00Z"
+                  },
+                  {
+                    "contactId": "contact-6650",
+                    "contactName": null,
+                    "displayNumber": "+5491155556650",
+                    "status": "Uncertain",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:30:00Z"
+                  },
+                  {
+                    "contactId": "contact-paula",
+                    "contactName": "Paula Herrera",
+                    "displayNumber": "+5491155557731",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:29:00Z"
+                  },
+                  {
+                    "contactId": "contact-matias",
+                    "contactName": "Matías Ortiz",
+                    "displayNumber": "+5491155552264",
+                    "status": "Delivered",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:27:00Z"
+                  },
+                  {
+                    "contactId": "contact-sofia",
+                    "contactName": "Sofía Castro",
+                    "displayNumber": "+5491155559418",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:25:00Z"
+                  },
+                  {
+                    "contactId": "contact-nicolas",
+                    "contactName": "Nicolás Vega",
+                    "displayNumber": "+5491155550875",
+                    "status": "Delivered",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:22:00Z"
+                  },
+                  {
+                    "contactId": "contact-julieta",
+                    "contactName": "Julieta Ramos",
+                    "displayNumber": "+5491155553042",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:20:00Z"
+                  }
+                ],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 100,
+                "totalPages": 10,
+                "hasPrevious": false,
+                "hasNext": true
+              }
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/whatsapp/broadcasts/broadcast-empanadas/reschedule",
+            "status": 200,
+            "body": {
+              "queued": 0,
+              "pending": 18,
+              "maxValidityHours": 24,
+              "scheduleRevision": 2,
+              "canReschedule": false,
+              "sendUntilUtc": "2026-12-20T14:00:00Z",
+              "effectiveSendUntilUtc": "2026-12-20T14:00:00Z",
+              "variables": [],
+              "status": "Scheduled",
+              "scheduledAtUtc": "2026-12-20T12:00:00Z",
+              "sentAtUtc": null,
+              "sent": 80,
+              "delivered": 76,
+              "read": 50,
+              "replied": 12,
+              "unsubscribed": 0,
+              "failed": 0,
+              "uncertain": 2,
+              "estimatedCost": {
+                "amount": 7.66,
+                "currency": "USD"
+              },
+              "version": 6,
+              "pause": null,
+              "id": "broadcast-empanadas",
+              "name": "20 % en empanadas",
+              "template": {
+                "id": "template-promo",
+                "name": "Promo semanal"
+              },
+              "audience": {
+                "kind": "Tag",
+                "tag": "Minorista"
+              },
+              "recipients": 100
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 2,
+              "internal": 0
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "wa-difusion-resultados-por-que-no-llego",
       "group": "difusiones",
       "board": "WA-Difusion-Resultados",
@@ -22881,20 +24188,30 @@
             "status": 200,
             "body": {
               "broadcast": {
+                "queued": 0,
+                "pending": 0,
+                "maxValidityHours": 24,
+                "scheduleRevision": 1,
+                "canReschedule": false,
+                "sendUntilUtc": null,
+                "effectiveSendUntilUtc": null,
                 "variables": [],
                 "status": "Sent",
                 "scheduledAtUtc": null,
                 "sentAtUtc": "2026-09-25T12:00:00Z",
+                "sent": 124,
                 "delivered": 118,
                 "read": 86,
                 "replied": 12,
                 "unsubscribed": 2,
                 "failed": 6,
+                "uncertain": 0,
                 "estimatedCost": {
                   "amount": 7.66,
                   "currency": "USD"
                 },
                 "version": 5,
+                "pause": null,
                 "id": "broadcast-empanadas",
                 "name": "20 % en empanadas",
                 "template": {
@@ -23127,20 +24444,30 @@
             "status": 200,
             "body": {
               "broadcast": {
+                "queued": 0,
+                "pending": 0,
+                "maxValidityHours": 24,
+                "scheduleRevision": 1,
+                "canReschedule": false,
+                "sendUntilUtc": null,
+                "effectiveSendUntilUtc": null,
                 "variables": [],
                 "status": "Sent",
                 "scheduledAtUtc": null,
                 "sentAtUtc": "2026-09-25T12:00:00Z",
+                "sent": 124,
                 "delivered": 118,
                 "read": 86,
                 "replied": 12,
                 "unsubscribed": 2,
                 "failed": 6,
+                "uncertain": 0,
                 "estimatedCost": {
                   "amount": 7.66,
                   "currency": "USD"
                 },
                 "version": 5,
+                "pause": null,
                 "id": "broadcast-empanadas",
                 "name": "20 % en empanadas",
                 "template": {
@@ -23343,6 +24670,1035 @@
       }
     },
     {
+      "id": "m-wa-difusion-resultados-pausada-por-vencimiento",
+      "group": "difusiones",
+      "board": "M-WA-Difusion-Resultados",
+      "state": "Pausada por vencimiento",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Resultados"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "Pausada por vencimiento",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fdifusiones%2Fbroadcast-empanadas",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-13T14:00:00Z",
+        "actions": [],
+        "readySelector": "main",
+        "readyText": "Quedan 18 destinatarios pendientes",
+        "readyTexts": [
+          "Aceptados sin entrega",
+          "En revisión",
+          "Reprogramar pendientes"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/broadcasts/broadcast-empanadas",
+            "status": 200,
+            "body": {
+              "broadcast": {
+                "queued": 0,
+                "pending": 18,
+                "maxValidityHours": 24,
+                "scheduleRevision": 1,
+                "canReschedule": true,
+                "sendUntilUtc": "2026-09-25T17:00:00Z",
+                "effectiveSendUntilUtc": "2026-09-25T17:00:00Z",
+                "variables": [],
+                "status": "Paused",
+                "scheduledAtUtc": "2026-09-25T12:00:00Z",
+                "sentAtUtc": null,
+                "sent": 80,
+                "delivered": 76,
+                "read": 50,
+                "replied": 12,
+                "unsubscribed": 0,
+                "failed": 0,
+                "uncertain": 2,
+                "estimatedCost": {
+                  "amount": 7.66,
+                  "currency": "USD"
+                },
+                "version": 5,
+                "pause": {
+                  "reason": "WindowExpired",
+                  "canResume": false,
+                  "pausedAtUtc": "2026-09-25T17:05:00Z"
+                },
+                "id": "broadcast-empanadas",
+                "name": "20 % en empanadas",
+                "template": {
+                  "id": "template-promo",
+                  "name": "Promo semanal"
+                },
+                "audience": {
+                  "kind": "Tag",
+                  "tag": "Minorista"
+                },
+                "recipients": 100
+              },
+              "recipients": {
+                "items": [
+                  {
+                    "contactId": "contact-laura",
+                    "contactName": "Laura Méndez",
+                    "displayNumber": "+5491155553378",
+                    "status": "Replied",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T13:12:00Z"
+                  },
+                  {
+                    "contactId": "contact-lucas",
+                    "contactName": "Lucas Benítez",
+                    "displayNumber": "+5491155554410",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:48:00Z"
+                  },
+                  {
+                    "contactId": "contact-carla",
+                    "contactName": "Carla Ruiz",
+                    "displayNumber": "+5491155551146",
+                    "status": "Pending",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:40:00Z"
+                  },
+                  {
+                    "contactId": "contact-valeria",
+                    "contactName": "Valeria Sosa",
+                    "displayNumber": "+5491155556120",
+                    "status": "Delivered",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:31:00Z"
+                  },
+                  {
+                    "contactId": "contact-6650",
+                    "contactName": null,
+                    "displayNumber": "+5491155556650",
+                    "status": "Uncertain",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:30:00Z"
+                  },
+                  {
+                    "contactId": "contact-paula",
+                    "contactName": "Paula Herrera",
+                    "displayNumber": "+5491155557731",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:29:00Z"
+                  },
+                  {
+                    "contactId": "contact-matias",
+                    "contactName": "Matías Ortiz",
+                    "displayNumber": "+5491155552264",
+                    "status": "Delivered",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:27:00Z"
+                  },
+                  {
+                    "contactId": "contact-sofia",
+                    "contactName": "Sofía Castro",
+                    "displayNumber": "+5491155559418",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:25:00Z"
+                  },
+                  {
+                    "contactId": "contact-nicolas",
+                    "contactName": "Nicolás Vega",
+                    "displayNumber": "+5491155550875",
+                    "status": "Delivered",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:22:00Z"
+                  },
+                  {
+                    "contactId": "contact-julieta",
+                    "contactName": "Julieta Ramos",
+                    "displayNumber": "+5491155553042",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:20:00Z"
+                  }
+                ],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 100,
+                "totalPages": 10,
+                "hasPrevious": false,
+                "hasNext": true
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 2,
+              "internal": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "m-wa-difusion-resultados-confirmar-reprogramacion",
+      "group": "difusiones",
+      "board": "M-WA-Difusion-Resultados",
+      "state": "Confirmar reprogramación",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Resultados"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "Confirmar reprogramación",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fdifusiones%2Fbroadcast-empanadas",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-13T14:00:00Z",
+        "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Reprogramar pendientes",
+            "exact": true
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Nuevo inicio",
+            "value": "20/12/2026, 09:00",
+            "exact": true
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Enviar hasta (opcional)",
+            "value": "20/12/2026, 11:00",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Revisar reprogramación",
+            "exact": true
+          }
+        ],
+        "readySelector": "[role=dialog]",
+        "readyText": "Confirmar reprogramación",
+        "readyTexts": [
+          "Reprogramar 18 pendientes",
+          "Máximo permitido hasta"
+        ],
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/broadcasts/broadcast-empanadas",
+            "status": 200,
+            "body": {
+              "broadcast": {
+                "queued": 0,
+                "pending": 18,
+                "maxValidityHours": 24,
+                "scheduleRevision": 1,
+                "canReschedule": true,
+                "sendUntilUtc": "2026-09-25T17:00:00Z",
+                "effectiveSendUntilUtc": "2026-09-25T17:00:00Z",
+                "variables": [],
+                "status": "Paused",
+                "scheduledAtUtc": "2026-09-25T12:00:00Z",
+                "sentAtUtc": null,
+                "sent": 80,
+                "delivered": 76,
+                "read": 50,
+                "replied": 12,
+                "unsubscribed": 0,
+                "failed": 0,
+                "uncertain": 2,
+                "estimatedCost": {
+                  "amount": 7.66,
+                  "currency": "USD"
+                },
+                "version": 5,
+                "pause": {
+                  "reason": "WindowExpired",
+                  "canResume": false,
+                  "pausedAtUtc": "2026-09-25T17:05:00Z"
+                },
+                "id": "broadcast-empanadas",
+                "name": "20 % en empanadas",
+                "template": {
+                  "id": "template-promo",
+                  "name": "Promo semanal"
+                },
+                "audience": {
+                  "kind": "Tag",
+                  "tag": "Minorista"
+                },
+                "recipients": 100
+              },
+              "recipients": {
+                "items": [
+                  {
+                    "contactId": "contact-laura",
+                    "contactName": "Laura Méndez",
+                    "displayNumber": "+5491155553378",
+                    "status": "Replied",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T13:12:00Z"
+                  },
+                  {
+                    "contactId": "contact-lucas",
+                    "contactName": "Lucas Benítez",
+                    "displayNumber": "+5491155554410",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:48:00Z"
+                  },
+                  {
+                    "contactId": "contact-carla",
+                    "contactName": "Carla Ruiz",
+                    "displayNumber": "+5491155551146",
+                    "status": "Pending",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:40:00Z"
+                  },
+                  {
+                    "contactId": "contact-valeria",
+                    "contactName": "Valeria Sosa",
+                    "displayNumber": "+5491155556120",
+                    "status": "Delivered",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:31:00Z"
+                  },
+                  {
+                    "contactId": "contact-6650",
+                    "contactName": null,
+                    "displayNumber": "+5491155556650",
+                    "status": "Uncertain",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:30:00Z"
+                  },
+                  {
+                    "contactId": "contact-paula",
+                    "contactName": "Paula Herrera",
+                    "displayNumber": "+5491155557731",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:29:00Z"
+                  },
+                  {
+                    "contactId": "contact-matias",
+                    "contactName": "Matías Ortiz",
+                    "displayNumber": "+5491155552264",
+                    "status": "Delivered",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:27:00Z"
+                  },
+                  {
+                    "contactId": "contact-sofia",
+                    "contactName": "Sofía Castro",
+                    "displayNumber": "+5491155559418",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:25:00Z"
+                  },
+                  {
+                    "contactId": "contact-nicolas",
+                    "contactName": "Nicolás Vega",
+                    "displayNumber": "+5491155550875",
+                    "status": "Delivered",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:22:00Z"
+                  },
+                  {
+                    "contactId": "contact-julieta",
+                    "contactName": "Julieta Ramos",
+                    "displayNumber": "+5491155553042",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:20:00Z"
+                  }
+                ],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 100,
+                "totalPages": 10,
+                "hasPrevious": false,
+                "hasNext": true
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 2,
+              "internal": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "m-wa-difusion-resultados-reprogramada",
+      "group": "difusiones",
+      "board": "M-WA-Difusion-Resultados",
+      "state": "Reprogramada",
+      "stateKey": "estado",
+      "props": {
+        "estado": "Resultados"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "Reprogramada",
+      "captureExtent": "viewport",
+      "app": {
+        "path": "/src/test/etapa8VisualApp.html?as=visual-owner&route=%2Forg%2Fwhatsapp%2Fdifusiones%2Fbroadcast-empanadas",
+        "captureMode": "harness",
+        "site": "main",
+        "userFixture": "visual-owner",
+        "now": "2026-10-13T14:00:00Z",
+        "actions": [
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Reprogramar pendientes",
+            "exact": true
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Nuevo inicio",
+            "value": "20/12/2026, 09:00",
+            "exact": true
+          },
+          {
+            "type": "fill",
+            "role": "textbox",
+            "name": "Enviar hasta (opcional)",
+            "value": "20/12/2026, 11:00",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Revisar reprogramación",
+            "exact": true
+          },
+          {
+            "type": "click",
+            "role": "button",
+            "name": "Confirmar reprogramación",
+            "exact": true
+          }
+        ],
+        "readySelector": "main",
+        "readyText": "20/12/2026, 11:00",
+        "responses": [
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/broadcasts/broadcast-empanadas",
+            "status": 200,
+            "body": {
+              "broadcast": {
+                "queued": 0,
+                "pending": 18,
+                "maxValidityHours": 24,
+                "scheduleRevision": 2,
+                "canReschedule": false,
+                "sendUntilUtc": "2026-12-20T14:00:00Z",
+                "effectiveSendUntilUtc": "2026-12-20T14:00:00Z",
+                "variables": [],
+                "status": "Scheduled",
+                "scheduledAtUtc": "2026-12-20T12:00:00Z",
+                "sentAtUtc": null,
+                "sent": 80,
+                "delivered": 76,
+                "read": 50,
+                "replied": 12,
+                "unsubscribed": 0,
+                "failed": 0,
+                "uncertain": 2,
+                "estimatedCost": {
+                  "amount": 7.66,
+                  "currency": "USD"
+                },
+                "version": 6,
+                "pause": null,
+                "id": "broadcast-empanadas",
+                "name": "20 % en empanadas",
+                "template": {
+                  "id": "template-promo",
+                  "name": "Promo semanal"
+                },
+                "audience": {
+                  "kind": "Tag",
+                  "tag": "Minorista"
+                },
+                "recipients": 100
+              },
+              "recipients": {
+                "items": [
+                  {
+                    "contactId": "contact-laura",
+                    "contactName": "Laura Méndez",
+                    "displayNumber": "+5491155553378",
+                    "status": "Replied",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T13:12:00Z"
+                  },
+                  {
+                    "contactId": "contact-lucas",
+                    "contactName": "Lucas Benítez",
+                    "displayNumber": "+5491155554410",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:48:00Z"
+                  },
+                  {
+                    "contactId": "contact-carla",
+                    "contactName": "Carla Ruiz",
+                    "displayNumber": "+5491155551146",
+                    "status": "Pending",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:40:00Z"
+                  },
+                  {
+                    "contactId": "contact-valeria",
+                    "contactName": "Valeria Sosa",
+                    "displayNumber": "+5491155556120",
+                    "status": "Delivered",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:31:00Z"
+                  },
+                  {
+                    "contactId": "contact-6650",
+                    "contactName": null,
+                    "displayNumber": "+5491155556650",
+                    "status": "Uncertain",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:30:00Z"
+                  },
+                  {
+                    "contactId": "contact-paula",
+                    "contactName": "Paula Herrera",
+                    "displayNumber": "+5491155557731",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:29:00Z"
+                  },
+                  {
+                    "contactId": "contact-matias",
+                    "contactName": "Matías Ortiz",
+                    "displayNumber": "+5491155552264",
+                    "status": "Delivered",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:27:00Z"
+                  },
+                  {
+                    "contactId": "contact-sofia",
+                    "contactName": "Sofía Castro",
+                    "displayNumber": "+5491155559418",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:25:00Z"
+                  },
+                  {
+                    "contactId": "contact-nicolas",
+                    "contactName": "Nicolás Vega",
+                    "displayNumber": "+5491155550875",
+                    "status": "Delivered",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:22:00Z"
+                  },
+                  {
+                    "contactId": "contact-julieta",
+                    "contactName": "Julieta Ramos",
+                    "displayNumber": "+5491155553042",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:20:00Z"
+                  }
+                ],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 100,
+                "totalPages": 10,
+                "hasPrevious": false,
+                "hasNext": true
+              }
+            },
+            "afterResponse": {
+              "method": "POST",
+              "path": "/api/organization/whatsapp/broadcasts/broadcast-empanadas/reschedule"
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/broadcasts/broadcast-empanadas",
+            "status": 200,
+            "body": {
+              "broadcast": {
+                "queued": 0,
+                "pending": 18,
+                "maxValidityHours": 24,
+                "scheduleRevision": 1,
+                "canReschedule": true,
+                "sendUntilUtc": "2026-09-25T17:00:00Z",
+                "effectiveSendUntilUtc": "2026-09-25T17:00:00Z",
+                "variables": [],
+                "status": "Paused",
+                "scheduledAtUtc": "2026-09-25T12:00:00Z",
+                "sentAtUtc": null,
+                "sent": 80,
+                "delivered": 76,
+                "read": 50,
+                "replied": 12,
+                "unsubscribed": 0,
+                "failed": 0,
+                "uncertain": 2,
+                "estimatedCost": {
+                  "amount": 7.66,
+                  "currency": "USD"
+                },
+                "version": 5,
+                "pause": {
+                  "reason": "WindowExpired",
+                  "canResume": false,
+                  "pausedAtUtc": "2026-09-25T17:05:00Z"
+                },
+                "id": "broadcast-empanadas",
+                "name": "20 % en empanadas",
+                "template": {
+                  "id": "template-promo",
+                  "name": "Promo semanal"
+                },
+                "audience": {
+                  "kind": "Tag",
+                  "tag": "Minorista"
+                },
+                "recipients": 100
+              },
+              "recipients": {
+                "items": [
+                  {
+                    "contactId": "contact-laura",
+                    "contactName": "Laura Méndez",
+                    "displayNumber": "+5491155553378",
+                    "status": "Replied",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T13:12:00Z"
+                  },
+                  {
+                    "contactId": "contact-lucas",
+                    "contactName": "Lucas Benítez",
+                    "displayNumber": "+5491155554410",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:48:00Z"
+                  },
+                  {
+                    "contactId": "contact-carla",
+                    "contactName": "Carla Ruiz",
+                    "displayNumber": "+5491155551146",
+                    "status": "Pending",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:40:00Z"
+                  },
+                  {
+                    "contactId": "contact-valeria",
+                    "contactName": "Valeria Sosa",
+                    "displayNumber": "+5491155556120",
+                    "status": "Delivered",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:31:00Z"
+                  },
+                  {
+                    "contactId": "contact-6650",
+                    "contactName": null,
+                    "displayNumber": "+5491155556650",
+                    "status": "Uncertain",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:30:00Z"
+                  },
+                  {
+                    "contactId": "contact-paula",
+                    "contactName": "Paula Herrera",
+                    "displayNumber": "+5491155557731",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:29:00Z"
+                  },
+                  {
+                    "contactId": "contact-matias",
+                    "contactName": "Matías Ortiz",
+                    "displayNumber": "+5491155552264",
+                    "status": "Delivered",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:27:00Z"
+                  },
+                  {
+                    "contactId": "contact-sofia",
+                    "contactName": "Sofía Castro",
+                    "displayNumber": "+5491155559418",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:25:00Z"
+                  },
+                  {
+                    "contactId": "contact-nicolas",
+                    "contactName": "Nicolás Vega",
+                    "displayNumber": "+5491155550875",
+                    "status": "Delivered",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:22:00Z"
+                  },
+                  {
+                    "contactId": "contact-julieta",
+                    "contactName": "Julieta Ramos",
+                    "displayNumber": "+5491155553042",
+                    "status": "Read",
+                    "failureReason": null,
+                    "changedAtUtc": "2026-09-25T12:20:00Z"
+                  }
+                ],
+                "page": 1,
+                "pageSize": 10,
+                "totalCount": 100,
+                "totalPages": 10,
+                "hasPrevious": false,
+                "hasNext": true
+              }
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/api/organization/whatsapp/broadcasts/broadcast-empanadas/reschedule",
+            "status": 200,
+            "body": {
+              "queued": 0,
+              "pending": 18,
+              "maxValidityHours": 24,
+              "scheduleRevision": 2,
+              "canReschedule": false,
+              "sendUntilUtc": "2026-12-20T14:00:00Z",
+              "effectiveSendUntilUtc": "2026-12-20T14:00:00Z",
+              "variables": [],
+              "status": "Scheduled",
+              "scheduledAtUtc": "2026-12-20T12:00:00Z",
+              "sentAtUtc": null,
+              "sent": 80,
+              "delivered": 76,
+              "read": 50,
+              "replied": 12,
+              "unsubscribed": 0,
+              "failed": 0,
+              "uncertain": 2,
+              "estimatedCost": {
+                "amount": 7.66,
+                "currency": "USD"
+              },
+              "version": 6,
+              "pause": null,
+              "id": "broadcast-empanadas",
+              "name": "20 % en empanadas",
+              "template": {
+                "id": "template-promo",
+                "name": "Promo semanal"
+              },
+              "audience": {
+                "kind": "Tag",
+                "tag": "Minorista"
+              },
+              "recipients": 100
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/me",
+            "status": 200,
+            "body": {
+              "id": "lucia",
+              "displayName": "Lucía Fernández",
+              "firstName": "Lucía",
+              "lastName": "Fernández",
+              "email": "lucia.fernandez@delta.ejemplo.com",
+              "access": "business",
+              "activeTenantId": "grupo-delta",
+              "hasPersonalSpace": true,
+              "organizations": [
+                {
+                  "id": "grupo-delta",
+                  "name": "Grupo Delta",
+                  "roleName": "Dueño",
+                  "status": "Active",
+                  "memberStatus": "Active",
+                  "isSelectable": true
+                },
+                {
+                  "id": "beta",
+                  "name": "Beta S.R.L.",
+                  "roleName": "Miembro",
+                  "status": "Suspended",
+                  "memberStatus": "Active",
+                  "isSelectable": false
+                }
+              ],
+              "effectivePermissions": {
+                "platform": [],
+                "organization": [
+                  "users.read",
+                  "users.invite",
+                  "users.manage",
+                  "roles.read",
+                  "roles.manage",
+                  "companies.read",
+                  "companies.manage",
+                  "company.members.read",
+                  "company.members.manage",
+                  "settings.read",
+                  "settings.manage",
+                  "publicpage.manage",
+                  "audit.read",
+                  "whatsapp.customers",
+                  "whatsapp.internal",
+                  "whatsapp.broadcasts",
+                  "whatsapp.manage"
+                ],
+                "companies": {}
+              },
+              "features": [
+                "whatsapp"
+              ],
+              "permissions": [
+                "users.read",
+                "users.invite",
+                "users.manage",
+                "roles.read",
+                "roles.manage",
+                "companies.read",
+                "companies.manage",
+                "company.members.read",
+                "company.members.manage",
+                "settings.read",
+                "settings.manage",
+                "publicpage.manage",
+                "audit.read",
+                "whatsapp.customers",
+                "whatsapp.internal",
+                "whatsapp.broadcasts",
+                "whatsapp.manage"
+              ],
+              "culture": "es-AR",
+              "timeZoneId": "America/Argentina/Buenos_Aires",
+              "currencyCode": "ARS",
+              "organizationCountryCode": "AR",
+              "version": 42,
+              "needsPersonalLoginMethod": false,
+              "pendingLegalDocuments": []
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/api/organization/whatsapp/untaken",
+            "status": 200,
+            "body": {
+              "customers": 2,
+              "internal": 0
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "m-wa-difusion-resultados-por-que-no-llego",
       "group": "difusiones",
       "board": "M-WA-Difusion-Resultados",
@@ -23380,20 +25736,30 @@
             "status": 200,
             "body": {
               "broadcast": {
+                "queued": 0,
+                "pending": 0,
+                "maxValidityHours": 24,
+                "scheduleRevision": 1,
+                "canReschedule": false,
+                "sendUntilUtc": null,
+                "effectiveSendUntilUtc": null,
                 "variables": [],
                 "status": "Sent",
                 "scheduledAtUtc": null,
                 "sentAtUtc": "2026-09-25T12:00:00Z",
+                "sent": 124,
                 "delivered": 118,
                 "read": 86,
                 "replied": 12,
                 "unsubscribed": 2,
                 "failed": 6,
+                "uncertain": 0,
                 "estimatedCost": {
                   "amount": 7.66,
                   "currency": "USD"
                 },
                 "version": 5,
+                "pause": null,
                 "id": "broadcast-empanadas",
                 "name": "20 % en empanadas",
                 "template": {

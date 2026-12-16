@@ -35,6 +35,7 @@ function formatPauseMessage(pause: WhatsAppBroadcastPauseResponse, scope: "reaso
       ? t(`whatsapp:broadcasts.pause.${scope}.ChannelRestricted`, { number })
       : t(`whatsapp:broadcasts.pause.${scope}.ChannelRestrictedNoNumber`);
   }
+  if (pause.reason === "WindowExpired") return t("whatsapp:broadcasts.window.expired");
   if (pause.reason === "ChannelUnavailable") {
     return t(`whatsapp:broadcasts.pause.${scope}.ChannelUnavailable`);
   }

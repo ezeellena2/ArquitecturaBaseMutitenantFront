@@ -8,6 +8,7 @@ export type CancelWhatsAppBroadcastRequest = ApiSchemas["CancelWhatsAppBroadcast
 export type CheckWhatsAppNumberRequest = ApiSchemas["CheckWhatsAppNumberHttpRequest"];
 export type ConnectPlatformWhatsAppNumberRequest = ApiSchemas["ConnectPlatformWhatsAppNumberHttpRequest"];
 export type ConnectWhatsAppNumberRequest = ApiSchemas["ConnectWhatsAppNumberHttpRequest"];
+export type RescheduleWhatsAppBroadcastRequest = ApiSchemas["RescheduleWhatsAppBroadcastHttpRequest"];
 export type CreateWhatsAppBroadcastRequest = ApiSchemas["CreateWhatsAppBroadcastHttpRequest"];
 export type CreateWhatsAppTeamRequest = ApiSchemas["CreateWhatsAppTeamHttpRequest"];
 export type CreateWhatsAppTemplateRequest = ApiSchemas["CreateWhatsAppTemplateHttpRequest"];

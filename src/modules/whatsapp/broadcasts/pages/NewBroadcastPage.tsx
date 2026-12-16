@@ -19,7 +19,8 @@ import { useResourceOptions } from "@/shared/hooks/useResourceOptions";
 import type { ModuleContentProps } from "@/shared/modules/types";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { Button } from "@/shared/ui/button";
-import { DateTimeField } from "@/shared/ui/fields/DateTimeField";
+import { BroadcastWindowFields } from "../components/BroadcastWindow";
+import { broadcastWindow } from "../lib/broadcastWindow";
 import { FormField } from "@/shared/ui/FormField";
 import { Input } from "@/shared/ui/input";
 import { LoadErrorPage } from "@/shared/ui/LoadErrorPage";
@@ -53,6 +54,7 @@ function broadcastFormSchema(t: TFunction) {
     tag: z.string().max(tagMaxLength),
     when: z.enum(["now", "schedule"]),
     scheduledAtUtc: z.string().nullable(),
+    sendUntilUtc: z.string().nullable(),
   }).superRefine((values, context) => {
     if (values.kind === "Tag" && !values.tag) context.addIssue({ code: "custom", path: ["tag"], message: t("whatsapp:broadcasts.form.tagRequired") });
     if (values.when === "schedule" && !values.scheduledAtUtc) context.addIssue({ code: "custom", path: ["scheduledAtUtc"], message: t("whatsapp:broadcasts.form.dateRequired") });
@@ -62,7 +64,7 @@ function broadcastFormSchema(t: TFunction) {
 type BroadcastForm = z.input<ReturnType<typeof broadcastFormSchema>>;
 type BroadcastFormValues = z.output<ReturnType<typeof broadcastFormSchema>>;
 
-const emptyForm: BroadcastForm = { name: "", templateId: "", variables: [], kind: "AllAccepting", tag: "", when: "now", scheduledAtUtc: null };
+const emptyForm: BroadcastForm = { name: "", templateId: "", variables: [], kind: "AllAccepting", tag: "", when: "now", scheduledAtUtc: null, sendUntilUtc: null };
 const sourcePage = { page: 1, pageSize: 10 } as const;
 
 /// Duplicar (CC17 y CC23): el nombre, la plantilla (si sigue aprobada), los valores de sus variables y a quiénes de la
@@ -74,13 +76,14 @@ function valuesFromSource(source: WhatsAppBroadcastResponse, template: WhatsAppT
 
 // Los errores de validación del back, en camelCase, a su campo.
 const serverFields: Record<string, keyof BroadcastForm> = {
-  name: "name", templateId: "templateId", variables: "variables", audience: "kind", "audience.kind": "kind", "audience.tag": "tag", scheduledAtUtc: "scheduledAtUtc",
+  name: "name", templateId: "templateId", variables: "variables", audience: "kind", "audience.kind": "kind", "audience.tag": "tag", scheduledAtUtc: "scheduledAtUtc", sendUntilUtc: "sendUntilUtc",
 };
 
 function broadcastRequest(values: BroadcastFormValues): CreateWhatsAppBroadcastRequest {
   return {
     name: values.name, templateId: values.templateId, variables: values.variables,
     audience: { kind: values.kind, tag: values.kind === "Tag" ? values.tag : null },
+    ...(values.sendUntilUtc ? { sendUntilUtc: values.sendUntilUtc } : {}),
     scheduledAtUtc: values.when === "schedule" ? values.scheduledAtUtc : null,
   };
 }
@@ -90,6 +93,7 @@ function sameBroadcast(previous: CreateWhatsAppBroadcastRequest, next: CreateWha
   const previousVariables = previous.variables ?? [];
   const nextVariables = next.variables ?? [];
   return previous.name === next.name && previous.templateId === next.templateId && previous.scheduledAtUtc === next.scheduledAtUtc
+    && previous.sendUntilUtc === next.sendUntilUtc
     && previous.audience?.kind === next.audience?.kind && previous.audience?.tag === next.audience?.tag
     && previousVariables.length === nextVariables.length && previousVariables.every((value, index) => value === nextVariables[index]);
 }
@@ -137,6 +141,8 @@ function BroadcastEditor({ initial, initialTemplate }: { initial: BroadcastForm;
   const kindField = useController({ control: form.control, name: "kind" });
   const tagField = useController({ control: form.control, name: "tag" });
   const whenField = useController({ control: form.control, name: "when" });
+  const [validEnd, setValidEnd] = useState(true);
+  const deadline = useController({ control: form.control, name: "sendUntilUtc" });
   const scheduleField = useController({ control: form.control, name: "scheduledAtUtc" });
   const [templateId, kind, tag, when, variables] = useWatch({ control: form.control, name: ["templateId", "kind", "tag", "when", "variables"] });
   const templates = useResourceOptions(broadcastTemplateOptions);
@@ -180,7 +186,15 @@ function BroadcastEditor({ initial, initialTemplate }: { initial: BroadcastForm;
     setFailure(error);
   }
 
-  const review = form.handleSubmit((values) => { setFailure(undefined); setConfirming(broadcastRequest(values)); });
+  const scheduled = when === "schedule";
+  const start = scheduled ? scheduleField.field.value : null;
+  const hours = estimateData?.maxValidityHours;
+  const invalidWindow = !validEnd || Boolean(broadcastWindow(start, deadline.field.value, hours).error);
+  const review = form.handleSubmit((values) => {
+    if (invalidWindow) return;
+    setFailure(undefined);
+    setConfirming(broadcastRequest(values));
+  });
 
   function send(request: CreateWhatsAppBroadcastRequest) {
     setFailure(undefined);
@@ -195,8 +209,7 @@ function BroadcastEditor({ initial, initialTemplate }: { initial: BroadcastForm;
     });
   }
 
-  const scheduled = when === "schedule";
-  const submitLabel = t(scheduled ? "whatsapp:broadcasts.form.schedule" : "whatsapp:broadcasts.form.send");
+  const submitLabel = t(scheduled ? "whatsapp:broadcasts.window.review" : "whatsapp:broadcasts.form.send");
   const kindError = errors.kind?.message ?? (estimateError?.field === "kind" ? estimateError.message : undefined);
   const templateError = errors.templateId?.message ?? (estimateError?.field === "templateId" ? estimateError.message : undefined);
   const templateLabel = (option: WhatsAppTemplateOptionResponse) => format.isLoading ? option.name
@@ -231,9 +244,10 @@ function BroadcastEditor({ initial, initialTemplate }: { initial: BroadcastForm;
         onChange={(next) => { if (next !== whenField.field.value) whenField.field.onChange(next === "schedule" ? "schedule" : "now"); }}
         options={[{ value: "now", label: t("whatsapp:broadcasts.form.now") }, { value: "schedule", label: t("whatsapp:broadcasts.form.later") }]} />
     </FormField>
-    {scheduled ? <FormField label={t("whatsapp:broadcasts.form.dateTime")} required error={errors.scheduledAtUtc?.message}>
-      <DateTimeField value={scheduleField.field.value} onChange={scheduleField.field.onChange} />
-    </FormField> : null}
+    <BroadcastWindowFields start={start} until={deadline.field.value} hours={hours}
+      startLabel={t("whatsapp:broadcasts.form.dateTime")} onStart={scheduled ? scheduleField.field.onChange : undefined}
+      onUntil={deadline.field.onChange} onValidity={setValidEnd}
+      startError={errors.scheduledAtUtc?.message} endError={errors.sendUntilUtc?.message} />
   </SectionFields>;
 
   const preview = template ? <div className="grid items-start gap-4 px-5 pt-4 pb-5 md:grid-cols-2 max-md:px-0 max-md:pt-0">
@@ -245,10 +259,10 @@ function BroadcastEditor({ initial, initialTemplate }: { initial: BroadcastForm;
     <Page title={t("whatsapp:broadcasts.form.title")} backTo={{ to: broadcastsPath, label: t("whatsapp:broadcasts.back") }}
       summary={t("whatsapp:broadcasts.form.draft")} phoneSubtitle={t("whatsapp:broadcasts.form.draft")} banner={edit.banner}
       actions={phone
-        ? <><EstimateLine estimate={estimateData} /><Button type="submit" form="new-broadcast">{submitLabel}</Button></>
+        ? <><EstimateLine estimate={estimateData} /><Button type="submit" form="new-broadcast" disabled={invalidWindow}>{submitLabel}</Button></>
         : <>
           <Button variant="outline" asChild><Link to={broadcastsPath}>{t("common:actions.cancel")}</Link></Button>
-          <Button type="submit" form="new-broadcast">{submitLabel}</Button>
+          <Button type="submit" form="new-broadcast" disabled={invalidWindow}>{submitLabel}</Button>
         </>}>
       <form id="new-broadcast" noValidate aria-label={t("whatsapp:broadcasts.form.title")} onSubmit={(event) => { void review(event); }} className="flex flex-col gap-3.5">
         <Section title={t("whatsapp:broadcasts.form.section")} phone="untitled">{fields}</Section>

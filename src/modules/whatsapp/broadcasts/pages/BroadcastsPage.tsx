@@ -1,4 +1,4 @@
-import { Copy, Play, Plus } from "lucide-react";
+import { CalendarClock, Copy, Play, Plus } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
@@ -51,7 +51,9 @@ export function BroadcastsPage(_props: ModuleContentProps) {
     pending={actions.resumingId === broadcast.id}
     actions={[
       { label: t("whatsapp:broadcasts.actions.resume"), accessibleName: t("whatsapp:broadcasts.actions.resume"), icon: Play,
-        hidden: broadcast.status !== "Paused", disabledReason: pauseDisabledReason(broadcast, format, t), onSelect: () => actions.resume(broadcast) },
+        hidden: broadcast.status !== "Paused" || broadcast.pause?.reason === "WindowExpired", disabledReason: pauseDisabledReason(broadcast, format, t), onSelect: () => actions.resume(broadcast) },
+      { label: t("whatsapp:broadcasts.window.reschedule"), accessibleName: t("whatsapp:broadcasts.window.reschedule"), icon: CalendarClock,
+        hidden: !broadcast.canReschedule, onSelect: (trigger) => actions.reschedule(broadcast, trigger) },
       { label: t("whatsapp:broadcasts.actions.duplicate"), accessibleName: t("whatsapp:broadcasts.actions.duplicate"), icon: Copy, onSelect: () => actions.duplicate(broadcast) },
       { label: t("whatsapp:broadcasts.actions.cancel"), accessibleName: t("whatsapp:broadcasts.actions.cancel"), icon: BanIcon, destructive: true,
         hidden: broadcast.status !== "Scheduled" && broadcast.status !== "Paused", onSelect: (trigger) => actions.askCancel(broadcast, trigger) },

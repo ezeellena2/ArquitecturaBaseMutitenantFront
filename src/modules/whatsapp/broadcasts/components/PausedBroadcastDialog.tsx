@@ -3,6 +3,7 @@ import { useFormat } from "@/shared/format/useFormat";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { ImportantNotice } from "@/shared/ui/ImportantNotice";
 import type { WhatsAppBroadcastResponse } from "../../api/types";
+import { countOf } from "../../lib/values";
 import { pauseReasonText } from "../lib/broadcastText";
 
 /// WA-Difusiones-Base2 y M-WA-Difusiones («Pausada · número para reconectar / sin medio de pago / restringida por Meta»):
@@ -12,6 +13,13 @@ export function PausedBroadcastDialog({ broadcast, onClose }: { broadcast: Whats
   const format = useFormat();
   const { phone } = useAppChrome();
   const reason = pauseReasonText(broadcast.pause, format, t);
+  if (broadcast.pause?.reason === "WindowExpired") {
+    return <ImportantNotice open onOpenChange={(open) => { if (!open) onClose(); }}
+      title={t("broadcasts.pause.title", { name: broadcast.name })} reason={reason}
+      detail={t("broadcasts.window.pending", countOf(format, broadcast.pending))}
+      steps={[t(broadcast.canReschedule ? "broadcasts.window.choose" : "broadcasts.window.unavailable"),
+        t("broadcasts.window.uncertain")]} />;
+  }
   const detail = t("broadcasts.pause.detail", {
     sent: format.formatInteger(broadcast.sent),
     recipients: format.formatInteger(broadcast.recipients),

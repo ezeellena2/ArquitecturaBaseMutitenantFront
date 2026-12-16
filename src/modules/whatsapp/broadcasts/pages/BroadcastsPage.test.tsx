@@ -24,7 +24,7 @@ const pausedBroadcast = (
   status: "Paused",
   recipients: 124,
   // Salieron 40; 2 se saltearon por no aceptar, 6 no llegaron y 3 están «Sin confirmar»: faltan 73.
-  sent: 40,
+  sent: 40, pending: 73,
   delivered: 40,
   read: 12,
   unsubscribed: 2,
@@ -41,6 +41,19 @@ const pausedBroadcast = (
 });
 
 describe("Difusiones", () => {
+  it("separa pendientes y casos en revisión al vencer y solo ofrece reprogramar o cancelar el envío", async () => {
+    const item = { ...pausedBroadcast("WindowExpired"), canReschedule: true };
+    server.use(http.get("/api/organization/whatsapp/broadcasts", () => HttpResponse.json(list([item], 0, 1))));
+    const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/difusiones");
+    expect(await screen.findByText(/Pausada por vencimiento · 73 pendientes · 3 en revisión/)).toBeVisible();
+    screen.getByRole("button", { name: "Acciones de Promo de fin de año" }).focus();
+    await user.keyboard("{Enter}");
+    const menu = await screen.findByRole("menu");
+    expect(within(menu).queryByRole("menuitem", { name: "Reanudar" })).not.toBeInTheDocument();
+    expect(within(menu).getByRole("menuitem", { name: "Reprogramar pendientes" })).toBeVisible();
+    expect(within(menu).getByRole("menuitem", { name: "Cancelar difusión" })).toBeVisible();
+  });
+
   it("muestra cuántas hay y cuántas están programadas, con la plantilla, a quiénes y sus resultados", async () => {
     server.use(http.get("/api/organization/whatsapp/broadcasts", () => HttpResponse.json(list())));
     const { container } = mountWhatsApp(whatsappOwner, "/org/whatsapp/difusiones");

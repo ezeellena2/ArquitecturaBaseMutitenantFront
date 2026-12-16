@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
@@ -15,6 +15,47 @@ beforeEach(() => frameHandlers());
 afterEach(() => vi.unstubAllGlobals());
 
 describe("Resultados de una difusión", () => {
+  it("reprograma solo pendientes, conserva las horas ante un conflicto y pide confirmar la revisión nueva", async () => {
+    const api = "/api/organization/whatsapp/broadcasts/broadcast-sent";
+    const bodies: unknown[] = [];
+    const keys: (string | null)[] = [];
+    const expired = { ...sent, status: "Paused", canReschedule: true, pending: 18, queued: 0, sent: 80, delivered: 76,
+      uncertain: 2, recipients: 100, effectiveSendUntilUtc: "2026-12-15T17:00:00Z",
+      pause: { reason: "WindowExpired", canResume: false, pausedAtUtc: "2026-12-15T17:05:00Z" } };
+    server.use(
+      http.get(api, () => HttpResponse.json({ broadcast: { ...expired, version: bodies.length ? 4 : 3 }, recipients: paged([]) })),
+      http.post(`${api}/reschedule`, async ({ request }) => {
+        bodies.push(await request.json());
+        keys.push(request.headers.get("Idempotency-Key"));
+        return bodies.length === 1
+          ? HttpResponse.json({ code: "General.ConcurrencyConflict", detail: "Otra persona hizo cambios." }, { status: 409 })
+          : HttpResponse.json(scheduled);
+      }),
+    );
+    const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/difusiones/broadcast-sent");
+    await user.click(await screen.findByRole("button", { name: "Reprogramar pendientes" }));
+    const dialog = await screen.findByRole("dialog");
+    const start = within(dialog).getByRole("textbox", { name: /Nuevo inicio/ });
+    const end = within(dialog).getByRole("textbox", { name: /Enviar hasta/ });
+    fireEvent.change(start, { target: { value: "20/12/2038, 09:00" } });
+    fireEvent.change(end, { target: { value: "20/12/2038, 09:00" } });
+    const review = within(dialog).getByRole("button", { name: "Revisar reprogramación" });
+    expect(review).toBeDisabled();
+    fireEvent.change(end, { target: { value: "20/12/2038, 11:00" } });
+    await user.dblClick(review);
+    expect(bodies).toHaveLength(0);
+    await user.click(within(dialog).getByRole("button", { name: "Confirmar reprogramación" }));
+    await user.click(await within(dialog).findByRole("button", { name: "Actualizar datos" }));
+    expect(await within(dialog).findByRole("textbox", { name: /Nuevo inicio/ })).toHaveValue("20/12/2038, 09:00");
+    expect(bodies).toHaveLength(1);
+    await user.click(await within(dialog).findByRole("button", { name: "Revisar reprogramación" }));
+    await user.click(within(dialog).getByRole("button", { name: "Confirmar reprogramación" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(bodies).toEqual([3, 4].map((version) => ({ version, scheduledAtUtc: "2038-12-20T12:00:00Z", sendUntilUtc: "2038-12-20T14:00:00Z" })));
+    expect(keys[0]).toBeTruthy();
+    expect(keys[1]).not.toBe(keys[0]);
+  });
+
   // M-WA-Difusion-Resultados-Base2 (263): en el teléfono cada destinatario es una tarjeta con el número, el estado y el último
   // cambio, cada dato con su nombre; sin nombre, el número es el título y no se repite.
   it("390: cada destinatario es una tarjeta con sus datos nombrados", async () => {

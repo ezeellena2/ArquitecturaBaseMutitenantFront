@@ -10,6 +10,7 @@ import { EmptyValue } from "@/shared/ui/format/EmptyValue";
 import { MoneyText } from "@/shared/ui/format/MoneyText";
 import { FormError } from "@/shared/ui/FormError";
 import type { CreateWhatsAppBroadcastRequest, WhatsAppBroadcastEstimateResponse, WhatsAppTemplateOptionResponse } from "../../api/types";
+import { BroadcastWindowSummary } from "./BroadcastWindow";
 import { countOf } from "../../lib/values";
 
 /**
@@ -48,6 +49,8 @@ export function ConfirmBroadcastDialog({ request, template, estimate, pending, f
           { key: "template", label: t("whatsapp:broadcasts.form.template"), value: templateLabel },
           { key: "recipients", label: t("whatsapp:broadcasts.form.audience"), value: recipients },
           { key: "when", label: t("whatsapp:broadcasts.form.when"), value: when },
+          { key: "until", label: t("whatsapp:broadcasts.window.period"), value: <BroadcastWindowSummary
+            start={request.scheduledAtUtc ?? null} until={request.sendUntilUtc ?? null} hours={estimate?.maxValidityHours} /> },
           {
             key: "cost",
             label: t(estimate?.isApproximate ? "whatsapp:broadcasts.confirm.costApprox" : "whatsapp:broadcasts.confirm.cost"),

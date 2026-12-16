@@ -8,6 +8,7 @@ import { usePagedQuery } from "@/shared/hooks/usePagedQuery";
 import type { ModuleContentProps } from "@/shared/modules/types";
 import { useAppChrome } from "@/shared/ui/app/AppChrome";
 import { ListCard } from "@/shared/ui/app/ListRow";
+import { Banner } from "@/shared/ui/Banner";
 import { Button } from "@/shared/ui/button";
 import { DataTable, type Column } from "@/shared/ui/DataTable";
 import { FilterBar } from "@/shared/ui/FilterBar";
@@ -31,11 +32,12 @@ import { broadcastsPath, contactPath, createRecipientColumns, recipientStatusTon
 import { BroadcastCounters } from "../components/BroadcastCounters";
 import { audienceLabel, pauseDisabledReason } from "../lib/broadcastText";
 import { PausedBroadcastDialog } from "../components/PausedBroadcastDialog";
+import { countOf } from "../../lib/values";
 import { useBroadcastActions } from "../lib/useBroadcastActions";
 
 const recipientFilterKeys = ["status"] as const;
 // Orden del filtro «Estado» de Resultados: todos y después cada paso del envío.
-const recipientStatuses: readonly (WhatsAppRecipientStatus | undefined)[] = [undefined, "Pending", "Sent", "Delivered", "Read", "Replied", "Unsubscribed", "Failed"];
+const recipientStatuses: readonly (WhatsAppRecipientStatus | undefined)[] = [undefined, "Pending", "Queued", "Sent", "Delivered", "Read", "Replied", "Unsubscribed", "Failed", "Uncertain"];
 const allValue = "all";
 
 /**
@@ -88,6 +90,7 @@ export function BroadcastPage({ me }: ModuleContentProps) {
   ];
   const filtered = Boolean(query.status || pagination.search);
   const paused = broadcast.status === "Paused";
+  const expired = paused && broadcast.pause?.reason === "WindowExpired";
   const cancellable = broadcast.status === "Scheduled" || paused;
   const resumeReason = pauseDisabledReason(broadcast, format, t);
 
@@ -95,14 +98,32 @@ export function BroadcastPage({ me }: ModuleContentProps) {
     <Page title={broadcast.name} backTo={back} phoneBody="flush"
       summary={<BroadcastSummary broadcast={broadcast} onPauseInfo={() => setPauseOpen(true)} />}
       phoneSubtitle={<BroadcastSummary broadcast={broadcast} short onPauseInfo={() => setPauseOpen(true)} />}
-      actions={phone ? undefined : <Button type="button" variant="outline" onClick={() => actions.duplicate(broadcast)}>{t("whatsapp:broadcasts.actions.duplicate")}</Button>}
+      actions={phone || expired ? undefined : <Button type="button" variant="outline" onClick={() => actions.duplicate(broadcast)}>{t("whatsapp:broadcasts.actions.duplicate")}</Button>}
       moreActions={{ label: t(phone ? "whatsapp:broadcasts.detail.actions" : "whatsapp:broadcasts.detail.more"), items: [
-        { label: t("whatsapp:broadcasts.actions.resume"), hidden: !paused, disabledReason: resumeReason, onSelect: () => actions.resume(broadcast) },
-        { label: t("whatsapp:broadcasts.actions.duplicate"), hidden: !phone, onSelect: () => actions.duplicate(broadcast) },
-        { label: t("whatsapp:broadcasts.actions.cancel"), destructive: true, hidden: !cancellable, onSelect: (trigger) => actions.askCancel(broadcast, trigger) },
+        { label: t("whatsapp:broadcasts.actions.resume"), hidden: !paused || expired, disabledReason: resumeReason, onSelect: () => actions.resume(broadcast) },
+        { label: t("whatsapp:broadcasts.actions.duplicate"), hidden: !phone && !expired, onSelect: () => actions.duplicate(broadcast) },
+        { label: t("whatsapp:broadcasts.actions.cancel"), destructive: true, hidden: !cancellable || expired, onSelect: (trigger) => actions.askCancel(broadcast, trigger) },
       ] }}>
       <div className="flex flex-col gap-3 md:gap-3.5">
+        {expired && <div className="max-md:px-4">
+          <Banner tone="warning">
+            <strong>{t("whatsapp:broadcasts.window.expired")}</strong>
+            <span className="block">{t("whatsapp:broadcasts.window.pending", countOf(format, broadcast.pending))}</span>
+          </Banner>
+        </div>}
+        {broadcast.effectiveSendUntilUtc && <p className="text-sm text-[var(--t2)] max-md:px-4">
+          {t("whatsapp:broadcasts.window.period")}{" · "}<DateText value={broadcast.effectiveSendUntilUtc} kind="dateTime" />
+          {!format.isLoading && <>{" · "}{format.formatTimeZone(format.timeZone)}</>}
+        </p>}
         <BroadcastCounters broadcast={broadcast} />
+        {expired && <div className="flex flex-wrap justify-end gap-2 max-md:px-4">
+          <Button type="button" variant="outline" onClick={(event) => actions.askCancel(broadcast, event.currentTarget)}>
+            {t("whatsapp:broadcasts.actions.cancel")}
+          </Button>
+          {broadcast.canReschedule && <Button type="button" onClick={(event) => actions.reschedule(broadcast, event.currentTarget)}>
+            {t("whatsapp:broadcasts.window.reschedule")}
+          </Button>}
+        </div>}
         <FilterBar sort={{ columns, value: pagination.sort, onChange: pagination.setSort }} label={t("whatsapp:broadcasts.filters.label")} searchLabel={t("whatsapp:broadcasts.recipients.search")}
           searchValue={pagination.search ?? ""} onSearchChange={pagination.setSearch}
           filters={[{ key: "status", label: t("whatsapp:broadcasts.recipients.filter"), menuLabel: t("whatsapp:broadcasts.recipients.filterMenu"),

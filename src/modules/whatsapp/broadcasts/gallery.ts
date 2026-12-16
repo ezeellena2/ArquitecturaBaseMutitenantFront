@@ -8,6 +8,8 @@ const broadcasts = "/api/organization/whatsapp/broadcasts";
 /// Tablero WA-Difusiones: dos enviadas y una programada para el 20/12 a las 09:00 de Buenos Aires. Cada una va a quienes
 /// aceptan promociones con esa etiqueta; el costo lo calcula el back con la tarifa de Marketing de Argentina (0,0618 USD).
 const broadcast = (values: Partial<WhatsAppBroadcastResponse> & Pick<WhatsAppBroadcastResponse, "id" | "name" | "template" | "audience" | "recipients">): WhatsAppBroadcastResponse => ({
+  queued: 0, pending: values.status === "Scheduled" ? values.recipients : 0, maxValidityHours: 24,
+  scheduleRevision: 1, canReschedule: false, sendUntilUtc: null, effectiveSendUntilUtc: null,
   variables: [], status: "Sent", scheduledAtUtc: null, sentAtUtc: null, sent: values.recipients, delivered: 0, read: 0, replied: 0, unsubscribed: 0, failed: 0, uncertain: 0,
   estimatedCost: { amount: 0, currency: "USD" }, version: 1, pause: null, ...values,
 });
@@ -48,6 +50,27 @@ const recipients = [
 const results = [api("GET", `${broadcasts}/${empanadas.id}`, { broadcast: empanadas, recipients: page(recipients, 124) })];
 const resultsPath = `/org/whatsapp/difusiones/${empanadas.id}`;
 
+// El lienzo E11 usa Resultados como base. La maqueta de vigencias agrega la pausa, la revisión y el nuevo plazo.
+const expired = broadcast({
+  ...empanadas, status: "Paused", sentAtUtc: null, scheduledAtUtc: "2026-09-25T12:00:00Z",
+  effectiveSendUntilUtc: "2026-09-25T17:00:00Z", sendUntilUtc: "2026-09-25T17:00:00Z",
+  recipients: 100, sent: 80, delivered: 76, read: 50, failed: 0, unsubscribed: 0, pending: 18, uncertain: 2,
+  canReschedule: true, pause: { reason: "WindowExpired", canResume: false, pausedAtUtc: "2026-09-25T17:05:00Z" },
+});
+const reprogrammed = broadcast({
+  ...expired, status: "Scheduled", canReschedule: false, pause: null, version: 6, scheduleRevision: 2,
+  scheduledAtUtc: "2026-12-20T12:00:00Z", sendUntilUtc: "2026-12-20T14:00:00Z", effectiveSendUntilUtc: "2026-12-20T14:00:00Z",
+});
+const partialDelivery = page(recipients.map((item) => item.status === "Failed" ? { ...item, status: "Uncertain" as const, failureReason: null }
+  : item.status === "Unsubscribed" ? { ...item, status: "Pending" as const } : item), expired.recipients);
+const details = `${broadcasts}/${expired.id}`;
+const expiredResults = api("GET", details, { broadcast: expired, recipients: partialDelivery });
+const reschedule = { method: "POST", path: `${details}/reschedule` } as const;
+const review: GalleryAction[] = [
+  click("Reprogramar pendientes"), fill("Nuevo inicio", "20/12/2026, 09:00"), fill("Enviar hasta (opcional)", "20/12/2026, 11:00"),
+  click("Revisar reprogramación"),
+];
+
 /// Tablero WA-Difusion-Nueva: la plantilla de Marketing aprobada con su variable, la estimación del back (48 mayoristas
 /// que aceptan, US$ 2,97, con la tarifa de Argentina, CC16) y el catálogo con el dólar para mostrar ese costo.
 const hours: WhatsAppTemplateOptionResponse = {
@@ -61,9 +84,9 @@ const withDollar = { ...reference, currencies: [...reference.currencies, { code:
 const draft = [
   api("GET", `${broadcasts}/template-options`, page([hours])),
   api("GET", `${broadcasts}/tags`, page(["Mayorista", "Minorista"])),
-  api("GET", `${broadcasts}/estimate`, { recipients: 48, estimatedCost: { amount: 2.97, currency: "USD" }, country: "AR", isApproximate: false }, 200, { kind: "Tag", tag: "Mayorista" }),
+  api("GET", `${broadcasts}/estimate`, { recipients: 48, estimatedCost: { amount: 2.97, currency: "USD" }, country: "AR", maxValidityHours: 24, isApproximate: false }, 200, { kind: "Tag", tag: "Mayorista" }),
   // Antes de elegir la etiqueta, la estimación de todos los que aceptan.
-  api("GET", `${broadcasts}/estimate`, { recipients: 312, estimatedCost: { amount: 19.28, currency: "USD" }, country: "AR", isApproximate: false }),
+  api("GET", `${broadcasts}/estimate`, { recipients: 312, estimatedCost: { amount: 19.28, currency: "USD" }, country: "AR", maxValidityHours: 24, isApproximate: false }),
   api("GET", "/api/reference-data", withDollar),
 ];
 const fillDraft: GalleryAction[] = [
@@ -93,12 +116,24 @@ const newCases = (board: "WA-Difusion-Nueva" | "M-WA-Difusion-Nueva"): GalleryCa
     actions: fillDraft, readyText: "Hola Martina, te contamos el horario de fiestas", readyTexts: ["48 contactos", "US$ 2,97"],
   })),
   galleryCase(group, board, "Confirmar la programación", galleryApp("business", newPath, draft, {
-    actions: [...fillDraft, click("Programar")], readySelector: "[role=dialog]", readyText: "20/12/2026 a las 09:00, hora de Buenos Aires (GMT−3)",
+    actions: [...fillDraft, click("Revisar programación")], readySelector: "[role=dialog]", readyText: "20/12/2026 a las 09:00, hora de Buenos Aires (GMT−3)",
   })),
 ];
 
 const resultsCases = (board: "WA-Difusion-Resultados" | "M-WA-Difusion-Resultados"): GalleryCase[] => [
   galleryCase(group, board, "Resultados", galleryApp("business", resultsPath, results, { readyText: "Laura Méndez" })),
+  galleryCase(group, board, "Pausada por vencimiento", galleryApp("business", resultsPath, [expiredResults], {
+    readyText: "Quedan 18 destinatarios pendientes", readyTexts: ["Aceptados sin entrega", "En revisión", "Reprogramar pendientes"],
+  }), { props: { estado: "Resultados" } }),
+  galleryCase(group, board, "Confirmar reprogramación", galleryApp("business", resultsPath, [expiredResults], {
+    actions: review, readySelector: "[role=dialog]", readyText: "Confirmar reprogramación", readyTexts: ["Reprogramar 18 pendientes", "Máximo permitido hasta"],
+  }), { props: { estado: "Resultados" } }),
+  galleryCase(group, board, "Reprogramada", galleryApp("business", resultsPath, [
+    { ...api("GET", details, { broadcast: reprogrammed, recipients: partialDelivery }), afterResponse: reschedule },
+    expiredResults, api("POST", reschedule.path, reprogrammed),
+  ], {
+    actions: [...review, click("Confirmar reprogramación")], readyText: "20/12/2026, 11:00",
+  }), { props: { estado: "Resultados" } }),
   galleryCase(group, board, "Por qué no llegó", galleryApp("business", resultsPath, results, {
     actions: [click("Por qué no llegó")], readySelector: "[role=dialog]", readyText: "Ese número no tiene WhatsApp",
   })),

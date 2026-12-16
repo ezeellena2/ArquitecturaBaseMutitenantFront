@@ -7,6 +7,7 @@ import type {
   CreateWhatsAppBroadcastRequest,
   PagedResultOfWhatsAppBroadcastResponse,
   PagedResultOfWhatsAppRecipientResponse,
+  RescheduleWhatsAppBroadcastRequest,
   WhatsAppAudienceKind,
   WhatsAppBroadcastDetailResponse,
   WhatsAppBroadcastEstimateResponse,
@@ -63,6 +64,10 @@ export function createBroadcast(request: CreateWhatsAppBroadcastRequest, idempot
 
 export function cancelBroadcast(id: string, version: number): Promise<WhatsAppBroadcastResponse> {
   return api.post(`${base}/${encodeURIComponent(id)}/cancel`, { version });
+}
+
+export function rescheduleBroadcast(id: string, request: RescheduleWhatsAppBroadcastRequest, key: string): Promise<WhatsAppBroadcastResponse> {
+  return api.post(`${base}/${encodeURIComponent(id)}/reschedule`, request, { headers: { "Idempotency-Key": key } });
 }
 
 export function resumeBroadcast(id: string, version: number, idempotencyKey: string): Promise<WhatsAppBroadcastResponse> {

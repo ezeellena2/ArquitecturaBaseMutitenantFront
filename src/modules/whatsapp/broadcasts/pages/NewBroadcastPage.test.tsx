@@ -24,8 +24,8 @@ beforeEach(() => {
       const url = new URL(request.url);
       estimates.push(url);
       return HttpResponse.json(url.searchParams.get("kind") === "Tag"
-        ? { recipients: 48, estimatedCost: { amount: 2.97, currency: "ARS" }, country: "AR", isApproximate: false }
-        : { recipients: 312, estimatedCost: { amount: 19.28, currency: "ARS" }, country: "AR", isApproximate: false });
+        ? { recipients: 48, estimatedCost: { amount: 2.97, currency: "ARS" }, country: "AR", maxValidityHours: 24, isApproximate: false }
+        : { recipients: 312, estimatedCost: { amount: 19.28, currency: "ARS" }, country: "AR", maxValidityHours: 24, isApproximate: false });
     }),
   );
 });
@@ -74,12 +74,13 @@ describe("Nueva difusión", () => {
     await user.click(await screen.findByRole("option", { name: "Aviso de horario · Marketing" }));
     fireEvent.change(await screen.findByLabelText(/^Nombre/, { selector: "input[name='variables.0']" }), { target: { value: "Martina" } });
     await user.click(screen.getByRole("button", { name: pickerName("Cuándo") })); await user.click(await screen.findByRole("option", { name: "Programar" }));
-    fireEvent.change(await screen.findByRole("textbox", { name: /Fecha y hora/ }), { target: { value: "20/12/2026, 09:00" } });
+    fireEvent.change(await screen.findByRole("textbox", { name: /Fecha y hora/ }), { target: { value: "20/12/2038, 09:00" } });
     await screen.findByText("312 contactos");
-    await user.click(screen.getByRole("button", { name: "Programar" }));
+    fireEvent.change(screen.getByRole("textbox", { name: /Enviar hasta/ }), { target: { value: "20/12/2038, 12:00" } });
+    await user.click(screen.getByRole("button", { name: "Revisar programación" }));
 
     const dialog = await screen.findByRole("dialog", { name: "¿Programar «Horario de fiestas»?" });
-    expect(within(dialog).getByText("20/12/2026 a las 09:00, hora de Buenos Aires (GMT−3)")).toBeVisible();
+    expect(within(dialog).getByText("20/12/2038 a las 09:00, hora de Buenos Aires (GMT−3)")).toBeVisible();
     expect(within(dialog).getByText("312 contactos que aceptan promociones")).toBeVisible();
     expect(within(dialog).getByText("$ 19,28")).toBeVisible();
     await user.click(within(dialog).getByRole("button", { name: "Programar" }));
@@ -87,7 +88,7 @@ describe("Nueva difusión", () => {
     await waitFor(() => expect(app.router.state.location.pathname).toBe("/org/whatsapp/difusiones/broadcast-new"));
     expect(bodies).toHaveLength(2);
     expect(bodies[0]).toEqual({ name: "Horario de fiestas", templateId: "template-hours", variables: ["Martina"],
-      audience: { kind: "AllAccepting", tag: null }, scheduledAtUtc: "2026-12-20T12:00:00Z" });
+      audience: { kind: "AllAccepting", tag: null }, scheduledAtUtc: "2038-12-20T12:00:00Z", sendUntilUtc: "2038-12-20T15:00:00Z" });
     expect(keys[1]).toBe(keys[0]);
   });
 
@@ -213,11 +214,11 @@ describe("Nueva difusión", () => {
       fireEvent.change(await variable("Nombre", 0), { target: { value: "Martina" } });
 
       await user.click(screen.getByRole("button", { name: pickerName("Cuándo") })); await user.click(await screen.findByRole("option", { name: "Programar" }));
-      fireEvent.change(await screen.findByRole("textbox", { name: /Fecha y hora/ }), { target: { value: "20/12/2026, 09:00" } });
+      fireEvent.change(await screen.findByRole("textbox", { name: /Fecha y hora/ }), { target: { value: "20/12/2038, 09:00" } });
       await user.click(screen.getByRole("button", { name: pickerName("Cuándo") })); await user.click(await screen.findByRole("option", { name: "Ahora" }));
       expect(screen.queryByRole("textbox", { name: /Fecha y hora/ })).not.toBeInTheDocument();
       await user.click(screen.getByRole("button", { name: pickerName("Cuándo") })); await user.click(await screen.findByRole("option", { name: "Programar" }));
-      expect((await screen.findByRole("textbox", { name: /Fecha y hora/ }) as HTMLInputElement).value).toMatch(/^20\/12\/2026\D+09:00$/);
+      expect((await screen.findByRole("textbox", { name: /Fecha y hora/ }) as HTMLInputElement).value).toMatch(/^20\/12\/2038\D+09:00$/);
       await user.click(screen.getByRole("button", { name: pickerName("Cuándo") })); await user.click(await screen.findByRole("option", { name: "Ahora" }));
 
       expect(await page.send()).toEqual([{ name: "Horario de fiestas", templateId: "template-hours", variables: ["Martina"],
@@ -239,7 +240,7 @@ describe("Nueva difusión", () => {
   it("indica costo aproximado cuando usó tarifa de respaldo y distingue la leyenda en vista previa y confirmación", async () => {
     server.use(
       http.get("/api/organization/whatsapp/broadcasts/estimate", () =>
-        HttpResponse.json({ recipients: 312, estimatedCost: { amount: 19.28, currency: "ARS" }, country: "AR", isApproximate: true })),
+        HttpResponse.json({ recipients: 312, estimatedCost: { amount: 19.28, currency: "ARS" }, country: "AR", maxValidityHours: 24, isApproximate: true })),
     );
     const { user } = mountWhatsApp(whatsappOwner, "/org/whatsapp/difusiones/nueva");
     await user.type(await screen.findByLabelText(/^Nombre/, { selector: "input[name=name]" }), "Promo regional");

@@ -7,6 +7,7 @@
     "Cancelled": "Cancelada"
   },
   "WhatsAppRecipientStatus": {
+    "Queued": "En cola",
     "Pending": "Pendiente",
     "Sent": "Mandado",
     "Delivered": "Entregado",
