@@ -1,0 +1,56 @@
+{
+  "id": "traspaso22-318-telefono",
+  "titulo": "Traspaso 22 · 318 · Proveedores y modelos · Teléfono",
+  "orden": 3181,
+  "resumen": "Revisión de diseño. Asistente-Config-Org, Asistente-Personal · Plat-Asistente-Config-23, Plat-Asistente-Config",
+  "pasos": [
+    {
+      "tablero": "M-T22-Proveedor",
+      "tweaks": {},
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "El cambio de destino exige reemplazo. Personal no administra credenciales.",
+      "titulo": "Clave y modelo · Clave propia",
+      "texto": "Compará la clave propia con la oferta de Plataforma y probá herramientas.",
+      "avanzar": "Compará con «Sin herramientas».",
+      "ruta": "Administración · Asistente",
+      "accion": "Compará la clave propia con la oferta de Plataforma y probá herramientas."
+    },
+    {
+      "tablero": "M-T22-Proveedor",
+      "tweaks": {
+        "estado": "Sin herramientas"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "El cambio de destino exige reemplazo. Personal no administra credenciales.",
+      "titulo": "Clave y modelo · Sin herramientas",
+      "texto": "Revisá qué capacidad falta para usar el modelo.",
+      "avanzar": "Continuá con la revisión.",
+      "ruta": "Administración · Asistente",
+      "accion": "Revisá qué capacidad falta para usar el modelo."
+    },
+    {
+      "tablero": "M-T22-Modelos",
+      "tweaks": {},
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "Un modelo sin calificar no se ofrece. Las credenciales no se muestran.",
+      "titulo": "Oferta de modelos · Catálogo",
+      "texto": "Revisá capacidades, precio, esfuerzo y disponibilidad.",
+      "avanzar": "Compará con «Sin calificar».",
+      "ruta": "Plataforma · Asistente · Catálogo de modelos",
+      "accion": "Revisá capacidades, precio, esfuerzo y disponibilidad."
+    },
+    {
+      "tablero": "M-T22-Modelos",
+      "tweaks": {
+        "estado": "Sin calificar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "Un modelo sin calificar no se ofrece. Las credenciales no se muestran.",
+      "titulo": "Oferta de modelos · Sin calificar",
+      "texto": "Comprobá que el modelo sin calificar no se pueda ofrecer.",
+      "avanzar": "Continuá con la revisión.",
+      "ruta": "Plataforma · Asistente · Catálogo de modelos",
+      "accion": "Comprobá que el modelo sin calificar no se pueda ofrecer."
+    }
+  ]
+}

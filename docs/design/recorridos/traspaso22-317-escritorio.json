@@ -1,0 +1,104 @@
+{
+  "id": "traspaso22-317-escritorio",
+  "titulo": "Traspaso 22 · 317 · Formularios por WhatsApp · Escritorio",
+  "orden": 3170,
+  "resumen": "Revisión de diseño. FRM-Editor, FRM-Publicar-20 · WA-Chats-Formulario-Cliente, WA-Bot-Recorrido · WA-Chats-Asistente, WA-Chats, M-WA-Chats-Casos · WA-Asistente-Limites, M-WA-Asistente",
+  "pasos": [
+    {
+      "tablero": "T22-Modalidad",
+      "tweaks": {},
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La incompatibilidad identifica la pregunta y el canal. Solo conversación no crea un Flow.",
+      "titulo": "Cómo completar la versión · Ambos",
+      "texto": "Elegí la modalidad y revisá la publicación.",
+      "avanzar": "Compará con «Pregunta incompatible».",
+      "ruta": "Editor · Publicación",
+      "accion": "Elegí la modalidad y revisá la publicación."
+    },
+    {
+      "tablero": "T22-Modalidad",
+      "tweaks": {
+        "estado": "Pregunta incompatible"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La incompatibilidad identifica la pregunta y el canal. Solo conversación no crea un Flow.",
+      "titulo": "Cómo completar la versión · Pregunta incompatible",
+      "texto": "Localizá la pregunta que impide publicar el Flow y probá usar conversación.",
+      "avanzar": "Continuá con la revisión.",
+      "ruta": "Editor · Publicación",
+      "accion": "Localizá la pregunta que impide publicar el Flow y probá usar conversación."
+    },
+    {
+      "tablero": "T22-Participante",
+      "tweaks": {},
+      "actor": "Martina López · Cliente",
+      "resultado": "Una versión anterior no confirma dos veces. Un interno sin vincular no inicia.",
+      "titulo": "Conversación del contacto · Resumen",
+      "texto": "Corregí una cantidad y confirmá el resumen vigente.",
+      "avanzar": "Compará con «Corregir».",
+      "ruta": "WhatsApp del contacto",
+      "accion": "Corregí una cantidad y confirmá el resumen vigente."
+    },
+    {
+      "tablero": "T22-Participante",
+      "tweaks": {
+        "estado": "Corregir"
+      },
+      "actor": "Martina López · Cliente",
+      "resultado": "Una versión anterior no confirma dos veces. Un interno sin vincular no inicia.",
+      "titulo": "Conversación del contacto · Corregir",
+      "texto": "Cambiá la cantidad y verificá que el nuevo resumen reemplace al anterior.",
+      "avanzar": "Continuá con la revisión.",
+      "ruta": "WhatsApp del contacto",
+      "accion": "Cambiá la cantidad y verificá que el nuevo resumen reemplace al anterior."
+    },
+    {
+      "tablero": "T22-Carga",
+      "tweaks": {},
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "El borrado exige pausa y confirmación. Un recibo incierto bloquea la acción.",
+      "titulo": "Carga en curso · En curso",
+      "texto": "Tomá el control y abrí el detalle antes de descartar.",
+      "avanzar": "Compará con «Detalle».",
+      "ruta": "WhatsApp · Chats",
+      "accion": "Tomá el control y abrí el detalle antes de descartar."
+    },
+    {
+      "tablero": "T22-Carga",
+      "tweaks": {
+        "estado": "Detalle"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "El borrado exige pausa y confirmación. Un recibo incierto bloquea la acción.",
+      "titulo": "Carga en curso · Detalle",
+      "texto": "Revisá el detalle de la carga en pausa y abrí la confirmación de descarte.",
+      "avanzar": "Continuá con la revisión.",
+      "ruta": "WhatsApp · Chats",
+      "accion": "Revisá el detalle de la carga en pausa y abrí la confirmación de descarte."
+    },
+    {
+      "tablero": "T22-Limites",
+      "tweaks": {},
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "No se puede superar el máximo de Plataforma.",
+      "titulo": "Límites de conversación · Alcance del agente",
+      "texto": "Revisá el máximo del agente y la derivación.",
+      "avanzar": "Compará con «Supera el máximo».",
+      "ruta": "WhatsApp · Asistente · Límites",
+      "accion": "Revisá el máximo del agente y la derivación."
+    },
+    {
+      "tablero": "T22-Limites",
+      "tweaks": {
+        "estado": "Supera el máximo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "No se puede superar el máximo de Plataforma.",
+      "titulo": "Límites de conversación · Supera el máximo",
+      "texto": "Compará el valor ingresado con el máximo de Plataforma.",
+      "avanzar": "Continuá con la revisión.",
+      "ruta": "WhatsApp · Asistente · Límites",
+      "accion": "Compará el valor ingresado con el máximo de Plataforma."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "traspaso22-319-escritorio",
+  "titulo": "Traspaso 22 · 319 · Tareas de Plataforma · Escritorio",
+  "orden": 3190,
+  "resumen": "Revisión de diseño. Usuarios, Config-Plat-Modulos · Config-Plat-Modulos, Plat-Asistente-Config",
+  "pasos": [
+    {
+      "tablero": "T22-Tareas",
+      "tweaks": {},
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "Solo aparecen trabajos declarados. El panel técnico conserva su lectura.",
+      "titulo": "Tareas automáticas · Configurables",
+      "texto": "Buscá una tarea y abrí el horario.",
+      "avanzar": "Compará con «Solo lectura».",
+      "ruta": "Plataforma · Configuración",
+      "accion": "Buscá una tarea y abrí el horario."
+    },
+    {
+      "tablero": "T22-Tareas",
+      "tweaks": {
+        "estado": "Solo lectura"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "Solo aparecen trabajos declarados. El panel técnico conserva su lectura.",
+      "titulo": "Tareas automáticas · Solo lectura",
+      "texto": "Consultá el listado sin permiso de administrar ni ejecutar.",
+      "avanzar": "Continuá con la revisión.",
+      "ruta": "Plataforma · Configuración",
+      "accion": "Consultá el listado sin permiso de administrar ni ejecutar."
+    },
+    {
+      "tablero": "T22-Horario",
+      "tweaks": {},
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "La coincidencia con el turno automático no duplica el trabajo.",
+      "titulo": "Programación e historial · Automático",
+      "texto": "Guardá la programación o confirmá una ejecución independiente.",
+      "avanzar": "Compará con «Ejecutar».",
+      "ruta": "Plataforma · Configuración · Tareas",
+      "accion": "Guardá la programación o confirmá una ejecución independiente."
+    },
+    {
+      "tablero": "T22-Horario",
+      "tweaks": {
+        "estado": "Ejecutar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "La coincidencia con el turno automático no duplica el trabajo.",
+      "titulo": "Programación e historial · Ejecutar",
+      "texto": "Comprobá quién solicita la ejecución y qué ocurre con el horario.",
+      "avanzar": "Continuá con la revisión.",
+      "ruta": "Plataforma · Configuración · Tareas",
+      "accion": "Comprobá quién solicita la ejecución y qué ocurre con el horario."
+    }
+  ]
+}

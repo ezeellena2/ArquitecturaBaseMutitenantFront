@@ -1,0 +1,32 @@
+{
+  "id": "traspaso22-324-telefono",
+  "titulo": "Traspaso 22 · 324 · KAN-664 · Fotos · Teléfono",
+  "orden": 3241,
+  "resumen": "Revisión de diseño. FRM-Respuesta-25, FRM-Respuestas-Propias-21, WA-Chats-Visor",
+  "pasos": [
+    {
+      "tablero": "M-T22-Visor",
+      "tweaks": {},
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La fecha de respuesta no implica captura. El borrador no tiene fecha de envío.",
+      "titulo": "Fecha de respuesta · Respuestas",
+      "texto": "Navegá por dos fotos y compará la fecha con Mis respuestas.",
+      "avanzar": "Compará con «Sin fecha».",
+      "ruta": "Respuestas · Archivos",
+      "accion": "Navegá por dos fotos y compará la fecha con Mis respuestas."
+    },
+    {
+      "tablero": "M-T22-Visor",
+      "tweaks": {
+        "estado": "Sin fecha"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La fecha de respuesta no implica captura. El borrador no tiene fecha de envío.",
+      "titulo": "Fecha de respuesta · Sin fecha",
+      "texto": "Contrastá una respuesta que no informa fecha con otra que sí la tiene.",
+      "avanzar": "Continuá con la revisión.",
+      "ruta": "Respuestas · Archivos",
+      "accion": "Contrastá una respuesta que no informa fecha con otra que sí la tiene."
+    }
+  ]
+}

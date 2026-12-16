@@ -1,0 +1,32 @@
+{
+  "id": "traspaso22-321-telefono",
+  "titulo": "Traspaso 22 · 321 · Fuera de las 24 horas · Teléfono",
+  "orden": 3211,
+  "resumen": "Revisión de diseño. WA-Chats-24h, WA-Chats-Formulario-20, WA-Chats-Plantilla",
+  "pasos": [
+    {
+      "tablero": "M-T22-Plantilla",
+      "tweaks": {},
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Enviar no reabre la ventana. Si se cierra, se conserva el borrador.",
+      "titulo": "Formulario fuera de ventana · Ventana cerrada",
+      "texto": "Compará retomar con enviar el Flow y confirmá el costo.",
+      "avanzar": "Compará con «Enviar Flow».",
+      "ruta": "WhatsApp · Chats · Enviar formulario",
+      "accion": "Compará retomar con enviar el Flow y confirmá el costo."
+    },
+    {
+      "tablero": "M-T22-Plantilla",
+      "tweaks": {
+        "estado": "Enviar Flow"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Enviar no reabre la ventana. Si se cierra, se conserva el borrador.",
+      "titulo": "Formulario fuera de ventana · Enviar Flow",
+      "texto": "Revisá el destinatario, el Flow de la versión, el idioma y el costo.",
+      "avanzar": "Continuá con la revisión.",
+      "ruta": "WhatsApp · Chats · Enviar formulario",
+      "accion": "Revisá el destinatario, el Flow de la versión, el idioma y el costo."
+    }
+  ]
+}

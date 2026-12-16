@@ -1,0 +1,32 @@
+{
+  "id": "traspaso22-320-telefono",
+  "titulo": "Traspaso 22 · 320 · Catálogos · Teléfono",
+  "orden": 3201,
+  "resumen": "Revisión de diseño. FRM-Catalogos-25, M-FRM-Catalogos, FRM-Catalogo",
+  "pasos": [
+    {
+      "tablero": "M-T22-Catalogos",
+      "tweaks": {},
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Solo un catálogo local sin uso histórico permite confirmar.",
+      "titulo": "Eliminar un catálogo · Sin uso",
+      "texto": "Abrí las acciones y revisá las opciones que se eliminarían.",
+      "avanzar": "Compará con «Dependencia privada».",
+      "ruta": "Gestión de formularios · Catálogos",
+      "accion": "Abrí las acciones y revisá las opciones que se eliminarían."
+    },
+    {
+      "tablero": "M-T22-Catalogos",
+      "tweaks": {
+        "estado": "Dependencia privada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Solo un catálogo local sin uso histórico permite confirmar.",
+      "titulo": "Eliminar un catálogo · Dependencia privada",
+      "texto": "Buscá el motivo del bloqueo sin exponer la dependencia privada.",
+      "avanzar": "Continuá con la revisión.",
+      "ruta": "Gestión de formularios · Catálogos",
+      "accion": "Buscá el motivo del bloqueo sin exponer la dependencia privada."
+    }
+  ]
+}

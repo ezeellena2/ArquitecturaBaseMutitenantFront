@@ -1,0 +1,80 @@
+{
+  "id": "traspaso22-322-escritorio",
+  "titulo": "Traspaso 22 · 322 · KAN-784 · Bases externas · Escritorio",
+  "orden": 3220,
+  "resumen": "Revisión de diseño. BX-Configuracion · BX-Conexion, BX-Probar · Plat-BX-Consulta",
+  "pasos": [
+    {
+      "tablero": "T22-Bases",
+      "tweaks": {},
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Al perder acceso a Sur no se descubre la conexión.",
+      "titulo": "Alcance de conexiones · Conexiones",
+      "texto": "Contrastá el alcance general con el de cada empresa.",
+      "avanzar": "Compará con «Empresa retirada».",
+      "ruta": "Configuración · Bases externas",
+      "accion": "Contrastá el alcance general con el de cada empresa."
+    },
+    {
+      "tablero": "T22-Bases",
+      "tweaks": {
+        "estado": "Empresa retirada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Al perder acceso a Sur no se descubre la conexión.",
+      "titulo": "Alcance de conexiones · Empresa retirada",
+      "texto": "Compará el estado de Sur con el de Norte y la conexión general.",
+      "avanzar": "Continuá con la revisión.",
+      "ruta": "Configuración · Bases externas",
+      "accion": "Compará el estado de Sur con el de Norte y la conexión general."
+    },
+    {
+      "tablero": "T22-Conexion",
+      "tweaks": {},
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Quitar una empresa suspende la conexión. Un resultado anterior no habilita la nueva revisión.",
+      "titulo": "Empresa y verificación · Una empresa",
+      "texto": "Cambiá el alcance, verificá la identidad y probá la lectura.",
+      "avanzar": "Compará con «Empresa retirada».",
+      "ruta": "Configuración · Bases externas · Conexión",
+      "accion": "Cambiá el alcance, verificá la identidad y probá la lectura."
+    },
+    {
+      "tablero": "T22-Conexion",
+      "tweaks": {
+        "estado": "Empresa retirada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Quitar una empresa suspende la conexión. Un resultado anterior no habilita la nueva revisión.",
+      "titulo": "Empresa y verificación · Empresa retirada",
+      "texto": "Comprobá que el vínculo suspendido conserve la empresa.",
+      "avanzar": "Continuá con la revisión.",
+      "ruta": "Configuración · Bases externas · Conexión",
+      "accion": "Comprobá que el vínculo suspendido conserve la empresa."
+    },
+    {
+      "tablero": "T22-Asistencia",
+      "tweaks": {},
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "La asistencia muestra metadatos autorizados y oculta filas del ERP.",
+      "titulo": "Asistencia de Plataforma · Autorizada",
+      "texto": "Comprobá el contexto autorizado y el alcance en la consulta.",
+      "avanzar": "Compará con «Acceso vencido».",
+      "ruta": "Plataforma · Organizaciones · Asistencia",
+      "accion": "Comprobá el contexto autorizado y el alcance en la consulta."
+    },
+    {
+      "tablero": "T22-Asistencia",
+      "tweaks": {
+        "estado": "Acceso vencido"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "La asistencia muestra metadatos autorizados y oculta filas del ERP.",
+      "titulo": "Asistencia de Plataforma · Acceso vencido",
+      "texto": "Verificá que ya no se muestren detalles de conexión.",
+      "avanzar": "Continuá con la revisión.",
+      "ruta": "Plataforma · Organizaciones · Asistencia",
+      "accion": "Verificá que ya no se muestren detalles de conexión."
+    }
+  ]
+}

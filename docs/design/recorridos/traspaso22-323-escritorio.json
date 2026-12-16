@@ -1,0 +1,56 @@
+{
+  "id": "traspaso22-323-escritorio",
+  "titulo": "Traspaso 22 · 323 · KAN-825 · Reactivación · Escritorio",
+  "orden": 3230,
+  "resumen": "Revisión de diseño. MOD-Modulos, Plat-Org-Modulos · WA-Chats, WA-Chats-Plantilla",
+  "pasos": [
+    {
+      "tablero": "T22-Reactivar",
+      "tweaks": {},
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Administrar una suscripción no otorga permiso para leer mensajes.",
+      "titulo": "Reactivar WhatsApp · Solicitud",
+      "texto": "Revisá el estado del módulo y el acceso a la bandeja.",
+      "avanzar": "Compará con «Sin bandeja».",
+      "ruta": "Administración · Módulos",
+      "accion": "Revisá el estado del módulo y el acceso a la bandeja."
+    },
+    {
+      "tablero": "T22-Reactivar",
+      "tweaks": {
+        "estado": "Sin bandeja"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Administrar una suscripción no otorga permiso para leer mensajes.",
+      "titulo": "Reactivar WhatsApp · Sin bandeja",
+      "texto": "Verificá qué ve la persona que solo administra módulos.",
+      "avanzar": "Continuá con la revisión.",
+      "ruta": "Administración · Módulos",
+      "accion": "Verificá qué ve la persona que solo administra módulos."
+    },
+    {
+      "tablero": "T22-Pendientes",
+      "tweaks": {},
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Solo aparecen entradas anteriores vigentes. Las vencidas y las recibidas durante el apagado quedan fuera.",
+      "titulo": "Revisión de entradas · Pendiente",
+      "texto": "Elegí una entrada y resolvela una sola vez.",
+      "avanzar": "Compará con «Vencido».",
+      "ruta": "WhatsApp · Chats · Pendientes",
+      "accion": "Elegí una entrada y resolvela una sola vez."
+    },
+    {
+      "tablero": "T22-Pendientes",
+      "tweaks": {
+        "estado": "Vencido"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Solo aparecen entradas anteriores vigentes. Las vencidas y las recibidas durante el apagado quedan fuera.",
+      "titulo": "Revisión de entradas · Vencido",
+      "texto": "Comprobá que la entrada vencida no permita una respuesta.",
+      "avanzar": "Continuá con la revisión.",
+      "ruta": "WhatsApp · Chats · Pendientes",
+      "accion": "Comprobá que la entrada vencida no permita una respuesta."
+    }
+  ]
+}
