@@ -16,6 +16,19 @@ export const catalogo = [
   prueba(18, "shared/ui/format/PercentText.test.tsx", "shared/ui/format/PercentText.tsx"),
   prueba(18, "shared/format/parsers.test.ts", "shared/format/parsers.ts"),
   prueba(18, "shared/format/formatters.test.ts", "shared/format/formatters.ts"),
+  // F1–F12 en la guía de los arneses. Cada entrada prueba su fuente directamente.
+  prueba("F1", "tenancy/useSwitchAccess.test.tsx", "tenancy/useSwitchAccess.ts"),
+  prueba("F2", "auth/useSignOut.test.tsx", "auth/useSignOut.ts"),
+  prueba("F3", "auth/usePermissions.test.ts", "auth/usePermissions.ts"),
+  prueba("F4", "app/routes-by-host.test.ts", "app/routes.tsx"),
+  prueba("F5", "auth/AccessRoute.test.tsx", "auth/AccessRoute.tsx"),
+  prueba("F6", "shared/api/httpClient.auth.test.ts", "shared/api/httpClient.ts"),
+  prueba("F7", "shared/api/liveNotices.test.ts", "shared/api/liveNotices.ts"),
+  prueba("F8", "shared/api/queryClient.test.ts", "shared/api/queryClient.ts"),
+  prueba("F9", "shared/hooks/usePagedQuery.test.tsx", "shared/hooks/usePagedQuery.ts"),
+  prueba("F10", "shared/hooks/useUnsavedChangesGuard.test.tsx", "shared/hooks/useUnsavedChangesGuard.ts"),
+  prueba("F11", "shared/ui/ConfirmDialog.test.tsx", "shared/ui/ConfirmDialog.tsx"),
+  prueba("F12", "shared/ui/fields/PhoneField.test.tsx", "shared/ui/fields/PhoneField.tsx"),
 ];
 
 export function seleccionar(rutas) {
@@ -53,8 +66,12 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   const plan = seleccionar(rutas);
   for (const p of plan) console.log("Comportamiento · "+p.caso+" · "+p.prueba);
   if (plan.length && !process.argv.includes("--listar")) {
-    conIndice(process.cwd(),cwd =>
-      execFileSync(process.execPath, [resolve("node_modules/vitest/vitest.mjs"),"run",...plan.map(p=>p.prueba)],
-        { cwd, stdio:"inherit", timeout:180_000 }));
+    conIndice(process.cwd(),cwd => {
+      // Con varios filtros, Vitest puede pasar aunque falte uno de los archivos elegidos.
+      for (const {prueba} of plan)
+        if (!existsSync(join(cwd,prueba))) throw new Error("Falta la prueba de comportamiento en el índice: "+prueba);
+      execFileSync(process.execPath, [resolve("node_modules/vitest/vitest.mjs"),"run","--maxWorkers=2",...plan.map(p=>p.prueba)],
+        { cwd, stdio:"inherit", timeout:180_000 });
+    });
   }
 }

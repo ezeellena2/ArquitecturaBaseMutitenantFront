@@ -27,6 +27,14 @@ Los [12 controles del front](../../../ArquitecturaBaseMutitenant/docs/guides/reg
 
 El control rápido no arma el sitio, levanta la app ni ejecuta la suite. Las pruebas generales conservan la comparación de todo el árbol, la paridad de idiomas y el control de accesibilidad. El comportamiento con teclado y el diseño a distintos anchos se verifican en el navegador. Ver la [guía de los dos repos](../../../ArquitecturaBaseMutitenant/docs/guides/reglas-del-cambio.md).
 
+### Pruebas de comportamiento
+
+Después del control estático, el hook ejecuta `node scripts/reglas/comportamiento.mjs`. Usá `--listar` para anticipar los archivos de Vitest sin ejecutarlos. Cada ruta de producción del [catálogo](../../scripts/reglas/comportamiento.mjs) activa sus pruebas por coincidencia exacta. Un cambio exclusivo de documentación, tests o código generado queda fuera de esta selección.
+
+Los [12 casos del front](../../../ArquitecturaBaseMutitenant/docs/guides/reglas-del-cambio.md#los-12-casos-de-comportamiento-del-front) se suman a edición, idempotencia y porcentajes. Cada caso nuevo elige un archivo de prueba. Si faltan archivos elegidos o una prueba falla, Git frena el commit.
+
+El hook usa una sola corrida con hasta dos procesos. Si hay código sin preparar, corre sobre una copia temporal del índice. El coordinador de tickets agrega las pruebas de las fuentes modificadas dentro de la reserva a la prueba dirigida y evita repetirlas. En CI se mantiene la suite completa.
+
 ## 2. Mapa de carpetas → punteros
 
 El mapa de responsabilidades y punteros vive en [arbol.md](arbol.md#mapa-de-carpetas--punteros).

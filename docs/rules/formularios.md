@@ -5,6 +5,7 @@
 ## Cómo se hace
 - Todo formulario usa react-hook-form + zod, mensajes i18n y defaultValues de lo guardado; el editor se desmonta por key si cambia su registro.
 - Diálogo: Dialog, título/campos/botonera y useRestoreFocusOnClose; se monta sólo abierto.
+- Con cambios pendientes, `useUnsavedChangesGuard` pide confirmar al abandonar el editor, incluso con Atrás. En la misma ruta solo bloquea cambios de los parámetros que identifican el editor (`searchKeys`). Al recargar pregunta el navegador.
 - Pantalla: Page/backTo + useEditPage (409, franja y aviso al salir con cambios; la banda no dice «Cambios sin guardar») + useEditForm (borrador y versión).
 - Una Section por tema, título arena y SectionFields (16 arriba, 20 costados/abajo; relleno móvil según variante). El encabezado de una Section lleva el título y, a la derecha, su acción y un ⋮ con lo demás. Qué va a la vista y qué en el ⋮ sigue a [pantallas y UI](pantallas-y-ui.md) (209). «Opciones» de un catálogo, como en ArquitecturaBase, lleva a la vista «Agregar opción», «Agregar campos · N», «Importar» y «Exportar», y en el ⋮ la plantilla, el orden y los códigos (126). Nunca cantidades: lo que hay se ve en la tabla y en el paginado (decisión del usuario del 2026-10-26).
 - Dos columnas iguales por caja; tres sólo para datos cortos; texto largo ocupa todas. Campos simples según tipo y FormField con rótulo/error/aria-describedby. Un select toma el ancho de su opción más larga: sin anchos fijos que corten el texto.
@@ -50,6 +51,7 @@
 - `src/areas/business/roles/pages/RoleEditorPage.tsx` (E4) y `src/areas/personal/account/components/AccountDeletionDialog.tsx` (E4).
 
 ## Lo verifica
+- `useUnsavedChangesGuard.test.tsx` comprueba salida, descarte y navegación. `ConfirmDialog.test.tsx` comprueba el foco y la confirmación destructiva.
 - `submit-buttons.test.ts` (E7), `harness.test.ts` (E0): botones y formato/referencias; `validation-limits.test.ts` (C10): límites sin literales en áreas y módulos.
 
 ## Detalle

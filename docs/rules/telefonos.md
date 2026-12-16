@@ -11,7 +11,7 @@
 └──────────────────────┘ └──────────────────────────────┘
 ```
 - **Cerrado:** la bandera y el prefijo («+54»), en una caja de 112 (decisión del usuario del 2026-10-04).
-- **Selector de país:** `CountrySelect` vive en `shared/ui/fields` y es un combobox; más de 10 opciones muestra buscador (por nombre, código ISO o prefijo: "arg", "AR" o "+54"), con 10 o menos muestra sólo la lista. Cada fila lleva bandera SVG, nombre traducido y prefijo.
+- **Selector de país:** `CountrySelect` vive en `shared/ui/fields` y usa `Picker` con un botón para abrir la lista. Con más de 10 opciones muestra un buscador por nombre, código ISO o prefijo. Con 10 o menos muestra solo la lista. Cada fila lleva bandera SVG, nombre traducido y prefijo.
   - Las opciones habilitadas vienen de `shared/referenceData` (`GET /api/reference-data`), con `Name`, `CallingCode` y `SortOrder` del catálogo `Countries`. Las destacadas se ordenan por `SortOrder` y las demás por nombre traducido (`shared/phone/countries.ts`); en el front no hay un archivo de países destacados ni una lista de códigos.
 - `libphonenumber-js` valida y formatea números y prefijos; **no** define la lista de países ni sus nombres de pantalla. Mientras llega el catálogo, el selector muestra estado de carga.
 - **Se carga al usarlo** (KAN-91): `formatPhone` lo pide a `shared/format/phoneParser` y devuelve vacío hasta que llega, y después `FormatProvider` vuelve a armar los formatos. La entrada pública no lo importa: lo verifica `src/test/public-entry.test.ts`.
@@ -48,7 +48,7 @@
 - [Datos de referencia del back](../../../ArquitecturaBaseMutitenant/docs/architecture/datos-de-referencia.md) §4: origen y orden de las opciones.
 
 ## Lo verifica
-- `format-usage.test.ts` (E1)
+- `format-usage.test.ts` (E1) y `PhoneField.test.tsx` para el país, el número nacional, las opciones permitidas por canal y la conservación de un país retirado.
 
 ## Detalle
 [formatos.md](formatos.md) · back: `../ArquitecturaBaseMutitenant/docs/rules/telefonos.md`

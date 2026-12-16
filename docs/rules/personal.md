@@ -11,7 +11,7 @@
 - El backend conserva una copia mínima de la interacción, aplica `PartyPolicy` y decide su baja/retención: reemplaza la copia personal inmediatamente o al vencer la política legal, conservando el registro de negocio y el aislamiento. El front no lee la cuenta ajena ni deduce «Cuenta eliminada» de un nombre nulo; usa el estado y texto del contrato. Ver [datos personales](../../../ArquitecturaBaseMutitenant/docs/rules/datos-personales.md).
 
 ## Prohibido
-- Mostrar organizaciones o «crear empresa» dentro del espacio Personal.
+- Crear o administrar empresas desde Personal. El selector de perfiles puede mostrar las membresías de la cuenta. Para entrar a una organización hay que poder seleccionarla y cambiar de sesión.
 - Guardar un tenant en la URL, body o estado para cambiar el alcance privado.
 - Agregar permisos, roles, features o pantallas de negocio productivas para una prueba.
 - Importar features entre Personal, Business o Storefront; lo común sube a `shared/`.
@@ -24,7 +24,7 @@
 - `src/areas/storefront/site/pages/PublicPage.tsx` (E7): publicación y CTA Consumer, sin administración.
 
 ## Lo verifica
-- `structure.test.ts` (E0)
+- `structure.test.ts` (E0), `AccessMenu.test.tsx` para los perfiles y `AccessRoute.test.tsx` para el cambio de acceso al abrir un enlace.
 
 ## Detalle
 [frontend.md §3](../architecture/frontend.md#3-rutas) · [accesos y permisos](accesos-y-permisos.md) · [Personal del back](../../../ArquitecturaBaseMutitenant/docs/features/personal.md)

@@ -38,8 +38,8 @@ El aspecto sigue «Criterio · Tablas y listas»: encabezado arena de 40 px, tex
 
 ## Prohibido
 - Paginar, ordenar o filtrar en el cliente una lista paginada. Una tabla que llega entera ordena en el navegador con la misma pieza (264).
-- Guardar la página o los filtros en `useState`.
-- Escribir la URL fuera de `useQueryUpdate`.
+- Usar `useState` como fuente de la página o de los filtros aplicados al listado.
+- Escribir los parámetros del listado en la URL fuera de `useQueryUpdate`. El ingreso y la navegación entre accesos manejan sus propias rutas.
 - Armar a mano el texto "1–10 de 1.234": lo hace `Pagination` con `useFormat`.
 - `useInfiniteQuery` fuera de `useCursorList` o pedir opciones de un selector cerrado. Si sigue montado, pasá su condición de apertura a `useResourceOptions`. Si solo se monta al abrir, alcanza con eso. El [arnés](../architecture/arnes.md#reglas-del-cambio) avisa cuando reconoce estado de apertura y una consulta incondicional.
 - Filas esqueleto en la primera carga (160), la cantidad en las opciones de un filtro (143), «Más filtros» o el total en la barra de filtros (144).
@@ -52,7 +52,7 @@ El aspecto sigue «Criterio · Tablas y listas»: encabezado arena de 40 px, tex
 - `src/areas/platform/audit/pages/SecurityAuditPage.tsx` y `src/areas/platform/tenants/tabs/useOrganizationHistory.ts` (E5): filtros en la URL, tandas por cursor opaco y Cargar más sin total.
 
 ## Lo verifica
-- `pageSizes.test.ts` (E0). `DataTable.test.tsx`, `FilterBar.test.tsx` y `tableSort.test.ts` (264): el encabezado con ↑ ↓ y ↕, el sentido útil de cada tipo, «Ordenar por» con «Columna» y «Orden» en la compu y en el teléfono, y una tabla entera con lo vacío al final, también en una página (los Dueños de `OrganizationPage.test.tsx`). `EditableTable.test.tsx` (E12) se desplaza a lo ancho sin aplastarse, con las fijas corridas lo que ocupan las de antes y la línea entre columnas también en ellas.
+- `usePagedQuery.test.tsx` comprueba la URL, la búsqueda y la corrección de página sin agregar historial. `pageSizes.test.ts` (E0). `DataTable.test.tsx`, `FilterBar.test.tsx` y `tableSort.test.ts` (264): el encabezado con ↑ ↓ y ↕, el sentido útil de cada tipo, «Ordenar por» con «Columna» y «Orden» en la compu y en el teléfono, y una tabla entera con lo vacío al final, también en una página (los Dueños de `OrganizationPage.test.tsx`). `EditableTable.test.tsx` (E12) se desplaza a lo ancho sin aplastarse, con las fijas corridas lo que ocupan las de antes y la línea entre columnas también en ellas.
 - `option-pagination.test.ts` y `RemoteOptions.test.tsx` (E4), correctivo C2: prohíben el corte fijo en 100 y eligen recursos fuera de la primera página con búsqueda remota. `src/test/search-debounce.test.ts` (E0, KAN-691): ninguna consulta recibe lo que se está escribiendo (`pagination.search` o el estado de un campo de texto) sin `useDebouncedValue`; sigue los valores dentro de cada archivo, no los que viajan como prop. `shared/hooks/searchDebounce.test.tsx`: cinco letras seguidas, un pedido.
 - `src/test/filter-counts.test.tsx` (base de la 12, E12; Empresas con la N30): los conteos del resumen se piden una vez, sin la búsqueda ni los filtros, en las seis listas.
 
