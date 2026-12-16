@@ -1,6 +1,6 @@
 {
   "v": 3,
-  "title": "E26 · Carpetas · Propuesta CM1–CM6",
+  "title": "E26 · Carpetas · CM1–CM6 aprobados",
   "launch": {
     "view": "canvas",
     "page": "cm1"
@@ -162,7 +162,7 @@
       "y": 0,
       "w": 1850,
       "color": "blue",
-      "text": "CM1 · Menú de carpetas · E26 pendiente de aprobación. Carpetas de ArquitecturaBase, adaptadas al marco de Usuarios, los listados de Formularios y Catálogos y los menús de T22R. Abrí Ventas y desplegá Visitas. En el segundo nivel solo aparecen formularios accesibles."
+      "text": "CM1 · Menú de carpetas · Diseño aprobado el 16/12/2026 · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Carpetas de ArquitecturaBase, adaptadas al marco de Usuarios, los listados de Formularios y Catálogos y los menús de T22R. Abrí Ventas y desplegá Visitas. En el segundo nivel solo aparecen formularios accesibles."
     },
     "cm2": {
       "page": "cm2",
@@ -170,7 +170,7 @@
       "y": 0,
       "w": 1850,
       "color": "blue",
-      "text": "CM2 · Nueva carpeta · E26 pendiente de aprobación. Carpetas de ArquitecturaBase, adaptadas al marco de Usuarios, los listados de Formularios y Catálogos y los menús de T22R. Creá Compras y agregá formularios. Se distinguen borradores y se conservan las marcas si cambió la lista."
+      "text": "CM2 · Nueva carpeta · Diseño aprobado el 16/12/2026 · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Carpetas de ArquitecturaBase, adaptadas al marco de Usuarios, los listados de Formularios y Catálogos y los menús de T22R. Creá Compras y agregá formularios. Se distinguen borradores y se conservan las marcas si cambió la lista."
     },
     "cm3": {
       "page": "cm3",
@@ -178,7 +178,7 @@
       "y": 0,
       "w": 1850,
       "color": "blue",
-      "text": "CM3 · Listados y asignación · E26 pendiente de aprobación. Carpetas de ArquitecturaBase, adaptadas al marco de Usuarios, los listados de Formularios y Catálogos y los menús de T22R. Filtrá por carpeta y elegí Carpetas… en la fila. Los listados no usan panel. Asignar un catálogo no permite administrar carpetas."
+      "text": "CM3 · Listados y asignación · Diseño aprobado el 16/12/2026 · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Carpetas de ArquitecturaBase, adaptadas al marco de Usuarios, los listados de Formularios y Catálogos y los menús de T22R. Filtrá por carpeta y elegí Carpetas… en la fila. Los listados no usan panel. Asignar un catálogo no permite administrar carpetas."
     },
     "cm4": {
       "page": "cm4",
@@ -186,7 +186,7 @@
       "y": 0,
       "w": 1850,
       "color": "blue",
-      "text": "CM4 · Mover y borrar · E26 pendiente de aprobación. Carpetas de ArquitecturaBase, adaptadas al marco de Usuarios, los listados de Formularios y Catálogos y los menús de T22R. Compará el menú de Ventas con el de Visitas. Mover respeta los dos niveles. Borrar conserva los formularios y catálogos."
+      "text": "CM4 · Mover y borrar · Diseño aprobado el 16/12/2026 · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Carpetas de ArquitecturaBase, adaptadas al marco de Usuarios, los listados de Formularios y Catálogos y los menús de T22R. Compará el menú de Ventas con el de Visitas. Mover respeta los dos niveles. Borrar conserva los formularios y catálogos."
     },
     "cm5": {
       "page": "cm5",
@@ -194,7 +194,7 @@
       "y": 0,
       "w": 1850,
       "color": "blue",
-      "text": "CM5 · Acceso de carga · E26 pendiente de aprobación. Carpetas de ArquitecturaBase, adaptadas al marco de Usuarios, los listados de Formularios y Catálogos y los menús de T22R. Contrastá la navegación de quien solo carga con la de administración. La carpeta no concede permisos. No aparecen acciones de administración ni grupos vacíos."
+      "text": "CM5 · Acceso de carga · Diseño aprobado el 16/12/2026 · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Carpetas de ArquitecturaBase, adaptadas al marco de Usuarios, los listados de Formularios y Catálogos y los menús de T22R. Contrastá la navegación de quien solo carga con la de administración. La carpeta no concede permisos. No aparecen acciones de administración ni grupos vacíos."
     },
     "cm6": {
       "page": "cm6",
@@ -202,7 +202,7 @@
       "y": 0,
       "w": 1850,
       "color": "blue",
-      "text": "CM6 · Vacíos y recuperación · E26 pendiente de aprobación. Carpetas de ArquitecturaBase, adaptadas al marco de Usuarios, los listados de Formularios y Catálogos y los menús de T22R. Alterná el estado de lectura y reintentá. El menú no expone nombres ajenos ni pierde contenido al reintentar."
+      "text": "CM6 · Vacíos y recuperación · Diseño aprobado el 16/12/2026 · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Carpetas de ArquitecturaBase, adaptadas al marco de Usuarios, los listados de Formularios y Catálogos y los menús de T22R. Alterná el estado de lectura y reintentá. El menú no expone nombres ajenos ni pierde contenido al reintentar."
     }
   },
   "controles": {
@@ -266,5 +266,17 @@
         "M-E26-CM6": "47245465cd559f4c4636ea48d2befa164c4b121bb9551450257492332c912dbf"
       }
     }
+  },
+  "aprobacion": {
+    "fecha": "2026-12-16",
+    "estado": "Aprobada",
+    "fuente": "652acdff2c891941c834c55c8badac9ccdb102d6",
+    "marcas": [
+      "generico",
+      "nexobyte",
+      "tower-travel",
+      "del-sud"
+    ],
+    "alcance": "12 tableros en 6 pares de escritorio y teléfono. 48 combinaciones de tablero y marca según controles.*.revisiones. Las copias y los cambios posteriores quedan fuera de esta aprobación."
   }
 }

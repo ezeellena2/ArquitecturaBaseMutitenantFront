@@ -4,9 +4,9 @@
 
 ## Fuentes del Estudio
 
-828 tableros y 124 recorridos en el catálogo. Cada ID aparece una vez. **×2** indica ambos IDs del par. Un nombre sin esa marca requiere comprobar si existe una contraparte con otra convención, si es una pieza auxiliar o si falta diseñarla. El conteo corresponde a tableros, incluidos mapas y antecedentes.
+874 tableros y 128 recorridos en el catálogo. Cada ID aparece una vez. **×2** indica ambos IDs del par. Un nombre sin esa marca requiere comprobar si existe una contraparte con otra convención, si es una pieza auxiliar o si falta diseñarla. El conteo corresponde a tableros, incluidos mapas y antecedentes.
 
-**Referencia** agrupa material que sirve para comparar. **Control** agrupa criterios, guías e índices que deben seguir la decisión al cerrar una tanda. Las letras V agrupan tareas de diseño según el plan. La única renovación aprobada de esta iniciativa es V0, el alta de Suscribirme. Conservar las aprobaciones anteriores hasta que exista un reemplazo explícito.
+**Referencia** agrupa material que sirve para comparar. **Control** agrupa criterios, guías e índices que deben seguir la decisión al cerrar una tanda. Las letras V agrupan tareas de diseño según el plan. El ajuste aprobado del 16/12 incorpora [T22R](T22R-Modalidad/README.md) y [E26](E26-CM1/README.md). Los 32 T22 anteriores pasan a referencia. Los cuatro pares de SQL quedan sujetos a K0 de KAN-477. La única renovación aprobada de esta iniciativa es V0, el alta de Suscribirme. Conservar las aprobaciones anteriores hasta que exista un reemplazo explícito.
 
 | Tanda | Página del catálogo | Tableros | Identificadores |
 | --- | --- | ---: | --- |
@@ -86,14 +86,23 @@
 | V3 | S5 · Clasificación | 2 | `SO-Clasificacion` ×2 |
 | V3 | S6 · Resolver | 6 | `SO-Falla` ×2, `SO-Sistema` ×2, `SO-Resolucion` ×2 |
 | V3 | S7 · WhatsApp | 4 | `SO-WhatsApp` ×2, `SO-Agente` ×2 |
-| V4 | 317 · Formularios por WhatsApp | 8 | `T22-Modalidad` ×2, `T22-Participante` ×2, `T22-Carga` ×2, `T22-Limites` ×2 |
-| V6 | 318 · Proveedores y modelos | 4 | `T22-Proveedor` ×2, `T22-Modelos` ×2 |
-| V2 | 319 · Tareas de Plataforma | 4 | `T22-Tareas` ×2, `T22-Horario` ×2 |
-| V4 | 320 · Catálogos | 2 | `T22-Catalogos` ×2 |
-| V3 | 321 · Fuera de las 24 horas | 2 | `T22-Plantilla` ×2 |
-| V6 | 322 · KAN-784 · Bases externas | 6 | `T22-Bases` ×2, `T22-Conexion` ×2, `T22-Asistencia` ×2 |
-| V3 | 323 · KAN-825 · Reactivación | 4 | `T22-Reactivar` ×2, `T22-Pendientes` ×2 |
-| V4 | 324 · KAN-664 · Fotos | 2 | `T22-Visor` ×2 |
+| Referencia | 317 · Corte inicial · Formularios por WhatsApp | 8 | `T22-Modalidad` ×2, `T22-Participante` ×2, `T22-Carga` ×2, `T22-Limites` ×2 |
+| Referencia | 318 · Corte inicial · Proveedores y modelos | 4 | `T22-Proveedor` ×2, `T22-Modelos` ×2 |
+| Referencia | 319 · Corte inicial · Tareas de Plataforma | 4 | `T22-Tareas` ×2, `T22-Horario` ×2 |
+| Referencia | 320 · Corte inicial · Catálogos | 2 | `T22-Catalogos` ×2 |
+| Referencia | 321 · Corte inicial · Fuera de las 24 horas | 2 | `T22-Plantilla` ×2 |
+| Referencia | 322 · Corte inicial · KAN-784 · Bases externas | 6 | `T22-Bases` ×2, `T22-Conexion` ×2, `T22-Asistencia` ×2 |
+| Referencia | 323 · Corte inicial · KAN-825 · Reactivación | 4 | `T22-Reactivar` ×2, `T22-Pendientes` ×2 |
+| Referencia | 324 · Corte inicial · KAN-664 · Fotos | 2 | `T22-Visor` ×2 |
+| V4 | 317 · Formularios por WhatsApp | 8 | `T22R-Modalidad` ×2, `T22R-Participante` ×2, `T22R-Carga` ×2, `T22R-Limites` ×2 |
+| V6 | 318 · Proveedores y modelos | 4 | `T22R-Proveedor` ×2, `T22R-Modelos` ×2 |
+| V2 | 319 · Tareas de Plataforma | 4 | `T22R-Tareas` ×2, `T22R-Horario` ×2 |
+| V4 | 320 · Catálogos | 2 | `T22R-Catalogos` ×2 |
+| V3 | 321 · Fuera de las 24 horas | 2 | `T22R-Plantilla` ×2 |
+| V6 | 322 · KAN-784 · Bases externas · SQL sujeto a K0 | 8 | `T22R-Bases` ×2, `T22R-Conexion` ×2, `T22R-Consulta` ×2, `T22R-Asistencia` ×2 |
+| V3 | 323 · KAN-825 · Reactivación | 4 | `T22R-Reactivar` ×2, `T22R-Pendientes` ×2 |
+| V4 | 324 · KAN-664 · Fotos | 2 | `T22R-Visor` ×2 |
+| V4 | E26 · Carpetas | 12 | `E26-CM1` ×2, `E26-CM2` ×2, `E26-CM3` ×2, `E26-CM4` ×2, `E26-CM5` ×2, `E26-CM6` ×2 |
 
 ## Contraste con la aplicación
 

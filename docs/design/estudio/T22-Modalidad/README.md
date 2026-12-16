@@ -2,6 +2,8 @@
 
 **Aprobación del usuario · 16/12/2026.** Las decisiones 317–324 tienen aprobación funcional y visual. El [corte presentado](https://github.com/ezeellena2/ArquitecturaBaseMutitenantFront/tree/a5dd2f524cbe15ab0df2e822d2bcc8593c8f4b0c/docs/design/estudio/T22-Modalidad) incluye 32 tableros, 16 pares de escritorio y teléfono. Se aprueban las 128 combinaciones de tablero y marca en Genérico, Nexobyte, Tower Travel y Del Sud. El [manifiesto](canvas.json) identifica cada fuente en `controles.*.revisiones`. La [spec complementaria](https://github.com/ezeellena2/ArquitecturaBaseMutitenant/blob/main/docs/plans/formularios/ampliaciones-traspaso-22.md) vincula los tableros con las entregas existentes.
 
+Los [ajustes T22R](../T22R-Modalidad/README.md) aprobados el mismo día prevalecen en los estados y controles modificados. SQL sigue sujeto a K0. Este corte conserva el alcance original.
+
 Los 16 recorridos de Diseño suman 64 pasos. El seguimiento del Estudio conserva el estado local por navegador, idioma, marca y variante. Para el producto rige la aprobación del manifiesto. Si cambia una fuente o su apariencia compartida, contrastá la revisión nueva con la aprobada y presentá solo los cambios que afecten a la vista.
 
 [Abrir el Estudio](http://127.0.0.1:4222/?tablero=T22-Modalidad&marca=generico) · [Seguimiento](http://127.0.0.1:4222/?tablero=T22-Modalidad&marca=generico&panel=seguimiento) · [Comparar el editor con su antecedente](http://127.0.0.1:4222/?tablero=T22-Modalidad&marca=generico&comparar=FRM-Editor).

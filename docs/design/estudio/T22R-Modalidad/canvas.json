@@ -1,6 +1,6 @@
 {
   "v": 3,
-  "title": "Traspaso 22 · Ajustes para revisar",
+  "title": "Traspaso 22 · Ajustes aprobados · SQL sujeto a K0",
   "launch": {
     "view": "canvas",
     "page": "d317"
@@ -390,7 +390,7 @@
       "y": 0,
       "w": 1850,
       "color": "blue",
-      "text": "317 · Formularios por WhatsApp · Revisión posterior a la auditoría · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Modalidad toma FRM-Editor, FRM-Publicar-20. Participante toma WA-Chats-Formulario-Cliente, WA-Bot-Recorrido. Carga toma WA-Chats-Asistente, WA-Chats, M-WA-Chats-Casos. Limites toma WA-Asistente-Limites, M-WA-Asistente. Marco Tinta compacta, pares de Usuarios. En Estados cambiá de caso o idioma. Probar usa solo datos de ejemplo."
+      "text": "317 · Formularios por WhatsApp · Diseño aprobado el 16/12/2026 · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Modalidad toma FRM-Editor, FRM-Publicar-20. Participante toma WA-Chats-Formulario-Cliente, WA-Bot-Recorrido. Carga toma WA-Chats-Asistente, WA-Chats, M-WA-Chats-Casos. Limites toma WA-Asistente-Limites, M-WA-Asistente. Marco Tinta compacta, pares de Usuarios. En Estados cambiá de caso o idioma. Probar usa solo datos de ejemplo."
     },
     "d318": {
       "page": "d318",
@@ -398,7 +398,7 @@
       "y": 0,
       "w": 1850,
       "color": "blue",
-      "text": "318 · Proveedores y modelos · Revisión posterior a la auditoría · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Proveedor toma Asistente-Config-Org, Asistente-Personal. Modelos toma Plat-Asistente-Config-23, Plat-Asistente-Config. Marco Tinta compacta, pares de Usuarios. En Estados cambiá de caso o idioma. Probar usa solo datos de ejemplo."
+      "text": "318 · Proveedores y modelos · Diseño aprobado el 16/12/2026 · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Proveedor toma Asistente-Config-Org, Asistente-Personal. Modelos toma Plat-Asistente-Config-23, Plat-Asistente-Config. Marco Tinta compacta, pares de Usuarios. En Estados cambiá de caso o idioma. Probar usa solo datos de ejemplo."
     },
     "d319": {
       "page": "d319",
@@ -406,7 +406,7 @@
       "y": 0,
       "w": 1850,
       "color": "blue",
-      "text": "319 · Tareas de Plataforma · Revisión posterior a la auditoría · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Tareas toma Usuarios, Config-Plat-Modulos. Horario toma Config-Plat-Modulos, Plat-Asistente-Config. Marco Tinta compacta, pares de Usuarios. En Estados cambiá de caso o idioma. Probar usa solo datos de ejemplo."
+      "text": "319 · Tareas de Plataforma · Diseño aprobado el 16/12/2026 · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Tareas toma Usuarios, Config-Plat-Modulos. Horario toma Config-Plat-Modulos, Plat-Asistente-Config. Marco Tinta compacta, pares de Usuarios. En Estados cambiá de caso o idioma. Probar usa solo datos de ejemplo."
     },
     "d320": {
       "page": "d320",
@@ -414,7 +414,7 @@
       "y": 0,
       "w": 1850,
       "color": "blue",
-      "text": "320 · Catálogos · Revisión posterior a la auditoría · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Catalogos toma FRM-Catalogos-25, M-FRM-Catalogos, FRM-Catalogo. Marco Tinta compacta, pares de Usuarios. En Estados cambiá de caso o idioma. Probar usa solo datos de ejemplo."
+      "text": "320 · Catálogos · Diseño aprobado el 16/12/2026 · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Catalogos toma FRM-Catalogos-25, M-FRM-Catalogos, FRM-Catalogo. Marco Tinta compacta, pares de Usuarios. En Estados cambiá de caso o idioma. Probar usa solo datos de ejemplo."
     },
     "d321": {
       "page": "d321",
@@ -422,7 +422,7 @@
       "y": 0,
       "w": 1850,
       "color": "blue",
-      "text": "321 · Fuera de las 24 horas · Revisión posterior a la auditoría · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Plantilla toma WA-Chats-24h, WA-Chats-Formulario-20, WA-Chats-Plantilla. Marco Tinta compacta, pares de Usuarios. En Estados cambiá de caso o idioma. Probar usa solo datos de ejemplo."
+      "text": "321 · Fuera de las 24 horas · Diseño aprobado el 16/12/2026 · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Plantilla toma WA-Chats-24h, WA-Chats-Formulario-20, WA-Chats-Plantilla. Marco Tinta compacta, pares de Usuarios. En Estados cambiá de caso o idioma. Probar usa solo datos de ejemplo."
     },
     "d322": {
       "page": "d322",
@@ -430,7 +430,7 @@
       "y": 0,
       "w": 1850,
       "color": "blue",
-      "text": "322 · KAN-784 · Bases externas · Revisión posterior a la auditoría · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Bases toma BX-Configuracion. Conexion toma BX-Conexion, BX-Probar. Asistencia toma Plat-BX-Consulta. Marco Tinta compacta, pares de Usuarios. Consulta parte de BX-Conexion y Plat-BX-Consulta. Validar en K0. Probar usa solo datos de ejemplo."
+      "text": "322 · KAN-784 · Bases externas · Diseño aprobado el 16/12/2026 · SQL sujeto a K0 de KAN-477 · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Bases toma BX-Configuracion. Conexion toma BX-Conexion, BX-Probar. Asistencia toma Plat-BX-Consulta. Marco Tinta compacta, pares de Usuarios. Consulta parte de BX-Conexion y Plat-BX-Consulta. Validar en K0. Probar usa solo datos de ejemplo."
     },
     "d323": {
       "page": "d323",
@@ -438,7 +438,7 @@
       "y": 0,
       "w": 1850,
       "color": "blue",
-      "text": "323 · KAN-825 · Reactivación · Revisión posterior a la auditoría · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Reactivar toma MOD-Modulos, Plat-Org-Modulos. Pendientes toma WA-Chats, WA-Chats-Plantilla. Marco Tinta compacta, pares de Usuarios. En Estados cambiá de caso o idioma. Probar usa solo datos de ejemplo."
+      "text": "323 · KAN-825 · Reactivación · Diseño aprobado el 16/12/2026 · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Reactivar toma MOD-Modulos, Plat-Org-Modulos. Pendientes toma WA-Chats, WA-Chats-Plantilla. Marco Tinta compacta, pares de Usuarios. En Estados cambiá de caso o idioma. Probar usa solo datos de ejemplo."
     },
     "d324": {
       "page": "d324",
@@ -446,7 +446,7 @@
       "y": 0,
       "w": 1850,
       "color": "blue",
-      "text": "324 · KAN-664 · Fotos · Revisión posterior a la auditoría · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Visor toma FRM-Respuesta-25, FRM-Respuestas-Propias-21, WA-Chats-Visor. Marco Tinta compacta, pares de Usuarios. En Estados cambiá de caso o idioma. Probar usa solo datos de ejemplo."
+      "text": "324 · KAN-664 · Fotos · Diseño aprobado el 16/12/2026 · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Visor toma FRM-Respuesta-25, FRM-Respuestas-Propias-21, WA-Chats-Visor. Marco Tinta compacta, pares de Usuarios. En Estados cambiá de caso o idioma. Probar usa solo datos de ejemplo."
     }
   },
   "controles": {
@@ -619,6 +619,32 @@
         "T22R-Consulta": "f4cfc596e3ac31a944b73b8ee26dd5372ef19fe9ab6c03564929f6b73b07edb0",
         "M-T22R-Consulta": "9e34ca6c1cee3cb44cc59bfc98b03b5b45c880483e02f850654f4b590aff7139"
       }
+    }
+  },
+  "aprobacion": {
+    "fecha": "2026-12-16",
+    "estado": "Aprobada",
+    "fuente": "4a80f9ebfb90342b3a28ff1a6dbd585a9e011bb8",
+    "marcas": [
+      "generico",
+      "nexobyte",
+      "tower-travel",
+      "del-sud"
+    ],
+    "alcance": "34 tableros en 17 pares de escritorio y teléfono. 136 combinaciones de tablero y marca según controles.*.revisiones. Las copias y los cambios posteriores quedan fuera de esta aprobación.",
+    "condicion": {
+      "decision": 322,
+      "tableros": [
+        "T22R-Bases",
+        "M-T22R-Bases",
+        "T22R-Conexion",
+        "M-T22R-Conexion",
+        "T22R-Consulta",
+        "M-T22R-Consulta",
+        "T22R-Asistencia",
+        "M-T22R-Asistencia"
+      ],
+      "requisito": "Validar los cinco puntos de K0 de KAN-477. Si cambia el diseño, presentar solo las diferencias visibles."
     }
   }
 }

@@ -2,7 +2,7 @@
   "id": "ajustes-traspaso22-escritorio",
   "titulo": "Ajustes del traspaso 22 · Escritorio",
   "orden": 3242,
-  "resumen": "Revisión visual pendiente en las cuatro marcas. Datos ficticios. Los bocetos de 322 dependen de K0.",
+  "resumen": "Diseño aprobado el 16/12/2026 en Genérico, Nexobyte, Tower Travel y Del Sud. SQL sujeto a K0 de KAN-477. Datos ficticios.",
   "pasos": [
     {
       "tablero": "T22R-Visor",
@@ -338,7 +338,7 @@
       "resultado": "La entrada Lecturas abre el boceto del constructor.",
       "titulo": "322 · Conexiones externas · Conexiones",
       "texto": "Compará alcance, túnel y estado.",
-      "avanzar": "Boceto sujeto a K0. Avanzá al siguiente ejemplo.",
+      "avanzar": "Diseño sujeto a K0. Avanzá al siguiente ejemplo.",
       "ruta": "Organización · Bases externas",
       "accion": "Compará alcance, túnel y estado."
     },
@@ -351,7 +351,7 @@
       "resultado": "La identidad se confirma antes de la prueba de conexión.",
       "titulo": "322 · Identidad del servidor · Verificar identidad",
       "texto": "Usá el certificado de ejemplo y cotejá la huella.",
-      "avanzar": "Boceto sujeto a K0. Avanzá al siguiente ejemplo.",
+      "avanzar": "Diseño sujeto a K0. Avanzá al siguiente ejemplo.",
       "ruta": "Bases externas · Depósito Norte",
       "accion": "Usá el certificado de ejemplo y cotejá la huella."
     },
@@ -364,7 +364,7 @@
       "resultado": "La prueba queda bloqueada sin usar credenciales.",
       "titulo": "322 · Identidad del servidor · Certificado distinto",
       "texto": "Revisá el bloqueo por cambio de certificado.",
-      "avanzar": "Boceto sujeto a K0. Avanzá al siguiente ejemplo.",
+      "avanzar": "Diseño sujeto a K0. Avanzá al siguiente ejemplo.",
       "ruta": "Bases externas · Depósito Norte",
       "accion": "Revisá el bloqueo por cambio de certificado."
     },
@@ -377,7 +377,7 @@
       "resultado": "Solo se muestran objetos de la empresa elegida.",
       "titulo": "322 · Constructor de lecturas · Definición",
       "texto": "Elegí el origen, las columnas y la condición.",
-      "avanzar": "Boceto sujeto a K0. Avanzá al siguiente ejemplo.",
+      "avanzar": "Diseño sujeto a K0. Avanzá al siguiente ejemplo.",
       "ruta": "Bases externas · Lecturas",
       "accion": "Elegí el origen, las columnas y la condición."
     },
@@ -390,7 +390,7 @@
       "resultado": "La definición no permite escribir SQL ni expone filas.",
       "titulo": "322 · Constructor de lecturas · Revisión",
       "texto": "Revisá el alcance y el filtro antes de aprobar en el ejemplo.",
-      "avanzar": "Boceto sujeto a K0. Avanzá al siguiente ejemplo.",
+      "avanzar": "Diseño sujeto a K0. Avanzá al siguiente ejemplo.",
       "ruta": "Bases externas · Lecturas",
       "accion": "Revisá el alcance y el filtro antes de aprobar en el ejemplo."
     },
@@ -403,7 +403,7 @@
       "resultado": "La lectura espera una nueva aprobación.",
       "titulo": "322 · Constructor de lecturas · Esquema modificado",
       "texto": "Revisá las columnas ante un cambio del origen.",
-      "avanzar": "Boceto sujeto a K0. Avanzá al siguiente ejemplo.",
+      "avanzar": "Diseño sujeto a K0. Avanzá al siguiente ejemplo.",
       "ruta": "Bases externas · Lecturas",
       "accion": "Revisá las columnas ante un cambio del origen."
     },
@@ -416,7 +416,7 @@
       "resultado": "La asistencia muestra metadatos sin resultados privados.",
       "titulo": "322 · Asistencia de Plataforma · Esquema modificado",
       "texto": "Revisá el alcance y la suspensión.",
-      "avanzar": "Boceto sujeto a K0. Avanzá al siguiente ejemplo.",
+      "avanzar": "Diseño sujeto a K0. Avanzá al siguiente ejemplo.",
       "ruta": "Plataforma · Asistencia",
       "accion": "Revisá el alcance y la suspensión."
     }

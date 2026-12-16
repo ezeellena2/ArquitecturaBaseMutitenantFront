@@ -1,6 +1,8 @@
 # E26 · Carpetas de formularios y catálogos
 
-**Propuesta visual para KAN-785.** Se revisa aparte del [traspaso 22](../T22R-Modalidad/README.md). Sin aprobación ni implementación. Se tomó el diseño CM1–CM6 y CP2-A de `ArquitecturaBaseFront/docs/design/carpetas.md` y se aplicaron las decisiones multitenant 231 y 265. La organización del ejemplo es Grupo Delta.
+**Aprobación del usuario · 16/12/2026.** El [corte presentado](https://github.com/ezeellena2/ArquitecturaBaseMutitenantFront/tree/652acdff2c891941c834c55c8badac9ccdb102d6/docs/design/estudio/E26-CM1) incluye 12 tableros, 6 pares de escritorio y teléfono en Genérico, Nexobyte, Tower Travel y Del Sud. El [manifiesto](canvas.json) identifica las 48 combinaciones aprobadas mediante `controles.*.revisiones` y `aprobacion`.
+
+KAN-785 corresponde a E26, independiente del [traspaso 22](../T22R-Modalidad/README.md). Se tomó el diseño CM1–CM6 y CP2-A de `ArquitecturaBaseFront/docs/design/carpetas.md` y se aplicaron las decisiones multitenant 231 y 265. La organización del ejemplo es Grupo Delta.
 
 En el Estudio local del puerto 4223, elegí **Recorridos → E26 · Carpetas** en [escritorio](../../recorridos/e26-carpetas-escritorio.json) o [teléfono](../../recorridos/e26-carpetas-telefono.json). En **Estados** elegí las variantes de cada caso. Las cuatro marcas usan las mismas fuentes.
 
@@ -13,4 +15,4 @@ En el Estudio local del puerto 4223, elegí **Recorridos → E26 · Carpetas** e
 | Acceso de carga | Contrastá la navegación de quien solo carga con la de administración. La carpeta no concede permisos. No aparecen acciones de administración ni grupos vacíos. | [CM5](http://127.0.0.1:4223/?tablero=E26-CM5&marca=generico) | [M-CM5](http://127.0.0.1:4223/?tablero=M-E26-CM5&marca=generico) |
 | Vacíos y recuperación | Alterná el estado de lectura y reintentá. El menú no expone nombres ajenos ni pierde contenido al reintentar. | [CM6](http://127.0.0.1:4223/?tablero=E26-CM6&marca=generico) | [M-CM6](http://127.0.0.1:4223/?tablero=M-E26-CM6&marca=generico) |
 
-Estas escenas en español simulan acciones con datos locales. Las carpetas ordenan contenido en dos niveles. Administrarlas requiere gestionar formularios. Asignar catálogos conserva su permiso propio. En la planificación de E26 quedan la aprobación de los pares, la spec y el contrato. La conducta persistente, la concurrencia, el traslado de vínculos, el acceso efectivo y las pruebas de aislamiento se verifican al implementar. Soporte sigue independiente de E26.
+Estas escenas en español simulan acciones con datos locales. Las carpetas ordenan contenido en dos niveles. Administrarlas requiere gestionar formularios. Asignar catálogos conserva su permiso propio. En KAN-785 queda completar el contrato y el plan ejecutable de E26. La conducta persistente, la concurrencia, el traslado de vínculos, el acceso efectivo y las pruebas de aislamiento se verifican al implementar. Soporte sigue independiente de E26.
