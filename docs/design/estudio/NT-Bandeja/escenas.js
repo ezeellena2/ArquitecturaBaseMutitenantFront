@@ -381,7 +381,7 @@ function muestra(cfg){
       }
       const confirmation={
         'Detener los envíos pendientes':'Se detendrán 320 envíos pendientes. Los 860 aceptados por el proveedor no se pueden retirar.',
-        'Pausar regla':'Se detienen las nuevas admisiones. Se conserva el trabajo recuperable hasta su revisión.',
+        'Pausar regla':extraMessages['Pausa de la regla'],
         'Acusar recepción':'Vas a confirmar la recepción de este comunicado en nombre de Grupo Delta.',
         'Retirar autorización':'Vas a retirar la autorización de Grupo Delta para este canal y finalidad.',
         'Solicitar conciliación':'Se consultará el recibo del intento existente sin repetir la entrega.',

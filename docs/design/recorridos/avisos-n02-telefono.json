@@ -57,7 +57,7 @@
       "tablero": "M-NT-Reglas",
       "tweaks": {},
       "actor": "Noelia Ruiz · Grupo Delta",
-      "resultado": "Las inmediatas se consultan en Formularios. Al pausar una regla se explica qué pasará con las solicitudes admitidas.",
+      "resultado": "Las inmediatas se consultan en Formularios. Pausar cancela los pendientes recuperables. Reanudar solo admite solicitudes nuevas.",
       "titulo": "Reglas",
       "texto": "Buscá Escalar solicitudes y distinguí la revisión activa del borrador antes de pausar.",
       "avanzar": "Avanzá para comprobar «Pausa de la regla».",
@@ -72,7 +72,7 @@
       "actor": "Noelia Ruiz · Grupo Delta",
       "resultado": "Sin módulo se retira la navegación. En teléfono distinguir el estado activo del borrador. Pausar exige leer el efecto sobre el trabajo recuperable.",
       "titulo": "Pausa de la regla",
-      "texto": "Las nuevas solicitudes quedan fuera. Las ya admitidas se mantienen en pausa hasta su revisión.",
+      "texto": "Al pausar, se cancelan los avisos pendientes que todavía pueden detenerse. Al reanudar, solo se consideran solicitudes nuevas.",
       "avanzar": "Continuá con «Escalar solicitudes».",
       "ruta": "/automatizaciones/reglas",
       "accion": "Comprobar pausa de la regla"
