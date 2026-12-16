@@ -60,7 +60,7 @@ jobs:
         run: node scripts/reglas/cambio.mjs --ultimo
 
       - name: Probar el arnés del cambio
-        run: node --test scripts/reglas/cambio.test.mjs
+        run: node --test scripts/reglas/cambio.test.mjs scripts/reglas/comportamiento.test.mjs
 
       - name: Verificar contratos generados
         run: npm run contracts:check

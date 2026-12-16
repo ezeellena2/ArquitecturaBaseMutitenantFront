@@ -4,3 +4,4 @@ if git diff --cached --quiet -- 'src/*.ts' 'src/*.tsx' 'src/locales/*.json' 'src
   exit 0
 fi
 node scripts/reglas/cambio.mjs
+node scripts/reglas/comportamiento.mjs
