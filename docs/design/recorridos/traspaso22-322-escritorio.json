@@ -2,7 +2,7 @@
   "id": "traspaso22-322-escritorio",
   "titulo": "Traspaso 22 · 322 · KAN-784 · Bases externas · Escritorio",
   "orden": 3220,
-  "resumen": "Revisión de diseño. BX-Configuracion · BX-Conexion, BX-Probar · Plat-BX-Consulta",
+  "resumen": "Diseño aprobado el 16/12/2026 en Genérico, Nexobyte, Tower Travel y Del Sud. Datos ficticios. BX-Configuracion · BX-Conexion, BX-Probar · Plat-BX-Consulta",
   "pasos": [
     {
       "tablero": "T22-Bases",

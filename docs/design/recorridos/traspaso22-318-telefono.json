@@ -2,7 +2,7 @@
   "id": "traspaso22-318-telefono",
   "titulo": "Traspaso 22 · 318 · Proveedores y modelos · Teléfono",
   "orden": 3181,
-  "resumen": "Revisión de diseño. Asistente-Config-Org, Asistente-Personal · Plat-Asistente-Config-23, Plat-Asistente-Config",
+  "resumen": "Diseño aprobado el 16/12/2026 en Genérico, Nexobyte, Tower Travel y Del Sud. Datos ficticios. Asistente-Config-Org, Asistente-Personal · Plat-Asistente-Config-23, Plat-Asistente-Config",
   "pasos": [
     {
       "tablero": "M-T22-Proveedor",

@@ -1,6 +1,8 @@
-# Traspaso 22 · Guía de revisión
+# Traspaso 22 · Diseño aprobado
 
-**Propuesta del 16/12/2026.** Las decisiones 317–324 tienen aprobación funcional. Estas vistas esperan revisión por tablero, dispositivo, estado y marca. El [manifiesto](canvas.json) contiene ocho páginas. La [spec del back](../../../../../ArquitecturaBaseMutitenant/docs/plans/formularios/ampliaciones-traspaso-22.md) rige sobre los ejemplos.
+**Aprobación del usuario · 16/12/2026.** Las decisiones 317–324 tienen aprobación funcional y visual. El [corte presentado](https://github.com/ezeellena2/ArquitecturaBaseMutitenantFront/tree/a5dd2f524cbe15ab0df2e822d2bcc8593c8f4b0c/docs/design/estudio/T22-Modalidad) incluye 32 tableros, 16 pares de escritorio y teléfono. Se aprueban las 128 combinaciones de tablero y marca en Genérico, Nexobyte, Tower Travel y Del Sud. El [manifiesto](canvas.json) identifica cada fuente en `controles.*.revisiones`. La [spec complementaria](https://github.com/ezeellena2/ArquitecturaBaseMutitenant/blob/main/docs/plans/formularios/ampliaciones-traspaso-22.md) vincula los tableros con las entregas existentes.
+
+Los 16 recorridos de Diseño suman 64 pasos. El seguimiento del Estudio conserva el estado local por navegador, idioma, marca y variante. Para el producto rige la aprobación del manifiesto. Si cambia una fuente o su apariencia compartida, contrastá la revisión nueva con la aprobada y presentá solo los cambios que afecten a la vista.
 
 [Abrir el Estudio](http://127.0.0.1:4222/?tablero=T22-Modalidad&marca=generico) · [Seguimiento](http://127.0.0.1:4222/?tablero=T22-Modalidad&marca=generico&panel=seguimiento) · [Comparar el editor con su antecedente](http://127.0.0.1:4222/?tablero=T22-Modalidad&marca=generico&comparar=FRM-Editor).
 
@@ -31,7 +33,7 @@ En **Estados** elegí la situación y el idioma. Usá **Probar** para tocar los 
 
 - **317.** El editor y el diálogo de publicación ya existen. Se agrega la elección por versión. La conversación del contacto se representa sin navegación interna. Compará el resumen corregido con el anterior y con un adjunto obligatorio vencido. En la bandeja, el estado se separa del permiso de ver los valores. En Límites se cuentan mensajes de la persona por carga. Para los casos sin par específico, el teléfono toma la estructura de M-WA-Asistente, M-WA-Chats y M-WA-Chats-Casos.
 - **318.** Se mantienen las configuraciones de organización y Plataforma y la voz vigente. Se muestran la prueba de herramientas, el cambio de destino, la credencial revocada y el resultado incierto. Personal solo ve la oferta de Plataforma. Las denominaciones de pilotos y los importes ilustran la maqueta.
-- **319.** Se proponen listado y detalle de tareas configurables dentro de Configuración de Plataforma. Revisá en particular la diferencia entre guardar, ejecutar y consultar el historial. La aceptación de una ejecución no anticipa el resultado. El panel de diagnóstico sigue en lectura.
+- **319.** Se aprueban el listado y el detalle de tareas configurables dentro de Configuración de Plataforma. Revisá en particular la diferencia entre guardar, ejecutar y consultar el historial. La aceptación de una ejecución no anticipa el resultado. El panel de diagnóstico sigue en lectura.
 - **320.** El menú del catálogo separa la eliminación definitiva de la baja de opciones y el descarte de propuestas. Revisá la razón sobre la acción bloqueada y la aparición de un uso entre la consulta y la confirmación.
 - **321.** La bandeja ya tenía plantilla y envío dentro de ventana. La variante compara retomar con respuesta rápida y enviar el Flow exacto. El cierre al editar conserva el contexto y pide otra confirmación. No se simula una reapertura por el envío.
 - **322 · KAN-784.** BX ya contiene Alcance y las dos clases de túnel. Las diferencias son el cambio de alcance, la comprobación independiente de identidad, la prueba desactualizada y la suspensión sin ampliar permisos. La asistencia muestra el ámbito sin filas privadas. El diseño no cierra K0.
@@ -44,4 +46,4 @@ Los ejemplos de prueba, datos, límites, tarifas y horarios son ficticios. Las a
 
 Marco y controles adaptados de Usuarios, de las referencias de cada fila y de las fuentes de Tinta compacta del Estudio. El tamaño de referencia es 1440 × 900 y 390 × 844. Los controles de ancho se hacen redistribuyendo a 768 y 320. Los recorridos en [la carpeta de Diseño](../../recorridos) usan el prefijo `traspaso22-`. No se modifican las páginas publicadas ni la aprobación del Centro de avisos o de Soporte.
 
-Quedan para la revisión humana la composición y las transiciones por marca. La comprobación de traducciones completas, lector de pantalla, proveedor real, persistencia, permisos en servidor y recuperación con varias réplicas corresponde a la entrega del área.
+La implementación y su verificación siguen pendientes. La comprobación de traducciones completas, lector de pantalla, proveedor real, persistencia, permisos en servidor y recuperación con varias réplicas corresponde a la entrega del área.

@@ -2,7 +2,7 @@
   "id": "traspaso22-320-telefono",
   "titulo": "Traspaso 22 · 320 · Catálogos · Teléfono",
   "orden": 3201,
-  "resumen": "Revisión de diseño. FRM-Catalogos-25, M-FRM-Catalogos, FRM-Catalogo",
+  "resumen": "Diseño aprobado el 16/12/2026 en Genérico, Nexobyte, Tower Travel y Del Sud. Datos ficticios. FRM-Catalogos-25, M-FRM-Catalogos, FRM-Catalogo",
   "pasos": [
     {
       "tablero": "M-T22-Catalogos",
