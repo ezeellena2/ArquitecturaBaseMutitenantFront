@@ -1,0 +1,185 @@
+{
+  "id": "avisos-n04-telefono",
+  "titulo": "Avisos · N4 · Políticas y aprobación · Teléfono",
+  "etapa": "N4",
+  "orden": 1009,
+  "resumen": "Revisión de diseño con datos ficticios. Config-Plat-Modulos · WA-Plantilla-Nueva.",
+  "pasos": [
+    {
+      "tablero": "M-Plat-NT-Politicas",
+      "tweaks": {},
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Políticas de aprobación",
+      "texto": "Elegí riesgo, canal y tramo. Revisá a cuántas organizaciones afectará el mínimo.",
+      "avanzar": "Avanzá para comprobar «Tramos superpuestos».",
+      "ruta": "/plataforma/comunicaciones/politicas",
+      "accion": "Elegí riesgo, canal y tramo"
+    },
+    {
+      "tablero": "M-Plat-NT-Politicas",
+      "tweaks": {
+        "estado": "Tramos superpuestos"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Tramos superpuestos",
+      "texto": "El tramo desde 5.000 se cruza con el anterior. Corregí el mínimo antes de publicar.",
+      "avanzar": "Continuá con «Controles de la organización».",
+      "ruta": "/plataforma/comunicaciones/politicas",
+      "accion": "Comprobar tramos superpuestos"
+    },
+    {
+      "tablero": "M-NT-Politicas",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Controles de la organización",
+      "texto": "Compará el piso de Plataforma con el control local y el valor que se aplicará.",
+      "avanzar": "Avanzá para comprobar «Nuevo máximo de Plataforma».",
+      "ruta": "/automatizaciones/politicas",
+      "accion": "Compará el piso de Plataforma con el control local y el valor que se aplicará"
+    },
+    {
+      "tablero": "M-NT-Politicas",
+      "tweaks": {
+        "estado": "Nuevo máximo de Plataforma"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Nuevo máximo de Plataforma",
+      "texto": "Dos reglas quedaron en pausa. Revisalas antes de volver a habilitarlas.",
+      "avanzar": "Continuá con «Plantillas».",
+      "ruta": "/automatizaciones/politicas",
+      "accion": "Comprobar nuevo máximo de plataforma"
+    },
+    {
+      "tablero": "M-NT-Plantillas",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Plantillas",
+      "texto": "Ubicá la plantilla de turnos y contrastá la versión publicada con el borrador.",
+      "avanzar": "Avanzá para comprobar «En uso».",
+      "ruta": "/automatizaciones/plantillas",
+      "accion": "Ubicá la plantilla de turnos y contrastá la versión publicada con el borrador"
+    },
+    {
+      "tablero": "M-NT-Plantillas",
+      "tweaks": {
+        "estado": "En uso"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "En uso",
+      "texto": "Hay dos reglas que usan esta revisión. Antes de retirarla, elegí un reemplazo.",
+      "avanzar": "Continuá con «Recordatorio de turno».",
+      "ruta": "/automatizaciones/plantillas",
+      "accion": "Comprobar en uso"
+    },
+    {
+      "tablero": "M-NT-Plantilla",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Recordatorio de turno",
+      "texto": "Revisá la sustitución de campos en la vista previa antes de pedir aprobación.",
+      "avanzar": "Avanzá para comprobar «Campo retirado».",
+      "ruta": "/automatizaciones/plantillas/{id}",
+      "accion": "Revisá la sustitución de campos en la vista previa antes de pedir aprobación"
+    },
+    {
+      "tablero": "M-NT-Plantilla",
+      "tweaks": {
+        "estado": "Campo retirado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Campo retirado",
+      "texto": "La fecha anterior ya no está disponible. Reemplazá ese campo antes de publicar.",
+      "avanzar": "Continuá con «Plantillas de servicio».",
+      "ruta": "/automatizaciones/plantillas/{id}",
+      "accion": "Comprobar campo retirado"
+    },
+    {
+      "tablero": "M-Plat-NT-Plantillas",
+      "tweaks": {},
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Plantillas de servicio",
+      "texto": "Compará asunto, variables y destino de la comunicación de servicio por revisión.",
+      "avanzar": "Avanzá para comprobar «Falta una variable».",
+      "ruta": "/plataforma/comunicaciones/plantillas",
+      "accion": "Compará asunto, variables y destino de la comunicación de servicio por revisión"
+    },
+    {
+      "tablero": "M-Plat-NT-Plantillas",
+      "tweaks": {
+        "estado": "Falta una variable"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Falta una variable",
+      "texto": "La versión en inglés no incluye la fecha de cierre. Completá la variante antes de publicar.",
+      "avanzar": "Continuá con «Aprobaciones».",
+      "ruta": "/plataforma/comunicaciones/plantillas",
+      "accion": "Comprobar falta una variable"
+    },
+    {
+      "tablero": "M-NT-Aprobaciones",
+      "tweaks": {},
+      "actor": "Daniel Soto · Grupo Delta",
+      "titulo": "Aprobaciones",
+      "texto": "Contrastá destinatarios, presupuesto y vigencia con lo aprobado y comprobá quién preparó el cambio.",
+      "avanzar": "Avanzá para comprobar «Mismo autor».",
+      "ruta": "/automatizaciones/aprobaciones",
+      "accion": "Contrastá destinatarios, presupuesto y vigencia con lo aprobado y comprobá quién preparó el cambio"
+    },
+    {
+      "tablero": "M-NT-Aprobaciones",
+      "tweaks": {
+        "estado": "Mismo autor"
+      },
+      "actor": "Daniel Soto · Grupo Delta",
+      "titulo": "Mismo autor",
+      "texto": "La revisión independiente requiere una persona distinta de quien preparó la campaña.",
+      "avanzar": "Continuá con «Aprobaciones de Plataforma».",
+      "ruta": "/automatizaciones/aprobaciones",
+      "accion": "Comprobar mismo autor"
+    },
+    {
+      "tablero": "M-Plat-NT-Aprobaciones",
+      "tweaks": {},
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Aprobaciones de Plataforma",
+      "texto": "Revisá alcance, solicitante y política del comunicado antes de decidir.",
+      "avanzar": "Avanzá para comprobar «Identidad sin verificar».",
+      "ruta": "/plataforma/comunicaciones/aprobaciones",
+      "accion": "Revisá alcance, solicitante y política del comunicado antes de decidir"
+    },
+    {
+      "tablero": "M-Plat-NT-Aprobaciones",
+      "tweaks": {
+        "estado": "Identidad sin verificar"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Identidad sin verificar",
+      "texto": "Verificá tu identidad de operador para continuar. La solicitud sigue pendiente.",
+      "avanzar": "Continuá con «Ensayo de campaña».",
+      "ruta": "/plataforma/comunicaciones/aprobaciones",
+      "accion": "Comprobar identidad sin verificar"
+    },
+    {
+      "tablero": "M-NT-Ensayo",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Ensayo de campaña",
+      "texto": "Probá el caso ficticio y seguí la decisión por canal sin consumir crédito.",
+      "avanzar": "Avanzá para comprobar «Sin simulador».",
+      "ruta": "/automatizaciones/ensayos/{id}",
+      "accion": "Probá el caso ficticio y seguí la decisión por canal sin consumir crédito"
+    },
+    {
+      "tablero": "M-NT-Ensayo",
+      "tweaks": {
+        "estado": "Sin simulador"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin simulador",
+      "texto": "El conector elegido no permite ensayos. No se contactó a ningún proveedor.",
+      "avanzar": "Fin del recorrido de diseño.",
+      "ruta": "/automatizaciones/ensayos/{id}",
+      "accion": "Comprobar sin simulador"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "id": "avisos-n08-escritorio",
+  "titulo": "Avisos · N8 · Secuencias y calendario · Escritorio",
+  "etapa": "N8",
+  "orden": 1016,
+  "resumen": "Revisión de diseño con datos ficticios. FRM-Catalogo-Filtros · FRM-Catalogo-Opciones.",
+  "pasos": [
+    {
+      "tablero": "NT-Origenes",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Orígenes de eventos",
+      "texto": "Compará los hechos de Formularios y Catálogos y los operadores que admite cada campo.",
+      "avanzar": "Avanzá para comprobar «Origen desactivado».",
+      "ruta": "/automatizaciones/origenes",
+      "accion": "Compará los hechos de Formularios y Catálogos y los operadores que admite cada campo"
+    },
+    {
+      "tablero": "NT-Origenes",
+      "tweaks": {
+        "estado": "Origen desactivado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Origen desactivado",
+      "texto": "La regla dependiente quedó en pausa. Volvé a revisar el origen antes de habilitarla.",
+      "avanzar": "Continuá con «Secuencia de avisos».",
+      "ruta": "/automatizaciones/origenes",
+      "accion": "Comprobar origen desactivado"
+    },
+    {
+      "tablero": "NT-Secuencia",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Secuencia de avisos",
+      "texto": "Mové un paso y revisá las esperas, las condiciones y la salida de la secuencia.",
+      "avanzar": "Avanzá para comprobar «Ciclo detectado».",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia",
+      "accion": "Mové un paso y revisá las esperas, las condiciones y la salida de la secuencia"
+    },
+    {
+      "tablero": "NT-Secuencia",
+      "tweaks": {
+        "estado": "Ciclo detectado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Ciclo detectado",
+      "texto": "El paso 4 vuelve al paso 2 sin una salida. Corregí el destino para continuar.",
+      "avanzar": "Continuá con «Calendario de atención».",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia",
+      "accion": "Comprobar ciclo detectado"
+    },
+    {
+      "tablero": "NT-Calendario",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Calendario de atención",
+      "texto": "Revisá el horario hábil y las excepciones antes de guardar otra revisión.",
+      "avanzar": "Avanzá para comprobar «Hora repetida».",
+      "ruta": "/automatizaciones/calendarios/{id}",
+      "accion": "Revisá el horario hábil y las excepciones antes de guardar otra revisión"
+    },
+    {
+      "tablero": "NT-Calendario",
+      "tweaks": {
+        "estado": "Hora repetida"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Hora repetida",
+      "texto": "Hay dos instantes posibles en la zona elegida. Revisá cuál se usará antes de guardar.",
+      "avanzar": "Continuá con «Simular horario».",
+      "ruta": "/automatizaciones/calendarios/{id}",
+      "accion": "Comprobar hora repetida"
+    },
+    {
+      "tablero": "NT-Simulacion-Temporal",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Simular horario",
+      "texto": "Compará el cálculo anterior con el nuevo al cambiar la hora o el calendario.",
+      "avanzar": "Avanzá para comprobar «Límite de frecuencia».",
+      "ruta": "Panel en /automatizaciones/reglas/{id}/secuencia",
+      "accion": "Compará el cálculo anterior con el nuevo al cambiar la hora o el calendario"
+    },
+    {
+      "tablero": "NT-Simulacion-Temporal",
+      "tweaks": {
+        "estado": "Límite de frecuencia"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Límite de frecuencia",
+      "texto": "Se omite el siguiente aviso porque se alcanzó el máximo autorizado para esta semana.",
+      "avanzar": "Continuá con «Reglas de Delta S.A.».",
+      "ruta": "Panel en /automatizaciones/reglas/{id}/secuencia",
+      "accion": "Comprobar límite de frecuencia"
+    },
+    {
+      "tablero": "NT-Empresa",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Reglas de Delta S.A.",
+      "texto": "Verificá la empresa seleccionada y revisá qué reglas están dentro de tu alcance.",
+      "avanzar": "Avanzá para comprobar «Asignación retirada».",
+      "ruta": "/empresas/{companyId}/automatizaciones",
+      "accion": "Verificá la empresa seleccionada y revisá qué reglas están dentro de tu alcance"
+    },
+    {
+      "tablero": "NT-Empresa",
+      "tweaks": {
+        "estado": "Asignación retirada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Asignación retirada",
+      "texto": "Ya no tenés acceso a las reglas de esta empresa.",
+      "avanzar": "Continuá con «Seguimiento de S-082».",
+      "ruta": "/empresas/{companyId}/automatizaciones",
+      "accion": "Comprobar asignación retirada"
+    },
+    {
+      "tablero": "NT-Seguimiento",
+      "tweaks": {},
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Seguimiento de S-082",
+      "texto": "Silenciá esta solicitud hasta la fecha elegida y comprobá qué preferencia general conservarás.",
+      "avanzar": "Avanzá para comprobar «Acceso perdido».",
+      "ruta": "Acción del recurso de origen",
+      "accion": "Silenciá esta solicitud hasta la fecha elegida y comprobá qué preferencia general conservarás"
+    },
+    {
+      "tablero": "NT-Seguimiento",
+      "tweaks": {
+        "estado": "Acceso perdido"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Acceso perdido",
+      "texto": "El seguimiento se canceló porque el recurso ya no está disponible.",
+      "avanzar": "Fin del recorrido de diseño.",
+      "ruta": "Acción del recurso de origen",
+      "accion": "Comprobar acceso perdido"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "avisos-n01-telefono",
+  "titulo": "Avisos · N1 · Bandeja y preferencias · Teléfono",
+  "etapa": "N1",
+  "orden": 1003,
+  "resumen": "Revisión de diseño con datos ficticios. Campana-25 · Cuenta · Otro-Acceso.",
+  "pasos": [
+    {
+      "tablero": "M-NT-Bandeja",
+      "tweaks": {},
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Avisos",
+      "texto": "Filtrá los avisos y guardá uno. Comprobá que leerlo y resolver la tarea sean acciones distintas.",
+      "avanzar": "Avanzá para comprobar «Cobertura parcial».",
+      "ruta": "/avisos",
+      "accion": "Filtrá los avisos y guardá uno"
+    },
+    {
+      "tablero": "M-NT-Bandeja",
+      "tweaks": {
+        "estado": "Cobertura parcial"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cobertura parcial",
+      "texto": "No pudimos actualizar Formularios. Conservamos los demás avisos.",
+      "avanzar": "Continuá con «Preferencias de avisos».",
+      "ruta": "/avisos",
+      "accion": "Comprobar cobertura parcial"
+    },
+    {
+      "tablero": "M-NT-Preferencias",
+      "tweaks": {},
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Preferencias de avisos",
+      "texto": "Cambiá las novedades opcionales y revisá qué alertas siguen activas en Grupo Delta.",
+      "avanzar": "Avanzá para comprobar «Otra sesión».",
+      "ruta": "/avisos/preferencias",
+      "accion": "Cambiá las novedades opcionales y revisá qué alertas siguen activas en Grupo Delta"
+    },
+    {
+      "tablero": "M-NT-Preferencias",
+      "tweaks": {
+        "estado": "Otra sesión"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Otra sesión",
+      "texto": "Cambió esta preferencia en otro dispositivo. Tu selección sigue sin guardar.",
+      "avanzar": "Continuá con «Cambiar de acceso».",
+      "ruta": "/avisos/preferencias",
+      "accion": "Comprobar otra sesión"
+    },
+    {
+      "tablero": "M-NT-Abrir",
+      "tweaks": {},
+      "actor": "Lucía Fernández · Bosque",
+      "titulo": "Cambiar de acceso",
+      "texto": "Compará el acceso actual con el solicitado antes de pasar de Bosque a Grupo Delta.",
+      "avanzar": "Avanzá para comprobar «Enlace vencido».",
+      "ruta": "/avisos/abrir/{ref}",
+      "accion": "Compará el acceso actual con el solicitado antes de pasar de Bosque a Grupo Delta"
+    },
+    {
+      "tablero": "M-NT-Abrir",
+      "tweaks": {
+        "estado": "Enlace vencido"
+      },
+      "actor": "Lucía Fernández · Bosque",
+      "titulo": "Enlace vencido",
+      "texto": "Este aviso no está disponible. Volvé a tu bandeja para consultar tus avisos.",
+      "avanzar": "Fin del recorrido de diseño.",
+      "ruta": "/avisos/abrir/{ref}",
+      "accion": "Comprobar enlace vencido"
+    }
+  ]
+}

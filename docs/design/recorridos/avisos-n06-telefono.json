@@ -1,0 +1,185 @@
+{
+  "id": "avisos-n06-telefono",
+  "titulo": "Avisos · N6 · Públicos y campañas · Teléfono",
+  "etapa": "N6",
+  "orden": 1013,
+  "resumen": "Revisión de diseño con datos ficticios. WA-Difusiones · WA-Difusion-Resultados · Cuenta.",
+  "pasos": [
+    {
+      "tablero": "M-NT-Publicos",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Públicos",
+      "texto": "Definí el segmento y compará la estimación con el corte después de las exclusiones.",
+      "avanzar": "Avanzá para comprobar «Cambió la fuente».",
+      "ruta": "/automatizaciones/publicos",
+      "accion": "Definí el segmento y compará la estimación con el corte después de las exclusiones"
+    },
+    {
+      "tablero": "M-NT-Publicos",
+      "tweaks": {
+        "estado": "Cambió la fuente"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cambió la fuente",
+      "texto": "Hay nuevos datos en el catálogo. Volvé a calcular el público antes de preparar el corte.",
+      "avanzar": "Continuá con «Turnos de diciembre».",
+      "ruta": "/automatizaciones/publicos",
+      "accion": "Comprobar cambió la fuente"
+    },
+    {
+      "tablero": "M-NT-Campana",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Turnos de diciembre",
+      "texto": "Revisá remitente, finalidad, público, programación y costo antes de pasar a la revisión.",
+      "avanzar": "Avanzá para comprobar «Remitente pendiente».",
+      "ruta": "/automatizaciones/campanas/{id}",
+      "accion": "Revisá remitente, finalidad, público, programación y costo antes de pasar a la revisión"
+    },
+    {
+      "tablero": "M-NT-Campana",
+      "tweaks": {
+        "estado": "Remitente pendiente"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Remitente pendiente",
+      "texto": "El dominio todavía no está verificado. Guardá el borrador y revisá el remitente.",
+      "avanzar": "Continuá con «Revisión de campaña».",
+      "ruta": "/automatizaciones/campanas/{id}",
+      "accion": "Comprobar remitente pendiente"
+    },
+    {
+      "tablero": "M-NT-Campana-Revision",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Revisión de campaña",
+      "texto": "Contrastá el alcance con la revisión anterior y separá lo ya entregado de lo pendiente.",
+      "avanzar": "Avanzá para comprobar «Público ampliado».",
+      "ruta": "/automatizaciones/campanas/{id}/revision",
+      "accion": "Contrastá el alcance con la revisión anterior y separá lo ya entregado de lo pendiente"
+    },
+    {
+      "tablero": "M-NT-Campana-Revision",
+      "tweaks": {
+        "estado": "Público ampliado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Público ampliado",
+      "texto": "Se agregaron 60 contactos. La revisión anterior no los incluye. Pedí una nueva aprobación.",
+      "avanzar": "Continuá con «Preferencias de contacto».",
+      "ruta": "/automatizaciones/campanas/{id}/revision",
+      "accion": "Comprobar público ampliado"
+    },
+    {
+      "tablero": "M-NT-Consentimientos",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Preferencias de contacto",
+      "texto": "Buscá un contacto y compará la evidencia disponible por tema y canal.",
+      "avanzar": "Avanzá para comprobar «Baja vigente».",
+      "ruta": "/comunicados/consentimientos",
+      "accion": "Buscá un contacto y compará la evidencia disponible por tema y canal"
+    },
+    {
+      "tablero": "M-NT-Consentimientos",
+      "tweaks": {
+        "estado": "Baja vigente"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Baja vigente",
+      "texto": "Un retiro posterior a la autorización prevalece aunque se vuelva a importar el contacto.",
+      "avanzar": "Continuá con «Importar contactos».",
+      "ruta": "/comunicados/consentimientos",
+      "accion": "Comprobar baja vigente"
+    },
+    {
+      "tablero": "M-NT-Importacion",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Importar contactos",
+      "texto": "Verificá el mapeo, las altas y las filas excluidas antes de confirmar la importación.",
+      "avanzar": "Avanzá para comprobar «Interrupción».",
+      "ruta": "/automatizaciones/importaciones/{id}",
+      "accion": "Verificá el mapeo, las altas y las filas excluidas antes de confirmar la importación"
+    },
+    {
+      "tablero": "M-NT-Importacion",
+      "tweaks": {
+        "estado": "Interrupción"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Interrupción",
+      "texto": "Se confirmaron 800 filas. Al reanudar se continuará con las pendientes sin duplicar altas.",
+      "avanzar": "Continuá con «Mis suscripciones».",
+      "ruta": "/automatizaciones/importaciones/{id}",
+      "accion": "Comprobar interrupción"
+    },
+    {
+      "tablero": "M-NT-Suscripciones-Organizaciones",
+      "tweaks": {},
+      "actor": "Inés García · Personal",
+      "titulo": "Mis suscripciones",
+      "texto": "Cambiá de organización y contrastá la autorización para cada finalidad y canal.",
+      "avanzar": "Avanzá para comprobar «Autorización retirada».",
+      "ruta": "/cuenta/suscripciones",
+      "accion": "Cambiá de organización y contrastá la autorización para cada finalidad y canal"
+    },
+    {
+      "tablero": "M-NT-Suscripciones-Organizaciones",
+      "tweaks": {
+        "estado": "Autorización retirada"
+      },
+      "actor": "Inés García · Personal",
+      "titulo": "Autorización retirada",
+      "texto": "La baja de Grupo Delta se mantiene ante nuevas importaciones. Bosque conserva sus propias preferencias.",
+      "avanzar": "Continuá con «Dejar de recibir correos».",
+      "ruta": "/cuenta/suscripciones",
+      "accion": "Comprobar autorización retirada"
+    },
+    {
+      "tablero": "M-NT-Baja",
+      "tweaks": {},
+      "actor": "Contacto externo · Grupo Delta",
+      "titulo": "Dejar de recibir correos",
+      "texto": "Comprobá qué mensajes continuarán antes de confirmar la baja del correo comercial.",
+      "avanzar": "Avanzá para comprobar «Enlace no disponible».",
+      "ruta": "/avisos/gestionar",
+      "accion": "Comprobá qué mensajes continuarán antes de confirmar la baja del correo comercial"
+    },
+    {
+      "tablero": "M-NT-Baja",
+      "tweaks": {
+        "estado": "Enlace no disponible"
+      },
+      "actor": "Contacto externo · Grupo Delta",
+      "titulo": "Enlace no disponible",
+      "texto": "Este enlace ya no está disponible. Si necesitás ayuda, comunicate con la organización.",
+      "avanzar": "Continuá con «Remitente comercial».",
+      "ruta": "/avisos/gestionar",
+      "accion": "Comprobar enlace no disponible"
+    },
+    {
+      "tablero": "M-NT-Dominio",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Remitente comercial",
+      "texto": "Revisá el dominio, la identidad de envío y el presupuesto del remitente de la organización.",
+      "avanzar": "Avanzá para comprobar «Dominio suspendido».",
+      "ruta": "/automatizaciones/remitentes",
+      "accion": "Revisá el dominio, la identidad de envío y el presupuesto del remitente de la organización"
+    },
+    {
+      "tablero": "M-NT-Dominio",
+      "tweaks": {
+        "estado": "Dominio suspendido"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Dominio suspendido",
+      "texto": "La publicación está bloqueada. El correo de ingreso no se usa para campañas.",
+      "avanzar": "Fin del recorrido de diseño.",
+      "ruta": "/automatizaciones/remitentes",
+      "accion": "Comprobar dominio suspendido"
+    }
+  ]
+}

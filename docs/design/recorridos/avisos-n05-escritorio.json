@@ -1,0 +1,119 @@
+{
+  "id": "avisos-n05-escritorio",
+  "titulo": "Avisos · N5 · Comunicados de Plataforma · Escritorio",
+  "etapa": "N5",
+  "orden": 1010,
+  "resumen": "Revisión de diseño con datos ficticios. Campana-Plat · WA-Difusion-Nueva.",
+  "pasos": [
+    {
+      "tablero": "Plat-NT-Comunicados",
+      "tweaks": {},
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Comunicados",
+      "texto": "Filtrá por tema o severidad. Distinguí la preparación del comunicado de su publicación.",
+      "avanzar": "Avanzá para comprobar «En preparación».",
+      "ruta": "/plataforma/comunicaciones",
+      "accion": "Filtrá por tema o severidad"
+    },
+    {
+      "tablero": "Plat-NT-Comunicados",
+      "tweaks": {
+        "estado": "En preparación"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "En preparación",
+      "texto": "Todavía se están calculando los destinos institucionales. La cobertura puede cambiar.",
+      "avanzar": "Continuá con «Mantenimiento programado».",
+      "ruta": "/plataforma/comunicaciones",
+      "accion": "Comprobar en preparación"
+    },
+    {
+      "tablero": "Plat-NT-Editor",
+      "tweaks": {},
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Mantenimiento programado",
+      "texto": "Revisá ambos idiomas, las organizaciones incluidas y el plazo para acusar recepción.",
+      "avanzar": "Avanzá para comprobar «Sin destino válido».",
+      "ruta": "/plataforma/comunicaciones/{id}",
+      "accion": "Revisá ambos idiomas, las organizaciones incluidas y el plazo para acusar recepción"
+    },
+    {
+      "tablero": "Plat-NT-Editor",
+      "tweaks": {
+        "estado": "Sin destino válido"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Sin destino válido",
+      "texto": "Ninguna organización del segmento tiene un canal verificado. Corregí el alcance.",
+      "avanzar": "Continuá con «Cobertura del comunicado».",
+      "ruta": "/plataforma/comunicaciones/{id}",
+      "accion": "Comprobar sin destino válido"
+    },
+    {
+      "tablero": "Plat-NT-Resultado",
+      "tweaks": {},
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Cobertura del comunicado",
+      "texto": "Contrastá las organizaciones alcanzadas con las que confirmaron y las que quedaron afuera.",
+      "avanzar": "Avanzá para comprobar «Cobertura incompleta».",
+      "ruta": "/plataforma/comunicaciones/{id}/cobertura",
+      "accion": "Contrastá las organizaciones alcanzadas con las que confirmaron y las que quedaron afuera"
+    },
+    {
+      "tablero": "Plat-NT-Resultado",
+      "tweaks": {
+        "estado": "Cobertura incompleta"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Cobertura incompleta",
+      "texto": "Hay 6 organizaciones en mantenimiento. La cobertura se actualizará al recuperar sus datos.",
+      "avanzar": "Continuá con «Responsables de servicio».",
+      "ruta": "/plataforma/comunicaciones/{id}/cobertura",
+      "accion": "Comprobar cobertura incompleta"
+    },
+    {
+      "tablero": "NT-Responsables",
+      "tweaks": {},
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Responsables de servicio",
+      "texto": "Elegí responsable por tema y verificá el canal institucional antes de activarlo.",
+      "avanzar": "Avanzá para comprobar «Dirección reemplazada».",
+      "ruta": "/comunicados/responsables",
+      "accion": "Elegí responsable por tema y verificá el canal institucional antes de activarlo"
+    },
+    {
+      "tablero": "NT-Responsables",
+      "tweaks": {
+        "estado": "Dirección reemplazada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Dirección reemplazada",
+      "texto": "El canal anterior quedó invalidado. Verificá el nuevo destino institucional.",
+      "avanzar": "Continuá con «Mantenimiento programado».",
+      "ruta": "/comunicados/responsables",
+      "accion": "Comprobar dirección reemplazada"
+    },
+    {
+      "tablero": "NT-Comunicado-Lectura",
+      "tweaks": {},
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Mantenimiento programado",
+      "texto": "Leé la actualización y revisá la vigencia antes de confirmar en nombre de la organización.",
+      "avanzar": "Avanzá para comprobar «Acuse registrado».",
+      "ruta": "/comunicados/{id}",
+      "accion": "Leé la actualización y revisá la vigencia antes de confirmar en nombre de la organización"
+    },
+    {
+      "tablero": "NT-Comunicado-Lectura",
+      "tweaks": {
+        "estado": "Acuse registrado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Acuse registrado",
+      "texto": "Otro responsable ya confirmó la recepción el 16/12/2026 a las 10:35.",
+      "avanzar": "Fin del recorrido de diseño.",
+      "ruta": "/comunicados/{id}",
+      "accion": "Comprobar acuse registrado"
+    }
+  ]
+}

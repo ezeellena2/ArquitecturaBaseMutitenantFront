@@ -1,0 +1,97 @@
+{
+  "id": "avisos-n12-telefono",
+  "titulo": "Avisos · N12 · Resultados y operación · Teléfono",
+  "etapa": "N12",
+  "orden": 1025,
+  "resumen": "Revisión de diseño con datos ficticios. Config-Plat · WA-Difusion-Resultados.",
+  "pasos": [
+    {
+      "tablero": "M-NT-Resultados",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Resultados",
+      "texto": "Compará población, autorizaciones, entregas y lecturas con el período y la cobertura seleccionados.",
+      "avanzar": "Avanzá para comprobar «Atraso de datos».",
+      "ruta": "/automatizaciones/resultados",
+      "accion": "Compará población, autorizaciones, entregas y lecturas con el período y la cobertura seleccionados"
+    },
+    {
+      "tablero": "M-NT-Resultados",
+      "tweaks": {
+        "estado": "Atraso de datos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Atraso de datos",
+      "texto": "La última actualización confirmada es del 16/12/2026 a las 09:00. Los totales son parciales.",
+      "avanzar": "Continuá con «Operación de entregas».",
+      "ruta": "/automatizaciones/resultados",
+      "accion": "Comprobar atraso de datos"
+    },
+    {
+      "tablero": "M-Plat-NT-Operacion",
+      "tweaks": {},
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Operación de entregas",
+      "texto": "Ubicá la familia demorada y revisá qué trabajo seguiría activo durante la pausa.",
+      "avanzar": "Avanzá para comprobar «Presión de conexiones».",
+      "ruta": "/plataforma/comunicaciones/operacion",
+      "accion": "Ubicá la familia demorada y revisá qué trabajo seguiría activo durante la pausa"
+    },
+    {
+      "tablero": "M-Plat-NT-Operacion",
+      "tweaks": {
+        "estado": "Presión de conexiones"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Presión de conexiones",
+      "texto": "La capacidad disponible está por debajo del margen operativo. Se mantiene el freno comercial.",
+      "avanzar": "Continuá con «Detalle de ejecución».",
+      "ruta": "/plataforma/comunicaciones/operacion",
+      "accion": "Comprobar presión de conexiones"
+    },
+    {
+      "tablero": "M-NT-Detalle-Ejecucion",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Detalle de ejecución",
+      "texto": "Contrastá la demora prevista con la real y seguí la evidencia hasta el intento de entrega.",
+      "avanzar": "Avanzá para comprobar «Evidencia tardía».",
+      "ruta": "/automatizaciones/resultados/{id}",
+      "accion": "Contrastá la demora prevista con la real y seguí la evidencia hasta el intento de entrega"
+    },
+    {
+      "tablero": "M-NT-Detalle-Ejecucion",
+      "tweaks": {
+        "estado": "Evidencia tardía"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Evidencia tardía",
+      "texto": "Llegó un recibo de entrega. La incertidumbre anterior se conserva en el historial.",
+      "avanzar": "Continuá con «Recuperación por fases».",
+      "ruta": "/automatizaciones/resultados/{id}",
+      "accion": "Comprobar evidencia tardía"
+    },
+    {
+      "tablero": "M-Plat-NT-Recuperacion",
+      "tweaks": {},
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Recuperación por fases",
+      "texto": "Revisá las bajas y la conciliación antes de habilitar solo el tramo siguiente.",
+      "avanzar": "Avanzá para comprobar «Falta evidencia».",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}",
+      "accion": "Revisá las bajas y la conciliación antes de habilitar solo el tramo siguiente"
+    },
+    {
+      "tablero": "M-Plat-NT-Recuperacion",
+      "tweaks": {
+        "estado": "Falta evidencia"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Falta evidencia",
+      "texto": "No se puede abrir el tramo comercial hasta confirmar las supresiones y conciliar los intentos.",
+      "avanzar": "Fin del recorrido de diseño.",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}",
+      "accion": "Comprobar falta evidencia"
+    }
+  ]
+}

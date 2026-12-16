@@ -1,0 +1,75 @@
+{
+  "id": "avisos-n07-telefono",
+  "titulo": "Avisos · N7 · WhatsApp y conversaciones · Teléfono",
+  "etapa": "N7",
+  "orden": 1015,
+  "resumen": "Revisión de diseño con datos ficticios. WA-Plantillas · WA-Chats-Avisos.",
+  "pasos": [
+    {
+      "tablero": "M-NT-WhatsApp",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "WhatsApp de la campaña",
+      "texto": "Elegí cuenta, número, idioma y plantilla. Compará el alcance autorizado con la vista previa.",
+      "avanzar": "Avanzá para comprobar «Plantilla retirada».",
+      "ruta": "Panel en regla o campaña",
+      "accion": "Elegí cuenta, número, idioma y plantilla"
+    },
+    {
+      "tablero": "M-NT-WhatsApp",
+      "tweaks": {
+        "estado": "Plantilla retirada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Plantilla retirada",
+      "texto": "Esta plantilla dejó de estar autorizada. Elegí otra del número de Grupo Delta.",
+      "avanzar": "Continuá con «Estado de WhatsApp».",
+      "ruta": "Panel en regla o campaña",
+      "accion": "Comprobar plantilla retirada"
+    },
+    {
+      "tablero": "M-NT-Canal-Estado",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Estado de WhatsApp",
+      "texto": "Seguí la aceptación y entrega del mensaje antes de abrir la conversación.",
+      "avanzar": "Avanzá para comprobar «Número desconectado».",
+      "ruta": "/automatizaciones/canales/whatsapp",
+      "accion": "Seguí la aceptación y entrega del mensaje antes de abrir la conversación"
+    },
+    {
+      "tablero": "M-NT-Canal-Estado",
+      "tweaks": {
+        "estado": "Número desconectado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Número desconectado",
+      "texto": "Se pausaron las nuevas entregas. Último control el 16/12/2026 a las 10:15. No se repiten envíos.",
+      "avanzar": "Continuá con «Conversación de WhatsApp».",
+      "ruta": "/automatizaciones/canales/whatsapp",
+      "accion": "Comprobar número desconectado"
+    },
+    {
+      "tablero": "M-NT-Conversacion",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Conversación de WhatsApp",
+      "texto": "Identificá de qué difusión proviene el mensaje y revisá cómo continuar la atención.",
+      "avanzar": "Avanzá para comprobar «Acceso retirado».",
+      "ruta": "Dentro de la conversación autorizada de WhatsApp",
+      "accion": "Identificá de qué difusión proviene el mensaje y revisá cómo continuar la atención"
+    },
+    {
+      "tablero": "M-NT-Conversacion",
+      "tweaks": {
+        "estado": "Acceso retirado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Acceso retirado",
+      "texto": "Esta conversación ya no está disponible en tu acceso.",
+      "avanzar": "Fin del recorrido de diseño.",
+      "ruta": "Dentro de la conversación autorizada de WhatsApp",
+      "accion": "Comprobar acceso retirado"
+    }
+  ]
+}

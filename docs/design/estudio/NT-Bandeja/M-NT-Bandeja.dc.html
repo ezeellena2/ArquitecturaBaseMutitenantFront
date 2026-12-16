@@ -1272,11 +1272,18 @@ a.w-conv { text-decoration: none; color: inherit; }
 
 
 </style>
+<style>
+ .w-app{width:100vw;height:100dvh}.ap{width:100vw}
+ .nt-state{padding:14px 16px;font:500 14px Inter,system-ui,sans-serif;background:var(--superficie,white);border-left:4px solid var(--marca);color:var(--t1);flex:none}
+ .nt-state a{color:var(--marca-tx);margin-left:12px;text-decoration:underline}
+ @media(min-width:768px) and (max-width:1300px){.w-panel{display:none}.w-app .w-sb{width:179px}.w-body #list .w-tr,.w-body #list .w-th{grid-template-columns:85px 74px minmax(0,1fr) 72px 24px}.w-body .o-fb{flex-wrap:wrap}.w-body{overflow:auto}.w-body .w-caja{flex:none}}
+ @media(max-width:767px){#popover{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;max-width:100%!important;width:100vw;border-radius:14px 14px 0 0}#popover.filters{height:100dvh;max-height:100dvh!important}}
+ </style>
 </helmet>
 <div class="ap"><div class="ap-est"><span>9:41</span><span class="ic"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="1"></rect><rect x="4.5" y="5" width="3" height="6" rx="1"></rect><rect x="9" y="2.5" width="3" height="8.5" rx="1"></rect><rect x="13.5" y="0" width="3" height="11" rx="1"></rect></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="11" rx="3" stroke="currentColor" opacity="0.4"></rect><rect x="2" y="2" width="16" height="8" rx="1.8" fill="currentColor"></rect><path d="M23 4v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4"></path></svg></span></div><div class="ap-bar int"><a class="ap-ib" aria-label="Volver"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></a><div class="tit"><h1>Avisos</h1><span class="sub">Grupo Delta</span></div><button type="button" class="ap-ib" aria-label="Buscar" id="find"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 3.5 3.5"></path></svg></button><button type="button" class="ap-ib" aria-label="Filtros" id="more"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M7 12h10"></path><path d="M10 18h4"></path></svg></button><button type="button" class="ap-ib" aria-label="Preferencias" id="prefs"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="12" cy="18.5" r="1.7"></circle></svg></button></div><nav class="ap-tabs"><a data-page="1" href="#">Atención <b class="c">6</b></a><a data-page="0" class="on" href="#">Novedades</a></nav><div id="ms" hidden=""><label class="w-bus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 3.5 3.5"></path></svg><input aria-label="Buscar por asunto" placeholder="Buscar por asunto" type="search"></label></div><div class="ap-cuerpo" id="list"></div><nav class="ap-nav" aria-label="Secciones"><a><span class="i"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"></path><path d="M6.5 10v9h11v-9"></path></svg></span>Inicio</a><a><span class="i"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"></path><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"></path></svg></span>Asistente</a><a><span class="i"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z"></path></svg><span class="b">2</span></span>Chats</a><a><span class="i"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M3 19.5c.6-3.2 3-5 6-5s5.4 1.8 6 5"></path><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4"></path><path d="M18 14.8c1.6.7 2.7 2.3 3 4.7"></path></svg></span>Contactos</a><a><span class="i"><span class="yo">L</span></span>Más</a></nav><span class="ap-raya"></span></div>
 </x-dc>
 <div id="popover" hidden></div>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Principal","Cobertura parcial","Cargando","Sin datos","Sin coincidencias","Error recuperable","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Guardados","Atención","Recurso retirado"],"default":"Principal","section":"Escena"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic { renderVals(){return {}} }
 </script>
 <script>
@@ -1323,7 +1330,7 @@ list.innerHTML=html
 }
 function closeMenu(){pop.hidden=true}
 function menu(target,title,items){
-pop.replaceChildren()
+pop.classList.toggle('filters',title==='Filtros');pop.replaceChildren()
 if(title){let t=document.createElement('strong');t.textContent=title;pop.append(t)}
 for(let [s,fn,chosen] of items){let b=document.createElement('button');b.textContent=(chosen?'✓  ':'')+s;if(chosen)b.className='chosen';b.onclick=e=>{e.stopPropagation();closeMenu();fn()};pop.append(b)}
 pop.hidden=false
@@ -1344,16 +1351,27 @@ if(b.dataset.page){attention=!!Number(b.dataset.page);reset();list.scrollTop=0}
 if(b.dataset.sort){let k=Number(b.dataset.sort);dir=k===sort?-dir:1;sort=k;show()}
 if(b.dataset.id||b.dataset.show){const r=rows[Number(b.dataset.id||b.dataset.show)];menu(b,b.dataset.show?r.area+' · '+r.date:'',[[r.unread?'Marcar como leído':'Marcar como no leído',()=>{r.unread=!r.unread;show()}],[r.saved?'Quitar de guardados':'Guardar',()=>{r.saved=!r.saved;show()}]])}
 if(b.id==='find'){$('#ms').hidden=!$('#ms').hidden;if(!$('#ms').hidden)input.focus();else{input.value='';show()}}
-if(b.id==='prefs')menu(b,'Preferencias de avisos',[['Novedades opcionales',()=>{optional=!optional;b.click()},optional]])
+if(b.id==='prefs'){const a=document.createElement('a');a.href='M-NT-Preferencias.dc.html';document.body.append(a);a.click();a.remove()}
 if(b.id==='more')more(b)
 if(b.id==='reset')reset()
 if(b.id in allKeys)choose(b.id,b)
 if(b.matches('.w-campana')){attention=false;reset()}
 if(b.matches('.w-plegar')){$('.w-panel').hidden=true;$('.w-campana').addEventListener('click',()=>$('.w-panel').hidden=false)}
 })
+const view=JSON.parse(document.querySelector('[data-dc-script]').dataset.props).estado.default
+if(view==='Guardados')onlySaved=true
+if(view==='Atención')attention=true
+if(view==='Recurso retirado')rows.splice(-1,1)
+if(view==='Texto largo')rows[0].title='Revisá la documentación de la solicitud de actualización de los datos de contacto de todas las sucursales del grupo.'
 show()
-
-
+if(!['Principal','Guardados','Atención','Texto largo'].includes(view)){
+ const msg={'Cargando':'Cargando avisos…','Sin datos':'Todavía no tenés avisos.','Sin coincidencias':'No encontramos avisos que coincidan.','Error recuperable':'No se pudo actualizar la bandeja.','Cobertura parcial':'No se pudo consultar Formularios. Se mantienen los demás avisos.','Sin conexión':'Sin conexión. Se conserva tu última lectura.','Hay cambios':'Hay nuevos avisos disponibles.','Límite de solicitudes':'Volvé a intentarlo en 30 segundos.','Mantenimiento':'Avisos está en mantenimiento.','Sin permiso':'No tenés acceso a esta bandeja.','Organización no disponible':'Organización no disponible.','No disponible':'Este aviso no está disponible.','Recurso retirado':'Ya no tenés acceso a ese recurso.'}
+ const bar=document.createElement('div');bar.className='nt-state';bar.setAttribute('role','status');bar.textContent=msg[view]
+ if(['Cobertura parcial','Sin conexión','Error recuperable','Hay cambios'].includes(view)){
+ const retry=document.createElement('button');retry.textContent='Reintentar';retry.onclick=()=>bar.remove();bar.append(' ',retry);list.before(bar)
+ }else if(view==='Recurso retirado')list.before(bar)
+ else (mobile?$('.ap'):$('.w-co')).replaceChildren(bar)
+}
 }
 requestAnimationFrame(iniciarBandeja)
 </script>

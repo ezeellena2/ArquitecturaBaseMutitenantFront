@@ -1,0 +1,119 @@
+{
+  "id": "avisos-n03-telefono",
+  "titulo": "Avisos · N3 · Correo y diagnóstico · Teléfono",
+  "etapa": "N3",
+  "orden": 1007,
+  "resumen": "Revisión de diseño con datos ficticios. WA-Difusion-Resultados · Config-Plat-Base2.",
+  "pasos": [
+    {
+      "tablero": "M-NT-Resumen",
+      "tweaks": {},
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Entrega por correo",
+      "texto": "Configurá el resumen diario. Contrastá la hora de envío con el silencio de tu zona.",
+      "avanzar": "Avanzá para comprobar «Correo pendiente».",
+      "ruta": "/avisos/resumen",
+      "accion": "Configurá el resumen diario"
+    },
+    {
+      "tablero": "M-NT-Resumen",
+      "tweaks": {
+        "estado": "Correo pendiente"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Correo pendiente",
+      "texto": "Verificá tu correo en Mi cuenta antes de habilitar la entrega.",
+      "avanzar": "Continuá con «Entregas».",
+      "ruta": "/avisos/resumen",
+      "accion": "Comprobar correo pendiente"
+    },
+    {
+      "tablero": "M-NT-Entregas",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Entregas",
+      "texto": "Localizá E-418 y compará un intento incierto con una entrega que el proveedor ya aceptó.",
+      "avanzar": "Avanzá para comprobar «Permiso de origen retirado».",
+      "ruta": "/automatizaciones/entregas",
+      "accion": "Localizá E-418 y compará un intento incierto con una entrega que el proveedor ya aceptó"
+    },
+    {
+      "tablero": "M-NT-Entregas",
+      "tweaks": {
+        "estado": "Permiso de origen retirado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Permiso de origen retirado",
+      "texto": "Se actualizaron el total y la descarga. Los registros sin acceso se retiraron.",
+      "avanzar": "Continuá con «¿Por qué no me llegó?».",
+      "ruta": "/automatizaciones/entregas",
+      "accion": "Comprobar permiso de origen retirado"
+    },
+    {
+      "tablero": "M-NT-Diagnostico",
+      "tweaks": {},
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "¿Por qué no me llegó?",
+      "texto": "Identificá el motivo de la demora y revisá cuándo podría salir el siguiente resumen.",
+      "avanzar": "Avanzá para comprobar «Silencio activo».",
+      "ruta": "/avisos/diagnostico/{id}",
+      "accion": "Identificá el motivo de la demora y revisá cuándo podría salir el siguiente resumen"
+    },
+    {
+      "tablero": "M-NT-Diagnostico",
+      "tweaks": {
+        "estado": "Silencio activo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Silencio activo",
+      "texto": "El aviso espera hasta las 08:00 del 17/12/2026, hora de Buenos Aires.",
+      "avanzar": "Continuá con «Revisar entrega E-418».",
+      "ruta": "/avisos/diagnostico/{id}",
+      "accion": "Comprobar silencio activo"
+    },
+    {
+      "tablero": "M-NT-Revision",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Revisar entrega E-418",
+      "texto": "Leé la evidencia del intento anterior antes de solicitar una conciliación.",
+      "avanzar": "Avanzá para comprobar «Recibo tardío».",
+      "ruta": "/automatizaciones/entregas/{id}/revision",
+      "accion": "Leé la evidencia del intento anterior antes de solicitar una conciliación"
+    },
+    {
+      "tablero": "M-NT-Revision",
+      "tweaks": {
+        "estado": "Recibo tardío"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Recibo tardío",
+      "texto": "El proveedor confirmó la aceptación. Se canceló el reintento pendiente.",
+      "avanzar": "Continuá con «Remitentes de servicio».",
+      "ruta": "/automatizaciones/entregas/{id}/revision",
+      "accion": "Comprobar recibo tardío"
+    },
+    {
+      "tablero": "M-Plat-NT-Remitentes",
+      "tweaks": {},
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Remitentes de servicio",
+      "texto": "Compará los remitentes reservados y la capacidad disponible antes de probar un destino.",
+      "avanzar": "Avanzá para comprobar «Credencial inválida».",
+      "ruta": "/plataforma/comunicaciones/remitentes",
+      "accion": "Compará los remitentes reservados y la capacidad disponible antes de probar un destino"
+    },
+    {
+      "tablero": "M-Plat-NT-Remitentes",
+      "tweaks": {
+        "estado": "Credencial inválida"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Credencial inválida",
+      "texto": "La conexión operativa necesita verificación. Los códigos y las invitaciones siguen disponibles.",
+      "avanzar": "Fin del recorrido de diseño.",
+      "ruta": "/plataforma/comunicaciones/remitentes",
+      "accion": "Comprobar credencial inválida"
+    }
+  ]
+}

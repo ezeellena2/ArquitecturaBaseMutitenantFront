@@ -1,48 +1,1380 @@
 {
   "v": 3,
-  "title": "Centro de avisos · Prueba N1",
+  "title": "Centro de avisos · Automatizaciones y campañas",
   "launch": {
     "view": "canvas",
-    "page": "propuesta-nt-bandeja"
+    "page": "n1"
   },
   "pages": [
     {
-      "id": "propuesta-nt-bandeja",
-      "name": "Avisos · Bandeja N1"
+      "id": "n1",
+      "name": "N1 · Bandeja y preferencias"
+    },
+    {
+      "id": "n2",
+      "name": "N2 · Recordatorios y reglas"
+    },
+    {
+      "id": "n3",
+      "name": "N3 · Correo y diagnóstico"
+    },
+    {
+      "id": "n4",
+      "name": "N4 · Políticas y aprobación"
+    },
+    {
+      "id": "n5",
+      "name": "N5 · Comunicados de Plataforma"
+    },
+    {
+      "id": "n6",
+      "name": "N6 · Públicos y campañas"
+    },
+    {
+      "id": "n7",
+      "name": "N7 · WhatsApp y conversaciones"
+    },
+    {
+      "id": "n8",
+      "name": "N8 · Secuencias y calendario"
+    },
+    {
+      "id": "n9",
+      "name": "N9 · Asistente y MCP"
+    },
+    {
+      "id": "n10",
+      "name": "N10 · Conexiones externas"
+    },
+    {
+      "id": "n11",
+      "name": "N11 · Canales y dispositivos"
+    },
+    {
+      "id": "n12",
+      "name": "N12 · Resultados y operación"
     }
   ],
   "boards": {
     "NT-Bandeja.dc.html": {
-      "page": "propuesta-nt-bandeja",
+      "page": "n1",
+      "x": 60,
+      "y": 180,
       "w": 1440,
       "h": 900,
+      "is_interactive": true,
+      "title": "Avisos · para revisar"
+    },
+    "NT-Preferencias.dc.html": {
+      "page": "n1",
       "x": 60,
-      "y": 120,
-      "title": "Avisos · Bandeja N1 · para revisar",
-      "is_interactive": true
+      "y": 1230,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Preferencias de avisos · para revisar"
+    },
+    "NT-Abrir.dc.html": {
+      "page": "n1",
+      "x": 60,
+      "y": 2280,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Cambiar de acceso · para revisar"
     },
     "M-NT-Bandeja.dc.html": {
-      "page": "propuesta-nt-bandeja",
+      "page": "n1",
+      "x": 1650,
+      "y": 180,
       "w": 390,
       "h": 844,
-      "x": 1580,
-      "y": 120,
-      "title": "Avisos · Bandeja N1 · teléfono · para revisar",
-      "is_interactive": true
+      "is_interactive": true,
+      "title": "Avisos · teléfono · para revisar"
+    },
+    "M-NT-Preferencias.dc.html": {
+      "page": "n1",
+      "x": 1650,
+      "y": 1230,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Preferencias de avisos · teléfono · para revisar"
+    },
+    "M-NT-Abrir.dc.html": {
+      "page": "n1",
+      "x": 1650,
+      "y": 2280,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Cambiar de acceso · teléfono · para revisar"
+    },
+    "NT-Recordatorios.dc.html": {
+      "page": "n2",
+      "x": 60,
+      "y": 180,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Mis recordatorios · para revisar"
+    },
+    "NT-Recordatorio.dc.html": {
+      "page": "n2",
+      "x": 60,
+      "y": 1230,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Editar recordatorio · para revisar"
+    },
+    "NT-Reglas.dc.html": {
+      "page": "n2",
+      "x": 60,
+      "y": 2280,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Reglas · para revisar"
+    },
+    "NT-Regla.dc.html": {
+      "page": "n2",
+      "x": 60,
+      "y": 3330,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Escalar solicitudes · para revisar"
+    },
+    "NT-Simulacion.dc.html": {
+      "page": "n2",
+      "x": 60,
+      "y": 4380,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Probar sin enviar · para revisar"
+    },
+    "NT-Agenda.dc.html": {
+      "page": "n2",
+      "x": 60,
+      "y": 5430,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Agenda · para revisar"
+    },
+    "M-NT-Recordatorios.dc.html": {
+      "page": "n2",
+      "x": 1650,
+      "y": 180,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Mis recordatorios · teléfono · para revisar"
+    },
+    "M-NT-Recordatorio.dc.html": {
+      "page": "n2",
+      "x": 1650,
+      "y": 1230,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Editar recordatorio · teléfono · para revisar"
+    },
+    "M-NT-Reglas.dc.html": {
+      "page": "n2",
+      "x": 1650,
+      "y": 2280,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Reglas · teléfono · para revisar"
+    },
+    "M-NT-Regla.dc.html": {
+      "page": "n2",
+      "x": 1650,
+      "y": 3330,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Escalar solicitudes · teléfono · para revisar"
+    },
+    "M-NT-Simulacion.dc.html": {
+      "page": "n2",
+      "x": 1650,
+      "y": 4380,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Probar sin enviar · teléfono · para revisar"
+    },
+    "M-NT-Agenda.dc.html": {
+      "page": "n2",
+      "x": 1650,
+      "y": 5430,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Agenda · teléfono · para revisar"
+    },
+    "NT-Resumen.dc.html": {
+      "page": "n3",
+      "x": 60,
+      "y": 180,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Entrega por correo · para revisar"
+    },
+    "NT-Entregas.dc.html": {
+      "page": "n3",
+      "x": 60,
+      "y": 1230,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Entregas · para revisar"
+    },
+    "NT-Diagnostico.dc.html": {
+      "page": "n3",
+      "x": 60,
+      "y": 2280,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "¿Por qué no me llegó? · para revisar"
+    },
+    "NT-Revision.dc.html": {
+      "page": "n3",
+      "x": 60,
+      "y": 3330,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Revisar entrega E-418 · para revisar"
+    },
+    "Plat-NT-Remitentes.dc.html": {
+      "page": "n3",
+      "x": 60,
+      "y": 4380,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Remitentes de servicio · para revisar"
+    },
+    "M-NT-Resumen.dc.html": {
+      "page": "n3",
+      "x": 1650,
+      "y": 180,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Entrega por correo · teléfono · para revisar"
+    },
+    "M-NT-Entregas.dc.html": {
+      "page": "n3",
+      "x": 1650,
+      "y": 1230,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Entregas · teléfono · para revisar"
+    },
+    "M-NT-Diagnostico.dc.html": {
+      "page": "n3",
+      "x": 1650,
+      "y": 2280,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "¿Por qué no me llegó? · teléfono · para revisar"
+    },
+    "M-NT-Revision.dc.html": {
+      "page": "n3",
+      "x": 1650,
+      "y": 3330,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Revisar entrega E-418 · teléfono · para revisar"
+    },
+    "M-Plat-NT-Remitentes.dc.html": {
+      "page": "n3",
+      "x": 1650,
+      "y": 4380,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Remitentes de servicio · teléfono · para revisar"
+    },
+    "Plat-NT-Politicas.dc.html": {
+      "page": "n4",
+      "x": 60,
+      "y": 180,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Políticas de aprobación · para revisar"
+    },
+    "NT-Politicas.dc.html": {
+      "page": "n4",
+      "x": 60,
+      "y": 1230,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Controles de la organización · para revisar"
+    },
+    "NT-Plantillas.dc.html": {
+      "page": "n4",
+      "x": 60,
+      "y": 2280,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Plantillas · para revisar"
+    },
+    "NT-Plantilla.dc.html": {
+      "page": "n4",
+      "x": 60,
+      "y": 3330,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Recordatorio de turno · para revisar"
+    },
+    "Plat-NT-Plantillas.dc.html": {
+      "page": "n4",
+      "x": 60,
+      "y": 4380,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Plantillas de servicio · para revisar"
+    },
+    "NT-Aprobaciones.dc.html": {
+      "page": "n4",
+      "x": 60,
+      "y": 5430,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Aprobaciones · para revisar"
+    },
+    "Plat-NT-Aprobaciones.dc.html": {
+      "page": "n4",
+      "x": 60,
+      "y": 6480,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Aprobaciones de Plataforma · para revisar"
+    },
+    "NT-Ensayo.dc.html": {
+      "page": "n4",
+      "x": 60,
+      "y": 7530,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Ensayo de campaña · para revisar"
+    },
+    "M-Plat-NT-Politicas.dc.html": {
+      "page": "n4",
+      "x": 1650,
+      "y": 180,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Políticas de aprobación · teléfono · para revisar"
+    },
+    "M-NT-Politicas.dc.html": {
+      "page": "n4",
+      "x": 1650,
+      "y": 1230,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Controles de la organización · teléfono · para revisar"
+    },
+    "M-NT-Plantillas.dc.html": {
+      "page": "n4",
+      "x": 1650,
+      "y": 2280,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Plantillas · teléfono · para revisar"
+    },
+    "M-NT-Plantilla.dc.html": {
+      "page": "n4",
+      "x": 1650,
+      "y": 3330,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Recordatorio de turno · teléfono · para revisar"
+    },
+    "M-Plat-NT-Plantillas.dc.html": {
+      "page": "n4",
+      "x": 1650,
+      "y": 4380,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Plantillas de servicio · teléfono · para revisar"
+    },
+    "M-NT-Aprobaciones.dc.html": {
+      "page": "n4",
+      "x": 1650,
+      "y": 5430,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Aprobaciones · teléfono · para revisar"
+    },
+    "M-Plat-NT-Aprobaciones.dc.html": {
+      "page": "n4",
+      "x": 1650,
+      "y": 6480,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Aprobaciones de Plataforma · teléfono · para revisar"
+    },
+    "M-NT-Ensayo.dc.html": {
+      "page": "n4",
+      "x": 1650,
+      "y": 7530,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Ensayo de campaña · teléfono · para revisar"
+    },
+    "Plat-NT-Comunicados.dc.html": {
+      "page": "n5",
+      "x": 60,
+      "y": 180,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Comunicados · para revisar"
+    },
+    "Plat-NT-Editor.dc.html": {
+      "page": "n5",
+      "x": 60,
+      "y": 1230,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Mantenimiento programado · para revisar"
+    },
+    "Plat-NT-Resultado.dc.html": {
+      "page": "n5",
+      "x": 60,
+      "y": 2280,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Cobertura del comunicado · para revisar"
+    },
+    "NT-Responsables.dc.html": {
+      "page": "n5",
+      "x": 60,
+      "y": 3330,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Responsables de servicio · para revisar"
+    },
+    "NT-Comunicado-Lectura.dc.html": {
+      "page": "n5",
+      "x": 60,
+      "y": 4380,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Mantenimiento programado · para revisar"
+    },
+    "M-Plat-NT-Comunicados.dc.html": {
+      "page": "n5",
+      "x": 1650,
+      "y": 180,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Comunicados · teléfono · para revisar"
+    },
+    "M-Plat-NT-Editor.dc.html": {
+      "page": "n5",
+      "x": 1650,
+      "y": 1230,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Mantenimiento programado · teléfono · para revisar"
+    },
+    "M-Plat-NT-Resultado.dc.html": {
+      "page": "n5",
+      "x": 1650,
+      "y": 2280,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Cobertura del comunicado · teléfono · para revisar"
+    },
+    "M-NT-Responsables.dc.html": {
+      "page": "n5",
+      "x": 1650,
+      "y": 3330,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Responsables de servicio · teléfono · para revisar"
+    },
+    "M-NT-Comunicado-Lectura.dc.html": {
+      "page": "n5",
+      "x": 1650,
+      "y": 4380,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Mantenimiento programado · teléfono · para revisar"
+    },
+    "NT-Publicos.dc.html": {
+      "page": "n6",
+      "x": 60,
+      "y": 180,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Públicos · para revisar"
+    },
+    "NT-Campana.dc.html": {
+      "page": "n6",
+      "x": 60,
+      "y": 1230,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Turnos de diciembre · para revisar"
+    },
+    "NT-Campana-Revision.dc.html": {
+      "page": "n6",
+      "x": 60,
+      "y": 2280,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Revisión de campaña · para revisar"
+    },
+    "NT-Consentimientos.dc.html": {
+      "page": "n6",
+      "x": 60,
+      "y": 3330,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Preferencias de contacto · para revisar"
+    },
+    "NT-Importacion.dc.html": {
+      "page": "n6",
+      "x": 60,
+      "y": 4380,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Importar contactos · para revisar"
+    },
+    "NT-Suscripciones-Organizaciones.dc.html": {
+      "page": "n6",
+      "x": 60,
+      "y": 5430,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Mis suscripciones · para revisar"
+    },
+    "NT-Baja.dc.html": {
+      "page": "n6",
+      "x": 60,
+      "y": 6480,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Dejar de recibir correos · para revisar"
+    },
+    "NT-Dominio.dc.html": {
+      "page": "n6",
+      "x": 60,
+      "y": 7530,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Remitente comercial · para revisar"
+    },
+    "M-NT-Publicos.dc.html": {
+      "page": "n6",
+      "x": 1650,
+      "y": 180,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Públicos · teléfono · para revisar"
+    },
+    "M-NT-Campana.dc.html": {
+      "page": "n6",
+      "x": 1650,
+      "y": 1230,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Turnos de diciembre · teléfono · para revisar"
+    },
+    "M-NT-Campana-Revision.dc.html": {
+      "page": "n6",
+      "x": 1650,
+      "y": 2280,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Revisión de campaña · teléfono · para revisar"
+    },
+    "M-NT-Consentimientos.dc.html": {
+      "page": "n6",
+      "x": 1650,
+      "y": 3330,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Preferencias de contacto · teléfono · para revisar"
+    },
+    "M-NT-Importacion.dc.html": {
+      "page": "n6",
+      "x": 1650,
+      "y": 4380,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Importar contactos · teléfono · para revisar"
+    },
+    "M-NT-Suscripciones-Organizaciones.dc.html": {
+      "page": "n6",
+      "x": 1650,
+      "y": 5430,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Mis suscripciones · teléfono · para revisar"
+    },
+    "M-NT-Baja.dc.html": {
+      "page": "n6",
+      "x": 1650,
+      "y": 6480,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Dejar de recibir correos · teléfono · para revisar"
+    },
+    "M-NT-Dominio.dc.html": {
+      "page": "n6",
+      "x": 1650,
+      "y": 7530,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Remitente comercial · teléfono · para revisar"
+    },
+    "NT-WhatsApp.dc.html": {
+      "page": "n7",
+      "x": 60,
+      "y": 180,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "WhatsApp de la campaña · para revisar"
+    },
+    "NT-Canal-Estado.dc.html": {
+      "page": "n7",
+      "x": 60,
+      "y": 1230,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Estado de WhatsApp · para revisar"
+    },
+    "NT-Conversacion.dc.html": {
+      "page": "n7",
+      "x": 60,
+      "y": 2280,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Conversación de WhatsApp · para revisar"
+    },
+    "M-NT-WhatsApp.dc.html": {
+      "page": "n7",
+      "x": 1650,
+      "y": 180,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "WhatsApp de la campaña · teléfono · para revisar"
+    },
+    "M-NT-Canal-Estado.dc.html": {
+      "page": "n7",
+      "x": 1650,
+      "y": 1230,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Estado de WhatsApp · teléfono · para revisar"
+    },
+    "M-NT-Conversacion.dc.html": {
+      "page": "n7",
+      "x": 1650,
+      "y": 2280,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Conversación de WhatsApp · teléfono · para revisar"
+    },
+    "NT-Origenes.dc.html": {
+      "page": "n8",
+      "x": 60,
+      "y": 180,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Orígenes de eventos · para revisar"
+    },
+    "NT-Secuencia.dc.html": {
+      "page": "n8",
+      "x": 60,
+      "y": 1230,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Secuencia de avisos · para revisar"
+    },
+    "NT-Calendario.dc.html": {
+      "page": "n8",
+      "x": 60,
+      "y": 2280,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Calendario de atención · para revisar"
+    },
+    "NT-Simulacion-Temporal.dc.html": {
+      "page": "n8",
+      "x": 60,
+      "y": 3330,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Simular horario · para revisar"
+    },
+    "NT-Empresa.dc.html": {
+      "page": "n8",
+      "x": 60,
+      "y": 4380,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Reglas de Delta S.A. · para revisar"
+    },
+    "NT-Seguimiento.dc.html": {
+      "page": "n8",
+      "x": 60,
+      "y": 5430,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Seguimiento de S-082 · para revisar"
+    },
+    "M-NT-Origenes.dc.html": {
+      "page": "n8",
+      "x": 1650,
+      "y": 180,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Orígenes de eventos · teléfono · para revisar"
+    },
+    "M-NT-Secuencia.dc.html": {
+      "page": "n8",
+      "x": 1650,
+      "y": 1230,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Secuencia de avisos · teléfono · para revisar"
+    },
+    "M-NT-Calendario.dc.html": {
+      "page": "n8",
+      "x": 1650,
+      "y": 2280,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Calendario de atención · teléfono · para revisar"
+    },
+    "M-NT-Simulacion-Temporal.dc.html": {
+      "page": "n8",
+      "x": 1650,
+      "y": 3330,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Simular horario · teléfono · para revisar"
+    },
+    "M-NT-Empresa.dc.html": {
+      "page": "n8",
+      "x": 1650,
+      "y": 4380,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Reglas de Delta S.A. · teléfono · para revisar"
+    },
+    "M-NT-Seguimiento.dc.html": {
+      "page": "n8",
+      "x": 1650,
+      "y": 5430,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Seguimiento de S-082 · teléfono · para revisar"
+    },
+    "NT-Asistente.dc.html": {
+      "page": "n9",
+      "x": 60,
+      "y": 180,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Asistente · para revisar"
+    },
+    "NT-Integraciones.dc.html": {
+      "page": "n9",
+      "x": 60,
+      "y": 1230,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Mandato de integración · para revisar"
+    },
+    "NT-Ejecucion.dc.html": {
+      "page": "n9",
+      "x": 60,
+      "y": 2280,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Ejecución EX-240 · para revisar"
+    },
+    "M-NT-Asistente.dc.html": {
+      "page": "n9",
+      "x": 1650,
+      "y": 180,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Asistente · teléfono · para revisar"
+    },
+    "M-NT-Integraciones.dc.html": {
+      "page": "n9",
+      "x": 1650,
+      "y": 1230,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Mandato de integración · teléfono · para revisar"
+    },
+    "M-NT-Ejecucion.dc.html": {
+      "page": "n9",
+      "x": 1650,
+      "y": 2280,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Ejecución EX-240 · teléfono · para revisar"
+    },
+    "NT-Fuente-Externa.dc.html": {
+      "page": "n10",
+      "x": 60,
+      "y": 180,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Conexión externa · para revisar"
+    },
+    "NT-Mapeo.dc.html": {
+      "page": "n10",
+      "x": 60,
+      "y": 1230,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Asignación de campos · para revisar"
+    },
+    "NT-Sincronizacion.dc.html": {
+      "page": "n10",
+      "x": 60,
+      "y": 2280,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Sincronización · para revisar"
+    },
+    "NT-Entrada.dc.html": {
+      "page": "n10",
+      "x": 60,
+      "y": 3330,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Entrada de eventos · para revisar"
+    },
+    "M-NT-Fuente-Externa.dc.html": {
+      "page": "n10",
+      "x": 1650,
+      "y": 180,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Conexión externa · teléfono · para revisar"
+    },
+    "M-NT-Mapeo.dc.html": {
+      "page": "n10",
+      "x": 1650,
+      "y": 1230,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Asignación de campos · teléfono · para revisar"
+    },
+    "M-NT-Sincronizacion.dc.html": {
+      "page": "n10",
+      "x": 1650,
+      "y": 2280,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Sincronización · teléfono · para revisar"
+    },
+    "M-NT-Entrada.dc.html": {
+      "page": "n10",
+      "x": 1650,
+      "y": 3330,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Entrada de eventos · teléfono · para revisar"
+    },
+    "Plat-NT-Canales.dc.html": {
+      "page": "n11",
+      "x": 60,
+      "y": 180,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Catálogo de canales · para revisar"
+    },
+    "NT-Canales.dc.html": {
+      "page": "n11",
+      "x": 60,
+      "y": 1230,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Canales de la organización · para revisar"
+    },
+    "NT-Canal.dc.html": {
+      "page": "n11",
+      "x": 60,
+      "y": 2280,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Configurar SMS · para revisar"
+    },
+    "NT-Dispositivos.dc.html": {
+      "page": "n11",
+      "x": 60,
+      "y": 3330,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Mis dispositivos · para revisar"
+    },
+    "NT-Preferencia-Canal.dc.html": {
+      "page": "n11",
+      "x": 60,
+      "y": 4380,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Orden de canales · para revisar"
+    },
+    "NT-Aviso-Interno.dc.html": {
+      "page": "n11",
+      "x": 60,
+      "y": 5430,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Solicitud S-082 · para revisar"
+    },
+    "M-Plat-NT-Canales.dc.html": {
+      "page": "n11",
+      "x": 1650,
+      "y": 180,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Catálogo de canales · teléfono · para revisar"
+    },
+    "M-NT-Canales.dc.html": {
+      "page": "n11",
+      "x": 1650,
+      "y": 1230,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Canales de la organización · teléfono · para revisar"
+    },
+    "M-NT-Canal.dc.html": {
+      "page": "n11",
+      "x": 1650,
+      "y": 2280,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Configurar SMS · teléfono · para revisar"
+    },
+    "M-NT-Dispositivos.dc.html": {
+      "page": "n11",
+      "x": 1650,
+      "y": 3330,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Mis dispositivos · teléfono · para revisar"
+    },
+    "M-NT-Preferencia-Canal.dc.html": {
+      "page": "n11",
+      "x": 1650,
+      "y": 4380,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Orden de canales · teléfono · para revisar"
+    },
+    "M-NT-Aviso-Interno.dc.html": {
+      "page": "n11",
+      "x": 1650,
+      "y": 5430,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Solicitud S-082 · teléfono · para revisar"
+    },
+    "NT-Resultados.dc.html": {
+      "page": "n12",
+      "x": 60,
+      "y": 180,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Resultados · para revisar"
+    },
+    "Plat-NT-Operacion.dc.html": {
+      "page": "n12",
+      "x": 60,
+      "y": 1230,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Operación de entregas · para revisar"
+    },
+    "NT-Detalle-Ejecucion.dc.html": {
+      "page": "n12",
+      "x": 60,
+      "y": 2280,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Detalle de ejecución · para revisar"
+    },
+    "Plat-NT-Recuperacion.dc.html": {
+      "page": "n12",
+      "x": 60,
+      "y": 3330,
+      "w": 1440,
+      "h": 900,
+      "is_interactive": true,
+      "title": "Recuperación por fases · para revisar"
+    },
+    "M-NT-Resultados.dc.html": {
+      "page": "n12",
+      "x": 1650,
+      "y": 180,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Resultados · teléfono · para revisar"
+    },
+    "M-Plat-NT-Operacion.dc.html": {
+      "page": "n12",
+      "x": 1650,
+      "y": 1230,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Operación de entregas · teléfono · para revisar"
+    },
+    "M-NT-Detalle-Ejecucion.dc.html": {
+      "page": "n12",
+      "x": 1650,
+      "y": 2280,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Detalle de ejecución · teléfono · para revisar"
+    },
+    "M-Plat-NT-Recuperacion.dc.html": {
+      "page": "n12",
+      "x": 1650,
+      "y": 3330,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true,
+      "title": "Recuperación por fases · teléfono · para revisar"
     }
   },
   "order": [
     "NT-Bandeja.dc.html",
-    "M-NT-Bandeja.dc.html"
+    "NT-Preferencias.dc.html",
+    "NT-Abrir.dc.html",
+    "M-NT-Bandeja.dc.html",
+    "M-NT-Preferencias.dc.html",
+    "M-NT-Abrir.dc.html",
+    "NT-Recordatorios.dc.html",
+    "NT-Recordatorio.dc.html",
+    "NT-Reglas.dc.html",
+    "NT-Regla.dc.html",
+    "NT-Simulacion.dc.html",
+    "NT-Agenda.dc.html",
+    "M-NT-Recordatorios.dc.html",
+    "M-NT-Recordatorio.dc.html",
+    "M-NT-Reglas.dc.html",
+    "M-NT-Regla.dc.html",
+    "M-NT-Simulacion.dc.html",
+    "M-NT-Agenda.dc.html",
+    "NT-Resumen.dc.html",
+    "NT-Entregas.dc.html",
+    "NT-Diagnostico.dc.html",
+    "NT-Revision.dc.html",
+    "Plat-NT-Remitentes.dc.html",
+    "M-NT-Resumen.dc.html",
+    "M-NT-Entregas.dc.html",
+    "M-NT-Diagnostico.dc.html",
+    "M-NT-Revision.dc.html",
+    "M-Plat-NT-Remitentes.dc.html",
+    "Plat-NT-Politicas.dc.html",
+    "NT-Politicas.dc.html",
+    "NT-Plantillas.dc.html",
+    "NT-Plantilla.dc.html",
+    "Plat-NT-Plantillas.dc.html",
+    "NT-Aprobaciones.dc.html",
+    "Plat-NT-Aprobaciones.dc.html",
+    "NT-Ensayo.dc.html",
+    "M-Plat-NT-Politicas.dc.html",
+    "M-NT-Politicas.dc.html",
+    "M-NT-Plantillas.dc.html",
+    "M-NT-Plantilla.dc.html",
+    "M-Plat-NT-Plantillas.dc.html",
+    "M-NT-Aprobaciones.dc.html",
+    "M-Plat-NT-Aprobaciones.dc.html",
+    "M-NT-Ensayo.dc.html",
+    "Plat-NT-Comunicados.dc.html",
+    "Plat-NT-Editor.dc.html",
+    "Plat-NT-Resultado.dc.html",
+    "NT-Responsables.dc.html",
+    "NT-Comunicado-Lectura.dc.html",
+    "M-Plat-NT-Comunicados.dc.html",
+    "M-Plat-NT-Editor.dc.html",
+    "M-Plat-NT-Resultado.dc.html",
+    "M-NT-Responsables.dc.html",
+    "M-NT-Comunicado-Lectura.dc.html",
+    "NT-Publicos.dc.html",
+    "NT-Campana.dc.html",
+    "NT-Campana-Revision.dc.html",
+    "NT-Consentimientos.dc.html",
+    "NT-Importacion.dc.html",
+    "NT-Suscripciones-Organizaciones.dc.html",
+    "NT-Baja.dc.html",
+    "NT-Dominio.dc.html",
+    "M-NT-Publicos.dc.html",
+    "M-NT-Campana.dc.html",
+    "M-NT-Campana-Revision.dc.html",
+    "M-NT-Consentimientos.dc.html",
+    "M-NT-Importacion.dc.html",
+    "M-NT-Suscripciones-Organizaciones.dc.html",
+    "M-NT-Baja.dc.html",
+    "M-NT-Dominio.dc.html",
+    "NT-WhatsApp.dc.html",
+    "NT-Canal-Estado.dc.html",
+    "NT-Conversacion.dc.html",
+    "M-NT-WhatsApp.dc.html",
+    "M-NT-Canal-Estado.dc.html",
+    "M-NT-Conversacion.dc.html",
+    "NT-Origenes.dc.html",
+    "NT-Secuencia.dc.html",
+    "NT-Calendario.dc.html",
+    "NT-Simulacion-Temporal.dc.html",
+    "NT-Empresa.dc.html",
+    "NT-Seguimiento.dc.html",
+    "M-NT-Origenes.dc.html",
+    "M-NT-Secuencia.dc.html",
+    "M-NT-Calendario.dc.html",
+    "M-NT-Simulacion-Temporal.dc.html",
+    "M-NT-Empresa.dc.html",
+    "M-NT-Seguimiento.dc.html",
+    "NT-Asistente.dc.html",
+    "NT-Integraciones.dc.html",
+    "NT-Ejecucion.dc.html",
+    "M-NT-Asistente.dc.html",
+    "M-NT-Integraciones.dc.html",
+    "M-NT-Ejecucion.dc.html",
+    "NT-Fuente-Externa.dc.html",
+    "NT-Mapeo.dc.html",
+    "NT-Sincronizacion.dc.html",
+    "NT-Entrada.dc.html",
+    "M-NT-Fuente-Externa.dc.html",
+    "M-NT-Mapeo.dc.html",
+    "M-NT-Sincronizacion.dc.html",
+    "M-NT-Entrada.dc.html",
+    "Plat-NT-Canales.dc.html",
+    "NT-Canales.dc.html",
+    "NT-Canal.dc.html",
+    "NT-Dispositivos.dc.html",
+    "NT-Preferencia-Canal.dc.html",
+    "NT-Aviso-Interno.dc.html",
+    "M-Plat-NT-Canales.dc.html",
+    "M-NT-Canales.dc.html",
+    "M-NT-Canal.dc.html",
+    "M-NT-Dispositivos.dc.html",
+    "M-NT-Preferencia-Canal.dc.html",
+    "M-NT-Aviso-Interno.dc.html",
+    "NT-Resultados.dc.html",
+    "Plat-NT-Operacion.dc.html",
+    "NT-Detalle-Ejecucion.dc.html",
+    "Plat-NT-Recuperacion.dc.html",
+    "M-NT-Resultados.dc.html",
+    "M-Plat-NT-Operacion.dc.html",
+    "M-NT-Detalle-Ejecucion.dc.html",
+    "M-Plat-NT-Recuperacion.dc.html"
   ],
   "notes": {
-    "prueba": {
-      "page": "propuesta-nt-bandeja",
-      "x": 60,
-      "y": 1150,
-      "w": 560,
+    "n1": {
+      "page": "n1",
+      "x": 50,
+      "y": 20,
+      "w": 1300,
       "color": "blue",
-      "text": "Prueba de fidelidad con datos ficticios. Referencias de Campana-25, Usuarios y Difusiones. Compará la lista con la campana, usá Probar para buscar S-082 o guardar un aviso. El panel y la lista son una muestra. Los datos se reinician al cambiar de tablero. Falta revisar las variantes de marca y los estados de error."
+      "text": "Propuesta para revisar · N1. Referencias de Diseño · Campana-25 · Cuenta · Otro-Acceso. En Probar usá las acciones de la pantalla. En Estados compará los casos límite. Datos simulados."
+    },
+    "n2": {
+      "page": "n2",
+      "x": 50,
+      "y": 20,
+      "w": 1300,
+      "color": "blue",
+      "text": "Propuesta para revisar · N2. Referencias de Diseño · Usuarios · Formularios · Rol. En Probar usá las acciones de la pantalla. En Estados compará los casos límite. Datos simulados."
+    },
+    "n3": {
+      "page": "n3",
+      "x": 50,
+      "y": 20,
+      "w": 1300,
+      "color": "blue",
+      "text": "Propuesta para revisar · N3. Referencias de Diseño · WA-Difusion-Resultados · Config-Plat-Base2. En Probar usá las acciones de la pantalla. En Estados compará los casos límite. Datos simulados."
+    },
+    "n4": {
+      "page": "n4",
+      "x": 50,
+      "y": 20,
+      "w": 1300,
+      "color": "blue",
+      "text": "Propuesta para revisar · N4. Referencias de Diseño · Config-Plat-Modulos · WA-Plantilla-Nueva. En Probar usá las acciones de la pantalla. En Estados compará los casos límite. Datos simulados."
+    },
+    "n5": {
+      "page": "n5",
+      "x": 50,
+      "y": 20,
+      "w": 1300,
+      "color": "blue",
+      "text": "Propuesta para revisar · N5. Referencias de Diseño · Campana-Plat · WA-Difusion-Nueva. En Probar usá las acciones de la pantalla. En Estados compará los casos límite. Datos simulados."
+    },
+    "n6": {
+      "page": "n6",
+      "x": 50,
+      "y": 20,
+      "w": 1300,
+      "color": "blue",
+      "text": "Propuesta para revisar · N6. Referencias de Diseño · WA-Difusiones · WA-Difusion-Resultados · Cuenta. En Probar usá las acciones de la pantalla. En Estados compará los casos límite. Datos simulados."
+    },
+    "n7": {
+      "page": "n7",
+      "x": 50,
+      "y": 20,
+      "w": 1300,
+      "color": "blue",
+      "text": "Propuesta para revisar · N7. Referencias de Diseño · WA-Plantillas · WA-Chats-Avisos. En Probar usá las acciones de la pantalla. En Estados compará los casos límite. Datos simulados."
+    },
+    "n8": {
+      "page": "n8",
+      "x": 50,
+      "y": 20,
+      "w": 1300,
+      "color": "blue",
+      "text": "Propuesta para revisar · N8. Referencias de Diseño · FRM-Catalogo-Filtros · FRM-Catalogo-Opciones. En Probar usá las acciones de la pantalla. En Estados compará los casos límite. Datos simulados."
+    },
+    "n9": {
+      "page": "n9",
+      "x": 50,
+      "y": 20,
+      "w": 1300,
+      "color": "blue",
+      "text": "Propuesta para revisar · N9. Referencias de Diseño · MCP-Integraciones-Org · Rol-MCP. En Probar usá las acciones de la pantalla. En Estados compará los casos límite. Datos simulados."
+    },
+    "n10": {
+      "page": "n10",
+      "x": 50,
+      "y": 20,
+      "w": 1300,
+      "color": "blue",
+      "text": "Propuesta para revisar · N10. Referencias de Diseño · MCP-Cliente · MCP-Cliente-Probar · Config-Plat-BX. En Probar usá las acciones de la pantalla. En Estados compará los casos límite. Datos simulados."
+    },
+    "n11": {
+      "page": "n11",
+      "x": 50,
+      "y": 20,
+      "w": 1300,
+      "color": "blue",
+      "text": "Propuesta para revisar · N11. Referencias de Diseño · Config-Plat · Cuenta · Criterio-Avisos. En Probar usá las acciones de la pantalla. En Estados compará los casos límite. Datos simulados."
+    },
+    "n12": {
+      "page": "n12",
+      "x": 50,
+      "y": 20,
+      "w": 1300,
+      "color": "blue",
+      "text": "Propuesta para revisar · N12. Referencias de Diseño · Config-Plat · WA-Difusion-Resultados. En Probar usá las acciones de la pantalla. En Estados compará los casos límite. Datos simulados."
     }
   }
 }

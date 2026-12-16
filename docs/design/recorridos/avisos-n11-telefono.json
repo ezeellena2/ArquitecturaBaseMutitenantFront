@@ -1,0 +1,141 @@
+{
+  "id": "avisos-n11-telefono",
+  "titulo": "Avisos · N11 · Canales y dispositivos · Teléfono",
+  "etapa": "N11",
+  "orden": 1023,
+  "resumen": "Revisión de diseño con datos ficticios. Config-Plat · Cuenta · Criterio-Avisos.",
+  "pasos": [
+    {
+      "tablero": "M-Plat-NT-Canales",
+      "tweaks": {},
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Catálogo de canales",
+      "texto": "Compará capacidad, costo y certificación por entorno antes de habilitar el canal.",
+      "avanzar": "Avanzá para comprobar «Certificación pendiente».",
+      "ruta": "/plataforma/comunicaciones/canales",
+      "accion": "Compará capacidad, costo y certificación por entorno antes de habilitar el canal"
+    },
+    {
+      "tablero": "M-Plat-NT-Canales",
+      "tweaks": {
+        "estado": "Certificación pendiente"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Certificación pendiente",
+      "texto": "El receptor de chat todavía no superó la prueba. No se habilitará para organizaciones.",
+      "avanzar": "Continuá con «Canales de la organización».",
+      "ruta": "/plataforma/comunicaciones/canales",
+      "accion": "Comprobar certificación pendiente"
+    },
+    {
+      "tablero": "M-NT-Canales",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Canales de la organización",
+      "texto": "Revisá el alcance y la salud de los canales disponibles para Grupo Delta.",
+      "avanzar": "Avanzá para comprobar «Proveedor suspendido».",
+      "ruta": "/automatizaciones/canales",
+      "accion": "Revisá el alcance y la salud de los canales disponibles para Grupo Delta"
+    },
+    {
+      "tablero": "M-NT-Canales",
+      "tweaks": {
+        "estado": "Proveedor suspendido"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Proveedor suspendido",
+      "texto": "La alternativa requiere autorización propia. Se mantienen todas las bajas registradas.",
+      "avanzar": "Continuá con «Configurar SMS».",
+      "ruta": "/automatizaciones/canales",
+      "accion": "Comprobar proveedor suspendido"
+    },
+    {
+      "tablero": "M-NT-Canal",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Configurar SMS",
+      "texto": "Revisá el destino de control y el orden de proveedores antes de guardar SMS.",
+      "avanzar": "Avanzá para comprobar «Resultado incierto».",
+      "ruta": "/automatizaciones/canales/{id}",
+      "accion": "Revisá el destino de control y el orden de proveedores antes de guardar SMS"
+    },
+    {
+      "tablero": "M-NT-Canal",
+      "tweaks": {
+        "estado": "Resultado incierto"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Resultado incierto",
+      "texto": "No se puede usar otro proveedor ni cambiar de canal hasta conciliar la entrega original.",
+      "avanzar": "Continuá con «Mis dispositivos».",
+      "ruta": "/automatizaciones/canales/{id}",
+      "accion": "Comprobar resultado incierto"
+    },
+    {
+      "tablero": "M-NT-Dispositivos",
+      "tweaks": {},
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Mis dispositivos",
+      "texto": "Diferenciá el permiso del dispositivo actual de los permisos de los otros equipos.",
+      "avanzar": "Avanzá para comprobar «Permiso bloqueado».",
+      "ruta": "/avisos/dispositivos",
+      "accion": "Diferenciá el permiso del dispositivo actual de los permisos de los otros equipos"
+    },
+    {
+      "tablero": "M-NT-Dispositivos",
+      "tweaks": {
+        "estado": "Permiso bloqueado"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Permiso bloqueado",
+      "texto": "Permití las notificaciones en los ajustes de tu navegador y volvé a intentarlo. La bandeja sigue disponible.",
+      "avanzar": "Continuá con «Orden de canales».",
+      "ruta": "/avisos/dispositivos",
+      "accion": "Comprobar permiso bloqueado"
+    },
+    {
+      "tablero": "M-NT-Preferencia-Canal",
+      "tweaks": {},
+      "actor": "Inés García · Personal",
+      "titulo": "Orden de canales",
+      "texto": "Reordená los canales de una finalidad y verificá cuáles todavía requieren autorización.",
+      "avanzar": "Avanzá para comprobar «Canal retirado».",
+      "ruta": "/avisos/canales",
+      "accion": "Reordená los canales de una finalidad y verificá cuáles todavía requieren autorización"
+    },
+    {
+      "tablero": "M-NT-Preferencia-Canal",
+      "tweaks": {
+        "estado": "Canal retirado"
+      },
+      "actor": "Inés García · Personal",
+      "titulo": "Canal retirado",
+      "texto": "WhatsApp se quitó de las alternativas de Grupo Delta. Las demás preferencias no cambian.",
+      "avanzar": "Continuá con «Solicitud S-082».",
+      "ruta": "/avisos/canales",
+      "accion": "Comprobar canal retirado"
+    },
+    {
+      "tablero": "M-NT-Aviso-Interno",
+      "tweaks": {},
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Solicitud S-082",
+      "texto": "Leé el aviso sin perder el borrador y comprobá dónde queda disponible al descartarlo.",
+      "avanzar": "Avanzá para comprobar «Banda descartada».",
+      "ruta": "Banda en el acceso activo",
+      "accion": "Leé el aviso sin perder el borrador y comprobá dónde queda disponible al descartarlo"
+    },
+    {
+      "tablero": "M-NT-Aviso-Interno",
+      "tweaks": {
+        "estado": "Banda descartada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Banda descartada",
+      "texto": "La banda quedó oculta. El comunicado sigue en Avisos hasta que un responsable acuse recepción.",
+      "avanzar": "Fin del recorrido de diseño.",
+      "ruta": "Banda en el acceso activo",
+      "accion": "Comprobar banda descartada"
+    }
+  ]
+}

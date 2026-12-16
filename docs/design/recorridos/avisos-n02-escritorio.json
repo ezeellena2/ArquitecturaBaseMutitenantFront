@@ -1,0 +1,141 @@
+{
+  "id": "avisos-n02-escritorio",
+  "titulo": "Avisos · N2 · Recordatorios y reglas · Escritorio",
+  "etapa": "N2",
+  "orden": 1004,
+  "resumen": "Revisión de diseño con datos ficticios. Usuarios · Formularios · Rol.",
+  "pasos": [
+    {
+      "tablero": "NT-Recordatorios",
+      "tweaks": {},
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Mis recordatorios",
+      "texto": "Buscá S-082 por recurso. Revisá cuáles de sus recordatorios todavía admiten cambios.",
+      "avanzar": "Avanzá para comprobar «Cumplido durante la edición».",
+      "ruta": "/avisos/recordatorios",
+      "accion": "Buscá S-082 por recurso"
+    },
+    {
+      "tablero": "NT-Recordatorios",
+      "tweaks": {
+        "estado": "Cumplido durante la edición"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cumplido durante la edición",
+      "texto": "El recordatorio ya se cumplió. Revisá su estado antes de continuar.",
+      "avanzar": "Continuá con «Editar recordatorio».",
+      "ruta": "/avisos/recordatorios",
+      "accion": "Comprobar cumplido durante la edición"
+    },
+    {
+      "tablero": "NT-Recordatorio",
+      "tweaks": {},
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Editar recordatorio",
+      "texto": "Ajustá día, hora y zona. Contrastá el próximo aviso con la fecha que elegiste.",
+      "avanzar": "Avanzá para comprobar «Cambio de horario».",
+      "ruta": "Diálogo de recordatorio en /avisos/recordatorios",
+      "accion": "Ajustá día, hora y zona"
+    },
+    {
+      "tablero": "NT-Recordatorio",
+      "tweaks": {
+        "estado": "Cambio de horario"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cambio de horario",
+      "texto": "Esa hora no existe en la zona seleccionada. Elegí las 03:00 o corregí la hora.",
+      "avanzar": "Continuá con «Reglas».",
+      "ruta": "Diálogo de recordatorio en /avisos/recordatorios",
+      "accion": "Comprobar cambio de horario"
+    },
+    {
+      "tablero": "NT-Reglas",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Reglas",
+      "texto": "Buscá Escalar solicitudes y distinguí la revisión activa del borrador antes de pausar.",
+      "avanzar": "Avanzá para comprobar «Pausa de la regla».",
+      "ruta": "/automatizaciones/reglas",
+      "accion": "Buscá Escalar solicitudes y distinguí la revisión activa del borrador antes de pausar"
+    },
+    {
+      "tablero": "NT-Reglas",
+      "tweaks": {
+        "estado": "Pausa de la regla"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Pausa de la regla",
+      "texto": "Las nuevas solicitudes quedan fuera. Las ya admitidas se mantienen en pausa hasta su revisión.",
+      "avanzar": "Continuá con «Escalar solicitudes».",
+      "ruta": "/automatizaciones/reglas",
+      "accion": "Comprobar pausa de la regla"
+    },
+    {
+      "tablero": "NT-Regla",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Escalar solicitudes",
+      "texto": "Revisá el disparador de Formularios, el plazo, el destinatario y qué cancela la espera.",
+      "avanzar": "Avanzá para comprobar «Rol retirado».",
+      "ruta": "/automatizaciones/reglas/{id}",
+      "accion": "Revisá el disparador de Formularios, el plazo, el destinatario y qué cancela la espera"
+    },
+    {
+      "tablero": "NT-Regla",
+      "tweaks": {
+        "estado": "Rol retirado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Rol retirado",
+      "texto": "El rol Supervisión ya no existe. Elegí otro antes de activar la regla.",
+      "avanzar": "Continuá con «Probar sin enviar».",
+      "ruta": "/automatizaciones/reglas/{id}",
+      "accion": "Comprobar rol retirado"
+    },
+    {
+      "tablero": "NT-Simulacion",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Probar sin enviar",
+      "texto": "Simulá una solicitud y seguí la cronología hasta la decisión de avisar.",
+      "avanzar": "Avanzá para comprobar «Caso revocado».",
+      "ruta": "Panel de prueba en /automatizaciones/reglas/{id}",
+      "accion": "Simulá una solicitud y seguí la cronología hasta la decisión de avisar"
+    },
+    {
+      "tablero": "NT-Simulacion",
+      "tweaks": {
+        "estado": "Caso revocado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Caso revocado",
+      "texto": "El caso ya no está disponible. Elegí otro caso autorizado.",
+      "avanzar": "Continuá con «Agenda».",
+      "ruta": "Panel de prueba en /automatizaciones/reglas/{id}",
+      "accion": "Comprobar caso revocado"
+    },
+    {
+      "tablero": "NT-Agenda",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Agenda",
+      "texto": "Seguí un caso desde su próximo vencimiento hasta el motivo de una cancelación.",
+      "avanzar": "Avanzá para comprobar «Sin casos elegibles».",
+      "ruta": "/automatizaciones/agenda",
+      "accion": "Seguí un caso desde su próximo vencimiento hasta el motivo de una cancelación"
+    },
+    {
+      "tablero": "NT-Agenda",
+      "tweaks": {
+        "estado": "Sin casos elegibles"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin casos elegibles",
+      "texto": "Todavía no hubo solicitudes que cumplan las condiciones de esta regla.",
+      "avanzar": "Fin del recorrido de diseño.",
+      "ruta": "/automatizaciones/agenda",
+      "accion": "Comprobar sin casos elegibles"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "avisos-n09-telefono",
+  "titulo": "Avisos · N9 · Asistente y MCP · Teléfono",
+  "etapa": "N9",
+  "orden": 1019,
+  "resumen": "Revisión de diseño con datos ficticios. MCP-Integraciones-Org · Rol-MCP.",
+  "pasos": [
+    {
+      "tablero": "M-NT-Asistente",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Asistente",
+      "texto": "Revisá la propuesta del Asistente y abrí el borrador para comprobar el alcance ampliado.",
+      "avanzar": "Avanzá para comprobar «Referencia ambigua».",
+      "ruta": "Tarjeta del Asistente",
+      "accion": "Revisá la propuesta del Asistente y abrí el borrador para comprobar el alcance ampliado"
+    },
+    {
+      "tablero": "M-NT-Asistente",
+      "tweaks": {
+        "estado": "Referencia ambigua"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Referencia ambigua",
+      "texto": "Encontré dos segmentos autorizados con ese nombre. Elegí Turnos de diciembre o Turnos de enero.",
+      "avanzar": "Continuá con «Mandato de integración».",
+      "ruta": "Tarjeta del Asistente",
+      "accion": "Comprobar referencia ambigua"
+    },
+    {
+      "tablero": "M-NT-Integraciones",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Mandato de integración",
+      "texto": "Contrastá regla, revisión, credencial y vencimiento antes de autorizar la integración.",
+      "avanzar": "Avanzá para comprobar «Credencial revocada».",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos",
+      "accion": "Contrastá regla, revisión, credencial y vencimiento antes de autorizar la integración"
+    },
+    {
+      "tablero": "M-NT-Integraciones",
+      "tweaks": {
+        "estado": "Credencial revocada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Credencial revocada",
+      "texto": "Este mandato está inactivo. La integración ya no puede solicitar ejecuciones.",
+      "avanzar": "Continuá con «Ejecución EX-240».",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos",
+      "accion": "Comprobar credencial revocada"
+    },
+    {
+      "tablero": "M-NT-Ejecucion",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Ejecución EX-240",
+      "texto": "Compará la solicitud original y la repetida. Revisá el identificador de ejecución que comparten.",
+      "avanzar": "Avanzá para comprobar «Mandato vencido».",
+      "ruta": "/automatizaciones/ejecuciones/{id}",
+      "accion": "Compará la solicitud original y la repetida"
+    },
+    {
+      "tablero": "M-NT-Ejecucion",
+      "tweaks": {
+        "estado": "Mandato vencido"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Mandato vencido",
+      "texto": "El permiso de esta integración venció. El disparo está bloqueado.",
+      "avanzar": "Fin del recorrido de diseño.",
+      "ruta": "/automatizaciones/ejecuciones/{id}",
+      "accion": "Comprobar mandato vencido"
+    }
+  ]
+}

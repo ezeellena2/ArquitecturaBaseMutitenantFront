@@ -1,0 +1,97 @@
+{
+  "id": "avisos-n10-escritorio",
+  "titulo": "Avisos · N10 · Conexiones externas · Escritorio",
+  "etapa": "N10",
+  "orden": 1020,
+  "resumen": "Revisión de diseño con datos ficticios. MCP-Cliente · MCP-Cliente-Probar · Config-Plat-BX.",
+  "pasos": [
+    {
+      "tablero": "NT-Fuente-Externa",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Conexión externa",
+      "texto": "Revisá la fuente y el contrato de lectura antes de pasar a la asignación de campos.",
+      "avanzar": "Avanzá para comprobar «Falta certificación».",
+      "ruta": "/automatizaciones/fuentes",
+      "accion": "Revisá la fuente y el contrato de lectura antes de pasar a la asignación de campos"
+    },
+    {
+      "tablero": "NT-Fuente-Externa",
+      "tweaks": {
+        "estado": "Falta certificación"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Falta certificación",
+      "texto": "El conector todavía no completó la prueba de lectura automática. Solo se permite el ensayo.",
+      "avanzar": "Continuá con «Asignación de campos».",
+      "ruta": "/automatizaciones/fuentes",
+      "accion": "Comprobar falta certificación"
+    },
+    {
+      "tablero": "NT-Mapeo",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Asignación de campos",
+      "texto": "Contrastá el ejemplo con los campos de destino y comprobá qué ocurrirá en la primera lectura.",
+      "avanzar": "Avanzá para comprobar «Referencia ambigua».",
+      "ruta": "/automatizaciones/fuentes/{id}/mapeo",
+      "accion": "Contrastá el ejemplo con los campos de destino y comprobá qué ocurrirá en la primera lectura"
+    },
+    {
+      "tablero": "NT-Mapeo",
+      "tweaks": {
+        "estado": "Referencia ambigua"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Referencia ambigua",
+      "texto": "Hay dos coincidencias para una clave. El registro queda en revisión sin asociarse por correo.",
+      "avanzar": "Continuá con «Sincronización».",
+      "ruta": "/automatizaciones/fuentes/{id}/mapeo",
+      "accion": "Comprobar referencia ambigua"
+    },
+    {
+      "tablero": "NT-Sincronizacion",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sincronización",
+      "texto": "Ubicá la última posición confirmada y localizá la página pendiente antes de reanudar.",
+      "avanzar": "Avanzá para comprobar «Cambió el esquema».",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas",
+      "accion": "Ubicá la última posición confirmada y localizá la página pendiente antes de reanudar"
+    },
+    {
+      "tablero": "NT-Sincronizacion",
+      "tweaks": {
+        "estado": "Cambió el esquema"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cambió el esquema",
+      "texto": "Se recibió la versión 5. Revisá el mapeo y aceptá la línea base antes de reanudar.",
+      "avanzar": "Continuá con «Entrada de eventos».",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas",
+      "accion": "Comprobar cambió el esquema"
+    },
+    {
+      "tablero": "NT-Entrada",
+      "tweaks": {},
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Entrada de eventos",
+      "texto": "Revisá el emisor, la referencia y el resultado de la recepción de prueba.",
+      "avanzar": "Avanzá para comprobar «Hecho repetido».",
+      "ruta": "/automatizaciones/entradas/{id}",
+      "accion": "Revisá el emisor, la referencia y el resultado de la recepción de prueba"
+    },
+    {
+      "tablero": "NT-Entrada",
+      "tweaks": {
+        "estado": "Hecho repetido"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Hecho repetido",
+      "texto": "El emisor repitió una referencia ya aceptada. Se mantiene el recibo original.",
+      "avanzar": "Fin del recorrido de diseño.",
+      "ruta": "/automatizaciones/entradas/{id}",
+      "accion": "Comprobar hecho repetido"
+    }
+  ]
+}
