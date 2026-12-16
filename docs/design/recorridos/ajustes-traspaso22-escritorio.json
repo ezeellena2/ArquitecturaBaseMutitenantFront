@@ -1,0 +1,424 @@
+{
+  "id": "ajustes-traspaso22-escritorio",
+  "titulo": "Ajustes del traspaso 22 · Escritorio",
+  "orden": 3242,
+  "resumen": "Revisión visual pendiente en las cuatro marcas. Datos ficticios. Los bocetos de 322 dependen de K0.",
+  "pasos": [
+    {
+      "tablero": "T22R-Visor",
+      "tweaks": {
+        "estado": "Desde Chats"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La fecha del mensaje se conserva en las dos fotos y al volver a la tarjeta.",
+      "titulo": "324 · Fecha de la foto · Desde Chats",
+      "texto": "Cambiá de foto y cerrá el visor.",
+      "avanzar": "Avanzá al siguiente ejemplo para comparar.",
+      "ruta": "Chats · Visita a cliente",
+      "accion": "Cambiá de foto y cerrá el visor."
+    },
+    {
+      "tablero": "T22R-Visor",
+      "tweaks": {
+        "estado": "Respuestas"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La fecha de respuesta es distinta de la del mensaje. La captura requiere una fuente propia.",
+      "titulo": "324 · Fecha de la foto · Respuestas",
+      "texto": "Compará el mismo archivo con el de Chats.",
+      "avanzar": "Avanzá al siguiente ejemplo para comparar.",
+      "ruta": "Formularios · Respuestas",
+      "accion": "Compará el mismo archivo con el de Chats."
+    },
+    {
+      "tablero": "T22R-Catalogos",
+      "tweaks": {
+        "estado": "Acciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "El menú se ancla a la fila o se abre abajo en teléfono.",
+      "titulo": "320 · Eliminar un catálogo · Acciones",
+      "texto": "Abrí el menú de la fila y elegí Ver catálogo.",
+      "avanzar": "Avanzá al siguiente ejemplo para comparar.",
+      "ruta": "Formularios · Catálogos",
+      "accion": "Abrí el menú de la fila y elegí Ver catálogo."
+    },
+    {
+      "tablero": "T22R-Catalogos",
+      "tweaks": {
+        "estado": "Menú del editor"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "El menú se cierra antes de pedir confirmación.",
+      "titulo": "320 · Eliminar un catálogo · Menú del editor",
+      "texto": "Elegí Eliminar catálogo y revisá la cantidad de opciones.",
+      "avanzar": "Avanzá al siguiente ejemplo para comparar.",
+      "ruta": "Formularios · Catálogos · Editor",
+      "accion": "Elegí Eliminar catálogo y revisá la cantidad de opciones."
+    },
+    {
+      "tablero": "T22R-Catalogos",
+      "tweaks": {
+        "estado": "Con historial"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Se explica el bloqueo sin revelar referencias privadas.",
+      "titulo": "320 · Eliminar un catálogo · Con historial",
+      "texto": "Enfocá la acción de eliminar o tocala.",
+      "avanzar": "Avanzá al siguiente ejemplo para comparar.",
+      "ruta": "Formularios · Catálogos",
+      "accion": "Enfocá la acción de eliminar o tocala."
+    },
+    {
+      "tablero": "T22R-Proveedor",
+      "tweaks": {
+        "estado": "Sin modelo de canal"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Cada uso informa su disponibilidad. La voz se cobra a Plataforma aun con clave propia de texto.",
+      "titulo": "318 · Texto y voz · Sin modelo de canal",
+      "texto": "Compará el chat con WhatsApp y la carga conversacional.",
+      "avanzar": "Avanzá al siguiente ejemplo para comparar.",
+      "ruta": "Organización · Asistente",
+      "accion": "Compará el chat con WhatsApp y la carga conversacional."
+    },
+    {
+      "tablero": "T22R-Proveedor",
+      "tweaks": {
+        "estado": "Voz no disponible"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "El estado de voz es independiente del texto.",
+      "titulo": "318 · Texto y voz · Voz no disponible",
+      "texto": "Revisá la sección de voz.",
+      "avanzar": "Avanzá al siguiente ejemplo para comparar.",
+      "ruta": "Organización · Asistente",
+      "accion": "Revisá la sección de voz."
+    },
+    {
+      "tablero": "T22R-Modelos",
+      "tweaks": {
+        "estado": "Por finalidad"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "La calificación distingue chat, canal, documentos, autoría y carga.",
+      "titulo": "318 · Modelos por finalidad · Por finalidad",
+      "texto": "Revisá los usos habilitados del catálogo.",
+      "avanzar": "Avanzá al siguiente ejemplo para comparar.",
+      "ruta": "Plataforma · Asistente",
+      "accion": "Revisá los usos habilitados del catálogo."
+    },
+    {
+      "tablero": "T22R-Plantilla",
+      "tweaks": {
+        "estado": "Sin tarifa"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La vista previa cambia y la ausencia de tarifa no se interpreta como gratuidad.",
+      "titulo": "321 · WhatsApp fuera de ventana · Sin tarifa",
+      "texto": "Alterná Retomar y Enviar Flow.",
+      "avanzar": "Avanzá al siguiente ejemplo para comparar.",
+      "ruta": "Chats · Enviar formulario",
+      "accion": "Alterná Retomar y Enviar Flow."
+    },
+    {
+      "tablero": "T22R-Plantilla",
+      "tweaks": {
+        "estado": "Costo aproximado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Se identifica la estimación aproximada.",
+      "titulo": "321 · WhatsApp fuera de ventana · Costo aproximado",
+      "texto": "Leé el importe antes de confirmar.",
+      "avanzar": "Avanzá al siguiente ejemplo para comparar.",
+      "ruta": "Chats · Enviar formulario",
+      "accion": "Leé el importe antes de confirmar."
+    },
+    {
+      "tablero": "T22R-Plantilla",
+      "tweaks": {
+        "estado": "Sin plantilla compatible"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "El Flow queda bloqueado y retomar requiere otra confirmación.",
+      "titulo": "321 · WhatsApp fuera de ventana · Sin plantilla compatible",
+      "texto": "Intentá enviar el Flow y pasá a Retomar.",
+      "avanzar": "Avanzá al siguiente ejemplo para comparar.",
+      "ruta": "Chats · Enviar formulario",
+      "accion": "Intentá enviar el Flow y pasá a Retomar."
+    },
+    {
+      "tablero": "T22R-Plantilla",
+      "tweaks": {
+        "estado": "Otro envío en el chat"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Otra tarjeta no confirma el envío propio ni habilita repetirlo.",
+      "titulo": "321 · WhatsApp fuera de ventana · Otro envío en el chat",
+      "texto": "Revisá el intento en curso.",
+      "avanzar": "Avanzá al siguiente ejemplo para comparar.",
+      "ruta": "Chats",
+      "accion": "Revisá el intento en curso."
+    },
+    {
+      "tablero": "T22R-Modalidad",
+      "tweaks": {
+        "estado": "Conversación sin Flow"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "No se exige generar un Flow para publicar solo conversación.",
+      "titulo": "317 · Publicación por canal · Conversación sin Flow",
+      "texto": "Revisá la modalidad de conversación.",
+      "avanzar": "Avanzá al siguiente ejemplo para comparar.",
+      "ruta": "Formularios · Publicación",
+      "accion": "Revisá la modalidad de conversación."
+    },
+    {
+      "tablero": "T22R-Participante",
+      "tweaks": {
+        "estado": "Mensajes vinculados"
+      },
+      "actor": "Martina López · Personal",
+      "resultado": "La carga pendiente no crea una respuesta ni da acceso al espacio de la empresa.",
+      "titulo": "317 · Mensajes en Personal · Mensajes vinculados",
+      "texto": "Leé el diálogo vinculado.",
+      "avanzar": "Avanzá al siguiente ejemplo para comparar.",
+      "ruta": "Personal · Mensajes",
+      "accion": "Leé el diálogo vinculado."
+    },
+    {
+      "tablero": "T22R-Participante",
+      "tweaks": {
+        "estado": "Respuesta en Personal"
+      },
+      "actor": "Martina López · Personal",
+      "resultado": "La referencia a Mis respuestas aparece después de guardar.",
+      "titulo": "317 · Mensajes en Personal · Respuesta en Personal",
+      "texto": "Contrastá con el caso sin confirmar.",
+      "avanzar": "Avanzá al siguiente ejemplo para comparar.",
+      "ruta": "Personal · Mensajes",
+      "accion": "Contrastá con el caso sin confirmar."
+    },
+    {
+      "tablero": "T22R-Carga",
+      "tweaks": {
+        "estado": "Adjuntos vencidos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "El adjunto vencido no se ofrece para descarga.",
+      "titulo": "317 · Adjuntos de una carga · Adjuntos vencidos",
+      "texto": "Revisá el estado de los archivos temporales.",
+      "avanzar": "Avanzá al siguiente ejemplo para comparar.",
+      "ruta": "Chats · Carga en curso",
+      "accion": "Revisá el estado de los archivos temporales."
+    },
+    {
+      "tablero": "T22R-Limites",
+      "tweaks": {
+        "estado": "Alcance del agente"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La selección mantiene los topes en contexto.",
+      "titulo": "317 · Topes del agente · Alcance del agente",
+      "texto": "Abrí el selector de bandeja.",
+      "avanzar": "Avanzá al siguiente ejemplo para comparar.",
+      "ruta": "WhatsApp · Asistente",
+      "accion": "Abrí el selector de bandeja."
+    },
+    {
+      "tablero": "T22R-Tareas",
+      "tweaks": {
+        "estado": "Configurables"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "La tarjeta móvil rotula cada valor de la lista.",
+      "titulo": "319 · Listado de tareas · Configurables",
+      "texto": "Buscá una tarea y revisá sus horarios.",
+      "avanzar": "Avanzá al siguiente ejemplo para comparar.",
+      "ruta": "Plataforma · Tareas automáticas",
+      "accion": "Buscá una tarea y revisá sus horarios."
+    },
+    {
+      "tablero": "T22R-Horario",
+      "tweaks": {
+        "estado": "Automático"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "La programación se separa de Ejecutar ahora.",
+      "titulo": "319 · Programación · Automático",
+      "texto": "Alterná Automático y Manual.",
+      "avanzar": "Avanzá al siguiente ejemplo para comparar.",
+      "ruta": "Plataforma · Programación",
+      "accion": "Alterná Automático y Manual."
+    },
+    {
+      "tablero": "T22R-Horario",
+      "tweaks": {
+        "estado": "Ejecución coincidente"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "La coincidencia se explica con el mismo identificador.",
+      "titulo": "319 · Programación · Ejecución coincidente",
+      "texto": "Abrí el historial de la ejecución.",
+      "avanzar": "Avanzá al siguiente ejemplo para comparar.",
+      "ruta": "Plataforma · Programación",
+      "accion": "Abrí el historial de la ejecución."
+    },
+    {
+      "tablero": "T22R-Reactivar",
+      "tweaks": {
+        "estado": "Solo formularios"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "No se ofrece una bandeja vacía de revisión.",
+      "titulo": "323 · Reactivación · Solo formularios",
+      "texto": "Revisá la reactivación sin mensajes comunes.",
+      "avanzar": "Avanzá al siguiente ejemplo para comparar.",
+      "ruta": "Organización · Módulos",
+      "accion": "Revisá la reactivación sin mensajes comunes."
+    },
+    {
+      "tablero": "T22R-Pendientes",
+      "tweaks": {
+        "estado": "Flow registrado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La respuesta válida ya tiene registro y no se ofrece resolverla a mano.",
+      "titulo": "323 · Historial y pendientes · Flow registrado",
+      "texto": "Contrastá el registro con un mensaje pendiente.",
+      "avanzar": "Avanzá al siguiente ejemplo para comparar.",
+      "ruta": "Chats · Historial",
+      "accion": "Contrastá el registro con un mensaje pendiente."
+    },
+    {
+      "tablero": "T22R-Pendientes",
+      "tweaks": {
+        "estado": "Flow vencido"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "No aparece una respuesta guardada.",
+      "titulo": "323 · Historial y pendientes · Flow vencido",
+      "texto": "Revisá el motivo de vencimiento.",
+      "avanzar": "Avanzá al siguiente ejemplo para comparar.",
+      "ruta": "Chats · Historial",
+      "accion": "Revisá el motivo de vencimiento."
+    },
+    {
+      "tablero": "T22R-Pendientes",
+      "tweaks": {
+        "estado": "Eco conciliado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Queda como salida sin acción humana pendiente.",
+      "titulo": "323 · Historial y pendientes · Eco conciliado",
+      "texto": "Revisá el envío desde el teléfono.",
+      "avanzar": "Avanzá al siguiente ejemplo para comparar.",
+      "ruta": "Chats · Historial",
+      "accion": "Revisá el envío desde el teléfono."
+    },
+    {
+      "tablero": "T22R-Pendientes",
+      "tweaks": {
+        "estado": "Contacto nuevo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "El mensaje común espera al operador sin intervención retroactiva del bot.",
+      "titulo": "323 · Historial y pendientes · Contacto nuevo",
+      "texto": "Revisá el primer mensaje recibido.",
+      "avanzar": "Avanzá al siguiente ejemplo para comparar.",
+      "ruta": "Chats · Entradas pendientes",
+      "accion": "Revisá el primer mensaje recibido."
+    },
+    {
+      "tablero": "T22R-Bases",
+      "tweaks": {
+        "estado": "Conexiones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La entrada Lecturas abre el boceto del constructor.",
+      "titulo": "322 · Conexiones externas · Conexiones",
+      "texto": "Compará alcance, túnel y estado.",
+      "avanzar": "Boceto sujeto a K0. Avanzá al siguiente ejemplo.",
+      "ruta": "Organización · Bases externas",
+      "accion": "Compará alcance, túnel y estado."
+    },
+    {
+      "tablero": "T22R-Conexion",
+      "tweaks": {
+        "estado": "Verificar identidad"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La identidad se confirma antes de la prueba de conexión.",
+      "titulo": "322 · Identidad del servidor · Verificar identidad",
+      "texto": "Usá el certificado de ejemplo y cotejá la huella.",
+      "avanzar": "Boceto sujeto a K0. Avanzá al siguiente ejemplo.",
+      "ruta": "Bases externas · Depósito Norte",
+      "accion": "Usá el certificado de ejemplo y cotejá la huella."
+    },
+    {
+      "tablero": "T22R-Conexion",
+      "tweaks": {
+        "estado": "Certificado distinto"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La prueba queda bloqueada sin usar credenciales.",
+      "titulo": "322 · Identidad del servidor · Certificado distinto",
+      "texto": "Revisá el bloqueo por cambio de certificado.",
+      "avanzar": "Boceto sujeto a K0. Avanzá al siguiente ejemplo.",
+      "ruta": "Bases externas · Depósito Norte",
+      "accion": "Revisá el bloqueo por cambio de certificado."
+    },
+    {
+      "tablero": "T22R-Consulta",
+      "tweaks": {
+        "estado": "Definición"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Solo se muestran objetos de la empresa elegida.",
+      "titulo": "322 · Constructor de lecturas · Definición",
+      "texto": "Elegí el origen, las columnas y la condición.",
+      "avanzar": "Boceto sujeto a K0. Avanzá al siguiente ejemplo.",
+      "ruta": "Bases externas · Lecturas",
+      "accion": "Elegí el origen, las columnas y la condición."
+    },
+    {
+      "tablero": "T22R-Consulta",
+      "tweaks": {
+        "estado": "Revisión"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La definición no permite escribir SQL ni expone filas.",
+      "titulo": "322 · Constructor de lecturas · Revisión",
+      "texto": "Revisá el alcance y el filtro antes de aprobar en el ejemplo.",
+      "avanzar": "Boceto sujeto a K0. Avanzá al siguiente ejemplo.",
+      "ruta": "Bases externas · Lecturas",
+      "accion": "Revisá el alcance y el filtro antes de aprobar en el ejemplo."
+    },
+    {
+      "tablero": "T22R-Consulta",
+      "tweaks": {
+        "estado": "Esquema modificado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La lectura espera una nueva aprobación.",
+      "titulo": "322 · Constructor de lecturas · Esquema modificado",
+      "texto": "Revisá las columnas ante un cambio del origen.",
+      "avanzar": "Boceto sujeto a K0. Avanzá al siguiente ejemplo.",
+      "ruta": "Bases externas · Lecturas",
+      "accion": "Revisá las columnas ante un cambio del origen."
+    },
+    {
+      "tablero": "T22R-Asistencia",
+      "tweaks": {
+        "estado": "Esquema modificado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "La asistencia muestra metadatos sin resultados privados.",
+      "titulo": "322 · Asistencia de Plataforma · Esquema modificado",
+      "texto": "Revisá el alcance y la suspensión.",
+      "avanzar": "Boceto sujeto a K0. Avanzá al siguiente ejemplo.",
+      "ruta": "Plataforma · Asistencia",
+      "accion": "Revisá el alcance y la suspensión."
+    }
+  ]
+}

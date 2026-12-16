@@ -1,0 +1,624 @@
+{
+  "v": 3,
+  "title": "Traspaso 22 · Ajustes para revisar",
+  "launch": {
+    "view": "canvas",
+    "page": "d317"
+  },
+  "pages": [
+    {
+      "id": "d317",
+      "name": "317 · Formularios por WhatsApp"
+    },
+    {
+      "id": "d318",
+      "name": "318 · Proveedores y modelos"
+    },
+    {
+      "id": "d319",
+      "name": "319 · Tareas de Plataforma"
+    },
+    {
+      "id": "d320",
+      "name": "320 · Catálogos"
+    },
+    {
+      "id": "d321",
+      "name": "321 · Fuera de las 24 horas"
+    },
+    {
+      "id": "d322",
+      "name": "322 · KAN-784 · Bases externas"
+    },
+    {
+      "id": "d323",
+      "name": "323 · KAN-825 · Reactivación"
+    },
+    {
+      "id": "d324",
+      "name": "324 · KAN-664 · Fotos"
+    }
+  ],
+  "boards": {
+    "T22R-Modalidad.dc.html": {
+      "page": "d317",
+      "x": 60,
+      "y": 180,
+      "w": 1440,
+      "h": 900,
+      "title": "Cómo completar la versión · Escritorio",
+      "is_interactive": true
+    },
+    "T22R-Participante.dc.html": {
+      "page": "d317",
+      "x": 60,
+      "y": 1210,
+      "w": 1440,
+      "h": 900,
+      "title": "Conversación del contacto · Escritorio",
+      "is_interactive": true
+    },
+    "T22R-Carga.dc.html": {
+      "page": "d317",
+      "x": 60,
+      "y": 2240,
+      "w": 1440,
+      "h": 900,
+      "title": "Carga en curso · Escritorio",
+      "is_interactive": true
+    },
+    "T22R-Limites.dc.html": {
+      "page": "d317",
+      "x": 60,
+      "y": 3270,
+      "w": 1440,
+      "h": 900,
+      "title": "Límites de conversación · Escritorio",
+      "is_interactive": true
+    },
+    "M-T22R-Modalidad.dc.html": {
+      "page": "d317",
+      "x": 1580,
+      "y": 180,
+      "w": 390,
+      "h": 844,
+      "title": "Cómo completar la versión · Teléfono",
+      "is_interactive": true
+    },
+    "M-T22R-Participante.dc.html": {
+      "page": "d317",
+      "x": 1580,
+      "y": 1210,
+      "w": 390,
+      "h": 844,
+      "title": "Conversación del contacto · Teléfono",
+      "is_interactive": true
+    },
+    "M-T22R-Carga.dc.html": {
+      "page": "d317",
+      "x": 1580,
+      "y": 2240,
+      "w": 390,
+      "h": 844,
+      "title": "Carga en curso · Teléfono",
+      "is_interactive": true
+    },
+    "M-T22R-Limites.dc.html": {
+      "page": "d317",
+      "x": 1580,
+      "y": 3270,
+      "w": 390,
+      "h": 844,
+      "title": "Límites de conversación · Teléfono",
+      "is_interactive": true
+    },
+    "T22R-Proveedor.dc.html": {
+      "page": "d318",
+      "x": 60,
+      "y": 180,
+      "w": 1440,
+      "h": 900,
+      "title": "Clave y modelo · Escritorio",
+      "is_interactive": true
+    },
+    "T22R-Modelos.dc.html": {
+      "page": "d318",
+      "x": 60,
+      "y": 1210,
+      "w": 1440,
+      "h": 900,
+      "title": "Oferta de modelos · Escritorio",
+      "is_interactive": true
+    },
+    "M-T22R-Proveedor.dc.html": {
+      "page": "d318",
+      "x": 1580,
+      "y": 180,
+      "w": 390,
+      "h": 844,
+      "title": "Clave y modelo · Teléfono",
+      "is_interactive": true
+    },
+    "M-T22R-Modelos.dc.html": {
+      "page": "d318",
+      "x": 1580,
+      "y": 1210,
+      "w": 390,
+      "h": 844,
+      "title": "Oferta de modelos · Teléfono",
+      "is_interactive": true
+    },
+    "T22R-Tareas.dc.html": {
+      "page": "d319",
+      "x": 60,
+      "y": 180,
+      "w": 1440,
+      "h": 900,
+      "title": "Tareas automáticas · Escritorio",
+      "is_interactive": true
+    },
+    "T22R-Horario.dc.html": {
+      "page": "d319",
+      "x": 60,
+      "y": 1210,
+      "w": 1440,
+      "h": 900,
+      "title": "Programación e historial · Escritorio",
+      "is_interactive": true
+    },
+    "M-T22R-Tareas.dc.html": {
+      "page": "d319",
+      "x": 1580,
+      "y": 180,
+      "w": 390,
+      "h": 844,
+      "title": "Tareas automáticas · Teléfono",
+      "is_interactive": true
+    },
+    "M-T22R-Horario.dc.html": {
+      "page": "d319",
+      "x": 1580,
+      "y": 1210,
+      "w": 390,
+      "h": 844,
+      "title": "Programación e historial · Teléfono",
+      "is_interactive": true
+    },
+    "T22R-Catalogos.dc.html": {
+      "page": "d320",
+      "x": 60,
+      "y": 180,
+      "w": 1440,
+      "h": 900,
+      "title": "Eliminar un catálogo · Escritorio",
+      "is_interactive": true
+    },
+    "M-T22R-Catalogos.dc.html": {
+      "page": "d320",
+      "x": 1580,
+      "y": 180,
+      "w": 390,
+      "h": 844,
+      "title": "Eliminar un catálogo · Teléfono",
+      "is_interactive": true
+    },
+    "T22R-Plantilla.dc.html": {
+      "page": "d321",
+      "x": 60,
+      "y": 180,
+      "w": 1440,
+      "h": 900,
+      "title": "Formulario fuera de ventana · Escritorio",
+      "is_interactive": true
+    },
+    "M-T22R-Plantilla.dc.html": {
+      "page": "d321",
+      "x": 1580,
+      "y": 180,
+      "w": 390,
+      "h": 844,
+      "title": "Formulario fuera de ventana · Teléfono",
+      "is_interactive": true
+    },
+    "T22R-Bases.dc.html": {
+      "page": "d322",
+      "x": 60,
+      "y": 180,
+      "w": 1440,
+      "h": 900,
+      "title": "Alcance de conexiones · Escritorio",
+      "is_interactive": true
+    },
+    "T22R-Conexion.dc.html": {
+      "page": "d322",
+      "x": 60,
+      "y": 1210,
+      "w": 1440,
+      "h": 900,
+      "title": "Empresa y verificación · Escritorio",
+      "is_interactive": true
+    },
+    "T22R-Asistencia.dc.html": {
+      "page": "d322",
+      "x": 60,
+      "y": 2240,
+      "w": 1440,
+      "h": 900,
+      "title": "Asistencia de Plataforma · Escritorio",
+      "is_interactive": true
+    },
+    "M-T22R-Bases.dc.html": {
+      "page": "d322",
+      "x": 1580,
+      "y": 180,
+      "w": 390,
+      "h": 844,
+      "title": "Alcance de conexiones · Teléfono",
+      "is_interactive": true
+    },
+    "M-T22R-Conexion.dc.html": {
+      "page": "d322",
+      "x": 1580,
+      "y": 1210,
+      "w": 390,
+      "h": 844,
+      "title": "Empresa y verificación · Teléfono",
+      "is_interactive": true
+    },
+    "M-T22R-Asistencia.dc.html": {
+      "page": "d322",
+      "x": 1580,
+      "y": 2240,
+      "w": 390,
+      "h": 844,
+      "title": "Asistencia de Plataforma · Teléfono",
+      "is_interactive": true
+    },
+    "T22R-Reactivar.dc.html": {
+      "page": "d323",
+      "x": 60,
+      "y": 180,
+      "w": 1440,
+      "h": 900,
+      "title": "Reactivar WhatsApp · Escritorio",
+      "is_interactive": true
+    },
+    "T22R-Pendientes.dc.html": {
+      "page": "d323",
+      "x": 60,
+      "y": 1210,
+      "w": 1440,
+      "h": 900,
+      "title": "Revisión de entradas · Escritorio",
+      "is_interactive": true
+    },
+    "M-T22R-Reactivar.dc.html": {
+      "page": "d323",
+      "x": 1580,
+      "y": 180,
+      "w": 390,
+      "h": 844,
+      "title": "Reactivar WhatsApp · Teléfono",
+      "is_interactive": true
+    },
+    "M-T22R-Pendientes.dc.html": {
+      "page": "d323",
+      "x": 1580,
+      "y": 1210,
+      "w": 390,
+      "h": 844,
+      "title": "Revisión de entradas · Teléfono",
+      "is_interactive": true
+    },
+    "T22R-Visor.dc.html": {
+      "page": "d324",
+      "x": 60,
+      "y": 180,
+      "w": 1440,
+      "h": 900,
+      "title": "Fecha de respuesta · Escritorio",
+      "is_interactive": true
+    },
+    "M-T22R-Visor.dc.html": {
+      "page": "d324",
+      "x": 1580,
+      "y": 180,
+      "w": 390,
+      "h": 844,
+      "title": "Fecha de respuesta · Teléfono",
+      "is_interactive": true
+    },
+    "T22R-Consulta.dc.html": {
+      "page": "d322",
+      "x": 60,
+      "y": 3270,
+      "w": 1440,
+      "h": 900,
+      "title": "Constructor de lecturas · Escritorio",
+      "is_interactive": true
+    },
+    "M-T22R-Consulta.dc.html": {
+      "page": "d322",
+      "x": 1580,
+      "y": 3270,
+      "w": 390,
+      "h": 844,
+      "title": "Constructor de lecturas · Teléfono",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "T22R-Modalidad.dc.html",
+    "T22R-Participante.dc.html",
+    "T22R-Carga.dc.html",
+    "T22R-Limites.dc.html",
+    "M-T22R-Modalidad.dc.html",
+    "M-T22R-Participante.dc.html",
+    "M-T22R-Carga.dc.html",
+    "M-T22R-Limites.dc.html",
+    "T22R-Proveedor.dc.html",
+    "T22R-Modelos.dc.html",
+    "M-T22R-Proveedor.dc.html",
+    "M-T22R-Modelos.dc.html",
+    "T22R-Tareas.dc.html",
+    "T22R-Horario.dc.html",
+    "M-T22R-Tareas.dc.html",
+    "M-T22R-Horario.dc.html",
+    "T22R-Catalogos.dc.html",
+    "M-T22R-Catalogos.dc.html",
+    "T22R-Plantilla.dc.html",
+    "M-T22R-Plantilla.dc.html",
+    "T22R-Bases.dc.html",
+    "T22R-Conexion.dc.html",
+    "T22R-Asistencia.dc.html",
+    "M-T22R-Bases.dc.html",
+    "M-T22R-Conexion.dc.html",
+    "M-T22R-Asistencia.dc.html",
+    "T22R-Reactivar.dc.html",
+    "T22R-Pendientes.dc.html",
+    "M-T22R-Reactivar.dc.html",
+    "M-T22R-Pendientes.dc.html",
+    "T22R-Visor.dc.html",
+    "M-T22R-Visor.dc.html",
+    "T22R-Consulta.dc.html",
+    "M-T22R-Consulta.dc.html"
+  ],
+  "notes": {
+    "d317": {
+      "page": "d317",
+      "x": 60,
+      "y": 0,
+      "w": 1850,
+      "color": "blue",
+      "text": "317 · Formularios por WhatsApp · Revisión posterior a la auditoría · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Modalidad toma FRM-Editor, FRM-Publicar-20. Participante toma WA-Chats-Formulario-Cliente, WA-Bot-Recorrido. Carga toma WA-Chats-Asistente, WA-Chats, M-WA-Chats-Casos. Limites toma WA-Asistente-Limites, M-WA-Asistente. Marco Tinta compacta, pares de Usuarios. En Estados cambiá de caso o idioma. Probar usa solo datos de ejemplo."
+    },
+    "d318": {
+      "page": "d318",
+      "x": 60,
+      "y": 0,
+      "w": 1850,
+      "color": "blue",
+      "text": "318 · Proveedores y modelos · Revisión posterior a la auditoría · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Proveedor toma Asistente-Config-Org, Asistente-Personal. Modelos toma Plat-Asistente-Config-23, Plat-Asistente-Config. Marco Tinta compacta, pares de Usuarios. En Estados cambiá de caso o idioma. Probar usa solo datos de ejemplo."
+    },
+    "d319": {
+      "page": "d319",
+      "x": 60,
+      "y": 0,
+      "w": 1850,
+      "color": "blue",
+      "text": "319 · Tareas de Plataforma · Revisión posterior a la auditoría · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Tareas toma Usuarios, Config-Plat-Modulos. Horario toma Config-Plat-Modulos, Plat-Asistente-Config. Marco Tinta compacta, pares de Usuarios. En Estados cambiá de caso o idioma. Probar usa solo datos de ejemplo."
+    },
+    "d320": {
+      "page": "d320",
+      "x": 60,
+      "y": 0,
+      "w": 1850,
+      "color": "blue",
+      "text": "320 · Catálogos · Revisión posterior a la auditoría · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Catalogos toma FRM-Catalogos-25, M-FRM-Catalogos, FRM-Catalogo. Marco Tinta compacta, pares de Usuarios. En Estados cambiá de caso o idioma. Probar usa solo datos de ejemplo."
+    },
+    "d321": {
+      "page": "d321",
+      "x": 60,
+      "y": 0,
+      "w": 1850,
+      "color": "blue",
+      "text": "321 · Fuera de las 24 horas · Revisión posterior a la auditoría · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Plantilla toma WA-Chats-24h, WA-Chats-Formulario-20, WA-Chats-Plantilla. Marco Tinta compacta, pares de Usuarios. En Estados cambiá de caso o idioma. Probar usa solo datos de ejemplo."
+    },
+    "d322": {
+      "page": "d322",
+      "x": 60,
+      "y": 0,
+      "w": 1850,
+      "color": "blue",
+      "text": "322 · KAN-784 · Bases externas · Revisión posterior a la auditoría · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Bases toma BX-Configuracion. Conexion toma BX-Conexion, BX-Probar. Asistencia toma Plat-BX-Consulta. Marco Tinta compacta, pares de Usuarios. Consulta parte de BX-Conexion y Plat-BX-Consulta. Validar en K0. Probar usa solo datos de ejemplo."
+    },
+    "d323": {
+      "page": "d323",
+      "x": 60,
+      "y": 0,
+      "w": 1850,
+      "color": "blue",
+      "text": "323 · KAN-825 · Reactivación · Revisión posterior a la auditoría · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Reactivar toma MOD-Modulos, Plat-Org-Modulos. Pendientes toma WA-Chats, WA-Chats-Plantilla. Marco Tinta compacta, pares de Usuarios. En Estados cambiá de caso o idioma. Probar usa solo datos de ejemplo."
+    },
+    "d324": {
+      "page": "d324",
+      "x": 60,
+      "y": 0,
+      "w": 1850,
+      "color": "blue",
+      "text": "324 · KAN-664 · Fotos · Revisión posterior a la auditoría · Escritorio y teléfono · Genérico, Nexobyte, Tower Travel y Del Sud. Visor toma FRM-Respuesta-25, FRM-Respuestas-Propias-21, WA-Chats-Visor. Marco Tinta compacta, pares de Usuarios. En Estados cambiá de caso o idioma. Probar usa solo datos de ejemplo."
+    }
+  },
+  "controles": {
+    "T22R-Modalidad": {
+      "spec": "ampliaciones-traspaso-22.md · 317",
+      "ruta": "Editor · Publicación",
+      "control": "Elegí la modalidad y revisá la publicación.",
+      "limite": "La incompatibilidad identifica la pregunta y el canal. Solo conversación no crea un Flow.",
+      "revisiones": {
+        "T22R-Modalidad": "1a936141eab87c98bce8b1df75ecc3903cc8bb84ac59b30e55128019f876fcf8",
+        "M-T22R-Modalidad": "8ab5e163170287d546ec08bacce56e9fab6987029a56ae2b3420b40559917e10"
+      }
+    },
+    "T22R-Participante": {
+      "spec": "ampliaciones-traspaso-22.md · 317",
+      "ruta": "WhatsApp del contacto",
+      "control": "Corregí una cantidad y confirmá el resumen vigente.",
+      "limite": "Una versión anterior no confirma dos veces. Un interno sin vincular no inicia.",
+      "revisiones": {
+        "T22R-Participante": "0a5e75afc8849660d20abf79ed3d905ad882b9f6bd27af51a04d850de64a62b5",
+        "M-T22R-Participante": "b84d36920256c3a292fefa99b830dee7bd081ed4873579a9f5fc4537ff3b4b20"
+      }
+    },
+    "T22R-Carga": {
+      "spec": "ampliaciones-traspaso-22.md · 317",
+      "ruta": "WhatsApp · Chats",
+      "control": "Tomá el control y abrí el detalle antes de descartar.",
+      "limite": "El borrado exige pausa y confirmación. Un recibo incierto bloquea la acción.",
+      "revisiones": {
+        "T22R-Carga": "46c3309796045d2c35ca9c738b931eceff02fc6c5dd3e704ee9b23c987ff4721",
+        "M-T22R-Carga": "5e5b086dae374b742e1be735faf52e613dc5ac3ddd25b825e7eab1c2bc91bb88"
+      }
+    },
+    "T22R-Limites": {
+      "spec": "ampliaciones-traspaso-22.md · 317",
+      "ruta": "WhatsApp · Asistente · Límites",
+      "control": "Revisá el máximo del agente y la derivación.",
+      "limite": "No se puede superar el máximo de Plataforma.",
+      "revisiones": {
+        "T22R-Limites": "c861994eb367cd672e3b33160341c367e4539108dd44a5b68d80c443e62fbb7e",
+        "M-T22R-Limites": "386d7fc2ffbad77dfbd1b76fab6c9c4611ac9a4c7c4219845cd3af70aa074583"
+      }
+    },
+    "T22R-Proveedor": {
+      "spec": "ampliaciones-traspaso-22.md · 318",
+      "ruta": "Administración · Asistente",
+      "control": "Compará la clave propia con la oferta de Plataforma y probá herramientas.",
+      "limite": "El cambio de destino exige reemplazo. Personal no administra credenciales.",
+      "revisiones": {
+        "T22R-Proveedor": "bc71aa1518e9a429181b03ad489ae06716cf7e2b8191c7df3ae3c495e5c3ba98",
+        "M-T22R-Proveedor": "8c307df5c25c22fa4abf228488990471068b3c9589d43e27a66f93e0a79ef383"
+      }
+    },
+    "T22R-Modelos": {
+      "spec": "ampliaciones-traspaso-22.md · 318",
+      "ruta": "Plataforma · Asistente · Catálogo de modelos",
+      "control": "Revisá capacidades, precio, esfuerzo y disponibilidad.",
+      "limite": "Un modelo sin calificar no se ofrece. Las credenciales no se muestran.",
+      "revisiones": {
+        "T22R-Modelos": "1f3430afea5a7ba70fcfe433a07c388ca908a0a86b4ffc91ae163d773fabac81",
+        "M-T22R-Modelos": "9cb61272b99311fe979ca44258c4f65ee46c76cb6823fcdc111f5c1a2682bff5"
+      }
+    },
+    "T22R-Tareas": {
+      "spec": "ampliaciones-traspaso-22.md · 319",
+      "ruta": "Plataforma · Configuración",
+      "control": "Buscá una tarea y abrí el horario.",
+      "limite": "Solo aparecen trabajos declarados. El panel técnico conserva su lectura.",
+      "revisiones": {
+        "T22R-Tareas": "89c18b5e1dad79763d7b1fc12c482d8ef20710a23aaba9301a8d481711d417c3",
+        "M-T22R-Tareas": "78a2f01ef0120bbc0d138ca064a099b5f828ba175299b30b62258cc4283942e6"
+      }
+    },
+    "T22R-Horario": {
+      "spec": "ampliaciones-traspaso-22.md · 319",
+      "ruta": "Plataforma · Configuración · Tareas",
+      "control": "Guardá la programación o confirmá una ejecución independiente.",
+      "limite": "La coincidencia con el turno automático no duplica el trabajo.",
+      "revisiones": {
+        "T22R-Horario": "1149a17924707dadde3fa5e6f48846afb6f9faa3cd8789e9fdea44dd5ce87d98",
+        "M-T22R-Horario": "e6aee4097d68b24ec596d26888b715163a0f97f69189c85795691318fe791189"
+      }
+    },
+    "T22R-Catalogos": {
+      "spec": "ampliaciones-traspaso-22.md · 320",
+      "ruta": "Gestión de formularios · Catálogos",
+      "control": "Abrí las acciones y revisá las opciones que se eliminarían.",
+      "limite": "Solo un catálogo local sin uso histórico permite confirmar.",
+      "revisiones": {
+        "T22R-Catalogos": "79bd74c8256fa4c67a6dd263bafc9d5dec1a8d3330480ab79f4b50443ae10ca1",
+        "M-T22R-Catalogos": "6a89339f0b6896a5b7057aeaf95e92df08b5e66bbcd333db8860d64edaf33d42"
+      }
+    },
+    "T22R-Plantilla": {
+      "spec": "ampliaciones-traspaso-22.md · 321",
+      "ruta": "WhatsApp · Chats · Enviar formulario",
+      "control": "Compará retomar con enviar el Flow y confirmá el costo.",
+      "limite": "Enviar no reabre la ventana. Si se cierra, se conserva el borrador.",
+      "revisiones": {
+        "T22R-Plantilla": "0ed59c07f0cca9fa1ecac7325738c942b7604280328a36554f91c0658217b23a",
+        "M-T22R-Plantilla": "ecfce94c11785ccded64a8df3e68ebf2446110db3c4f53c4311eae57e5e6ba84"
+      }
+    },
+    "T22R-Bases": {
+      "spec": "ampliaciones-traspaso-22.md · 322",
+      "ruta": "Configuración · Bases externas",
+      "control": "Contrastá el alcance general con el de cada empresa.",
+      "limite": "Al perder acceso a Sur no se descubre la conexión.",
+      "revisiones": {
+        "T22R-Bases": "c36d8bfd8e9d72e33af49d58ce128334210564938edbaa15da89f235b2825647",
+        "M-T22R-Bases": "51c474a6b81e9d233c3ad593b6ae3ca1effa7ad8021bd3074078bae5dd10cb96"
+      }
+    },
+    "T22R-Conexion": {
+      "spec": "ampliaciones-traspaso-22.md · 322",
+      "ruta": "Configuración · Bases externas · Conexión",
+      "control": "Cambiá el alcance, verificá la identidad y probá la lectura.",
+      "limite": "Quitar una empresa suspende la conexión. Un resultado anterior no habilita la nueva revisión.",
+      "revisiones": {
+        "T22R-Conexion": "aae7fd5458914e7d13a68af6c157a4a086fd571d9859ab565cb901eb6519a338",
+        "M-T22R-Conexion": "191c9c75c7f674d422c965f42921327087591285d25e10121f1675cd98f51519"
+      }
+    },
+    "T22R-Asistencia": {
+      "spec": "ampliaciones-traspaso-22.md · 322",
+      "ruta": "Plataforma · Organizaciones · Asistencia",
+      "control": "Comprobá el contexto autorizado y el alcance en la consulta.",
+      "limite": "La asistencia muestra metadatos autorizados y oculta filas del ERP.",
+      "revisiones": {
+        "T22R-Asistencia": "44b2108e81036d03cca32a2f0b463a9c0dcc604b927445e040de889ce4aa415f",
+        "M-T22R-Asistencia": "7793fc3be28b742c162132be32e95a5f75f7615a430172fd2f4363e1f17c10de"
+      }
+    },
+    "T22R-Reactivar": {
+      "spec": "ampliaciones-traspaso-22.md · 323",
+      "ruta": "Administración · Módulos",
+      "control": "Revisá el estado del módulo y el acceso a la bandeja.",
+      "limite": "Administrar una suscripción no otorga permiso para leer mensajes.",
+      "revisiones": {
+        "T22R-Reactivar": "5ebdd3d70e0821707b4d071bad0857bbdc97123964b6afd55595e93b5ea772a6",
+        "M-T22R-Reactivar": "ce5d33a3ce0a785d8afa380e3403e649576b3d00f6c46718f1e02b74240d078a"
+      }
+    },
+    "T22R-Pendientes": {
+      "spec": "ampliaciones-traspaso-22.md · 323",
+      "ruta": "WhatsApp · Chats · Pendientes",
+      "control": "Elegí una entrada y resolvela una sola vez.",
+      "limite": "Solo aparecen entradas anteriores vigentes. Las vencidas y las recibidas durante el apagado quedan fuera.",
+      "revisiones": {
+        "T22R-Pendientes": "d4522e15c5c10a3c400743eba0e3b654ce4ec7c66e27876966842c9a31a0f637",
+        "M-T22R-Pendientes": "8b71b457f4c1246249574dcaf6212681c0e9edb7a15ebb6b00f342e84ecd9a42"
+      }
+    },
+    "T22R-Visor": {
+      "spec": "ampliaciones-traspaso-22.md · 324",
+      "ruta": "Respuestas · Archivos",
+      "control": "Navegá por dos fotos y compará la fecha con Mis respuestas.",
+      "limite": "La fecha de respuesta no implica captura. El borrador no tiene fecha de envío.",
+      "revisiones": {
+        "T22R-Visor": "2dea007f2dfbae60d26c957c38e93f5e351119260e0e707052370b1251f3bd37",
+        "M-T22R-Visor": "7a921c72ee72febb56f24e886c4b4d0e1716ad01462daac93d329de72b71dfb8"
+      }
+    },
+    "T22R-Consulta": {
+      "spec": "ampliaciones-traspaso-22.md · 322 · D3",
+      "ruta": "Bases externas · Lecturas",
+      "control": "Elegí origen, columnas y filtros. Revisá antes de aprobar.",
+      "limite": "Un cambio de esquema o alcance impide utilizar la definición anterior.",
+      "revisiones": {
+        "T22R-Consulta": "f4cfc596e3ac31a944b73b8ee26dd5372ef19fe9ab6c03564929f6b73b07edb0",
+        "M-T22R-Consulta": "9e34ca6c1cee3cb44cc59bfc98b03b5b45c880483e02f850654f4b590aff7139"
+      }
+    }
+  }
+}
