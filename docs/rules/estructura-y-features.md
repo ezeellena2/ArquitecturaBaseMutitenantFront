@@ -35,7 +35,7 @@ Las carpetas que la feature no necesita no se crean (`audit/` tiene solo `api/` 
 
 ## Prohibido
 - `import … from "@/areas/business/users/…"` desde otra feature o área.
-- Componentes definidos dentro de otros.
+- Definir un componente dentro de otro y montarlo como JSX. Su identidad cambia en cada render y puede perder estado o foco. Una función local que dibuja una celda y se llama como función es válida.
 - `any`, `@ts-ignore` o `as` para esconder un error de tipos.
 
 ## Copiá de

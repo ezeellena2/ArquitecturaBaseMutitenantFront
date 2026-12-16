@@ -12,7 +12,7 @@
 
 ## Prohibido
 - Crear o administrar empresas desde Personal. El selector de perfiles puede mostrar las membresías de la cuenta. Para entrar a una organización hay que poder seleccionarla y cambiar de sesión.
-- Guardar un tenant en la URL, body o estado para cambiar el alcance privado.
+- Elegir el alcance privado por URL, cuerpo del pedido o estado local. El arnés avisa si reconoce un identificador de tenant en pedidos de Personal. Una contraparte pública y el destino de un cambio de perfil pueden identificarse explícitamente. El servidor toma el alcance privado de la sesión.
 - Agregar permisos, roles, features o pantallas de negocio productivas para una prueba.
 - Importar features entre Personal, Business o Storefront; lo común sube a `shared/`.
 - Implementar retención o autorización de partes en el cliente.

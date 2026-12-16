@@ -38,9 +38,9 @@ Las pestañas copian la distribución móvil del tablero: `PageTabs.phoneColumns
 
 ## Prohibido
 - La web achicada en el teléfono: la marca arriba, la banda con ícono y resumen, cajas con cabecera arena o el ☰ (con sesión).
-- Una versión aparte de la pantalla para el teléfono, hecha a mano.
+- Duplicar la lógica de una pantalla para el teléfono. Se admiten variantes de presentación, como una fila para teléfono, con los mismos datos y acciones.
 - Anchos fijos en px en un contenedor de página.
-- Scroll de costado: solo pueden desplazarse unas pestañas, dentro de su caja.
+- Desplazar toda la página de costado. Las pestañas y la [tabla editable](paginado-y-listados.md) pueden desplazarse dentro de su propia caja.
 - Esconder una acción en el teléfono sin que quede en el ⋮, en la barra o abajo.
 - Un `DataTable` sin exactamente una columna `mobile: "primary"`, incluso si declara `mobileRow`. El componente verifica la cantidad al renderizar.
 

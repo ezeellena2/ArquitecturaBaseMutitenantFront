@@ -1,5 +1,6 @@
 import { posix } from "node:path";
 import ts from "typescript";
+import { revisarAtributos, revisarManual, revisarTestId } from "./revision.mjs";
 import { pantalla } from "./criterios.mjs";
 import { revisarDirectivas, revisarSnapshot, revisarUso } from "./controles.mjs";
 
@@ -11,6 +12,8 @@ function importar(ruta, n, marcar) {
   const origen = ruta.split("/");
   const nombre = literal(n);
   if (!nombre) return;
+  if (!ruta.startsWith("src/shared/ui/") && /^(?:radix-ui|@radix-ui\/[^/]+|vaul|cmdk)$/.test(nombre))
+    marcar(n,"pantallas-y-ui","Usá la pieza de shared/ui. Las primitivas se importan allí.");
   if (/^axios(?:\/|$)/.test(nombre)) marcar(n,"datos-y-api","Usá httpClient.");
   if (/^libphonenumber-js(?:\/|$)/.test(nombre) && !/^src\/shared\/(phone|format)\//.test(ruta))
     marcar(n,"telefonos","Usá PhoneField y PhoneText.");
@@ -38,6 +41,7 @@ function jsx(ruta,n,marcar) {
   const valor = p => p?.initializer && textoDe(p.initializer);
   if (["div","span"].includes(tag) && prop("onClick"))
     marcar(prop("onClick"),"accesibilidad","Usá un botón o enlace accesible por teclado.");
+  revisarAtributos(tag,props,valor,marcar);
   const tipo = literal(valor(prop("type")));
   if (["input","Input"].includes(tag)) {
     if (tipo === "tel" && ruta !== "src/shared/ui/fields/PhoneField.tsx")
@@ -153,17 +157,18 @@ function revisarRecorrido(n,marcar) {
   marcar(n,"tests","Verificá que la API responda de verdad en el recorrido. Reservá las simulaciones para proveedores externos.",true);
 }
 
-export function revisarFuente({ruta,texto,antes,lineas,retiro,retirosPrimary,nuevo},salida,copias) {
+export function revisarFuente({ruta,texto,antes,lineas,retiro,retiros,retirosPrimary,nuevo},salida,copias) {
   const recorrido = ruta.startsWith("scripts/");
   const test = /\.(test|spec)\.tsx?$/.test(ruta);
   if (!recorrido && !test && (/\/test\/|[Tt]estSupport\.tsx?$/.test(ruta) || /\bfrom\s+["'](?:@\/test\/|(?:\.\.?\/)+(?:[^"']*\/)?test\/)/.test(texto))) return;
   const parsear = codigo => ts.createSourceFile(ruta,codigo,ts.ScriptTarget.Latest,true);
   const fuente = parsear(texto);
   const linea = pos => fuente.getLineAndCharacterOfPosition(pos).line+1;
-  function marcar(n,tema,real,aviso=false) {
-    const fin = linea(n.end-1);
-    for (let i=linea(n.getStart(fuente)); i<=fin; i++) {
-      if (!lineas || lineas.has(i) || (tema === "responsive" && retirosPrimary?.has(i))) {
+  function marcar(n,tema,real,aviso=false,incluirBajas=false) {
+    const inicio = linea(n.getStart(fuente)), fin = linea(n.end-1);
+    for (let i=inicio; i<=fin; i++) {
+      if (!lineas || lineas.has(i) || (incluirBajas && i>inicio && retiros?.has(i)) ||
+          (tema === "responsive" && retirosPrimary?.has(i))) {
         salida.push({ruta,linea:i,tema,real,aviso});
         return true;
       }
@@ -177,10 +182,14 @@ export function revisarFuente({ruta,texto,antes,lineas,retiro,retirosPrimary,nue
   function visitar(n) {
     if (!recorrido && ts.isAsExpression(n) && n.type.kind === ts.SyntaxKind.AnyKeyword)
       marcar(n.type,"estructura-y-features","Reemplazá as any por el tipo del contrato o estrechá el tipo.");
-    if (!recorrido && !test) revisarUso(n,ruta,marcar);
+    if (!recorrido && !test) {
+      revisarUso(n,ruta,marcar);
+      revisarManual(n,ruta,marcar);
+    }
     if (recorrido) revisarRecorrido(n,marcar);
     else if (test) {
       revisarSnapshot(n,marcar);
+      revisarTestId(n,marcar);
       if (ts.isPropertyAccessExpression(n) && /^(it|test|describe|suite)(\.(concurrent|sequential))?\.(only|skip)$/.test(n.getText()))
         marcar(n,"tests","Quitá la selección exclusiva o la omisión incondicional de la prueba.");
       if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === "setTimeout" &&

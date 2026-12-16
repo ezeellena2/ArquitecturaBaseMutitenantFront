@@ -35,7 +35,7 @@
   - **Dos vistas de lo mismo** (de una lista o de una configuración): van con `SegmentedControl` arriba, en la compu y en el teléfono. Son las bandejas «Clientes | Internos» de Chats, «Por día | Por persona» en Uso del asistente, «Configuración | Recorrido» del bot y «Por aprobar | Todas» en la planilla de un formulario con aprobación (148).
 
 ## Prohibido
-- Inventar piezas visuales, columnas o acciones que no están en el tablero aprobado.
+- Inventar piezas visuales, columnas o acciones que no están en el tablero aprobado. El arnés frena imports directos de Radix, `vaul` y `cmdk` fuera de `shared/ui`. Compará el contenido y los estados con el tablero.
 - Sumar avisos o textos que no están en el tablero aprobado, o un cartel en el cuerpo de una pantalla para algo que no la bloquea: va en la campana.
 - Superficies a medio ancho, todo en una sola tarjeta o bandas grises con rótulos en mayúsculas. Las formas de plantilla (173): el logo en un cuadrado o con degradé, el ícono de la sección en la banda o en un cuadradito, el avatar redondo o con degradé, el activo del menú en una pastilla, las pastillas en los filtros, las etiquetas y los contadores, el principal con degradé, el panel del ingreso con degradé o cuadrícula (189) y las sombras fuera de los menús, los desplegables y los tooltips. Una pestaña «Resumen» con rótulos y valores: los datos van en la banda.
 - Rótulos y valores sueltos, «Rótulo: valor» corrido en un renglón o viñetas en una lectura (138), y un dato debajo de otro (263). Un botón con texto en una fila (261); radios, segmentados, listas de casillas u otra pieza para elegir de una lista, o un diálogo que solo sirve para elegir (262).

@@ -27,6 +27,12 @@ Los [12 controles del front](../../../ArquitecturaBaseMutitenant/docs/guides/reg
 
 El control rápido no arma el sitio, levanta la app ni ejecuta la suite. Las pruebas generales conservan la comparación de todo el árbol, la paridad de idiomas y el control de accesibilidad. El comportamiento con teclado y el diseño a distintos anchos se verifican en el navegador. Ver la [guía de los dos repos](../../../ArquitecturaBaseMutitenant/docs/guides/reglas-del-cambio.md).
 
+### Revisión manual del front
+
+De [18 casos revisados](../../../ArquitecturaBaseMutitenant/docs/guides/reglas-del-cambio.md#los-18-casos-de-revisión-manual-del-front), dos ya tenían controles de tipado y snapshots. El arnés adelanta dos errores que ya detectaba Vitest y emite seis avisos sobre foco, escrituras sin manejo de error, componentes locales, alcance de Personal, selectores de prueba y traducciones. Las ocho decisiones restantes requieren revisar el diseño, el recorrido o las responsabilidades del servidor.
+
+Los avisos permiten continuar. Mirá el archivo y la línea en la terminal y comprobá la condición que indica la ficha. Estas reglas usan el análisis de TypeScript del cambio y se prueban en `scripts/reglas/cambio.test.mjs`. No agregan corridas de Vitest.
+
 ### Pruebas de comportamiento
 
 Después del control estático, el hook ejecuta `node scripts/reglas/comportamiento.mjs`. Usá `--listar` para anticipar los archivos de Vitest sin ejecutarlos. Cada ruta de producción del [catálogo](../../scripts/reglas/comportamiento.mjs) activa sus pruebas por coincidencia exacta. Un cambio exclusivo de documentación, tests o código generado queda fuera de esta selección.

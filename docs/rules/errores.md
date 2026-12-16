@@ -30,7 +30,7 @@
 ## Prohibido
 - `if (error.detail.includes(...))`.
 - Mostrar `error.message` crudo o el `traceId` fuera del toast de 5xx.
-- `try/catch` que se trague un error sin mostrarlo.
+- Ocultar un fallo que deja una acción sin completar. Si el aviso global o la propia vista ya lo muestran, evitá duplicarlo. Una cancelación esperada puede ser silenciosa. El arnés avisa por capturas vacías junto a escrituras reconocibles.
 - Fabricar un `ApiError` fuera de `shared/api/` (`new ApiError(...)`) para cambiarle el `detail` o los `errors`: el campo va con `codeFieldMap` y el texto propio con `errorMessage`. Un error que detecta el cliente lleva solo su código: `ApiError.client(status, code)`.
 - Comparar `"General.ConcurrencyConflict"` a mano o guardar el conflicto en un `useRef` propio: va `isConcurrencyConflict`, `isStateConflict` o `useDialogFailure`.
 - Reintentar solo un 429 o un 409 `General.ConcurrencyConflict`. (El 409 `Request.InProgress` de un alta idempotente espera y reintenta: lo hace `useIdempotentMutation`.)

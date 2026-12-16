@@ -26,7 +26,7 @@
 ## Prohibido
 - `onClick` en un `div` o un `span` (Tab no los alcanza).
 - Un botón de solo ícono sin nombre.
-- `outline: none` sin reemplazo.
+- Quitar el contorno sin reemplazarlo por una señal visible de foco. El arnés avisa en controles con estilos directos o clases literales. Si el reemplazo vive en otra regla de estilo, comprobalo con Tab y Mayús+Tab.
 - Transmitir información solo con color: un estado lleva texto además del punto.
 - Deshabilitar axe en un test.
 

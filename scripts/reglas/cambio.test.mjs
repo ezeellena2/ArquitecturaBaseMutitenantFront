@@ -279,6 +279,106 @@ test("las reglas adicionales dejan intactas las líneas heredadas", () => {
   assert.deepEqual(revisarCambio(".",[{ruta:pagina,texto,antes:texto,lineas:new Set([5])}]),[]);
 });
 
+test("revisión · foco de controles sin reemplazo local", () => {
+  for (const texto of ['<button className="focus:outline-none" />','<Input style={{outline:0}} />',
+    '<a href={url} style={{outline:"none"}}/>'])
+    assert.deepEqual(temas(archivo(pagina,texto)),[["accesibilidad",true]],texto);
+  for (const texto of ['<button className="outline-none focus-visible:ring-2" />',
+    '<div tabIndex={-1} className="outline-none" />','<button className="outline-none focus:ring-0 focus:outline-2" />',
+    '<main className="outline-none"/>','<button style={{outline:"none",boxShadow:halo}}/>'])
+    assert.deepEqual(temas(archivo(pagina,texto)),[],texto);
+});
+
+test("revisión · errores de escritura, sin confundir preferencias y cancelaciones", () => {
+  for (const texto of ['try {await saveRole(data)} catch {}','try { await edit.mutateAsync(dto) } catch (error) { /* pendiente */ }',
+    'api.post(path,data).catch(()=>{})','await api.put(path,dto).catch(() => undefined)'])
+    assert.deepEqual(temas(archivo(pagina,texto)),[["errores",true]],texto);
+  for (const texto of ['try {await save()} catch (e) {if (!cancelled(e)) throw e}',
+    'try {await api.get(path)} catch {}','try {const f = () => save()} catch {}',
+    'try {safeStorageSet(key,value)} catch {}','cancel().catch(()=>undefined)','save().catch(showError)'])
+    assert.deepEqual(temas(archivo(pagina,texto)),[],texto);
+});
+
+test("revisión · un componente local tiene que devolver JSX y montarse dentro de otro", () => {
+  for (const texto of [
+    'function View(){function Form(){return <input/>} return <Form/>}',
+    'const View=()=>{const Form=()=> <input/>;return <div><Form></Form></div>}',
+    'function View(){const Row=({x})=> x ? <span/> : null;return rows.map(x=><Row x={x}/>)}'])
+    assert.deepEqual(temas(archivo(pagina,texto)),[["estructura-y-features",true]],texto);
+  for (const texto of ['const Form=()=> <input/>; function View(){return <Form/>}',
+    'function View(){const render=()=> <input/>;return render()}',
+    'function View(){const Row=()=> <span/>;return <Table Row={Row}/>}','function View(){const A=()=>42;return <A/>}'])
+    assert.deepEqual(temas(archivo(pagina,texto)),[],texto);
+});
+
+test("revisión · primitivas y leyendas que ya rechaza Vitest", () => {
+  assert.deepEqual(temas(archivo(pagina,'import { Dialog } from "@radix-ui/react-dialog"')),
+    [["pantallas-y-ui",false]]);
+  assert.deepEqual(temas(archivo(pagina,'const dialog = import("vaul")')), [["pantallas-y-ui",false]]);
+  for (const texto of ['<FormField hint={hint}/>','<Section description={text}/>','<Page description={t("d")} />'])
+    assert.deepEqual(temas(archivo(pagina,texto)),[["textos-y-traducciones",false]]);
+  assert.deepEqual(temas(archivo("src/shared/ui/Dialog.tsx",'import * as D from "radix-ui"'),
+    archivo(pagina,'<FormField help={text}/>' ),archivo(pagina,'<Dialog description={text}/>')),[]);
+});
+
+test("revisión · alcance de pedidos privados de Personal y de módulos", () => {
+  for (const ruta of ["src/areas/personal/account/api/account.ts","src/modules/chat/personal/api/chats.ts"]) {
+    for (const texto of ['api.put(path,{tenantId})','api.post<T>(url,{tenant_id: id})',
+      'api.get(`/api/me/chats?tenant=${id}`)', 'api.get(withQuery(base, { tenantId: org }))'])
+      assert.deepEqual(temas(archivo(ruta,texto)),[["personal",true]],texto);
+    for (const texto of ['switchAccess({access:"business",tenantId})','api.post(path,{destinationTenantId:id})',
+      'api.get(path,{signal})','navigate("/org?tenant=abc")','const data = {tenantId}'])
+      assert.deepEqual(temas(archivo(ruta,texto)),[],texto);
+  }
+  assert.deepEqual(temas(archivo("src/areas/platform/api.ts","api.put(path,{tenantId})")),[]);
+});
+
+test("revisión · test id solo como destino de una interacción", () => {
+  const ruta = "src/panel.test.tsx";
+  for (const texto of ['await user.click(screen.getByTestId("ok"))','fireEvent.change(within(form).getByTestId("a"), e)',
+    'getByTestId("guardar").focus()'])
+    assert.deepEqual(temas(archivo(ruta,texto)),[["tests",true]],texto);
+  for (const texto of ['expect(screen.getByTestId("location")).toHaveTextContent(id)',
+    'user.click(screen.getByRole("button"))','const panel = screen.getByTestId("panel")'])
+    assert.deepEqual(temas(archivo(ruta,texto)),[],texto);
+});
+
+test("revisión · dos traducciones que forman una frase", () => {
+  for (const texto of ['t("a") + " " + t("b")','t("a") + t("b")', '`${t("a")} ${i18n.t("b")}`'])
+    assert.deepEqual(temas(archivo(pagina,texto)),[["textos-y-traducciones",true]],texto);
+  for (const texto of ['t("a",{name})','t("a") + " · " + t("b")','`${t("a")} / ${t("b")}`',
+    't("a") + id','[t("a"),t("b")]','fmt.t("a") + fmt.t("b")'])
+    assert.deepEqual(temas(archivo(pagina,texto)),[],texto);
+});
+
+test("revisión · los avisos no se arrastran al cambiar contenido ajeno", () => {
+  const casos = [
+    ['api.post(path, {\n  name: input\n}).catch(()=>{})',2],
+    ['const ui = <button className="outline-none"\n onClick={close} />',2],
+    ['function View(){\n const Row=()=> <span/>;\n const fresh=4;\n return <Row/>\n}',3],
+    ['await user.click(\n screen.getByTestId("save")\n)',1,"src/ui.test.tsx"],
+    ['api.put(path,{\n tenantId,\n name\n})',3,"src/areas/personal/profile.ts"],
+    ['const s = `${t("a")} ${t("b")}\n ${user.name}`',2],
+  ];
+  for (const [texto,linea,ruta=pagina] of casos)
+    assert.deepEqual(revisarCambio(".",[{ruta,texto,antes:texto,lineas:new Set([linea])}]),[],texto);
+});
+
+test("revisión · solo líneas preparadas, incluso al borrar el manejo de un error", t => {
+  const {dir,guardar,commit} = repo(t);
+  const base = 'function View(){\n const Part=()=> <div/>;\n return <Part/>\n}\ntry {await save()} catch {\n';
+  guardar(pagina,base+' showError()\n}\nconst a = 1;');
+  commit();
+  guardar(pagina,base+'}\nconst a = 2;');
+  guardar(pagina,base+' showError()\n}\nconst a = 2;',false);
+  const cambios = controlar(dir);
+  assert.deepEqual(cambios.map(h=>[h.tema,h.aviso,h.linea]),[["errores",true,6]]);
+  commit();
+  assert.deepEqual(controlar(dir,"HEAD"),cambios);
+  guardar(pagina,base+'}\nconst a = 3;');
+  assert.deepEqual(controlar(dir),[]);
+});
+
 function repo(t) {
   const dir = mkdtempSync(join(tmpdir(), "reglas-front-"));
   t.after(() => rmSync(dir, {recursive:true, force:true}));

@@ -28,7 +28,7 @@
 - **Cobertura y mutantes:** en cada push a `main`, el trabajo `cobertura` del CI deja la tabla por carpeta en su resumen y el artefacto `cobertura-front` (en local, `npm test -- --coverage`, a `.local/cobertura/`); sin umbral. Instrumentar tarda el doble y hace vencer tests: ese trabajo no frena nada y la cifra es un piso. `npm run mutantes` (Stryker sobre `src/shared/lib`, solo con los tests de esa carpeta; en CI, semanal o a pedido) deja `.local/mutantes/mutantes.html`: un mutante que sobrevive es un cambio de conducta que ningún test notó, y `no coverage`, código que ninguno ejecuta.
 
 ## Prohibido
-- `getByTestId` si existe un rol accesible.
+- `getByTestId` para interactuar con un control que podés localizar por rol y nombre accesibles. El arnés avisa en interacciones directas. Un identificador puede servir para observar el estado de prueba sin rol propio.
 - Snapshots de pantallas enteras. El arnés avisa al ver `document.body`, `container` o `asFragment()` porque un contenedor también puede corresponder a un componente chico.
 - Desactivar casos con `.skip` o dejar una selección `.only`. Si una prueba depende del entorno, declará la condición explícita.
 - Depender de una espera fija para comprobar un vencimiento. Usá el reloj falso de Vitest o esperá una señal observable. El arnés avisa para que revises el caso.

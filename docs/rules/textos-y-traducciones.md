@@ -21,8 +21,8 @@
 - Literales en JSX (`<Button>Guardar</Button>`).
 - Claves en un solo idioma.
 - Nombres de monedas, países, zonas o tipos fiscales en archivos de i18n o arrays de código: pertenecen a los datos de referencia.
-- Textos que nadie pidió: ayudas bajo cada campo, bajadas de diálogo, notas al pie.
-- Concatenar traducciones para armar frases.
+- Agregar ayudas, bajadas o notas sin un pedido. Para una ayuda prevista usá `help`. El arnés frena `hint` y `description` en `FormField`, `CheckboxField`, `Section` y `Page`, como parte de lo que controla `InfoTip.test.tsx`.
+- Concatenar traducciones para armar una frase. Usá una clave con variables para que cada idioma pueda ordenar la frase. Las etiquetas independientes pueden compartir un separador visual.
 - Usar «Deshabilitar», «Habilitar», «Inactivar», «Desactivar» o «Activar» para la baja o reactivación de un registro. «Activar» sí corresponde al configurar el segundo factor. Evitá también «Administrador general» en lugar del término acordado.
 
 ## Copiá de

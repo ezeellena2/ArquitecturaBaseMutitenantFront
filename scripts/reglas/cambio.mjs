@@ -37,7 +37,7 @@ function versiones(a) {
   const indice = a.diff.indexOf("\n@@ ");
   const cabecera = a.diff.slice(0,indice);
   const antes = [], despues = [], lineas = new Set();
-  const retirosPrimary = new Set();
+  const retirosPrimary = new Set(), retiros = new Set();
   let retiro;
   for (const l of a.diff.slice(indice).split(/\r?\n/).slice(2)) {
     if (l[0] === "-" || l[0] === " ") antes.push(l.slice(1));
@@ -45,11 +45,12 @@ function versiones(a) {
     if (l[0] === "+") lineas.add(despues.length);
     if (l[0] === "-") {
       retiro ??= despues.length+1;
+      retiros.add(despues.length+1);
       if (/["']primary["']/.test(l)) retirosPrimary.add(despues.length+1);
     }
   }
   return {ruta:a.ruta, antes:antes.join("\n"), texto:/^\+\+\+ \/dev\/null/m.test(cabecera) ? null : despues.join("\n"),
-    lineas, retiro, retirosPrimary, nuevo:/^--- \/dev\/null/m.test(cabecera)};
+    lineas, retiro, retiros, retirosPrimary, nuevo:/^--- \/dev\/null/m.test(cabecera)};
 }
 
 function claves(texto) {
