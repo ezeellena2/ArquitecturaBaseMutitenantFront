@@ -6,7 +6,7 @@
 
 874 tableros y 128 recorridos en el catálogo. Cada ID aparece una vez. **×2** indica ambos IDs del par. Un nombre sin esa marca requiere comprobar si existe una contraparte con otra convención, si es una pieza auxiliar o si falta diseñarla. El conteo corresponde a tableros, incluidos mapas y antecedentes.
 
-**Referencia** agrupa material que sirve para comparar. **Control** agrupa criterios, guías e índices que deben seguir la decisión al cerrar una tanda. Las letras V agrupan tareas de diseño según el plan. El ajuste aprobado del 16/12 incorpora [T22R](T22R-Modalidad/README.md) y [E26](E26-CM1/README.md). Los 32 T22 anteriores pasan a referencia. Los cuatro pares de SQL quedan sujetos a K0 de KAN-477. Aprobadas V0 y V1A para las cuatro marcas en ambos tamaños. V1B sigue en revisión y conserva sus fuentes anteriores. Conservar las aprobaciones anteriores hasta que exista un reemplazo explícito.
+**Referencia** agrupa material que sirve para comparar. **Control** agrupa criterios, guías e índices que deben seguir la decisión al cerrar una tanda. Las letras V agrupan tareas de diseño según el plan. El ajuste aprobado del 16/12 incorpora [T22R](T22R-Modalidad/README.md) y [E26](E26-CM1/README.md). Los 32 T22 anteriores pasan a referencia. Los cuatro pares de SQL quedan sujetos a K0 de KAN-477. Aprobadas V0, V1A y V1B para las cuatro marcas en ambos tamaños. V1C se compara por separado. Siguen vigentes las parejas 06 a 09 del Estudio. Conservar las aprobaciones anteriores hasta que exista un reemplazo explícito.
 
 | Tanda | Página del catálogo | Tableros | Identificadores |
 | --- | --- | ---: | --- |
@@ -67,8 +67,9 @@
 | V1B | Organización · Salida | 2 | `MS-Exportar` ×2 |
 | V0 | Organización · Contratación y salida | 2 | `MS-Suscribir` ×2 |
 | V1B | Plataforma · Continuidad | 4 | `MS-Suscripciones` ×2, `MS-Organizacion` ×2 |
-| V1C y V1D | Plataforma · Gestión comercial | 10 | `MS-Catalogo` ×2, `MS-Ficha` ×2, `MS-Precio` ×2, `MS-Pedidos` ×2, `MS-Configuracion` ×2 |
-| V1 | Avisos · Correo y WhatsApp | 2 | `MS-Mensajes` ×2 |
+| V1C | Plataforma · Gestión comercial | 8 | `MS-Catalogo` ×2, `MS-Ficha` ×2, `MS-Precio` ×2, `MS-Pedidos` ×2 |
+| V1D | Plataforma · Configuración | 2 | `MS-Configuracion` ×2 |
+| V1D | Avisos · Correo y WhatsApp | 2 | `MS-Mensajes` ×2 |
 | V3 | N1 · Bandeja y preferencias | 6 | `NT-Bandeja` ×2, `NT-Preferencias` ×2, `NT-Abrir` ×2 |
 | V3 | N2 · Recordatorios y reglas | 12 | `NT-Recordatorios` ×2, `NT-Recordatorio` ×2, `NT-Reglas` ×2, `NT-Regla` ×2, `NT-Simulacion` ×2, `NT-Agenda` ×2 |
 | V3 | N3 · Correo y diagnóstico | 10 | `NT-Resumen` ×2, `NT-Entregas` ×2, `NT-Diagnostico` ×2, `NT-Revision` ×2, `Plat-NT-Remitentes` ×2 |

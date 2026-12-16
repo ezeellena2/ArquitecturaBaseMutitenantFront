@@ -190,10 +190,10 @@
         "estado": "Lista para descargar"
       },
       "actor": "Lucía Fernández · Grupo Delta",
-      "resultado": "Comprobá el vencimiento del archivo.",
+      "resultado": "Solo Lucía, con permiso vigente, puede descargar este archivo hasta el 16/03/2027.",
       "titulo": "Exportar datos · Lista para descargar",
-      "texto": "Abrí Exportar datos con el perfil indicado.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Revisá el ZIP de Formularios, el tamaño, los dos hitos y el vencimiento.",
+      "avanzar": "Probá Descargar o Exportar de nuevo y volvé sin reemplazarlo.",
       "ruta": "/org/modulos · Exportar"
     },
     {
@@ -202,10 +202,10 @@
         "estado": "Archivo de otro administrador"
       },
       "actor": "Lucía Fernández · Grupo Delta",
-      "resultado": "Solo quien pidió el archivo puede descargarlo. Podés generar el tuyo.",
+      "resultado": "Sin descarga del ZIP ajeno. Se reemplaza cuando esté listo el nuevo.",
       "titulo": "Exportar datos · Archivo de otro administrador",
-      "texto": "Revisá «Exportar Formularios» y comprobá qué queda disponible.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Abrí la exportación que pidió otra persona.",
+      "avanzar": "Elegí Generar mi archivo y revisá el reemplazo.",
       "ruta": "/org/modulos · Exportar"
     },
     {
@@ -214,10 +214,10 @@
         "estado": "Eliminación en curso"
       },
       "actor": "Lucía Fernández · Grupo Delta",
-      "resultado": "Ya no se puede restaurar la información. Cuando termine, podés volver a contratar sin datos anteriores.",
+      "resultado": "Ya se confirmaron tres de cinco lotes. No se ofrece restaurar ni descargar.",
       "titulo": "Exportar datos · Eliminación en curso",
-      "texto": "Revisá «Eliminando los datos» y comprobá qué queda disponible.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Revisá el avance de la eliminación.",
+      "avanzar": "Comprobá el progreso y las acciones disponibles.",
       "ruta": "/org/modulos · Exportar"
     },
     {
@@ -226,10 +226,10 @@
         "estado": "Reactivación antes del borrado"
       },
       "actor": "Lucía Fernández · Grupo Delta",
-      "resultado": "Volvé al módulo para consultar tus datos.",
+      "resultado": "Se conservan los datos y se invalida el archivo anterior.",
       "titulo": "Exportar datos · Reactivación antes del borrado",
-      "texto": "Revisá «Formularios vuelve a estar disponible» y comprobá qué queda disponible.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Consultá el resultado de reactivar antes del primer lote.",
+      "avanzar": "Volvé a Módulos.",
       "ruta": "/org/modulos · Exportar"
     },
     {
@@ -346,10 +346,10 @@
         "estado": "Suscripciones"
       },
       "actor": "Martín Sosa · Plataforma",
-      "resultado": "Buscá Grupo Delta.",
+      "resultado": "Se marca el cobro repetido y se conserva el filtro. No hay devolución automática.",
       "titulo": "Suscripciones · Suscripciones",
-      "texto": "Abrí Suscripciones con el perfil indicado.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Filtrá por Activa y abrí Grupo Delta · Formularios.",
+      "avanzar": "Compará período e identificadores de Mercado Pago. Volvé al listado.",
       "ruta": "/plataforma/modulos/suscripciones"
     },
     {
@@ -358,10 +358,10 @@
         "estado": "Contracargo"
       },
       "actor": "Martín Sosa · Plataforma",
-      "resultado": "La incidencia queda para revisión de Plataforma. La cortesía sigue vigente.",
+      "resultado": "El cargo requiere revisión. La cortesía conserva el acceso hasta el 31/01/2027.",
       "titulo": "Suscripciones · Contracargo",
-      "texto": "Revisá «Cobro en revisión» y comprobá qué queda disponible.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Revisá el contracargo de diciembre.",
+      "avanzar": "Compará el cargo con la vigencia de la cortesía.",
       "ruta": "/plataforma/modulos/suscripciones"
     },
     {
@@ -370,10 +370,10 @@
         "estado": "Devolución registrada"
       },
       "actor": "Martín Sosa · Plataforma",
-      "resultado": "La devolución ya está registrada. No la repitas.",
+      "resultado": "No se repite la devolución.",
       "titulo": "Suscripciones · Devolución registrada",
-      "texto": "Revisá «Pago devuelto» y comprobá qué queda disponible.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Consultá la devolución registrada.",
+      "avanzar": "Verificá el comprobante y la revisión pendiente.",
       "ruta": "/plataforma/modulos/suscripciones"
     },
     {
@@ -382,10 +382,10 @@
         "estado": "Eliminación bloqueada"
       },
       "actor": "Martín Sosa · Plataforma",
-      "resultado": "Revisá los responsables antes de reprogramar el aviso.",
+      "resultado": "El borrado sigue bloqueado hasta resolver la entrega.",
       "titulo": "Suscripciones · Eliminación bloqueada",
-      "texto": "Revisá «Sin destino autorizado» y comprobá qué queda disponible.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Identificá el aviso sin destino autorizado.",
+      "avanzar": "Revisá quién debe intervenir.",
       "ruta": "/plataforma/modulos/suscripciones"
     },
     {
@@ -394,10 +394,10 @@
         "estado": "Módulos y topes"
       },
       "actor": "Martín Sosa · Plataforma",
-      "resultado": "Compará orígenes, topes y excepción.",
+      "resultado": "Rigen US$ 80 hasta el 31/12/2026 frente a US$ 50 de plan y US$ 200 de máximo.",
       "titulo": "Módulos y topes · Módulos y topes",
-      "texto": "Abrí Módulos y topes con el perfil indicado.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Compará los orígenes de Formularios.",
+      "avanzar": "Abrí Topes, Presupuesto del mes y Editar tope. Cancelá y volvé a Orígenes.",
       "ruta": "Plataforma · Organización · Módulos"
     },
     {
@@ -406,10 +406,10 @@
         "estado": "Fuentes independientes"
       },
       "actor": "Martín Sosa · Plataforma",
-      "resultado": "El fin de la gracia conserva el acceso por cortesía.",
+      "resultado": "El acceso continúa hasta el 31/01/2027 y no se consume la prueba comercial.",
       "titulo": "Módulos y topes · Fuentes independientes",
-      "texto": "Revisá «Formularios · Grupo Delta» y comprobá qué queda disponible.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Compará la gracia de la suscripción con la cortesía.",
+      "avanzar": "Revisá qué habilitación queda al terminar la gracia.",
       "ruta": "Plataforma · Organización · Módulos"
     },
     {
@@ -418,10 +418,10 @@
         "estado": "Excepción vencida"
       },
       "actor": "Martín Sosa · Plataforma",
-      "resultado": "La excepción terminó el 15/12/2026. Vuelve a regir el plan.",
+      "resultado": "Desde el 16/12/2026 vuelven a regir 500 respuestas diarias. El máximo es 2.000.",
       "titulo": "Módulos y topes · Excepción vencida",
-      "texto": "Revisá «Respuestas por día» y comprobá qué queda disponible.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Revisá la excepción de 800 respuestas por día.",
+      "avanzar": "Compará vencimiento, plan y máximo.",
       "ruta": "Plataforma · Organización · Módulos"
     },
     {
