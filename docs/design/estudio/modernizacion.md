@@ -4,12 +4,13 @@
 
 ## Fuentes del Estudio
 
-874 tableros y 128 recorridos en el catálogo. Cada ID aparece una vez. **×2** indica ambos IDs del par. Un nombre sin esa marca requiere comprobar si existe una contraparte con otra convención, si es una pieza auxiliar o si falta diseñarla. El conteo corresponde a tableros, incluidos mapas y antecedentes.
+876 tableros y 130 recorridos en el catálogo. Cada ID aparece una vez. **×2** indica ambos IDs del par. Un nombre sin esa marca requiere comprobar si existe una contraparte con otra convención, si es una pieza auxiliar o si falta diseñarla. El conteo corresponde a tableros, incluidos mapas y antecedentes.
 
-**Referencia** agrupa material que sirve para comparar. **Control** agrupa criterios, guías e índices que deben seguir la decisión al cerrar una tanda. Las letras V agrupan tareas de diseño según el plan. El ajuste aprobado del 16/12 incorpora [T22R](T22R-Modalidad/README.md) y [E26](E26-CM1/README.md). Los 32 T22 anteriores pasan a referencia. Los cuatro pares de SQL quedan sujetos a K0 de KAN-477. Aprobadas V0, V1A, V1B y V1C para las cuatro marcas en ambos tamaños. V1D se compara por separado. Siguen vigentes las parejas 12 y 13 del Estudio. Conservar las aprobaciones anteriores hasta que exista un reemplazo explícito.
+**Referencia** agrupa material que sirve para comparar. **Control** agrupa criterios, guías e índices que deben seguir la decisión al cerrar una tanda. Las letras V agrupan tareas de diseño según el plan. El ajuste aprobado del 16/12 incorpora [T22R](T22R-Modalidad/README.md) y [E26](E26-CM1/README.md). Los 32 T22 anteriores pasan a referencia. Los cuatro pares de SQL quedan sujetos a K0 de KAN-477. Aprobadas V0 y V1A–D para las cuatro marcas en ambos tamaños. Las 13 parejas MS quedan modernizadas. [V1E](V1E-Sistema/guia.md) agrega dos tableros de control y [dos recorridos de 36 pasos](V1E-Sistema/pruebas.md). Conservar las aprobaciones anteriores hasta que exista un reemplazo explícito.
 
 | Tanda | Página del catálogo | Tableros | Identificadores |
 | --- | --- | ---: | --- |
+| Control | V1E · Sistema de diseño | 2 | `V1E-Sistema` ×2 |
 | Control | Criterio de diseño | 8 | `Criterio-Botones`, `Criterio-Tablas`, `Criterio-Dialogos`, `Criterio-Formularios`, `Criterio-Avisos`, `Criterio-Menus`, `Criterio-Marco`, `Criterio-Decisiones` |
 | Control | Índice y mapas | 8 | `Recorridos`, `Mapa-Ingreso`, `Indice-llega`, `Indice-entra`, `Indice-persona`, `Indice-empresa`, `Indice-equipo`, `Indice-administra` |
 | Control | Índice y mapas | 6 | `Indice-whatsapp`, `Indice-asistente`, `Indice-formularios`, `Indice-plataforma`, `Indice-manda`, `Indice` |

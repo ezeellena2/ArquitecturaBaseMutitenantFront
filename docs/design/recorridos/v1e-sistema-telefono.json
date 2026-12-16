@@ -1,0 +1,440 @@
+{
+  "id": "v1e-sistema-telefono",
+  "titulo": "V1E · Sistema de diseño · Celular",
+  "orden": 711,
+  "resumen": "Doce capítulos y veinticuatro referencias a las trece parejas aprobadas de Módulos y suscripciones.",
+  "pasos": [
+    {
+      "tablero": "M-V1E-Sistema",
+      "tweaks": {
+        "estado": "Marca y marco"
+      },
+      "actor": "Diseño · Revisión visual",
+      "resultado": "Comprobá logo, foco, selección y contraste en las cuatro marcas.",
+      "titulo": "Marca y marco · Identidad sin perder el contexto",
+      "texto": "El tema cambia la apariencia. El acceso, los permisos y el contenido se mantienen.",
+      "avanzar": "Mostrá el contexto en la cabecera aun con el lateral cerrado.",
+      "ruta": "Estudio de diseño · V1E"
+    },
+    {
+      "tablero": "M-MS-Modulos",
+      "tweaks": {
+        "estado": "Apagado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "En el menú de Formularios aparecen Suscribirme, Probar gratis 14 días y Pedir.",
+      "titulo": "MS 01 · Módulos · Apagado",
+      "texto": "Compará estado, precio mensual y próximo precio de Formularios en Grupo Delta.",
+      "avanzar": "Abrí el menú ⋮ y revisá las tres opciones.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "M-MS-Catalogo",
+      "tweaks": {
+        "estado": "Catálogo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "Formularios permite prueba y suscripción. El pedido está cerrado para nuevas solicitudes.",
+      "titulo": "MS 20 · Catálogo · Catálogo",
+      "texto": "Compará las tres ofertas y la cantidad de contratos activos.",
+      "avanzar": "Abrí el menú de Formularios y elegí Cambiar oferta.",
+      "ruta": "/plataforma/modulos"
+    },
+    {
+      "tablero": "M-V1E-Sistema",
+      "tweaks": {
+        "estado": "Acciones y ayuda"
+      },
+      "actor": "Diseño · Revisión visual",
+      "resultado": "Abrí la ayuda con teclado y con toque. Cerrala sin perder el foco ni tapar la advertencia.",
+      "titulo": "Acciones y ayuda · Una acción principal por decisión",
+      "texto": "El verbo indica el resultado. Separá una acción destructiva y explicá cuándo va a tener efecto.",
+      "avanzar": "En MS, 38 px visibles dentro de 44 px táctiles. Dejá crecer el texto sin cortar.",
+      "ruta": "Estudio de diseño · V1E"
+    },
+    {
+      "tablero": "M-MS-Confirmar",
+      "tweaks": {
+        "estado": "Probar gratis"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Son 14 días sin tarjeta ni cargo automático, del 16/12/2026 al 30/12/2026.",
+      "titulo": "MS 12 · Prueba y baja · Probar gratis",
+      "texto": "Revisá el calendario y las condiciones de la prueba de Formularios.",
+      "avanzar": "En Probar, elegí Probar gratis y comprobá el vencimiento.",
+      "ruta": "/org/modulos · Confirmar"
+    },
+    {
+      "tablero": "M-MS-Configuracion",
+      "tweaks": {
+        "estado": "Sin cambios"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "La ayuda desplaza la fila siguiente. El cambio exige motivo y mantiene las fechas ya otorgadas.",
+      "titulo": "MS 36 · Configuración de cobros · Sin cambios",
+      "texto": "Revisá los cinco plazos y sus límites.",
+      "avanzar": "Desplegá la ayuda de cada fila y consultá Guardar cambios. Pasá de 14 a 21 días en la muestra.",
+      "ruta": "Plataforma · Configuración · Cobros"
+    },
+    {
+      "tablero": "M-V1E-Sistema",
+      "tweaks": {
+        "estado": "Listas y filtros"
+      },
+      "actor": "Diseño · Revisión visual",
+      "resultado": "Seleccioná Activa y volvé del contrato de Grupo Delta. Probá una combinación sin resultados.",
+      "titulo": "Listas y filtros · Comparar sin perder la fila",
+      "texto": "Identificá el objeto, la diferencia que importa y la acción disponible. Conservá la búsqueda al volver.",
+      "avanzar": "Priorizá identidad, estado y dato decisivo. El menú abre una hoja con el nombre del registro.",
+      "ruta": "Estudio de diseño · V1E"
+    },
+    {
+      "tablero": "M-MS-Suscripciones",
+      "tweaks": {
+        "estado": "Suscripciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "Se marca el cobro repetido y se conserva el filtro. No hay devolución automática.",
+      "titulo": "MS 29 · Suscripciones · Suscripciones",
+      "texto": "Filtrá por Activa y abrí Grupo Delta · Formularios.",
+      "avanzar": "Compará período e identificadores de Mercado Pago. Volvé al listado.",
+      "ruta": "/plataforma/modulos/suscripciones"
+    },
+    {
+      "tablero": "M-MS-Catalogo",
+      "tweaks": {
+        "estado": "Catálogo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "Formularios permite prueba y suscripción. El pedido está cerrado para nuevas solicitudes.",
+      "titulo": "MS 20 · Catálogo · Catálogo",
+      "texto": "Compará las tres ofertas y la cantidad de contratos activos.",
+      "avanzar": "Abrí el menú de Formularios y elegí Cambiar oferta.",
+      "ruta": "/plataforma/modulos"
+    },
+    {
+      "tablero": "M-V1E-Sistema",
+      "tweaks": {
+        "estado": "Fichas y valores"
+      },
+      "actor": "Diseño · Revisión visual",
+      "resultado": "Compará un plan de 500 con la excepción de 800 vencida y el máximo de 2.000.",
+      "titulo": "Fichas y valores · Qué rige y hasta cuándo",
+      "texto": "Separá el valor vigente, su origen y el próximo cambio. Un par de datos comparables merece la misma unidad.",
+      "avanzar": "Apilá por significado. Mantené importe, unidad y fecha juntos incluso al ampliar.",
+      "ruta": "Estudio de diseño · V1E"
+    },
+    {
+      "tablero": "M-MS-Organizacion",
+      "tweaks": {
+        "estado": "Excepción vencida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "Desde el 16/12/2026 vuelven a regir 500 respuestas diarias. El máximo es 2.000.",
+      "titulo": "MS 35 · Módulos y topes · Excepción vencida",
+      "texto": "Revisá la excepción de 800 respuestas por día.",
+      "avanzar": "Compará vencimiento, plan y máximo.",
+      "ruta": "Plataforma · Organización · Módulos"
+    },
+    {
+      "tablero": "M-MS-Ficha",
+      "tweaks": {
+        "estado": "Ficha"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "El precio pasa de $ 25.000 a $ 28.000 en el catálogo el 01/01/2027.",
+      "titulo": "MS 22 · Ficha del módulo · Ficha",
+      "texto": "Revisá la oferta y el historial de Formularios.",
+      "avanzar": "Desplegá el motivo y abrí el precio por regir.",
+      "ruta": "/plataforma/modulos · Ficha"
+    },
+    {
+      "tablero": "M-V1E-Sistema",
+      "tweaks": {
+        "estado": "Edición y validación"
+      },
+      "actor": "Diseño · Revisión visual",
+      "resultado": "Probá 40 MB frente a un máximo de 25 MB. Revisá conflicto, salida y regreso.",
+      "titulo": "Edición y validación · Corregir sin empezar de nuevo",
+      "texto": "Un campo por dato. Conservá el borrador ante un error o una versión más nueva y señalá qué falta corregir.",
+      "avanzar": "El teclado no debe ocultar el campo enfocado. Dejá el aviso antes de las acciones.",
+      "ruta": "Estudio de diseño · V1E"
+    },
+    {
+      "tablero": "M-MS-Precio",
+      "tweaks": {
+        "estado": "Nuevo precio"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "La ayuda no tapa la advertencia sobre las cinco organizaciones ni el carácter definitivo del precio.",
+      "titulo": "MS 24 · Nuevo precio · Nuevo precio",
+      "texto": "Revisá importe, fecha, topes y motivo.",
+      "avanzar": "Cerrá y abrí Requisitos. Comprobá la posición del aviso.",
+      "ruta": "/plataforma/modulos · Precios"
+    },
+    {
+      "tablero": "M-MS-Configuracion",
+      "tweaks": {
+        "estado": "Sin cambios"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "La ayuda desplaza la fila siguiente. El cambio exige motivo y mantiene las fechas ya otorgadas.",
+      "titulo": "MS 36 · Configuración de cobros · Sin cambios",
+      "texto": "Revisá los cinco plazos y sus límites.",
+      "avanzar": "Desplegá la ayuda de cada fila y consultá Guardar cambios. Pasá de 14 a 21 días en la muestra.",
+      "ruta": "Plataforma · Configuración · Cobros"
+    },
+    {
+      "tablero": "M-V1E-Sistema",
+      "tweaks": {
+        "estado": "Consentimiento"
+      },
+      "actor": "Diseño · Revisión visual",
+      "resultado": "Probá cotización vencida, doble toque y regreso pendiente. No repetir el cobro.",
+      "titulo": "Consentimiento · Revisar antes de confirmar",
+      "texto": "Mostrá alcance, importe, primer cargo, renovación y consecuencias. Un cambio de condiciones reinicia la aceptación.",
+      "avanzar": "Una columna en orden de lectura. Conservá la casilla sin marcar y el texto íntegro.",
+      "ruta": "Estudio de diseño · V1E"
+    },
+    {
+      "tablero": "M-MS-Suscribir",
+      "tweaks": {
+        "estado": "Cotización vencida"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La aceptación anterior ya no vale. Hay que volver a Módulos, revisar la cotización vigente y aceptar de nuevo.",
+      "titulo": "MS 08 · Suscribirme · Cotización vencida",
+      "texto": "Revisá el cambio de $ 25.000 a $ 28.000 en una cotización vencida.",
+      "avanzar": "Volvé a Módulos y avanzá al pedido.",
+      "ruta": "/org/modulos · Suscribirme"
+    },
+    {
+      "tablero": "M-MS-Confirmar",
+      "tweaks": {
+        "estado": "Baja durante la prueba"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Se cancela el próximo cobro. La prueba sigue hasta el 26/12/2026. La baja es irreversible.",
+      "titulo": "MS 14 · Prueba y baja · Baja durante la prueba",
+      "texto": "Revisá la baja de una suscripción durante la prueba.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/org/modulos · Confirmar"
+    },
+    {
+      "tablero": "M-V1E-Sistema",
+      "tweaks": {
+        "estado": "Seguimiento"
+      },
+      "actor": "Diseño · Revisión visual",
+      "resultado": "Cambiá de solicitante. El archivo ajeno no se descarga y la eliminación en curso no se revierte.",
+      "titulo": "Seguimiento · Progreso, titular y vencimiento",
+      "texto": "Diferenciá espera, fallo recuperable, resultado incierto y acción disponible. El aviso de entrega no otorga permisos.",
+      "avanzar": "Usá pasos breves. Dejá la fecha límite visible antes de la acción.",
+      "ruta": "Estudio de diseño · V1E"
+    },
+    {
+      "tablero": "M-MS-Exportar",
+      "tweaks": {
+        "estado": "Archivo de otro administrador"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Sin descarga del ZIP ajeno. Se reemplaza cuando esté listo el nuevo.",
+      "titulo": "MS 17 · Exportar datos · Archivo de otro administrador",
+      "texto": "Abrí la exportación que pidió otra persona.",
+      "avanzar": "Elegí Generar mi archivo y revisá el reemplazo.",
+      "ruta": "/org/modulos · Exportar"
+    },
+    {
+      "tablero": "M-MS-Suscripciones",
+      "tweaks": {
+        "estado": "Contracargo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "El cargo requiere revisión. La cortesía conserva el acceso hasta el 31/01/2027.",
+      "titulo": "MS 30 · Suscripciones · Contracargo",
+      "texto": "Revisá el contracargo de diciembre.",
+      "avanzar": "Compará el cargo con la vigencia de la cortesía.",
+      "ruta": "/plataforma/modulos/suscripciones"
+    },
+    {
+      "tablero": "M-V1E-Sistema",
+      "tweaks": {
+        "estado": "Conexiones"
+      },
+      "actor": "Diseño · Revisión visual",
+      "resultado": "Probá Real bloqueado, retiro con pendientes, motivo y verificación sin claves reales.",
+      "titulo": "Conexiones · Identificar sin revelar",
+      "texto": "Aislá la configuración sensible. Separá consulta, reemplazo y retiro. Explicá el bloqueo antes de confirmar.",
+      "avanzar": "En Configuración, separá Plazos y Mercado Pago. Conservá el acceso a cada acción.",
+      "ruta": "Estudio de diseño · V1E"
+    },
+    {
+      "tablero": "M-MS-Configuracion",
+      "tweaks": {
+        "estado": "Rotación con pendientes"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "Con cobros pendientes hay que conservar la conexión. Las credenciales no se revelan.",
+      "titulo": "MS 37 · Configuración de cobros · Rotación con pendientes",
+      "texto": "Revisá el retiro de la conexión de Mercado Pago.",
+      "avanzar": "Volvé a la conexión y revisá el sufijo del token.",
+      "ruta": "Plataforma · Configuración · Cobros"
+    },
+    {
+      "tablero": "M-MS-Organizacion",
+      "tweaks": {
+        "estado": "Módulos y topes"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "Rigen US$ 80 hasta el 31/12/2026 frente a US$ 50 de plan y US$ 200 de máximo.",
+      "titulo": "MS 33 · Módulos y topes · Módulos y topes",
+      "texto": "Compará los orígenes de Formularios.",
+      "avanzar": "Abrí Topes, Presupuesto del mes y Editar tope. Cancelá y volvé a Orígenes.",
+      "ruta": "Plataforma · Organización · Módulos"
+    },
+    {
+      "tablero": "M-V1E-Sistema",
+      "tweaks": {
+        "estado": "Comunicaciones"
+      },
+      "actor": "Diseño · Revisión visual",
+      "resultado": "Recorré 39–56. Baja y exportación solo por correo. La exportación avisa al solicitante.",
+      "titulo": "Comunicaciones · Un hecho, distintos canales",
+      "texto": "Separá la vista que recibe la persona del contexto de revisión. El canal exige destino autorizado y política vigente.",
+      "avanzar": "Respetá la lectura natural del correo y la conversación. Conservá la acción sin desborde.",
+      "ruta": "Estudio de diseño · V1E"
+    },
+    {
+      "tablero": "M-MS-Mensajes",
+      "tweaks": {
+        "estado": "Precio nuevo · WhatsApp"
+      },
+      "actor": "Lucía Fernández · destinataria",
+      "resultado": "Se conserva la fecha de vigencia. El nombre de la plantilla queda fuera de la conversación.",
+      "titulo": "MS 54 · Avisos de módulos · Precio nuevo · WhatsApp",
+      "texto": "Precio nuevo · WhatsApp.",
+      "avanzar": "Compará con el paso 39 y revisá la ficha técnica.",
+      "ruta": "Avisos operativos · Vista previa"
+    },
+    {
+      "tablero": "M-MS-Exportar",
+      "tweaks": {
+        "estado": "Lista para descargar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Solo Lucía, con permiso vigente, puede descargar este archivo hasta el 16/03/2027.",
+      "titulo": "MS 16 · Exportar datos · Lista para descargar",
+      "texto": "Revisá el ZIP de Formularios, el tamaño, los dos hitos y el vencimiento.",
+      "avanzar": "Probá Descargar o Exportar de nuevo y volvé sin reemplazarlo.",
+      "ruta": "/org/modulos · Exportar"
+    },
+    {
+      "tablero": "M-V1E-Sistema",
+      "tweaks": {
+        "estado": "Acceso y decisión"
+      },
+      "actor": "Diseño · Revisión visual",
+      "resultado": "Revisá permiso retirado y resolución simultánea. El Asistente no autoriza cobros.",
+      "titulo": "Acceso y decisión · Quién propone y quién decide",
+      "texto": "Mostrá el acceso activo. Separá la sugerencia, la confirmación humana y el resultado persistido.",
+      "avanzar": "La hoja conserva organización, módulo y consecuencia al aprobar o rechazar.",
+      "ruta": "Estudio de diseño · V1E"
+    },
+    {
+      "tablero": "M-MS-Pedir",
+      "tweaks": {
+        "estado": "Propuesta del asistente"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "La persona confirma el pedido sin cargo para Grupo Delta. Plataforma resuelve y avisa por correo.",
+      "titulo": "MS 09 · Pedir un módulo · Propuesta del asistente",
+      "texto": "Revisá la propuesta del asistente y el módulo seleccionado.",
+      "avanzar": "En Probar, elegí Pedir y recorré la cancelación del pedido pendiente.",
+      "ruta": "/org/modulos · Pedir"
+    },
+    {
+      "tablero": "M-MS-Pedidos",
+      "tweaks": {
+        "estado": "Rechazo con motivo público"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "Solo se comunica el motivo público. La maqueta no envía mensajes.",
+      "titulo": "MS 27 · Pedidos · Rechazo con motivo público",
+      "texto": "Revisá el rechazo del pedido de Formularios.",
+      "avanzar": "Leé el texto para la organización antes de confirmar.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "M-V1E-Sistema",
+      "tweaks": {
+        "estado": "Estados y errores"
+      },
+      "actor": "Diseño · Revisión visual",
+      "resultado": "Alterná carga, vacío, error, cuota y permiso. Un resultado incierto exige consulta antes del reintento.",
+      "titulo": "Estados y errores · Explicar qué se puede hacer",
+      "texto": "Diferenciá falta de datos, búsqueda sin coincidencias, falta de acceso y error temporal. Una sola acción útil por estado.",
+      "avanzar": "Usá texto más icono y foco visible. Evitá tapar el reintento con el teclado o el pie.",
+      "ruta": "Estudio de diseño · V1E"
+    },
+    {
+      "tablero": "M-MS-Pedidos",
+      "tweaks": {
+        "estado": "Pedido resuelto en otra sesión"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "La operación concurrente prevalece. No se aplica una segunda decisión.",
+      "titulo": "MS 28 · Pedidos · Pedido resuelto en otra sesión",
+      "texto": "Revisá el aviso de resolución en otra sesión.",
+      "avanzar": "Volvé a la bandeja sin repetir la acción.",
+      "ruta": "/plataforma/modulos/pedidos"
+    },
+    {
+      "tablero": "M-MS-Precio",
+      "tweaks": {
+        "estado": "Preaviso insuficiente"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "resultado": "El aumento se difiere. La cuota del 05/01/2027 mantiene el importe anterior.",
+      "titulo": "MS 25 · Nuevo precio · Preaviso insuficiente",
+      "texto": "Compará la fecha del aviso con la cuota individual.",
+      "avanzar": "Revisá el preaviso insuficiente.",
+      "ruta": "/plataforma/modulos · Precios"
+    },
+    {
+      "tablero": "M-V1E-Sistema",
+      "tweaks": {
+        "estado": "Control de salida"
+      },
+      "actor": "Diseño · Revisión visual",
+      "resultado": "Dejá pendientes explícitos. El montaje del lienzo no demuestra que la aplicación funcione.",
+      "titulo": "Control de salida · Revisar la misma tarea en cuatro marcas",
+      "texto": "El pase de diseño se registra por pareja y estado. Solo la decisión de producto promueve una propuesta.",
+      "avanzar": "Revisá a 390 y 320 reales, con texto largo, zoom y teclado. Completá la tableta a 768.",
+      "ruta": "Estudio de diseño · V1E"
+    },
+    {
+      "tablero": "M-MS-Modulos",
+      "tweaks": {
+        "estado": "Oferta retirada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "El contrato sigue vigente y admite cambio de tarjeta o baja. No hay alta nueva.",
+      "titulo": "MS 02 · Módulos · Oferta retirada",
+      "texto": "Revisá la oferta retirada de Formularios.",
+      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "ruta": "/org/modulos"
+    },
+    {
+      "tablero": "M-MS-Mensajes",
+      "tweaks": {
+        "estado": "Exportación lista"
+      },
+      "actor": "Lucía Fernández · destinataria",
+      "resultado": "Solo correo al solicitante. El enlace abre Módulos sin descargar ni conceder permiso.",
+      "titulo": "MS 56 · Avisos de módulos · Exportación lista",
+      "texto": "Revisá el archivo de Lucía.",
+      "avanzar": "Consultá el destino de Ir a Módulos.",
+      "ruta": "Avisos operativos · Vista previa"
+    }
+  ]
+}

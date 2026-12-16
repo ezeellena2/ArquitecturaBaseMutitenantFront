@@ -2,6 +2,14 @@
 
 Herramienta local del front para consultar el lienzo, diseñar variantes y preparar fuentes nuevas. Usa las dependencias del front. Desde la raíz de este repositorio ejecutá `npm run estudio` y abrí [el Estudio](http://127.0.0.1:4179/). Para otro puerto usá `npm run estudio -- 4180`. Si falta el navegador de pruebas para PNG, instalalo con `npx --yes playwright install chromium`. Cerrá el servidor con Ctrl+C. No hace falta levantar la aplicación, Aspire o una cuenta de Claude.
 
+## Sistema de diseño V1E
+
+Desde el front ejecutá `node scripts/estudio-diseno/servidor.mjs 4201` si el puerto está libre. Abrí [escritorio](http://127.0.0.1:4201/?tablero=V1E-Sistema&marca=generico) o [celular](http://127.0.0.1:4201/?tablero=M-V1E-Sistema&marca=generico). Si elegís otro puerto, ajustá el enlace. Usá el selector de marca o cambiá `generico` por `nexobyte`, `tower-travel` o `del-sud`.
+
+En **Estados** elegí capítulo y en **Probar** navegá la biblioteca. Para comparar dos casos por capítulo abrí **Recorridos** y elegí V1E para tu dispositivo. Cada recorrido contiene 12 capítulos y 24 estados aplicados. En MS los pasos 36–38 recorren Configuración y 39–56 los avisos. La [guía](../../docs/design/estudio/V1E-Sistema/guia.md) explica qué reutilizar.
+
+Al modificar las referencias corré `node --test scripts/estudio-diseno/sistema-visual.test.mjs scripts/estudio-diseno/catalogo.test.mjs` y montá ambos ids con `inventario.mjs`. Completá la [revisión visual](../../docs/design/estudio/V1E-Sistema/pruebas.md).
+
 ## Recorrido corto
 
 1. Abrí [la bandeja N1](http://127.0.0.1:4179/?tablero=NT-Bandeja&marca=generico). Con **Probar** buscá S-082 y probá el menú de una fila. Esc vuelve al lienzo. La muestra no envía ni persiste avisos.

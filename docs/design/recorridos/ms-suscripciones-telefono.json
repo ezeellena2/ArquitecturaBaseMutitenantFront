@@ -430,10 +430,10 @@
         "estado": "Sin cambios"
       },
       "actor": "Martín Sosa · Plataforma",
-      "resultado": "Consultá la ayuda de la prueba y el motivo de Guardar cambios sin tapar otros plazos.",
+      "resultado": "La ayuda desplaza la fila siguiente. El cambio exige motivo y mantiene las fechas ya otorgadas.",
       "titulo": "Configuración de cobros · Sin cambios",
-      "texto": "Abrí Configuración de cobros con el perfil indicado.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Revisá los cinco plazos y sus límites.",
+      "avanzar": "Desplegá la ayuda de cada fila y consultá Guardar cambios. Pasá de 14 a 21 días en la muestra.",
       "ruta": "Plataforma · Configuración · Cobros"
     },
     {
@@ -442,10 +442,10 @@
         "estado": "Rotación con pendientes"
       },
       "actor": "Martín Sosa · Plataforma",
-      "resultado": "Esperá a que se confirmen antes de quitar la conexión.",
+      "resultado": "Con cobros pendientes hay que conservar la conexión. Las credenciales no se revelan.",
       "titulo": "Configuración de cobros · Rotación con pendientes",
-      "texto": "Revisá «Hay cobros por confirmar» y comprobá qué queda disponible.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Revisá el retiro de la conexión de Mercado Pago.",
+      "avanzar": "Volvé a la conexión y revisá el sufijo del token.",
       "ruta": "Plataforma · Configuración · Cobros"
     },
     {
@@ -454,10 +454,10 @@
         "estado": "Facturación pendiente"
       },
       "actor": "Martín Sosa · Plataforma",
-      "resultado": "Para habilitar cobros reales, Plataforma debe poder emitir una factura por cada cobro.",
+      "resultado": "Sigue en Prueba hasta que Plataforma pueda facturar a las organizaciones.",
       "titulo": "Configuración de cobros · Facturación pendiente",
-      "texto": "Revisá «Modo real todavía no disponible» y comprobá qué queda disponible.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Revisá por qué está bloqueado el modo Real.",
+      "avanzar": "Cerrá el aviso y comprobá el ambiente seleccionado.",
       "ruta": "Plataforma · Configuración · Cobros"
     },
     {
@@ -466,10 +466,10 @@
         "estado": "Precio nuevo"
       },
       "actor": "Lucía Fernández · destinataria",
-      "resultado": "Compará fecha e importe del comunicado.",
+      "resultado": "El cambio del 01/01 no asegura su aplicación a la cuota sin confirmación a tiempo.",
       "titulo": "Avisos de módulos · Precio nuevo",
-      "texto": "Abrí Avisos de módulos con el perfil indicado.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Compará $ 25.000 y $ 28.000 por mes.",
+      "avanzar": "Revisá la fecha publicada y la cuota de Grupo Delta. Alterná el canal.",
       "ruta": "Avisos operativos · Vista previa"
     },
     {
@@ -478,10 +478,10 @@
         "estado": "Precio diferido"
       },
       "actor": "Lucía Fernández · destinataria",
-      "resultado": "Te vamos a avisar con 30 días de anticipación cuándo empieza a regir el nuevo importe.",
+      "resultado": "La cuota del 05/01 mantiene $ 25.000 por preaviso insuficiente.",
       "titulo": "Avisos de módulos · Precio diferido",
-      "texto": "Revisá «Tu próxima cuota mantiene el precio» y comprobá qué queda disponible.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Revisá el aviso de precio diferido.",
+      "avanzar": "Compará el pago de enero con el nuevo precio.",
       "ruta": "Avisos operativos · Vista previa"
     },
     {
@@ -490,10 +490,10 @@
         "estado": "Vigencia por cortesía"
       },
       "actor": "Lucía Fernández · destinataria",
-      "resultado": "La cortesía sigue activa. Tus datos se conservan.",
+      "resultado": "El acceso sigue hasta el 31/01/2027. Se conservan los datos.",
       "titulo": "Avisos de módulos · Vigencia por cortesía",
-      "texto": "Revisá «Seguís teniendo acceso a Formularios» y comprobá qué queda disponible.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Revisá la suspensión con una cortesía vigente.",
+      "avanzar": "Verificá la fecha de uso.",
       "ruta": "Avisos operativos · Vista previa"
     },
     {
@@ -502,10 +502,10 @@
         "estado": "Pedido de un módulo: aprobado"
       },
       "actor": "Lucía Fernández · destinataria",
-      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "resultado": "La aprobación habilita hasta el 31/12/2026 sin iniciar un cobro.",
       "titulo": "Avisos de módulos · Pedido de un módulo: aprobado",
-      "texto": "Verificá la plantilla sin enviar mensajes.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Pedido aprobado · Vista de correo.",
+      "avanzar": "Compará la organización, la acción y el plazo con el otro canal.",
       "ruta": "Avisos operativos · Vista previa"
     },
     {
@@ -514,10 +514,10 @@
         "estado": "Pedido de un módulo: aprobado · WhatsApp"
       },
       "actor": "Lucía Fernández · destinataria",
-      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "resultado": "La aprobación habilita hasta el 31/12/2026 sin iniciar un cobro.",
       "titulo": "Avisos de módulos · Pedido de un módulo: aprobado · WhatsApp",
-      "texto": "Verificá la plantilla sin enviar mensajes.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Pedido aprobado · Vista de WhatsApp.",
+      "avanzar": "Compará la organización, la acción y el plazo con el otro canal.",
       "ruta": "Avisos operativos · Vista previa"
     },
     {
@@ -526,10 +526,10 @@
         "estado": "Pedido de un módulo: rechazado"
       },
       "actor": "Lucía Fernández · destinataria",
-      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "resultado": "La organización recibe el motivo comunicable y ninguna nota interna.",
       "titulo": "Avisos de módulos · Pedido de un módulo: rechazado",
-      "texto": "Verificá la plantilla sin enviar mensajes.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Pedido rechazado · Vista de correo.",
+      "avanzar": "Compará la organización, la acción y el plazo con el otro canal.",
       "ruta": "Avisos operativos · Vista previa"
     },
     {
@@ -538,10 +538,10 @@
         "estado": "Pedido de un módulo: rechazado · WhatsApp"
       },
       "actor": "Lucía Fernández · destinataria",
-      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "resultado": "La organización recibe el motivo comunicable y ninguna nota interna.",
       "titulo": "Avisos de módulos · Pedido de un módulo: rechazado · WhatsApp",
-      "texto": "Verificá la plantilla sin enviar mensajes.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Pedido rechazado · Vista de WhatsApp.",
+      "avanzar": "Compará la organización, la acción y el plazo con el otro canal.",
       "ruta": "Avisos operativos · Vista previa"
     },
     {
@@ -550,10 +550,10 @@
         "estado": "La prueba terminó"
       },
       "actor": "Lucía Fernández · destinataria",
-      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "resultado": "Terminó el 07/12/2026. La guarda llega al 07/03/2027.",
       "titulo": "Avisos de módulos · La prueba terminó",
-      "texto": "Verificá la plantilla sin enviar mensajes.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Fin de prueba · Vista de correo.",
+      "avanzar": "Compará la organización, la acción y el plazo con el otro canal.",
       "ruta": "Avisos operativos · Vista previa"
     },
     {
@@ -562,10 +562,10 @@
         "estado": "La prueba terminó · WhatsApp"
       },
       "actor": "Lucía Fernández · destinataria",
-      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "resultado": "Terminó el 07/12/2026. La guarda llega al 07/03/2027.",
       "titulo": "Avisos de módulos · La prueba terminó · WhatsApp",
-      "texto": "Verificá la plantilla sin enviar mensajes.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Fin de prueba · Vista de WhatsApp.",
+      "avanzar": "Compará la organización, la acción y el plazo con el otro canal.",
       "ruta": "Avisos operativos · Vista previa"
     },
     {
@@ -574,10 +574,10 @@
         "estado": "Cobro rechazado"
       },
       "actor": "Lucía Fernández · destinataria",
-      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "resultado": "Hay que actualizar la tarjeta antes del 26/12/2026.",
       "titulo": "Avisos de módulos · Cobro rechazado",
-      "texto": "Verificá la plantilla sin enviar mensajes.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Cobro rechazado · Vista de correo.",
+      "avanzar": "Compará la organización, la acción y el plazo con el otro canal.",
       "ruta": "Avisos operativos · Vista previa"
     },
     {
@@ -586,10 +586,10 @@
         "estado": "Cobro rechazado · WhatsApp"
       },
       "actor": "Lucía Fernández · destinataria",
-      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "resultado": "Hay que actualizar la tarjeta antes del 26/12/2026.",
       "titulo": "Avisos de módulos · Cobro rechazado · WhatsApp",
-      "texto": "Verificá la plantilla sin enviar mensajes.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Cobro rechazado · Vista de WhatsApp.",
+      "avanzar": "Compará la organización, la acción y el plazo con el otro canal.",
       "ruta": "Avisos operativos · Vista previa"
     },
     {
@@ -598,10 +598,10 @@
         "estado": "Módulo suspendido"
       },
       "actor": "Lucía Fernández · destinataria",
-      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "resultado": "En este caso no hay otra habilitación. La guarda termina el 16/03/2027.",
       "titulo": "Avisos de módulos · Módulo suspendido",
-      "texto": "Verificá la plantilla sin enviar mensajes.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Módulo suspendido · Vista de correo.",
+      "avanzar": "Compará la organización, la acción y el plazo con el otro canal.",
       "ruta": "Avisos operativos · Vista previa"
     },
     {
@@ -610,10 +610,10 @@
         "estado": "Módulo suspendido · WhatsApp"
       },
       "actor": "Lucía Fernández · destinataria",
-      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "resultado": "En este caso no hay otra habilitación. La guarda termina el 16/03/2027.",
       "titulo": "Avisos de módulos · Módulo suspendido · WhatsApp",
-      "texto": "Verificá la plantilla sin enviar mensajes.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Módulo suspendido · Vista de WhatsApp.",
+      "avanzar": "Compará la organización, la acción y el plazo con el otro canal.",
       "ruta": "Avisos operativos · Vista previa"
     },
     {
@@ -622,10 +622,10 @@
         "estado": "Datos por borrar"
       },
       "actor": "Lucía Fernández · destinataria",
-      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "resultado": "Quedan siete días para pedir la exportación antes del 16/03/2027.",
       "titulo": "Avisos de módulos · Datos por borrar",
-      "texto": "Verificá la plantilla sin enviar mensajes.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Aviso de borrado · Vista de correo.",
+      "avanzar": "Compará la organización, la acción y el plazo con el otro canal.",
       "ruta": "Avisos operativos · Vista previa"
     },
     {
@@ -634,10 +634,10 @@
         "estado": "Datos por borrar · WhatsApp"
       },
       "actor": "Lucía Fernández · destinataria",
-      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "resultado": "Quedan siete días para pedir la exportación antes del 16/03/2027.",
       "titulo": "Avisos de módulos · Datos por borrar · WhatsApp",
-      "texto": "Verificá la plantilla sin enviar mensajes.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Aviso de borrado · Vista de WhatsApp.",
+      "avanzar": "Compará la organización, la acción y el plazo con el otro canal.",
       "ruta": "Avisos operativos · Vista previa"
     },
     {
@@ -646,10 +646,10 @@
         "estado": "Precio nuevo · WhatsApp"
       },
       "actor": "Lucía Fernández · destinataria",
-      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "resultado": "Se conserva la fecha de vigencia. El nombre de la plantilla queda fuera de la conversación.",
       "titulo": "Avisos de módulos · Precio nuevo · WhatsApp",
-      "texto": "Verificá la plantilla sin enviar mensajes.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Precio nuevo · WhatsApp.",
+      "avanzar": "Compará con el paso 39 y revisá la ficha técnica.",
       "ruta": "Avisos operativos · Vista previa"
     },
     {
@@ -658,10 +658,10 @@
         "estado": "Baja de una suscripción"
       },
       "actor": "Lucía Fernández · destinataria",
-      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "resultado": "Acceso hasta el 05/01/2027 sin otro cargo. Solo correo.",
       "titulo": "Avisos de módulos · Baja de una suscripción",
-      "texto": "Verificá la plantilla sin enviar mensajes.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Revisá la baja de la suscripción.",
+      "avanzar": "Comprobá el período pagado y los canales disponibles.",
       "ruta": "Avisos operativos · Vista previa"
     },
     {
@@ -670,10 +670,10 @@
         "estado": "Exportación lista"
       },
       "actor": "Lucía Fernández · destinataria",
-      "resultado": "Comprobá destinatario, canal, fecha y motivo.",
+      "resultado": "Solo correo al solicitante. El enlace abre Módulos sin descargar ni conceder permiso.",
       "titulo": "Avisos de módulos · Exportación lista",
-      "texto": "Verificá la plantilla sin enviar mensajes.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Revisá el archivo de Lucía.",
+      "avanzar": "Consultá el destino de Ir a Módulos.",
       "ruta": "Avisos operativos · Vista previa"
     }
   ]

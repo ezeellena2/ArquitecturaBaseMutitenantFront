@@ -2,6 +2,12 @@
 
 La fuente de cada pantalla es el [lienzo vigente "Sistema visual · Multitenant"](../design/lienzo/README.md): mandan los ocho tableros «Criterio» y, para cada pantalla, su tablero validado, sobre cualquier descripción textual. Estos tokens van en `src/index.css` como variables CSS, y los componentes los usan siempre por nombre, nunca con el valor. Reemplaza los colores, la marca y el menú lateral de `../ArquitecturaBaseFront/docs/design/visual-baseline.md`. La densidad compacta, la banda de título, los listados y las migas siguen como dice la sección "UI y pantallas" de [`frontend.md`](frontend.md).
 
+## Comparar las cuatro marcas en el Estudio
+
+Con la [biblioteca V1E](../design/estudio/V1E-Sistema/guia.md) contrastá el mismo acceso y estado en `generico`, `nexobyte`, `tower-travel` y `del-sud`. Compará las reglas de `src/index.css` con el adaptador del Estudio. En Del Sud verificá especialmente cabecera azul, lateral claro, logo y selección. Original conserva la fuente histórica. La variante de marca deja intactos permisos, secuencia, mensajes, importes y estados.
+
+Usá `--marca` para la acción y los tokens de foco y estado para su función. Reservá `--portada` y `--detalle` para los usos definidos en ingreso. Al revisar una propuesta respetá por separado la identidad del sitio público, los documentos emitidos y las plantillas de comunicación. Una captura de marca del Estudio nunca redefine esos recursos.
+
 ## Colores
 
 La composición **Tinta** usa la paleta **Petróleo**. El lateral grafito identifica el espacio de trabajo. La barra superior y el segundo panel son blancos. Las opciones tienen líneas finas, incluso cuando el menú se contrae. Esta elección reemplaza la paleta Pradera y las medidas de la decisión 180. Se mantienen los textos completos (174), el activo con barra (173) y los tres chevrones (292).

@@ -1,0 +1,44 @@
+{
+  "v": 3,
+  "title": "V1E · Sistema de diseño",
+  "launch": {
+    "view": "canvas",
+    "page": "guia"
+  },
+  "pages": [
+    {
+      "id": "guia",
+      "name": "Biblioteca de patrones"
+    }
+  ],
+  "boards": {
+    "V1E-Sistema.dc.html": {
+      "h": 900,
+      "w": 1440,
+      "is_interactive": true,
+      "title": "Sistema de diseño · Escritorio",
+      "page": "guia",
+      "x": 0,
+      "y": 0
+    },
+    "M-V1E-Sistema.dc.html": {
+      "h": 844,
+      "w": 390,
+      "is_interactive": true,
+      "title": "Sistema de diseño · Celular",
+      "page": "guia",
+      "x": 1520,
+      "y": 0
+    }
+  },
+  "notes": {
+    "sistema": {
+      "page": "guia",
+      "x": 0,
+      "y": 930,
+      "w": 1890,
+      "h": 95,
+      "text": "Guía V1E · Elegí capítulo en Estados o Probar. Compará marcas sin cambiar de tarea. Las muestras sintetizan las 13 parejas MS. Para una decisión de producto manda el lienzo vigente. Fuentes históricas en Original."
+    }
+  }
+}
