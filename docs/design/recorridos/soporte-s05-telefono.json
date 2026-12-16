@@ -8,7 +8,8 @@
     {
       "tablero": "M-SO-Clasificacion",
       "tweaks": {
-        "estado": "Con IA"
+        "estado": "Con IA",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "Se identifica quién ordena el pedido cuando corresponde.",
@@ -21,7 +22,8 @@
     {
       "tablero": "M-SO-Clasificacion",
       "tweaks": {
-        "estado": "Sin IA"
+        "estado": "Sin IA",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "No se muestran clasificación interna, componentes, prioridad ni motivo.",

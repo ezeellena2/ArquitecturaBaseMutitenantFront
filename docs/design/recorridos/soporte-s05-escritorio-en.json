@@ -1,0 +1,37 @@
+{
+  "id": "soporte-s05-escritorio-en",
+  "titulo": "Support · S5 · Classification · Desktop",
+  "etapa": "S5",
+  "orden": 1330,
+  "resumen": "Design preview with sample data. Awaiting approval.",
+  "pasos": [
+    {
+      "tablero": "SO-Clasificacion",
+      "tweaks": {
+        "estado": "Con IA",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "The editor identifies the app’s AI when it sorts requests.",
+      "titulo": "Request classification · With AI",
+      "texto": "Review the information sent to the provider.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte/nuevo · Sorting",
+      "accion": "Review the information sent to the provider."
+    },
+    {
+      "tablero": "SO-Clasificacion",
+      "tweaks": {
+        "estado": "Sin IA",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "No internal priority, component or reason is shown.",
+      "titulo": "Request classification · Without AI",
+      "texto": "Compare the editor without AI.",
+      "avanzar": "End of this walkthrough.",
+      "ruta": "/soporte/nuevo · Sorting",
+      "accion": "Compare the editor without AI."
+    }
+  ]
+}

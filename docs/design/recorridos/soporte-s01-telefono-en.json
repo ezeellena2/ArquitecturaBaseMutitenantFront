@@ -1,0 +1,93 @@
+{
+  "id": "soporte-s01-telefono-en",
+  "titulo": "Support · S1 · Ask for help · Phone",
+  "etapa": "S1",
+  "orden": 1323,
+  "resumen": "Design preview with sample data. Awaiting approval.",
+  "pasos": [
+    {
+      "tablero": "M-SO-Pedidos",
+      "tweaks": {
+        "estado": "Míos",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Your search stays in place. Mine only includes requests you created or followed during your current membership.",
+      "titulo": "Support · Mine",
+      "texto": "Search for “balance”, open a request, then return.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte",
+      "accion": "Search for “balance”, open a request, then return."
+    },
+    {
+      "tablero": "M-SO-Pedidos",
+      "tweaks": {
+        "estado": "Reingreso",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "A new membership starts with an empty list. Reactivation preserves the existing period.",
+      "titulo": "Support · Rejoining",
+      "texto": "Compare a new membership with reactivation after a temporary suspension.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte",
+      "accion": "Compare a new membership with reactivation after a temporary suspension."
+    },
+    {
+      "tablero": "M-SO-Nuevo",
+      "tweaks": {
+        "estado": "Compartido",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "The audience changes before you send. A request may be accepted before it has a number.",
+      "titulo": "New request · Shared",
+      "texto": "Select Private and review what the provider receives.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte/nuevo",
+      "accion": "Select Private and review what the provider receives."
+    },
+    {
+      "tablero": "M-SO-Nuevo",
+      "tweaks": {
+        "estado": "Privado",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Only the current requester and people with full read access can view them within the organization.",
+      "titulo": "New request · Private",
+      "texto": "Check who can open the conversation and attachments.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte/nuevo",
+      "accion": "Check who can open the conversation and attachments."
+    },
+    {
+      "tablero": "M-SO-Inicio",
+      "tweaks": {
+        "estado": "Propuesta",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "The standard editor opens. Only you can send the request.",
+      "titulo": "Home · Draft",
+      "texto": "Open the assistant’s draft and review the title and privacy setting.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "Home · Assistant",
+      "accion": "Open the assistant’s draft and review the title and privacy setting."
+    },
+    {
+      "tablero": "M-SO-Inicio",
+      "tweaks": {
+        "estado": "Propuesta vencida",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "An old proposal can’t submit a request.",
+      "titulo": "Home · Expired proposal",
+      "texto": "Try to open an expired proposal.",
+      "avanzar": "End of this walkthrough.",
+      "ruta": "Home · Assistant",
+      "accion": "Try to open an expired proposal."
+    }
+  ]
+}

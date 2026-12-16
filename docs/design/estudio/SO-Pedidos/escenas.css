@@ -163,3 +163,30 @@ tbody tr{cursor:pointer}
   .work .content .feed{padding-bottom:5rem}
   .compose .grow textarea{max-height:8rem}
 }
+/* Foco de teclado y contraste sobre las superficies de cada marca. */
+.w-sb :focus-visible{outline-color:var(--lateral-acento)}
+:is(.primary,.dangerfill,.seg .on,.fab,.viewer .ib):focus-visible{outline:2px solid var(--superficie);outline-offset:-4px}
+:root[data-brand="del-sud"] :is(.ap-bar,.w-tb) :focus-visible{outline-color:var(--cabecera-acento)}
+:root[data-brand="del-sud"] .w-tb .avatar{background:var(--superficie);color:var(--marca)}
+:root[data-brand="del-sud"] :is(.ap-bar,.w-tb) .ib:hover{background:var(--cabecera-hover);color:var(--cabecera-texto)}
+.w-panel .w-ln{font-weight:500;justify-content:flex-start}
+.nav button.on{font-weight:650}
+.nav button.on svg{stroke-width:2.5}
+.danger,.error{color:var(--peligro-tx,var(--peligro))}
+.record.failure{left:auto;transform:none;width:min(24.3rem,94%);border-left:4px solid var(--peligro);gap:.6rem}
+.failure b svg{color:var(--peligro)}
+.failure b{align-items:flex-start}
+.thread .box{width:100%}
+@media(max-width:767px){
+ .record.failure{width:auto;left:.65rem;right:.65rem;bottom:5.2rem;background:var(--t1);color:var(--superficie);border:0}
+ .record.failure .btn{background:var(--superficie);color:var(--t1)}
+ .record.failure .primary{color:var(--superficie);background:var(--marca);border-color:var(--superficie)}
+ .failure b svg{color:var(--superficie)}
+ .record.failure .actions{display:grid;grid-template-columns:auto 1fr}
+ .fixed .btn,.compose .btn,.seg button,dialog .actions .btn{overflow-wrap:normal}
+ .ap-bar .grow,.panelhead .grow{overflow-wrap:break-word}
+ .compose .btn{min-width:44px}
+ .mobile .item small{line-height:1.55}
+ .content{scroll-padding-block:1rem}
+ .nav{padding-inline:.1rem}
+}

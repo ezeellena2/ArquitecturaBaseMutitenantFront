@@ -1,0 +1,121 @@
+{
+  "id": "soporte-s03-telefono-en",
+  "titulo": "Support · S3 · Video and retention · Phone",
+  "etapa": "S3",
+  "orden": 1327,
+  "resumen": "Design preview with sample data. Awaiting approval.",
+  "pasos": [
+    {
+      "tablero": "M-SO-Grabacion",
+      "tweaks": {
+        "estado": "Cámara o galería",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "A preview appears in the request editor.",
+      "titulo": "Attach a video · Camera or gallery",
+      "texto": "Choose the camera or gallery.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte/nuevo · Video",
+      "accion": "Choose the camera or gallery."
+    },
+    {
+      "tablero": "M-SO-Grabacion",
+      "tweaks": {
+        "estado": "Cambio de organización",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Canceling keeps your draft. Switching discards the video and draft.",
+      "titulo": "Attach a video · Switching organizations",
+      "texto": "Review the warning and cancel the switch.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte/nuevo · Video",
+      "accion": "Review the warning and cancel the switch."
+    },
+    {
+      "tablero": "M-SO-Video",
+      "tweaks": {
+        "estado": "Vista previa",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "You can keep or remove the single video.",
+      "titulo": "Request video · Preview",
+      "texto": "Preview the video and check the removal control.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte/nuevo · Files",
+      "accion": "Preview the video and check the removal control."
+    },
+    {
+      "tablero": "M-SO-Video",
+      "tweaks": {
+        "estado": "Permiso vencido",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Valid progress is retained. Losing access closes the preview.",
+      "titulo": "Request video · Expired permission",
+      "texto": "Renew permission for an interrupted upload.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte/nuevo · Files",
+      "accion": "Renew permission for an interrupted upload."
+    },
+    {
+      "tablero": "M-SO-Limites",
+      "tweaks": {
+        "estado": "Topes",
+        "idioma": "English"
+      },
+      "actor": "Martín Paz · Platform",
+      "resultado": "The settings apply to all organizations.",
+      "titulo": "Support settings · Limits",
+      "texto": "Review the limits for attachments and the confirmation period.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "Platform · Settings",
+      "accion": "Review the limits for attachments and the confirmation period."
+    },
+    {
+      "tablero": "M-SO-Limites",
+      "tweaks": {
+        "estado": "Conflicto",
+        "idioma": "English"
+      },
+      "actor": "Martín Paz · Platform",
+      "resultado": "Changes made in another session are visible before saving.",
+      "titulo": "Support settings · Conflict",
+      "texto": "Compare your changes with the latest saved values.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "Platform · Settings",
+      "accion": "Compare your changes with the latest saved values."
+    },
+    {
+      "tablero": "M-SO-Borrar",
+      "tweaks": {
+        "estado": "Confirmación",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "The local conversation and files would be removed. The Jira request would remain.",
+      "titulo": "Delete request · Confirmation",
+      "texto": "Review the deletion scope and cancel.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte/{id} · Closure",
+      "accion": "Review the deletion scope and cancel."
+    },
+    {
+      "tablero": "M-SO-Borrar",
+      "tweaks": {
+        "estado": "Envío pendiente",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "You can’t delete a request while delivery remains uncertain.",
+      "titulo": "Delete request · Pending delivery",
+      "texto": "Check the pending delivery warning.",
+      "avanzar": "End of this walkthrough.",
+      "ruta": "/soporte/{id} · Closure",
+      "accion": "Check the pending delivery warning."
+    }
+  ]
+}

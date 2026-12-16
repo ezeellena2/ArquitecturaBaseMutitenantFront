@@ -187,7 +187,7 @@
       "w": 390,
       "h": 844,
       "is_interactive": true,
-      "title": "Grabación de pantalla · Teléfono"
+      "title": "Adjuntar video · Teléfono"
     },
     "M-SO-Video.dc.html": {
       "page": "s3",
@@ -406,7 +406,7 @@
       "y": 10,
       "w": 1780,
       "color": "blue",
-      "text": "S1 · Pedir ayuda · Propuesta para revisar en cuatro marcas. Usuarios y M-Usuarios, FRM-Editor e Inicio · SO1–5 y SO30-B. Marco Tinta compacto y navegación móvil. Usá Estados para comparar y Probar para interactuar. Datos ficticios, sin envíos ni grabación real."
+      "text": "S1 · Pedir ayuda · Propuesta en español e inglés, lista para presentar en las cuatro marcas. Usuarios y M-Usuarios, FRM-Editor e Inicio · SO1–5 y SO30-B. Marco Tinta compacto y navegación móvil. Usá Estados para elegir idioma y comparar y Probar para interactuar. Datos ficticios, sin envíos ni grabación real."
     },
     "s2": {
       "page": "s2",
@@ -414,7 +414,7 @@
       "y": 10,
       "w": 1780,
       "color": "blue",
-      "text": "S2 · Seguir el pedido · Propuesta para revisar en cuatro marcas. Campana-25, NT-Bandeja y NT-Preferencias, SidePanel · SO6–8. Marco Tinta compacto y navegación móvil. Usá Estados para comparar y Probar para interactuar. Datos ficticios, sin envíos ni grabación real."
+      "text": "S2 · Seguir el pedido · Propuesta en español e inglés, lista para presentar en las cuatro marcas. Campana-25, NT-Bandeja y NT-Preferencias, SidePanel · SO6–8. Marco Tinta compacto y navegación móvil. Usá Estados para elegir idioma y comparar y Probar para interactuar. Datos ficticios, sin envíos ni grabación real."
     },
     "s3": {
       "page": "s3",
@@ -422,7 +422,7 @@
       "y": 10,
       "w": 1780,
       "color": "blue",
-      "text": "S3 · Video y conservación · Propuesta para revisar en cuatro marcas. FRM-Editor y configuración de Plataforma · SO30–35. Marco Tinta compacto y navegación móvil. Usá Estados para comparar y Probar para interactuar. Datos ficticios, sin envíos ni grabación real."
+      "text": "S3 · Video y conservación · Propuesta en español e inglés, lista para presentar en las cuatro marcas. FRM-Editor y configuración de Plataforma · SO30–35. Marco Tinta compacto y navegación móvil. Usá Estados para elegir idioma y comparar y Probar para interactuar. Datos ficticios, sin envíos ni grabación real."
     },
     "s4": {
       "page": "s4",
@@ -430,7 +430,7 @@
       "y": 10,
       "w": 1780,
       "color": "blue",
-      "text": "S4 · Sumarse · Propuesta para revisar en cuatro marcas. Usuarios y diálogos del sistema · SO40–43. Marco Tinta compacto y navegación móvil. Usá Estados para comparar y Probar para interactuar. Datos ficticios, sin envíos ni grabación real."
+      "text": "S4 · Sumarse · Propuesta en español e inglés, lista para presentar en las cuatro marcas. Usuarios y diálogos del sistema · SO40–43. Marco Tinta compacto y navegación móvil. Usá Estados para elegir idioma y comparar y Probar para interactuar. Datos ficticios, sin envíos ni grabación real."
     },
     "s5": {
       "page": "s5",
@@ -438,7 +438,7 @@
       "y": 10,
       "w": 1780,
       "color": "blue",
-      "text": "S5 · Clasificación · Propuesta para revisar en cuatro marcas. Detalle del alta y DetailGrid · SO50-A. Marco Tinta compacto y navegación móvil. Usá Estados para comparar y Probar para interactuar. Datos ficticios, sin envíos ni grabación real."
+      "text": "S5 · Clasificación · Propuesta en español e inglés, lista para presentar en las cuatro marcas. Detalle del alta y DetailGrid · SO50-A. Marco Tinta compacto y navegación móvil. Usá Estados para elegir idioma y comparar y Probar para interactuar. Datos ficticios, sin envíos ni grabación real."
     },
     "s6": {
       "page": "s6",
@@ -446,7 +446,7 @@
       "y": 10,
       "w": 1780,
       "color": "blue",
-      "text": "S6 · Resolver · Propuesta para revisar en cuatro marcas. Avisos, Formularios y conversación · SO60–64. Marco Tinta compacto y navegación móvil. Usá Estados para comparar y Probar para interactuar. Datos ficticios, sin envíos ni grabación real."
+      "text": "S6 · Resolver · Propuesta en español e inglés, lista para presentar en las cuatro marcas. Avisos, Formularios y conversación · SO60–64. Marco Tinta compacto y navegación móvil. Usá Estados para elegir idioma y comparar y Probar para interactuar. Datos ficticios, sin envíos ni grabación real."
     },
     "s7": {
       "page": "s7",
@@ -454,7 +454,7 @@
       "y": 10,
       "w": 1780,
       "color": "blue",
-      "text": "S7 · WhatsApp · Propuesta para revisar en cuatro marcas. WhatsApp, Asistente y Casos · SO70–72. Marco Tinta compacto y navegación móvil. Usá Estados para comparar y Probar para interactuar. Datos ficticios, sin envíos ni grabación real."
+      "text": "S7 · WhatsApp · Propuesta en español e inglés, lista para presentar en las cuatro marcas. WhatsApp, Asistente y Casos · SO70–72. Marco Tinta compacto y navegación móvil. Usá Estados para elegir idioma y comparar y Probar para interactuar. Datos ficticios, sin envíos ni grabación real."
     }
   },
   "controles": {
@@ -462,109 +462,181 @@
       "spec": "soporte.md · S1",
       "ruta": "/soporte",
       "control": "Se conservan la selección y los filtros. «Míos» reúne autoría y seguimiento del período actual.",
-      "limite": "Una nueva membresía empieza vacía. Compará con Reactivación y De todos."
+      "limite": "Una nueva membresía empieza vacía. Compará con Reactivación y De todos.",
+      "revisiones": {
+        "SO-Pedidos": "7e502107b04630efa1c81eb550612161573141f5edaa085cd7d1d81a46405e34",
+        "M-SO-Pedidos": "aac87b2242aa38193f2cdf4b4b3ad3676316b4d26d698c28f466ae17ded9bb2d"
+      }
     },
     "SO-Nuevo": {
       "spec": "soporte.md · S1",
       "ruta": "/soporte/nuevo",
       "control": "El aviso cambia con la audiencia. La aceptación local puede no tener número.",
-      "limite": "Solo autor y lectura total en la organización. Sin coincidencias ni adhesión."
+      "limite": "Solo autor y lectura total en la organización. Sin coincidencias ni adhesión.",
+      "revisiones": {
+        "SO-Nuevo": "8e434a8dcf5b93186aefe43aa334b6d06dadc37ff3cfd41ee43c4c7f20eb48b9",
+        "M-SO-Nuevo": "f8105ab3cae754f5b8695e1f10db1931e75c24472d60142248f39aefa628c1b2"
+      }
     },
     "SO-Inicio": {
       "spec": "soporte.md · S1",
       "ruta": "Inicio · Asistente",
       "control": "Se abre el alta manual con datos editables. Solo la persona envía.",
-      "limite": "Un botón anterior no permite enviar."
+      "limite": "Un botón anterior no permite enviar.",
+      "revisiones": {
+        "SO-Inicio": "66769c72af4cdaf97f15533896c72f8b7bf8ffc77419226f86c07344b035aa8f",
+        "M-SO-Inicio": "f64dc2608b7a7d712789ef4f49ea2648f0717ca23c0c9b8384ba044e93235cf4"
+      }
     },
     "SO-Detalle": {
       "spec": "soporte.md · S2",
       "ruta": "/soporte/{id}",
       "control": "El detalle diferencia al autor, los seguidores y Soporte. Solo se acusa lo mostrado.",
-      "limite": "Conservar pendientes sin borrar ni repetir. Compará con Eliminación confirmada."
+      "limite": "Conservar pendientes sin borrar ni repetir. Compará con Eliminación confirmada.",
+      "revisiones": {
+        "SO-Detalle": "0f3695bc86e225ac21c9d3f7015aead03387779740bd969850ae4bd4e05b8d81",
+        "M-SO-Detalle": "a0f4fe7ee6e1377c2aa6a86e28d07f23d022a895054844ff205a2c0e1dfb69fb"
+      }
     },
     "SO-Avisos": {
       "spec": "soporte.md · S2",
       "ruta": "/avisos",
       "control": "Respuesta y resolución comparten entrega. Una novedad posterior conserva su propia entrada.",
-      "limite": "Antes de autorizar el cambio no se revela el contenido. Cancelar mantiene el acceso."
+      "limite": "Antes de autorizar el cambio no se revela el contenido. Cancelar mantiene el acceso.",
+      "revisiones": {
+        "SO-Avisos": "b717026795f0ec0d6a03b748b81501bff2477e91b63d533507a45ae951c10746",
+        "M-SO-Avisos": "adac72105a8652b5f00e42204e8d953b79a2bd1363b623961eea3be54e9ccabd"
+      }
     },
     "SO-Preferencias": {
       "spec": "soporte.md · S2",
       "ruta": "/avisos/preferencias",
       "control": "La bandeja sigue disponible y el número pertenece a Plataforma.",
-      "limite": "Las opciones de una membresía anterior no vuelven."
+      "limite": "Las opciones de una membresía anterior no vuelven.",
+      "revisiones": {
+        "SO-Preferencias": "47d06aff141647cc5a6e50f3b2fde12bc62304e54b6614458706cb31561dba38",
+        "M-SO-Preferencias": "5c027abe380a7a59e9c616b881acd627354bb021c18ed066c16a141efd23916d"
+      }
     },
     "SO-Grabacion": {
       "spec": "soporte.md · S3",
       "ruta": "Formularios · Grabación",
       "control": "La barra visible vuelve al borrador con la vista previa. En teléfono se ofrece cámara o galería.",
-      "limite": "Cambiar de acceso descarta el contexto. Cancelar lo conserva."
+      "limite": "Cambiar de acceso descarta el contexto. Cancelar lo conserva.",
+      "revisiones": {
+        "SO-Grabacion": "c6aeabae542204ff0bcf29de70f77dee82aad1749311d56bb62fe5d8a47f9a20",
+        "M-SO-Grabacion": "6dd0419258db4b90163df50811b14ec81fdf756d92c2e4b453507d555fbef2fc"
+      }
     },
     "SO-Video": {
       "spec": "soporte.md · S3",
       "ruta": "/soporte/nuevo · Archivos",
       "control": "Se puede quitar el único video, reanudar la carga o renovar el permiso.",
-      "limite": "Renovar conserva el avance válido. Ante pérdida de acceso se cierra el visor."
+      "limite": "Renovar conserva el avance válido. Ante pérdida de acceso se cierra el visor.",
+      "revisiones": {
+        "SO-Video": "f41d8106a259a28b606417eaf09ace2e738c42389f1101459c59e8de4d27bfb6",
+        "M-SO-Video": "957c45ac75a5399661e9b49f9105b67b0066cad83fe0af8210d9f0a274f3d406"
+      }
     },
     "SO-Limites": {
       "spec": "soporte.md · S3",
       "ruta": "Plataforma · Configuración",
       "control": "El operador revisa captura, video, cuotas, confirmación y retención.",
-      "limite": "Compará la versión más reciente antes de guardar."
+      "limite": "Compará la versión más reciente antes de guardar.",
+      "revisiones": {
+        "SO-Limites": "b565026c62ad127859fcbe1bef1b3d7b80f20744bda155fe981416170a099029",
+        "M-SO-Limites": "abf95bf14e32855c1571ed6a85a8395021025026db974ad9bf20a8d39fbf4ec0"
+      }
     },
     "SO-Borrar": {
       "spec": "soporte.md · S3",
       "ruta": "/soporte/{id} · Cierre",
       "control": "El borrado local de un pedido cerrado incluye archivos y no afecta Jira.",
-      "limite": "La operación queda bloqueada mientras se concilia el envío."
+      "limite": "La operación queda bloqueada mientras se concilia el envío.",
+      "revisiones": {
+        "SO-Borrar": "d31f527cbb14d41f24e87b9dd650f0572f14c80535d5f8fd0c913451985a856a",
+        "M-SO-Borrar": "605d83ea23aca2b502a4d3c294fad1dd30af621cecd30a012ff9cf216deef7b7"
+      }
     },
     "SO-Similares": {
       "spec": "soporte.md · S4",
       "ruta": "/soporte/nuevo · Sugerencias",
       "control": "Solo aparecen abiertos humanos compartidos y recibidos de la organización.",
-      "limite": "Los casos privados no se proponen a terceros."
+      "limite": "Los casos privados no se proponen a terceros.",
+      "revisiones": {
+        "SO-Similares": "68eb6441ebc45e2d7ab7155909cd921ad7c331726d1dabb8abb3a0963623c13b",
+        "M-SO-Similares": "314909c325c1cdd303e3ae60473e266cc7ac54b4f5e41430935ae39dbae15e75"
+      }
     },
     "SO-Adhesion": {
       "spec": "soporte.md · S4",
       "ruta": "/soporte/{id} · Compañero",
       "control": "El pedido aparece en Míos y admite respuestas sin poder confirmar por el autor.",
-      "limite": "La adhesión no se duplica. Se conserva el borrador."
+      "limite": "La adhesión no se duplica. Se conserva el borrador.",
+      "revisiones": {
+        "SO-Adhesion": "9bbe7c18931d684e5d9e7ecb9aa49459d58025332e51c7337108414743a88a50",
+        "M-SO-Adhesion": "84df18848ea56c60873abc09c5484dbeb5017bb7f7c46fd1e1a2ae5ca8f9b69e"
+      }
     },
     "SO-Clasificacion": {
       "spec": "soporte.md · S5",
       "ruta": "/soporte/nuevo · Orden",
       "control": "Se identifica quién ordena el pedido cuando corresponde.",
-      "limite": "No se muestran clasificación interna, componentes, prioridad ni motivo."
+      "limite": "No se muestran clasificación interna, componentes, prioridad ni motivo.",
+      "revisiones": {
+        "SO-Clasificacion": "61f3da35042643349e43cc08b6e80a5a9aa80963499384a0af9334f522681f41",
+        "M-SO-Clasificacion": "57986cc798c673bf1ae20a0eb33f901792166106b77bf72bd9caff57a0740851"
+      }
     },
     "SO-Falla": {
       "spec": "soporte.md · S6",
       "ruta": "Formularios · Error",
       "control": "El código se conserva para el proveedor y cancelar vuelve al origen.",
-      "limite": "El borrador previo queda protegido."
+      "limite": "El borrador previo queda protegido.",
+      "revisiones": {
+        "SO-Falla": "6f0d607d683a27ed2bbbfef370f79f77686758f36033770a7b771b38782737fe",
+        "M-SO-Falla": "23a6ca36939707cda9c7486aff1c961240a35ff68a9e464018919ced5a87c3fe"
+      }
     },
     "SO-Sistema": {
       "spec": "soporte.md · S6",
       "ruta": "/soporte · De todos",
       "control": "La lectura total solo permite ver referencia, fecha, estado y resumen de su organización.",
-      "limite": "Solo lectura por permiso actual. La autoría anterior no habilita acciones."
+      "limite": "Solo lectura por permiso actual. La autoría anterior no habilita acciones.",
+      "revisiones": {
+        "SO-Sistema": "00e323217108e4014ad97248b3dcfa3080bd78051a94682958d7bec6c240ef39",
+        "M-SO-Sistema": "e5faeec0fdd952b7530c4513213f61d5945ab557af2f6fa31215ee0556df7aa2"
+      }
     },
     "SO-Resolucion": {
       "spec": "soporte.md · S6",
       "ruta": "/soporte/{id} · Resolución",
       "control": "La pregunta es exclusiva del solicitante dentro del plazo de esa resolución.",
-      "limite": "Cada resolución permite volver a confirmar. Compará con Plazo vencido."
+      "limite": "Cada resolución permite volver a confirmar. Compará con Plazo vencido.",
+      "revisiones": {
+        "SO-Resolucion": "debb7880268b4e52d6667a7b62b80fccd726984511a63c626e66b7f7cd5c7a22",
+        "M-SO-Resolucion": "423f144a62b1399206ae8214c3285bed0c931c7830b393e48d5ccba5ab58edb7"
+      }
     },
     "SO-WhatsApp": {
       "spec": "soporte.md · S7",
       "ruta": "WhatsApp · Número de Plataforma",
       "control": "El acuse puede llegar sin clave. El enlace exige acceso actual.",
-      "limite": "No se reutilizan botones anteriores. El operador tiene prioridad."
+      "limite": "No se reutilizan botones anteriores. El operador tiene prioridad.",
+      "revisiones": {
+        "SO-WhatsApp": "c0a949c36c9eda77f81e6c645f40a2b9a4c61a21cb4f4bb0cdc0610825cbb028",
+        "M-SO-WhatsApp": "8ca2da62cc5de892038d2dccfff79f3e3322c89a09d5d3c7fe6d3c53f1582330"
+      }
     },
     "SO-Agente": {
       "spec": "soporte.md · S7",
       "ruta": "Plataforma · WhatsApp · Asistente",
       "control": "La entrada requiere elegir Soporte. La atención humana conserva el turno.",
-      "limite": "El resto de los casos y el ingreso continúan disponibles."
+      "limite": "El resto de los casos y el ingreso continúan disponibles.",
+      "revisiones": {
+        "SO-Agente": "b03bad8439cd11774f4fb2fb78af386f14a2f02a96daf666d6a8438afc346680",
+        "M-SO-Agente": "a6ab6a0e3ae6025c740110d10dc9d5ad6ef4827a10293355dfbb7fb3870066be"
+      }
     }
   }
 }

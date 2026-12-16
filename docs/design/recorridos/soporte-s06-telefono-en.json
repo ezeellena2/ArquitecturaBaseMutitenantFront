@@ -1,0 +1,93 @@
+{
+  "id": "soporte-s06-telefono-en",
+  "titulo": "Support · S6 · Resolve issues · Phone",
+  "etapa": "S6",
+  "orden": 1333,
+  "resumen": "Design preview with sample data. Awaiting approval.",
+  "pasos": [
+    {
+      "tablero": "M-SO-Falla",
+      "tweaks": {
+        "estado": "Aviso con código",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "The editor includes the error code. Canceling returns to the original screen.",
+      "titulo": "Report a problem · Error code",
+      "texto": "Select “Report the problem”, then cancel.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "Forms · Error",
+      "accion": "Select “Report the problem”, then cancel."
+    },
+    {
+      "tablero": "M-SO-Falla",
+      "tweaks": {
+        "estado": "Borrador existente",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Your previous draft is preserved.",
+      "titulo": "Report a problem · Existing draft",
+      "texto": "Check what happens when a draft already exists.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "Forms · Error",
+      "accion": "Check what happens when a draft already exists."
+    },
+    {
+      "tablero": "M-SO-Sistema",
+      "tweaks": {
+        "estado": "Resumen seguro",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Only the reference, date, status and safe summary are available.",
+      "titulo": "System requests · Safe summary",
+      "texto": "Inspect the automatic report in Everyone’s.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte · Everyone’s",
+      "accion": "Inspect the automatic report in Everyone’s."
+    },
+    {
+      "tablero": "M-SO-Sistema",
+      "tweaks": {
+        "estado": "Historial privado",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Current permissions allow inspection. Previous authorship does not restore actions.",
+      "titulo": "System requests · Private history",
+      "texto": "Review a private request from an earlier membership with full read access.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte · Everyone’s",
+      "accion": "Review a private request from an earlier membership with full read access."
+    },
+    {
+      "tablero": "M-SO-Resolucion",
+      "tweaks": {
+        "estado": "Pregunta",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "The requester can reopen the request within the confirmation period.",
+      "titulo": "Confirm resolution · Confirmation",
+      "texto": "Select “Still happening” and describe the problem.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte/{id} · Resolution",
+      "accion": "Select “Still happening” and describe the problem."
+    },
+    {
+      "tablero": "M-SO-Resolucion",
+      "tweaks": {
+        "estado": "Nueva resolución",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Each new resolution allows another confirmation.",
+      "titulo": "Confirm resolution · New resolution",
+      "texto": "Compare the new resolution with an expired confirmation period.",
+      "avanzar": "End of this walkthrough.",
+      "ruta": "/soporte/{id} · Resolution",
+      "accion": "Compare the new resolution with an expired confirmation period."
+    }
+  ]
+}

@@ -8,7 +8,8 @@
     {
       "tablero": "SO-Falla",
       "tweaks": {
-        "estado": "Aviso con código"
+        "estado": "Aviso con código",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "El código se conserva para el proveedor y cancelar vuelve al origen.",
@@ -21,7 +22,8 @@
     {
       "tablero": "SO-Falla",
       "tweaks": {
-        "estado": "Borrador existente"
+        "estado": "Borrador existente",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "El borrador previo queda protegido.",
@@ -34,7 +36,8 @@
     {
       "tablero": "SO-Sistema",
       "tweaks": {
-        "estado": "Resumen seguro"
+        "estado": "Resumen seguro",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "La lectura total solo permite ver referencia, fecha, estado y resumen de su organización.",
@@ -47,7 +50,8 @@
     {
       "tablero": "SO-Sistema",
       "tweaks": {
-        "estado": "Historial privado"
+        "estado": "Historial privado",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "Solo lectura por permiso actual. La autoría anterior no habilita acciones.",
@@ -60,7 +64,8 @@
     {
       "tablero": "SO-Resolucion",
       "tweaks": {
-        "estado": "Pregunta"
+        "estado": "Pregunta",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "La pregunta es exclusiva del solicitante dentro del plazo de esa resolución.",
@@ -73,7 +78,8 @@
     {
       "tablero": "SO-Resolucion",
       "tweaks": {
-        "estado": "Nueva resolución"
+        "estado": "Nueva resolución",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "Cada resolución permite volver a confirmar. Compará con Plazo vencido.",

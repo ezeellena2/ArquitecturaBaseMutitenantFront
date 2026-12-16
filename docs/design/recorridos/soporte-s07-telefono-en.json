@@ -1,0 +1,65 @@
+{
+  "id": "soporte-s07-telefono-en",
+  "titulo": "Support · S7 · WhatsApp · Phone",
+  "etapa": "S7",
+  "orden": 1335,
+  "resumen": "Design preview with sample data. Awaiting approval.",
+  "pasos": [
+    {
+      "tablero": "M-SO-WhatsApp",
+      "tweaks": {
+        "estado": "Elegir organización",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "The confirmation shows the organization and audience. A number may arrive later.",
+      "titulo": "Support via WhatsApp · Choose organization",
+      "texto": "Choose an organization and privacy setting, then review the request.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "WhatsApp · Platform number",
+      "accion": "Choose an organization and privacy setting, then review the request."
+    },
+    {
+      "tablero": "M-SO-WhatsApp",
+      "tweaks": {
+        "estado": "Propuesta vencida",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Old controls cannot create requests. A human operator keeps control of the conversation.",
+      "titulo": "Support via WhatsApp · Expired proposal",
+      "texto": "Inspect an expired proposal.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "WhatsApp · Platform number",
+      "accion": "Inspect an expired proposal."
+    },
+    {
+      "tablero": "M-SO-Agente",
+      "tweaks": {
+        "estado": "Caso fijo",
+        "idioma": "English"
+      },
+      "actor": "Martín Paz · Platform",
+      "resultado": "The person must choose Support. A human operator keeps control when present.",
+      "titulo": "Assistant cases · Built-in case",
+      "texto": "Check the built-in support case and preview it.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "Platform · WhatsApp · Assistant",
+      "accion": "Check the built-in support case and preview it."
+    },
+    {
+      "tablero": "M-SO-Agente",
+      "tweaks": {
+        "estado": "Sin Soporte",
+        "idioma": "English"
+      },
+      "actor": "Martín Paz · Platform",
+      "resultado": "Other cases and sign-in stay available.",
+      "titulo": "Assistant cases · Support unavailable",
+      "texto": "Review the assistant with Support turned off.",
+      "avanzar": "End of this walkthrough.",
+      "ruta": "Platform · WhatsApp · Assistant",
+      "accion": "Review the assistant with Support turned off."
+    }
+  ]
+}

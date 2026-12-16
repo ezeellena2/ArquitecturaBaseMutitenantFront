@@ -1,0 +1,65 @@
+{
+  "id": "soporte-s04-telefono-en",
+  "titulo": "Support · S4 · Follow a similar request · Phone",
+  "etapa": "S4",
+  "orden": 1329,
+  "resumen": "Design preview with sample data. Awaiting approval.",
+  "pasos": [
+    {
+      "tablero": "M-SO-Similares",
+      "tweaks": {
+        "estado": "Coincidencias",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Suggestions only include shared, open requests received from this organization.",
+      "titulo": "Similar requests · Matches",
+      "texto": "Open a similar request, then return to your draft.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte/nuevo · Suggestions",
+      "accion": "Open a similar request, then return to your draft."
+    },
+    {
+      "tablero": "M-SO-Similares",
+      "tweaks": {
+        "estado": "Borrador privado",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Private requests are never suggested to other people.",
+      "titulo": "Similar requests · Private draft",
+      "texto": "Compare the suggestions with a private draft.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte/nuevo · Suggestions",
+      "accion": "Compare the suggestions with a private draft."
+    },
+    {
+      "tablero": "M-SO-Adhesion",
+      "tweaks": {
+        "estado": "Compañero",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "You can follow and reply. Only the requester can confirm the fix.",
+      "titulo": "Follow a request · Coworker",
+      "texto": "Choose “This happens to me too” and add an optional comment.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte/{id} · Coworker",
+      "accion": "Choose “This happens to me too” and add an optional comment."
+    },
+    {
+      "tablero": "M-SO-Adhesion",
+      "tweaks": {
+        "estado": "Cierre concurrente",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "You can return to the draft without following a closed request.",
+      "titulo": "Follow a request · Request closed",
+      "texto": "Review what happens when the request closes while you are reading it.",
+      "avanzar": "End of this walkthrough.",
+      "ruta": "/soporte/{id} · Coworker",
+      "accion": "Review what happens when the request closes while you are reading it."
+    }
+  ]
+}

@@ -8,7 +8,8 @@
     {
       "tablero": "M-SO-Detalle",
       "tweaks": {
-        "estado": "Conversación"
+        "estado": "Conversación",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "El detalle diferencia al autor, los seguidores y Soporte. Solo se acusa lo mostrado.",
@@ -21,7 +22,8 @@
     {
       "tablero": "M-SO-Detalle",
       "tweaks": {
-        "estado": "Acceso sin verificar"
+        "estado": "Acceso sin verificar",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "Conservar pendientes sin borrar ni repetir. Compará con Eliminación confirmada.",
@@ -34,7 +36,8 @@
     {
       "tablero": "M-SO-Avisos",
       "tweaks": {
-        "estado": "Episodio agrupado"
+        "estado": "Episodio agrupado",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "Respuesta y resolución comparten entrega. Una novedad posterior conserva su propia entrada.",
@@ -47,7 +50,8 @@
     {
       "tablero": "M-SO-Avisos",
       "tweaks": {
-        "estado": "Otra organización"
+        "estado": "Otra organización",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "Antes de autorizar el cambio no se revela el contenido. Cancelar mantiene el acceso.",
@@ -60,7 +64,8 @@
     {
       "tablero": "M-SO-Preferencias",
       "tweaks": {
-        "estado": "Canal activo"
+        "estado": "Canal activo",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "La bandeja sigue disponible y el número pertenece a Plataforma.",
@@ -73,7 +78,8 @@
     {
       "tablero": "M-SO-Preferencias",
       "tweaks": {
-        "estado": "Reingreso"
+        "estado": "Reingreso",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "Las opciones de una membresía anterior no vuelven.",

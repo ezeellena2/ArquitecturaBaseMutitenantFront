@@ -1,0 +1,93 @@
+{
+  "id": "soporte-s02-escritorio-en",
+  "titulo": "Support · S2 · Follow a request · Desktop",
+  "etapa": "S2",
+  "orden": 1324,
+  "resumen": "Design preview with sample data. Awaiting approval.",
+  "pasos": [
+    {
+      "tablero": "SO-Detalle",
+      "tweaks": {
+        "estado": "Conversación",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Replies identify the sender when available. Only displayed updates count as read.",
+      "titulo": "Request · Conversation",
+      "texto": "Read the conversation, reply, then return to your list.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte/{id}",
+      "accion": "Read the conversation, reply, then return to your list."
+    },
+    {
+      "tablero": "SO-Detalle",
+      "tweaks": {
+        "estado": "Acceso sin verificar",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Pending messages are kept. Deletion stays unavailable until access is verified.",
+      "titulo": "Request · Unverified access",
+      "texto": "Compare a loss of access with confirmed deletion.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte/{id}",
+      "accion": "Compare a loss of access with confirmed deletion."
+    },
+    {
+      "tablero": "SO-Avisos",
+      "tweaks": {
+        "estado": "Episodio agrupado",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "A reply and a resolution share one notification. A later update gets its own entry.",
+      "titulo": "Notifications · Grouped updates",
+      "texto": "Open the update in the inbox, then return.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/avisos",
+      "accion": "Open the update in the inbox, then return."
+    },
+    {
+      "tablero": "SO-Avisos",
+      "tweaks": {
+        "estado": "Otra organización",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "The previous access stays active. No request content appears before authorization.",
+      "titulo": "Notifications · Different organization",
+      "texto": "Cancel the switch to Grupo Delta.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/avisos",
+      "accion": "Cancel the switch to Grupo Delta."
+    },
+    {
+      "tablero": "SO-Preferencias",
+      "tweaks": {
+        "estado": "Canal activo",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "The inbox remains available. Messages come from the platform number.",
+      "titulo": "Notification preferences · Active channel",
+      "texto": "Choose which support updates to receive on WhatsApp.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/avisos/preferencias",
+      "accion": "Choose which support updates to receive on WhatsApp."
+    },
+    {
+      "tablero": "SO-Preferencias",
+      "tweaks": {
+        "estado": "Reingreso",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Your previous settings are not restored.",
+      "titulo": "Notification preferences · Rejoining",
+      "texto": "Check the preferences for a new membership.",
+      "avanzar": "End of this walkthrough.",
+      "ruta": "/avisos/preferencias",
+      "accion": "Check the preferences for a new membership."
+    }
+  ]
+}

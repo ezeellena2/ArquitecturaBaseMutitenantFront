@@ -8,7 +8,8 @@
     {
       "tablero": "SO-Pedidos",
       "tweaks": {
-        "estado": "Míos"
+        "estado": "Míos",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "Se conservan la selección y los filtros. «Míos» reúne autoría y seguimiento del período actual.",
@@ -21,7 +22,8 @@
     {
       "tablero": "SO-Pedidos",
       "tweaks": {
-        "estado": "Reingreso"
+        "estado": "Reingreso",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "Una nueva membresía empieza vacía. Compará con Reactivación y De todos.",
@@ -34,7 +36,8 @@
     {
       "tablero": "SO-Nuevo",
       "tweaks": {
-        "estado": "Compartido"
+        "estado": "Compartido",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "El aviso cambia con la audiencia. La aceptación local puede no tener número.",
@@ -47,7 +50,8 @@
     {
       "tablero": "SO-Nuevo",
       "tweaks": {
-        "estado": "Privado"
+        "estado": "Privado",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "Solo autor y lectura total en la organización. Sin coincidencias ni adhesión.",
@@ -60,7 +64,8 @@
     {
       "tablero": "SO-Inicio",
       "tweaks": {
-        "estado": "Propuesta"
+        "estado": "Propuesta",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "Se abre el alta manual con datos editables. Solo la persona envía.",
@@ -73,7 +78,8 @@
     {
       "tablero": "SO-Inicio",
       "tweaks": {
-        "estado": "Propuesta vencida"
+        "estado": "Propuesta vencida",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "Un botón anterior no permite enviar.",

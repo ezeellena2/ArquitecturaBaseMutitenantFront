@@ -8,33 +8,36 @@
     {
       "tablero": "M-SO-Grabacion",
       "tweaks": {
-        "estado": "Grabando"
+        "estado": "Cámara o galería",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
-      "resultado": "La barra visible vuelve al borrador con la vista previa. En teléfono se ofrece cámara o galería.",
-      "titulo": "Grabación de pantalla · Grabando",
-      "texto": "Detené la grabación desde otra pantalla.",
+      "resultado": "El video aparece en el borrador para revisarlo antes de enviar.",
+      "titulo": "Adjuntar video · Cámara o galería",
+      "texto": "Elegí Cámara o Galería para adjuntar un video.",
       "avanzar": "Continuá con la siguiente escena.",
-      "ruta": "Formularios · Grabación",
-      "accion": "Detené la grabación desde otra pantalla."
+      "ruta": "/soporte/nuevo · Video",
+      "accion": "Elegí Cámara o Galería para adjuntar un video."
     },
     {
       "tablero": "M-SO-Grabacion",
       "tweaks": {
-        "estado": "Cambio de organización"
+        "estado": "Cambio de organización",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "Cambiar de acceso descarta el contexto. Cancelar lo conserva.",
-      "titulo": "Grabación de pantalla · Cambio de organización",
+      "titulo": "Adjuntar video · Cambio de organización",
       "texto": "Compará «Cambio de organización» con la vista inicial.",
       "avanzar": "Continuá con la siguiente escena.",
-      "ruta": "Formularios · Grabación",
+      "ruta": "/soporte/nuevo · Video",
       "accion": "Compará «Cambio de organización» con la vista inicial."
     },
     {
       "tablero": "M-SO-Video",
       "tweaks": {
-        "estado": "Vista previa"
+        "estado": "Vista previa",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "Se puede quitar el único video, reanudar la carga o renovar el permiso.",
@@ -47,7 +50,8 @@
     {
       "tablero": "M-SO-Video",
       "tweaks": {
-        "estado": "Permiso vencido"
+        "estado": "Permiso vencido",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "Renovar conserva el avance válido. Ante pérdida de acceso se cierra el visor.",
@@ -60,7 +64,8 @@
     {
       "tablero": "M-SO-Limites",
       "tweaks": {
-        "estado": "Topes"
+        "estado": "Topes",
+        "idioma": "Español"
       },
       "actor": "Martín Paz · Plataforma",
       "resultado": "El operador revisa captura, video, cuotas, confirmación y retención.",
@@ -73,7 +78,8 @@
     {
       "tablero": "M-SO-Limites",
       "tweaks": {
-        "estado": "Conflicto"
+        "estado": "Conflicto",
+        "idioma": "Español"
       },
       "actor": "Martín Paz · Plataforma",
       "resultado": "Compará la versión más reciente antes de guardar.",
@@ -86,7 +92,8 @@
     {
       "tablero": "M-SO-Borrar",
       "tweaks": {
-        "estado": "Confirmación"
+        "estado": "Confirmación",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "El borrado local de un pedido cerrado incluye archivos y no afecta Jira.",
@@ -99,7 +106,8 @@
     {
       "tablero": "M-SO-Borrar",
       "tweaks": {
-        "estado": "Envío pendiente"
+        "estado": "Envío pendiente",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "La operación queda bloqueada mientras se concilia el envío.",

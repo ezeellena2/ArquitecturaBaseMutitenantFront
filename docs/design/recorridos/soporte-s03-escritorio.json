@@ -8,7 +8,8 @@
     {
       "tablero": "SO-Grabacion",
       "tweaks": {
-        "estado": "Grabando"
+        "estado": "Grabando",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "La barra visible vuelve al borrador con la vista previa. En teléfono se ofrece cámara o galería.",
@@ -21,7 +22,8 @@
     {
       "tablero": "SO-Grabacion",
       "tweaks": {
-        "estado": "Cambio de organización"
+        "estado": "Cambio de organización",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "Cambiar de acceso descarta el contexto. Cancelar lo conserva.",
@@ -34,7 +36,8 @@
     {
       "tablero": "SO-Video",
       "tweaks": {
-        "estado": "Vista previa"
+        "estado": "Vista previa",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "Se puede quitar el único video, reanudar la carga o renovar el permiso.",
@@ -47,7 +50,8 @@
     {
       "tablero": "SO-Video",
       "tweaks": {
-        "estado": "Permiso vencido"
+        "estado": "Permiso vencido",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "Renovar conserva el avance válido. Ante pérdida de acceso se cierra el visor.",
@@ -60,7 +64,8 @@
     {
       "tablero": "SO-Limites",
       "tweaks": {
-        "estado": "Topes"
+        "estado": "Topes",
+        "idioma": "Español"
       },
       "actor": "Martín Paz · Plataforma",
       "resultado": "El operador revisa captura, video, cuotas, confirmación y retención.",
@@ -73,7 +78,8 @@
     {
       "tablero": "SO-Limites",
       "tweaks": {
-        "estado": "Conflicto"
+        "estado": "Conflicto",
+        "idioma": "Español"
       },
       "actor": "Martín Paz · Plataforma",
       "resultado": "Compará la versión más reciente antes de guardar.",
@@ -86,7 +92,8 @@
     {
       "tablero": "SO-Borrar",
       "tweaks": {
-        "estado": "Confirmación"
+        "estado": "Confirmación",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "El borrado local de un pedido cerrado incluye archivos y no afecta Jira.",
@@ -99,7 +106,8 @@
     {
       "tablero": "SO-Borrar",
       "tweaks": {
-        "estado": "Envío pendiente"
+        "estado": "Envío pendiente",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "La operación queda bloqueada mientras se concilia el envío.",

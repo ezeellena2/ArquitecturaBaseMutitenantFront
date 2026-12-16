@@ -8,7 +8,8 @@
     {
       "tablero": "SO-WhatsApp",
       "tweaks": {
-        "estado": "Elegir organización"
+        "estado": "Elegir organización",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "El acuse puede llegar sin clave. El enlace exige acceso actual.",
@@ -21,7 +22,8 @@
     {
       "tablero": "SO-WhatsApp",
       "tweaks": {
-        "estado": "Propuesta vencida"
+        "estado": "Propuesta vencida",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "No se reutilizan botones anteriores. El operador tiene prioridad.",
@@ -34,7 +36,8 @@
     {
       "tablero": "SO-Agente",
       "tweaks": {
-        "estado": "Caso fijo"
+        "estado": "Caso fijo",
+        "idioma": "Español"
       },
       "actor": "Martín Paz · Plataforma",
       "resultado": "La entrada requiere elegir Soporte. La atención humana conserva el turno.",
@@ -47,7 +50,8 @@
     {
       "tablero": "SO-Agente",
       "tweaks": {
-        "estado": "Sin Soporte"
+        "estado": "Sin Soporte",
+        "idioma": "Español"
       },
       "actor": "Martín Paz · Plataforma",
       "resultado": "El resto de los casos y el ingreso continúan disponibles.",

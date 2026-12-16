@@ -8,7 +8,8 @@
     {
       "tablero": "M-SO-Similares",
       "tweaks": {
-        "estado": "Coincidencias"
+        "estado": "Coincidencias",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "Solo aparecen abiertos humanos compartidos y recibidos de la organización.",
@@ -21,7 +22,8 @@
     {
       "tablero": "M-SO-Similares",
       "tweaks": {
-        "estado": "Borrador privado"
+        "estado": "Borrador privado",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "Los casos privados no se proponen a terceros.",
@@ -34,7 +36,8 @@
     {
       "tablero": "M-SO-Adhesion",
       "tweaks": {
-        "estado": "Compañero"
+        "estado": "Compañero",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "El pedido aparece en Míos y admite respuestas sin poder confirmar por el autor.",
@@ -47,7 +50,8 @@
     {
       "tablero": "M-SO-Adhesion",
       "tweaks": {
-        "estado": "Cierre concurrente"
+        "estado": "Cierre concurrente",
+        "idioma": "Español"
       },
       "actor": "Lucía Fernández · Grupo Delta",
       "resultado": "La adhesión no se duplica. Se conserva el borrador.",
