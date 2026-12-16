@@ -11,9 +11,9 @@ const idioma = /^(src\/(?:modules\/[^/]+\/)?locales\/)(es|en)(\/.+\.json)$/;
 const git = (cwd, args) => execFileSync("git", ["-c","core.quotepath=false",...args],
   { cwd, encoding:"utf8", maxBuffer:128*1024*1024, windowsHide:true });
 
-function archivosDelCambio(raiz, revision) {
+function archivosDelCambio(raiz, revision, base) {
   const diff = git(raiz, ["diff","--no-color","--no-textconv","--no-ext-diff","--no-renames",
-    "--src-prefix=a/","--dst-prefix=b/","-U9999999", ...(revision ? [revision+"^",revision] : ["--cached"]),
+    "--src-prefix=a/","--dst-prefix=b/","-U9999999", ...(revision ? [base,revision] : ["--cached"]),
     "--","src/*.ts","src/*.tsx","src/locales/*.json","src/modules/*/locales/*.json",":(exclude)src/shared/api/generated/**",
     "src/test/duplicate-code-baseline.txt","scripts/reglas/copias.mjs",
     "scripts/test-e2e-real*.mjs","scripts/recorrido-usuario*.mjs","scripts/e2e-completo*.mjs","scripts/e2e/*.mjs"]);
@@ -158,15 +158,18 @@ export function revisarCambio(raiz, archivos, revision = "HEAD") {
   return salida;
 }
 
-export function controlar(raiz, revision = "") {
-  return revisarCambio(raiz,archivosDelCambio(raiz,revision),revision);
+export function controlar(raiz, revision = "", base = revision+"^") {
+  return revisarCambio(raiz,archivosDelCambio(raiz,revision,base),revision);
 }
 
 export const describir = h => (h.aviso ? "Aviso" : "Error")+" · "+h.ruta+":"+h.linea+" · "+h.tema+" · "+h.real+" (docs/rules/"+h.tema+".md)";
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
-  const ultimo = process.argv[2] === "--ultimo";
-  const salida = controlar(process.cwd(),ultimo ? "HEAD" : "");
+  const desde = process.argv[2] === "--desde";
+  const base = desde ? process.argv[3] : "HEAD^";
+  if (!base || base.startsWith("-")) throw new Error("Indicá la revisión de base después de --desde.");
+  const ultimo = desde || process.argv[2] === "--ultimo";
+  const salida = controlar(process.cwd(),ultimo ? "HEAD" : "",base);
   const mensajes = salida.map(describir);
   for (const mensaje of mensajes) console.error(mensaje);
   if (ultimo && process.env.GITHUB_STEP_SUMMARY) {

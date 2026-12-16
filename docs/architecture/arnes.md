@@ -21,7 +21,7 @@ Antes del commit, `scripts/hooks/pre-commit` ejecuta `node scripts/reglas/cambio
 |---|---|---|
 | Commit parcial | Las líneas preparadas de TypeScript y TSX en `src/`, con el contexto del archivo del índice. Los tests tienen controles propios. El contrato generado queda fuera | `scripts/reglas/cambio.test.mjs` |
 | Traducción | Claves, variables y vocabulario de los valores modificados, incluso en subcarpetas del núcleo y de módulos. Se usa la pareja es/en del mismo corte | `scripts/reglas/cambio.test.mjs` |
-| CI | El último commit contra su primer padre, con resumen en GitHub Actions | `node scripts/reglas/cambio.mjs --ultimo` |
+| CI | Cambio acumulado del push o del PR, con resumen en GitHub Actions. Al crear una rama se usa el primer padre del último commit | `node scripts/reglas/cambio.mjs --desde <base>` o `--ultimo` |
 
 Los [12 controles del front](../../../ArquitecturaBaseMutitenant/docs/guides/reglas-del-cambio.md#los-12-controles-del-front) comparten criterios con Vitest en `scripts/reglas/criterios.mjs`. Las lecturas de permisos planos y los snapshots de contenedores generan avisos porque requieren contexto. Los demás detectan errores concretos de traducciones, sesión, manejo de errores, límites, tipos, presentación, accesibilidad, columnas y duplicación. Solo se comparan la línea base y los umbrales si se toca el archivo que los define.
 

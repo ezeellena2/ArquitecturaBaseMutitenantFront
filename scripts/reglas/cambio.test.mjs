@@ -393,6 +393,18 @@ function repo(t) {
   return {dir, guardar, commit, git};
 }
 
+test("el cambio del push incluye el primer commit y excluye la deuda anterior", t => {
+  const {dir,guardar,commit} = repo(t);
+  guardar(pagina, "fetch(viejo)");
+  commit();
+  guardar(pagina, "fetch(viejo)\nfetch(nuevo)");
+  commit();
+  guardar("nota.txt", "otro commit");
+  commit();
+  assert.deepEqual(controlar(dir,"HEAD"), []);
+  assert.deepEqual(controlar(dir,"HEAD","HEAD~2").map(h=>h.linea), [2]);
+});
+
 test("usa el índice y el primer padre, ignora deudas y detecta retiros sin altas", t => {
   const {dir, guardar, commit} = repo(t);
   guardar(pagina, "fetch(viejo)");

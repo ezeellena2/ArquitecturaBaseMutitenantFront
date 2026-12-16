@@ -57,7 +57,15 @@ jobs:
         run: npm ci
 
       - name: Revisar reglas del cambio del front
-        run: node scripts/reglas/cambio.mjs --ultimo
+        env:
+          BASE: ${{ github.event.before }}
+        run: |
+          if [[ "$BASE" =~ ^[0-9a-f]{40}$ && "$BASE" != 0000000000000000000000000000000000000000 ]]; then
+            git cat-file -e "$BASE^{commit}" 2>/dev/null || git fetch --no-tags --depth=1 origin "$BASE"
+            node scripts/reglas/cambio.mjs --desde "$BASE"
+          else
+            node scripts/reglas/cambio.mjs --ultimo
+          fi
 
       - name: Probar el arnés del cambio
         run: node --test scripts/reglas/cambio.test.mjs scripts/reglas/comportamiento.test.mjs
