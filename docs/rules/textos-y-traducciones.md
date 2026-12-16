@@ -23,7 +23,7 @@
 - Nombres de monedas, países, zonas o tipos fiscales en archivos de i18n o arrays de código: pertenecen a los datos de referencia.
 - Textos que nadie pidió: ayudas bajo cada campo, bajadas de diálogo, notas al pie.
 - Concatenar traducciones para armar frases.
-- Decir «Deshabilitar», «Habilitar», «Inactivar», «Desactivar», «Activar» o «Administrador general» en lugar de los términos del vocabulario.
+- Usar «Deshabilitar», «Habilitar», «Inactivar», «Desactivar» o «Activar» para la baja o reactivación de un registro. «Activar» sí corresponde al configurar el segundo factor. Evitá también «Administrador general» en lugar del término acordado.
 
 ## Copiá de
 - `src/locales/es/roles.json` (E4)

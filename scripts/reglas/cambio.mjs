@@ -1,10 +1,13 @@
 import { execFileSync } from "node:child_process";
 import { appendFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import ts from "typescript";
 import { revisarFuente } from "./fuente.mjs";
 import { detector } from "./copias.mjs";
+import { banned, placeholders } from "./criterios.mjs";
+import { revisarBase, esBase } from "./base.mjs";
 
-const idioma = /^(src\/(?:modules\/[^/]+\/)?locales\/)(es|en)(\/[^/]+\.json)$/;
+const idioma = /^(src\/(?:modules\/[^/]+\/)?locales\/)(es|en)(\/.+\.json)$/;
 const git = (cwd, args) => execFileSync("git", ["-c","core.quotepath=false",...args],
   { cwd, encoding:"utf8", maxBuffer:128*1024*1024, windowsHide:true });
 
@@ -12,6 +15,7 @@ function archivosDelCambio(raiz, revision) {
   const diff = git(raiz, ["diff","--no-color","--no-textconv","--no-ext-diff","--no-renames",
     "--src-prefix=a/","--dst-prefix=b/","-U9999999", ...(revision ? [revision+"^",revision] : ["--cached"]),
     "--","src/*.ts","src/*.tsx","src/locales/*.json","src/modules/*/locales/*.json",":(exclude)src/shared/api/generated/**",
+    "src/test/duplicate-code-baseline.txt","scripts/reglas/copias.mjs",
     "scripts/test-e2e-real*.mjs","scripts/recorrido-usuario*.mjs","scripts/e2e-completo*.mjs","scripts/e2e/*.mjs"]);
   const archivos = [];
   for (const parche of diff.split(/^diff --git /m)) {
@@ -20,7 +24,7 @@ function archivosDelCambio(raiz, revision) {
     const cabecera = parche.slice(0,indice);
     const alta = /^\+\+\+ b\/([^\t\r\n]+)/m.exec(cabecera)?.[1];
     const ruta = alta ?? /^--- a\/([^\t\r\n]+)/m.exec(cabecera)?.[1];
-    if (!ruta || (!alta && !idioma.test(ruta))) continue;
+    if (!ruta || (!alta && !idioma.test(ruta) && !esBase(ruta))) continue;
     archivos.push({ruta,diff:parche});
   }
   return archivos;
@@ -33,15 +37,19 @@ function versiones(a) {
   const indice = a.diff.indexOf("\n@@ ");
   const cabecera = a.diff.slice(0,indice);
   const antes = [], despues = [], lineas = new Set();
+  const retirosPrimary = new Set();
   let retiro;
   for (const l of a.diff.slice(indice).split(/\r?\n/).slice(2)) {
     if (l[0] === "-" || l[0] === " ") antes.push(l.slice(1));
     if (l[0] === "+" || l[0] === " ") despues.push(l.slice(1));
     if (l[0] === "+") lineas.add(despues.length);
-    if (l[0] === "-") retiro ??= despues.length+1;
+    if (l[0] === "-") {
+      retiro ??= despues.length+1;
+      if (/["']primary["']/.test(l)) retirosPrimary.add(despues.length+1);
+    }
   }
   return {ruta:a.ruta, antes:antes.join("\n"), texto:/^\+\+\+ \/dev\/null/m.test(cabecera) ? null : despues.join("\n"),
-    lineas, retiro, nuevo:/^--- \/dev\/null/m.test(cabecera)};
+    lineas, retiro, retirosPrimary, nuevo:/^--- \/dev\/null/m.test(cabecera)};
 }
 
 function claves(texto) {
@@ -56,6 +64,28 @@ function claves(texto) {
   return mapa;
 }
 
+function revisarPalabras(texto,idioma) {
+  if (!texto) return;
+  if (/tenant/i.test(texto)) return "Usá Organización u Organization en el texto visible.";
+  if (idioma === "es") return banned.find(([patron])=>patron.test(texto))?.[1];
+}
+
+// Solo se necesitan posiciones cuando hay una infracción. Una clave puede repetirse bajo distintos padres.
+function lineasJson(archivo) {
+  const mapa = new Map();
+  const fuente = ts.parseJsonText(archivo.ruta,archivo.texto);
+  function visitar(obj,prefijo) {
+    if (!obj || !ts.isObjectLiteralExpression(obj)) return;
+    for (const p of obj.properties) {
+      const clave = prefijo+p.name.text;
+      mapa.set(clave,fuente.getLineAndCharacterOfPosition(p.name.getStart(fuente)).line+1);
+      visitar(p.initializer,clave+".");
+    }
+  }
+  visitar(fuente.statements[0]?.expression,"");
+  return mapa;
+}
+
 function idiomas(raiz, cambios, revision, salida) {
   const vistos = new Set();
   for (const [ruta, actual] of cambios) {
@@ -65,8 +95,12 @@ function idiomas(raiz, cambios, revision, salida) {
     vistos.add(pareja);
     const otro = cambios.get(pareja);
     let previo, a, b, previoOtro;
-    const error = (archivo,real) => salida.push({ruta:archivo.ruta, linea:archivo.lineas?.values().next().value ?? archivo.retiro ?? 1,
-      tema:"textos-y-traducciones", aviso:false, real});
+    const posiciones = new Map();
+    function error(archivo,real,clave) {
+      if (clave && archivo.texto && !posiciones.has(archivo)) posiciones.set(archivo,lineasJson(archivo));
+      const linea = posiciones.get(archivo)?.get(clave) ?? archivo.retiro ?? archivo.lineas?.values().next().value ?? 1;
+      salida.push({ruta:archivo.ruta, linea, tema:"textos-y-traducciones", aviso:false, real});
+    }
     try { a = claves(actual.texto); }
     catch { error(actual,"Usá un JSON de traducciones con valores de texto."); continue; }
     try { previo = claves(actual.antes || null); } catch { previo = new Map(); }
@@ -83,9 +117,20 @@ function idiomas(raiz, cambios, revision, salida) {
       previoOtro = b;
     }
     for (const k of new Set([...previo.keys(),...previoOtro.keys(),...a.keys(),...b.keys()])) {
-      const cambia = previo.get(k) !== a.get(k);
-      if (a.has(k) === b.has(k) || (!cambia && previoOtro.get(k) === b.get(k))) continue;
-      error(cambia ? actual : otro, "Sincronizá la clave "+JSON.stringify(k)+" con "+(cambia ? pareja : ruta)+".");
+      const cambia = previo.get(k) !== a.get(k), cambiaOtra = previoOtro.get(k) !== b.get(k);
+      if (!cambia && !cambiaOtra) continue;
+      const clave = JSON.stringify(k);
+      if (a.has(k) !== b.has(k)) {
+        error(cambia ? actual : otro, "Sincronizá la clave "+clave+" con "+(cambia ? pareja : ruta)+".",k);
+        continue;
+      }
+      if (!a.has(k)) continue;
+      if (placeholders(a.get(k)).join(",") !== placeholders(b.get(k)).join(","))
+        error(cambia ? actual : otro, "Igualá las variables de "+clave+" en español e inglés.",k);
+      const palabras = cambia && revisarPalabras(a.get(k),m[2]);
+      const otras = cambiaOtra && revisarPalabras(b.get(k),m[2]==="es" ? "en" : "es");
+      if (palabras) error(actual,clave+" · "+palabras,k);
+      if (otras) error(otro,clave+" · "+otras,k);
     }
   }
 }
@@ -95,6 +140,7 @@ export function revisarCambio(raiz, archivos, revision = "HEAD") {
   const traducciones = new Map();
   for (const archivo of archivos) {
     const a = versiones(archivo);
+    if (esBase(a.ruta)) revisarBase(a,salida);
     if (idioma.test(a.ruta)) {
       traducciones.set(a.ruta,a);
       continue;

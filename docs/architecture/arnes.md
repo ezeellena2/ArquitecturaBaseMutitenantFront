@@ -20,8 +20,10 @@ Antes del commit, `scripts/hooks/pre-commit` ejecuta `node scripts/reglas/cambio
 | Caso | Qué se inspecciona | Prueba |
 |---|---|---|
 | Commit parcial | Las líneas preparadas de TypeScript y TSX en `src/`, con el contexto del archivo del índice. Los tests tienen controles propios. El contrato generado queda fuera | `scripts/reglas/cambio.test.mjs` |
-| Traducción | Claves cambiadas en JSON del núcleo y de módulos contra su pareja es/en del mismo corte | `scripts/reglas/cambio.test.mjs` |
+| Traducción | Claves, variables y vocabulario de los valores modificados, incluso en subcarpetas del núcleo y de módulos. Se usa la pareja es/en del mismo corte | `scripts/reglas/cambio.test.mjs` |
 | CI | El último commit contra su primer padre, con resumen en GitHub Actions | `node scripts/reglas/cambio.mjs --ultimo` |
+
+Los [12 controles del front](../../../ArquitecturaBaseMutitenant/docs/guides/reglas-del-cambio.md#los-12-controles-del-front) comparten criterios con Vitest en `scripts/reglas/criterios.mjs`. Las lecturas de permisos planos y los snapshots de contenedores generan avisos porque requieren contexto. Los demás detectan errores concretos de traducciones, sesión, manejo de errores, límites, tipos, presentación, accesibilidad, columnas y duplicación. Solo se comparan la línea base y los umbrales si se toca el archivo que los define.
 
 El control rápido no arma el sitio, levanta la app ni ejecuta la suite. Las pruebas generales conservan la comparación de todo el árbol, la paridad de idiomas y el control de accesibilidad. El comportamiento con teclado y el diseño a distintos anchos se verifican en el navegador. Ver la [guía de los dos repos](../../../ArquitecturaBaseMutitenant/docs/guides/reglas-del-cambio.md).
 
@@ -40,7 +42,7 @@ La tabla vive solo en el [`AGENTS.md` raíz](../../AGENTS.md#antes-de-escribir-c
 - hay un enlace roto en un puntero o en una ficha;
 - una ficha no tiene sus secciones;
 - un "Lo verifica" nombra un test cuya etapa `(E#)` ya cerró y que no existe. Los tests de etapas futuras pueden no existir todavía;
-- un `pages/*Page.test.tsx` no corre axe ([accesibilidad](../rules/accesibilidad.md)).
+- un test de pantalla (`*Page.test.tsx` o `*Page.spec.tsx` con inicial mayúscula) omite axe, incluso fuera de `pages/` ([accesibilidad](../rules/accesibilidad.md)).
 
 El CI del front baja el back al lado, en `../ArquitecturaBaseMutitenant` (la rama del mismo nombre si el back la tiene, si no `main`), así que los enlaces al repo hermano también se verifican en CI (ADR 0016).
 

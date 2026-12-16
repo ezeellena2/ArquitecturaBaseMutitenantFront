@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { pantalla } from "../../scripts/reglas/criterios.mjs";
 import { areStagesClosed, ClosedStages, HarnessStage, isStageClosed } from "./HarnessStage";
 
 const root = path.resolve(import.meta.dirname, "../..");
@@ -198,7 +199,7 @@ describe("arnés de reglas", () => {
   it("cada test de pantalla corre axe", () => {
     const pageTests = allFiles(src)
       .map((file) => path.relative(root, file).replaceAll("\\", "/"))
-      .filter((file) => /\/pages\/[^/]+Page\.test\.tsx$/.test(file));
+      .filter((file) => pantalla.test(file));
     expect(pageTests.length).toBeGreaterThan(0);
     const withoutAxe = pageTests.filter((file) => {
       const source = readFileSync(path.join(root, file), "utf8");

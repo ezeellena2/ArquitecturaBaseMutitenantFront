@@ -1,4 +1,5 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { frozenSessionStorageAuthFiles } from "../../scripts/reglas/criterios.mjs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import i18n, { changeCulture, configureI18n } from "@/shared/i18n";
@@ -8,15 +9,6 @@ import { referenceDataFixture } from "./mocks/handlers";
 
 const srcRoot = path.resolve(import.meta.dirname, "..");
 
-// Avisos efímeros de pestaña y store PKCE que sobreviven a redirecciones completas OIDC (sin tokens ni datos del servidor).
-const frozenSessionStorageAuthFiles = new Set([
-  "areas/public/auth/lib/loginEmail.ts",
-  "areas/public/auth/lib/loginRedirectError.ts",
-  "auth/arrivalNotice.ts",
-  "auth/authConfig.ts",
-  "auth/recoveryAccess.ts",
-  "auth/sessionExpiredNotice.ts",
-]);
 
 // Identificadores locales en memoria y claves compuestas previas a KAN-459 (techo cerrado: nunca crece).
 const frozenRandomUuidFiles = new Set([

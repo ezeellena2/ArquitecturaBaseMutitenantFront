@@ -1,5 +1,7 @@
 import { posix } from "node:path";
 import ts from "typescript";
+import { pantalla } from "./criterios.mjs";
+import { revisarDirectivas, revisarSnapshot, revisarUso } from "./controles.mjs";
 
 const tabs = new Set(["src/shared/ui/Page.tsx","src/shared/ui/SidePanel.tsx","src/modules/forms/components/catalog/ImportReview.tsx"]);
 const textoDe = valor => ts.isJsxExpression(valor) ? valor.expression : valor;
@@ -43,17 +45,27 @@ function jsx(ruta,n,marcar) {
     if (tipo === "date" && !ruta.startsWith("src/shared/ui/fields/"))
       marcar(prop("type"),"formularios","Usá el campo de fecha compartido.");
   }
-  const max = valor(prop("maxLength"));
-  if (max && ts.isNumericLiteral(max) && /^src\/(areas|modules)\//.test(ruta))
-    marcar(max,"formularios","Tomá el límite de validationConstraints.");
-  const columnas = valor(prop("columns"));
-  if (tag === "DataTable" && columnas && ts.isArrayLiteralExpression(columnas)) {
-    const items = columnas.elements;
-    if (!items.every(i=>ts.isObjectLiteralExpression(i) && i.properties.every(p=>ts.isPropertyAssignment(p) && !ts.isComputedPropertyName(p.name)))) return;
-    const roles = items.map(i=>i.properties.find(p=>p.name.text === "mobile")?.initializer);
-    if (roles.every(r=>!r || literal(r) !== undefined) && roles.filter(r=>literal(r)==="primary").length !== 1)
-      marcar(columnas,"responsive",'Declarar exactamente una columna mobile: "primary" evita que falle DataTable.');
+}
+
+function columnasEstaticas(n,ruta,marcar) {
+  const atributo = ts.isJsxExpression(n.parent) && n.parent.parent;
+  const enTabla = atributo && ts.isJsxAttribute(atributo) && atributo.name.text === "columns" &&
+    atributo.parent.parent.tagName.getText() === "DataTable";
+  if (!enTabla) {
+    if (!/\/columns\.tsx?$/.test(ruta)) return;
+    let p = n.parent;
+    while (ts.isAsExpression(p) || ts.isSatisfiesExpression(p) || ts.isParenthesizedExpression(p)) p = p.parent;
+    if (ts.isReturnStatement(p)) {
+      while (p && !ts.isFunctionLike(p)) p = p.parent;
+      if (!p || !/^create\w*Columns$/.test(p.name?.getText())) return;
+    } else if (!ts.isVariableDeclaration(p) || !/columns$/i.test(p.name.getText())) return;
   }
+  const items = n.elements;
+  if (!items.every(i=>ts.isObjectLiteralExpression(i) &&
+      i.properties.every(p=>ts.isPropertyAssignment(p) && !ts.isComputedPropertyName(p.name)))) return;
+  const roles = items.map(i=>i.properties.find(p=>p.name.text === "mobile")?.initializer);
+  if (roles.every(r=>!r || literal(r) !== undefined) && roles.filter(r=>literal(r)==="primary").length !== 1)
+    marcar(n,"responsive",'Declarar exactamente una columna mobile: "primary" evita que falle DataTable.');
 }
 
 function componenteDeAtributo(n) {
@@ -101,8 +113,6 @@ function llamada(n,ruta,marcar) {
     marcar(expresion,"datos-y-api","Llamá a la API con httpClient.");
   if (/\.roles\??\.includes$/.test(nombre) && /^(?:user|me|session|currentUser)\??\./.test(nombre))
     marcar(expresion,"accesos-y-permisos","Consultá el permiso efectivo con usePermissions.");
-  if (!api && /\.(detail|message)\??\.(includes|startsWith|endsWith|match)$/.test(nombre) && /(?:error|err|failure)\??\./i.test(nombre))
-    marcar(expresion,"errores","Decidí por error.code.");
   if (nombre === "useInfiniteQuery" && ruta !== "src/shared/hooks/useCursorList.ts")
     marcar(expresion,"paginado-y-listados","Canalizá el cursor por useCursorList.");
   if (nombre === "useResourceOptions" && (!n.arguments[1] || n.arguments[1].kind === ts.SyntaxKind.TrueKeyword ||
@@ -117,6 +127,7 @@ function hayAxe(arbol) {
   let analiza = false, exige = false;
   function recorrer(n) {
     if (ts.isCallExpression(n)) {
+      if (/^(?:it|test|describe|suite)\.skip$/.test(n.expression.getText())) return;
       if (ts.isIdentifier(n.expression) && n.expression.text === "axe") analiza = true;
       if (ts.isPropertyAccessExpression(n.expression) && n.expression.name.text === "toHaveNoViolations") exige = true;
     }
@@ -142,7 +153,7 @@ function revisarRecorrido(n,marcar) {
   marcar(n,"tests","Verificá que la API responda de verdad en el recorrido. Reservá las simulaciones para proveedores externos.",true);
 }
 
-export function revisarFuente({ruta,texto,antes,lineas,retiro,nuevo},salida,copias) {
+export function revisarFuente({ruta,texto,antes,lineas,retiro,retirosPrimary,nuevo},salida,copias) {
   const recorrido = ruta.startsWith("scripts/");
   const test = /\.(test|spec)\.tsx?$/.test(ruta);
   if (!recorrido && !test && (/\/test\/|[Tt]estSupport\.tsx?$/.test(ruta) || /\bfrom\s+["'](?:@\/test\/|(?:\.\.?\/)+(?:[^"']*\/)?test\/)/.test(texto))) return;
@@ -152,19 +163,24 @@ export function revisarFuente({ruta,texto,antes,lineas,retiro,nuevo},salida,copi
   function marcar(n,tema,real,aviso=false) {
     const fin = linea(n.end-1);
     for (let i=linea(n.getStart(fuente)); i<=fin; i++) {
-      if (!lineas || lineas.has(i)) {
+      if (!lineas || lineas.has(i) || (tema === "responsive" && retirosPrimary?.has(i))) {
         salida.push({ruta,linea:i,tema,real,aviso});
         return true;
       }
     }
   }
-  if (/\/pages\/[^/]+Page\.test\.tsx$/.test(ruta) && !hayAxe(fuente) && (nuevo || !antes || hayAxe(parsear(antes))))
+  if (!recorrido) revisarDirectivas(fuente,marcar);
+  if (pantalla.test(ruta) && !hayAxe(fuente) && (nuevo || !antes || hayAxe(parsear(antes))))
     salida.push({ruta,linea:Math.min(retiro ?? 1, Math.max(1, fuente.getLineStarts().length)),tema:"accesibilidad",
       real:"Ejecutá axe en la pantalla cargada y comprobá toHaveNoViolations().", aviso:false});
 
   function visitar(n) {
+    if (!recorrido && ts.isAsExpression(n) && n.type.kind === ts.SyntaxKind.AnyKeyword)
+      marcar(n.type,"estructura-y-features","Reemplazá as any por el tipo del contrato o estrechá el tipo.");
+    if (!recorrido && !test) revisarUso(n,ruta,marcar);
     if (recorrido) revisarRecorrido(n,marcar);
     else if (test) {
+      revisarSnapshot(n,marcar);
       if (ts.isPropertyAccessExpression(n) && /^(it|test|describe|suite)(\.(concurrent|sequential))?\.(only|skip)$/.test(n.getText()))
         marcar(n,"tests","Quitá la selección exclusiva o la omisión incondicional de la prueba.");
       if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === "setTimeout" &&
@@ -175,7 +191,10 @@ export function revisarFuente({ruta,texto,antes,lineas,retiro,nuevo},salida,copi
     } else if (ts.isCallExpression(n)) {
       if (n.expression.kind === ts.SyntaxKind.ImportKeyword && n.arguments.length) importar(ruta,n.arguments[0],marcar);
       else llamada(n,ruta,marcar);
-    } else if (ts.isArrayLiteralExpression(n)) listaDeReferencia(n,marcar);
+    } else if (ts.isArrayLiteralExpression(n)) {
+      listaDeReferencia(n,marcar);
+      columnasEstaticas(n,ruta,marcar);
+    }
     else if (ts.isNewExpression(n) && /^(?:(?:window|globalThis)\.)?EventSource$/.test(n.expression.getText()) &&
         n.arguments?.length && tokenEnUrl(n.arguments[0]))
       marcar(n.arguments[0],"datos-y-api","Quitá el token de la URL. Usá el transporte autenticado compartido.");

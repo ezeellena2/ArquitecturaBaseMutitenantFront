@@ -1,6 +1,7 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
+import { axe } from "vitest-axe";
 import { describe, expect, it, vi } from "vitest";
 import type { AssistantProposalResponse } from "@/shared/api/types";
 import { platformOperator } from "@/test/mocks/currentUsers";
@@ -33,9 +34,10 @@ describe("Configuración de Formularios (E18)", () => {
         return HttpResponse.json({ version: received.version });
       }),
     );
-    const { user } = mountForms(formsMember(["forms.read", "forms.manage"]), orgRoute);
+    const { user, container } = mountForms(formsMember(["forms.read", "forms.manage"]), orgRoute);
     const pdf = await screen.findByRole("textbox", { name: "Páginas de un PDF" });
     expect(screen.getByText("Hoy vale 3, el máximo que puso Plataforma.")).toBeVisible();
+    expect(await axe(container)).toHaveNoViolations();
     await user.clear(pdf);
     await user.type(pdf, "6");
     await user.click(screen.getByRole("button", { name: "Guardar cambios" }));

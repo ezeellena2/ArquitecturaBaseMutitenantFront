@@ -48,7 +48,7 @@ Las pestañas copian la distribución móvil del tablero: `PageTabs.phoneColumns
 - `src/areas/business/roles/pages/RolesPage.tsx` y `roles/columns.tsx` (`rolePhoneRow`) (E4) · `src/areas/business/roles/pages/RoleEditorPage.tsx` (E4: los datos sueltos y los botones fijos abajo de M-Rol) · `src/shared/ui/Page.tsx` · los tableros M-* del [lienzo vigente](../design/lienzo/README.md).
 
 ## Lo verifica
-- `columns-mobile.test.ts` (E1)
+- `columns-mobile.test.ts` recorre las definiciones exportadas de áreas y módulos. El arnés local revisa los arrays estáticos tocados en `columns.tsx` o en `DataTable`.
 
 ## Detalle
 [frontend.md §4, «UI y pantallas» › «Teléfono»](../architecture/frontend.md#ui-y-pantallas)

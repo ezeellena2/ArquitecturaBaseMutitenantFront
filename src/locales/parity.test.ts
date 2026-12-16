@@ -1,4 +1,5 @@
 import { moduleComposition } from "@/app/moduleComposition";
+import { placeholders } from "../../scripts/reglas/criterios.mjs";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -45,9 +46,6 @@ function flatten(value: unknown, prefix = ""): Map<string, string> {
   );
 }
 
-function placeholders(value: string): string[] {
-  return [...new Set([...value.matchAll(/\{\{\s*([\w.]+)\s*\}\}/g)].map((match) => match[1]))].sort();
-}
 
 describe("paridad de traducciones", () => {
   it.skipIf(!hasCultureSource)("incluye textos para cada idioma habilitado por Cultures", () => {

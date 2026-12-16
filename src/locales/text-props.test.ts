@@ -1,12 +1,10 @@
 import { readFileSync, readdirSync } from "node:fs";
+import { isHumanText, textProps } from "../../scripts/reglas/criterios.mjs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const srcRoot = path.resolve(import.meta.dirname, "..");
 
-// textos-y-traducciones.md: todo texto de la interfaz sale de i18n. `react/jsx-no-literals` de oxlint mira solo el texto
-// entre etiquetas; este test mira los props que el usuario lee o el lector de pantalla dice.
-const textProps = ["placeholder", "aria-label", "aria-description", "aria-placeholder", "aria-roledescription", "aria-valuetext", "title", "alt", "label"];
 
 function sourceFiles(directory: string): string[] {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -17,15 +15,6 @@ function sourceFiles(directory: string): string[] {
   });
 }
 
-/**
- * Un texto para una persona: una frase («Cerrar menú»), una palabra con mayúscula («Guardar») o con tilde. No lo son una
- * clave (`title`), un identificador (`default`, `OrganizationUserState`), una máscara (`XXXX-XXXX`), una sigla ni un
- * separador (`, `).
- */
-function isHumanText(text: string): boolean {
-  if (!/\p{L}{2,}/u.test(text) || /^\s*\p{L}+(?:\p{Lu}\p{L}*)+\s*$/u.test(text)) return false;
-  return /\p{L}\s+\p{L}/u.test(text) || /^\s*\p{Lu}\p{Ll}/u.test(text) || /[áéíóúñü¿¡]/i.test(text);
-}
 
 /** El final de una expresión `{…}` de JSX que empieza en `start` (la llave de apertura), contando llaves y saltando textos. */
 function expressionEnd(source: string, start: number): number {

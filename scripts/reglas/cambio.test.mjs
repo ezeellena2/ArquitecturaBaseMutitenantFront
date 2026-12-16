@@ -143,6 +143,142 @@ test("solo inspecciona las llamadas preparadas del recorrido y la misma versión
   assert.deepEqual(controlar(dir,"HEAD"),salida);
 });
 
+test("paridad de claves anidadas, variables y vocabulario solo en los valores cambiados", t => {
+  const {dir, guardar, commit, git} = repo(t);
+  const es = "src/modules/whatsapp/locales/es/enums/chats.json", en = es.replace("/es/", "/en/");
+  const par = (a,b) => [archivo(es, JSON.stringify({k:a})),archivo(en, JSON.stringify({k:b}))];
+  assert.deepEqual(temas(...par("{{nombre}} de {{org.id}}","{{ org.id }}: {{nombre}} {{nombre}}")), []);
+  assert.deepEqual(temas(...par("Hola {{nombre}}","Hello")), [["textos-y-traducciones",false]]);
+  assert.deepEqual(temas(...par("Eliminar","Delete")), [["textos-y-traducciones",false]]);
+  assert.deepEqual(temas(...par("Activar","Activate")), []);
+  assert.deepEqual(temas(...par("Reactivar","Tenant")), [["textos-y-traducciones",false]]);
+  guardar(es,'{"vieja":"Eliminar","a":"{{n}}"}');
+  guardar(en,'{"vieja":"Delete","a":"{{n}}"}');
+  commit();
+  guardar(es,'{"vieja":"Eliminar","a":"{{n}}","b":"Hola {{persona}}"}');
+  guardar(en,'{"vieja":"Delete","a":"{{n}}","b":"Hello {{persona}}"}',false);
+  assert.equal(controlar(dir).length,1);
+  git("add","--",en);
+  assert.deepEqual(controlar(dir),[]);
+  commit();
+  guardar(en,'{"vieja":"Delete","a":"{{n}}","b":"Hello {{user}}"}');
+  const alerta = controlar(dir);
+  assert.equal(alerta.length,1);
+  assert.match(alerta[0].real,/variables/i);
+  commit();
+  assert.deepEqual(controlar(dir,"HEAD"),alerta);
+  git("rm","-q",en);
+  assert.equal(controlar(dir).length,3);
+});
+
+test("permisos de me y almacenamiento de sesión con las excepciones de ingreso", () => {
+  for (const code of ["me?.permissions?.includes(key)", "if (user.permissions) return ok", "session.user.permissions.some(fn)"])
+    assert.deepEqual(temas(archivo(pagina,code)), [["accesos-y-permisos",true]],code);
+  assert.deepEqual(temas(archivo(pagina,"role.permissions.includes(k); me.effectivePermissions.organization.includes(k)")),[]);
+  const sesion = "window.sessionStorage.setItem(key, value)";
+  assert.deepEqual(temas(archivo(pagina,sesion)), [["datos-y-api",false]]);
+  for (const ruta of ["src/auth/authConfig.ts","src/areas/public/auth/lib/loginEmail.ts","src/shared/hooks/safeStorage.ts","src/test/datos.ts"])
+    assert.deepEqual(temas(archivo(ruta,sesion)), []);
+});
+
+test("pantallas fuera de pages, renombres, axe omitido y snapshots de pantalla", () => {
+  const ruta = "src/modules/forms/settings/FormSettingsPage.test.tsx";
+  const carga = "mountForms(me, ruta);";
+  const axe = "expect(await axe(container)).toHaveNoViolations()";
+  assert.deepEqual(temas(archivo(ruta,carga)), [["accesibilidad",false]]);
+  assert.deepEqual(temas(archivo(ruta,carga, carga+axe)), [["accesibilidad",false]]);
+  assert.deepEqual(temas(archivo(ruta,carga+axe)), []);
+  assert.deepEqual(temas(archivo(ruta,carga+"// "+axe)), [["accesibilidad",false]]);
+  assert.ok(temas(archivo(ruta,carga+"it.skip('axe',async()=>{"+axe+"})")).some(([tema])=>tema==="accesibilidad"));
+  assert.deepEqual(temas(archivo("src/shared/hooks/useEditPage.test.tsx","renderHook(useEditPage)")), []);
+  for (const obj of ["document.body","container","app.container","asFragment()"])
+    assert.deepEqual(temas(archivo("src/a.test.tsx","expect("+obj+").toMatchSnapshot()")), [["tests",true]]);
+  assert.deepEqual(temas(archivo("src/a.test.tsx","expect(dto).toMatchInlineSnapshot()")),[]);
+});
+
+test("columnas estáticas de módulos y áreas, sin confundir partes dinámicas ni opciones", () => {
+  const ruta = "src/modules/forms/columns.tsx";
+  const col = '{id:"name",header:t("k"),type:"text",mobile:"primary",cell:r=>r}';
+  for (const code of ['export const columns = [{id:"a",mobile:"status"}]',
+    'export function createAColumns(t){return ['+col+','+col+']}'])
+    assert.deepEqual(temas(archivo(ruta,code)), [["responsive",false]],code);
+  for (const code of ["export const columns=["+col+"]","const options=[{id:1}]",
+    "const columns = [...dynamic, {id:1}]", "const columns = [{id:1,mobile:role}]"])
+    assert.deepEqual(temas(archivo(ruta,code)),[]);
+});
+
+test("errores por código, límites del contrato y atajos de tipado", () => {
+  for (const code of ['if (error.detail === text) x()', 'if (text !== caught.problem?.title) x()',
+    'switch (failure.message) {}', 'toast(err.traceId)', 'e.code === "General.ConcurrencyConflict"'])
+    assert.deepEqual(temas(archivo(pagina,code)),[["errores",false]],code);
+  assert.deepEqual(temas(archivo("src/shared/api/queryClient.ts",'e.traceId; e.code === "General.ConcurrencyConflict"'),
+    archivo(pagina,"fieldState.error.message; toast(error.detail); user.title === t(key)")),[]);
+  for (const code of ['<Input maxLength="12"/>','z.string().max(12)','z.number().max((-1))'])
+    assert.deepEqual(temas(archivo(pagina,code)),[["formularios",false]],code);
+  assert.deepEqual(temas(archivo(pagina,"Math.max(3, x); z.string().max(validationConstraints.name.max)")),[]);
+  for (const code of ["// @ts-ignore\nfn()", "data as any"])
+    assert.deepEqual(temas(archivo(pagina,code)),[["estructura-y-features",false]]);
+  assert.deepEqual(temas(archivo(pagina,'const a = "as any"; const b = "// @ts-ignore"; const c = x as const')),[]);
+});
+
+test("Intl y atributos visibles distinguen claves de traducciones y nombres técnicos", () => {
+  assert.deepEqual(temas(archivo(pagina,'new Intl.NumberFormat(locale)')), [["formatos",false]]);
+  assert.deepEqual(temas(archivo("src/shared/time/clock.ts","new Intl.DateTimeFormat()")),[]);
+  assert.deepEqual(temas(archivo(pagina,'<Icon aria-label="Cerrar menú" title={on ? "Abrir" : t("a")} />')),
+    [["textos-y-traducciones",false],["textos-y-traducciones",false]]);
+  assert.deepEqual(temas(archivo(pagina,'<Input label={t("Guardar")} placeholder="XXXX-XXXX" title="OrganizationUserState"/>')),[]);
+});
+
+test("la línea base, el umbral y el techo se comparan con la versión anterior", t => {
+  const {dir, guardar, commit} = repo(t);
+  const base = "src/test/duplicate-code-baseline.txt", detector = "src/test/duplicate-code.test.ts";
+  guardar(base,"a | b | 150");
+  guardar(detector,"const minimumTokens = 100;\nconst baselineCeiling = 150;");
+  commit();
+  guardar(base,"a | b | 125\nc | d | 12");
+  guardar(detector,"const minimumTokens = 101;\nconst baselineCeiling = 160;");
+  assert.deepEqual(controlar(dir).map(h=>h.tema),Array(3).fill("duplicacion"));
+  guardar(base,"# comentario\nb | a | 120");
+  guardar(detector,"const minimumTokens = 90;\nconst baselineCeiling = 120;");
+  assert.deepEqual(controlar(dir),[]);
+  guardar(base,"a | b | 151");
+  assert.equal(controlar(dir).length,1);
+});
+
+test("también revisa renombres de pantalla, bajas de primary y el detector rápido", t => {
+  const {dir, guardar, commit, git} = repo(t);
+  const carpeta = "src/modules/forms/settings/";
+  const detector = "scripts/reglas/copias.mjs";
+  guardar(carpeta+"Editor.test.tsx","render(<Editor/>)");
+  guardar(carpeta+"columns.tsx",'const columns = [\n {id:"a",mobile:"primary"},\n {id:"b"}\n]');
+  guardar(detector,"const minimo = 100, base = 1000003;");
+  commit();
+  git("mv",carpeta+"Editor.test.tsx",carpeta+"EditorPage.spec.tsx");
+  guardar(carpeta+"columns.tsx",'const columns = [\n {id:"b"}\n]');
+  guardar(detector,"const minimo = 101, base = 1000003;");
+  const alertas = controlar(dir);
+  assert.deepEqual(alertas.map(h=>h.tema).sort(),["accesibilidad","duplicacion","responsive"]);
+  commit();
+  assert.deepEqual(controlar(dir,"HEAD"),alertas);
+  git("rm","-q",detector);
+  assert.deepEqual(controlar(dir).map(h=>h.tema),["duplicacion"]);
+});
+
+test("ubica la variable que cambió en el mismo JSON y la directiva tras otra sentencia", () => {
+  const es = "src/locales/es/common.json", en = es.replace("/es/", "/en/");
+  const salida = revisarCambio(".",[
+    archivo(es,'{\n "a":{"nombre":"A"},\n "b":{"nombre":"B {{x}}"}\n}'),
+    archivo(en,'{"a":{"nombre":"A"},"b":{"nombre":"B"}}'),
+    archivo(pagina,"x()\n// @ts-ignore\ny()"),
+  ]);
+  assert.deepEqual(salida.map(h=>[h.tema,h.linea]),[["estructura-y-features",2],["textos-y-traducciones",3]]);
+});
+
+test("las reglas adicionales dejan intactas las líneas heredadas", () => {
+  const texto = "// @ts-ignore\nconst x = y as any;\nme.permissions.includes(k);\nnew Intl.NumberFormat();\nconst a = 1";
+  assert.deepEqual(revisarCambio(".",[{ruta:pagina,texto,antes:texto,lineas:new Set([5])}]),[]);
+});
+
 function repo(t) {
   const dir = mkdtempSync(join(tmpdir(), "reglas-front-"));
   t.after(() => rmSync(dir, {recursive:true, force:true}));

@@ -12,7 +12,7 @@ interface Row { id: string; name: string; status: string }
 
 const primary: Column<Row> = { id: "name", header: "Nombre", type: "text", value: (row) => row.name, mobile: "primary" };
 const status: Column<Row> = { id: "status", header: "Estado", type: "status", tones: { enum: "TestStatus", tones: { Active: "success" } }, value: (row) => row.status, mobile: "status" };
-const areaColumns = import.meta.glob<Record<string, unknown>>("../../areas/**/columns.tsx", { eager: true });
+const allColumns = import.meta.glob<Record<string, unknown>>(["../../areas/**/columns.tsx", "../../modules/**/columns.tsx"], { eager: true });
 
 function columnDefinitions(module: Record<string, unknown>): Column<unknown>[][] {
   return Object.entries(module).flatMap(([name, value]) => {
@@ -21,16 +21,20 @@ function columnDefinitions(module: Record<string, unknown>): Column<unknown>[][]
       return [value as Column<unknown>[]];
     }
     if (name.startsWith("create") && name.endsWith("Columns") && typeof value === "function") {
-      const factory = value as unknown as (t: (key: string, options?: unknown) => string) => Column<unknown>[];
-      return [factory((key) => key)];
+      const t = (key: string) => key;
+      // Las respuestas arman las columnas desde la consulta, incluso sin preguntas visibles.
+      const args = name === "createFormRecordColumns"
+        ? [{ t, columns: [], columnDiff: [], scopeKey: "test", formId: "1", currentSearch: "", hasCustomerOnPage: false }]
+        : [t];
+      return [value(...args) as Column<unknown>[]];
     }
     return [];
   });
 }
 
 describe("columnas móviles", () => {
-  it("verifica las definiciones reales de columnas exportadas o creadas por las áreas", () => {
-    for (const [file, module] of Object.entries(areaColumns)) {
+  it("verifica las definiciones reales de columnas exportadas o creadas por las áreas y módulos", () => {
+    for (const [file, module] of Object.entries(allColumns)) {
       const definitions = columnDefinitions(module);
       expect(definitions.length, file).toBeGreaterThan(0);
       for (const columns of definitions) {

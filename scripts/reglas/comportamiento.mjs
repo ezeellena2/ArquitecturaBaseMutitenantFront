@@ -26,7 +26,7 @@ export function seleccionar(rutas) {
 // El código sin preparar, incluso en un archivo parcialmente preparado, queda fuera de Vitest.
 export function conIndice(raiz, ejecutar) {
   const git = (...args) => execFileSync("git",args,{cwd:raiz,maxBuffer:16*1024*1024});
-  const entradas = ["src","public","package.json","tsconfig*.json","vite*.ts","index.html"];
+  const entradas = ["src","public","package.json","tsconfig*.json","vite*.ts","index.html","scripts/reglas/criterios.mjs"];
   if (!git("ls-files","--modified","--others","--exclude-standard","-z","--",...entradas).length)
     return ejecutar(raiz);
   mkdirSync(join(raiz,".local"),{recursive:true});
