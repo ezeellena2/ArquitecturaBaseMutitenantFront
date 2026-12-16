@@ -10,10 +10,10 @@
         "estado": "Apagado"
       },
       "actor": "Lucía Fernández · Grupo Delta",
-      "resultado": "Revisá las acciones de Formularios.",
+      "resultado": "En el menú de Formularios aparecen Suscribirme, Probar gratis 14 días y Pedir.",
       "titulo": "Módulos · Apagado",
-      "texto": "Abrí Módulos con el perfil indicado.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Compará estado, precio mensual y próximo precio de Formularios en Grupo Delta.",
+      "avanzar": "Abrí el menú ⋮ y revisá las tres opciones.",
       "ruta": "/org/modulos"
     },
     {
@@ -22,9 +22,9 @@
         "estado": "Oferta retirada"
       },
       "actor": "Lucía Fernández · Grupo Delta",
-      "resultado": "Tu suscripción sigue vigente. Podés cambiar la tarjeta o darla de baja.",
+      "resultado": "El contrato sigue vigente y admite cambio de tarjeta o baja. No hay alta nueva.",
       "titulo": "Módulos · Oferta retirada",
-      "texto": "Revisá «Formularios» y comprobá qué queda disponible.",
+      "texto": "Revisá la oferta retirada de Formularios.",
       "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
       "ruta": "/org/modulos"
     },
@@ -34,9 +34,9 @@
         "estado": "Acceso por dos vías"
       },
       "actor": "Lucía Fernández · Grupo Delta",
-      "resultado": "Conservás el acceso por la cortesía aunque termine la gracia.",
+      "resultado": "La gracia termina el 26/12/2026 y la cortesía sigue hasta el 31/01/2027.",
       "titulo": "Módulos · Acceso por dos vías",
-      "texto": "Revisá «Formularios» y comprobá qué queda disponible.",
+      "texto": "Compará los dos orígenes de acceso de Formularios.",
       "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
       "ruta": "/org/modulos"
     },
@@ -46,9 +46,9 @@
         "estado": "Consulta del asistente"
       },
       "actor": "Lucía Fernández · Grupo Delta",
-      "resultado": "Podés usar Formularios hasta el 26 de diciembre. Tu límite actual es de 500 respuestas por día.",
+      "resultado": "El asistente informa la prueba hasta el 26/12/2026 y 500 respuestas diarias. No contrata.",
       "titulo": "Módulos · Consulta del asistente",
-      "texto": "Revisá «¿Hasta cuándo puedo usar Formularios?» y comprobá qué queda disponible.",
+      "texto": "Consultá hasta cuándo puede usarse Formularios.",
       "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
       "ruta": "/org/modulos"
     },
@@ -106,10 +106,10 @@
         "estado": "Propuesta del asistente"
       },
       "actor": "Lucía Fernández · Grupo Delta",
-      "resultado": "Revisá el módulo que propone el asistente.",
+      "resultado": "La persona confirma el pedido sin cargo para Grupo Delta. Plataforma resuelve y avisa por correo.",
       "titulo": "Pedir un módulo · Propuesta del asistente",
-      "texto": "Abrí Pedir un módulo con el perfil indicado.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Revisá la propuesta del asistente y el módulo seleccionado.",
+      "avanzar": "En Probar, elegí Pedir y recorré la cancelación del pedido pendiente.",
       "ruta": "/org/modulos · Pedir"
     },
     {
@@ -118,9 +118,9 @@
         "estado": "Propuesta sin autorización"
       },
       "actor": "Lucía Fernández · Grupo Delta",
-      "resultado": "Tu permiso cambió desde que el asistente preparó el pedido.",
+      "resultado": "El pedido no se envía y se ofrece volver al inicio.",
       "titulo": "Pedir un módulo · Propuesta sin autorización",
-      "texto": "Revisá «No se pudo enviar el pedido» y comprobá qué queda disponible.",
+      "texto": "Intentá seguir con la propuesta después de perder el permiso.",
       "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
       "ruta": "/org/modulos · Pedir"
     },
@@ -130,9 +130,9 @@
         "estado": "Oferta retirada antes de confirmar"
       },
       "actor": "Lucía Fernández · Grupo Delta",
-      "resultado": "Se retiró la oferta mientras revisabas la propuesta.",
+      "resultado": "No se envía el pedido. Volvé a Módulos.",
       "titulo": "Pedir un módulo · Oferta retirada antes de confirmar",
-      "texto": "Revisá «Formularios ya no está disponible» y comprobá qué queda disponible.",
+      "texto": "Revisá la propuesta cuando Plataforma ya retiró el módulo.",
       "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
       "ruta": "/org/modulos · Pedir"
     },
@@ -142,10 +142,10 @@
         "estado": "Probar gratis"
       },
       "actor": "Lucía Fernández · Grupo Delta",
-      "resultado": "Verificá la duración de la prueba.",
+      "resultado": "Son 14 días sin tarjeta ni cargo automático, del 16/12/2026 al 30/12/2026.",
       "titulo": "Prueba y baja · Probar gratis",
-      "texto": "Abrí Prueba y baja con el perfil indicado.",
-      "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
+      "texto": "Revisá el calendario y las condiciones de la prueba de Formularios.",
+      "avanzar": "En Probar, elegí Probar gratis y comprobá el vencimiento.",
       "ruta": "/org/modulos · Confirmar"
     },
     {
@@ -154,9 +154,9 @@
         "estado": "Cortesía finalizada"
       },
       "actor": "Lucía Fernández · Grupo Delta",
-      "resultado": "La cortesía no consumió tu prueba.",
+      "resultado": "La cortesía no consumió la prueba. Aún se puede probar una sola vez.",
       "titulo": "Prueba y baja · Cortesía finalizada",
-      "texto": "Revisá «¿Probar Formularios?» y comprobá qué queda disponible.",
+      "texto": "Compará la cortesía que terminó el 15/12/2026 con la prueba comercial.",
       "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
       "ruta": "/org/modulos · Confirmar"
     },
@@ -166,9 +166,9 @@
         "estado": "Baja durante la prueba"
       },
       "actor": "Lucía Fernández · Grupo Delta",
-      "resultado": "Podés seguir usando la prueba. La baja no se puede deshacer.",
+      "resultado": "Se cancela el próximo cobro. La prueba sigue hasta el 26/12/2026. La baja es irreversible.",
       "titulo": "Prueba y baja · Baja durante la prueba",
-      "texto": "Revisá «¿Dar de baja Formularios?» y comprobá qué queda disponible.",
+      "texto": "Revisá la baja de una suscripción durante la prueba.",
       "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
       "ruta": "/org/modulos · Confirmar"
     },
@@ -178,9 +178,9 @@
         "estado": "Baja sin período pago"
       },
       "actor": "Lucía Fernández · Grupo Delta",
-      "resultado": "Tus datos se guardan durante 90 días.",
+      "resultado": "El uso termina al confirmar. Sin reembolso. Los datos se conservan 90 días desde el fin del último acceso.",
       "titulo": "Prueba y baja · Baja sin período pago",
-      "texto": "Revisá «¿Dar de baja Formularios?» y comprobá qué queda disponible.",
+      "texto": "Revisá la baja con cobro rechazado y sin otros derechos vigentes.",
       "avanzar": "Revisá el resultado y avanzá al siguiente estado.",
       "ruta": "/org/modulos · Confirmar"
     },

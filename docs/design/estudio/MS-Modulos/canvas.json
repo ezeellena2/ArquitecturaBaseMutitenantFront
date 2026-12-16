@@ -262,7 +262,7 @@
       "y": 925,
       "w": 1840,
       "h": 95,
-      "text": "Base v4 · MOD-Modulos.dc.html · Oferta retirada · Acceso por dos vías · Consulta del asistente · Aprobado 16/12/2026 · Genérico, Nexobyte, Tower Travel y Del Sud · escritorio y celular"
+      "text": "V1A aprobada · 16/12/2026 · Catálogo, oferta y orígenes · 01–04 · Genérico, Nexobyte, Tower Travel y Del Sud · Escritorio y celular · Botones móviles compactos"
     },
     "MS-Suscribir": {
       "page": "org",
@@ -278,7 +278,7 @@
       "y": 1975,
       "w": 1840,
       "h": 95,
-      "text": "Base v4 · MOD-Pedir.dc.html · Propuesta sin autorización · Oferta retirada antes de confirmar · Aprobado 16/12/2026 · Genérico, Nexobyte, Tower Travel y Del Sud · escritorio y celular"
+      "text": "V1A aprobada · 16/12/2026 · Pedido directo y propuesta del asistente · 09–11 · Genérico, Nexobyte, Tower Travel y Del Sud · Escritorio y celular · Botones móviles compactos"
     },
     "MS-Confirmar": {
       "page": "org",
@@ -286,7 +286,7 @@
       "y": 1975,
       "w": 1840,
       "h": 95,
-      "text": "Base v4 · MOD-Confirmar.dc.html · Cortesía finalizada · Baja durante la prueba · Baja sin período pago · Aprobado 16/12/2026 · Genérico, Nexobyte, Tower Travel y Del Sud · escritorio y celular"
+      "text": "V1A aprobada · 16/12/2026 · Prueba, cortesía y baja · 12–15 · Genérico, Nexobyte, Tower Travel y Del Sud · Escritorio y celular · Botones móviles compactos"
     },
     "MS-Exportar": {
       "page": "org",
