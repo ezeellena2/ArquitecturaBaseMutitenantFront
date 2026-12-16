@@ -24,21 +24,23 @@ export function BroadcastWindowSummary({ start, until, hours }: WindowProps) {
   </span>;
 }
 
-export function BroadcastWindowFields({ start, until, hours, onStart, onUntil, onValidity, startLabel, startError, endError }: WindowProps & {
+export function BroadcastWindowFields({ start, until, hours, onStart, onUntil, onValidity, startLabel, startError, endError, showErrors = true }: WindowProps & {
   onStart?: (date: string | null) => void;
   onUntil: (date: string | null) => void;
   onValidity: (valid: boolean) => void;
   startLabel: string;
   startError?: string;
   endError?: string;
+  showErrors?: boolean;
 }) {
   const { t } = useTranslation("whatsapp");
   const format = useFormat();
   const { maximum, error } = broadcastWindow(start, until, hours);
-  const invalidEnd = error === "end" && maximum && !format.isLoading
-    ? t("broadcasts.window.invalid", { max: format.formatDateTime(maximum) }) : undefined;
+  const invalidEnd = showErrors && error === "end"
+    ? maximum && !format.isLoading ? t("broadcasts.window.invalid", { max: format.formatDateTime(maximum) }) : t("broadcasts.window.afterStart")
+    : undefined;
   return <>
-    {onStart && <FormField label={startLabel} required error={startError ?? (error === "start" ? t("broadcasts.window.future") : undefined)}>
+    {onStart && <FormField label={startLabel} required error={startError ?? (showErrors && error === "start" ? t("broadcasts.window.future") : undefined)}>
       <DateTimeField value={start} onChange={onStart} />
     </FormField>}
     <FormField label={t("broadcasts.window.until")} error={endError ?? invalidEnd}>

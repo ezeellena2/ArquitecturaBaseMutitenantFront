@@ -91,7 +91,7 @@ export function RescheduleBroadcastDialog({ broadcast, returnFocusTo, onClose }:
           ? <Button type="button" onClick={reload} disabled={busy}>{update}</Button>
           : <Button type="button" onClick={(event) => { if (event.detail <= 1) submit(); }} pending={save.isPending} disabled={busy || invalid || conflict || !allowed}
             pendingLabel={t("whatsapp:broadcasts.form.scheduling")}>
-            {t(reviewing ? "whatsapp:broadcasts.window.confirm" : "whatsapp:broadcasts.window.reviewAgain")}
+            {t(reviewing ? "whatsapp:broadcasts.window.confirmReschedule" : "whatsapp:broadcasts.window.reviewAgain")}
           </Button>}
       </DialogFooter>
     </DialogContent>

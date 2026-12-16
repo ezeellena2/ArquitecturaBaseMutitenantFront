@@ -76,7 +76,15 @@ describe("Nueva difusión", () => {
     await user.click(screen.getByRole("button", { name: pickerName("Cuándo") })); await user.click(await screen.findByRole("option", { name: "Programar" }));
     fireEvent.change(await screen.findByRole("textbox", { name: /Fecha y hora/ }), { target: { value: "20/12/2038, 09:00" } });
     await screen.findByText("312 contactos");
-    fireEvent.change(screen.getByRole("textbox", { name: /Enviar hasta/ }), { target: { value: "20/12/2038, 12:00" } });
+    const end = screen.getByRole("textbox", { name: /Enviar hasta/ });
+    fireEvent.change(end, { target: { value: "20/12/2038, 09:00" } });
+    const review = screen.getByRole("button", { name: "Revisar programación" });
+    expect(review).toBeEnabled();
+    await user.click(review);
+    expect(await screen.findByText(/El límite debe ser posterior al inicio/)).toBeVisible();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(bodies).toHaveLength(0);
+    fireEvent.change(end, { target: { value: "20/12/2038, 12:00" } });
     await user.click(screen.getByRole("button", { name: "Revisar programación" }));
 
     const dialog = await screen.findByRole("dialog", { name: "¿Programar «Horario de fiestas»?" });

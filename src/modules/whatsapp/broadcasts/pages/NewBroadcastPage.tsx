@@ -244,7 +244,7 @@ function BroadcastEditor({ initial, initialTemplate }: { initial: BroadcastForm;
         onChange={(next) => { if (next !== whenField.field.value) whenField.field.onChange(next === "schedule" ? "schedule" : "now"); }}
         options={[{ value: "now", label: t("whatsapp:broadcasts.form.now") }, { value: "schedule", label: t("whatsapp:broadcasts.form.later") }]} />
     </FormField>
-    <BroadcastWindowFields start={start} until={deadline.field.value} hours={hours}
+    <BroadcastWindowFields start={start} until={deadline.field.value} hours={hours} showErrors={form.formState.isSubmitted}
       startLabel={t("whatsapp:broadcasts.form.dateTime")} onStart={scheduled ? scheduleField.field.onChange : undefined}
       onUntil={deadline.field.onChange} onValidity={setValidEnd}
       startError={errors.scheduledAtUtc?.message} endError={errors.sendUntilUtc?.message} />
@@ -259,10 +259,10 @@ function BroadcastEditor({ initial, initialTemplate }: { initial: BroadcastForm;
     <Page title={t("whatsapp:broadcasts.form.title")} backTo={{ to: broadcastsPath, label: t("whatsapp:broadcasts.back") }}
       summary={t("whatsapp:broadcasts.form.draft")} phoneSubtitle={t("whatsapp:broadcasts.form.draft")} banner={edit.banner}
       actions={phone
-        ? <><EstimateLine estimate={estimateData} /><Button type="submit" form="new-broadcast" disabled={invalidWindow}>{submitLabel}</Button></>
+        ? <><EstimateLine estimate={estimateData} /><Button type="submit" form="new-broadcast">{submitLabel}</Button></>
         : <>
           <Button variant="outline" asChild><Link to={broadcastsPath}>{t("common:actions.cancel")}</Link></Button>
-          <Button type="submit" form="new-broadcast" disabled={invalidWindow}>{submitLabel}</Button>
+          <Button type="submit" form="new-broadcast">{submitLabel}</Button>
         </>}>
       <form id="new-broadcast" noValidate aria-label={t("whatsapp:broadcasts.form.title")} onSubmit={(event) => { void review(event); }} className="flex flex-col gap-3.5">
         <Section title={t("whatsapp:broadcasts.form.section")} phone="untitled">{fields}</Section>
