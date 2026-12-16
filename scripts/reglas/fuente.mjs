@@ -126,9 +126,26 @@ function hayAxe(arbol) {
   return analiza && exige;
 }
 
+function revisarRecorrido(n,marcar) {
+  if (!ts.isCallExpression(n) || !ts.isPropertyAccessExpression(n.expression)) return;
+  const metodo = n.expression.name.text;
+  if (metodo === "fulfill") {
+    const opciones = n.arguments[0];
+    if (opciones && ts.isObjectLiteralExpression(opciones)) {
+      const props = opciones.properties;
+      // Pasar la respuesta real demorada y simular la vista HTML de Meta son usos válidos.
+      if (props.length === 1 && props[0].name?.text === "response") return;
+      if (props.some(p=>ts.isPropertyAssignment(p) && p.name.text === "contentType" &&
+          /^text\/html\b/i.test(literal(p.initializer))) && !props.some(p=>p.name?.text === "json")) return;
+    }
+  } else if (metodo !== "routeFromHAR") return;
+  marcar(n,"tests","Verificá que la API responda de verdad en el recorrido. Reservá las simulaciones para proveedores externos.",true);
+}
+
 export function revisarFuente({ruta,texto,antes,lineas,retiro,nuevo},salida,copias) {
+  const recorrido = ruta.startsWith("scripts/");
   const test = /\.(test|spec)\.tsx?$/.test(ruta);
-  if (!test && (/\/test\/|[Tt]estSupport\.tsx?$/.test(ruta) || /\bfrom\s+["'](?:@\/test\/|(?:\.\.?\/)+(?:[^"']*\/)?test\/)/.test(texto))) return;
+  if (!recorrido && !test && (/\/test\/|[Tt]estSupport\.tsx?$/.test(ruta) || /\bfrom\s+["'](?:@\/test\/|(?:\.\.?\/)+(?:[^"']*\/)?test\/)/.test(texto))) return;
   const parsear = codigo => ts.createSourceFile(ruta,codigo,ts.ScriptTarget.Latest,true);
   const fuente = parsear(texto);
   const linea = pos => fuente.getLineAndCharacterOfPosition(pos).line+1;
@@ -146,7 +163,8 @@ export function revisarFuente({ruta,texto,antes,lineas,retiro,nuevo},salida,copi
       real:"Ejecutá axe en la pantalla cargada y comprobá toHaveNoViolations().", aviso:false});
 
   function visitar(n) {
-    if (test) {
+    if (recorrido) revisarRecorrido(n,marcar);
+    else if (test) {
       if (ts.isPropertyAccessExpression(n) && /^(it|test|describe|suite)(\.(concurrent|sequential))?\.(only|skip)$/.test(n.getText()))
         marcar(n,"tests","Quitá la selección exclusiva o la omisión incondicional de la prueba.");
       if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === "setTimeout" &&
@@ -179,5 +197,5 @@ export function revisarFuente({ruta,texto,antes,lineas,retiro,nuevo},salida,copi
     ts.forEachChild(n,visitar);
   }
   visitar(fuente);
-  if (!test) copias(fuente,lineas,salida);
+  if (!test && !recorrido) copias(fuente,lineas,salida);
 }

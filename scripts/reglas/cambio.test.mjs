@@ -114,6 +114,35 @@ test("una copia de 100 tokens requiere dos tramos del cambio y excluye imports y
   assert.deepEqual(temas(archivo("src/a.ts", imports), archivo("src/b.ts", imports)), []);
 });
 
+test("en el recorrido real avisa por respuestas simuladas y respeta la red real y los tests del runner", () => {
+  const json = "await route.fulfill({json: {ok: true}})";
+  for (const ruta of ["scripts/test-e2e-real.test.mjs","scripts/test-e2e-real-login.mjs",
+    "scripts/recorrido-usuario.mjs","scripts/e2e/mcp.mjs","scripts/e2e-completo-login.mjs"]) {
+    assert.deepEqual(temas(archivo(ruta,json)), [["tests",true]]);
+    assert.deepEqual(temas(archivo(ruta,"import x from '../test/helpers.mjs';\n"+json)), [["tests",true]]);
+    assert.deepEqual(temas(archivo(ruta,"await page.routeFromHAR(path)")), [["tests",true]]);
+    assert.deepEqual(temas(archivo(ruta,"await route.fulfill({response, body: otro})")), [["tests",true]]);
+    assert.deepEqual(temas(archivo(ruta,"// "+json+"\nawait route.fulfill({ response }); route.abort(); route.continue();")), []);
+    assert.deepEqual(temas(archivo(ruta,'await route.fulfill({contentType: "text/html; charset=utf-8", body: vista})')), []);
+  }
+  for (const ruta of ["scripts/recorrido-usuario.test.mjs","scripts/test-e2e-real-ui.test.mjs","scripts/capturar.mjs"])
+    assert.deepEqual(temas(archivo(ruta,json)), []);
+});
+
+test("solo inspecciona las llamadas preparadas del recorrido y la misma versión en CI", t => {
+  const {dir, guardar, commit} = repo(t);
+  const ruta = "scripts/recorrido-usuario-login.mjs";
+  const deuda = "await route.fulfill({json: datos})";
+  guardar(ruta,deuda);
+  commit();
+  guardar(ruta,deuda+"\nawait page.routeFromHAR(path)");
+  guardar(ruta,"",false);
+  const salida = controlar(dir);
+  assert.deepEqual(salida.map(h=>[h.tema,h.linea,h.aviso]), [["tests",2,true]]);
+  commit();
+  assert.deepEqual(controlar(dir,"HEAD"),salida);
+});
+
 function repo(t) {
   const dir = mkdtempSync(join(tmpdir(), "reglas-front-"));
   t.after(() => rmSync(dir, {recursive:true, force:true}));

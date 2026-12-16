@@ -33,7 +33,7 @@
 - Desactivar casos con `.skip` o dejar una selección `.only`. Si una prueba depende del entorno, declará la condición explícita.
 - Depender de una espera fija para comprobar un vencimiento. Usá el reloj falso de Vitest o esperá una señal observable. El arnés avisa para que revises el caso.
 - Tests que dependen del orden.
-- Reemplazar el recorrido real por MSW o por el arnés de capturas: esas pruebas tienen objetivos distintos.
+- Sustituir la API, la sesión, el correo o la base del recorrido real por dobles. El arnés avisa al tocar llamadas a `routeFromHAR` o `fulfill` en los scripts de recorrido y E2E. Omite el reenvío de `{ response }` y el HTML explícito sin JSON. Revisá el destino y el origen de los datos. Se admiten proveedores externos simulados, demoras y cortes para probar reintentos.
 
 ## Copiá de
 - `src/areas/business/roles/pages/RolesPage.test.tsx` y `RoleEditorPage.test.tsx` (E4) muestran el caso de carga con axe y la prueba en el teléfono. `src/areas/business/roles/lib/permissionPicker.test.ts` (E4) cubre la lógica de una feature sin pantalla.

@@ -11,7 +11,8 @@ const git = (cwd, args) => execFileSync("git", ["-c","core.quotepath=false",...a
 function archivosDelCambio(raiz, revision) {
   const diff = git(raiz, ["diff","--no-color","--no-textconv","--no-ext-diff","--no-renames",
     "--src-prefix=a/","--dst-prefix=b/","-U9999999", ...(revision ? [revision+"^",revision] : ["--cached"]),
-    "--","src/*.ts","src/*.tsx","src/locales/*.json","src/modules/*/locales/*.json",":(exclude)src/shared/api/generated/**"]);
+    "--","src/*.ts","src/*.tsx","src/locales/*.json","src/modules/*/locales/*.json",":(exclude)src/shared/api/generated/**",
+    "scripts/test-e2e-real*.mjs","scripts/recorrido-usuario*.mjs","scripts/e2e-completo*.mjs","scripts/e2e/*.mjs"]);
   const archivos = [];
   for (const parche of diff.split(/^diff --git /m)) {
     const indice = parche.indexOf("\n@@ ");
@@ -98,7 +99,12 @@ export function revisarCambio(raiz, archivos, revision = "HEAD") {
       traducciones.set(a.ruta,a);
       continue;
     }
-    if (a.texto == null || !/^src\/.*\.tsx?$/.test(a.ruta) || a.ruta.startsWith("src/shared/api/generated/")) continue;
+    if (a.texto == null || a.ruta.startsWith("src/shared/api/generated/")) continue;
+    if (!/^src\/.*\.tsx?$/.test(a.ruta)) {
+      if (!/^scripts\/(?:test-e2e-real|recorrido-usuario|e2e-completo|e2e\/).*\.mjs$/.test(a.ruta)) continue;
+      if (/\.(test|spec)\.mjs$/.test(a.ruta) && a.ruta !== "scripts/test-e2e-real.test.mjs") continue;
+      if (!/fulfill|routeFromHAR/.test(a.texto)) continue;
+    }
     revisarFuente(a, salida, copias);
   }
   idiomas(raiz,traducciones,revision,salida);
