@@ -57,7 +57,7 @@
       "tablero": "NT-Calendario",
       "tweaks": {},
       "actor": "Noelia Ruiz · Grupo Delta",
-      "resultado": "Las horas ambiguas requieren elegir un instante y un día cerrado desplaza la próxima apertura.",
+      "resultado": "Una hora repetida usa la primera aparición válida y genera una sola ejecución. Un día cerrado desplaza la próxima apertura.",
       "titulo": "Calendario de atención",
       "texto": "Revisá el horario hábil y las excepciones antes de guardar otra revisión.",
       "avanzar": "Avanzá para comprobar «Hora repetida».",
@@ -72,7 +72,7 @@
       "actor": "Noelia Ruiz · Grupo Delta",
       "resultado": "En teléfono agenda cronológica. Ver hora faltante o repetida y día sin disponibilidad. Un cambio genera nueva revisión y no resucita períodos ejecutados.",
       "titulo": "Hora repetida",
-      "texto": "Hay dos instantes posibles en la zona elegida. Revisá cuál se usará antes de guardar.",
+      "texto": "El 07/11/2027 las 01:30 ocurren dos veces en Nueva York. Se usará la primera aparición (UTC−4).",
       "avanzar": "Continuá con «Simular horario».",
       "ruta": "/automatizaciones/calendarios/{id}",
       "accion": "Comprobar hora repetida"

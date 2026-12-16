@@ -16,8 +16,8 @@
       "control": "Al pasar a Personal desaparece el ejemplo de Delta y se conserva la selección propia de cada acceso.",
       "limite": "Alternar en Personal no modifica Delta. En móvil la explicación precede al control. Conflicto ofrece «Ver lo nuevo» y mantiene el valor aún no aplicado.",
       "revisiones": {
-        "NT-Preferencias": "51eb721b6152d0466cb80d19b534b76b4f75de962096969fa81468e9385593b5",
-        "M-NT-Preferencias": "23fa4fab8a337912bd18ff0d4d37e6cb96bfeb3f9349813432c1254797c3525d"
+        "NT-Preferencias": "82d9a75ac296325b7522d62025c240304fc1db7b4d7dc221bf1c4215d3db0d7e",
+        "M-NT-Preferencias": "f9f33f37600b34baaac239389870690d7ee9ba10e44b00294af712cfd89b3de0"
       }
     },
     "NT-Abrir": {
@@ -26,8 +26,8 @@
       "control": "La cancelación conserva Bosque. Las referencias ajenas, inexistentes o vencidas tienen la misma salida sin asunto.",
       "limite": "Probar desde Bosque un vínculo de Delta en teléfono. Cancelar devuelve a la sesión anterior. Vencido, inexistente y ajeno muestran la misma salida segura. Nunca mostrar el asunto antes de autorizar.",
       "revisiones": {
-        "NT-Abrir": "75d7ff70b4ecac8e7922f71aba84785d77c19821d47175d26bc8038323463f95",
-        "M-NT-Abrir": "f7258df43b6d3988635b82bad7df46c79e380a547470b562e572cef13234bae7"
+        "NT-Abrir": "1c105e81d73287f710962c60ba1652579bc73b9833eb6ba63f7b43a2809416d5",
+        "M-NT-Abrir": "f9bf34418c88c3fcb8dc3445c3fa2da9fe4c181f376f4aec76b26b8351529097"
       }
     },
     "NT-Recordatorios": {
@@ -36,8 +36,8 @@
       "control": "Los próximos admiten cambios. Al cumplirse S-082 se actualizan estado y acciones en ambas listas.",
       "limite": "En teléfono agrupar por fecha civil con más resultados al final. Al vencer durante una edición cerrar el editor con el estado actual sin crear otra ocurrencia.",
       "revisiones": {
-        "NT-Recordatorios": "87d9a978ee15b2d4348e6c34cc67c115d1ead9001ab3949b740157a609ca07b4",
-        "M-NT-Recordatorios": "bf6a990e6b97f789ee1d47f932bf901e61dec9dfd6582a324f05d385b15f42f8"
+        "NT-Recordatorios": "15d90708dfa064edd50c5b8c5b013a377ac035238647068ffaeb4e3b2ccdc5e7",
+        "M-NT-Recordatorios": "8474c830bea0594b5e414ffdbe5b0885e030debfd9a0236dbbc90b3d8a2056b1"
       }
     },
     "NT-Recordatorio": {
@@ -46,8 +46,8 @@
       "control": "El horario corregido aparece antes de guardar. Si se retira el recurso, el editor se cierra sin conservar su referencia.",
       "limite": "En teléfono usar controles de fecha del sistema. Fecha pasada, hora inexistente, recurso revocado y doble toque tienen explicación y salida. Mostrar la corrección por cambio horario antes de guardar.",
       "revisiones": {
-        "NT-Recordatorio": "63267695162b404bd559368572700dcf87fbf1f84468e14d5aa30c3f38513f46",
-        "M-NT-Recordatorio": "f93f913009847ea81ac7ba5fee90eab242907c45373106f0d41f9a73a2047ce4"
+        "NT-Recordatorio": "b6d9619646416df1c5762390404738677726ac2aca4ddbb6351c1e1dde0c1806",
+        "M-NT-Recordatorio": "b8e1aa98f53b8bcdede768f3c5b81efa2b99e923320eec3ffe64371c6d80a7ea"
       }
     },
     "NT-Reglas": {
@@ -56,8 +56,8 @@
       "control": "Las inmediatas se consultan en Formularios. Pausar cancela los pendientes recuperables. Reanudar solo admite solicitudes nuevas.",
       "limite": "Sin módulo se retira la navegación. En teléfono distinguir el estado activo del borrador. Pausar exige leer el efecto sobre el trabajo recuperable.",
       "revisiones": {
-        "NT-Reglas": "0bf0b5c19409c508c230321b2c6780c19549795af6c7d9e93ae8e39199b0913f",
-        "M-NT-Reglas": "5ed14866ba3326ae03e6c7315ed4f672a35b7039bc84b0604fb23cea8aa25f46"
+        "NT-Reglas": "4ffb5baa1666c8c01cc186f6180f4d60bf0c40a547bc8eb7efe8646addcf4040",
+        "M-NT-Reglas": "f1080374f3a825b0adfd8209a8fa936ebca6ffe223a224ab964a6667a1330304"
       }
     },
     "NT-Regla": {
@@ -66,8 +66,8 @@
       "control": "El resumen refleja la demora elegida. La falta de rol impide activar y el duplicado permite consultar la definición.",
       "limite": "En móvil una decisión por sección. Duplicado abre la definición accesible. Si falta el rol, impedir activación y permitir corregir. No revelar miembros.",
       "revisiones": {
-        "NT-Regla": "bf81fa084d1404248ed7880ed12188e572ccb16e0cbc9948e718b144b19a1475",
-        "M-NT-Regla": "f75c8a7f86a515e466a317447a4b75a697f00cd1060de64748cbbf5471d08ae3"
+        "NT-Regla": "b24d4f703e6860ad4c1a583e37d6e7d8db73923181aa97e4b22e9c26046a0536",
+        "M-NT-Regla": "6a075a0f2a17c1bb44460a0afef77f8adebe8acafa1fa19ff3fc56b2aeb30f0a"
       }
     },
     "NT-Simulacion": {
@@ -76,8 +76,8 @@
       "control": "Solo queda la cronología autorizada. Al revocar la solicitud desaparecen el caso y sus decisiones.",
       "limite": "En móvil lista vertical. Revocar el caso durante la vista y eliminar los datos. Volver al editor sin producir entradas, cuota de envío ni auditoría de entrega.",
       "revisiones": {
-        "NT-Simulacion": "dbe8fd4fa3fb52ae440544518bd93674a600e9515cc17239866618e691af8f8d",
-        "M-NT-Simulacion": "c091137ac0cbc9558b6405cdb5b56a2c08e4e0b9b19f78948c9c185da371fe4c"
+        "NT-Simulacion": "4b1e02921e8a41ce49c3dbdb9d81e6ba5d5b4afb07fc35cc71b2803ed25b4847",
+        "M-NT-Simulacion": "5a1373d6540b75c0c7395f15c2c9ea6bba25a3511a80ce3614e7e891ce1bf49b"
       }
     },
     "NT-Agenda": {
@@ -86,8 +86,8 @@
       "control": "La agenda distingue atrasos, correcciones y revisiones. Sin casos elegibles se retiran los vencimientos de ejemplo.",
       "limite": "En móvil fecha y estado primero. Mostrar atraso, cancelación por corrección y cambio de revisión. La agenda vacía explica si nunca hubo un caso elegible.",
       "revisiones": {
-        "NT-Agenda": "461b0a7389a4a31871583675e96e8b779949bd833cd06c559920841b83fb58a0",
-        "M-NT-Agenda": "f779ee1bd7b3c3abe2321d197e30e99740b750ab688ca5db63281760cb14d075"
+        "NT-Agenda": "3665aeb9d93223a8de9a4d868eeaea42f9e21ba5226d747963afd530d7f7d46e",
+        "M-NT-Agenda": "6eeca79a27b01983b4262ff46fd0397fc1b2233c925c8663df46b946253e2e72"
       }
     },
     "NT-Resumen": {
@@ -96,8 +96,8 @@
       "control": "La modalidad desactivada oculta la próxima salida. Un correo pendiente requiere verificación.",
       "limite": "En teléfono mostrar el efecto de cruzar medianoche y el próximo día hábil cuando corresponda a un calendario instalado. Sin correo verificado ofrecer ir a Mi cuenta. Evitar resumen vacío.",
       "revisiones": {
-        "NT-Resumen": "93dd76a12afe8246900dd22ad2f159ff9e66be7874f90c709a8c60debf5dec04",
-        "M-NT-Resumen": "e687bb91b2d3c349805f3004cdb3efece66c0afdba2f37077c1ae904d17acaef"
+        "NT-Resumen": "f824089ad717c313497d5a2529dcf1e5650578e8563d5ec3801601b1d25e2d23",
+        "M-NT-Resumen": "fdcfe3877356ce345b0051b0df708fd5cc80853c3336ac0e452a6802405737ad"
       }
     },
     "NT-Entregas": {
@@ -106,8 +106,8 @@
       "control": "Al perder acceso desaparece E-418 de ambas listas y se ajusta el total antes de exportar.",
       "limite": "En teléfono el detalle sustituye columnas secundarias. Separar aceptación de lectura. Sin permiso de origen desaparece también de totales y descarga.",
       "revisiones": {
-        "NT-Entregas": "be18d000349acbf60f521077d7bc75e5f9b96bbd0fcd6656c950e75f7d7434e8",
-        "M-NT-Entregas": "5e1ff8e0863694efd1490fa63e50e3b6b1e5a3be88918078cc0211feb77c0bee"
+        "NT-Entregas": "39d6cbe19504ef45ce56d568a3fea5ab98cf6ead0119987835bfbb06f1611997",
+        "M-NT-Entregas": "668bf8ea98af1aef0ca536d7c513528610490fa2983cd088a2d70ed79484d12c"
       }
     },
     "NT-Diagnostico": {
@@ -116,8 +116,8 @@
       "control": "Se informa una causa propia por vez. Las preferencias no exponen roles ni decisiones privadas.",
       "limite": "En móvil una explicación y una acción. No identificar reglas privadas, roles o decisiones de otro usuario. El administrador solo recibe una causa operacional.",
       "revisiones": {
-        "NT-Diagnostico": "d4a5e10b29267f3f92e27aac0e46d63ecb1b1403a93299cdb7ae82ca655d849e",
-        "M-NT-Diagnostico": "8c178881f9f69d4e168d21cb8687d8ae1f48e8c53b5d1df4e5ab54913f2c667e"
+        "NT-Diagnostico": "00f89b90eee7dd9433e54e3a02e251ce48fa33e8c05b21a460c85b8c31971d63",
+        "M-NT-Diagnostico": "564fa85af495243877bf920b2b785ecc07aaba6d3f45988dd67eb09133cf1f33"
       }
     },
     "NT-Revision": {
@@ -126,8 +126,8 @@
       "control": "Un recibo tardío conserva la evidencia, cancela el reintento y deja una sola entrega.",
       "limite": "En teléfono separar revisión de reintento. Doble clic conserva la operación original. Un recibo tardío durante la confirmación invalida la acción.",
       "revisiones": {
-        "NT-Revision": "f473806598a0a4acafe80ecc574a0c9adf279cd5324738d62e6b1f8122c0d35f",
-        "M-NT-Revision": "a05b7dcf8dba622f99bcff6351763ed703985dbbf3486752bbb172447b19bff4"
+        "NT-Revision": "bd1a502c30514eb95b85f058b46b53ce4940b8c4d0a1880823083ed822c3896d",
+        "M-NT-Revision": "d01d5392ad2a34a88270967aa54fb15c651dbd7828c409287e7011cc31ed29f4"
       }
     },
     "Plat-NT-Remitentes": {
@@ -136,8 +136,8 @@
       "control": "La capacidad de acceso está reservada. Sin credencial o cupo no se habilita el remitente operativo.",
       "limite": "En teléfono ocultar material de conexión. Credencial inválida o falta de capacidad impide habilitar. Un fallo del grupo operativo no toca códigos ni invitaciones.",
       "revisiones": {
-        "Plat-NT-Remitentes": "98dbc75fb0c7511b36a9908f40c72c1fee80e5b1434c34b2dcab768960c37dcc",
-        "M-Plat-NT-Remitentes": "635464f4f23c813a9931ab8fd6d7fdef314f99f1f66a979877c939b95284b8e1"
+        "Plat-NT-Remitentes": "77ce6a29f02b72cec650c562847562e91f1f4e9615beb8550c49c77802b52af1",
+        "M-Plat-NT-Remitentes": "3ea5b5f7250e45d9aed0ad71a38a7b7f215f475bfbefed4c168423abfcf80de4"
       }
     },
     "Plat-NT-Politicas": {
@@ -146,8 +146,8 @@
       "control": "El valor efectivo precede a la edición. Un tramo superpuesto o sin cobertura bloquea publicar.",
       "limite": "En móvil mostrar primero el valor efectivo. Rechazar huecos, solapamientos ambiguos y cambios sin motivo. Publicación concurrente fuerza comparación.",
       "revisiones": {
-        "Plat-NT-Politicas": "8b2d1301eec5cc7b8a45b8828305e6941468e7f1b4e9948f1d725d71cf9e212d",
-        "M-Plat-NT-Politicas": "075044e4ed66d57574b85ceb40deb08fb7e38cff989aa73bb14013d205a2a888"
+        "Plat-NT-Politicas": "aa08f98b5f054fb16e6c11e69fa8e502219acd49099a88d80ba94fd7ed7fbc4e",
+        "M-Plat-NT-Politicas": "f92311eb55d55414f25151e4ef8a7329c0aea2b55bdda747dbd4ed984792acec"
       }
     },
     "NT-Politicas": {
@@ -156,8 +156,8 @@
       "control": "El límite solicitado no puede superar el de Plataforma. La reducción mantiene en pausa las reglas afectadas.",
       "limite": "En móvil apilar los tres valores con rótulo. Una reducción de Plataforma muestra qué se detuvo sin reactivar lo anterior.",
       "revisiones": {
-        "NT-Politicas": "1ecb74a936bb820658fd0a11a30d06e9b6e467d445df1c040a0caa844d0294f5",
-        "M-NT-Politicas": "27480214f0ae0b95586107dd7388d55bdc11fe70116661f0cab9ef0688de9ead"
+        "NT-Politicas": "58e1a64a1c1457ad4daebbca76d5444572b3d66ca2225b0cd72a66be3e4f1c16",
+        "M-NT-Politicas": "b915d9025f518cc5b38eca6f0ab932fa910836045a9db60628710961ffc4843e"
       }
     },
     "NT-Plantillas": {
@@ -166,8 +166,8 @@
       "control": "Las revisiones en uso permiten consultar dependencias. Solo lectura conserva consulta sin ofrecer cambios.",
       "limite": "En teléfono mantener idioma y revisión. No permitir borrar una revisión usada. Sin permiso de edición conservar lectura cuando corresponda.",
       "revisiones": {
-        "NT-Plantillas": "746ca8c6478748ef8c14966be0a5825eecb15b7b8a571d599c4938b8a5d9ca1b",
-        "M-NT-Plantillas": "a480f8858ef13df73d4e1c59498f512f9d142d522ebce9471d399df82f34aff8"
+        "NT-Plantillas": "89dcc13098d84510462a4647d94809a8438d4bd37644e1a6f2aa166650e1b428",
+        "M-NT-Plantillas": "fd09c8e441921583494c76986787203319eeada79a1df59ed1a29e68f1ca3f0c"
       }
     },
     "NT-Plantilla": {
@@ -176,8 +176,8 @@
       "control": "La vista previa usa el borrador editado. Una variable retirada o variante requerida ausente frena la publicación.",
       "limite": "En móvil alternar edición y vista previa sin perder el texto. Campo retirado invalida la publicación. Sin variante requerida no emitir. No exigir dos traducciones al cliente.",
       "revisiones": {
-        "NT-Plantilla": "20d18681823ae6380c0423ab6c8dd03ee5f0dbddf1e40c6f2cceae25fb678a0f",
-        "M-NT-Plantilla": "f10ca7eb2a8bf8c82fb92a697039f223a69b880939114a904687da6f994252e6"
+        "NT-Plantilla": "599ca6e0df08cd02278070c3e796574b8c564d8b31fd8278ae02e30387d21134",
+        "M-NT-Plantilla": "0f4a4759f490ee9982dd5d3d99b845eadb6c888c8be2c73c4e4e1ca0283d0c19"
       }
     },
     "Plat-NT-Plantillas": {
@@ -186,8 +186,8 @@
       "control": "Las variables de las dos variantes deben coincidir antes de solicitar revisión de servicio.",
       "limite": "En teléfono señalar idioma faltante sin duplicar formularios. Una categoría de identidad reservada no se ofrece en promociones. Falta de paridad bloquea publicación.",
       "revisiones": {
-        "Plat-NT-Plantillas": "ab963f820047b753b8d0e7fa43d9d607c6306775601e7bc704cab645fe0e14b1",
-        "M-Plat-NT-Plantillas": "b27c9200a5c0b0fadf1efbbfcdc72b3cbacb451879e86b2e1d7120260e7a1157"
+        "Plat-NT-Plantillas": "d12a69c12f3beb499f7e3f46b77d2af8135e35b2d0864d72ddbcbc0185f8c348",
+        "M-Plat-NT-Plantillas": "0b7efc862c399cc8bbe7d1f5c411f37f43dddde65670e67ed316dea5ca99ebfb"
       }
     },
     "NT-Aprobaciones": {
@@ -196,8 +196,8 @@
       "control": "Se ve quién preparó el alcance y qué cambió. El autor queda excluido de la aprobación independiente.",
       "limite": "Mostrar si se necesita prueba reciente, si es el mismo autor o si venció la revisión. En móvil fijar el resumen de costo antes de confirmar, sin ocultar diferencias.",
       "revisiones": {
-        "NT-Aprobaciones": "af3c07d9a0acc57053904a04885f21087b297b17befa010d9c24dbaebe2f555b",
-        "M-NT-Aprobaciones": "b2cfaae8d16f945a166b6776259d0829fbebb7f97cc0c9868eb2c89cd337f199"
+        "NT-Aprobaciones": "ef36f8f5fbd52e7088f06d9bf7e92665fd9afc9042d387074dd6f255460d30ce",
+        "M-NT-Aprobaciones": "ffe7f12613b851228d7a005b366b75bf56714028601c3d4b6312f528ecf0aaa6"
       }
     },
     "Plat-NT-Aprobaciones": {
@@ -206,8 +206,8 @@
       "control": "El operador sin prueba no puede decidir y la revocación retira la cola antes de confirmar.",
       "limite": "En móvil explicar el bloqueo de identidad. Si se retira el permiso antes de aceptar, cerrar el detalle y no modificar la aprobación.",
       "revisiones": {
-        "Plat-NT-Aprobaciones": "a5df3427f8f8e73a22a098022ae4eea16dc5d9540776fae382578567603e16bb",
-        "M-Plat-NT-Aprobaciones": "cb7d0233278cd8599bba3dd260b92c688163561e4476a2bdb6dc47927be60001"
+        "Plat-NT-Aprobaciones": "09108ceea7b6d83902289647f8edd939fa23cfa2e41aa93fba9316490e71309d",
+        "M-Plat-NT-Aprobaciones": "de09372fd3144774ad9bea2be99d547be09d5f010d4e91426c136b976ce2400b"
       }
     },
     "NT-Ensayo": {
@@ -216,8 +216,8 @@
       "control": "El ensayo compara el resultado anterior. Si falta simulador no se muestra un resultado exitoso.",
       "limite": "En teléfono conservar la advertencia en cada paso. Un adaptador sin soporte de ensayo bloquea el escenario. Salir nunca convierte el ensayo en envío.",
       "revisiones": {
-        "NT-Ensayo": "4b013003f04704a8ebbb495f682f066018247bf95b18b474d3e667d9d6bb622e",
-        "M-NT-Ensayo": "e9b47a766314d56eeddc063dae2eb0ccecc86fe4e9e00162d2aca81212926eeb"
+        "NT-Ensayo": "a2b765959cc0186ac93db3bd48ac9579788c57da7f37f2093710763673262ec3",
+        "M-NT-Ensayo": "87cb3c7a2f3d0ac3a53e8b34917b0c836423964c095ce04422aed5ea46338b5c"
       }
     },
     "Plat-NT-Comunicados": {
@@ -226,8 +226,8 @@
       "control": "El operador de consulta conserva la cobertura sin acciones de alta, edición ni resolución.",
       "limite": "En móvil mostrar estado y cobertura. Señalar destinatarios todavía en preparación. Un operador de lectura no recibe acciones de cambio.",
       "revisiones": {
-        "Plat-NT-Comunicados": "aca96817d1f6755876d2f6beeaa2c5f0c87ede5e8c2bd3b22c02d91f0fdab5ed",
-        "M-Plat-NT-Comunicados": "6d65f7a25d883580e0a67388f9f9ca5125c99b7d20083181355102ad9c0ba297"
+        "Plat-NT-Comunicados": "88cdbbae58fb6f1868d023e4d7a40205cae0f795e7b03b6a4436811c0a8411be",
+        "M-Plat-NT-Comunicados": "b1825a074d782f8063ea03d21d72744e4163698e6207b4bec4b0a65964f5f652"
       }
     },
     "Plat-NT-Editor": {
@@ -236,8 +236,8 @@
       "control": "El corte que cambia exige preparación nueva. Sin destino autorizado no se incorpora a otros miembros.",
       "limite": "En teléfono dividir selección y revisión. Un cambio de corte, contenido o severidad invalida confirmación. Sin destino válido ofrecer corregir y nunca elegir otros miembros.",
       "revisiones": {
-        "Plat-NT-Editor": "63e9a094ae453456ddb6c6cbdf695fe3c4bda30837bffe62271c5f23a09c763f",
-        "M-Plat-NT-Editor": "f1aaf38322052c7cb1f2c7abaee4e5517f6b6f70350bc69b46ee9f1f997fedca"
+        "Plat-NT-Editor": "a503745df6c10a125f35ae3897d40f2dfeb342967c85f98aa15f338a000de07a",
+        "M-Plat-NT-Editor": "8a2f086b0c93097bb0be6b6c1c92dbc9a91e124df0577a548351d836306679ef"
       }
     },
     "Plat-NT-Resultado": {
@@ -246,8 +246,8 @@
       "control": "El detalle institucional conserva el motivo agregado y la cobertura pendiente sin datos personales.",
       "limite": "En teléfono ofrecer detalle de organización sin personas, contenido privado ni direcciones. Mostrar cobertura parcial mientras haya bases en mantenimiento.",
       "revisiones": {
-        "Plat-NT-Resultado": "0c5e805b299fe316d11621ed5d20af1af4b3e8a7a7d00d5dbe0c605f5f8142db",
-        "M-Plat-NT-Resultado": "baf972714e2326d163a9101f0c1416442015a1ecc48346da26d8ba86a43ed030"
+        "Plat-NT-Resultado": "53f4903f32f9e367f8b311e9d973c811ddc9f52b17cb23ab93423670c4961a5d",
+        "M-Plat-NT-Resultado": "5c2fc863ee76c103893bcbcbcea1b4ced61c7cbf6f68b5293154767f73a884ff"
       }
     },
     "NT-Responsables": {
@@ -256,8 +256,8 @@
       "control": "Reemplazar la dirección invalida el canal anterior. El desafío exige verificación antes de guardar.",
       "limite": "En teléfono desafío en pantalla propia con reenvío limitado. Cambiar dirección invalida la anterior. Sin suscripción comercial se mantiene la gestión.",
       "revisiones": {
-        "NT-Responsables": "6d73ce67c12d0493d12fe18925456e1687beab99c19b3c18e5660d1af93f9c7e",
-        "M-NT-Responsables": "18069a06c79254c51f9e1dae9da71ea7e279bc6f0e68233bf1226cff6acec4ea"
+        "NT-Responsables": "29392551634746c5f699c678758f6ee342ad7075a7dd440e8d86c7d1726fa5bc",
+        "M-NT-Responsables": "0fb3b974546eb33c2d8b346ef82c4ec3d95abc54340635eedc3f8c8c47ca4a80"
       }
     },
     "NT-Comunicado-Lectura": {
@@ -266,8 +266,8 @@
       "control": "El acuse confirmado reemplaza el pedido pendiente y conserva el historial de actualizaciones.",
       "limite": "En móvil ver la última actualización primero. Distinguir lectura personal de acuse institucional. Un segundo responsable ve el acuse ya registrado y la hora.",
       "revisiones": {
-        "NT-Comunicado-Lectura": "7e4ad99dcd28da6be434e45c45fb6f3f77f0330960c2de22ec237eeb98fe09d3",
-        "M-NT-Comunicado-Lectura": "9369c420d558e7846c4673f97f7ede1209ae12add7a0d4a7555e25e4fcf5c11d"
+        "NT-Comunicado-Lectura": "2bf6f637cb0f8b579fe0a8d84d412d760b829970b5d75f7959f3fca3087ce179",
+        "M-NT-Comunicado-Lectura": "1ea4a8f165c08cd1a0425ee09585e9cba2de77879f2807be88d7ce4ef59b9ec3"
       }
     },
     "NT-Publicos": {
@@ -276,8 +276,8 @@
       "control": "El segmento requiere estimación nueva si cambia la fuente. No se puede continuar al editor con el corte inválido.",
       "limite": "En móvil condiciones verticales y resumen sin listado nominal. Un origen cambiado requiere recalcular. Una estimación no autoriza el envío.",
       "revisiones": {
-        "NT-Publicos": "5c18b53a67f1b3f038f50301404fdd2727adc85ecc4ab61973a6af22e63b7c46",
-        "M-NT-Publicos": "1fd8efcb452ae0588a66fb17d20d15eb76e1018f30f3bc57e493d2ce32058049"
+        "NT-Publicos": "1f0c6e07dbb3b67e0c02c26402faedb8163ebe2f4cba781e1b76b5a1ef96ab05",
+        "M-NT-Publicos": "075bfbd4027dfd53eed1715acd542052fd11c69af571dc0a0aa343f863a58288"
       }
     },
     "NT-Campana": {
@@ -286,8 +286,8 @@
       "control": "La prueba tiene un destino de control explícito. Presupuesto, remitente y corte bloquean la revisión cuando corresponde.",
       "limite": "En móvil pasos con resumen persistente. Bloquear remitente no verificado, tope superado y audiencia en preparación. Diferenciar prueba real de ensayo.",
       "revisiones": {
-        "NT-Campana": "cc2ee05f6cf817467ce2a7ec7cd01300aa19d8936f7b72acc239d0e44f024759",
-        "M-NT-Campana": "095bc5cbfd9ec7b6ec7627fbf2f612d0c1a34b49012311799eec640884237224"
+        "NT-Campana": "e5e0b5f7cdc405412acdec919208134a867863a07b0c96e21069dc1284ccd5a2",
+        "M-NT-Campana": "e641417db342d880436e88c1bb86efb631f0ea183c5080c63358daeb6691207f"
       }
     },
     "NT-Campana-Revision": {
@@ -296,8 +296,8 @@
       "control": "La revisión ampliada exige aprobación nueva. Pausa, reanudación y detención corresponden al estado vigente.",
       "limite": "En móvil mostrar destino y costo antes de confirmar. Una baja reduce el envío. Una ampliación origina otra revisión y nunca añade filas al corte aprobado.",
       "revisiones": {
-        "NT-Campana-Revision": "b69449dc5b5339ba0dd6abbf9b66a708e62cefea4c14322ddb9e452f6a2b6406",
-        "M-NT-Campana-Revision": "d2a9b85b6e807890ad9e23b09f985bf93b8464180c2192124fe5974dc7f6c556"
+        "NT-Campana-Revision": "afcc9f9fc0ca6e08254079ec64a88c2292bb229edd1151f04edf24864ac3bef3",
+        "M-NT-Campana-Revision": "ece65473615326c60f919b29661ba012b546206f950a9ef1ab0d3ce9b322c028"
       }
     },
     "NT-Consentimientos": {
@@ -306,8 +306,8 @@
       "control": "El último retiro prevalece. El detalle usa datos enmascarados y no ofrece conceder consentimiento.",
       "limite": "En teléfono mostrar estado y fecha, ocultar destino completo. La retirada se conserva con módulo apagado. No conceder consentimiento en nombre del cliente.",
       "revisiones": {
-        "NT-Consentimientos": "60a0364b47721d50f1f587ee7e86cf7bc140373bd9ad62f8c463d4e2c7c44b26",
-        "M-NT-Consentimientos": "76044592d8fb5c9ecd6b0725c33a1457d3e3bf4ea4e4e110b4747abb88cc4430"
+        "NT-Consentimientos": "8b20827f4a83c350734cf00e2db6697162309e4fb4b7f14c1f98bb83a9eedadb",
+        "M-NT-Consentimientos": "d04b2e5b26d41b62e3462a72ffc3b2f39211157e41ddd311346826457cb39b51"
       }
     },
     "NT-Importacion": {
@@ -316,8 +316,8 @@
       "control": "La interrupción permite reanudar desde la fila confirmada. El lote confirmado no vuelve a ofrecer el alta.",
       "limite": "En teléfono ofrecer resumen y motivos de fila sin consultar identidades globales. Ante interrupción reanudar sin duplicados. Evidencia ausente mantiene al contacto excluido.",
       "revisiones": {
-        "NT-Importacion": "13d1551fd8c9da2186f39b9af587b28ab7262879554cc4b40e9836b7196eccc7",
-        "M-NT-Importacion": "d806d18a0877fcbbb6d05a8b2f3228e671b6ad3503dd6786e68f2b5bff463f99"
+        "NT-Importacion": "3ca95346d96186413cf64f21662af6c802027d420aaaee647452f4dbc73de485",
+        "M-NT-Importacion": "42fd0b472cfb0171c1e5e9a146e57c71b1daa06dfef55ad44ff4aa04fb9737ce"
       }
     },
     "NT-Suscripciones-Organizaciones": {
@@ -326,8 +326,8 @@
       "control": "Al cambiar de organización se eliminan datos, autorizaciones y acciones de la organización anterior.",
       "limite": "En teléfono resaltar la organización antes de retirar. No aparecen roles laborales. Un cambio en Delta no altera Bosque y prevalece frente a una importación.",
       "revisiones": {
-        "NT-Suscripciones-Organizaciones": "58d0616eb6ad01e427eecad8b68bb9451b35e1dcb2523d74e5a9febdf6f9f37c",
-        "M-NT-Suscripciones-Organizaciones": "1c520539b40a04be49ea2b0be6b92285e796c0064e5fd886abd340ed81d82297"
+        "NT-Suscripciones-Organizaciones": "e117aea8ae42e5fc217646e4c558e0300f4ce7a880940669dbb0ff17f0af8750",
+        "M-NT-Suscripciones-Organizaciones": "f6de3b353fc48228abda11e6a738f0fba63f3872882b2bad0ca5f1b798fa45ac"
       }
     },
     "NT-Baja": {
@@ -336,8 +336,8 @@
       "control": "La visita no produce una baja. La confirmación es neutra y no muestra direcciones ni cambia la sesión.",
       "limite": "En teléfono acción visible sin rastreo ni contenido privado. Visita automática, prueba vencida y doble envío no revelan contactos. El POST automático del proveedor es independiente.",
       "revisiones": {
-        "NT-Baja": "57ee65dfec44c9765366d34f2d24aefcb3359ca713ee57d9ca454f7822d8ac48",
-        "M-NT-Baja": "e425143f2757c6136d56ad1d65ef2dee4a6b8699bdb1a2e55569738d0daafca9"
+        "NT-Baja": "47d3945a82015f1a7cbd2af674f0ce7ee28c1a7156132b86bd31be418f051ccf",
+        "M-NT-Baja": "31db9ee8cba4e085a009de1d6ba8b20bb798a819286086f4030b3a66349e03aa"
       }
     },
     "NT-Dominio": {
@@ -346,8 +346,8 @@
       "control": "El remitente sin dominio autorizado no permite probar ni publicar con la identidad de acceso.",
       "limite": "En teléfono presentar cada requisito en una fila. Dominio pendiente o suspendido impide publicar. Nunca usar el remitente de ingreso como reserva.",
       "revisiones": {
-        "NT-Dominio": "5f37194634441b902c406114a27ed9f862a03d766513c8aa070e9659f93971b4",
-        "M-NT-Dominio": "1250742d0ab38d124ee6ad3dc95a2cffcc68208ce73804e740bef0dcac36b326"
+        "NT-Dominio": "eebcef183e37fa3d6a8b7b124de44d503086ed18ec160243e59808e79d7e3551",
+        "M-NT-Dominio": "9a2f20d14014639c4105f6b81b8006adcd4f8dd96b310634cdecd0c431d94777"
       }
     },
     "NT-WhatsApp": {
@@ -356,8 +356,8 @@
       "control": "La cuenta seleccionada limita sus números. No se ofrecen números ajenos ni plantillas retiradas.",
       "limite": "En móvil destacar el número elegido. Plantilla retirada, ventana cerrada o cuenta ajena bloquean la salida. No ofrecer números de Plataforma.",
       "revisiones": {
-        "NT-WhatsApp": "305a2f41300f6377dafffd3f9d4b576db4d672a169cc2526987a94ebb14d3f9c",
-        "M-NT-WhatsApp": "288ea38beb5e5dc0096371494efbb1a4233d8d2351030acdfa8ae9077d3a9431"
+        "NT-WhatsApp": "95646663fa609d0df642f7da70c9fa9d540c4c1d3380a855c34c14a542b7757b",
+        "M-NT-WhatsApp": "bd7851e147470d4df83138fa4c566649c3d06483ef8a669f873d0ea6d815bc71"
       }
     },
     "NT-Canal-Estado": {
@@ -366,8 +366,8 @@
       "control": "La desconexión conserva la comprobación más reciente y la historia de la difusión.",
       "limite": "En móvil separar disponibilidad de resultado. Ante desconexión mostrar última comprobación y suspender nuevas admisiones sin enviar de nuevo.",
       "revisiones": {
-        "NT-Canal-Estado": "4b35c696908652ab5b537bb454b3e7554a5a7ad44caddbbc7a3e0e21f4458b65",
-        "M-NT-Canal-Estado": "1136dcf04b400ba1f92c54b4bec221b3cd5426ccd980d16c5504652d980bdf54"
+        "NT-Canal-Estado": "4c78e39d953c7430ad44d657557ee8e7a3c6369eed5b259c0c3e332dcac6dea4",
+        "M-NT-Canal-Estado": "bd23d000e1de15e865b2d02290cec8926a6c8b5c6fe4736459838d0688b449a4"
       }
     },
     "NT-Conversacion": {
@@ -376,8 +376,8 @@
       "control": "La conversación simple conserva la atención aun sin automatizaciones y oculta la referencia de campaña.",
       "limite": "En móvil volver a la conversación y conservar posición. Perder el permiso elimina el vínculo. Con solo WhatsApp contratado subsiste la difusión simple.",
       "revisiones": {
-        "NT-Conversacion": "923619119c1ebe81e1c9f58fb8dd29f06c57b22e2e1a4d2191799d5b031ec9f2",
-        "M-NT-Conversacion": "cacd67365d4bd21d9ae66ddfd092c247df1424b12654725451f4e05dd496999c"
+        "NT-Conversacion": "2131033b983327e56742b2f2fc8e477c1a1e843ac1bcca821c99802aa614f427",
+        "M-NT-Conversacion": "6f8881c1c1d013317efb3efaab0136e7fbe8b0a3e9508f5b1dec7c72cbb24255"
       }
     },
     "NT-Origenes": {
@@ -386,8 +386,8 @@
       "control": "Los orígenes retirados desaparecen del listado. La regla dependiente continúa en pausa.",
       "limite": "En teléfono describir el evento en lenguaje de negocio. Un módulo apagado retira sus orígenes y deja la revisión dependiente pausada.",
       "revisiones": {
-        "NT-Origenes": "0b40b2c8e6f1a0318dc7425fd7ec47c6f7ce4decc0d22a740092c881e0a6d4d3",
-        "M-NT-Origenes": "a596768856108667e48af4d4421b7a4eb7ce8714585df33cf9f056a38b9bea17"
+        "NT-Origenes": "eacd439521caeae7087fbb757b99f8e1b62f53acd6471f894c4ee710d96b5beb",
+        "M-NT-Origenes": "84aedbe82903003bdb9fad0947243ad5b6cd8f3430a4b7ae442fb0096e49ca25"
       }
     },
     "NT-Secuencia": {
@@ -396,18 +396,18 @@
       "control": "La secuencia admite reordenamiento por teclado. Ciclos y ramas incompletas impiden revisar.",
       "limite": "En móvil un paso por tarjeta numerada. Mostrar ramas sin salida, referencias cruzadas y ciclo directo antes de publicar. Desconocido no equivale a no leído.",
       "revisiones": {
-        "NT-Secuencia": "af7048f9208ce23f9ada9563767c7a7887696b30d85ff557e61d7dc069b6f880",
-        "M-NT-Secuencia": "b00a81ee4be46b46938360bb3e671519a325a6fe2c360cce7ca422d0af2c3185"
+        "NT-Secuencia": "f7bd95c224023591f661aa5989f747d9f4802c99b05f1c9d92014847ec6a24d9",
+        "M-NT-Secuencia": "be55618e920443c84d717f34bb03c65c446d3c50065d13349ca4a589dbb33d18"
       }
     },
     "NT-Calendario": {
       "spec": "n8-secuencias.md",
       "ruta": "/automatizaciones/calendarios/{id}",
-      "control": "Las horas ambiguas requieren elegir un instante y un día cerrado desplaza la próxima apertura.",
+      "control": "Una hora repetida usa la primera aparición válida y genera una sola ejecución. Un día cerrado desplaza la próxima apertura.",
       "limite": "En teléfono agenda cronológica. Ver hora faltante o repetida y día sin disponibilidad. Un cambio genera nueva revisión y no resucita períodos ejecutados.",
       "revisiones": {
-        "NT-Calendario": "8b05f95bdcf0bd480fc9f2578785ea8473974e0e16b1b217c4b94fe958f1d2fc",
-        "M-NT-Calendario": "c14fa34fcb677aa4a26c425d123852bcaab9ead468ff396cc122e3529a0113a6"
+        "NT-Calendario": "746cfe10e0641d4908af399b64029a3e17cb74c2c32db64593fdbed7e02850eb",
+        "M-NT-Calendario": "b4fcf8f87362f379441ea8d17e4e68c731e448ef8eb32f71d4ccebc77d1fedab"
       }
     },
     "NT-Simulacion-Temporal": {
@@ -416,8 +416,8 @@
       "control": "La simulación por revisión distingue el freno por frecuencia y retira el ejemplo ante pérdida de permiso.",
       "limite": "En teléfono lista vertical antes y después. Nunca enviar ni avanzar el cursor. Un cambio de permisos elimina la muestra.",
       "revisiones": {
-        "NT-Simulacion-Temporal": "19aa206ed3eb34b348f168c7f6f168511f1ed1bb0970fa5529cb292ccf276971",
-        "M-NT-Simulacion-Temporal": "c5175f2867d540a0173b6ef4b6409646326e906bb4f1d3966b36c21b44cbee5a"
+        "NT-Simulacion-Temporal": "1576378ae7aa2d4fa6b0e14b7444dc2f331297378023e1bcc82bbd56eb6dd888",
+        "M-NT-Simulacion-Temporal": "fc496a2da61d1133a3a92b4fe86dd6788a50b2da4f8dac26bc1a4f3ab78e638b"
       }
     },
     "NT-Empresa": {
@@ -426,8 +426,8 @@
       "control": "El ámbito incluye empresa y revisión. Al perder la asignación se descartan las reglas y sus acciones.",
       "limite": "En teléfono confirmar contexto al cambiar de empresa. Una asignación revocada limpia la lista. Sin autoridad empresarial no aparece la delegación.",
       "revisiones": {
-        "NT-Empresa": "cfd944e6db68d0e51288ec1e62139d8ffc81df8defbe9a3d15266e7b021ffffe",
-        "M-NT-Empresa": "a3f01aa9dd28e13dcf5ade42706f33529e2e9e819886b0fbc279ceda1e2a61fa"
+        "NT-Empresa": "07d9444184a9067a9ba7d305d210e012863e3fb9cd156a0008de2da8ee025244",
+        "M-NT-Empresa": "275d650dd4f3adb40d292f0d23e652fcb114aee23d90962971d833fbef6111f7"
       }
     },
     "NT-Seguimiento": {
@@ -436,8 +436,8 @@
       "control": "El silencio afecta solo a S-082. La pérdida de acceso elimina el editor y los datos de fondo.",
       "limite": "En teléfono acción en menú del recurso. El silencio no bloquea comunicaciones obligatorias. Al retirar acceso desaparece la referencia y se cancela lo recuperable.",
       "revisiones": {
-        "NT-Seguimiento": "d6e3e1d83b185301fddbd6c4cd1d8aeb3725e8615a890938e01576390ce9ff64",
-        "M-NT-Seguimiento": "ca4aa76a9f6b9a83aab3c7c9a6b7290621867f62927b365362342a10bc8839ce"
+        "NT-Seguimiento": "5f77dda923f7450b390d54064ff60408f52aa7948bcb7441dfe57b57804d7c7f",
+        "M-NT-Seguimiento": "e9ba40eff3a51f89027ca64c98f3872984c69caf10205d854065a24fb685cf31"
       }
     },
     "NT-Asistente": {
@@ -446,8 +446,8 @@
       "control": "El chat solicita desambiguación antes de abrir el borrador. El cambio de alcance vuelve a una persona.",
       "limite": "En móvil regresar al chat tras cancelar. Una referencia ambigua exige elegir entre opciones autorizadas. No sustituir una autorización vencida con texto del modelo.",
       "revisiones": {
-        "NT-Asistente": "41de3d8470d13fe6ee5d998db8d1da28bdcd0ab7be0f34c02a19ac5a5cfa920f",
-        "M-NT-Asistente": "4ba78b54891c443282096ea08569f21f2033a0579615dfba534202e4e0205785"
+        "NT-Asistente": "5d7791937b108f2af928cf6a001775b061465a7959991e22052e329a369e6b0d",
+        "M-NT-Asistente": "dfaa9bf600f7c0ca5f0d76af3e1c43ecbbe8e5e039f38878b570a91061ce9d8c"
       }
     },
     "NT-Integraciones": {
@@ -456,8 +456,8 @@
       "control": "Revocar la credencial deja el mandato inactivo sin acciones de disparo ni material secreto.",
       "limite": "En móvil mostrar límites antes de confirmar. Una credencial revocada aparece inactiva. No mostrar claves ni permitir que una integración apruebe su mandato.",
       "revisiones": {
-        "NT-Integraciones": "704c30cd4537d220b2d0072ca34ab1c78e600cc73566365ecfa2d958d68da57d",
-        "M-NT-Integraciones": "7974c70dd4602a88879d1e8324c94a589a8f87b79c04c1b2c375d0f902861526"
+        "NT-Integraciones": "b7daccde19851b47b8ca2b44b332bdecefe4df14d7b21aeb9d2774d37301bd14",
+        "M-NT-Integraciones": "38eca6869e40b878a691c5df9efcf284eca14a3e607a2ad68e84b12074f74b81"
       }
     },
     "NT-Ejecucion": {
@@ -466,8 +466,8 @@
       "control": "Una solicitud repetida conserva EX-240. El mandato vencido no ofrece otro destinatario.",
       "limite": "En teléfono repetir una solicitud perdida devuelve el mismo recibo. Sin mandato o revisión válida no se ofrecen destinatarios alternativos.",
       "revisiones": {
-        "NT-Ejecucion": "7dfb8eeb3009878ba88d736fdd96ee341cd7349f2fa7ea95a5c8d2624e6ce82d",
-        "M-NT-Ejecucion": "21834c1199f93f2fdab636adb9f7560c98f6b6213738121b684e06a2502398c1"
+        "NT-Ejecucion": "959c15e9a78ade185158f7051e474a3985b959823d187eccbcc1975b78186444",
+        "M-NT-Ejecucion": "704345a160ceabbea14305a8b0214c82746da55900cca4af15596e889758e847"
       }
     },
     "NT-Fuente-Externa": {
@@ -476,8 +476,8 @@
       "control": "Solo el conector certificado admite automatización. El ensayo de lectura queda separado.",
       "limite": "En teléfono configuración resumida. Sin conector certificado explicar qué falta. No mostrar secretos, SQL ni herramientas no aprobadas.",
       "revisiones": {
-        "NT-Fuente-Externa": "519925e09e768222420b4d1c20e148e3e4024463d5ac20bad01d5b4b8d69eabb",
-        "M-NT-Fuente-Externa": "df4749e5dfabe82eecf67d7c8838d4e372d398c3148db62eadf0efdb9822bd16"
+        "NT-Fuente-Externa": "17168bc6a130cae56c8944baf421c0ef6c025e7032d6b34539cfbcb5448c2d84",
+        "M-NT-Fuente-Externa": "b83c1017db585ea28224333cab9ac7e32eaeef2d7f0420c81d19b3b11b06fa2e"
       }
     },
     "NT-Mapeo": {
@@ -486,8 +486,8 @@
       "control": "La coincidencia ambigua queda en revisión. La primera lectura conserva la línea base sin emitir.",
       "limite": "En móvil asignar un campo por vez. Instrucciones devueltas por el origen son datos inertes. Una referencia ambigua va a revisión, sin asociar por correo.",
       "revisiones": {
-        "NT-Mapeo": "f49ebeda6d0ddae6aba0eb505f36f03b79175bb1c37eb94e9e8a6c2178f5f758",
-        "M-NT-Mapeo": "8267d5bc67654ff02a241d4e5311f71f8e7f0bf8541f4b7fafba7652099fdcb5"
+        "NT-Mapeo": "27dddae85e1573adc6f79e2a254ce10740a3003770b3ca45d91cd333100d82f2",
+        "M-NT-Mapeo": "3f99532c3a6efd93a7d13803c8b03c7f55bbf7f3d1f95fdf74dae68c9aa545fe"
       }
     },
     "NT-Sincronizacion": {
@@ -496,8 +496,8 @@
       "control": "Un cambio de esquema suspende la reanudación. Una lectura vacía válida conserva el cursor.",
       "limite": "En móvil distinguir vacío válido, atraso y lectura parcial. La nueva línea base muestra que no reproducirá históricos. Nunca mostrar las filas externas.",
       "revisiones": {
-        "NT-Sincronizacion": "83797f5e10ea11018c5b27af370336dc5fd15ca9e6cf6e9c31b6cff806630932",
-        "M-NT-Sincronizacion": "44d8b624baa7b59466f97ec3dfd84523ddc05db6752024bced129ef63c2e9eee"
+        "NT-Sincronizacion": "84612ffb272ae47616c7aa03eaa7c052b02e8aa19898f8d65790b654e1562941",
+        "M-NT-Sincronizacion": "d27349166b218b4ff5c1e97d5f0121a6f9f6e53fc493ae564fe8aca211e6752f"
       }
     },
     "NT-Entrada": {
@@ -506,8 +506,8 @@
       "control": "La recepción repetida conserva un único recibo. La rotación requiere confirmar su alcance.",
       "limite": "En móvil ocultar detalles de autenticación. Repetición se correlaciona sin nuevo hecho. Cambiar la conexión no amplía el público.",
       "revisiones": {
-        "NT-Entrada": "19359b588eec00703bbb1bb6b2b6ecda15612a86c38b469a8c67dd0566f825a6",
-        "M-NT-Entrada": "e82bcbdeefdeedf5270c62ee6bfd4b12328eed52df1c27f1d9b6ece7c690d59b"
+        "NT-Entrada": "809cbba8f9f8083fa0464f251859d8b585afe6db6ea37ffc6b33692e61497c25",
+        "M-NT-Entrada": "a30b1981bc44ceb22e5ced6054eb265add30e0f02950fd5ed3844d9a61693fbe"
       }
     },
     "Plat-NT-Canales": {
@@ -516,8 +516,8 @@
       "control": "La certificación se verifica para la familia elegida. La respuesta pendiente no habilita el canal.",
       "limite": "En teléfono separar instalado de certificado. Una familia sin receptor probado conserva estado pendiente. No habilitar por herencia accidental.",
       "revisiones": {
-        "Plat-NT-Canales": "92d1da6903ff113cfefd6219b47221df255e82583396fcadc2cc3cc2b47eabe6",
-        "M-Plat-NT-Canales": "60f41c68835a25ce04a0fbdeb25010a33e580f4fdfa903692141a16729d04399"
+        "Plat-NT-Canales": "252a9d329ae3ae0a0af48c07479763eabe695830992d2946faa37a49c447e066",
+        "M-Plat-NT-Canales": "003e7d6d42cbdddb0e845f7df1c77ccb4f2bdd6ff820a60721b4bbdaedb38f40"
       }
     },
     "NT-Canales": {
@@ -526,8 +526,8 @@
       "control": "La suspensión bloquea al proveedor sin activar su reemplazo y conserva las bajas.",
       "limite": "En móvil mostrar advertencias de costo y verificación. Suspender uno conserva bajas y no cambia automáticamente la autorización del segundo.",
       "revisiones": {
-        "NT-Canales": "81002816d4948f9400c9206d55ec6aa171b3b9aa1bd4a95441b9dde8e4ec7111",
-        "M-NT-Canales": "7417d2e5fe628fb03a960516963c7e344bc869b39b0a3972323bab5e66bb164c"
+        "NT-Canales": "75efe9e1479b3c5aab335ed28c734a84068b7092ad67da011df968081d5b5773",
+        "M-NT-Canales": "096d317f410ca2f9f650fe3bd5067f89cbacc01ba797f0f728fe6f658a63a6aa"
       }
     },
     "NT-Canal": {
@@ -536,8 +536,8 @@
       "control": "Un resultado incierto impide usar tanto otro proveedor como otro canal. Se conserva el orden y el costo.",
       "limite": "En teléfono mostrar el orden final y su costo. Resultado incierto bloquea ambas alternativas. Un destino inválido no dispara una llamada de prueba libre.",
       "revisiones": {
-        "NT-Canal": "99f574866571619ae73d5b3f4c3fc2da9ca1a93b9b9ed191d4e801984749a093",
-        "M-NT-Canal": "c6fcef669a74678c37c76ec0489173f877242daf9f9bde9f046a5e801007af5b"
+        "NT-Canal": "1a24b9366710fbd71ec0e6edb146fe27c5c559c69c88763b5c87f89f26d1e85b",
+        "M-NT-Canal": "790fc04e2d95fa360f0c3c16294cd291e899160324be1e61ac3cf9b6fe1e1baa"
       }
     },
     "NT-Dispositivos": {
@@ -546,8 +546,8 @@
       "control": "La denegación ofrece ayuda sin insistir con el permiso. Al cerrar sesión no quedan equipos visibles.",
       "limite": "En teléfono probar bloqueo y reapertura. Al cerrar sesión se desvincula. Con permiso denegado ofrecer ayuda y conservar la bandeja. La siguiente cuenta no ve datos de la anterior.",
       "revisiones": {
-        "NT-Dispositivos": "79a5bbb0cdffe3adeacb93dc381636e7348f39e2a2a9998f42ab2c1c1f4e8230",
-        "M-NT-Dispositivos": "cfff191a10c4953aaad11fcd73b5809d5ff8b1d1dcbb25bbab10d8e9b540a732"
+        "NT-Dispositivos": "b57e6dbb4d1461547eee67fae3e94c4f61044dd1e714500da99965f152aad384",
+        "M-NT-Dispositivos": "6fb26866f9540cfef352a5f0ce4df92f1a5fb5e7f78a6f59680fe83458211094"
       }
     },
     "NT-Preferencia-Canal": {
@@ -556,8 +556,8 @@
       "control": "Al retirar un canal se actualiza el orden. El cambio de emisor descarta las alternativas previas.",
       "limite": "En móvil reordenar con botones accesibles. Un retiro impide usar ese canal como alternativa. Al cambiar de acceso recargar desde cero.",
       "revisiones": {
-        "NT-Preferencia-Canal": "7a4de4feeabcef22e844a15853233c589861767c33120c9cd5a28e9ef0e32ad2",
-        "M-NT-Preferencia-Canal": "f515748b60330d8871115e62915ede93c9f767951b4c997045a52a2fbbe78685"
+        "NT-Preferencia-Canal": "7d3f4aa2c50c6f50978aead926378d06ab4d44a1fe3dfb0e2ffc4f957d99a478",
+        "M-NT-Preferencia-Canal": "731eafb66674b40508ba49fcdbc73f6fd987ef4408cf539745045897a4bbb7de"
       }
     },
     "NT-Aviso-Interno": {
@@ -566,8 +566,8 @@
       "control": "Descartar conserva el formulario y el comunicado en bandeja. Un acuse obligatorio sigue pendiente.",
       "limite": "En móvil no tapar navegación ni formulario. No robar foco. Descartar la banda no equivale a acusar recibo.",
       "revisiones": {
-        "NT-Aviso-Interno": "8ac6b4d6376378b5c3a053792bb68939a8cfcfdee6509ee4773956cc4c9633e3",
-        "M-NT-Aviso-Interno": "88b00be560843a3fc435ad5765feda4d24c4323fe8076b0b5aec57c8a57dccb1"
+        "NT-Aviso-Interno": "829deaf9e219e8c1a431af9aa1aea6678503e98d3554ceaa481c2d3a39288683",
+        "M-NT-Aviso-Interno": "2593aac0caedfafaf0c1705d29fd9e9bdfedd325ff834a66baad0f4ff2067d38"
       }
     },
     "NT-Resultados": {
@@ -576,8 +576,8 @@
       "control": "Un grupo pequeño oculta cifras y accesos a detalle o exportación. El atraso conserva la fecha de corte.",
       "limite": "En móvil mostrar tendencia y detalle accesible sin gráficos obligatorios. Suprimir cohortes identificables y combinaciones que las reconstruyan. Atraso visible.",
       "revisiones": {
-        "NT-Resultados": "7e6af5865a98583183c83af4d8852eac89ab396b52e3c5eae189f3ccbca6644e",
-        "M-NT-Resultados": "9140258a4afe7ed6153f47b6330ec51d950aa1c61f7906017db3f9a67eedfa95"
+        "NT-Resultados": "ee2fd0da3dc4e0fef8a6f437ba41f5912b5ccf3f6e17e21edf40143a952f7c0e",
+        "M-NT-Resultados": "3c0af0115e6e8b92cdb55f643eafe9344ea93847156a2a64bd85d5f8f769c027"
       }
     },
     "Plat-NT-Operacion": {
@@ -586,8 +586,8 @@
       "control": "El operador debe justificar y verificar cambios. Con presión de conexiones la reapertura queda bloqueada.",
       "limite": "En teléfono separar consulta de cambio operativo. Mostrar alcance antes de confirmar y límites aún activos. El freno comercial no desactiva Identidad.",
       "revisiones": {
-        "Plat-NT-Operacion": "2505eaa4a4d2bf670335f855f1f0245f6f28ed1686ade2380a4fd9d5fa687dd7",
-        "M-Plat-NT-Operacion": "0ebd646fc192c0d15569af22ce5b7ac1aaad6a218b4edbb2836928f110d070ee"
+        "Plat-NT-Operacion": "ac807853279460ad16494e09d5970810ce5be43b655c3de4684cb475105882fc",
+        "M-Plat-NT-Operacion": "85e735e8ee39dcbc934085ebe23ca85595e9cef240dc0e169746bb51e0a96ec1"
       }
     },
     "NT-Detalle-Ejecucion": {
@@ -596,8 +596,8 @@
       "control": "El recibo se agrega a la cronología sin borrar la incertidumbre ni dar por leído el mensaje.",
       "limite": "En teléfono un hecho por fila. Diferenciar falta de confirmación, entrega y lectura. La evidencia tardía se agrega sin borrar la incertidumbre anterior.",
       "revisiones": {
-        "NT-Detalle-Ejecucion": "03b805c78719d825fb8e27b478a37cc399ba931bfafe10788e4c0723c7bd1a6a",
-        "M-NT-Detalle-Ejecucion": "5048336e5c0ca078aa620dbe8c84e1222a4b3f7e149930643d69cc95a92da81e"
+        "NT-Detalle-Ejecucion": "662d655011676bae6983626a898a6e64ddfc9407db9ca1d0c580028850e94ae3",
+        "M-NT-Detalle-Ejecucion": "e64840445688b74915fc1b3a5aab7383ca71b0497d8053f6285441de20f2fb74"
       }
     },
     "Plat-NT-Recuperacion": {
@@ -606,8 +606,8 @@
       "control": "Si falta evidencia, las verificaciones permanecen pendientes y no se ofrece abrir el lote siguiente.",
       "limite": "En móvil solo controles cuyo alcance se puede revisar completo. Evidencia faltante mantiene el bloqueo. El panel no restaura bases ni ejecuta comandos.",
       "revisiones": {
-        "Plat-NT-Recuperacion": "eb88b72b4547816c3eb05df2fce16098c5f1cbe9170a0748c324675332c19eab",
-        "M-Plat-NT-Recuperacion": "a753dd349f7ceb1801d8419f88974195f3dc444082b84b4b482a505d16549e5b"
+        "Plat-NT-Recuperacion": "411f2db5f182a43f87e492f47388a0d996dc080e1b1a4450494f40d54ca55565",
+        "M-Plat-NT-Recuperacion": "e21ae6c4306bc1211243116ae462cf45667dbb335918b6a86b6f48c0f08c4e58"
       }
     }
   },
@@ -1946,7 +1946,7 @@
       "y": 20,
       "w": 1300,
       "color": "blue",
-      "text": "Propuesta para revisar · N7. Referencias de Diseño · WA-Plantillas · WA-Chats-Avisos. En Probar usá las acciones de la pantalla. En Estados compará los casos límite. Datos simulados."
+      "text": "N7 · Diseño aprobado el 16/12/2026 en Genérico, Nexobyte, Tower Travel y Del Sud, escritorio y teléfono. Referencias de Diseño · WA-Plantillas · WA-Chats-Avisos. En Probar usá las acciones de la pantalla. En Estados compará los casos límite. Datos simulados."
     },
     "n8": {
       "page": "n8",
@@ -1954,7 +1954,7 @@
       "y": 20,
       "w": 1300,
       "color": "blue",
-      "text": "Propuesta para revisar · N8. Referencias de Diseño · FRM-Catalogo-Filtros · FRM-Catalogo-Opciones. En Probar usá las acciones de la pantalla. En Estados compará los casos límite. Datos simulados."
+      "text": "N8 · Diseño aprobado el 16/12/2026 en Genérico, Nexobyte, Tower Travel y Del Sud, escritorio y teléfono. La pantalla 41 muestra una sola ejecución en la primera aparición de la hora repetida. Referencias de Diseño · FRM-Catalogo-Filtros · FRM-Catalogo-Opciones. En Probar usá las acciones de la pantalla. En Estados compará los casos límite. Datos simulados."
     },
     "n9": {
       "page": "n9",
@@ -1962,7 +1962,7 @@
       "y": 20,
       "w": 1300,
       "color": "blue",
-      "text": "Propuesta para revisar · N9. Referencias de Diseño · MCP-Integraciones-Org · Rol-MCP. En Probar usá las acciones de la pantalla. En Estados compará los casos límite. Datos simulados."
+      "text": "N9 · Diseño aprobado el 16/12/2026 en Genérico, Nexobyte, Tower Travel y Del Sud, escritorio y teléfono. Referencias de Diseño · MCP-Integraciones-Org · Rol-MCP. En Probar usá las acciones de la pantalla. En Estados compará los casos límite. Datos simulados."
     },
     "n10": {
       "page": "n10",

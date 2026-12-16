@@ -112,7 +112,7 @@ function muestra(cfg){
         hideWrites()
         if(i===57)$('.notice',scene)?.remove()
         else many('.banner:not(:first-child)',scene).forEach(e=>e.remove())
-      }else if((view===spname&&![4,6,9,11,12,17,23,25,28,30,31,37,42,51,57,58,60].includes(i))||['Tramo sin cobertura','Sin variante','Referencia cruzada','Hora inexistente'].includes(view)||['Prueba vencida','Revisión vencida','Sin conexión','Límite de solicitudes','Hay cambios','Corte en preparación','Tope superado','Destino no verificado','Ventana cerrada','Rama sin salida','Lectura atrasada','Autor de la revisión','Pendiente de recibo'].includes(view)){
+      }else if((view===spname&&![4,6,9,11,12,17,23,25,28,30,31,37,41,42,51,57,58,60].includes(i))||['Tramo sin cobertura','Sin variante','Referencia cruzada','Hora inexistente'].includes(view)||['Prueba vencida','Revisión vencida','Sin conexión','Límite de solicitudes','Hay cambios','Corte en preparación','Tope superado','Destino no verificado','Ventana cerrada','Rama sin salida','Lectura atrasada','Autor de la revisión','Pendiente de recibo'].includes(view)){
         many('.primary,.step button,.fab',nt).forEach(e=>{e.setAttribute('aria-disabled','true');if(e.localName==='a')e.removeAttribute('href');e.title=warn||information[view]||view;e.style.opacity='.55'})
       }
     }
@@ -223,7 +223,7 @@ function muestra(cfg){
     }
     if(view==='Origen desactivado'){removeRow(0);block('Nueva regla')}
     if(view==='Ciclo detectado')replace('.sortable .step:nth-child(4)>span','Volver al paso 2 sin condición de salida')
-    if(view==='Hora repetida')scene.firstElementChild.insertAdjacentHTML('beforeend','<label>Instante<select><option>Primera aparición</option><option>Segunda aparición</option></select></label>')
+    if(view==='Hora repetida'){field('Zona horaria').value='Nueva York';scene.firstElementChild.insertAdjacentHTML('beforeend','<dl><dt>Apertura excepcional</dt><dd>Domingo 07/11/2027 · 01:30</dd><dt>Única ejecución</dt><dd>05:30 UTC</dd><dt>Segunda aparición</dt><dd>Sin otro aviso</dd></dl>')}
     if(view==='Límite de frecuencia')replace('.box:last-child .trace li:first-child p','Omitido por el límite semanal.')
     if(i===45&&view==='Referencia ambigua'){
       remove('.box:has(dl),.bubble:nth-child(2),.banner:not(:first-child)')
