@@ -1,0 +1,270 @@
+{
+  "v": 3,
+  "title": "E26 · Carpetas · Propuesta CM1–CM6",
+  "launch": {
+    "view": "canvas",
+    "page": "cm1"
+  },
+  "pages": [
+    {
+      "id": "cm1",
+      "name": "CM1 · Menú de carpetas"
+    },
+    {
+      "id": "cm2",
+      "name": "CM2 · Nueva carpeta"
+    },
+    {
+      "id": "cm3",
+      "name": "CM3 · Listados y asignación"
+    },
+    {
+      "id": "cm4",
+      "name": "CM4 · Mover y borrar"
+    },
+    {
+      "id": "cm5",
+      "name": "CM5 · Acceso de carga"
+    },
+    {
+      "id": "cm6",
+      "name": "CM6 · Vacíos y recuperación"
+    }
+  ],
+  "boards": {
+    "E26-CM1.dc.html": {
+      "page": "cm1",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 120,
+      "title": "CM1 · Menú de carpetas · Escritorio",
+      "is_interactive": true
+    },
+    "M-E26-CM1.dc.html": {
+      "page": "cm1",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 120,
+      "title": "CM1 · Menú de carpetas · Teléfono",
+      "is_interactive": true
+    },
+    "E26-CM2.dc.html": {
+      "page": "cm2",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 120,
+      "title": "CM2 · Nueva carpeta · Escritorio",
+      "is_interactive": true
+    },
+    "M-E26-CM2.dc.html": {
+      "page": "cm2",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 120,
+      "title": "CM2 · Nueva carpeta · Teléfono",
+      "is_interactive": true
+    },
+    "E26-CM3.dc.html": {
+      "page": "cm3",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 120,
+      "title": "CM3 · Listados y asignación · Escritorio",
+      "is_interactive": true
+    },
+    "M-E26-CM3.dc.html": {
+      "page": "cm3",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 120,
+      "title": "CM3 · Listados y asignación · Teléfono",
+      "is_interactive": true
+    },
+    "E26-CM4.dc.html": {
+      "page": "cm4",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 120,
+      "title": "CM4 · Mover y borrar · Escritorio",
+      "is_interactive": true
+    },
+    "M-E26-CM4.dc.html": {
+      "page": "cm4",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 120,
+      "title": "CM4 · Mover y borrar · Teléfono",
+      "is_interactive": true
+    },
+    "E26-CM5.dc.html": {
+      "page": "cm5",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 120,
+      "title": "CM5 · Acceso de carga · Escritorio",
+      "is_interactive": true
+    },
+    "M-E26-CM5.dc.html": {
+      "page": "cm5",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 120,
+      "title": "CM5 · Acceso de carga · Teléfono",
+      "is_interactive": true
+    },
+    "E26-CM6.dc.html": {
+      "page": "cm6",
+      "w": 1440,
+      "h": 900,
+      "x": 60,
+      "y": 120,
+      "title": "CM6 · Vacíos y recuperación · Escritorio",
+      "is_interactive": true
+    },
+    "M-E26-CM6.dc.html": {
+      "page": "cm6",
+      "w": 390,
+      "h": 844,
+      "x": 1580,
+      "y": 120,
+      "title": "CM6 · Vacíos y recuperación · Teléfono",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "E26-CM1.dc.html",
+    "M-E26-CM1.dc.html",
+    "E26-CM2.dc.html",
+    "M-E26-CM2.dc.html",
+    "E26-CM3.dc.html",
+    "M-E26-CM3.dc.html",
+    "E26-CM4.dc.html",
+    "M-E26-CM4.dc.html",
+    "E26-CM5.dc.html",
+    "M-E26-CM5.dc.html",
+    "E26-CM6.dc.html",
+    "M-E26-CM6.dc.html"
+  ],
+  "notes": {
+    "cm1": {
+      "page": "cm1",
+      "x": 60,
+      "y": 0,
+      "w": 1850,
+      "color": "blue",
+      "text": "CM1 · Menú de carpetas · E26 pendiente de aprobación. Carpetas de ArquitecturaBase, adaptadas al marco de Usuarios, los listados de Formularios y Catálogos y los menús de T22R. Abrí Ventas y desplegá Visitas. En el segundo nivel solo aparecen formularios accesibles."
+    },
+    "cm2": {
+      "page": "cm2",
+      "x": 60,
+      "y": 0,
+      "w": 1850,
+      "color": "blue",
+      "text": "CM2 · Nueva carpeta · E26 pendiente de aprobación. Carpetas de ArquitecturaBase, adaptadas al marco de Usuarios, los listados de Formularios y Catálogos y los menús de T22R. Creá Compras y agregá formularios. Se distinguen borradores y se conservan las marcas si cambió la lista."
+    },
+    "cm3": {
+      "page": "cm3",
+      "x": 60,
+      "y": 0,
+      "w": 1850,
+      "color": "blue",
+      "text": "CM3 · Listados y asignación · E26 pendiente de aprobación. Carpetas de ArquitecturaBase, adaptadas al marco de Usuarios, los listados de Formularios y Catálogos y los menús de T22R. Filtrá por carpeta y elegí Carpetas… en la fila. Los listados no usan panel. Asignar un catálogo no permite administrar carpetas."
+    },
+    "cm4": {
+      "page": "cm4",
+      "x": 60,
+      "y": 0,
+      "w": 1850,
+      "color": "blue",
+      "text": "CM4 · Mover y borrar · E26 pendiente de aprobación. Carpetas de ArquitecturaBase, adaptadas al marco de Usuarios, los listados de Formularios y Catálogos y los menús de T22R. Compará el menú de Ventas con el de Visitas. Mover respeta los dos niveles. Borrar conserva los formularios y catálogos."
+    },
+    "cm5": {
+      "page": "cm5",
+      "x": 60,
+      "y": 0,
+      "w": 1850,
+      "color": "blue",
+      "text": "CM5 · Acceso de carga · E26 pendiente de aprobación. Carpetas de ArquitecturaBase, adaptadas al marco de Usuarios, los listados de Formularios y Catálogos y los menús de T22R. Contrastá la navegación de quien solo carga con la de administración. La carpeta no concede permisos. No aparecen acciones de administración ni grupos vacíos."
+    },
+    "cm6": {
+      "page": "cm6",
+      "x": 60,
+      "y": 0,
+      "w": 1850,
+      "color": "blue",
+      "text": "CM6 · Vacíos y recuperación · E26 pendiente de aprobación. Carpetas de ArquitecturaBase, adaptadas al marco de Usuarios, los listados de Formularios y Catálogos y los menús de T22R. Alterná el estado de lectura y reintentá. El menú no expone nombres ajenos ni pierde contenido al reintentar."
+    }
+  },
+  "controles": {
+    "E26-CM1": {
+      "spec": "E26 · 231 y 265 · KAN-785",
+      "ruta": "Organización · Menú de carpetas",
+      "control": "Abrí Ventas y desplegá Visitas.",
+      "limite": "En el segundo nivel solo aparecen formularios accesibles.",
+      "revisiones": {
+        "E26-CM1": "dfeea648378c4c8daa44e13b0be7b9ab00344c94bffde5df4249227640a5933c",
+        "M-E26-CM1": "73c633e86a68acf5d365dae417c7b9be8a1c717804f968c20e9c22b942399915"
+      }
+    },
+    "E26-CM2": {
+      "spec": "E26 · 231 y 265 · KAN-785",
+      "ruta": "Organización · Nueva carpeta",
+      "control": "Creá Compras y agregá formularios.",
+      "limite": "Se distinguen borradores y se conservan las marcas si cambió la lista.",
+      "revisiones": {
+        "E26-CM2": "751d0ffa3679c1974432ec177159d0cb026e81e632381a10a8396836cf43b077",
+        "M-E26-CM2": "1226ac10bfb3afa5738073622b9d8b27a7a59b763bc602b351ecbd6147445648"
+      }
+    },
+    "E26-CM3": {
+      "spec": "E26 · 231 y 265 · KAN-785",
+      "ruta": "Organización · Listados y asignación",
+      "control": "Filtrá por carpeta y elegí Carpetas… en la fila.",
+      "limite": "Los listados no usan panel. Asignar un catálogo no permite administrar carpetas.",
+      "revisiones": {
+        "E26-CM3": "856cc15d81b5f2ff2439f9a2bdd651620a7f543d5fd2d4a27e7e02dcff5c6539",
+        "M-E26-CM3": "cb49d87fb96eaa179a2bd75d101c162fbb1f2ba73a59b46746d4ebd8176919f2"
+      }
+    },
+    "E26-CM4": {
+      "spec": "E26 · 231 y 265 · KAN-785",
+      "ruta": "Organización · Mover y borrar",
+      "control": "Compará el menú de Ventas con el de Visitas.",
+      "limite": "Mover respeta los dos niveles. Borrar conserva los formularios y catálogos.",
+      "revisiones": {
+        "E26-CM4": "d8570d93fe08b50f1e877a1927eb5281cf86ae6218d9dd02e3632f20334ce933",
+        "M-E26-CM4": "4da798b330d4f17d038c98f0ccb0a54ad1f4948b0dba79f1164c2bf81f3743a7"
+      }
+    },
+    "E26-CM5": {
+      "spec": "E26 · 231 y 265 · KAN-785",
+      "ruta": "Organización · Acceso de carga",
+      "control": "Contrastá la navegación de quien solo carga con la de administración.",
+      "limite": "La carpeta no concede permisos. No aparecen acciones de administración ni grupos vacíos.",
+      "revisiones": {
+        "E26-CM5": "9c1f9e759ba5592cc0e321013f7521c70b06630ce85933180b052c391046d9f7",
+        "M-E26-CM5": "e200fb05e37a8bba44442f1188fd53ce06ff6d53bda8781043a319ff117159c7"
+      }
+    },
+    "E26-CM6": {
+      "spec": "E26 · 231 y 265 · KAN-785",
+      "ruta": "Organización · Vacíos y recuperación",
+      "control": "Alterná el estado de lectura y reintentá.",
+      "limite": "El menú no expone nombres ajenos ni pierde contenido al reintentar.",
+      "revisiones": {
+        "E26-CM6": "8c2da5958c87a20469922078a78404f8bdd2ef63be421a589ebf7878af2fb642",
+        "M-E26-CM6": "47245465cd559f4c4636ea48d2befa164c4b121bb9551450257492332c912dbf"
+      }
+    }
+  }
+}

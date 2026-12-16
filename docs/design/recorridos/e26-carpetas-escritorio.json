@@ -1,0 +1,164 @@
+{
+  "id": "e26-carpetas-escritorio",
+  "titulo": "E26 · Carpetas · Escritorio",
+  "orden": 2650,
+  "resumen": "Bocetos de CM1–CM6 para KAN-785. Aprobación pendiente.",
+  "pasos": [
+    {
+      "tablero": "E26-CM1",
+      "tweaks": {
+        "estado": "Menú"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "En el segundo nivel solo aparecen formularios accesibles.",
+      "titulo": "CM1 · Menú de carpetas · Menú",
+      "texto": "Abrí Ventas y desplegá Visitas.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Menú de carpetas",
+      "accion": "Abrí Ventas y desplegá Visitas."
+    },
+    {
+      "tablero": "E26-CM1",
+      "tweaks": {
+        "estado": "Menú contraído"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "En el segundo nivel solo aparecen formularios accesibles.",
+      "titulo": "CM1 · Menú de carpetas · Menú contraído",
+      "texto": "Abrí Ventas y desplegá Visitas.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Menú de carpetas",
+      "accion": "Abrí Ventas y desplegá Visitas."
+    },
+    {
+      "tablero": "E26-CM2",
+      "tweaks": {
+        "estado": "Nueva carpeta"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Se distinguen borradores y se conservan las marcas si cambió la lista.",
+      "titulo": "CM2 · Nueva carpeta · Nueva carpeta",
+      "texto": "Creá Compras y agregá formularios.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Nueva carpeta",
+      "accion": "Creá Compras y agregá formularios."
+    },
+    {
+      "tablero": "E26-CM2",
+      "tweaks": {
+        "estado": "Agregar formularios"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Se distinguen borradores y se conservan las marcas si cambió la lista.",
+      "titulo": "CM2 · Nueva carpeta · Agregar formularios",
+      "texto": "Creá Compras y agregá formularios.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Nueva carpeta",
+      "accion": "Creá Compras y agregá formularios."
+    },
+    {
+      "tablero": "E26-CM3",
+      "tweaks": {
+        "estado": "Filtro de carpeta"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Los listados no usan panel. Asignar un catálogo no permite administrar carpetas.",
+      "titulo": "CM3 · Listados y asignación · Filtro de carpeta",
+      "texto": "Filtrá por carpeta y elegí Carpetas… en la fila.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Listados y asignación",
+      "accion": "Filtrá por carpeta y elegí Carpetas… en la fila."
+    },
+    {
+      "tablero": "E26-CM3",
+      "tweaks": {
+        "estado": "Carpetas del catálogo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Los listados no usan panel. Asignar un catálogo no permite administrar carpetas.",
+      "titulo": "CM3 · Listados y asignación · Carpetas del catálogo",
+      "texto": "Filtrá por carpeta y elegí Carpetas… en la fila.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Listados y asignación",
+      "accion": "Filtrá por carpeta y elegí Carpetas… en la fila."
+    },
+    {
+      "tablero": "E26-CM4",
+      "tweaks": {
+        "estado": "Menú de carpeta"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Mover respeta los dos niveles. Borrar conserva los formularios y catálogos.",
+      "titulo": "CM4 · Mover y borrar · Menú de carpeta",
+      "texto": "Compará el menú de Ventas con el de Visitas.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Mover y borrar",
+      "accion": "Compará el menú de Ventas con el de Visitas."
+    },
+    {
+      "tablero": "E26-CM4",
+      "tweaks": {
+        "estado": "Borrar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Mover respeta los dos niveles. Borrar conserva los formularios y catálogos.",
+      "titulo": "CM4 · Mover y borrar · Borrar",
+      "texto": "Compará el menú de Ventas con el de Visitas.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Mover y borrar",
+      "accion": "Compará el menú de Ventas con el de Visitas."
+    },
+    {
+      "tablero": "E26-CM5",
+      "tweaks": {
+        "estado": "Solo carga"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · Carga",
+      "resultado": "La carpeta no concede permisos. No aparecen acciones de administración ni grupos vacíos.",
+      "titulo": "CM5 · Acceso de carga · Solo carga",
+      "texto": "Contrastá la navegación de quien solo carga con la de administración.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Acceso de carga",
+      "accion": "Contrastá la navegación de quien solo carga con la de administración."
+    },
+    {
+      "tablero": "E26-CM5",
+      "tweaks": {
+        "estado": "Sin acceso"
+      },
+      "actor": "Lucía Fernández · Grupo Delta · Carga",
+      "resultado": "La carpeta no concede permisos. No aparecen acciones de administración ni grupos vacíos.",
+      "titulo": "CM5 · Acceso de carga · Sin acceso",
+      "texto": "Contrastá la navegación de quien solo carga con la de administración.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Acceso de carga",
+      "accion": "Contrastá la navegación de quien solo carga con la de administración."
+    },
+    {
+      "tablero": "E26-CM6",
+      "tweaks": {
+        "estado": "Solo con catálogos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "El menú no expone nombres ajenos ni pierde contenido al reintentar.",
+      "titulo": "CM6 · Vacíos y recuperación · Solo con catálogos",
+      "texto": "Alterná el estado de lectura y reintentá.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Vacíos y recuperación",
+      "accion": "Alterná el estado de lectura y reintentá."
+    },
+    {
+      "tablero": "E26-CM6",
+      "tweaks": {
+        "estado": "Conflicto"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "El menú no expone nombres ajenos ni pierde contenido al reintentar.",
+      "titulo": "CM6 · Vacíos y recuperación · Conflicto",
+      "texto": "Alterná el estado de lectura y reintentá.",
+      "avanzar": "Pasá al siguiente estado del ejemplo.",
+      "ruta": "Organización · Vacíos y recuperación",
+      "accion": "Alterná el estado de lectura y reintentá."
+    }
+  ]
+}
