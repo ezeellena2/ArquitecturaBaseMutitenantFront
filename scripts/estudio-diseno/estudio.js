@@ -1,3 +1,5 @@
+import {tracking} from "./panel.mjs";
+import {stages,status,decision,transition} from "./seguimiento.mjs";
 const $=s=>document.querySelector(s);
 const elem=(tag,text,cls)=>{
   const e=document.createElement(tag);
@@ -128,8 +130,9 @@ function drawLibrary(scroll=false){
   for(const b of filtered){
     const row=button("",()=>select(b),b===active?"item on":"item");
     const info=elem("div",b.title);
-    const review=state(b).review;
-    info.append(elem("small",(review?review+" · ":"")+b.id));
+    const review=status(b,state(b),db.brand);
+    info.append(elem("small",b.id));
+    if(review!=="Diseñada")info.append(elem("small",review));
     row.title=b.title;
     row.append(elem("i",undefined,"device"+(isPhone(b)?" phone":"")),info);
     library.append(row);
@@ -286,7 +289,7 @@ function panel(){
   const b=active,s=state(b),base=root(b);
   if(tour){
     const t=tour.steps[step];
-    section("Recorrido · "+(step+1)+" / "+tour.steps.length,elem("h2",t.title),elem("p",t.detail),elem("p",t.action),
+    section("Recorrido · "+(step+1)+" / "+tour.steps.length,elem("h2",t.title),elem("small",t.actor||""),elem("p",t.detail),elem("p",t.result||""),elem("p",t.action),
       line(button("Anterior",()=>openStep(step-1)),button(step===tour.steps.length-1?"Terminar":"Siguiente",()=>openStep(step+1))),
       button("Salir del recorrido",()=>{tour=null;update(false);}));
   }
@@ -326,15 +329,38 @@ function panel(){
   if(b.source)part.append(button("Renombrar copia",()=>form("Nombre de la pantalla",[["Título",b.title]],v=>{
     checkpoint();b.title=v;save();update(false);
   })));
-  const statuses=["Sin revisar","Borrador","Observado","Aprobado"];
-  const review=section("Revisión local",dropdown("Estado de revisión",statuses.map(x=>[x,x]),s.review||statuses[0],v=>{
-    if(v==="Aprobado"){
-      modal("Aprobar esta vista",[elem("p",b.title+" · "+brandName(db.brand)+". Se registra solo en este navegador y en el JSON que exportes."),
-        button("Confirmar aprobación",()=>{$("#dialog").close();change({review:v,reviewBrand:db.brand,reviewDate:new Date().toISOString()});},"primary")]);
+  const current=status(b,s,db.brand);
+  const review=section("Seguimiento local",elem("p",current+" · "+brandName(db.brand)));
+  const last=decision(b,s,db.brand);
+  if(last)review.append(elem("p",last.note+" · "+new Date(last.date).toLocaleDateString("es-AR")));
+  if(!last&&s.review==="Aprobado")review.append(elem("p","Aprobación anterior sin versión registrada. Revisá esta vista."));
+  if(tour)review.append(elem("p","Salí del recorrido para registrar la vista del inspector."));
+  else{
+    const canReview=stages.filter((_,index)=>index<4||current===stages[index-1]||current===stages[index]);
+    review.append(dropdown("Estado de revisión",canReview.map(x=>[x,x]),current,v=>{
       panel();
-    }else change({review:v});
-  }));
-  if(s.review==="Aprobado")review.append(elem("p",brandName(s.reviewBrand)+" · "+new Date(s.reviewDate).toLocaleDateString("es-AR")));
+      const apply=note=>{
+        try{
+          const next=transition(b,s,db.brand,v,note);
+          checkpoint();db.edits[b.id]=next;save();update(false);
+        }catch(e){toast(e.message);}
+      };
+      if(v==="Con observaciones"||stages.indexOf(v)>=4){
+        const reason=v==="Aprobada"?"Decisión humana sobre esta vista":v==="Con observaciones"?"Qué hay que corregir":"Referencia de la implementación o prueba";
+        form(v+" · "+b.id+" · "+brandName(db.brand),[[reason,"","textarea"]],apply,v==="Aprobada"?"Confirmar aprobación":"Registrar");
+      }else apply("");
+    }));
+  }
+  if(b.check){
+    const info=elem("details");
+    info.append(elem("summary","Control de diseño"),elem("p",b.check.control),elem("p",b.check.limite));
+    review.append(info);
+  }
+  if(s.history?.length){
+    const log=elem("details");log.append(elem("summary","Historial local · "+s.history.length));
+    for(const r of [...s.history].reverse())log.append(elem("p",r.stage+" · "+brandName(r.brand)+" · "+new Date(r.date).toLocaleString("es-AR")+" "+r.note));
+    review.append(log);
+  }
   (s.comments||[]).forEach((c,i)=>{
     review.append(elem("p",(i+1)+". "+c.text),button(c.done?"Reabrir":"Resolver",()=>{
       const comments=structuredClone(s.comments);comments[i].done=!c.done;change({comments});
@@ -458,6 +484,7 @@ async function importFile(){
       const comments=(r.comments||[]).map(c=>({x:Number(c.x),y:Number(c.y),text:String(c.text),done:!!c.done}));
       const props=Object.fromEntries(Object.entries(r.props||{}).filter(([k,v])=>b.props[k]?.options?.includes(v)));
       edits[id]={changes,comments,props,review:"Borrador"};
+      if(r.history?.length)comments.push({text:"Historial importado informativo · "+r.history.map(h=>String(h.brand)+" · "+String(h.stage)+" · "+String(h.note)).join(" / "),done:true});
       if(r.review)comments.push({text:"Revisión importada · "+String(r.review)+" · "+String(r.reviewBrand||value.brand),done:true});
       return {id,source:b.id,title:String(r.title),page:page.id,group:project.id,x:r.x,y:r.y,w:b.w,h:b.h};
     });
@@ -499,7 +526,16 @@ function toggle(side){
   if(small())document.body.classList.add(side==="left"?"no-right":"no-left");
   fit(overview);
 }
+function showTracking(){
+  tracking({elem,button,dropdown,normalize,book,all,state,active,brandNames,brand:db.brand,isPhone,download,tours,
+    open:(b,brand,guide)=>{
+      comparison=false;db.brand=brand;mode="browse";
+      if(guide){tour=guide;openStep(guide.steps.findIndex(t=>t.id===b.id));}
+      else select(b);
+    }});
+}
 const actions={
+  tracking:showTracking,
   create,page:addPage,export:exportDialog,import:()=>$("#upload").click(),tour:chooseTour,
   library:()=>toggle("left"),details:()=>toggle("right"),
   compare:()=>{comparison=!comparison;against="";otherBrand=db.brand==="original"?"generico":"original";update();},
@@ -546,7 +582,7 @@ stage.onpointerup=stage.onpointercancel=e=>{
 };
 stage.ondblclick=e=>{if(e.target.closest(".frame"))fit();};
 document.addEventListener("keydown",e=>{
-  if($("#dialog").open||e.target.closest("input,select,textarea"))return;
+  if($("#tracking").open||$("#dialog").open||e.target.closest("input,select,textarea"))return;
   if(e.key==="Escape"){mode="browse";setMode();panel();}
   if(e.key==="ArrowRight")stepBy(1);
   if(e.key==="ArrowLeft")stepBy(-1);
@@ -557,3 +593,4 @@ document.addEventListener("keydown",e=>{
 });
 new ResizeObserver(()=>fit(overview)).observe(stage);
 update();
+if(params.get("panel")==="seguimiento")showTracking();

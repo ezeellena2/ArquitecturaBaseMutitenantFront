@@ -9,6 +9,7 @@
       "tablero": "M-NT-Resultados",
       "tweaks": {},
       "actor": "Noelia Ruiz · Grupo Delta",
+      "resultado": "Un grupo pequeño oculta cifras y accesos a detalle o exportación. El atraso conserva la fecha de corte.",
       "titulo": "Resultados",
       "texto": "Compará población, autorizaciones, entregas y lecturas con el período y la cobertura seleccionados.",
       "avanzar": "Avanzá para comprobar «Atraso de datos».",
@@ -21,6 +22,7 @@
         "estado": "Atraso de datos"
       },
       "actor": "Noelia Ruiz · Grupo Delta",
+      "resultado": "En móvil mostrar tendencia y detalle accesible sin gráficos obligatorios. Suprimir cohortes identificables y combinaciones que las reconstruyan. Atraso visible.",
       "titulo": "Atraso de datos",
       "texto": "La última actualización confirmada es del 16/12/2026 a las 09:00. Los totales son parciales.",
       "avanzar": "Continuá con «Operación de entregas».",
@@ -31,6 +33,7 @@
       "tablero": "M-Plat-NT-Operacion",
       "tweaks": {},
       "actor": "Alicia Pérez · Plataforma",
+      "resultado": "El operador debe justificar y verificar cambios. Con presión de conexiones la reapertura queda bloqueada.",
       "titulo": "Operación de entregas",
       "texto": "Ubicá la familia demorada y revisá qué trabajo seguiría activo durante la pausa.",
       "avanzar": "Avanzá para comprobar «Presión de conexiones».",
@@ -43,6 +46,7 @@
         "estado": "Presión de conexiones"
       },
       "actor": "Alicia Pérez · Plataforma",
+      "resultado": "En teléfono separar consulta de cambio operativo. Mostrar alcance antes de confirmar y límites aún activos. El freno comercial no desactiva Identidad.",
       "titulo": "Presión de conexiones",
       "texto": "La capacidad disponible está por debajo del margen operativo. Se mantiene el freno comercial.",
       "avanzar": "Continuá con «Detalle de ejecución».",
@@ -53,6 +57,7 @@
       "tablero": "M-NT-Detalle-Ejecucion",
       "tweaks": {},
       "actor": "Noelia Ruiz · Grupo Delta",
+      "resultado": "El recibo se agrega a la cronología sin borrar la incertidumbre ni dar por leído el mensaje.",
       "titulo": "Detalle de ejecución",
       "texto": "Contrastá la demora prevista con la real y seguí la evidencia hasta el intento de entrega.",
       "avanzar": "Avanzá para comprobar «Evidencia tardía».",
@@ -65,6 +70,7 @@
         "estado": "Evidencia tardía"
       },
       "actor": "Noelia Ruiz · Grupo Delta",
+      "resultado": "En teléfono un hecho por fila. Diferenciar falta de confirmación, entrega y lectura. La evidencia tardía se agrega sin borrar la incertidumbre anterior.",
       "titulo": "Evidencia tardía",
       "texto": "Llegó un recibo de entrega. La incertidumbre anterior se conserva en el historial.",
       "avanzar": "Continuá con «Recuperación por fases».",
@@ -75,6 +81,7 @@
       "tablero": "M-Plat-NT-Recuperacion",
       "tweaks": {},
       "actor": "Alicia Pérez · Plataforma",
+      "resultado": "Si falta evidencia, las verificaciones permanecen pendientes y no se ofrece abrir el lote siguiente.",
       "titulo": "Recuperación por fases",
       "texto": "Revisá las bajas y la conciliación antes de habilitar solo el tramo siguiente.",
       "avanzar": "Avanzá para comprobar «Falta evidencia».",
@@ -87,6 +94,7 @@
         "estado": "Falta evidencia"
       },
       "actor": "Alicia Pérez · Plataforma",
+      "resultado": "En móvil solo controles cuyo alcance se puede revisar completo. Evidencia faltante mantiene el bloqueo. El panel no restaura bases ni ejecuta comandos.",
       "titulo": "Falta evidencia",
       "texto": "No se puede abrir el tramo comercial hasta confirmar las supresiones y conciliar los intentos.",
       "avanzar": "Fin del recorrido de diseño.",

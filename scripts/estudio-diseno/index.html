@@ -12,6 +12,7 @@
     <strong id="title">Cargando lienzos…</strong>
     <div class="spacer"></div>
     <label class="style"><i id="swatch"></i><select id="brand" aria-label="Diseño"></select></label>
+    <button data-do="tracking">Seguimiento</button>
     <button data-do="compare" id="compare">Comparar</button>
     <button data-do="play" id="play" title="Interactuar con el tablero">▷ Probar</button>
     <button data-do="export" class="primary">Exportar</button>
@@ -40,6 +41,7 @@
     <div id="toast" role="status" hidden></div>
   </main>
   <aside id="details"></aside>
+  <dialog id="tracking" aria-label="Seguimiento de diseño"></dialog>
   <dialog id="dialog"><div id="form"></div></dialog>
   <input id="upload" type="file" accept=".json" hidden>
   <script type="module" src="/estudio.js"></script>

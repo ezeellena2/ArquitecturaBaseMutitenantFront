@@ -9,6 +9,7 @@
       "tablero": "M-NT-Fuente-Externa",
       "tweaks": {},
       "actor": "Noelia Ruiz · Grupo Delta",
+      "resultado": "Solo el conector certificado admite automatización. El ensayo de lectura queda separado.",
       "titulo": "Conexión externa",
       "texto": "Revisá la fuente y el contrato de lectura antes de pasar a la asignación de campos.",
       "avanzar": "Avanzá para comprobar «Falta certificación».",
@@ -21,6 +22,7 @@
         "estado": "Falta certificación"
       },
       "actor": "Noelia Ruiz · Grupo Delta",
+      "resultado": "En teléfono configuración resumida. Sin conector certificado explicar qué falta. No mostrar secretos, SQL ni herramientas no aprobadas.",
       "titulo": "Falta certificación",
       "texto": "El conector todavía no completó la prueba de lectura automática. Solo se permite el ensayo.",
       "avanzar": "Continuá con «Asignación de campos».",
@@ -31,6 +33,7 @@
       "tablero": "M-NT-Mapeo",
       "tweaks": {},
       "actor": "Noelia Ruiz · Grupo Delta",
+      "resultado": "La coincidencia ambigua queda en revisión. La primera lectura conserva la línea base sin emitir.",
       "titulo": "Asignación de campos",
       "texto": "Contrastá el ejemplo con los campos de destino y comprobá qué ocurrirá en la primera lectura.",
       "avanzar": "Avanzá para comprobar «Referencia ambigua».",
@@ -43,6 +46,7 @@
         "estado": "Referencia ambigua"
       },
       "actor": "Noelia Ruiz · Grupo Delta",
+      "resultado": "En móvil asignar un campo por vez. Instrucciones devueltas por el origen son datos inertes. Una referencia ambigua va a revisión, sin asociar por correo.",
       "titulo": "Referencia ambigua",
       "texto": "Hay dos coincidencias para una clave. El registro queda en revisión sin asociarse por correo.",
       "avanzar": "Continuá con «Sincronización».",
@@ -53,6 +57,7 @@
       "tablero": "M-NT-Sincronizacion",
       "tweaks": {},
       "actor": "Noelia Ruiz · Grupo Delta",
+      "resultado": "Un cambio de esquema suspende la reanudación. Una lectura vacía válida conserva el cursor.",
       "titulo": "Sincronización",
       "texto": "Ubicá la última posición confirmada y localizá la página pendiente antes de reanudar.",
       "avanzar": "Avanzá para comprobar «Cambió el esquema».",
@@ -65,6 +70,7 @@
         "estado": "Cambió el esquema"
       },
       "actor": "Noelia Ruiz · Grupo Delta",
+      "resultado": "En móvil distinguir vacío válido, atraso y lectura parcial. La nueva línea base muestra que no reproducirá históricos. Nunca mostrar las filas externas.",
       "titulo": "Cambió el esquema",
       "texto": "Se recibió la versión 5. Revisá el mapeo y aceptá la línea base antes de reanudar.",
       "avanzar": "Continuá con «Entrada de eventos».",
@@ -75,6 +81,7 @@
       "tablero": "M-NT-Entrada",
       "tweaks": {},
       "actor": "Noelia Ruiz · Grupo Delta",
+      "resultado": "La recepción repetida conserva un único recibo. La rotación requiere confirmar su alcance.",
       "titulo": "Entrada de eventos",
       "texto": "Revisá el emisor, la referencia y el resultado de la recepción de prueba.",
       "avanzar": "Avanzá para comprobar «Hecho repetido».",
@@ -87,6 +94,7 @@
         "estado": "Hecho repetido"
       },
       "actor": "Noelia Ruiz · Grupo Delta",
+      "resultado": "En móvil ocultar detalles de autenticación. Repetición se correlaciona sin nuevo hecho. Cambiar la conexión no amplía el público.",
       "titulo": "Hecho repetido",
       "texto": "El emisor repitió una referencia ya aceptada. Se mantiene el recibo original.",
       "avanzar": "Fin del recorrido de diseño.",

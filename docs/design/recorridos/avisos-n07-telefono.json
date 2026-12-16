@@ -9,6 +9,7 @@
       "tablero": "M-NT-WhatsApp",
       "tweaks": {},
       "actor": "Noelia Ruiz · Grupo Delta",
+      "resultado": "La cuenta seleccionada limita sus números. No se ofrecen números ajenos ni plantillas retiradas.",
       "titulo": "WhatsApp de la campaña",
       "texto": "Elegí cuenta, número, idioma y plantilla. Compará el alcance autorizado con la vista previa.",
       "avanzar": "Avanzá para comprobar «Plantilla retirada».",
@@ -21,6 +22,7 @@
         "estado": "Plantilla retirada"
       },
       "actor": "Noelia Ruiz · Grupo Delta",
+      "resultado": "En móvil destacar el número elegido. Plantilla retirada, ventana cerrada o cuenta ajena bloquean la salida. No ofrecer números de Plataforma.",
       "titulo": "Plantilla retirada",
       "texto": "Esta plantilla dejó de estar autorizada. Elegí otra del número de Grupo Delta.",
       "avanzar": "Continuá con «Estado de WhatsApp».",
@@ -31,6 +33,7 @@
       "tablero": "M-NT-Canal-Estado",
       "tweaks": {},
       "actor": "Noelia Ruiz · Grupo Delta",
+      "resultado": "La desconexión conserva la comprobación más reciente y la historia de la difusión.",
       "titulo": "Estado de WhatsApp",
       "texto": "Seguí la aceptación y entrega del mensaje antes de abrir la conversación.",
       "avanzar": "Avanzá para comprobar «Número desconectado».",
@@ -43,6 +46,7 @@
         "estado": "Número desconectado"
       },
       "actor": "Noelia Ruiz · Grupo Delta",
+      "resultado": "En móvil separar disponibilidad de resultado. Ante desconexión mostrar última comprobación y suspender nuevas admisiones sin enviar de nuevo.",
       "titulo": "Número desconectado",
       "texto": "Se pausaron las nuevas entregas. Último control el 16/12/2026 a las 10:15. No se repiten envíos.",
       "avanzar": "Continuá con «Conversación de WhatsApp».",
@@ -53,6 +57,7 @@
       "tablero": "M-NT-Conversacion",
       "tweaks": {},
       "actor": "Noelia Ruiz · Grupo Delta",
+      "resultado": "La conversación simple conserva la atención aun sin automatizaciones y oculta la referencia de campaña.",
       "titulo": "Conversación de WhatsApp",
       "texto": "Identificá de qué difusión proviene el mensaje y revisá cómo continuar la atención.",
       "avanzar": "Avanzá para comprobar «Acceso retirado».",
@@ -65,6 +70,7 @@
         "estado": "Acceso retirado"
       },
       "actor": "Noelia Ruiz · Grupo Delta",
+      "resultado": "En móvil volver a la conversación y conservar posición. Perder el permiso elimina el vínculo. Con solo WhatsApp contratado subsiste la difusión simple.",
       "titulo": "Acceso retirado",
       "texto": "Esta conversación ya no está disponible en tu acceso.",
       "avanzar": "Fin del recorrido de diseño.",

@@ -9,6 +9,7 @@
       "tablero": "M-Plat-NT-Comunicados",
       "tweaks": {},
       "actor": "Alicia Pérez · Plataforma",
+      "resultado": "El operador de consulta conserva la cobertura sin acciones de alta, edición ni resolución.",
       "titulo": "Comunicados",
       "texto": "Filtrá por tema o severidad. Distinguí la preparación del comunicado de su publicación.",
       "avanzar": "Avanzá para comprobar «En preparación».",
@@ -21,6 +22,7 @@
         "estado": "En preparación"
       },
       "actor": "Alicia Pérez · Plataforma",
+      "resultado": "En móvil mostrar estado y cobertura. Señalar destinatarios todavía en preparación. Un operador de lectura no recibe acciones de cambio.",
       "titulo": "En preparación",
       "texto": "Todavía se están calculando los destinos institucionales. La cobertura puede cambiar.",
       "avanzar": "Continuá con «Mantenimiento programado».",
@@ -31,6 +33,7 @@
       "tablero": "M-Plat-NT-Editor",
       "tweaks": {},
       "actor": "Alicia Pérez · Plataforma",
+      "resultado": "El corte que cambia exige preparación nueva. Sin destino autorizado no se incorpora a otros miembros.",
       "titulo": "Mantenimiento programado",
       "texto": "Revisá ambos idiomas, las organizaciones incluidas y el plazo para acusar recepción.",
       "avanzar": "Avanzá para comprobar «Sin destino válido».",
@@ -43,6 +46,7 @@
         "estado": "Sin destino válido"
       },
       "actor": "Alicia Pérez · Plataforma",
+      "resultado": "En teléfono dividir selección y revisión. Un cambio de corte, contenido o severidad invalida confirmación. Sin destino válido ofrecer corregir y nunca elegir otros miembros.",
       "titulo": "Sin destino válido",
       "texto": "Ninguna organización del segmento tiene un canal verificado. Corregí el alcance.",
       "avanzar": "Continuá con «Cobertura del comunicado».",
@@ -53,6 +57,7 @@
       "tablero": "M-Plat-NT-Resultado",
       "tweaks": {},
       "actor": "Alicia Pérez · Plataforma",
+      "resultado": "El detalle institucional conserva el motivo agregado y la cobertura pendiente sin datos personales.",
       "titulo": "Cobertura del comunicado",
       "texto": "Contrastá las organizaciones alcanzadas con las que confirmaron y las que quedaron afuera.",
       "avanzar": "Avanzá para comprobar «Cobertura incompleta».",
@@ -65,6 +70,7 @@
         "estado": "Cobertura incompleta"
       },
       "actor": "Alicia Pérez · Plataforma",
+      "resultado": "En teléfono ofrecer detalle de organización sin personas, contenido privado ni direcciones. Mostrar cobertura parcial mientras haya bases en mantenimiento.",
       "titulo": "Cobertura incompleta",
       "texto": "Hay 6 organizaciones en mantenimiento. La cobertura se actualizará al recuperar sus datos.",
       "avanzar": "Continuá con «Responsables de servicio».",
@@ -74,7 +80,8 @@
     {
       "tablero": "M-NT-Responsables",
       "tweaks": {},
-      "actor": "Lucía Fernández · Grupo Delta",
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "resultado": "Reemplazar la dirección invalida el canal anterior. El desafío exige verificación antes de guardar.",
       "titulo": "Responsables de servicio",
       "texto": "Elegí responsable por tema y verificá el canal institucional antes de activarlo.",
       "avanzar": "Avanzá para comprobar «Dirección reemplazada».",
@@ -86,7 +93,8 @@
       "tweaks": {
         "estado": "Dirección reemplazada"
       },
-      "actor": "Lucía Fernández · Grupo Delta",
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "resultado": "En teléfono desafío en pantalla propia con reenvío limitado. Cambiar dirección invalida la anterior. Sin suscripción comercial se mantiene la gestión.",
       "titulo": "Dirección reemplazada",
       "texto": "El canal anterior quedó invalidado. Verificá el nuevo destino institucional.",
       "avanzar": "Continuá con «Mantenimiento programado».",
@@ -97,6 +105,7 @@
       "tablero": "M-NT-Comunicado-Lectura",
       "tweaks": {},
       "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "El acuse confirmado reemplaza el pedido pendiente y conserva el historial de actualizaciones.",
       "titulo": "Mantenimiento programado",
       "texto": "Leé la actualización y revisá la vigencia antes de confirmar en nombre de la organización.",
       "avanzar": "Avanzá para comprobar «Acuse registrado».",
@@ -109,6 +118,7 @@
         "estado": "Acuse registrado"
       },
       "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "En móvil ver la última actualización primero. Distinguir lectura personal de acuse institucional. Un segundo responsable ve el acuse ya registrado y la hora.",
       "titulo": "Acuse registrado",
       "texto": "Otro responsable ya confirmó la recepción el 16/12/2026 a las 10:35.",
       "avanzar": "Fin del recorrido de diseño.",

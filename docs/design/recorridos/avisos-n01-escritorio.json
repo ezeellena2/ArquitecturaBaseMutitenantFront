@@ -9,6 +9,7 @@
       "tablero": "NT-Bandeja",
       "tweaks": {},
       "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "El historial permite volver a S-082 sin alterar su decisión. Atención agrupa por origen y los guardados se conservan al cambiar el filtro.",
       "titulo": "Avisos",
       "texto": "Filtrá los avisos y guardá uno. Comprobá que leerlo y resolver la tarea sean acciones distintas.",
       "avanzar": "Avanzá para comprobar «Cobertura parcial».",
@@ -21,6 +22,7 @@
         "estado": "Cobertura parcial"
       },
       "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "S-082 sale del resumen, sigue localizable y se puede guardar. En teléfono mostrar asunto, fecha y menú de fila. Ante 404 retirar la fila. Una fuente caída muestra cobertura parcial y reintento sin borrar el resto.",
       "titulo": "Cobertura parcial",
       "texto": "No pudimos actualizar Formularios. Conservamos los demás avisos.",
       "avanzar": "Continuá con «Preferencias de avisos».",
@@ -31,6 +33,7 @@
       "tablero": "NT-Preferencias",
       "tweaks": {},
       "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Al pasar a Personal desaparece el ejemplo de Delta y se conserva la selección propia de cada acceso.",
       "titulo": "Preferencias de avisos",
       "texto": "Cambiá las novedades opcionales y revisá qué alertas siguen activas en Grupo Delta.",
       "avanzar": "Avanzá para comprobar «Otra sesión».",
@@ -43,6 +46,7 @@
         "estado": "Otra sesión"
       },
       "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Alternar en Personal no modifica Delta. En móvil la explicación precede al control. Conflicto ofrece «Ver lo nuevo» y mantiene el valor aún no aplicado.",
       "titulo": "Otra sesión",
       "texto": "Cambió esta preferencia en otro dispositivo. Tu selección sigue sin guardar.",
       "avanzar": "Continuá con «Cambiar de acceso».",
@@ -53,6 +57,7 @@
       "tablero": "NT-Abrir",
       "tweaks": {},
       "actor": "Lucía Fernández · Bosque",
+      "resultado": "La cancelación conserva Bosque. Las referencias ajenas, inexistentes o vencidas tienen la misma salida sin asunto.",
       "titulo": "Cambiar de acceso",
       "texto": "Compará el acceso actual con el solicitado antes de pasar de Bosque a Grupo Delta.",
       "avanzar": "Avanzá para comprobar «Enlace vencido».",
@@ -65,8 +70,9 @@
         "estado": "Enlace vencido"
       },
       "actor": "Lucía Fernández · Bosque",
+      "resultado": "Probar desde Bosque un vínculo de Delta en teléfono. Cancelar devuelve a la sesión anterior. Vencido, inexistente y ajeno muestran la misma salida segura. Nunca mostrar el asunto antes de autorizar.",
       "titulo": "Enlace vencido",
-      "texto": "Este aviso no está disponible. Volvé a tu bandeja para consultar tus avisos.",
+      "texto": "Este aviso no está disponible.",
       "avanzar": "Fin del recorrido de diseño.",
       "ruta": "/avisos/abrir/{ref}",
       "accion": "Comprobar enlace vencido"

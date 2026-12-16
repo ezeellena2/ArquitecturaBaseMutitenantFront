@@ -6,7 +6,7 @@ export function conectar({brand, changes, logo}) {
   const themed = brand !== "original";
   if (themed) document.documentElement.dataset.brand=brand;
   let mode="browse";
-  addEventListener("keydown",e=>{if(e.key==="Escape")send({escape:true});});
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.querySelector("dialog[open],#popover:not([hidden])"))send({escape:true});});
   addEventListener("message",e=>{
     if (e.source===parent && e.data?.mode) mode=e.data.mode;
   });

@@ -9,6 +9,7 @@
       "tablero": "M-NT-Asistente",
       "tweaks": {},
       "actor": "Noelia Ruiz · Grupo Delta",
+      "resultado": "El chat solicita desambiguación antes de abrir el borrador. El cambio de alcance vuelve a una persona.",
       "titulo": "Asistente",
       "texto": "Revisá la propuesta del Asistente y abrí el borrador para comprobar el alcance ampliado.",
       "avanzar": "Avanzá para comprobar «Referencia ambigua».",
@@ -21,6 +22,7 @@
         "estado": "Referencia ambigua"
       },
       "actor": "Noelia Ruiz · Grupo Delta",
+      "resultado": "En móvil regresar al chat tras cancelar. Una referencia ambigua exige elegir entre opciones autorizadas. No sustituir una autorización vencida con texto del modelo.",
       "titulo": "Referencia ambigua",
       "texto": "Encontré dos segmentos autorizados con ese nombre. Elegí Turnos de diciembre o Turnos de enero.",
       "avanzar": "Continuá con «Mandato de integración».",
@@ -31,6 +33,7 @@
       "tablero": "M-NT-Integraciones",
       "tweaks": {},
       "actor": "Noelia Ruiz · Grupo Delta",
+      "resultado": "Revocar la credencial deja el mandato inactivo sin acciones de disparo ni material secreto.",
       "titulo": "Mandato de integración",
       "texto": "Contrastá regla, revisión, credencial y vencimiento antes de autorizar la integración.",
       "avanzar": "Avanzá para comprobar «Credencial revocada».",
@@ -43,6 +46,7 @@
         "estado": "Credencial revocada"
       },
       "actor": "Noelia Ruiz · Grupo Delta",
+      "resultado": "En móvil mostrar límites antes de confirmar. Una credencial revocada aparece inactiva. No mostrar claves ni permitir que una integración apruebe su mandato.",
       "titulo": "Credencial revocada",
       "texto": "Este mandato está inactivo. La integración ya no puede solicitar ejecuciones.",
       "avanzar": "Continuá con «Ejecución EX-240».",
@@ -53,6 +57,7 @@
       "tablero": "M-NT-Ejecucion",
       "tweaks": {},
       "actor": "Noelia Ruiz · Grupo Delta",
+      "resultado": "Una solicitud repetida conserva EX-240. El mandato vencido no ofrece otro destinatario.",
       "titulo": "Ejecución EX-240",
       "texto": "Compará la solicitud original y la repetida. Revisá el identificador de ejecución que comparten.",
       "avanzar": "Avanzá para comprobar «Mandato vencido».",
@@ -65,6 +70,7 @@
         "estado": "Mandato vencido"
       },
       "actor": "Noelia Ruiz · Grupo Delta",
+      "resultado": "En teléfono repetir una solicitud perdida devuelve el mismo recibo. Sin mandato o revisión válida no se ofrecen destinatarios alternativos.",
       "titulo": "Mandato vencido",
       "texto": "El permiso de esta integración venció. El disparo está bloqueado.",
       "avanzar": "Fin del recorrido de diseño.",

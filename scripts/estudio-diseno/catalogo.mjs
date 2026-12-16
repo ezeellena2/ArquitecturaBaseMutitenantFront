@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,7 +11,15 @@ const json = file => JSON.parse(read(file));
 const design = "docs/design/lienzo";
 const proposals = "docs/design/estudio";
 const locations = new WeakMap();
-export const sourceOf = board => read(locations.get(board));
+// Los tableros del Estudio pueden compartir estas dos piezas de su propia carpeta.
+// El exportador y el duplicador reciben siempre el documento autosuficiente.
+function documentSource(location){
+  const folder=path.dirname(location);
+  return read(location)
+    .replace('<link rel="stylesheet" href="./escenas.css">',()=>"<style>"+read(folder+"/escenas.css")+"</style>")
+    .replace('<script src="./escenas.js"></script>',()=>"<script>"+read(folder+"/escenas.js")+"</script>");
+}
+export const sourceOf = board => documentSource(locations.get(board));
 const entries = folder => readdirSync(path.resolve(root, folder));
 const idOf = file => file.replace(/\.dc\.html$/, "");
 const pattern = /data-props='([^']+)'/;
@@ -23,14 +32,17 @@ function manifests() {
 
 export function catalog() {
   const groups = [], boards = [], seen = new Set();
-  function add(file, info, group,folder=design) {
+  function add(file, info, group,folder=design,check) {
     const id = idOf(file);
     if (!/^[\w-]+$/.test(id) || seen.has(id)) throw Error("Nombre de tablero inválido o repetido " + file);
     seen.add(id);
     const location=folder+"/"+file;
-    const { $preview, ...props } = parseProps(read(location));
+    const content=documentSource(location);
+    const revision=createHash("sha256").update(content.replaceAll("\r","")).update(appearance).update(JSON.stringify([info.w,info.h])).digest("hex");
+    const { $preview, ...props } = parseProps(content);
     const { w, h, title, page, x, y } = info;
-    boards.push({id, group, page, title: title || id, x, y, props,
+    const audit=check&&{...check,lista:check.revisiones?.[id]===revision};
+    boards.push({id, revision, check:audit, group, page, title: title || id, x, y, props,
       w: w || $preview?.width || 1440, h: h || $preview?.height || 900});
     locations.set(boards.at(-1),location);
   }
@@ -58,14 +70,14 @@ export function catalog() {
       groups.push({id,title:data.title,pages:data.pages,notes:Object.values(data.notes||{})});
       for(const file of Object.keys(data.boards)){
         if(!/^[\w-]+\.dc\.html$/.test(file))throw Error("Referencia inválida en "+sub);
-        add(file,data.boards[file],id,folder);
+        add(file,data.boards[file],id,folder,data.controles?.[idOf(file).replace(/^M-/,"")]);
       }
     }
   }
   const folder = "docs/design/recorridos";
   const tours = entries(folder).filter(f => f.endsWith(".json")).map(f => json(folder+"/"+f))
     .filter(t => t.pasos?.length).map(t => ({title:t.titulo, steps:t.pasos.map(p => ({
-      id:idOf(p.tablero || ""), props:p.tweaks || {}, title:p.titulo, detail:p.texto, action:p.avanzar
+      id:idOf(p.tablero || ""), props:p.tweaks || {}, title:p.titulo, detail:p.texto, action:p.avanzar, actor:p.actor, result:p.resultado, route:p.ruta
     }))}));
   return { groups, boards, tours, themes };
 }
@@ -103,6 +115,10 @@ function logo(id) {
   }
   return names[id].name;
 }
+// La misma fuente conserva identidad al clonar en Windows o Linux.
+const shared=["support.js","ds/ab/components/bundle.js","ds/ab/components/bundle.css"].map(f=>read(design+"/"+f));
+const appearance=createHash("sha256").update([css,nativeCSS,runtime,...shared,...themes.map(t=>logo(t.id))]
+  .join("\n").replaceAll("\r","")).digest("hex");
 const safe = value => JSON.stringify(value).replaceAll("<","\\u003c");
 
 export function render(board, {brand="original", props={}, changes=[]}) {

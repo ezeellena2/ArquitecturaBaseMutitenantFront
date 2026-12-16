@@ -3,8 +3,8 @@ import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { catalog, render } from "./catalogo.mjs";
 
-const assets = new Map([["/","index.html"],["/estudio.css","estudio.css"],["/estudio.js","estudio.js"]]);
-const mime = {html:"text/html",css:"text/css",js:"text/javascript",json:"application/json",png:"image/png"};
+const assets = new Map([["/","index.html"],["/estudio.css","estudio.css"],["/estudio.js","estudio.js"],["/seguimiento.mjs","seguimiento.mjs"],["/panel.mjs","panel.mjs"]]);
+const mime = {html:"text/html",css:"text/css",js:"text/javascript",mjs:"text/javascript",json:"application/json",png:"image/png"};
 const local = "127.0.0.1";
 
 async function screenshot(html,board) {

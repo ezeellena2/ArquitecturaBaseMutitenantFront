@@ -12,6 +12,32 @@ Herramienta local del front para consultar el lienzo, diseñar variantes y prepa
 6. **Nuevo** crea un lienzo local desde la selección. Duplicar suma copias a páginas de ese lienzo. El signo + de página toma la selección como punto de partida. Editar texto cambia las apariciones del texto exacto en la vista. Comentá tocando un punto, revisá o resolvé desde el inspector. Los cambios del editor son capas locales, incluso sobre una fuente histórica. Para agregar estructura o comportamiento usá las fuentes editables.
 7. Exportá la pantalla seleccionada como HTML con sus recursos base incrustados o como PNG a sus medidas. Exportá el lienzo como JSON del Estudio para continuar en otro navegador con las mismas fuentes. Importar crea copias con ids nuevos y revisión pendiente. El JSON no reemplaza los manifiestos de Claude. Los cambios de la sesión interactiva dentro del tablero se reinician al volver a renderizar.
 
+## Seguimiento de diseño
+
+Abrí [Seguimiento de Avisos](http://127.0.0.1:4179/?tablero=NT-Bandeja&marca=generico&panel=seguimiento) o usá **Seguimiento** desde cualquier proyecto. El selector de marca del panel cambia la consulta. Abrir un resultado aplica esa marca. Cada fila identifica página, dispositivo e ID. Los contadores agrupan tableros en la marca seleccionada. El total de pantallas agrupa una pareja por el prefijo `M-`. Pulsá un contador para filtrar por estado y otra vez para quitar el filtro. Buscá también por el texto del control.
+
+- **Abrir** selecciona el tablero. En el inspector elegí el estado del prototipo antes de registrar una decisión. **Recorrer** abre la primera escena de ese tablero en su guía. Salí del recorrido para volver al estado editable.
+- **Exportar selección** descarga el resultado filtrado con la referencia de la fuente, la marca, la vista, el control, los comentarios pendientes y la decisión local. Es un informe de consulta. Para conservar el lienzo editable usá Exportar → JSON.
+- La revisión se registra en el navegador. Su clave incorpora identificador, revisión de fuente, marca, estados y sustituciones de texto. La revisión incluye los recursos visuales compartidos. Cambiar de contexto no traslada la aprobación. La importación conserva el antecedente como nota y deja las copias en revisión.
+
+| Estado | Uso |
+|---|---|
+| Diseñada | Existe la fuente, sin constancia de revisión para esta versión. |
+| En revisión | Hay una edición o está en evaluación. Las aprobaciones históricas sin versión quedan para reconfirmar. |
+| Con observaciones | Hay comentarios abiertos o una observación explícita. Resolvé los comentarios antes de avanzar. |
+| Lista para presentar | La versión coincide con la comparación interna registrada en el manifiesto o un revisor la dejó lista en su navegador. |
+| Aprobada | Desde Lista para presentar, registrá solo una decisión humana explícita sobre esa vista. |
+| Implementada | Desde Aprobada, indicá la referencia del cambio en la aplicación. |
+| Verificada | Desde Implementada, indicá la prueba del comportamiento real. |
+
+Son anotaciones locales. El registro de producto va en la spec. El panel no autoriza programación, no consulta el CI ni modifica el conductor.
+
+### Propuesta de Avisos
+
+En [el manifiesto](../../docs/design/estudio/NT-Bandeja/canvas.json), `controles` asocia cada ID base con su spec, ruta o anfitrión, resultado esperado y caso límite. `revisiones` identifica las fuentes que se revisaron. Una modificación posterior que cambie su identidad vuelve a requerir revisión. Para actualizar la referencia tras el cotejo, tomar la propiedad `revision` de cada tablero revisado en el catálogo local. Nunca reemplazar todas las versiones por el solo hecho de montar los archivos.
+
+Las parejas comparten `escenas.js` y `escenas.css` dentro de su carpeta para filtros, estados, composición y simulación. El generador y la exportación incorporan ambos recursos en el documento. Los tableros de Bandeja conservan su molde histórico adaptado. Los JSON `avisos-nNN-escritorio` y `avisos-nNN-telefono` dan contexto, acción, destino, resultado y caso límite. La verificación de etapa y la publicación de Diseño siguen siendo independientes.
+
 ## Datos y límites
 
 El servidor escucha en la interfaz local, lee los originales y entrega los tableros en marcos aislados. No hay sincronización externa ni escritura desde el servidor en los repositorios. El navegador conserva copias, posiciones, textos, anotaciones y revisión por origen y puerto. El historial de deshacer dura la sesión. Exportá antes de borrar datos del navegador. Los cambios simultáneos en dos pestañas pueden sobrescribirse. Usá solo datos ficticios. Un HTML descargado conserva el código del prototipo y requiere fuentes de confianza.
@@ -29,6 +55,10 @@ node scripts/estudio-diseno/crear.mjs Usuarios Mi-Propuesta "Mi propuesta"
 Adaptá ambos archivos, las notas y el manifiesto antes de presentarlos. Las rutas a los recursos compartidos se mantienen relativas al proyecto. Para más tableros de la misma página, conservá un solo manifiesto, ids únicos, coordenadas y medidas. Reiniciá el servidor tras cambiar fuentes o tokens. El catálogo descubre automáticamente cada `docs/design/estudio/<id>/canvas.json`, separado de `docs/design/lienzo/canvas*.json`. Git versiona estas fuentes, con sus revisiones y diferencias. La promoción a Diseño, la incorporación a los recorridos de etapa y la publicación son pasos explícitos.
 
 ## Comprobaciones
+
+- `node scripts/estudio-diseno/avisos.mjs` recorre estados declarados de las 61 parejas a 768 y 320 px, incluyendo controles de acciones y datos que deben ocultarse. Para una prueba dirigida agregá IDs de escritorio separados por espacios. Cada ID incluye su par.
+- `node scripts/estudio-diseno/prueba-avisos.mjs` recorre decisiones, filtros, cambio de contexto, retiro de permisos, asistente y bloqueos en el navegador.
+- `node scripts/estudio-diseno/prueba-seguimiento.mjs` comprueba el panel, los filtros, el recorrido, una decisión ficticia aislada y la exportación en un navegador descartable.
 
 - `node --test scripts/estudio-diseno/*.test.mjs` verifica catálogo, estados, marcas y creación sin pisar diseños.
 - `node scripts/estudio-diseno/prueba.mjs` usa Chromium con un puerto efímero y un perfil descartable para el recorrido del editor.
