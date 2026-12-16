@@ -51,7 +51,7 @@
 - `src/areas/business/roles/pages/RoleEditorPage.tsx` (E4) y `src/areas/personal/account/components/AccountDeletionDialog.tsx` (E4).
 
 ## Lo verifica
-- `useUnsavedChangesGuard.test.tsx` comprueba salida, descarte y navegación. `ConfirmDialog.test.tsx` comprueba el foco y la confirmación destructiva.
+- `useUnsavedChangesGuard.test.tsx` (E1) comprueba salida, descarte y navegación. `ConfirmDialog.test.tsx` (E1) comprueba el foco y la confirmación destructiva.
 - `submit-buttons.test.ts` (E7), `harness.test.ts` (E0): botones y formato/referencias; `validation-limits.test.ts` (C10): límites sin literales en áreas y módulos.
 
 ## Detalle

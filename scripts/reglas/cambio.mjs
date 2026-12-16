@@ -15,7 +15,7 @@ function archivosDelCambio(raiz, revision, base) {
   const diff = git(raiz, ["diff","--no-color","--no-textconv","--no-ext-diff","--no-renames",
     "--src-prefix=a/","--dst-prefix=b/","-U9999999", ...(revision ? [base,revision] : ["--cached"]),
     "--","src/*.ts","src/*.tsx","src/locales/*.json","src/modules/*/locales/*.json",":(exclude)src/shared/api/generated/**",
-    "src/test/duplicate-code-baseline.txt","scripts/reglas/copias.mjs",
+    "docs/rules/*.md","src/test/duplicate-code-baseline.txt","scripts/reglas/copias.mjs",
     "scripts/test-e2e-real*.mjs","scripts/recorrido-usuario*.mjs","scripts/e2e-completo*.mjs","scripts/e2e/*.mjs"]);
   const archivos = [];
   for (const parche of diff.split(/^diff --git /m)) {
@@ -136,11 +136,27 @@ function idiomas(raiz, cambios, revision, salida) {
   }
 }
 
+// La plantilla deja las referencias y las pruebas a partir de «Copiá de».
+function cambioDeRegla(antes, despues) {
+  const criterios = texto => (texto ?? "").split(/^## Copiá de[ \t]*\r?$/m,1)[0]
+    .replace(/^# .*\r?\n/,"").trim().replace(/\s+/g," ");
+  return criterios(antes) !== criterios(despues);
+}
+
 export function revisarCambio(raiz, archivos, revision = "HEAD") {
   const salida = [], copias = detector();
   const traducciones = new Map();
   for (const archivo of archivos) {
     const a = versiones(archivo);
+    if (/^docs\/rules\/(?!README\.md$)[^/]+\.md$/.test(a.ruta)) {
+      if (a.texto != null && cambioDeRegla(a.antes,a.texto)) {
+        const alta = a.lineas?.values().next().value;
+        const linea = Math.min(alta ?? a.retiro ?? 1,a.retiro ?? alta ?? 1);
+        salida.push({ruta:a.ruta,linea,tema:"tests",aviso:true,
+          real:"Revisá qué test cubre la regla, completalo si falta cobertura y creá o actualizá el arnés del cambio. Indicá en «Lo verifica» qué controla y qué queda para revisión manual."});
+      }
+      continue;
+    }
     if (esBase(a.ruta)) revisarBase(a,salida);
     if (idioma.test(a.ruta)) {
       traducciones.set(a.ruta,a);

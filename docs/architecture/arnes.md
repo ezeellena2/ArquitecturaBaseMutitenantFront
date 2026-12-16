@@ -20,6 +20,7 @@ Antes del commit, `scripts/hooks/pre-commit` ejecuta `node scripts/reglas/cambio
 | Caso | Qué se inspecciona | Prueba |
 |---|---|---|
 | Commit parcial | Las líneas preparadas de TypeScript y TSX en `src/`, con el contexto del archivo del índice. Los tests tienen controles propios. El contrato generado queda fuera | `scripts/reglas/cambio.test.mjs` |
+| Ficha de reglas | Un aviso por ficha nueva o con cambios en la regla, el procedimiento o las prohibiciones. Se revisan los tests y se crea o actualiza el arnés según la [ficha de tests](../rules/tests.md) | `scripts/reglas/cambio.test.mjs` |
 | Traducción | Claves, variables y vocabulario de los valores modificados, incluso en subcarpetas del núcleo y de módulos. Se usa la pareja es/en del mismo corte | `scripts/reglas/cambio.test.mjs` |
 | CI | Cambio acumulado del push o del PR, con resumen en GitHub Actions. Al crear una rama se usa el primer padre del último commit | `node scripts/reglas/cambio.mjs --desde <base>` o `--ultimo` |
 

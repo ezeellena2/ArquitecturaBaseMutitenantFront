@@ -3,6 +3,8 @@
 **Regla:** las pantallas con interacción, hooks y formateadores con lógica tienen tests junto al código (`X.test.tsx`); un DTO, texto o delegado simple no necesita un test que refleje su implementación. Por cada cambio coherente con lógica, escribir primero un test focal que falle, hacerlo pasar y verificar el build y lint del alcance afectado antes del commit. Al cerrar una etapa y en CI, ejecutar `npm run build`, `npm run lint`, `npm test` y `npm run contracts:check` completos y limpios.
 
 ## Cómo se hace
+**Al crear o modificar una regla**, revisá qué test fallaría si se incumple. Reutilizalo o completá la cobertura que falte. En el mismo cambio, creá o actualizá el arnés y sus pruebas para que actúe solo sobre lo tocado. En «Lo verifica» indicá qué se comprueba y qué requiere revisión manual.
+
 - `renderRouteWithProviders(path, { as: "business-admin" })` usa las rutas principales y providers reales. Para un host público, montar `routesForHost(host)` con `createMemoryRouter` y el provider de `PublicSiteHostContext`; el host incluye el puerto del issuer, sin cambiar `location` ni inventar un access/tenant. Los usuarios de prueba están en `test/mocks/currentUsers.ts`: persona sin organizaciones, persona con organizaciones, empresa admin, empresa sin permisos y operador.
 - MSW con `onUnhandledRequest: "error"`: toda llamada tiene su handler.
 - **Cada test entra en 5 s, también con la máquina cargada:** una prueba lenta primero se aliviana: la pantalla que la ruta carga con `lazyPage` se importa en un `beforeAll`, un texto largo se pega (`user.paste`) en vez de tipearse letra por letra y un recorrido largo se parte en dos; para salir de una pantalla con cambios se usa un enlace a una pantalla ya cargada («Inicio»). Si igual no entra, el límite se sube en ese test con un comentario que dice por qué.
@@ -39,6 +41,7 @@
 - `src/areas/business/roles/pages/RolesPage.test.tsx` y `RoleEditorPage.test.tsx` (E4) muestran el caso de carga con axe y la prueba en el teléfono. `src/areas/business/roles/lib/permissionPicker.test.ts` (E4) cubre la lógica de una feature sin pantalla.
 
 ## Lo verifica
+- El arnés del cambio recuerda revisar la cobertura cuando se agrega una ficha o cambian sus criterios. Quien hace el cambio comprueba que el test y el arnés detecten el incumplimiento.
 - `harness.test.ts` (E0): formato y referencias de la ficha.
 
 ## Detalle

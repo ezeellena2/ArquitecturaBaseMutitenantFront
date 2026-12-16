@@ -379,6 +379,30 @@ test("revisión · solo líneas preparadas, incluso al borrar el manejo de un er
   assert.deepEqual(controlar(dir),[]);
 });
 
+test("una ficha nueva o con criterios modificados recuerda revisar el test y el arnés del cambio", t => {
+  const {dir,guardar,commit,git} = repo(t);
+  const ruta = "docs/rules/errores.md";
+  const ficha = "# Ejemplo\n**Regla:** algo\n## Cómo se hace\n## Prohibido\n## Copiá de\n## Lo verifica\n## Detalle";
+  const inicial = ficha.replace("## Copiá de","No repetir.\n## Copiá de");
+  guardar(ruta,inicial);
+  guardar("docs/rules/README.md","# Índice");
+  const altas = controlar(dir);
+  assert.deepEqual(altas.map(h=>[h.ruta,h.tema,h.aviso]),[[ruta,"tests",true]]);
+  assert.match(altas[0].real,/test.*arnés.*Lo verifica/);
+  commit();
+  guardar(ruta,ficha);
+  guardar(ruta,inicial,false);
+  const salida = controlar(dir);
+  assert.deepEqual(salida.map(h=>[h.ruta,h.linea]),[[ruta,5]]);
+  commit();
+  assert.deepEqual(controlar(dir,"HEAD"),salida);
+  guardar(ruta,ficha.replace("## Detalle","Nueva prueba\n## Detalle"));
+  assert.deepEqual(controlar(dir),[]);
+  git("rm","-f",ruta);
+  assert.deepEqual(controlar(dir),[]);
+  assert.equal(revisarCambio(dir,[archivo(ruta,ficha)]).length,1);
+});
+
 function repo(t) {
   const dir = mkdtempSync(join(tmpdir(), "reglas-front-"));
   t.after(() => rmSync(dir, {recursive:true, force:true}));

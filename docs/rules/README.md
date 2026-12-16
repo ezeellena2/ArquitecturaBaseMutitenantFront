@@ -2,6 +2,8 @@
 
 Mismo formato que las del back: **Regla · Cómo se hace · Prohibido · Copiá de · Lo verifica · Detalle**. Un "Copiá de" marcado `(E#)` nombra un archivo que nace en esa etapa del plan.
 
+Para crear o modificar una regla, seguí la [ficha de tests](tests.md) y la [guía de mantenimiento del arnés](../../../ArquitecturaBaseMutitenant/docs/guides/reglas-del-cambio.md#cuando-cambia-una-regla).
+
 El [arnés del cambio](../architecture/arnes.md#reglas-del-cambio) avisa antes del commit y en CI. La [guía con ejemplos](../../../ArquitecturaBaseMutitenant/docs/guides/reglas-del-cambio.md) distingue qué controla de cada ficha y qué se comprueba al ejecutar la app.
 
 | Ficha | Tema |

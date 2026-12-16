@@ -34,7 +34,7 @@
 - `src/areas/business/users/pages/UsersPage.test.tsx` (E6): axe en la lista y en el diálogo para invitar.
 
 ## Lo verifica
-- `harness.test.ts` reconoce archivos de pantalla con inicial mayúscula y sufijo `Page.test.tsx` o `Page.spec.tsx` en cualquier carpeta. Incluye `FormSettingsPage.test.tsx` y excluye el hook `useEditPage.test.tsx`.
+- `harness.test.ts` (E0) exige axe en las pruebas de pantalla de cualquier carpeta. Reconoce nombres con inicial mayúscula terminados en `Page` antes de `.test.tsx` o `.spec.tsx`. Incluye `FormSettingsPage.test.tsx` (E18) y excluye la prueba del hook `useEditPage`.
 - El arnés del cambio detecta si se crea una prueba de pantalla sin axe o se quita su comprobación. Cada prueba de pantalla ejecuta axe en Vitest.
 
 ## Detalle
