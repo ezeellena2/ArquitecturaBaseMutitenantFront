@@ -1,0 +1,860 @@
+{
+  "v": 3,
+  "title": "V4A · Formularios · Aprobada",
+  "launch": {
+    "view": "canvas",
+    "page": "a1"
+  },
+  "pages": [
+    {
+      "id": "a1",
+      "name": "Acceso y carpetas"
+    },
+    {
+      "id": "a2",
+      "name": "Catálogos y opciones"
+    },
+    {
+      "id": "a3",
+      "name": "Biblioteca y temas"
+    },
+    {
+      "id": "a4",
+      "name": "Personas y límites"
+    }
+  ],
+  "boards": {
+    "V4A-Formularios.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A01 · Formularios · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "M-V4A-Formularios.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A01 · Formularios · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 0
+    },
+    "V4A-Menu.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A02 · Menú de carpetas · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 0
+    },
+    "M-V4A-Menu.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A02 · Menú de carpetas · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 0
+    },
+    "V4A-Crear.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A03 · Nueva carpeta · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 0
+    },
+    "M-V4A-Crear.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A03 · Nueva carpeta · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 0
+    },
+    "V4A-Asignar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A04 · Carpetas · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 0,
+      "y": 1220
+    },
+    "M-V4A-Asignar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A04 · Carpetas · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 1220
+    },
+    "V4A-Mover.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A05 · Administrar carpetas · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 1220
+    },
+    "M-V4A-Mover.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A05 · Administrar carpetas · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 1220
+    },
+    "V4A-Entrada.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A06 · Abrir desde Ventas · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 1220
+    },
+    "M-V4A-Entrada.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A06 · Abrir desde Ventas · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 1220
+    },
+    "V4A-Recuperar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A07 · Carpetas de la organización · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 0,
+      "y": 2440
+    },
+    "M-V4A-Recuperar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A07 · Carpetas de la organización · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 2440
+    },
+    "V4A-Catalogos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A08 · Catálogos · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 2440
+    },
+    "M-V4A-Catalogos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A08 · Catálogos · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 2440
+    },
+    "V4A-Manual.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A09 · Proveedores · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 2440
+    },
+    "M-V4A-Manual.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A09 · Proveedores · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 2440
+    },
+    "V4A-Origen.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A10 · Origen de opciones · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 0,
+      "y": 3660
+    },
+    "M-V4A-Origen.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A10 · Origen de opciones · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 3660
+    },
+    "V4A-Campos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A11 · Campos de Proveedores · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 3660
+    },
+    "M-V4A-Campos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A11 · Campos de Proveedores · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 3660
+    },
+    "V4A-Opciones.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A12 · Opciones de Proveedores · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 3660
+    },
+    "M-V4A-Opciones.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A12 · Opciones de Proveedores · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 3660
+    },
+    "V4A-Importar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A13 · Importar opciones · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 0,
+      "y": 4880
+    },
+    "M-V4A-Importar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A13 · Importar opciones · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 4880
+    },
+    "V4A-Ordenar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A14 · Ordenar opciones · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 4880
+    },
+    "M-V4A-Ordenar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A14 · Ordenar opciones · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 4880
+    },
+    "V4A-Asistente.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A15 · Sugerencias de catálogo · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 4880
+    },
+    "M-V4A-Asistente.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A15 · Sugerencias de catálogo · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 4880
+    },
+    "V4A-Eliminar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A16 · Eliminar catálogo · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 0,
+      "y": 6100
+    },
+    "M-V4A-Eliminar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A16 · Eliminar catálogo · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 6100
+    },
+    "V4A-Biblioteca.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A17 · Biblioteca de formularios · Escritorio",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 6100
+    },
+    "M-V4A-Biblioteca.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A17 · Biblioteca de formularios · Celular",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 6100
+    },
+    "V4A-Plantilla.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A18 · Visita a cliente · Escritorio",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 6100
+    },
+    "M-V4A-Plantilla.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A18 · Visita a cliente · Celular",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 6100
+    },
+    "V4A-Borrador.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A19 · Crear borrador · Escritorio",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 0,
+      "y": 7320
+    },
+    "M-V4A-Borrador.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A19 · Crear borrador · Celular",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 7320
+    },
+    "V4A-Faltan.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A20 · Formularios que faltan · Escritorio",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 7320
+    },
+    "M-V4A-Faltan.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A20 · Formularios que faltan · Celular",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 7320
+    },
+    "V4A-Datos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A21 · Datos de las personas · Escritorio",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 7320
+    },
+    "M-V4A-Datos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A21 · Datos de las personas · Celular",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 7320
+    },
+    "V4A-Usuario.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A22 · Tomás Acosta · Escritorio",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 0,
+      "y": 8540
+    },
+    "M-V4A-Usuario.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A22 · Tomás Acosta · Celular",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 8540
+    },
+    "V4A-Configuracion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "A23 · Configuración de Formularios · Escritorio",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 8540
+    },
+    "M-V4A-Configuracion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "A23 · Configuración de Formularios · Celular",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 8540
+    }
+  },
+  "notes": {
+    "V4A-Formularios": {
+      "page": "a1",
+      "x": 0,
+      "y": 920,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · A01 · Encontrar un formulario · Organización · Formularios · forms.read, formrecords.read, formrecords.create o formapprovals.decide según acción · V1E 03 · Consolidar · Arrancá por el acceso de carga. Pasá a Gestión para comparar canales, versión y pendientes. Al volver se conservan la carpeta y la selección. · src/modules/forms/pages/FormsPage.tsx · FRM-Formularios, FRM-Formularios-15, FRM-Formularios-17, FRM-Formularios-20, FRM-Formularios-21, FRM-Formularios-22, FRM-Formularios-25 / M-FRM-Formularios, M-FRM-Formularios-15, M-FRM-Formularios-17, M-FRM-Formularios-20, M-FRM-Formularios-21, M-FRM-Formularios-22"
+    },
+    "V4A-Menu": {
+      "page": "a1",
+      "x": 2140,
+      "y": 920,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · A02 · Entrar desde el menú de carpetas · Organización · Menú y formularios visibles · E26 conserva el permiso del elemento. La carpeta no concede acceso · V1E 01 · Pareja · Desplegá Visitas y entrá a Visita a cliente. El menú solo enumera formularios activos y accesibles en la empresa. Los catálogos quedan en su lista. · src/modules/forms/pages/FormsPage.tsx · E26-CM1 / M-E26-CM1"
+    },
+    "V4A-Crear": {
+      "page": "a1",
+      "x": 4280,
+      "y": 920,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · A03 · Crear una carpeta · Organización · Carpetas de la organización · forms.manage según E26 · V1E 05 · Pareja · Se propone el primer ícono libre. Elegí formularios de dos páginas y revisá el borrador. El alta se bloquea mientras espera la respuesta. · src/modules/forms/pages/FormsPage.tsx · E26-CM2 / M-E26-CM2"
+    },
+    "V4A-Asignar": {
+      "page": "a1",
+      "x": 0,
+      "y": 2140,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · A04 · Filtrar y asignar carpetas · Organización · Carpetas en las dos listas · forms.manage para formularios, formcatalogs.manage para catálogos · V1E 03 · Pareja · Filtrar cambia la vista. Asignar cambia el objeto. En un catálogo se puede elegir destino sin obtener el permiso de crear carpetas. · src/modules/forms/pages/CatalogsPage.tsx · E26-CM3 / M-E26-CM3"
+    },
+    "V4A-Mover": {
+      "page": "a1",
+      "x": 2140,
+      "y": 2140,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · A05 · Mover o borrar carpetas · Organización · Carpetas de la organización · forms.manage según E26 · V1E 06 · Pareja · Compará mover con eliminar. Una carpeta con hijos sigue en el nivel superior. Mostrá cantidades y qué se conserva en la confirmación. · src/modules/forms/pages/FormsPage.tsx · E26-CM4 / M-E26-CM4"
+    },
+    "V4A-Entrada": {
+      "page": "a1",
+      "x": 4280,
+      "y": 2140,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · A06 · Elegir la entrada según acceso · Organización · Menú y formularios visibles · E26 conserva el permiso del elemento. La carpeta no concede acceso · V1E 10 · Pareja · Es la misma Visita a cliente. Primero se comprueba lectura o aprobación, después carga y por último gestión. No se obtiene acceso por la carpeta. · src/modules/forms/pages/LoadResponsePage.tsx · E26-CM5 / M-E26-CM5"
+    },
+    "V4A-Recuperar": {
+      "page": "a1",
+      "x": 0,
+      "y": 3360,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · A07 · Recuperar la vista de carpetas · Organización · Menú y formularios visibles · E26 conserva el permiso del elemento. La carpeta no concede acceso · V1E 11 · Pareja · La vista de administración puede mostrar carpetas que no aparecen en el menú. Al reintentar se mantiene la elección salvo que se haya retirado el acceso. · src/modules/forms/pages/FormsPage.tsx · E26-CM6 / M-E26-CM6"
+    },
+    "V4A-Catalogos": {
+      "page": "a2",
+      "x": 2140,
+      "y": 3360,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · A08 · Explorar catálogos · Organización · Catálogos · formcatalogs.read para abrir. Ver usos requiere forms.read · V1E 03 · Consolidar · Filtrá por carpeta, origen y estado. Compará una propuesta sin guardar con un pendiente registrado. No deduzcas el historial por la cantidad de usos actuales. · src/modules/forms/pages/CatalogsPage.tsx · FRM-Catalogos, FRM-Catalogos-14, FRM-Catalogos-25 / M-FRM-Catalogos, M-FRM-Catalogos-14"
+    },
+    "V4A-Manual": {
+      "page": "a2",
+      "x": 4280,
+      "y": 3360,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · A09 · Revisar un catálogo manual · Organización · Catálogos · formcatalogs.read para abrir. Ver usos requiere forms.read · V1E 04 · Consolidar · Revisá el catálogo a mano, su presentación y las dependencias. El ejemplo por persona se limita a quien puede consultar sus datos. · src/modules/forms/pages/CatalogEditorPage.tsx · FRM-Catalogo, FRM-Catalogo-13, FRM-Catalogo-14, FRM-Catalogo-16 / M-FRM-Catalogo, M-FRM-Catalogo-13, M-FRM-Catalogo-14, M-FRM-Catalogo-16"
+    },
+    "V4A-Origen": {
+      "page": "a2",
+      "x": 0,
+      "y": 4580,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · A10 · Configurar origen de miembros o contactos · Organización · Editor de catálogo · formcatalogs.manage para cambiar · V1E 05 · Consolidar · Compará el filtro de miembros con el de contactos. Todas las condiciones se aplican juntas. Un origen restringido no devuelve nombres ni explicaciones sobre clientes. · src/modules/forms/pages/CatalogEditorPage.tsx · FRM-Catalogo-Filtros, FRM-Catalogo-Contactos / M-FRM-Catalogo-Filtros, M-FRM-Catalogo-Contactos"
+    },
+    "V4A-Campos": {
+      "page": "a2",
+      "x": 2140,
+      "y": 4580,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · A11 · Definir campos del catálogo · Organización · Editor de catálogo · formcatalogs.manage para cambiar · V1E 05 · Pareja · La clave queda fija al guardar. El cambio de tipo y las reglas se comprueban sobre las opciones activas antes de guardar el catálogo. · src/modules/forms/pages/CatalogEditorPage.tsx · FRM-Catalogo-Campos / M-FRM-Catalogo-Campos"
+    },
+    "V4A-Opciones": {
+      "page": "a2",
+      "x": 4280,
+      "y": 4580,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · A12 · Editar opciones y sus valores · Organización · Editor de catálogo · formcatalogs.manage para cambiar · V1E 05 · Consolidar · Abrí una opción y volvé al conjunto. Listo conserva cambios en el editor. Guardar cambios es un paso distinto. Si está en uso, se ofrece la baja. · src/modules/forms/pages/CatalogEditorPage.tsx · FRM-Catalogo-Opciones, FRM-Catalogo-Opciones-13 / M-FRM-Catalogo-Opciones, M-FRM-Catalogo-Opciones-13"
+    },
+    "V4A-Importar": {
+      "page": "a2",
+      "x": 0,
+      "y": 5800,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · A13 · Importar opciones · Organización · Editor de catálogo · formcatalogs.manage para cambiar · V1E 07 · Adaptar · Desde Opciones elegí archivo o texto. Revisá altas, cambios y bajas. Corregí rechazos y volvé a revisar. Para aplicar se conserva la misma revisión y archivo. · src/modules/forms/pages/CatalogEditorPage.tsx · FRM-Catalogo-Importar / Nueva adaptación móvil"
+    },
+    "V4A-Ordenar": {
+      "page": "a2",
+      "x": 2140,
+      "y": 5800,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · A14 · Ordenar las opciones · Organización · Editor de catálogo · formcatalogs.manage para cambiar · V1E 03 · Consolidar · Elegí un campo y su sentido o mové con flechas. Los números se ordenan por valor. Los vacíos quedan al final y el orden abarca todas las páginas. · src/modules/forms/pages/CatalogEditorPage.tsx · FRM-Catalogo-Ordenar, FRM-Catalogo-Ordenar-13 / M-FRM-Catalogo-Ordenar, M-FRM-Catalogo-Ordenar-13"
+    },
+    "V4A-Asistente": {
+      "page": "a2",
+      "x": 4280,
+      "y": 5800,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · A15 · Revisar sugerencias de catálogo · Organización · Asistente y editor de catálogo · formcatalogs.manage y Asistente para proponer · V1E 10 · Consolidar · Revisá qué se agrega, modifica o quita. Llevar al editor no guarda. Una propuesta de catálogo pendiente exige aprobación humana para activarse. · src/modules/forms/pages/CatalogEditorPage.tsx · FRM-Catalogo-Opciones-Propuesta, FRM-Catalogo-Propuesta-25 / M-FRM-Catalogo-Opciones-Propuesta"
+    },
+    "V4A-Eliminar": {
+      "page": "a2",
+      "x": 0,
+      "y": 7020,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · A16 · Eliminar un catálogo · Organización · Editor de catálogo · formcatalogs.manage para cambiar · V1E 06 · Pareja · Solo un catálogo local con historial completo y sin uso admite eliminación. Compará bloqueo por reserva, evidencia insuficiente y referencia creada al confirmar. · src/modules/forms/pages/CatalogEditorPage.tsx · T22R-Catalogos / M-T22R-Catalogos"
+    },
+    "V4A-Biblioteca": {
+      "page": "a3",
+      "x": 2140,
+      "y": 7020,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · A17 · Buscar en la biblioteca · Organización · Biblioteca de Organización · forms.manage · V1E 03 · Pareja · Filtrá por categoría y buscá una plantilla publicada. El regreso conserva la página y el filtro. Una biblioteca sin publicaciones tiene su propio estado. · src/modules/forms/pages/TemplateLibraryPage.tsx · FRM-Biblioteca / M-FRM-Biblioteca"
+    },
+    "V4A-Plantilla": {
+      "page": "a3",
+      "x": 4280,
+      "y": 7020,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · A18 · Inspeccionar una plantilla · Organización · Biblioteca de Organización · forms.manage · V1E 04 · Consolidar · Compará preguntas y reglas sugeridas con la revisión publicada de Plataforma. La lectura prevista se ilustra con un comprobante. El original no cambia. · src/modules/forms/pages/TemplatePage.tsx · FRM-Plantilla, FRM-Plantilla-25 / M-FRM-Plantilla, M-FRM-Plantilla-25"
+    },
+    "V4A-Borrador": {
+      "page": "a3",
+      "x": 0,
+      "y": 8240,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · A19 · Crear borrador desde plantilla · Organización · Biblioteca de Organización · forms.manage · V1E 06 · Adaptar · Elegí la carpeta desde la ficha y revisá el prefijo. Los catálogos se copian como nuevos. Reintentar recupera el mismo borrador. Cambiar el destino obliga a revisar. · src/modules/forms/pages/TemplatePage.tsx · FRM-Plantilla-Usar / Nueva adaptación móvil"
+    },
+    "V4A-Faltan": {
+      "page": "a3",
+      "x": 2140,
+      "y": 8240,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · A20 · Revisar temas sin formulario · Organización · Temas sin formulario · forms.manage y Asistente · V1E 03 · Consolidar · Elegí un tema y abrilo en el Asistente. El ejemplo conserva el tema al volver. Una propuesta requiere revisión antes de guardar o publicar. · src/modules/forms/pages/MissingFormsPage.tsx · FRM-Faltan, FRM-Faltan-25 / M-FRM-Faltan"
+    },
+    "V4A-Datos": {
+      "page": "a4",
+      "x": 4280,
+      "y": 8240,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · A21 · Administrar datos de personas · Organización · Datos de personas · formpersondata.manage. Para valores, también users.read · V1E 05 · Pareja · Separá definición y valores. Ver nombres y valores exige lectura de usuarios. Antes de cambiar la fuente se informa cuántas personas perderán el dato. · src/modules/forms/pages/PersonDataPage.tsx · FRM-Datos-Personas / M-FRM-Datos-Personas"
+    },
+    "V4A-Usuario": {
+      "page": "a4",
+      "x": 0,
+      "y": 9460,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · A22 · Asignar datos en la ficha de usuario · Organización · Usuario y datos · users.manage para editar el miembro. Verificar datos de persona según operación · V1E 05 · Pareja · Entrá desde Usuarios a Datos. Se edita la membresía vigente de Grupo Delta. Al perder acceso se retiran los valores y se cancela la escritura. · src/modules/forms/tabs/MemberDataTab.tsx · FRM-Usuario-Datos / M-FRM-Usuario-Datos"
+    },
+    "V4A-Configuracion": {
+      "page": "a4",
+      "x": 2140,
+      "y": 9460,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · A23 · Configurar Formularios de Organización · Organización · Configuración de Organización · forms.read y forms.manage para cambiar · V1E 05 · Pareja · Compará lo configurado con el máximo y el resultado efectivo. Incluye archivos, procesamiento y conservación documental. Los límites globales se consultan desde Organización. · src/modules/forms/settings/FormSettingsPage.tsx · FRM-Config-Org / M-FRM-Config-Org"
+    }
+  },
+  "controles": {
+    "V4A-Formularios": {
+      "spec": "Formularios · A01",
+      "ruta": "Organización · Formularios",
+      "control": "Unificar la lista y sus acciones por permiso. Volver desde una carga con filtros y selección. Verificar borrador, versión visible, baja y sin coincidencias.",
+      "limite": "forms.read, formrecords.read, formrecords.create o formapprovals.decide según acción",
+      "revisiones": {
+        "V4A-Formularios": "ef8f0fad4531411c47f0a5189d4a41c5e5cc893012e1cf542b0bb37378d20a86",
+        "M-V4A-Formularios": "0bdfa86cab8f0eedc00c2eee5d6c4308a3ecf4caf2db8adcb1bf9fa35221dd92"
+      }
+    },
+    "V4A-Menu": {
+      "spec": "Formularios · A02",
+      "ruta": "Organización · Menú y formularios visibles",
+      "control": "Conservar los dos niveles, el grupo plegado y el orden alfabético sin revelar carpetas ajenas.",
+      "limite": "E26 conserva el permiso del elemento. La carpeta no concede acceso",
+      "revisiones": {
+        "V4A-Menu": "959e331acfb332a5e7feaff48deb7e8aca7b63dad60264ea402c5d01b7832304",
+        "M-V4A-Menu": "dd1f769fa9838470c6444808a87653971a34abad18d16173b2395b008d85c7ba"
+      }
+    },
+    "V4A-Crear": {
+      "spec": "Formularios · A03",
+      "ruta": "Organización · Carpetas de la organización",
+      "control": "Nombre duplicado, icono disponible y selección paginada. Doble toque crea una sola carpeta.",
+      "limite": "forms.manage según E26",
+      "revisiones": {
+        "V4A-Crear": "a2b605575a499a6c7abf1dff34d271887996a25234f38715cad9a29f53a33e98",
+        "M-V4A-Crear": "e445e341a04b0cc45287d4e7d3a618bb2f925ac5cd04dc25c054c2d136de3932"
+      }
+    },
+    "V4A-Asignar": {
+      "spec": "Formularios · A04",
+      "ruta": "Organización · Carpetas en las dos listas",
+      "control": "Comparar sin carpeta y varias carpetas. Verificar separación de las facultades sobre formularios y catálogos.",
+      "limite": "forms.manage para formularios, formcatalogs.manage para catálogos",
+      "revisiones": {
+        "V4A-Asignar": "ea1aeb63bb906b86a2410cf45d459c1de792557c7505efddc97cab988f430649",
+        "M-V4A-Asignar": "5cfd62986e3b09abcaaeb19d648d4cb3614f26ba13cf32351574a3c66cd595c5"
+      }
+    },
+    "V4A-Mover": {
+      "spec": "Formularios · A05",
+      "ruta": "Organización · Carpetas de la organización",
+      "control": "Mostrar recuento y efectos antes de aceptar. Bloquear ciclo, tercer nivel y conflicto. Conservar los elementos.",
+      "limite": "forms.manage según E26",
+      "revisiones": {
+        "V4A-Mover": "477f711351f52a5d4958ac24ab2bef58382fd81cc3a8684df071141d73ecd032",
+        "M-V4A-Mover": "b81f37502c9e7655cff79ea8b0d87b9d21a77d140db49c3fe6fb540f459f910e"
+      }
+    },
+    "V4A-Entrada": {
+      "spec": "Formularios · A06",
+      "ruta": "Organización · Menú y formularios visibles",
+      "control": "Ver o aprobar abre planilla, solo carga abre carga y solo gestión abre diseño. Verificar combinaciones de permisos.",
+      "limite": "E26 conserva el permiso del elemento. La carpeta no concede acceso",
+      "revisiones": {
+        "V4A-Entrada": "8b01a7e0f66aec64e903e2dfc749c96e47353c6ac372129a0091f84380650f0d",
+        "M-V4A-Entrada": "cad6b6a621995504134374d040a99d520a202ec894d6f7788109b083ccb43b54"
+      }
+    },
+    "V4A-Recuperar": {
+      "spec": "Formularios · A07",
+      "ruta": "Organización · Menú y formularios visibles",
+      "control": "Distinguir solo catálogos, vacío, error, cuota y conflicto. Conservar selección al reintentar.",
+      "limite": "E26 conserva el permiso del elemento. La carpeta no concede acceso",
+      "revisiones": {
+        "V4A-Recuperar": "5ed9c067d4b6c8958ff5d692e8c745b8387ef574827deba863754f1bec59fbd5",
+        "M-V4A-Recuperar": "6aeda92f1973a39f55732c0a702fe5d4438ed5e430803abcec3f01831952fa02"
+      }
+    },
+    "V4A-Catalogos": {
+      "spec": "Formularios · A08",
+      "ruta": "Organización · Catálogos",
+      "control": "Mantener búsqueda y carpeta. Distinguir catálogo sin uso, retirado y propuesta sin guardar.",
+      "limite": "formcatalogs.read para abrir. Ver usos requiere forms.read",
+      "revisiones": {
+        "V4A-Catalogos": "118f5d6e19cafbfc4d2a70774f46e17f41fd5f5a0357f696128558b03f3b84e0",
+        "M-V4A-Catalogos": "55cd3c61a5cbb7491cc851091284da3e78e48d2a6d764cb88a1f0b786acae0c6"
+      }
+    },
+    "V4A-Manual": {
+      "spec": "Formularios · A09",
+      "ruta": "Organización · Catálogos",
+      "control": "Comparar campos, opciones, filtro y dependencias. Ocultar edición sin administración.",
+      "limite": "formcatalogs.read para abrir. Ver usos requiere forms.read",
+      "revisiones": {
+        "V4A-Manual": "087e350e50548cafcfcc171345c8cebfbf2c62dc6498064d77236a25a715a490",
+        "M-V4A-Manual": "1227f5b7ad91cad17048c009967d9c683a156fb0d9943607a75212b780035edf"
+      }
+    },
+    "V4A-Origen": {
+      "spec": "Formularios · A10",
+      "ruta": "Organización · Editor de catálogo",
+      "control": "Respetar el origen autorizado y sus filtros. Distinguir contacto no visible de colección vacía.",
+      "limite": "formcatalogs.manage para cambiar",
+      "revisiones": {
+        "V4A-Origen": "db2f3bc39c676ba788d3f693ab9f19fd0726eb76cfa659639505fae44f887e80",
+        "M-V4A-Origen": "02a12d22ea319fb58ed557e30e1e8f8a03bef1b9188b90fd9b7844d6268c8e82"
+      }
+    },
+    "V4A-Campos": {
+      "spec": "Formularios · A11",
+      "ruta": "Organización · Editor de catálogo",
+      "control": "Tipo, obligatoriedad, validación y uso por opciones existentes. Releer al cambiar la revisión.",
+      "limite": "formcatalogs.manage para cambiar",
+      "revisiones": {
+        "V4A-Campos": "a4e1424078600deca7afe59e10f84ef54d8847fe077bb97a58e7fbe846c09d54",
+        "M-V4A-Campos": "d68f8140711877abac7963c65ab25ea5d18b8fa5b7d4cae0a8583ca14d7095ac"
+      }
+    },
+    "V4A-Opciones": {
+      "spec": "Formularios · A12",
+      "ruta": "Organización · Editor de catálogo",
+      "control": "Buscar, editar y volver al conjunto paginado sin descartar cambios. Comprobar etiquetas largas en celular.",
+      "limite": "formcatalogs.manage para cambiar",
+      "revisiones": {
+        "V4A-Opciones": "c2649ec7a62dfa8f7de81bc6f3db5c92377cdcd9f78be958831b24ac41a11b20",
+        "M-V4A-Opciones": "e3a4c6d4011869b32bafbc185956e61753248d1a2b3365f527b422c7d9b94779"
+      }
+    },
+    "V4A-Importar": {
+      "spec": "Formularios · A13",
+      "ruta": "Organización · Editor de catálogo",
+      "control": "Incluir en Opciones la selección, vista previa, filas rechazadas y reintento sin duplicados.",
+      "limite": "formcatalogs.manage para cambiar",
+      "revisiones": {
+        "V4A-Importar": "c2d2a560385ba88f2c030da2d5e03f836b501b48014ea362dcb8e82312ac9766",
+        "M-V4A-Importar": "e007088dcdc40dac300e56b624731959cfe49f42be43d20ac4c213df81d06678"
+      }
+    },
+    "V4A-Ordenar": {
+      "spec": "Formularios · A14",
+      "ruta": "Organización · Editor de catálogo",
+      "control": "Alternativa al arrastre, orden por campo y conservación del orden al paginar.",
+      "limite": "formcatalogs.manage para cambiar",
+      "revisiones": {
+        "V4A-Ordenar": "3da274fc4bcfa8b090982bde34113ac1a15859e4c5c9dc28b2336f3b88ca057d",
+        "M-V4A-Ordenar": "512b9f285d7fe28b21d537a36613aa235c9e0078b67602fd3197e9f4741e9792"
+      }
+    },
+    "V4A-Asistente": {
+      "spec": "Formularios · A15",
+      "ruta": "Organización · Asistente y editor de catálogo",
+      "control": "Comparar propuesta con valores actuales, distinguir importación y guardado y bloquear aplicación sobre otra versión.",
+      "limite": "formcatalogs.manage y Asistente para proponer",
+      "revisiones": {
+        "V4A-Asistente": "b295074e96106cbbe7c906d83da420ad430c74e82f1dedaeaa445e903529bc74",
+        "M-V4A-Asistente": "ecaf667a6dc7d3cb89b45020e04ef899d93a396ef903d69ff0f3e89e9a06434c"
+      }
+    },
+    "V4A-Eliminar": {
+      "spec": "Formularios · A16",
+      "ruta": "Organización · Editor de catálogo",
+      "control": "Decisión 320. Abrir desde lista o editor. Cantidad de opciones propias, dependencias reservadas y uso concurrente.",
+      "limite": "formcatalogs.manage para cambiar",
+      "revisiones": {
+        "V4A-Eliminar": "571cae3e032da9a43b00002a27b99a35740f516198ab3437002d7dd4b09a8e36",
+        "M-V4A-Eliminar": "09ecd39bb608729ec015d90cee4076d65b1eb5b7dee4dfcaad8ffa44709b7d69"
+      }
+    },
+    "V4A-Biblioteca": {
+      "spec": "Formularios · A17",
+      "ruta": "Organización · Biblioteca de Organización",
+      "control": "Categoría, búsqueda paginada y distinción entre biblioteca vacía y filtro sin resultados.",
+      "limite": "forms.manage",
+      "revisiones": {
+        "V4A-Biblioteca": "371d6c26382e1b86cc11e56ec0bbb499eefc9faa1dc45f7c28921bc6ffb1b658",
+        "M-V4A-Biblioteca": "77c81d906f54ace2050d75d4d7240d41f3aebb9b9491f868b5e73da97a1bf635"
+      }
+    },
+    "V4A-Plantilla": {
+      "spec": "Formularios · A18",
+      "ruta": "Organización · Biblioteca de Organización",
+      "control": "Comparar versión, reglas de ejemplo y lectura prevista antes de copiar. Mantener separado el original de Plataforma.",
+      "limite": "forms.manage",
+      "revisiones": {
+        "V4A-Plantilla": "69822e19e97e8b2f3703bcdbc10f05da2df8c5c83c1e96965a531de4bf022d76",
+        "M-V4A-Plantilla": "3e0eb0f0a7598bb1423772b0f87dabf2bfa38744ffdf6a8271979883c91d3890"
+      }
+    },
+    "V4A-Borrador": {
+      "spec": "Formularios · A19",
+      "ruta": "Organización · Biblioteca de Organización",
+      "control": "Integrar la elección de carpeta en la ficha. Repetir con la misma clave y tratar el cambio de destino como conflicto.",
+      "limite": "forms.manage",
+      "revisiones": {
+        "V4A-Borrador": "c4cfc90f0eb4c86a098cb6c77e511121c9a56323e1858303050646768df9f38c",
+        "M-V4A-Borrador": "239d215a3151156ab647e4efefa65f4d404b62dc03c6126adb908d5a3a45e12d"
+      }
+    },
+    "V4A-Faltan": {
+      "spec": "Formularios · A20",
+      "ruta": "Organización · Temas sin formulario",
+      "control": "Separar pendientes de revisados y de propuesta. Preservar el tema al volver desde el Asistente.",
+      "limite": "forms.manage y Asistente",
+      "revisiones": {
+        "V4A-Faltan": "fb9d7d6c02352cd605a393533323430f98295104a27c8b75909cb822042b3639",
+        "M-V4A-Faltan": "e0226647fa7d686b5c0a9bcb72ad3111259790fe5a3e369905d487165ecb8341"
+      }
+    },
+    "V4A-Datos": {
+      "spec": "Formularios · A21",
+      "ruta": "Organización · Datos de personas",
+      "control": "Separar definiciones y valores. Comprobar que el permiso de diseño no concede lectura de personas.",
+      "limite": "formpersondata.manage. Para valores, también users.read",
+      "revisiones": {
+        "V4A-Datos": "b909fdbfc81278dac1291d5a391b646bbed47e94118b44c12bd747ce83ff61b4",
+        "M-V4A-Datos": "8e8f38261818fab0d991a172853ab3cc64394a8e34eff0c056b3d8b6a6e1f5dd"
+      }
+    },
+    "V4A-Usuario": {
+      "spec": "Formularios · A22",
+      "ruta": "Organización · Usuario y datos",
+      "control": "Coordinar con V2A. Mostrar solo datos administrables del miembro vigente. Probar revocación al guardar.",
+      "limite": "users.manage para editar el miembro. Verificar datos de persona según operación",
+      "revisiones": {
+        "V4A-Usuario": "2e4230a6d3912a8bf045af3a69ca6dc4ccd3108d2e6161ff15771253c7087081",
+        "M-V4A-Usuario": "d541c78f4c958c03b0926df23f9008b05a05571a512e840d389e6f5233db583c"
+      }
+    },
+    "V4A-Configuracion": {
+      "spec": "Formularios · A23",
+      "ruta": "Organización · Configuración de Organización",
+      "control": "Mostrar origen de límites, valor efectivo y errores. Comparar con máximos de Plataforma sin exponer su administración.",
+      "limite": "forms.read y forms.manage para cambiar",
+      "revisiones": {
+        "V4A-Configuracion": "05f0cdd97760c33d21c165ade57e2bac8996fcd091fb475a3efbaff46fd2a5e9",
+        "M-V4A-Configuracion": "d869e897ec519c1d94ad882f93863ed83e6d89db5d6430103c54f049c1311d16"
+      }
+    }
+  }
+}

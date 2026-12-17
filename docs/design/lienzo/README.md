@@ -809,4 +809,6 @@ Se publica desde Claude Code, con la herramienta Artifact y la `url` de arriba:
 
 **V3F · Aprobada el 17/12/2026.** [Soporte S1–S7](../estudio/V3F-Soporte/README.md) reúne 18 parejas y 279 situaciones por dispositivo. Abrí V3F-Pedidos o M-V3F-Pedidos. En Recorridos elegí V3F · Soporte y Notificaciones para los 39 cruces, o [Modernización · Cruces V0 a V3](../estudio/revision-transversal.md) para comparar doce circuitos en 66 pasos por tamaño. Los tableros SO permiten comparar el corte anterior.
 
+**V4A · Aprobada el 17/12/2026.** [Formularios, carpetas y catálogos](../estudio/V4A-Formularios/README.md) incorpora 23 parejas y dos recorridos de 180 pasos. En el Estudio buscá V4A-Formularios o M-V4A-Formularios. A13 y A19 suman importación y copia desde plantilla en celular. El alcance de la aprobación se limita a V4A en las cuatro marcas.
+
 **V3G · Consolidación visual del 17/12/2026.** En Recorridos elegí [V3G](../estudio/V1E-Sistema/pruebas.md#consolidación-v3g) para contrastar las dos situaciones de Suscribirme y las seis acciones de V2 en ambos dispositivos. Para Formularios consultá el [inventario de V4](../estudio/inventario-v4.md) con la ubicación, los permisos y las adaptaciones por tarea.

@@ -4,6 +4,10 @@
 
 [V3G](V1E-Sistema/pruebas.md#consolidación-v3g) ajusta la pareja de Suscribirme, seis acciones móviles y cuatro capítulos de V1E. Dos recorridos de 15 pasos reutilizan las fuentes. El [inventario de V4](inventario-v4.md) distribuye los 272 tableros de partida por acceso y tarea. Las etiquetas históricas de página agrupan fuentes y no determinan permisos.
 
+## Incorporación de V4A
+
+**V4A · Aprobada el 17/12/2026.** [Formularios, carpetas y catálogos](V4A-Formularios/README.md) incorpora 23 parejas y dos recorridos de 180 pasos. En el Estudio buscá V4A-Formularios o M-V4A-Formularios. A13 y A19 suman importación y copia desde plantilla en celular. El alcance de la aprobación se limita a V4A en las cuatro marcas. La suma de fuentes del Estudio pasa a 1696 tableros y 190 recorridos. La clasificación de partida se conserva abajo.
+
 ## Fuentes del Estudio
 
 1650 tableros y 188 recorridos en el corte de V3G. Incluye las 92 parejas y dieciocho recorridos de la [propuesta independiente de IA](IA-Empresas/README.md), sin darla por aprobada. Cada ID aparece una vez. **×2** indica ambos IDs del par. Un nombre sin esa marca requiere comprobar si existe una contraparte con otra convención, si es una pieza auxiliar o si falta diseñarla. El conteo corresponde a tableros, incluidos mapas y antecedentes.

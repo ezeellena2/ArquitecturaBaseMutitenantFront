@@ -1,0 +1,2168 @@
+{
+  "id": "v4a-escritorio",
+  "titulo": "V4A · Formularios · Escritorio",
+  "orden": 840,
+  "resumen": "Propuesta de Diseño. 23 tareas y 180 situaciones específicas de Organización.",
+  "pasos": [
+    {
+      "tablero": "V4A-Formularios",
+      "tweaks": {
+        "estado": "Solo carga"
+      },
+      "actor": "Organización · Formularios",
+      "titulo": "A01 · Solo carga",
+      "texto": "Abrí Visita a cliente desde Solo carga. Con Gestión verificá también el estado De baja y usá Carpetas desde la fila.",
+      "resultado": "Unificar la lista y sus acciones por permiso. Volver desde una carga con filtros y selección. Verificar borrador, versión visible, baja y sin coincidencias.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Formularios"
+    },
+    {
+      "tablero": "V4A-Formularios",
+      "tweaks": {
+        "estado": "Puede aprobar"
+      },
+      "actor": "Organización · Formularios",
+      "titulo": "A01 · Puede aprobar",
+      "texto": "Compará «Puede aprobar» con «Solo carga». Arrancá por el acceso de carga. Pasá a Gestión para comparar canales, versión y pendientes. Al volver se conservan la carpeta y la selección.",
+      "resultado": "Unificar la lista y sus acciones por permiso. Volver desde una carga con filtros y selección. Verificar borrador, versión visible, baja y sin coincidencias.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Formularios"
+    },
+    {
+      "tablero": "V4A-Formularios",
+      "tweaks": {
+        "estado": "Gestión"
+      },
+      "actor": "Organización · Formularios",
+      "titulo": "A01 · Gestión",
+      "texto": "Compará «Gestión» con «Solo carga». Arrancá por el acceso de carga. Pasá a Gestión para comparar canales, versión y pendientes. Al volver se conservan la carpeta y la selección.",
+      "resultado": "Unificar la lista y sus acciones por permiso. Volver desde una carga con filtros y selección. Verificar borrador, versión visible, baja y sin coincidencias.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Formularios"
+    },
+    {
+      "tablero": "V4A-Formularios",
+      "tweaks": {
+        "estado": "Borrador"
+      },
+      "actor": "Organización · Formularios",
+      "titulo": "A01 · Borrador",
+      "texto": "Compará «Borrador» con «Solo carga». Arrancá por el acceso de carga. Pasá a Gestión para comparar canales, versión y pendientes. Al volver se conservan la carpeta y la selección.",
+      "resultado": "Unificar la lista y sus acciones por permiso. Volver desde una carga con filtros y selección. Verificar borrador, versión visible, baja y sin coincidencias.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Formularios"
+    },
+    {
+      "tablero": "V4A-Formularios",
+      "tweaks": {
+        "estado": "Publicado"
+      },
+      "actor": "Organización · Formularios",
+      "titulo": "A01 · Publicado",
+      "texto": "Compará «Publicado» con «Solo carga». Arrancá por el acceso de carga. Pasá a Gestión para comparar canales, versión y pendientes. Al volver se conservan la carpeta y la selección.",
+      "resultado": "Unificar la lista y sus acciones por permiso. Volver desde una carga con filtros y selección. Verificar borrador, versión visible, baja y sin coincidencias.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Formularios"
+    },
+    {
+      "tablero": "V4A-Formularios",
+      "tweaks": {
+        "estado": "De baja"
+      },
+      "actor": "Organización · Formularios",
+      "titulo": "A01 · De baja",
+      "texto": "Compará «De baja» con «Solo carga». Arrancá por el acceso de carga. Pasá a Gestión para comparar canales, versión y pendientes. Al volver se conservan la carpeta y la selección.",
+      "resultado": "Unificar la lista y sus acciones por permiso. Volver desde una carga con filtros y selección. Verificar borrador, versión visible, baja y sin coincidencias.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Formularios"
+    },
+    {
+      "tablero": "V4A-Formularios",
+      "tweaks": {
+        "estado": "Al volver"
+      },
+      "actor": "Organización · Formularios",
+      "titulo": "A01 · Al volver",
+      "texto": "Compará «Al volver» con «Solo carga». Arrancá por el acceso de carga. Pasá a Gestión para comparar canales, versión y pendientes. Al volver se conservan la carpeta y la selección.",
+      "resultado": "Unificar la lista y sus acciones por permiso. Volver desde una carga con filtros y selección. Verificar borrador, versión visible, baja y sin coincidencias.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Formularios"
+    },
+    {
+      "tablero": "V4A-Formularios",
+      "tweaks": {
+        "estado": "Sin resultados"
+      },
+      "actor": "Organización · Formularios",
+      "titulo": "A01 · Sin resultados",
+      "texto": "Compará «Sin resultados» con «Solo carga». Arrancá por el acceso de carga. Pasá a Gestión para comparar canales, versión y pendientes. Al volver se conservan la carpeta y la selección.",
+      "resultado": "Unificar la lista y sus acciones por permiso. Volver desde una carga con filtros y selección. Verificar borrador, versión visible, baja y sin coincidencias.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Formularios"
+    },
+    {
+      "tablero": "V4A-Formularios",
+      "tweaks": {
+        "estado": "Sin formularios"
+      },
+      "actor": "Organización · Formularios",
+      "titulo": "A01 · Sin formularios",
+      "texto": "Compará «Sin formularios» con «Solo carga». Arrancá por el acceso de carga. Pasá a Gestión para comparar canales, versión y pendientes. Al volver se conservan la carpeta y la selección.",
+      "resultado": "Unificar la lista y sus acciones por permiso. Volver desde una carga con filtros y selección. Verificar borrador, versión visible, baja y sin coincidencias.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Formularios"
+    },
+    {
+      "tablero": "V4A-Formularios",
+      "tweaks": {
+        "estado": "Nombre largo"
+      },
+      "actor": "Organización · Formularios",
+      "titulo": "A01 · Nombre largo",
+      "texto": "Compará «Nombre largo» con «Solo carga». Arrancá por el acceso de carga. Pasá a Gestión para comparar canales, versión y pendientes. Al volver se conservan la carpeta y la selección.",
+      "resultado": "Unificar la lista y sus acciones por permiso. Volver desde una carga con filtros y selección. Verificar borrador, versión visible, baja y sin coincidencias.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Formularios"
+    },
+    {
+      "tablero": "V4A-Menu",
+      "tweaks": {
+        "estado": "Ventas"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A02 · Ventas",
+      "texto": "Elegí Ventas, plegá Visitas y volvé a abrir el grupo. Compará Sin administración.",
+      "resultado": "Conservar los dos niveles, el grupo plegado y el orden alfabético sin revelar carpetas ajenas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Menú de carpetas"
+    },
+    {
+      "tablero": "V4A-Menu",
+      "tweaks": {
+        "estado": "Subcarpeta plegada"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A02 · Subcarpeta plegada",
+      "texto": "Compará «Subcarpeta plegada» con «Ventas». Desplegá Visitas y entrá a Visita a cliente. El menú solo enumera formularios activos y accesibles en la empresa. Los catálogos quedan en su lista.",
+      "resultado": "Conservar los dos niveles, el grupo plegado y el orden alfabético sin revelar carpetas ajenas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Menú de carpetas"
+    },
+    {
+      "tablero": "V4A-Menu",
+      "tweaks": {
+        "estado": "Compras"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A02 · Compras",
+      "texto": "Compará «Compras» con «Ventas». Desplegá Visitas y entrá a Visita a cliente. El menú solo enumera formularios activos y accesibles en la empresa. Los catálogos quedan en su lista.",
+      "resultado": "Conservar los dos niveles, el grupo plegado y el orden alfabético sin revelar carpetas ajenas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Menú de carpetas"
+    },
+    {
+      "tablero": "V4A-Menu",
+      "tweaks": {
+        "estado": "Sin administración"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A02 · Sin administración",
+      "texto": "Compará «Sin administración» con «Ventas». Desplegá Visitas y entrá a Visita a cliente. El menú solo enumera formularios activos y accesibles en la empresa. Los catálogos quedan en su lista.",
+      "resultado": "Conservar los dos niveles, el grupo plegado y el orden alfabético sin revelar carpetas ajenas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Menú de carpetas"
+    },
+    {
+      "tablero": "V4A-Menu",
+      "tweaks": {
+        "estado": "Sin carpetas visibles"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A02 · Sin carpetas visibles",
+      "texto": "Compará «Sin carpetas visibles» con «Ventas». Desplegá Visitas y entrá a Visita a cliente. El menú solo enumera formularios activos y accesibles en la empresa. Los catálogos quedan en su lista.",
+      "resultado": "Conservar los dos niveles, el grupo plegado y el orden alfabético sin revelar carpetas ajenas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Menú de carpetas"
+    },
+    {
+      "tablero": "V4A-Crear",
+      "tweaks": {
+        "estado": "Datos y selección"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A03 · Datos y selección",
+      "texto": "Buscá un formulario, cambiá de página y comprobá la selección. Para el error de nombre elegí Nombre repetido.",
+      "resultado": "Nombre duplicado, icono disponible y selección paginada. Doble toque crea una sola carpeta.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Nueva carpeta"
+    },
+    {
+      "tablero": "V4A-Crear",
+      "tweaks": {
+        "estado": "Otro ícono"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A03 · Otro ícono",
+      "texto": "Compará «Otro ícono» con «Datos y selección». Se propone el primer ícono libre. Elegí formularios de dos páginas y revisá el borrador. El alta se bloquea mientras espera la respuesta.",
+      "resultado": "Nombre duplicado, icono disponible y selección paginada. Doble toque crea una sola carpeta.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Nueva carpeta"
+    },
+    {
+      "tablero": "V4A-Crear",
+      "tweaks": {
+        "estado": "Nombre repetido"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A03 · Nombre repetido",
+      "texto": "Compará «Nombre repetido» con «Datos y selección». Se propone el primer ícono libre. Elegí formularios de dos páginas y revisá el borrador. El alta se bloquea mientras espera la respuesta.",
+      "resultado": "Nombre duplicado, icono disponible y selección paginada. Doble toque crea una sola carpeta.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Nueva carpeta"
+    },
+    {
+      "tablero": "V4A-Crear",
+      "tweaks": {
+        "estado": "Segunda página"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A03 · Segunda página",
+      "texto": "Compará «Segunda página» con «Datos y selección». Se propone el primer ícono libre. Elegí formularios de dos páginas y revisá el borrador. El alta se bloquea mientras espera la respuesta.",
+      "resultado": "Nombre duplicado, icono disponible y selección paginada. Doble toque crea una sola carpeta.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Nueva carpeta"
+    },
+    {
+      "tablero": "V4A-Crear",
+      "tweaks": {
+        "estado": "Guardando"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A03 · Guardando",
+      "texto": "Compará «Guardando» con «Datos y selección». Se propone el primer ícono libre. Elegí formularios de dos páginas y revisá el borrador. El alta se bloquea mientras espera la respuesta.",
+      "resultado": "Nombre duplicado, icono disponible y selección paginada. Doble toque crea una sola carpeta.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Nueva carpeta"
+    },
+    {
+      "tablero": "V4A-Crear",
+      "tweaks": {
+        "estado": "Creada"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A03 · Creada",
+      "texto": "Compará «Creada» con «Datos y selección». Se propone el primer ícono libre. Elegí formularios de dos páginas y revisá el borrador. El alta se bloquea mientras espera la respuesta.",
+      "resultado": "Nombre duplicado, icono disponible y selección paginada. Doble toque crea una sola carpeta.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Nueva carpeta"
+    },
+    {
+      "tablero": "V4A-Crear",
+      "tweaks": {
+        "estado": "Otra revisión"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A03 · Otra revisión",
+      "texto": "Compará «Otra revisión» con «Datos y selección». Se propone el primer ícono libre. Elegí formularios de dos páginas y revisá el borrador. El alta se bloquea mientras espera la respuesta.",
+      "resultado": "Nombre duplicado, icono disponible y selección paginada. Doble toque crea una sola carpeta.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Nueva carpeta"
+    },
+    {
+      "tablero": "V4A-Asignar",
+      "tweaks": {
+        "estado": "Asignar formulario"
+      },
+      "actor": "Organización · Carpetas en las dos listas",
+      "titulo": "A04 · Asignar formulario",
+      "texto": "Alterná Asignar formulario y Asignar catálogo. Compará los destinos con Sin carpeta.",
+      "resultado": "Comparar sin carpeta y varias carpetas. Verificar separación de las facultades sobre formularios y catálogos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Carpetas"
+    },
+    {
+      "tablero": "V4A-Asignar",
+      "tweaks": {
+        "estado": "Filtrar formularios"
+      },
+      "actor": "Organización · Carpetas en las dos listas",
+      "titulo": "A04 · Filtrar formularios",
+      "texto": "Compará «Filtrar formularios» con «Asignar formulario». Filtrar cambia la vista. Asignar cambia el objeto. En un catálogo se puede elegir destino sin obtener el permiso de crear carpetas.",
+      "resultado": "Comparar sin carpeta y varias carpetas. Verificar separación de las facultades sobre formularios y catálogos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Carpetas"
+    },
+    {
+      "tablero": "V4A-Asignar",
+      "tweaks": {
+        "estado": "Sin carpeta"
+      },
+      "actor": "Organización · Carpetas en las dos listas",
+      "titulo": "A04 · Sin carpeta",
+      "texto": "Compará «Sin carpeta» con «Asignar formulario». Filtrar cambia la vista. Asignar cambia el objeto. En un catálogo se puede elegir destino sin obtener el permiso de crear carpetas.",
+      "resultado": "Comparar sin carpeta y varias carpetas. Verificar separación de las facultades sobre formularios y catálogos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Carpetas"
+    },
+    {
+      "tablero": "V4A-Asignar",
+      "tweaks": {
+        "estado": "Asignar catálogo"
+      },
+      "actor": "Organización · Carpetas en las dos listas",
+      "titulo": "A04 · Asignar catálogo",
+      "texto": "Compará «Asignar catálogo» con «Asignar formulario». Filtrar cambia la vista. Asignar cambia el objeto. En un catálogo se puede elegir destino sin obtener el permiso de crear carpetas.",
+      "resultado": "Comparar sin carpeta y varias carpetas. Verificar separación de las facultades sobre formularios y catálogos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Carpetas"
+    },
+    {
+      "tablero": "V4A-Asignar",
+      "tweaks": {
+        "estado": "Filtrar catálogos"
+      },
+      "actor": "Organización · Carpetas en las dos listas",
+      "titulo": "A04 · Filtrar catálogos",
+      "texto": "Compará «Filtrar catálogos» con «Asignar formulario». Filtrar cambia la vista. Asignar cambia el objeto. En un catálogo se puede elegir destino sin obtener el permiso de crear carpetas.",
+      "resultado": "Comparar sin carpeta y varias carpetas. Verificar separación de las facultades sobre formularios y catálogos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Carpetas"
+    },
+    {
+      "tablero": "V4A-Asignar",
+      "tweaks": {
+        "estado": "Varias carpetas"
+      },
+      "actor": "Organización · Carpetas en las dos listas",
+      "titulo": "A04 · Varias carpetas",
+      "texto": "Compará «Varias carpetas» con «Asignar formulario». Filtrar cambia la vista. Asignar cambia el objeto. En un catálogo se puede elegir destino sin obtener el permiso de crear carpetas.",
+      "resultado": "Comparar sin carpeta y varias carpetas. Verificar separación de las facultades sobre formularios y catálogos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Carpetas"
+    },
+    {
+      "tablero": "V4A-Asignar",
+      "tweaks": {
+        "estado": "Cambios guardados"
+      },
+      "actor": "Organización · Carpetas en las dos listas",
+      "titulo": "A04 · Cambios guardados",
+      "texto": "Compará «Cambios guardados» con «Asignar formulario». Filtrar cambia la vista. Asignar cambia el objeto. En un catálogo se puede elegir destino sin obtener el permiso de crear carpetas.",
+      "resultado": "Comparar sin carpeta y varias carpetas. Verificar separación de las facultades sobre formularios y catálogos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Carpetas"
+    },
+    {
+      "tablero": "V4A-Mover",
+      "tweaks": {
+        "estado": "Mover subcarpeta"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A05 · Mover subcarpeta",
+      "texto": "Abrí Borrar carpeta. Contrastá Ciclo, Tercer nivel y Conflicto antes de dar por terminado el recorrido.",
+      "resultado": "Mostrar recuento y efectos antes de aceptar. Bloquear ciclo, tercer nivel y conflicto. Conservar los elementos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Administrar carpetas"
+    },
+    {
+      "tablero": "V4A-Mover",
+      "tweaks": {
+        "estado": "Renombrar"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A05 · Renombrar",
+      "texto": "Compará «Renombrar» con «Mover subcarpeta». Compará mover con eliminar. Una carpeta con hijos sigue en el nivel superior. Mostrá cantidades y qué se conserva en la confirmación.",
+      "resultado": "Mostrar recuento y efectos antes de aceptar. Bloquear ciclo, tercer nivel y conflicto. Conservar los elementos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Administrar carpetas"
+    },
+    {
+      "tablero": "V4A-Mover",
+      "tweaks": {
+        "estado": "Nueva subcarpeta"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A05 · Nueva subcarpeta",
+      "texto": "Compará «Nueva subcarpeta» con «Mover subcarpeta». Compará mover con eliminar. Una carpeta con hijos sigue en el nivel superior. Mostrá cantidades y qué se conserva en la confirmación.",
+      "resultado": "Mostrar recuento y efectos antes de aceptar. Bloquear ciclo, tercer nivel y conflicto. Conservar los elementos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Administrar carpetas"
+    },
+    {
+      "tablero": "V4A-Mover",
+      "tweaks": {
+        "estado": "Primer nivel"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A05 · Primer nivel",
+      "texto": "Compará «Primer nivel» con «Mover subcarpeta». Compará mover con eliminar. Una carpeta con hijos sigue en el nivel superior. Mostrá cantidades y qué se conserva en la confirmación.",
+      "resultado": "Mostrar recuento y efectos antes de aceptar. Bloquear ciclo, tercer nivel y conflicto. Conservar los elementos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Administrar carpetas"
+    },
+    {
+      "tablero": "V4A-Mover",
+      "tweaks": {
+        "estado": "Borrar carpeta"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A05 · Borrar carpeta",
+      "texto": "Compará «Borrar carpeta» con «Mover subcarpeta». Compará mover con eliminar. Una carpeta con hijos sigue en el nivel superior. Mostrá cantidades y qué se conserva en la confirmación.",
+      "resultado": "Mostrar recuento y efectos antes de aceptar. Bloquear ciclo, tercer nivel y conflicto. Conservar los elementos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Administrar carpetas"
+    },
+    {
+      "tablero": "V4A-Mover",
+      "tweaks": {
+        "estado": "Ciclo"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A05 · Ciclo",
+      "texto": "Compará «Ciclo» con «Mover subcarpeta». Compará mover con eliminar. Una carpeta con hijos sigue en el nivel superior. Mostrá cantidades y qué se conserva en la confirmación.",
+      "resultado": "Mostrar recuento y efectos antes de aceptar. Bloquear ciclo, tercer nivel y conflicto. Conservar los elementos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Administrar carpetas"
+    },
+    {
+      "tablero": "V4A-Mover",
+      "tweaks": {
+        "estado": "Tercer nivel"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A05 · Tercer nivel",
+      "texto": "Compará «Tercer nivel» con «Mover subcarpeta». Compará mover con eliminar. Una carpeta con hijos sigue en el nivel superior. Mostrá cantidades y qué se conserva en la confirmación.",
+      "resultado": "Mostrar recuento y efectos antes de aceptar. Bloquear ciclo, tercer nivel y conflicto. Conservar los elementos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Administrar carpetas"
+    },
+    {
+      "tablero": "V4A-Mover",
+      "tweaks": {
+        "estado": "Conflicto"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A05 · Conflicto",
+      "texto": "Compará «Conflicto» con «Mover subcarpeta». Compará mover con eliminar. Una carpeta con hijos sigue en el nivel superior. Mostrá cantidades y qué se conserva en la confirmación.",
+      "resultado": "Mostrar recuento y efectos antes de aceptar. Bloquear ciclo, tercer nivel y conflicto. Conservar los elementos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Administrar carpetas"
+    },
+    {
+      "tablero": "V4A-Mover",
+      "tweaks": {
+        "estado": "Eliminada"
+      },
+      "actor": "Organización · Carpetas de la organización",
+      "titulo": "A05 · Eliminada",
+      "texto": "Compará «Eliminada» con «Mover subcarpeta». Compará mover con eliminar. Una carpeta con hijos sigue en el nivel superior. Mostrá cantidades y qué se conserva en la confirmación.",
+      "resultado": "Mostrar recuento y efectos antes de aceptar. Bloquear ciclo, tercer nivel y conflicto. Conservar los elementos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Administrar carpetas"
+    },
+    {
+      "tablero": "V4A-Entrada",
+      "tweaks": {
+        "estado": "Ver respuestas"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A06 · Ver respuestas",
+      "texto": "Compará los cinco accesos. Solo aprobar muestra la planilla para decidir. Ver y cargar suma la acción de agregar una respuesta.",
+      "resultado": "Ver o aprobar abre planilla, solo carga abre carga y solo gestión abre diseño. Verificar combinaciones de permisos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Abrir desde Ventas"
+    },
+    {
+      "tablero": "V4A-Entrada",
+      "tweaks": {
+        "estado": "Solo aprobar"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A06 · Solo aprobar",
+      "texto": "Compará «Solo aprobar» con «Ver respuestas». Es la misma Visita a cliente. Primero se comprueba lectura o aprobación, después carga y por último gestión. No se obtiene acceso por la carpeta.",
+      "resultado": "Ver o aprobar abre planilla, solo carga abre carga y solo gestión abre diseño. Verificar combinaciones de permisos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Abrir desde Ventas"
+    },
+    {
+      "tablero": "V4A-Entrada",
+      "tweaks": {
+        "estado": "Solo cargar"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A06 · Solo cargar",
+      "texto": "Compará «Solo cargar» con «Ver respuestas». Es la misma Visita a cliente. Primero se comprueba lectura o aprobación, después carga y por último gestión. No se obtiene acceso por la carpeta.",
+      "resultado": "Ver o aprobar abre planilla, solo carga abre carga y solo gestión abre diseño. Verificar combinaciones de permisos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Abrir desde Ventas"
+    },
+    {
+      "tablero": "V4A-Entrada",
+      "tweaks": {
+        "estado": "Solo administrar"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A06 · Solo administrar",
+      "texto": "Compará «Solo administrar» con «Ver respuestas». Es la misma Visita a cliente. Primero se comprueba lectura o aprobación, después carga y por último gestión. No se obtiene acceso por la carpeta.",
+      "resultado": "Ver o aprobar abre planilla, solo carga abre carga y solo gestión abre diseño. Verificar combinaciones de permisos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Abrir desde Ventas"
+    },
+    {
+      "tablero": "V4A-Entrada",
+      "tweaks": {
+        "estado": "Ver y cargar"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A06 · Ver y cargar",
+      "texto": "Compará «Ver y cargar» con «Ver respuestas». Es la misma Visita a cliente. Primero se comprueba lectura o aprobación, después carga y por último gestión. No se obtiene acceso por la carpeta.",
+      "resultado": "Ver o aprobar abre planilla, solo carga abre carga y solo gestión abre diseño. Verificar combinaciones de permisos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Abrir desde Ventas"
+    },
+    {
+      "tablero": "V4A-Entrada",
+      "tweaks": {
+        "estado": "Acceso retirado"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A06 · Acceso retirado",
+      "texto": "Compará «Acceso retirado» con «Ver respuestas». Es la misma Visita a cliente. Primero se comprueba lectura o aprobación, después carga y por último gestión. No se obtiene acceso por la carpeta.",
+      "resultado": "Ver o aprobar abre planilla, solo carga abre carga y solo gestión abre diseño. Verificar combinaciones de permisos.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Abrir desde Ventas"
+    },
+    {
+      "tablero": "V4A-Recuperar",
+      "tweaks": {
+        "estado": "Solo catálogos"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A07 · Solo catálogos",
+      "texto": "En Error de carga, elegí Reintentar. Contrastá el acceso retirado y la carpeta sin formularios activos.",
+      "resultado": "Distinguir solo catálogos, vacío, error, cuota y conflicto. Conservar selección al reintentar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Carpetas de la organización"
+    },
+    {
+      "tablero": "V4A-Recuperar",
+      "tweaks": {
+        "estado": "Sin carpetas"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A07 · Sin carpetas",
+      "texto": "Compará «Sin carpetas» con «Solo catálogos». La vista de administración puede mostrar carpetas que no aparecen en el menú. Al reintentar se mantiene la elección salvo que se haya retirado el acceso.",
+      "resultado": "Distinguir solo catálogos, vacío, error, cuota y conflicto. Conservar selección al reintentar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Carpetas de la organización"
+    },
+    {
+      "tablero": "V4A-Recuperar",
+      "tweaks": {
+        "estado": "Subcarpeta vacía"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A07 · Subcarpeta vacía",
+      "texto": "Compará «Subcarpeta vacía» con «Solo catálogos». La vista de administración puede mostrar carpetas que no aparecen en el menú. Al reintentar se mantiene la elección salvo que se haya retirado el acceso.",
+      "resultado": "Distinguir solo catálogos, vacío, error, cuota y conflicto. Conservar selección al reintentar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Carpetas de la organización"
+    },
+    {
+      "tablero": "V4A-Recuperar",
+      "tweaks": {
+        "estado": "Selección pendiente"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A07 · Selección pendiente",
+      "texto": "Compará «Selección pendiente» con «Solo catálogos». La vista de administración puede mostrar carpetas que no aparecen en el menú. Al reintentar se mantiene la elección salvo que se haya retirado el acceso.",
+      "resultado": "Distinguir solo catálogos, vacío, error, cuota y conflicto. Conservar selección al reintentar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Carpetas de la organización"
+    },
+    {
+      "tablero": "V4A-Recuperar",
+      "tweaks": {
+        "estado": "Error de carga"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A07 · Error de carga",
+      "texto": "Compará «Error de carga» con «Solo catálogos». La vista de administración puede mostrar carpetas que no aparecen en el menú. Al reintentar se mantiene la elección salvo que se haya retirado el acceso.",
+      "resultado": "Distinguir solo catálogos, vacío, error, cuota y conflicto. Conservar selección al reintentar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Carpetas de la organización"
+    },
+    {
+      "tablero": "V4A-Recuperar",
+      "tweaks": {
+        "estado": "Recuperada"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A07 · Recuperada",
+      "texto": "Compará «Recuperada» con «Solo catálogos». La vista de administración puede mostrar carpetas que no aparecen en el menú. Al reintentar se mantiene la elección salvo que se haya retirado el acceso.",
+      "resultado": "Distinguir solo catálogos, vacío, error, cuota y conflicto. Conservar selección al reintentar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Carpetas de la organización"
+    },
+    {
+      "tablero": "V4A-Recuperar",
+      "tweaks": {
+        "estado": "Cuota"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A07 · Cuota",
+      "texto": "Compará «Cuota» con «Solo catálogos». La vista de administración puede mostrar carpetas que no aparecen en el menú. Al reintentar se mantiene la elección salvo que se haya retirado el acceso.",
+      "resultado": "Distinguir solo catálogos, vacío, error, cuota y conflicto. Conservar selección al reintentar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Carpetas de la organización"
+    },
+    {
+      "tablero": "V4A-Recuperar",
+      "tweaks": {
+        "estado": "Conflicto"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A07 · Conflicto",
+      "texto": "Compará «Conflicto» con «Solo catálogos». La vista de administración puede mostrar carpetas que no aparecen en el menú. Al reintentar se mantiene la elección salvo que se haya retirado el acceso.",
+      "resultado": "Distinguir solo catálogos, vacío, error, cuota y conflicto. Conservar selección al reintentar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Carpetas de la organización"
+    },
+    {
+      "tablero": "V4A-Recuperar",
+      "tweaks": {
+        "estado": "Nombre largo"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A07 · Nombre largo",
+      "texto": "Compará «Nombre largo» con «Solo catálogos». La vista de administración puede mostrar carpetas que no aparecen en el menú. Al reintentar se mantiene la elección salvo que se haya retirado el acceso.",
+      "resultado": "Distinguir solo catálogos, vacío, error, cuota y conflicto. Conservar selección al reintentar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Carpetas de la organización"
+    },
+    {
+      "tablero": "V4A-Recuperar",
+      "tweaks": {
+        "estado": "Acceso retirado"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A07 · Acceso retirado",
+      "texto": "Compará «Acceso retirado» con «Solo catálogos». La vista de administración puede mostrar carpetas que no aparecen en el menú. Al reintentar se mantiene la elección salvo que se haya retirado el acceso.",
+      "resultado": "Distinguir solo catálogos, vacío, error, cuota y conflicto. Conservar selección al reintentar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Carpetas de la organización"
+    },
+    {
+      "tablero": "V4A-Recuperar",
+      "tweaks": {
+        "estado": "Módulo apagado"
+      },
+      "actor": "Organización · Menú y formularios visibles",
+      "titulo": "A07 · Módulo apagado",
+      "texto": "Compará «Módulo apagado» con «Solo catálogos». La vista de administración puede mostrar carpetas que no aparecen en el menú. Al reintentar se mantiene la elección salvo que se haya retirado el acceso.",
+      "resultado": "Distinguir solo catálogos, vacío, error, cuota y conflicto. Conservar selección al reintentar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Carpetas de la organización"
+    },
+    {
+      "tablero": "V4A-Catalogos",
+      "tweaks": {
+        "estado": "Todos"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A08 · Todos",
+      "texto": "Buscá «prove», entrá a Proveedores y volvé por la flecha. Compará sin usos y sin permiso para consultarlos.",
+      "resultado": "Mantener búsqueda y carpeta. Distinguir catálogo sin uso, retirado y propuesta sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Catálogos"
+    },
+    {
+      "tablero": "V4A-Catalogos",
+      "tweaks": {
+        "estado": "Sin uso actual"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A08 · Sin uso actual",
+      "texto": "Compará «Sin uso actual» con «Todos». Filtrá por carpeta, origen y estado. Compará una propuesta sin guardar con un pendiente registrado. No deduzcas el historial por la cantidad de usos actuales.",
+      "resultado": "Mantener búsqueda y carpeta. Distinguir catálogo sin uso, retirado y propuesta sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Catálogos"
+    },
+    {
+      "tablero": "V4A-Catalogos",
+      "tweaks": {
+        "estado": "De baja"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A08 · De baja",
+      "texto": "Compará «De baja» con «Todos». Filtrá por carpeta, origen y estado. Compará una propuesta sin guardar con un pendiente registrado. No deduzcas el historial por la cantidad de usos actuales.",
+      "resultado": "Mantener búsqueda y carpeta. Distinguir catálogo sin uso, retirado y propuesta sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Catálogos"
+    },
+    {
+      "tablero": "V4A-Catalogos",
+      "tweaks": {
+        "estado": "Por aprobar"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A08 · Por aprobar",
+      "texto": "Compará «Por aprobar» con «Todos». Filtrá por carpeta, origen y estado. Compará una propuesta sin guardar con un pendiente registrado. No deduzcas el historial por la cantidad de usos actuales.",
+      "resultado": "Mantener búsqueda y carpeta. Distinguir catálogo sin uso, retirado y propuesta sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Catálogos"
+    },
+    {
+      "tablero": "V4A-Catalogos",
+      "tweaks": {
+        "estado": "Sin guardar"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A08 · Sin guardar",
+      "texto": "Compará «Sin guardar» con «Todos». Filtrá por carpeta, origen y estado. Compará una propuesta sin guardar con un pendiente registrado. No deduzcas el historial por la cantidad de usos actuales.",
+      "resultado": "Mantener búsqueda y carpeta. Distinguir catálogo sin uso, retirado y propuesta sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Catálogos"
+    },
+    {
+      "tablero": "V4A-Catalogos",
+      "tweaks": {
+        "estado": "Sin ver usos"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A08 · Sin ver usos",
+      "texto": "Compará «Sin ver usos» con «Todos». Filtrá por carpeta, origen y estado. Compará una propuesta sin guardar con un pendiente registrado. No deduzcas el historial por la cantidad de usos actuales.",
+      "resultado": "Mantener búsqueda y carpeta. Distinguir catálogo sin uso, retirado y propuesta sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Catálogos"
+    },
+    {
+      "tablero": "V4A-Catalogos",
+      "tweaks": {
+        "estado": "Desde Ventas"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A08 · Desde Ventas",
+      "texto": "Compará «Desde Ventas» con «Todos». Filtrá por carpeta, origen y estado. Compará una propuesta sin guardar con un pendiente registrado. No deduzcas el historial por la cantidad de usos actuales.",
+      "resultado": "Mantener búsqueda y carpeta. Distinguir catálogo sin uso, retirado y propuesta sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Catálogos"
+    },
+    {
+      "tablero": "V4A-Catalogos",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A08 · Sin coincidencias",
+      "texto": "Compará «Sin coincidencias» con «Todos». Filtrá por carpeta, origen y estado. Compará una propuesta sin guardar con un pendiente registrado. No deduzcas el historial por la cantidad de usos actuales.",
+      "resultado": "Mantener búsqueda y carpeta. Distinguir catálogo sin uso, retirado y propuesta sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Catálogos"
+    },
+    {
+      "tablero": "V4A-Catalogos",
+      "tweaks": {
+        "estado": "Sin catálogos"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A08 · Sin catálogos",
+      "texto": "Compará «Sin catálogos» con «Todos». Filtrá por carpeta, origen y estado. Compará una propuesta sin guardar con un pendiente registrado. No deduzcas el historial por la cantidad de usos actuales.",
+      "resultado": "Mantener búsqueda y carpeta. Distinguir catálogo sin uso, retirado y propuesta sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Catálogos"
+    },
+    {
+      "tablero": "V4A-Manual",
+      "tweaks": {
+        "estado": "Resumen"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A09 · Resumen",
+      "texto": "Abrí los campos y Lo usan. Volvé al resumen y compará el acceso de lectura.",
+      "resultado": "Comparar campos, opciones, filtro y dependencias. Ocultar edición sin administración.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Proveedores"
+    },
+    {
+      "tablero": "V4A-Manual",
+      "tweaks": {
+        "estado": "Campos"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A09 · Campos",
+      "texto": "Compará «Campos» con «Resumen». Revisá el catálogo a mano, su presentación y las dependencias. El ejemplo por persona se limita a quien puede consultar sus datos.",
+      "resultado": "Comparar campos, opciones, filtro y dependencias. Ocultar edición sin administración.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Proveedores"
+    },
+    {
+      "tablero": "V4A-Manual",
+      "tweaks": {
+        "estado": "Opciones"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A09 · Opciones",
+      "texto": "Compará «Opciones» con «Resumen». Revisá el catálogo a mano, su presentación y las dependencias. El ejemplo por persona se limita a quien puede consultar sus datos.",
+      "resultado": "Comparar campos, opciones, filtro y dependencias. Ocultar edición sin administración.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Proveedores"
+    },
+    {
+      "tablero": "V4A-Manual",
+      "tweaks": {
+        "estado": "Destinatario"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A09 · Destinatario",
+      "texto": "Compará «Destinatario» con «Resumen». Revisá el catálogo a mano, su presentación y las dependencias. El ejemplo por persona se limita a quien puede consultar sus datos.",
+      "resultado": "Comparar campos, opciones, filtro y dependencias. Ocultar edición sin administración.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Proveedores"
+    },
+    {
+      "tablero": "V4A-Manual",
+      "tweaks": {
+        "estado": "Dependencias"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A09 · Dependencias",
+      "texto": "Compará «Dependencias» con «Resumen». Revisá el catálogo a mano, su presentación y las dependencias. El ejemplo por persona se limita a quien puede consultar sus datos.",
+      "resultado": "Comparar campos, opciones, filtro y dependencias. Ocultar edición sin administración.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Proveedores"
+    },
+    {
+      "tablero": "V4A-Manual",
+      "tweaks": {
+        "estado": "Solo lectura"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A09 · Solo lectura",
+      "texto": "Compará «Solo lectura» con «Resumen». Revisá el catálogo a mano, su presentación y las dependencias. El ejemplo por persona se limita a quien puede consultar sus datos.",
+      "resultado": "Comparar campos, opciones, filtro y dependencias. Ocultar edición sin administración.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Proveedores"
+    },
+    {
+      "tablero": "V4A-Manual",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A09 · WhatsApp",
+      "texto": "Compará «WhatsApp» con «Resumen». Revisá el catálogo a mano, su presentación y las dependencias. El ejemplo por persona se limita a quien puede consultar sus datos.",
+      "resultado": "Comparar campos, opciones, filtro y dependencias. Ocultar edición sin administración.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Proveedores"
+    },
+    {
+      "tablero": "V4A-Manual",
+      "tweaks": {
+        "estado": "Sin ver usos"
+      },
+      "actor": "Organización · Catálogos",
+      "titulo": "A09 · Sin ver usos",
+      "texto": "Compará «Sin ver usos» con «Resumen». Revisá el catálogo a mano, su presentación y las dependencias. El ejemplo por persona se limita a quien puede consultar sus datos.",
+      "resultado": "Comparar campos, opciones, filtro y dependencias. Ocultar edición sin administración.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Proveedores"
+    },
+    {
+      "tablero": "V4A-Origen",
+      "tweaks": {
+        "estado": "Miembros"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A10 · Miembros",
+      "texto": "Pasá de Miembros a Contactos. Compará Restringido y Sin coincidencias antes de concluir que faltan datos.",
+      "resultado": "Respetar el origen autorizado y sus filtros. Distinguir contacto no visible de colección vacía.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Origen de opciones"
+    },
+    {
+      "tablero": "V4A-Origen",
+      "tweaks": {
+        "estado": "Contactos"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A10 · Contactos",
+      "texto": "Compará «Contactos» con «Miembros». Compará el filtro de miembros con el de contactos. Todas las condiciones se aplican juntas. Un origen restringido no devuelve nombres ni explicaciones sobre clientes.",
+      "resultado": "Respetar el origen autorizado y sus filtros. Distinguir contacto no visible de colección vacía.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Origen de opciones"
+    },
+    {
+      "tablero": "V4A-Origen",
+      "tweaks": {
+        "estado": "Restringido"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A10 · Restringido",
+      "texto": "Compará «Restringido» con «Miembros». Compará el filtro de miembros con el de contactos. Todas las condiciones se aplican juntas. Un origen restringido no devuelve nombres ni explicaciones sobre clientes.",
+      "resultado": "Respetar el origen autorizado y sus filtros. Distinguir contacto no visible de colección vacía.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Origen de opciones"
+    },
+    {
+      "tablero": "V4A-Origen",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A10 · Sin coincidencias",
+      "texto": "Compará «Sin coincidencias» con «Miembros». Compará el filtro de miembros con el de contactos. Todas las condiciones se aplican juntas. Un origen restringido no devuelve nombres ni explicaciones sobre clientes.",
+      "resultado": "Respetar el origen autorizado y sus filtros. Distinguir contacto no visible de colección vacía.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Origen de opciones"
+    },
+    {
+      "tablero": "V4A-Origen",
+      "tweaks": {
+        "estado": "Solo nombres"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A10 · Solo nombres",
+      "texto": "Compará «Solo nombres» con «Miembros». Compará el filtro de miembros con el de contactos. Todas las condiciones se aplican juntas. Un origen restringido no devuelve nombres ni explicaciones sobre clientes.",
+      "resultado": "Respetar el origen autorizado y sus filtros. Distinguir contacto no visible de colección vacía.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Origen de opciones"
+    },
+    {
+      "tablero": "V4A-Origen",
+      "tweaks": {
+        "estado": "Origen desactualizado"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A10 · Origen desactualizado",
+      "texto": "Compará «Origen desactualizado» con «Miembros». Compará el filtro de miembros con el de contactos. Todas las condiciones se aplican juntas. Un origen restringido no devuelve nombres ni explicaciones sobre clientes.",
+      "resultado": "Respetar el origen autorizado y sus filtros. Distinguir contacto no visible de colección vacía.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Origen de opciones"
+    },
+    {
+      "tablero": "V4A-Origen",
+      "tweaks": {
+        "estado": "Excede el tope"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A10 · Excede el tope",
+      "texto": "Compará «Excede el tope» con «Miembros». Compará el filtro de miembros con el de contactos. Todas las condiciones se aplican juntas. Un origen restringido no devuelve nombres ni explicaciones sobre clientes.",
+      "resultado": "Respetar el origen autorizado y sus filtros. Distinguir contacto no visible de colección vacía.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Origen de opciones"
+    },
+    {
+      "tablero": "V4A-Campos",
+      "tweaks": {
+        "estado": "Campo de filtro"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A11 · Campo de filtro",
+      "texto": "Seleccioná Zona. Revisá las opciones sin valor y los duplicados antes de volver al editor.",
+      "resultado": "Tipo, obligatoriedad, validación y uso por opciones existentes. Releer al cambiar la revisión.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Campos de Proveedores"
+    },
+    {
+      "tablero": "V4A-Campos",
+      "tweaks": {
+        "estado": "Campo de texto"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A11 · Campo de texto",
+      "texto": "Compará «Campo de texto» con «Campo de filtro». La clave queda fija al guardar. El cambio de tipo y las reglas se comprueban sobre las opciones activas antes de guardar el catálogo.",
+      "resultado": "Tipo, obligatoriedad, validación y uso por opciones existentes. Releer al cambiar la revisión.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Campos de Proveedores"
+    },
+    {
+      "tablero": "V4A-Campos",
+      "tweaks": {
+        "estado": "Nuevo campo"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A11 · Nuevo campo",
+      "texto": "Compará «Nuevo campo» con «Campo de filtro». La clave queda fija al guardar. El cambio de tipo y las reglas se comprueban sobre las opciones activas antes de guardar el catálogo.",
+      "resultado": "Tipo, obligatoriedad, validación y uso por opciones existentes. Releer al cambiar la revisión.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Campos de Proveedores"
+    },
+    {
+      "tablero": "V4A-Campos",
+      "tweaks": {
+        "estado": "Opciones sin valor"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A11 · Opciones sin valor",
+      "texto": "Compará «Opciones sin valor» con «Campo de filtro». La clave queda fija al guardar. El cambio de tipo y las reglas se comprueban sobre las opciones activas antes de guardar el catálogo.",
+      "resultado": "Tipo, obligatoriedad, validación y uso por opciones existentes. Releer al cambiar la revisión.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Campos de Proveedores"
+    },
+    {
+      "tablero": "V4A-Campos",
+      "tweaks": {
+        "estado": "Valores repetidos"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A11 · Valores repetidos",
+      "texto": "Compará «Valores repetidos» con «Campo de filtro». La clave queda fija al guardar. El cambio de tipo y las reglas se comprueban sobre las opciones activas antes de guardar el catálogo.",
+      "resultado": "Tipo, obligatoriedad, validación y uso por opciones existentes. Releer al cambiar la revisión.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Campos de Proveedores"
+    },
+    {
+      "tablero": "V4A-Campos",
+      "tweaks": {
+        "estado": "Otra revisión"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A11 · Otra revisión",
+      "texto": "Compará «Otra revisión» con «Campo de filtro». La clave queda fija al guardar. El cambio de tipo y las reglas se comprueban sobre las opciones activas antes de guardar el catálogo.",
+      "resultado": "Tipo, obligatoriedad, validación y uso por opciones existentes. Releer al cambiar la revisión.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Campos de Proveedores"
+    },
+    {
+      "tablero": "V4A-Campos",
+      "tweaks": {
+        "estado": "Listo para guardar"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A11 · Listo para guardar",
+      "texto": "Compará «Listo para guardar» con «Campo de filtro». La clave queda fija al guardar. El cambio de tipo y las reglas se comprueban sobre las opciones activas antes de guardar el catálogo.",
+      "resultado": "Tipo, obligatoriedad, validación y uso por opciones existentes. Releer al cambiar la revisión.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Campos de Proveedores"
+    },
+    {
+      "tablero": "V4A-Opciones",
+      "tweaks": {
+        "estado": "Editar opción"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A12 · Editar opción",
+      "texto": "En Listado, abrí Aceros Rosario y presioná Listo. Verificá el aviso de cambios locales.",
+      "resultado": "Buscar, editar y volver al conjunto paginado sin descartar cambios. Comprobar etiquetas largas en celular.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Opciones de Proveedores"
+    },
+    {
+      "tablero": "V4A-Opciones",
+      "tweaks": {
+        "estado": "Listado"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A12 · Listado",
+      "texto": "Compará «Listado» con «Editar opción». Abrí una opción y volvé al conjunto. Listo conserva cambios en el editor. Guardar cambios es un paso distinto. Si está en uso, se ofrece la baja.",
+      "resultado": "Buscar, editar y volver al conjunto paginado sin descartar cambios. Comprobar etiquetas largas en celular.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Opciones de Proveedores"
+    },
+    {
+      "tablero": "V4A-Opciones",
+      "tweaks": {
+        "estado": "Segunda página"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A12 · Segunda página",
+      "texto": "Compará «Segunda página» con «Editar opción». Abrí una opción y volvé al conjunto. Listo conserva cambios en el editor. Guardar cambios es un paso distinto. Si está en uso, se ofrece la baja.",
+      "resultado": "Buscar, editar y volver al conjunto paginado sin descartar cambios. Comprobar etiquetas largas en celular.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Opciones de Proveedores"
+    },
+    {
+      "tablero": "V4A-Opciones",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A12 · Texto largo",
+      "texto": "Compará «Texto largo» con «Editar opción». Abrí una opción y volvé al conjunto. Listo conserva cambios en el editor. Guardar cambios es un paso distinto. Si está en uso, se ofrece la baja.",
+      "resultado": "Buscar, editar y volver al conjunto paginado sin descartar cambios. Comprobar etiquetas largas en celular.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Opciones de Proveedores"
+    },
+    {
+      "tablero": "V4A-Opciones",
+      "tweaks": {
+        "estado": "Código repetido"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A12 · Código repetido",
+      "texto": "Compará «Código repetido» con «Editar opción». Abrí una opción y volvé al conjunto. Listo conserva cambios en el editor. Guardar cambios es un paso distinto. Si está en uso, se ofrece la baja.",
+      "resultado": "Buscar, editar y volver al conjunto paginado sin descartar cambios. Comprobar etiquetas largas en celular.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Opciones de Proveedores"
+    },
+    {
+      "tablero": "V4A-Opciones",
+      "tweaks": {
+        "estado": "En uso"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A12 · En uso",
+      "texto": "Compará «En uso» con «Editar opción». Abrí una opción y volvé al conjunto. Listo conserva cambios en el editor. Guardar cambios es un paso distinto. Si está en uso, se ofrece la baja.",
+      "resultado": "Buscar, editar y volver al conjunto paginado sin descartar cambios. Comprobar etiquetas largas en celular.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Opciones de Proveedores"
+    },
+    {
+      "tablero": "V4A-Opciones",
+      "tweaks": {
+        "estado": "Cambios sin guardar"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A12 · Cambios sin guardar",
+      "texto": "Compará «Cambios sin guardar» con «Editar opción». Abrí una opción y volvé al conjunto. Listo conserva cambios en el editor. Guardar cambios es un paso distinto. Si está en uso, se ofrece la baja.",
+      "resultado": "Buscar, editar y volver al conjunto paginado sin descartar cambios. Comprobar etiquetas largas en celular.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Opciones de Proveedores"
+    },
+    {
+      "tablero": "V4A-Opciones",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A12 · Sin coincidencias",
+      "texto": "Compará «Sin coincidencias» con «Editar opción». Abrí una opción y volvé al conjunto. Listo conserva cambios en el editor. Guardar cambios es un paso distinto. Si está en uso, se ofrece la baja.",
+      "resultado": "Buscar, editar y volver al conjunto paginado sin descartar cambios. Comprobar etiquetas largas en celular.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Opciones de Proveedores"
+    },
+    {
+      "tablero": "V4A-Importar",
+      "tweaks": {
+        "estado": "Vista previa"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A13 · Vista previa",
+      "texto": "En Elegir origen, elegí el archivo de muestra y seguí hasta Ver errores. Continuá y probá aplicar sin marcar la confirmación. Luego confirmá. Repetí con Pegar datos.",
+      "resultado": "Incluir en Opciones la selección, vista previa, filas rechazadas y reintento sin duplicados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Importar opciones"
+    },
+    {
+      "tablero": "V4A-Importar",
+      "tweaks": {
+        "estado": "Elegir origen"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A13 · Elegir origen",
+      "texto": "Compará «Elegir origen» con «Vista previa». Desde Opciones elegí archivo o texto. Revisá altas, cambios y bajas. Corregí rechazos y volvé a revisar. Para aplicar se conserva la misma revisión y archivo.",
+      "resultado": "Incluir en Opciones la selección, vista previa, filas rechazadas y reintento sin duplicados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Importar opciones"
+    },
+    {
+      "tablero": "V4A-Importar",
+      "tweaks": {
+        "estado": "Archivo elegido"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A13 · Archivo elegido",
+      "texto": "Compará «Archivo elegido» con «Vista previa». Desde Opciones elegí archivo o texto. Revisá altas, cambios y bajas. Corregí rechazos y volvé a revisar. Para aplicar se conserva la misma revisión y archivo.",
+      "resultado": "Incluir en Opciones la selección, vista previa, filas rechazadas y reintento sin duplicados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Importar opciones"
+    },
+    {
+      "tablero": "V4A-Importar",
+      "tweaks": {
+        "estado": "Pegar datos"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A13 · Pegar datos",
+      "texto": "Compará «Pegar datos» con «Vista previa». Desde Opciones elegí archivo o texto. Revisá altas, cambios y bajas. Corregí rechazos y volvé a revisar. Para aplicar se conserva la misma revisión y archivo.",
+      "resultado": "Incluir en Opciones la selección, vista previa, filas rechazadas y reintento sin duplicados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Importar opciones"
+    },
+    {
+      "tablero": "V4A-Importar",
+      "tweaks": {
+        "estado": "Filas rechazadas"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A13 · Filas rechazadas",
+      "texto": "Compará «Filas rechazadas» con «Vista previa». Desde Opciones elegí archivo o texto. Revisá altas, cambios y bajas. Corregí rechazos y volvé a revisar. Para aplicar se conserva la misma revisión y archivo.",
+      "resultado": "Incluir en Opciones la selección, vista previa, filas rechazadas y reintento sin duplicados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Importar opciones"
+    },
+    {
+      "tablero": "V4A-Importar",
+      "tweaks": {
+        "estado": "Confirmar bajas"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A13 · Confirmar bajas",
+      "texto": "Compará «Confirmar bajas» con «Vista previa». Desde Opciones elegí archivo o texto. Revisá altas, cambios y bajas. Corregí rechazos y volvé a revisar. Para aplicar se conserva la misma revisión y archivo.",
+      "resultado": "Incluir en Opciones la selección, vista previa, filas rechazadas y reintento sin duplicados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Importar opciones"
+    },
+    {
+      "tablero": "V4A-Importar",
+      "tweaks": {
+        "estado": "Aplicando"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A13 · Aplicando",
+      "texto": "Compará «Aplicando» con «Vista previa». Desde Opciones elegí archivo o texto. Revisá altas, cambios y bajas. Corregí rechazos y volvé a revisar. Para aplicar se conserva la misma revisión y archivo.",
+      "resultado": "Incluir en Opciones la selección, vista previa, filas rechazadas y reintento sin duplicados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Importar opciones"
+    },
+    {
+      "tablero": "V4A-Importar",
+      "tweaks": {
+        "estado": "Importación completa"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A13 · Importación completa",
+      "texto": "Compará «Importación completa» con «Vista previa». Desde Opciones elegí archivo o texto. Revisá altas, cambios y bajas. Corregí rechazos y volvé a revisar. Para aplicar se conserva la misma revisión y archivo.",
+      "resultado": "Incluir en Opciones la selección, vista previa, filas rechazadas y reintento sin duplicados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Importar opciones"
+    },
+    {
+      "tablero": "V4A-Importar",
+      "tweaks": {
+        "estado": "Archivo distinto"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A13 · Archivo distinto",
+      "texto": "Compará «Archivo distinto» con «Vista previa». Desde Opciones elegí archivo o texto. Revisá altas, cambios y bajas. Corregí rechazos y volvé a revisar. Para aplicar se conserva la misma revisión y archivo.",
+      "resultado": "Incluir en Opciones la selección, vista previa, filas rechazadas y reintento sin duplicados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Importar opciones"
+    },
+    {
+      "tablero": "V4A-Importar",
+      "tweaks": {
+        "estado": "En proceso"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A13 · En proceso",
+      "texto": "Compará «En proceso» con «Vista previa». Desde Opciones elegí archivo o texto. Revisá altas, cambios y bajas. Corregí rechazos y volvé a revisar. Para aplicar se conserva la misma revisión y archivo.",
+      "resultado": "Incluir en Opciones la selección, vista previa, filas rechazadas y reintento sin duplicados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Importar opciones"
+    },
+    {
+      "tablero": "V4A-Importar",
+      "tweaks": {
+        "estado": "Reintentar"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A13 · Reintentar",
+      "texto": "Compará «Reintentar» con «Vista previa». Desde Opciones elegí archivo o texto. Revisá altas, cambios y bajas. Corregí rechazos y volvé a revisar. Para aplicar se conserva la misma revisión y archivo.",
+      "resultado": "Incluir en Opciones la selección, vista previa, filas rechazadas y reintento sin duplicados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Importar opciones"
+    },
+    {
+      "tablero": "V4A-Importar",
+      "tweaks": {
+        "estado": "Versión obsoleta"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A13 · Versión obsoleta",
+      "texto": "Compará «Versión obsoleta» con «Vista previa». Desde Opciones elegí archivo o texto. Revisá altas, cambios y bajas. Corregí rechazos y volvé a revisar. Para aplicar se conserva la misma revisión y archivo.",
+      "resultado": "Incluir en Opciones la selección, vista previa, filas rechazadas y reintento sin duplicados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Importar opciones"
+    },
+    {
+      "tablero": "V4A-Ordenar",
+      "tweaks": {
+        "estado": "Por campo"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A14 · Por campo",
+      "texto": "En Orden manual usá Subir y Bajar. Cruzá el límite del cuarto renglón y verificá el segundo tramo.",
+      "resultado": "Alternativa al arrastre, orden por campo y conservación del orden al paginar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Ordenar opciones"
+    },
+    {
+      "tablero": "V4A-Ordenar",
+      "tweaks": {
+        "estado": "Orden manual"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A14 · Orden manual",
+      "texto": "Compará «Orden manual» con «Por campo». Elegí un campo y su sentido o mové con flechas. Los números se ordenan por valor. Los vacíos quedan al final y el orden abarca todas las páginas.",
+      "resultado": "Alternativa al arrastre, orden por campo y conservación del orden al paginar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Ordenar opciones"
+    },
+    {
+      "tablero": "V4A-Ordenar",
+      "tweaks": {
+        "estado": "Segundo tramo"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A14 · Segundo tramo",
+      "texto": "Compará «Segundo tramo» con «Por campo». Elegí un campo y su sentido o mové con flechas. Los números se ordenan por valor. Los vacíos quedan al final y el orden abarca todas las páginas.",
+      "resultado": "Alternativa al arrastre, orden por campo y conservación del orden al paginar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Ordenar opciones"
+    },
+    {
+      "tablero": "V4A-Ordenar",
+      "tweaks": {
+        "estado": "Vacíos al final"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A14 · Vacíos al final",
+      "texto": "Compará «Vacíos al final» con «Por campo». Elegí un campo y su sentido o mové con flechas. Los números se ordenan por valor. Los vacíos quedan al final y el orden abarca todas las páginas.",
+      "resultado": "Alternativa al arrastre, orden por campo y conservación del orden al paginar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Ordenar opciones"
+    },
+    {
+      "tablero": "V4A-Ordenar",
+      "tweaks": {
+        "estado": "Orden guardado"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A14 · Orden guardado",
+      "texto": "Compará «Orden guardado» con «Por campo». Elegí un campo y su sentido o mové con flechas. Los números se ordenan por valor. Los vacíos quedan al final y el orden abarca todas las páginas.",
+      "resultado": "Alternativa al arrastre, orden por campo y conservación del orden al paginar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Ordenar opciones"
+    },
+    {
+      "tablero": "V4A-Asistente",
+      "tweaks": {
+        "estado": "Comparación"
+      },
+      "actor": "Organización · Asistente y editor de catálogo",
+      "titulo": "A15 · Comparación",
+      "texto": "Llevá la comparación al editor. Contrastá Pendiente, Confirmar aprobación, Descartar y Otra versión.",
+      "resultado": "Comparar propuesta con valores actuales, distinguir importación y guardado y bloquear aplicación sobre otra versión.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Sugerencias de catálogo"
+    },
+    {
+      "tablero": "V4A-Asistente",
+      "tweaks": {
+        "estado": "Propuesta nueva"
+      },
+      "actor": "Organización · Asistente y editor de catálogo",
+      "titulo": "A15 · Propuesta nueva",
+      "texto": "Compará «Propuesta nueva» con «Comparación». Revisá qué se agrega, modifica o quita. Llevar al editor no guarda. Una propuesta de catálogo pendiente exige aprobación humana para activarse.",
+      "resultado": "Comparar propuesta con valores actuales, distinguir importación y guardado y bloquear aplicación sobre otra versión.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Sugerencias de catálogo"
+    },
+    {
+      "tablero": "V4A-Asistente",
+      "tweaks": {
+        "estado": "En el editor"
+      },
+      "actor": "Organización · Asistente y editor de catálogo",
+      "titulo": "A15 · En el editor",
+      "texto": "Compará «En el editor» con «Comparación». Revisá qué se agrega, modifica o quita. Llevar al editor no guarda. Una propuesta de catálogo pendiente exige aprobación humana para activarse.",
+      "resultado": "Comparar propuesta con valores actuales, distinguir importación y guardado y bloquear aplicación sobre otra versión.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Sugerencias de catálogo"
+    },
+    {
+      "tablero": "V4A-Asistente",
+      "tweaks": {
+        "estado": "Importación"
+      },
+      "actor": "Organización · Asistente y editor de catálogo",
+      "titulo": "A15 · Importación",
+      "texto": "Compará «Importación» con «Comparación». Revisá qué se agrega, modifica o quita. Llevar al editor no guarda. Una propuesta de catálogo pendiente exige aprobación humana para activarse.",
+      "resultado": "Comparar propuesta con valores actuales, distinguir importación y guardado y bloquear aplicación sobre otra versión.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Sugerencias de catálogo"
+    },
+    {
+      "tablero": "V4A-Asistente",
+      "tweaks": {
+        "estado": "Pendiente"
+      },
+      "actor": "Organización · Asistente y editor de catálogo",
+      "titulo": "A15 · Pendiente",
+      "texto": "Compará «Pendiente» con «Comparación». Revisá qué se agrega, modifica o quita. Llevar al editor no guarda. Una propuesta de catálogo pendiente exige aprobación humana para activarse.",
+      "resultado": "Comparar propuesta con valores actuales, distinguir importación y guardado y bloquear aplicación sobre otra versión.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Sugerencias de catálogo"
+    },
+    {
+      "tablero": "V4A-Asistente",
+      "tweaks": {
+        "estado": "Confirmar aprobación"
+      },
+      "actor": "Organización · Asistente y editor de catálogo",
+      "titulo": "A15 · Confirmar aprobación",
+      "texto": "Compará «Confirmar aprobación» con «Comparación». Revisá qué se agrega, modifica o quita. Llevar al editor no guarda. Una propuesta de catálogo pendiente exige aprobación humana para activarse.",
+      "resultado": "Comparar propuesta con valores actuales, distinguir importación y guardado y bloquear aplicación sobre otra versión.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Sugerencias de catálogo"
+    },
+    {
+      "tablero": "V4A-Asistente",
+      "tweaks": {
+        "estado": "Activado"
+      },
+      "actor": "Organización · Asistente y editor de catálogo",
+      "titulo": "A15 · Activado",
+      "texto": "Compará «Activado» con «Comparación». Revisá qué se agrega, modifica o quita. Llevar al editor no guarda. Una propuesta de catálogo pendiente exige aprobación humana para activarse.",
+      "resultado": "Comparar propuesta con valores actuales, distinguir importación y guardado y bloquear aplicación sobre otra versión.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Sugerencias de catálogo"
+    },
+    {
+      "tablero": "V4A-Asistente",
+      "tweaks": {
+        "estado": "Descartar"
+      },
+      "actor": "Organización · Asistente y editor de catálogo",
+      "titulo": "A15 · Descartar",
+      "texto": "Compará «Descartar» con «Comparación». Revisá qué se agrega, modifica o quita. Llevar al editor no guarda. Una propuesta de catálogo pendiente exige aprobación humana para activarse.",
+      "resultado": "Comparar propuesta con valores actuales, distinguir importación y guardado y bloquear aplicación sobre otra versión.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Sugerencias de catálogo"
+    },
+    {
+      "tablero": "V4A-Asistente",
+      "tweaks": {
+        "estado": "Otra versión"
+      },
+      "actor": "Organización · Asistente y editor de catálogo",
+      "titulo": "A15 · Otra versión",
+      "texto": "Compará «Otra versión» con «Comparación». Revisá qué se agrega, modifica o quita. Llevar al editor no guarda. Una propuesta de catálogo pendiente exige aprobación humana para activarse.",
+      "resultado": "Comparar propuesta con valores actuales, distinguir importación y guardado y bloquear aplicación sobre otra versión.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Sugerencias de catálogo"
+    },
+    {
+      "tablero": "V4A-Eliminar",
+      "tweaks": {
+        "estado": "Confirmación"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A16 · Confirmación",
+      "texto": "Compará la confirmación de Localidades con Uso reservado, Historial incompleto y Uso concurrente. El catálogo de origen externo tiene otro bloqueo.",
+      "resultado": "Decisión 320. Abrir desde lista o editor. Cantidad de opciones propias, dependencias reservadas y uso concurrente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Eliminar catálogo"
+    },
+    {
+      "tablero": "V4A-Eliminar",
+      "tweaks": {
+        "estado": "Desde la lista"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A16 · Desde la lista",
+      "texto": "Compará «Desde la lista» con «Confirmación». Solo un catálogo local con historial completo y sin uso admite eliminación. Compará bloqueo por reserva, evidencia insuficiente y referencia creada al confirmar.",
+      "resultado": "Decisión 320. Abrir desde lista o editor. Cantidad de opciones propias, dependencias reservadas y uso concurrente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Eliminar catálogo"
+    },
+    {
+      "tablero": "V4A-Eliminar",
+      "tweaks": {
+        "estado": "Desde el editor"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A16 · Desde el editor",
+      "texto": "Compará «Desde el editor» con «Confirmación». Solo un catálogo local con historial completo y sin uso admite eliminación. Compará bloqueo por reserva, evidencia insuficiente y referencia creada al confirmar.",
+      "resultado": "Decisión 320. Abrir desde lista o editor. Cantidad de opciones propias, dependencias reservadas y uso concurrente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Eliminar catálogo"
+    },
+    {
+      "tablero": "V4A-Eliminar",
+      "tweaks": {
+        "estado": "Uso reservado"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A16 · Uso reservado",
+      "texto": "Compará «Uso reservado» con «Confirmación». Solo un catálogo local con historial completo y sin uso admite eliminación. Compará bloqueo por reserva, evidencia insuficiente y referencia creada al confirmar.",
+      "resultado": "Decisión 320. Abrir desde lista o editor. Cantidad de opciones propias, dependencias reservadas y uso concurrente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Eliminar catálogo"
+    },
+    {
+      "tablero": "V4A-Eliminar",
+      "tweaks": {
+        "estado": "Historial incompleto"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A16 · Historial incompleto",
+      "texto": "Compará «Historial incompleto» con «Confirmación». Solo un catálogo local con historial completo y sin uso admite eliminación. Compará bloqueo por reserva, evidencia insuficiente y referencia creada al confirmar.",
+      "resultado": "Decisión 320. Abrir desde lista o editor. Cantidad de opciones propias, dependencias reservadas y uso concurrente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Eliminar catálogo"
+    },
+    {
+      "tablero": "V4A-Eliminar",
+      "tweaks": {
+        "estado": "Uso concurrente"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A16 · Uso concurrente",
+      "texto": "Compará «Uso concurrente» con «Confirmación». Solo un catálogo local con historial completo y sin uso admite eliminación. Compará bloqueo por reserva, evidencia insuficiente y referencia creada al confirmar.",
+      "resultado": "Decisión 320. Abrir desde lista o editor. Cantidad de opciones propias, dependencias reservadas y uso concurrente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Eliminar catálogo"
+    },
+    {
+      "tablero": "V4A-Eliminar",
+      "tweaks": {
+        "estado": "Externo"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A16 · Externo",
+      "texto": "Compará «Externo» con «Confirmación». Solo un catálogo local con historial completo y sin uso admite eliminación. Compará bloqueo por reserva, evidencia insuficiente y referencia creada al confirmar.",
+      "resultado": "Decisión 320. Abrir desde lista o editor. Cantidad de opciones propias, dependencias reservadas y uso concurrente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Eliminar catálogo"
+    },
+    {
+      "tablero": "V4A-Eliminar",
+      "tweaks": {
+        "estado": "Propuesta pendiente"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A16 · Propuesta pendiente",
+      "texto": "Compará «Propuesta pendiente» con «Confirmación». Solo un catálogo local con historial completo y sin uso admite eliminación. Compará bloqueo por reserva, evidencia insuficiente y referencia creada al confirmar.",
+      "resultado": "Decisión 320. Abrir desde lista o editor. Cantidad de opciones propias, dependencias reservadas y uso concurrente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Eliminar catálogo"
+    },
+    {
+      "tablero": "V4A-Eliminar",
+      "tweaks": {
+        "estado": "Eliminado"
+      },
+      "actor": "Organización · Editor de catálogo",
+      "titulo": "A16 · Eliminado",
+      "texto": "Compará «Eliminado» con «Confirmación». Solo un catálogo local con historial completo y sin uso admite eliminación. Compará bloqueo por reserva, evidencia insuficiente y referencia creada al confirmar.",
+      "resultado": "Decisión 320. Abrir desde lista o editor. Cantidad de opciones propias, dependencias reservadas y uso concurrente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Eliminar catálogo"
+    },
+    {
+      "tablero": "V4A-Biblioteca",
+      "tweaks": {
+        "estado": "Publicadas"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A17 · Publicadas",
+      "texto": "Buscá Visita, abrí su ficha y volvé. Compará Sin resultados y Biblioteca vacía.",
+      "resultado": "Categoría, búsqueda paginada y distinción entre biblioteca vacía y filtro sin resultados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Biblioteca de formularios"
+    },
+    {
+      "tablero": "V4A-Biblioteca",
+      "tweaks": {
+        "estado": "Ventas"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A17 · Ventas",
+      "texto": "Compará «Ventas» con «Publicadas». Filtrá por categoría y buscá una plantilla publicada. El regreso conserva la página y el filtro. Una biblioteca sin publicaciones tiene su propio estado.",
+      "resultado": "Categoría, búsqueda paginada y distinción entre biblioteca vacía y filtro sin resultados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Biblioteca de formularios"
+    },
+    {
+      "tablero": "V4A-Biblioteca",
+      "tweaks": {
+        "estado": "Segunda página"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A17 · Segunda página",
+      "texto": "Compará «Segunda página» con «Publicadas». Filtrá por categoría y buscá una plantilla publicada. El regreso conserva la página y el filtro. Una biblioteca sin publicaciones tiene su propio estado.",
+      "resultado": "Categoría, búsqueda paginada y distinción entre biblioteca vacía y filtro sin resultados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Biblioteca de formularios"
+    },
+    {
+      "tablero": "V4A-Biblioteca",
+      "tweaks": {
+        "estado": "Sin resultados"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A17 · Sin resultados",
+      "texto": "Compará «Sin resultados» con «Publicadas». Filtrá por categoría y buscá una plantilla publicada. El regreso conserva la página y el filtro. Una biblioteca sin publicaciones tiene su propio estado.",
+      "resultado": "Categoría, búsqueda paginada y distinción entre biblioteca vacía y filtro sin resultados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Biblioteca de formularios"
+    },
+    {
+      "tablero": "V4A-Biblioteca",
+      "tweaks": {
+        "estado": "Biblioteca vacía"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A17 · Biblioteca vacía",
+      "texto": "Compará «Biblioteca vacía» con «Publicadas». Filtrá por categoría y buscá una plantilla publicada. El regreso conserva la página y el filtro. Una biblioteca sin publicaciones tiene su propio estado.",
+      "resultado": "Categoría, búsqueda paginada y distinción entre biblioteca vacía y filtro sin resultados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Biblioteca de formularios"
+    },
+    {
+      "tablero": "V4A-Biblioteca",
+      "tweaks": {
+        "estado": "Al volver"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A17 · Al volver",
+      "texto": "Compará «Al volver» con «Publicadas». Filtrá por categoría y buscá una plantilla publicada. El regreso conserva la página y el filtro. Una biblioteca sin publicaciones tiene su propio estado.",
+      "resultado": "Categoría, búsqueda paginada y distinción entre biblioteca vacía y filtro sin resultados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Biblioteca de formularios"
+    },
+    {
+      "tablero": "V4A-Plantilla",
+      "tweaks": {
+        "estado": "Ficha"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A18 · Ficha",
+      "texto": "Alterná Ficha, Preguntas, Reglas y Vista de carga. Lectura prevista corresponde a una segunda plantilla.",
+      "resultado": "Comparar versión, reglas de ejemplo y lectura prevista antes de copiar. Mantener separado el original de Plataforma.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "V4A-Plantilla",
+      "tweaks": {
+        "estado": "Preguntas"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A18 · Preguntas",
+      "texto": "Compará «Preguntas» con «Ficha». Compará preguntas y reglas sugeridas con la revisión publicada de Plataforma. La lectura prevista se ilustra con un comprobante. El original no cambia.",
+      "resultado": "Comparar versión, reglas de ejemplo y lectura prevista antes de copiar. Mantener separado el original de Plataforma.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "V4A-Plantilla",
+      "tweaks": {
+        "estado": "Reglas de ejemplo"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A18 · Reglas de ejemplo",
+      "texto": "Compará «Reglas de ejemplo» con «Ficha». Compará preguntas y reglas sugeridas con la revisión publicada de Plataforma. La lectura prevista se ilustra con un comprobante. El original no cambia.",
+      "resultado": "Comparar versión, reglas de ejemplo y lectura prevista antes de copiar. Mantener separado el original de Plataforma.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "V4A-Plantilla",
+      "tweaks": {
+        "estado": "Lectura prevista"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A18 · Lectura prevista",
+      "texto": "Compará «Lectura prevista» con «Ficha». Compará preguntas y reglas sugeridas con la revisión publicada de Plataforma. La lectura prevista se ilustra con un comprobante. El original no cambia.",
+      "resultado": "Comparar versión, reglas de ejemplo y lectura prevista antes de copiar. Mantener separado el original de Plataforma.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "V4A-Plantilla",
+      "tweaks": {
+        "estado": "Vista de carga"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A18 · Vista de carga",
+      "texto": "Compará «Vista de carga» con «Ficha». Compará preguntas y reglas sugeridas con la revisión publicada de Plataforma. La lectura prevista se ilustra con un comprobante. El original no cambia.",
+      "resultado": "Comparar versión, reglas de ejemplo y lectura prevista antes de copiar. Mantener separado el original de Plataforma.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "V4A-Plantilla",
+      "tweaks": {
+        "estado": "Versión retirada"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A18 · Versión retirada",
+      "texto": "Compará «Versión retirada» con «Ficha». Compará preguntas y reglas sugeridas con la revisión publicada de Plataforma. La lectura prevista se ilustra con un comprobante. El original no cambia.",
+      "resultado": "Comparar versión, reglas de ejemplo y lectura prevista antes de copiar. Mantener separado el original de Plataforma.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "V4A-Borrador",
+      "tweaks": {
+        "estado": "Destino elegido"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A19 · Destino elegido",
+      "texto": "Partí de Usar plantilla. Intentá crear sin elegir destino, elegí Ventas y revisá la espera. En Destino distinto, consultá el intento original y recuperá el borrador.",
+      "resultado": "Integrar la elección de carpeta en la ficha. Repetir con la misma clave y tratar el cambio de destino como conflicto.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Crear borrador"
+    },
+    {
+      "tablero": "V4A-Borrador",
+      "tweaks": {
+        "estado": "Elegir carpeta"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A19 · Elegir carpeta",
+      "texto": "Compará «Elegir carpeta» con «Destino elegido». Elegí la carpeta desde la ficha y revisá el prefijo. Los catálogos se copian como nuevos. Reintentar recupera el mismo borrador. Cambiar el destino obliga a revisar.",
+      "resultado": "Integrar la elección de carpeta en la ficha. Repetir con la misma clave y tratar el cambio de destino como conflicto.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Crear borrador"
+    },
+    {
+      "tablero": "V4A-Borrador",
+      "tweaks": {
+        "estado": "Carpeta del sistema"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A19 · Carpeta del sistema",
+      "texto": "Compará «Carpeta del sistema» con «Destino elegido». Elegí la carpeta desde la ficha y revisá el prefijo. Los catálogos se copian como nuevos. Reintentar recupera el mismo borrador. Cambiar el destino obliga a revisar.",
+      "resultado": "Integrar la elección de carpeta en la ficha. Repetir con la misma clave y tratar el cambio de destino como conflicto.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Crear borrador"
+    },
+    {
+      "tablero": "V4A-Borrador",
+      "tweaks": {
+        "estado": "Sin permiso de catálogo"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A19 · Sin permiso de catálogo",
+      "texto": "Compará «Sin permiso de catálogo» con «Destino elegido». Elegí la carpeta desde la ficha y revisá el prefijo. Los catálogos se copian como nuevos. Reintentar recupera el mismo borrador. Cambiar el destino obliga a revisar.",
+      "resultado": "Integrar la elección de carpeta en la ficha. Repetir con la misma clave y tratar el cambio de destino como conflicto.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Crear borrador"
+    },
+    {
+      "tablero": "V4A-Borrador",
+      "tweaks": {
+        "estado": "Prefijo ocupado"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A19 · Prefijo ocupado",
+      "texto": "Compará «Prefijo ocupado» con «Destino elegido». Elegí la carpeta desde la ficha y revisá el prefijo. Los catálogos se copian como nuevos. Reintentar recupera el mismo borrador. Cambiar el destino obliga a revisar.",
+      "resultado": "Integrar la elección de carpeta en la ficha. Repetir con la misma clave y tratar el cambio de destino como conflicto.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Crear borrador"
+    },
+    {
+      "tablero": "V4A-Borrador",
+      "tweaks": {
+        "estado": "Creando"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A19 · Creando",
+      "texto": "Compará «Creando» con «Destino elegido». Elegí la carpeta desde la ficha y revisá el prefijo. Los catálogos se copian como nuevos. Reintentar recupera el mismo borrador. Cambiar el destino obliga a revisar.",
+      "resultado": "Integrar la elección de carpeta en la ficha. Repetir con la misma clave y tratar el cambio de destino como conflicto.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Crear borrador"
+    },
+    {
+      "tablero": "V4A-Borrador",
+      "tweaks": {
+        "estado": "Borrador creado"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A19 · Borrador creado",
+      "texto": "Compará «Borrador creado» con «Destino elegido». Elegí la carpeta desde la ficha y revisá el prefijo. Los catálogos se copian como nuevos. Reintentar recupera el mismo borrador. Cambiar el destino obliga a revisar.",
+      "resultado": "Integrar la elección de carpeta en la ficha. Repetir con la misma clave y tratar el cambio de destino como conflicto.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Crear borrador"
+    },
+    {
+      "tablero": "V4A-Borrador",
+      "tweaks": {
+        "estado": "Reintento"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A19 · Reintento",
+      "texto": "Compará «Reintento» con «Destino elegido». Elegí la carpeta desde la ficha y revisá el prefijo. Los catálogos se copian como nuevos. Reintentar recupera el mismo borrador. Cambiar el destino obliga a revisar.",
+      "resultado": "Integrar la elección de carpeta en la ficha. Repetir con la misma clave y tratar el cambio de destino como conflicto.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Crear borrador"
+    },
+    {
+      "tablero": "V4A-Borrador",
+      "tweaks": {
+        "estado": "Destino distinto"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A19 · Destino distinto",
+      "texto": "Compará «Destino distinto» con «Destino elegido». Elegí la carpeta desde la ficha y revisá el prefijo. Los catálogos se copian como nuevos. Reintentar recupera el mismo borrador. Cambiar el destino obliga a revisar.",
+      "resultado": "Integrar la elección de carpeta en la ficha. Repetir con la misma clave y tratar el cambio de destino como conflicto.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Crear borrador"
+    },
+    {
+      "tablero": "V4A-Borrador",
+      "tweaks": {
+        "estado": "Retirada"
+      },
+      "actor": "Organización · Biblioteca de Organización",
+      "titulo": "A19 · Retirada",
+      "texto": "Compará «Retirada» con «Destino elegido». Elegí la carpeta desde la ficha y revisá el prefijo. Los catálogos se copian como nuevos. Reintentar recupera el mismo borrador. Cambiar el destino obliga a revisar.",
+      "resultado": "Integrar la elección de carpeta en la ficha. Repetir con la misma clave y tratar el cambio de destino como conflicto.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Crear borrador"
+    },
+    {
+      "tablero": "V4A-Faltan",
+      "tweaks": {
+        "estado": "Sin revisar"
+      },
+      "actor": "Organización · Temas sin formulario",
+      "titulo": "A20 · Sin revisar",
+      "texto": "Abrí Remitos de proveedores, seleccioná Armar con IA y volvé. Revisá el tema que queda seleccionado.",
+      "resultado": "Separar pendientes de revisados y de propuesta. Preservar el tema al volver desde el Asistente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Formularios que faltan"
+    },
+    {
+      "tablero": "V4A-Faltan",
+      "tweaks": {
+        "estado": "Revisados"
+      },
+      "actor": "Organización · Temas sin formulario",
+      "titulo": "A20 · Revisados",
+      "texto": "Compará «Revisados» con «Sin revisar». Elegí un tema y abrilo en el Asistente. El ejemplo conserva el tema al volver. Una propuesta requiere revisión antes de guardar o publicar.",
+      "resultado": "Separar pendientes de revisados y de propuesta. Preservar el tema al volver desde el Asistente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Formularios que faltan"
+    },
+    {
+      "tablero": "V4A-Faltan",
+      "tweaks": {
+        "estado": "Detalle del tema"
+      },
+      "actor": "Organización · Temas sin formulario",
+      "titulo": "A20 · Detalle del tema",
+      "texto": "Compará «Detalle del tema» con «Sin revisar». Elegí un tema y abrilo en el Asistente. El ejemplo conserva el tema al volver. Una propuesta requiere revisión antes de guardar o publicar.",
+      "resultado": "Separar pendientes de revisados y de propuesta. Preservar el tema al volver desde el Asistente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Formularios que faltan"
+    },
+    {
+      "tablero": "V4A-Faltan",
+      "tweaks": {
+        "estado": "Propuesta"
+      },
+      "actor": "Organización · Temas sin formulario",
+      "titulo": "A20 · Propuesta",
+      "texto": "Compará «Propuesta» con «Sin revisar». Elegí un tema y abrilo en el Asistente. El ejemplo conserva el tema al volver. Una propuesta requiere revisión antes de guardar o publicar.",
+      "resultado": "Separar pendientes de revisados y de propuesta. Preservar el tema al volver desde el Asistente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Formularios que faltan"
+    },
+    {
+      "tablero": "V4A-Faltan",
+      "tweaks": {
+        "estado": "Al volver"
+      },
+      "actor": "Organización · Temas sin formulario",
+      "titulo": "A20 · Al volver",
+      "texto": "Compará «Al volver» con «Sin revisar». Elegí un tema y abrilo en el Asistente. El ejemplo conserva el tema al volver. Una propuesta requiere revisión antes de guardar o publicar.",
+      "resultado": "Separar pendientes de revisados y de propuesta. Preservar el tema al volver desde el Asistente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Formularios que faltan"
+    },
+    {
+      "tablero": "V4A-Faltan",
+      "tweaks": {
+        "estado": "Sin temas"
+      },
+      "actor": "Organización · Temas sin formulario",
+      "titulo": "A20 · Sin temas",
+      "texto": "Compará «Sin temas» con «Sin revisar». Elegí un tema y abrilo en el Asistente. El ejemplo conserva el tema al volver. Una propuesta requiere revisión antes de guardar o publicar.",
+      "resultado": "Separar pendientes de revisados y de propuesta. Preservar el tema al volver desde el Asistente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Formularios que faltan"
+    },
+    {
+      "tablero": "V4A-Faltan",
+      "tweaks": {
+        "estado": "Sin Asistente"
+      },
+      "actor": "Organización · Temas sin formulario",
+      "titulo": "A20 · Sin Asistente",
+      "texto": "Compará «Sin Asistente» con «Sin revisar». Elegí un tema y abrilo en el Asistente. El ejemplo conserva el tema al volver. Una propuesta requiere revisión antes de guardar o publicar.",
+      "resultado": "Separar pendientes de revisados y de propuesta. Preservar el tema al volver desde el Asistente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Formularios que faltan"
+    },
+    {
+      "tablero": "V4A-Datos",
+      "tweaks": {
+        "estado": "Definiciones"
+      },
+      "actor": "Organización · Datos de personas",
+      "titulo": "A21 · Definiciones",
+      "texto": "Compará Datos y Personas. En Pérdida de valores verificá el conteo antes de confirmar y repetí sin lectura de usuarios.",
+      "resultado": "Separar definiciones y valores. Comprobar que el permiso de diseño no concede lectura de personas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Datos de las personas"
+    },
+    {
+      "tablero": "V4A-Datos",
+      "tweaks": {
+        "estado": "Valores"
+      },
+      "actor": "Organización · Datos de personas",
+      "titulo": "A21 · Valores",
+      "texto": "Compará «Valores» con «Definiciones». Separá definición y valores. Ver nombres y valores exige lectura de usuarios. Antes de cambiar la fuente se informa cuántas personas perderán el dato.",
+      "resultado": "Separar definiciones y valores. Comprobar que el permiso de diseño no concede lectura de personas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Datos de las personas"
+    },
+    {
+      "tablero": "V4A-Datos",
+      "tweaks": {
+        "estado": "Sin lectura de personas"
+      },
+      "actor": "Organización · Datos de personas",
+      "titulo": "A21 · Sin lectura de personas",
+      "texto": "Compará «Sin lectura de personas» con «Definiciones». Separá definición y valores. Ver nombres y valores exige lectura de usuarios. Antes de cambiar la fuente se informa cuántas personas perderán el dato.",
+      "resultado": "Separar definiciones y valores. Comprobar que el permiso de diseño no concede lectura de personas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Datos de las personas"
+    },
+    {
+      "tablero": "V4A-Datos",
+      "tweaks": {
+        "estado": "Nueva definición"
+      },
+      "actor": "Organización · Datos de personas",
+      "titulo": "A21 · Nueva definición",
+      "texto": "Compará «Nueva definición» con «Definiciones». Separá definición y valores. Ver nombres y valores exige lectura de usuarios. Antes de cambiar la fuente se informa cuántas personas perderán el dato.",
+      "resultado": "Separar definiciones y valores. Comprobar que el permiso de diseño no concede lectura de personas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Datos de las personas"
+    },
+    {
+      "tablero": "V4A-Datos",
+      "tweaks": {
+        "estado": "En uso"
+      },
+      "actor": "Organización · Datos de personas",
+      "titulo": "A21 · En uso",
+      "texto": "Compará «En uso» con «Definiciones». Separá definición y valores. Ver nombres y valores exige lectura de usuarios. Antes de cambiar la fuente se informa cuántas personas perderán el dato.",
+      "resultado": "Separar definiciones y valores. Comprobar que el permiso de diseño no concede lectura de personas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Datos de las personas"
+    },
+    {
+      "tablero": "V4A-Datos",
+      "tweaks": {
+        "estado": "Pérdida de valores"
+      },
+      "actor": "Organización · Datos de personas",
+      "titulo": "A21 · Pérdida de valores",
+      "texto": "Compará «Pérdida de valores» con «Definiciones». Separá definición y valores. Ver nombres y valores exige lectura de usuarios. Antes de cambiar la fuente se informa cuántas personas perderán el dato.",
+      "resultado": "Separar definiciones y valores. Comprobar que el permiso de diseño no concede lectura de personas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Datos de las personas"
+    },
+    {
+      "tablero": "V4A-Datos",
+      "tweaks": {
+        "estado": "Límite alcanzado"
+      },
+      "actor": "Organización · Datos de personas",
+      "titulo": "A21 · Límite alcanzado",
+      "texto": "Compará «Límite alcanzado» con «Definiciones». Separá definición y valores. Ver nombres y valores exige lectura de usuarios. Antes de cambiar la fuente se informa cuántas personas perderán el dato.",
+      "resultado": "Separar definiciones y valores. Comprobar que el permiso de diseño no concede lectura de personas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Datos de las personas"
+    },
+    {
+      "tablero": "V4A-Usuario",
+      "tweaks": {
+        "estado": "Datos del miembro"
+      },
+      "actor": "Organización · Usuario y datos",
+      "titulo": "A22 · Datos del miembro",
+      "texto": "Alterná Acceso y Datos. Revisá la opción retirada y los estados de revocación, sin exponer el valor anterior.",
+      "resultado": "Coordinar con V2A. Mostrar solo datos administrables del miembro vigente. Probar revocación al guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Tomás Acosta"
+    },
+    {
+      "tablero": "V4A-Usuario",
+      "tweaks": {
+        "estado": "Acceso"
+      },
+      "actor": "Organización · Usuario y datos",
+      "titulo": "A22 · Acceso",
+      "texto": "Compará «Acceso» con «Datos del miembro». Entrá desde Usuarios a Datos. Se edita la membresía vigente de Grupo Delta. Al perder acceso se retiran los valores y se cancela la escritura.",
+      "resultado": "Coordinar con V2A. Mostrar solo datos administrables del miembro vigente. Probar revocación al guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Tomás Acosta"
+    },
+    {
+      "tablero": "V4A-Usuario",
+      "tweaks": {
+        "estado": "Sin asignar"
+      },
+      "actor": "Organización · Usuario y datos",
+      "titulo": "A22 · Sin asignar",
+      "texto": "Compará «Sin asignar» con «Datos del miembro». Entrá desde Usuarios a Datos. Se edita la membresía vigente de Grupo Delta. Al perder acceso se retiran los valores y se cancela la escritura.",
+      "resultado": "Coordinar con V2A. Mostrar solo datos administrables del miembro vigente. Probar revocación al guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Tomás Acosta"
+    },
+    {
+      "tablero": "V4A-Usuario",
+      "tweaks": {
+        "estado": "Opción retirada"
+      },
+      "actor": "Organización · Usuario y datos",
+      "titulo": "A22 · Opción retirada",
+      "texto": "Compará «Opción retirada» con «Datos del miembro». Entrá desde Usuarios a Datos. Se edita la membresía vigente de Grupo Delta. Al perder acceso se retiran los valores y se cancela la escritura.",
+      "resultado": "Coordinar con V2A. Mostrar solo datos administrables del miembro vigente. Probar revocación al guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Tomás Acosta"
+    },
+    {
+      "tablero": "V4A-Usuario",
+      "tweaks": {
+        "estado": "Permiso revocado"
+      },
+      "actor": "Organización · Usuario y datos",
+      "titulo": "A22 · Permiso revocado",
+      "texto": "Compará «Permiso revocado» con «Datos del miembro». Entrá desde Usuarios a Datos. Se edita la membresía vigente de Grupo Delta. Al perder acceso se retiran los valores y se cancela la escritura.",
+      "resultado": "Coordinar con V2A. Mostrar solo datos administrables del miembro vigente. Probar revocación al guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Tomás Acosta"
+    },
+    {
+      "tablero": "V4A-Usuario",
+      "tweaks": {
+        "estado": "Membresía finalizada"
+      },
+      "actor": "Organización · Usuario y datos",
+      "titulo": "A22 · Membresía finalizada",
+      "texto": "Compará «Membresía finalizada» con «Datos del miembro». Entrá desde Usuarios a Datos. Se edita la membresía vigente de Grupo Delta. Al perder acceso se retiran los valores y se cancela la escritura.",
+      "resultado": "Coordinar con V2A. Mostrar solo datos administrables del miembro vigente. Probar revocación al guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Tomás Acosta"
+    },
+    {
+      "tablero": "V4A-Usuario",
+      "tweaks": {
+        "estado": "Cambios guardados"
+      },
+      "actor": "Organización · Usuario y datos",
+      "titulo": "A22 · Cambios guardados",
+      "texto": "Compará «Cambios guardados» con «Datos del miembro». Entrá desde Usuarios a Datos. Se edita la membresía vigente de Grupo Delta. Al perder acceso se retiran los valores y se cancela la escritura.",
+      "resultado": "Coordinar con V2A. Mostrar solo datos administrables del miembro vigente. Probar revocación al guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Tomás Acosta"
+    },
+    {
+      "tablero": "V4A-Configuracion",
+      "tweaks": {
+        "estado": "Límites efectivos"
+      },
+      "actor": "Organización · Configuración de Organización",
+      "titulo": "A23 · Límites efectivos",
+      "texto": "Compará Archivos y Documentos. En Fuera de rango intentá guardar. En Máximo reducido cotejá el límite efectivo.",
+      "resultado": "Mostrar origen de límites, valor efectivo y errores. Comparar con máximos de Plataforma sin exponer su administración.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Configuración de Formularios"
+    },
+    {
+      "tablero": "V4A-Configuracion",
+      "tweaks": {
+        "estado": "Archivos"
+      },
+      "actor": "Organización · Configuración de Organización",
+      "titulo": "A23 · Archivos",
+      "texto": "Compará «Archivos» con «Límites efectivos». Compará lo configurado con el máximo y el resultado efectivo. Incluye archivos, procesamiento y conservación documental. Los límites globales se consultan desde Organización.",
+      "resultado": "Mostrar origen de límites, valor efectivo y errores. Comparar con máximos de Plataforma sin exponer su administración.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Configuración de Formularios"
+    },
+    {
+      "tablero": "V4A-Configuracion",
+      "tweaks": {
+        "estado": "Documentos"
+      },
+      "actor": "Organización · Configuración de Organización",
+      "titulo": "A23 · Documentos",
+      "texto": "Compará «Documentos» con «Límites efectivos». Compará lo configurado con el máximo y el resultado efectivo. Incluye archivos, procesamiento y conservación documental. Los límites globales se consultan desde Organización.",
+      "resultado": "Mostrar origen de límites, valor efectivo y errores. Comparar con máximos de Plataforma sin exponer su administración.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Configuración de Formularios"
+    },
+    {
+      "tablero": "V4A-Configuracion",
+      "tweaks": {
+        "estado": "Solo lectura"
+      },
+      "actor": "Organización · Configuración de Organización",
+      "titulo": "A23 · Solo lectura",
+      "texto": "Compará «Solo lectura» con «Límites efectivos». Compará lo configurado con el máximo y el resultado efectivo. Incluye archivos, procesamiento y conservación documental. Los límites globales se consultan desde Organización.",
+      "resultado": "Mostrar origen de límites, valor efectivo y errores. Comparar con máximos de Plataforma sin exponer su administración.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Configuración de Formularios"
+    },
+    {
+      "tablero": "V4A-Configuracion",
+      "tweaks": {
+        "estado": "Fuera de rango"
+      },
+      "actor": "Organización · Configuración de Organización",
+      "titulo": "A23 · Fuera de rango",
+      "texto": "Compará «Fuera de rango» con «Límites efectivos». Compará lo configurado con el máximo y el resultado efectivo. Incluye archivos, procesamiento y conservación documental. Los límites globales se consultan desde Organización.",
+      "resultado": "Mostrar origen de límites, valor efectivo y errores. Comparar con máximos de Plataforma sin exponer su administración.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Configuración de Formularios"
+    },
+    {
+      "tablero": "V4A-Configuracion",
+      "tweaks": {
+        "estado": "Máximo reducido"
+      },
+      "actor": "Organización · Configuración de Organización",
+      "titulo": "A23 · Máximo reducido",
+      "texto": "Compará «Máximo reducido» con «Límites efectivos». Compará lo configurado con el máximo y el resultado efectivo. Incluye archivos, procesamiento y conservación documental. Los límites globales se consultan desde Organización.",
+      "resultado": "Mostrar origen de límites, valor efectivo y errores. Comparar con máximos de Plataforma sin exponer su administración.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Configuración de Formularios"
+    },
+    {
+      "tablero": "V4A-Configuracion",
+      "tweaks": {
+        "estado": "Otra revisión"
+      },
+      "actor": "Organización · Configuración de Organización",
+      "titulo": "A23 · Otra revisión",
+      "texto": "Compará «Otra revisión» con «Límites efectivos». Compará lo configurado con el máximo y el resultado efectivo. Incluye archivos, procesamiento y conservación documental. Los límites globales se consultan desde Organización.",
+      "resultado": "Mostrar origen de límites, valor efectivo y errores. Comparar con máximos de Plataforma sin exponer su administración.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Configuración de Formularios"
+    },
+    {
+      "tablero": "V4A-Configuracion",
+      "tweaks": {
+        "estado": "Cambios guardados"
+      },
+      "actor": "Organización · Configuración de Organización",
+      "titulo": "A23 · Cambios guardados",
+      "texto": "Compará «Cambios guardados» con «Límites efectivos». Compará lo configurado con el máximo y el resultado efectivo. Incluye archivos, procesamiento y conservación documental. Los límites globales se consultan desde Organización.",
+      "resultado": "Mostrar origen de límites, valor efectivo y errores. Comparar con máximos de Plataforma sin exponer su administración.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Configuración de Formularios"
+    }
+  ]
+}
