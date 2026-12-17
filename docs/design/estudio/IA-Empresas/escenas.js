@@ -121,7 +121,7 @@ function abrirLecturas(){
         (company===companyOptions[1]?note('Base compartida. Elegí para cada tabla si contiene datos comunes o separados por empresa. Cada lectura requiere autorización.','alert'):'')+
         (own?grid([['Destino','deposito.example.com'],['Credencial','Configurada · Ejemplo']]):''))),
         main('Tunel','Continuar')];
-      case 'Tunel':return [box(name(),'ShieldCheck',grid([['Alcance',company],['Modo',own?'Túnel propio':'Túnel de la plataforma'],['Servidor','SQL Server · depósito'],['Lector de prueba','DAB junto a la base de la empresa']]))+
+      case 'Tunel':return [box(name(),'ShieldCheck',grid([['Alcance',company],['Modo',own?'Túnel propio':'Túnel de la plataforma'],['Servidor','SQL Server · depósito'],['Alternativa local','DAB junto a la base · En evaluación']]))+
         box('Preparación','Layers',
         step('CircleCheck','Origen seleccionado',dbName(),'Listo')+
         step('KeyRound',own?'Credencial de acceso':'Instalador de ejemplo',own?'Servicio de la organización':'Servidor de la empresa','Preparado')+
@@ -844,6 +844,181 @@ function muestraMCP(inicio, caso, ui) {
   }
   return {pantalla,accion,editar,filtrar,get aviso(){return aviso},get titulo(){return titulos[pagina]},get atras(){return numero()&&!es('Sin permiso')&&!es('Acceso revocado')?'mcAtras':''}};
 }
+// Muestra del Estudio. Una conexión de ejemplo, uso directo y publicaciones independientes.
+function conectoresDatos(inicio, caso, ui) {
+  const {btn,main,link,pill,box,note,pad,grid,pick,input,step,esc,render,plataforma:plat}=ui;
+  const titulos={Conectores:'Conectores',EnlaceBD:'Conectar base',PermisosBD:'Quién puede consultar',Publicaciones:'MCP personalizados',Personalizar:'Personalizar MCP'};
+  const motores=['SQL Server','PostgreSQL','MySQL'];
+  const perfiles=plat?['Ana · Operaciones','Luis · Control']:['Ventas','Administración'];
+  const contexto=plat?'Plataforma':'Grupo Delta';
+  const origen=plat?'Registro central':'Sistema de gestión';
+  const columnas=plat?['Código','Zona','Responsable']:['Código','Zona','Vendedor'];
+  const tabs=['Destinatarios','Herramientas','Campos y filas','Prueba'];
+  let pagina=inicio,estado=caso,aviso='',motor=Math.max(0,motores.indexOf(caso)),propio=caso==='Túnel propio';
+  let asignados=['Sin destinatarios','Varias empresas'].includes(caso)?[]:[1],sede=caso==='Varias empresas'?-1:0;
+  let activo=['Conectores','Publicaciones','Personalizar'].includes(inicio)||caso==='Acceso habilitado';
+  let sinDatos=caso==='Sin conexiones',soloConfig=caso==='Solo configuración',sinPublicar=caso==='Sin permiso para publicar';
+  let pruebaDirecta=false,whatsapp=false,limitado=false;
+  const estricta=caso==='Privacidad estricta';
+  const alcance=()=>plat?'Plataforma':sede<0?'Elegí una empresa':sede?'Delta Sur':'Delta Norte';
+  const ficha=()=>origen+' · '+alcance();
+  const formato=(r,id)=>({id,rol:r,nombre:(plat?['Operaciones','Control']:['Comercial','Administración'])[r],extra:!!r,contar:true,listar:true,zona:!r,pausa:false,revision:1});
+  let publicaciones=caso==='Sin publicaciones'?[]:[formato(0,1),formato(1,2)];
+  if(caso==='Publicación en pausa')publicaciones[0].pausa=true;
+  let borrador={...formato(0,3),nombre:'Consultas de zona',revision:0};
+  let tab=Math.max(0,tabs.indexOf(caso)),actor=0,ensayado=false;
+  if(['Vista previa','Sin permiso de lectura','Permiso revocado','Privacidad estricta'].includes(caso))tab=3;
+  if(caso==='Sin permiso de lectura')actor=2;
+  const ayuda=()=>plat?'Permiso individual de consulta':'Permiso de consulta en '+alcance();
+  const espacio=(h)=>'<div class="ia-two">'+h+'</div>';
+  const elegir=(id,nombres,elegido)=>'<div class="ia-row">'+nombres.map((n,i)=>btn(id+i,n,i===elegido?'btn primary':'btn','aria-pressed="'+(i===elegido)+'"')).join('')+'</div>';
+  const listaCampos=x=>columnas.slice(0,x?3:2).join(' · ');
+  const url=p=>'https://portal.example.org/'+(plat?'platform/':'')+'mcp/s/demo-'+p.id;
+  const perfil=p=>perfiles[p.rol]+' · '+(p.zona?'Zona 3':'Todas las zonas permitidas');
+  const selector=()=>plat?'Permisos individuales':'Roles de '+alcance();
+  const botonesRol=()=>perfiles.map((r,i)=>pick('bdDirecto'+i,'Users',r,ayuda(),asignados.includes(i))).join('');
+  const destino=()=>plat?'Operador':'Rol';
+  const volver=()=>({Conectores:'cxCentro',EnlaceBD:'bdLista',PermisosBD:'bdLista',Publicaciones:'bdFicha',Personalizar:'bdCancelar'})[pagina];
+  function pantalla(){
+    let h='',a='',sub=ficha();
+    if(pagina==='Conectores'){
+      sub=contexto;
+      h=box('Bases de datos','Layers',pad('<div class="ia-connectors">'+motores.map((n,i)=>pick('bdMotor'+i,'Boxes',n,i?'Lecturas · En evaluación':'Conexión por túnel')).join('')+'</div>'))+
+        box('Servidores MCP','ArrowRight',pad(espacio(pick('bdRemoto','Layers','MCP remoto','Dirección HTTPS')+pick('bdLocal','Fingerprint','MCP local','Equipo vinculado'))))+
+        box('Conexiones guardadas','History',pad(sinDatos?'Todavía no conectaste una base.':pick('bdAbrir','ShieldCheck',origen,'SQL Server · '+alcance()+' · Acceso verificado')));
+      a=btn('cxCentro','Volver al centro');
+    }
+    if(pagina==='EnlaceBD'){
+      sub=motores[motor]+' · '+contexto;
+      h=box('Datos de conexión','Boxes',pad(espacio(input('bdBase','Base de datos','Registros')+input('bdCuenta','Cuenta de lectura','lector_portal'))+
+        grid([['Servidor','datos.interno'],['Credencial','Ejemplo protegido'],[plat?'Titular':'Empresa',alcance()]])))+
+        box('Túnel seguro','ShieldCheck',pad(elegir('bdTunel',['De Plataforma','Propio'],+propio)+
+        (propio?'Usá el túnel que ya administra tu equipo.':'El cliente instala el túnel una sola vez. El conector se administra desde Plataforma.')))+
+        (motor?note('Esta tecnología está en evaluación. Hay que verificar las operaciones disponibles antes de habilitarla.'):
+        estado==='Sin señal'?note('No se pudo verificar el túnel. Revisá el servicio y volvé a probar.','alert'):
+        estado==='Cuenta amplia'?note('La cuenta tiene permisos de escritura. Elegí una cuenta de solo lectura antes de continuar.','alert'):
+        note('La prueba verifica identidad y permisos sin mostrar registros. Datos de ejemplo.'));
+      a=btn('bdLista','Cancelar')+(motor?main('bdSQL','Ver SQL Server'):main('bdProbar',estado==='Sin señal'?'Reintentar':estado==='Cuenta amplia'?'Cambiar cuenta':'Probar conexión'));
+    }
+    if(pagina==='PermisosBD'){
+      h=box(origen,'ShieldCheck',grid([['Conector','SQL Server · Solo lectura'],['Origen','1 vista · '+listaCampos(true)],['Acceso directo',pill(activo?'Habilitado':'Sin habilitar',activo?'good':'')]]))+
+        (sede<0?box('Empresa de esta consulta','Building2',pad(elegir('bdSede',['Delta Norte','Delta Sur'],sede))):'')+
+        (estado==='Cambio de esquema'?note('Cambió la vista. La lectura quedó suspendida hasta que revises el acceso.','alert'):
+        sede<0?'':box(selector(),'Users',pad(botonesRol()+note(soloConfig?'Podés configurar el acceso. Tu cuenta no puede consultar registros.':'Solo las personas elegidas con permiso vigente pueden consultar. El acceso directo no publica un MCP.'))))+
+        (sede<0||estado==='Cambio de esquema'?'':box('Uso en el asistente','Bot',pad(
+          step('MessageSquare','Inicio','Cuenta autorizada','Incluido','good')+
+          pick('bdWA','MessageSquare','WhatsApp interno','Solo cuentas vinculadas y autorizadas',whatsapp)+
+          link('bdLimitar',limitado?'Mostrar los tres campos permitidos':'Restringir campos · Opcional')+
+          (limitado?note('Solo se ofrecen Código y Zona. El tercer campo se excluye de consultas y filtros.'):'')+
+          link('bdPublicaciones',activo?'MCP personalizados · Opcional':'Crear MCP sin habilitar acceso directo')+
+          (pruebaDirecta?grid([['Pregunta','¿Cuántos registros hay en zona 3?'],['Respuesta',plat?'11 registros':sede?'4 registros':'12 registros'],['Acceso',asignados.map(i=>perfiles[i]).join(', ')],['Origen',ficha()]]):''))));
+      a=estado==='Cambio de esquema'?main('bdRevisar','Revisar conexión'):activo?
+        btn('bdPublicaciones','Ver MCP')+(soloConfig?'':main('bdPreguntar','Probar consulta')):
+        btn('bdLista','Cancelar')+main('bdActivar','Habilitar acceso');
+    }
+    if(pagina==='Publicaciones'){
+      h=box('Conexión compartida','Layers',grid([['Fuente',ficha()],['Acceso directo',activo?'Habilitado':'Sin habilitar'],['Campos disponibles',listaCampos(!limitado)]]))+
+        box('Publicaciones','Boxes',pad(publicaciones.map((p,i)=>'<div class="ia-stack">'+pick('bdEditar'+i,'Layers',esc(p.nombre),perfil(p)+' · v'+p.revision+' · '+(p.pausa?'En pausa':'Publicada'))+
+          (p.pausa?'':input('bdURL'+i,'Dirección de ejemplo',url(p)))+
+          (sinPublicar?'':link('bdPausa'+i,p.pausa?'Revisar antes de reactivar':'Pausar '+esc(p.nombre)))+'</div>').join('')||'Esta conexión todavía no tiene publicaciones.'))+
+        (sinPublicar?note('Podés revisar el catálogo. Para publicar o pausar necesitás permiso de publicación.'):note('Cada dirección exige autenticación. Pausar un MCP conserva el acceso de los otros.')+link('cxConstructor','Ver ejemplo de diseño avanzado'));
+      a=btn('bdFicha','Volver')+(sinPublicar?'':main('bdNuevo','Crear MCP'));
+    }
+    if(pagina==='Personalizar'){
+      const p=borrador;
+      const puede=actor===p.rol&&estado!=='Permiso revocado';
+      const mayor=activo&&asignados.includes(p.rol)&&(p.zona||!p.extra&&!limitado||!p.listar||!p.contar);
+      h='<nav class="ia-tab" aria-label="Configurar publicación">'+tabs.map((t,i)=>btn('bdTab'+i,t,'',tab===i?'aria-current="step"':'')).join('')+'</nav>';
+      if(tab===0)h+=box('Datos del MCP','Layers',pad(input('bdNombre','Nombre',p.nombre,'maxlength="42" autocomplete="off"')+grid([['Fuente',ficha()],['Destino','Clientes MCP autenticados']])) )+
+        box(selector(),'Users',pad(perfiles.map((r,i)=>pick('bdRol'+i,'Users',r,ayuda(),p.rol===i)).join('')+
+        note('Se respetan los permisos de cada persona. Quien configura la conexión no recibe acceso por hacerlo.')));
+      if(tab===1)h+=box('Herramientas de lectura','Boxes',pad(
+        pick('bdListar','Files','Listar registros','Buscar y paginar dentro del alcance autorizado.',p.listar)+
+        pick('bdContar','ChartColumn','Contar registros','Aplicar las mismas condiciones al total.',p.contar)))+
+        note('Las preguntas pueden variar. No hace falta guardar cada consulta.');
+      if(tab===2)h+=box('Campos visibles','ShieldCheck',pad(
+        step('Check','Código y Zona','De la vista autorizada','Incluidos','good')+
+        (limitado?note('La conexión excluye '+columnas[2]+'.'):pick('bdExtra','Plus',columnas[2],'También permite filtrar por este dato.',p.extra))))+
+        box('Filas permitidas','Layers',pad(elegir('bdFiltro',['Alcance completo','Solo zona 3'],+p.zona)+
+        note('Siempre dentro de '+alcance()+'. La pregunta no puede quitar esta condición.')));
+      if(tab===3)h+=box('Revisión de '+esc(p.nombre||'borrador'),'ShieldCheck',grid([[destino(),perfiles[p.rol]],['Herramientas',[p.listar?'Listar':'',p.contar?'Contar':''].filter(Boolean).join(' · ')||'Ninguna'],['Campos',listaCampos(p.extra&&!limitado)],['Filas',perfil(p)],['Revisión','v'+(p.revision+1)+' · '+alcance()]]))+
+        (mayor?note('Este destinatario tiene acceso directo más amplio. Publicar este MCP conserva ese permiso.','alert'):'')+
+        box('Simular permisos','Users',pad(elegir('bdActor',[...perfiles,'Solo configuración'],actor)+
+        (estricta?note('Privacidad estricta. Esta lectura solo está disponible en el portal.','alert'):
+        !puede?note(estado==='Permiso revocado'?'Se retiró el permiso. Se bloqueó la consulta y se descartó el resultado.':'Esta cuenta no puede descubrir ni consultar esta publicación.','alert'):
+        ensayado?step('CircleCheck','Prueba correcta','El perfil elegido accede. Una cuenta sin permiso queda bloqueada.','Verificada','good'):
+        note('Probá el acceso permitido y el denegado con información ficticia.'))));
+      a=btn('bdCancelar','Cancelar')+(tab<3?main('bdSeguir','Continuar'):estricta||!puede?'':ensayado?main('bdPublicar','Publicar MCP'):main('bdEnsayar','Probar acceso'));
+    }
+    return [h,a,sub];
+  }
+  const ir=(t,s='')=>{pagina=t;estado=s;aviso='';render('move')};
+  function accion(k){
+    aviso='';
+    const i=Number(k.match(/\d+$/)?.[0]||0);
+    if(k==='bdLista')return ir('Conectores');
+    if(k==='bdAbrir'||k==='bdFicha'){
+      if(k==='bdAbrir'){motor=0;pruebaDirecta=false}
+      return ir('PermisosBD');
+    }
+    if(k.startsWith('bdMotor')||k==='bdSQL'||k==='bdRevisar'){
+      motor=i;propio=false;return ir('EnlaceBD');
+    }
+    if(k.startsWith('bdTunel'))propio=!!i;
+    if(k==='bdProbar'){
+      if(estado==='Cuenta amplia')return ir('EnlaceBD');
+      activo=pruebaDirecta=limitado=whatsapp=sinDatos=false;sede=0;asignados=[];publicaciones=[];
+      return ir('PermisosBD');
+    }
+    if(k==='bdPublicaciones'||k==='bdCancelar')return ir('Publicaciones');
+    if(k.startsWith('bdDirecto')||k.startsWith('bdSede')||k==='bdWA'||k==='bdLimitar'){
+      activo=pruebaDirecta=false;
+      if(k.startsWith('bdSede'))sede=i;
+      if(k.startsWith('bdDirecto'))asignados.includes(i)?asignados.splice(asignados.indexOf(i),1):asignados.push(i);
+      if(k==='bdWA')whatsapp=!whatsapp;
+      if(k==='bdLimitar'){limitado=!limitado;if(limitado)publicaciones.forEach(p=>{if(p.extra)p.pausa=true})}
+    }
+    if(k==='bdActivar'){
+      if(sede<0)aviso='Elegí la empresa antes de habilitar la lectura.';
+      else if(!asignados.length)aviso='Elegí al menos un destinatario.';
+      else activo=true;
+    }
+    if(k==='bdPreguntar'&&!soloConfig&&activo)pruebaDirecta=true;
+    if(k==='bdNuevo'||k.startsWith('bdEditar')||k.startsWith('bdPausa')){
+      if(sinPublicar)aviso='No tenés permiso para editar esta publicación.';
+      else if(k.startsWith('bdPausa')&&!publicaciones[i].pausa){publicaciones[i].pausa=true;return render('move')}
+      else{
+        borrador=k==='bdNuevo'?{...formato(0,publicaciones.length+1),nombre:'Consultas de zona',revision:0}:{...publicaciones[i]};
+        if(limitado)borrador.extra=false;
+        ensayado=false;tab=0;actor=borrador.rol;
+        return ir('Personalizar');
+      }
+    }
+    if(k.startsWith('bdTab')){tab=i;return render('move')}
+    if(k.startsWith('bdRol')||k.startsWith('bdFiltro')||['bdListar','bdContar','bdExtra'].includes(k)){
+      ensayado=false;
+      if(k.startsWith('bdRol'))actor=borrador.rol=i;
+      if(k.startsWith('bdFiltro'))borrador.zona=!!i;
+      if(k==='bdListar')borrador.listar=!borrador.listar;
+      if(k==='bdContar')borrador.contar=!borrador.contar;
+      if(k==='bdExtra')borrador.extra=!borrador.extra;
+    }
+    if(k.startsWith('bdActor')){actor=i;ensayado=false}
+    if(['bdSeguir','bdEnsayar','bdPublicar'].includes(k)){
+      if(!borrador.nombre.trim()||publicaciones.some(p=>p.id!==borrador.id&&p.nombre.toLowerCase()===borrador.nombre.trim().toLowerCase())){tab=0;aviso='Escribí un nombre único para el MCP.'}
+      else if(tab>0&&!borrador.contar&&!borrador.listar){tab=1;aviso='Elegí al menos una herramienta.'}
+      else if(k==='bdSeguir'){tab++;return render('move')}
+      else if(!estricta&&!sinPublicar&&actor===borrador.rol&&estado!=='Permiso revocado'){
+        if(k==='bdEnsayar')ensayado=true;
+        else if(ensayado){publicaciones[borrador.id-1]={...borrador,nombre:borrador.nombre.trim(),pausa:false,revision:borrador.revision+1};return ir('Publicaciones')}
+      }
+    }
+    render(k==='bdPreguntar'||k==='bdActivar'?'move':k);
+    if(k==='bdPreguntar')ui.root.querySelector('.ia-content').scrollTop=ui.root.querySelector('.ia-content').scrollHeight;
+  }
+  return {pantalla,accion,editar(k,v){if(k==='bdNombre'){borrador.nombre=v;ensayado=false}},filtrar(){},get aviso(){return aviso},get titulo(){return titulos[pagina]},get atras(){return volver()}};
+}
+
 // Propuesta de navegación. Todos los datos y efectos son de muestra, sin red ni credenciales.
 function centroIntegraciones(inicio, caso, ui) {
   const {root,btn,main,link,pill,box,note,pad,grid,pick,input,select,step,esc,render,plataforma}=ui;
@@ -885,7 +1060,8 @@ function centroIntegraciones(inicio, caso, ui) {
   function abrirConstructor(pantalla,estado){
     constructor=muestraMCP(pantalla,estado,ui);
   }
-  if(!paginas.includes(origen))abrirConstructor(origen+'MCP',caso);
+  if(['Conectores','EnlaceBD','PermisosBD','Publicaciones','Personalizar'].includes(origen))constructor=conectoresDatos(origen,caso,ui);
+  else if(!paginas.includes(origen))abrirConstructor(origen+'MCP',caso);
   function pantalla(){
     if(constructor)return constructor.pantalla();
     let contenido='',acciones='',sub=ambito+(plataforma?' · Acceso propio':' · Organización');
@@ -969,12 +1145,13 @@ function centroIntegraciones(inicio, caso, ui) {
       case 'Centro':
         if(es('Sin permiso'))return [note('Tu cuenta no tiene permiso para administrar integraciones.','alert'),'',sub];
         contenido=box('MCP e integraciones','Layers',pad(
+          pick('bdCatalogo','Layers','Conectores','Usá una base de datos o vinculá un servidor MCP.')+
           pick('cxSistema','ShieldCheck','MCP del sistema','Usá las funciones permitidas desde un cliente externo.')+
           pick('cxExternos','ArrowRight','Conexiones externas','Traé herramientas de otros servicios a tus asistentes.')+
-          pick('cxConstructor','Boxes','Mis servidores MCP','Creá y publicá herramientas desde una base de datos.')))+
+          pick('bdGestion','Boxes','MCP personalizados','Publicá distintas herramientas sobre la misma conexión.')))+
           note(plataforma?'Estás configurando las herramientas del equipo de Plataforma. La asistencia a una organización se realiza desde su ficha.':'Administrás los accesos de Grupo Delta. Podés limitar una conexión a una empresa.');
         contenido+=box('Asistente e IA','Bot',pad(link('nxIA','Configurar OpenRouter')+link('nxChat','Probar una conversación')));
-        acciones=main('cxNuevo','Conectar otro MCP');break;
+        acciones=btn('cxNuevo','Otro MCP')+main('bdCatalogo','Conectar');break;
       case 'Sistema':
         contenido=box('Acceso desde otros clientes','Layers',pad(input('cxDireccion','Dirección de ejemplo',urlSistema)+
           (plataforma?note('El operador usa su propia cuenta. Solo se ofrecen funciones de Plataforma.'):botones(['Mi cuenta','Integración'],+tecnica,'cxTipo'))+
@@ -1057,7 +1234,9 @@ function centroIntegraciones(inicio, caso, ui) {
   function alternar(a,i){a.includes(i)?a.splice(a.indexOf(i),1):a.push(i)}
   function accion(k){
     if(k==='cxCentro'){constructor=null;return ir('Centro')}
-    if(constructor)return constructor.accion(k);
+    if(k==='bdCatalogo'||k==='bdGestion'){constructor=conectoresDatos(k==='bdGestion'?'Publicaciones':'Conectores','',ui);return render('move')}
+    if(k==='bdRemoto'||k==='bdLocal'){constructor=null;limpiar();local=k==='bdLocal';confio=false;nivel=metodo=registro=cabecera=propietario=0;nombre=local?'Registros locales':'Servicio de consulta';url='https://servicio.example.org/mcp';return ir(local?'Puente':'Destino')}
+    if(constructor&&k!=='cxConstructor')return constructor.accion(k);
     aviso='';
     const i=Number(k.slice(-1));
     if(k==='nxClienteAbrir')return ir('Cliente');

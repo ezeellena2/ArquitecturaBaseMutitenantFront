@@ -1,0 +1,296 @@
+{
+  "id": "ia-datosplat-telefono",
+  "titulo": "IA · Conectores y permisos · Plataforma · Celular",
+  "orden": 823,
+  "resumen": "Propuesta · Plataforma. Sesión exclusiva de ejemplo.",
+  "pasos": [
+    {
+      "tablero": "M-IA-PlatConectoresMCP",
+      "tweaks": {
+        "estado": "Conectores"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Conectores",
+      "texto": "Elegí una tecnología o abrí una conexión guardada. Un servidor MCP existente también puede ser local o remoto.",
+      "resultado": "Elegí una tecnología o abrí una conexión guardada. Un servidor MCP existente también puede ser local o remoto.",
+      "avanzar": "Siguiente · Conectar base",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-PlatEnlaceBDMCP",
+      "tweaks": {
+        "estado": "Conectar base"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Conectar base",
+      "texto": "Revisá la cuenta de lectura y el túnel. No ingreses secretos. Las opciones de otros motores son propuestas.",
+      "resultado": "Revisá la cuenta de lectura y el túnel. No ingreses secretos. Las opciones de otros motores son propuestas.",
+      "avanzar": "Siguiente · Quién puede consultar",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-PlatPermisosBDMCP",
+      "tweaks": {
+        "estado": "Quién puede consultar"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Quién puede consultar",
+      "texto": "Elegí operadores con permiso de consulta. Administrar no concede lectura.",
+      "resultado": "Elegí operadores con permiso de consulta. Administrar no concede lectura.",
+      "avanzar": "Siguiente · MCP personalizados",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-PlatPublicacionesMCP",
+      "tweaks": {
+        "estado": "MCP personalizados"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "MCP personalizados",
+      "texto": "Reutilizá la conexión para publicar alcances diferentes. Pausá una publicación y comprobá que la otra sigue activa.",
+      "resultado": "Reutilizá la conexión para publicar alcances diferentes. Pausá una publicación y comprobá que la otra sigue activa.",
+      "avanzar": "Siguiente · Personalizar MCP",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-PlatPersonalizarMCP",
+      "tweaks": {
+        "estado": "Personalizar MCP"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Personalizar MCP",
+      "texto": "Elegí operador y herramientas. Verificá campos permitidos y denegados.",
+      "resultado": "Elegí operador y herramientas. Verificá campos permitidos y denegados.",
+      "avanzar": "A continuación, casos independientes.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-PlatConectoresMCP",
+      "tweaks": {
+        "estado": "Sin conexiones"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Conectores · Sin conexiones",
+      "texto": "Caso independiente · Sin conexiones. Elegí una tecnología o abrí una conexión guardada. Un servidor MCP existente también puede ser local o remoto.",
+      "resultado": "Sin conexiones",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-PlatEnlaceBDMCP",
+      "tweaks": {
+        "estado": "PostgreSQL"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Conectar base · PostgreSQL",
+      "texto": "Caso independiente · PostgreSQL. Revisá la cuenta de lectura y el túnel. No ingreses secretos. Las opciones de otros motores son propuestas.",
+      "resultado": "PostgreSQL",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-PlatEnlaceBDMCP",
+      "tweaks": {
+        "estado": "MySQL"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Conectar base · MySQL",
+      "texto": "Caso independiente · MySQL. Revisá la cuenta de lectura y el túnel. No ingreses secretos. Las opciones de otros motores son propuestas.",
+      "resultado": "MySQL",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-PlatEnlaceBDMCP",
+      "tweaks": {
+        "estado": "Túnel propio"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Conectar base · Túnel propio",
+      "texto": "Caso independiente · Túnel propio. Revisá la cuenta de lectura y el túnel. No ingreses secretos. Las opciones de otros motores son propuestas.",
+      "resultado": "Túnel propio",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-PlatEnlaceBDMCP",
+      "tweaks": {
+        "estado": "Sin señal"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Conectar base · Sin señal",
+      "texto": "Caso independiente · Sin señal. Revisá la cuenta de lectura y el túnel. No ingreses secretos. Las opciones de otros motores son propuestas.",
+      "resultado": "Sin señal",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-PlatEnlaceBDMCP",
+      "tweaks": {
+        "estado": "Cuenta amplia"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Conectar base · Cuenta amplia",
+      "texto": "Caso independiente · Cuenta amplia. Revisá la cuenta de lectura y el túnel. No ingreses secretos. Las opciones de otros motores son propuestas.",
+      "resultado": "Cuenta amplia",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-PlatPermisosBDMCP",
+      "tweaks": {
+        "estado": "Solo configuración"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Quién puede consultar · Solo configuración",
+      "texto": "Caso independiente · Solo configuración. Elegí operadores con permiso de consulta. Administrar no concede lectura.",
+      "resultado": "Solo configuración",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-PlatPermisosBDMCP",
+      "tweaks": {
+        "estado": "Acceso habilitado"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Quién puede consultar · Acceso habilitado",
+      "texto": "Caso independiente · Acceso habilitado. Elegí operadores con permiso de consulta. Administrar no concede lectura.",
+      "resultado": "Acceso habilitado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-PlatPermisosBDMCP",
+      "tweaks": {
+        "estado": "Sin destinatarios"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Quién puede consultar · Sin destinatarios",
+      "texto": "Caso independiente · Sin destinatarios. Elegí operadores con permiso de consulta. Administrar no concede lectura.",
+      "resultado": "Sin destinatarios",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-PlatPermisosBDMCP",
+      "tweaks": {
+        "estado": "Cambio de esquema"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Quién puede consultar · Cambio de esquema",
+      "texto": "Caso independiente · Cambio de esquema. Elegí operadores con permiso de consulta. Administrar no concede lectura.",
+      "resultado": "Cambio de esquema",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-PlatPublicacionesMCP",
+      "tweaks": {
+        "estado": "Sin publicaciones"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "MCP personalizados · Sin publicaciones",
+      "texto": "Caso independiente · Sin publicaciones. Reutilizá la conexión para publicar alcances diferentes. Pausá una publicación y comprobá que la otra sigue activa.",
+      "resultado": "Sin publicaciones",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-PlatPublicacionesMCP",
+      "tweaks": {
+        "estado": "Publicación en pausa"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "MCP personalizados · Publicación en pausa",
+      "texto": "Caso independiente · Publicación en pausa. Reutilizá la conexión para publicar alcances diferentes. Pausá una publicación y comprobá que la otra sigue activa.",
+      "resultado": "Publicación en pausa",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-PlatPublicacionesMCP",
+      "tweaks": {
+        "estado": "Sin permiso para publicar"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "MCP personalizados · Sin permiso para publicar",
+      "texto": "Caso independiente · Sin permiso para publicar. Reutilizá la conexión para publicar alcances diferentes. Pausá una publicación y comprobá que la otra sigue activa.",
+      "resultado": "Sin permiso para publicar",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-PlatPersonalizarMCP",
+      "tweaks": {
+        "estado": "Herramientas"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Personalizar MCP · Herramientas",
+      "texto": "Caso independiente · Herramientas. Elegí operador y herramientas. Verificá campos permitidos y denegados.",
+      "resultado": "Herramientas",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-PlatPersonalizarMCP",
+      "tweaks": {
+        "estado": "Campos y filas"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Personalizar MCP · Campos y filas",
+      "texto": "Caso independiente · Campos y filas. Elegí operador y herramientas. Verificá campos permitidos y denegados.",
+      "resultado": "Campos y filas",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-PlatPersonalizarMCP",
+      "tweaks": {
+        "estado": "Vista previa"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Personalizar MCP · Vista previa",
+      "texto": "Caso independiente · Vista previa. Elegí operador y herramientas. Verificá campos permitidos y denegados.",
+      "resultado": "Vista previa",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-PlatPersonalizarMCP",
+      "tweaks": {
+        "estado": "Sin permiso de lectura"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Personalizar MCP · Sin permiso de lectura",
+      "texto": "Caso independiente · Sin permiso de lectura. Elegí operador y herramientas. Verificá campos permitidos y denegados.",
+      "resultado": "Sin permiso de lectura",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-PlatPersonalizarMCP",
+      "tweaks": {
+        "estado": "Privacidad estricta"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Personalizar MCP · Privacidad estricta",
+      "texto": "Caso independiente · Privacidad estricta. Elegí operador y herramientas. Verificá campos permitidos y denegados.",
+      "resultado": "Privacidad estricta",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-PlatPersonalizarMCP",
+      "tweaks": {
+        "estado": "Permiso revocado"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Personalizar MCP · Permiso revocado",
+      "texto": "Caso independiente · Permiso revocado. Elegí operador y herramientas. Verificá campos permitidos y denegados.",
+      "resultado": "Permiso revocado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    }
+  ]
+}

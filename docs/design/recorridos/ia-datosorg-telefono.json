@@ -1,0 +1,308 @@
+{
+  "id": "ia-datosorg-telefono",
+  "titulo": "IA · Conectores y permisos · Organización · Celular",
+  "orden": 821,
+  "resumen": "Propuesta · Grupo Delta. Datos ficticios y operaciones simuladas.",
+  "pasos": [
+    {
+      "tablero": "M-IA-OrgConectoresMCP",
+      "tweaks": {
+        "estado": "Conectores"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Conectores",
+      "texto": "Elegí una tecnología o abrí una conexión guardada. Un servidor MCP existente también puede ser local o remoto.",
+      "resultado": "Elegí una tecnología o abrí una conexión guardada. Un servidor MCP existente también puede ser local o remoto.",
+      "avanzar": "Siguiente · Conectar base",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgEnlaceBDMCP",
+      "tweaks": {
+        "estado": "Conectar base"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Conectar base",
+      "texto": "Revisá la cuenta de lectura y el túnel. No ingreses secretos. Las opciones de otros motores son propuestas.",
+      "resultado": "Revisá la cuenta de lectura y el túnel. No ingreses secretos. Las opciones de otros motores son propuestas.",
+      "avanzar": "Siguiente · Quién puede consultar",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgPermisosBDMCP",
+      "tweaks": {
+        "estado": "Quién puede consultar"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Quién puede consultar",
+      "texto": "Asigná el uso directo por rol y empresa sin publicar una URL. Configurar no concede lectura.",
+      "resultado": "Asigná el uso directo por rol y empresa sin publicar una URL. Configurar no concede lectura.",
+      "avanzar": "Siguiente · MCP personalizados",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgPublicacionesMCP",
+      "tweaks": {
+        "estado": "MCP personalizados"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "MCP personalizados",
+      "texto": "Reutilizá la conexión para publicar alcances diferentes. Pausá una publicación y comprobá que la otra sigue activa.",
+      "resultado": "Reutilizá la conexión para publicar alcances diferentes. Pausá una publicación y comprobá que la otra sigue activa.",
+      "avanzar": "Siguiente · Personalizar MCP",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgPersonalizarMCP",
+      "tweaks": {
+        "estado": "Personalizar MCP"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Personalizar MCP",
+      "texto": "Elegí el rol, las herramientas y los campos. Cambiá de perfil y contrastá el permiso efectivo antes de publicar.",
+      "resultado": "Elegí el rol, las herramientas y los campos. Cambiá de perfil y contrastá el permiso efectivo antes de publicar.",
+      "avanzar": "A continuación, casos independientes.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgConectoresMCP",
+      "tweaks": {
+        "estado": "Sin conexiones"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Conectores · Sin conexiones",
+      "texto": "Caso independiente · Sin conexiones. Elegí una tecnología o abrí una conexión guardada. Un servidor MCP existente también puede ser local o remoto.",
+      "resultado": "Sin conexiones",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgEnlaceBDMCP",
+      "tweaks": {
+        "estado": "PostgreSQL"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Conectar base · PostgreSQL",
+      "texto": "Caso independiente · PostgreSQL. Revisá la cuenta de lectura y el túnel. No ingreses secretos. Las opciones de otros motores son propuestas.",
+      "resultado": "PostgreSQL",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgEnlaceBDMCP",
+      "tweaks": {
+        "estado": "MySQL"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Conectar base · MySQL",
+      "texto": "Caso independiente · MySQL. Revisá la cuenta de lectura y el túnel. No ingreses secretos. Las opciones de otros motores son propuestas.",
+      "resultado": "MySQL",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgEnlaceBDMCP",
+      "tweaks": {
+        "estado": "Túnel propio"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Conectar base · Túnel propio",
+      "texto": "Caso independiente · Túnel propio. Revisá la cuenta de lectura y el túnel. No ingreses secretos. Las opciones de otros motores son propuestas.",
+      "resultado": "Túnel propio",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgEnlaceBDMCP",
+      "tweaks": {
+        "estado": "Sin señal"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Conectar base · Sin señal",
+      "texto": "Caso independiente · Sin señal. Revisá la cuenta de lectura y el túnel. No ingreses secretos. Las opciones de otros motores son propuestas.",
+      "resultado": "Sin señal",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgEnlaceBDMCP",
+      "tweaks": {
+        "estado": "Cuenta amplia"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Conectar base · Cuenta amplia",
+      "texto": "Caso independiente · Cuenta amplia. Revisá la cuenta de lectura y el túnel. No ingreses secretos. Las opciones de otros motores son propuestas.",
+      "resultado": "Cuenta amplia",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgPermisosBDMCP",
+      "tweaks": {
+        "estado": "Solo configuración"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Quién puede consultar · Solo configuración",
+      "texto": "Caso independiente · Solo configuración. Asigná el uso directo por rol y empresa sin publicar una URL. Configurar no concede lectura.",
+      "resultado": "Solo configuración",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgPermisosBDMCP",
+      "tweaks": {
+        "estado": "Acceso habilitado"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Quién puede consultar · Acceso habilitado",
+      "texto": "Caso independiente · Acceso habilitado. Asigná el uso directo por rol y empresa sin publicar una URL. Configurar no concede lectura.",
+      "resultado": "Acceso habilitado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgPermisosBDMCP",
+      "tweaks": {
+        "estado": "Sin destinatarios"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Quién puede consultar · Sin destinatarios",
+      "texto": "Caso independiente · Sin destinatarios. Asigná el uso directo por rol y empresa sin publicar una URL. Configurar no concede lectura.",
+      "resultado": "Sin destinatarios",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgPermisosBDMCP",
+      "tweaks": {
+        "estado": "Cambio de esquema"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Quién puede consultar · Cambio de esquema",
+      "texto": "Caso independiente · Cambio de esquema. Asigná el uso directo por rol y empresa sin publicar una URL. Configurar no concede lectura.",
+      "resultado": "Cambio de esquema",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgPermisosBDMCP",
+      "tweaks": {
+        "estado": "Varias empresas"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Quién puede consultar · Varias empresas",
+      "texto": "Caso independiente · Varias empresas. Asigná el uso directo por rol y empresa sin publicar una URL. Configurar no concede lectura.",
+      "resultado": "Varias empresas",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgPublicacionesMCP",
+      "tweaks": {
+        "estado": "Sin publicaciones"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "MCP personalizados · Sin publicaciones",
+      "texto": "Caso independiente · Sin publicaciones. Reutilizá la conexión para publicar alcances diferentes. Pausá una publicación y comprobá que la otra sigue activa.",
+      "resultado": "Sin publicaciones",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgPublicacionesMCP",
+      "tweaks": {
+        "estado": "Publicación en pausa"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "MCP personalizados · Publicación en pausa",
+      "texto": "Caso independiente · Publicación en pausa. Reutilizá la conexión para publicar alcances diferentes. Pausá una publicación y comprobá que la otra sigue activa.",
+      "resultado": "Publicación en pausa",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgPublicacionesMCP",
+      "tweaks": {
+        "estado": "Sin permiso para publicar"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "MCP personalizados · Sin permiso para publicar",
+      "texto": "Caso independiente · Sin permiso para publicar. Reutilizá la conexión para publicar alcances diferentes. Pausá una publicación y comprobá que la otra sigue activa.",
+      "resultado": "Sin permiso para publicar",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgPersonalizarMCP",
+      "tweaks": {
+        "estado": "Herramientas"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Personalizar MCP · Herramientas",
+      "texto": "Caso independiente · Herramientas. Elegí el rol, las herramientas y los campos. Cambiá de perfil y contrastá el permiso efectivo antes de publicar.",
+      "resultado": "Herramientas",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgPersonalizarMCP",
+      "tweaks": {
+        "estado": "Campos y filas"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Personalizar MCP · Campos y filas",
+      "texto": "Caso independiente · Campos y filas. Elegí el rol, las herramientas y los campos. Cambiá de perfil y contrastá el permiso efectivo antes de publicar.",
+      "resultado": "Campos y filas",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgPersonalizarMCP",
+      "tweaks": {
+        "estado": "Vista previa"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Personalizar MCP · Vista previa",
+      "texto": "Caso independiente · Vista previa. Elegí el rol, las herramientas y los campos. Cambiá de perfil y contrastá el permiso efectivo antes de publicar.",
+      "resultado": "Vista previa",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgPersonalizarMCP",
+      "tweaks": {
+        "estado": "Sin permiso de lectura"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Personalizar MCP · Sin permiso de lectura",
+      "texto": "Caso independiente · Sin permiso de lectura. Elegí el rol, las herramientas y los campos. Cambiá de perfil y contrastá el permiso efectivo antes de publicar.",
+      "resultado": "Sin permiso de lectura",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgPersonalizarMCP",
+      "tweaks": {
+        "estado": "Privacidad estricta"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Personalizar MCP · Privacidad estricta",
+      "texto": "Caso independiente · Privacidad estricta. Elegí el rol, las herramientas y los campos. Cambiá de perfil y contrastá el permiso efectivo antes de publicar.",
+      "resultado": "Privacidad estricta",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgPersonalizarMCP",
+      "tweaks": {
+        "estado": "Permiso revocado"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Personalizar MCP · Permiso revocado",
+      "texto": "Caso independiente · Permiso revocado. Elegí el rol, las herramientas y los campos. Cambiá de perfil y contrastá el permiso efectivo antes de publicar.",
+      "resultado": "Permiso revocado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    }
+  ]
+}

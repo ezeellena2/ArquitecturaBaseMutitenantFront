@@ -164,3 +164,4 @@ main{display:flex;flex:1;flex-direction:column;min-width:0}.deskHead{--edge:var(
  .ia-chat .bar h3{font-size:13px}
  .ia-actions .btn{font-size:13px}
 }
+.ia-connectors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}

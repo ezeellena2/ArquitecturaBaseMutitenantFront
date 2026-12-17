@@ -41,6 +41,14 @@
     {
       "id": "flujoplat",
       "name": "Conectar y conversar · Plataforma"
+    },
+    {
+      "id": "datosorg",
+      "name": "Conectores y permisos · Organización"
+    },
+    {
+      "id": "datosplat",
+      "name": "Conectores y permisos · Plataforma"
     }
   ],
   "boards": {
@@ -1699,6 +1707,186 @@
       "is_interactive": true,
       "x": 1500,
       "y": 6480
+    },
+    "IA-OrgConectoresMCP.dc.html": {
+      "page": "datosorg",
+      "w": 1440,
+      "h": 900,
+      "title": "01 · Conectores · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "M-IA-OrgConectoresMCP.dc.html": {
+      "page": "datosorg",
+      "w": 390,
+      "h": 844,
+      "title": "01 · Conectores · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 0
+    },
+    "IA-OrgEnlaceBDMCP.dc.html": {
+      "page": "datosorg",
+      "w": 1440,
+      "h": 900,
+      "title": "02 · Conectar base · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 1080
+    },
+    "M-IA-OrgEnlaceBDMCP.dc.html": {
+      "page": "datosorg",
+      "w": 390,
+      "h": 844,
+      "title": "02 · Conectar base · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 1080
+    },
+    "IA-OrgPermisosBDMCP.dc.html": {
+      "page": "datosorg",
+      "w": 1440,
+      "h": 900,
+      "title": "03 · Quién puede consultar · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 2160
+    },
+    "M-IA-OrgPermisosBDMCP.dc.html": {
+      "page": "datosorg",
+      "w": 390,
+      "h": 844,
+      "title": "03 · Quién puede consultar · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 2160
+    },
+    "IA-OrgPublicacionesMCP.dc.html": {
+      "page": "datosorg",
+      "w": 1440,
+      "h": 900,
+      "title": "04 · MCP personalizados · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 3240
+    },
+    "M-IA-OrgPublicacionesMCP.dc.html": {
+      "page": "datosorg",
+      "w": 390,
+      "h": 844,
+      "title": "04 · MCP personalizados · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 3240
+    },
+    "IA-OrgPersonalizarMCP.dc.html": {
+      "page": "datosorg",
+      "w": 1440,
+      "h": 900,
+      "title": "05 · Personalizar MCP · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 4320
+    },
+    "M-IA-OrgPersonalizarMCP.dc.html": {
+      "page": "datosorg",
+      "w": 390,
+      "h": 844,
+      "title": "05 · Personalizar MCP · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 4320
+    },
+    "IA-PlatConectoresMCP.dc.html": {
+      "page": "datosplat",
+      "w": 1440,
+      "h": 900,
+      "title": "01 · Conectores · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "M-IA-PlatConectoresMCP.dc.html": {
+      "page": "datosplat",
+      "w": 390,
+      "h": 844,
+      "title": "01 · Conectores · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 0
+    },
+    "IA-PlatEnlaceBDMCP.dc.html": {
+      "page": "datosplat",
+      "w": 1440,
+      "h": 900,
+      "title": "02 · Conectar base · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 1080
+    },
+    "M-IA-PlatEnlaceBDMCP.dc.html": {
+      "page": "datosplat",
+      "w": 390,
+      "h": 844,
+      "title": "02 · Conectar base · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 1080
+    },
+    "IA-PlatPermisosBDMCP.dc.html": {
+      "page": "datosplat",
+      "w": 1440,
+      "h": 900,
+      "title": "03 · Quién puede consultar · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 2160
+    },
+    "M-IA-PlatPermisosBDMCP.dc.html": {
+      "page": "datosplat",
+      "w": 390,
+      "h": 844,
+      "title": "03 · Quién puede consultar · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 2160
+    },
+    "IA-PlatPublicacionesMCP.dc.html": {
+      "page": "datosplat",
+      "w": 1440,
+      "h": 900,
+      "title": "04 · MCP personalizados · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 3240
+    },
+    "M-IA-PlatPublicacionesMCP.dc.html": {
+      "page": "datosplat",
+      "w": 390,
+      "h": 844,
+      "title": "04 · MCP personalizados · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 3240
+    },
+    "IA-PlatPersonalizarMCP.dc.html": {
+      "page": "datosplat",
+      "w": 1440,
+      "h": 900,
+      "title": "05 · Personalizar MCP · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 4320
+    },
+    "M-IA-PlatPersonalizarMCP.dc.html": {
+      "page": "datosplat",
+      "w": 390,
+      "h": 844,
+      "title": "05 · Personalizar MCP · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 4320
     }
   },
   "order": [
@@ -1885,7 +2073,27 @@
     "IA-PlatConversarMCP.dc.html",
     "M-IA-PlatConversarMCP.dc.html",
     "IA-PlatDetalleUsoMCP.dc.html",
-    "M-IA-PlatDetalleUsoMCP.dc.html"
+    "M-IA-PlatDetalleUsoMCP.dc.html",
+    "IA-OrgConectoresMCP.dc.html",
+    "M-IA-OrgConectoresMCP.dc.html",
+    "IA-OrgEnlaceBDMCP.dc.html",
+    "M-IA-OrgEnlaceBDMCP.dc.html",
+    "IA-OrgPermisosBDMCP.dc.html",
+    "M-IA-OrgPermisosBDMCP.dc.html",
+    "IA-OrgPublicacionesMCP.dc.html",
+    "M-IA-OrgPublicacionesMCP.dc.html",
+    "IA-OrgPersonalizarMCP.dc.html",
+    "M-IA-OrgPersonalizarMCP.dc.html",
+    "IA-PlatConectoresMCP.dc.html",
+    "M-IA-PlatConectoresMCP.dc.html",
+    "IA-PlatEnlaceBDMCP.dc.html",
+    "M-IA-PlatEnlaceBDMCP.dc.html",
+    "IA-PlatPermisosBDMCP.dc.html",
+    "M-IA-PlatPermisosBDMCP.dc.html",
+    "IA-PlatPublicacionesMCP.dc.html",
+    "M-IA-PlatPublicacionesMCP.dc.html",
+    "IA-PlatPersonalizarMCP.dc.html",
+    "M-IA-PlatPersonalizarMCP.dc.html"
   ],
   "notes": {
     "IA-OrgCentroMCP": {
@@ -2623,6 +2831,86 @@
       "w": 1890,
       "h": 112,
       "text": "Propuesta · Martín Sosa · Operador de Plataforma · Cómo se respondió · Base V2G-Respuesta y su par móvil. Revisá canal, cuenta, herramienta y origen. Las acciones internas conservan la confirmación de la persona. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-OrgConectoresMCP": {
+      "page": "datosorg",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Conectores · Base MCP-Cliente y su par móvil. Elegí una tecnología o abrí una conexión guardada. Un servidor MCP existente también puede ser local o remoto. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-OrgEnlaceBDMCP": {
+      "page": "datosorg",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Conectar base · Base T22R-Conexion y su par móvil. Revisá la cuenta de lectura y el túnel. No ingreses secretos. Las opciones de otros motores son propuestas. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-OrgPermisosBDMCP": {
+      "page": "datosorg",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Quién puede consultar · Base MCP-Cliente-Probar y su par móvil. Asigná el uso directo por rol y empresa sin publicar una URL. Configurar no concede lectura. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-OrgPublicacionesMCP": {
+      "page": "datosorg",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · MCP personalizados · Base MCP-Integraciones-Org y su par móvil. Reutilizá la conexión para publicar alcances diferentes. Pausá una publicación y comprobá que la otra sigue activa. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-OrgPersonalizarMCP": {
+      "page": "datosorg",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Personalizar MCP · Base MCP-Integracion-Alta y su par móvil. Elegí el rol, las herramientas y los campos. Cambiá de perfil y contrastá el permiso efectivo antes de publicar. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatConectoresMCP": {
+      "page": "datosplat",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Conectores · Base MCP-Cliente y su par móvil. Elegí una tecnología o abrí una conexión guardada. Un servidor MCP existente también puede ser local o remoto. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatEnlaceBDMCP": {
+      "page": "datosplat",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Conectar base · Base T22R-Conexion y su par móvil. Revisá la cuenta de lectura y el túnel. No ingreses secretos. Las opciones de otros motores son propuestas. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatPermisosBDMCP": {
+      "page": "datosplat",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Quién puede consultar · Base MCP-Cliente-Probar y su par móvil. Elegí operadores con permiso de consulta. Administrar no concede lectura. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatPublicacionesMCP": {
+      "page": "datosplat",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · MCP personalizados · Base MCP-Integraciones-Org y su par móvil. Reutilizá la conexión para publicar alcances diferentes. Pausá una publicación y comprobá que la otra sigue activa. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatPersonalizarMCP": {
+      "page": "datosplat",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Personalizar MCP · Base MCP-Integracion-Alta y su par móvil. Elegí operador y herramientas. Verificá campos permitidos y denegados. V1E y marco V2G. Ver alcance en IA-Empresas."
     }
   }
 }
