@@ -1,0 +1,512 @@
+{
+  "id": "v3f-origen-escritorio-en",
+  "titulo": "V3F · Support · Comparison · Desktop",
+  "orden": 816,
+  "resumen": "36 examples from the original S1–S7 tours.",
+  "pasos": [
+    {
+      "tablero": "V3F-Pedidos",
+      "tweaks": {
+        "estado": "Míos",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Your search stays in place. Mine only includes requests you created or followed during your current membership.",
+      "titulo": "Support · Mine",
+      "texto": "Search for “balance”, open a request, then return.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte",
+      "accion": "Search for “balance”, open a request, then return."
+    },
+    {
+      "tablero": "V3F-Pedidos",
+      "tweaks": {
+        "estado": "Reingreso",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "A new membership starts with an empty list. Reactivation preserves the existing period.",
+      "titulo": "Support · Rejoining",
+      "texto": "Compare a new membership with reactivation after a temporary suspension.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte",
+      "accion": "Compare a new membership with reactivation after a temporary suspension."
+    },
+    {
+      "tablero": "V3F-Nuevo",
+      "tweaks": {
+        "estado": "Compartido",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "The audience changes before you send. A request may be accepted before it has a number.",
+      "titulo": "New request · Shared",
+      "texto": "Select Private and review what the provider receives.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte/nuevo",
+      "accion": "Select Private and review what the provider receives."
+    },
+    {
+      "tablero": "V3F-Nuevo",
+      "tweaks": {
+        "estado": "Privado",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Only the current requester and people with full read access can view them within the organization.",
+      "titulo": "New request · Private",
+      "texto": "Check who can open the conversation and attachments.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte/nuevo",
+      "accion": "Check who can open the conversation and attachments."
+    },
+    {
+      "tablero": "V3F-Inicio",
+      "tweaks": {
+        "estado": "Propuesta",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "The standard editor opens. Only you can send the request.",
+      "titulo": "Home · Draft",
+      "texto": "Open the assistant’s draft and review the title and privacy setting.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "Home · Assistant",
+      "accion": "Open the assistant’s draft and review the title and privacy setting."
+    },
+    {
+      "tablero": "V3F-Inicio",
+      "tweaks": {
+        "estado": "Propuesta vencida",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "An old proposal can’t submit a request.",
+      "titulo": "Home · Expired proposal",
+      "texto": "Try to open an expired proposal.",
+      "avanzar": "End of this walkthrough.",
+      "ruta": "Home · Assistant",
+      "accion": "Try to open an expired proposal."
+    },
+    {
+      "tablero": "V3F-Detalle",
+      "tweaks": {
+        "estado": "Conversación",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Replies identify the sender when available. Only displayed updates count as read.",
+      "titulo": "Request · Conversation",
+      "texto": "Read the conversation, reply, then return to your list.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte/{id}",
+      "accion": "Read the conversation, reply, then return to your list."
+    },
+    {
+      "tablero": "V3F-Detalle",
+      "tweaks": {
+        "estado": "Acceso sin verificar",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Pending messages are kept. Deletion stays unavailable until access is verified.",
+      "titulo": "Request · Unverified access",
+      "texto": "Compare a loss of access with confirmed deletion.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte/{id}",
+      "accion": "Compare a loss of access with confirmed deletion."
+    },
+    {
+      "tablero": "V3F-Avisos",
+      "tweaks": {
+        "estado": "Episodio agrupado",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "A reply and a resolution share one notification. A later update gets its own entry.",
+      "titulo": "Notifications · Grouped updates",
+      "texto": "Open the update in the inbox, then return.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/avisos",
+      "accion": "Open the update in the inbox, then return."
+    },
+    {
+      "tablero": "V3F-Avisos",
+      "tweaks": {
+        "estado": "Otra organización",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "The previous access stays active. No request content appears before authorization.",
+      "titulo": "Notifications · Different organization",
+      "texto": "Cancel the switch to Grupo Delta.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/avisos",
+      "accion": "Cancel the switch to Grupo Delta."
+    },
+    {
+      "tablero": "V3F-Preferencias",
+      "tweaks": {
+        "estado": "Canal activo",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "The inbox remains available. Messages come from the platform number.",
+      "titulo": "Notification preferences · Active channel",
+      "texto": "Choose which support updates to receive on WhatsApp.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/avisos/preferencias",
+      "accion": "Choose which support updates to receive on WhatsApp."
+    },
+    {
+      "tablero": "V3F-Preferencias",
+      "tweaks": {
+        "estado": "Reingreso",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Your previous settings are not restored.",
+      "titulo": "Notification preferences · Rejoining",
+      "texto": "Check the preferences for a new membership.",
+      "avanzar": "End of this walkthrough.",
+      "ruta": "/avisos/preferencias",
+      "accion": "Check the preferences for a new membership."
+    },
+    {
+      "tablero": "V3F-Grabacion",
+      "tweaks": {
+        "estado": "Grabando",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "The request editor opens with a preview of the recording.",
+      "titulo": "Screen recording · Recording",
+      "texto": "Stop the recording from the forms page.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "Forms · Recording",
+      "accion": "Stop the recording from the forms page."
+    },
+    {
+      "tablero": "V3F-Grabacion",
+      "tweaks": {
+        "estado": "Cambio de organización",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Canceling keeps your draft. Switching discards the video and draft.",
+      "titulo": "Screen recording · Switching organizations",
+      "texto": "Review the warning and cancel the switch.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "Forms · Recording",
+      "accion": "Review the warning and cancel the switch."
+    },
+    {
+      "tablero": "V3F-Video",
+      "tweaks": {
+        "estado": "Vista previa",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "You can keep or remove the single video.",
+      "titulo": "Request video · Preview",
+      "texto": "Preview the video and check the removal control.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte/nuevo · Files",
+      "accion": "Preview the video and check the removal control."
+    },
+    {
+      "tablero": "V3F-Video",
+      "tweaks": {
+        "estado": "Permiso vencido",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Valid progress is retained. Losing access closes the preview.",
+      "titulo": "Request video · Expired permission",
+      "texto": "Renew permission for an interrupted upload.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte/nuevo · Files",
+      "accion": "Renew permission for an interrupted upload."
+    },
+    {
+      "tablero": "V3F-Limites",
+      "tweaks": {
+        "estado": "Topes",
+        "idioma": "English"
+      },
+      "actor": "Martín Paz · Platform",
+      "resultado": "The settings apply to all organizations.",
+      "titulo": "Support settings · Limits",
+      "texto": "Review the limits for attachments and the confirmation period.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "Platform · Settings",
+      "accion": "Review the limits for attachments and the confirmation period."
+    },
+    {
+      "tablero": "V3F-Limites",
+      "tweaks": {
+        "estado": "Conflicto",
+        "idioma": "English"
+      },
+      "actor": "Martín Paz · Platform",
+      "resultado": "Changes made in another session are visible before saving.",
+      "titulo": "Support settings · Conflict",
+      "texto": "Compare your changes with the latest saved values.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "Platform · Settings",
+      "accion": "Compare your changes with the latest saved values."
+    },
+    {
+      "tablero": "V3F-Borrar",
+      "tweaks": {
+        "estado": "Confirmación",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "The local conversation and files would be removed. The Jira request would remain.",
+      "titulo": "Delete request · Confirmation",
+      "texto": "Review the deletion scope and cancel.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte/{id} · Closure",
+      "accion": "Review the deletion scope and cancel."
+    },
+    {
+      "tablero": "V3F-Borrar",
+      "tweaks": {
+        "estado": "Envío pendiente",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "You can’t delete a request while delivery remains uncertain.",
+      "titulo": "Delete request · Pending delivery",
+      "texto": "Check the pending delivery warning.",
+      "avanzar": "End of this walkthrough.",
+      "ruta": "/soporte/{id} · Closure",
+      "accion": "Check the pending delivery warning."
+    },
+    {
+      "tablero": "V3F-Similares",
+      "tweaks": {
+        "estado": "Coincidencias",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Suggestions only include shared, open requests received from this organization.",
+      "titulo": "Similar requests · Matches",
+      "texto": "Open a similar request, then return to your draft.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte/nuevo · Suggestions",
+      "accion": "Open a similar request, then return to your draft."
+    },
+    {
+      "tablero": "V3F-Similares",
+      "tweaks": {
+        "estado": "Borrador privado",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Private requests are never suggested to other people.",
+      "titulo": "Similar requests · Private draft",
+      "texto": "Compare the suggestions with a private draft.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte/nuevo · Suggestions",
+      "accion": "Compare the suggestions with a private draft."
+    },
+    {
+      "tablero": "V3F-Adhesion",
+      "tweaks": {
+        "estado": "Compañero",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "You can follow and reply. Only the requester can confirm the fix.",
+      "titulo": "Follow a request · Coworker",
+      "texto": "Choose “This happens to me too” and add an optional comment.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte/{id} · Coworker",
+      "accion": "Choose “This happens to me too” and add an optional comment."
+    },
+    {
+      "tablero": "V3F-Adhesion",
+      "tweaks": {
+        "estado": "Cierre concurrente",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "You can return to the draft without following a closed request.",
+      "titulo": "Follow a request · Request closed",
+      "texto": "Review what happens when the request closes while you are reading it.",
+      "avanzar": "End of this walkthrough.",
+      "ruta": "/soporte/{id} · Coworker",
+      "accion": "Review what happens when the request closes while you are reading it."
+    },
+    {
+      "tablero": "V3F-Clasificacion",
+      "tweaks": {
+        "estado": "Con IA",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "The editor identifies the app’s AI when it sorts requests.",
+      "titulo": "Request classification · With AI",
+      "texto": "Review the information sent to the provider.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte/nuevo · Sorting",
+      "accion": "Review the information sent to the provider."
+    },
+    {
+      "tablero": "V3F-Clasificacion",
+      "tweaks": {
+        "estado": "Sin IA",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "No internal priority, component or reason is shown.",
+      "titulo": "Request classification · Without AI",
+      "texto": "Compare the editor without AI.",
+      "avanzar": "End of this walkthrough.",
+      "ruta": "/soporte/nuevo · Sorting",
+      "accion": "Compare the editor without AI."
+    },
+    {
+      "tablero": "V3F-Falla",
+      "tweaks": {
+        "estado": "Aviso con código",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "The editor includes the error code. Canceling returns to the original screen.",
+      "titulo": "Report a problem · Error code",
+      "texto": "Select “Report the problem”, then cancel.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "Forms · Error",
+      "accion": "Select “Report the problem”, then cancel."
+    },
+    {
+      "tablero": "V3F-Falla",
+      "tweaks": {
+        "estado": "Borrador existente",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Your previous draft is preserved.",
+      "titulo": "Report a problem · Existing draft",
+      "texto": "Check what happens when a draft already exists.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "Forms · Error",
+      "accion": "Check what happens when a draft already exists."
+    },
+    {
+      "tablero": "V3F-Sistema",
+      "tweaks": {
+        "estado": "Resumen seguro",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Only the reference, date, status and safe summary are available.",
+      "titulo": "System requests · Safe summary",
+      "texto": "Inspect the automatic report in Everyone’s.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte · Everyone’s",
+      "accion": "Inspect the automatic report in Everyone’s."
+    },
+    {
+      "tablero": "V3F-Sistema",
+      "tweaks": {
+        "estado": "Historial privado",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Current permissions allow inspection. Previous authorship does not restore actions.",
+      "titulo": "System requests · Private history",
+      "texto": "Review a private request from an earlier membership with full read access.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte · Everyone’s",
+      "accion": "Review a private request from an earlier membership with full read access."
+    },
+    {
+      "tablero": "V3F-Resolucion",
+      "tweaks": {
+        "estado": "Pregunta",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "The requester can reopen the request within the confirmation period.",
+      "titulo": "Confirm resolution · Confirmation",
+      "texto": "Select “Still happening” and describe the problem.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "/soporte/{id} · Resolution",
+      "accion": "Select “Still happening” and describe the problem."
+    },
+    {
+      "tablero": "V3F-Resolucion",
+      "tweaks": {
+        "estado": "Nueva resolución",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Each new resolution allows another confirmation.",
+      "titulo": "Confirm resolution · New resolution",
+      "texto": "Compare the new resolution with an expired confirmation period.",
+      "avanzar": "End of this walkthrough.",
+      "ruta": "/soporte/{id} · Resolution",
+      "accion": "Compare the new resolution with an expired confirmation period."
+    },
+    {
+      "tablero": "V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Elegir organización",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "The confirmation shows the organization and audience. A number may arrive later.",
+      "titulo": "Support via WhatsApp · Choose organization",
+      "texto": "Choose an organization and privacy setting, then review the request.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "WhatsApp · Platform number",
+      "accion": "Choose an organization and privacy setting, then review the request."
+    },
+    {
+      "tablero": "V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Propuesta vencida",
+        "idioma": "English"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "resultado": "Old controls cannot create requests. A human operator keeps control of the conversation.",
+      "titulo": "Support via WhatsApp · Expired proposal",
+      "texto": "Inspect an expired proposal.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "WhatsApp · Platform number",
+      "accion": "Inspect an expired proposal."
+    },
+    {
+      "tablero": "V3F-Agente",
+      "tweaks": {
+        "estado": "Caso fijo",
+        "idioma": "English"
+      },
+      "actor": "Martín Paz · Platform",
+      "resultado": "The person must choose Support. A human operator keeps control when present.",
+      "titulo": "Assistant cases · Built-in case",
+      "texto": "Check the built-in support case and preview it.",
+      "avanzar": "Continue to the next scene.",
+      "ruta": "Platform · WhatsApp · Assistant",
+      "accion": "Check the built-in support case and preview it."
+    },
+    {
+      "tablero": "V3F-Agente",
+      "tweaks": {
+        "estado": "Sin Soporte",
+        "idioma": "English"
+      },
+      "actor": "Martín Paz · Platform",
+      "resultado": "Other cases and sign-in stay available.",
+      "titulo": "Assistant cases · Support unavailable",
+      "texto": "Review the assistant with Support turned off.",
+      "avanzar": "End of this walkthrough.",
+      "ruta": "Platform · WhatsApp · Assistant",
+      "accion": "Review the assistant with Support turned off."
+    }
+  ]
+}

@@ -1,0 +1,3635 @@
+{
+  "id": "v3f-telefono",
+  "titulo": "V3F · Soporte S1 a S7 · Celular",
+  "orden": 811,
+  "resumen": "18 vistas y 261 alternativas. En Estados podés cambiar el idioma. Datos ficticios.",
+  "pasos": [
+    {
+      "tablero": "M-V3F-Pedidos",
+      "tweaks": {
+        "estado": "Míos",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "01 · Pedidos de soporte · Míos",
+      "texto": "Buscá «saldo», abrí el pedido y volvé a la lista.",
+      "resultado": "Se conservan la selección y los filtros. «Míos» reúne autoría y seguimiento del período actual.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte"
+    },
+    {
+      "tablero": "M-V3F-Nuevo",
+      "tweaks": {
+        "estado": "Compartido",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "02 · Nuevo pedido · Compartido",
+      "texto": "Alterná Privado y revisá los datos que recibe el proveedor antes de enviar.",
+      "resultado": "El aviso cambia con la audiencia. La aceptación local puede no tener número.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo"
+    },
+    {
+      "tablero": "M-V3F-Inicio",
+      "tweaks": {
+        "estado": "Propuesta",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "03 · Propuesta del Asistente · Propuesta",
+      "texto": "Revisá el borrador del asistente.",
+      "resultado": "N9 · La propuesta no crea un pedido. La confirmación pertenece a la persona.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Inicio · Asistente"
+    },
+    {
+      "tablero": "M-V3F-Detalle",
+      "tweaks": {
+        "estado": "Conversación",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Conversación",
+      "texto": "Leé el hilo y respondé. Cerrá para volver al listado.",
+      "resultado": "El detalle diferencia al autor, los seguidores y Soporte. Solo se acusa lo mostrado.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Episodio agrupado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Episodio agrupado",
+      "texto": "Abrí el episodio desde la campana y volvé a Avisos.",
+      "resultado": "D4 · Respuesta publicada y resolución se agrupan para este destinatario y canal.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Preferencias",
+      "tweaks": {
+        "estado": "Canal activo",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Canal activo",
+      "texto": "Elegí qué recibir por WhatsApp en Grupo Delta.",
+      "resultado": "N11 · El emisor de Soporte es Plataforma. Probá desactivar solo un motivo.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "M-V3F-Grabacion",
+      "tweaks": {
+        "estado": "Cámara o galería",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "07 · Grabación y cámara · Cámara o galería",
+      "texto": "Detené la grabación desde otra pantalla.",
+      "resultado": "La barra visible vuelve al borrador con la vista previa. En teléfono se ofrece cámara o galería.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Formularios · Grabación"
+    },
+    {
+      "tablero": "M-V3F-Video",
+      "tweaks": {
+        "estado": "Vista previa",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "08 · Video del pedido · Vista previa",
+      "texto": "Abrí la vista previa. Probá una carga interrumpida.",
+      "resultado": "Se puede quitar el único video, reanudar la carga o renovar el permiso.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Archivos"
+    },
+    {
+      "tablero": "M-V3F-Limites",
+      "tweaks": {
+        "estado": "Topes",
+        "idioma": "Español"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "titulo": "09 · Límites de Soporte · Topes",
+      "texto": "Ajustá los límites de video y los días de confirmación.",
+      "resultado": "El operador revisa captura, video, cuotas, confirmación y retención.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Plataforma · Configuración"
+    },
+    {
+      "tablero": "M-V3F-Borrar",
+      "tweaks": {
+        "estado": "Confirmación",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "10 · Eliminar pedido · Confirmación",
+      "texto": "Revisá el alcance del borrado y cancelá.",
+      "resultado": "El borrado local de un pedido cerrado incluye archivos y no afecta Jira.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Cierre"
+    },
+    {
+      "tablero": "M-V3F-Similares",
+      "tweaks": {
+        "estado": "Coincidencias",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "11 · Pedidos parecidos · Coincidencias",
+      "texto": "Abrí un pedido parecido y volvé al borrador.",
+      "resultado": "Solo aparecen abiertos humanos compartidos y recibidos de la organización.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Sugerencias"
+    },
+    {
+      "tablero": "M-V3F-Adhesion",
+      "tweaks": {
+        "estado": "Compañero",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "12 · Sumarse a un pedido · Compañero",
+      "texto": "Elegí «A mí también me pasa» y agregá un comentario opcional.",
+      "resultado": "El pedido aparece en Míos y admite respuestas sin poder confirmar por el autor.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Compañero"
+    },
+    {
+      "tablero": "M-V3F-Clasificacion",
+      "tweaks": {
+        "estado": "Con IA",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "13 · Clasificación · Con IA",
+      "texto": "Compará el aviso antes de enviar con y sin clasificación automática.",
+      "resultado": "Se identifica quién ordena el pedido cuando corresponde.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Orden"
+    },
+    {
+      "tablero": "M-V3F-Falla",
+      "tweaks": {
+        "estado": "Aviso con código",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "14 · Reportar un problema · Aviso con código",
+      "texto": "Desde el error, prepará el pedido y cancelá.",
+      "resultado": "El código se conserva para el proveedor y cancelar vuelve al origen.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Formularios · Error"
+    },
+    {
+      "tablero": "M-V3F-Sistema",
+      "tweaks": {
+        "estado": "Resumen seguro",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "15 · Falla del sistema · Resumen seguro",
+      "texto": "Inspeccioná la falla desde De todos.",
+      "resultado": "La lectura total solo permite ver referencia, fecha, estado y resumen de su organización.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte · De todos"
+    },
+    {
+      "tablero": "M-V3F-Resolucion",
+      "tweaks": {
+        "estado": "Pregunta",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "16 · Confirmar la solución · Pregunta",
+      "texto": "Elegí «Sigue pasando» y describí el problema antes de reabrir.",
+      "resultado": "S6 · Solo el autor vigente puede responder dentro del plazo.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Resolución"
+    },
+    {
+      "tablero": "M-V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Elegir organización",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "17 · Soporte por WhatsApp · Elegir organización",
+      "texto": "Entrá a Soporte, elegí organización y privacidad y revisá antes de confirmar.",
+      "resultado": "El acuse puede llegar sin clave. El enlace exige acceso actual.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "M-V3F-Agente",
+      "tweaks": {
+        "estado": "Caso fijo",
+        "idioma": "Español"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "titulo": "18 · Casos del asistente · Caso fijo",
+      "texto": "Inspeccioná el caso fijo y la acción de un caso propio.",
+      "resultado": "La entrada requiere elegir Soporte. La atención humana conserva el turno.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Plataforma · WhatsApp · Asistente"
+    },
+    {
+      "tablero": "M-V3F-Pedidos",
+      "tweaks": {
+        "estado": "De todos",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "01 · Pedidos de soporte · De todos",
+      "texto": "Compará «De todos» con «Míos» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Buscá por título, filtrá por tipo o estado y volvé desde el detalle. Compará Míos con De todos y el reingreso.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte"
+    },
+    {
+      "tablero": "M-V3F-Pedidos",
+      "tweaks": {
+        "estado": "Sin lectura total",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "01 · Pedidos de soporte · Sin lectura total",
+      "texto": "Compará «Sin lectura total» con «Míos» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Buscá por título, filtrá por tipo o estado y volvé desde el detalle. Compará Míos con De todos y el reingreso.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte"
+    },
+    {
+      "tablero": "M-V3F-Pedidos",
+      "tweaks": {
+        "estado": "Vacío inicial",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "01 · Pedidos de soporte · Vacío inicial",
+      "texto": "Compará «Vacío inicial» con «Míos» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Buscá por título, filtrá por tipo o estado y volvé desde el detalle. Compará Míos con De todos y el reingreso.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte"
+    },
+    {
+      "tablero": "M-V3F-Pedidos",
+      "tweaks": {
+        "estado": "Reingreso",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "01 · Pedidos de soporte · Reingreso",
+      "texto": "Compará «Reingreso» con la vista inicial.",
+      "resultado": "D5 · El acceso nuevo no hereda los pedidos ni las preferencias del período anterior.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte"
+    },
+    {
+      "tablero": "M-V3F-Pedidos",
+      "tweaks": {
+        "estado": "Reactivación",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "01 · Pedidos de soporte · Reactivación",
+      "texto": "Compará «Reactivación» con «Míos» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Buscá por título, filtrá por tipo o estado y volvé desde el detalle. Compará Míos con De todos y el reingreso.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte"
+    },
+    {
+      "tablero": "M-V3F-Pedidos",
+      "tweaks": {
+        "estado": "Sin coincidencias",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "01 · Pedidos de soporte · Sin coincidencias",
+      "texto": "Compará «Sin coincidencias» con «Míos» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Buscá por título, filtrá por tipo o estado y volvé desde el detalle. Compará Míos con De todos y el reingreso.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte"
+    },
+    {
+      "tablero": "M-V3F-Pedidos",
+      "tweaks": {
+        "estado": "Texto largo",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "01 · Pedidos de soporte · Texto largo",
+      "texto": "Compará «Texto largo» con «Míos» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Buscá por título, filtrá por tipo o estado y volvé desde el detalle. Compará Míos con De todos y el reingreso.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte"
+    },
+    {
+      "tablero": "M-V3F-Pedidos",
+      "tweaks": {
+        "estado": "Envío incierto",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "01 · Pedidos de soporte · Envío incierto",
+      "texto": "Compará «Envío incierto» con «Míos» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Buscá por título, filtrá por tipo o estado y volvé desde el detalle. Compará Míos con De todos y el reingreso.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte"
+    },
+    {
+      "tablero": "M-V3F-Pedidos",
+      "tweaks": {
+        "estado": "Actualización demorada",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "01 · Pedidos de soporte · Actualización demorada",
+      "texto": "Compará «Actualización demorada» con «Míos» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Buscá por título, filtrá por tipo o estado y volvé desde el detalle. Compará Míos con De todos y el reingreso.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte"
+    },
+    {
+      "tablero": "M-V3F-Pedidos",
+      "tweaks": {
+        "estado": "Cargando",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "01 · Pedidos de soporte · Cargando",
+      "texto": "Compará «Cargando» con «Míos» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Buscá por título, filtrá por tipo o estado y volvé desde el detalle. Compará Míos con De todos y el reingreso.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte"
+    },
+    {
+      "tablero": "M-V3F-Pedidos",
+      "tweaks": {
+        "estado": "Error recuperable",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "01 · Pedidos de soporte · Error recuperable",
+      "texto": "Compará «Error recuperable» con «Míos» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Buscá por título, filtrá por tipo o estado y volvé desde el detalle. Compará Míos con De todos y el reingreso.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte"
+    },
+    {
+      "tablero": "M-V3F-Pedidos",
+      "tweaks": {
+        "estado": "Sin permiso",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "01 · Pedidos de soporte · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Míos» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Buscá por título, filtrá por tipo o estado y volvé desde el detalle. Compará Míos con De todos y el reingreso.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte"
+    },
+    {
+      "tablero": "M-V3F-Pedidos",
+      "tweaks": {
+        "estado": "Organización no disponible",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "01 · Pedidos de soporte · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Míos» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Buscá por título, filtrá por tipo o estado y volvé desde el detalle. Compará Míos con De todos y el reingreso.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte"
+    },
+    {
+      "tablero": "M-V3F-Pedidos",
+      "tweaks": {
+        "estado": "Módulo apagado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "01 · Pedidos de soporte · Módulo apagado",
+      "texto": "Compará «Módulo apagado» con «Míos» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Buscá por título, filtrá por tipo o estado y volvé desde el detalle. Compará Míos con De todos y el reingreso.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte"
+    },
+    {
+      "tablero": "M-V3F-Pedidos",
+      "tweaks": {
+        "estado": "Límite de solicitudes",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "01 · Pedidos de soporte · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Míos» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Buscá por título, filtrá por tipo o estado y volvé desde el detalle. Compará Míos con De todos y el reingreso.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte"
+    },
+    {
+      "tablero": "M-V3F-Pedidos",
+      "tweaks": {
+        "estado": "Sin automatizaciones",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "01 · Pedidos de soporte · Sin automatizaciones",
+      "texto": "Compará «Sin automatizaciones» con «Míos» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "N1 · La bandeja y Soporte siguen funcionando sin el módulo comercial.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte"
+    },
+    {
+      "tablero": "M-V3F-Pedidos",
+      "tweaks": {
+        "estado": "Solo seguimiento",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "01 · Pedidos de soporte · Solo seguimiento",
+      "texto": "Compará «Solo seguimiento» con «Míos» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Buscá por título, filtrá por tipo o estado y volvé desde el detalle. Compará Míos con De todos y el reingreso.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte"
+    },
+    {
+      "tablero": "M-V3F-Nuevo",
+      "tweaks": {
+        "estado": "Privado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "02 · Nuevo pedido · Privado",
+      "texto": "Compará «Privado» con la vista inicial.",
+      "resultado": "D1 · Verificá quién puede ver el contenido y quién participa en los avisos.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo"
+    },
+    {
+      "tablero": "M-V3F-Nuevo",
+      "tweaks": {
+        "estado": "Sin datos de contacto",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "02 · Nuevo pedido · Sin datos de contacto",
+      "texto": "Compará «Sin datos de contacto» con «Compartido» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá Privado, revisá quién puede ver archivos y comprobá el destino antes de confirmar. En móvil hay una revisión previa.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo"
+    },
+    {
+      "tablero": "M-V3F-Nuevo",
+      "tweaks": {
+        "estado": "Captura duplicada",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "02 · Nuevo pedido · Captura duplicada",
+      "texto": "Compará «Captura duplicada» con «Compartido» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá Privado, revisá quién puede ver archivos y comprobá el destino antes de confirmar. En móvil hay una revisión previa.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo"
+    },
+    {
+      "tablero": "M-V3F-Nuevo",
+      "tweaks": {
+        "estado": "Sin almacenamiento",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "02 · Nuevo pedido · Sin almacenamiento",
+      "texto": "Compará «Sin almacenamiento» con «Compartido» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá Privado, revisá quién puede ver archivos y comprobá el destino antes de confirmar. En móvil hay una revisión previa.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo"
+    },
+    {
+      "tablero": "M-V3F-Nuevo",
+      "tweaks": {
+        "estado": "Campo inválido",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "02 · Nuevo pedido · Campo inválido",
+      "texto": "Compará «Campo inválido» con «Compartido» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá Privado, revisá quién puede ver archivos y comprobá el destino antes de confirmar. En móvil hay una revisión previa.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo"
+    },
+    {
+      "tablero": "M-V3F-Nuevo",
+      "tweaks": {
+        "estado": "Enviando",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "02 · Nuevo pedido · Enviando",
+      "texto": "Compará «Enviando» con «Compartido» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá Privado, revisá quién puede ver archivos y comprobá el destino antes de confirmar. En móvil hay una revisión previa.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo"
+    },
+    {
+      "tablero": "M-V3F-Nuevo",
+      "tweaks": {
+        "estado": "Resultado incierto",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "02 · Nuevo pedido · Resultado incierto",
+      "texto": "Compará «Resultado incierto» con «Compartido» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá Privado, revisá quién puede ver archivos y comprobá el destino antes de confirmar. En móvil hay una revisión previa.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo"
+    },
+    {
+      "tablero": "M-V3F-Nuevo",
+      "tweaks": {
+        "estado": "Aceptado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "02 · Nuevo pedido · Aceptado",
+      "texto": "Compará «Aceptado» con «Compartido» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá Privado, revisá quién puede ver archivos y comprobá el destino antes de confirmar. En móvil hay una revisión previa.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo"
+    },
+    {
+      "tablero": "M-V3F-Nuevo",
+      "tweaks": {
+        "estado": "Sin conexión",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "02 · Nuevo pedido · Sin conexión",
+      "texto": "Compará «Sin conexión» con «Compartido» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá Privado, revisá quién puede ver archivos y comprobá el destino antes de confirmar. En móvil hay una revisión previa.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo"
+    },
+    {
+      "tablero": "M-V3F-Nuevo",
+      "tweaks": {
+        "estado": "Cargando",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "02 · Nuevo pedido · Cargando",
+      "texto": "Compará «Cargando» con «Compartido» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá Privado, revisá quién puede ver archivos y comprobá el destino antes de confirmar. En móvil hay una revisión previa.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo"
+    },
+    {
+      "tablero": "M-V3F-Nuevo",
+      "tweaks": {
+        "estado": "Error recuperable",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "02 · Nuevo pedido · Error recuperable",
+      "texto": "Compará «Error recuperable» con «Compartido» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá Privado, revisá quién puede ver archivos y comprobá el destino antes de confirmar. En móvil hay una revisión previa.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo"
+    },
+    {
+      "tablero": "M-V3F-Nuevo",
+      "tweaks": {
+        "estado": "Sin permiso",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "02 · Nuevo pedido · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Compartido» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá Privado, revisá quién puede ver archivos y comprobá el destino antes de confirmar. En móvil hay una revisión previa.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo"
+    },
+    {
+      "tablero": "M-V3F-Nuevo",
+      "tweaks": {
+        "estado": "Organización no disponible",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "02 · Nuevo pedido · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Compartido» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá Privado, revisá quién puede ver archivos y comprobá el destino antes de confirmar. En móvil hay una revisión previa.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo"
+    },
+    {
+      "tablero": "M-V3F-Nuevo",
+      "tweaks": {
+        "estado": "Módulo apagado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "02 · Nuevo pedido · Módulo apagado",
+      "texto": "Compará «Módulo apagado» con «Compartido» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá Privado, revisá quién puede ver archivos y comprobá el destino antes de confirmar. En móvil hay una revisión previa.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo"
+    },
+    {
+      "tablero": "M-V3F-Nuevo",
+      "tweaks": {
+        "estado": "Límite de solicitudes",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "02 · Nuevo pedido · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Compartido» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá Privado, revisá quién puede ver archivos y comprobá el destino antes de confirmar. En móvil hay una revisión previa.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo"
+    },
+    {
+      "tablero": "M-V3F-Nuevo",
+      "tweaks": {
+        "estado": "Sin Jira",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "02 · Nuevo pedido · Sin Jira",
+      "texto": "Compará «Sin Jira» con «Compartido» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "La admisión local se conserva hasta recuperar el proveedor. Evitá un segundo envío.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo"
+    },
+    {
+      "tablero": "M-V3F-Nuevo",
+      "tweaks": {
+        "estado": "Revisión de audiencia",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "02 · Nuevo pedido · Revisión de audiencia",
+      "texto": "Compará «Revisión de audiencia» con «Compartido» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá Privado, revisá quién puede ver archivos y comprobá el destino antes de confirmar. En móvil hay una revisión previa.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo"
+    },
+    {
+      "tablero": "M-V3F-Inicio",
+      "tweaks": {
+        "estado": "Propuesta vencida",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "03 · Propuesta del Asistente · Propuesta vencida",
+      "texto": "Compará «Propuesta vencida» con la vista inicial.",
+      "resultado": "Un botón anterior no permite enviar.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Inicio · Asistente"
+    },
+    {
+      "tablero": "M-V3F-Inicio",
+      "tweaks": {
+        "estado": "Otra organización",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "03 · Propuesta del Asistente · Otra organización",
+      "texto": "Compará «Otra organización» con «Propuesta» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "El Asistente prepara el contenido. La persona revisa la propuesta en el editor habitual y confirma el envío.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Inicio · Asistente"
+    },
+    {
+      "tablero": "M-V3F-Inicio",
+      "tweaks": {
+        "estado": "Cargando",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "03 · Propuesta del Asistente · Cargando",
+      "texto": "Compará «Cargando» con «Propuesta» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "El Asistente prepara el contenido. La persona revisa la propuesta en el editor habitual y confirma el envío.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Inicio · Asistente"
+    },
+    {
+      "tablero": "M-V3F-Inicio",
+      "tweaks": {
+        "estado": "Error recuperable",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "03 · Propuesta del Asistente · Error recuperable",
+      "texto": "Compará «Error recuperable» con «Propuesta» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "El Asistente prepara el contenido. La persona revisa la propuesta en el editor habitual y confirma el envío.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Inicio · Asistente"
+    },
+    {
+      "tablero": "M-V3F-Inicio",
+      "tweaks": {
+        "estado": "Sin permiso",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "03 · Propuesta del Asistente · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Propuesta» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "El Asistente prepara el contenido. La persona revisa la propuesta en el editor habitual y confirma el envío.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Inicio · Asistente"
+    },
+    {
+      "tablero": "M-V3F-Inicio",
+      "tweaks": {
+        "estado": "Organización no disponible",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "03 · Propuesta del Asistente · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Propuesta» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "El Asistente prepara el contenido. La persona revisa la propuesta en el editor habitual y confirma el envío.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Inicio · Asistente"
+    },
+    {
+      "tablero": "M-V3F-Inicio",
+      "tweaks": {
+        "estado": "Módulo apagado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "03 · Propuesta del Asistente · Módulo apagado",
+      "texto": "Compará «Módulo apagado» con «Propuesta» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "El Asistente prepara el contenido. La persona revisa la propuesta en el editor habitual y confirma el envío.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Inicio · Asistente"
+    },
+    {
+      "tablero": "M-V3F-Inicio",
+      "tweaks": {
+        "estado": "Límite de solicitudes",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "03 · Propuesta del Asistente · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Propuesta» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "El Asistente prepara el contenido. La persona revisa la propuesta en el editor habitual y confirma el envío.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Inicio · Asistente"
+    },
+    {
+      "tablero": "M-V3F-Inicio",
+      "tweaks": {
+        "estado": "Permiso retirado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "03 · Propuesta del Asistente · Permiso retirado",
+      "texto": "Compará «Permiso retirado» con «Propuesta» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "El Asistente prepara el contenido. La persona revisa la propuesta en el editor habitual y confirma el envío.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Inicio · Asistente"
+    },
+    {
+      "tablero": "M-V3F-Inicio",
+      "tweaks": {
+        "estado": "Propuesta revisada",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "03 · Propuesta del Asistente · Propuesta revisada",
+      "texto": "Compará «Propuesta revisada» con «Propuesta» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "El Asistente prepara el contenido. La persona revisa la propuesta en el editor habitual y confirma el envío.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Inicio · Asistente"
+    },
+    {
+      "tablero": "M-V3F-Detalle",
+      "tweaks": {
+        "estado": "Lectura parcial",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Lectura parcial",
+      "texto": "Compará «Lectura parcial» con «Conversación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "N1 · No marcar como leído si faltan mensajes.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "M-V3F-Detalle",
+      "tweaks": {
+        "estado": "Acceso sin verificar",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Acceso sin verificar",
+      "texto": "Compará «Acceso sin verificar» con la vista inicial.",
+      "resultado": "Jira sin verificar conserva lo pendiente. No confundir con eliminación confirmada.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "M-V3F-Detalle",
+      "tweaks": {
+        "estado": "Eliminación confirmada",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Eliminación confirmada",
+      "texto": "Compará «Eliminación confirmada» con «Conversación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "El pedido remoto se eliminó. La conversación local sigue disponible.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "M-V3F-Detalle",
+      "tweaks": {
+        "estado": "Respuesta pendiente",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Respuesta pendiente",
+      "texto": "Compará «Respuesta pendiente» con «Conversación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Abrí los avisos del pedido. Silenciar WhatsApp conserva la bandeja. Una lectura incompleta deja novedades pendientes.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "M-V3F-Detalle",
+      "tweaks": {
+        "estado": "Respuesta fallida",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Respuesta fallida",
+      "texto": "Compará «Respuesta fallida» con «Conversación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Abrí los avisos del pedido. Silenciar WhatsApp conserva la bandeja. Una lectura incompleta deja novedades pendientes.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "M-V3F-Detalle",
+      "tweaks": {
+        "estado": "Sin autor",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Sin autor",
+      "texto": "Compará «Sin autor» con «Conversación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Abrí los avisos del pedido. Silenciar WhatsApp conserva la bandeja. Una lectura incompleta deja novedades pendientes.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "M-V3F-Detalle",
+      "tweaks": {
+        "estado": "Seguido",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Seguido",
+      "texto": "Compará «Seguido» con «Conversación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Abrí los avisos del pedido. Silenciar WhatsApp conserva la bandeja. Una lectura incompleta deja novedades pendientes.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "M-V3F-Detalle",
+      "tweaks": {
+        "estado": "Privado ajeno",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Privado ajeno",
+      "texto": "Compará «Privado ajeno» con «Conversación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Abrí los avisos del pedido. Silenciar WhatsApp conserva la bandeja. Una lectura incompleta deja novedades pendientes.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "M-V3F-Detalle",
+      "tweaks": {
+        "estado": "Desde WhatsApp",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Desde WhatsApp",
+      "texto": "Compará «Desde WhatsApp» con «Conversación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Abrí los avisos del pedido. Silenciar WhatsApp conserva la bandeja. Una lectura incompleta deja novedades pendientes.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "M-V3F-Detalle",
+      "tweaks": {
+        "estado": "Sin número",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Sin número",
+      "texto": "Compará «Sin número» con «Conversación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Abrí los avisos del pedido. Silenciar WhatsApp conserva la bandeja. Una lectura incompleta deja novedades pendientes.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "M-V3F-Detalle",
+      "tweaks": {
+        "estado": "Texto largo",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Texto largo",
+      "texto": "Compará «Texto largo» con «Conversación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Abrí los avisos del pedido. Silenciar WhatsApp conserva la bandeja. Una lectura incompleta deja novedades pendientes.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "M-V3F-Detalle",
+      "tweaks": {
+        "estado": "Cargando",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Cargando",
+      "texto": "Compará «Cargando» con «Conversación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Abrí los avisos del pedido. Silenciar WhatsApp conserva la bandeja. Una lectura incompleta deja novedades pendientes.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "M-V3F-Detalle",
+      "tweaks": {
+        "estado": "Error recuperable",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Error recuperable",
+      "texto": "Compará «Error recuperable» con «Conversación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Abrí los avisos del pedido. Silenciar WhatsApp conserva la bandeja. Una lectura incompleta deja novedades pendientes.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "M-V3F-Detalle",
+      "tweaks": {
+        "estado": "Sin permiso",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Conversación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Abrí los avisos del pedido. Silenciar WhatsApp conserva la bandeja. Una lectura incompleta deja novedades pendientes.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "M-V3F-Detalle",
+      "tweaks": {
+        "estado": "Organización no disponible",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Conversación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Abrí los avisos del pedido. Silenciar WhatsApp conserva la bandeja. Una lectura incompleta deja novedades pendientes.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "M-V3F-Detalle",
+      "tweaks": {
+        "estado": "Módulo apagado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Módulo apagado",
+      "texto": "Compará «Módulo apagado» con «Conversación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Abrí los avisos del pedido. Silenciar WhatsApp conserva la bandeja. Una lectura incompleta deja novedades pendientes.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "M-V3F-Detalle",
+      "tweaks": {
+        "estado": "Límite de solicitudes",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Conversación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Abrí los avisos del pedido. Silenciar WhatsApp conserva la bandeja. Una lectura incompleta deja novedades pendientes.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "M-V3F-Detalle",
+      "tweaks": {
+        "estado": "Silencio de WhatsApp",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Silencio de WhatsApp",
+      "texto": "Compará «Silencio de WhatsApp» con «Conversación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "N8 · Silenciar WhatsApp de un pedido. Mantener otros pedidos y la bandeja.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "M-V3F-Detalle",
+      "tweaks": {
+        "estado": "Sin novedades",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Sin novedades",
+      "texto": "Compará «Sin novedades» con «Conversación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Abrí los avisos del pedido. Silenciar WhatsApp conserva la bandeja. Una lectura incompleta deja novedades pendientes.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "M-V3F-Detalle",
+      "tweaks": {
+        "estado": "Seguimiento vencido",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Seguimiento vencido",
+      "texto": "Compará «Seguimiento vencido» con «Conversación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Abrí los avisos del pedido. Silenciar WhatsApp conserva la bandeja. Una lectura incompleta deja novedades pendientes.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "M-V3F-Detalle",
+      "tweaks": {
+        "estado": "Respuesta repetida",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Respuesta repetida",
+      "texto": "Compará «Respuesta repetida» con «Conversación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Abrí los avisos del pedido. Silenciar WhatsApp conserva la bandeja. Una lectura incompleta deja novedades pendientes.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "M-V3F-Detalle",
+      "tweaks": {
+        "estado": "Participación revocada",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Participación revocada",
+      "texto": "Compará «Participación revocada» con «Conversación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Abrí los avisos del pedido. Silenciar WhatsApp conserva la bandeja. Una lectura incompleta deja novedades pendientes.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "M-V3F-Detalle",
+      "tweaks": {
+        "estado": "Recurso privado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Recurso privado",
+      "texto": "Compará «Recurso privado» con «Conversación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Abrí los avisos del pedido. Silenciar WhatsApp conserva la bandeja. Una lectura incompleta deja novedades pendientes.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "M-V3F-Detalle",
+      "tweaks": {
+        "estado": "Enlace de aviso",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Enlace de aviso",
+      "texto": "Compará «Enlace de aviso» con «Conversación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Abrí los avisos del pedido. Silenciar WhatsApp conserva la bandeja. Una lectura incompleta deja novedades pendientes.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Campana",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Campana",
+      "texto": "Compará «Campana» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "N1 · Abrir desde la campana y volver al origen autorizado.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Reapertura",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Reapertura",
+      "texto": "Compará «Reapertura» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Nueva respuesta",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Nueva respuesta",
+      "texto": "Compará «Nueva respuesta» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Solo en la app",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Solo en la app",
+      "texto": "Compará «Solo en la app» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Otra organización",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Otra organización",
+      "texto": "Compará «Otra organización» con la vista inicial.",
+      "resultado": "N1 · Cambiar de acceso con confirmación explícita antes de mostrar el pedido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Enlace vencido",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Enlace vencido",
+      "texto": "Compará «Enlace vencido» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Una referencia vieja no revela asunto, autor ni destino.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Cargando",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Cargando",
+      "texto": "Compará «Cargando» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Error recuperable",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Error recuperable",
+      "texto": "Compará «Error recuperable» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Sin permiso",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Organización no disponible",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Módulo apagado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Módulo apagado",
+      "texto": "Compará «Módulo apagado» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Límite de solicitudes",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Nota interna",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Nota interna",
+      "texto": "Compará «Nota interna» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "D4 · Una nota privada del proveedor no genera una novedad visible.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Entrega incierta",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Entrega incierta",
+      "texto": "Compará «Entrega incierta» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "N12 · Sin constancia de aceptación no repetir ni pasar a otro canal.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Aviso repetido",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Aviso repetido",
+      "texto": "Compará «Aviso repetido» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Canal desactivado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Canal desactivado",
+      "texto": "Compará «Canal desactivado» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Silenciado por pedido",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Silenciado por pedido",
+      "texto": "Compará «Silenciado por pedido» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "La preferencia específica limita la salida. No afecta otro pedido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Permiso retirado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Permiso retirado",
+      "texto": "Compará «Permiso retirado» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "El retiro de acceso corta detalle, enlaces y entregas pendientes.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Sin automatizaciones",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Sin automatizaciones",
+      "texto": "Compará «Sin automatizaciones» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Cambio menor",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Cambio menor",
+      "texto": "Compará «Cambio menor» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Una edición queda en la app y no repite WhatsApp.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Entrega demorada",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Entrega demorada",
+      "texto": "Compará «Entrega demorada» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Señal recuperada",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Señal recuperada",
+      "texto": "Compará «Señal recuperada» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Tras reconectar, la bandeja se reconstruye desde el historial sin duplicar el aviso.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Entrega confirmada",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Entrega confirmada",
+      "texto": "Compará «Entrega confirmada» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "N12 · El recibo tardío completa el intento original. No equivale a lectura.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Baja y reingreso",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Baja y reingreso",
+      "texto": "Compará «Baja y reingreso» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "D5 · El nuevo período comienza sin novedades heredadas.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Otra cuenta",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Otra cuenta",
+      "texto": "Compará «Otra cuenta» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Lectura incompleta",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Lectura incompleta",
+      "texto": "Compará «Lectura incompleta» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "N1 · Una lectura parcial conserva las novedades pendientes.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Mismo hecho",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Mismo hecho",
+      "texto": "Compará «Mismo hecho» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "N2 · Una recepción repetida conserva el episodio y sus efectos.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Nuevo episodio",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Nuevo episodio",
+      "texto": "Compará «Nuevo episodio» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "La reapertura no se suma a una entrega que ya salió.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Avisos",
+      "tweaks": {
+        "estado": "Resumen desactivado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Resumen desactivado",
+      "texto": "Compará «Resumen desactivado» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3F-Preferencias",
+      "tweaks": {
+        "estado": "Sin autorización",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Sin autorización",
+      "texto": "Compará «Sin autorización» con «Canal activo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá el cambio por organización, el emisor de Plataforma, los tres motivos y el silencio exclusivo de un pedido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "M-V3F-Preferencias",
+      "tweaks": {
+        "estado": "Fuera de ventana",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Fuera de ventana",
+      "texto": "Compará «Fuera de ventana» con «Canal activo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "305 · Al superar la ventana se requiere plantilla de servicio aprobada.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "M-V3F-Preferencias",
+      "tweaks": {
+        "estado": "Sin plantilla",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Sin plantilla",
+      "texto": "Compará «Sin plantilla» con «Canal activo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá el cambio por organización, el emisor de Plataforma, los tres motivos y el silencio exclusivo de un pedido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "M-V3F-Preferencias",
+      "tweaks": {
+        "estado": "Reingreso",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Reingreso",
+      "texto": "Compará «Reingreso» con la vista inicial.",
+      "resultado": "Las opciones de una membresía anterior no vuelven.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "M-V3F-Preferencias",
+      "tweaks": {
+        "estado": "Conflicto",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Conflicto",
+      "texto": "Compará «Conflicto» con «Canal activo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Dos sesiones editaron la preferencia. Releer antes de guardar.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "M-V3F-Preferencias",
+      "tweaks": {
+        "estado": "Cargando",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Cargando",
+      "texto": "Compará «Cargando» con «Canal activo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá el cambio por organización, el emisor de Plataforma, los tres motivos y el silencio exclusivo de un pedido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "M-V3F-Preferencias",
+      "tweaks": {
+        "estado": "Error recuperable",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Error recuperable",
+      "texto": "Compará «Error recuperable» con «Canal activo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá el cambio por organización, el emisor de Plataforma, los tres motivos y el silencio exclusivo de un pedido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "M-V3F-Preferencias",
+      "tweaks": {
+        "estado": "Sin permiso",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Canal activo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá el cambio por organización, el emisor de Plataforma, los tres motivos y el silencio exclusivo de un pedido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "M-V3F-Preferencias",
+      "tweaks": {
+        "estado": "Organización no disponible",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Canal activo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá el cambio por organización, el emisor de Plataforma, los tres motivos y el silencio exclusivo de un pedido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "M-V3F-Preferencias",
+      "tweaks": {
+        "estado": "Módulo apagado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Módulo apagado",
+      "texto": "Compará «Módulo apagado» con «Canal activo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá el cambio por organización, el emisor de Plataforma, los tres motivos y el silencio exclusivo de un pedido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "M-V3F-Preferencias",
+      "tweaks": {
+        "estado": "Límite de solicitudes",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Canal activo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá el cambio por organización, el emisor de Plataforma, los tres motivos y el silencio exclusivo de un pedido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "M-V3F-Preferencias",
+      "tweaks": {
+        "estado": "Silencio de WhatsApp",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Silencio de WhatsApp",
+      "texto": "Compará «Silencio de WhatsApp» con «Canal activo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá el cambio por organización, el emisor de Plataforma, los tres motivos y el silencio exclusivo de un pedido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "M-V3F-Preferencias",
+      "tweaks": {
+        "estado": "Resumen desactivado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Resumen desactivado",
+      "texto": "Compará «Resumen desactivado» con «Canal activo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "N1 · Ocultar novedades opcionales del resumen conserva el historial.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "M-V3F-Preferencias",
+      "tweaks": {
+        "estado": "Canal desactivado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Canal desactivado",
+      "texto": "Compará «Canal desactivado» con «Canal activo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "N11 · Desactivar WhatsApp en Delta con una entrega pendiente.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "M-V3F-Preferencias",
+      "tweaks": {
+        "estado": "Fuera de ventana sin plantilla",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Fuera de ventana sin plantilla",
+      "texto": "Compará «Fuera de ventana sin plantilla» con «Canal activo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Sin plantilla válida se conserva la bandeja y se explica el motivo.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "M-V3F-Preferencias",
+      "tweaks": {
+        "estado": "Número no verificado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Número no verificado",
+      "texto": "Compará «Número no verificado» con «Canal activo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Una preferencia guardada no otorga autorización sobre el destino.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "M-V3F-Preferencias",
+      "tweaks": {
+        "estado": "Preferencias guardadas",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Preferencias guardadas",
+      "texto": "Compará «Preferencias guardadas» con «Canal activo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá el cambio por organización, el emisor de Plataforma, los tres motivos y el silencio exclusivo de un pedido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "M-V3F-Preferencias",
+      "tweaks": {
+        "estado": "Otra organización activa",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Bosque",
+      "titulo": "06 · Preferencias de avisos · Otra organización activa",
+      "texto": "Compará «Otra organización activa» con «Canal activo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "La misma persona en Bosque conserva sus propias elecciones.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "M-V3F-Preferencias",
+      "tweaks": {
+        "estado": "Versión anterior",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Versión anterior",
+      "texto": "Compará «Versión anterior» con «Canal activo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá el cambio por organización, el emisor de Plataforma, los tres motivos y el silencio exclusivo de un pedido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "M-V3F-Preferencias",
+      "tweaks": {
+        "estado": "Membresía suspendida",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Membresía suspendida",
+      "texto": "Compará «Membresía suspendida» con «Canal activo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá el cambio por organización, el emisor de Plataforma, los tres motivos y el silencio exclusivo de un pedido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "M-V3F-Preferencias",
+      "tweaks": {
+        "estado": "Solo bandeja",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Solo bandeja",
+      "texto": "Compará «Solo bandeja» con «Canal activo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá el cambio por organización, el emisor de Plataforma, los tres motivos y el silencio exclusivo de un pedido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "M-V3F-Preferencias",
+      "tweaks": {
+        "estado": "Sin automatizaciones",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Sin automatizaciones",
+      "texto": "Compará «Sin automatizaciones» con «Canal activo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá el cambio por organización, el emisor de Plataforma, los tres motivos y el silencio exclusivo de un pedido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "M-V3F-Preferencias",
+      "tweaks": {
+        "estado": "Sin WhatsApp",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Sin WhatsApp",
+      "texto": "Compará «Sin WhatsApp» con «Canal activo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá el cambio por organización, el emisor de Plataforma, los tres motivos y el silencio exclusivo de un pedido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "M-V3F-Grabacion",
+      "tweaks": {
+        "estado": "Cambio de organización",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "07 · Grabación y cámara · Cambio de organización",
+      "texto": "Compará «Cambio de organización» con la vista inicial.",
+      "resultado": "Cambiar de acceso descarta el contexto. Cancelar lo conserva.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Formularios · Grabación"
+    },
+    {
+      "tablero": "M-V3F-Grabacion",
+      "tweaks": {
+        "estado": "Corte automático",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "07 · Grabación y cámara · Corte automático",
+      "texto": "Compará «Corte automático» con «Cámara o galería» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Detené la captura antes de volver. En el teléfono elegí cámara o galería. Cambiar de organización descarta el borrador.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Formularios · Grabación"
+    },
+    {
+      "tablero": "M-V3F-Grabacion",
+      "tweaks": {
+        "estado": "Permiso denegado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "07 · Grabación y cámara · Permiso denegado",
+      "texto": "Compará «Permiso denegado» con «Cámara o galería» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Detené la captura antes de volver. En el teléfono elegí cámara o galería. Cambiar de organización descarta el borrador.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Formularios · Grabación"
+    },
+    {
+      "tablero": "M-V3F-Grabacion",
+      "tweaks": {
+        "estado": "Incompatible",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "07 · Grabación y cámara · Incompatible",
+      "texto": "Compará «Incompatible» con «Cámara o galería» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Detené la captura antes de volver. En el teléfono elegí cámara o galería. Cambiar de organización descarta el borrador.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Formularios · Grabación"
+    },
+    {
+      "tablero": "M-V3F-Grabacion",
+      "tweaks": {
+        "estado": "Cargando",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "07 · Grabación y cámara · Cargando",
+      "texto": "Compará «Cargando» con «Cámara o galería» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Detené la captura antes de volver. En el teléfono elegí cámara o galería. Cambiar de organización descarta el borrador.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Formularios · Grabación"
+    },
+    {
+      "tablero": "M-V3F-Grabacion",
+      "tweaks": {
+        "estado": "Error recuperable",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "07 · Grabación y cámara · Error recuperable",
+      "texto": "Compará «Error recuperable» con «Cámara o galería» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Detené la captura antes de volver. En el teléfono elegí cámara o galería. Cambiar de organización descarta el borrador.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Formularios · Grabación"
+    },
+    {
+      "tablero": "M-V3F-Grabacion",
+      "tweaks": {
+        "estado": "Sin permiso",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "07 · Grabación y cámara · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Cámara o galería» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Detené la captura antes de volver. En el teléfono elegí cámara o galería. Cambiar de organización descarta el borrador.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Formularios · Grabación"
+    },
+    {
+      "tablero": "M-V3F-Grabacion",
+      "tweaks": {
+        "estado": "Organización no disponible",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "07 · Grabación y cámara · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Cámara o galería» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Detené la captura antes de volver. En el teléfono elegí cámara o galería. Cambiar de organización descarta el borrador.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Formularios · Grabación"
+    },
+    {
+      "tablero": "M-V3F-Grabacion",
+      "tweaks": {
+        "estado": "Módulo apagado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "07 · Grabación y cámara · Módulo apagado",
+      "texto": "Compará «Módulo apagado» con «Cámara o galería» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Detené la captura antes de volver. En el teléfono elegí cámara o galería. Cambiar de organización descarta el borrador.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Formularios · Grabación"
+    },
+    {
+      "tablero": "M-V3F-Grabacion",
+      "tweaks": {
+        "estado": "Límite de solicitudes",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "07 · Grabación y cámara · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Cámara o galería» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Detené la captura antes de volver. En el teléfono elegí cámara o galería. Cambiar de organización descarta el borrador.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Formularios · Grabación"
+    },
+    {
+      "tablero": "M-V3F-Grabacion",
+      "tweaks": {
+        "estado": "Regreso al pedido",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "07 · Grabación y cámara · Regreso al pedido",
+      "texto": "Compará «Regreso al pedido» con «Cámara o galería» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Detené la captura antes de volver. En el teléfono elegí cámara o galería. Cambiar de organización descarta el borrador.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Formularios · Grabación"
+    },
+    {
+      "tablero": "M-V3F-Video",
+      "tweaks": {
+        "estado": "Subiendo",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "08 · Video del pedido · Subiendo",
+      "texto": "Compará «Subiendo» con «Vista previa» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá la vista previa, la interrupción al 64 % y la renovación del permiso. Quitar el video conserva el texto.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Archivos"
+    },
+    {
+      "tablero": "M-V3F-Video",
+      "tweaks": {
+        "estado": "Interrumpido",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "08 · Video del pedido · Interrumpido",
+      "texto": "Compará «Interrumpido» con «Vista previa» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá la vista previa, la interrupción al 64 % y la renovación del permiso. Quitar el video conserva el texto.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Archivos"
+    },
+    {
+      "tablero": "M-V3F-Video",
+      "tweaks": {
+        "estado": "Permiso vencido",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "08 · Video del pedido · Permiso vencido",
+      "texto": "Compará «Permiso vencido» con la vista inicial.",
+      "resultado": "Renovar conserva el avance válido. Ante pérdida de acceso se cierra el visor.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Archivos"
+    },
+    {
+      "tablero": "M-V3F-Video",
+      "tweaks": {
+        "estado": "Demasiado grande",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "08 · Video del pedido · Demasiado grande",
+      "texto": "Compará «Demasiado grande» con «Vista previa» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá la vista previa, la interrupción al 64 % y la renovación del permiso. Quitar el video conserva el texto.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Archivos"
+    },
+    {
+      "tablero": "M-V3F-Video",
+      "tweaks": {
+        "estado": "Conflicto",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "08 · Video del pedido · Conflicto",
+      "texto": "Compará «Conflicto» con «Vista previa» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá la vista previa, la interrupción al 64 % y la renovación del permiso. Quitar el video conserva el texto.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Archivos"
+    },
+    {
+      "tablero": "M-V3F-Video",
+      "tweaks": {
+        "estado": "Reproducción",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "08 · Video del pedido · Reproducción",
+      "texto": "Compará «Reproducción» con «Vista previa» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá la vista previa, la interrupción al 64 % y la renovación del permiso. Quitar el video conserva el texto.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Archivos"
+    },
+    {
+      "tablero": "M-V3F-Video",
+      "tweaks": {
+        "estado": "Acceso revocado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "08 · Video del pedido · Acceso revocado",
+      "texto": "Compará «Acceso revocado» con «Vista previa» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá la vista previa, la interrupción al 64 % y la renovación del permiso. Quitar el video conserva el texto.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Archivos"
+    },
+    {
+      "tablero": "M-V3F-Video",
+      "tweaks": {
+        "estado": "Cargando",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "08 · Video del pedido · Cargando",
+      "texto": "Compará «Cargando» con «Vista previa» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá la vista previa, la interrupción al 64 % y la renovación del permiso. Quitar el video conserva el texto.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Archivos"
+    },
+    {
+      "tablero": "M-V3F-Video",
+      "tweaks": {
+        "estado": "Error recuperable",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "08 · Video del pedido · Error recuperable",
+      "texto": "Compará «Error recuperable» con «Vista previa» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá la vista previa, la interrupción al 64 % y la renovación del permiso. Quitar el video conserva el texto.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Archivos"
+    },
+    {
+      "tablero": "M-V3F-Video",
+      "tweaks": {
+        "estado": "Sin permiso",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "08 · Video del pedido · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Vista previa» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá la vista previa, la interrupción al 64 % y la renovación del permiso. Quitar el video conserva el texto.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Archivos"
+    },
+    {
+      "tablero": "M-V3F-Video",
+      "tweaks": {
+        "estado": "Organización no disponible",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "08 · Video del pedido · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Vista previa» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá la vista previa, la interrupción al 64 % y la renovación del permiso. Quitar el video conserva el texto.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Archivos"
+    },
+    {
+      "tablero": "M-V3F-Video",
+      "tweaks": {
+        "estado": "Módulo apagado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "08 · Video del pedido · Módulo apagado",
+      "texto": "Compará «Módulo apagado» con «Vista previa» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá la vista previa, la interrupción al 64 % y la renovación del permiso. Quitar el video conserva el texto.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Archivos"
+    },
+    {
+      "tablero": "M-V3F-Video",
+      "tweaks": {
+        "estado": "Límite de solicitudes",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "08 · Video del pedido · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Vista previa» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá la vista previa, la interrupción al 64 % y la renovación del permiso. Quitar el video conserva el texto.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Archivos"
+    },
+    {
+      "tablero": "M-V3F-Video",
+      "tweaks": {
+        "estado": "Archivo vencido",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "08 · Video del pedido · Archivo vencido",
+      "texto": "Compará «Archivo vencido» con «Vista previa» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá la vista previa, la interrupción al 64 % y la renovación del permiso. Quitar el video conserva el texto.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Archivos"
+    },
+    {
+      "tablero": "M-V3F-Video",
+      "tweaks": {
+        "estado": "Carga cancelada",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "08 · Video del pedido · Carga cancelada",
+      "texto": "Compará «Carga cancelada» con «Vista previa» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá la vista previa, la interrupción al 64 % y la renovación del permiso. Quitar el video conserva el texto.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Archivos"
+    },
+    {
+      "tablero": "M-V3F-Limites",
+      "tweaks": {
+        "estado": "Conflicto",
+        "idioma": "Español"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "titulo": "09 · Límites de Soporte · Conflicto",
+      "texto": "Compará «Conflicto» con la vista inicial.",
+      "resultado": "Compará la versión más reciente antes de guardar.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Plataforma · Configuración"
+    },
+    {
+      "tablero": "M-V3F-Limites",
+      "tweaks": {
+        "estado": "Fuera de rango",
+        "idioma": "Español"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "titulo": "09 · Límites de Soporte · Fuera de rango",
+      "texto": "Compará «Fuera de rango» con «Topes» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Martín administra topes de Plataforma. Compará una edición conflictiva y un valor fuera del intervalo permitido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Plataforma · Configuración"
+    },
+    {
+      "tablero": "M-V3F-Limites",
+      "tweaks": {
+        "estado": "Guardado",
+        "idioma": "Español"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "titulo": "09 · Límites de Soporte · Guardado",
+      "texto": "Compará «Guardado» con «Topes» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Martín administra topes de Plataforma. Compará una edición conflictiva y un valor fuera del intervalo permitido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Plataforma · Configuración"
+    },
+    {
+      "tablero": "M-V3F-Limites",
+      "tweaks": {
+        "estado": "Cargando",
+        "idioma": "Español"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "titulo": "09 · Límites de Soporte · Cargando",
+      "texto": "Compará «Cargando» con «Topes» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Martín administra topes de Plataforma. Compará una edición conflictiva y un valor fuera del intervalo permitido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Plataforma · Configuración"
+    },
+    {
+      "tablero": "M-V3F-Limites",
+      "tweaks": {
+        "estado": "Error recuperable",
+        "idioma": "Español"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "titulo": "09 · Límites de Soporte · Error recuperable",
+      "texto": "Compará «Error recuperable» con «Topes» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Martín administra topes de Plataforma. Compará una edición conflictiva y un valor fuera del intervalo permitido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Plataforma · Configuración"
+    },
+    {
+      "tablero": "M-V3F-Limites",
+      "tweaks": {
+        "estado": "Sin permiso",
+        "idioma": "Español"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "titulo": "09 · Límites de Soporte · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Topes» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Martín administra topes de Plataforma. Compará una edición conflictiva y un valor fuera del intervalo permitido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Plataforma · Configuración"
+    },
+    {
+      "tablero": "M-V3F-Limites",
+      "tweaks": {
+        "estado": "Organización no disponible",
+        "idioma": "Español"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "titulo": "09 · Límites de Soporte · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Topes» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Martín administra topes de Plataforma. Compará una edición conflictiva y un valor fuera del intervalo permitido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Plataforma · Configuración"
+    },
+    {
+      "tablero": "M-V3F-Limites",
+      "tweaks": {
+        "estado": "Módulo apagado",
+        "idioma": "Español"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "titulo": "09 · Límites de Soporte · Módulo apagado",
+      "texto": "Compará «Módulo apagado» con «Topes» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Martín administra topes de Plataforma. Compará una edición conflictiva y un valor fuera del intervalo permitido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Plataforma · Configuración"
+    },
+    {
+      "tablero": "M-V3F-Limites",
+      "tweaks": {
+        "estado": "Límite de solicitudes",
+        "idioma": "Español"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "titulo": "09 · Límites de Soporte · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Topes» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Martín administra topes de Plataforma. Compará una edición conflictiva y un valor fuera del intervalo permitido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Plataforma · Configuración"
+    },
+    {
+      "tablero": "M-V3F-Limites",
+      "tweaks": {
+        "estado": "Verificación necesaria",
+        "idioma": "Español"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "titulo": "09 · Límites de Soporte · Verificación necesaria",
+      "texto": "Compará «Verificación necesaria» con «Topes» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Martín administra topes de Plataforma. Compará una edición conflictiva y un valor fuera del intervalo permitido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Plataforma · Configuración"
+    },
+    {
+      "tablero": "M-V3F-Borrar",
+      "tweaks": {
+        "estado": "Envío pendiente",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "10 · Eliminar pedido · Envío pendiente",
+      "texto": "Compará «Envío pendiente» con la vista inicial.",
+      "resultado": "La operación queda bloqueada mientras se concilia el envío.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Cierre"
+    },
+    {
+      "tablero": "M-V3F-Borrar",
+      "tweaks": {
+        "estado": "Eliminado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "10 · Eliminar pedido · Eliminado",
+      "texto": "Compará «Eliminado» con «Confirmación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "El borrado local elimina conversación y archivos de la organización. El pedido remoto se conserva.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Cierre"
+    },
+    {
+      "tablero": "M-V3F-Borrar",
+      "tweaks": {
+        "estado": "Cargando",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "10 · Eliminar pedido · Cargando",
+      "texto": "Compará «Cargando» con «Confirmación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "El borrado local elimina conversación y archivos de la organización. El pedido remoto se conserva.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Cierre"
+    },
+    {
+      "tablero": "M-V3F-Borrar",
+      "tweaks": {
+        "estado": "Error recuperable",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "10 · Eliminar pedido · Error recuperable",
+      "texto": "Compará «Error recuperable» con «Confirmación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "El borrado local elimina conversación y archivos de la organización. El pedido remoto se conserva.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Cierre"
+    },
+    {
+      "tablero": "M-V3F-Borrar",
+      "tweaks": {
+        "estado": "Sin permiso",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "10 · Eliminar pedido · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Confirmación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "El borrado local elimina conversación y archivos de la organización. El pedido remoto se conserva.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Cierre"
+    },
+    {
+      "tablero": "M-V3F-Borrar",
+      "tweaks": {
+        "estado": "Organización no disponible",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "10 · Eliminar pedido · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Confirmación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "El borrado local elimina conversación y archivos de la organización. El pedido remoto se conserva.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Cierre"
+    },
+    {
+      "tablero": "M-V3F-Borrar",
+      "tweaks": {
+        "estado": "Módulo apagado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "10 · Eliminar pedido · Módulo apagado",
+      "texto": "Compará «Módulo apagado» con «Confirmación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "El borrado local elimina conversación y archivos de la organización. El pedido remoto se conserva.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Cierre"
+    },
+    {
+      "tablero": "M-V3F-Borrar",
+      "tweaks": {
+        "estado": "Límite de solicitudes",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "10 · Eliminar pedido · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Confirmación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "El borrado local elimina conversación y archivos de la organización. El pedido remoto se conserva.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Cierre"
+    },
+    {
+      "tablero": "M-V3F-Borrar",
+      "tweaks": {
+        "estado": "Novedades pendientes",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "10 · Eliminar pedido · Novedades pendientes",
+      "texto": "Compará «Novedades pendientes» con «Confirmación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "El borrado local elimina conversación y archivos de la organización. El pedido remoto se conserva.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Cierre"
+    },
+    {
+      "tablero": "M-V3F-Similares",
+      "tweaks": {
+        "estado": "Borrador privado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "11 · Pedidos parecidos · Borrador privado",
+      "texto": "Compará «Borrador privado» con la vista inicial.",
+      "resultado": "Los casos privados no se proponen a terceros.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Sugerencias"
+    },
+    {
+      "tablero": "M-V3F-Similares",
+      "tweaks": {
+        "estado": "Sin coincidencias",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "11 · Pedidos parecidos · Sin coincidencias",
+      "texto": "Compará «Sin coincidencias» con «Coincidencias» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará las sugerencias con un borrador privado. Abrir un pedido parecido conserva el contenido que escribiste.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Sugerencias"
+    },
+    {
+      "tablero": "M-V3F-Similares",
+      "tweaks": {
+        "estado": "Buscando",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "11 · Pedidos parecidos · Buscando",
+      "texto": "Compará «Buscando» con «Coincidencias» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará las sugerencias con un borrador privado. Abrir un pedido parecido conserva el contenido que escribiste.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Sugerencias"
+    },
+    {
+      "tablero": "M-V3F-Similares",
+      "tweaks": {
+        "estado": "Cargando",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "11 · Pedidos parecidos · Cargando",
+      "texto": "Compará «Cargando» con «Coincidencias» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará las sugerencias con un borrador privado. Abrir un pedido parecido conserva el contenido que escribiste.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Sugerencias"
+    },
+    {
+      "tablero": "M-V3F-Similares",
+      "tweaks": {
+        "estado": "Error recuperable",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "11 · Pedidos parecidos · Error recuperable",
+      "texto": "Compará «Error recuperable» con «Coincidencias» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará las sugerencias con un borrador privado. Abrir un pedido parecido conserva el contenido que escribiste.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Sugerencias"
+    },
+    {
+      "tablero": "M-V3F-Similares",
+      "tweaks": {
+        "estado": "Sin permiso",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "11 · Pedidos parecidos · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Coincidencias» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará las sugerencias con un borrador privado. Abrir un pedido parecido conserva el contenido que escribiste.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Sugerencias"
+    },
+    {
+      "tablero": "M-V3F-Similares",
+      "tweaks": {
+        "estado": "Organización no disponible",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "11 · Pedidos parecidos · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Coincidencias» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará las sugerencias con un borrador privado. Abrir un pedido parecido conserva el contenido que escribiste.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Sugerencias"
+    },
+    {
+      "tablero": "M-V3F-Similares",
+      "tweaks": {
+        "estado": "Módulo apagado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "11 · Pedidos parecidos · Módulo apagado",
+      "texto": "Compará «Módulo apagado» con «Coincidencias» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará las sugerencias con un borrador privado. Abrir un pedido parecido conserva el contenido que escribiste.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Sugerencias"
+    },
+    {
+      "tablero": "M-V3F-Similares",
+      "tweaks": {
+        "estado": "Límite de solicitudes",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "11 · Pedidos parecidos · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Coincidencias» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará las sugerencias con un borrador privado. Abrir un pedido parecido conserva el contenido que escribiste.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Sugerencias"
+    },
+    {
+      "tablero": "M-V3F-Similares",
+      "tweaks": {
+        "estado": "Privado de otra persona",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "11 · Pedidos parecidos · Privado de otra persona",
+      "texto": "Compará «Privado de otra persona» con «Coincidencias» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará las sugerencias con un borrador privado. Abrir un pedido parecido conserva el contenido que escribiste.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Sugerencias"
+    },
+    {
+      "tablero": "M-V3F-Adhesion",
+      "tweaks": {
+        "estado": "Confirmar adhesión",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "12 · Sumarse a un pedido · Confirmar adhesión",
+      "texto": "Compará «Confirmar adhesión» con «Compañero» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Revisá qué comparte la adhesión. Volvé al borrador o sumate una vez. Un cierre concurrente impide confirmar.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Compañero"
+    },
+    {
+      "tablero": "M-V3F-Adhesion",
+      "tweaks": {
+        "estado": "Ya seguido",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "12 · Sumarse a un pedido · Ya seguido",
+      "texto": "Compará «Ya seguido» con «Compañero» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Revisá qué comparte la adhesión. Volvé al borrador o sumate una vez. Un cierre concurrente impide confirmar.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Compañero"
+    },
+    {
+      "tablero": "M-V3F-Adhesion",
+      "tweaks": {
+        "estado": "Cierre concurrente",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "12 · Sumarse a un pedido · Cierre concurrente",
+      "texto": "Compará «Cierre concurrente» con la vista inicial.",
+      "resultado": "La adhesión no se duplica. Se conserva el borrador.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Compañero"
+    },
+    {
+      "tablero": "M-V3F-Adhesion",
+      "tweaks": {
+        "estado": "Cargando",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "12 · Sumarse a un pedido · Cargando",
+      "texto": "Compará «Cargando» con «Compañero» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Revisá qué comparte la adhesión. Volvé al borrador o sumate una vez. Un cierre concurrente impide confirmar.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Compañero"
+    },
+    {
+      "tablero": "M-V3F-Adhesion",
+      "tweaks": {
+        "estado": "Error recuperable",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "12 · Sumarse a un pedido · Error recuperable",
+      "texto": "Compará «Error recuperable» con «Compañero» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Revisá qué comparte la adhesión. Volvé al borrador o sumate una vez. Un cierre concurrente impide confirmar.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Compañero"
+    },
+    {
+      "tablero": "M-V3F-Adhesion",
+      "tweaks": {
+        "estado": "Sin permiso",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "12 · Sumarse a un pedido · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Compañero» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Revisá qué comparte la adhesión. Volvé al borrador o sumate una vez. Un cierre concurrente impide confirmar.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Compañero"
+    },
+    {
+      "tablero": "M-V3F-Adhesion",
+      "tweaks": {
+        "estado": "Organización no disponible",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "12 · Sumarse a un pedido · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Compañero» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Revisá qué comparte la adhesión. Volvé al borrador o sumate una vez. Un cierre concurrente impide confirmar.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Compañero"
+    },
+    {
+      "tablero": "M-V3F-Adhesion",
+      "tweaks": {
+        "estado": "Módulo apagado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "12 · Sumarse a un pedido · Módulo apagado",
+      "texto": "Compará «Módulo apagado» con «Compañero» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Revisá qué comparte la adhesión. Volvé al borrador o sumate una vez. Un cierre concurrente impide confirmar.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Compañero"
+    },
+    {
+      "tablero": "M-V3F-Adhesion",
+      "tweaks": {
+        "estado": "Límite de solicitudes",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "12 · Sumarse a un pedido · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Compañero» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Revisá qué comparte la adhesión. Volvé al borrador o sumate una vez. Un cierre concurrente impide confirmar.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Compañero"
+    },
+    {
+      "tablero": "M-V3F-Adhesion",
+      "tweaks": {
+        "estado": "Respuesta del seguidor",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "12 · Sumarse a un pedido · Respuesta del seguidor",
+      "texto": "Compará «Respuesta del seguidor» con «Compañero» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Un seguidor puede leer y responder, sin confirmar la resolución por el autor.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Compañero"
+    },
+    {
+      "tablero": "M-V3F-Clasificacion",
+      "tweaks": {
+        "estado": "Sin IA",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "13 · Clasificación · Sin IA",
+      "texto": "Compará «Sin IA» con la vista inicial.",
+      "resultado": "No se muestran clasificación interna, componentes, prioridad ni motivo.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Orden"
+    },
+    {
+      "tablero": "M-V3F-Clasificacion",
+      "tweaks": {
+        "estado": "Cargando",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "13 · Clasificación · Cargando",
+      "texto": "Compará «Cargando» con «Con IA» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Verificá el destinatario y quién ordena el pedido con IA y sin ella. La clasificación interna queda reservada.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Orden"
+    },
+    {
+      "tablero": "M-V3F-Clasificacion",
+      "tweaks": {
+        "estado": "Error recuperable",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "13 · Clasificación · Error recuperable",
+      "texto": "Compará «Error recuperable» con «Con IA» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Verificá el destinatario y quién ordena el pedido con IA y sin ella. La clasificación interna queda reservada.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Orden"
+    },
+    {
+      "tablero": "M-V3F-Clasificacion",
+      "tweaks": {
+        "estado": "Sin permiso",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "13 · Clasificación · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Con IA» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Verificá el destinatario y quién ordena el pedido con IA y sin ella. La clasificación interna queda reservada.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Orden"
+    },
+    {
+      "tablero": "M-V3F-Clasificacion",
+      "tweaks": {
+        "estado": "Organización no disponible",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "13 · Clasificación · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Con IA» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Verificá el destinatario y quién ordena el pedido con IA y sin ella. La clasificación interna queda reservada.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Orden"
+    },
+    {
+      "tablero": "M-V3F-Clasificacion",
+      "tweaks": {
+        "estado": "Módulo apagado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "13 · Clasificación · Módulo apagado",
+      "texto": "Compará «Módulo apagado» con «Con IA» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Verificá el destinatario y quién ordena el pedido con IA y sin ella. La clasificación interna queda reservada.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Orden"
+    },
+    {
+      "tablero": "M-V3F-Clasificacion",
+      "tweaks": {
+        "estado": "Límite de solicitudes",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "13 · Clasificación · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Con IA» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Verificá el destinatario y quién ordena el pedido con IA y sin ella. La clasificación interna queda reservada.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Orden"
+    },
+    {
+      "tablero": "M-V3F-Clasificacion",
+      "tweaks": {
+        "estado": "Clasificación manual",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "13 · Clasificación · Clasificación manual",
+      "texto": "Compará «Clasificación manual» con «Con IA» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Verificá el destinatario y quién ordena el pedido con IA y sin ella. La clasificación interna queda reservada.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo · Orden"
+    },
+    {
+      "tablero": "M-V3F-Falla",
+      "tweaks": {
+        "estado": "Borrador existente",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "14 · Reportar un problema · Borrador existente",
+      "texto": "Compará «Borrador existente» con la vista inicial.",
+      "resultado": "El borrador previo queda protegido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Formularios · Error"
+    },
+    {
+      "tablero": "M-V3F-Falla",
+      "tweaks": {
+        "estado": "Reporte preparado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "14 · Reportar un problema · Reporte preparado",
+      "texto": "Compará «Reporte preparado» con «Aviso con código» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá Reportar el problema y volver al formulario. El código permite localizar la falla sin enviar el diagnóstico interno.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Formularios · Error"
+    },
+    {
+      "tablero": "M-V3F-Falla",
+      "tweaks": {
+        "estado": "Sin código",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "14 · Reportar un problema · Sin código",
+      "texto": "Compará «Sin código» con «Aviso con código» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá Reportar el problema y volver al formulario. El código permite localizar la falla sin enviar el diagnóstico interno.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Formularios · Error"
+    },
+    {
+      "tablero": "M-V3F-Falla",
+      "tweaks": {
+        "estado": "Cargando",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "14 · Reportar un problema · Cargando",
+      "texto": "Compará «Cargando» con «Aviso con código» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá Reportar el problema y volver al formulario. El código permite localizar la falla sin enviar el diagnóstico interno.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Formularios · Error"
+    },
+    {
+      "tablero": "M-V3F-Falla",
+      "tweaks": {
+        "estado": "Error recuperable",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "14 · Reportar un problema · Error recuperable",
+      "texto": "Compará «Error recuperable» con «Aviso con código» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá Reportar el problema y volver al formulario. El código permite localizar la falla sin enviar el diagnóstico interno.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Formularios · Error"
+    },
+    {
+      "tablero": "M-V3F-Falla",
+      "tweaks": {
+        "estado": "Sin permiso",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "14 · Reportar un problema · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Aviso con código» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá Reportar el problema y volver al formulario. El código permite localizar la falla sin enviar el diagnóstico interno.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Formularios · Error"
+    },
+    {
+      "tablero": "M-V3F-Falla",
+      "tweaks": {
+        "estado": "Organización no disponible",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "14 · Reportar un problema · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Aviso con código» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá Reportar el problema y volver al formulario. El código permite localizar la falla sin enviar el diagnóstico interno.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Formularios · Error"
+    },
+    {
+      "tablero": "M-V3F-Falla",
+      "tweaks": {
+        "estado": "Módulo apagado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "14 · Reportar un problema · Módulo apagado",
+      "texto": "Compará «Módulo apagado» con «Aviso con código» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá Reportar el problema y volver al formulario. El código permite localizar la falla sin enviar el diagnóstico interno.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Formularios · Error"
+    },
+    {
+      "tablero": "M-V3F-Falla",
+      "tweaks": {
+        "estado": "Límite de solicitudes",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "14 · Reportar un problema · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Aviso con código» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá Reportar el problema y volver al formulario. El código permite localizar la falla sin enviar el diagnóstico interno.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Formularios · Error"
+    },
+    {
+      "tablero": "M-V3F-Falla",
+      "tweaks": {
+        "estado": "Falla ya reportada",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "14 · Reportar un problema · Falla ya reportada",
+      "texto": "Compará «Falla ya reportada» con «Aviso con código» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá Reportar el problema y volver al formulario. El código permite localizar la falla sin enviar el diagnóstico interno.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Formularios · Error"
+    },
+    {
+      "tablero": "M-V3F-Sistema",
+      "tweaks": {
+        "estado": "Sin lectura total",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "15 · Falla del sistema · Sin lectura total",
+      "texto": "Compará «Sin lectura total» con «Resumen seguro» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará el resumen de Sistema con el historial de una membresía anterior. Ninguno habilita responder en nombre de otra persona.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte · De todos"
+    },
+    {
+      "tablero": "M-V3F-Sistema",
+      "tweaks": {
+        "estado": "Historial privado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "15 · Falla del sistema · Historial privado",
+      "texto": "Compará «Historial privado» con la vista inicial.",
+      "resultado": "Solo lectura por permiso actual. La autoría anterior no habilita acciones.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte · De todos"
+    },
+    {
+      "tablero": "M-V3F-Sistema",
+      "tweaks": {
+        "estado": "Cargando",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "15 · Falla del sistema · Cargando",
+      "texto": "Compará «Cargando» con «Resumen seguro» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará el resumen de Sistema con el historial de una membresía anterior. Ninguno habilita responder en nombre de otra persona.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte · De todos"
+    },
+    {
+      "tablero": "M-V3F-Sistema",
+      "tweaks": {
+        "estado": "Error recuperable",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "15 · Falla del sistema · Error recuperable",
+      "texto": "Compará «Error recuperable» con «Resumen seguro» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará el resumen de Sistema con el historial de una membresía anterior. Ninguno habilita responder en nombre de otra persona.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte · De todos"
+    },
+    {
+      "tablero": "M-V3F-Sistema",
+      "tweaks": {
+        "estado": "Sin permiso",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "15 · Falla del sistema · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Resumen seguro» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará el resumen de Sistema con el historial de una membresía anterior. Ninguno habilita responder en nombre de otra persona.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte · De todos"
+    },
+    {
+      "tablero": "M-V3F-Sistema",
+      "tweaks": {
+        "estado": "Organización no disponible",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "15 · Falla del sistema · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Resumen seguro» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará el resumen de Sistema con el historial de una membresía anterior. Ninguno habilita responder en nombre de otra persona.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte · De todos"
+    },
+    {
+      "tablero": "M-V3F-Sistema",
+      "tweaks": {
+        "estado": "Módulo apagado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "15 · Falla del sistema · Módulo apagado",
+      "texto": "Compará «Módulo apagado» con «Resumen seguro» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará el resumen de Sistema con el historial de una membresía anterior. Ninguno habilita responder en nombre de otra persona.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte · De todos"
+    },
+    {
+      "tablero": "M-V3F-Sistema",
+      "tweaks": {
+        "estado": "Límite de solicitudes",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "15 · Falla del sistema · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Resumen seguro» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará el resumen de Sistema con el historial de una membresía anterior. Ninguno habilita responder en nombre de otra persona.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte · De todos"
+    },
+    {
+      "tablero": "M-V3F-Sistema",
+      "tweaks": {
+        "estado": "Detalle reservado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "15 · Falla del sistema · Detalle reservado",
+      "texto": "Compará «Detalle reservado» con «Resumen seguro» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Compará el resumen de Sistema con el historial de una membresía anterior. Ninguno habilita responder en nombre de otra persona.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte · De todos"
+    },
+    {
+      "tablero": "M-V3F-Resolucion",
+      "tweaks": {
+        "estado": "Sigue pasando",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "16 · Confirmar la solución · Sigue pasando",
+      "texto": "Compará «Sigue pasando» con «Pregunta» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Respondé si se resolvió. Si se repite, explicá el motivo y reabrí. Compará con plazo vencido y con el acceso de un seguidor.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Resolución"
+    },
+    {
+      "tablero": "M-V3F-Resolucion",
+      "tweaks": {
+        "estado": "Reabierto",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "16 · Confirmar la solución · Reabierto",
+      "texto": "Compará «Reabierto» con «Pregunta» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Respondé si se resolvió. Si se repite, explicá el motivo y reabrí. Compará con plazo vencido y con el acceso de un seguidor.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Resolución"
+    },
+    {
+      "tablero": "M-V3F-Resolucion",
+      "tweaks": {
+        "estado": "Nueva resolución",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "16 · Confirmar la solución · Nueva resolución",
+      "texto": "Compará «Nueva resolución» con la vista inicial.",
+      "resultado": "Una resolución posterior abre un plazo propio.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Resolución"
+    },
+    {
+      "tablero": "M-V3F-Resolucion",
+      "tweaks": {
+        "estado": "Plazo vencido",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "16 · Confirmar la solución · Plazo vencido",
+      "texto": "Compará «Plazo vencido» con «Pregunta» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Respondé si se resolvió. Si se repite, explicá el motivo y reabrí. Compará con plazo vencido y con el acceso de un seguidor.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Resolución"
+    },
+    {
+      "tablero": "M-V3F-Resolucion",
+      "tweaks": {
+        "estado": "Confirmado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "16 · Confirmar la solución · Confirmado",
+      "texto": "Compará «Confirmado» con «Pregunta» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Respondé si se resolvió. Si se repite, explicá el motivo y reabrí. Compará con plazo vencido y con el acceso de un seguidor.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Resolución"
+    },
+    {
+      "tablero": "M-V3F-Resolucion",
+      "tweaks": {
+        "estado": "Conflicto",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "16 · Confirmar la solución · Conflicto",
+      "texto": "Compará «Conflicto» con «Pregunta» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Respondé si se resolvió. Si se repite, explicá el motivo y reabrí. Compará con plazo vencido y con el acceso de un seguidor.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Resolución"
+    },
+    {
+      "tablero": "M-V3F-Resolucion",
+      "tweaks": {
+        "estado": "Cargando",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "16 · Confirmar la solución · Cargando",
+      "texto": "Compará «Cargando» con «Pregunta» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Respondé si se resolvió. Si se repite, explicá el motivo y reabrí. Compará con plazo vencido y con el acceso de un seguidor.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Resolución"
+    },
+    {
+      "tablero": "M-V3F-Resolucion",
+      "tweaks": {
+        "estado": "Error recuperable",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "16 · Confirmar la solución · Error recuperable",
+      "texto": "Compará «Error recuperable» con «Pregunta» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Respondé si se resolvió. Si se repite, explicá el motivo y reabrí. Compará con plazo vencido y con el acceso de un seguidor.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Resolución"
+    },
+    {
+      "tablero": "M-V3F-Resolucion",
+      "tweaks": {
+        "estado": "Sin permiso",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "16 · Confirmar la solución · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Pregunta» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Respondé si se resolvió. Si se repite, explicá el motivo y reabrí. Compará con plazo vencido y con el acceso de un seguidor.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Resolución"
+    },
+    {
+      "tablero": "M-V3F-Resolucion",
+      "tweaks": {
+        "estado": "Organización no disponible",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "16 · Confirmar la solución · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Pregunta» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Respondé si se resolvió. Si se repite, explicá el motivo y reabrí. Compará con plazo vencido y con el acceso de un seguidor.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Resolución"
+    },
+    {
+      "tablero": "M-V3F-Resolucion",
+      "tweaks": {
+        "estado": "Módulo apagado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "16 · Confirmar la solución · Módulo apagado",
+      "texto": "Compará «Módulo apagado» con «Pregunta» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Respondé si se resolvió. Si se repite, explicá el motivo y reabrí. Compará con plazo vencido y con el acceso de un seguidor.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Resolución"
+    },
+    {
+      "tablero": "M-V3F-Resolucion",
+      "tweaks": {
+        "estado": "Límite de solicitudes",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "16 · Confirmar la solución · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Pregunta» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Respondé si se resolvió. Si se repite, explicá el motivo y reabrí. Compará con plazo vencido y con el acceso de un seguidor.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Resolución"
+    },
+    {
+      "tablero": "M-V3F-Resolucion",
+      "tweaks": {
+        "estado": "Confirmación repetida",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "16 · Confirmar la solución · Confirmación repetida",
+      "texto": "Compará «Confirmación repetida» con «Pregunta» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Respondé si se resolvió. Si se repite, explicá el motivo y reabrí. Compará con plazo vencido y con el acceso de un seguidor.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Resolución"
+    },
+    {
+      "tablero": "M-V3F-Resolucion",
+      "tweaks": {
+        "estado": "Reapertura avisada",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "16 · Confirmar la solución · Reapertura avisada",
+      "texto": "Compará «Reapertura avisada» con «Pregunta» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "D4 · Reabrir con motivo crea un episodio y vuelve a evaluar preferencias.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Resolución"
+    },
+    {
+      "tablero": "M-V3F-Resolucion",
+      "tweaks": {
+        "estado": "Solo seguidor",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "16 · Confirmar la solución · Solo seguidor",
+      "texto": "Compará «Solo seguidor» con «Pregunta» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Respondé si se resolvió. Si se repite, explicá el motivo y reabrí. Compará con plazo vencido y con el acceso de un seguidor.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Resolución"
+    },
+    {
+      "tablero": "M-V3F-Resolucion",
+      "tweaks": {
+        "estado": "Aviso de resolución",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "16 · Confirmar la solución · Aviso de resolución",
+      "texto": "Compará «Aviso de resolución» con «Pregunta» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Respondé si se resolvió. Si se repite, explicá el motivo y reabrí. Compará con plazo vencido y con el acceso de un seguidor.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Resolución"
+    },
+    {
+      "tablero": "M-V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Entrada",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "17 · Soporte por WhatsApp · Entrada",
+      "texto": "Compará «Entrada» con «Elegir organización» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Elegí una organización, revisá privacidad y confirmá el pedido. Compará con un operador activo y una propuesta vencida.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "M-V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Verificar identidad",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "17 · Soporte por WhatsApp · Verificar identidad",
+      "texto": "Compará «Verificar identidad» con «Elegir organización» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Elegí una organización, revisá privacidad y confirmá el pedido. Compará con un operador activo y una propuesta vencida.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "M-V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Privacidad",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "17 · Soporte por WhatsApp · Privacidad",
+      "texto": "Compará «Privacidad» con «Elegir organización» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Elegí una organización, revisá privacidad y confirmá el pedido. Compará con un operador activo y una propuesta vencida.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "M-V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Revisar",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "17 · Soporte por WhatsApp · Revisar",
+      "texto": "Compará «Revisar» con «Elegir organización» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Elegí una organización, revisá privacidad y confirmá el pedido. Compará con un operador activo y una propuesta vencida.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "M-V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Cambiar",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "17 · Soporte por WhatsApp · Cambiar",
+      "texto": "Compará «Cambiar» con «Elegir organización» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Elegí una organización, revisá privacidad y confirmá el pedido. Compará con un operador activo y una propuesta vencida.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "M-V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Aceptado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "17 · Soporte por WhatsApp · Aceptado",
+      "texto": "Compará «Aceptado» con «Elegir organización» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Elegí una organización, revisá privacidad y confirmá el pedido. Compará con un operador activo y una propuesta vencida.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "M-V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Propuesta vencida",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "17 · Soporte por WhatsApp · Propuesta vencida",
+      "texto": "Compará «Propuesta vencida» con la vista inicial.",
+      "resultado": "No se reutilizan botones anteriores. El operador tiene prioridad.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "M-V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Operador",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "17 · Soporte por WhatsApp · Operador",
+      "texto": "Compará «Operador» con «Elegir organización» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Elegí una organización, revisá privacidad y confirmá el pedido. Compará con un operador activo y una propuesta vencida.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "M-V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Consultas apagadas",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "17 · Soporte por WhatsApp · Consultas apagadas",
+      "texto": "Compará «Consultas apagadas» con «Elegir organización» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Elegí una organización, revisá privacidad y confirmá el pedido. Compará con un operador activo y una propuesta vencida.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "M-V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Sin organizaciones",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "17 · Soporte por WhatsApp · Sin organizaciones",
+      "texto": "Compará «Sin organizaciones» con «Elegir organización» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Elegí una organización, revisá privacidad y confirmá el pedido. Compará con un operador activo y una propuesta vencida.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "M-V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Aviso agrupado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "17 · Soporte por WhatsApp · Aviso agrupado",
+      "texto": "Compará «Aviso agrupado» con «Elegir organización» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "WhatsApp de Plataforma entrega un aviso mínimo y un enlace al panel.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "M-V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Cargando",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "17 · Soporte por WhatsApp · Cargando",
+      "texto": "Compará «Cargando» con «Elegir organización» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Elegí una organización, revisá privacidad y confirmá el pedido. Compará con un operador activo y una propuesta vencida.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "M-V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Error recuperable",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "17 · Soporte por WhatsApp · Error recuperable",
+      "texto": "Compará «Error recuperable» con «Elegir organización» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Elegí una organización, revisá privacidad y confirmá el pedido. Compará con un operador activo y una propuesta vencida.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "M-V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Sin permiso",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "17 · Soporte por WhatsApp · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Elegir organización» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Elegí una organización, revisá privacidad y confirmá el pedido. Compará con un operador activo y una propuesta vencida.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "M-V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Organización no disponible",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "17 · Soporte por WhatsApp · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Elegir organización» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Elegí una organización, revisá privacidad y confirmá el pedido. Compará con un operador activo y una propuesta vencida.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "M-V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Módulo apagado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "17 · Soporte por WhatsApp · Módulo apagado",
+      "texto": "Compará «Módulo apagado» con «Elegir organización» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Elegí una organización, revisá privacidad y confirmá el pedido. Compará con un operador activo y una propuesta vencida.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "M-V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Límite de solicitudes",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "17 · Soporte por WhatsApp · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Elegir organización» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Elegí una organización, revisá privacidad y confirmá el pedido. Compará con un operador activo y una propuesta vencida.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "M-V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Aviso de reapertura",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "17 · Soporte por WhatsApp · Aviso de reapertura",
+      "texto": "Compará «Aviso de reapertura» con «Elegir organización» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Elegí una organización, revisá privacidad y confirmá el pedido. Compará con un operador activo y una propuesta vencida.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "M-V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Enlace vencido",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "17 · Soporte por WhatsApp · Enlace vencido",
+      "texto": "Compará «Enlace vencido» con «Elegir organización» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "La referencia no permite abrir el recurso desde otra sesión.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "M-V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Membresía suspendida",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "17 · Soporte por WhatsApp · Membresía suspendida",
+      "texto": "Compará «Membresía suspendida» con «Elegir organización» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Elegí una organización, revisá privacidad y confirmá el pedido. Compará con un operador activo y una propuesta vencida.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "M-V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Canal desactivado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "17 · Soporte por WhatsApp · Canal desactivado",
+      "texto": "Compará «Canal desactivado» con «Elegir organización» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Elegí una organización, revisá privacidad y confirmá el pedido. Compará con un operador activo y una propuesta vencida.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "M-V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Entrega incierta",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "17 · Soporte por WhatsApp · Entrega incierta",
+      "texto": "Compará «Entrega incierta» con «Elegir organización» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Elegí una organización, revisá privacidad y confirmá el pedido. Compará con un operador activo y una propuesta vencida.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "M-V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Cambio de cuenta",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "17 · Soporte por WhatsApp · Cambio de cuenta",
+      "texto": "Compará «Cambio de cuenta» con «Elegir organización» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Elegí una organización, revisá privacidad y confirmá el pedido. Compará con un operador activo y una propuesta vencida.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "M-V3F-Agente",
+      "tweaks": {
+        "estado": "Caso propio",
+        "idioma": "Español"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "titulo": "18 · Casos del asistente · Caso propio",
+      "texto": "Compará «Caso propio» con «Caso fijo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Verificá el caso fijo y el orden de derivación. Probar muestra una simulación sin crear pedidos reales.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Plataforma · WhatsApp · Asistente"
+    },
+    {
+      "tablero": "M-V3F-Agente",
+      "tweaks": {
+        "estado": "Operador",
+        "idioma": "Español"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "titulo": "18 · Casos del asistente · Operador",
+      "texto": "Compará «Operador» con «Caso fijo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "D3 · Si atiende una persona, el Asistente deja el turno.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Plataforma · WhatsApp · Asistente"
+    },
+    {
+      "tablero": "M-V3F-Agente",
+      "tweaks": {
+        "estado": "Sin Soporte",
+        "idioma": "Español"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "titulo": "18 · Casos del asistente · Sin Soporte",
+      "texto": "Compará «Sin Soporte» con la vista inicial.",
+      "resultado": "El resto de los casos y el ingreso continúan disponibles.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Plataforma · WhatsApp · Asistente"
+    },
+    {
+      "tablero": "M-V3F-Agente",
+      "tweaks": {
+        "estado": "Cargando",
+        "idioma": "Español"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "titulo": "18 · Casos del asistente · Cargando",
+      "texto": "Compará «Cargando» con «Caso fijo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Verificá el caso fijo y el orden de derivación. Probar muestra una simulación sin crear pedidos reales.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Plataforma · WhatsApp · Asistente"
+    },
+    {
+      "tablero": "M-V3F-Agente",
+      "tweaks": {
+        "estado": "Error recuperable",
+        "idioma": "Español"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "titulo": "18 · Casos del asistente · Error recuperable",
+      "texto": "Compará «Error recuperable» con «Caso fijo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Verificá el caso fijo y el orden de derivación. Probar muestra una simulación sin crear pedidos reales.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Plataforma · WhatsApp · Asistente"
+    },
+    {
+      "tablero": "M-V3F-Agente",
+      "tweaks": {
+        "estado": "Sin permiso",
+        "idioma": "Español"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "titulo": "18 · Casos del asistente · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Caso fijo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Verificá el caso fijo y el orden de derivación. Probar muestra una simulación sin crear pedidos reales.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Plataforma · WhatsApp · Asistente"
+    },
+    {
+      "tablero": "M-V3F-Agente",
+      "tweaks": {
+        "estado": "Organización no disponible",
+        "idioma": "Español"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "titulo": "18 · Casos del asistente · Organización no disponible",
+      "texto": "Compará «Organización no disponible» con «Caso fijo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Verificá el caso fijo y el orden de derivación. Probar muestra una simulación sin crear pedidos reales.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Plataforma · WhatsApp · Asistente"
+    },
+    {
+      "tablero": "M-V3F-Agente",
+      "tweaks": {
+        "estado": "Módulo apagado",
+        "idioma": "Español"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "titulo": "18 · Casos del asistente · Módulo apagado",
+      "texto": "Compará «Módulo apagado» con «Caso fijo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Verificá el caso fijo y el orden de derivación. Probar muestra una simulación sin crear pedidos reales.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Plataforma · WhatsApp · Asistente"
+    },
+    {
+      "tablero": "M-V3F-Agente",
+      "tweaks": {
+        "estado": "Límite de solicitudes",
+        "idioma": "Español"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "titulo": "18 · Casos del asistente · Límite de solicitudes",
+      "texto": "Compará «Límite de solicitudes» con «Caso fijo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Verificá el caso fijo y el orden de derivación. Probar muestra una simulación sin crear pedidos reales.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Plataforma · WhatsApp · Asistente"
+    },
+    {
+      "tablero": "M-V3F-Agente",
+      "tweaks": {
+        "estado": "Atención manual",
+        "idioma": "Español"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "titulo": "18 · Casos del asistente · Atención manual",
+      "texto": "Compará «Atención manual» con «Caso fijo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Verificá el caso fijo y el orden de derivación. Probar muestra una simulación sin crear pedidos reales.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Plataforma · WhatsApp · Asistente"
+    }
+  ]
+}

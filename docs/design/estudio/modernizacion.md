@@ -1,12 +1,12 @@
 # Modernización visual · Inventario de partida
 
-**Corte del 17/12/2026 · V3E.** El plan de Diseño vive en el back, en `docs/plans/2026-12-16-modernizacion-visual.md`. Esta lista permite localizar cada fuente incluso cuando se renueva la navegación. Para abrir una, buscá el ID en el Estudio. El prefijo `M-` identifica su vista de teléfono por convención. No deducir la aprobación, el acceso ni la existencia de una ruta por el nombre.
+**Corte del 17/12/2026 · V3F.** El plan de Diseño vive en el back, en `docs/plans/2026-12-16-modernizacion-visual.md`. Esta lista permite localizar cada fuente incluso cuando se renueva la navegación. Para abrir una, buscá el ID en el Estudio. El prefijo `M-` identifica su vista de teléfono por convención. No deducir la aprobación, el acceso ni la existencia de una ruta por el nombre.
 
 ## Fuentes del Estudio
 
-1586 tableros y 172 recorridos en el corte de V3E. Incluye las 78 parejas y catorce recorridos de la [propuesta independiente de IA](IA-Empresas/README.md), sin darla por aprobada. Cada ID aparece una vez. **×2** indica ambos IDs del par. Un nombre sin esa marca requiere comprobar si existe una contraparte con otra convención, si es una pieza auxiliar o si falta diseñarla. El conteo corresponde a tableros, incluidos mapas y antecedentes.
+1650 tableros y 186 recorridos en el corte de V3F. Incluye las 92 parejas y dieciocho recorridos de la [propuesta independiente de IA](IA-Empresas/README.md), sin darla por aprobada. Cada ID aparece una vez. **×2** indica ambos IDs del par. Un nombre sin esa marca requiere comprobar si existe una contraparte con otra convención, si es una pieza auxiliar o si falta diseñarla. El conteo corresponde a tableros, incluidos mapas y antecedentes.
 
-**Referencia** agrupa material que sirve para comparar. **Control** agrupa criterios, guías e índices que deben seguir la decisión al cerrar una tanda. Las letras V agrupan tareas de diseño según el plan. El ajuste aprobado del 16/12 incorpora [T22R](T22R-Modalidad/README.md) y [E26](E26-CM1/README.md). Los 32 T22 anteriores pasan a referencia. Los cuatro pares de SQL quedan sujetos a K0 de KAN-477. Aprobadas V0 y V1A–D para las cuatro marcas en ambos tamaños. Las 13 parejas MS quedan modernizadas. [V1E](V1E-Sistema/guia.md) agrega dos tableros de control y [dos recorridos de 36 pasos](V1E-Sistema/pruebas.md). [V2A aprobada](V2A-Accesos/README.md) agrega 16 tableros y dos recorridos de 42 pasos. [V2B aprobada](V2B-Empresas/README.md) agrega 32 tableros y dos recorridos de 82 pasos. [V2C aprobada](V2C-Configuracion/README.md) agrega 32 tableros y dos recorridos de 92 pasos. [V2D aprobada](V2D-Plataforma/README.md) agrega 48 tableros y dos recorridos de 128 pasos. [V2E aprobada](V2E-Inicio/README.md) agrega 48 tableros y dos recorridos de 128 pasos con Inicio móvil de Plataforma. [V2F aprobada](V2F-WhatsApp/README.md) agrega 64 tableros y dos recorridos de 178 pasos con las mejoras de 15, 27 y 32. [V2G aprobada](V2G-Asistente/README.md) agrega 80 tableros y dos recorridos de 229 pasos. V2 queda cerrada con 160 parejas. [V3A aprobada](V3A-WhatsApp/README.md) suma 112 tableros y dos recorridos de 333 pasos. [V3B aprobada](V3B-Notificaciones/README.md) suma 28 tableros y dos recorridos de 320 pasos. [V3C aprobada](V3C-Notificaciones/README.md) suma 42 tableros y dos recorridos de 475 pasos. [V3D aprobada](V3D-Notificaciones/README.md) suma 24 tableros y dos recorridos de 282 pasos. [V3E aprobada](V3E-Notificaciones/README.md) suma 28 tableros y dos recorridos de 341 pasos. [Notificaciones](notificaciones.md) reúne las 61 parejas aprobadas y cuatro recorridos transversales. Conservar las aprobaciones anteriores hasta que exista un reemplazo explícito.
+**Referencia** agrupa material que sirve para comparar. **Control** agrupa criterios, guías e índices que deben seguir la decisión al cerrar una tanda. Las letras V agrupan tareas de diseño según el plan. El ajuste aprobado del 16/12 incorpora [T22R](T22R-Modalidad/README.md) y [E26](E26-CM1/README.md). Los 32 T22 anteriores pasan a referencia. Los cuatro pares de SQL quedan sujetos a K0 de KAN-477. Aprobadas V0 y V1A–D para las cuatro marcas en ambos tamaños. Las 13 parejas MS quedan modernizadas. [V1E](V1E-Sistema/guia.md) agrega dos tableros de control y [dos recorridos de 36 pasos](V1E-Sistema/pruebas.md). [V2A aprobada](V2A-Accesos/README.md) agrega 16 tableros y dos recorridos de 42 pasos. [V2B aprobada](V2B-Empresas/README.md) agrega 32 tableros y dos recorridos de 82 pasos. [V2C aprobada](V2C-Configuracion/README.md) agrega 32 tableros y dos recorridos de 92 pasos. [V2D aprobada](V2D-Plataforma/README.md) agrega 48 tableros y dos recorridos de 128 pasos. [V2E aprobada](V2E-Inicio/README.md) agrega 48 tableros y dos recorridos de 128 pasos con Inicio móvil de Plataforma. [V2F aprobada](V2F-WhatsApp/README.md) agrega 64 tableros y dos recorridos de 178 pasos con las mejoras de 15, 27 y 32. [V2G aprobada](V2G-Asistente/README.md) agrega 80 tableros y dos recorridos de 229 pasos. V2 queda cerrada con 160 parejas. [V3A aprobada](V3A-WhatsApp/README.md) suma 112 tableros y dos recorridos de 333 pasos. [V3B aprobada](V3B-Notificaciones/README.md) suma 28 tableros y dos recorridos de 320 pasos. [V3C aprobada](V3C-Notificaciones/README.md) suma 42 tableros y dos recorridos de 475 pasos. [V3D aprobada](V3D-Notificaciones/README.md) suma 24 tableros y dos recorridos de 282 pasos. [V3E aprobada](V3E-Notificaciones/README.md) suma 28 tableros y dos recorridos de 341 pasos. [Notificaciones](notificaciones.md) reúne las 61 parejas aprobadas y cuatro recorridos transversales. [V3F aprobada](V3F-Soporte/README.md) suma 36 tableros y ocho recorridos. [Revisión transversal](revision-transversal.md) reúne doce circuitos en dos recorridos de 66 pasos y separa la cobertura de V4–V6. Conservar las aprobaciones anteriores hasta que exista un reemplazo explícito.
 
 | Tanda | Página del catálogo | Tableros | Identificadores |
 | --- | --- | ---: | --- |
@@ -140,6 +140,8 @@
 | Referencia | Antes de V3B · N1 · Bandeja y preferencias | 6 | `NT-Bandeja` ×2, `NT-Preferencias` ×2, `NT-Abrir` ×2 |
 | Referencia | Antes de V3B · N2 · Recordatorios y reglas | 12 | `NT-Recordatorios` ×2, `NT-Recordatorio` ×2, `NT-Reglas` ×2, `NT-Regla` ×2, `NT-Simulacion` ×2, `NT-Agenda` ×2 |
 | Referencia | Antes de V3B · N3 · Correo y diagnóstico | 10 | `NT-Resumen` ×2, `NT-Entregas` ×2, `NT-Diagnostico` ×2, `NT-Revision` ×2, `Plat-NT-Remitentes` ×2 |
+| Propuesta independiente | IA · Conectar y conversar · Organización | 14 | `IA-OrgClienteMCP` ×2, `IA-OrgViaMCP` ×2, `IA-OrgPuenteMCP` ×2, `IA-OrgInferenciaMCP` ×2, `IA-OrgSeleccionMCP` ×2, `IA-OrgConversarMCP` ×2, `IA-OrgDetalleUsoMCP` ×2 |
+| Propuesta independiente | IA · Conectar y conversar · Plataforma | 14 | `IA-PlatClienteMCP` ×2, `IA-PlatViaMCP` ×2, `IA-PlatPuenteMCP` ×2, `IA-PlatInferenciaMCP` ×2, `IA-PlatSeleccionMCP` ×2, `IA-PlatConversarMCP` ×2, `IA-PlatDetalleUsoMCP` ×2 |
 | Propuesta independiente | IA · Conectar el sistema | 16 | `IA-Conexion` ×2, `IA-Tunel` ×2, `IA-Prueba` ×2, `IA-Origen` ×2, `IA-Campos` ×2, `IA-Reglas` ×2, `IA-Revision` ×2, `IA-Aprobada` ×2 |
 | Propuesta independiente | IA · Administrar IA y gasto | 14 | `IA-Proveedor` ×2, `IA-Modelos` ×2, `IA-Privacidad` ×2, `IA-Accesos` ×2, `IA-Ensayo` ×2, `IA-Uso` ×2, `IA-Costos` ×2 |
 | Propuesta independiente | IA · Consultar el inventario | 12 | `IA-Pregunta` ×2, `IA-Aclarar` ×2, `IA-Resultado` ×2, `IA-Detalle` ×2, `IA-Limite` ×2, `IA-Cambio` ×2 |
@@ -167,13 +169,20 @@
 | Referencia | Antes de V3E · N10 · Conexiones externas | 8 | `NT-Fuente-Externa` ×2, `NT-Mapeo` ×2, `NT-Sincronizacion` ×2, `NT-Entrada` ×2 |
 | Referencia | Antes de V3E · N11 · Canales y dispositivos | 12 | `Plat-NT-Canales` ×2, `NT-Canales` ×2, `NT-Canal` ×2, `NT-Dispositivos` ×2, `NT-Preferencia-Canal` ×2, `NT-Aviso-Interno` ×2 |
 | Referencia | Antes de V3E · N12 · Resultados y operación | 8 | `NT-Resultados` ×2, `Plat-NT-Operacion` ×2, `NT-Detalle-Ejecucion` ×2, `Plat-NT-Recuperacion` ×2 |
-| V3 | S1 · Pedir ayuda | 6 | `SO-Pedidos` ×2, `SO-Nuevo` ×2, `SO-Inicio` ×2 |
-| V3 | S2 · Seguir el pedido | 6 | `SO-Detalle` ×2, `SO-Avisos` ×2, `SO-Preferencias` ×2 |
-| V3 | S3 · Video y conservación | 8 | `SO-Grabacion` ×2, `SO-Video` ×2, `SO-Limites` ×2, `SO-Borrar` ×2 |
-| V3 | S4 · Sumarse | 4 | `SO-Similares` ×2, `SO-Adhesion` ×2 |
-| V3 | S5 · Clasificación | 2 | `SO-Clasificacion` ×2 |
-| V3 | S6 · Resolver | 6 | `SO-Falla` ×2, `SO-Sistema` ×2, `SO-Resolucion` ×2 |
-| V3 | S7 · WhatsApp | 4 | `SO-WhatsApp` ×2, `SO-Agente` ×2 |
+| V3F | S1 · Pedir ayuda | 6 | `V3F-Pedidos` ×2, `V3F-Nuevo` ×2, `V3F-Inicio` ×2 |
+| Referencia | Antes de V3F · S1 · Pedir ayuda | 6 | `SO-Pedidos` ×2, `SO-Nuevo` ×2, `SO-Inicio` ×2 |
+| V3F | S2 · Seguir el pedido | 6 | `V3F-Detalle` ×2, `V3F-Avisos` ×2, `V3F-Preferencias` ×2 |
+| Referencia | Antes de V3F · S2 · Seguir el pedido | 6 | `SO-Detalle` ×2, `SO-Avisos` ×2, `SO-Preferencias` ×2 |
+| V3F | S3 · Video y conservación | 8 | `V3F-Grabacion` ×2, `V3F-Video` ×2, `V3F-Limites` ×2, `V3F-Borrar` ×2 |
+| Referencia | Antes de V3F · S3 · Video y conservación | 8 | `SO-Grabacion` ×2, `SO-Video` ×2, `SO-Limites` ×2, `SO-Borrar` ×2 |
+| V3F | S4 · Sumarse | 4 | `V3F-Similares` ×2, `V3F-Adhesion` ×2 |
+| Referencia | Antes de V3F · S4 · Sumarse | 4 | `SO-Similares` ×2, `SO-Adhesion` ×2 |
+| V3F | S5 · Clasificación | 2 | `V3F-Clasificacion` ×2 |
+| Referencia | Antes de V3F · S5 · Clasificación | 2 | `SO-Clasificacion` ×2 |
+| V3F | S6 · Resolver | 6 | `V3F-Falla` ×2, `V3F-Sistema` ×2, `V3F-Resolucion` ×2 |
+| Referencia | Antes de V3F · S6 · Resolver | 6 | `SO-Falla` ×2, `SO-Sistema` ×2, `SO-Resolucion` ×2 |
+| V3F | S7 · WhatsApp | 4 | `V3F-WhatsApp` ×2, `V3F-Agente` ×2 |
+| Referencia | Antes de V3F · S7 · WhatsApp | 4 | `SO-WhatsApp` ×2, `SO-Agente` ×2 |
 | Referencia | 317 · Corte inicial · Formularios por WhatsApp | 8 | `T22-Modalidad` ×2, `T22-Participante` ×2, `T22-Carga` ×2, `T22-Limites` ×2 |
 | Referencia | 318 · Corte inicial · Proveedores y modelos | 4 | `T22-Proveedor` ×2, `T22-Modelos` ×2 |
 | Referencia | 319 · Corte inicial · Tareas de Plataforma | 4 | `T22-Tareas` ×2, `T22-Horario` ×2 |

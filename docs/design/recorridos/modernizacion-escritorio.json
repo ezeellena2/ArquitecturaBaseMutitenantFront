@@ -1,0 +1,813 @@
+{
+  "id": "modernizacion-escritorio",
+  "titulo": "Modernización · Cruces V0 a V3 · Escritorio",
+  "orden": 820,
+  "resumen": "Doce circuitos de comparación. Cada paso tiene datos independientes. Revisá actor y acceso al pasar entre áreas.",
+  "pasos": [
+    {
+      "tablero": "V2E-Acceso",
+      "tweaks": {
+        "estado": "Cambiar de acceso"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "01 · Acceso y empresa · Cambiar de acceso",
+      "texto": "Elegí un contexto. No se combinan los datos de Organización con los personales.",
+      "resultado": "Elegí un contexto. No se combinan los datos de Organización con los personales.",
+      "avanzar": "Confirmá el acceso actual, el permiso efectivo y el alcance de una empresa. Al perderlo debe cerrarse la propuesta abierta y descartarse el resultado tardío.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "V2A-Usuario",
+      "tweaks": {
+        "estado": "Acceso del usuario"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "01 · Acceso y empresa · Acceso del usuario",
+      "texto": "Revisá el estado, el rol general y las empresas. Probá cambiar el rol de Delta S.A.",
+      "resultado": "La edición separa organización y empresa.",
+      "avanzar": "Confirmá el acceso actual, el permiso efectivo y el alcance de una empresa. Al perderlo debe cerrarse la propuesta abierta y descartarse el resultado tardío.",
+      "ruta": "Organización / Usuarios"
+    },
+    {
+      "tablero": "V2B-CambiarRoles",
+      "tweaks": {
+        "estado": "Cambiar roles"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "01 · Acceso y empresa · Cambiar roles",
+      "texto": "Revisá el alcance de cada rol de Tomás Acosta. Solo se cambia su acceso a Delta S.A.",
+      "resultado": "Revisá el alcance de cada rol de Tomás Acosta. Solo se cambia su acceso a Delta S.A.",
+      "avanzar": "Confirmá el acceso actual, el permiso efectivo y el alcance de una empresa. Al perderlo debe cerrarse la propuesta abierta y descartarse el resultado tardío.",
+      "ruta": "Organización / Empresas"
+    },
+    {
+      "tablero": "V3D-Empresa",
+      "tweaks": {
+        "estado": "Asignación retirada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "01 · Acceso y empresa · Asignación retirada",
+      "texto": "Asignación retirada · El ámbito incluye empresa y revisión. Al perder la asignación se descartan las reglas y sus acciones.",
+      "resultado": "Asignación retirada · El ámbito incluye empresa y revisión. Al perder la asignación se descartan las reglas y sus acciones.",
+      "avanzar": "Confirmá el acceso actual, el permiso efectivo y el alcance de una empresa. Al perderlo debe cerrarse la propuesta abierta y descartarse el resultado tardío.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "V2G-Propuesta",
+      "tweaks": {
+        "estado": "Permiso retirado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "01 · Acceso y empresa · Permiso retirado",
+      "texto": "Permiso retirado · Referencia futura de V3. Hoy la lista de acciones calificadas está vacía. La revisión humana ocurre en la pantalla de origen.",
+      "resultado": "Permiso retirado · Referencia futura de V3. Hoy la lista de acciones calificadas está vacía. La revisión humana ocurre en la pantalla de origen.",
+      "avanzar": "Confirmá el acceso actual, el permiso efectivo y el alcance de una empresa. Al perderlo debe cerrarse la propuesta abierta y descartarse el resultado tardío.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2A-Operadores",
+      "tweaks": {
+        "estado": "Operadores"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "02 · Operador y administración · Operadores",
+      "texto": "La lista comparte la ruta de Cuentas. Abrí a Laura Díaz para revisar sus permisos.",
+      "resultado": "Cuentas muestra solo operadores.",
+      "avanzar": "Separá la cuenta de Plataforma, el permiso individual y la operación en una organización. La auditoría visible depende del acceso.",
+      "ruta": "Plataforma / Cuentas"
+    },
+    {
+      "tablero": "V2A-Permisos",
+      "tweaks": {
+        "estado": "Cambiar permisos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "02 · Operador y administración · Cambiar permisos",
+      "texto": "Marcá un permiso, revisá los incluidos y completá el motivo. La demostración termina antes de confirmar identidad.",
+      "resultado": "Se revisan el cambio y el motivo.",
+      "avanzar": "Separá la cuenta de Plataforma, el permiso individual y la operación en una organización. La auditoría visible depende del acceso.",
+      "ruta": "Plataforma / Cuentas"
+    },
+    {
+      "tablero": "V2E-Plataforma",
+      "tweaks": {
+        "estado": "Inicio de Plataforma"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "02 · Operador y administración · Inicio de Plataforma",
+      "texto": "Dos fuentes de trabajo independientes para un operador exclusivo. En celular también se accede a ellas desde Inicio.",
+      "resultado": "Dos fuentes de trabajo independientes para un operador exclusivo. En celular también se accede a ellas desde Inicio.",
+      "avanzar": "Separá la cuenta de Plataforma, el permiso individual y la operación en una organización. La auditoría visible depende del acceso.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "V2B-Organizaciones",
+      "tweaks": {
+        "estado": "Organizaciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "02 · Operador y administración · Organizaciones",
+      "texto": "Buscá por nombre, subdominio o contacto del dueño. Compará estados y origen de la solicitud.",
+      "resultado": "Buscá por nombre, subdominio o contacto del dueño. Compará estados y origen de la solicitud.",
+      "avanzar": "Separá la cuenta de Plataforma, el permiso individual y la operación en una organización. La auditoría visible depende del acceso.",
+      "ruta": "Plataforma / Organizaciones"
+    },
+    {
+      "tablero": "V2C-Auditoria",
+      "tweaks": {
+        "estado": "Auditoría de Organización"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "02 · Operador y administración · Auditoría de Organización",
+      "texto": "Leé los movimientos en la zona de Grupo Delta y abrí un cambio. La lista avanza sin calcular el total.",
+      "resultado": "Leé los movimientos en la zona de Grupo Delta y abrí un cambio. La lista avanza sin calcular el total.",
+      "avanzar": "Separá la cuenta de Plataforma, el permiso individual y la operación en una organización. La auditoría visible depende del acceso.",
+      "ruta": "Organización / Auditoría"
+    },
+    {
+      "tablero": "V2C-Seguridad",
+      "tweaks": {
+        "estado": "Auditoría de Plataforma"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "02 · Operador y administración · Auditoría de Plataforma",
+      "texto": "Revisá eventos e ingresos como operador con permiso individual. El día se calcula en tu zona.",
+      "resultado": "Revisá eventos e ingresos como operador con permiso individual. El día se calcula en tu zona.",
+      "avanzar": "Separá la cuenta de Plataforma, el permiso individual y la operación en una organización. La auditoría visible depende del acceso.",
+      "ruta": "Plataforma / Auditoría"
+    },
+    {
+      "tablero": "V2E-Modulos",
+      "tweaks": {
+        "estado": "Pendientes de módulos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "03 · Contratación y retorno · Pendientes de módulos",
+      "texto": "Revisá avisos de WhatsApp y aprobaciones de Formularios. Cada destino exige módulo y permiso vigentes.",
+      "resultado": "Revisá avisos de WhatsApp y aprobaciones de Formularios. Cada destino exige módulo y permiso vigentes.",
+      "avanzar": "Seguí el pedido de alta desde la sugerencia hasta la vuelta del proveedor. Una vuelta sin confirmar conserva el estado pendiente. Confirmar no se delega.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "MS-Pedir",
+      "tweaks": {
+        "estado": "Propuesta del asistente"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "03 · Contratación y retorno · Pedir un módulo · Propuesta del asistente",
+      "texto": "Revisá la propuesta del asistente y el módulo seleccionado.",
+      "resultado": "La persona confirma el pedido sin cargo para Grupo Delta. Plataforma resuelve y avisa por correo.",
+      "avanzar": "Seguí el pedido de alta desde la sugerencia hasta la vuelta del proveedor. Una vuelta sin confirmar conserva el estado pendiente. Confirmar no se delega.",
+      "ruta": "/org/modulos · Pedir"
+    },
+    {
+      "tablero": "MS-Suscribir",
+      "tweaks": {
+        "estado": "En prueba: el primer cobro al terminarla"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "03 · Contratación y retorno · Suscribirme · En prueba: el primer cobro al terminarla",
+      "texto": "Revisá la tarjeta de Formularios, los beneficios y el calendario de Grupo Delta.",
+      "resultado": "Hoy no se cobra la cuota. El primer cobro es de $ 25.000 el 26/12/2026. La casilla está vacía y el botón deshabilitado.",
+      "avanzar": "Seguí el pedido de alta desde la sugerencia hasta la vuelta del proveedor. Una vuelta sin confirmar conserva el estado pendiente. Confirmar no se delega.",
+      "ruta": "/org/modulos · Suscribirme"
+    },
+    {
+      "tablero": "MS-Suscribir",
+      "tweaks": {
+        "estado": "Pago sin confirmar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "03 · Contratación y retorno · Suscribirme · Pago sin confirmar",
+      "texto": "Revisá el regreso desde Mercado Pago con la confirmación pendiente.",
+      "resultado": "Se mantiene la prueba hasta el 26/12/2026. El regreso no acredita un pago y no se ofrece otra alta.",
+      "avanzar": "Seguí el pedido de alta desde la sugerencia hasta la vuelta del proveedor. Una vuelta sin confirmar conserva el estado pendiente. Confirmar no se delega.",
+      "ruta": "/org/modulos · Suscribirme"
+    },
+    {
+      "tablero": "MS-Suscripciones",
+      "tweaks": {
+        "estado": "Suscripciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "03 · Contratación y retorno · Suscripciones · Suscripciones",
+      "texto": "Filtrá por Activa y abrí Grupo Delta · Formularios.",
+      "resultado": "Se marca el cobro repetido y se conserva el filtro. No hay devolución automática.",
+      "avanzar": "Seguí el pedido de alta desde la sugerencia hasta la vuelta del proveedor. Una vuelta sin confirmar conserva el estado pendiente. Confirmar no se delega.",
+      "ruta": "/plataforma/modulos/suscripciones"
+    },
+    {
+      "tablero": "MS-Mensajes",
+      "tweaks": {
+        "estado": "Precio nuevo"
+      },
+      "actor": "Lucía Fernández · destinataria",
+      "titulo": "03 · Contratación y retorno · Avisos de módulos · Precio nuevo",
+      "texto": "Compará $ 25.000 y $ 28.000 por mes.",
+      "resultado": "El cambio del 01/01 no asegura su aplicación a la cuota sin confirmación a tiempo.",
+      "avanzar": "Seguí el pedido de alta desde la sugerencia hasta la vuelta del proveedor. Una vuelta sin confirmar conserva el estado pendiente. Confirmar no se delega.",
+      "ruta": "Avisos operativos · Vista previa"
+    },
+    {
+      "tablero": "V2E-Recuperaciones",
+      "tweaks": {
+        "estado": "Recuperaciones pendientes"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "04 · Recuperación y tareas · Recuperaciones pendientes",
+      "texto": "Abrí los pedidos en V2E. No hay aprobación directa desde Inicio ni datos de los métodos de acceso.",
+      "resultado": "Abrí los pedidos en V2E. No hay aprobación directa desde Inicio ni datos de los métodos de acceso.",
+      "avanzar": "Compará decisiones privilegiadas con una tarea operativa. La espera, el rechazo y la falta de respuesta permiten acciones distintas. Volver a consultar evita repetir un efecto.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "V2D-Revision",
+      "tweaks": {
+        "estado": "Revisar solicitud"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "04 · Recuperación y tareas · Revisar solicitud",
+      "texto": "Compará el método anterior y el nuevo verificado. La decisión requiere motivo y conserva los otros métodos.",
+      "resultado": "Compará el método anterior y el nuevo verificado. La decisión requiere motivo y conserva los otros métodos.",
+      "avanzar": "Compará decisiones privilegiadas con una tarea operativa. La espera, el rechazo y la falta de respuesta permiten acciones distintas. Volver a consultar evita repetir un efecto.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "V2D-Aprobar",
+      "tweaks": {
+        "estado": "Confirmar aprobación"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "04 · Recuperación y tareas · Confirmar aprobación",
+      "texto": "Comprobá el pedido y el destino. Si la prueba está vigente no hace falta renovarla.",
+      "resultado": "Comprobá el pedido y el destino. Si la prueba está vigente no hace falta renovarla.",
+      "avanzar": "Compará decisiones privilegiadas con una tarea operativa. La espera, el rechazo y la falta de respuesta permiten acciones distintas. Volver a consultar evita repetir un efecto.",
+      "ruta": "Plataforma / Recuperaciones"
+    },
+    {
+      "tablero": "V2E-Ejecutar",
+      "tweaks": {
+        "estado": "Confirmar ejecución"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "04 · Recuperación y tareas · Confirmar ejecución",
+      "texto": "Revisá tarea, solicitante y motivo antes de aceptar. La programación se conserva.",
+      "resultado": "Revisá tarea, solicitante y motivo antes de aceptar. La programación se conserva.",
+      "avanzar": "Compará decisiones privilegiadas con una tarea operativa. La espera, el rechazo y la falta de respuesta permiten acciones distintas. Volver a consultar evita repetir un efecto.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "V2E-Incierta",
+      "tweaks": {
+        "estado": "Resultado incierto"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "04 · Recuperación y tareas · Resultado incierto",
+      "texto": "Consultá el estado de la misma ejecución antes de cualquier nueva acción. Sin repetir el efecto.",
+      "resultado": "Consultá el estado de la misma ejecución antes de cualquier nueva acción. Sin repetir el efecto.",
+      "avanzar": "Compará decisiones privilegiadas con una tarea operativa. La espera, el rechazo y la falta de respuesta permiten acciones distintas. Volver a consultar evita repetir un efecto.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "V2F-Reemplazar",
+      "tweaks": {
+        "estado": "Reemplazar el número"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "05 · WhatsApp por emisor · Reemplazar el número",
+      "texto": "Revisá qué número se reemplaza antes de continuar. La conexión anterior se conserva si se cancela.",
+      "resultado": "Revisá qué número se reemplaza antes de continuar. La conexión anterior se conserva si se cancela.",
+      "avanzar": "Seguí la identidad del número y la finalidad. Compará la plantilla de Plataforma con la de Organización. La atención de Soporte conserva su propio emisor.",
+      "ruta": "Plataforma / WhatsApp / Número"
+    },
+    {
+      "tablero": "V2F-Variables",
+      "tweaks": {
+        "estado": "Variables y vista previa"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "05 · WhatsApp por emisor · Variables y vista previa",
+      "texto": "Cada variable requiere nombre y ejemplo. Compará el texto de origen con la vista previa antes de mandarlo.",
+      "resultado": "Cada variable requiere nombre y ejemplo. Compará el texto de origen con la vista previa antes de mandarlo.",
+      "avanzar": "Seguí la identidad del número y la finalidad. Compará la plantilla de Plataforma con la de Organización. La atención de Soporte conserva su propio emisor.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "V2F-Detalle",
+      "tweaks": {
+        "estado": "Detalle del sistema"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "05 · WhatsApp por emisor · Detalle del sistema",
+      "texto": "Vista de consulta con ejemplo enmascarado. Sin acciones de edición, duplicación, envío ni borrado.",
+      "resultado": "Vista de consulta con ejemplo enmascarado. Sin acciones de edición, duplicación, envío ni borrado.",
+      "avanzar": "Seguí la identidad del número y la finalidad. Compará la plantilla de Plataforma con la de Organización. La atención de Soporte conserva su propio emisor.",
+      "ruta": "Plataforma / WhatsApp / Plantillas"
+    },
+    {
+      "tablero": "V3A-Ventana",
+      "tweaks": {
+        "estado": "Ventana de 24 horas"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · WhatsApp por emisor · Ventana de 24 horas",
+      "texto": "Al vencer se conserva el historial y se limita la respuesta libre. No se transforma el borrador en un envío pago.",
+      "resultado": "Al vencer se conserva el historial y se limita la respuesta libre. No se transforma el borrador en un envío pago.",
+      "avanzar": "Seguí la identidad del número y la finalidad. Compará la plantilla de Plataforma con la de Organización. La atención de Soporte conserva su propio emisor.",
+      "ruta": "Organización / WhatsApp / Chats"
+    },
+    {
+      "tablero": "V3A-PlantillaChat",
+      "tweaks": {
+        "estado": "Plantilla para el chat"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · WhatsApp por emisor · Plantilla para el chat",
+      "texto": "Revisá la cuenta, el idioma, las variables, la vista previa y el cargo posible antes de confirmar.",
+      "resultado": "Revisá la cuenta, el idioma, las variables, la vista previa y el cargo posible antes de confirmar.",
+      "avanzar": "Seguí la identidad del número y la finalidad. Compará la plantilla de Plataforma con la de Organización. La atención de Soporte conserva su propio emisor.",
+      "ruta": "Organización / WhatsApp / Chats"
+    },
+    {
+      "tablero": "V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Aviso agrupado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · WhatsApp por emisor · 17 · Soporte por WhatsApp · Aviso agrupado",
+      "texto": "Compará «Aviso agrupado» con «Elegir organización» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "WhatsApp de Plataforma entrega un aviso mínimo y un enlace al panel.",
+      "avanzar": "Seguí la identidad del número y la finalidad. Compará la plantilla de Plataforma con la de Organización. La atención de Soporte conserva su propio emisor.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "V2G-Campana",
+      "tweaks": {
+        "estado": "Campana de Organización"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Campana y regreso · Campana de Organización",
+      "texto": "En escritorio se abre un panel. En celular se abre Avisos. Contá solo lo que esta persona puede ver.",
+      "resultado": "En escritorio se abre un panel. En celular se abre Avisos. Contá solo lo que esta persona puede ver.",
+      "avanzar": "Abrí desde la campana correcta. Un enlace vencido no revela el recurso. Al volver a la bandeja se conserva la novedad que no se llegó a mostrar.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "V3B-Bandeja",
+      "tweaks": {
+        "estado": "Avisos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Campana y regreso · Avisos",
+      "texto": "Filtrá los avisos y guardá uno",
+      "resultado": "El historial permite volver a S-082 sin alterar su decisión. Atención agrupa por origen y los guardados se conservan al cambiar el filtro.",
+      "avanzar": "Abrí desde la campana correcta. Un enlace vencido no revela el recurso. Al volver a la bandeja se conserva la novedad que no se llegó a mostrar.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "V3B-Abrir",
+      "tweaks": {
+        "estado": "Enlace vencido"
+      },
+      "actor": "Lucía Fernández · Bosque",
+      "titulo": "06 · Campana y regreso · Enlace vencido",
+      "texto": "Probar desde Bosque un vínculo de Delta en teléfono. Cancelar devuelve a la sesión anterior. Vencido, inexistente y ajeno muestran la misma salida segura. Nunca mostrar el asunto antes de autorizar.",
+      "resultado": "Probar desde Bosque un vínculo de Delta en teléfono. Cancelar devuelve a la sesión anterior. Vencido, inexistente y ajeno muestran la misma salida segura. Nunca mostrar el asunto antes de autorizar.",
+      "avanzar": "Abrí desde la campana correcta. Un enlace vencido no revela el recurso. Al volver a la bandeja se conserva la novedad que no se llegó a mostrar.",
+      "ruta": "/avisos/abrir/{ref}"
+    },
+    {
+      "tablero": "V3F-Avisos",
+      "tweaks": {
+        "estado": "Lectura incompleta",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Campana y regreso · 05 · Avisos de Soporte · Lectura incompleta",
+      "texto": "Compará «Lectura incompleta» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "N1 · Una lectura parcial conserva las novedades pendientes.",
+      "avanzar": "Abrí desde la campana correcta. Un enlace vencido no revela el recurso. Al volver a la bandeja se conserva la novedad que no se llegó a mostrar.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "V2G-CampanaPlataforma",
+      "tweaks": {
+        "estado": "Campana de Plataforma"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "06 · Campana y regreso · Campana de Plataforma",
+      "texto": "Los avisos de alta y recuperación dependen del permiso del operador. No se mezclan con los de Organización.",
+      "resultado": "Los avisos de alta y recuperación dependen del permiso del operador. No se mezclan con los de Organización.",
+      "avanzar": "Abrí desde la campana correcta. Un enlace vencido no revela el recurso. Al volver a la bandeja se conserva la novedad que no se llegó a mostrar.",
+      "ruta": "Plataforma / Avisos"
+    },
+    {
+      "tablero": "V3C-Politicas",
+      "tweaks": {
+        "estado": "Políticas de aprobación"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "07 · Aprobación y audiencia · Políticas de aprobación",
+      "texto": "Elegí riesgo, canal y tramo",
+      "resultado": "El valor efectivo precede a la edición. Un tramo superpuesto o sin cobertura bloquea publicar.",
+      "avanzar": "Separá los mínimos de Plataforma, la revisión independiente y los destinatarios efectivos. Confirmá la exclusión después de una baja.",
+      "ruta": "/plataforma/comunicaciones/politicas"
+    },
+    {
+      "tablero": "V3C-Aprobaciones",
+      "tweaks": {
+        "estado": "Mismo autor"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "07 · Aprobación y audiencia · Mismo autor",
+      "texto": "Mostrar si se necesita prueba reciente, si es el mismo autor o si venció la revisión. En móvil fijar el resumen de costo antes de confirmar, sin ocultar diferencias.",
+      "resultado": "Mostrar si se necesita prueba reciente, si es el mismo autor o si venció la revisión. En móvil fijar el resumen de costo antes de confirmar, sin ocultar diferencias.",
+      "avanzar": "Separá los mínimos de Plataforma, la revisión independiente y los destinatarios efectivos. Confirmá la exclusión después de una baja.",
+      "ruta": "/automatizaciones/aprobaciones"
+    },
+    {
+      "tablero": "V3C-Responsables",
+      "tweaks": {
+        "estado": "Responsables de servicio"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "07 · Aprobación y audiencia · Responsables de servicio",
+      "texto": "Elegí responsable por tema y verificá el canal institucional antes de activarlo",
+      "resultado": "Reemplazar la dirección invalida el canal anterior. El desafío exige verificación antes de guardar.",
+      "avanzar": "Separá los mínimos de Plataforma, la revisión independiente y los destinatarios efectivos. Confirmá la exclusión después de una baja.",
+      "ruta": "/comunicados/responsables"
+    },
+    {
+      "tablero": "V3C-Publicos",
+      "tweaks": {
+        "estado": "Públicos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "07 · Aprobación y audiencia · Públicos",
+      "texto": "Definí el segmento y compará la estimación con el corte después de las exclusiones",
+      "resultado": "El segmento requiere estimación nueva si cambia la fuente. No se puede continuar al editor con el corte inválido.",
+      "avanzar": "Separá los mínimos de Plataforma, la revisión independiente y los destinatarios efectivos. Confirmá la exclusión después de una baja.",
+      "ruta": "/automatizaciones/publicos"
+    },
+    {
+      "tablero": "V3C-Baja",
+      "tweaks": {
+        "estado": "Dejar de recibir correos"
+      },
+      "actor": "Contacto externo · Grupo Delta",
+      "titulo": "07 · Aprobación y audiencia · Dejar de recibir correos",
+      "texto": "Comprobá qué mensajes continuarán antes de confirmar la baja del correo comercial",
+      "resultado": "La visita no produce una baja. La confirmación es neutra y no muestra direcciones ni cambia la sesión.",
+      "avanzar": "Separá los mínimos de Plataforma, la revisión independiente y los destinatarios efectivos. Confirmá la exclusión después de una baja.",
+      "ruta": "/avisos/gestionar"
+    },
+    {
+      "tablero": "V3D-WhatsApp",
+      "tweaks": {
+        "estado": "WhatsApp de la campaña"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "07 · Aprobación y audiencia · WhatsApp de la campaña",
+      "texto": "Elegí cuenta, número, idioma y plantilla",
+      "resultado": "La cuenta seleccionada limita sus números. No se ofrecen números ajenos ni plantillas retiradas.",
+      "avanzar": "Separá los mínimos de Plataforma, la revisión independiente y los destinatarios efectivos. Confirmá la exclusión después de una baja.",
+      "ruta": "Panel en regla o campaña"
+    },
+    {
+      "tablero": "V2G-Consentimiento",
+      "tweaks": {
+        "estado": "Primera consulta"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "08 · Asistente y MCP · Primera consulta",
+      "texto": "Antes de enviar, la persona conoce el tratamiento por un proveedor de IA y puede revisar la privacidad.",
+      "resultado": "Antes de enviar, la persona conoce el tratamiento por un proveedor de IA y puede revisar la privacidad.",
+      "avanzar": "Contrastá el acceso a la fuente, el alcance permitido y la revocación. Una consulta no concede autoridad para ejecutar, aprobar o ampliar audiencia.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V3A-Reporte",
+      "tweaks": {
+        "estado": "Sin permiso sobre la fuente"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "08 · Asistente y MCP · Sin permiso sobre la fuente",
+      "texto": "Sin permiso sobre la fuente · Vista previa y exportación autorizada en Excel o CSV. Incluye una comparación específica a 320 px.",
+      "resultado": "Sin permiso sobre la fuente · Vista previa y exportación autorizada en Excel o CSV. Incluye una comparación específica a 320 px.",
+      "avanzar": "Contrastá el acceso a la fuente, el alcance permitido y la revocación. Una consulta no concede autoridad para ejecutar, aprobar o ampliar audiencia.",
+      "ruta": "Organización / Asistente / Reporte"
+    },
+    {
+      "tablero": "V3D-Asistente",
+      "tweaks": {
+        "estado": "Asistente"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "08 · Asistente y MCP · Asistente",
+      "texto": "Revisá la propuesta del Asistente y abrí el borrador para comprobar el alcance ampliado",
+      "resultado": "El chat solicita desambiguación antes de abrir el borrador. El cambio de alcance vuelve a una persona.",
+      "avanzar": "Contrastá el acceso a la fuente, el alcance permitido y la revocación. Una consulta no concede autoridad para ejecutar, aprobar o ampliar audiencia.",
+      "ruta": "Tarjeta del Asistente"
+    },
+    {
+      "tablero": "V3D-Mandato",
+      "tweaks": {
+        "estado": "Credencial revocada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "08 · Asistente y MCP · Credencial revocada",
+      "texto": "Credencial revocada · Revocar la credencial deja el mandato inactivo sin acciones de disparo ni material secreto.",
+      "resultado": "Credencial revocada · Revocar la credencial deja el mandato inactivo sin acciones de disparo ni material secreto.",
+      "avanzar": "Contrastá el acceso a la fuente, el alcance permitido y la revocación. Una consulta no concede autoridad para ejecutar, aprobar o ampliar audiencia.",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos"
+    },
+    {
+      "tablero": "V3E-Conexion",
+      "tweaks": {
+        "estado": "Conexión externa"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "08 · Asistente y MCP · Conexión externa",
+      "texto": "Revisá la fuente y el contrato de lectura antes de pasar a la asignación de campos",
+      "resultado": "Solo el conector certificado admite automatización. El ensayo de lectura queda separado.",
+      "avanzar": "Contrastá el acceso a la fuente, el alcance permitido y la revocación. Una consulta no concede autoridad para ejecutar, aprobar o ampliar audiencia.",
+      "ruta": "/automatizaciones/fuentes"
+    },
+    {
+      "tablero": "V3B-Reglas",
+      "tweaks": {
+        "estado": "Pausa de la regla"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "09 · Agenda y seguimiento · Pausa de la regla",
+      "texto": "Sin módulo se retira la navegación. En teléfono distinguir el estado activo del borrador. Pausar exige leer el efecto sobre el trabajo recuperable.",
+      "resultado": "Sin módulo se retira la navegación. En teléfono distinguir el estado activo del borrador. Pausar exige leer el efecto sobre el trabajo recuperable.",
+      "avanzar": "Compará la pausa de una regla con la elección de un canal de un objeto. El silencio conserva las otras elecciones y el historial.",
+      "ruta": "/automatizaciones/reglas"
+    },
+    {
+      "tablero": "V3B-Agenda",
+      "tweaks": {
+        "estado": "Agenda"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "09 · Agenda y seguimiento · Agenda",
+      "texto": "Seguí un caso desde su próximo vencimiento hasta el motivo de una cancelación",
+      "resultado": "La agenda distingue atrasos, correcciones y revisiones. Sin casos elegibles se retiran los vencimientos de ejemplo.",
+      "avanzar": "Compará la pausa de una regla con la elección de un canal de un objeto. El silencio conserva las otras elecciones y el historial.",
+      "ruta": "/automatizaciones/agenda"
+    },
+    {
+      "tablero": "V3D-Calendario",
+      "tweaks": {
+        "estado": "Calendario de atención"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "09 · Agenda y seguimiento · Calendario de atención",
+      "texto": "Revisá el horario hábil y las excepciones antes de guardar otra revisión",
+      "resultado": "Una hora repetida usa la primera aparición válida y genera una sola ejecución. Un día cerrado desplaza la próxima apertura.",
+      "avanzar": "Compará la pausa de una regla con la elección de un canal de un objeto. El silencio conserva las otras elecciones y el historial.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "V3D-Seguimiento",
+      "tweaks": {
+        "estado": "Correo silenciado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "09 · Agenda y seguimiento · Correo silenciado",
+      "texto": "El correo de S-082 se silencia hasta el 22/12. Conservá la campana.",
+      "resultado": "El correo de S-082 se silencia hasta el 22/12. Conservá la campana.",
+      "avanzar": "Compará la pausa de una regla con la elección de un canal de un objeto. El silencio conserva las otras elecciones y el historial.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "V3F-Detalle",
+      "tweaks": {
+        "estado": "Silencio de WhatsApp",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "09 · Agenda y seguimiento · 04 · Conversación · Silencio de WhatsApp",
+      "texto": "Compará «Silencio de WhatsApp» con «Conversación» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "N8 · Silenciar WhatsApp de un pedido. Mantener otros pedidos y la bandeja.",
+      "avanzar": "Compará la pausa de una regla con la elección de un canal de un objeto. El silencio conserva las otras elecciones y el historial.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "V3F-Preferencias",
+      "tweaks": {
+        "estado": "Otra organización activa",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Bosque",
+      "titulo": "09 · Agenda y seguimiento · 06 · Preferencias de avisos · Otra organización activa",
+      "texto": "Compará «Otra organización activa» con «Canal activo» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "La misma persona en Bosque conserva sus propias elecciones.",
+      "avanzar": "Compará la pausa de una regla con la elección de un canal de un objeto. El silencio conserva las otras elecciones y el historial.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "V3B-Entregas",
+      "tweaks": {
+        "estado": "Entregas"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "10 · Entrega y conciliación · Entregas",
+      "texto": "Localizá E-418 y compará un intento incierto con una entrega que el proveedor ya aceptó",
+      "resultado": "Al perder acceso desaparece E-418 de ambas listas y se ajusta el total antes de exportar.",
+      "avanzar": "Seguí un resultado incierto, la falta de una cola y el comprobante tardío. No atribuir el acuse al usuario ni duplicar el intento.",
+      "ruta": "/automatizaciones/entregas"
+    },
+    {
+      "tablero": "V3E-SMS",
+      "tweaks": {
+        "estado": "Canal alternativo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "10 · Entrega y conciliación · Canal alternativo",
+      "texto": "El correo exige autorización vigente independiente.",
+      "resultado": "El correo exige autorización vigente independiente.",
+      "avanzar": "Seguí un resultado incierto, la falta de una cola y el comprobante tardío. No atribuir el acuse al usuario ni duplicar el intento.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "V3F-Avisos",
+      "tweaks": {
+        "estado": "Entrega incierta",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "10 · Entrega y conciliación · 05 · Avisos de Soporte · Entrega incierta",
+      "texto": "Compará «Entrega incierta» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "N12 · Sin constancia de aceptación no repetir ni pasar a otro canal.",
+      "avanzar": "Seguí un resultado incierto, la falta de una cola y el comprobante tardío. No atribuir el acuse al usuario ni duplicar el intento.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "V3E-Recuperacion",
+      "tweaks": {
+        "estado": "Cola vacía"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "10 · Entrega y conciliación · Cola vacía",
+      "texto": "Reconstruí el pendiente durable y separá los intentos inciertos antes de reabrir.",
+      "resultado": "Reconstruí el pendiente durable y separá los intentos inciertos antes de reabrir.",
+      "avanzar": "Seguí un resultado incierto, la falta de una cola y el comprobante tardío. No atribuir el acuse al usuario ni duplicar el intento.",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}"
+    },
+    {
+      "tablero": "V3E-Detalle",
+      "tweaks": {
+        "estado": "Evidencia tardía"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "10 · Entrega y conciliación · Evidencia tardía",
+      "texto": "Evidencia tardía · El recibo se agrega a la cronología sin borrar la incertidumbre ni dar por leído el mensaje.",
+      "resultado": "Evidencia tardía · El recibo se agrega a la cronología sin borrar la incertidumbre ni dar por leído el mensaje.",
+      "avanzar": "Seguí un resultado incierto, la falta de una cola y el comprobante tardío. No atribuir el acuse al usuario ni duplicar el intento.",
+      "ruta": "/automatizaciones/resultados/{id}"
+    },
+    {
+      "tablero": "V3F-Avisos",
+      "tweaks": {
+        "estado": "Entrega confirmada",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "10 · Entrega y conciliación · 05 · Avisos de Soporte · Entrega confirmada",
+      "texto": "Compará «Entrega confirmada» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "N12 · El recibo tardío completa el intento original. No equivale a lectura.",
+      "avanzar": "Seguí un resultado incierto, la falta de una cola y el comprobante tardío. No atribuir el acuse al usuario ni duplicar el intento.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "MS-Exportar",
+      "tweaks": {
+        "estado": "Archivo de otro administrador"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "11 · Archivos y privacidad · Exportar datos · Archivo de otro administrador",
+      "texto": "Abrí la exportación que pidió otra persona.",
+      "resultado": "Sin descarga del ZIP ajeno. Se reemplaza cuando esté listo el nuevo.",
+      "avanzar": "Comprobá el acceso al archivo al iniciar y al descargar. Conservar un enlace o ser seguidor no restituye la autorización perdida.",
+      "ruta": "/org/modulos · Exportar"
+    },
+    {
+      "tablero": "V2G-Adjuntos",
+      "tweaks": {
+        "estado": "Adjuntar archivos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "11 · Archivos y privacidad · Adjuntar archivos",
+      "texto": "Revisá tipo, tamaño, cupo y lectura de contexto antes de usar el documento. La muestra no sube archivos.",
+      "resultado": "Revisá tipo, tamaño, cupo y lectura de contexto antes de usar el documento. La muestra no sube archivos.",
+      "avanzar": "Comprobá el acceso al archivo al iniciar y al descargar. Conservar un enlace o ser seguidor no restituye la autorización perdida.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V3F-Nuevo",
+      "tweaks": {
+        "estado": "Privado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "11 · Archivos y privacidad · 02 · Nuevo pedido · Privado",
+      "texto": "Compará «Privado» con la vista inicial.",
+      "resultado": "D1 · Verificá quién puede ver el contenido y quién participa en los avisos.",
+      "avanzar": "Comprobá el acceso al archivo al iniciar y al descargar. Conservar un enlace o ser seguidor no restituye la autorización perdida.",
+      "ruta": "/soporte/nuevo"
+    },
+    {
+      "tablero": "V3F-Video",
+      "tweaks": {
+        "estado": "Acceso revocado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "11 · Archivos y privacidad · 08 · Video del pedido · Acceso revocado",
+      "texto": "Compará «Acceso revocado» con «Vista previa» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Probá la vista previa, la interrupción al 64 % y la renovación del permiso. Quitar el video conserva el texto.",
+      "avanzar": "Comprobá el acceso al archivo al iniciar y al descargar. Conservar un enlace o ser seguidor no restituye la autorización perdida.",
+      "ruta": "/soporte/nuevo · Archivos"
+    },
+    {
+      "tablero": "V3F-Adhesion",
+      "tweaks": {
+        "estado": "Compañero",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "11 · Archivos y privacidad · 12 · Sumarse a un pedido · Compañero",
+      "texto": "Elegí «A mí también me pasa» y agregá un comentario opcional.",
+      "resultado": "El pedido aparece en Míos y admite respuestas sin poder confirmar por el autor.",
+      "avanzar": "Comprobá el acceso al archivo al iniciar y al descargar. Conservar un enlace o ser seguidor no restituye la autorización perdida.",
+      "ruta": "/soporte/{id} · Compañero"
+    },
+    {
+      "tablero": "V3F-Resolucion",
+      "tweaks": {
+        "estado": "Solo seguidor",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "12 · Resolución y reingreso · 16 · Confirmar la solución · Solo seguidor",
+      "texto": "Compará «Solo seguidor» con «Pregunta» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "Respondé si se resolvió. Si se repite, explicá el motivo y reabrí. Compará con plazo vencido y con el acceso de un seguidor.",
+      "avanzar": "Separá al autor del seguidor. Un nuevo episodio reevalúa canales. Volver con otra membresía no recupera avisos ni preferencias anteriores.",
+      "ruta": "/soporte/{id} · Resolución"
+    },
+    {
+      "tablero": "V3F-Resolucion",
+      "tweaks": {
+        "estado": "Reapertura avisada",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "12 · Resolución y reingreso · 16 · Confirmar la solución · Reapertura avisada",
+      "texto": "Compará «Reapertura avisada» con «Pregunta» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "D4 · Reabrir con motivo crea un episodio y vuelve a evaluar preferencias.",
+      "avanzar": "Separá al autor del seguidor. Un nuevo episodio reevalúa canales. Volver con otra membresía no recupera avisos ni preferencias anteriores.",
+      "ruta": "/soporte/{id} · Resolución"
+    },
+    {
+      "tablero": "V3F-Avisos",
+      "tweaks": {
+        "estado": "Nuevo episodio",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "12 · Resolución y reingreso · 05 · Avisos de Soporte · Nuevo episodio",
+      "texto": "Compará «Nuevo episodio» con «Episodio agrupado» en Estados. Revisá el alcance y las acciones disponibles.",
+      "resultado": "La reapertura no se suma a una entrega que ya salió.",
+      "avanzar": "Separá al autor del seguidor. Un nuevo episodio reevalúa canales. Volver con otra membresía no recupera avisos ni preferencias anteriores.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "V3F-Pedidos",
+      "tweaks": {
+        "estado": "Reingreso",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "12 · Resolución y reingreso · 01 · Pedidos de soporte · Reingreso",
+      "texto": "Compará «Reingreso» con la vista inicial.",
+      "resultado": "D5 · El acceso nuevo no hereda los pedidos ni las preferencias del período anterior.",
+      "avanzar": "Separá al autor del seguidor. Un nuevo episodio reevalúa canales. Volver con otra membresía no recupera avisos ni preferencias anteriores.",
+      "ruta": "/soporte"
+    },
+    {
+      "tablero": "V3B-Preferencias",
+      "tweaks": {
+        "estado": "Preferencias de avisos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "12 · Resolución y reingreso · Preferencias de avisos",
+      "texto": "Cambiá las novedades opcionales y revisá qué alertas siguen activas en Grupo Delta",
+      "resultado": "Al pasar a Personal desaparece el ejemplo de Delta y se conserva la selección propia de cada acceso.",
+      "avanzar": "Separá al autor del seguidor. Un nuevo episodio reevalúa canales. Volver con otra membresía no recupera avisos ni preferencias anteriores.",
+      "ruta": "/avisos/preferencias"
+    }
+  ]
+}

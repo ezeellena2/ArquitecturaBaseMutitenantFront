@@ -1,0 +1,692 @@
+{
+  "v": 3,
+  "title": "V3F · Soporte · Aprobado",
+  "launch": {
+    "view": "canvas",
+    "page": "s1"
+  },
+  "pages": [
+    {
+      "id": "s1",
+      "name": "S1 · Pedir ayuda"
+    },
+    {
+      "id": "s2",
+      "name": "S2 · Seguir el pedido"
+    },
+    {
+      "id": "s3",
+      "name": "S3 · Video y conservación"
+    },
+    {
+      "id": "s4",
+      "name": "S4 · Sumarse"
+    },
+    {
+      "id": "s5",
+      "name": "S5 · Clasificación"
+    },
+    {
+      "id": "s6",
+      "name": "S6 · Resolver"
+    },
+    {
+      "id": "s7",
+      "name": "S7 · WhatsApp"
+    }
+  ],
+  "boards": {
+    "V3F-Pedidos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "01 · Pedidos de soporte · Escritorio",
+      "is_interactive": true,
+      "page": "s1",
+      "x": 0,
+      "y": 0
+    },
+    "V3F-Nuevo.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "02 · Nuevo pedido · Escritorio",
+      "is_interactive": true,
+      "page": "s1",
+      "x": 0,
+      "y": 1160
+    },
+    "V3F-Inicio.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "03 · Propuesta del Asistente · Escritorio",
+      "is_interactive": true,
+      "page": "s1",
+      "x": 0,
+      "y": 2320
+    },
+    "V3F-Detalle.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "04 · Conversación · Escritorio",
+      "is_interactive": true,
+      "page": "s2",
+      "x": 0,
+      "y": 0
+    },
+    "V3F-Avisos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "05 · Avisos de Soporte · Escritorio",
+      "is_interactive": true,
+      "page": "s2",
+      "x": 0,
+      "y": 1160
+    },
+    "V3F-Preferencias.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "06 · Preferencias de avisos · Escritorio",
+      "is_interactive": true,
+      "page": "s2",
+      "x": 0,
+      "y": 2320
+    },
+    "V3F-Grabacion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "07 · Grabación y cámara · Escritorio",
+      "is_interactive": true,
+      "page": "s3",
+      "x": 0,
+      "y": 0
+    },
+    "V3F-Video.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "08 · Video del pedido · Escritorio",
+      "is_interactive": true,
+      "page": "s3",
+      "x": 0,
+      "y": 1160
+    },
+    "V3F-Limites.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "09 · Límites de Soporte · Escritorio",
+      "is_interactive": true,
+      "page": "s3",
+      "x": 0,
+      "y": 2320
+    },
+    "V3F-Borrar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "10 · Eliminar pedido · Escritorio",
+      "is_interactive": true,
+      "page": "s3",
+      "x": 0,
+      "y": 3480
+    },
+    "V3F-Similares.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "11 · Pedidos parecidos · Escritorio",
+      "is_interactive": true,
+      "page": "s4",
+      "x": 0,
+      "y": 0
+    },
+    "V3F-Adhesion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "12 · Sumarse a un pedido · Escritorio",
+      "is_interactive": true,
+      "page": "s4",
+      "x": 0,
+      "y": 1160
+    },
+    "V3F-Clasificacion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "13 · Clasificación · Escritorio",
+      "is_interactive": true,
+      "page": "s5",
+      "x": 0,
+      "y": 0
+    },
+    "V3F-Falla.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "14 · Reportar un problema · Escritorio",
+      "is_interactive": true,
+      "page": "s6",
+      "x": 0,
+      "y": 0
+    },
+    "V3F-Sistema.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "15 · Falla del sistema · Escritorio",
+      "is_interactive": true,
+      "page": "s6",
+      "x": 0,
+      "y": 1160
+    },
+    "V3F-Resolucion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "16 · Confirmar la solución · Escritorio",
+      "is_interactive": true,
+      "page": "s6",
+      "x": 0,
+      "y": 2320
+    },
+    "V3F-WhatsApp.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "17 · Soporte por WhatsApp · Escritorio",
+      "is_interactive": true,
+      "page": "s7",
+      "x": 0,
+      "y": 0
+    },
+    "V3F-Agente.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "18 · Casos del asistente · Escritorio",
+      "is_interactive": true,
+      "page": "s7",
+      "x": 0,
+      "y": 1160
+    },
+    "M-V3F-Pedidos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "01 · Pedidos de soporte · Celular",
+      "is_interactive": true,
+      "page": "s1",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V3F-Nuevo.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "02 · Nuevo pedido · Celular",
+      "is_interactive": true,
+      "page": "s1",
+      "x": 1500,
+      "y": 1160
+    },
+    "M-V3F-Inicio.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "03 · Propuesta del Asistente · Celular",
+      "is_interactive": true,
+      "page": "s1",
+      "x": 1500,
+      "y": 2320
+    },
+    "M-V3F-Detalle.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "04 · Conversación · Celular",
+      "is_interactive": true,
+      "page": "s2",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V3F-Avisos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "05 · Avisos de Soporte · Celular",
+      "is_interactive": true,
+      "page": "s2",
+      "x": 1500,
+      "y": 1160
+    },
+    "M-V3F-Preferencias.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "06 · Preferencias de avisos · Celular",
+      "is_interactive": true,
+      "page": "s2",
+      "x": 1500,
+      "y": 2320
+    },
+    "M-V3F-Grabacion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "07 · Grabación y cámara · Celular",
+      "is_interactive": true,
+      "page": "s3",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V3F-Video.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "08 · Video del pedido · Celular",
+      "is_interactive": true,
+      "page": "s3",
+      "x": 1500,
+      "y": 1160
+    },
+    "M-V3F-Limites.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "09 · Límites de Soporte · Celular",
+      "is_interactive": true,
+      "page": "s3",
+      "x": 1500,
+      "y": 2320
+    },
+    "M-V3F-Borrar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "10 · Eliminar pedido · Celular",
+      "is_interactive": true,
+      "page": "s3",
+      "x": 1500,
+      "y": 3480
+    },
+    "M-V3F-Similares.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "11 · Pedidos parecidos · Celular",
+      "is_interactive": true,
+      "page": "s4",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V3F-Adhesion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "12 · Sumarse a un pedido · Celular",
+      "is_interactive": true,
+      "page": "s4",
+      "x": 1500,
+      "y": 1160
+    },
+    "M-V3F-Clasificacion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "13 · Clasificación · Celular",
+      "is_interactive": true,
+      "page": "s5",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V3F-Falla.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "14 · Reportar un problema · Celular",
+      "is_interactive": true,
+      "page": "s6",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V3F-Sistema.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "15 · Falla del sistema · Celular",
+      "is_interactive": true,
+      "page": "s6",
+      "x": 1500,
+      "y": 1160
+    },
+    "M-V3F-Resolucion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "16 · Confirmar la solución · Celular",
+      "is_interactive": true,
+      "page": "s6",
+      "x": 1500,
+      "y": 2320
+    },
+    "M-V3F-WhatsApp.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "17 · Soporte por WhatsApp · Celular",
+      "is_interactive": true,
+      "page": "s7",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V3F-Agente.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "18 · Casos del asistente · Celular",
+      "is_interactive": true,
+      "page": "s7",
+      "x": 1500,
+      "y": 1160
+    }
+  },
+  "notes": {
+    "V3F-Pedidos": {
+      "page": "s1",
+      "x": 0,
+      "y": 930,
+      "w": 1890,
+      "h": 130,
+      "text": "Aprobado el 17/12/2026 · Pedidos de soporte · Lucía Fernández · Grupo Delta · Buscá por título, filtrá por tipo o estado y volvé desde el detalle. Compará Míos con De todos y el reingreso. Fuente SO-Pedidos y M-SO-Pedidos. V1E, V2G, V3A y V3B–E. Ver guía V3F-Soporte."
+    },
+    "V3F-Nuevo": {
+      "page": "s1",
+      "x": 0,
+      "y": 2090,
+      "w": 1890,
+      "h": 130,
+      "text": "Aprobado el 17/12/2026 · Nuevo pedido · Lucía Fernández · Grupo Delta · Probá Privado, revisá quién puede ver archivos y comprobá el destino antes de confirmar. En móvil hay una revisión previa. Fuente SO-Nuevo y M-SO-Nuevo. V1E, V2G, V3A y V3B–E. Ver guía V3F-Soporte."
+    },
+    "V3F-Inicio": {
+      "page": "s1",
+      "x": 0,
+      "y": 3250,
+      "w": 1890,
+      "h": 130,
+      "text": "Aprobado el 17/12/2026 · Propuesta del Asistente · Lucía Fernández · Grupo Delta · El Asistente prepara el contenido. La persona revisa la propuesta en el editor habitual y confirma el envío. Fuente SO-Inicio y M-SO-Inicio. V1E, V2G, V3A y V3B–E. Ver guía V3F-Soporte."
+    },
+    "V3F-Detalle": {
+      "page": "s2",
+      "x": 0,
+      "y": 930,
+      "w": 1890,
+      "h": 130,
+      "text": "Aprobado el 17/12/2026 · Conversación · Lucía Fernández · Grupo Delta · Abrí los avisos del pedido. Silenciar WhatsApp conserva la bandeja. Una lectura incompleta deja novedades pendientes. Fuente SO-Detalle y M-SO-Detalle. V1E, V2G, V3A y V3B–E. Ver guía V3F-Soporte."
+    },
+    "V3F-Avisos": {
+      "page": "s2",
+      "x": 0,
+      "y": 2090,
+      "w": 1890,
+      "h": 130,
+      "text": "Aprobado el 17/12/2026 · Avisos de Soporte · Lucía Fernández · Grupo Delta · Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad. Fuente SO-Avisos y M-SO-Avisos. V1E, V2G, V3A y V3B–E. Ver guía V3F-Soporte."
+    },
+    "V3F-Preferencias": {
+      "page": "s2",
+      "x": 0,
+      "y": 3250,
+      "w": 1890,
+      "h": 130,
+      "text": "Aprobado el 17/12/2026 · Preferencias de avisos · Lucía Fernández · Grupo Delta · Probá el cambio por organización, el emisor de Plataforma, los tres motivos y el silencio exclusivo de un pedido. Fuente SO-Preferencias y M-SO-Preferencias. V1E, V2G, V3A y V3B–E. Ver guía V3F-Soporte."
+    },
+    "V3F-Grabacion": {
+      "page": "s3",
+      "x": 0,
+      "y": 930,
+      "w": 1890,
+      "h": 130,
+      "text": "Aprobado el 17/12/2026 · Grabación y cámara · Lucía Fernández · Grupo Delta · Detené la captura antes de volver. En el teléfono elegí cámara o galería. Cambiar de organización descarta el borrador. Fuente SO-Grabacion y M-SO-Grabacion. V1E, V2G, V3A y V3B–E. Ver guía V3F-Soporte."
+    },
+    "V3F-Video": {
+      "page": "s3",
+      "x": 0,
+      "y": 2090,
+      "w": 1890,
+      "h": 130,
+      "text": "Aprobado el 17/12/2026 · Video del pedido · Lucía Fernández · Grupo Delta · Probá la vista previa, la interrupción al 64 % y la renovación del permiso. Quitar el video conserva el texto. Fuente SO-Video y M-SO-Video. V1E, V2G, V3A y V3B–E. Ver guía V3F-Soporte."
+    },
+    "V3F-Limites": {
+      "page": "s3",
+      "x": 0,
+      "y": 3250,
+      "w": 1890,
+      "h": 130,
+      "text": "Aprobado el 17/12/2026 · Límites de Soporte · Martín Paz · Plataforma · Martín administra topes de Plataforma. Compará una edición conflictiva y un valor fuera del intervalo permitido. Fuente SO-Limites y M-SO-Limites. V1E, V2G, V3A y V3B–E. Ver guía V3F-Soporte."
+    },
+    "V3F-Borrar": {
+      "page": "s3",
+      "x": 0,
+      "y": 4410,
+      "w": 1890,
+      "h": 130,
+      "text": "Aprobado el 17/12/2026 · Eliminar pedido · Lucía Fernández · Grupo Delta · El borrado local elimina conversación y archivos de la organización. El pedido remoto se conserva. Fuente SO-Borrar y M-SO-Borrar. V1E, V2G, V3A y V3B–E. Ver guía V3F-Soporte."
+    },
+    "V3F-Similares": {
+      "page": "s4",
+      "x": 0,
+      "y": 930,
+      "w": 1890,
+      "h": 130,
+      "text": "Aprobado el 17/12/2026 · Pedidos parecidos · Lucía Fernández · Grupo Delta · Compará las sugerencias con un borrador privado. Abrir un pedido parecido conserva el contenido que escribiste. Fuente SO-Similares y M-SO-Similares. V1E, V2G, V3A y V3B–E. Ver guía V3F-Soporte."
+    },
+    "V3F-Adhesion": {
+      "page": "s4",
+      "x": 0,
+      "y": 2090,
+      "w": 1890,
+      "h": 130,
+      "text": "Aprobado el 17/12/2026 · Sumarse a un pedido · Lucía Fernández · Grupo Delta · Revisá qué comparte la adhesión. Volvé al borrador o sumate una vez. Un cierre concurrente impide confirmar. Fuente SO-Adhesion y M-SO-Adhesion. V1E, V2G, V3A y V3B–E. Ver guía V3F-Soporte."
+    },
+    "V3F-Clasificacion": {
+      "page": "s5",
+      "x": 0,
+      "y": 930,
+      "w": 1890,
+      "h": 130,
+      "text": "Aprobado el 17/12/2026 · Clasificación · Lucía Fernández · Grupo Delta · Verificá el destinatario y quién ordena el pedido con IA y sin ella. La clasificación interna queda reservada. Fuente SO-Clasificacion y M-SO-Clasificacion. V1E, V2G, V3A y V3B–E. Ver guía V3F-Soporte."
+    },
+    "V3F-Falla": {
+      "page": "s6",
+      "x": 0,
+      "y": 930,
+      "w": 1890,
+      "h": 130,
+      "text": "Aprobado el 17/12/2026 · Reportar un problema · Lucía Fernández · Grupo Delta · Probá Reportar el problema y volver al formulario. El código permite localizar la falla sin enviar el diagnóstico interno. Fuente SO-Falla y M-SO-Falla. V1E, V2G, V3A y V3B–E. Ver guía V3F-Soporte."
+    },
+    "V3F-Sistema": {
+      "page": "s6",
+      "x": 0,
+      "y": 2090,
+      "w": 1890,
+      "h": 130,
+      "text": "Aprobado el 17/12/2026 · Falla del sistema · Lucía Fernández · Grupo Delta · Compará el resumen de Sistema con el historial de una membresía anterior. Ninguno habilita responder en nombre de otra persona. Fuente SO-Sistema y M-SO-Sistema. V1E, V2G, V3A y V3B–E. Ver guía V3F-Soporte."
+    },
+    "V3F-Resolucion": {
+      "page": "s6",
+      "x": 0,
+      "y": 3250,
+      "w": 1890,
+      "h": 130,
+      "text": "Aprobado el 17/12/2026 · Confirmar la solución · Lucía Fernández · Grupo Delta · Respondé si se resolvió. Si se repite, explicá el motivo y reabrí. Compará con plazo vencido y con el acceso de un seguidor. Fuente SO-Resolucion y M-SO-Resolucion. V1E, V2G, V3A y V3B–E. Ver guía V3F-Soporte."
+    },
+    "V3F-WhatsApp": {
+      "page": "s7",
+      "x": 0,
+      "y": 930,
+      "w": 1890,
+      "h": 130,
+      "text": "Aprobado el 17/12/2026 · Soporte por WhatsApp · Lucía Fernández · Grupo Delta · Elegí una organización, revisá privacidad y confirmá el pedido. Compará con un operador activo y una propuesta vencida. Fuente SO-WhatsApp y M-SO-WhatsApp. V1E, V2G, V3A y V3B–E. Ver guía V3F-Soporte."
+    },
+    "V3F-Agente": {
+      "page": "s7",
+      "x": 0,
+      "y": 2090,
+      "w": 1890,
+      "h": 130,
+      "text": "Aprobado el 17/12/2026 · Casos del asistente · Martín Paz · Plataforma · Verificá el caso fijo y el orden de derivación. Probar muestra una simulación sin crear pedidos reales. Fuente SO-Agente y M-SO-Agente. V1E, V2G, V3A y V3B–E. Ver guía V3F-Soporte."
+    }
+  },
+  "controles": {
+    "V3F-Pedidos": {
+      "spec": "soporte.md · S1",
+      "ruta": "/soporte",
+      "control": "Se conservan la selección y los filtros. «Míos» reúne autoría y seguimiento del período actual.",
+      "limite": "Una nueva membresía empieza vacía. Compará con Reactivación y De todos.",
+      "revisiones": {
+        "V3F-Pedidos": "64dc15b11124cebed65f5d46cb1bcd1e4ca23542fe83ed1e46ace76aecf111ab",
+        "M-V3F-Pedidos": "2f634f524ebbec8dcadc84cb23d926915795cf82f3c7584c4e432c9de17203cd"
+      }
+    },
+    "V3F-Nuevo": {
+      "spec": "soporte.md · S1",
+      "ruta": "/soporte/nuevo",
+      "control": "El aviso cambia con la audiencia. La aceptación local puede no tener número.",
+      "limite": "Solo autor y lectura total en la organización. Sin coincidencias ni adhesión.",
+      "revisiones": {
+        "V3F-Nuevo": "6d3ea03371427504658bf0580a6d4e598694934ea7438b14cdb661bb91d4bf00",
+        "M-V3F-Nuevo": "f30cfbf61b5879aecfb9a84e4ec9f4f6ed85a4b39d84dfe7a818ad52d6ced742"
+      }
+    },
+    "V3F-Inicio": {
+      "spec": "soporte.md · S1",
+      "ruta": "Inicio · Asistente",
+      "control": "Se abre el alta manual con datos editables. Solo la persona envía.",
+      "limite": "Un botón anterior no permite enviar.",
+      "revisiones": {
+        "V3F-Inicio": "3a07d9ee7dc367025e5548360fb51c1052dc423f76cdb73e607a941defa3ada3",
+        "M-V3F-Inicio": "823ebbf4c95448f951814d3ab15736dc530625b67e3561a38caf112aa6f73847"
+      }
+    },
+    "V3F-Detalle": {
+      "spec": "soporte.md · S2",
+      "ruta": "/soporte/{id}",
+      "control": "El detalle diferencia al autor, los seguidores y Soporte. Solo se acusa lo mostrado.",
+      "limite": "Conservar pendientes sin borrar ni repetir. Compará con Eliminación confirmada.",
+      "revisiones": {
+        "V3F-Detalle": "c0c0c869e27e56c51bf9aaa63a5f8a434a2b089f7a545af00f5be341e20d7e17",
+        "M-V3F-Detalle": "656424128dc61d9048c8a80705cac15ee6f8253cfbfb82af354d7f28449a9510"
+      }
+    },
+    "V3F-Avisos": {
+      "spec": "soporte.md · S2",
+      "ruta": "/avisos",
+      "control": "Respuesta y resolución comparten entrega. Una novedad posterior conserva su propia entrada.",
+      "limite": "Antes de autorizar el cambio no se revela el contenido. Cancelar mantiene el acceso.",
+      "revisiones": {
+        "V3F-Avisos": "c0c755999ae0de10d128cfdc8a2c16df92c880fd640776f31cdd988f8ba1ca14",
+        "M-V3F-Avisos": "fedf054922f771a95450a75abc6cac7de288bf6113b9a1e8766e4a0697a77d51"
+      }
+    },
+    "V3F-Preferencias": {
+      "spec": "soporte.md · S2",
+      "ruta": "/avisos/preferencias",
+      "control": "La bandeja sigue disponible y el número pertenece a Plataforma.",
+      "limite": "Las opciones de una membresía anterior no vuelven.",
+      "revisiones": {
+        "V3F-Preferencias": "c74360148bb761d61b3bfeae149f9d7932ceec82102e6b10235927e1c9dc7341",
+        "M-V3F-Preferencias": "74f0ae103a0052e1b6668bf0ab69d5324197c90881cc84ec10bda149e082162a"
+      }
+    },
+    "V3F-Grabacion": {
+      "spec": "soporte.md · S3",
+      "ruta": "Formularios · Grabación",
+      "control": "La barra visible vuelve al borrador con la vista previa. En teléfono se ofrece cámara o galería.",
+      "limite": "Cambiar de acceso descarta el contexto. Cancelar lo conserva.",
+      "revisiones": {
+        "V3F-Grabacion": "02f0db91d60a915fedfec2a6447a48bcd4d7148619fc7eb64446d59339071bd1",
+        "M-V3F-Grabacion": "32ffab0c703c107f3afe38bf7518c63d961986d1fd34dbba042fd9561910f3d0"
+      }
+    },
+    "V3F-Video": {
+      "spec": "soporte.md · S3",
+      "ruta": "/soporte/nuevo · Archivos",
+      "control": "Se puede quitar el único video, reanudar la carga o renovar el permiso.",
+      "limite": "Renovar conserva el avance válido. Ante pérdida de acceso se cierra el visor.",
+      "revisiones": {
+        "V3F-Video": "501dc1634270714627b67d55d700bc9e24e92d8d3388d1420a265e1d537ac188",
+        "M-V3F-Video": "502f0d0855c1e27d806f758569cc4d499ce36584da9dceb5673229ad0f7930a7"
+      }
+    },
+    "V3F-Limites": {
+      "spec": "soporte.md · S3",
+      "ruta": "Plataforma · Configuración",
+      "control": "El operador revisa captura, video, cuotas, confirmación y retención.",
+      "limite": "Compará la versión más reciente antes de guardar.",
+      "revisiones": {
+        "V3F-Limites": "36cf6c768d1831fbfdfec7b1eb4b36f79f27f2e04ec25e11f01e6edbea7f8ad0",
+        "M-V3F-Limites": "d82b847b41735382e3175309a85dd7a1b6e68e2332cbd0f1804384274cfa1c37"
+      }
+    },
+    "V3F-Borrar": {
+      "spec": "soporte.md · S3",
+      "ruta": "/soporte/{id} · Cierre",
+      "control": "El borrado local de un pedido cerrado incluye archivos y no afecta Jira.",
+      "limite": "La operación queda bloqueada mientras se concilia el envío.",
+      "revisiones": {
+        "V3F-Borrar": "9005652a4c11680050ac4d7ff4ada036d929d84938d794e350c1a3fcd0a2fced",
+        "M-V3F-Borrar": "caa7d5ebf46618a0884893ff49baa5988183a4b90a89c15343117c926d44f8e4"
+      }
+    },
+    "V3F-Similares": {
+      "spec": "soporte.md · S4",
+      "ruta": "/soporte/nuevo · Sugerencias",
+      "control": "Solo aparecen abiertos humanos compartidos y recibidos de la organización.",
+      "limite": "Los casos privados no se proponen a terceros.",
+      "revisiones": {
+        "V3F-Similares": "42693d7cb5c8dcdb161aea787fc47d9af649a7ee4aa7225188494b8ab1bb49e1",
+        "M-V3F-Similares": "3b31788b13a0a1a968ce259f8b5de62010a0ecae48c60cdd752ea4c14a1e5c88"
+      }
+    },
+    "V3F-Adhesion": {
+      "spec": "soporte.md · S4",
+      "ruta": "/soporte/{id} · Compañero",
+      "control": "El pedido aparece en Míos y admite respuestas sin poder confirmar por el autor.",
+      "limite": "La adhesión no se duplica. Se conserva el borrador.",
+      "revisiones": {
+        "V3F-Adhesion": "ac43a81755e0b975c42fcfa4f90a3e672966f94a74e660fd9933608fa216e652",
+        "M-V3F-Adhesion": "212bd5c99265d2aefab419f5170d2e4f7788b76565707daa92a8aba269fefb7f"
+      }
+    },
+    "V3F-Clasificacion": {
+      "spec": "soporte.md · S5",
+      "ruta": "/soporte/nuevo · Orden",
+      "control": "Se identifica quién ordena el pedido cuando corresponde.",
+      "limite": "No se muestran clasificación interna, componentes, prioridad ni motivo.",
+      "revisiones": {
+        "V3F-Clasificacion": "40e22b08e6237404743742adf68755bba21907bbe11c6d1d49935a92c332ee35",
+        "M-V3F-Clasificacion": "c2cd4cd7c3e69f930375be59fcd482005b15e3c2e979a22b0b50d2e9aa6d493a"
+      }
+    },
+    "V3F-Falla": {
+      "spec": "soporte.md · S6",
+      "ruta": "Formularios · Error",
+      "control": "El código se conserva para el proveedor y cancelar vuelve al origen.",
+      "limite": "El borrador previo queda protegido.",
+      "revisiones": {
+        "V3F-Falla": "5cecf082bd3c9d91900579baf8d166a32877925ae61eae3d6b1c6e5cc00c5130",
+        "M-V3F-Falla": "7873ad5c9772d6fd2b4d6bea247f18f2749984b117084a8654e6d64c47d4b45b"
+      }
+    },
+    "V3F-Sistema": {
+      "spec": "soporte.md · S6",
+      "ruta": "/soporte · De todos",
+      "control": "La lectura total solo permite ver referencia, fecha, estado y resumen de su organización.",
+      "limite": "Solo lectura por permiso actual. La autoría anterior no habilita acciones.",
+      "revisiones": {
+        "V3F-Sistema": "eff47fdee7794798bc235426ec53b26c99990613c4510013362c01e4f66d5911",
+        "M-V3F-Sistema": "2f47feda1560b601525ee60b1a28a2b26ff1b8d09378ee96af140d455f4b0f5b"
+      }
+    },
+    "V3F-Resolucion": {
+      "spec": "soporte.md · S6",
+      "ruta": "/soporte/{id} · Resolución",
+      "control": "La pregunta es exclusiva del solicitante dentro del plazo de esa resolución.",
+      "limite": "Cada resolución permite volver a confirmar. Compará con Plazo vencido.",
+      "revisiones": {
+        "V3F-Resolucion": "81a889dac1e45228f52325328a5239c47f839dc661b6e414216f418e75b09658",
+        "M-V3F-Resolucion": "86b642d44db482ba4931f721875ec62eff82f2cc2e2018863d6929a1f67155c6"
+      }
+    },
+    "V3F-WhatsApp": {
+      "spec": "soporte.md · S7",
+      "ruta": "WhatsApp · Número de Plataforma",
+      "control": "El acuse puede llegar sin clave. El enlace exige acceso actual.",
+      "limite": "No se reutilizan botones anteriores. El operador tiene prioridad.",
+      "revisiones": {
+        "V3F-WhatsApp": "892a0431ff69714b39a1bed3adc247a29e2db9abb8a9cf342f2265d3bbd6c115",
+        "M-V3F-WhatsApp": "6b84a25f7688b910e9b1c5f81113ba676123528021568d0b7662506fd4ab6d34"
+      }
+    },
+    "V3F-Agente": {
+      "spec": "soporte.md · S7",
+      "ruta": "Plataforma · WhatsApp · Asistente",
+      "control": "La entrada requiere elegir Soporte. La atención humana conserva el turno.",
+      "limite": "El resto de los casos y el ingreso continúan disponibles.",
+      "revisiones": {
+        "V3F-Agente": "f2a23f9ca42fa0185c5b32e3a780a5d2b3d457f84b9dd31cdffeb07021f7d934",
+        "M-V3F-Agente": "59f07890bd8a8285c520b49886d9f207f31e602d0c3efe581894f9acca14279d"
+      }
+    }
+  }
+}

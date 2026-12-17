@@ -1,0 +1,515 @@
+{
+  "id": "v3f-avisos-escritorio",
+  "titulo": "V3F · Soporte y Notificaciones · Escritorio",
+  "orden": 812,
+  "resumen": "39 cruces de identidad, preferencias, lectura, entrega y resolución.",
+  "pasos": [
+    {
+      "tablero": "V3F-Pedidos",
+      "tweaks": {
+        "estado": "Reingreso",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "01 · Pedidos de soporte · Reingreso",
+      "texto": "Buscá por título, filtrá por tipo o estado y volvé desde el detalle. Compará Míos con De todos y el reingreso.",
+      "resultado": "D5 · El acceso nuevo no hereda los pedidos ni las preferencias del período anterior.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte"
+    },
+    {
+      "tablero": "V3F-Pedidos",
+      "tweaks": {
+        "estado": "Sin automatizaciones",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "01 · Pedidos de soporte · Sin automatizaciones",
+      "texto": "Buscá por título, filtrá por tipo o estado y volvé desde el detalle. Compará Míos con De todos y el reingreso.",
+      "resultado": "N1 · La bandeja y Soporte siguen funcionando sin el módulo comercial.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte"
+    },
+    {
+      "tablero": "V3F-Inicio",
+      "tweaks": {
+        "estado": "Propuesta",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "03 · Propuesta del Asistente · Propuesta",
+      "texto": "El Asistente prepara el contenido. La persona revisa la propuesta en el editor habitual y confirma el envío.",
+      "resultado": "N9 · La propuesta no crea un pedido. La confirmación pertenece a la persona.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Inicio · Asistente"
+    },
+    {
+      "tablero": "V3F-Nuevo",
+      "tweaks": {
+        "estado": "Privado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "02 · Nuevo pedido · Privado",
+      "texto": "Probá Privado, revisá quién puede ver archivos y comprobá el destino antes de confirmar. En móvil hay una revisión previa.",
+      "resultado": "D1 · Verificá quién puede ver el contenido y quién participa en los avisos.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo"
+    },
+    {
+      "tablero": "V3F-Nuevo",
+      "tweaks": {
+        "estado": "Sin Jira",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "02 · Nuevo pedido · Sin Jira",
+      "texto": "Probá Privado, revisá quién puede ver archivos y comprobá el destino antes de confirmar. En móvil hay una revisión previa.",
+      "resultado": "La admisión local se conserva hasta recuperar el proveedor. Evitá un segundo envío.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/nuevo"
+    },
+    {
+      "tablero": "V3F-Detalle",
+      "tweaks": {
+        "estado": "Lectura parcial",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Lectura parcial",
+      "texto": "Abrí los avisos del pedido. Silenciar WhatsApp conserva la bandeja. Una lectura incompleta deja novedades pendientes.",
+      "resultado": "N1 · No marcar como leído si faltan mensajes.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "V3F-Detalle",
+      "tweaks": {
+        "estado": "Acceso sin verificar",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Acceso sin verificar",
+      "texto": "Abrí los avisos del pedido. Silenciar WhatsApp conserva la bandeja. Una lectura incompleta deja novedades pendientes.",
+      "resultado": "Jira sin verificar conserva lo pendiente. No confundir con eliminación confirmada.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "V3F-Detalle",
+      "tweaks": {
+        "estado": "Eliminación confirmada",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Eliminación confirmada",
+      "texto": "Abrí los avisos del pedido. Silenciar WhatsApp conserva la bandeja. Una lectura incompleta deja novedades pendientes.",
+      "resultado": "El pedido remoto se eliminó. La conversación local sigue disponible.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "V3F-Avisos",
+      "tweaks": {
+        "estado": "Nota interna",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Nota interna",
+      "texto": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "resultado": "D4 · Una nota privada del proveedor no genera una novedad visible.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "V3F-Avisos",
+      "tweaks": {
+        "estado": "Episodio agrupado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Episodio agrupado",
+      "texto": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "resultado": "D4 · Respuesta publicada y resolución se agrupan para este destinatario y canal.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "V3F-Avisos",
+      "tweaks": {
+        "estado": "Campana",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Campana",
+      "texto": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "resultado": "N1 · Abrir desde la campana y volver al origen autorizado.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "V3F-Avisos",
+      "tweaks": {
+        "estado": "Lectura incompleta",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Lectura incompleta",
+      "texto": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "resultado": "N1 · Una lectura parcial conserva las novedades pendientes.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "V3F-Avisos",
+      "tweaks": {
+        "estado": "Señal recuperada",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Señal recuperada",
+      "texto": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "resultado": "Tras reconectar, la bandeja se reconstruye desde el historial sin duplicar el aviso.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "V3F-Avisos",
+      "tweaks": {
+        "estado": "Mismo hecho",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Mismo hecho",
+      "texto": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "resultado": "N2 · Una recepción repetida conserva el episodio y sus efectos.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "V3F-Avisos",
+      "tweaks": {
+        "estado": "Cambio menor",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Cambio menor",
+      "texto": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "resultado": "Una edición queda en la app y no repite WhatsApp.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "V3F-Preferencias",
+      "tweaks": {
+        "estado": "Canal activo",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Canal activo",
+      "texto": "Probá el cambio por organización, el emisor de Plataforma, los tres motivos y el silencio exclusivo de un pedido.",
+      "resultado": "N11 · El emisor de Soporte es Plataforma. Probá desactivar solo un motivo.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "V3F-Preferencias",
+      "tweaks": {
+        "estado": "Fuera de ventana",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Fuera de ventana",
+      "texto": "Probá el cambio por organización, el emisor de Plataforma, los tres motivos y el silencio exclusivo de un pedido.",
+      "resultado": "305 · Al superar la ventana se requiere plantilla de servicio aprobada.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "V3F-Preferencias",
+      "tweaks": {
+        "estado": "Fuera de ventana sin plantilla",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Fuera de ventana sin plantilla",
+      "texto": "Probá el cambio por organización, el emisor de Plataforma, los tres motivos y el silencio exclusivo de un pedido.",
+      "resultado": "Sin plantilla válida se conserva la bandeja y se explica el motivo.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "V3F-Preferencias",
+      "tweaks": {
+        "estado": "Número no verificado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Número no verificado",
+      "texto": "Probá el cambio por organización, el emisor de Plataforma, los tres motivos y el silencio exclusivo de un pedido.",
+      "resultado": "Una preferencia guardada no otorga autorización sobre el destino.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "V3F-Detalle",
+      "tweaks": {
+        "estado": "Silencio de WhatsApp",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Conversación · Silencio de WhatsApp",
+      "texto": "Abrí los avisos del pedido. Silenciar WhatsApp conserva la bandeja. Una lectura incompleta deja novedades pendientes.",
+      "resultado": "N8 · Silenciar WhatsApp de un pedido. Mantener otros pedidos y la bandeja.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id}"
+    },
+    {
+      "tablero": "V3F-Avisos",
+      "tweaks": {
+        "estado": "Silenciado por pedido",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Silenciado por pedido",
+      "texto": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "resultado": "La preferencia específica limita la salida. No afecta otro pedido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "V3F-Preferencias",
+      "tweaks": {
+        "estado": "Resumen desactivado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Resumen desactivado",
+      "texto": "Probá el cambio por organización, el emisor de Plataforma, los tres motivos y el silencio exclusivo de un pedido.",
+      "resultado": "N1 · Ocultar novedades opcionales del resumen conserva el historial.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "V3F-Preferencias",
+      "tweaks": {
+        "estado": "Canal desactivado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Canal desactivado",
+      "texto": "Probá el cambio por organización, el emisor de Plataforma, los tres motivos y el silencio exclusivo de un pedido.",
+      "resultado": "N11 · Desactivar WhatsApp en Delta con una entrega pendiente.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "V3F-Preferencias",
+      "tweaks": {
+        "estado": "Otra organización activa",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Bosque",
+      "titulo": "06 · Preferencias de avisos · Otra organización activa",
+      "texto": "Probá el cambio por organización, el emisor de Plataforma, los tres motivos y el silencio exclusivo de un pedido.",
+      "resultado": "La misma persona en Bosque conserva sus propias elecciones.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "V3F-Preferencias",
+      "tweaks": {
+        "estado": "Conflicto",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "06 · Preferencias de avisos · Conflicto",
+      "texto": "Probá el cambio por organización, el emisor de Plataforma, los tres motivos y el silencio exclusivo de un pedido.",
+      "resultado": "Dos sesiones editaron la preferencia. Releer antes de guardar.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "V3F-Avisos",
+      "tweaks": {
+        "estado": "Entrega incierta",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Entrega incierta",
+      "texto": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "resultado": "N12 · Sin constancia de aceptación no repetir ni pasar a otro canal.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "V3F-Avisos",
+      "tweaks": {
+        "estado": "Entrega confirmada",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Entrega confirmada",
+      "texto": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "resultado": "N12 · El recibo tardío completa el intento original. No equivale a lectura.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "V3F-Avisos",
+      "tweaks": {
+        "estado": "Otra organización",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Otra organización",
+      "texto": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "resultado": "N1 · Cambiar de acceso con confirmación explícita antes de mostrar el pedido.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "V3F-Avisos",
+      "tweaks": {
+        "estado": "Enlace vencido",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Enlace vencido",
+      "texto": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "resultado": "Una referencia vieja no revela asunto, autor ni destino.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "V3F-Adhesion",
+      "tweaks": {
+        "estado": "Respuesta del seguidor",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "12 · Sumarse a un pedido · Respuesta del seguidor",
+      "texto": "Revisá qué comparte la adhesión. Volvé al borrador o sumate una vez. Un cierre concurrente impide confirmar.",
+      "resultado": "Un seguidor puede leer y responder, sin confirmar la resolución por el autor.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Compañero"
+    },
+    {
+      "tablero": "V3F-Resolucion",
+      "tweaks": {
+        "estado": "Pregunta",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "16 · Confirmar la solución · Pregunta",
+      "texto": "Respondé si se resolvió. Si se repite, explicá el motivo y reabrí. Compará con plazo vencido y con el acceso de un seguidor.",
+      "resultado": "S6 · Solo el autor vigente puede responder dentro del plazo.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Resolución"
+    },
+    {
+      "tablero": "V3F-Resolucion",
+      "tweaks": {
+        "estado": "Reapertura avisada",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "16 · Confirmar la solución · Reapertura avisada",
+      "texto": "Respondé si se resolvió. Si se repite, explicá el motivo y reabrí. Compará con plazo vencido y con el acceso de un seguidor.",
+      "resultado": "D4 · Reabrir con motivo crea un episodio y vuelve a evaluar preferencias.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Resolución"
+    },
+    {
+      "tablero": "V3F-Avisos",
+      "tweaks": {
+        "estado": "Nuevo episodio",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Nuevo episodio",
+      "texto": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "resultado": "La reapertura no se suma a una entrega que ya salió.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "V3F-Resolucion",
+      "tweaks": {
+        "estado": "Nueva resolución",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "16 · Confirmar la solución · Nueva resolución",
+      "texto": "Respondé si se resolvió. Si se repite, explicá el motivo y reabrí. Compará con plazo vencido y con el acceso de un seguidor.",
+      "resultado": "Una resolución posterior abre un plazo propio.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/soporte/{id} · Resolución"
+    },
+    {
+      "tablero": "V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Aviso agrupado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "17 · Soporte por WhatsApp · Aviso agrupado",
+      "texto": "Elegí una organización, revisá privacidad y confirmá el pedido. Compará con un operador activo y una propuesta vencida.",
+      "resultado": "WhatsApp de Plataforma entrega un aviso mínimo y un enlace al panel.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "V3F-WhatsApp",
+      "tweaks": {
+        "estado": "Enlace vencido",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "17 · Soporte por WhatsApp · Enlace vencido",
+      "texto": "Elegí una organización, revisá privacidad y confirmá el pedido. Compará con un operador activo y una propuesta vencida.",
+      "resultado": "La referencia no permite abrir el recurso desde otra sesión.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "WhatsApp · Número de Plataforma"
+    },
+    {
+      "tablero": "V3F-Agente",
+      "tweaks": {
+        "estado": "Operador",
+        "idioma": "Español"
+      },
+      "actor": "Martín Paz · Plataforma",
+      "titulo": "18 · Casos del asistente · Operador",
+      "texto": "Verificá el caso fijo y el orden de derivación. Probar muestra una simulación sin crear pedidos reales.",
+      "resultado": "D3 · Si atiende una persona, el Asistente deja el turno.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "Plataforma · WhatsApp · Asistente"
+    },
+    {
+      "tablero": "V3F-Avisos",
+      "tweaks": {
+        "estado": "Permiso retirado",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Permiso retirado",
+      "texto": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "resultado": "El retiro de acceso corta detalle, enlaces y entregas pendientes.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "V3F-Avisos",
+      "tweaks": {
+        "estado": "Baja y reingreso",
+        "idioma": "Español"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Avisos de Soporte · Baja y reingreso",
+      "texto": "Compará los dos hechos de un mismo episodio con la única salida de WhatsApp. Abrí el pedido desde la novedad.",
+      "resultado": "D5 · El nuevo período comienza sin novedades heredadas.",
+      "avanzar": "Seguí al próximo ejemplo independiente.",
+      "ruta": "/avisos"
+    }
+  ]
+}
