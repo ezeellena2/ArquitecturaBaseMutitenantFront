@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3E · Operación de entregas</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Operación de entregas","Presión de conexiones","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Filtros de operación","Fase de entrega","Congelar familia","Admisiones congeladas","Solicitar conciliación","Conciliación pendiente","Revisar reapertura","Verificación vencida","Operación en consulta"],"default":"Operación de entregas","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Operación de entregas": "ops",
+      "Presión de conexiones": "pressure11",
+      "Cargando": "load11",
+      "Sin datos": "empty11",
+      "Sin coincidencias": "none11",
+      "Error recuperable": "error11",
+      "Cobertura parcial": "partial11",
+      "Sin conexión": "offline11",
+      "Hay cambios": "conflict11",
+      "Límite de solicitudes": "rate11",
+      "Mantenimiento": "maintenance11",
+      "Sin permiso": "denied11",
+      "Organización no disponible": "unavailable11",
+      "No disponible": "missing11",
+      "Texto largo": "long11",
+      "Filtros de operación": "opsFilter",
+      "Fase de entrega": "phase",
+      "Congelar familia": "freeze",
+      "Admisiones congeladas": "frozen",
+      "Solicitar conciliación": "reconcile",
+      "Conciliación pendiente": "reconciling",
+      "Revisar reapertura": "reopen",
+      "Verificación vencida": "proofExpired",
+      "Operación en consulta": "readOps"
+    }
+    return {inicio: casos[this.props.estado] ?? "ops"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

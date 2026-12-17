@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3E · Detalle de ejecución</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Detalle de ejecución","Evidencia tardía","Pendiente de recibo","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Módulo inactivo","Permiso de origen retirado","Evidencia del proveedor","Lectura confirmada","Sin señal concluyente","Referencia retirada","Cancelación previa","Evidencia repetida"],"default":"Detalle de ejecución","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Detalle de ejecución": "trace",
+      "Evidencia tardía": "late12",
+      "Pendiente de recibo": "awaiting12",
+      "Cargando": "load12",
+      "Sin datos": "empty12",
+      "Sin coincidencias": "none12",
+      "Error recuperable": "error12",
+      "Cobertura parcial": "partial12",
+      "Sin conexión": "offline12",
+      "Hay cambios": "conflict12",
+      "Límite de solicitudes": "rate12",
+      "Mantenimiento": "maintenance12",
+      "Sin permiso": "denied12",
+      "Organización no disponible": "unavailable12",
+      "No disponible": "missing12",
+      "Texto largo": "long12",
+      "Módulo inactivo": "module12",
+      "Permiso de origen retirado": "noOrigin12",
+      "Evidencia del proveedor": "receipt",
+      "Lectura confirmada": "confirmed",
+      "Sin señal concluyente": "noReceipt",
+      "Referencia retirada": "otherOrigin",
+      "Cancelación previa": "cancelled",
+      "Evidencia repetida": "repeated"
+    }
+    return {inicio: casos[this.props.estado] ?? "trace"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3E · Orden de canales</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Orden de canales","Canal retirado","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Bosque","Orden actualizado","WhatsApp en segundo lugar","Retirar WhatsApp","Preferencias guardadas","Prioridad guardada","Otra finalidad","Otro acceso","Canal no autorizado"],"default":"Orden de canales","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Orden de canales": "priority",
+      "Canal retirado": "removed8",
+      "Cargando": "load8",
+      "Sin datos": "empty8",
+      "Sin coincidencias": "none8",
+      "Error recuperable": "error8",
+      "Cobertura parcial": "partial8",
+      "Sin conexión": "offline8",
+      "Hay cambios": "conflict8",
+      "Límite de solicitudes": "rate8",
+      "Mantenimiento": "maintenance8",
+      "Sin permiso": "denied8",
+      "Organización no disponible": "unavailable8",
+      "No disponible": "missing8",
+      "Texto largo": "long8",
+      "Bosque": "forest8",
+      "Orden actualizado": "move",
+      "WhatsApp en segundo lugar": "third",
+      "Retirar WhatsApp": "withdraw",
+      "Preferencias guardadas": "savedPref",
+      "Prioridad guardada": "savedMove",
+      "Otra finalidad": "otherPurpose",
+      "Otro acceso": "changedAccess",
+      "Canal no autorizado": "disabled"
+    }
+    return {inicio: casos[this.props.estado] ?? "priority"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

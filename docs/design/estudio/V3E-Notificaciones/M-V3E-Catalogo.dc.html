@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3E · Catálogo de canales</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Catálogo de canales","Certificación pendiente","Incidente","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Filtros del catálogo","Evidencia de SMS","Habilitar SMS","Canal habilitado","Desactivar por incidente","Canal suspendido","Entorno de prueba","Chat sin receptor"],"default":"Catálogo de canales","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Catálogo de canales": "catalog",
+      "Certificación pendiente": "pending4",
+      "Incidente": "incident4",
+      "Cargando": "load4",
+      "Sin datos": "empty4",
+      "Sin coincidencias": "none4",
+      "Error recuperable": "error4",
+      "Cobertura parcial": "partial4",
+      "Sin conexión": "offline4",
+      "Hay cambios": "conflict4",
+      "Límite de solicitudes": "rate4",
+      "Mantenimiento": "maintenance4",
+      "Sin permiso": "denied4",
+      "Organización no disponible": "unavailable4",
+      "No disponible": "missing4",
+      "Texto largo": "long4",
+      "Filtros del catálogo": "catFilter",
+      "Evidencia de SMS": "cert",
+      "Habilitar SMS": "enable",
+      "Canal habilitado": "enabled",
+      "Desactivar por incidente": "stop",
+      "Canal suspendido": "stopped",
+      "Entorno de prueba": "sandbox",
+      "Chat sin receptor": "chatCert"
+    }
+    return {inicio: casos[this.props.estado] ?? "catalog"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

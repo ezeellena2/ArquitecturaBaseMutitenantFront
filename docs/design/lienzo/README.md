@@ -804,3 +804,5 @@ Se publica desde Claude Code, con la herramienta Artifact y la `url` de arriba:
 **V3C · Aprobada el 17/12/2026.** [Notificaciones N4 a N6](../estudio/V3C-Notificaciones/README.md) tiene 21 parejas y 454 situaciones en las cuatro marcas. Abrí V3C-Politicas o M-V3C-Politicas. Los dos recorridos tienen 475 pasos cada uno. El panel NT conserva los antecedentes de las 61 pantallas.
 
 **V3D · Aprobada el 17/12/2026.** [Notificaciones N7 a N9](../estudio/V3D-Notificaciones/README.md) tiene 12 parejas y 270 situaciones en las cuatro marcas. Abrí V3D-WhatsApp o M-V3D-WhatsApp. Los dos recorridos tienen 282 pasos cada uno. El paso 122 conserva la hora repetida de 41. El panel NT conserva los antecedentes de las 61 pantallas.
+
+**V3E · Aprobada el 17/12/2026.** [N10 a N12](../estudio/V3E-Notificaciones/README.md) aporta 14 parejas y 327 situaciones en cada dispositivo. Abrí V3E-Conexion o M-V3E-Conexion. En Recorridos elegí **Notificaciones · 01–61** para el módulo completo o **Notificaciones · Integraciones** para los siete circuitos de revisión. [Índice de pantallas, tareas y accesos](../estudio/notificaciones.md).

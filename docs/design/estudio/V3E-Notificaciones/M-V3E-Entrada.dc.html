@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3E · Entrada de eventos</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Entrada de eventos","Hecho repetido","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Módulo inactivo","Recepción de prueba","Revisar rotación","Referencia actualizada","Revocar entrada","Entrada revocada","Empresa fuera de alcance","Alta inactiva","Revisar alta"],"default":"Entrada de eventos","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Entrada de eventos": "incoming",
+      "Hecho repetido": "duplicate3",
+      "Cargando": "load3",
+      "Sin datos": "empty3",
+      "Sin coincidencias": "none3",
+      "Error recuperable": "error3",
+      "Cobertura parcial": "partial3",
+      "Sin conexión": "offline3",
+      "Hay cambios": "conflict3",
+      "Límite de solicitudes": "rate3",
+      "Mantenimiento": "maintenance3",
+      "Sin permiso": "denied3",
+      "Organización no disponible": "unavailable3",
+      "No disponible": "missing3",
+      "Texto largo": "long3",
+      "Módulo inactivo": "module3",
+      "Recepción de prueba": "fixture",
+      "Revisar rotación": "rotate",
+      "Referencia actualizada": "rotated",
+      "Revocar entrada": "revoke",
+      "Entrada revocada": "revokedIn",
+      "Empresa fuera de alcance": "invalidScope",
+      "Alta inactiva": "newIn",
+      "Revisar alta": "activateIn"
+    }
+    return {inicio: casos[this.props.estado] ?? "incoming"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

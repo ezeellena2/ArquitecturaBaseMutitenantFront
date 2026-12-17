@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3E · Configurar SMS</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Configurar SMS","Resultado incierto","Destino no verificado","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Módulo inactivo","Proveedor principal","Segundo proveedor","Canal alternativo","Ensayo controlado","Prueba admitida","Destino comprobado","Cambios guardados","Rechazo confirmado","Aceptación del proveedor","Espacio de equipo","Webhook firmado","Confirmar activación","Perfil activo"],"default":"Configurar SMS","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Configurar SMS": "sms",
+      "Resultado incierto": "unsure6",
+      "Destino no verificado": "invalid6",
+      "Cargando": "load6",
+      "Sin datos": "empty6",
+      "Sin coincidencias": "none6",
+      "Error recuperable": "error6",
+      "Cobertura parcial": "partial6",
+      "Sin conexión": "offline6",
+      "Hay cambios": "conflict6",
+      "Límite de solicitudes": "rate6",
+      "Mantenimiento": "maintenance6",
+      "Sin permiso": "denied6",
+      "Organización no disponible": "unavailable6",
+      "No disponible": "missing6",
+      "Texto largo": "long6",
+      "Módulo inactivo": "module6",
+      "Proveedor principal": "primary",
+      "Segundo proveedor": "secondary",
+      "Canal alternativo": "fallback",
+      "Ensayo controlado": "test",
+      "Prueba admitida": "testing",
+      "Destino comprobado": "verified",
+      "Cambios guardados": "saved",
+      "Rechazo confirmado": "rejected",
+      "Aceptación del proveedor": "accepted",
+      "Espacio de equipo": "chat",
+      "Webhook firmado": "hook",
+      "Confirmar activación": "activation",
+      "Perfil activo": "live"
+    }
+    return {inicio: casos[this.props.estado] ?? "sms"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

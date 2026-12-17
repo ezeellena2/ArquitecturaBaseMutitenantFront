@@ -1,0 +1,740 @@
+{
+  "id": "avisos-v3-telefono",
+  "titulo": "Notificaciones · 01–61 · Celular",
+  "orden": 801,
+  "resumen": "Las 61 vistas aprobadas de N1 a N12. Cada paso carga un ejemplo independiente. Compará el actor antes de avanzar.",
+  "pasos": [
+    {
+      "tablero": "M-V3B-Bandeja",
+      "tweaks": {
+        "estado": "Avisos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "01 · Avisos",
+      "texto": "Filtrá los avisos y guardá uno",
+      "resultado": "El historial permite volver a S-082 sin alterar su decisión. Atención agrupa por origen y los guardados se conservan al cambiar el filtro.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos"
+    },
+    {
+      "tablero": "M-V3B-Preferencias",
+      "tweaks": {
+        "estado": "Preferencias de avisos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "02 · Preferencias de avisos",
+      "texto": "Cambiá las novedades opcionales y revisá qué alertas siguen activas en Grupo Delta",
+      "resultado": "Al pasar a Personal desaparece el ejemplo de Delta y se conserva la selección propia de cada acceso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/preferencias"
+    },
+    {
+      "tablero": "M-V3B-Abrir",
+      "tweaks": {
+        "estado": "Cambiar de acceso"
+      },
+      "actor": "Lucía Fernández · Bosque",
+      "titulo": "03 · Cambiar de acceso",
+      "texto": "Compará el acceso actual con el solicitado antes de pasar de Bosque a Grupo Delta",
+      "resultado": "La cancelación conserva Bosque. Las referencias ajenas, inexistentes o vencidas tienen la misma salida sin asunto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/abrir/{ref}"
+    },
+    {
+      "tablero": "M-V3B-Recordatorios",
+      "tweaks": {
+        "estado": "Mis recordatorios"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "04 · Mis recordatorios",
+      "texto": "Buscá S-082 por recurso",
+      "resultado": "Los próximos admiten cambios. Al cumplirse S-082 se actualizan estado y acciones en ambas listas.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/recordatorios"
+    },
+    {
+      "tablero": "M-V3B-Recordatorio",
+      "tweaks": {
+        "estado": "Editar recordatorio"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "05 · Editar recordatorio",
+      "texto": "Ajustá día, hora y zona",
+      "resultado": "El horario corregido aparece antes de guardar. Si se retira el recurso, el editor se cierra sin conservar su referencia.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Diálogo de recordatorio en /avisos/recordatorios"
+    },
+    {
+      "tablero": "M-V3B-Reglas",
+      "tweaks": {
+        "estado": "Reglas"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "06 · Reglas",
+      "texto": "Buscá Escalar solicitudes y distinguí la revisión activa del borrador antes de pausar",
+      "resultado": "Las inmediatas se consultan en Formularios. Pausar cancela los pendientes recuperables. Reanudar solo admite solicitudes nuevas.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas"
+    },
+    {
+      "tablero": "M-V3B-Regla",
+      "tweaks": {
+        "estado": "Escalar solicitudes"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "07 · Escalar solicitudes",
+      "texto": "Revisá el disparador de Formularios, el plazo, el destinatario y qué cancela la espera",
+      "resultado": "El resumen refleja la demora elegida. La falta de rol impide activar y el duplicado permite consultar la definición.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}"
+    },
+    {
+      "tablero": "M-V3B-Simulacion",
+      "tweaks": {
+        "estado": "Probar sin enviar"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "08 · Probar sin enviar",
+      "texto": "Simulá una solicitud y seguí la cronología hasta la decisión de avisar",
+      "resultado": "Solo queda la cronología autorizada. Al revocar la solicitud desaparecen el caso y sus decisiones.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel de prueba en /automatizaciones/reglas/{id}"
+    },
+    {
+      "tablero": "M-V3B-Agenda",
+      "tweaks": {
+        "estado": "Agenda"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "09 · Agenda",
+      "texto": "Seguí un caso desde su próximo vencimiento hasta el motivo de una cancelación",
+      "resultado": "La agenda distingue atrasos, correcciones y revisiones. Sin casos elegibles se retiran los vencimientos de ejemplo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/agenda"
+    },
+    {
+      "tablero": "M-V3B-Resumen",
+      "tweaks": {
+        "estado": "Entrega por correo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "10 · Entrega por correo",
+      "texto": "Configurá el resumen diario",
+      "resultado": "La modalidad desactivada oculta la próxima salida. Un correo pendiente requiere verificación.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/resumen"
+    },
+    {
+      "tablero": "M-V3B-Entregas",
+      "tweaks": {
+        "estado": "Entregas"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "11 · Entregas",
+      "texto": "Localizá E-418 y compará un intento incierto con una entrega que el proveedor ya aceptó",
+      "resultado": "Al perder acceso desaparece E-418 de ambas listas y se ajusta el total antes de exportar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/entregas"
+    },
+    {
+      "tablero": "M-V3B-Diagnostico",
+      "tweaks": {
+        "estado": "¿Por qué no me llegó?"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "12 · ¿Por qué no me llegó?",
+      "texto": "Identificá el motivo de la demora y revisá cuándo podría salir el siguiente resumen",
+      "resultado": "Se informa una causa propia por vez. Las preferencias no exponen roles ni decisiones privadas.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/diagnostico/{id}"
+    },
+    {
+      "tablero": "M-V3B-Revision",
+      "tweaks": {
+        "estado": "Revisar entrega E-418"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "13 · Revisar entrega E-418",
+      "texto": "Leé la evidencia del intento anterior antes de solicitar una conciliación",
+      "resultado": "Un recibo tardío conserva la evidencia, cancela el reintento y deja una sola entrega.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/entregas/{id}/revision"
+    },
+    {
+      "tablero": "M-V3B-Remitentes",
+      "tweaks": {
+        "estado": "Remitentes de servicio"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "14 · Remitentes de servicio",
+      "texto": "Compará los remitentes reservados y la capacidad disponible antes de probar un destino",
+      "resultado": "La capacidad de acceso está reservada. Sin credencial o cupo no se habilita el remitente operativo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/remitentes"
+    },
+    {
+      "tablero": "M-V3C-Politicas",
+      "tweaks": {
+        "estado": "Políticas de aprobación"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "15 · Políticas de aprobación",
+      "texto": "Elegí riesgo, canal y tramo",
+      "resultado": "El valor efectivo precede a la edición. Un tramo superpuesto o sin cobertura bloquea publicar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/politicas"
+    },
+    {
+      "tablero": "M-V3C-Controles",
+      "tweaks": {
+        "estado": "Controles de la organización"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "16 · Controles de la organización",
+      "texto": "Compará el piso de Plataforma con el control local y el valor que se aplicará",
+      "resultado": "El límite solicitado no puede superar el de Plataforma. La reducción mantiene en pausa las reglas afectadas.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/politicas"
+    },
+    {
+      "tablero": "M-V3C-Plantillas",
+      "tweaks": {
+        "estado": "Plantillas"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "17 · Plantillas",
+      "texto": "Ubicá la plantilla de turnos y contrastá la versión publicada con el borrador",
+      "resultado": "Las revisiones en uso permiten consultar dependencias. Solo lectura conserva consulta sin ofrecer cambios.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/plantillas"
+    },
+    {
+      "tablero": "M-V3C-Plantilla",
+      "tweaks": {
+        "estado": "Recordatorio de turno"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "18 · Recordatorio de turno",
+      "texto": "Revisá la sustitución de campos en la vista previa antes de pedir aprobación",
+      "resultado": "La vista previa usa el borrador editado. Una variable retirada o variante requerida ausente frena la publicación.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/plantillas/{id}"
+    },
+    {
+      "tablero": "M-V3C-Servicio",
+      "tweaks": {
+        "estado": "Plantillas de servicio"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "19 · Plantillas de servicio",
+      "texto": "Compará asunto, variables y destino de la comunicación de servicio por revisión",
+      "resultado": "Las variables de las dos variantes deben coincidir antes de solicitar revisión de servicio.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/plantillas"
+    },
+    {
+      "tablero": "M-V3C-Aprobaciones",
+      "tweaks": {
+        "estado": "Aprobaciones"
+      },
+      "actor": "Daniel Soto · Grupo Delta",
+      "titulo": "20 · Aprobaciones",
+      "texto": "Contrastá destinatarios, presupuesto y vigencia con lo aprobado y comprobá quién preparó el cambio",
+      "resultado": "Se ve quién preparó el alcance y qué cambió. El autor queda excluido de la aprobación independiente.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/aprobaciones"
+    },
+    {
+      "tablero": "M-V3C-Operadores",
+      "tweaks": {
+        "estado": "Aprobaciones de Plataforma"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "21 · Aprobaciones de Plataforma",
+      "texto": "Revisá alcance, solicitante y política del comunicado antes de decidir",
+      "resultado": "El operador sin prueba no puede decidir y la revocación retira la cola antes de confirmar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/aprobaciones"
+    },
+    {
+      "tablero": "M-V3C-Ensayo",
+      "tweaks": {
+        "estado": "Ensayo de campaña"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "22 · Ensayo de campaña",
+      "texto": "Probá el caso ficticio y seguí la decisión por canal sin consumir crédito",
+      "resultado": "El ensayo compara el resultado anterior. Si falta simulador no se muestra un resultado exitoso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/ensayos/{id}"
+    },
+    {
+      "tablero": "M-V3C-Comunicados",
+      "tweaks": {
+        "estado": "Comunicados"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "23 · Comunicados",
+      "texto": "Filtrá por tema o severidad",
+      "resultado": "El operador de consulta conserva la cobertura sin acciones de alta, edición ni resolución.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones"
+    },
+    {
+      "tablero": "M-V3C-Editor",
+      "tweaks": {
+        "estado": "Editor de comunicado"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "24 · Editor de comunicado",
+      "texto": "Revisá ambos idiomas, las organizaciones incluidas y el plazo para acusar recepción",
+      "resultado": "El corte que cambia exige preparación nueva. Sin destino autorizado no se incorpora a otros miembros.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/{id}"
+    },
+    {
+      "tablero": "M-V3C-Cobertura",
+      "tweaks": {
+        "estado": "Cobertura del comunicado"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "25 · Cobertura del comunicado",
+      "texto": "Contrastá las organizaciones alcanzadas con las que confirmaron y las que quedaron afuera",
+      "resultado": "El detalle institucional conserva el motivo agregado y la cobertura pendiente sin datos personales.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/{id}/cobertura"
+    },
+    {
+      "tablero": "M-V3C-Responsables",
+      "tweaks": {
+        "estado": "Responsables de servicio"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "26 · Responsables de servicio",
+      "texto": "Elegí responsable por tema y verificá el canal institucional antes de activarlo",
+      "resultado": "Reemplazar la dirección invalida el canal anterior. El desafío exige verificación antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/comunicados/responsables"
+    },
+    {
+      "tablero": "M-V3C-Acuse",
+      "tweaks": {
+        "estado": "Lectura y acuse"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "27 · Lectura y acuse",
+      "texto": "Leé la actualización y revisá la vigencia antes de confirmar en nombre de la organización",
+      "resultado": "El acuse confirmado reemplaza el pedido pendiente y conserva el historial de actualizaciones.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/comunicados/{id}"
+    },
+    {
+      "tablero": "M-V3C-Publicos",
+      "tweaks": {
+        "estado": "Públicos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "28 · Públicos",
+      "texto": "Definí el segmento y compará la estimación con el corte después de las exclusiones",
+      "resultado": "El segmento requiere estimación nueva si cambia la fuente. No se puede continuar al editor con el corte inválido.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/publicos"
+    },
+    {
+      "tablero": "M-V3C-Campana",
+      "tweaks": {
+        "estado": "Turnos de diciembre"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "29 · Turnos de diciembre",
+      "texto": "Revisá remitente, finalidad, público, programación y costo antes de pasar a la revisión",
+      "resultado": "La prueba tiene un destino de control explícito. Presupuesto, remitente y corte bloquean la revisión cuando corresponde.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/campanas/{id}"
+    },
+    {
+      "tablero": "M-V3C-Revision",
+      "tweaks": {
+        "estado": "Revisión de campaña"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "30 · Revisión de campaña",
+      "texto": "Contrastá el alcance con la revisión anterior y separá lo ya entregado de lo pendiente",
+      "resultado": "La revisión ampliada exige aprobación nueva. Pausa, reanudación y detención corresponden al estado vigente.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/campanas/{id}/revision"
+    },
+    {
+      "tablero": "M-V3C-Consentimientos",
+      "tweaks": {
+        "estado": "Preferencias de contacto"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "31 · Preferencias de contacto",
+      "texto": "Buscá un contacto y compará la evidencia disponible por tema y canal",
+      "resultado": "El último retiro prevalece. El detalle usa datos enmascarados y no ofrece conceder consentimiento.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/comunicados/consentimientos"
+    },
+    {
+      "tablero": "M-V3C-Importacion",
+      "tweaks": {
+        "estado": "Importar contactos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "32 · Importar contactos",
+      "texto": "Verificá el mapeo, las altas y las filas excluidas antes de confirmar la importación",
+      "resultado": "La interrupción permite reanudar desde la fila confirmada. El lote confirmado no vuelve a ofrecer el alta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/importaciones/{id}"
+    },
+    {
+      "tablero": "M-V3C-Suscripciones",
+      "tweaks": {
+        "estado": "Mis suscripciones"
+      },
+      "actor": "Inés García · Personal",
+      "titulo": "33 · Mis suscripciones",
+      "texto": "Cambiá de organización y contrastá la autorización para cada finalidad y canal",
+      "resultado": "Al cambiar de organización se eliminan datos, autorizaciones y acciones de la organización anterior.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/cuenta/suscripciones"
+    },
+    {
+      "tablero": "M-V3C-Baja",
+      "tweaks": {
+        "estado": "Dejar de recibir correos"
+      },
+      "actor": "Contacto externo · Grupo Delta",
+      "titulo": "34 · Dejar de recibir correos",
+      "texto": "Comprobá qué mensajes continuarán antes de confirmar la baja del correo comercial",
+      "resultado": "La visita no produce una baja. La confirmación es neutra y no muestra direcciones ni cambia la sesión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/gestionar"
+    },
+    {
+      "tablero": "M-V3C-Remitente",
+      "tweaks": {
+        "estado": "Remitente comercial"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "35 · Remitente comercial",
+      "texto": "Revisá el dominio, la identidad de envío y el presupuesto del remitente de la organización",
+      "resultado": "El remitente sin dominio autorizado no permite probar ni publicar con la identidad de acceso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/remitentes"
+    },
+    {
+      "tablero": "M-V3D-WhatsApp",
+      "tweaks": {
+        "estado": "WhatsApp de la campaña"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "36 · WhatsApp de la campaña",
+      "texto": "Elegí cuenta, número, idioma y plantilla",
+      "resultado": "La cuenta seleccionada limita sus números. No se ofrecen números ajenos ni plantillas retiradas.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en regla o campaña"
+    },
+    {
+      "tablero": "M-V3D-Estado",
+      "tweaks": {
+        "estado": "Estado de WhatsApp"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "37 · Estado de WhatsApp",
+      "texto": "Seguí la aceptación y entrega del mensaje antes de abrir la conversación",
+      "resultado": "La desconexión conserva la comprobación más reciente y la historia de la difusión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/whatsapp"
+    },
+    {
+      "tablero": "M-V3D-Conversacion",
+      "tweaks": {
+        "estado": "Conversación de WhatsApp"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "38 · Conversación de WhatsApp",
+      "texto": "Identificá de qué difusión proviene el mensaje y revisá cómo continuar la atención",
+      "resultado": "La conversación simple conserva la atención aun sin automatizaciones y oculta la referencia de campaña.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Dentro de la conversación autorizada de WhatsApp"
+    },
+    {
+      "tablero": "M-V3D-Origenes",
+      "tweaks": {
+        "estado": "Orígenes de eventos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "39 · Orígenes de eventos",
+      "texto": "Compará los hechos de Formularios y Catálogos y los operadores que admite cada campo",
+      "resultado": "Los orígenes retirados desaparecen del listado. La regla dependiente continúa en pausa.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/origenes"
+    },
+    {
+      "tablero": "M-V3D-Secuencia",
+      "tweaks": {
+        "estado": "Secuencia de avisos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "40 · Secuencia de avisos",
+      "texto": "Mové un paso y revisá las esperas, las condiciones y la salida de la secuencia",
+      "resultado": "La secuencia admite reordenamiento por teclado. Ciclos y ramas incompletas impiden revisar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "M-V3D-Calendario",
+      "tweaks": {
+        "estado": "Calendario de atención"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "41 · Calendario de atención",
+      "texto": "Revisá el horario hábil y las excepciones antes de guardar otra revisión",
+      "resultado": "Una hora repetida usa la primera aparición válida y genera una sola ejecución. Un día cerrado desplaza la próxima apertura.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/calendarios/{id}"
+    },
+    {
+      "tablero": "M-V3D-Simulacion",
+      "tweaks": {
+        "estado": "Simular horario"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "42 · Simular horario",
+      "texto": "Compará el cálculo anterior con el nuevo al cambiar la hora o el calendario",
+      "resultado": "La simulación por revisión distingue el freno por frecuencia y retira el ejemplo ante pérdida de permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Panel en /automatizaciones/reglas/{id}/secuencia"
+    },
+    {
+      "tablero": "M-V3D-Empresa",
+      "tweaks": {
+        "estado": "Reglas de Delta S.A."
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "43 · Reglas de Delta S.A.",
+      "texto": "Verificá la empresa seleccionada y revisá qué reglas están dentro de tu alcance",
+      "resultado": "El ámbito incluye empresa y revisión. Al perder la asignación se descartan las reglas y sus acciones.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/empresas/{companyId}/automatizaciones"
+    },
+    {
+      "tablero": "M-V3D-Seguimiento",
+      "tweaks": {
+        "estado": "Seguimiento de S-082"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "44 · Seguimiento de S-082",
+      "texto": "Silenciá esta solicitud hasta la fecha elegida y comprobá qué preferencia general conservarás",
+      "resultado": "El silencio afecta solo a S-082. La pérdida de acceso elimina el editor y los datos de fondo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Acción del recurso de origen"
+    },
+    {
+      "tablero": "M-V3D-Asistente",
+      "tweaks": {
+        "estado": "Asistente"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "45 · Asistente",
+      "texto": "Revisá la propuesta del Asistente y abrí el borrador para comprobar el alcance ampliado",
+      "resultado": "El chat solicita desambiguación antes de abrir el borrador. El cambio de alcance vuelve a una persona.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Tarjeta del Asistente"
+    },
+    {
+      "tablero": "M-V3D-Mandato",
+      "tweaks": {
+        "estado": "Mandato de integración"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "46 · Mandato de integración",
+      "texto": "Contrastá regla, revisión, credencial y vencimiento antes de autorizar la integración",
+      "resultado": "Revocar la credencial deja el mandato inactivo sin acciones de disparo ni material secreto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/reglas/{id}/mandatos"
+    },
+    {
+      "tablero": "M-V3D-Ejecucion",
+      "tweaks": {
+        "estado": "Ejecución EX-240"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "47 · Ejecución EX-240",
+      "texto": "Compará la solicitud original y la repetida",
+      "resultado": "Una solicitud repetida conserva EX-240. El mandato vencido no ofrece otro destinatario.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/ejecuciones/{id}"
+    },
+    {
+      "tablero": "M-V3E-Conexion",
+      "tweaks": {
+        "estado": "Conexión externa"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "48 · Conexión externa",
+      "texto": "Revisá la fuente y el contrato de lectura antes de pasar a la asignación de campos",
+      "resultado": "Solo el conector certificado admite automatización. El ensayo de lectura queda separado.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes"
+    },
+    {
+      "tablero": "M-V3E-Mapeo",
+      "tweaks": {
+        "estado": "Asignación de campos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "49 · Asignación de campos",
+      "texto": "Contrastá el ejemplo con los campos de destino y comprobá qué ocurrirá en la primera lectura",
+      "resultado": "La coincidencia ambigua queda en revisión. La primera lectura conserva la línea base sin emitir.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/mapeo"
+    },
+    {
+      "tablero": "M-V3E-Sincronizacion",
+      "tweaks": {
+        "estado": "Sincronización"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "50 · Sincronización",
+      "texto": "Ubicá la última posición confirmada y localizá la página pendiente antes de reanudar",
+      "resultado": "Un cambio de esquema suspende la reanudación. Una lectura vacía válida conserva el cursor.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas"
+    },
+    {
+      "tablero": "M-V3E-Entrada",
+      "tweaks": {
+        "estado": "Entrada de eventos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "51 · Entrada de eventos",
+      "texto": "Revisá el emisor, la referencia y el resultado de la recepción de prueba",
+      "resultado": "La recepción repetida conserva un único recibo. La rotación requiere confirmar su alcance.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/entradas/{id}"
+    },
+    {
+      "tablero": "M-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Catálogo de canales"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "52 · Catálogo de canales",
+      "texto": "Compará capacidad, costo y certificación por entorno antes de habilitar el canal",
+      "resultado": "La certificación se verifica para la familia elegida. La respuesta pendiente no habilita el canal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Canales",
+      "tweaks": {
+        "estado": "Canales de la organización"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "53 · Canales de la organización",
+      "texto": "Revisá el alcance y la salud de los canales disponibles para Grupo Delta",
+      "resultado": "La suspensión bloquea al proveedor sin activar su reemplazo y conserva las bajas.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Configurar SMS"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "54 · Configurar SMS",
+      "texto": "Revisá el destino de control y el orden de proveedores antes de guardar SMS",
+      "resultado": "Un resultado incierto impide usar tanto otro proveedor como otro canal. Se conserva el orden y el costo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Mis dispositivos"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "55 · Mis dispositivos",
+      "texto": "Diferenciá el permiso del dispositivo actual de los permisos de los otros equipos",
+      "resultado": "La denegación ofrece ayuda sin insistir con el permiso. Al cerrar sesión no quedan equipos visibles.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-V3E-Preferencias",
+      "tweaks": {
+        "estado": "Orden de canales"
+      },
+      "actor": "Inés García · Personal",
+      "titulo": "56 · Orden de canales",
+      "texto": "Reordená los canales de una finalidad y verificá cuáles todavía requieren autorización",
+      "resultado": "Al retirar un canal se actualiza el orden. El cambio de emisor descarta las alternativas previas.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/canales"
+    },
+    {
+      "tablero": "M-V3E-Aviso",
+      "tweaks": {
+        "estado": "Solicitud S-082"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "57 · Solicitud S-082",
+      "texto": "Leé el aviso sin perder el borrador y comprobá dónde queda disponible al descartarlo",
+      "resultado": "Descartar conserva el formulario y el comunicado en bandeja. Un acuse obligatorio sigue pendiente.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Banda en el acceso activo"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "Resultados"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "58 · Resultados",
+      "texto": "Compará población, autorizaciones, entregas y lecturas con el período y la cobertura seleccionados",
+      "resultado": "Un grupo pequeño oculta cifras y accesos a detalle o exportación. El atraso conserva la fecha de corte.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Operacion",
+      "tweaks": {
+        "estado": "Operación de entregas"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "59 · Operación de entregas",
+      "texto": "Ubicá la familia demorada y revisá qué trabajo seguiría activo durante la pausa",
+      "resultado": "El operador debe justificar y verificar cambios. Con presión de conexiones la reapertura queda bloqueada.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/operacion"
+    },
+    {
+      "tablero": "M-V3E-Detalle",
+      "tweaks": {
+        "estado": "Detalle de ejecución"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "60 · Detalle de ejecución",
+      "texto": "Contrastá la demora prevista con la real y seguí la evidencia hasta el intento de entrega",
+      "resultado": "El recibo se agrega a la cronología sin borrar la incertidumbre ni dar por leído el mensaje.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados/{id}"
+    },
+    {
+      "tablero": "M-V3E-Recuperacion",
+      "tweaks": {
+        "estado": "Recuperación por fases"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "61 · Recuperación por fases",
+      "texto": "Revisá las bajas y la conciliación antes de habilitar solo el tramo siguiente",
+      "resultado": "Si falta evidencia, las verificaciones permanecen pendientes y no se ofrece abrir el lote siguiente.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}"
+    }
+  ]
+}

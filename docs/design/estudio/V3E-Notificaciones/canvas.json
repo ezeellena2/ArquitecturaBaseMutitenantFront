@@ -1,0 +1,390 @@
+{
+  "v": 3,
+  "title": "V3E · Notificaciones N10 a N12",
+  "launch": {
+    "view": "canvas",
+    "page": "n10"
+  },
+  "pages": [
+    {
+      "id": "n10",
+      "name": "N10 · Fuentes externas"
+    },
+    {
+      "id": "n11",
+      "name": "N11 · Canales y dispositivos"
+    },
+    {
+      "id": "n12",
+      "name": "N12 · Resultados y operación"
+    }
+  ],
+  "boards": {
+    "V3E-Conexion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "48 · Conexión externa · Escritorio",
+      "is_interactive": true,
+      "page": "n10",
+      "x": 0,
+      "y": 0
+    },
+    "V3E-Mapeo.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "49 · Asignación de campos · Escritorio",
+      "is_interactive": true,
+      "page": "n10",
+      "x": 0,
+      "y": 1080
+    },
+    "V3E-Sincronizacion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "50 · Sincronización · Escritorio",
+      "is_interactive": true,
+      "page": "n10",
+      "x": 0,
+      "y": 2160
+    },
+    "V3E-Entrada.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "51 · Entrada de eventos · Escritorio",
+      "is_interactive": true,
+      "page": "n10",
+      "x": 0,
+      "y": 3240
+    },
+    "V3E-Catalogo.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "52 · Catálogo de canales · Escritorio",
+      "is_interactive": true,
+      "page": "n11",
+      "x": 0,
+      "y": 0
+    },
+    "V3E-Canales.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "53 · Canales de la organización · Escritorio",
+      "is_interactive": true,
+      "page": "n11",
+      "x": 0,
+      "y": 1080
+    },
+    "V3E-SMS.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "54 · Configurar SMS · Escritorio",
+      "is_interactive": true,
+      "page": "n11",
+      "x": 0,
+      "y": 2160
+    },
+    "V3E-Dispositivos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "55 · Mis dispositivos · Escritorio",
+      "is_interactive": true,
+      "page": "n11",
+      "x": 0,
+      "y": 3240
+    },
+    "V3E-Preferencias.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "56 · Orden de canales · Escritorio",
+      "is_interactive": true,
+      "page": "n11",
+      "x": 0,
+      "y": 4320
+    },
+    "V3E-Aviso.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "57 · Solicitud S-082 · Escritorio",
+      "is_interactive": true,
+      "page": "n11",
+      "x": 0,
+      "y": 5400
+    },
+    "V3E-Resultados.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "58 · Resultados · Escritorio",
+      "is_interactive": true,
+      "page": "n12",
+      "x": 0,
+      "y": 0
+    },
+    "V3E-Operacion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "59 · Operación de entregas · Escritorio",
+      "is_interactive": true,
+      "page": "n12",
+      "x": 0,
+      "y": 1080
+    },
+    "V3E-Detalle.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "60 · Detalle de ejecución · Escritorio",
+      "is_interactive": true,
+      "page": "n12",
+      "x": 0,
+      "y": 2160
+    },
+    "V3E-Recuperacion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "61 · Recuperación por fases · Escritorio",
+      "is_interactive": true,
+      "page": "n12",
+      "x": 0,
+      "y": 3240
+    },
+    "M-V3E-Conexion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "48 · Conexión externa · Celular",
+      "is_interactive": true,
+      "page": "n10",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V3E-Mapeo.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "49 · Asignación de campos · Celular",
+      "is_interactive": true,
+      "page": "n10",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V3E-Sincronizacion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "50 · Sincronización · Celular",
+      "is_interactive": true,
+      "page": "n10",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V3E-Entrada.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "51 · Entrada de eventos · Celular",
+      "is_interactive": true,
+      "page": "n10",
+      "x": 1500,
+      "y": 3240
+    },
+    "M-V3E-Catalogo.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "52 · Catálogo de canales · Celular",
+      "is_interactive": true,
+      "page": "n11",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V3E-Canales.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "53 · Canales de la organización · Celular",
+      "is_interactive": true,
+      "page": "n11",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V3E-SMS.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "54 · Configurar SMS · Celular",
+      "is_interactive": true,
+      "page": "n11",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V3E-Dispositivos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "55 · Mis dispositivos · Celular",
+      "is_interactive": true,
+      "page": "n11",
+      "x": 1500,
+      "y": 3240
+    },
+    "M-V3E-Preferencias.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "56 · Orden de canales · Celular",
+      "is_interactive": true,
+      "page": "n11",
+      "x": 1500,
+      "y": 4320
+    },
+    "M-V3E-Aviso.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "57 · Solicitud S-082 · Celular",
+      "is_interactive": true,
+      "page": "n11",
+      "x": 1500,
+      "y": 5400
+    },
+    "M-V3E-Resultados.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "58 · Resultados · Celular",
+      "is_interactive": true,
+      "page": "n12",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V3E-Operacion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "59 · Operación de entregas · Celular",
+      "is_interactive": true,
+      "page": "n12",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V3E-Detalle.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "60 · Detalle de ejecución · Celular",
+      "is_interactive": true,
+      "page": "n12",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V3E-Recuperacion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "61 · Recuperación por fases · Celular",
+      "is_interactive": true,
+      "page": "n12",
+      "x": 1500,
+      "y": 3240
+    }
+  },
+  "notes": {
+    "V3E-Conexion": {
+      "page": "n10",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Conexión externa · Fuente NT-Fuente-Externa / M-NT-Fuente-Externa. Solo el conector certificado admite automatización. El ensayo de lectura queda separado. · Noelia Ruiz · Grupo Delta · V1E, V3C, V3D y NT. Guía en V3E-Notificaciones."
+    },
+    "V3E-Mapeo": {
+      "page": "n10",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Asignación de campos · Fuente NT-Mapeo / M-NT-Mapeo. La coincidencia ambigua queda en revisión. La primera lectura conserva la línea base sin emitir. · Noelia Ruiz · Grupo Delta · V1E, V3C, V3D y NT. Guía en V3E-Notificaciones."
+    },
+    "V3E-Sincronizacion": {
+      "page": "n10",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Sincronización · Fuente NT-Sincronizacion / M-NT-Sincronizacion. Un cambio de esquema suspende la reanudación. Una lectura vacía válida conserva el cursor. · Noelia Ruiz · Grupo Delta · V1E, V3C, V3D y NT. Guía en V3E-Notificaciones."
+    },
+    "V3E-Entrada": {
+      "page": "n10",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Entrada de eventos · Fuente NT-Entrada / M-NT-Entrada. La recepción repetida conserva un único recibo. La rotación requiere confirmar su alcance. · Noelia Ruiz · Grupo Delta · V1E, V3C, V3D y NT. Guía en V3E-Notificaciones."
+    },
+    "V3E-Catalogo": {
+      "page": "n11",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Catálogo de canales · Fuente Plat-NT-Canales / M-Plat-NT-Canales. La certificación se verifica para la familia elegida. La respuesta pendiente no habilita el canal. · Alicia Pérez · Plataforma · V1E, V3C, V3D y NT. Guía en V3E-Notificaciones."
+    },
+    "V3E-Canales": {
+      "page": "n11",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Canales de la organización · Fuente NT-Canales / M-NT-Canales. La suspensión bloquea al proveedor sin activar su reemplazo y conserva las bajas. · Noelia Ruiz · Grupo Delta · V1E, V3C, V3D y NT. Guía en V3E-Notificaciones."
+    },
+    "V3E-SMS": {
+      "page": "n11",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Configurar SMS · Fuente NT-Canal / M-NT-Canal. Un resultado incierto impide usar tanto otro proveedor como otro canal. Se conserva el orden y el costo. · Noelia Ruiz · Grupo Delta · V1E, V3C, V3D y NT. Guía en V3E-Notificaciones."
+    },
+    "V3E-Dispositivos": {
+      "page": "n11",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Mis dispositivos · Fuente NT-Dispositivos / M-NT-Dispositivos. La denegación ofrece ayuda sin insistir con el permiso. Al cerrar sesión no quedan equipos visibles. · Lucía Fernández · Personal · V1E, V3C, V3D y NT. Guía en V3E-Notificaciones."
+    },
+    "V3E-Preferencias": {
+      "page": "n11",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Orden de canales · Fuente NT-Preferencia-Canal / M-NT-Preferencia-Canal. Al retirar un canal se actualiza el orden. El cambio de emisor descarta las alternativas previas. · Inés García · Personal · V1E, V3C, V3D y NT. Guía en V3E-Notificaciones."
+    },
+    "V3E-Aviso": {
+      "page": "n11",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Solicitud S-082 · Fuente NT-Aviso-Interno / M-NT-Aviso-Interno. Descartar conserva el formulario y el comunicado en bandeja. Un acuse obligatorio sigue pendiente. · Lucía Fernández · Grupo Delta · V1E, V3C, V3D y NT. Guía en V3E-Notificaciones."
+    },
+    "V3E-Resultados": {
+      "page": "n12",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Resultados · Fuente NT-Resultados / M-NT-Resultados. Un grupo pequeño oculta cifras y accesos a detalle o exportación. El atraso conserva la fecha de corte. · Noelia Ruiz · Grupo Delta · V1E, V3C, V3D y NT. Guía en V3E-Notificaciones."
+    },
+    "V3E-Operacion": {
+      "page": "n12",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Operación de entregas · Fuente Plat-NT-Operacion / M-Plat-NT-Operacion. El operador debe justificar y verificar cambios. Con presión de conexiones la reapertura queda bloqueada. · Alicia Pérez · Plataforma · V1E, V3C, V3D y NT. Guía en V3E-Notificaciones."
+    },
+    "V3E-Detalle": {
+      "page": "n12",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Detalle de ejecución · Fuente NT-Detalle-Ejecucion / M-NT-Detalle-Ejecucion. El recibo se agrega a la cronología sin borrar la incertidumbre ni dar por leído el mensaje. · Noelia Ruiz · Grupo Delta · V1E, V3C, V3D y NT. Guía en V3E-Notificaciones."
+    },
+    "V3E-Recuperacion": {
+      "page": "n12",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Recuperación por fases · Fuente Plat-NT-Recuperacion / M-Plat-NT-Recuperacion. Si falta evidencia, las verificaciones permanecen pendientes y no se ofrece abrir el lote siguiente. · Alicia Pérez · Plataforma · V1E, V3C, V3D y NT. Guía en V3E-Notificaciones."
+    }
+  }
+}

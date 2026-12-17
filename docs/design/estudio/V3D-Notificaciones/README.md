@@ -19,6 +19,6 @@ N7 conserva la atención simple cuando se retira Automatizaciones. N8 separa reg
 | 46 · Mandato de integración | [Escritorio](V3D-Mandato.dc.html) · [Celular](M-V3D-Mandato.dc.html) | `NT-Integraciones` | Noelia Ruiz · Grupo Delta | Revocar la credencial deja el mandato inactivo sin acciones de disparo ni material secreto. | 236–258 |
 | 47 · Ejecución EX-240 | [Escritorio](V3D-Ejecucion.dc.html) · [Celular](M-V3D-Ejecucion.dc.html) | `NT-Ejecucion` | Noelia Ruiz · Grupo Delta | Una solicitud repetida conserva EX-240. El mandato vencido no ofrece otro destinatario. | 259–282 |
 
-En 41, paso 122, el 07/11/2027 a las 01:30 en Nueva York corresponde a una sola ejecución a las 05:30 UTC. La segunda aparición queda omitida. En 44, verificar la elección por canal y recurso, los avisos obligatorios y el restablecimiento. La persistencia del canal opcional sigue pendiente de definición en N8.
+En 41, paso 122, el 07/11/2027 a las 01:30 en Nueva York corresponde a una sola ejecución a las 05:30 UTC. La segunda aparición queda omitida. En 44, verificar la elección por canal y recurso, los avisos obligatorios y el restablecimiento. Para el contrato por objeto y canal ver N8, AV-08B. Probar dos sesiones y una lectura anterior al implementar.
 
-Los originales siguen en el panel NT. V3E se evalúa aparte. La aplicación deberá demostrar permisos, aislamiento, accesibilidad, entrega, concurrencia y recuperación.
+Los originales siguen en el panel NT. [V3E](../V3E-Notificaciones/README.md) completa las 61 parejas aprobadas. La aplicación deberá demostrar permisos, aislamiento, accesibilidad, entrega, concurrencia y recuperación.

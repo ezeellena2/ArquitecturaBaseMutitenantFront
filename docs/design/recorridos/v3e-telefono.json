@@ -1,0 +1,4100 @@
+{
+  "id": "v3e-telefono",
+  "titulo": "V3E · Notificaciones N10 a N12 · Celular",
+  "orden": 791,
+  "resumen": "14 vistas aprobadas y 327 situaciones de fuentes externas, canales y operación. Datos ficticios y acciones simuladas.",
+  "pasos": [
+    {
+      "tablero": "M-V3E-Conexion",
+      "tweaks": {
+        "estado": "Conexión externa"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Conexión externa",
+      "texto": "Revisá la fuente y el contrato de lectura antes de pasar a la asignación de campos",
+      "resultado": "Solo el conector certificado admite automatización. El ensayo de lectura queda separado.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes"
+    },
+    {
+      "tablero": "M-V3E-Mapeo",
+      "tweaks": {
+        "estado": "Asignación de campos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Asignación de campos",
+      "texto": "Contrastá el ejemplo con los campos de destino y comprobá qué ocurrirá en la primera lectura",
+      "resultado": "La coincidencia ambigua queda en revisión. La primera lectura conserva la línea base sin emitir.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/mapeo"
+    },
+    {
+      "tablero": "M-V3E-Sincronizacion",
+      "tweaks": {
+        "estado": "Sincronización"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sincronización",
+      "texto": "Ubicá la última posición confirmada y localizá la página pendiente antes de reanudar",
+      "resultado": "Un cambio de esquema suspende la reanudación. Una lectura vacía válida conserva el cursor.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas"
+    },
+    {
+      "tablero": "M-V3E-Entrada",
+      "tweaks": {
+        "estado": "Entrada de eventos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Entrada de eventos",
+      "texto": "Revisá el emisor, la referencia y el resultado de la recepción de prueba",
+      "resultado": "La recepción repetida conserva un único recibo. La rotación requiere confirmar su alcance.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/entradas/{id}"
+    },
+    {
+      "tablero": "M-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Catálogo de canales"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Catálogo de canales",
+      "texto": "Compará capacidad, costo y certificación por entorno antes de habilitar el canal",
+      "resultado": "La certificación se verifica para la familia elegida. La respuesta pendiente no habilita el canal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Canales",
+      "tweaks": {
+        "estado": "Canales de la organización"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Canales de la organización",
+      "texto": "Revisá el alcance y la salud de los canales disponibles para Grupo Delta",
+      "resultado": "La suspensión bloquea al proveedor sin activar su reemplazo y conserva las bajas.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Configurar SMS"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Configurar SMS",
+      "texto": "Revisá el destino de control y el orden de proveedores antes de guardar SMS",
+      "resultado": "Un resultado incierto impide usar tanto otro proveedor como otro canal. Se conserva el orden y el costo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Mis dispositivos"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Mis dispositivos",
+      "texto": "Diferenciá el permiso del dispositivo actual de los permisos de los otros equipos",
+      "resultado": "La denegación ofrece ayuda sin insistir con el permiso. Al cerrar sesión no quedan equipos visibles.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-V3E-Preferencias",
+      "tweaks": {
+        "estado": "Orden de canales"
+      },
+      "actor": "Inés García · Personal",
+      "titulo": "Orden de canales",
+      "texto": "Reordená los canales de una finalidad y verificá cuáles todavía requieren autorización",
+      "resultado": "Al retirar un canal se actualiza el orden. El cambio de emisor descarta las alternativas previas.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/canales"
+    },
+    {
+      "tablero": "M-V3E-Aviso",
+      "tweaks": {
+        "estado": "Solicitud S-082"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Solicitud S-082",
+      "texto": "Leé el aviso sin perder el borrador y comprobá dónde queda disponible al descartarlo",
+      "resultado": "Descartar conserva el formulario y el comunicado en bandeja. Un acuse obligatorio sigue pendiente.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Banda en el acceso activo"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "Resultados"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Resultados",
+      "texto": "Compará población, autorizaciones, entregas y lecturas con el período y la cobertura seleccionados",
+      "resultado": "Un grupo pequeño oculta cifras y accesos a detalle o exportación. El atraso conserva la fecha de corte.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Operacion",
+      "tweaks": {
+        "estado": "Operación de entregas"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Operación de entregas",
+      "texto": "Ubicá la familia demorada y revisá qué trabajo seguiría activo durante la pausa",
+      "resultado": "El operador debe justificar y verificar cambios. Con presión de conexiones la reapertura queda bloqueada.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/operacion"
+    },
+    {
+      "tablero": "M-V3E-Detalle",
+      "tweaks": {
+        "estado": "Detalle de ejecución"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Detalle de ejecución",
+      "texto": "Contrastá la demora prevista con la real y seguí la evidencia hasta el intento de entrega",
+      "resultado": "El recibo se agrega a la cronología sin borrar la incertidumbre ni dar por leído el mensaje.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados/{id}"
+    },
+    {
+      "tablero": "M-V3E-Recuperacion",
+      "tweaks": {
+        "estado": "Recuperación por fases"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Recuperación por fases",
+      "texto": "Revisá las bajas y la conciliación antes de habilitar solo el tramo siguiente",
+      "resultado": "Si falta evidencia, las verificaciones permanecen pendientes y no se ofrece abrir el lote siguiente.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}"
+    },
+    {
+      "tablero": "M-V3E-Conexion",
+      "tweaks": {
+        "estado": "Falta certificación"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Falta certificación",
+      "texto": "Falta certificación · Solo el conector certificado admite automatización. El ensayo de lectura queda separado.",
+      "resultado": "Falta certificación · Solo el conector certificado admite automatización. El ensayo de lectura queda separado.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes"
+    },
+    {
+      "tablero": "M-V3E-Conexion",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cargando",
+      "texto": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "resultado": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes"
+    },
+    {
+      "tablero": "M-V3E-Conexion",
+      "tweaks": {
+        "estado": "Sin datos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin datos",
+      "texto": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "resultado": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes"
+    },
+    {
+      "tablero": "M-V3E-Conexion",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá la búsqueda para recuperar la vista.",
+      "resultado": "Limpiá la búsqueda para recuperar la vista.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes"
+    },
+    {
+      "tablero": "M-V3E-Conexion",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Error recuperable",
+      "texto": "Recuperá la consulta sin repetir escrituras.",
+      "resultado": "Recuperá la consulta sin repetir escrituras.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes"
+    },
+    {
+      "tablero": "M-V3E-Conexion",
+      "tweaks": {
+        "estado": "Cobertura parcial"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cobertura parcial",
+      "texto": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "resultado": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes"
+    },
+    {
+      "tablero": "M-V3E-Conexion",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin conexión",
+      "texto": "Consultá el estado al recuperar la conexión.",
+      "resultado": "Consultá el estado al recuperar la conexión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes"
+    },
+    {
+      "tablero": "M-V3E-Conexion",
+      "tweaks": {
+        "estado": "Hay cambios"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Hay cambios",
+      "texto": "Compará las versiones antes de guardar.",
+      "resultado": "Compará las versiones antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes"
+    },
+    {
+      "tablero": "M-V3E-Conexion",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Límite de solicitudes",
+      "texto": "Respetá la espera antes de volver a consultar.",
+      "resultado": "Respetá la espera antes de volver a consultar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes"
+    },
+    {
+      "tablero": "M-V3E-Conexion",
+      "tweaks": {
+        "estado": "Mantenimiento"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Mantenimiento",
+      "texto": "Comprobá la indisponibilidad temporal.",
+      "resultado": "Comprobá la indisponibilidad temporal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes"
+    },
+    {
+      "tablero": "M-V3E-Conexion",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin permiso",
+      "texto": "Retirá datos y acciones al perder el permiso.",
+      "resultado": "Retirá datos y acciones al perder el permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes"
+    },
+    {
+      "tablero": "M-V3E-Conexion",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Organización no disponible",
+      "texto": "Volvé al inicio sin datos de la organización.",
+      "resultado": "Volvé al inicio sin datos de la organización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes"
+    },
+    {
+      "tablero": "M-V3E-Conexion",
+      "tweaks": {
+        "estado": "No disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "No disponible",
+      "texto": "Evitá revelar si existe un recurso ajeno.",
+      "resultado": "Evitá revelar si existe un recurso ajeno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes"
+    },
+    {
+      "tablero": "M-V3E-Conexion",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Texto largo",
+      "texto": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "resultado": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes"
+    },
+    {
+      "tablero": "M-V3E-Conexion",
+      "tweaks": {
+        "estado": "Módulo inactivo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Módulo inactivo",
+      "texto": "Verificá qué queda disponible al quitar el módulo.",
+      "resultado": "Verificá qué queda disponible al quitar el módulo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes"
+    },
+    {
+      "tablero": "M-V3E-Conexion",
+      "tweaks": {
+        "estado": "Lectura por túnel"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Lectura por túnel",
+      "texto": "Revisá la consulta sellada y el permiso de empresa. La regla no incluye texto de consulta.",
+      "resultado": "Revisá la consulta sellada y el permiso de empresa. La regla no incluye texto de consulta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes"
+    },
+    {
+      "tablero": "M-V3E-Conexion",
+      "tweaks": {
+        "estado": "Ensayo de lectura"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Ensayo de lectura",
+      "texto": "La muestra ficticia no consume cupo ni adelanta la posición.",
+      "resultado": "La muestra ficticia no consume cupo ni adelanta la posición.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes"
+    },
+    {
+      "tablero": "M-V3E-Conexion",
+      "tweaks": {
+        "estado": "Solo uso interactivo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Solo uso interactivo",
+      "texto": "La lectura manual no habilita automatizaciones.",
+      "resultado": "La lectura manual no habilita automatizaciones.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes"
+    },
+    {
+      "tablero": "M-V3E-Conexion",
+      "tweaks": {
+        "estado": "Revisar autorización"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Revisar autorización",
+      "texto": "Comprobá mandato, frecuencia y límite de antigüedad antes de continuar.",
+      "resultado": "Comprobá mandato, frecuencia y límite de antigüedad antes de continuar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes"
+    },
+    {
+      "tablero": "M-V3E-Conexion",
+      "tweaks": {
+        "estado": "Conexión autorizada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Conexión autorizada",
+      "texto": "La automatización requiere una línea base y una regla vigente.",
+      "resultado": "La automatización requiere una línea base y una regla vigente.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes"
+    },
+    {
+      "tablero": "M-V3E-Conexion",
+      "tweaks": {
+        "estado": "Permiso retirado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Permiso retirado",
+      "texto": "Retirá la configuración y los accesos a datos de origen.",
+      "resultado": "Retirá la configuración y los accesos a datos de origen.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes"
+    },
+    {
+      "tablero": "M-V3E-Mapeo",
+      "tweaks": {
+        "estado": "Referencia ambigua"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Referencia ambigua",
+      "texto": "Referencia ambigua · La coincidencia ambigua queda en revisión. La primera lectura conserva la línea base sin emitir.",
+      "resultado": "Referencia ambigua · La coincidencia ambigua queda en revisión. La primera lectura conserva la línea base sin emitir.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/mapeo"
+    },
+    {
+      "tablero": "M-V3E-Mapeo",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cargando",
+      "texto": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "resultado": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/mapeo"
+    },
+    {
+      "tablero": "M-V3E-Mapeo",
+      "tweaks": {
+        "estado": "Sin datos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin datos",
+      "texto": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "resultado": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/mapeo"
+    },
+    {
+      "tablero": "M-V3E-Mapeo",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá la búsqueda para recuperar la vista.",
+      "resultado": "Limpiá la búsqueda para recuperar la vista.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/mapeo"
+    },
+    {
+      "tablero": "M-V3E-Mapeo",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Error recuperable",
+      "texto": "Recuperá la consulta sin repetir escrituras.",
+      "resultado": "Recuperá la consulta sin repetir escrituras.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/mapeo"
+    },
+    {
+      "tablero": "M-V3E-Mapeo",
+      "tweaks": {
+        "estado": "Cobertura parcial"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cobertura parcial",
+      "texto": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "resultado": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/mapeo"
+    },
+    {
+      "tablero": "M-V3E-Mapeo",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin conexión",
+      "texto": "Consultá el estado al recuperar la conexión.",
+      "resultado": "Consultá el estado al recuperar la conexión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/mapeo"
+    },
+    {
+      "tablero": "M-V3E-Mapeo",
+      "tweaks": {
+        "estado": "Hay cambios"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Hay cambios",
+      "texto": "Compará las versiones antes de guardar.",
+      "resultado": "Compará las versiones antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/mapeo"
+    },
+    {
+      "tablero": "M-V3E-Mapeo",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Límite de solicitudes",
+      "texto": "Respetá la espera antes de volver a consultar.",
+      "resultado": "Respetá la espera antes de volver a consultar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/mapeo"
+    },
+    {
+      "tablero": "M-V3E-Mapeo",
+      "tweaks": {
+        "estado": "Mantenimiento"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Mantenimiento",
+      "texto": "Comprobá la indisponibilidad temporal.",
+      "resultado": "Comprobá la indisponibilidad temporal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/mapeo"
+    },
+    {
+      "tablero": "M-V3E-Mapeo",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin permiso",
+      "texto": "Retirá datos y acciones al perder el permiso.",
+      "resultado": "Retirá datos y acciones al perder el permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/mapeo"
+    },
+    {
+      "tablero": "M-V3E-Mapeo",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Organización no disponible",
+      "texto": "Volvé al inicio sin datos de la organización.",
+      "resultado": "Volvé al inicio sin datos de la organización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/mapeo"
+    },
+    {
+      "tablero": "M-V3E-Mapeo",
+      "tweaks": {
+        "estado": "No disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "No disponible",
+      "texto": "Evitá revelar si existe un recurso ajeno.",
+      "resultado": "Evitá revelar si existe un recurso ajeno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/mapeo"
+    },
+    {
+      "tablero": "M-V3E-Mapeo",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Texto largo",
+      "texto": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "resultado": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/mapeo"
+    },
+    {
+      "tablero": "M-V3E-Mapeo",
+      "tweaks": {
+        "estado": "Módulo inactivo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Módulo inactivo",
+      "texto": "Verificá qué queda disponible al quitar el módulo.",
+      "resultado": "Verificá qué queda disponible al quitar el módulo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/mapeo"
+    },
+    {
+      "tablero": "M-V3E-Mapeo",
+      "tweaks": {
+        "estado": "Ejemplo ficticio"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Ejemplo ficticio",
+      "texto": "Validá los cuatro tipos sin guardar hechos.",
+      "resultado": "Validá los cuatro tipos sin guardar hechos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/mapeo"
+    },
+    {
+      "tablero": "M-V3E-Mapeo",
+      "tweaks": {
+        "estado": "Tipo incompatible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Tipo incompatible",
+      "texto": "Corregí la fecha antes de aceptar la asignación.",
+      "resultado": "Corregí la fecha antes de aceptar la asignación.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/mapeo"
+    },
+    {
+      "tablero": "M-V3E-Mapeo",
+      "tweaks": {
+        "estado": "Texto externo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Texto externo",
+      "texto": "El texto de origen se muestra como dato y nunca se ejecuta.",
+      "resultado": "El texto de origen se muestra como dato y nunca se ejecuta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/mapeo"
+    },
+    {
+      "tablero": "M-V3E-Mapeo",
+      "tweaks": {
+        "estado": "Revisar línea base"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Revisar línea base",
+      "texto": "Confirmá alcance y motivo de la lectura inicial.",
+      "resultado": "Confirmá alcance y motivo de la lectura inicial.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/mapeo"
+    },
+    {
+      "tablero": "M-V3E-Mapeo",
+      "tweaks": {
+        "estado": "Línea base aceptada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Línea base aceptada",
+      "texto": "Solo los cambios futuros pueden iniciar avisos.",
+      "resultado": "Solo los cambios futuros pueden iniciar avisos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/mapeo"
+    },
+    {
+      "tablero": "M-V3E-Mapeo",
+      "tweaks": {
+        "estado": "Revisión ya registrada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Revisión ya registrada",
+      "texto": "No repitas una revisión ya procesada ni deduzcas una baja de una ausencia.",
+      "resultado": "No repitas una revisión ya procesada ni deduzcas una baja de una ausencia.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/mapeo"
+    },
+    {
+      "tablero": "M-V3E-Sincronizacion",
+      "tweaks": {
+        "estado": "Cambió el esquema"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cambió el esquema",
+      "texto": "Cambió el esquema · Un cambio de esquema suspende la reanudación. Una lectura vacía válida conserva el cursor.",
+      "resultado": "Cambió el esquema · Un cambio de esquema suspende la reanudación. Una lectura vacía válida conserva el cursor.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas"
+    },
+    {
+      "tablero": "M-V3E-Sincronizacion",
+      "tweaks": {
+        "estado": "Vacío válido"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Vacío válido",
+      "texto": "Vacío válido · Un cambio de esquema suspende la reanudación. Una lectura vacía válida conserva el cursor.",
+      "resultado": "Vacío válido · Un cambio de esquema suspende la reanudación. Una lectura vacía válida conserva el cursor.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas"
+    },
+    {
+      "tablero": "M-V3E-Sincronizacion",
+      "tweaks": {
+        "estado": "Lectura atrasada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Lectura atrasada",
+      "texto": "Lectura atrasada · Un cambio de esquema suspende la reanudación. Una lectura vacía válida conserva el cursor.",
+      "resultado": "Lectura atrasada · Un cambio de esquema suspende la reanudación. Una lectura vacía válida conserva el cursor.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas"
+    },
+    {
+      "tablero": "M-V3E-Sincronizacion",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cargando",
+      "texto": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "resultado": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas"
+    },
+    {
+      "tablero": "M-V3E-Sincronizacion",
+      "tweaks": {
+        "estado": "Sin datos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin datos",
+      "texto": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "resultado": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas"
+    },
+    {
+      "tablero": "M-V3E-Sincronizacion",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá la búsqueda para recuperar la vista.",
+      "resultado": "Limpiá la búsqueda para recuperar la vista.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas"
+    },
+    {
+      "tablero": "M-V3E-Sincronizacion",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Error recuperable",
+      "texto": "Recuperá la consulta sin repetir escrituras.",
+      "resultado": "Recuperá la consulta sin repetir escrituras.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas"
+    },
+    {
+      "tablero": "M-V3E-Sincronizacion",
+      "tweaks": {
+        "estado": "Cobertura parcial"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cobertura parcial",
+      "texto": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "resultado": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas"
+    },
+    {
+      "tablero": "M-V3E-Sincronizacion",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin conexión",
+      "texto": "Consultá el estado al recuperar la conexión.",
+      "resultado": "Consultá el estado al recuperar la conexión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas"
+    },
+    {
+      "tablero": "M-V3E-Sincronizacion",
+      "tweaks": {
+        "estado": "Hay cambios"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Hay cambios",
+      "texto": "Compará las versiones antes de guardar.",
+      "resultado": "Compará las versiones antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas"
+    },
+    {
+      "tablero": "M-V3E-Sincronizacion",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Límite de solicitudes",
+      "texto": "Respetá la espera antes de volver a consultar.",
+      "resultado": "Respetá la espera antes de volver a consultar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas"
+    },
+    {
+      "tablero": "M-V3E-Sincronizacion",
+      "tweaks": {
+        "estado": "Mantenimiento"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Mantenimiento",
+      "texto": "Comprobá la indisponibilidad temporal.",
+      "resultado": "Comprobá la indisponibilidad temporal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas"
+    },
+    {
+      "tablero": "M-V3E-Sincronizacion",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin permiso",
+      "texto": "Retirá datos y acciones al perder el permiso.",
+      "resultado": "Retirá datos y acciones al perder el permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas"
+    },
+    {
+      "tablero": "M-V3E-Sincronizacion",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Organización no disponible",
+      "texto": "Volvé al inicio sin datos de la organización.",
+      "resultado": "Volvé al inicio sin datos de la organización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas"
+    },
+    {
+      "tablero": "M-V3E-Sincronizacion",
+      "tweaks": {
+        "estado": "No disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "No disponible",
+      "texto": "Evitá revelar si existe un recurso ajeno.",
+      "resultado": "Evitá revelar si existe un recurso ajeno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas"
+    },
+    {
+      "tablero": "M-V3E-Sincronizacion",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Texto largo",
+      "texto": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "resultado": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas"
+    },
+    {
+      "tablero": "M-V3E-Sincronizacion",
+      "tweaks": {
+        "estado": "Módulo inactivo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Módulo inactivo",
+      "texto": "Verificá qué queda disponible al quitar el módulo.",
+      "resultado": "Verificá qué queda disponible al quitar el módulo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas"
+    },
+    {
+      "tablero": "M-V3E-Sincronizacion",
+      "tweaks": {
+        "estado": "Página incompleta"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Página incompleta",
+      "texto": "La página pendiente impide cerrar el lote 085.",
+      "resultado": "La página pendiente impide cerrar el lote 085.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas"
+    },
+    {
+      "tablero": "M-V3E-Sincronizacion",
+      "tweaks": {
+        "estado": "Congelar lectura"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Congelar lectura",
+      "texto": "Revisá empresa, motivo y última posición.",
+      "resultado": "Revisá empresa, motivo y última posición.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas"
+    },
+    {
+      "tablero": "M-V3E-Sincronizacion",
+      "tweaks": {
+        "estado": "Lectura congelada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Lectura congelada",
+      "texto": "Mantené la última referencia y revisá una resincronización.",
+      "resultado": "Mantené la última referencia y revisá una resincronización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas"
+    },
+    {
+      "tablero": "M-V3E-Sincronizacion",
+      "tweaks": {
+        "estado": "Nueva línea base"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Nueva línea base",
+      "texto": "Comprobá que la nueva lectura no emitirá históricos.",
+      "resultado": "Comprobá que la nueva lectura no emitirá históricos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas"
+    },
+    {
+      "tablero": "M-V3E-Sincronizacion",
+      "tweaks": {
+        "estado": "Cobertura recuperada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cobertura recuperada",
+      "texto": "Revisá las cuatro páginas antes de retomar.",
+      "resultado": "Revisá las cuatro páginas antes de retomar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas"
+    },
+    {
+      "tablero": "M-V3E-Sincronizacion",
+      "tweaks": {
+        "estado": "Revisar reanudación"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Revisar reanudación",
+      "texto": "Solo se retoman los cambios posteriores al punto verificado.",
+      "resultado": "Solo se retoman los cambios posteriores al punto verificado.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas"
+    },
+    {
+      "tablero": "M-V3E-Sincronizacion",
+      "tweaks": {
+        "estado": "Lectura reanudada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Lectura reanudada",
+      "texto": "Verificá el lote vigente y la cobertura completa.",
+      "resultado": "Verificá el lote vigente y la cobertura completa.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas"
+    },
+    {
+      "tablero": "M-V3E-Sincronizacion",
+      "tweaks": {
+        "estado": "Corte de conexión"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Corte de conexión",
+      "texto": "Un corte técnico no equivale a un origen vacío.",
+      "resultado": "Un corte técnico no equivale a un origen vacío.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/fuentes/{id}/corridas"
+    },
+    {
+      "tablero": "M-V3E-Entrada",
+      "tweaks": {
+        "estado": "Hecho repetido"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Hecho repetido",
+      "texto": "Hecho repetido · La recepción repetida conserva un único recibo. La rotación requiere confirmar su alcance.",
+      "resultado": "Hecho repetido · La recepción repetida conserva un único recibo. La rotación requiere confirmar su alcance.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/entradas/{id}"
+    },
+    {
+      "tablero": "M-V3E-Entrada",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cargando",
+      "texto": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "resultado": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/entradas/{id}"
+    },
+    {
+      "tablero": "M-V3E-Entrada",
+      "tweaks": {
+        "estado": "Sin datos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin datos",
+      "texto": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "resultado": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/entradas/{id}"
+    },
+    {
+      "tablero": "M-V3E-Entrada",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá la búsqueda para recuperar la vista.",
+      "resultado": "Limpiá la búsqueda para recuperar la vista.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/entradas/{id}"
+    },
+    {
+      "tablero": "M-V3E-Entrada",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Error recuperable",
+      "texto": "Recuperá la consulta sin repetir escrituras.",
+      "resultado": "Recuperá la consulta sin repetir escrituras.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/entradas/{id}"
+    },
+    {
+      "tablero": "M-V3E-Entrada",
+      "tweaks": {
+        "estado": "Cobertura parcial"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cobertura parcial",
+      "texto": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "resultado": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/entradas/{id}"
+    },
+    {
+      "tablero": "M-V3E-Entrada",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin conexión",
+      "texto": "Consultá el estado al recuperar la conexión.",
+      "resultado": "Consultá el estado al recuperar la conexión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/entradas/{id}"
+    },
+    {
+      "tablero": "M-V3E-Entrada",
+      "tweaks": {
+        "estado": "Hay cambios"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Hay cambios",
+      "texto": "Compará las versiones antes de guardar.",
+      "resultado": "Compará las versiones antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/entradas/{id}"
+    },
+    {
+      "tablero": "M-V3E-Entrada",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Límite de solicitudes",
+      "texto": "Respetá la espera antes de volver a consultar.",
+      "resultado": "Respetá la espera antes de volver a consultar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/entradas/{id}"
+    },
+    {
+      "tablero": "M-V3E-Entrada",
+      "tweaks": {
+        "estado": "Mantenimiento"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Mantenimiento",
+      "texto": "Comprobá la indisponibilidad temporal.",
+      "resultado": "Comprobá la indisponibilidad temporal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/entradas/{id}"
+    },
+    {
+      "tablero": "M-V3E-Entrada",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin permiso",
+      "texto": "Retirá datos y acciones al perder el permiso.",
+      "resultado": "Retirá datos y acciones al perder el permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/entradas/{id}"
+    },
+    {
+      "tablero": "M-V3E-Entrada",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Organización no disponible",
+      "texto": "Volvé al inicio sin datos de la organización.",
+      "resultado": "Volvé al inicio sin datos de la organización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/entradas/{id}"
+    },
+    {
+      "tablero": "M-V3E-Entrada",
+      "tweaks": {
+        "estado": "No disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "No disponible",
+      "texto": "Evitá revelar si existe un recurso ajeno.",
+      "resultado": "Evitá revelar si existe un recurso ajeno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/entradas/{id}"
+    },
+    {
+      "tablero": "M-V3E-Entrada",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Texto largo",
+      "texto": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "resultado": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/entradas/{id}"
+    },
+    {
+      "tablero": "M-V3E-Entrada",
+      "tweaks": {
+        "estado": "Módulo inactivo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Módulo inactivo",
+      "texto": "Verificá qué queda disponible al quitar el módulo.",
+      "resultado": "Verificá qué queda disponible al quitar el módulo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/entradas/{id}"
+    },
+    {
+      "tablero": "M-V3E-Entrada",
+      "tweaks": {
+        "estado": "Recepción de prueba"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Recepción de prueba",
+      "texto": "La validación ficticia no dispara reglas ni consume el identificador real.",
+      "resultado": "La validación ficticia no dispara reglas ni consume el identificador real.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/entradas/{id}"
+    },
+    {
+      "tablero": "M-V3E-Entrada",
+      "tweaks": {
+        "estado": "Revisar rotación"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Revisar rotación",
+      "texto": "La nueva referencia conserva la empresa, el hecho y el mandato.",
+      "resultado": "La nueva referencia conserva la empresa, el hecho y el mandato.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/entradas/{id}"
+    },
+    {
+      "tablero": "M-V3E-Entrada",
+      "tweaks": {
+        "estado": "Referencia actualizada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Referencia actualizada",
+      "texto": "La referencia anterior deja de admitir hechos nuevos.",
+      "resultado": "La referencia anterior deja de admitir hechos nuevos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/entradas/{id}"
+    },
+    {
+      "tablero": "M-V3E-Entrada",
+      "tweaks": {
+        "estado": "Revocar entrada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Revocar entrada",
+      "texto": "Indicá el motivo sin mostrar datos de autenticación.",
+      "resultado": "Indicá el motivo sin mostrar datos de autenticación.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/entradas/{id}"
+    },
+    {
+      "tablero": "M-V3E-Entrada",
+      "tweaks": {
+        "estado": "Entrada revocada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Entrada revocada",
+      "texto": "No se ofrece activar ni probar una referencia revocada.",
+      "resultado": "No se ofrece activar ni probar una referencia revocada.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/entradas/{id}"
+    },
+    {
+      "tablero": "M-V3E-Entrada",
+      "tweaks": {
+        "estado": "Empresa fuera de alcance"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Empresa fuera de alcance",
+      "texto": "El descarte se informa en forma agregada sin ampliar el público.",
+      "resultado": "El descarte se informa en forma agregada sin ampliar el público.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/entradas/{id}"
+    },
+    {
+      "tablero": "M-V3E-Entrada",
+      "tweaks": {
+        "estado": "Alta inactiva"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Alta inactiva",
+      "texto": "La fuente registrada empieza inactiva hasta que una persona autorice su uso.",
+      "resultado": "La fuente registrada empieza inactiva hasta que una persona autorice su uso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/entradas/{id}"
+    },
+    {
+      "tablero": "M-V3E-Entrada",
+      "tweaks": {
+        "estado": "Revisar alta"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Revisar alta",
+      "texto": "Verificá el emisor y el ámbito al activar.",
+      "resultado": "Verificá el emisor y el ámbito al activar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/entradas/{id}"
+    },
+    {
+      "tablero": "M-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Certificación pendiente"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Certificación pendiente",
+      "texto": "Certificación pendiente · La certificación se verifica para la familia elegida. La respuesta pendiente no habilita el canal.",
+      "resultado": "Certificación pendiente · La certificación se verifica para la familia elegida. La respuesta pendiente no habilita el canal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Incidente"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Incidente",
+      "texto": "Incidente · La certificación se verifica para la familia elegida. La respuesta pendiente no habilita el canal.",
+      "resultado": "Incidente · La certificación se verifica para la familia elegida. La respuesta pendiente no habilita el canal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Cargando",
+      "texto": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "resultado": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Sin datos"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Sin datos",
+      "texto": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "resultado": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá la búsqueda para recuperar la vista.",
+      "resultado": "Limpiá la búsqueda para recuperar la vista.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Error recuperable",
+      "texto": "Recuperá la consulta sin repetir escrituras.",
+      "resultado": "Recuperá la consulta sin repetir escrituras.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Cobertura parcial"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Cobertura parcial",
+      "texto": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "resultado": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Sin conexión",
+      "texto": "Consultá el estado al recuperar la conexión.",
+      "resultado": "Consultá el estado al recuperar la conexión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Hay cambios"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Hay cambios",
+      "texto": "Compará las versiones antes de guardar.",
+      "resultado": "Compará las versiones antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Límite de solicitudes",
+      "texto": "Respetá la espera antes de volver a consultar.",
+      "resultado": "Respetá la espera antes de volver a consultar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Mantenimiento"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Mantenimiento",
+      "texto": "Comprobá la indisponibilidad temporal.",
+      "resultado": "Comprobá la indisponibilidad temporal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Sin permiso",
+      "texto": "Retirá datos y acciones al perder el permiso.",
+      "resultado": "Retirá datos y acciones al perder el permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Organización no disponible",
+      "texto": "Volvé al inicio sin datos de la organización.",
+      "resultado": "Volvé al inicio sin datos de la organización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Catalogo",
+      "tweaks": {
+        "estado": "No disponible"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "No disponible",
+      "texto": "Evitá revelar si existe un recurso ajeno.",
+      "resultado": "Evitá revelar si existe un recurso ajeno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Texto largo",
+      "texto": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "resultado": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Filtros del catálogo"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Filtros del catálogo",
+      "texto": "Compará familias por certificación y entorno.",
+      "resultado": "Compará familias por certificación y entorno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Evidencia de SMS"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Evidencia de SMS",
+      "texto": "Instalación y certificación son condiciones separadas.",
+      "resultado": "Instalación y certificación son condiciones separadas.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Habilitar SMS"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Habilitar SMS",
+      "texto": "Una persona revisa límites, finalidad y entorno.",
+      "resultado": "Una persona revisa límites, finalidad y entorno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Canal habilitado"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Canal habilitado",
+      "texto": "Cada organización aún debe configurar su propio remitente.",
+      "resultado": "Cada organización aún debe configurar su propio remitente.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Desactivar por incidente"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Desactivar por incidente",
+      "texto": "Confirmá motivo y alcance sin apagar otras familias.",
+      "resultado": "Confirmá motivo y alcance sin apagar otras familias.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Canal suspendido"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Canal suspendido",
+      "texto": "Se mantienen los avisos de acceso.",
+      "resultado": "Se mantienen los avisos de acceso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Entorno de prueba"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Entorno de prueba",
+      "texto": "Una prueba en otro entorno no certifica producción.",
+      "resultado": "Una prueba en otro entorno no certifica producción.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Catalogo",
+      "tweaks": {
+        "estado": "Chat sin receptor"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Chat sin receptor",
+      "texto": "El conector se mantiene pendiente aunque otros canales estén certificados.",
+      "resultado": "El conector se mantiene pendiente aunque otros canales estén certificados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Canales",
+      "tweaks": {
+        "estado": "Proveedor suspendido"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Proveedor suspendido",
+      "texto": "Proveedor suspendido · La suspensión bloquea al proveedor sin activar su reemplazo y conserva las bajas.",
+      "resultado": "Proveedor suspendido · La suspensión bloquea al proveedor sin activar su reemplazo y conserva las bajas.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Canales",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cargando",
+      "texto": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "resultado": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Canales",
+      "tweaks": {
+        "estado": "Sin datos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin datos",
+      "texto": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "resultado": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Canales",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá la búsqueda para recuperar la vista.",
+      "resultado": "Limpiá la búsqueda para recuperar la vista.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Canales",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Error recuperable",
+      "texto": "Recuperá la consulta sin repetir escrituras.",
+      "resultado": "Recuperá la consulta sin repetir escrituras.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Canales",
+      "tweaks": {
+        "estado": "Cobertura parcial"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cobertura parcial",
+      "texto": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "resultado": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Canales",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin conexión",
+      "texto": "Consultá el estado al recuperar la conexión.",
+      "resultado": "Consultá el estado al recuperar la conexión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Canales",
+      "tweaks": {
+        "estado": "Hay cambios"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Hay cambios",
+      "texto": "Compará las versiones antes de guardar.",
+      "resultado": "Compará las versiones antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Canales",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Límite de solicitudes",
+      "texto": "Respetá la espera antes de volver a consultar.",
+      "resultado": "Respetá la espera antes de volver a consultar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Canales",
+      "tweaks": {
+        "estado": "Mantenimiento"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Mantenimiento",
+      "texto": "Comprobá la indisponibilidad temporal.",
+      "resultado": "Comprobá la indisponibilidad temporal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Canales",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin permiso",
+      "texto": "Retirá datos y acciones al perder el permiso.",
+      "resultado": "Retirá datos y acciones al perder el permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Canales",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Organización no disponible",
+      "texto": "Volvé al inicio sin datos de la organización.",
+      "resultado": "Volvé al inicio sin datos de la organización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Canales",
+      "tweaks": {
+        "estado": "No disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "No disponible",
+      "texto": "Evitá revelar si existe un recurso ajeno.",
+      "resultado": "Evitá revelar si existe un recurso ajeno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Canales",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Texto largo",
+      "texto": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "resultado": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Canales",
+      "tweaks": {
+        "estado": "Módulo inactivo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Módulo inactivo",
+      "texto": "Verificá qué queda disponible al quitar el módulo.",
+      "resultado": "Verificá qué queda disponible al quitar el módulo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Canales",
+      "tweaks": {
+        "estado": "Filtrar canales"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Filtrar canales",
+      "texto": "Buscá los canales de esta organización por estado.",
+      "resultado": "Buscá los canales de esta organización por estado.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Canales",
+      "tweaks": {
+        "estado": "Salud y consumo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Salud y consumo",
+      "texto": "Consultá el remitente, el último ensayo y las bajas vigentes.",
+      "resultado": "Consultá el remitente, el último ensayo y las bajas vigentes.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Canales",
+      "tweaks": {
+        "estado": "Suspender proveedor"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Suspender proveedor",
+      "texto": "La baja de un proveedor no habilita el reemplazo.",
+      "resultado": "La baja de un proveedor no habilita el reemplazo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Canales",
+      "tweaks": {
+        "estado": "Proveedor alternativo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Proveedor alternativo",
+      "texto": "El reemplazo requiere perfil certificado y revisión.",
+      "resultado": "El reemplazo requiere perfil certificado y revisión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Canales",
+      "tweaks": {
+        "estado": "Alternativa configurada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Alternativa configurada",
+      "texto": "El respaldo conserva sus propias restricciones.",
+      "resultado": "El respaldo conserva sus propias restricciones.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-Canales",
+      "tweaks": {
+        "estado": "Remitente pendiente"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Remitente pendiente",
+      "texto": "Falta verificar el remitente para admitir salidas.",
+      "resultado": "Falta verificar el remitente para admitir salidas.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Resultado incierto"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Resultado incierto",
+      "texto": "Resultado incierto · Un resultado incierto impide usar tanto otro proveedor como otro canal. Se conserva el orden y el costo.",
+      "resultado": "Resultado incierto · Un resultado incierto impide usar tanto otro proveedor como otro canal. Se conserva el orden y el costo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Destino no verificado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Destino no verificado",
+      "texto": "Destino no verificado · Un resultado incierto impide usar tanto otro proveedor como otro canal. Se conserva el orden y el costo.",
+      "resultado": "Destino no verificado · Un resultado incierto impide usar tanto otro proveedor como otro canal. Se conserva el orden y el costo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cargando",
+      "texto": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "resultado": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Sin datos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin datos",
+      "texto": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "resultado": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá la búsqueda para recuperar la vista.",
+      "resultado": "Limpiá la búsqueda para recuperar la vista.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Error recuperable",
+      "texto": "Recuperá la consulta sin repetir escrituras.",
+      "resultado": "Recuperá la consulta sin repetir escrituras.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Cobertura parcial"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cobertura parcial",
+      "texto": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "resultado": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin conexión",
+      "texto": "Consultá el estado al recuperar la conexión.",
+      "resultado": "Consultá el estado al recuperar la conexión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Hay cambios"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Hay cambios",
+      "texto": "Compará las versiones antes de guardar.",
+      "resultado": "Compará las versiones antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Límite de solicitudes",
+      "texto": "Respetá la espera antes de volver a consultar.",
+      "resultado": "Respetá la espera antes de volver a consultar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Mantenimiento"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Mantenimiento",
+      "texto": "Comprobá la indisponibilidad temporal.",
+      "resultado": "Comprobá la indisponibilidad temporal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin permiso",
+      "texto": "Retirá datos y acciones al perder el permiso.",
+      "resultado": "Retirá datos y acciones al perder el permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Organización no disponible",
+      "texto": "Volvé al inicio sin datos de la organización.",
+      "resultado": "Volvé al inicio sin datos de la organización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "No disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "No disponible",
+      "texto": "Evitá revelar si existe un recurso ajeno.",
+      "resultado": "Evitá revelar si existe un recurso ajeno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Texto largo",
+      "texto": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "resultado": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Módulo inactivo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Módulo inactivo",
+      "texto": "Verificá qué queda disponible al quitar el módulo.",
+      "resultado": "Verificá qué queda disponible al quitar el módulo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Proveedor principal"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Proveedor principal",
+      "texto": "Compará el perfil y el costo por segmento.",
+      "resultado": "Compará el perfil y el costo por segmento.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Segundo proveedor"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Segundo proveedor",
+      "texto": "Mensajes B conserva el canal SMS y cambia el costo.",
+      "resultado": "Mensajes B conserva el canal SMS y cambia el costo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Canal alternativo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Canal alternativo",
+      "texto": "El correo exige autorización vigente independiente.",
+      "resultado": "El correo exige autorización vigente independiente.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Ensayo controlado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Ensayo controlado",
+      "texto": "Solo se ofrece un destino de prueba ya verificado.",
+      "resultado": "Solo se ofrece un destino de prueba ya verificado.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Prueba admitida"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Prueba admitida",
+      "texto": "La admisión no es un recibo de entrega.",
+      "resultado": "La admisión no es un recibo de entrega.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Destino comprobado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Destino comprobado",
+      "texto": "Revisá el recibo y el alcance antes de activar.",
+      "resultado": "Revisá el recibo y el alcance antes de activar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Cambios guardados"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cambios guardados",
+      "texto": "Guardar conserva el borrador sin activar envíos.",
+      "resultado": "Guardar conserva el borrador sin activar envíos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Rechazo confirmado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Rechazo confirmado",
+      "texto": "La revisión permite considerar el siguiente candidato únicamente antes de la aceptación.",
+      "resultado": "La revisión permite considerar el siguiente candidato únicamente antes de la aceptación.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Aceptación del proveedor"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Aceptación del proveedor",
+      "texto": "La aceptación cierra la cadena aun sin lectura.",
+      "resultado": "La aceptación cierra la cadena aun sin lectura.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Espacio de equipo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Espacio de equipo",
+      "texto": "Revisá el espacio autorizado, los recibos y los límites de contenido.",
+      "resultado": "Revisá el espacio autorizado, los recibos y los límites de contenido.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Webhook firmado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Webhook firmado",
+      "texto": "Verificá destino, firma, versión y recibo sin exponer secretos.",
+      "resultado": "Verificá destino, firma, versión y recibo sin exponer secretos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Confirmar activación"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Confirmar activación",
+      "texto": "Comprobá alcance y motivo de la activación.",
+      "resultado": "Comprobá alcance y motivo de la activación.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-SMS",
+      "tweaks": {
+        "estado": "Perfil activo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Perfil activo",
+      "texto": "La entrega sigue sujeta a las preferencias vigentes.",
+      "resultado": "La entrega sigue sujeta a las preferencias vigentes.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/canales/{id}"
+    },
+    {
+      "tablero": "M-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Permiso bloqueado"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Permiso bloqueado",
+      "texto": "Permiso bloqueado · La denegación ofrece ayuda sin insistir con el permiso. Al cerrar sesión no quedan equipos visibles.",
+      "resultado": "Permiso bloqueado · La denegación ofrece ayuda sin insistir con el permiso. Al cerrar sesión no quedan equipos visibles.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Permiso denegado"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Permiso denegado",
+      "texto": "Permiso denegado · La denegación ofrece ayuda sin insistir con el permiso. Al cerrar sesión no quedan equipos visibles.",
+      "resultado": "Permiso denegado · La denegación ofrece ayuda sin insistir con el permiso. Al cerrar sesión no quedan equipos visibles.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Cargando",
+      "texto": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "resultado": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Sin datos"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Sin datos",
+      "texto": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "resultado": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá la búsqueda para recuperar la vista.",
+      "resultado": "Limpiá la búsqueda para recuperar la vista.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Error recuperable",
+      "texto": "Recuperá la consulta sin repetir escrituras.",
+      "resultado": "Recuperá la consulta sin repetir escrituras.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Cobertura parcial"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Cobertura parcial",
+      "texto": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "resultado": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Sin conexión",
+      "texto": "Consultá el estado al recuperar la conexión.",
+      "resultado": "Consultá el estado al recuperar la conexión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Hay cambios"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Hay cambios",
+      "texto": "Compará las versiones antes de guardar.",
+      "resultado": "Compará las versiones antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Límite de solicitudes",
+      "texto": "Respetá la espera antes de volver a consultar.",
+      "resultado": "Respetá la espera antes de volver a consultar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Mantenimiento"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Mantenimiento",
+      "texto": "Comprobá la indisponibilidad temporal.",
+      "resultado": "Comprobá la indisponibilidad temporal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Sin permiso",
+      "texto": "Retirá datos y acciones al perder el permiso.",
+      "resultado": "Retirá datos y acciones al perder el permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Organización no disponible",
+      "texto": "Volvé al inicio sin datos de la organización.",
+      "resultado": "Volvé al inicio sin datos de la organización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "No disponible"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "No disponible",
+      "texto": "Evitá revelar si existe un recurso ajeno.",
+      "resultado": "Evitá revelar si existe un recurso ajeno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Texto largo",
+      "texto": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "resultado": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Sesión cerrada"
+      },
+      "actor": "Sin sesión previa",
+      "titulo": "Sesión cerrada",
+      "texto": "Sesión cerrada · La denegación ofrece ayuda sin insistir con el permiso. Al cerrar sesión no quedan equipos visibles.",
+      "resultado": "Sesión cerrada · La denegación ofrece ayuda sin insistir con el permiso. Al cerrar sesión no quedan equipos visibles.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Permiso contextual"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Permiso contextual",
+      "texto": "Revisá qué verás con la pantalla bloqueada. El ejemplo no solicita permiso real.",
+      "resultado": "Revisá qué verás con la pantalla bloqueada. El ejemplo no solicita permiso real.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Instalación registrada"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Instalación registrada",
+      "texto": "La autorización corresponde a este equipo y este acceso.",
+      "resultado": "La autorización corresponde a este equipo y este acceso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Teléfono vinculado"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Teléfono vinculado",
+      "texto": "Los tokens se rotan sin mostrar material privado.",
+      "resultado": "Los tokens se rotan sin mostrar material privado.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Desvincular equipo"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Desvincular equipo",
+      "texto": "Confirmá cuál de las instalaciones se retira.",
+      "resultado": "Confirmá cuál de las instalaciones se retira.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Equipo desvinculado"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Equipo desvinculado",
+      "texto": "Las demás instalaciones se conservan.",
+      "resultado": "Las demás instalaciones se conservan.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Recuperar el permiso"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Recuperar el permiso",
+      "texto": "Explicá cómo habilitar el permiso sin reiterar la solicitud.",
+      "resultado": "Explicá cómo habilitar el permiso sin reiterar la solicitud.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Pantalla bloqueada"
+      },
+      "actor": "Lucía Fernández · Personal",
+      "titulo": "Pantalla bloqueada",
+      "texto": "La señal muestra contenido mínimo y requiere volver a identificarte.",
+      "resultado": "La señal muestra contenido mínimo y requiere volver a identificarte.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-V3E-Dispositivos",
+      "tweaks": {
+        "estado": "Otra cuenta"
+      },
+      "actor": "Sin sesión previa",
+      "titulo": "Otra cuenta",
+      "texto": "El nuevo acceso comienza sin instalaciones de la cuenta anterior.",
+      "resultado": "El nuevo acceso comienza sin instalaciones de la cuenta anterior.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/dispositivos"
+    },
+    {
+      "tablero": "M-V3E-Preferencias",
+      "tweaks": {
+        "estado": "Canal retirado"
+      },
+      "actor": "Inés García · Personal",
+      "titulo": "Canal retirado",
+      "texto": "Canal retirado · Al retirar un canal se actualiza el orden. El cambio de emisor descarta las alternativas previas.",
+      "resultado": "Canal retirado · Al retirar un canal se actualiza el orden. El cambio de emisor descarta las alternativas previas.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/canales"
+    },
+    {
+      "tablero": "M-V3E-Preferencias",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Inés García · Personal",
+      "titulo": "Cargando",
+      "texto": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "resultado": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/canales"
+    },
+    {
+      "tablero": "M-V3E-Preferencias",
+      "tweaks": {
+        "estado": "Sin datos"
+      },
+      "actor": "Inés García · Personal",
+      "titulo": "Sin datos",
+      "texto": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "resultado": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/canales"
+    },
+    {
+      "tablero": "M-V3E-Preferencias",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Inés García · Personal",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá la búsqueda para recuperar la vista.",
+      "resultado": "Limpiá la búsqueda para recuperar la vista.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/canales"
+    },
+    {
+      "tablero": "M-V3E-Preferencias",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Inés García · Personal",
+      "titulo": "Error recuperable",
+      "texto": "Recuperá la consulta sin repetir escrituras.",
+      "resultado": "Recuperá la consulta sin repetir escrituras.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/canales"
+    },
+    {
+      "tablero": "M-V3E-Preferencias",
+      "tweaks": {
+        "estado": "Cobertura parcial"
+      },
+      "actor": "Inés García · Personal",
+      "titulo": "Cobertura parcial",
+      "texto": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "resultado": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/canales"
+    },
+    {
+      "tablero": "M-V3E-Preferencias",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Inés García · Personal",
+      "titulo": "Sin conexión",
+      "texto": "Consultá el estado al recuperar la conexión.",
+      "resultado": "Consultá el estado al recuperar la conexión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/canales"
+    },
+    {
+      "tablero": "M-V3E-Preferencias",
+      "tweaks": {
+        "estado": "Hay cambios"
+      },
+      "actor": "Inés García · Personal",
+      "titulo": "Hay cambios",
+      "texto": "Compará las versiones antes de guardar.",
+      "resultado": "Compará las versiones antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/canales"
+    },
+    {
+      "tablero": "M-V3E-Preferencias",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Inés García · Personal",
+      "titulo": "Límite de solicitudes",
+      "texto": "Respetá la espera antes de volver a consultar.",
+      "resultado": "Respetá la espera antes de volver a consultar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/canales"
+    },
+    {
+      "tablero": "M-V3E-Preferencias",
+      "tweaks": {
+        "estado": "Mantenimiento"
+      },
+      "actor": "Inés García · Personal",
+      "titulo": "Mantenimiento",
+      "texto": "Comprobá la indisponibilidad temporal.",
+      "resultado": "Comprobá la indisponibilidad temporal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/canales"
+    },
+    {
+      "tablero": "M-V3E-Preferencias",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Inés García · Personal",
+      "titulo": "Sin permiso",
+      "texto": "Retirá datos y acciones al perder el permiso.",
+      "resultado": "Retirá datos y acciones al perder el permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/canales"
+    },
+    {
+      "tablero": "M-V3E-Preferencias",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Inés García · Personal",
+      "titulo": "Organización no disponible",
+      "texto": "Volvé al inicio sin datos de la organización.",
+      "resultado": "Volvé al inicio sin datos de la organización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/canales"
+    },
+    {
+      "tablero": "M-V3E-Preferencias",
+      "tweaks": {
+        "estado": "No disponible"
+      },
+      "actor": "Inés García · Personal",
+      "titulo": "No disponible",
+      "texto": "Evitá revelar si existe un recurso ajeno.",
+      "resultado": "Evitá revelar si existe un recurso ajeno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/canales"
+    },
+    {
+      "tablero": "M-V3E-Preferencias",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Inés García · Personal",
+      "titulo": "Texto largo",
+      "texto": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "resultado": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/canales"
+    },
+    {
+      "tablero": "M-V3E-Preferencias",
+      "tweaks": {
+        "estado": "Bosque"
+      },
+      "actor": "Inés García · Personal",
+      "titulo": "Bosque",
+      "texto": "Bosque · Al retirar un canal se actualiza el orden. El cambio de emisor descarta las alternativas previas.",
+      "resultado": "Bosque · Al retirar un canal se actualiza el orden. El cambio de emisor descarta las alternativas previas.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/canales"
+    },
+    {
+      "tablero": "M-V3E-Preferencias",
+      "tweaks": {
+        "estado": "Orden actualizado"
+      },
+      "actor": "Inés García · Personal",
+      "titulo": "Orden actualizado",
+      "texto": "Mové Correo hacia arriba y volvé al orden inicial con teclado.",
+      "resultado": "Mové Correo hacia arriba y volvé al orden inicial con teclado.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/canales"
+    },
+    {
+      "tablero": "M-V3E-Preferencias",
+      "tweaks": {
+        "estado": "WhatsApp en segundo lugar"
+      },
+      "actor": "Inés García · Personal",
+      "titulo": "WhatsApp en segundo lugar",
+      "texto": "La prioridad conserva la finalidad y las restricciones de uso.",
+      "resultado": "La prioridad conserva la finalidad y las restricciones de uso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/canales"
+    },
+    {
+      "tablero": "M-V3E-Preferencias",
+      "tweaks": {
+        "estado": "Retirar WhatsApp"
+      },
+      "actor": "Inés García · Personal",
+      "titulo": "Retirar WhatsApp",
+      "texto": "Confirmá que el retiro se limita al emisor y la finalidad.",
+      "resultado": "Confirmá que el retiro se limita al emisor y la finalidad.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/canales"
+    },
+    {
+      "tablero": "M-V3E-Preferencias",
+      "tweaks": {
+        "estado": "Preferencias guardadas"
+      },
+      "actor": "Inés García · Personal",
+      "titulo": "Preferencias guardadas",
+      "texto": "Conservá orden, período y emisor de la elección.",
+      "resultado": "Conservá orden, período y emisor de la elección.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/canales"
+    },
+    {
+      "tablero": "M-V3E-Preferencias",
+      "tweaks": {
+        "estado": "Prioridad guardada"
+      },
+      "actor": "Inés García · Personal",
+      "titulo": "Prioridad guardada",
+      "texto": "Correo queda primero y conserva el alcance de Turnos.",
+      "resultado": "Correo queda primero y conserva el alcance de Turnos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/canales"
+    },
+    {
+      "tablero": "M-V3E-Preferencias",
+      "tweaks": {
+        "estado": "Otra finalidad"
+      },
+      "actor": "Inés García · Personal",
+      "titulo": "Otra finalidad",
+      "texto": "Las opciones de servicio se resuelven de forma independiente.",
+      "resultado": "Las opciones de servicio se resuelven de forma independiente.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/canales"
+    },
+    {
+      "tablero": "M-V3E-Preferencias",
+      "tweaks": {
+        "estado": "Otro acceso"
+      },
+      "actor": "Inés García · Grupo Delta",
+      "titulo": "Otro acceso",
+      "texto": "Al cambiar de acceso se descarta el contexto personal anterior.",
+      "resultado": "Al cambiar de acceso se descarta el contexto personal anterior.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/canales"
+    },
+    {
+      "tablero": "M-V3E-Preferencias",
+      "tweaks": {
+        "estado": "Canal no autorizado"
+      },
+      "actor": "Inés García · Personal",
+      "titulo": "Canal no autorizado",
+      "texto": "No se admite SMS como alternativa sin un destino verificado.",
+      "resultado": "No se admite SMS como alternativa sin un destino verificado.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/avisos/canales"
+    },
+    {
+      "tablero": "M-V3E-Aviso",
+      "tweaks": {
+        "estado": "Banda descartada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Banda descartada",
+      "texto": "Banda descartada · Descartar conserva el formulario y el comunicado en bandeja. Un acuse obligatorio sigue pendiente.",
+      "resultado": "Banda descartada · Descartar conserva el formulario y el comunicado en bandeja. Un acuse obligatorio sigue pendiente.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Banda en el acceso activo"
+    },
+    {
+      "tablero": "M-V3E-Aviso",
+      "tweaks": {
+        "estado": "Acuse obligatorio"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Acuse obligatorio",
+      "texto": "Acuse obligatorio · Descartar conserva el formulario y el comunicado en bandeja. Un acuse obligatorio sigue pendiente.",
+      "resultado": "Acuse obligatorio · Descartar conserva el formulario y el comunicado en bandeja. Un acuse obligatorio sigue pendiente.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Banda en el acceso activo"
+    },
+    {
+      "tablero": "M-V3E-Aviso",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cargando",
+      "texto": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "resultado": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Banda en el acceso activo"
+    },
+    {
+      "tablero": "M-V3E-Aviso",
+      "tweaks": {
+        "estado": "Sin datos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin datos",
+      "texto": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "resultado": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Banda en el acceso activo"
+    },
+    {
+      "tablero": "M-V3E-Aviso",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá la búsqueda para recuperar la vista.",
+      "resultado": "Limpiá la búsqueda para recuperar la vista.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Banda en el acceso activo"
+    },
+    {
+      "tablero": "M-V3E-Aviso",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Error recuperable",
+      "texto": "Recuperá la consulta sin repetir escrituras.",
+      "resultado": "Recuperá la consulta sin repetir escrituras.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Banda en el acceso activo"
+    },
+    {
+      "tablero": "M-V3E-Aviso",
+      "tweaks": {
+        "estado": "Cobertura parcial"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cobertura parcial",
+      "texto": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "resultado": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Banda en el acceso activo"
+    },
+    {
+      "tablero": "M-V3E-Aviso",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin conexión",
+      "texto": "Consultá el estado al recuperar la conexión.",
+      "resultado": "Consultá el estado al recuperar la conexión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Banda en el acceso activo"
+    },
+    {
+      "tablero": "M-V3E-Aviso",
+      "tweaks": {
+        "estado": "Hay cambios"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Hay cambios",
+      "texto": "Compará las versiones antes de guardar.",
+      "resultado": "Compará las versiones antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Banda en el acceso activo"
+    },
+    {
+      "tablero": "M-V3E-Aviso",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Límite de solicitudes",
+      "texto": "Respetá la espera antes de volver a consultar.",
+      "resultado": "Respetá la espera antes de volver a consultar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Banda en el acceso activo"
+    },
+    {
+      "tablero": "M-V3E-Aviso",
+      "tweaks": {
+        "estado": "Mantenimiento"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Mantenimiento",
+      "texto": "Comprobá la indisponibilidad temporal.",
+      "resultado": "Comprobá la indisponibilidad temporal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Banda en el acceso activo"
+    },
+    {
+      "tablero": "M-V3E-Aviso",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin permiso",
+      "texto": "Retirá datos y acciones al perder el permiso.",
+      "resultado": "Retirá datos y acciones al perder el permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Banda en el acceso activo"
+    },
+    {
+      "tablero": "M-V3E-Aviso",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Organización no disponible",
+      "texto": "Volvé al inicio sin datos de la organización.",
+      "resultado": "Volvé al inicio sin datos de la organización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Banda en el acceso activo"
+    },
+    {
+      "tablero": "M-V3E-Aviso",
+      "tweaks": {
+        "estado": "No disponible"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "No disponible",
+      "texto": "Evitá revelar si existe un recurso ajeno.",
+      "resultado": "Evitá revelar si existe un recurso ajeno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Banda en el acceso activo"
+    },
+    {
+      "tablero": "M-V3E-Aviso",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Texto largo",
+      "texto": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "resultado": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Banda en el acceso activo"
+    },
+    {
+      "tablero": "M-V3E-Aviso",
+      "tweaks": {
+        "estado": "Módulo inactivo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulo inactivo",
+      "texto": "Verificá qué queda disponible al quitar el módulo.",
+      "resultado": "Verificá qué queda disponible al quitar el módulo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Banda en el acceso activo"
+    },
+    {
+      "tablero": "M-V3E-Aviso",
+      "tweaks": {
+        "estado": "Comunicado completo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Comunicado completo",
+      "texto": "Comprobá vigencia y fecha de acuse sin perder el borrador.",
+      "resultado": "Comprobá vigencia y fecha de acuse sin perder el borrador.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Banda en el acceso activo"
+    },
+    {
+      "tablero": "M-V3E-Aviso",
+      "tweaks": {
+        "estado": "Confirmar acuse"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Confirmar acuse",
+      "texto": "Una persona debe confirmar la recepción de forma explícita.",
+      "resultado": "Una persona debe confirmar la recepción de forma explícita.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Banda en el acceso activo"
+    },
+    {
+      "tablero": "M-V3E-Aviso",
+      "tweaks": {
+        "estado": "Acuse registrado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Acuse registrado",
+      "texto": "Conservá el borrador y un único acuse.",
+      "resultado": "Conservá el borrador y un único acuse.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Banda en el acceso activo"
+    },
+    {
+      "tablero": "M-V3E-Aviso",
+      "tweaks": {
+        "estado": "Aviso vencido"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Aviso vencido",
+      "texto": "Retirá la banda una vez agotada la vigencia.",
+      "resultado": "Retirá la banda una vez agotada la vigencia.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Banda en el acceso activo"
+    },
+    {
+      "tablero": "M-V3E-Aviso",
+      "tweaks": {
+        "estado": "Borrador guardado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Borrador guardado",
+      "texto": "Guardar el formulario no registra un acuse.",
+      "resultado": "Guardar el formulario no registra un acuse.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Banda en el acceso activo"
+    },
+    {
+      "tablero": "M-V3E-Aviso",
+      "tweaks": {
+        "estado": "Volver a la bandeja"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Volver a la bandeja",
+      "texto": "El aviso sigue disponible después de descartar la banda.",
+      "resultado": "El aviso sigue disponible después de descartar la banda.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "Banda en el acceso activo"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "Atraso de datos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Atraso de datos",
+      "texto": "Atraso de datos · Un grupo pequeño oculta cifras y accesos a detalle o exportación. El atraso conserva la fecha de corte.",
+      "resultado": "Atraso de datos · Un grupo pequeño oculta cifras y accesos a detalle o exportación. El atraso conserva la fecha de corte.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "Grupo pequeño"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Grupo pequeño",
+      "texto": "Grupo pequeño · Un grupo pequeño oculta cifras y accesos a detalle o exportación. El atraso conserva la fecha de corte.",
+      "resultado": "Grupo pequeño · Un grupo pequeño oculta cifras y accesos a detalle o exportación. El atraso conserva la fecha de corte.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cargando",
+      "texto": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "resultado": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "Sin datos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin datos",
+      "texto": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "resultado": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá la búsqueda para recuperar la vista.",
+      "resultado": "Limpiá la búsqueda para recuperar la vista.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Error recuperable",
+      "texto": "Recuperá la consulta sin repetir escrituras.",
+      "resultado": "Recuperá la consulta sin repetir escrituras.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "Cobertura parcial"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cobertura parcial",
+      "texto": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "resultado": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin conexión",
+      "texto": "Consultá el estado al recuperar la conexión.",
+      "resultado": "Consultá el estado al recuperar la conexión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "Hay cambios"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Hay cambios",
+      "texto": "Compará las versiones antes de guardar.",
+      "resultado": "Compará las versiones antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Límite de solicitudes",
+      "texto": "Respetá la espera antes de volver a consultar.",
+      "resultado": "Respetá la espera antes de volver a consultar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "Mantenimiento"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Mantenimiento",
+      "texto": "Comprobá la indisponibilidad temporal.",
+      "resultado": "Comprobá la indisponibilidad temporal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin permiso",
+      "texto": "Retirá datos y acciones al perder el permiso.",
+      "resultado": "Retirá datos y acciones al perder el permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Organización no disponible",
+      "texto": "Volvé al inicio sin datos de la organización.",
+      "resultado": "Volvé al inicio sin datos de la organización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "No disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "No disponible",
+      "texto": "Evitá revelar si existe un recurso ajeno.",
+      "resultado": "Evitá revelar si existe un recurso ajeno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Texto largo",
+      "texto": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "resultado": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "Módulo inactivo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Módulo inactivo",
+      "texto": "Verificá qué queda disponible al quitar el módulo.",
+      "resultado": "Verificá qué queda disponible al quitar el módulo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "Filtros del corte"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Filtros del corte",
+      "texto": "Revisá período, zona, canal, finalidad y ámbito.",
+      "resultado": "Revisá período, zona, canal, finalidad y ámbito.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "Preparar exportación"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Preparar exportación",
+      "texto": "Confirmá formato y alcance antes de solicitar el archivo.",
+      "resultado": "Confirmá formato y alcance antes de solicitar el archivo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "Exportación en preparación"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Exportación en preparación",
+      "texto": "Revisá el estado sin duplicar la solicitud.",
+      "resultado": "Revisá el estado sin duplicar la solicitud.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "Archivo disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Archivo disponible",
+      "texto": "La descarga requiere volver a comprobar el permiso.",
+      "resultado": "La descarga requiere volver a comprobar el permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "Exportación vencida"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Exportación vencida",
+      "texto": "El archivo ya no se ofrece para descargar.",
+      "resultado": "El archivo ya no se ofrece para descargar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "Acceso al archivo retirado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Acceso al archivo retirado",
+      "texto": "Retirá el enlace aunque la preparación ya haya terminado.",
+      "resultado": "Retirá el enlace aunque la preparación ya haya terminado.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "Costos por moneda"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Costos por moneda",
+      "texto": "Mantené los importes de cada moneda separados.",
+      "resultado": "Mantené los importes de cada moneda separados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "Sin denominador"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin denominador",
+      "texto": "Si no hay aceptaciones no se calcula una tasa de entrega.",
+      "resultado": "Si no hay aceptaciones no se calcula una tasa de entrega.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "Cruce protegido"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cruce protegido",
+      "texto": "Evitá reconstruir una cohorte pequeña por diferencia.",
+      "resultado": "Evitá reconstruir una cohorte pequeña por diferencia.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Resultados",
+      "tweaks": {
+        "estado": "Solo servicio"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Solo servicio",
+      "texto": "Mostrá únicamente el corte autorizado de la finalidad seleccionada.",
+      "resultado": "Mostrá únicamente el corte autorizado de la finalidad seleccionada.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados"
+    },
+    {
+      "tablero": "M-V3E-Operacion",
+      "tweaks": {
+        "estado": "Presión de conexiones"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Presión de conexiones",
+      "texto": "Presión de conexiones · El operador debe justificar y verificar cambios. Con presión de conexiones la reapertura queda bloqueada.",
+      "resultado": "Presión de conexiones · El operador debe justificar y verificar cambios. Con presión de conexiones la reapertura queda bloqueada.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/operacion"
+    },
+    {
+      "tablero": "M-V3E-Operacion",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Cargando",
+      "texto": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "resultado": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/operacion"
+    },
+    {
+      "tablero": "M-V3E-Operacion",
+      "tweaks": {
+        "estado": "Sin datos"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Sin datos",
+      "texto": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "resultado": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/operacion"
+    },
+    {
+      "tablero": "M-V3E-Operacion",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá la búsqueda para recuperar la vista.",
+      "resultado": "Limpiá la búsqueda para recuperar la vista.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/operacion"
+    },
+    {
+      "tablero": "M-V3E-Operacion",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Error recuperable",
+      "texto": "Recuperá la consulta sin repetir escrituras.",
+      "resultado": "Recuperá la consulta sin repetir escrituras.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/operacion"
+    },
+    {
+      "tablero": "M-V3E-Operacion",
+      "tweaks": {
+        "estado": "Cobertura parcial"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Cobertura parcial",
+      "texto": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "resultado": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/operacion"
+    },
+    {
+      "tablero": "M-V3E-Operacion",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Sin conexión",
+      "texto": "Consultá el estado al recuperar la conexión.",
+      "resultado": "Consultá el estado al recuperar la conexión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/operacion"
+    },
+    {
+      "tablero": "M-V3E-Operacion",
+      "tweaks": {
+        "estado": "Hay cambios"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Hay cambios",
+      "texto": "Compará las versiones antes de guardar.",
+      "resultado": "Compará las versiones antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/operacion"
+    },
+    {
+      "tablero": "M-V3E-Operacion",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Límite de solicitudes",
+      "texto": "Respetá la espera antes de volver a consultar.",
+      "resultado": "Respetá la espera antes de volver a consultar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/operacion"
+    },
+    {
+      "tablero": "M-V3E-Operacion",
+      "tweaks": {
+        "estado": "Mantenimiento"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Mantenimiento",
+      "texto": "Comprobá la indisponibilidad temporal.",
+      "resultado": "Comprobá la indisponibilidad temporal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/operacion"
+    },
+    {
+      "tablero": "M-V3E-Operacion",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Sin permiso",
+      "texto": "Retirá datos y acciones al perder el permiso.",
+      "resultado": "Retirá datos y acciones al perder el permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/operacion"
+    },
+    {
+      "tablero": "M-V3E-Operacion",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Organización no disponible",
+      "texto": "Volvé al inicio sin datos de la organización.",
+      "resultado": "Volvé al inicio sin datos de la organización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/operacion"
+    },
+    {
+      "tablero": "M-V3E-Operacion",
+      "tweaks": {
+        "estado": "No disponible"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "No disponible",
+      "texto": "Evitá revelar si existe un recurso ajeno.",
+      "resultado": "Evitá revelar si existe un recurso ajeno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/operacion"
+    },
+    {
+      "tablero": "M-V3E-Operacion",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Texto largo",
+      "texto": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "resultado": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/operacion"
+    },
+    {
+      "tablero": "M-V3E-Operacion",
+      "tweaks": {
+        "estado": "Filtros de operación"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Filtros de operación",
+      "texto": "Compará fases por familia, proveedor y organización autorizada.",
+      "resultado": "Compará fases por familia, proveedor y organización autorizada.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/operacion"
+    },
+    {
+      "tablero": "M-V3E-Operacion",
+      "tweaks": {
+        "estado": "Fase de entrega"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Fase de entrega",
+      "texto": "Consultá pendientes y presión sin mensajes privados.",
+      "resultado": "Consultá pendientes y presión sin mensajes privados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/operacion"
+    },
+    {
+      "tablero": "M-V3E-Operacion",
+      "tweaks": {
+        "estado": "Congelar familia"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Congelar familia",
+      "texto": "Exigí motivo y prueba reciente para detener las nuevas admisiones.",
+      "resultado": "Exigí motivo y prueba reciente para detener las nuevas admisiones.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/operacion"
+    },
+    {
+      "tablero": "M-V3E-Operacion",
+      "tweaks": {
+        "estado": "Admisiones congeladas"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Admisiones congeladas",
+      "texto": "Identidad y las otras organizaciones permanecen operativas.",
+      "resultado": "Identidad y las otras organizaciones permanecen operativas.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/operacion"
+    },
+    {
+      "tablero": "M-V3E-Operacion",
+      "tweaks": {
+        "estado": "Solicitar conciliación"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Solicitar conciliación",
+      "texto": "No repitas intentos inciertos ni vuelvas a cobrar.",
+      "resultado": "No repitas intentos inciertos ni vuelvas a cobrar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/operacion"
+    },
+    {
+      "tablero": "M-V3E-Operacion",
+      "tweaks": {
+        "estado": "Conciliación pendiente"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Conciliación pendiente",
+      "texto": "Una orden en curso no habilita reabrir.",
+      "resultado": "Una orden en curso no habilita reabrir.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/operacion"
+    },
+    {
+      "tablero": "M-V3E-Operacion",
+      "tweaks": {
+        "estado": "Revisar reapertura"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Revisar reapertura",
+      "texto": "Revisá evidencia, límites y responsable antes de avanzar por tramo.",
+      "resultado": "Revisá evidencia, límites y responsable antes de avanzar por tramo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/operacion"
+    },
+    {
+      "tablero": "M-V3E-Operacion",
+      "tweaks": {
+        "estado": "Verificación vencida"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Verificación vencida",
+      "texto": "Renová la identidad antes de confirmar un cambio operativo.",
+      "resultado": "Renová la identidad antes de confirmar un cambio operativo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/operacion"
+    },
+    {
+      "tablero": "M-V3E-Operacion",
+      "tweaks": {
+        "estado": "Operación en consulta"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Operación en consulta",
+      "texto": "Sin permiso operativo solo se permiten consultas.",
+      "resultado": "Sin permiso operativo solo se permiten consultas.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/operacion"
+    },
+    {
+      "tablero": "M-V3E-Detalle",
+      "tweaks": {
+        "estado": "Evidencia tardía"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Evidencia tardía",
+      "texto": "Evidencia tardía · El recibo se agrega a la cronología sin borrar la incertidumbre ni dar por leído el mensaje.",
+      "resultado": "Evidencia tardía · El recibo se agrega a la cronología sin borrar la incertidumbre ni dar por leído el mensaje.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados/{id}"
+    },
+    {
+      "tablero": "M-V3E-Detalle",
+      "tweaks": {
+        "estado": "Pendiente de recibo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Pendiente de recibo",
+      "texto": "Pendiente de recibo · El recibo se agrega a la cronología sin borrar la incertidumbre ni dar por leído el mensaje.",
+      "resultado": "Pendiente de recibo · El recibo se agrega a la cronología sin borrar la incertidumbre ni dar por leído el mensaje.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados/{id}"
+    },
+    {
+      "tablero": "M-V3E-Detalle",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cargando",
+      "texto": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "resultado": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados/{id}"
+    },
+    {
+      "tablero": "M-V3E-Detalle",
+      "tweaks": {
+        "estado": "Sin datos"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin datos",
+      "texto": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "resultado": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados/{id}"
+    },
+    {
+      "tablero": "M-V3E-Detalle",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá la búsqueda para recuperar la vista.",
+      "resultado": "Limpiá la búsqueda para recuperar la vista.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados/{id}"
+    },
+    {
+      "tablero": "M-V3E-Detalle",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Error recuperable",
+      "texto": "Recuperá la consulta sin repetir escrituras.",
+      "resultado": "Recuperá la consulta sin repetir escrituras.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados/{id}"
+    },
+    {
+      "tablero": "M-V3E-Detalle",
+      "tweaks": {
+        "estado": "Cobertura parcial"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cobertura parcial",
+      "texto": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "resultado": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados/{id}"
+    },
+    {
+      "tablero": "M-V3E-Detalle",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin conexión",
+      "texto": "Consultá el estado al recuperar la conexión.",
+      "resultado": "Consultá el estado al recuperar la conexión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados/{id}"
+    },
+    {
+      "tablero": "M-V3E-Detalle",
+      "tweaks": {
+        "estado": "Hay cambios"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Hay cambios",
+      "texto": "Compará las versiones antes de guardar.",
+      "resultado": "Compará las versiones antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados/{id}"
+    },
+    {
+      "tablero": "M-V3E-Detalle",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Límite de solicitudes",
+      "texto": "Respetá la espera antes de volver a consultar.",
+      "resultado": "Respetá la espera antes de volver a consultar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados/{id}"
+    },
+    {
+      "tablero": "M-V3E-Detalle",
+      "tweaks": {
+        "estado": "Mantenimiento"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Mantenimiento",
+      "texto": "Comprobá la indisponibilidad temporal.",
+      "resultado": "Comprobá la indisponibilidad temporal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados/{id}"
+    },
+    {
+      "tablero": "M-V3E-Detalle",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin permiso",
+      "texto": "Retirá datos y acciones al perder el permiso.",
+      "resultado": "Retirá datos y acciones al perder el permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados/{id}"
+    },
+    {
+      "tablero": "M-V3E-Detalle",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Organización no disponible",
+      "texto": "Volvé al inicio sin datos de la organización.",
+      "resultado": "Volvé al inicio sin datos de la organización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados/{id}"
+    },
+    {
+      "tablero": "M-V3E-Detalle",
+      "tweaks": {
+        "estado": "No disponible"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "No disponible",
+      "texto": "Evitá revelar si existe un recurso ajeno.",
+      "resultado": "Evitá revelar si existe un recurso ajeno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados/{id}"
+    },
+    {
+      "tablero": "M-V3E-Detalle",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Texto largo",
+      "texto": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "resultado": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados/{id}"
+    },
+    {
+      "tablero": "M-V3E-Detalle",
+      "tweaks": {
+        "estado": "Módulo inactivo"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Módulo inactivo",
+      "texto": "Verificá qué queda disponible al quitar el módulo.",
+      "resultado": "Verificá qué queda disponible al quitar el módulo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados/{id}"
+    },
+    {
+      "tablero": "M-V3E-Detalle",
+      "tweaks": {
+        "estado": "Permiso de origen retirado"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Permiso de origen retirado",
+      "texto": "Permiso de origen retirado · El recibo se agrega a la cronología sin borrar la incertidumbre ni dar por leído el mensaje.",
+      "resultado": "Permiso de origen retirado · El recibo se agrega a la cronología sin borrar la incertidumbre ni dar por leído el mensaje.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados/{id}"
+    },
+    {
+      "tablero": "M-V3E-Detalle",
+      "tweaks": {
+        "estado": "Evidencia del proveedor"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Evidencia del proveedor",
+      "texto": "El recibo identifica un intento y no acredita lectura.",
+      "resultado": "El recibo identifica un intento y no acredita lectura.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados/{id}"
+    },
+    {
+      "tablero": "M-V3E-Detalle",
+      "tweaks": {
+        "estado": "Lectura confirmada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Lectura confirmada",
+      "texto": "Distinguí la señal de lectura de la constancia de entrega.",
+      "resultado": "Distinguí la señal de lectura de la constancia de entrega.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados/{id}"
+    },
+    {
+      "tablero": "M-V3E-Detalle",
+      "tweaks": {
+        "estado": "Sin señal concluyente"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Sin señal concluyente",
+      "texto": "Requiere conciliación. No habilites otra salida.",
+      "resultado": "Requiere conciliación. No habilites otra salida.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados/{id}"
+    },
+    {
+      "tablero": "M-V3E-Detalle",
+      "tweaks": {
+        "estado": "Referencia retirada"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Referencia retirada",
+      "texto": "No se vuelve a abrir un origen inaccesible.",
+      "resultado": "No se vuelve a abrir un origen inaccesible.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados/{id}"
+    },
+    {
+      "tablero": "M-V3E-Detalle",
+      "tweaks": {
+        "estado": "Cancelación previa"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Cancelación previa",
+      "texto": "Sin intento aceptado, verificá la liberación de la reserva.",
+      "resultado": "Sin intento aceptado, verificá la liberación de la reserva.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados/{id}"
+    },
+    {
+      "tablero": "M-V3E-Detalle",
+      "tweaks": {
+        "estado": "Evidencia repetida"
+      },
+      "actor": "Noelia Ruiz · Grupo Delta",
+      "titulo": "Evidencia repetida",
+      "texto": "El mismo recibo no altera el conteo de intentos ni de costos.",
+      "resultado": "El mismo recibo no altera el conteo de intentos ni de costos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/automatizaciones/resultados/{id}"
+    },
+    {
+      "tablero": "M-V3E-Recuperacion",
+      "tweaks": {
+        "estado": "Falta evidencia"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Falta evidencia",
+      "texto": "Falta evidencia · Si falta evidencia, las verificaciones permanecen pendientes y no se ofrece abrir el lote siguiente.",
+      "resultado": "Falta evidencia · Si falta evidencia, las verificaciones permanecen pendientes y no se ofrece abrir el lote siguiente.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}"
+    },
+    {
+      "tablero": "M-V3E-Recuperacion",
+      "tweaks": {
+        "estado": "Tramo habilitado"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Tramo habilitado",
+      "texto": "Tramo habilitado · Si falta evidencia, las verificaciones permanecen pendientes y no se ofrece abrir el lote siguiente.",
+      "resultado": "Tramo habilitado · Si falta evidencia, las verificaciones permanecen pendientes y no se ofrece abrir el lote siguiente.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}"
+    },
+    {
+      "tablero": "M-V3E-Recuperacion",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Cargando",
+      "texto": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "resultado": "Esperá a que se compruebe el acceso antes de mostrar datos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}"
+    },
+    {
+      "tablero": "M-V3E-Recuperacion",
+      "tweaks": {
+        "estado": "Sin datos"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Sin datos",
+      "texto": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "resultado": "Separá la falta inicial de datos de una búsqueda sin resultados.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}"
+    },
+    {
+      "tablero": "M-V3E-Recuperacion",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Sin coincidencias",
+      "texto": "Limpiá la búsqueda para recuperar la vista.",
+      "resultado": "Limpiá la búsqueda para recuperar la vista.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}"
+    },
+    {
+      "tablero": "M-V3E-Recuperacion",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Error recuperable",
+      "texto": "Recuperá la consulta sin repetir escrituras.",
+      "resultado": "Recuperá la consulta sin repetir escrituras.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}"
+    },
+    {
+      "tablero": "M-V3E-Recuperacion",
+      "tweaks": {
+        "estado": "Cobertura parcial"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Cobertura parcial",
+      "texto": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "resultado": "Revisá lo disponible y evitá decidir con información incompleta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}"
+    },
+    {
+      "tablero": "M-V3E-Recuperacion",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Sin conexión",
+      "texto": "Consultá el estado al recuperar la conexión.",
+      "resultado": "Consultá el estado al recuperar la conexión.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}"
+    },
+    {
+      "tablero": "M-V3E-Recuperacion",
+      "tweaks": {
+        "estado": "Hay cambios"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Hay cambios",
+      "texto": "Compará las versiones antes de guardar.",
+      "resultado": "Compará las versiones antes de guardar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}"
+    },
+    {
+      "tablero": "M-V3E-Recuperacion",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Límite de solicitudes",
+      "texto": "Respetá la espera antes de volver a consultar.",
+      "resultado": "Respetá la espera antes de volver a consultar.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}"
+    },
+    {
+      "tablero": "M-V3E-Recuperacion",
+      "tweaks": {
+        "estado": "Mantenimiento"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Mantenimiento",
+      "texto": "Comprobá la indisponibilidad temporal.",
+      "resultado": "Comprobá la indisponibilidad temporal.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}"
+    },
+    {
+      "tablero": "M-V3E-Recuperacion",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Sin permiso",
+      "texto": "Retirá datos y acciones al perder el permiso.",
+      "resultado": "Retirá datos y acciones al perder el permiso.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}"
+    },
+    {
+      "tablero": "M-V3E-Recuperacion",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Organización no disponible",
+      "texto": "Volvé al inicio sin datos de la organización.",
+      "resultado": "Volvé al inicio sin datos de la organización.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}"
+    },
+    {
+      "tablero": "M-V3E-Recuperacion",
+      "tweaks": {
+        "estado": "No disponible"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "No disponible",
+      "texto": "Evitá revelar si existe un recurso ajeno.",
+      "resultado": "Evitá revelar si existe un recurso ajeno.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}"
+    },
+    {
+      "tablero": "M-V3E-Recuperacion",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Texto largo",
+      "texto": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "resultado": "Revisá el ajuste de texto y los controles en el ancho angosto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}"
+    },
+    {
+      "tablero": "M-V3E-Recuperacion",
+      "tweaks": {
+        "estado": "Revisar controles"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Revisar controles",
+      "texto": "Revisá linaje, generación, posición, supresiones y recibos.",
+      "resultado": "Revisá linaje, generación, posición, supresiones y recibos.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}"
+    },
+    {
+      "tablero": "M-V3E-Recuperacion",
+      "tweaks": {
+        "estado": "Autorizar tramo"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Autorizar tramo",
+      "texto": "Limitá el cambio al lote 085 de Grupo Delta.",
+      "resultado": "Limitá el cambio al lote 085 de Grupo Delta.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}"
+    },
+    {
+      "tablero": "M-V3E-Recuperacion",
+      "tweaks": {
+        "estado": "Generación obsoleta"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Generación obsoleta",
+      "texto": "La orden anterior no puede reabrir un alcance distinto.",
+      "resultado": "La orden anterior no puede reabrir un alcance distinto.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}"
+    },
+    {
+      "tablero": "M-V3E-Recuperacion",
+      "tweaks": {
+        "estado": "Intentos inciertos"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Intentos inciertos",
+      "texto": "No avances hasta conciliar el último recibo.",
+      "resultado": "No avances hasta conciliar el último recibo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}"
+    },
+    {
+      "tablero": "M-V3E-Recuperacion",
+      "tweaks": {
+        "estado": "Bajas sin conciliar"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Bajas sin conciliar",
+      "texto": "Las supresiones pendientes mantienen el bloqueo.",
+      "resultado": "Las supresiones pendientes mantienen el bloqueo.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}"
+    },
+    {
+      "tablero": "M-V3E-Recuperacion",
+      "tweaks": {
+        "estado": "Cola vacía"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Cola vacía",
+      "texto": "Reconstruí el pendiente durable y separá los intentos inciertos antes de reabrir.",
+      "resultado": "Reconstruí el pendiente durable y separá los intentos inciertos antes de reabrir.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}"
+    },
+    {
+      "tablero": "M-V3E-Recuperacion",
+      "tweaks": {
+        "estado": "Orden repetida"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Orden repetida",
+      "texto": "Una repetición devuelve el mismo tramo habilitado.",
+      "resultado": "Una repetición devuelve el mismo tramo habilitado.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}"
+    },
+    {
+      "tablero": "M-V3E-Recuperacion",
+      "tweaks": {
+        "estado": "Identidad vencida"
+      },
+      "actor": "Alicia Pérez · Plataforma",
+      "titulo": "Identidad vencida",
+      "texto": "Exigí una comprobación reciente sin avanzar de fase.",
+      "resultado": "Exigí una comprobación reciente sin avanzar de fase.",
+      "avanzar": "Revisá el resultado y seguí al próximo caso independiente.",
+      "ruta": "/plataforma/comunicaciones/recuperacion/{id}"
+    }
+  ]
+}

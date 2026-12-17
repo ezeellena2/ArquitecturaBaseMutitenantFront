@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3E · Sincronización</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Sincronización","Cambió el esquema","Vacío válido","Lectura atrasada","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Módulo inactivo","Página incompleta","Congelar lectura","Lectura congelada","Nueva línea base","Cobertura recuperada","Revisar reanudación","Lectura reanudada","Corte de conexión"],"default":"Sincronización","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Sincronización": "sync",
+      "Cambió el esquema": "schema2",
+      "Vacío válido": "validEmpty2",
+      "Lectura atrasada": "delayed2",
+      "Cargando": "load2",
+      "Sin datos": "empty2",
+      "Sin coincidencias": "none2",
+      "Error recuperable": "error2",
+      "Cobertura parcial": "partial2",
+      "Sin conexión": "offline2",
+      "Hay cambios": "conflict2",
+      "Límite de solicitudes": "rate2",
+      "Mantenimiento": "maintenance2",
+      "Sin permiso": "denied2",
+      "Organización no disponible": "unavailable2",
+      "No disponible": "missing2",
+      "Texto largo": "long2",
+      "Módulo inactivo": "module2",
+      "Página incompleta": "batch",
+      "Congelar lectura": "pause",
+      "Lectura congelada": "paused",
+      "Nueva línea base": "resync",
+      "Cobertura recuperada": "caught",
+      "Revisar reanudación": "resume",
+      "Lectura reanudada": "active",
+      "Corte de conexión": "cut"
+    }
+    return {inicio: casos[this.props.estado] ?? "sync"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

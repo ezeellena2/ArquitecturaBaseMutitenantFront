@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3E · Solicitud S-082</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Solicitud S-082","Banda descartada","Acuse obligatorio","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Módulo inactivo","Comunicado completo","Confirmar acuse","Acuse registrado","Aviso vencido","Borrador guardado","Volver a la bandeja"],"default":"Solicitud S-082","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Solicitud S-082": "notice",
+      "Banda descartada": "dismissed9",
+      "Acuse obligatorio": "mandatory9",
+      "Cargando": "load9",
+      "Sin datos": "empty9",
+      "Sin coincidencias": "none9",
+      "Error recuperable": "error9",
+      "Cobertura parcial": "partial9",
+      "Sin conexión": "offline9",
+      "Hay cambios": "conflict9",
+      "Límite de solicitudes": "rate9",
+      "Mantenimiento": "maintenance9",
+      "Sin permiso": "denied9",
+      "Organización no disponible": "unavailable9",
+      "No disponible": "missing9",
+      "Texto largo": "long9",
+      "Módulo inactivo": "module9",
+      "Comunicado completo": "read",
+      "Confirmar acuse": "ack",
+      "Acuse registrado": "acked",
+      "Aviso vencido": "expired",
+      "Borrador guardado": "draft",
+      "Volver a la bandeja": "inbox"
+    }
+    return {inicio: casos[this.props.estado] ?? "notice"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

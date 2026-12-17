@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3E · Mis dispositivos</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Mis dispositivos","Permiso bloqueado","Permiso denegado","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Sesión cerrada","Permiso contextual","Instalación registrada","Teléfono vinculado","Desvincular equipo","Equipo desvinculado","Recuperar el permiso","Pantalla bloqueada","Otra cuenta"],"default":"Mis dispositivos","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Mis dispositivos": "devices",
+      "Permiso bloqueado": "blocked7",
+      "Permiso denegado": "refused7",
+      "Cargando": "load7",
+      "Sin datos": "empty7",
+      "Sin coincidencias": "none7",
+      "Error recuperable": "error7",
+      "Cobertura parcial": "partial7",
+      "Sin conexión": "offline7",
+      "Hay cambios": "conflict7",
+      "Límite de solicitudes": "rate7",
+      "Mantenimiento": "maintenance7",
+      "Sin permiso": "denied7",
+      "Organización no disponible": "unavailable7",
+      "No disponible": "missing7",
+      "Texto largo": "long7",
+      "Sesión cerrada": "logout7",
+      "Permiso contextual": "ask",
+      "Instalación registrada": "allowed",
+      "Teléfono vinculado": "mobile",
+      "Desvincular equipo": "remove",
+      "Equipo desvinculado": "removedDevice",
+      "Recuperar el permiso": "help",
+      "Pantalla bloqueada": "locked",
+      "Otra cuenta": "nextAccount"
+    }
+    return {inicio: casos[this.props.estado] ?? "devices"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>
