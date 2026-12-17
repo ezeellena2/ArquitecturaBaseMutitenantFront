@@ -74,3 +74,22 @@ node scripts/estudio-diseno/inventario.mjs V1E-Sistema M-V1E-Sistema MS-Configur
 **Antes de sustituir una pieza**, enumerar consumidores, casos de regresión y qué queda accesible sin cada módulo. Probar primero una pareja y un consumidor diferente. Conservar la versión anterior y el contrato para revertir esa tarea sin perder la selección ni el borrador. Eliminar una variante únicamente después de comprobar todos los consumidores y la convivencia de versiones.
 
 **Entrega recomendada**. Compartir enlaces a las dos vistas y las cuatro marcas, diferencia funcional si existe, comparativa con el antecedente, casos críticos, limitaciones y decisión requerida. Una vez aprobada, actualizar fuentes, manifiesto, ambos recorridos, inventario, spec, ficha y plan afectados. El manual operativo cambia cuando la función está disponible.
+
+## Consolidación V3G
+
+Abrí Recorridos → V3G en [escritorio](../../recorridos/v3g-escritorio.json) y [celular](../../recorridos/v3g-telefono.json). Los capítulos 06, 07, 02 y 12 encuadran las situaciones de las otras familias. Los recorridos originales de V1E y MS conservan su numeración.
+
+| Pasos | Tablero o capítulo | Acción y resultado de Diseño |
+| --- | --- | --- |
+| 01–03 | V1E 06 y MS-Suscribir | Comparar Pago sin confirmar con Suscripto. El alta efectiva informa la confirmación y permite volver a Módulos. El retorno incierto no solicita una nueva alta. |
+| 04–07 | V1E 07 y MS-Suscribir | Comparar Cambiar tarjeta, Cambiando la tarjeta y cobro rechazado. En espera se identifica el contrato y aparece el indicador de progreso. La activación repetida no produce otro cambio. |
+| 08 | V1E 02 | Ver el ejemplo de 38 px en el pie MS y desplegar la ayuda. Separar el tamaño visual del área de toque. |
+| 09 | M-V2C-Configuracion | Agregar dominio abre el asistente de dominio de correo de Organización. Conservar el acceso al cancelar. |
+| 10 | M-V2D-WhatsApp | Elegir abre el selector de países de Plataforma. Probar selección y regreso. |
+| 11–12 | M-V2E-Denegado y M-V2E-NoEncontrada | Volver al inicio lleva al inicio autorizado sin revelar datos del objeto. |
+| 13–14 | M-V2E-Aceptada y M-V2E-Incierta | Consultar estado recupera la tarea de Plataforma. La consulta no ejecuta otra vez la operación. |
+| 15 | V1E 12 | Revisar equivalencia de acciones y estados, retorno, permiso, marca y dispositivo. |
+
+En celular, con ancho real de 320 y 390, sobre cada control de 09 a 14 verificar nueve puntos en un cuadrado de 44 px centrado en el botón. Usar coordenadas interiores próximas a cada borde, además del centro. Comprobar que cada punto pertenece al botón o a uno de sus hijos, que no invade otra acción y que el destino al activar coincide. El tamaño declarado del pseudoelemento por sí solo no demuestra la respuesta. Revisar el mismo destino con teclado a 768 y 1440 y en Genérico, Nexobyte, Tower Travel y Del Sud.
+
+En MS comprobar las 20 opciones de cada selector en el mismo orden y con el mismo valor inicial. En V1E recorrer los doce capítulos, probar los extremos y cerrar el menú móvil con Escape. En la aplicación repetir con proveedor de prueba, cambios de acceso, lector de pantalla, zoom y teclado virtual. Estos ejemplos no efectúan pagos.

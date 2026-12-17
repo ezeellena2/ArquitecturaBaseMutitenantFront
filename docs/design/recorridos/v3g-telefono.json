@@ -1,0 +1,188 @@
+{
+  "id": "v3g-telefono",
+  "titulo": "V3G · Suscribirme y controles táctiles · Celular",
+  "orden": 831,
+  "resumen": "Cuatro capítulos de V1E, cinco situaciones de contratación y seis acciones de V2. Ejemplos simulados.",
+  "pasos": [
+    {
+      "tablero": "M-V1E-Sistema",
+      "tweaks": {
+        "estado": "Consentimiento"
+      },
+      "actor": "Diseño · Revisión visual",
+      "titulo": "V1E · Consentimiento",
+      "texto": "Compará la vuelta del proveedor y el alta confirmada.",
+      "resultado": "El resultado confirmado depende del estado del contrato.",
+      "avanzar": "Contrastá el resultado con el siguiente ejemplo independiente.",
+      "ruta": "Estudio de diseño · V1E"
+    },
+    {
+      "tablero": "M-MS-Suscribir",
+      "tweaks": {
+        "estado": "Pago sin confirmar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Suscribirme · Pago sin confirmar",
+      "texto": "Volvé sin constancia del alta.",
+      "resultado": "Se conserva la prueba y se indica que la confirmación sigue pendiente. No se ofrece otro envío.",
+      "avanzar": "Contrastá el resultado con el siguiente ejemplo independiente.",
+      "ruta": "/org/modulos · Suscribirme"
+    },
+    {
+      "tablero": "M-MS-Suscribir",
+      "tweaks": {
+        "estado": "Suscripto"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Suscribirme · Suscripto",
+      "texto": "Comprobá la confirmación de Formularios y volvé a Módulos.",
+      "resultado": "La organización sigue identificada y no se solicita otra aceptación ni se muestra un número de tarjeta.",
+      "avanzar": "Contrastá el resultado con el siguiente ejemplo independiente.",
+      "ruta": "/org/modulos · Suscribirme"
+    },
+    {
+      "tablero": "M-V1E-Sistema",
+      "tweaks": {
+        "estado": "Seguimiento"
+      },
+      "actor": "Diseño · Revisión visual",
+      "titulo": "V1E · Seguimiento",
+      "texto": "Identificá qué operación está pendiente y quién la inició.",
+      "resultado": "Una espera tiene una salida distinta de un rechazo.",
+      "avanzar": "Contrastá el resultado con el siguiente ejemplo independiente.",
+      "ruta": "Estudio de diseño · V1E"
+    },
+    {
+      "tablero": "M-MS-Suscribir",
+      "tweaks": {
+        "estado": "Cambiar tarjeta"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Suscribirme · Cambiar tarjeta",
+      "texto": "Compará contrato vigente y nuevo medio de pago.",
+      "resultado": "El cambio de medio de pago conserva la suscripción existente.",
+      "avanzar": "Contrastá el resultado con el siguiente ejemplo independiente.",
+      "ruta": "/org/modulos · Suscribirme"
+    },
+    {
+      "tablero": "M-MS-Suscribir",
+      "tweaks": {
+        "estado": "Cambiando la tarjeta"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Suscribirme · Cambiando la tarjeta",
+      "texto": "Probá el control de cambio durante la espera.",
+      "resultado": "Se ve el indicador de progreso. No se vuelve a solicitar el cambio ni se informa un alta.",
+      "avanzar": "Contrastá el resultado con el siguiente ejemplo independiente.",
+      "ruta": "/org/modulos · Suscribirme"
+    },
+    {
+      "tablero": "M-MS-Suscribir",
+      "tweaks": {
+        "estado": "Cambiar tarjeta: cobro rechazado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Suscribirme · Cambiar tarjeta: cobro rechazado",
+      "texto": "Contrastá el rechazo con la espera.",
+      "resultado": "Se diferencia el problema del medio de pago de la continuidad del contrato.",
+      "avanzar": "Contrastá el resultado con el siguiente ejemplo independiente.",
+      "ruta": "/org/modulos · Suscribirme"
+    },
+    {
+      "tablero": "M-V1E-Sistema",
+      "tweaks": {
+        "estado": "Acciones y ayuda"
+      },
+      "actor": "Diseño · Revisión visual",
+      "titulo": "V1E · Acciones y ayuda",
+      "texto": "Contrastá los seis casos que siguen. Probá los bordes, el centro y el espacio entre acciones.",
+      "resultado": "El área de toque móvil conserva el tamaño visible del control y la acción de teclado.",
+      "avanzar": "Contrastá el resultado con el siguiente ejemplo independiente.",
+      "ruta": "Estudio de diseño · V1E"
+    },
+    {
+      "tablero": "M-V2C-Configuracion",
+      "tweaks": {
+        "estado": "Configuración"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Configuración · Agregar dominio",
+      "texto": "Activá «Agregar dominio» desde el borde de la zona táctil y después desde el centro, reiniciando la muestra.",
+      "resultado": "Se abre el alta del dominio de correo. No cambia la página pública.",
+      "avanzar": "Contrastá el resultado con el siguiente ejemplo independiente.",
+      "ruta": "Organización / Configuración"
+    },
+    {
+      "tablero": "M-V2D-WhatsApp",
+      "tweaks": {
+        "estado": "WhatsApp de Plataforma"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "WhatsApp de Plataforma · Elegir",
+      "texto": "Activá «Elegir» desde el borde de la zona táctil y después desde el centro, reiniciando la muestra.",
+      "resultado": "Se abre la selección de países de Plataforma. Volver conserva el contexto.",
+      "avanzar": "Contrastá el resultado con el siguiente ejemplo independiente.",
+      "ruta": "Plataforma / Configuración"
+    },
+    {
+      "tablero": "M-V2E-Denegado",
+      "tweaks": {
+        "estado": "Acceso restringido"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Acceso restringido · Volver al inicio",
+      "texto": "Activá «Volver al inicio» desde el borde de la zona táctil y después desde el centro, reiniciando la muestra.",
+      "resultado": "Se vuelve al inicio autorizado sin mostrar el recurso denegado.",
+      "avanzar": "Contrastá el resultado con el siguiente ejemplo independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "M-V2E-NoEncontrada",
+      "tweaks": {
+        "estado": "Página no encontrada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Página no encontrada · Volver al inicio",
+      "texto": "Activá «Volver al inicio» desde el borde de la zona táctil y después desde el centro, reiniciando la muestra.",
+      "resultado": "Se vuelve al inicio sin identificar al propietario ni revelar si el objeto existe.",
+      "avanzar": "Contrastá el resultado con el siguiente ejemplo independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "M-V2E-Aceptada",
+      "tweaks": {
+        "estado": "Solicitud aceptada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Solicitud aceptada · Consultar estado",
+      "texto": "Activá «Consultar estado» desde el borde de la zona táctil y después desde el centro, reiniciando la muestra.",
+      "resultado": "Se consulta la misma tarea aceptada. Consultar no inicia una ejecución.",
+      "avanzar": "Contrastá el resultado con el siguiente ejemplo independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Incierta",
+      "tweaks": {
+        "estado": "Resultado incierto"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Resultado incierto · Consultar estado",
+      "texto": "Activá «Consultar estado» desde el borde de la zona táctil y después desde el centro, reiniciando la muestra.",
+      "resultado": "Se recupera el estado de la tarea que perdió la respuesta sin volver a ejecutarla.",
+      "avanzar": "Contrastá el resultado con el siguiente ejemplo independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V1E-Sistema",
+      "tweaks": {
+        "estado": "Control de salida"
+      },
+      "actor": "Diseño · Revisión visual",
+      "titulo": "V1E · Control de salida",
+      "texto": "Revisá el permiso, la marca, el tamaño de pantalla, el retorno y los estados de error.",
+      "resultado": "Los estados comparables se mantienen en las cuatro marcas y los dos dispositivos. La prueba con el proveedor queda para la aplicación.",
+      "avanzar": "Contrastá el resultado con el siguiente ejemplo independiente.",
+      "ruta": "Estudio de diseño · V1E"
+    }
+  ]
+}

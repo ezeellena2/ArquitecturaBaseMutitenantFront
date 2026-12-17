@@ -12,6 +12,15 @@ La guía sirve para preparar, comparar y revisar pantallas. Tiene dos fuentes ad
 4. Al proponer otra pantalla, buscar todas las apariciones del patrón. Comparar al menos dos tareas distintas antes de cambiar la pieza compartida, identificar consumidoras y resolver su migración. No ajustar otras pantallas con una sustitución global.
 5. La aprobación de una vista de una organización no aprueba una operación de Plataforma. La marca elegida para una pestaña, el dominio público, la identidad del emisor y la apariencia de documentos son decisiones distintas.
 
+## Consolidación V3G
+
+Los [dos recorridos de 15 pasos](pruebas.md#consolidación-v3g) complementan los 36 de V1E por dispositivo. El índice de capítulos se mantiene. Para adaptar Formularios elegí una tarea del [inventario V4](../inventario-v4.md) y localizá el capítulo consignado en su fila.
+
+- **02 · Acciones y ayuda.** El área que responde puede ser mayor que el fondo visible. En V2C, V2D y V2E los seis botones compactos conservan 36 px de alto y el área de 44 px está centrada en el control. Tener en cuenta el borde al medir. Asegurar al menos 44 px de ancho. Revisar centro, lados y esquinas, además del espacio entre dos acciones. Los 38 px de los pies de decisión de MS conservan su alcance.
+- **06 · Consentimiento.** En MS-Suscribir comparar la confirmación con el retorno todavía pendiente. Una vez confirmado, volver a Módulos. Durante el alta las credenciales de pago pertenecen al checkout alojado.
+- **07 · Seguimiento.** Al cambiar la tarjeta de un contrato vigente, identificar la suscripción, mantener la operación pendiente y proteger la acción de un segundo envío. Mantener separados confirmación, rechazo y resultado incierto. El ejemplo del Estudio usa datos ficticios.
+- **12 · Control de salida.** Comparar los nombres y el resultado de los estados en la pareja. Si cambian por el dispositivo documentar el equivalente. Comprobar la misma autorización y el mismo destino con las cuatro marcas, además de foco, retorno y pantalla estrecha.
+
 ## Elegir la composición
 
 | Capítulo | Qué se resuelve | Piezas de referencia en el front | Ejemplos del Estudio |

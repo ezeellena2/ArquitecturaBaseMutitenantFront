@@ -4475,3 +4475,17 @@ input[type="checkbox"] {
 .hero:has(.av) .who {
   overflow-wrap: anywhere;
 }
+
+/* V3G · El borde de 1 px queda dentro de los 36 px visibles. */
+@container (max-width: 767px) {
+  .app .notice .btn.primary:is([data-go="org"], [data-go="running"], [data-go="resolved"]) {
+    position: relative;
+  }
+  .app .notice .btn.primary:is([data-go="org"], [data-go="running"], [data-go="resolved"])::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+}
