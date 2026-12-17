@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3B · Mis recordatorios</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Mis recordatorios","Cumplido durante la edición","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Filtrar recordatorios","Confirmar cancelación","Cancelado","Ver más fechas","Núcleo sin módulo pago","Recordatorios personales"],"default":"Mis recordatorios","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Mis recordatorios": "reminders",
+      "Cumplido durante la edición": "fulfilled3",
+      "Cargando": "load3",
+      "Sin datos": "empty3",
+      "Sin coincidencias": "none3",
+      "Error recuperable": "error3",
+      "Cobertura parcial": "partial3",
+      "Sin conexión": "offline3",
+      "Hay cambios": "conflict3",
+      "Límite de solicitudes": "rate3",
+      "Mantenimiento": "maintenance3",
+      "Sin permiso": "denied3",
+      "Organización no disponible": "unavailable3",
+      "No disponible": "missing3",
+      "Texto largo": "long3",
+      "Filtrar recordatorios": "remFilters",
+      "Confirmar cancelación": "cancelRem",
+      "Cancelado": "remCancelled",
+      "Ver más fechas": "remPage",
+      "Núcleo sin módulo pago": "remCore",
+      "Recordatorios personales": "ownRem"
+    }
+    return {inicio: casos[this.props.estado] ?? "reminders"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

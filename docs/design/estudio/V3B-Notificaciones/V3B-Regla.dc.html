@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3B · Escalar solicitudes</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Escalar solicitudes","Rol retirado","Regla duplicada","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Módulo inactivo","Crear regla","Borrador guardado","Revisión humana","Revisión 4 activa","Definición existente","Sin destinatarios habilitados","Otro borrador","Demora inválida","Eliminar solo el borrador","Borrador eliminado"],"default":"Escalar solicitudes","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Escalar solicitudes": "rule",
+      "Rol retirado": "role6",
+      "Regla duplicada": "duplicate6",
+      "Cargando": "load6",
+      "Sin datos": "empty6",
+      "Sin coincidencias": "none6",
+      "Error recuperable": "error6",
+      "Cobertura parcial": "partial6",
+      "Sin conexión": "offline6",
+      "Hay cambios": "conflict6",
+      "Límite de solicitudes": "rate6",
+      "Mantenimiento": "maintenance6",
+      "Sin permiso": "denied6",
+      "Organización no disponible": "unavailable6",
+      "No disponible": "missing6",
+      "Texto largo": "long6",
+      "Módulo inactivo": "module6",
+      "Crear regla": "newRule",
+      "Borrador guardado": "savedRule",
+      "Revisión humana": "activate",
+      "Revisión 4 activa": "activated",
+      "Definición existente": "definition",
+      "Sin destinatarios habilitados": "emptyRole",
+      "Otro borrador": "ruleConflict",
+      "Demora inválida": "delay",
+      "Eliminar solo el borrador": "deleteRule",
+      "Borrador eliminado": "draftRemoved"
+    }
+    return {inicio: casos[this.props.estado] ?? "rule"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3B · Editar recordatorio</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Editar recordatorio","Cambio de horario","Fecha pasada","Ya cumplido","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Recurso revocado","Crear desde S-082","Elegir un recurso autorizado","Personal sin recurso","Personal · creado","Reprogramado","Creado","Hora inexistente","Única ocurrencia","Se modificó la fecha"],"default":"Editar recordatorio","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Editar recordatorio": "edit",
+      "Cambio de horario": "dst4",
+      "Fecha pasada": "past4",
+      "Ya cumplido": "done4",
+      "Cargando": "load4",
+      "Sin datos": "empty4",
+      "Sin coincidencias": "none4",
+      "Error recuperable": "error4",
+      "Cobertura parcial": "partial4",
+      "Sin conexión": "offline4",
+      "Hay cambios": "conflict4",
+      "Límite de solicitudes": "rate4",
+      "Mantenimiento": "maintenance4",
+      "Sin permiso": "denied4",
+      "Organización no disponible": "unavailable4",
+      "No disponible": "missing4",
+      "Texto largo": "long4",
+      "Recurso revocado": "revoked4",
+      "Crear desde S-082": "create",
+      "Elegir un recurso autorizado": "chooseOrigin",
+      "Personal sin recurso": "ownNew",
+      "Personal · creado": "ownDone",
+      "Reprogramado": "updated",
+      "Creado": "created",
+      "Hora inexistente": "gap",
+      "Única ocurrencia": "double",
+      "Se modificó la fecha": "remConflict"
+    }
+    return {inicio: casos[this.props.estado] ?? "edit"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

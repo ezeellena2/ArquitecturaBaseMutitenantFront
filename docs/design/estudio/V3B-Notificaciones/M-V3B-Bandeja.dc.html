@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3B · Avisos</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Avisos","Cobertura parcial","Cargando","Sin datos","Sin coincidencias","Error recuperable","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Guardados","Atención","Recurso retirado","Más filtros","Acciones de S-082","Aviso abierto","Guardar S-082","Quitar de Guardados","Más novedades","Martín · puede aprobar","Eva · solo seguimiento","Vista de la campana","Novedades personales","Sin Automatizaciones"],"default":"Avisos","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Avisos": "inbox",
+      "Cobertura parcial": "partial0",
+      "Cargando": "load0",
+      "Sin datos": "empty0",
+      "Sin coincidencias": "none0",
+      "Error recuperable": "error0",
+      "Sin conexión": "offline0",
+      "Hay cambios": "conflict0",
+      "Límite de solicitudes": "rate0",
+      "Mantenimiento": "maintenance0",
+      "Sin permiso": "denied0",
+      "Organización no disponible": "unavailable0",
+      "No disponible": "missing0",
+      "Texto largo": "long0",
+      "Guardados": "saved0",
+      "Atención": "attention0",
+      "Recurso retirado": "gone0",
+      "Más filtros": "filters",
+      "Acciones de S-082": "choices",
+      "Aviso abierto": "detail",
+      "Guardar S-082": "savedOne",
+      "Quitar de Guardados": "unsaved",
+      "Más novedades": "nextPage",
+      "Martín · puede aprobar": "martin",
+      "Eva · solo seguimiento": "eva",
+      "Vista de la campana": "bell",
+      "Novedades personales": "personalInbox",
+      "Sin Automatizaciones": "without"
+    }
+    return {inicio: casos[this.props.estado] ?? "inbox"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

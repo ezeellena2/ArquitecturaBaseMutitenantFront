@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3B · Preferencias de avisos</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Preferencias de avisos","Otra sesión","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Solo historial","Preferencia guardada","Valor de la otra sesión","Preferencias personales","Personal · solo historial","Personal · guardado"],"default":"Preferencias de avisos","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Preferencias de avisos": "prefs",
+      "Otra sesión": "other1",
+      "Cargando": "load1",
+      "Sin datos": "empty1",
+      "Sin coincidencias": "none1",
+      "Error recuperable": "error1",
+      "Cobertura parcial": "partial1",
+      "Sin conexión": "offline1",
+      "Hay cambios": "conflict1",
+      "Límite de solicitudes": "rate1",
+      "Mantenimiento": "maintenance1",
+      "Sin permiso": "denied1",
+      "Organización no disponible": "unavailable1",
+      "No disponible": "missing1",
+      "Texto largo": "long1",
+      "Solo historial": "muted",
+      "Preferencia guardada": "prefsSaved",
+      "Valor de la otra sesión": "prefsNew",
+      "Preferencias personales": "personal",
+      "Personal · solo historial": "personalMuted",
+      "Personal · guardado": "personalSaved"
+    }
+    return {inicio: casos[this.props.estado] ?? "prefs"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

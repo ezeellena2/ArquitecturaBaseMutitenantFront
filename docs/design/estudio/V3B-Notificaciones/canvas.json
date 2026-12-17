@@ -1,0 +1,390 @@
+{
+  "v": 3,
+  "title": "V3B · Notificaciones N1 a N3",
+  "launch": {
+    "view": "canvas",
+    "page": "n1"
+  },
+  "pages": [
+    {
+      "id": "n1",
+      "name": "N1 · Bandeja y acceso"
+    },
+    {
+      "id": "n2",
+      "name": "N2 · Recordatorios y reglas"
+    },
+    {
+      "id": "n3",
+      "name": "N3 · Correo y entregas"
+    }
+  ],
+  "boards": {
+    "V3B-Bandeja.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "01 · Avisos · Escritorio",
+      "is_interactive": true,
+      "page": "n1",
+      "x": 0,
+      "y": 0
+    },
+    "V3B-Preferencias.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "02 · Preferencias de avisos · Escritorio",
+      "is_interactive": true,
+      "page": "n1",
+      "x": 0,
+      "y": 1080
+    },
+    "V3B-Abrir.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "03 · Cambiar de acceso · Escritorio",
+      "is_interactive": true,
+      "page": "n1",
+      "x": 0,
+      "y": 2160
+    },
+    "V3B-Recordatorios.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "04 · Mis recordatorios · Escritorio",
+      "is_interactive": true,
+      "page": "n2",
+      "x": 0,
+      "y": 0
+    },
+    "V3B-Recordatorio.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "05 · Editar recordatorio · Escritorio",
+      "is_interactive": true,
+      "page": "n2",
+      "x": 0,
+      "y": 1080
+    },
+    "V3B-Reglas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "06 · Reglas · Escritorio",
+      "is_interactive": true,
+      "page": "n2",
+      "x": 0,
+      "y": 2160
+    },
+    "V3B-Regla.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "07 · Escalar solicitudes · Escritorio",
+      "is_interactive": true,
+      "page": "n2",
+      "x": 0,
+      "y": 3240
+    },
+    "V3B-Simulacion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "08 · Probar sin enviar · Escritorio",
+      "is_interactive": true,
+      "page": "n2",
+      "x": 0,
+      "y": 4320
+    },
+    "V3B-Agenda.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "09 · Agenda · Escritorio",
+      "is_interactive": true,
+      "page": "n2",
+      "x": 0,
+      "y": 5400
+    },
+    "V3B-Resumen.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "10 · Entrega por correo · Escritorio",
+      "is_interactive": true,
+      "page": "n3",
+      "x": 0,
+      "y": 0
+    },
+    "V3B-Entregas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "11 · Entregas · Escritorio",
+      "is_interactive": true,
+      "page": "n3",
+      "x": 0,
+      "y": 1080
+    },
+    "V3B-Diagnostico.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "12 · ¿Por qué no me llegó? · Escritorio",
+      "is_interactive": true,
+      "page": "n3",
+      "x": 0,
+      "y": 2160
+    },
+    "V3B-Revision.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "13 · Revisar entrega E-418 · Escritorio",
+      "is_interactive": true,
+      "page": "n3",
+      "x": 0,
+      "y": 3240
+    },
+    "V3B-Remitentes.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "14 · Remitentes de servicio · Escritorio",
+      "is_interactive": true,
+      "page": "n3",
+      "x": 0,
+      "y": 4320
+    },
+    "M-V3B-Bandeja.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "01 · Avisos · Celular",
+      "is_interactive": true,
+      "page": "n1",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V3B-Preferencias.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "02 · Preferencias de avisos · Celular",
+      "is_interactive": true,
+      "page": "n1",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V3B-Abrir.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "03 · Cambiar de acceso · Celular",
+      "is_interactive": true,
+      "page": "n1",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V3B-Recordatorios.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "04 · Mis recordatorios · Celular",
+      "is_interactive": true,
+      "page": "n2",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V3B-Recordatorio.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "05 · Editar recordatorio · Celular",
+      "is_interactive": true,
+      "page": "n2",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V3B-Reglas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "06 · Reglas · Celular",
+      "is_interactive": true,
+      "page": "n2",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V3B-Regla.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "07 · Escalar solicitudes · Celular",
+      "is_interactive": true,
+      "page": "n2",
+      "x": 1500,
+      "y": 3240
+    },
+    "M-V3B-Simulacion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "08 · Probar sin enviar · Celular",
+      "is_interactive": true,
+      "page": "n2",
+      "x": 1500,
+      "y": 4320
+    },
+    "M-V3B-Agenda.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "09 · Agenda · Celular",
+      "is_interactive": true,
+      "page": "n2",
+      "x": 1500,
+      "y": 5400
+    },
+    "M-V3B-Resumen.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "10 · Entrega por correo · Celular",
+      "is_interactive": true,
+      "page": "n3",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V3B-Entregas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "11 · Entregas · Celular",
+      "is_interactive": true,
+      "page": "n3",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V3B-Diagnostico.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "12 · ¿Por qué no me llegó? · Celular",
+      "is_interactive": true,
+      "page": "n3",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V3B-Revision.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "13 · Revisar entrega E-418 · Celular",
+      "is_interactive": true,
+      "page": "n3",
+      "x": 1500,
+      "y": 3240
+    },
+    "M-V3B-Remitentes.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "14 · Remitentes de servicio · Celular",
+      "is_interactive": true,
+      "page": "n3",
+      "x": 1500,
+      "y": 4320
+    }
+  },
+  "notes": {
+    "V3B-Bandeja": {
+      "page": "n1",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Avisos · Fuente NT-Bandeja / M-NT-Bandeja. El historial permite volver a S-082 sin alterar su decisión. Atención agrupa por origen y los guardados se conservan al cambiar el filtro. · Lucía Fernández · Grupo Delta · V1E, V2G y NT. Guía en V3B-Notificaciones."
+    },
+    "V3B-Preferencias": {
+      "page": "n1",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Preferencias de avisos · Fuente NT-Preferencias / M-NT-Preferencias. Al pasar a Personal desaparece el ejemplo de Delta y se conserva la selección propia de cada acceso. · Lucía Fernández · Grupo Delta · V1E, V2G y NT. Guía en V3B-Notificaciones."
+    },
+    "V3B-Abrir": {
+      "page": "n1",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Cambiar de acceso · Fuente NT-Abrir / M-NT-Abrir. La cancelación conserva Bosque. Las referencias ajenas, inexistentes o vencidas tienen la misma salida sin asunto. · Lucía Fernández · Bosque · V1E, V2G y NT. Guía en V3B-Notificaciones."
+    },
+    "V3B-Recordatorios": {
+      "page": "n2",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Mis recordatorios · Fuente NT-Recordatorios / M-NT-Recordatorios. Los próximos admiten cambios. Al cumplirse S-082 se actualizan estado y acciones en ambas listas. · Lucía Fernández · Grupo Delta · V1E, V2G y NT. Guía en V3B-Notificaciones."
+    },
+    "V3B-Recordatorio": {
+      "page": "n2",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Editar recordatorio · Fuente NT-Recordatorio / M-NT-Recordatorio. El horario corregido aparece antes de guardar. Si se retira el recurso, el editor se cierra sin conservar su referencia. · Lucía Fernández · Grupo Delta · V1E, V2G y NT. Guía en V3B-Notificaciones."
+    },
+    "V3B-Reglas": {
+      "page": "n2",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Reglas · Fuente NT-Reglas / M-NT-Reglas. Las inmediatas se consultan en Formularios. Pausar cancela los pendientes recuperables. Reanudar solo admite solicitudes nuevas. · Noelia Ruiz · Grupo Delta · V1E, V2G y NT. Guía en V3B-Notificaciones."
+    },
+    "V3B-Regla": {
+      "page": "n2",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Escalar solicitudes · Fuente NT-Regla / M-NT-Regla. El resumen refleja la demora elegida. La falta de rol impide activar y el duplicado permite consultar la definición. · Noelia Ruiz · Grupo Delta · V1E, V2G y NT. Guía en V3B-Notificaciones."
+    },
+    "V3B-Simulacion": {
+      "page": "n2",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Probar sin enviar · Fuente NT-Simulacion / M-NT-Simulacion. Solo queda la cronología autorizada. Al revocar la solicitud desaparecen el caso y sus decisiones. · Noelia Ruiz · Grupo Delta · V1E, V2G y NT. Guía en V3B-Notificaciones."
+    },
+    "V3B-Agenda": {
+      "page": "n2",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Agenda · Fuente NT-Agenda / M-NT-Agenda. La agenda distingue atrasos, correcciones y revisiones. Sin casos elegibles se retiran los vencimientos de ejemplo. · Noelia Ruiz · Grupo Delta · V1E, V2G y NT. Guía en V3B-Notificaciones."
+    },
+    "V3B-Resumen": {
+      "page": "n3",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Entrega por correo · Fuente NT-Resumen / M-NT-Resumen. La modalidad desactivada oculta la próxima salida. Un correo pendiente requiere verificación. · Lucía Fernández · Grupo Delta · V1E, V2G y NT. Guía en V3B-Notificaciones."
+    },
+    "V3B-Entregas": {
+      "page": "n3",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Entregas · Fuente NT-Entregas / M-NT-Entregas. Al perder acceso desaparece E-418 de ambas listas y se ajusta el total antes de exportar. · Noelia Ruiz · Grupo Delta · V1E, V2G y NT. Guía en V3B-Notificaciones."
+    },
+    "V3B-Diagnostico": {
+      "page": "n3",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · ¿Por qué no me llegó? · Fuente NT-Diagnostico / M-NT-Diagnostico. Se informa una causa propia por vez. Las preferencias no exponen roles ni decisiones privadas. · Lucía Fernández · Grupo Delta · V1E, V2G y NT. Guía en V3B-Notificaciones."
+    },
+    "V3B-Revision": {
+      "page": "n3",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Revisar entrega E-418 · Fuente NT-Revision / M-NT-Revision. Un recibo tardío conserva la evidencia, cancela el reintento y deja una sola entrega. · Noelia Ruiz · Grupo Delta · V1E, V2G y NT. Guía en V3B-Notificaciones."
+    },
+    "V3B-Remitentes": {
+      "page": "n3",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Remitentes de servicio · Fuente Plat-NT-Remitentes / M-Plat-NT-Remitentes. La capacidad de acceso está reservada. Sin credencial o cupo no se habilita el remitente operativo. · Alicia Pérez · Plataforma · V1E, V2G y NT. Guía en V3B-Notificaciones."
+    }
+  }
+}

@@ -798,3 +798,5 @@ Se publica desde Claude Code, con la herramienta Artifact y la `url` de arriba:
 4. **Enlaces entre tableros e índices:** `<a href="X.dc.html">` mueve Play a ese tablero aunque esté en otra página. Toda pantalla nueva nace con sus enlaces **y en su índice**: se suma a su pantalla en `../guia/recorrido.py` (el mismo orden de la guía) y se corre `generadores/indices_1004.py`, que rehace el índice general y el de cada área en la página «Índice y mapas».
 5. **Las propuestas nuevas** van en su propia página («Propuesta · …»). Cuando se aprueban, pasan a la página de su área. Las versiones reemplazadas van al Archivo.
 6. **Después de publicar,** traé la versión nueva a esta carpeta y commiteala.
+
+**V3B · Aprobada el 17/12/2026.** [Notificaciones N1 a N3](../estudio/V3B-Notificaciones/README.md) tiene 14 parejas y 306 situaciones en las cuatro marcas. Abrí V3B-Bandeja o M-V3B-Bandeja. Los dos recorridos tienen 320 pasos cada uno. Revisá el paso 118 para el efecto de la pausa en 06. El panel NT conserva los antecedentes de las 61 pantallas.

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3B · Cambiar de acceso</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Cambiar de acceso","Enlace vencido","Ingreso requerido","Cargando","Sin permiso","No disponible","Error recuperable","Enlace ajeno","Enlace inexistente","Volver a Bosque","Referencia autorizada"],"default":"Cambiar de acceso","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Cambiar de acceso": "switch",
+      "Enlace vencido": "expired2",
+      "Ingreso requerido": "login2",
+      "Cargando": "load2",
+      "Sin permiso": "denied2",
+      "No disponible": "missing2",
+      "Error recuperable": "error2",
+      "Enlace ajeno": "alien2",
+      "Enlace inexistente": "invalid2",
+      "Volver a Bosque": "cancelled",
+      "Referencia autorizada": "resolved"
+    }
+    return {inicio: casos[this.props.estado] ?? "switch"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

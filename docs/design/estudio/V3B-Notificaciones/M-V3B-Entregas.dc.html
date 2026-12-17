@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3B · Entregas</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Entregas","Permiso de origen retirado","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Módulo inactivo","Filtrar entregas","Revisar exportación","Archivo en preparación","Archivo autorizado","Exportación vencida","Sin permiso de exportar","Aceptación sin lectura","Permiso perdido al descargar"],"default":"Entregas","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Entregas": "deliveries",
+      "Permiso de origen retirado": "revoked10",
+      "Cargando": "load10",
+      "Sin datos": "empty10",
+      "Sin coincidencias": "none10",
+      "Error recuperable": "error10",
+      "Cobertura parcial": "partial10",
+      "Sin conexión": "offline10",
+      "Hay cambios": "conflict10",
+      "Límite de solicitudes": "rate10",
+      "Mantenimiento": "maintenance10",
+      "Sin permiso": "denied10",
+      "Organización no disponible": "unavailable10",
+      "No disponible": "missing10",
+      "Texto largo": "long10",
+      "Módulo inactivo": "module10",
+      "Filtrar entregas": "deliveryFilters",
+      "Revisar exportación": "export",
+      "Archivo en preparación": "queued",
+      "Archivo autorizado": "ready",
+      "Exportación vencida": "expired",
+      "Sin permiso de exportar": "readOnly",
+      "Aceptación sin lectura": "acceptedDetail",
+      "Permiso perdido al descargar": "removedExport"
+    }
+    return {inicio: casos[this.props.estado] ?? "deliveries"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

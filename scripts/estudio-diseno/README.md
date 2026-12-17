@@ -89,3 +89,5 @@ Adaptá ambos archivos, las notas y el manifiesto antes de presentarlos. Las rut
 - `node --test scripts/estudio-diseno/*.test.mjs` verifica catálogo, estados, marcas y creación sin pisar diseños.
 - `node scripts/estudio-diseno/prueba.mjs` usa Chromium con un puerto efímero y un perfil descartable para el recorrido del editor.
 - `node scripts/estudio-diseno/inventario.mjs NT-Bandeja M-NT-Bandeja` comprueba el montaje de las fuentes pedidas. Sin argumentos recorre la biblioteca. Es un control de contenido, separado de la revisión visual.
+
+**V3B · Aprobada el 17/12/2026.** [Notificaciones N1 a N3](../../docs/design/estudio/V3B-Notificaciones/README.md) tiene 14 parejas y 306 situaciones en las cuatro marcas. Abrí V3B-Bandeja o M-V3B-Bandeja. Los dos recorridos tienen 320 pasos cada uno. Revisá el paso 118 para el efecto de la pausa en 06. El panel NT conserva los antecedentes de las 61 pantallas.

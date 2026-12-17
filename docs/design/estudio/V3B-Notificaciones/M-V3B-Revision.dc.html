@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3B · Revisar entrega E-418</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Revisar entrega E-418","Recibo tardío","Fallo confirmado","Entrega aceptada","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Módulo inactivo","Conciliación solicitada","Confirmar reintento recuperable","Operación única","Recibo durante la confirmación","Rechazo definitivo","Sin motivo","Revisión de solo lectura"],"default":"Revisar entrega E-418","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Revisar entrega E-418": "review",
+      "Recibo tardío": "late12",
+      "Fallo confirmado": "failed12",
+      "Entrega aceptada": "accepted12",
+      "Cargando": "load12",
+      "Sin datos": "empty12",
+      "Sin coincidencias": "none12",
+      "Error recuperable": "error12",
+      "Cobertura parcial": "partial12",
+      "Sin conexión": "offline12",
+      "Hay cambios": "conflict12",
+      "Límite de solicitudes": "rate12",
+      "Mantenimiento": "maintenance12",
+      "Sin permiso": "denied12",
+      "Organización no disponible": "unavailable12",
+      "No disponible": "missing12",
+      "Texto largo": "long12",
+      "Módulo inactivo": "module12",
+      "Conciliación solicitada": "checking",
+      "Confirmar reintento recuperable": "retry",
+      "Operación única": "retrying",
+      "Recibo durante la confirmación": "lateReceipt",
+      "Rechazo definitivo": "permanent",
+      "Sin motivo": "badReason",
+      "Revisión de solo lectura": "noManage"
+    }
+    return {inicio: casos[this.props.estado] ?? "review"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>
