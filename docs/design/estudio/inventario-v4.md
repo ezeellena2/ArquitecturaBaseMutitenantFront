@@ -2,7 +2,7 @@
 
 [Catálogo completo](modernizacion.md) · [V1E](V1E-Sistema/guia.md) · [V3G](V1E-Sistema/pruebas.md#consolidación-v3g) · [Cruces V0–V3](revision-transversal.md)
 
-**Corte del 17/12/2026.** 272 fuentes registradas una sola vez, agrupadas por objetivo y acceso en 97 tareas de Diseño. Son 157 fuentes de escritorio y 115 de teléfono. La unidad de revisión puede ser una página, un panel, una confirmación o una parte de una conversación. La cantidad de tareas no fija el número de futuros lienzos. V4A se aprobó el 17/12/2026. Se mantienen los recuentos originales para trazabilidad. V4B–E siguen sin aprobación.
+**Corte del 17/12/2026.** 272 fuentes registradas una sola vez, agrupadas por objetivo y acceso en 97 tareas de Diseño. Son 157 fuentes de escritorio y 115 de teléfono. La unidad de revisión puede ser una página, un panel, una confirmación o una parte de una conversación. La cantidad de tareas no fija el número de futuros lienzos. V4A se aprobó el 17/12/2026. Se mantienen los recuentos originales para trazabilidad. V4B se aprobó el mismo día. V4C–E siguen sin aprobación.
 
 | Tanda | Tareas | Escritorio | Teléfono | Ambas vistas | Adaptar a celular | Solo canal |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -60,6 +60,8 @@ En el back consultar `docs/features/formularios.md` y sus fichas de catálogo, d
 | A23 · Configurar Formularios de Organización | Organización · Configuración de Organización | forms.read y forms.manage para cambiar | [FRM-Config-Org](../lienzo/FRM-Config-Org.dc.html) | [M-FRM-Config-Org](../lienzo/M-FRM-Config-Org.dc.html) | 05 · Pareja | Mostrar origen de límites, valor efectivo y errores. Comparar con máximos de Plataforma sin exponer su administración. |
 
 ## V4B
+
+**V4B · Aprobada el 17/12/2026.** [Edición, reglas y publicación](V4B-Editor/README.md) reúne 21 parejas y dos recorridos de 218 pasos. Abrí V4B-Editor o M-V4B-Editor. B03, B09, B19 y B21 integran las adaptaciones móviles. B12 distingue el pedido externo del borrador interno.
 
 **Edición, reglas y publicación.** Separar el diseño en borrador de la versión operativa. Revisar publicación y baja con acciones pendientes. Cruzar la decisión 317 con V4C, reglas con V3B y propuestas con V3D. El PDF de comprobante se revisa en D12.
 

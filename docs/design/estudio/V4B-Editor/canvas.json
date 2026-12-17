@@ -1,0 +1,788 @@
+{
+  "v": 3,
+  "title": "V4B · Formularios · Aprobada",
+  "launch": {
+    "view": "canvas",
+    "page": "a1"
+  },
+  "pages": [
+    {
+      "id": "a1",
+      "name": "Diseño del formulario"
+    },
+    {
+      "id": "a2",
+      "name": "Asistente y lectura"
+    },
+    {
+      "id": "a3",
+      "name": "Reglas y destinos"
+    },
+    {
+      "id": "a4",
+      "name": "Publicación y ciclo de vida"
+    }
+  ],
+  "boards": {
+    "V4B-Editor.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B01 · Visita a cliente · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "M-V4B-Editor.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B01 · Visita a cliente · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 0
+    },
+    "V4B-Oficial.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B02 · Vista oficial · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 0
+    },
+    "M-V4B-Oficial.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B02 · Vista oficial · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 0
+    },
+    "V4B-Copiar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B03 · Copiar formulario · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 0
+    },
+    "M-V4B-Copiar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B03 · Copiar formulario · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 0
+    },
+    "V4B-Condiciones.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B04 · Mostrar si · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 0,
+      "y": 1220
+    },
+    "M-V4B-Condiciones.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B04 · Mostrar si · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 1220
+    },
+    "V4B-Calculo.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B05 · Cálculo del total · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 1220
+    },
+    "M-V4B-Calculo.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B05 · Cálculo del total · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 1220
+    },
+    "V4B-Bloque.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B06 · Bloque de productos · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 1220
+    },
+    "M-V4B-Bloque.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B06 · Bloque de productos · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 1220
+    },
+    "V4B-Listas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B07 · Listas dependientes · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 0,
+      "y": 2440
+    },
+    "M-V4B-Listas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B07 · Listas dependientes · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 2440
+    },
+    "V4B-Ubicacion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B08 · Ubicación de la visita · Escritorio",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 2440
+    },
+    "M-V4B-Ubicacion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B08 · Ubicación de la visita · Celular",
+      "page": "a1",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 2440
+    },
+    "V4B-Oferta.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B09 · Oferta y sugerencias · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 2440
+    },
+    "M-V4B-Oferta.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B09 · Oferta y sugerencias · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 2440
+    },
+    "V4B-Lectura.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B10 · Lectura de documentos · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 0,
+      "y": 3660
+    },
+    "M-V4B-Lectura.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B10 · Lectura de documentos · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 3660
+    },
+    "V4B-Propuesta.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B11 · Armar con IA · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 3660
+    },
+    "M-V4B-Propuesta.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B11 · Armar con IA · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 3660
+    },
+    "V4B-WhatsApp.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B12 · Solicitud desde WhatsApp · Escritorio",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 3660
+    },
+    "M-V4B-WhatsApp.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B12 · Solicitud desde WhatsApp · Celular",
+      "page": "a2",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 3660
+    },
+    "V4B-Reglas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B13 · Reglas de Visita a cliente · Escritorio",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 0,
+      "y": 4880
+    },
+    "M-V4B-Reglas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B13 · Reglas de Visita a cliente · Celular",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 4880
+    },
+    "V4B-Item.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B14 · Condiciones del bloque · Escritorio",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 4880
+    },
+    "M-V4B-Item.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B14 · Condiciones del bloque · Celular",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 4880
+    },
+    "V4B-Plantilla.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B15 · Reglas de la plantilla · Escritorio",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 4880
+    },
+    "M-V4B-Plantilla.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B15 · Reglas de la plantilla · Celular",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 4880
+    },
+    "V4B-Texto.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B16 · Reglas desde texto · Escritorio",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 0,
+      "y": 6100
+    },
+    "M-V4B-Texto.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B16 · Reglas desde texto · Celular",
+      "page": "a3",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 6100
+    },
+    "V4B-Publicar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B17 · Publicar versión 5 · Escritorio",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 6100
+    },
+    "M-V4B-Publicar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B17 · Publicar versión 5 · Celular",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 6100
+    },
+    "V4B-Modalidad.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B18 · Modalidad de la versión · Escritorio",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 6100
+    },
+    "M-V4B-Modalidad.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B18 · Modalidad de la versión · Celular",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 6100
+    },
+    "V4B-Baja.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B19 · Dar de baja · Escritorio",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 0,
+      "y": 7320
+    },
+    "M-V4B-Baja.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B19 · Dar de baja · Celular",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 1540,
+      "y": 7320
+    },
+    "V4B-Historico.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B20 · Relevamiento de obra · Escritorio",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 2140,
+      "y": 7320
+    },
+    "M-V4B-Historico.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B20 · Relevamiento de obra · Celular",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 3680,
+      "y": 7320
+    },
+    "V4B-Reactivar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "B21 · Reactivar o eliminar · Escritorio",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 4280,
+      "y": 7320
+    },
+    "M-V4B-Reactivar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "B21 · Reactivar o eliminar · Celular",
+      "page": "a4",
+      "is_interactive": true,
+      "x": 5820,
+      "y": 7320
+    }
+  },
+  "notes": {
+    "V4B-Editor": {
+      "page": "a1",
+      "x": 0,
+      "y": 920,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · B01 · Diseñar el borrador y sus preguntas · Organización · Editor del formulario · forms.manage · V1E 05 · Consolidar · El borrador 5 convive con la versión 4. Abrí una pregunta y revisá el regreso a la lista. El prefijo está reservado. Publicar exige un permiso distinto. · src/modules/forms/pages/FormEditorPage.tsx · FRM-Editor, FRM-Editor-16, FRM-Editor-18, FRM-Editor-20, FRM-Editor-21 / M-FRM-Editor, M-FRM-Editor-16, M-FRM-Editor-18, M-FRM-Editor-20, M-FRM-Editor-21"
+    },
+    "V4B-Oficial": {
+      "page": "a1",
+      "x": 2140,
+      "y": 920,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · B02 · Consultar la vista oficial · Organización · Ficha del formulario · forms.read · V1E 04 · Pareja · La vista de WhatsApp pertenece a la versión publicada. Probá el error, reintentá y volvé sin perder la edición local. No se publica ni se envía nada. · src/modules/forms/components/OfficialPreviewDialog.tsx · FRM-Vista-Oficial / M-FRM-Vista-Oficial"
+    },
+    "V4B-Copiar": {
+      "page": "a1",
+      "x": 4280,
+      "y": 920,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · B03 · Copiar formulario · Organización · Editor del formulario · forms.manage · V1E 06 · Adaptar · Desde la fila o ficha, revisá la propuesta de nombre y prefijo libre. Se copia el diseño a un borrador de la misma organización, sin publicar ni trasladar respuestas. · src/modules/forms/components/CopyFormDialog.tsx · FRM-Copiar / Nueva adaptación móvil"
+    },
+    "V4B-Condiciones": {
+      "page": "a1",
+      "x": 0,
+      "y": 2140,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · B04 · Condicionar la visibilidad · Organización · Editor del formulario · forms.manage · V1E 05 · Pareja · Cada condición toma una pregunta anterior. Todas deben cumplirse. Si se oculta la pregunta, se descarta su dato y deja de ser obligatoria. · src/modules/forms/pages/FormEditorPage.tsx · FRM-Editor-Condiciones / M-FRM-Editor-Condiciones"
+    },
+    "V4B-Calculo": {
+      "page": "a1",
+      "x": 2140,
+      "y": 2140,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · B05 · Configurar cálculos · Organización · Editor del formulario · forms.manage · V1E 05 · Pareja · Probá los decimales y los empates al par. La carga continúa con el cálculo sin respuesta si falta un valor, hay desborde o se divide por cero. · src/modules/forms/pages/FormEditorPage.tsx · FRM-Editor-Calculo / M-FRM-Editor-Calculo"
+    },
+    "V4B-Bloque": {
+      "page": "a1",
+      "x": 4280,
+      "y": 2140,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · B06 · Editar bloques de líneas · Organización · Editor del formulario · forms.manage · V1E 05 · Pareja · Un único bloque sin anidar. Recorré los ítems en orden y probá el máximo. Foto, Documento y selección múltiple se mantienen fuera del bloque. · src/modules/forms/pages/FormEditorPage.tsx · FRM-Editor-Lineas / M-FRM-Editor-Lineas"
+    },
+    "V4B-Listas": {
+      "page": "a1",
+      "x": 0,
+      "y": 3360,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · B07 · Vincular listas dependientes · Organización · Editor del formulario · forms.manage · V1E 05 · Pareja · Cambiá Zona y verificá que solo se limpie Proveedor. El motivo queda intacto. Si falta el dato requerido, la muestra no expone el catálogo completo. · src/modules/forms/pages/FormEditorPage.tsx · FRM-Editor-Listas / M-FRM-Editor-Listas"
+    },
+    "V4B-Ubicacion": {
+      "page": "a1",
+      "x": 2140,
+      "y": 3360,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · B08 · Pedir ubicación · Organización · Editor del formulario · forms.manage · V1E 05 · Pareja · La app pide permiso al tocar. En WhatsApp se solicita antes del Flow. La precisión acompaña al punto y no demuestra presencia. Esta maqueta no consulta la ubicación real. · src/modules/forms/pages/FormEditorPage.tsx · FRM-Editor-Ubicacion / M-FRM-Editor-Ubicacion"
+    },
+    "V4B-Oferta": {
+      "page": "a2",
+      "x": 4280,
+      "y": 3360,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · B09 · Definir oferta del Asistente · Organización · Editor del formulario · forms.manage para la oferta y formsuggestions.manage para las sugerencias posteriores · V1E 10 · Adaptar · El texto de oferta se edita con el diseño. Las sugerencias posteriores tienen permiso, guardado e historial propios. Una recomendación no ejecuta otra carga. · src/modules/forms/pages/FormSuggestionsPage.tsx · FRM-Editor-Asistente, FRM-Editor-Sugerencias / Nueva adaptación móvil"
+    },
+    "V4B-Lectura": {
+      "page": "a2",
+      "x": 0,
+      "y": 4580,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · B10 · Configurar lectura de documentos · Organización · Editor y muestras · forms.manage y Asistente. Ejemplos sobre respuestas requieren además formrecords.read · V1E 08 · Pareja · Separá archivo de muestra, extracción y aplicación. Un campo dudoso exige revisión. El acceso al diseño no habilita ejemplos de respuestas. · src/modules/forms/documents/components/DocumentReadingSection.tsx · FRM-Editor-Lectura / M-FRM-Editor-Lectura"
+    },
+    "V4B-Propuesta": {
+      "page": "a2",
+      "x": 2140,
+      "y": 4580,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · B11 · Armar un borrador con IA · Organización · Asistente y editor · forms.manage y Asistente. El canal no da permiso de diseño · V1E 10 · Consolidar · Partí de un pedido en Inicio, inspeccioná preguntas y catálogos y confirmá la propuesta vigente. El resultado queda como borrador. · src/modules/forms/assistant/ProposalPreviewDialog.tsx · FRM-Armar-Con-IA, Asistente-Org-25 / M-FRM-Armar-Con-IA, M-Asistente-Org-25"
+    },
+    "V4B-WhatsApp": {
+      "page": "a2",
+      "x": 4280,
+      "y": 4580,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · B12 · Solicitar diseño desde WhatsApp · WhatsApp externo · Solicitud de diseño · forms.manage y Asistente. El canal no da permiso de diseño · V1E 10 · Solo canal · En celular seguí el diálogo externo. En escritorio revisá el mismo pedido en el contexto autorizado del editor o del Asistente. La identidad del canal no otorga permisos. · src/modules/forms/assistant/ProposalCard.tsx ·  / M-WA-Armar-Con-IA"
+    },
+    "V4B-Reglas": {
+      "page": "a3",
+      "x": 0,
+      "y": 5800,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · B13 · Administrar reglas · Organización · Reglas y comprobante · formrules.manage · V1E 05 · Pareja · Guardar reglas afecta las nuevas respuestas sin republicar. Compará aprobación, aviso interno, WhatsApp y correo. Cada respuesta conserva la revisión que le correspondía. · src/modules/forms/pages/FormRulesPage.tsx · FRM-Editor-Reglas / M-FRM-Reglas"
+    },
+    "V4B-Item": {
+      "page": "a3",
+      "x": 2140,
+      "y": 5800,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · B14 · Usar un bloque en reglas · Organización · Reglas y comprobante · formrules.manage · V1E 05 · Pareja · Los criterios deben coincidir en el mismo ítem. Separá el alcance de la condición del contenido que se permite incluir en el aviso. · src/modules/forms/pages/FormRulesPage.tsx · FRM-Editor-Reglas-Bloque / M-FRM-Reglas-Bloque"
+    },
+    "V4B-Plantilla": {
+      "page": "a3",
+      "x": 4280,
+      "y": 5800,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · B15 · Adaptar reglas de una plantilla · Organización · Reglas y comprobante · formrules.manage · V1E 06 · Pareja · Los ejemplos de Plataforma quedan como sugerencias hasta que una persona revisa roles, canal y autorización local. Verificá también la plantilla fuera de ventana. · src/modules/forms/pages/FormRulesPage.tsx · FRM-Editor-Reglas-Plantilla / M-FRM-Reglas-Plantilla"
+    },
+    "V4B-Texto": {
+      "page": "a3",
+      "x": 0,
+      "y": 7020,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · B16 · Proponer reglas desde texto · Organización · Reglas y Asistente · formrules.manage y Asistente · V1E 10 · Pareja · Una propuesta conserva versión y destino. Incorporarla al editor no la activa. Un cambio de audiencia o revisión exige volver a revisar antes de guardar. · src/modules/forms/pages/FormRulesPage.tsx · FRM-Editor-Reglas-23 / M-FRM-Reglas-23"
+    },
+    "V4B-Publicar": {
+      "page": "a4",
+      "x": 2140,
+      "y": 7020,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · B17 · Publicar y seguir el resultado · Organización · Versión publicada · forms.publish · V1E 07 · Consolidar · Contrastá versión activa y propuesta. La activación requiere todas las cuentas. Ante una respuesta incierta se consulta el intento original sin repetir la publicación. · src/modules/forms/components/PublishDialog.tsx · FRM-Publicar, FRM-Publicar-16, FRM-Publicar-18, FRM-Publicar-19, FRM-Publicar-20, FRM-Publicando / M-FRM-Publicar-20"
+    },
+    "V4B-Modalidad": {
+      "page": "a4",
+      "x": 4280,
+      "y": 7020,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · B18 · Elegir modalidad por versión · Organización · Versión publicada · forms.publish · V1E 06 · Pareja · La decisión 317 fija la modalidad por versión. Solo conversación evita restricciones exclusivas del Flow. Ambos requiere validar ambos perfiles y conservar una captura por intento. · src/modules/forms/pages/FormEditorPage.tsx · T22R-Modalidad / M-T22R-Modalidad"
+    },
+    "V4B-Baja": {
+      "page": "a4",
+      "x": 0,
+      "y": 8240,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · B19 · Dar de baja un formulario · Organización · Ciclo de vida · forms.publish para baja o reactivación. forms.manage para eliminar · V1E 06 · Adaptar · Antes de aceptar, revisá respuestas, aprobaciones, sugerencias y envíos pendientes. Se interrumpen nuevas cargas, los envíos abiertos se pueden responder hasta vencer. · src/modules/forms/components/DeactivationDetailsDialog.tsx · FRM-Dar-De-Baja, FRM-Dar-De-Baja-18, FRM-Dar-De-Baja-21, FRM-Dar-De-Baja-23 / Nueva adaptación móvil"
+    },
+    "V4B-Historico": {
+      "page": "a4",
+      "x": 2140,
+      "y": 8240,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · B20 · Consultar diseño dado de baja · Organización · Ficha del formulario · forms.read · V1E 04 · Consolidar · Se mantiene la última versión y la numeración. La ficha de consulta separa el diseño histórico de la reactivación y respeta el acceso a archivos y respuestas. · src/modules/forms/pages/FormPage.tsx · FRM-Editor-Baja, FRM-Editor-Baja-21, FRM-Editor-Baja-23 / M-FRM-Editor-Baja"
+    },
+    "V4B-Reactivar": {
+      "page": "a4",
+      "x": 4280,
+      "y": 8240,
+      "w": 1930,
+      "h": 265,
+      "text": "Aprobada el 17/12/2026 · B21 · Reactivar o eliminar · Organización · Ciclo de vida · forms.publish para baja o reactivación. forms.manage para eliminar · V1E 06 · Adaptar · Reactivar publica una versión nueva. La baja se levanta al activar. La eliminación lógica se ejemplifica con otro formulario sin respuestas ni envíos abiertos. El prefijo queda reservado. · src/modules/forms/components/LifecycleDialogs.tsx · FRM-Reactivar-Eliminar / Nueva adaptación móvil"
+    }
+  },
+  "controles": {
+    "V4B-Editor": {
+      "spec": "Formularios · B01",
+      "ruta": "Organización · Editor del formulario",
+      "control": "Comparar diseño con publicación vigente. Conservar filtros, archivos, canal y correo. Probar reordenamiento, versión desactualizada y salida sin guardar.",
+      "limite": "forms.manage",
+      "revisiones": {
+        "V4B-Editor": "f888d264be9d8768c969d094f0d27b30b10255af62f0fa9e311e9e2e8e40d44b",
+        "M-V4B-Editor": "8656c0fd942205f0e6b000d17c2f70e0e30b01fcc2af39192b40966e2711b3ad"
+      }
+    },
+    "V4B-Oficial": {
+      "spec": "Formularios · B02",
+      "ruta": "Organización · Ficha del formulario",
+      "control": "Previsualizar sin publicar. Mostrar progreso, fallo y retorno al editor con el mismo borrador.",
+      "limite": "forms.read",
+      "revisiones": {
+        "V4B-Oficial": "a743e951d418a00d21ea2dc7f89c46ffd9ea8247681c8665abc4740a80861ef4",
+        "M-V4B-Oficial": "adc0e165a875426a00b1c87365db826a9926641563dc63b39112d21444afcab2"
+      }
+    },
+    "V4B-Copiar": {
+      "spec": "Formularios · B03",
+      "ruta": "Organización · Editor del formulario",
+      "control": "Integrar en la lista. Confirmar origen y destino. Evitar duplicación y apertura accidental de la versión publicada.",
+      "limite": "forms.manage",
+      "revisiones": {
+        "V4B-Copiar": "a5e1c649109254294e1f03c0964c83e136df40a6e46a69c6d404392c9593c562",
+        "M-V4B-Copiar": "50ba7d3560b1bf5973546f89ce8029db0f75fbd1bafedba80ab613c7bbb9ba20"
+      }
+    },
+    "V4B-Condiciones": {
+      "spec": "Formularios · B04",
+      "ruta": "Organización · Editor del formulario",
+      "control": "Simular la condición con datos ficticios y comprobar dependencias al mover o eliminar preguntas.",
+      "limite": "forms.manage",
+      "revisiones": {
+        "V4B-Condiciones": "918e6d98d4376608020bcb6236421afa96ab451a2c6bb921fb2b8b3b63f5bddf",
+        "M-V4B-Condiciones": "687471ed930ea9cd835faf0d22473c988d7c35c52de18a3a0507501f5a22ef63"
+      }
+    },
+    "V4B-Calculo": {
+      "spec": "Formularios · B05",
+      "ruta": "Organización · Editor del formulario",
+      "control": "Previsualizar decimales, redondeo y entradas incompletas. Error junto a la expresión y retorno sin perder cambios.",
+      "limite": "forms.manage",
+      "revisiones": {
+        "V4B-Calculo": "9368275115189d69329b477e8acfb182fe94c329940c756e831452660f070af1",
+        "M-V4B-Calculo": "a2c5db9ea218300a797140b7e9da3e15f926717345610bac5f25c866cd660295"
+      }
+    },
+    "V4B-Bloque": {
+      "spec": "Formularios · B06",
+      "ruta": "Organización · Editor del formulario",
+      "control": "Probar repetición, límite, encabezados largos y navegación entre ítems en ancho reducido.",
+      "limite": "forms.manage",
+      "revisiones": {
+        "V4B-Bloque": "3eb644c2cc1a4d1a1736267a32e47acc616bcfbfe45e4f4678690c8fb31de1be",
+        "M-V4B-Bloque": "5a57fe393d24128c6422add787852c08415a2880a8387dda0e435c7a58b9ed34"
+      }
+    },
+    "V4B-Listas": {
+      "spec": "Formularios · B07",
+      "ruta": "Organización · Editor del formulario",
+      "control": "Al cambiar el origen, invalidar solo las elecciones dependientes. Probar lista vacía y dependencia inválida.",
+      "limite": "forms.manage",
+      "revisiones": {
+        "V4B-Listas": "c2bcd622eae395ad1f18db1ac462326608ea296890d7cf008716a4818a4da2b9",
+        "M-V4B-Listas": "7d6752df2e51f58c2e3280c04705b6e07b3afce739f6697c691b42a964bdace2"
+      }
+    },
+    "V4B-Ubicacion": {
+      "spec": "Formularios · B08",
+      "ruta": "Organización · Editor del formulario",
+      "control": "Mostrar alcance y compatibilidad con el canal. Contrastar la configuración con la denegación al cargar.",
+      "limite": "forms.manage",
+      "revisiones": {
+        "V4B-Ubicacion": "45ec11e20df6388e8dfae332112236ceb0fb209587366577a2bf74f00061aa98",
+        "M-V4B-Ubicacion": "66de292480d020fd8ec4bdb7563e73f0bb6741a4ce22bdde308670a6dc851a2a"
+      }
+    },
+    "V4B-Oferta": {
+      "spec": "Formularios · B09",
+      "ruta": "Organización · Editor del formulario",
+      "control": "Incluir reglas de oferta y sugerencias en el editor móvil. Diferenciar configuración de una recomendación efectiva.",
+      "limite": "forms.manage para la oferta y formsuggestions.manage para las sugerencias posteriores",
+      "revisiones": {
+        "V4B-Oferta": "9877f894af6dea27da3809e953965488b72b6646a31b964c1fbd17e4ee5bae43",
+        "M-V4B-Oferta": "40de36ec97a6024201c232c42043bae35547c657a4cbfddf4facf507e0c149d1"
+      }
+    },
+    "V4B-Lectura": {
+      "spec": "Formularios · B10",
+      "ruta": "Organización · Editor y muestras",
+      "control": "Separar ejemplo, lectura y aplicación. Ocultar muestras sin permiso. Mostrar campos sin interpretar y revisión humana.",
+      "limite": "forms.manage y Asistente. Ejemplos sobre respuestas requieren además formrecords.read",
+      "revisiones": {
+        "V4B-Lectura": "6b371abda13be869586ec6bf8f39c5027c20b374f3db3b737a2a71c1053ed962",
+        "M-V4B-Lectura": "7141e6dbea72c5f13c2ab4115b09cc92fe47605708f8f0dbc86f4fbc8056d048"
+      }
+    },
+    "V4B-Propuesta": {
+      "spec": "Formularios · B11",
+      "ruta": "Organización · Asistente y editor",
+      "control": "Conectar Inicio y editor. Inspeccionar la propuesta y confirmar el borrador sin publicar. Repetir sin el módulo opcional.",
+      "limite": "forms.manage y Asistente. El canal no da permiso de diseño",
+      "revisiones": {
+        "V4B-Propuesta": "8f8aae074c8cb07300ce23516577aca61c5f72cad04ca73b5e350f804a4887a4",
+        "M-V4B-Propuesta": "52f226b51410e9ae5fd528fcba55b6cdedd9efdaa18e905985974eee2c4d78a6"
+      }
+    },
+    "V4B-WhatsApp": {
+      "spec": "Formularios · B12",
+      "ruta": "WhatsApp externo · Solicitud de diseño",
+      "control": "Teléfono del interlocutor. Audio, nueva propuesta y confirmación. La inspección interna ocurre en el editor autorizado.",
+      "limite": "forms.manage y Asistente. El canal no da permiso de diseño",
+      "revisiones": {
+        "V4B-WhatsApp": "ef1d372d92e2b64ae95ab1f9d8b82869fbe1d4f42d7965ff3a11621f323c0c24",
+        "M-V4B-WhatsApp": "f5b51960c69c8b4ee9688816cb950fbedb1c109f9c6381a075482393ef3a5ae3"
+      }
+    },
+    "V4B-Reglas": {
+      "spec": "Formularios · B13",
+      "ruta": "Organización · Reglas y comprobante",
+      "control": "Editor en escritorio y vista dedicada en teléfono. Comparar condición, destino y ejecución con permisos revocados.",
+      "limite": "formrules.manage",
+      "revisiones": {
+        "V4B-Reglas": "e0b0bbbd8c2807e7be4157f5e41e7d489a7c48d591ac2439c46c4dbb26b5a9bb",
+        "M-V4B-Reglas": "47a8be0aac49afd94eb78544c59d0aec2e4681f97c57ed53c41cb6e0a57624eb"
+      }
+    },
+    "V4B-Item": {
+      "spec": "Formularios · B14",
+      "ruta": "Organización · Reglas y comprobante",
+      "control": "Elegir ítem, alcance y valores del bloque. Mantenerlos tras validar o cancelar.",
+      "limite": "formrules.manage",
+      "revisiones": {
+        "V4B-Item": "e4e2224ce8a8168b34afe9d228b1b67e86560a4814ebcd07323b371557402925",
+        "M-V4B-Item": "6467a7d0959c9f76e1ae973b6693edc05c744a3650f7aa48f5050e0779e1c2df"
+      }
+    },
+    "V4B-Plantilla": {
+      "spec": "Formularios · B15",
+      "ruta": "Organización · Reglas y comprobante",
+      "control": "Revisar destinos, datos de muestra y autorización efectiva antes de activar.",
+      "limite": "formrules.manage",
+      "revisiones": {
+        "V4B-Plantilla": "e0c352fccf44d191eb757ad39c93897533b3bec2d500e0361681edcd5954e572",
+        "M-V4B-Plantilla": "17b55205dd894f7b71273700b75f4c1ad9f465935bc00b7388725cfc9fa75d52"
+      }
+    },
+    "V4B-Texto": {
+      "spec": "Formularios · B16",
+      "ruta": "Organización · Reglas y Asistente",
+      "control": "Presentar borrador revisable. Confirmación humana sobre la misma versión y destino. Comparar con V3B.",
+      "limite": "formrules.manage y Asistente",
+      "revisiones": {
+        "V4B-Texto": "096680654db5169ac67924956f3ae6629ee4e0cb69c81a7151e591a1ad2abb64",
+        "M-V4B-Texto": "0a21287099f18715a07274ed9a17cbb4ac6aba0d996483b1c02e1033cd0f9026"
+      }
+    },
+    "V4B-Publicar": {
+      "spec": "Formularios · B17",
+      "ruta": "Organización · Versión publicada",
+      "control": "En el editor móvil separar revisión, alcance, canal y progreso. Contrastar primera publicación, nueva versión, aviso, archivos, bloque y modalidad solo app.",
+      "limite": "forms.publish",
+      "revisiones": {
+        "V4B-Publicar": "0600e07ecf731d5c7f7002c4902d8602bfdc40aff9aea73a606213c2cc6a9660",
+        "M-V4B-Publicar": "5c5e8d476e7b77de64d51c232b4f4c3d253eb89a4f0d172ccce132af52b90715"
+      }
+    },
+    "V4B-Modalidad": {
+      "spec": "Formularios · B18",
+      "ruta": "Organización · Versión publicada",
+      "control": "Decisión 317. Validar compatibilidad con WhatsApp y conservación de la modalidad de la versión anterior.",
+      "limite": "forms.publish",
+      "revisiones": {
+        "V4B-Modalidad": "c2ffeaedba24d8cb8f3067fc36796809a882aa616f92fda2ab36c72bf9bf47f7",
+        "M-V4B-Modalidad": "1b578e97e3c74255db4bef96dd1f38a9760e9512ffb7fa15219bd5187e4ec626"
+      }
+    },
+    "V4B-Baja": {
+      "spec": "Formularios · B19",
+      "ruta": "Organización · Ciclo de vida",
+      "control": "Integrar en lista y editor. Mostrar dependencias, avisos afectados y efecto sobre acceso a anteriores. Exigir revisión actual.",
+      "limite": "forms.publish para baja o reactivación. forms.manage para eliminar",
+      "revisiones": {
+        "V4B-Baja": "60b2e67712ac2f242801be4c203b6ee150fac10852a4a845c7665022a31045f6",
+        "M-V4B-Baja": "a010c43ffe46ebca231639cfb9eff6b291bd055598e16f801b71495eac9c240b"
+      }
+    },
+    "V4B-Historico": {
+      "spec": "Formularios · B20",
+      "ruta": "Organización · Ficha del formulario",
+      "control": "Conservar el modo de lectura y distinguir datos históricos, archivos y reglas que ya no se ejecutan.",
+      "limite": "forms.read",
+      "revisiones": {
+        "V4B-Historico": "2b167e4dcfe1d452477e8698cebf8d839dc61b113f53c389d2d431f8053d087c",
+        "M-V4B-Historico": "4bb24a3f098365be6d2dfeb68cb8d07f981c516805aa4ffb02eebf0ad36c9b72"
+      }
+    },
+    "V4B-Reactivar": {
+      "spec": "Formularios · B21",
+      "ruta": "Organización · Ciclo de vida",
+      "control": "Separar las consecuencias. Verificar dependencias vigentes y relectura ante operación concurrente.",
+      "limite": "forms.publish para baja o reactivación. forms.manage para eliminar",
+      "revisiones": {
+        "V4B-Reactivar": "06d9167d4478567c24df45fa2c6df0d82d990f5c8dc8d8b598d4e79138ee2fab",
+        "M-V4B-Reactivar": "c051612e77e99e04960255603d3ae78230b76a0aa1cdc0a47b2fecb9314452a4"
+      }
+    }
+  }
+}

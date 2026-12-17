@@ -1,0 +1,2624 @@
+{
+  "id": "v4b-telefono",
+  "titulo": "V4B · Formularios · Celular",
+  "orden": 851,
+  "resumen": "Propuesta de Diseño. 21 tareas y 218 situaciones específicas por dispositivo.",
+  "pasos": [
+    {
+      "tablero": "M-V4B-Editor",
+      "tweaks": {
+        "estado": "Diseño"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B01 · Diseño",
+      "texto": "Alterná Diseño, General, Preguntas y Canales. Reordená una pregunta con las flechas. Probá Salir y contrastá el conflicto de revisión.",
+      "resultado": "Comparar diseño con publicación vigente. Conservar filtros, archivos, canal y correo. Probar reordenamiento, versión desactualizada y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4B-Editor",
+      "tweaks": {
+        "estado": "Datos generales"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B01 · Datos generales",
+      "texto": "Compará «Datos generales» con «Diseño». El borrador 5 convive con la versión 4. Abrí una pregunta y revisá el regreso a la lista. El prefijo está reservado. Publicar exige un permiso distinto.",
+      "resultado": "Comparar diseño con publicación vigente. Conservar filtros, archivos, canal y correo. Probar reordenamiento, versión desactualizada y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4B-Editor",
+      "tweaks": {
+        "estado": "Preguntas"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B01 · Preguntas",
+      "texto": "Compará «Preguntas» con «Diseño». El borrador 5 convive con la versión 4. Abrí una pregunta y revisá el regreso a la lista. El prefijo está reservado. Publicar exige un permiso distinto.",
+      "resultado": "Comparar diseño con publicación vigente. Conservar filtros, archivos, canal y correo. Probar reordenamiento, versión desactualizada y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4B-Editor",
+      "tweaks": {
+        "estado": "Editar correo"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B01 · Editar correo",
+      "texto": "Compará «Editar correo» con «Diseño». El borrador 5 convive con la versión 4. Abrí una pregunta y revisá el regreso a la lista. El prefijo está reservado. Publicar exige un permiso distinto.",
+      "resultado": "Comparar diseño con publicación vigente. Conservar filtros, archivos, canal y correo. Probar reordenamiento, versión desactualizada y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4B-Editor",
+      "tweaks": {
+        "estado": "Canales"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B01 · Canales",
+      "texto": "Compará «Canales» con «Diseño». El borrador 5 convive con la versión 4. Abrí una pregunta y revisá el regreso a la lista. El prefijo está reservado. Publicar exige un permiso distinto.",
+      "resultado": "Comparar diseño con publicación vigente. Conservar filtros, archivos, canal y correo. Probar reordenamiento, versión desactualizada y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4B-Editor",
+      "tweaks": {
+        "estado": "Archivos"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B01 · Archivos",
+      "texto": "Compará «Archivos» con «Diseño». El borrador 5 convive con la versión 4. Abrí una pregunta y revisá el regreso a la lista. El prefijo está reservado. Publicar exige un permiso distinto.",
+      "resultado": "Comparar diseño con publicación vigente. Conservar filtros, archivos, canal y correo. Probar reordenamiento, versión desactualizada y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4B-Editor",
+      "tweaks": {
+        "estado": "Filtros"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B01 · Filtros",
+      "texto": "Compará «Filtros» con «Diseño». El borrador 5 convive con la versión 4. Abrí una pregunta y revisá el regreso a la lista. El prefijo está reservado. Publicar exige un permiso distinto.",
+      "resultado": "Comparar diseño con publicación vigente. Conservar filtros, archivos, canal y correo. Probar reordenamiento, versión desactualizada y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4B-Editor",
+      "tweaks": {
+        "estado": "Reordenar"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B01 · Reordenar",
+      "texto": "Compará «Reordenar» con «Diseño». El borrador 5 convive con la versión 4. Abrí una pregunta y revisá el regreso a la lista. El prefijo está reservado. Publicar exige un permiso distinto.",
+      "resultado": "Comparar diseño con publicación vigente. Conservar filtros, archivos, canal y correo. Probar reordenamiento, versión desactualizada y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4B-Editor",
+      "tweaks": {
+        "estado": "Cambios sin guardar"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B01 · Cambios sin guardar",
+      "texto": "Compará «Cambios sin guardar» con «Diseño». El borrador 5 convive con la versión 4. Abrí una pregunta y revisá el regreso a la lista. El prefijo está reservado. Publicar exige un permiso distinto.",
+      "resultado": "Comparar diseño con publicación vigente. Conservar filtros, archivos, canal y correo. Probar reordenamiento, versión desactualizada y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4B-Editor",
+      "tweaks": {
+        "estado": "Versión desactualizada"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B01 · Versión desactualizada",
+      "texto": "Compará «Versión desactualizada» con «Diseño». El borrador 5 convive con la versión 4. Abrí una pregunta y revisá el regreso a la lista. El prefijo está reservado. Publicar exige un permiso distinto.",
+      "resultado": "Comparar diseño con publicación vigente. Conservar filtros, archivos, canal y correo. Probar reordenamiento, versión desactualizada y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4B-Editor",
+      "tweaks": {
+        "estado": "Guardado"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B01 · Guardado",
+      "texto": "Compará «Guardado» con «Diseño». El borrador 5 convive con la versión 4. Abrí una pregunta y revisá el regreso a la lista. El prefijo está reservado. Publicar exige un permiso distinto.",
+      "resultado": "Comparar diseño con publicación vigente. Conservar filtros, archivos, canal y correo. Probar reordenamiento, versión desactualizada y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4B-Editor",
+      "tweaks": {
+        "estado": "Sin preguntas"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B01 · Sin preguntas",
+      "texto": "Compará «Sin preguntas» con «Diseño». El borrador 5 convive con la versión 4. Abrí una pregunta y revisá el regreso a la lista. El prefijo está reservado. Publicar exige un permiso distinto.",
+      "resultado": "Comparar diseño con publicación vigente. Conservar filtros, archivos, canal y correo. Probar reordenamiento, versión desactualizada y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4B-Editor",
+      "tweaks": {
+        "estado": "Título largo"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B01 · Título largo",
+      "texto": "Compará «Título largo» con «Diseño». El borrador 5 convive con la versión 4. Abrí una pregunta y revisá el regreso a la lista. El prefijo está reservado. Publicar exige un permiso distinto.",
+      "resultado": "Comparar diseño con publicación vigente. Conservar filtros, archivos, canal y correo. Probar reordenamiento, versión desactualizada y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4B-Editor",
+      "tweaks": {
+        "estado": "Solo diseño"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B01 · Solo diseño",
+      "texto": "Compará «Solo diseño» con «Diseño». El borrador 5 convive con la versión 4. Abrí una pregunta y revisá el regreso a la lista. El prefijo está reservado. Publicar exige un permiso distinto.",
+      "resultado": "Comparar diseño con publicación vigente. Conservar filtros, archivos, canal y correo. Probar reordenamiento, versión desactualizada y salida sin guardar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Visita a cliente"
+    },
+    {
+      "tablero": "M-V4B-Oficial",
+      "tweaks": {
+        "estado": "Versión publicada"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B02 · Versión publicada",
+      "texto": "Compará la vista de la versión 4 con el borrador 5. En Fallo del canal probá Reintentar. Revisá Solo lectura.",
+      "resultado": "Previsualizar sin publicar. Mostrar progreso, fallo y retorno al editor con el mismo borrador.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Vista oficial"
+    },
+    {
+      "tablero": "M-V4B-Oficial",
+      "tweaks": {
+        "estado": "Cargando vista"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B02 · Cargando vista",
+      "texto": "Compará «Cargando vista» con «Versión publicada». La vista de WhatsApp pertenece a la versión publicada. Probá el error, reintentá y volvé sin perder la edición local. No se publica ni se envía nada.",
+      "resultado": "Previsualizar sin publicar. Mostrar progreso, fallo y retorno al editor con el mismo borrador.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Vista oficial"
+    },
+    {
+      "tablero": "M-V4B-Oficial",
+      "tweaks": {
+        "estado": "Fallo del canal"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B02 · Fallo del canal",
+      "texto": "Compará «Fallo del canal» con «Versión publicada». La vista de WhatsApp pertenece a la versión publicada. Probá el error, reintentá y volvé sin perder la edición local. No se publica ni se envía nada.",
+      "resultado": "Previsualizar sin publicar. Mostrar progreso, fallo y retorno al editor con el mismo borrador.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Vista oficial"
+    },
+    {
+      "tablero": "M-V4B-Oficial",
+      "tweaks": {
+        "estado": "Sin versión"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B02 · Sin versión",
+      "texto": "Compará «Sin versión» con «Versión publicada». La vista de WhatsApp pertenece a la versión publicada. Probá el error, reintentá y volvé sin perder la edición local. No se publica ni se envía nada.",
+      "resultado": "Previsualizar sin publicar. Mostrar progreso, fallo y retorno al editor con el mismo borrador.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Vista oficial"
+    },
+    {
+      "tablero": "M-V4B-Oficial",
+      "tweaks": {
+        "estado": "Solo app"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B02 · Solo app",
+      "texto": "Compará «Solo app» con «Versión publicada». La vista de WhatsApp pertenece a la versión publicada. Probá el error, reintentá y volvé sin perder la edición local. No se publica ni se envía nada.",
+      "resultado": "Previsualizar sin publicar. Mostrar progreso, fallo y retorno al editor con el mismo borrador.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Vista oficial"
+    },
+    {
+      "tablero": "M-V4B-Oficial",
+      "tweaks": {
+        "estado": "Borrador al volver"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B02 · Borrador al volver",
+      "texto": "Compará «Borrador al volver» con «Versión publicada». La vista de WhatsApp pertenece a la versión publicada. Probá el error, reintentá y volvé sin perder la edición local. No se publica ni se envía nada.",
+      "resultado": "Previsualizar sin publicar. Mostrar progreso, fallo y retorno al editor con el mismo borrador.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Vista oficial"
+    },
+    {
+      "tablero": "M-V4B-Oficial",
+      "tweaks": {
+        "estado": "Solo lectura"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B02 · Solo lectura",
+      "texto": "Compará «Solo lectura» con «Versión publicada». La vista de WhatsApp pertenece a la versión publicada. Probá el error, reintentá y volvé sin perder la edición local. No se publica ni se envía nada.",
+      "resultado": "Previsualizar sin publicar. Mostrar progreso, fallo y retorno al editor con el mismo borrador.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Vista oficial"
+    },
+    {
+      "tablero": "M-V4B-Copiar",
+      "tweaks": {
+        "estado": "Datos de la copia"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B03 · Datos de la copia",
+      "texto": "Entrá desde la lista. Intentá usar VIS, corregí a VIS2 y creá una copia. Probá Recuperar intento sin repetir el alta.",
+      "resultado": "Integrar en la lista. Confirmar origen y destino. Evitar duplicación y apertura accidental de la versión publicada.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Copiar formulario"
+    },
+    {
+      "tablero": "M-V4B-Copiar",
+      "tweaks": {
+        "estado": "Desde la lista"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B03 · Desde la lista",
+      "texto": "Compará «Desde la lista» con «Datos de la copia». Desde la fila o ficha, revisá la propuesta de nombre y prefijo libre. Se copia el diseño a un borrador de la misma organización, sin publicar ni trasladar respuestas.",
+      "resultado": "Integrar en la lista. Confirmar origen y destino. Evitar duplicación y apertura accidental de la versión publicada.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Copiar formulario"
+    },
+    {
+      "tablero": "M-V4B-Copiar",
+      "tweaks": {
+        "estado": "Prefijo ocupado"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B03 · Prefijo ocupado",
+      "texto": "Compará «Prefijo ocupado» con «Datos de la copia». Desde la fila o ficha, revisá la propuesta de nombre y prefijo libre. Se copia el diseño a un borrador de la misma organización, sin publicar ni trasladar respuestas.",
+      "resultado": "Integrar en la lista. Confirmar origen y destino. Evitar duplicación y apertura accidental de la versión publicada.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Copiar formulario"
+    },
+    {
+      "tablero": "M-V4B-Copiar",
+      "tweaks": {
+        "estado": "Copiando"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B03 · Copiando",
+      "texto": "Compará «Copiando» con «Datos de la copia». Desde la fila o ficha, revisá la propuesta de nombre y prefijo libre. Se copia el diseño a un borrador de la misma organización, sin publicar ni trasladar respuestas.",
+      "resultado": "Integrar en la lista. Confirmar origen y destino. Evitar duplicación y apertura accidental de la versión publicada.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Copiar formulario"
+    },
+    {
+      "tablero": "M-V4B-Copiar",
+      "tweaks": {
+        "estado": "Copia creada"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B03 · Copia creada",
+      "texto": "Compará «Copia creada» con «Datos de la copia». Desde la fila o ficha, revisá la propuesta de nombre y prefijo libre. Se copia el diseño a un borrador de la misma organización, sin publicar ni trasladar respuestas.",
+      "resultado": "Integrar en la lista. Confirmar origen y destino. Evitar duplicación y apertura accidental de la versión publicada.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Copiar formulario"
+    },
+    {
+      "tablero": "M-V4B-Copiar",
+      "tweaks": {
+        "estado": "Recuperar intento"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B03 · Recuperar intento",
+      "texto": "Compará «Recuperar intento» con «Datos de la copia». Desde la fila o ficha, revisá la propuesta de nombre y prefijo libre. Se copia el diseño a un borrador de la misma organización, sin publicar ni trasladar respuestas.",
+      "resultado": "Integrar en la lista. Confirmar origen y destino. Evitar duplicación y apertura accidental de la versión publicada.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Copiar formulario"
+    },
+    {
+      "tablero": "M-V4B-Copiar",
+      "tweaks": {
+        "estado": "Origen modificado"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B03 · Origen modificado",
+      "texto": "Compará «Origen modificado» con «Datos de la copia». Desde la fila o ficha, revisá la propuesta de nombre y prefijo libre. Se copia el diseño a un borrador de la misma organización, sin publicar ni trasladar respuestas.",
+      "resultado": "Integrar en la lista. Confirmar origen y destino. Evitar duplicación y apertura accidental de la versión publicada.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Copiar formulario"
+    },
+    {
+      "tablero": "M-V4B-Copiar",
+      "tweaks": {
+        "estado": "Sin permiso de gestión"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B03 · Sin permiso de gestión",
+      "texto": "Compará «Sin permiso de gestión» con «Datos de la copia». Desde la fila o ficha, revisá la propuesta de nombre y prefijo libre. Se copia el diseño a un borrador de la misma organización, sin publicar ni trasladar respuestas.",
+      "resultado": "Integrar en la lista. Confirmar origen y destino. Evitar duplicación y apertura accidental de la versión publicada.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Copiar formulario"
+    },
+    {
+      "tablero": "M-V4B-Condiciones",
+      "tweaks": {
+        "estado": "Condiciones"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B04 · Condiciones",
+      "texto": "Alterná Sí y No. Ante una dependencia movida revisá el orden antes de publicar. La respuesta oculta no se conserva.",
+      "resultado": "Simular la condición con datos ficticios y comprobar dependencias al mover o eliminar preguntas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Mostrar si"
+    },
+    {
+      "tablero": "M-V4B-Condiciones",
+      "tweaks": {
+        "estado": "Simular respuesta"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B04 · Simular respuesta",
+      "texto": "Compará «Simular respuesta» con «Condiciones». Cada condición toma una pregunta anterior. Todas deben cumplirse. Si se oculta la pregunta, se descarta su dato y deja de ser obligatoria.",
+      "resultado": "Simular la condición con datos ficticios y comprobar dependencias al mover o eliminar preguntas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Mostrar si"
+    },
+    {
+      "tablero": "M-V4B-Condiciones",
+      "tweaks": {
+        "estado": "Pregunta oculta"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B04 · Pregunta oculta",
+      "texto": "Compará «Pregunta oculta» con «Condiciones». Cada condición toma una pregunta anterior. Todas deben cumplirse. Si se oculta la pregunta, se descarta su dato y deja de ser obligatoria.",
+      "resultado": "Simular la condición con datos ficticios y comprobar dependencias al mover o eliminar preguntas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Mostrar si"
+    },
+    {
+      "tablero": "M-V4B-Condiciones",
+      "tweaks": {
+        "estado": "Dependencia movida"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B04 · Dependencia movida",
+      "texto": "Compará «Dependencia movida» con «Condiciones». Cada condición toma una pregunta anterior. Todas deben cumplirse. Si se oculta la pregunta, se descarta su dato y deja de ser obligatoria.",
+      "resultado": "Simular la condición con datos ficticios y comprobar dependencias al mover o eliminar preguntas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Mostrar si"
+    },
+    {
+      "tablero": "M-V4B-Condiciones",
+      "tweaks": {
+        "estado": "Quitar pregunta"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B04 · Quitar pregunta",
+      "texto": "Compará «Quitar pregunta» con «Condiciones». Cada condición toma una pregunta anterior. Todas deben cumplirse. Si se oculta la pregunta, se descarta su dato y deja de ser obligatoria.",
+      "resultado": "Simular la condición con datos ficticios y comprobar dependencias al mover o eliminar preguntas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Mostrar si"
+    },
+    {
+      "tablero": "M-V4B-Condiciones",
+      "tweaks": {
+        "estado": "Referencia incompleta"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B04 · Referencia incompleta",
+      "texto": "Compará «Referencia incompleta» con «Condiciones». Cada condición toma una pregunta anterior. Todas deben cumplirse. Si se oculta la pregunta, se descarta su dato y deja de ser obligatoria.",
+      "resultado": "Simular la condición con datos ficticios y comprobar dependencias al mover o eliminar preguntas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Mostrar si"
+    },
+    {
+      "tablero": "M-V4B-Condiciones",
+      "tweaks": {
+        "estado": "Cambios locales"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B04 · Cambios locales",
+      "texto": "Compará «Cambios locales» con «Condiciones». Cada condición toma una pregunta anterior. Todas deben cumplirse. Si se oculta la pregunta, se descarta su dato y deja de ser obligatoria.",
+      "resultado": "Simular la condición con datos ficticios y comprobar dependencias al mover o eliminar preguntas.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Mostrar si"
+    },
+    {
+      "tablero": "M-V4B-Calculo",
+      "tweaks": {
+        "estado": "Fórmula"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B05 · Fórmula",
+      "texto": "Compará 20,15 / 2 y 20,13 / 2. Se esperan 10,08 y 10,06. Revisá la ausencia de resultado ante una división por cero y el error de fórmula incompleta.",
+      "resultado": "Previsualizar decimales, redondeo y entradas incompletas. Error junto a la expresión y retorno sin perder cambios.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Cálculo del total"
+    },
+    {
+      "tablero": "M-V4B-Calculo",
+      "tweaks": {
+        "estado": "Prueba decimal"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B05 · Prueba decimal",
+      "texto": "Compará «Prueba decimal» con «Fórmula». Probá los decimales y los empates al par. La carga continúa con el cálculo sin respuesta si falta un valor, hay desborde o se divide por cero.",
+      "resultado": "Previsualizar decimales, redondeo y entradas incompletas. Error junto a la expresión y retorno sin perder cambios.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Cálculo del total"
+    },
+    {
+      "tablero": "M-V4B-Calculo",
+      "tweaks": {
+        "estado": "Redondeo al par"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B05 · Redondeo al par",
+      "texto": "Compará «Redondeo al par» con «Fórmula». Probá los decimales y los empates al par. La carga continúa con el cálculo sin respuesta si falta un valor, hay desborde o se divide por cero.",
+      "resultado": "Previsualizar decimales, redondeo y entradas incompletas. Error junto a la expresión y retorno sin perder cambios.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Cálculo del total"
+    },
+    {
+      "tablero": "M-V4B-Calculo",
+      "tweaks": {
+        "estado": "Dato faltante"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B05 · Dato faltante",
+      "texto": "Compará «Dato faltante» con «Fórmula». Probá los decimales y los empates al par. La carga continúa con el cálculo sin respuesta si falta un valor, hay desborde o se divide por cero.",
+      "resultado": "Previsualizar decimales, redondeo y entradas incompletas. Error junto a la expresión y retorno sin perder cambios.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Cálculo del total"
+    },
+    {
+      "tablero": "M-V4B-Calculo",
+      "tweaks": {
+        "estado": "División por cero"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B05 · División por cero",
+      "texto": "Compará «División por cero» con «Fórmula». Probá los decimales y los empates al par. La carga continúa con el cálculo sin respuesta si falta un valor, hay desborde o se divide por cero.",
+      "resultado": "Previsualizar decimales, redondeo y entradas incompletas. Error junto a la expresión y retorno sin perder cambios.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Cálculo del total"
+    },
+    {
+      "tablero": "M-V4B-Calculo",
+      "tweaks": {
+        "estado": "Expresión incompleta"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B05 · Expresión incompleta",
+      "texto": "Compará «Expresión incompleta» con «Fórmula». Probá los decimales y los empates al par. La carga continúa con el cálculo sin respuesta si falta un valor, hay desborde o se divide por cero.",
+      "resultado": "Previsualizar decimales, redondeo y entradas incompletas. Error junto a la expresión y retorno sin perder cambios.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Cálculo del total"
+    },
+    {
+      "tablero": "M-V4B-Calculo",
+      "tweaks": {
+        "estado": "Desborde"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B05 · Desborde",
+      "texto": "Compará «Desborde» con «Fórmula». Probá los decimales y los empates al par. La carga continúa con el cálculo sin respuesta si falta un valor, hay desborde o se divide por cero.",
+      "resultado": "Previsualizar decimales, redondeo y entradas incompletas. Error junto a la expresión y retorno sin perder cambios.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Cálculo del total"
+    },
+    {
+      "tablero": "M-V4B-Calculo",
+      "tweaks": {
+        "estado": "Campo de catálogo"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B05 · Campo de catálogo",
+      "texto": "Compará «Campo de catálogo» con «Fórmula». Probá los decimales y los empates al par. La carga continúa con el cálculo sin respuesta si falta un valor, hay desborde o se divide por cero.",
+      "resultado": "Previsualizar decimales, redondeo y entradas incompletas. Error junto a la expresión y retorno sin perder cambios.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Cálculo del total"
+    },
+    {
+      "tablero": "M-V4B-Calculo",
+      "tweaks": {
+        "estado": "Cambios locales"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B05 · Cambios locales",
+      "texto": "Compará «Cambios locales» con «Fórmula». Probá los decimales y los empates al par. La carga continúa con el cálculo sin respuesta si falta un valor, hay desborde o se divide por cero.",
+      "resultado": "Previsualizar decimales, redondeo y entradas incompletas. Error junto a la expresión y retorno sin perder cambios.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Cálculo del total"
+    },
+    {
+      "tablero": "M-V4B-Bloque",
+      "tweaks": {
+        "estado": "Definición"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B06 · Definición",
+      "texto": "Probá dos ítems y el límite de diez del ejemplo. Contrastá la etiqueta extensa, el rango inválido y la restricción de tipos.",
+      "resultado": "Probar repetición, límite, encabezados largos y navegación entre ítems en ancho reducido.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Bloque de productos"
+    },
+    {
+      "tablero": "M-V4B-Bloque",
+      "tweaks": {
+        "estado": "Primer ítem"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B06 · Primer ítem",
+      "texto": "Compará «Primer ítem» con «Definición». Un único bloque sin anidar. Recorré los ítems en orden y probá el máximo. Foto, Documento y selección múltiple se mantienen fuera del bloque.",
+      "resultado": "Probar repetición, límite, encabezados largos y navegación entre ítems en ancho reducido.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Bloque de productos"
+    },
+    {
+      "tablero": "M-V4B-Bloque",
+      "tweaks": {
+        "estado": "Segundo ítem"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B06 · Segundo ítem",
+      "texto": "Compará «Segundo ítem» con «Definición». Un único bloque sin anidar. Recorré los ítems en orden y probá el máximo. Foto, Documento y selección múltiple se mantienen fuera del bloque.",
+      "resultado": "Probar repetición, límite, encabezados largos y navegación entre ítems en ancho reducido.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Bloque de productos"
+    },
+    {
+      "tablero": "M-V4B-Bloque",
+      "tweaks": {
+        "estado": "Límite de ítems"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B06 · Límite de ítems",
+      "texto": "Compará «Límite de ítems» con «Definición». Un único bloque sin anidar. Recorré los ítems en orden y probá el máximo. Foto, Documento y selección múltiple se mantienen fuera del bloque.",
+      "resultado": "Probar repetición, límite, encabezados largos y navegación entre ítems en ancho reducido.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Bloque de productos"
+    },
+    {
+      "tablero": "M-V4B-Bloque",
+      "tweaks": {
+        "estado": "Título largo"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B06 · Título largo",
+      "texto": "Compará «Título largo» con «Definición». Un único bloque sin anidar. Recorré los ítems en orden y probá el máximo. Foto, Documento y selección múltiple se mantienen fuera del bloque.",
+      "resultado": "Probar repetición, límite, encabezados largos y navegación entre ítems en ancho reducido.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Bloque de productos"
+    },
+    {
+      "tablero": "M-V4B-Bloque",
+      "tweaks": {
+        "estado": "Tipo incompatible"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B06 · Tipo incompatible",
+      "texto": "Compará «Tipo incompatible» con «Definición». Un único bloque sin anidar. Recorré los ítems en orden y probá el máximo. Foto, Documento y selección múltiple se mantienen fuera del bloque.",
+      "resultado": "Probar repetición, límite, encabezados largos y navegación entre ítems en ancho reducido.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Bloque de productos"
+    },
+    {
+      "tablero": "M-V4B-Bloque",
+      "tweaks": {
+        "estado": "Rango inválido"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B06 · Rango inválido",
+      "texto": "Compará «Rango inválido» con «Definición». Un único bloque sin anidar. Recorré los ítems en orden y probá el máximo. Foto, Documento y selección múltiple se mantienen fuera del bloque.",
+      "resultado": "Probar repetición, límite, encabezados largos y navegación entre ítems en ancho reducido.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Bloque de productos"
+    },
+    {
+      "tablero": "M-V4B-Bloque",
+      "tweaks": {
+        "estado": "Sin ítems"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B06 · Sin ítems",
+      "texto": "Compará «Sin ítems» con «Definición». Un único bloque sin anidar. Recorré los ítems en orden y probá el máximo. Foto, Documento y selección múltiple se mantienen fuera del bloque.",
+      "resultado": "Probar repetición, límite, encabezados largos y navegación entre ítems en ancho reducido.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Bloque de productos"
+    },
+    {
+      "tablero": "M-V4B-Bloque",
+      "tweaks": {
+        "estado": "Cambios locales"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B06 · Cambios locales",
+      "texto": "Compará «Cambios locales» con «Definición». Un único bloque sin anidar. Recorré los ítems en orden y probá el máximo. Foto, Documento y selección múltiple se mantienen fuera del bloque.",
+      "resultado": "Probar repetición, límite, encabezados largos y navegación entre ítems en ancho reducido.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Bloque de productos"
+    },
+    {
+      "tablero": "M-V4B-Listas",
+      "tweaks": {
+        "estado": "Vínculo"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B07 · Vínculo",
+      "texto": "Cambiá de Centro a Norte y luego a Sur. Revisá que se mantenga el motivo y que la lista vacía no ofrezca opciones de otra zona.",
+      "resultado": "Al cambiar el origen, invalidar solo las elecciones dependientes. Probar lista vacía y dependencia inválida.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Listas dependientes"
+    },
+    {
+      "tablero": "M-V4B-Listas",
+      "tweaks": {
+        "estado": "Elegir zona"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B07 · Elegir zona",
+      "texto": "Compará «Elegir zona» con «Vínculo». Cambiá Zona y verificá que solo se limpie Proveedor. El motivo queda intacto. Si falta el dato requerido, la muestra no expone el catálogo completo.",
+      "resultado": "Al cambiar el origen, invalidar solo las elecciones dependientes. Probar lista vacía y dependencia inválida.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Listas dependientes"
+    },
+    {
+      "tablero": "M-V4B-Listas",
+      "tweaks": {
+        "estado": "Cambio de origen"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B07 · Cambio de origen",
+      "texto": "Compará «Cambio de origen» con «Vínculo». Cambiá Zona y verificá que solo se limpie Proveedor. El motivo queda intacto. Si falta el dato requerido, la muestra no expone el catálogo completo.",
+      "resultado": "Al cambiar el origen, invalidar solo las elecciones dependientes. Probar lista vacía y dependencia inválida.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Listas dependientes"
+    },
+    {
+      "tablero": "M-V4B-Listas",
+      "tweaks": {
+        "estado": "Sin opciones"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B07 · Sin opciones",
+      "texto": "Compará «Sin opciones» con «Vínculo». Cambiá Zona y verificá que solo se limpie Proveedor. El motivo queda intacto. Si falta el dato requerido, la muestra no expone el catálogo completo.",
+      "resultado": "Al cambiar el origen, invalidar solo las elecciones dependientes. Probar lista vacía y dependencia inválida.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Listas dependientes"
+    },
+    {
+      "tablero": "M-V4B-Listas",
+      "tweaks": {
+        "estado": "Dependencia inválida"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B07 · Dependencia inválida",
+      "texto": "Compará «Dependencia inválida» con «Vínculo». Cambiá Zona y verificá que solo se limpie Proveedor. El motivo queda intacto. Si falta el dato requerido, la muestra no expone el catálogo completo.",
+      "resultado": "Al cambiar el origen, invalidar solo las elecciones dependientes. Probar lista vacía y dependencia inválida.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Listas dependientes"
+    },
+    {
+      "tablero": "M-V4B-Listas",
+      "tweaks": {
+        "estado": "Sin dato de persona"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B07 · Sin dato de persona",
+      "texto": "Compará «Sin dato de persona» con «Vínculo». Cambiá Zona y verificá que solo se limpie Proveedor. El motivo queda intacto. Si falta el dato requerido, la muestra no expone el catálogo completo.",
+      "resultado": "Al cambiar el origen, invalidar solo las elecciones dependientes. Probar lista vacía y dependencia inválida.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Listas dependientes"
+    },
+    {
+      "tablero": "M-V4B-Listas",
+      "tweaks": {
+        "estado": "Filtro fijo"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B07 · Filtro fijo",
+      "texto": "Compará «Filtro fijo» con «Vínculo». Cambiá Zona y verificá que solo se limpie Proveedor. El motivo queda intacto. Si falta el dato requerido, la muestra no expone el catálogo completo.",
+      "resultado": "Al cambiar el origen, invalidar solo las elecciones dependientes. Probar lista vacía y dependencia inválida.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Listas dependientes"
+    },
+    {
+      "tablero": "M-V4B-Listas",
+      "tweaks": {
+        "estado": "Vista previa"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B07 · Vista previa",
+      "texto": "Compará «Vista previa» con «Vínculo». Cambiá Zona y verificá que solo se limpie Proveedor. El motivo queda intacto. Si falta el dato requerido, la muestra no expone el catálogo completo.",
+      "resultado": "Al cambiar el origen, invalidar solo las elecciones dependientes. Probar lista vacía y dependencia inválida.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Listas dependientes"
+    },
+    {
+      "tablero": "M-V4B-Ubicacion",
+      "tweaks": {
+        "estado": "Pregunta"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B08 · Pregunta",
+      "texto": "Compará la solicitud puntual en la app y el mensaje previo al Flow. Probá permiso denegado, precisión baja y continuación sin punto si es opcional.",
+      "resultado": "Mostrar alcance y compatibilidad con el canal. Contrastar la configuración con la denegación al cargar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Ubicación de la visita"
+    },
+    {
+      "tablero": "M-V4B-Ubicacion",
+      "tweaks": {
+        "estado": "En la app"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B08 · En la app",
+      "texto": "Compará «En la app» con «Pregunta». La app pide permiso al tocar. En WhatsApp se solicita antes del Flow. La precisión acompaña al punto y no demuestra presencia. Esta maqueta no consulta la ubicación real.",
+      "resultado": "Mostrar alcance y compatibilidad con el canal. Contrastar la configuración con la denegación al cargar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Ubicación de la visita"
+    },
+    {
+      "tablero": "M-V4B-Ubicacion",
+      "tweaks": {
+        "estado": "Permiso denegado"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B08 · Permiso denegado",
+      "texto": "Compará «Permiso denegado» con «Pregunta». La app pide permiso al tocar. En WhatsApp se solicita antes del Flow. La precisión acompaña al punto y no demuestra presencia. Esta maqueta no consulta la ubicación real.",
+      "resultado": "Mostrar alcance y compatibilidad con el canal. Contrastar la configuración con la denegación al cargar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Ubicación de la visita"
+    },
+    {
+      "tablero": "M-V4B-Ubicacion",
+      "tweaks": {
+        "estado": "Precisión baja"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B08 · Precisión baja",
+      "texto": "Compará «Precisión baja» con «Pregunta». La app pide permiso al tocar. En WhatsApp se solicita antes del Flow. La precisión acompaña al punto y no demuestra presencia. Esta maqueta no consulta la ubicación real.",
+      "resultado": "Mostrar alcance y compatibilidad con el canal. Contrastar la configuración con la denegación al cargar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Ubicación de la visita"
+    },
+    {
+      "tablero": "M-V4B-Ubicacion",
+      "tweaks": {
+        "estado": "Punto recibido"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B08 · Punto recibido",
+      "texto": "Compará «Punto recibido» con «Pregunta». La app pide permiso al tocar. En WhatsApp se solicita antes del Flow. La precisión acompaña al punto y no demuestra presencia. Esta maqueta no consulta la ubicación real.",
+      "resultado": "Mostrar alcance y compatibilidad con el canal. Contrastar la configuración con la denegación al cargar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Ubicación de la visita"
+    },
+    {
+      "tablero": "M-V4B-Ubicacion",
+      "tweaks": {
+        "estado": "En WhatsApp"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B08 · En WhatsApp",
+      "texto": "Compará «En WhatsApp» con «Pregunta». La app pide permiso al tocar. En WhatsApp se solicita antes del Flow. La precisión acompaña al punto y no demuestra presencia. Esta maqueta no consulta la ubicación real.",
+      "resultado": "Mostrar alcance y compatibilidad con el canal. Contrastar la configuración con la denegación al cargar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Ubicación de la visita"
+    },
+    {
+      "tablero": "M-V4B-Ubicacion",
+      "tweaks": {
+        "estado": "Ubicación opcional"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B08 · Ubicación opcional",
+      "texto": "Compará «Ubicación opcional» con «Pregunta». La app pide permiso al tocar. En WhatsApp se solicita antes del Flow. La precisión acompaña al punto y no demuestra presencia. Esta maqueta no consulta la ubicación real.",
+      "resultado": "Mostrar alcance y compatibilidad con el canal. Contrastar la configuración con la denegación al cargar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Ubicación de la visita"
+    },
+    {
+      "tablero": "M-V4B-Ubicacion",
+      "tweaks": {
+        "estado": "Segunda ubicación"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B08 · Segunda ubicación",
+      "texto": "Compará «Segunda ubicación» con «Pregunta». La app pide permiso al tocar. En WhatsApp se solicita antes del Flow. La precisión acompaña al punto y no demuestra presencia. Esta maqueta no consulta la ubicación real.",
+      "resultado": "Mostrar alcance y compatibilidad con el canal. Contrastar la configuración con la denegación al cargar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Ubicación de la visita"
+    },
+    {
+      "tablero": "M-V4B-Ubicacion",
+      "tweaks": {
+        "estado": "Sesión vencida"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B08 · Sesión vencida",
+      "texto": "Compará «Sesión vencida» con «Pregunta». La app pide permiso al tocar. En WhatsApp se solicita antes del Flow. La precisión acompaña al punto y no demuestra presencia. Esta maqueta no consulta la ubicación real.",
+      "resultado": "Mostrar alcance y compatibilidad con el canal. Contrastar la configuración con la denegación al cargar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Ubicación de la visita"
+    },
+    {
+      "tablero": "M-V4B-Oferta",
+      "tweaks": {
+        "estado": "Cuándo ofrecer"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B09 · Cuándo ofrecer",
+      "texto": "Compará Solo oferta y Solo sugerencias. Elegí La IA decide, revisá los campos transferidos y verificá el historial separado.",
+      "resultado": "Incluir reglas de oferta y sugerencias en el editor móvil. Diferenciar configuración de una recomendación efectiva.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Oferta y sugerencias"
+    },
+    {
+      "tablero": "M-V4B-Oferta",
+      "tweaks": {
+        "estado": "Después de responder"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B09 · Después de responder",
+      "texto": "Compará «Después de responder» con «Cuándo ofrecer». El texto de oferta se edita con el diseño. Las sugerencias posteriores tienen permiso, guardado e historial propios. Una recomendación no ejecuta otra carga.",
+      "resultado": "Incluir reglas de oferta y sugerencias en el editor móvil. Diferenciar configuración de una recomendación efectiva.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Oferta y sugerencias"
+    },
+    {
+      "tablero": "M-V4B-Oferta",
+      "tweaks": {
+        "estado": "La IA decide"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B09 · La IA decide",
+      "texto": "Compará «La IA decide» con «Cuándo ofrecer». El texto de oferta se edita con el diseño. Las sugerencias posteriores tienen permiso, guardado e historial propios. Una recomendación no ejecuta otra carga.",
+      "resultado": "Incluir reglas de oferta y sugerencias en el editor móvil. Diferenciar configuración de una recomendación efectiva.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Oferta y sugerencias"
+    },
+    {
+      "tablero": "M-V4B-Oferta",
+      "tweaks": {
+        "estado": "Preguntar siempre"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B09 · Preguntar siempre",
+      "texto": "Compará «Preguntar siempre» con «Cuándo ofrecer». El texto de oferta se edita con el diseño. Las sugerencias posteriores tienen permiso, guardado e historial propios. Una recomendación no ejecuta otra carga.",
+      "resultado": "Incluir reglas de oferta y sugerencias en el editor móvil. Diferenciar configuración de una recomendación efectiva.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Oferta y sugerencias"
+    },
+    {
+      "tablero": "M-V4B-Oferta",
+      "tweaks": {
+        "estado": "Datos que pasan"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B09 · Datos que pasan",
+      "texto": "Compará «Datos que pasan» con «Cuándo ofrecer». El texto de oferta se edita con el diseño. Las sugerencias posteriores tienen permiso, guardado e historial propios. Una recomendación no ejecuta otra carga.",
+      "resultado": "Incluir reglas de oferta y sugerencias en el editor móvil. Diferenciar configuración de una recomendación efectiva.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Oferta y sugerencias"
+    },
+    {
+      "tablero": "M-V4B-Oferta",
+      "tweaks": {
+        "estado": "Historial"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B09 · Historial",
+      "texto": "Compará «Historial» con «Cuándo ofrecer». El texto de oferta se edita con el diseño. Las sugerencias posteriores tienen permiso, guardado e historial propios. Una recomendación no ejecuta otra carga.",
+      "resultado": "Incluir reglas de oferta y sugerencias en el editor móvil. Diferenciar configuración de una recomendación efectiva.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Oferta y sugerencias"
+    },
+    {
+      "tablero": "M-V4B-Oferta",
+      "tweaks": {
+        "estado": "Solo oferta"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B09 · Solo oferta",
+      "texto": "Compará «Solo oferta» con «Cuándo ofrecer». El texto de oferta se edita con el diseño. Las sugerencias posteriores tienen permiso, guardado e historial propios. Una recomendación no ejecuta otra carga.",
+      "resultado": "Incluir reglas de oferta y sugerencias en el editor móvil. Diferenciar configuración de una recomendación efectiva.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Oferta y sugerencias"
+    },
+    {
+      "tablero": "M-V4B-Oferta",
+      "tweaks": {
+        "estado": "Solo sugerencias"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B09 · Solo sugerencias",
+      "texto": "Compará «Solo sugerencias» con «Cuándo ofrecer». El texto de oferta se edita con el diseño. Las sugerencias posteriores tienen permiso, guardado e historial propios. Una recomendación no ejecuta otra carga.",
+      "resultado": "Incluir reglas de oferta y sugerencias en el editor móvil. Diferenciar configuración de una recomendación efectiva.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Oferta y sugerencias"
+    },
+    {
+      "tablero": "M-V4B-Oferta",
+      "tweaks": {
+        "estado": "Sin Asistente"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B09 · Sin Asistente",
+      "texto": "Compará «Sin Asistente» con «Cuándo ofrecer». El texto de oferta se edita con el diseño. Las sugerencias posteriores tienen permiso, guardado e historial propios. Una recomendación no ejecuta otra carga.",
+      "resultado": "Incluir reglas de oferta y sugerencias en el editor móvil. Diferenciar configuración de una recomendación efectiva.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Oferta y sugerencias"
+    },
+    {
+      "tablero": "M-V4B-Oferta",
+      "tweaks": {
+        "estado": "Destino inactivo"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B09 · Destino inactivo",
+      "texto": "Compará «Destino inactivo» con «Cuándo ofrecer». El texto de oferta se edita con el diseño. Las sugerencias posteriores tienen permiso, guardado e historial propios. Una recomendación no ejecuta otra carga.",
+      "resultado": "Incluir reglas de oferta y sugerencias en el editor móvil. Diferenciar configuración de una recomendación efectiva.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Oferta y sugerencias"
+    },
+    {
+      "tablero": "M-V4B-Oferta",
+      "tweaks": {
+        "estado": "Guardadas"
+      },
+      "actor": "Organización · Editor del formulario",
+      "titulo": "B09 · Guardadas",
+      "texto": "Compará «Guardadas» con «Cuándo ofrecer». El texto de oferta se edita con el diseño. Las sugerencias posteriores tienen permiso, guardado e historial propios. Una recomendación no ejecuta otra carga.",
+      "resultado": "Incluir reglas de oferta y sugerencias en el editor móvil. Diferenciar configuración de una recomendación efectiva.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Oferta y sugerencias"
+    },
+    {
+      "tablero": "M-V4B-Lectura",
+      "tweaks": {
+        "estado": "Mapeo"
+      },
+      "actor": "Organización · Editor y muestras",
+      "titulo": "B10 · Mapeo",
+      "texto": "Abrí el ejemplo, probá lectura parcial y revisá Concepto. Intentá aplicar antes y después de confirmar. Contrastá el acceso sin lectura de respuestas.",
+      "resultado": "Separar ejemplo, lectura y aplicación. Ocultar muestras sin permiso. Mostrar campos sin interpretar y revisión humana.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Lectura de documentos"
+    },
+    {
+      "tablero": "M-V4B-Lectura",
+      "tweaks": {
+        "estado": "Ejemplo"
+      },
+      "actor": "Organización · Editor y muestras",
+      "titulo": "B10 · Ejemplo",
+      "texto": "Compará «Ejemplo» con «Mapeo». Separá archivo de muestra, extracción y aplicación. Un campo dudoso exige revisión. El acceso al diseño no habilita ejemplos de respuestas.",
+      "resultado": "Separar ejemplo, lectura y aplicación. Ocultar muestras sin permiso. Mostrar campos sin interpretar y revisión humana.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Lectura de documentos"
+    },
+    {
+      "tablero": "M-V4B-Lectura",
+      "tweaks": {
+        "estado": "Lectura parcial"
+      },
+      "actor": "Organización · Editor y muestras",
+      "titulo": "B10 · Lectura parcial",
+      "texto": "Compará «Lectura parcial» con «Mapeo». Separá archivo de muestra, extracción y aplicación. Un campo dudoso exige revisión. El acceso al diseño no habilita ejemplos de respuestas.",
+      "resultado": "Separar ejemplo, lectura y aplicación. Ocultar muestras sin permiso. Mostrar campos sin interpretar y revisión humana.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Lectura de documentos"
+    },
+    {
+      "tablero": "M-V4B-Lectura",
+      "tweaks": {
+        "estado": "Revisión humana"
+      },
+      "actor": "Organización · Editor y muestras",
+      "titulo": "B10 · Revisión humana",
+      "texto": "Compará «Revisión humana» con «Mapeo». Separá archivo de muestra, extracción y aplicación. Un campo dudoso exige revisión. El acceso al diseño no habilita ejemplos de respuestas.",
+      "resultado": "Separar ejemplo, lectura y aplicación. Ocultar muestras sin permiso. Mostrar campos sin interpretar y revisión humana.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Lectura de documentos"
+    },
+    {
+      "tablero": "M-V4B-Lectura",
+      "tweaks": {
+        "estado": "Aplicado al editor"
+      },
+      "actor": "Organización · Editor y muestras",
+      "titulo": "B10 · Aplicado al editor",
+      "texto": "Compará «Aplicado al editor» con «Mapeo». Separá archivo de muestra, extracción y aplicación. Un campo dudoso exige revisión. El acceso al diseño no habilita ejemplos de respuestas.",
+      "resultado": "Separar ejemplo, lectura y aplicación. Ocultar muestras sin permiso. Mostrar campos sin interpretar y revisión humana.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Lectura de documentos"
+    },
+    {
+      "tablero": "M-V4B-Lectura",
+      "tweaks": {
+        "estado": "Sin acceso a ejemplos"
+      },
+      "actor": "Organización · Editor y muestras",
+      "titulo": "B10 · Sin acceso a ejemplos",
+      "texto": "Compará «Sin acceso a ejemplos» con «Mapeo». Separá archivo de muestra, extracción y aplicación. Un campo dudoso exige revisión. El acceso al diseño no habilita ejemplos de respuestas.",
+      "resultado": "Separar ejemplo, lectura y aplicación. Ocultar muestras sin permiso. Mostrar campos sin interpretar y revisión humana.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Lectura de documentos"
+    },
+    {
+      "tablero": "M-V4B-Lectura",
+      "tweaks": {
+        "estado": "Falta el Asistente"
+      },
+      "actor": "Organización · Editor y muestras",
+      "titulo": "B10 · Falta el Asistente",
+      "texto": "Compará «Falta el Asistente» con «Mapeo». Separá archivo de muestra, extracción y aplicación. Un campo dudoso exige revisión. El acceso al diseño no habilita ejemplos de respuestas.",
+      "resultado": "Separar ejemplo, lectura y aplicación. Ocultar muestras sin permiso. Mostrar campos sin interpretar y revisión humana.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Lectura de documentos"
+    },
+    {
+      "tablero": "M-V4B-Lectura",
+      "tweaks": {
+        "estado": "Duplicado"
+      },
+      "actor": "Organización · Editor y muestras",
+      "titulo": "B10 · Duplicado",
+      "texto": "Compará «Duplicado» con «Mapeo». Separá archivo de muestra, extracción y aplicación. Un campo dudoso exige revisión. El acceso al diseño no habilita ejemplos de respuestas.",
+      "resultado": "Separar ejemplo, lectura y aplicación. Ocultar muestras sin permiso. Mostrar campos sin interpretar y revisión humana.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Lectura de documentos"
+    },
+    {
+      "tablero": "M-V4B-Lectura",
+      "tweaks": {
+        "estado": "Seguimiento"
+      },
+      "actor": "Organización · Editor y muestras",
+      "titulo": "B10 · Seguimiento",
+      "texto": "Compará «Seguimiento» con «Mapeo». Separá archivo de muestra, extracción y aplicación. Un campo dudoso exige revisión. El acceso al diseño no habilita ejemplos de respuestas.",
+      "resultado": "Separar ejemplo, lectura y aplicación. Ocultar muestras sin permiso. Mostrar campos sin interpretar y revisión humana.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Lectura de documentos"
+    },
+    {
+      "tablero": "M-V4B-Lectura",
+      "tweaks": {
+        "estado": "Falló la lectura"
+      },
+      "actor": "Organización · Editor y muestras",
+      "titulo": "B10 · Falló la lectura",
+      "texto": "Compará «Falló la lectura» con «Mapeo». Separá archivo de muestra, extracción y aplicación. Un campo dudoso exige revisión. El acceso al diseño no habilita ejemplos de respuestas.",
+      "resultado": "Separar ejemplo, lectura y aplicación. Ocultar muestras sin permiso. Mostrar campos sin interpretar y revisión humana.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Lectura de documentos"
+    },
+    {
+      "tablero": "M-V4B-Lectura",
+      "tweaks": {
+        "estado": "Lectura en curso"
+      },
+      "actor": "Organización · Editor y muestras",
+      "titulo": "B10 · Lectura en curso",
+      "texto": "Compará «Lectura en curso» con «Mapeo». Separá archivo de muestra, extracción y aplicación. Un campo dudoso exige revisión. El acceso al diseño no habilita ejemplos de respuestas.",
+      "resultado": "Separar ejemplo, lectura y aplicación. Ocultar muestras sin permiso. Mostrar campos sin interpretar y revisión humana.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Lectura de documentos"
+    },
+    {
+      "tablero": "M-V4B-Propuesta",
+      "tweaks": {
+        "estado": "Propuesta"
+      },
+      "actor": "Organización · Asistente y editor",
+      "titulo": "B11 · Propuesta",
+      "texto": "Pasá del pedido en Inicio a la propuesta. Revisá los campos, pedí un ajuste y confirmá solo la revisión vigente. Probá falta de módulo y permiso.",
+      "resultado": "Conectar Inicio y editor. Inspeccionar la propuesta y confirmar el borrador sin publicar. Repetir sin el módulo opcional.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Armar con IA"
+    },
+    {
+      "tablero": "M-V4B-Propuesta",
+      "tweaks": {
+        "estado": "Pedido desde Inicio"
+      },
+      "actor": "Organización · Asistente y editor",
+      "titulo": "B11 · Pedido desde Inicio",
+      "texto": "Compará «Pedido desde Inicio» con «Propuesta». Partí de un pedido en Inicio, inspeccioná preguntas y catálogos y confirmá la propuesta vigente. El resultado queda como borrador.",
+      "resultado": "Conectar Inicio y editor. Inspeccionar la propuesta y confirmar el borrador sin publicar. Repetir sin el módulo opcional.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Armar con IA"
+    },
+    {
+      "tablero": "M-V4B-Propuesta",
+      "tweaks": {
+        "estado": "Inspección"
+      },
+      "actor": "Organización · Asistente y editor",
+      "titulo": "B11 · Inspección",
+      "texto": "Compará «Inspección» con «Propuesta». Partí de un pedido en Inicio, inspeccioná preguntas y catálogos y confirmá la propuesta vigente. El resultado queda como borrador.",
+      "resultado": "Conectar Inicio y editor. Inspeccionar la propuesta y confirmar el borrador sin publicar. Repetir sin el módulo opcional.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Armar con IA"
+    },
+    {
+      "tablero": "M-V4B-Propuesta",
+      "tweaks": {
+        "estado": "Ajuste solicitado"
+      },
+      "actor": "Organización · Asistente y editor",
+      "titulo": "B11 · Ajuste solicitado",
+      "texto": "Compará «Ajuste solicitado» con «Propuesta». Partí de un pedido en Inicio, inspeccioná preguntas y catálogos y confirmá la propuesta vigente. El resultado queda como borrador.",
+      "resultado": "Conectar Inicio y editor. Inspeccionar la propuesta y confirmar el borrador sin publicar. Repetir sin el módulo opcional.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Armar con IA"
+    },
+    {
+      "tablero": "M-V4B-Propuesta",
+      "tweaks": {
+        "estado": "Confirmar borrador"
+      },
+      "actor": "Organización · Asistente y editor",
+      "titulo": "B11 · Confirmar borrador",
+      "texto": "Compará «Confirmar borrador» con «Propuesta». Partí de un pedido en Inicio, inspeccioná preguntas y catálogos y confirmá la propuesta vigente. El resultado queda como borrador.",
+      "resultado": "Conectar Inicio y editor. Inspeccionar la propuesta y confirmar el borrador sin publicar. Repetir sin el módulo opcional.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Armar con IA"
+    },
+    {
+      "tablero": "M-V4B-Propuesta",
+      "tweaks": {
+        "estado": "Creando"
+      },
+      "actor": "Organización · Asistente y editor",
+      "titulo": "B11 · Creando",
+      "texto": "Compará «Creando» con «Propuesta». Partí de un pedido en Inicio, inspeccioná preguntas y catálogos y confirmá la propuesta vigente. El resultado queda como borrador.",
+      "resultado": "Conectar Inicio y editor. Inspeccionar la propuesta y confirmar el borrador sin publicar. Repetir sin el módulo opcional.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Armar con IA"
+    },
+    {
+      "tablero": "M-V4B-Propuesta",
+      "tweaks": {
+        "estado": "Borrador creado"
+      },
+      "actor": "Organización · Asistente y editor",
+      "titulo": "B11 · Borrador creado",
+      "texto": "Compará «Borrador creado» con «Propuesta». Partí de un pedido en Inicio, inspeccioná preguntas y catálogos y confirmá la propuesta vigente. El resultado queda como borrador.",
+      "resultado": "Conectar Inicio y editor. Inspeccionar la propuesta y confirmar el borrador sin publicar. Repetir sin el módulo opcional.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Armar con IA"
+    },
+    {
+      "tablero": "M-V4B-Propuesta",
+      "tweaks": {
+        "estado": "Sin Asistente"
+      },
+      "actor": "Organización · Asistente y editor",
+      "titulo": "B11 · Sin Asistente",
+      "texto": "Compará «Sin Asistente» con «Propuesta». Partí de un pedido en Inicio, inspeccioná preguntas y catálogos y confirmá la propuesta vigente. El resultado queda como borrador.",
+      "resultado": "Conectar Inicio y editor. Inspeccionar la propuesta y confirmar el borrador sin publicar. Repetir sin el módulo opcional.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Armar con IA"
+    },
+    {
+      "tablero": "M-V4B-Propuesta",
+      "tweaks": {
+        "estado": "Falta permiso"
+      },
+      "actor": "Organización · Asistente y editor",
+      "titulo": "B11 · Falta permiso",
+      "texto": "Compará «Falta permiso» con «Propuesta». Partí de un pedido en Inicio, inspeccioná preguntas y catálogos y confirmá la propuesta vigente. El resultado queda como borrador.",
+      "resultado": "Conectar Inicio y editor. Inspeccionar la propuesta y confirmar el borrador sin publicar. Repetir sin el módulo opcional.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Armar con IA"
+    },
+    {
+      "tablero": "M-V4B-Propuesta",
+      "tweaks": {
+        "estado": "Revisión anterior"
+      },
+      "actor": "Organización · Asistente y editor",
+      "titulo": "B11 · Revisión anterior",
+      "texto": "Compará «Revisión anterior» con «Propuesta». Partí de un pedido en Inicio, inspeccioná preguntas y catálogos y confirmá la propuesta vigente. El resultado queda como borrador.",
+      "resultado": "Conectar Inicio y editor. Inspeccionar la propuesta y confirmar el borrador sin publicar. Repetir sin el módulo opcional.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Armar con IA"
+    },
+    {
+      "tablero": "M-V4B-Propuesta",
+      "tweaks": {
+        "estado": "Descartar"
+      },
+      "actor": "Organización · Asistente y editor",
+      "titulo": "B11 · Descartar",
+      "texto": "Compará «Descartar» con «Propuesta». Partí de un pedido en Inicio, inspeccioná preguntas y catálogos y confirmá la propuesta vigente. El resultado queda como borrador.",
+      "resultado": "Conectar Inicio y editor. Inspeccionar la propuesta y confirmar el borrador sin publicar. Repetir sin el módulo opcional.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Armar con IA"
+    },
+    {
+      "tablero": "M-V4B-WhatsApp",
+      "tweaks": {
+        "estado": "Revisar propuesta"
+      },
+      "actor": "WhatsApp externo · Solicitud de diseño",
+      "titulo": "B12 · Revisar propuesta",
+      "texto": "Compará los dos lados del pedido. En el chat elegí Cambiar algo, revisá la nueva propuesta y confirmá. Comprobá el bloqueo de la versión anterior.",
+      "resultado": "Teléfono del interlocutor. Audio, nueva propuesta y confirmación. La inspección interna ocurre en el editor autorizado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Solicitud desde WhatsApp"
+    },
+    {
+      "tablero": "M-V4B-WhatsApp",
+      "tweaks": {
+        "estado": "Audio recibido"
+      },
+      "actor": "WhatsApp externo · Solicitud de diseño",
+      "titulo": "B12 · Audio recibido",
+      "texto": "Compará «Audio recibido» con «Revisar propuesta». En celular seguí el diálogo externo. En escritorio revisá el mismo pedido en el contexto autorizado del editor o del Asistente. La identidad del canal no otorga permisos.",
+      "resultado": "Teléfono del interlocutor. Audio, nueva propuesta y confirmación. La inspección interna ocurre en el editor autorizado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Solicitud desde WhatsApp"
+    },
+    {
+      "tablero": "M-V4B-WhatsApp",
+      "tweaks": {
+        "estado": "Pedir un cambio"
+      },
+      "actor": "WhatsApp externo · Solicitud de diseño",
+      "titulo": "B12 · Pedir un cambio",
+      "texto": "Compará «Pedir un cambio» con «Revisar propuesta». En celular seguí el diálogo externo. En escritorio revisá el mismo pedido en el contexto autorizado del editor o del Asistente. La identidad del canal no otorga permisos.",
+      "resultado": "Teléfono del interlocutor. Audio, nueva propuesta y confirmación. La inspección interna ocurre en el editor autorizado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Solicitud desde WhatsApp"
+    },
+    {
+      "tablero": "M-V4B-WhatsApp",
+      "tweaks": {
+        "estado": "Propuesta nueva"
+      },
+      "actor": "WhatsApp externo · Solicitud de diseño",
+      "titulo": "B12 · Propuesta nueva",
+      "texto": "Compará «Propuesta nueva» con «Revisar propuesta». En celular seguí el diálogo externo. En escritorio revisá el mismo pedido en el contexto autorizado del editor o del Asistente. La identidad del canal no otorga permisos.",
+      "resultado": "Teléfono del interlocutor. Audio, nueva propuesta y confirmación. La inspección interna ocurre en el editor autorizado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Solicitud desde WhatsApp"
+    },
+    {
+      "tablero": "M-V4B-WhatsApp",
+      "tweaks": {
+        "estado": "Confirmación vigente"
+      },
+      "actor": "WhatsApp externo · Solicitud de diseño",
+      "titulo": "B12 · Confirmación vigente",
+      "texto": "Compará «Confirmación vigente» con «Revisar propuesta». En celular seguí el diálogo externo. En escritorio revisá el mismo pedido en el contexto autorizado del editor o del Asistente. La identidad del canal no otorga permisos.",
+      "resultado": "Teléfono del interlocutor. Audio, nueva propuesta y confirmación. La inspección interna ocurre en el editor autorizado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Solicitud desde WhatsApp"
+    },
+    {
+      "tablero": "M-V4B-WhatsApp",
+      "tweaks": {
+        "estado": "Borrador creado"
+      },
+      "actor": "WhatsApp externo · Solicitud de diseño",
+      "titulo": "B12 · Borrador creado",
+      "texto": "Compará «Borrador creado» con «Revisar propuesta». En celular seguí el diálogo externo. En escritorio revisá el mismo pedido en el contexto autorizado del editor o del Asistente. La identidad del canal no otorga permisos.",
+      "resultado": "Teléfono del interlocutor. Audio, nueva propuesta y confirmación. La inspección interna ocurre en el editor autorizado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Solicitud desde WhatsApp"
+    },
+    {
+      "tablero": "M-V4B-WhatsApp",
+      "tweaks": {
+        "estado": "Acceso perdido"
+      },
+      "actor": "WhatsApp externo · Solicitud de diseño",
+      "titulo": "B12 · Acceso perdido",
+      "texto": "Compará «Acceso perdido» con «Revisar propuesta». En celular seguí el diálogo externo. En escritorio revisá el mismo pedido en el contexto autorizado del editor o del Asistente. La identidad del canal no otorga permisos.",
+      "resultado": "Teléfono del interlocutor. Audio, nueva propuesta y confirmación. La inspección interna ocurre en el editor autorizado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Solicitud desde WhatsApp"
+    },
+    {
+      "tablero": "M-V4B-WhatsApp",
+      "tweaks": {
+        "estado": "Versión anterior"
+      },
+      "actor": "WhatsApp externo · Solicitud de diseño",
+      "titulo": "B12 · Versión anterior",
+      "texto": "Compará «Versión anterior» con «Revisar propuesta». En celular seguí el diálogo externo. En escritorio revisá el mismo pedido en el contexto autorizado del editor o del Asistente. La identidad del canal no otorga permisos.",
+      "resultado": "Teléfono del interlocutor. Audio, nueva propuesta y confirmación. La inspección interna ocurre en el editor autorizado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Solicitud desde WhatsApp"
+    },
+    {
+      "tablero": "M-V4B-WhatsApp",
+      "tweaks": {
+        "estado": "Sin Asistente"
+      },
+      "actor": "WhatsApp externo · Solicitud de diseño",
+      "titulo": "B12 · Sin Asistente",
+      "texto": "Compará «Sin Asistente» con «Revisar propuesta». En celular seguí el diálogo externo. En escritorio revisá el mismo pedido en el contexto autorizado del editor o del Asistente. La identidad del canal no otorga permisos.",
+      "resultado": "Teléfono del interlocutor. Audio, nueva propuesta y confirmación. La inspección interna ocurre en el editor autorizado.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Solicitud desde WhatsApp"
+    },
+    {
+      "tablero": "M-V4B-Reglas",
+      "tweaks": {
+        "estado": "Reglas activas"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B13 · Reglas activas",
+      "texto": "Compará recepción, aprobación y rechazo. Revisá el correo con PDF y el permiso adicional. Ante una acción incierta evitá duplicar el envío.",
+      "resultado": "Editor en escritorio y vista dedicada en teléfono. Comparar condición, destino y ejecución con permisos revocados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas de Visita a cliente"
+    },
+    {
+      "tablero": "M-V4B-Reglas",
+      "tweaks": {
+        "estado": "Recepción"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B13 · Recepción",
+      "texto": "Compará «Recepción» con «Reglas activas». Guardar reglas afecta las nuevas respuestas sin republicar. Compará aprobación, aviso interno, WhatsApp y correo. Cada respuesta conserva la revisión que le correspondía.",
+      "resultado": "Editor en escritorio y vista dedicada en teléfono. Comparar condición, destino y ejecución con permisos revocados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas de Visita a cliente"
+    },
+    {
+      "tablero": "M-V4B-Reglas",
+      "tweaks": {
+        "estado": "Aprobación"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B13 · Aprobación",
+      "texto": "Compará «Aprobación» con «Reglas activas». Guardar reglas afecta las nuevas respuestas sin republicar. Compará aprobación, aviso interno, WhatsApp y correo. Cada respuesta conserva la revisión que le correspondía.",
+      "resultado": "Editor en escritorio y vista dedicada en teléfono. Comparar condición, destino y ejecución con permisos revocados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas de Visita a cliente"
+    },
+    {
+      "tablero": "M-V4B-Reglas",
+      "tweaks": {
+        "estado": "Rechazo"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B13 · Rechazo",
+      "texto": "Compará «Rechazo» con «Reglas activas». Guardar reglas afecta las nuevas respuestas sin republicar. Compará aprobación, aviso interno, WhatsApp y correo. Cada respuesta conserva la revisión que le correspondía.",
+      "resultado": "Editor en escritorio y vista dedicada en teléfono. Comparar condición, destino y ejecución con permisos revocados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas de Visita a cliente"
+    },
+    {
+      "tablero": "M-V4B-Reglas",
+      "tweaks": {
+        "estado": "Correo y PDF"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B13 · Correo y PDF",
+      "texto": "Compará «Correo y PDF» con «Reglas activas». Guardar reglas afecta las nuevas respuestas sin republicar. Compará aprobación, aviso interno, WhatsApp y correo. Cada respuesta conserva la revisión que le correspondía.",
+      "resultado": "Editor en escritorio y vista dedicada en teléfono. Comparar condición, destino y ejecución con permisos revocados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas de Visita a cliente"
+    },
+    {
+      "tablero": "M-V4B-Reglas",
+      "tweaks": {
+        "estado": "Sin lectura de respuestas"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B13 · Sin lectura de respuestas",
+      "texto": "Compará «Sin lectura de respuestas» con «Reglas activas». Guardar reglas afecta las nuevas respuestas sin republicar. Compará aprobación, aviso interno, WhatsApp y correo. Cada respuesta conserva la revisión que le correspondía.",
+      "resultado": "Editor en escritorio y vista dedicada en teléfono. Comparar condición, destino y ejecución con permisos revocados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas de Visita a cliente"
+    },
+    {
+      "tablero": "M-V4B-Reglas",
+      "tweaks": {
+        "estado": "Rol sin miembros"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B13 · Rol sin miembros",
+      "texto": "Compará «Rol sin miembros» con «Reglas activas». Guardar reglas afecta las nuevas respuestas sin republicar. Compará aprobación, aviso interno, WhatsApp y correo. Cada respuesta conserva la revisión que le correspondía.",
+      "resultado": "Editor en escritorio y vista dedicada en teléfono. Comparar condición, destino y ejecución con permisos revocados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas de Visita a cliente"
+    },
+    {
+      "tablero": "M-V4B-Reglas",
+      "tweaks": {
+        "estado": "Permiso retirado"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B13 · Permiso retirado",
+      "texto": "Compará «Permiso retirado» con «Reglas activas». Guardar reglas afecta las nuevas respuestas sin republicar. Compará aprobación, aviso interno, WhatsApp y correo. Cada respuesta conserva la revisión que le correspondía.",
+      "resultado": "Editor en escritorio y vista dedicada en teléfono. Comparar condición, destino y ejecución con permisos revocados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas de Visita a cliente"
+    },
+    {
+      "tablero": "M-V4B-Reglas",
+      "tweaks": {
+        "estado": "Historial"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B13 · Historial",
+      "texto": "Compará «Historial» con «Reglas activas». Guardar reglas afecta las nuevas respuestas sin republicar. Compará aprobación, aviso interno, WhatsApp y correo. Cada respuesta conserva la revisión que le correspondía.",
+      "resultado": "Editor en escritorio y vista dedicada en teléfono. Comparar condición, destino y ejecución con permisos revocados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas de Visita a cliente"
+    },
+    {
+      "tablero": "M-V4B-Reglas",
+      "tweaks": {
+        "estado": "Guardadas"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B13 · Guardadas",
+      "texto": "Compará «Guardadas» con «Reglas activas». Guardar reglas afecta las nuevas respuestas sin republicar. Compará aprobación, aviso interno, WhatsApp y correo. Cada respuesta conserva la revisión que le correspondía.",
+      "resultado": "Editor en escritorio y vista dedicada en teléfono. Comparar condición, destino y ejecución con permisos revocados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas de Visita a cliente"
+    },
+    {
+      "tablero": "M-V4B-Reglas",
+      "tweaks": {
+        "estado": "Ejecución incierta"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B13 · Ejecución incierta",
+      "texto": "Compará «Ejecución incierta» con «Reglas activas». Guardar reglas afecta las nuevas respuestas sin republicar. Compará aprobación, aviso interno, WhatsApp y correo. Cada respuesta conserva la revisión que le correspondía.",
+      "resultado": "Editor en escritorio y vista dedicada en teléfono. Comparar condición, destino y ejecución con permisos revocados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas de Visita a cliente"
+    },
+    {
+      "tablero": "M-V4B-Reglas",
+      "tweaks": {
+        "estado": "Aviso interno"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B13 · Aviso interno",
+      "texto": "Compará «Aviso interno» con «Reglas activas». Guardar reglas afecta las nuevas respuestas sin republicar. Compará aprobación, aviso interno, WhatsApp y correo. Cada respuesta conserva la revisión que le correspondía.",
+      "resultado": "Editor en escritorio y vista dedicada en teléfono. Comparar condición, destino y ejecución con permisos revocados.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas de Visita a cliente"
+    },
+    {
+      "tablero": "M-V4B-Item",
+      "tweaks": {
+        "estado": "Mismo ítem"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B14 · Mismo ítem",
+      "texto": "Alterná Coincide e Ítems diferentes. En este último la cantidad y el producto pertenecen a filas distintas. Revisá el permiso de lectura del mensaje.",
+      "resultado": "Elegir ítem, alcance y valores del bloque. Mantenerlos tras validar o cancelar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Condiciones del bloque"
+    },
+    {
+      "tablero": "M-V4B-Item",
+      "tweaks": {
+        "estado": "Coincide"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B14 · Coincide",
+      "texto": "Compará «Coincide» con «Mismo ítem». Los criterios deben coincidir en el mismo ítem. Separá el alcance de la condición del contenido que se permite incluir en el aviso.",
+      "resultado": "Elegir ítem, alcance y valores del bloque. Mantenerlos tras validar o cancelar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Condiciones del bloque"
+    },
+    {
+      "tablero": "M-V4B-Item",
+      "tweaks": {
+        "estado": "Ítems diferentes"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B14 · Ítems diferentes",
+      "texto": "Compará «Ítems diferentes» con «Mismo ítem». Los criterios deben coincidir en el mismo ítem. Separá el alcance de la condición del contenido que se permite incluir en el aviso.",
+      "resultado": "Elegir ítem, alcance y valores del bloque. Mantenerlos tras validar o cancelar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Condiciones del bloque"
+    },
+    {
+      "tablero": "M-V4B-Item",
+      "tweaks": {
+        "estado": "Valor faltante"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B14 · Valor faltante",
+      "texto": "Compará «Valor faltante» con «Mismo ítem». Los criterios deben coincidir en el mismo ítem. Separá el alcance de la condición del contenido que se permite incluir en el aviso.",
+      "resultado": "Elegir ítem, alcance y valores del bloque. Mantenerlos tras validar o cancelar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Condiciones del bloque"
+    },
+    {
+      "tablero": "M-V4B-Item",
+      "tweaks": {
+        "estado": "Editar mensaje"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B14 · Editar mensaje",
+      "texto": "Compará «Editar mensaje» con «Mismo ítem». Los criterios deben coincidir en el mismo ítem. Separá el alcance de la condición del contenido que se permite incluir en el aviso.",
+      "resultado": "Elegir ítem, alcance y valores del bloque. Mantenerlos tras validar o cancelar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Condiciones del bloque"
+    },
+    {
+      "tablero": "M-V4B-Item",
+      "tweaks": {
+        "estado": "Sin lectura"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B14 · Sin lectura",
+      "texto": "Compará «Sin lectura» con «Mismo ítem». Los criterios deben coincidir en el mismo ítem. Separá el alcance de la condición del contenido que se permite incluir en el aviso.",
+      "resultado": "Elegir ítem, alcance y valores del bloque. Mantenerlos tras validar o cancelar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Condiciones del bloque"
+    },
+    {
+      "tablero": "M-V4B-Item",
+      "tweaks": {
+        "estado": "Volver sin cambios"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B14 · Volver sin cambios",
+      "texto": "Compará «Volver sin cambios» con «Mismo ítem». Los criterios deben coincidir en el mismo ítem. Separá el alcance de la condición del contenido que se permite incluir en el aviso.",
+      "resultado": "Elegir ítem, alcance y valores del bloque. Mantenerlos tras validar o cancelar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Condiciones del bloque"
+    },
+    {
+      "tablero": "M-V4B-Item",
+      "tweaks": {
+        "estado": "Aplicada a la regla"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B14 · Aplicada a la regla",
+      "texto": "Compará «Aplicada a la regla» con «Mismo ítem». Los criterios deben coincidir en el mismo ítem. Separá el alcance de la condición del contenido que se permite incluir en el aviso.",
+      "resultado": "Elegir ítem, alcance y valores del bloque. Mantenerlos tras validar o cancelar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Condiciones del bloque"
+    },
+    {
+      "tablero": "M-V4B-Plantilla",
+      "tweaks": {
+        "estado": "Adaptar"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B15 · Adaptar",
+      "texto": "Adaptá el rol y la plantilla de salida en Organización. Contrastá el rol retirado y el cambio de revisión. No actives un ejemplo sin revisión.",
+      "resultado": "Revisar destinos, datos de muestra y autorización efectiva antes de activar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas de la plantilla"
+    },
+    {
+      "tablero": "M-V4B-Plantilla",
+      "tweaks": {
+        "estado": "Elegir rol"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B15 · Elegir rol",
+      "texto": "Compará «Elegir rol» con «Adaptar». Los ejemplos de Plataforma quedan como sugerencias hasta que una persona revisa roles, canal y autorización local. Verificá también la plantilla fuera de ventana.",
+      "resultado": "Revisar destinos, datos de muestra y autorización efectiva antes de activar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas de la plantilla"
+    },
+    {
+      "tablero": "M-V4B-Plantilla",
+      "tweaks": {
+        "estado": "Plantilla de WhatsApp"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B15 · Plantilla de WhatsApp",
+      "texto": "Compará «Plantilla de WhatsApp» con «Adaptar». Los ejemplos de Plataforma quedan como sugerencias hasta que una persona revisa roles, canal y autorización local. Verificá también la plantilla fuera de ventana.",
+      "resultado": "Revisar destinos, datos de muestra y autorización efectiva antes de activar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas de la plantilla"
+    },
+    {
+      "tablero": "M-V4B-Plantilla",
+      "tweaks": {
+        "estado": "Revisar destinos"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B15 · Revisar destinos",
+      "texto": "Compará «Revisar destinos» con «Adaptar». Los ejemplos de Plataforma quedan como sugerencias hasta que una persona revisa roles, canal y autorización local. Verificá también la plantilla fuera de ventana.",
+      "resultado": "Revisar destinos, datos de muestra y autorización efectiva antes de activar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas de la plantilla"
+    },
+    {
+      "tablero": "M-V4B-Plantilla",
+      "tweaks": {
+        "estado": "Falta un destino"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B15 · Falta un destino",
+      "texto": "Compará «Falta un destino» con «Adaptar». Los ejemplos de Plataforma quedan como sugerencias hasta que una persona revisa roles, canal y autorización local. Verificá también la plantilla fuera de ventana.",
+      "resultado": "Revisar destinos, datos de muestra y autorización efectiva antes de activar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas de la plantilla"
+    },
+    {
+      "tablero": "M-V4B-Plantilla",
+      "tweaks": {
+        "estado": "Rol retirado"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B15 · Rol retirado",
+      "texto": "Compará «Rol retirado» con «Adaptar». Los ejemplos de Plataforma quedan como sugerencias hasta que una persona revisa roles, canal y autorización local. Verificá también la plantilla fuera de ventana.",
+      "resultado": "Revisar destinos, datos de muestra y autorización efectiva antes de activar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas de la plantilla"
+    },
+    {
+      "tablero": "M-V4B-Plantilla",
+      "tweaks": {
+        "estado": "Revisión distinta"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B15 · Revisión distinta",
+      "texto": "Compará «Revisión distinta» con «Adaptar». Los ejemplos de Plataforma quedan como sugerencias hasta que una persona revisa roles, canal y autorización local. Verificá también la plantilla fuera de ventana.",
+      "resultado": "Revisar destinos, datos de muestra y autorización efectiva antes de activar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas de la plantilla"
+    },
+    {
+      "tablero": "M-V4B-Plantilla",
+      "tweaks": {
+        "estado": "Guardadas"
+      },
+      "actor": "Organización · Reglas y comprobante",
+      "titulo": "B15 · Guardadas",
+      "texto": "Compará «Guardadas» con «Adaptar». Los ejemplos de Plataforma quedan como sugerencias hasta que una persona revisa roles, canal y autorización local. Verificá también la plantilla fuera de ventana.",
+      "resultado": "Revisar destinos, datos de muestra y autorización efectiva antes de activar.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas de la plantilla"
+    },
+    {
+      "tablero": "M-V4B-Texto",
+      "tweaks": {
+        "estado": "Comparación"
+      },
+      "actor": "Organización · Reglas y Asistente",
+      "titulo": "B16 · Comparación",
+      "texto": "Llevá la propuesta al editor y confirmá. Contrastá un destino modificado y la pérdida de vigencia antes de guardar.",
+      "resultado": "Presentar borrador revisable. Confirmación humana sobre la misma versión y destino. Comparar con V3B.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas desde texto"
+    },
+    {
+      "tablero": "M-V4B-Texto",
+      "tweaks": {
+        "estado": "Pedido"
+      },
+      "actor": "Organización · Reglas y Asistente",
+      "titulo": "B16 · Pedido",
+      "texto": "Compará «Pedido» con «Comparación». Una propuesta conserva versión y destino. Incorporarla al editor no la activa. Un cambio de audiencia o revisión exige volver a revisar antes de guardar.",
+      "resultado": "Presentar borrador revisable. Confirmación humana sobre la misma versión y destino. Comparar con V3B.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas desde texto"
+    },
+    {
+      "tablero": "M-V4B-Texto",
+      "tweaks": {
+        "estado": "Generando propuesta"
+      },
+      "actor": "Organización · Reglas y Asistente",
+      "titulo": "B16 · Generando propuesta",
+      "texto": "Compará «Generando propuesta» con «Comparación». Una propuesta conserva versión y destino. Incorporarla al editor no la activa. Un cambio de audiencia o revisión exige volver a revisar antes de guardar.",
+      "resultado": "Presentar borrador revisable. Confirmación humana sobre la misma versión y destino. Comparar con V3B.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas desde texto"
+    },
+    {
+      "tablero": "M-V4B-Texto",
+      "tweaks": {
+        "estado": "Revisar mensaje"
+      },
+      "actor": "Organización · Reglas y Asistente",
+      "titulo": "B16 · Revisar mensaje",
+      "texto": "Compará «Revisar mensaje» con «Comparación». Una propuesta conserva versión y destino. Incorporarla al editor no la activa. Un cambio de audiencia o revisión exige volver a revisar antes de guardar.",
+      "resultado": "Presentar borrador revisable. Confirmación humana sobre la misma versión y destino. Comparar con V3B.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas desde texto"
+    },
+    {
+      "tablero": "M-V4B-Texto",
+      "tweaks": {
+        "estado": "Al editor"
+      },
+      "actor": "Organización · Reglas y Asistente",
+      "titulo": "B16 · Al editor",
+      "texto": "Compará «Al editor» con «Comparación». Una propuesta conserva versión y destino. Incorporarla al editor no la activa. Un cambio de audiencia o revisión exige volver a revisar antes de guardar.",
+      "resultado": "Presentar borrador revisable. Confirmación humana sobre la misma versión y destino. Comparar con V3B.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas desde texto"
+    },
+    {
+      "tablero": "M-V4B-Texto",
+      "tweaks": {
+        "estado": "Confirmar guardado"
+      },
+      "actor": "Organización · Reglas y Asistente",
+      "titulo": "B16 · Confirmar guardado",
+      "texto": "Compará «Confirmar guardado» con «Comparación». Una propuesta conserva versión y destino. Incorporarla al editor no la activa. Un cambio de audiencia o revisión exige volver a revisar antes de guardar.",
+      "resultado": "Presentar borrador revisable. Confirmación humana sobre la misma versión y destino. Comparar con V3B.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas desde texto"
+    },
+    {
+      "tablero": "M-V4B-Texto",
+      "tweaks": {
+        "estado": "Destino modificado"
+      },
+      "actor": "Organización · Reglas y Asistente",
+      "titulo": "B16 · Destino modificado",
+      "texto": "Compará «Destino modificado» con «Comparación». Una propuesta conserva versión y destino. Incorporarla al editor no la activa. Un cambio de audiencia o revisión exige volver a revisar antes de guardar.",
+      "resultado": "Presentar borrador revisable. Confirmación humana sobre la misma versión y destino. Comparar con V3B.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas desde texto"
+    },
+    {
+      "tablero": "M-V4B-Texto",
+      "tweaks": {
+        "estado": "Versión anterior"
+      },
+      "actor": "Organización · Reglas y Asistente",
+      "titulo": "B16 · Versión anterior",
+      "texto": "Compará «Versión anterior» con «Comparación». Una propuesta conserva versión y destino. Incorporarla al editor no la activa. Un cambio de audiencia o revisión exige volver a revisar antes de guardar.",
+      "resultado": "Presentar borrador revisable. Confirmación humana sobre la misma versión y destino. Comparar con V3B.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas desde texto"
+    },
+    {
+      "tablero": "M-V4B-Texto",
+      "tweaks": {
+        "estado": "Sin Asistente"
+      },
+      "actor": "Organización · Reglas y Asistente",
+      "titulo": "B16 · Sin Asistente",
+      "texto": "Compará «Sin Asistente» con «Comparación». Una propuesta conserva versión y destino. Incorporarla al editor no la activa. Un cambio de audiencia o revisión exige volver a revisar antes de guardar.",
+      "resultado": "Presentar borrador revisable. Confirmación humana sobre la misma versión y destino. Comparar con V3B.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas desde texto"
+    },
+    {
+      "tablero": "M-V4B-Texto",
+      "tweaks": {
+        "estado": "Guardadas"
+      },
+      "actor": "Organización · Reglas y Asistente",
+      "titulo": "B16 · Guardadas",
+      "texto": "Compará «Guardadas» con «Comparación». Una propuesta conserva versión y destino. Incorporarla al editor no la activa. Un cambio de audiencia o revisión exige volver a revisar antes de guardar.",
+      "resultado": "Presentar borrador revisable. Confirmación humana sobre la misma versión y destino. Comparar con V3B.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas desde texto"
+    },
+    {
+      "tablero": "M-V4B-Texto",
+      "tweaks": {
+        "estado": "Descartar"
+      },
+      "actor": "Organización · Reglas y Asistente",
+      "titulo": "B16 · Descartar",
+      "texto": "Compará «Descartar» con «Comparación». Una propuesta conserva versión y destino. Incorporarla al editor no la activa. Un cambio de audiencia o revisión exige volver a revisar antes de guardar.",
+      "resultado": "Presentar borrador revisable. Confirmación humana sobre la misma versión y destino. Comparar con V3B.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reglas desde texto"
+    },
+    {
+      "tablero": "M-V4B-Publicar",
+      "tweaks": {
+        "estado": "Revisión"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Revisión",
+      "texto": "Compará primera publicación, versión nueva y publicación solo en la app. Pasá por las dos cuentas, resultado incierto y resolución manual. Verificá que no haya una activación parcial.",
+      "resultado": "En el editor móvil separar revisión, alcance, canal y progreso. Contrastar primera publicación, nueva versión, aviso, archivos, bloque y modalidad solo app.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "M-V4B-Publicar",
+      "tweaks": {
+        "estado": "Primera publicación"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Primera publicación",
+      "texto": "Compará «Primera publicación» con «Revisión». Contrastá versión activa y propuesta. La activación requiere todas las cuentas. Ante una respuesta incierta se consulta el intento original sin repetir la publicación.",
+      "resultado": "En el editor móvil separar revisión, alcance, canal y progreso. Contrastar primera publicación, nueva versión, aviso, archivos, bloque y modalidad solo app.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "M-V4B-Publicar",
+      "tweaks": {
+        "estado": "Cambios"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Cambios",
+      "texto": "Compará «Cambios» con «Revisión». Contrastá versión activa y propuesta. La activación requiere todas las cuentas. Ante una respuesta incierta se consulta el intento original sin repetir la publicación.",
+      "resultado": "En el editor móvil separar revisión, alcance, canal y progreso. Contrastar primera publicación, nueva versión, aviso, archivos, bloque y modalidad solo app.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "M-V4B-Publicar",
+      "tweaks": {
+        "estado": "Audiencia y canal"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Audiencia y canal",
+      "texto": "Compará «Audiencia y canal» con «Revisión». Contrastá versión activa y propuesta. La activación requiere todas las cuentas. Ante una respuesta incierta se consulta el intento original sin repetir la publicación.",
+      "resultado": "En el editor móvil separar revisión, alcance, canal y progreso. Contrastar primera publicación, nueva versión, aviso, archivos, bloque y modalidad solo app.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "M-V4B-Publicar",
+      "tweaks": {
+        "estado": "Archivos y bloque"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Archivos y bloque",
+      "texto": "Compará «Archivos y bloque» con «Revisión». Contrastá versión activa y propuesta. La activación requiere todas las cuentas. Ante una respuesta incierta se consulta el intento original sin repetir la publicación.",
+      "resultado": "En el editor móvil separar revisión, alcance, canal y progreso. Contrastar primera publicación, nueva versión, aviso, archivos, bloque y modalidad solo app.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "M-V4B-Publicar",
+      "tweaks": {
+        "estado": "Solo app"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Solo app",
+      "texto": "Compará «Solo app» con «Revisión». Contrastá versión activa y propuesta. La activación requiere todas las cuentas. Ante una respuesta incierta se consulta el intento original sin repetir la publicación.",
+      "resultado": "En el editor móvil separar revisión, alcance, canal y progreso. Contrastar primera publicación, nueva versión, aviso, archivos, bloque y modalidad solo app.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "M-V4B-Publicar",
+      "tweaks": {
+        "estado": "Sin número conectado"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Sin número conectado",
+      "texto": "Compará «Sin número conectado» con «Revisión». Contrastá versión activa y propuesta. La activación requiere todas las cuentas. Ante una respuesta incierta se consulta el intento original sin repetir la publicación.",
+      "resultado": "En el editor móvil separar revisión, alcance, canal y progreso. Contrastar primera publicación, nueva versión, aviso, archivos, bloque y modalidad solo app.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "M-V4B-Publicar",
+      "tweaks": {
+        "estado": "Clientes sin canal"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Clientes sin canal",
+      "texto": "Compará «Clientes sin canal» con «Revisión». Contrastá versión activa y propuesta. La activación requiere todas las cuentas. Ante una respuesta incierta se consulta el intento original sin repetir la publicación.",
+      "resultado": "En el editor móvil separar revisión, alcance, canal y progreso. Contrastar primera publicación, nueva versión, aviso, archivos, bloque y modalidad solo app.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "M-V4B-Publicar",
+      "tweaks": {
+        "estado": "Incompatibilidades"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Incompatibilidades",
+      "texto": "Compará «Incompatibilidades» con «Revisión». Contrastá versión activa y propuesta. La activación requiere todas las cuentas. Ante una respuesta incierta se consulta el intento original sin repetir la publicación.",
+      "resultado": "En el editor móvil separar revisión, alcance, canal y progreso. Contrastar primera publicación, nueva versión, aviso, archivos, bloque y modalidad solo app.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "M-V4B-Publicar",
+      "tweaks": {
+        "estado": "Aceptada"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Aceptada",
+      "texto": "Compará «Aceptada» con «Revisión». Contrastá versión activa y propuesta. La activación requiere todas las cuentas. Ante una respuesta incierta se consulta el intento original sin repetir la publicación.",
+      "resultado": "En el editor móvil separar revisión, alcance, canal y progreso. Contrastar primera publicación, nueva versión, aviso, archivos, bloque y modalidad solo app.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "M-V4B-Publicar",
+      "tweaks": {
+        "estado": "Preparando"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Preparando",
+      "texto": "Compará «Preparando» con «Revisión». Contrastá versión activa y propuesta. La activación requiere todas las cuentas. Ante una respuesta incierta se consulta el intento original sin repetir la publicación.",
+      "resultado": "En el editor móvil separar revisión, alcance, canal y progreso. Contrastar primera publicación, nueva versión, aviso, archivos, bloque y modalidad solo app.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "M-V4B-Publicar",
+      "tweaks": {
+        "estado": "En revisión"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · En revisión",
+      "texto": "Compará «En revisión» con «Revisión». Contrastá versión activa y propuesta. La activación requiere todas las cuentas. Ante una respuesta incierta se consulta el intento original sin repetir la publicación.",
+      "resultado": "En el editor móvil separar revisión, alcance, canal y progreso. Contrastar primera publicación, nueva versión, aviso, archivos, bloque y modalidad solo app.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "M-V4B-Publicar",
+      "tweaks": {
+        "estado": "Sin confirmar"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Sin confirmar",
+      "texto": "Compará «Sin confirmar» con «Revisión». Contrastá versión activa y propuesta. La activación requiere todas las cuentas. Ante una respuesta incierta se consulta el intento original sin repetir la publicación.",
+      "resultado": "En el editor móvil separar revisión, alcance, canal y progreso. Contrastar primera publicación, nueva versión, aviso, archivos, bloque y modalidad solo app.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "M-V4B-Publicar",
+      "tweaks": {
+        "estado": "Descartar intento"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Descartar intento",
+      "texto": "Compará «Descartar intento» con «Revisión». Contrastá versión activa y propuesta. La activación requiere todas las cuentas. Ante una respuesta incierta se consulta el intento original sin repetir la publicación.",
+      "resultado": "En el editor móvil separar revisión, alcance, canal y progreso. Contrastar primera publicación, nueva versión, aviso, archivos, bloque y modalidad solo app.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "M-V4B-Publicar",
+      "tweaks": {
+        "estado": "Revisión manual"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Revisión manual",
+      "texto": "Compará «Revisión manual» con «Revisión». Contrastá versión activa y propuesta. La activación requiere todas las cuentas. Ante una respuesta incierta se consulta el intento original sin repetir la publicación.",
+      "resultado": "En el editor móvil separar revisión, alcance, canal y progreso. Contrastar primera publicación, nueva versión, aviso, archivos, bloque y modalidad solo app.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "M-V4B-Publicar",
+      "tweaks": {
+        "estado": "Activación pendiente"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Activación pendiente",
+      "texto": "Compará «Activación pendiente» con «Revisión». Contrastá versión activa y propuesta. La activación requiere todas las cuentas. Ante una respuesta incierta se consulta el intento original sin repetir la publicación.",
+      "resultado": "En el editor móvil separar revisión, alcance, canal y progreso. Contrastar primera publicación, nueva versión, aviso, archivos, bloque y modalidad solo app.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "M-V4B-Publicar",
+      "tweaks": {
+        "estado": "Publicada"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Publicada",
+      "texto": "Compará «Publicada» con «Revisión». Contrastá versión activa y propuesta. La activación requiere todas las cuentas. Ante una respuesta incierta se consulta el intento original sin repetir la publicación.",
+      "resultado": "En el editor móvil separar revisión, alcance, canal y progreso. Contrastar primera publicación, nueva versión, aviso, archivos, bloque y modalidad solo app.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "M-V4B-Publicar",
+      "tweaks": {
+        "estado": "Rechazada"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Rechazada",
+      "texto": "Compará «Rechazada» con «Revisión». Contrastá versión activa y propuesta. La activación requiere todas las cuentas. Ante una respuesta incierta se consulta el intento original sin repetir la publicación.",
+      "resultado": "En el editor móvil separar revisión, alcance, canal y progreso. Contrastar primera publicación, nueva versión, aviso, archivos, bloque y modalidad solo app.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "M-V4B-Publicar",
+      "tweaks": {
+        "estado": "Otra en curso"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Otra en curso",
+      "texto": "Compará «Otra en curso» con «Revisión». Contrastá versión activa y propuesta. La activación requiere todas las cuentas. Ante una respuesta incierta se consulta el intento original sin repetir la publicación.",
+      "resultado": "En el editor móvil separar revisión, alcance, canal y progreso. Contrastar primera publicación, nueva versión, aviso, archivos, bloque y modalidad solo app.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "M-V4B-Publicar",
+      "tweaks": {
+        "estado": "Solo consulta"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Solo consulta",
+      "texto": "Compará «Solo consulta» con «Revisión». Contrastá versión activa y propuesta. La activación requiere todas las cuentas. Ante una respuesta incierta se consulta el intento original sin repetir la publicación.",
+      "resultado": "En el editor móvil separar revisión, alcance, canal y progreso. Contrastar primera publicación, nueva versión, aviso, archivos, bloque y modalidad solo app.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "M-V4B-Publicar",
+      "tweaks": {
+        "estado": "Límite de opciones"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Límite de opciones",
+      "texto": "Compará «Límite de opciones» con «Revisión». Contrastá versión activa y propuesta. La activación requiere todas las cuentas. Ante una respuesta incierta se consulta el intento original sin repetir la publicación.",
+      "resultado": "En el editor móvil separar revisión, alcance, canal y progreso. Contrastar primera publicación, nueva versión, aviso, archivos, bloque y modalidad solo app.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "M-V4B-Publicar",
+      "tweaks": {
+        "estado": "Resolver resultado"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Resolver resultado",
+      "texto": "Compará «Resolver resultado» con «Revisión». Contrastá versión activa y propuesta. La activación requiere todas las cuentas. Ante una respuesta incierta se consulta el intento original sin repetir la publicación.",
+      "resultado": "En el editor móvil separar revisión, alcance, canal y progreso. Contrastar primera publicación, nueva versión, aviso, archivos, bloque y modalidad solo app.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "M-V4B-Publicar",
+      "tweaks": {
+        "estado": "Publicada en la app"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B17 · Publicada en la app",
+      "texto": "Compará «Publicada en la app» con «Revisión». Contrastá versión activa y propuesta. La activación requiere todas las cuentas. Ante una respuesta incierta se consulta el intento original sin repetir la publicación.",
+      "resultado": "En el editor móvil separar revisión, alcance, canal y progreso. Contrastar primera publicación, nueva versión, aviso, archivos, bloque y modalidad solo app.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Publicar versión 5"
+    },
+    {
+      "tablero": "M-V4B-Modalidad",
+      "tweaks": {
+        "estado": "Conversación"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B18 · Conversación",
+      "texto": "Alterná los cuatro modos. Probá Ambos con el comprobante incompatible. Después compará Perfiles compatibles y Una captura. El modo anterior sigue ligado a su versión.",
+      "resultado": "Decisión 317. Validar compatibilidad con WhatsApp y conservación de la modalidad de la versión anterior.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Modalidad de la versión"
+    },
+    {
+      "tablero": "M-V4B-Modalidad",
+      "tweaks": {
+        "estado": "Solo app"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B18 · Solo app",
+      "texto": "Compará «Solo app» con «Conversación». La decisión 317 fija la modalidad por versión. Solo conversación evita restricciones exclusivas del Flow. Ambos requiere validar ambos perfiles y conservar una captura por intento.",
+      "resultado": "Decisión 317. Validar compatibilidad con WhatsApp y conservación de la modalidad de la versión anterior.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Modalidad de la versión"
+    },
+    {
+      "tablero": "M-V4B-Modalidad",
+      "tweaks": {
+        "estado": "Solo Flow"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B18 · Solo Flow",
+      "texto": "Compará «Solo Flow» con «Conversación». La decisión 317 fija la modalidad por versión. Solo conversación evita restricciones exclusivas del Flow. Ambos requiere validar ambos perfiles y conservar una captura por intento.",
+      "resultado": "Decisión 317. Validar compatibilidad con WhatsApp y conservación de la modalidad de la versión anterior.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Modalidad de la versión"
+    },
+    {
+      "tablero": "M-V4B-Modalidad",
+      "tweaks": {
+        "estado": "Ambos"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B18 · Ambos",
+      "texto": "Compará «Ambos» con «Conversación». La decisión 317 fija la modalidad por versión. Solo conversación evita restricciones exclusivas del Flow. Ambos requiere validar ambos perfiles y conservar una captura por intento.",
+      "resultado": "Decisión 317. Validar compatibilidad con WhatsApp y conservación de la modalidad de la versión anterior.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Modalidad de la versión"
+    },
+    {
+      "tablero": "M-V4B-Modalidad",
+      "tweaks": {
+        "estado": "Incompatible con Flow"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B18 · Incompatible con Flow",
+      "texto": "Compará «Incompatible con Flow» con «Conversación». La decisión 317 fija la modalidad por versión. Solo conversación evita restricciones exclusivas del Flow. Ambos requiere validar ambos perfiles y conservar una captura por intento.",
+      "resultado": "Decisión 317. Validar compatibilidad con WhatsApp y conservación de la modalidad de la versión anterior.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Modalidad de la versión"
+    },
+    {
+      "tablero": "M-V4B-Modalidad",
+      "tweaks": {
+        "estado": "Perfiles compatibles"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B18 · Perfiles compatibles",
+      "texto": "Compará «Perfiles compatibles» con «Conversación». La decisión 317 fija la modalidad por versión. Solo conversación evita restricciones exclusivas del Flow. Ambos requiere validar ambos perfiles y conservar una captura por intento.",
+      "resultado": "Decisión 317. Validar compatibilidad con WhatsApp y conservación de la modalidad de la versión anterior.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Modalidad de la versión"
+    },
+    {
+      "tablero": "M-V4B-Modalidad",
+      "tweaks": {
+        "estado": "Versión anterior"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B18 · Versión anterior",
+      "texto": "Compará «Versión anterior» con «Conversación». La decisión 317 fija la modalidad por versión. Solo conversación evita restricciones exclusivas del Flow. Ambos requiere validar ambos perfiles y conservar una captura por intento.",
+      "resultado": "Decisión 317. Validar compatibilidad con WhatsApp y conservación de la modalidad de la versión anterior.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Modalidad de la versión"
+    },
+    {
+      "tablero": "M-V4B-Modalidad",
+      "tweaks": {
+        "estado": "Una captura"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B18 · Una captura",
+      "texto": "Compará «Una captura» con «Conversación». La decisión 317 fija la modalidad por versión. Solo conversación evita restricciones exclusivas del Flow. Ambos requiere validar ambos perfiles y conservar una captura por intento.",
+      "resultado": "Decisión 317. Validar compatibilidad con WhatsApp y conservación de la modalidad de la versión anterior.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Modalidad de la versión"
+    },
+    {
+      "tablero": "M-V4B-Modalidad",
+      "tweaks": {
+        "estado": "Pendiente de revisión"
+      },
+      "actor": "Organización · Versión publicada",
+      "titulo": "B18 · Pendiente de revisión",
+      "texto": "Compará «Pendiente de revisión» con «Conversación». La decisión 317 fija la modalidad por versión. Solo conversación evita restricciones exclusivas del Flow. Ambos requiere validar ambos perfiles y conservar una captura por intento.",
+      "resultado": "Decisión 317. Validar compatibilidad con WhatsApp y conservación de la modalidad de la versión anterior.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Modalidad de la versión"
+    },
+    {
+      "tablero": "M-V4B-Baja",
+      "tweaks": {
+        "estado": "Impacto"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B19 · Impacto",
+      "texto": "Compará lo que se interrumpe con lo que sigue disponible. Inspeccioná los vencimientos y probá la publicación abierta y el cambio concurrente.",
+      "resultado": "Integrar en lista y editor. Mostrar dependencias, avisos afectados y efecto sobre acceso a anteriores. Exigir revisión actual.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Dar de baja"
+    },
+    {
+      "tablero": "M-V4B-Baja",
+      "tweaks": {
+        "estado": "Desde la lista"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B19 · Desde la lista",
+      "texto": "Compará «Desde la lista» con «Impacto». Antes de aceptar, revisá respuestas, aprobaciones, sugerencias y envíos pendientes. Se interrumpen nuevas cargas, los envíos abiertos se pueden responder hasta vencer.",
+      "resultado": "Integrar en lista y editor. Mostrar dependencias, avisos afectados y efecto sobre acceso a anteriores. Exigir revisión actual.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Dar de baja"
+    },
+    {
+      "tablero": "M-V4B-Baja",
+      "tweaks": {
+        "estado": "Desde el editor"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B19 · Desde el editor",
+      "texto": "Compará «Desde el editor» con «Impacto». Antes de aceptar, revisá respuestas, aprobaciones, sugerencias y envíos pendientes. Se interrumpen nuevas cargas, los envíos abiertos se pueden responder hasta vencer.",
+      "resultado": "Integrar en lista y editor. Mostrar dependencias, avisos afectados y efecto sobre acceso a anteriores. Exigir revisión actual.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Dar de baja"
+    },
+    {
+      "tablero": "M-V4B-Baja",
+      "tweaks": {
+        "estado": "Envíos abiertos"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B19 · Envíos abiertos",
+      "texto": "Compará «Envíos abiertos» con «Impacto». Antes de aceptar, revisá respuestas, aprobaciones, sugerencias y envíos pendientes. Se interrumpen nuevas cargas, los envíos abiertos se pueden responder hasta vencer.",
+      "resultado": "Integrar en lista y editor. Mostrar dependencias, avisos afectados y efecto sobre acceso a anteriores. Exigir revisión actual.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Dar de baja"
+    },
+    {
+      "tablero": "M-V4B-Baja",
+      "tweaks": {
+        "estado": "Reglas y sugerencias"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B19 · Reglas y sugerencias",
+      "texto": "Compará «Reglas y sugerencias» con «Impacto». Antes de aceptar, revisá respuestas, aprobaciones, sugerencias y envíos pendientes. Se interrumpen nuevas cargas, los envíos abiertos se pueden responder hasta vencer.",
+      "resultado": "Integrar en lista y editor. Mostrar dependencias, avisos afectados y efecto sobre acceso a anteriores. Exigir revisión actual.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Dar de baja"
+    },
+    {
+      "tablero": "M-V4B-Baja",
+      "tweaks": {
+        "estado": "Publicación abierta"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B19 · Publicación abierta",
+      "texto": "Compará «Publicación abierta» con «Impacto». Antes de aceptar, revisá respuestas, aprobaciones, sugerencias y envíos pendientes. Se interrumpen nuevas cargas, los envíos abiertos se pueden responder hasta vencer.",
+      "resultado": "Integrar en lista y editor. Mostrar dependencias, avisos afectados y efecto sobre acceso a anteriores. Exigir revisión actual.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Dar de baja"
+    },
+    {
+      "tablero": "M-V4B-Baja",
+      "tweaks": {
+        "estado": "Cambió la situación"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B19 · Cambió la situación",
+      "texto": "Compará «Cambió la situación» con «Impacto». Antes de aceptar, revisá respuestas, aprobaciones, sugerencias y envíos pendientes. Se interrumpen nuevas cargas, los envíos abiertos se pueden responder hasta vencer.",
+      "resultado": "Integrar en lista y editor. Mostrar dependencias, avisos afectados y efecto sobre acceso a anteriores. Exigir revisión actual.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Dar de baja"
+    },
+    {
+      "tablero": "M-V4B-Baja",
+      "tweaks": {
+        "estado": "Confirmar baja"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B19 · Confirmar baja",
+      "texto": "Compará «Confirmar baja» con «Impacto». Antes de aceptar, revisá respuestas, aprobaciones, sugerencias y envíos pendientes. Se interrumpen nuevas cargas, los envíos abiertos se pueden responder hasta vencer.",
+      "resultado": "Integrar en lista y editor. Mostrar dependencias, avisos afectados y efecto sobre acceso a anteriores. Exigir revisión actual.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Dar de baja"
+    },
+    {
+      "tablero": "M-V4B-Baja",
+      "tweaks": {
+        "estado": "Procesando"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B19 · Procesando",
+      "texto": "Compará «Procesando» con «Impacto». Antes de aceptar, revisá respuestas, aprobaciones, sugerencias y envíos pendientes. Se interrumpen nuevas cargas, los envíos abiertos se pueden responder hasta vencer.",
+      "resultado": "Integrar en lista y editor. Mostrar dependencias, avisos afectados y efecto sobre acceso a anteriores. Exigir revisión actual.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Dar de baja"
+    },
+    {
+      "tablero": "M-V4B-Baja",
+      "tweaks": {
+        "estado": "De baja"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B19 · De baja",
+      "texto": "Compará «De baja» con «Impacto». Antes de aceptar, revisá respuestas, aprobaciones, sugerencias y envíos pendientes. Se interrumpen nuevas cargas, los envíos abiertos se pueden responder hasta vencer.",
+      "resultado": "Integrar en lista y editor. Mostrar dependencias, avisos afectados y efecto sobre acceso a anteriores. Exigir revisión actual.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Dar de baja"
+    },
+    {
+      "tablero": "M-V4B-Baja",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B19 · Sin permiso",
+      "texto": "Compará «Sin permiso» con «Impacto». Antes de aceptar, revisá respuestas, aprobaciones, sugerencias y envíos pendientes. Se interrumpen nuevas cargas, los envíos abiertos se pueden responder hasta vencer.",
+      "resultado": "Integrar en lista y editor. Mostrar dependencias, avisos afectados y efecto sobre acceso a anteriores. Exigir revisión actual.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Dar de baja"
+    },
+    {
+      "tablero": "M-V4B-Historico",
+      "tweaks": {
+        "estado": "Ficha histórica"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B20 · Ficha histórica",
+      "texto": "Abrí el histórico de preguntas y archivos. Contrastá Sin lectura de respuestas y Solo lectura. Revisá el retiro diferido del Flow.",
+      "resultado": "Conservar el modo de lectura y distinguir datos históricos, archivos y reglas que ya no se ejecutan.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Relevamiento de obra"
+    },
+    {
+      "tablero": "M-V4B-Historico",
+      "tweaks": {
+        "estado": "Preguntas"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B20 · Preguntas",
+      "texto": "Compará «Preguntas» con «Ficha histórica». Se mantiene la última versión y la numeración. La ficha de consulta separa el diseño histórico de la reactivación y respeta el acceso a archivos y respuestas.",
+      "resultado": "Conservar el modo de lectura y distinguir datos históricos, archivos y reglas que ya no se ejecutan.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Relevamiento de obra"
+    },
+    {
+      "tablero": "M-V4B-Historico",
+      "tweaks": {
+        "estado": "Archivos"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B20 · Archivos",
+      "texto": "Compará «Archivos» con «Ficha histórica». Se mantiene la última versión y la numeración. La ficha de consulta separa el diseño histórico de la reactivación y respeta el acceso a archivos y respuestas.",
+      "resultado": "Conservar el modo de lectura y distinguir datos históricos, archivos y reglas que ya no se ejecutan.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Relevamiento de obra"
+    },
+    {
+      "tablero": "M-V4B-Historico",
+      "tweaks": {
+        "estado": "Reglas"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B20 · Reglas",
+      "texto": "Compará «Reglas» con «Ficha histórica». Se mantiene la última versión y la numeración. La ficha de consulta separa el diseño histórico de la reactivación y respeta el acceso a archivos y respuestas.",
+      "resultado": "Conservar el modo de lectura y distinguir datos históricos, archivos y reglas que ya no se ejecutan.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Relevamiento de obra"
+    },
+    {
+      "tablero": "M-V4B-Historico",
+      "tweaks": {
+        "estado": "Envíos anteriores"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B20 · Envíos anteriores",
+      "texto": "Compará «Envíos anteriores» con «Ficha histórica». Se mantiene la última versión y la numeración. La ficha de consulta separa el diseño histórico de la reactivación y respeta el acceso a archivos y respuestas.",
+      "resultado": "Conservar el modo de lectura y distinguir datos históricos, archivos y reglas que ya no se ejecutan.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Relevamiento de obra"
+    },
+    {
+      "tablero": "M-V4B-Historico",
+      "tweaks": {
+        "estado": "Sin lectura de respuestas"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B20 · Sin lectura de respuestas",
+      "texto": "Compará «Sin lectura de respuestas» con «Ficha histórica». Se mantiene la última versión y la numeración. La ficha de consulta separa el diseño histórico de la reactivación y respeta el acceso a archivos y respuestas.",
+      "resultado": "Conservar el modo de lectura y distinguir datos históricos, archivos y reglas que ya no se ejecutan.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Relevamiento de obra"
+    },
+    {
+      "tablero": "M-V4B-Historico",
+      "tweaks": {
+        "estado": "Solo lectura"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B20 · Solo lectura",
+      "texto": "Compará «Solo lectura» con «Ficha histórica». Se mantiene la última versión y la numeración. La ficha de consulta separa el diseño histórico de la reactivación y respeta el acceso a archivos y respuestas.",
+      "resultado": "Conservar el modo de lectura y distinguir datos históricos, archivos y reglas que ya no se ejecutan.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Relevamiento de obra"
+    },
+    {
+      "tablero": "M-V4B-Historico",
+      "tweaks": {
+        "estado": "Retiro del Flow"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B20 · Retiro del Flow",
+      "texto": "Compará «Retiro del Flow» con «Ficha histórica». Se mantiene la última versión y la numeración. La ficha de consulta separa el diseño histórico de la reactivación y respeta el acceso a archivos y respuestas.",
+      "resultado": "Conservar el modo de lectura y distinguir datos históricos, archivos y reglas que ya no se ejecutan.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Relevamiento de obra"
+    },
+    {
+      "tablero": "M-V4B-Historico",
+      "tweaks": {
+        "estado": "Numeración"
+      },
+      "actor": "Organización · Ficha del formulario",
+      "titulo": "B20 · Numeración",
+      "texto": "Compará «Numeración» con «Ficha histórica». Se mantiene la última versión y la numeración. La ficha de consulta separa el diseño histórico de la reactivación y respeta el acceso a archivos y respuestas.",
+      "resultado": "Conservar el modo de lectura y distinguir datos históricos, archivos y reglas que ya no se ejecutan.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Relevamiento de obra"
+    },
+    {
+      "tablero": "M-V4B-Reactivar",
+      "tweaks": {
+        "estado": "Reactivar"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B21 · Reactivar",
+      "texto": "Recorré la reactivación. En el visor elegí Ver eliminación para comparar un borrador distinto. Probá confirmar sin marcar la revisión y con respuestas o envíos abiertos.",
+      "resultado": "Separar las consecuencias. Verificar dependencias vigentes y relectura ante operación concurrente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reactivar o eliminar"
+    },
+    {
+      "tablero": "M-V4B-Reactivar",
+      "tweaks": {
+        "estado": "Revisar versión"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B21 · Revisar versión",
+      "texto": "Compará «Revisar versión» con «Reactivar». Reactivar publica una versión nueva. La baja se levanta al activar. La eliminación lógica se ejemplifica con otro formulario sin respuestas ni envíos abiertos. El prefijo queda reservado.",
+      "resultado": "Separar las consecuencias. Verificar dependencias vigentes y relectura ante operación concurrente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reactivar o eliminar"
+    },
+    {
+      "tablero": "M-V4B-Reactivar",
+      "tweaks": {
+        "estado": "Reactivación en curso"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B21 · Reactivación en curso",
+      "texto": "Compará «Reactivación en curso» con «Reactivar». Reactivar publica una versión nueva. La baja se levanta al activar. La eliminación lógica se ejemplifica con otro formulario sin respuestas ni envíos abiertos. El prefijo queda reservado.",
+      "resultado": "Separar las consecuencias. Verificar dependencias vigentes y relectura ante operación concurrente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reactivar o eliminar"
+    },
+    {
+      "tablero": "M-V4B-Reactivar",
+      "tweaks": {
+        "estado": "Versión nueva"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B21 · Versión nueva",
+      "texto": "Compará «Versión nueva» con «Reactivar». Reactivar publica una versión nueva. La baja se levanta al activar. La eliminación lógica se ejemplifica con otro formulario sin respuestas ni envíos abiertos. El prefijo queda reservado.",
+      "resultado": "Separar las consecuencias. Verificar dependencias vigentes y relectura ante operación concurrente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reactivar o eliminar"
+    },
+    {
+      "tablero": "M-V4B-Reactivar",
+      "tweaks": {
+        "estado": "Eliminar borrador"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B21 · Eliminar borrador",
+      "texto": "Compará «Eliminar borrador» con «Reactivar». Reactivar publica una versión nueva. La baja se levanta al activar. La eliminación lógica se ejemplifica con otro formulario sin respuestas ni envíos abiertos. El prefijo queda reservado.",
+      "resultado": "Separar las consecuencias. Verificar dependencias vigentes y relectura ante operación concurrente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reactivar o eliminar"
+    },
+    {
+      "tablero": "M-V4B-Reactivar",
+      "tweaks": {
+        "estado": "Confirmar eliminación"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B21 · Confirmar eliminación",
+      "texto": "Compará «Confirmar eliminación» con «Reactivar». Reactivar publica una versión nueva. La baja se levanta al activar. La eliminación lógica se ejemplifica con otro formulario sin respuestas ni envíos abiertos. El prefijo queda reservado.",
+      "resultado": "Separar las consecuencias. Verificar dependencias vigentes y relectura ante operación concurrente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reactivar o eliminar"
+    },
+    {
+      "tablero": "M-V4B-Reactivar",
+      "tweaks": {
+        "estado": "Con respuestas"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B21 · Con respuestas",
+      "texto": "Compará «Con respuestas» con «Reactivar». Reactivar publica una versión nueva. La baja se levanta al activar. La eliminación lógica se ejemplifica con otro formulario sin respuestas ni envíos abiertos. El prefijo queda reservado.",
+      "resultado": "Separar las consecuencias. Verificar dependencias vigentes y relectura ante operación concurrente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reactivar o eliminar"
+    },
+    {
+      "tablero": "M-V4B-Reactivar",
+      "tweaks": {
+        "estado": "Con envíos abiertos"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B21 · Con envíos abiertos",
+      "texto": "Compará «Con envíos abiertos» con «Reactivar». Reactivar publica una versión nueva. La baja se levanta al activar. La eliminación lógica se ejemplifica con otro formulario sin respuestas ni envíos abiertos. El prefijo queda reservado.",
+      "resultado": "Separar las consecuencias. Verificar dependencias vigentes y relectura ante operación concurrente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reactivar o eliminar"
+    },
+    {
+      "tablero": "M-V4B-Reactivar",
+      "tweaks": {
+        "estado": "Publicación pendiente"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B21 · Publicación pendiente",
+      "texto": "Compará «Publicación pendiente» con «Reactivar». Reactivar publica una versión nueva. La baja se levanta al activar. La eliminación lógica se ejemplifica con otro formulario sin respuestas ni envíos abiertos. El prefijo queda reservado.",
+      "resultado": "Separar las consecuencias. Verificar dependencias vigentes y relectura ante operación concurrente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reactivar o eliminar"
+    },
+    {
+      "tablero": "M-V4B-Reactivar",
+      "tweaks": {
+        "estado": "Otra revisión"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B21 · Otra revisión",
+      "texto": "Compará «Otra revisión» con «Reactivar». Reactivar publica una versión nueva. La baja se levanta al activar. La eliminación lógica se ejemplifica con otro formulario sin respuestas ni envíos abiertos. El prefijo queda reservado.",
+      "resultado": "Separar las consecuencias. Verificar dependencias vigentes y relectura ante operación concurrente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reactivar o eliminar"
+    },
+    {
+      "tablero": "M-V4B-Reactivar",
+      "tweaks": {
+        "estado": "Eliminado"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B21 · Eliminado",
+      "texto": "Compará «Eliminado» con «Reactivar». Reactivar publica una versión nueva. La baja se levanta al activar. La eliminación lógica se ejemplifica con otro formulario sin respuestas ni envíos abiertos. El prefijo queda reservado.",
+      "resultado": "Separar las consecuencias. Verificar dependencias vigentes y relectura ante operación concurrente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reactivar o eliminar"
+    },
+    {
+      "tablero": "M-V4B-Reactivar",
+      "tweaks": {
+        "estado": "Solo publicación"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B21 · Solo publicación",
+      "texto": "Compará «Solo publicación» con «Reactivar». Reactivar publica una versión nueva. La baja se levanta al activar. La eliminación lógica se ejemplifica con otro formulario sin respuestas ni envíos abiertos. El prefijo queda reservado.",
+      "resultado": "Separar las consecuencias. Verificar dependencias vigentes y relectura ante operación concurrente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reactivar o eliminar"
+    },
+    {
+      "tablero": "M-V4B-Reactivar",
+      "tweaks": {
+        "estado": "Solo gestión"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B21 · Solo gestión",
+      "texto": "Compará «Solo gestión» con «Reactivar». Reactivar publica una versión nueva. La baja se levanta al activar. La eliminación lógica se ejemplifica con otro formulario sin respuestas ni envíos abiertos. El prefijo queda reservado.",
+      "resultado": "Separar las consecuencias. Verificar dependencias vigentes y relectura ante operación concurrente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reactivar o eliminar"
+    },
+    {
+      "tablero": "M-V4B-Reactivar",
+      "tweaks": {
+        "estado": "Fallo de activación"
+      },
+      "actor": "Organización · Ciclo de vida",
+      "titulo": "B21 · Fallo de activación",
+      "texto": "Compará «Fallo de activación» con «Reactivar». Reactivar publica una versión nueva. La baja se levanta al activar. La eliminación lógica se ejemplifica con otro formulario sin respuestas ni envíos abiertos. El prefijo queda reservado.",
+      "resultado": "Separar las consecuencias. Verificar dependencias vigentes y relectura ante operación concurrente.",
+      "avanzar": "Continuá al ejemplo siguiente. Cada estado parte de datos independientes.",
+      "ruta": "Formularios · Reactivar o eliminar"
+    }
+  ]
+}
