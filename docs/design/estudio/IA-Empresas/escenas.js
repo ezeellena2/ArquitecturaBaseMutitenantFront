@@ -370,32 +370,34 @@ function abrirLecturas(){
   }
 
   let asAdmin=false,prior='Pregunta',queryType='',reported=false;
+  const mcp=view.endsWith('MCP')?muestraMCP(view,demo,{root,btn,main,link,pill,box,note,pad,grid,pick,input,select,step,esc,render}):null;
   function render(focus=''){
     const chatMode=staff.includes(view),manageMode=admin.includes(view);
     const group=chatMode?staff:manageMode?admin:owner;
     const index=group.indexOf(view);
-    const heading=titles[paths.indexOf(view)];
+    const heading=mcp?mcp.titulo:titles[paths.indexOf(view)];
     const platform=view==='Plataforma';
     const actor=platform?'Martín Sosa':usageOnly?'Clara Molina':chatMode&&!fromTest?'Bruno Silva':'Lucía Fernández';
     const identity=`<div class="identity"><b>${actor==='Bruno Silva'?'BS':platform?'MS':usageOnly?'CM':'LF'}</b><div>${actor}<small>${platform?'Plataforma':'Grupo Delta'}</small></div></div>`;
     const nav=(k,text,active=false,to='')=>to?btn(to,icon(k,16)+text,'navitem '+(active?'navOn':'')):`<div class="navitem ${active?'navOn':''}">${icon(k,16)}${text}</div>`;
     const use=['Uso','Costos'].includes(view);
-    const menu=chatMode||platform||usageOnly?'':`<aside class="menu"><strong>Administración</strong>${manageMode?nav('Sparkles','Asistente')+'<div class="nest">'+nav('Settings2','Configuración',!use,'Proveedor')+nav('ChartColumn','Uso',use,'Uso')+'</div>':nav('Building2','Empresas')+nav('Settings2','Configuración')+'<div class="nest">'+nav('Layers','Bases externas',true,'Conexion')+'</div>'+nav('Bot','Asistente')}</aside>`;
-    const back=platform||usageOnly&&view==='Uso'||exit?'':view==='Claves'?'Proveedor':view==='Evaluacion'?'Modelos':view==='DatosIA'?'Revision':view==='Alcance'?'Campos':view==='Definicion'?'':view==='Conocimiento'?'Aprobada':view==='Estructura'?'':asAdmin&&view==='Revision'?'Accesos':view==='Uso'?'Proveedor':group[index-1];
+    const menu=chatMode||platform||usageOnly?'':`<aside class="menu"><strong>Administración</strong>${manageMode?nav('Sparkles','Asistente')+'<div class="nest">'+nav('Settings2','Configuración',!use,'Proveedor')+nav('ChartColumn','Uso',use,'Uso')+'</div>':nav('Building2','Empresas')+nav('Settings2','Configuración')+'<div class="nest">'+(mcp?nav('Layers','Mis servidores MCP',true):nav('Layers','Bases externas',true,'Conexion'))+'</div>'+nav('Bot','Asistente')}</aside>`;
+    const back=mcp?mcp.atras:platform||usageOnly&&view==='Uso'||exit?'':view==='Claves'?'Proveedor':view==='Evaluacion'?'Modelos':view==='DatosIA'?'Revision':view==='Alcance'?'Campos':view==='Definicion'?'':view==='Conocimiento'?'Aprobada':view==='Estructura'?'':asAdmin&&view==='Revision'?'Accesos':view==='Uso'?'Proveedor':group[index-1];
     const shell=platform?`<aside class="side"><div class="logo w-mk"><strong>Portal</strong></div>${nav('Coins','Consumo',true)}<div class="fill"></div>${identity}</aside>`:`<aside class="side"><div class="logo w-mk"><strong>Portal</strong></div><div class="tenant">Grupo Delta<small>Organización</small></div>${nav('House','Inicio',chatMode,chatMode&&!fromTest&&!['Sin permiso','Permiso revocado','Acceso retirado','Aviso de privacidad','Nueva conversación'].includes(status)?'Pregunta':'')}${nav('Building2','Empresas')}${nav('Files','Formularios')}<div class="fill"></div>${nav('ShieldCheck','Administración',!chatMode)}${identity}</aside>${menu}`;
     const goBack=back&&!chatMode?btn(back,icon('ChevronLeft',20),'icon','aria-label="Volver"'):'';
     const header=`<div class="deskHead"><span>${platform?'Plataforma':'Organización'}</span>${icon('ChevronRight',13)}<b>${heading}</b><i class="fill"></i>${icon('Bell',19)}${identity}</div><div class="phoneHead"><div class="pnav">${goBack}<div><b>${heading}</b><small>${platform?'Plataforma':'Grupo Delta'}</small></div><span class="fill"></span>${identity.split('<div>')[0]+'</div>'}</div></div>`;
     let body;
     if(chatMode)body=chat();
     else{
-      const [html,actions]=manageMode?manage():connect();
-      const numbered=!manageMode&&!asAdmin&&index<8;
-      const subtitle=view==='Definicion'||view==='Conocimiento'?north:platform?'Operador de Plataforma':manageMode?'Grupo Delta · Asistente':company;
-      body=`<div class="ia-top"><div class="ia-title">${goBack}<div><h1>${heading}</h1><small>${subtitle}</small></div></div>${numbered?pill('Paso '+(index+1)+' de 8',''):''}</div><div class="ia-content"><div class="ia-stack">${numbered?'<div class="ia-mini ia-muted">'+subtitle+' · Paso '+(index+1)+' de 8</div>':''}${notice?note(notice,'error'):''}${html}</div></div><div class="ia-actions">${actions}</div>`;
+      const [html,actions,contexto]=mcp?mcp.pantalla():manageMode?manage():connect();
+      if(mcp)notice=mcp.aviso;
+      const numbered=!mcp&&!manageMode&&!asAdmin&&index<8;
+      const subtitle=mcp?contexto:view==='Definicion'||view==='Conocimiento'?north:platform?'Operador de Plataforma':manageMode?'Grupo Delta · Asistente':company;
+      body=`<div class="ia-top"><div class="ia-title">${goBack}<div><h1>${heading}</h1><small>${subtitle}</small></div></div>${numbered?pill('Paso '+(index+1)+' de 8',''):''}</div><div class="ia-content"><div class="ia-stack">${numbered?'<div class="ia-mini ia-muted">'+subtitle+' · Paso '+(index+1)+' de 8</div>':''}${mcp?'<div class="ia-mini ia-muted">'+contexto+'</div>':''}${notice?note(notice,'error'):''}${html}</div></div><div class="ia-actions">${actions}</div>`;
     }
     const scroll=root.querySelector('.ia-content')?.scrollTop||0;
     root.innerHTML=`<div class="app">${shell}<main>${header}${body}</main></div>`;
-    applyFilter();
+    if(mcp)mcp.filtrar();else applyFilter();
     const content=root.querySelector('.ia-content');
     if(focus&&focus!=='move'&&!notice)content.scrollTop=scroll;
     const strip=root.querySelector('.ia-tab');
@@ -451,6 +453,7 @@ function abrirLecturas(){
     render('move');
   }
   function act(k){
+    if(mcp)return mcp.accion(k);
     notice='';
     if(pending&&(/^(model\d|private|shared|Claves|save)$/.test(k)))return move('Ensayo','Resultado incierto');
     if(k==='unfunded'||k==='funded')return move('Plataforma',k==='unfunded'?'Saldo insuficiente':'');
@@ -554,6 +557,7 @@ function abrirLecturas(){
   });
   root.addEventListener('change',e=>{
     const key=e.target.dataset.name;
+    if(mcp){if(e.target.matches('select'))mcp.editar(key,e.target.value);return}
     if(key==='objectScope'){common=+e.target.value===1;return render('move')}
     if(key==='proposedCode'){proposedCode=+e.target.value;render();root.querySelector('[data-name="proposedCode"]').focus();return}
     if(key==='stateCode'){stateCode=+e.target.value;return}
@@ -569,6 +573,7 @@ function abrirLecturas(){
   });
   root.addEventListener('input',e=>{
     const {value,dataset}=e.target;
+    if(mcp){if(!e.target.matches('select'))mcp.editar(dataset.name,value);return}
     if(dataset.name==='definition')definition=value;
     if(['min','meaning'].includes(dataset.name)){dirty=true;lastStep=2}
     if(dataset.name==='min'){minimum=value;resetShare()}
@@ -578,9 +583,9 @@ function abrirLecturas(){
   root.addEventListener('keydown',e=>{
     if(e.target.closest('.ia-tab')&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
       e.preventDefault();
-      const buttons=[...root.querySelectorAll('.ia-tab button')];
+      const buttons=[...root.querySelectorAll('.ia-tab button:not(:disabled)')];
       const index=buttons.indexOf(e.target)+(e.key==='ArrowLeft'?-1:1);
-      buttons[e.key==='Home'?0:e.key==='End'?3:Math.min(3,Math.max(0,index))].focus();
+      buttons[e.key==='Home'?0:e.key==='End'?buttons.length-1:Math.min(buttons.length-1,Math.max(0,index))].focus();
     }
     if(e.key==='Enter'&&!e.isComposing&&e.target.matches('.ia-compose input')){
       e.preventDefault();
@@ -606,5 +611,234 @@ function abrirLecturas(){
     render();
   }
   render();
+}
+// Lienzos del constructor. El catálogo, las conexiones y las respuestas son ficticios.
+function muestraMCP(inicio, caso, ui) {
+  const {root,btn,main,link,pill,box,note,pad,grid,pick,input,select,step,esc,render}=ui;
+  const titulos={"ServidoresMCP":"Mis servidores MCP","CrearMCP":"Crear MCP","OrigenMCP":"Explorar la base","CamposMCP":"Elegir campos","HerramientasMCP":"Herramientas","EditarMCP":"Personalizar herramienta","CanalesMCP":"Accesos y canales","PruebaMCP":"Probar el MCP","PublicarMCP":"Revisar y publicar","ConectarMCP":"Conectar el MCP","GestionMCP":"Administrar MCP"};
+  const paginas=Object.keys(titulos);
+  let pagina=inicio, aviso='', estado=caso;
+  const es=s=>estado===s;
+  const estricta=es('Privacidad estricta');
+  const empresa=es('Otra empresa')?'Delta Sur S.R.L.':'Delta Norte S.A.';
+  const objetos=['Registros','Categorías','Resumen'];
+  const campos=[['Código','Fecha','Detalle','Categoría'],['Código','Nombre','Descripción'],['Fecha','Cantidad']];
+  const tipos=[['Texto','Fecha','Texto','Texto'],['Texto','Texto','Texto'],['Fecha','Número']];
+  const canales=['Asistente','WhatsApp','Codex','ChatGPT','Otro cliente MCP'];
+  const grupos=['Equipo interno','Equipo de consulta','Solo mi cuenta'];
+  const fuentes=['Base principal','Base compartida'];
+  const automaticas=['Explorar estructura','Consultar registros','Contar coincidencias'];
+  const ayuda=['Describe objetos y campos autorizados.','Busca, filtra y ordena dentro del alcance.','Cuenta solo las filas permitidas.'];
+  const url='https://mcp.example.org/s/';
+  const numero=()=>paginas.indexOf(pagina);
+  const inicial=()=>({nombre:'Consultas generales',descripcion:'Lectura de datos del equipo',origen:0,
+    objetos:[0],campos:[[0,1],[],[]],salida:estricta?[[],[],[]]:[[0,1],[],[]],grupo:0,
+    canales:estricta?[0]:[0,1,2,3],personal:null,version:1,id:'k7w4',suspendido:false});
+  let d=inicial(), activo=0, canal=estricta?0:Math.max(0,canales.indexOf(caso)), original=null;
+  const lista=es('Primera vez')?[]:[{...inicial(),nombre:es('Nombre largo')?'Consultas de registros históricos para los equipos de todas las sucursales habilitadas':'Documentación',id:'d6r8',version:3},{...inicial(),nombre:'Consultas internas',id:'t3q2',canales:[0],suspendido:true}];
+  let busqueda=es('Sin coincidencias')?'XYZ':'', texto='', permiso=es('Acceso denegado')?1:0;
+  let probado=numero()>=8, confirmar=false, autorizar=numero()>=7&&!estricta;
+  const elegibles=()=>d.objetos.flatMap(i=>d.campos[i].map(j=>[i,j]));
+  const nombres=(i,a)=>a.map(j=>campos[i][j]).join(', ')||'Ninguno';
+  const indice=()=>elegibles().findIndex(([i,j])=>i===borrador.obj&&j===borrador.col);
+  const base=()=>({nombre:'Buscar por '+campos[d.objetos[0]][d.campos[d.objetos[0]][0]].toLowerCase(),descripcion:'Devuelve coincidencias exactas',parametro:'valor',obj:d.objetos[0],col:d.campos[d.objetos[0]][0]});
+  let borrador=base();
+  if(es('Personalizada'))d.personal=base();
+  if(es('Parámetro inválido'))borrador.parametro='';
+  if(es('Nombre repetido'))d.nombre='Documentación';
+  if(es('Sin campos'))d.campos[0]=d.salida[0]=[];
+  if(es('Sin canales'))d.canales=[];
+  if(es('Sin partición'))d.origen=1;
+  if(es('Suspendido'))d.suspendido=true;
+  if(es('WhatsApp'))canal=1;
+  if(inicio==='ConectarMCP'&&canal===0&&!estricta&&!es('Asistente'))canal=2;
+  if(numero()>=9)lista.unshift(d);
+  const textoCampos=tipo=>d.objetos.map(i=>objetos[i]+' · '+nombres(i,d[tipo][i])).join('<br>');
+  const resumen=()=>grid([['Empresa',empresa],['Conexión',fuentes[d.origen]+' · SQL Server'],['Filas',d.origen?'Separadas por empresa':'Base exclusiva'],['Visibles',textoCampos('campos')],['Al modelo',estricta?'Ningún resultado':textoCampos('salida')]]);
+  const enlace=()=>url+d.id;
+  const destinos=()=>d.canales.map(i=>canales[i]).join(' · ');
+  const externas=()=>d.canales.some(i=>i>=2);
+  const herramientas=()=>automaticas.concat(d.personal?[d.personal.nombre]:[]);
+  const personalizado=()=>d.personal?grid([['Herramienta',esc(d.personal.nombre)],['Descripción',esc(d.personal.descripcion)],['Entrada',esc(d.personal.parametro)+' · '+tipos[d.personal.obj][d.personal.col]],['Condición',objetos[d.personal.obj]+' · '+campos[d.personal.obj][d.personal.col]+' igual al valor recibido'],['Devuelve',nombres(d.personal.obj,d.campos[d.personal.obj])]]):'';
+  const navegacion=['Base','Campos','Herramientas','Accesos','Prueba','Revisión'];
+  const orden=[2,3,4,6,7,8];
+  let maximo=numero();
+  const banda=()=>'<nav class="ia-tab" aria-label="Pasos del MCP">'+navegacion.map((n,i)=>btn('mcPaso'+i,n,'',orden[i]===(numero()===5?4:numero())?'aria-current="step"':orden[i]>maximo?'disabled':'')).join('')+'</nav>';
+  const comprobacion=()=>d.objetos.some(i=>!d.campos[i].length)?'Elegí al menos un campo en cada objeto.':!estricta&&d.objetos.some(i=>!d.salida[i].length)?'Elegí qué campos podrá recibir el modelo en cada objeto.':'';
+  const listaObjetos=()=>objetos.map((n,i)=>pick('mcObjeto'+i,i===2?'Layers':'Boxes',n,(i===2?'Vista':'Tabla')+' · '+campos[i].length+' campos',d.objetos.includes(i))).join('');
+  function pantalla(){
+    const n=numero();
+    const volver=btn('mcAtras','Volver');
+    const sig=(t)=>main('mcSiguiente',t);
+    let html='',acciones='',sub=empresa;
+    if(n>1&&n<9)sub=esc(d.nombre)+' · Borrador v'+d.version;
+    if(n>=9)sub=esc(d.nombre)+' · v'+d.version;
+    switch(n){
+      case 0:
+        if(es('Sin permiso'))return [note('Necesitás permiso para administrar los MCP de esta empresa.','alert'),'',sub];
+        if(es('Cargando'))return [note('Buscando servidores de la empresa…'),btn('mcListo','Simular carga completa'),sub];
+        html=box('Servidores de la empresa','Layers',pad((lista.length?input('mcBuscar','Buscar servidor',busqueda,'type="search" placeholder="Nombre del MCP"'):'')+
+          '<div class="ia-items" data-lista>'+lista.map((x,i)=>pick('mcAbrir'+i,'Bot',esc(x.nombre),(x.suspendido?'Suspendido':'Publicado')+' · v'+x.version+' · '+x.canales.length+' canal'+(x.canales.length>1?'es':''))).join('')+'</div>'+
+          '<div data-nada>'+note(lista.length?'No hay servidores con ese nombre.':'Creá tu primer MCP. Elegí una base y decidí qué pueden consultar las personas autorizadas.')+'</div>'),pill(empresa.split(' ').slice(0,2).join(' '),''))+
+          note('Podés crear varios MCP para una misma base. Cada uno tiene su propia dirección, sus herramientas y sus accesos.');
+        acciones=main('mcNuevo','Crear MCP');break;
+      case 1:
+        html=box('Identidad del servidor','Bot',pad(input('mcNombre','Nombre del MCP',d.nombre,'maxlength="80" placeholder="Elegí un nombre"')+
+          input('mcDescripcion','Descripción opcional',d.descripcion,'maxlength="150"')+grid([['Empresa',empresa],['Operaciones','Solo lectura']])))+
+          box('Conexión SQL Server','Layers',es('Sin conexión')?pad(note('Todavía no hay una conexión verificada. Vinculá la base antes de continuar.','alert')+btn('mcAlta','Simular conexión verificada')):pad(
+          fuentes.map((f,i)=>pick('mcBase'+i,'ShieldCheck',f,i?'Partición por empresa verificada':'Exclusiva de '+empresa,d.origen===i)).join('')));
+        acciones=btn('mcSalir','Cancelar')+(es('Sin conexión')?'':sig('Explorar base'));break;
+      case 2:
+        if(['Sin objetos','Sin conexión segura','Sin partición'].includes(estado)){
+          html=note(es('Sin partición')?'No se pudo verificar la separación de filas. Revisá el vínculo con la empresa.':es('Sin objetos')?'La cuenta de lectura no ve tablas ni vistas.':'No se pudo verificar la identidad del servidor. No se consultaron datos.','alert');
+          acciones=volver+main('mcListo','Simular corrección');break;
+        }
+        html=box('Tablas y vistas','Layers',pad(input('mcFiltrar','Buscar en '+fuentes[d.origen],texto,'type="search"')+'<div class="ia-items" data-lista>'+listaObjetos()+'</div><div data-nada>'+note('No encontramos ese objeto.')+'</div>'),pill('SQL Server',''))+
+          box('Relaciones detectadas','Boxes',pad('Registros · Categoría → Categorías · Código'+note('La relación orienta la selección. No habilita tablas adicionales ni cruces automáticos.')));
+        acciones=sig('Elegir campos');break;
+      case 3:
+        html=(d.objetos.length>1?select('mcActivo','Objeto',d.objetos.map(i=>objetos[i]),d.objetos.indexOf(activo)):'')+
+          '<div class="ia-two">'+box(objetos[activo]+' · Visibles','Layers',pad(campos[activo].map((c,i)=>pick('mcCampo'+i,'Check',c,tipos[activo][i],d.campos[activo].includes(i))).join('')))+
+          box('Resultados para la IA','ShieldCheck',pad(estricta?note('Privacidad estricta. Solo se comparte la pregunta y la estructura permitida.'):(d.campos[activo].length?d.campos[activo].map(i=>pick('mcSale'+i,'ShieldCheck',campos[activo][i],d.salida[activo].includes(i)?'Puede salir':'Solo en el portal',d.salida[activo].includes(i))).join(''):note('Primero elegí los campos visibles.'))))+'</div>'+
+          note('La empresa se filtra en el servidor. Los campos nuevos requieren una revisión.');
+        acciones=sig('Ver herramientas');break;
+      case 4:
+        html=box('Generadas automáticamente','Sparkles',automaticas.map((a,i)=>step(['Layers','Search','ChartColumn'][i],a,ayuda[i],'Lectura','')).join(''))+
+          box('Personalizadas','Pencil',pad((d.personal?personalizado():note('Ya podés hacer preguntas. Agregá una herramienta solo si querés darle nombre y parámetros propios.'))+
+          btn('mcEditar',d.personal?'Editar herramienta':'Agregar herramienta')+(d.personal?link('mcQuitar','Quitar del borrador'):'')));
+        acciones=sig('Elegir accesos');break;
+      case 5:{
+        const e=elegibles(),a=e[indice()]||e[0];
+        html=box('Nueva lectura','Pencil',pad(input('mcAlias','Nombre',borrador.nombre,'maxlength="64"')+
+          input('mcAyuda','Qué hace',borrador.descripcion,'maxlength="120"')+
+          select('mcCondicion','Buscar coincidencia exacta en',e.map(([i,j])=>objetos[i]+' · '+campos[i][j]),indice())+
+          input('mcParam','Nombre del parámetro',borrador.parametro,'maxlength="36"')+
+          grid([['Tipo de entrada',tipos[a[0]][a[1]]],['Devuelve',nombres(a[0],d.campos[a[0]])],['Comparte con IA',nombres(a[0],d.salida[a[0]])]])));
+        acciones=btn('mcCancelar','Cancelar')+main('mcGuardar','Guardar herramienta');break;}
+      case 6:
+        html=box('Quién puede consultar','Users',pad(select('mcGrupo','Acceso en '+empresa,grupos,d.grupo)+
+          note('Cada persona conserva sus permisos. Publicar no habilita el acceso anónimo.')))+
+          box('Dónde se puede usar','MessageSquare',pad(canales.map((c,i)=>estricta&&i?step('LockKeyhole',c,'Resultados solo en el portal','Bloqueado',''):
+          pick('mcCanal'+i,['Sparkles','MessageSquare','Boxes','Bot','Layers'][i],c,['Con la sesión de la empresa','Solo cuentas internas verificadas','Conexión individual','Conexión individual','Cliente autorizado por la empresa'][i],d.canales.includes(i))).join('')),pill(estricta?'Estricta':'Conversacional',''))+
+          (d.canales.some(i=>i>0)?pick('mcAutorizar','ShieldCheck','Autorizar entrega fuera del portal','Solo los campos aprobados para la IA. El destino puede conservar la respuesta.',autorizar):'');
+        acciones=es('Permiso insuficiente')?'':sig('Probar MCP');
+        if(!acciones)html=note('Tu acceso permite revisar el borrador. Necesitás autorización para probarlo y publicarlo.','alert');
+        break;
+      case 7:{
+        const i=d.objetos[0],pregunta='¿Qué datos hay en '+objetos[i]+'?';
+        html=box('Vista previa','Bot',pad(select('mcIdentidad','Simular acceso',['Usuario autorizado','Usuario sin permiso'],permiso)+
+          '<div class="ia-bubble">'+pregunta+'</div>'+
+          (permiso?note('Acceso denegado. Sin herramientas visibles y sin consulta a la base.','alert'):es('Límite alcanzado')?note('Se alcanzó el límite de la prueba. El resultado quedó pendiente.','alert'):
+          grid([['Herramienta',automaticas[1]],['En el portal',nombres(i,d.campos[i])],['Al modelo',nombres(i,d.salida[i])],['Otros canales',d.canales.some(c=>c>0)?nombres(i,d.salida[i]):'Deshabilitados']])+
+          note('Respuesta simulada · '+d.campos[i].map(j=>campos[i][j]+' · '+[['R-018','17/12/2026','Ejemplo','A'],['A','Grupo 1','Ejemplo'],['17/12/2026','12']][i][j]).join(' / ')))),'<small>Datos ficticios</small>')+
+          box('Alcance de la prueba','ShieldCheck',grid([['Acceso',grupos[d.grupo]],['Canales',destinos()],['Empresa',empresa]]));
+        acciones=permiso?btn('mcPermitido','Probar con permiso'):es('Límite alcanzado')?btn('mcListo','Simular nuevo cupo'):sig('Revisar publicación');break;}
+      case 8:
+        if(es('Cambió el esquema')||es('Conflicto')){
+          html=note(es('Conflicto')?'Alguien guardó otra versión. No se modificó la publicación.':'Cambió la estructura de la base. Revisá los campos antes de repetir la prueba.','alert');acciones=btn('mcRevisar','Revisar de nuevo');break;
+        }
+        html=box(esc(d.nombre),'Bot',resumen(),pill('v'+d.version,''))+
+          box('Al publicar','ShieldCheck',grid([['Herramientas',herramientas().map(esc).join(' · ')],['Acceso',grupos[d.grupo]],['Canales',destinos()],['Dirección',externas()?enlace():'Uso interno']])+personalizado())+
+          pick('mcAcepto','Check','Confirmo el alcance y los destinos',d.version>1?'La revisión reemplazará la versión anterior.':'Se habilitará el acceso a las personas autorizadas.',confirmar);
+        acciones=main('mcPublicar',d.version>1?'Publicar revisión':'Publicar MCP');break;
+      case 9:
+        html=box(esc(d.nombre),'CircleCheck',grid([['Empresa',empresa],['Versión','v'+d.version+' · Solo lectura']]),pill('Publicado'))+
+          box('Elegí dónde conectarlo','Layers',pad('<div class="ia-row">'+d.canales.map(i=>btn('mcDestino'+i,canales[i],i===canal?'btn primary':'btn','aria-pressed="'+(i===canal)+'"')).join('')+'</div>'+
+          (canal>=2?input('mcUrl','URL del MCP · Ejemplo',enlace())+btn('mcSeleccionar','Seleccionar URL')+
+          note('En '+canales[canal]+', agregá un servidor MCP remoto, pegá la URL e iniciá sesión. Revisá las herramientas disponibles. La URL sola no da acceso.'):
+          note(canal?'Usá el chat interno de WhatsApp con una cuenta vinculada y verificada. Los contactos externos quedan excluidos.':'Abrí Inicio en la empresa indicada. El Asistente ofrece las herramientas según tus permisos.'))))+
+          note('Esta demostración no crea conexiones ni envía datos.');
+        acciones=main('mcGestion','Administrar MCP');break;
+      case 10:
+        if(es('Acceso revocado'))return [note('Ya no tenés permiso para administrar este MCP.','alert'),'',empresa];
+        if(es('Confirmar suspensión'))return [box('¿Suspender este MCP?','ShieldAlert',pad('Se interrumpe el acceso a '+esc(d.nombre)+' en todos los canales. Las demás publicaciones siguen activas.')),btn('mcGestion','Cancelar')+main('mcSuspender','Suspender'),sub];
+        html=box(esc(d.nombre),'Bot',resumen()+grid([['Versión','v'+d.version],['Canales',destinos()],['Acceso',grupos[d.grupo]],['Herramientas',herramientas().map(esc).join(' · ')]]),pill(d.suspendido?'Suspendido':'Publicado',d.suspendido?'':'good'))+
+        (d.suspendido?note('Se canceló el acceso en todos los canales. Revisá y probá una nueva versión para reactivar.','alert'):pad(link('mcConectar','Instrucciones de conexión')+link('mcPausa','Suspender en todos los canales')));
+        acciones=btn('mcLista','Mis MCP')+main('mcRevision','Nueva revisión');break;
+    }
+    return [(n>1&&n<9&&n!==5?banda():'')+html,acciones,sub];
+  }
+  const ir=(p,estadoNuevo='')=>{pagina=paginas[p];estado=estadoNuevo;aviso='';maximo=Math.max(maximo,p);render('move')};
+  function invalidar(){probado=confirmar=false;maximo=numero();autorizar=false}
+  function alternar(a,i){if(a.includes(i))a.splice(a.indexOf(i),1);else a.push(i);a.sort((x,y)=>x-y)}
+  function accion(k){
+    aviso='';
+    const n=numero(),i=Number(k.slice(-1));
+    if(k==='mcNuevo'){permiso=0;d=inicial();d.nombre=d.descripcion='';d.objetos=[];d.salida=[[],[],[]];d.campos=[[],[],[]];d.canales=[0];d.id='p'+(lista.length+1)+'z8';original=null;maximo=1;texto='';invalidar();return ir(1)}
+    if(k==='mcSalir'||k==='mcLista'){busqueda='';return ir(0)}
+    if(k.startsWith('mcAbrir')){d=lista[+k.slice(7)];return ir(10)}
+    if(k==='mcAtras')return ir(es('Confirmar suspensión')?10:n===5?4:n===6?4:n===9?10:n===10?0:n-1);
+    if(k==='mcListo'||k==='mcAlta')return ir(n);
+    if(k==='mcRevisar'){invalidar();maximo=2;return ir(2)}
+    if(k.startsWith('mcPaso')){
+      if(es('Conflicto')||es('Cambió el esquema'))maximo=2;
+      const paso=orden[i];if(paso>maximo||paso===n)return;
+      return ir(paso);
+    }
+    if(k.startsWith('mcBase')&&i!==d.origen){d.origen=i;d.objetos=[];d.campos=[[],[],[]];d.salida=[[],[],[]];d.personal=null;invalidar()}
+    if(k.startsWith('mcObjeto')){alternar(d.objetos,i);d.campos[i]=[];d.salida[i]=[];d.personal=null;invalidar()}
+    if(k.startsWith('mcCampo')){alternar(d.campos[activo],i);d.salida[activo]=d.salida[activo].filter(j=>d.campos[activo].includes(j));d.personal=null;invalidar()}
+    if(k.startsWith('mcSale')){alternar(d.salida[activo],i);d.personal=null;invalidar()}
+    if(k==='mcEditar'){borrador={...(d.personal||base())};return ir(5)}
+    if(k==='mcCancelar')return ir(4);
+    if(k==='mcGuardar'){
+      if(!borrador.nombre.trim()||!borrador.descripcion.trim()||!borrador.parametro.trim())aviso='Completá el nombre, la descripción y el parámetro.';
+      else if(automaticas.some(a=>a.toLowerCase()===borrador.nombre.trim().toLowerCase()))aviso='Ese nombre ya identifica otra herramienta.';
+      else{d.personal={...borrador};invalidar();return ir(4)}
+    }
+    if(k==='mcQuitar'){d.personal=null;invalidar()}
+    if(k.startsWith('mcCanal')){alternar(d.canales,i);invalidar()}
+    if(k==='mcAutorizar'){autorizar=!autorizar;confirmar=probado=false;maximo=6}
+    if(k==='mcPermitido'){permiso=0;return ir(7)}
+    if(k==='mcAcepto')confirmar=!confirmar;
+    if(k==='mcSiguiente'){
+      if(n===1&&!d.nombre.trim())aviso='Ingresá un nombre para tu MCP.';
+      else if(n===1&&lista.some(x=>x!==original&&x.nombre.toLowerCase()===d.nombre.trim().toLowerCase()))aviso='Ya existe un servidor con ese nombre en la empresa.';
+      else if(n===2&&!d.objetos.length)aviso='Elegí una tabla o vista para continuar.';
+      else if(n===3&&comprobacion())aviso=comprobacion();
+      else if(n===6&&!d.canales.length)aviso='Elegí al menos un canal.';
+      else if(n===6&&d.canales.some(c=>c>0)&&!autorizar)aviso='Confirmá la entrega fuera del portal o dejá solo el Asistente.';
+      else{
+        if(n===2)activo=d.objetos[0];
+        if(n===7)probado=true;
+        return ir(n===4?6:n+1)
+      }
+    }
+    if(k==='mcPublicar'){
+      if(!probado||!confirmar)aviso='Revisá la prueba y confirmá el alcance antes de publicar.';
+      else{d.suspendido=false;if(original)lista.splice(lista.indexOf(original),1,d);else lista.unshift(d);canal=d.canales.find(c=>c>=2)??d.canales[0];return ir(9)}
+    }
+    if(k.startsWith('mcDestino'))canal=i;
+    if(k==='mcSeleccionar'){root.querySelector('[data-name=mcUrl]').select();return}
+    if(k==='mcConectar'){canal=d.canales[0];return ir(9)}
+    if(k==='mcGestion')return ir(10);
+    if(k==='mcPausa')return ir(10,'Confirmar suspensión');
+    if(k==='mcSuspender'){d.suspendido=true;return ir(10)}
+    if(k==='mcRevision'){permiso=0;original=d;d=JSON.parse(JSON.stringify(d));d.version++;maximo=1;invalidar();texto='';return ir(1)}
+    render(aviso?'move':k)
+  }
+  function filtrar(){
+    const cont=root.querySelector('[data-lista]');if(!cont)return;
+    let visibles=0;
+    for(const item of cont.children){
+      const ver=item.querySelector('b').textContent.toLowerCase().includes((numero()?texto:busqueda).toLowerCase().trim());
+      item.style.display=ver?'':'none';if(ver)visibles++;
+    }
+    root.querySelector('[data-nada]').hidden=!!visibles;
+  }
+  function editar(k,v){
+    if(k==='mcBuscar'){busqueda=v;return filtrar()}
+    if(k==='mcFiltrar'){texto=v;return filtrar()}
+    if(k==='mcNombre'){d.nombre=v;invalidar()}
+    if(k==='mcDescripcion'){d.descripcion=v;invalidar()}
+    if(k==='mcAlias')borrador.nombre=v;
+    if(k==='mcAyuda')borrador.descripcion=v;
+    if(k==='mcParam')borrador.parametro=v;
+    if(k==='mcGrupo'){d.grupo=+v;invalidar();render()}
+    if(k==='mcIdentidad'){permiso=+v;probado=confirmar=false;maximo=7;render()}
+    if(k==='mcActivo'){activo=d.objetos[+v];render()}
+    if(k==='mcCondicion'){[borrador.obj,borrador.col]=elegibles()[+v];render()}
+  }
+  return {pantalla,accion,editar,filtrar,get aviso(){return aviso},get titulo(){return titulos[pagina]},get atras(){return numero()&&!es('Sin permiso')&&!es('Acceso revocado')?'mcAtras':''}};
 }
 abrirLecturas();

@@ -1,11 +1,15 @@
 {
   "v": 3,
-  "title": "IA · Empresas · Propuesta",
+  "title": "MCP e IA · Propuesta",
   "launch": {
     "view": "canvas",
-    "page": "dueno"
+    "page": "mcp"
   },
   "pages": [
+    {
+      "id": "mcp",
+      "name": "Crear y publicar un MCP"
+    },
     {
       "id": "dueno",
       "name": "Conectar el sistema"
@@ -20,6 +24,204 @@
     }
   ],
   "boards": {
+    "IA-ServidoresMCP.dc.html": {
+      "page": "mcp",
+      "w": 1440,
+      "h": 900,
+      "title": "01 · Mis servidores MCP · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "M-IA-ServidoresMCP.dc.html": {
+      "page": "mcp",
+      "w": 390,
+      "h": 844,
+      "title": "01 · Mis servidores MCP · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 0
+    },
+    "IA-CrearMCP.dc.html": {
+      "page": "mcp",
+      "w": 1440,
+      "h": 900,
+      "title": "02 · Crear MCP · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 1080
+    },
+    "M-IA-CrearMCP.dc.html": {
+      "page": "mcp",
+      "w": 390,
+      "h": 844,
+      "title": "02 · Crear MCP · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 1080
+    },
+    "IA-OrigenMCP.dc.html": {
+      "page": "mcp",
+      "w": 1440,
+      "h": 900,
+      "title": "03 · Explorar la base · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 2160
+    },
+    "M-IA-OrigenMCP.dc.html": {
+      "page": "mcp",
+      "w": 390,
+      "h": 844,
+      "title": "03 · Explorar la base · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 2160
+    },
+    "IA-CamposMCP.dc.html": {
+      "page": "mcp",
+      "w": 1440,
+      "h": 900,
+      "title": "04 · Elegir campos · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 3240
+    },
+    "M-IA-CamposMCP.dc.html": {
+      "page": "mcp",
+      "w": 390,
+      "h": 844,
+      "title": "04 · Elegir campos · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 3240
+    },
+    "IA-HerramientasMCP.dc.html": {
+      "page": "mcp",
+      "w": 1440,
+      "h": 900,
+      "title": "05 · Herramientas · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 4320
+    },
+    "M-IA-HerramientasMCP.dc.html": {
+      "page": "mcp",
+      "w": 390,
+      "h": 844,
+      "title": "05 · Herramientas · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 4320
+    },
+    "IA-EditarMCP.dc.html": {
+      "page": "mcp",
+      "w": 1440,
+      "h": 900,
+      "title": "06 · Personalizar herramienta · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 5400
+    },
+    "M-IA-EditarMCP.dc.html": {
+      "page": "mcp",
+      "w": 390,
+      "h": 844,
+      "title": "06 · Personalizar herramienta · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 5400
+    },
+    "IA-CanalesMCP.dc.html": {
+      "page": "mcp",
+      "w": 1440,
+      "h": 900,
+      "title": "07 · Accesos y canales · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 6480
+    },
+    "M-IA-CanalesMCP.dc.html": {
+      "page": "mcp",
+      "w": 390,
+      "h": 844,
+      "title": "07 · Accesos y canales · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 6480
+    },
+    "IA-PruebaMCP.dc.html": {
+      "page": "mcp",
+      "w": 1440,
+      "h": 900,
+      "title": "08 · Probar el MCP · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 7560
+    },
+    "M-IA-PruebaMCP.dc.html": {
+      "page": "mcp",
+      "w": 390,
+      "h": 844,
+      "title": "08 · Probar el MCP · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 7560
+    },
+    "IA-PublicarMCP.dc.html": {
+      "page": "mcp",
+      "w": 1440,
+      "h": 900,
+      "title": "09 · Revisar y publicar · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 8640
+    },
+    "M-IA-PublicarMCP.dc.html": {
+      "page": "mcp",
+      "w": 390,
+      "h": 844,
+      "title": "09 · Revisar y publicar · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 8640
+    },
+    "IA-ConectarMCP.dc.html": {
+      "page": "mcp",
+      "w": 1440,
+      "h": 900,
+      "title": "10 · Conectar el MCP · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 9720
+    },
+    "M-IA-ConectarMCP.dc.html": {
+      "page": "mcp",
+      "w": 390,
+      "h": 844,
+      "title": "10 · Conectar el MCP · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 9720
+    },
+    "IA-GestionMCP.dc.html": {
+      "page": "mcp",
+      "w": 1440,
+      "h": 900,
+      "title": "11 · Administrar MCP · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 10800
+    },
+    "M-IA-GestionMCP.dc.html": {
+      "page": "mcp",
+      "w": 390,
+      "h": 844,
+      "title": "11 · Administrar MCP · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 10800
+    },
     "IA-Conexion.dc.html": {
       "page": "dueno",
       "w": 1440,
@@ -634,6 +836,28 @@
     }
   },
   "order": [
+    "IA-ServidoresMCP.dc.html",
+    "M-IA-ServidoresMCP.dc.html",
+    "IA-CrearMCP.dc.html",
+    "M-IA-CrearMCP.dc.html",
+    "IA-OrigenMCP.dc.html",
+    "M-IA-OrigenMCP.dc.html",
+    "IA-CamposMCP.dc.html",
+    "M-IA-CamposMCP.dc.html",
+    "IA-HerramientasMCP.dc.html",
+    "M-IA-HerramientasMCP.dc.html",
+    "IA-EditarMCP.dc.html",
+    "M-IA-EditarMCP.dc.html",
+    "IA-CanalesMCP.dc.html",
+    "M-IA-CanalesMCP.dc.html",
+    "IA-PruebaMCP.dc.html",
+    "M-IA-PruebaMCP.dc.html",
+    "IA-PublicarMCP.dc.html",
+    "M-IA-PublicarMCP.dc.html",
+    "IA-ConectarMCP.dc.html",
+    "M-IA-ConectarMCP.dc.html",
+    "IA-GestionMCP.dc.html",
+    "M-IA-GestionMCP.dc.html",
     "IA-Conexion.dc.html",
     "M-IA-Conexion.dc.html",
     "IA-Tunel.dc.html",
@@ -704,6 +928,94 @@
     "M-IA-Plataforma.dc.html"
   ],
   "notes": {
+    "IA-ServidoresMCP": {
+      "page": "mcp",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Mis servidores MCP · Base V2A-Usuarios y su par móvil. Buscá un servidor de la empresa, abrí uno publicado o elegí Crear MCP. Cada uno tiene su propio catálogo. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-CrearMCP": {
+      "page": "mcp",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Crear MCP · Base T22R-Conexion y su par móvil. Dale un nombre, revisá la empresa activa y elegí una conexión verificada de SQL Server. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-OrigenMCP": {
+      "page": "mcp",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Explorar la base · Base T22R-Consulta y su par móvil. Seleccioná tablas o vistas. Las relaciones detectadas son informativas y los objetos nuevos quedan sin marcar. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-CamposMCP": {
+      "page": "mcp",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Elegir campos · Base T22R-Consulta y su par móvil. Revisá cada objeto seleccionado. Elegí campos visibles y el subconjunto que puede recibir un modelo. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-HerramientasMCP": {
+      "page": "mcp",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Herramientas · Base T22R-Consulta y su par móvil. Probá el catálogo automático directamente o agregá una herramienta con nombre, parámetro y salidas. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-EditarMCP": {
+      "page": "mcp",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Personalizar herramienta · Base T22R-Consulta y su par móvil. Opcional. Elegí un objeto, editá la descripción y definí un parámetro tipado. Guardá o cancelá. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-CanalesMCP": {
+      "page": "mcp",
+      "x": 0,
+      "y": 7400,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Accesos y canales · Base V2G-Consentimiento y su par móvil. Elegí quién puede consultar y por qué canales. La modalidad de privacidad viene de la organización. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PruebaMCP": {
+      "page": "mcp",
+      "x": 0,
+      "y": 8480,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Probar el MCP · Base V2G-Respuesta y su par móvil. Probá la misma lectura con acceso válido y con acceso denegado. Compará qué verían el canal y el modelo. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PublicarMCP": {
+      "page": "mcp",
+      "x": 0,
+      "y": 9560,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Revisar y publicar · Base V2G-Consentimiento y su par móvil. Revisá servidor, empresa, versión, herramientas y destinatarios. Confirmá la publicación de ejemplo. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-ConectarMCP": {
+      "page": "mcp",
+      "x": 0,
+      "y": 10640,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Conectar el MCP · Base T22R-Conexion y su par móvil. Seleccioná un canal habilitado. Revisá la URL de ejemplo y cómo se autentica cada persona. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-GestionMCP": {
+      "page": "mcp",
+      "x": 0,
+      "y": 11720,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Administrar MCP · Base V2A-Usuarios y su par móvil. Creá una revisión sin reemplazar la publicada o suspendé el acceso en todos los canales. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
     "IA-Conexion": {
       "page": "dueno",
       "x": 0,

@@ -1,0 +1,524 @@
+{
+  "id": "ia-mcp-escritorio",
+  "titulo": "IA · Crear y publicar un MCP · Escritorio",
+  "orden": 808,
+  "resumen": "Propuesta · Grupo Delta. Datos ficticios y operaciones simuladas.",
+  "pasos": [
+    {
+      "tablero": "IA-ServidoresMCP",
+      "tweaks": {
+        "estado": "Mis servidores MCP"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Mis servidores MCP",
+      "texto": "Buscá un servidor de la empresa, abrí uno publicado o elegí Crear MCP. Cada uno tiene su propio catálogo.",
+      "resultado": "Buscá un servidor de la empresa, abrí uno publicado o elegí Crear MCP. Cada uno tiene su propio catálogo.",
+      "avanzar": "Siguiente · Crear MCP",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-CrearMCP",
+      "tweaks": {
+        "estado": "Crear MCP"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Crear MCP",
+      "texto": "Dale un nombre, revisá la empresa activa y elegí una conexión verificada de SQL Server.",
+      "resultado": "Dale un nombre, revisá la empresa activa y elegí una conexión verificada de SQL Server.",
+      "avanzar": "Siguiente · Explorar la base",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-OrigenMCP",
+      "tweaks": {
+        "estado": "Explorar la base"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Explorar la base",
+      "texto": "Seleccioná tablas o vistas. Las relaciones detectadas son informativas y los objetos nuevos quedan sin marcar.",
+      "resultado": "Seleccioná tablas o vistas. Las relaciones detectadas son informativas y los objetos nuevos quedan sin marcar.",
+      "avanzar": "Siguiente · Elegir campos",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-CamposMCP",
+      "tweaks": {
+        "estado": "Elegir campos"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Elegir campos",
+      "texto": "Revisá cada objeto seleccionado. Elegí campos visibles y el subconjunto que puede recibir un modelo.",
+      "resultado": "Revisá cada objeto seleccionado. Elegí campos visibles y el subconjunto que puede recibir un modelo.",
+      "avanzar": "Siguiente · Herramientas",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-HerramientasMCP",
+      "tweaks": {
+        "estado": "Herramientas"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Herramientas",
+      "texto": "Probá el catálogo automático directamente o agregá una herramienta con nombre, parámetro y salidas.",
+      "resultado": "Probá el catálogo automático directamente o agregá una herramienta con nombre, parámetro y salidas.",
+      "avanzar": "Siguiente · Personalizar herramienta",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-EditarMCP",
+      "tweaks": {
+        "estado": "Personalizar herramienta"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Personalizar herramienta",
+      "texto": "Opcional. Elegí un objeto, editá la descripción y definí un parámetro tipado. Guardá o cancelá.",
+      "resultado": "Opcional. Elegí un objeto, editá la descripción y definí un parámetro tipado. Guardá o cancelá.",
+      "avanzar": "Siguiente · Accesos y canales",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-CanalesMCP",
+      "tweaks": {
+        "estado": "Accesos y canales"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Accesos y canales",
+      "texto": "Elegí quién puede consultar y por qué canales. La modalidad de privacidad viene de la organización.",
+      "resultado": "Elegí quién puede consultar y por qué canales. La modalidad de privacidad viene de la organización.",
+      "avanzar": "Siguiente · Probar el MCP",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-PruebaMCP",
+      "tweaks": {
+        "estado": "Probar el MCP"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Probar el MCP",
+      "texto": "Probá la misma lectura con acceso válido y con acceso denegado. Compará qué verían el canal y el modelo.",
+      "resultado": "Probá la misma lectura con acceso válido y con acceso denegado. Compará qué verían el canal y el modelo.",
+      "avanzar": "Siguiente · Revisar y publicar",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-PublicarMCP",
+      "tweaks": {
+        "estado": "Revisar y publicar"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Revisar y publicar",
+      "texto": "Revisá servidor, empresa, versión, herramientas y destinatarios. Confirmá la publicación de ejemplo.",
+      "resultado": "Revisá servidor, empresa, versión, herramientas y destinatarios. Confirmá la publicación de ejemplo.",
+      "avanzar": "Siguiente · Conectar el MCP",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-ConectarMCP",
+      "tweaks": {
+        "estado": "Conectar el MCP"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Conectar el MCP",
+      "texto": "Seleccioná un canal habilitado. Revisá la URL de ejemplo y cómo se autentica cada persona.",
+      "resultado": "Seleccioná un canal habilitado. Revisá la URL de ejemplo y cómo se autentica cada persona.",
+      "avanzar": "Siguiente · Administrar MCP",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-GestionMCP",
+      "tweaks": {
+        "estado": "Administrar MCP"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Administrar MCP",
+      "texto": "Creá una revisión sin reemplazar la publicada o suspendé el acceso en todos los canales.",
+      "resultado": "Creá una revisión sin reemplazar la publicada o suspendé el acceso en todos los canales.",
+      "avanzar": "A continuación, casos independientes.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-ServidoresMCP",
+      "tweaks": {
+        "estado": "Primera vez"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Mis servidores MCP · Primera vez",
+      "texto": "Caso independiente · Primera vez. Buscá un servidor de la empresa, abrí uno publicado o elegí Crear MCP. Cada uno tiene su propio catálogo.",
+      "resultado": "Primera vez",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-ServidoresMCP",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Mis servidores MCP · Sin coincidencias",
+      "texto": "Caso independiente · Sin coincidencias. Buscá un servidor de la empresa, abrí uno publicado o elegí Crear MCP. Cada uno tiene su propio catálogo.",
+      "resultado": "Sin coincidencias",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-ServidoresMCP",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Mis servidores MCP · Sin permiso",
+      "texto": "Caso independiente · Sin permiso. Buscá un servidor de la empresa, abrí uno publicado o elegí Crear MCP. Cada uno tiene su propio catálogo.",
+      "resultado": "Sin permiso",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-ServidoresMCP",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Mis servidores MCP · Cargando",
+      "texto": "Caso independiente · Cargando. Buscá un servidor de la empresa, abrí uno publicado o elegí Crear MCP. Cada uno tiene su propio catálogo.",
+      "resultado": "Cargando",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-ServidoresMCP",
+      "tweaks": {
+        "estado": "Nombre largo"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Mis servidores MCP · Nombre largo",
+      "texto": "Caso independiente · Nombre largo. Buscá un servidor de la empresa, abrí uno publicado o elegí Crear MCP. Cada uno tiene su propio catálogo.",
+      "resultado": "Nombre largo",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-CrearMCP",
+      "tweaks": {
+        "estado": "Nombre repetido"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Crear MCP · Nombre repetido",
+      "texto": "Caso independiente · Nombre repetido. Dale un nombre, revisá la empresa activa y elegí una conexión verificada de SQL Server.",
+      "resultado": "Nombre repetido",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-CrearMCP",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Crear MCP · Sin conexión",
+      "texto": "Caso independiente · Sin conexión. Dale un nombre, revisá la empresa activa y elegí una conexión verificada de SQL Server.",
+      "resultado": "Sin conexión",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-CrearMCP",
+      "tweaks": {
+        "estado": "Otra empresa"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Crear MCP · Otra empresa",
+      "texto": "Caso independiente · Otra empresa. Dale un nombre, revisá la empresa activa y elegí una conexión verificada de SQL Server.",
+      "resultado": "Otra empresa",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-OrigenMCP",
+      "tweaks": {
+        "estado": "Sin objetos"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Explorar la base · Sin objetos",
+      "texto": "Caso independiente · Sin objetos. Seleccioná tablas o vistas. Las relaciones detectadas son informativas y los objetos nuevos quedan sin marcar.",
+      "resultado": "Sin objetos",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-OrigenMCP",
+      "tweaks": {
+        "estado": "Sin conexión segura"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Explorar la base · Sin conexión segura",
+      "texto": "Caso independiente · Sin conexión segura. Seleccioná tablas o vistas. Las relaciones detectadas son informativas y los objetos nuevos quedan sin marcar.",
+      "resultado": "Sin conexión segura",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-OrigenMCP",
+      "tweaks": {
+        "estado": "Sin partición"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Explorar la base · Sin partición",
+      "texto": "Caso independiente · Sin partición. Seleccioná tablas o vistas. Las relaciones detectadas son informativas y los objetos nuevos quedan sin marcar.",
+      "resultado": "Sin partición",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-CamposMCP",
+      "tweaks": {
+        "estado": "Sin campos"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Elegir campos · Sin campos",
+      "texto": "Caso independiente · Sin campos. Revisá cada objeto seleccionado. Elegí campos visibles y el subconjunto que puede recibir un modelo.",
+      "resultado": "Sin campos",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-CamposMCP",
+      "tweaks": {
+        "estado": "Privacidad estricta"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Elegir campos · Privacidad estricta",
+      "texto": "Caso independiente · Privacidad estricta. Revisá cada objeto seleccionado. Elegí campos visibles y el subconjunto que puede recibir un modelo.",
+      "resultado": "Privacidad estricta",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-HerramientasMCP",
+      "tweaks": {
+        "estado": "Solo automáticas"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Herramientas · Solo automáticas",
+      "texto": "Caso independiente · Solo automáticas. Probá el catálogo automático directamente o agregá una herramienta con nombre, parámetro y salidas.",
+      "resultado": "Solo automáticas",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-HerramientasMCP",
+      "tweaks": {
+        "estado": "Personalizada"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Herramientas · Personalizada",
+      "texto": "Caso independiente · Personalizada. Probá el catálogo automático directamente o agregá una herramienta con nombre, parámetro y salidas.",
+      "resultado": "Personalizada",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-EditarMCP",
+      "tweaks": {
+        "estado": "Parámetro inválido"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Personalizar herramienta · Parámetro inválido",
+      "texto": "Caso independiente · Parámetro inválido. Opcional. Elegí un objeto, editá la descripción y definí un parámetro tipado. Guardá o cancelá.",
+      "resultado": "Parámetro inválido",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-CanalesMCP",
+      "tweaks": {
+        "estado": "Privacidad estricta"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Accesos y canales · Privacidad estricta",
+      "texto": "Caso independiente · Privacidad estricta. Elegí quién puede consultar y por qué canales. La modalidad de privacidad viene de la organización.",
+      "resultado": "Privacidad estricta",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-CanalesMCP",
+      "tweaks": {
+        "estado": "Sin canales"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Accesos y canales · Sin canales",
+      "texto": "Caso independiente · Sin canales. Elegí quién puede consultar y por qué canales. La modalidad de privacidad viene de la organización.",
+      "resultado": "Sin canales",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-CanalesMCP",
+      "tweaks": {
+        "estado": "Permiso insuficiente"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Accesos y canales · Permiso insuficiente",
+      "texto": "Caso independiente · Permiso insuficiente. Elegí quién puede consultar y por qué canales. La modalidad de privacidad viene de la organización.",
+      "resultado": "Permiso insuficiente",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-PruebaMCP",
+      "tweaks": {
+        "estado": "Acceso denegado"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Probar el MCP · Acceso denegado",
+      "texto": "Caso independiente · Acceso denegado. Probá la misma lectura con acceso válido y con acceso denegado. Compará qué verían el canal y el modelo.",
+      "resultado": "Acceso denegado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-PruebaMCP",
+      "tweaks": {
+        "estado": "Límite alcanzado"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Probar el MCP · Límite alcanzado",
+      "texto": "Caso independiente · Límite alcanzado. Probá la misma lectura con acceso válido y con acceso denegado. Compará qué verían el canal y el modelo.",
+      "resultado": "Límite alcanzado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-PruebaMCP",
+      "tweaks": {
+        "estado": "Privacidad estricta"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Probar el MCP · Privacidad estricta",
+      "texto": "Caso independiente · Privacidad estricta. Probá la misma lectura con acceso válido y con acceso denegado. Compará qué verían el canal y el modelo.",
+      "resultado": "Privacidad estricta",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-PublicarMCP",
+      "tweaks": {
+        "estado": "Cambió el esquema"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Revisar y publicar · Cambió el esquema",
+      "texto": "Caso independiente · Cambió el esquema. Revisá servidor, empresa, versión, herramientas y destinatarios. Confirmá la publicación de ejemplo.",
+      "resultado": "Cambió el esquema",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-PublicarMCP",
+      "tweaks": {
+        "estado": "Conflicto"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Revisar y publicar · Conflicto",
+      "texto": "Caso independiente · Conflicto. Revisá servidor, empresa, versión, herramientas y destinatarios. Confirmá la publicación de ejemplo.",
+      "resultado": "Conflicto",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-PublicarMCP",
+      "tweaks": {
+        "estado": "Privacidad estricta"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Revisar y publicar · Privacidad estricta",
+      "texto": "Caso independiente · Privacidad estricta. Revisá servidor, empresa, versión, herramientas y destinatarios. Confirmá la publicación de ejemplo.",
+      "resultado": "Privacidad estricta",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-ConectarMCP",
+      "tweaks": {
+        "estado": "ChatGPT"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Conectar el MCP · ChatGPT",
+      "texto": "Caso independiente · ChatGPT. Seleccioná un canal habilitado. Revisá la URL de ejemplo y cómo se autentica cada persona.",
+      "resultado": "ChatGPT",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-ConectarMCP",
+      "tweaks": {
+        "estado": "WhatsApp"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Conectar el MCP · WhatsApp",
+      "texto": "Caso independiente · WhatsApp. Seleccioná un canal habilitado. Revisá la URL de ejemplo y cómo se autentica cada persona.",
+      "resultado": "WhatsApp",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-ConectarMCP",
+      "tweaks": {
+        "estado": "Asistente"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Conectar el MCP · Asistente",
+      "texto": "Caso independiente · Asistente. Seleccioná un canal habilitado. Revisá la URL de ejemplo y cómo se autentica cada persona.",
+      "resultado": "Asistente",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-ConectarMCP",
+      "tweaks": {
+        "estado": "Privacidad estricta"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Conectar el MCP · Privacidad estricta",
+      "texto": "Caso independiente · Privacidad estricta. Seleccioná un canal habilitado. Revisá la URL de ejemplo y cómo se autentica cada persona.",
+      "resultado": "Privacidad estricta",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-GestionMCP",
+      "tweaks": {
+        "estado": "Confirmar suspensión"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Administrar MCP · Confirmar suspensión",
+      "texto": "Caso independiente · Confirmar suspensión. Creá una revisión sin reemplazar la publicada o suspendé el acceso en todos los canales.",
+      "resultado": "Confirmar suspensión",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-GestionMCP",
+      "tweaks": {
+        "estado": "Suspendido"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Administrar MCP · Suspendido",
+      "texto": "Caso independiente · Suspendido. Creá una revisión sin reemplazar la publicada o suspendé el acceso en todos los canales.",
+      "resultado": "Suspendido",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    },
+    {
+      "tablero": "IA-GestionMCP",
+      "tweaks": {
+        "estado": "Acceso revocado"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Administrar MCP · Acceso revocado",
+      "texto": "Caso independiente · Acceso revocado. Creá una revisión sin reemplazar la publicada o suspendé el acceso en todos los canales.",
+      "resultado": "Acceso revocado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Mis servidores MCP"
+    }
+  ]
+}
