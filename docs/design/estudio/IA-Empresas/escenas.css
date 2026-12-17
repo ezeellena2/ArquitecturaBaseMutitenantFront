@@ -165,3 +165,61 @@ main{display:flex;flex:1;flex-direction:column;min-width:0}.deskHead{--edge:var(
  .ia-actions .btn{font-size:13px}
 }
 .ia-connectors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+/* Propuesta de atención · conserva tokens, fichas y controles de IA-Empresas. */
+.at-app .at-cab{display:flex;align-items:center;gap:12px;padding:16px 24px;background:var(--superficie);border-bottom:var(--line)}
+.at-cab small{font-size:12px;color:var(--t2)}
+.at-cab h1{font-size:19px;line-height:1.3;letter-spacing:-.025em}
+.at-avatar{display:grid;place-items:center;width:42px;height:42px;background:var(--marca-t);color:var(--marca);border-radius:50%}
+.at-cuerpo{width:100%;max-width:1010px;margin:auto;align-content:start}
+.at-compose{display:flex;align-items:end;gap:10px;width:100%}
+.at-compose label{flex:1;min-width:0}
+.at-app .ia-actions .at-compose button{flex:none;min-height:44px}
+.at-app .at-compose input{height:44px}
+@container(max-width:370px){.at-app .at-compose button{max-width:88px}}
+.at-cliente main{max-width:810px;margin:0 auto;background:var(--fondo);border-inline:var(--line)}
+.at-cliente{background:var(--marca-t)}
+.at-cliente .at-avatar{background:var(--marca);color:white}
+.at-hilo{display:grid;align-content:start;gap:12px;background:var(--fondo);padding:18px}
+.at-msg{background:var(--superficie);justify-self:start;border:var(--line);padding:12px 16px;border-radius:3px 16px 16px;max-width:88%}
+.at-msg.propio{background:var(--marca-t);border-color:transparent;border-radius:16px 3px 16px 16px;justify-self:end}
+.at-msg strong,.at-privado{display:flex;color:var(--marca);align-items:center;gap:8px;font-size:12.5px}
+.at-msg p,.at-privado+p{margin-top:4px;font-size:14px;line-height:1.55;white-space:pre-wrap}
+.at-par{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:18px}
+.at-par>*{min-width:0}
+.at-app textarea{resize:vertical;width:100%;padding:12px;font-weight:400;border:1px solid var(--borde);border-radius:10px}
+.at-app .ia-body{gap:12px}
+.at-app button{white-space:normal;height:auto;min-height:40px;max-width:100%;overflow-wrap:anywhere}
+.at-app .icon{min-width:44px;min-height:44px}
+.at-app .ia-actions{gap:8px}
+.at-app .ia-actions button{flex:0 1 auto}
+.at-app :focus-visible{outline:2px solid var(--marca);outline-offset:2px}
+.at-app h1:focus{outline:0}
+.at-app .ia-row button{padding:8px 14px}
+.at-app .ia-data{grid-template-columns:minmax(0,38%) minmax(0,1fr)}
+.at-app .ia-body,.at-app .ia-stack{grid-template-columns:minmax(0,1fr)}
+.at-app .ia-stage{gap:9px;padding:12px 0}
+.at-app .ia-stage .fill{min-width:0}
+@container(max-width:1070px){
+ .at-par{grid-template-columns:minmax(0,1fr);gap:12px}
+ .at-app .side{display:none}
+}
+@container(max-width:767px){
+ .at-app .at-cab{padding:10px 12px;gap:9px}
+ .at-app .at-avatar{width:34px;height:34px}
+ .at-app .at-cab h1{font-size:16px}
+ .at-app .ia-body,.at-app .at-hilo{padding:12px}
+ .at-app .at-msg{padding:10px 12px;max-width:96%}
+ .at-app button,.at-app select,.at-app input{min-height:44px;min-width:44px}
+ .at-app .ia-row{gap:6px}
+ .at-app .ia-actions button{flex:1 1 0;min-width:70px}
+ .at-app .ia-data>*{padding:10px 12px}
+ .at-app .ia-stage{flex-wrap:wrap}
+ .at-app .ia-stage .fill{flex-basis:120px}
+ .at-app .ia-row button{padding:6px 10px}
+ .at-app .ia-field select,.at-app .ia-field input,.at-app textarea{font-size:16px}
+}
+@container(max-width:370px){
+ .at-app .at-avatar{display:none}
+ .at-app .at-cab .pill{font-size:11px}
+ .at-app .ia-actions button{font-size:12px;padding-inline:5px}
+}

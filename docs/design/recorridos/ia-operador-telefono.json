@@ -1,0 +1,344 @@
+{
+  "id": "ia-operador-telefono",
+  "titulo": "IA · Atención · Equipo · Celular",
+  "orden": 827,
+  "resumen": "Propuesta · Grupo Delta. Datos ficticios y operaciones simuladas.",
+  "pasos": [
+    {
+      "tablero": "M-IA-AtCola",
+      "tweaks": {
+        "estado": "Clientes"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Clientes",
+      "texto": "Filtrá chats pendientes y abrí el que necesita una persona.",
+      "resultado": "Filtrá chats pendientes y abrí el que necesita una persona.",
+      "avanzar": "Siguiente · Recibir conversación",
+      "ruta": "Organización / WhatsApp / Clientes"
+    },
+    {
+      "tablero": "M-IA-AtResumen",
+      "tweaks": {
+        "estado": "Recibir conversación"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Recibir conversación",
+      "texto": "Revisá el motivo, los mensajes y la verificación antes de tomar. El resumen es interno.",
+      "resultado": "Revisá el motivo, los mensajes y la verificación antes de tomar. El resumen es interno.",
+      "avanzar": "Siguiente · Atención manual",
+      "ruta": "Organización / WhatsApp / Clientes"
+    },
+    {
+      "tablero": "M-IA-AtAtender",
+      "tweaks": {
+        "estado": "Atención manual"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Atención manual",
+      "texto": "La persona conserva el control. Podés escribir, pedir ayuda o pasar el chat.",
+      "resultado": "La persona conserva el control. Podés escribir, pedir ayuda o pasar el chat.",
+      "avanzar": "Siguiente · Ayuda privada",
+      "ruta": "Organización / WhatsApp / Clientes"
+    },
+    {
+      "tablero": "M-IA-AtAyuda",
+      "tweaks": {
+        "estado": "Ayuda privada"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Ayuda privada",
+      "texto": "Compará la sugerencia con su fuente. Revisá el borrador y simulá un envío humano.",
+      "resultado": "Compará la sugerencia con su fuente. Revisá el borrador y simulá un envío humano.",
+      "avanzar": "Siguiente · Pasar conversación",
+      "ruta": "Organización / WhatsApp / Clientes"
+    },
+    {
+      "tablero": "M-IA-AtPasar",
+      "tweaks": {
+        "estado": "Pasar conversación"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Pasar conversación",
+      "texto": "Elegí equipo o integrante y revisá quién queda a cargo.",
+      "resultado": "Elegí equipo o integrante y revisá quién queda a cargo.",
+      "avanzar": "Siguiente · Devolver al asistente",
+      "ruta": "Organización / WhatsApp / Clientes"
+    },
+    {
+      "tablero": "M-IA-AtVolver",
+      "tweaks": {
+        "estado": "Devolver al asistente"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Devolver al asistente",
+      "texto": "Comprobá las condiciones antes de que vuelva la atención automática.",
+      "resultado": "Comprobá las condiciones antes de que vuelva la atención automática.",
+      "avanzar": "A continuación, casos independientes.",
+      "ruta": "Organización / WhatsApp / Clientes"
+    },
+    {
+      "tablero": "M-IA-AtCola",
+      "tweaks": {
+        "estado": "Sin pendientes"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Clientes · Sin pendientes",
+      "texto": "Caso independiente · Sin pendientes. Filtrá chats pendientes y abrí el que necesita una persona.",
+      "resultado": "Sin pendientes",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Clientes"
+    },
+    {
+      "tablero": "M-IA-AtCola",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Clientes · Sin coincidencias",
+      "texto": "Caso independiente · Sin coincidencias. Filtrá chats pendientes y abrí el que necesita una persona.",
+      "resultado": "Sin coincidencias",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Clientes"
+    },
+    {
+      "tablero": "M-IA-AtCola",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Clientes · Sin permiso",
+      "texto": "Caso independiente · Sin permiso. Filtrá chats pendientes y abrí el que necesita una persona.",
+      "resultado": "Sin permiso",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Clientes"
+    },
+    {
+      "tablero": "M-IA-AtCola",
+      "tweaks": {
+        "estado": "Cargando"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Clientes · Cargando",
+      "texto": "Caso independiente · Cargando. Filtrá chats pendientes y abrí el que necesita una persona.",
+      "resultado": "Cargando",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Clientes"
+    },
+    {
+      "tablero": "M-IA-AtCola",
+      "tweaks": {
+        "estado": "Error de carga"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Clientes · Error de carga",
+      "texto": "Caso independiente · Error de carga. Filtrá chats pendientes y abrí el que necesita una persona.",
+      "resultado": "Error de carga",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Clientes"
+    },
+    {
+      "tablero": "M-IA-AtResumen",
+      "tweaks": {
+        "estado": "Sin resumen"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Recibir conversación · Sin resumen",
+      "texto": "Caso independiente · Sin resumen. Revisá el motivo, los mensajes y la verificación antes de tomar. El resumen es interno.",
+      "resultado": "Sin resumen",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Clientes"
+    },
+    {
+      "tablero": "M-IA-AtResumen",
+      "tweaks": {
+        "estado": "Otra persona lo tomó"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Recibir conversación · Otra persona lo tomó",
+      "texto": "Caso independiente · Otra persona lo tomó. Revisá el motivo, los mensajes y la verificación antes de tomar. El resumen es interno.",
+      "resultado": "Otra persona lo tomó",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Clientes"
+    },
+    {
+      "tablero": "M-IA-AtResumen",
+      "tweaks": {
+        "estado": "Identidad verificada"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Recibir conversación · Identidad verificada",
+      "texto": "Caso independiente · Identidad verificada. Revisá el motivo, los mensajes y la verificación antes de tomar. El resumen es interno.",
+      "resultado": "Identidad verificada",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Clientes"
+    },
+    {
+      "tablero": "M-IA-AtAtender",
+      "tweaks": {
+        "estado": "Turno pendiente"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Atención manual · Turno pendiente",
+      "texto": "Caso independiente · Turno pendiente. La persona conserva el control. Podés escribir, pedir ayuda o pasar el chat.",
+      "resultado": "Turno pendiente",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Clientes"
+    },
+    {
+      "tablero": "M-IA-AtAtender",
+      "tweaks": {
+        "estado": "Ventana cerrada"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Atención manual · Ventana cerrada",
+      "texto": "Caso independiente · Ventana cerrada. La persona conserva el control. Podés escribir, pedir ayuda o pasar el chat.",
+      "resultado": "Ventana cerrada",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Clientes"
+    },
+    {
+      "tablero": "M-IA-AtAtender",
+      "tweaks": {
+        "estado": "Solo manual"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Atención manual · Solo manual",
+      "texto": "Caso independiente · Solo manual. La persona conserva el control. Podés escribir, pedir ayuda o pasar el chat.",
+      "resultado": "Solo manual",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Clientes"
+    },
+    {
+      "tablero": "M-IA-AtAtender",
+      "tweaks": {
+        "estado": "Audio transcripto"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Atención manual · Audio transcripto",
+      "texto": "Caso independiente · Audio transcripto. La persona conserva el control. Podés escribir, pedir ayuda o pasar el chat.",
+      "resultado": "Audio transcripto",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Clientes"
+    },
+    {
+      "tablero": "M-IA-AtAyuda",
+      "tweaks": {
+        "estado": "Revisar borrador"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Ayuda privada · Revisar borrador",
+      "texto": "Caso independiente · Revisar borrador. Compará la sugerencia con su fuente. Revisá el borrador y simulá un envío humano.",
+      "resultado": "Revisar borrador",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Clientes"
+    },
+    {
+      "tablero": "M-IA-AtAyuda",
+      "tweaks": {
+        "estado": "Nuevo mensaje"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Ayuda privada · Nuevo mensaje",
+      "texto": "Caso independiente · Nuevo mensaje. Compará la sugerencia con su fuente. Revisá el borrador y simulá un envío humano.",
+      "resultado": "Nuevo mensaje",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Clientes"
+    },
+    {
+      "tablero": "M-IA-AtAyuda",
+      "tweaks": {
+        "estado": "Sin fuente"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Ayuda privada · Sin fuente",
+      "texto": "Caso independiente · Sin fuente. Compará la sugerencia con su fuente. Revisá el borrador y simulá un envío humano.",
+      "resultado": "Sin fuente",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Clientes"
+    },
+    {
+      "tablero": "M-IA-AtAyuda",
+      "tweaks": {
+        "estado": "Permiso retirado"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Ayuda privada · Permiso retirado",
+      "texto": "Caso independiente · Permiso retirado. Compará la sugerencia con su fuente. Revisá el borrador y simulá un envío humano.",
+      "resultado": "Permiso retirado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Clientes"
+    },
+    {
+      "tablero": "M-IA-AtPasar",
+      "tweaks": {
+        "estado": "A otra persona"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Pasar conversación · A otra persona",
+      "texto": "Caso independiente · A otra persona. Elegí equipo o integrante y revisá quién queda a cargo.",
+      "resultado": "A otra persona",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Clientes"
+    },
+    {
+      "tablero": "M-IA-AtPasar",
+      "tweaks": {
+        "estado": "Ya no disponible"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Pasar conversación · Ya no disponible",
+      "texto": "Caso independiente · Ya no disponible. Elegí equipo o integrante y revisá quién queda a cargo.",
+      "resultado": "Ya no disponible",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Clientes"
+    },
+    {
+      "tablero": "M-IA-AtPasar",
+      "tweaks": {
+        "estado": "Transferencia realizada"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Pasar conversación · Transferencia realizada",
+      "texto": "Caso independiente · Transferencia realizada. Elegí equipo o integrante y revisá quién queda a cargo.",
+      "resultado": "Transferencia realizada",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Clientes"
+    },
+    {
+      "tablero": "M-IA-AtVolver",
+      "tweaks": {
+        "estado": "Sin autorización"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Devolver al asistente · Sin autorización",
+      "texto": "Caso independiente · Sin autorización. Comprobá las condiciones antes de que vuelva la atención automática.",
+      "resultado": "Sin autorización",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Clientes"
+    },
+    {
+      "tablero": "M-IA-AtVolver",
+      "tweaks": {
+        "estado": "Gestión pendiente"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Devolver al asistente · Gestión pendiente",
+      "texto": "Caso independiente · Gestión pendiente. Comprobá las condiciones antes de que vuelva la atención automática.",
+      "resultado": "Gestión pendiente",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Clientes"
+    },
+    {
+      "tablero": "M-IA-AtVolver",
+      "tweaks": {
+        "estado": "Devuelta al asistente"
+      },
+      "actor": "Lucía · Atención",
+      "titulo": "Devolver al asistente · Devuelta al asistente",
+      "texto": "Caso independiente · Devuelta al asistente. Comprobá las condiciones antes de que vuelva la atención automática.",
+      "resultado": "Devuelta al asistente",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Clientes"
+    }
+  ]
+}

@@ -1,11 +1,14 @@
-# MCP e IA · Plataforma y organizaciones
+# Atención, asistente y MCP · Plataforma y organizaciones
 
-**Propuesta para revisar.** 102 parejas de escritorio y teléfono. Los datos de Grupo Delta, permisos, tarifas, respuestas y pruebas son ficticios. Las opciones del Estudio cambian solo esta muestra. Las vistas aprobadas de [V2G](../V2G-Asistente/README.md) y [T22R](../T22R-Modalidad/README.md) siguen vigentes. Los cuatro pares de SQL de T22R dependen de K0.
+**Propuesta para revisar.** 117 parejas de escritorio y teléfono. Los datos de Grupo Delta, permisos, tarifas, respuestas y pruebas son ficticios. Las opciones del Estudio cambian solo esta muestra. Las vistas aprobadas de [V3A](../V3A-WhatsApp/README.md), [V2G](../V2G-Asistente/README.md) y [T22R](../T22R-Modalidad/README.md) siguen vigentes. Los cuatro pares de SQL de T22R dependen de K0.
 
 Abrí el [Estudio](../../../../scripts/estudio-diseno/README.md) con `node scripts/estudio-diseno/servidor.mjs 4197` desde el front. Con **Probar** podés seguir los botones dentro del tablero. **Estados** permite saltar a un caso. En **Recorridos** elegí el título que empieza con IA y el dispositivo. Cada paso guiado parte de su propio ejemplo. Reiniciar el tablero descarta las elecciones locales. En la muestra se conserva el marco de [V2G](../V2G-Asistente/README.md) y el criterio de [V1E](../V1E-Sistema/guia.md). La navegación general del portal es ilustrativa.
 
 | Persona y tarea | Inicio en el Estudio | Guías | Flujo y variantes por dispositivo |
 |---|---|---|---|
+| Atención · Cliente | [Escritorio](http://127.0.0.1:4197/?tablero=IA-AtSaludo&marca=generico) · [Celular](http://127.0.0.1:4197/?tablero=M-IA-AtSaludo&marca=generico) | [Escritorio](../../recorridos/ia-atencion-escritorio.json) · [Celular](../../recorridos/ia-atencion-telefono.json) | 5 vistas y 15 casos independientes |
+| Atención · Equipo | [Escritorio](http://127.0.0.1:4197/?tablero=IA-AtCola&marca=generico) · [Celular](http://127.0.0.1:4197/?tablero=M-IA-AtCola&marca=generico) | [Escritorio](../../recorridos/ia-operador-escritorio.json) · [Celular](../../recorridos/ia-operador-telefono.json) | 6 vistas y 22 casos independientes |
+| Atención · Configurar y probar | [Escritorio](http://127.0.0.1:4197/?tablero=IA-AtPerfil&marca=generico) · [Celular](http://127.0.0.1:4197/?tablero=M-IA-AtPerfil&marca=generico) | [Escritorio](../../recorridos/ia-agente-escritorio.json) · [Celular](../../recorridos/ia-agente-telefono.json) | 4 vistas y 16 casos independientes |
 | Organización · Conectores y permisos | [Escritorio](http://127.0.0.1:4197/?tablero=IA-OrgConectoresMCP&marca=generico) · [Celular](http://127.0.0.1:4197/?tablero=M-IA-OrgConectoresMCP&marca=generico) | [Escritorio](../../recorridos/ia-datosorg-escritorio.json) · [Celular](../../recorridos/ia-datosorg-telefono.json) | 5 vistas y 20 casos independientes |
 | Plataforma · Conectores y permisos | [Escritorio](http://127.0.0.1:4197/?tablero=IA-PlatConectoresMCP&marca=generico) · [Celular](http://127.0.0.1:4197/?tablero=M-IA-PlatConectoresMCP&marca=generico) | [Escritorio](../../recorridos/ia-datosplat-escritorio.json) · [Celular](../../recorridos/ia-datosplat-telefono.json) | 5 vistas y 19 casos independientes |
 | Organización · Uso y conexiones | [Escritorio](http://127.0.0.1:4197/?tablero=IA-OrgClienteMCP&marca=generico) · [Celular](http://127.0.0.1:4197/?tablero=M-IA-OrgClienteMCP&marca=generico) | [Escritorio](../../recorridos/ia-flujoorg-escritorio.json) · [Celular](../../recorridos/ia-flujoorg-telefono.json) | 7 vistas y 19 casos independientes |
@@ -127,7 +130,7 @@ El paso entre personas se representa con casos separados. Ningún botón cambia 
 
 ## Correspondencia con el producto
 
-Siete recorridos corresponden a Organización y cuatro al acceso propio de Plataforma. El último tablero de administración abre un caso independiente de Plataforma. Los identificadores de la columna Parejas llevan el prefijo IA- en escritorio y M-IA- en celular. Los capítulos son los de V1E. Las piezas de referencia ya existen en el front. Las extensiones de IA y SQL quedan para diseño y contrato.
+Hay tres recorridos de atención, siete de Organización y cuatro de Plataforma. [Atención, pruebas y referencias](atencion.md). El último tablero de administración abre un caso independiente de Plataforma. Los identificadores de la columna Parejas llevan el prefijo IA- en escritorio y M-IA- en celular. Los capítulos son los de V1E. Las piezas de referencia ya existen en el front. Las extensiones de IA y SQL quedan para diseño y contrato.
 
 | Parejas | Permiso y origen | Base y capítulos | Pieza de referencia | Cambio y resultado que se revisa |
 |---|---|---|---|---|
@@ -166,4 +169,4 @@ Siete recorridos corresponden a Organización y cuatro al acceso propio de Plata
 
 ## Alcance de la revisión
 
-Las cuatro marcas se pueden elegir en el Estudio. Los botones y ejemplos simulan respuestas locales. La revisión abarca los dos tamaños de cada tablero, los casos alternativos y la navegación de ejemplo. Las guías suman 726 pasos contando ambos dispositivos. La fuente de 1440 × 900 se redistribuye a 768 y la de 390 × 844 a 320. Quedan para revisión humana la experiencia propuesta, el acceso al ensayo, el detalle del gasto y la presentación de los filtros visibles. El servidor deberá imponer el aislamiento y la autorización. La maqueta no acredita seguridad, instalación, consumo, permisos, exactitud de respuestas ni funcionamiento con proveedores reales. La promoción, la traducción completa y la implementación quedan fuera de esta entrega.
+Las cuatro marcas se pueden elegir en el Estudio. Los botones y ejemplos simulan respuestas locales. La revisión abarca los dos tamaños de cada tablero, los casos alternativos y la navegación de ejemplo. Las guías suman 862 pasos contando ambos dispositivos. La fuente de 1440 × 900 se redistribuye a 768 y la de 390 × 844 a 320. Quedan para revisión humana la experiencia propuesta, el acceso al ensayo, el detalle del gasto y la presentación de los filtros visibles. El servidor deberá imponer el aislamiento y la autorización. La maqueta no acredita seguridad, instalación, consumo, permisos, exactitud de respuestas ni funcionamiento con proveedores reales. La promoción, la traducción completa y la implementación quedan fuera de esta entrega.

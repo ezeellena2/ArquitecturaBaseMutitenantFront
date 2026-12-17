@@ -1,0 +1,248 @@
+{
+  "id": "ia-atencion-telefono",
+  "titulo": "IA · Atención · Cliente · Celular",
+  "orden": 825,
+  "resumen": "Propuesta · Grupo Delta. Datos ficticios y operaciones simuladas.",
+  "pasos": [
+    {
+      "tablero": "M-IA-AtSaludo",
+      "tweaks": {
+        "estado": "Conversar"
+      },
+      "actor": "Camila · Cliente",
+      "titulo": "Conversar",
+      "texto": "Saludá y elegí una consulta libre, una gestión o atención humana.",
+      "resultado": "Saludá y elegí una consulta libre, una gestión o atención humana.",
+      "avanzar": "Siguiente · Verificar identidad",
+      "ruta": "WhatsApp / Grupo Delta"
+    },
+    {
+      "tablero": "M-IA-AtIdentidad",
+      "tweaks": {
+        "estado": "Verificar identidad"
+      },
+      "actor": "Camila · Cliente",
+      "titulo": "Verificar identidad",
+      "texto": "Revisá para qué se pide verificar la cuenta. Probá continuar o corregir sin compartir datos en el chat.",
+      "resultado": "Revisá para qué se pide verificar la cuenta. Probá continuar o corregir sin compartir datos en el chat.",
+      "avanzar": "Siguiente · Mi solicitud",
+      "ruta": "WhatsApp / Grupo Delta"
+    },
+    {
+      "tablero": "M-IA-AtConsulta",
+      "tweaks": {
+        "estado": "Mi solicitud"
+      },
+      "actor": "Camila · Cliente",
+      "titulo": "Mi solicitud",
+      "texto": "Revisá una respuesta de tu cuenta y una repregunta sobre el mismo trámite.",
+      "resultado": "Revisá una respuesta de tu cuenta y una repregunta sobre el mismo trámite.",
+      "avanzar": "Siguiente · Hablar con alguien",
+      "ruta": "WhatsApp / Grupo Delta"
+    },
+    {
+      "tablero": "M-IA-AtMotivo",
+      "tweaks": {
+        "estado": "Hablar con alguien"
+      },
+      "actor": "Camila · Cliente",
+      "titulo": "Hablar con alguien",
+      "texto": "Confirmá un motivo o cambiá el equipo. La atención humana está disponible aun sin validar la identidad.",
+      "resultado": "Confirmá un motivo o cambiá el equipo. La atención humana está disponible aun sin validar la identidad.",
+      "avanzar": "Siguiente · En espera",
+      "ruta": "WhatsApp / Grupo Delta"
+    },
+    {
+      "tablero": "M-IA-AtEspera",
+      "tweaks": {
+        "estado": "En espera"
+      },
+      "actor": "Camila · Cliente",
+      "titulo": "En espera",
+      "texto": "El pedido ya está registrado. Revisá el cambio de responsable en la misma conversación.",
+      "resultado": "El pedido ya está registrado. Revisá el cambio de responsable en la misma conversación.",
+      "avanzar": "A continuación, casos independientes.",
+      "ruta": "WhatsApp / Grupo Delta"
+    },
+    {
+      "tablero": "M-IA-AtSaludo",
+      "tweaks": {
+        "estado": "Horario confirmado"
+      },
+      "actor": "Camila · Cliente",
+      "titulo": "Conversar · Horario confirmado",
+      "texto": "Caso independiente · Horario confirmado. Saludá y elegí una consulta libre, una gestión o atención humana.",
+      "resultado": "Horario confirmado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "WhatsApp / Grupo Delta"
+    },
+    {
+      "tablero": "M-IA-AtSaludo",
+      "tweaks": {
+        "estado": "Sin respuesta confirmada"
+      },
+      "actor": "Camila · Cliente",
+      "titulo": "Conversar · Sin respuesta confirmada",
+      "texto": "Caso independiente · Sin respuesta confirmada. Saludá y elegí una consulta libre, una gestión o atención humana.",
+      "resultado": "Sin respuesta confirmada",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "WhatsApp / Grupo Delta"
+    },
+    {
+      "tablero": "M-IA-AtSaludo",
+      "tweaks": {
+        "estado": "Audio sin transcribir"
+      },
+      "actor": "Camila · Cliente",
+      "titulo": "Conversar · Audio sin transcribir",
+      "texto": "Caso independiente · Audio sin transcribir. Saludá y elegí una consulta libre, una gestión o atención humana.",
+      "resultado": "Audio sin transcribir",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "WhatsApp / Grupo Delta"
+    },
+    {
+      "tablero": "M-IA-AtIdentidad",
+      "tweaks": {
+        "estado": "Verificación pendiente"
+      },
+      "actor": "Camila · Cliente",
+      "titulo": "Verificar identidad · Verificación pendiente",
+      "texto": "Caso independiente · Verificación pendiente. Revisá para qué se pide verificar la cuenta. Probá continuar o corregir sin compartir datos en el chat.",
+      "resultado": "Verificación pendiente",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "WhatsApp / Grupo Delta"
+    },
+    {
+      "tablero": "M-IA-AtIdentidad",
+      "tweaks": {
+        "estado": "Verificación fallida"
+      },
+      "actor": "Camila · Cliente",
+      "titulo": "Verificar identidad · Verificación fallida",
+      "texto": "Caso independiente · Verificación fallida. Revisá para qué se pide verificar la cuenta. Probá continuar o corregir sin compartir datos en el chat.",
+      "resultado": "Verificación fallida",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "WhatsApp / Grupo Delta"
+    },
+    {
+      "tablero": "M-IA-AtIdentidad",
+      "tweaks": {
+        "estado": "Enlace vencido"
+      },
+      "actor": "Camila · Cliente",
+      "titulo": "Verificar identidad · Enlace vencido",
+      "texto": "Caso independiente · Enlace vencido. Revisá para qué se pide verificar la cuenta. Probá continuar o corregir sin compartir datos en el chat.",
+      "resultado": "Enlace vencido",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "WhatsApp / Grupo Delta"
+    },
+    {
+      "tablero": "M-IA-AtIdentidad",
+      "tweaks": {
+        "estado": "Verificación cancelada"
+      },
+      "actor": "Camila · Cliente",
+      "titulo": "Verificar identidad · Verificación cancelada",
+      "texto": "Caso independiente · Verificación cancelada. Revisá para qué se pide verificar la cuenta. Probá continuar o corregir sin compartir datos en el chat.",
+      "resultado": "Verificación cancelada",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "WhatsApp / Grupo Delta"
+    },
+    {
+      "tablero": "M-IA-AtConsulta",
+      "tweaks": {
+        "estado": "Segunda pregunta"
+      },
+      "actor": "Camila · Cliente",
+      "titulo": "Mi solicitud · Segunda pregunta",
+      "texto": "Caso independiente · Segunda pregunta. Revisá una respuesta de tu cuenta y una repregunta sobre el mismo trámite.",
+      "resultado": "Segunda pregunta",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "WhatsApp / Grupo Delta"
+    },
+    {
+      "tablero": "M-IA-AtConsulta",
+      "tweaks": {
+        "estado": "Acceso retirado"
+      },
+      "actor": "Camila · Cliente",
+      "titulo": "Mi solicitud · Acceso retirado",
+      "texto": "Caso independiente · Acceso retirado. Revisá una respuesta de tu cuenta y una repregunta sobre el mismo trámite.",
+      "resultado": "Acceso retirado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "WhatsApp / Grupo Delta"
+    },
+    {
+      "tablero": "M-IA-AtConsulta",
+      "tweaks": {
+        "estado": "Servicio no disponible"
+      },
+      "actor": "Camila · Cliente",
+      "titulo": "Mi solicitud · Servicio no disponible",
+      "texto": "Caso independiente · Servicio no disponible. Revisá una respuesta de tu cuenta y una repregunta sobre el mismo trámite.",
+      "resultado": "Servicio no disponible",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "WhatsApp / Grupo Delta"
+    },
+    {
+      "tablero": "M-IA-AtMotivo",
+      "tweaks": {
+        "estado": "Otra consulta"
+      },
+      "actor": "Camila · Cliente",
+      "titulo": "Hablar con alguien · Otra consulta",
+      "texto": "Caso independiente · Otra consulta. Confirmá un motivo o cambiá el equipo. La atención humana está disponible aun sin validar la identidad.",
+      "resultado": "Otra consulta",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "WhatsApp / Grupo Delta"
+    },
+    {
+      "tablero": "M-IA-AtMotivo",
+      "tweaks": {
+        "estado": "Sin identidad verificada"
+      },
+      "actor": "Camila · Cliente",
+      "titulo": "Hablar con alguien · Sin identidad verificada",
+      "texto": "Caso independiente · Sin identidad verificada. Confirmá un motivo o cambiá el equipo. La atención humana está disponible aun sin validar la identidad.",
+      "resultado": "Sin identidad verificada",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "WhatsApp / Grupo Delta"
+    },
+    {
+      "tablero": "M-IA-AtEspera",
+      "tweaks": {
+        "estado": "Fuera de horario"
+      },
+      "actor": "Camila · Cliente",
+      "titulo": "En espera · Fuera de horario",
+      "texto": "Caso independiente · Fuera de horario. El pedido ya está registrado. Revisá el cambio de responsable en la misma conversación.",
+      "resultado": "Fuera de horario",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "WhatsApp / Grupo Delta"
+    },
+    {
+      "tablero": "M-IA-AtEspera",
+      "tweaks": {
+        "estado": "Ya en atención"
+      },
+      "actor": "Camila · Cliente",
+      "titulo": "En espera · Ya en atención",
+      "texto": "Caso independiente · Ya en atención. El pedido ya está registrado. Revisá el cambio de responsable en la misma conversación.",
+      "resultado": "Ya en atención",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "WhatsApp / Grupo Delta"
+    },
+    {
+      "tablero": "M-IA-AtEspera",
+      "tweaks": {
+        "estado": "Cambio de asesor"
+      },
+      "actor": "Camila · Cliente",
+      "titulo": "En espera · Cambio de asesor",
+      "texto": "Caso independiente · Cambio de asesor. El pedido ya está registrado. Revisá el cambio de responsable en la misma conversación.",
+      "resultado": "Cambio de asesor",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "WhatsApp / Grupo Delta"
+    }
+  ]
+}

@@ -372,6 +372,7 @@ function abrirLecturas(){
   let asAdmin=false,prior='Pregunta',queryType='',reported=false;
   const esCentro=/^(Org|Plat).*MCP$/.test(view);
   const ui={root,btn,main,link,pill,box,note,pad,grid,pick,input,select,step,esc,render,plataforma:view.startsWith('Plat')};
+  if(view.startsWith('At'))return atencionDemo(view,demo,{...ui,icon});
   const mcp=esCentro?centroIntegraciones(view,demo,ui):view.endsWith('MCP')?muestraMCP(view,demo,ui):null;
   function render(focus=''){
     const chatMode=staff.includes(view),manageMode=admin.includes(view);
@@ -1339,4 +1340,258 @@ function centroIntegraciones(inicio, caso, ui) {
     get titulo(){return constructor?constructor.titulo:secciones[seccion]},
     get atras(){return constructor?constructor.atras||'cxCentro':indice()?'cxVolver':''}};
 }
+// Muestra local de atención. Las sesiones de cliente, operador y administración son independientes.
+function atencionDemo(inicio, caso, ui) {
+  const {root,icon,btn,main,link,pill,box,note,pad,grid,pick,input,select,step,esc}=ui;
+  const titulos={Saludo:'Conversar',Identidad:'Verificar identidad',Consulta:'Mi solicitud',Motivo:'Hablar con alguien',Espera:'Atención al cliente',
+    Cola:'Clientes',Resumen:'Recibir conversación',Atender:'Atención manual',Ayuda:'Ayuda privada',Pasar:'Pasar conversación',Volver:'Devolver al asistente',
+    Perfil:'Asistente de atención',Proceso:'Proceso de atención',Ensayo:'Probar la atención',Web:'Asistente en Inicio'};
+  let vista=inicio.slice(2), estado=caso;
+  const es=(...nombres)=>nombres.includes(estado);
+  const cliente=['Saludo','Identidad','Consulta','Motivo','Espera'].includes(vista);
+  const admin=['Perfil','Proceso','Ensayo','Web'].includes(vista);
+  const equipos=['Gestiones','Ventas','Atención general'];
+  const borrador='¡Hola, Camila! Soy Lucía. Te acompaño con la solicitud. ¿Querés que revisemos juntas el acceso al portal?';
+  let frase='',ultima='';
+  let confirmado=(vista==='Consulta'&&!es('Acceso retirado'))||es('Identidad verificada'),motivo=es('Otra consulta')?2:0,asesor=es('A otra persona','Ya no disponible');
+  let texto=es('Revisar borrador')?borrador:'',aviso='',equipo=0,confirmar=false,autorizado=!es('Acceso sin configurar');
+  let nombre='Sofía',tono=0,proceso=0,publicado=false,editado=es('Cambio sin guardar');
+  let canal=es('Persona')?1:es('Internos por WhatsApp','Sin vínculo','Privacidad estricta')?2:0;
+  let opcion=es('Dato privado')?1:es('Derivación')?2:0;
+  const fila=h=>'<div class="ia-row">'+h+'</div>';
+  const par=(a,b)=>'<div class="at-par">'+a+b+'</div>';
+  const opciones=(key,items,v)=>fila(items.map((x,i)=>btn(key+i,x,i===v?'btn primary':'btn','aria-pressed="'+(i===v)+'"')).join(''));
+  const mensaje=(autor,t,propio=false)=>'<div class="at-msg'+(propio?' propio':'')+'"><strong>'+autor+'</strong><p>'+t+'</p></div>';
+  const deCliente=t=>mensaje(cliente?'Vos':'Camila',t,cliente);
+  const ia=t=>mensaje('Sofía · Asistente virtual',t);
+  const dialogo=(titulo,h)=>box(titulo,'MessageSquare','<div class="at-hilo">'+h+'</div>');
+  const interno=t=>'<div class="at-privado">'+icon('LockKeyhole')+'<b>Solo para el equipo</b></div>'+t;
+  const ficha=()=>grid([['Motivo','Seguimiento de solicitud'],['Identidad',confirmado?'Verificada para esta gestión':'Sin verificar'],['Equipo','Gestiones'],['Origen','WhatsApp · Clientes']]);
+  const saludo=deCliente('Hola, ¿cómo estás?')+ia('¡Hola! Muy bien, gracias. Soy Sofía, el asistente virtual de Grupo Delta. ¿En qué te puedo ayudar?');
+  const consulta=deCliente('¿Cómo va mi solicitud?');
+  const pase=ia('¿Querés que te comunique con una persona?')+deCliente('Sí, por favor.');
+  const entrada=()=>dialogo('Camila Ríos',consulta+(confirmado?ia('Verificamos tu cuenta.'):ia('No pudimos verificar tu cuenta.'))+pase);
+  const nombreEquipo=()=>equipos[motivo];
+  const gestiones=['Estado de solicitud','Seguimiento de entrega'];
+  const lector=()=>proceso?'Mis entregas':'Mis solicitudes';
+  const retroceso={Identidad:'Saludo',Consulta:'Saludo',Motivo:'Saludo',Resumen:'Cola',Ayuda:'Atender',Pasar:'Atender',Volver:'Atender',Proceso:'Perfil',Ensayo:'Proceso',Web:'Ensayo'};
+  function recorridoCliente(){
+    let h='',a='';
+    if(vista==='Saludo'){
+      h=dialogo('Grupo Delta',saludo+(ultima?deCliente(esc(ultima))+ia('Gracias por escribirme. ¿Me contás un poco más así te puedo orientar?'):es('Horario confirmado')?deCliente('¿A qué hora abren?')+ia('De lunes a viernes abrimos de 9 a 17. ¿Querés consultar algo más?'):
+        es('Sin respuesta confirmada')?deCliente('¿Abren el feriado?')+ia('Todavía no tengo confirmado el horario del feriado. ¿Te comunico con el equipo?'):
+        es('Audio sin transcribir')?deCliente('Audio · 0:16')+ia('No pude escuchar el audio. ¿Podés escribirme o preferís hablar con alguien?'):''))+
+        box('Probar otro mensaje','ArrowRight',pad(pick('horario','Clock3','¿A qué hora abren?','Información general')+pick('Identidad','History','¿Cómo va mi solicitud?','Verificar mi cuenta en el portal')+pick('Motivo','Users','Quiero hablar con alguien','Continuar en este chat')));
+      a='<div class="at-compose">'+input('ejemplo','Usá datos ficticios',frase,'placeholder="Escribí acá" maxlength="160"')+main('decir','Simular envío')+'</div>';
+    }
+    if(vista==='Identidad'){
+      const fallo=es('Verificación fallida','Enlace vencido','Verificación cancelada'),pendiente=es('Verificación pendiente');
+      h=dialogo('Grupo Delta',consulta+ia('Para mostrarte tu solicitud necesito verificar tu cuenta de Grupo Delta. Hacelo desde el portal. No me envíes claves ni documentos por chat.'))+
+        box('Acceso a tu solicitud','ShieldCheck',grid([['Cuenta','Tu cuenta personal'],['Uso','Solo esta gestión'],['Estado',fallo?estado:pendiente?'Esperando al portal':'Sin verificar']])+
+        pad(fallo?note('No se mostró información privada. Podés volver a intentarlo o pedir ayuda.','alert'):pendiente?fila(btn('fallar','Simular rechazo')+btn('cancelar','Cancelar')):note('Ejemplo de verificación. No ingreses datos reales.')));
+      a=btn('Motivo','Pedir ayuda')+main(pendiente?'validar':'portal',pendiente?'Simular validación':fallo?'Reintentar':'Ir al portal');
+    }
+    if(vista==='Consulta'){
+      const bloqueada=es('Acceso retirado','Servicio no disponible');
+      h=dialogo('Grupo Delta',consulta+(bloqueada?ia('No puedo consultar tu solicitud ahora. ¿Querés hablar con alguien?'):
+        ia('Tu solicitud de cambio está en revisión. La recibimos el martes.')+(es('Segunda pregunta')?deCliente('¿Y tengo que enviar algo más?')+ia('No hay documentación pendiente para esta solicitud.'):'')))+
+        (bloqueada?note('Lectura detenida. '+estado+'.','alert'):box('Origen','ShieldCheck',grid([['Cuenta','Personal verificada'],['Fuente','Mis solicitudes'],['Actualizado','Hoy · 11:08']])));
+      a=btn('Motivo','Hablar con alguien')+(bloqueada||es('Segunda pregunta')?main('Saludo','Volver al inicio'):main('otra','Repreguntar'));
+    }
+    if(vista==='Motivo'){
+      h=dialogo('Grupo Delta',pase+ia('¿Con qué te ayudamos?'))+
+        box('Motivo de la consulta','Users',pad(['Seguir una solicitud','Consultar un producto','Otra consulta'].map((x,i)=>pick('razon'+i,'MessageSquare',x,equipos[i],motivo===i)).join('')))+
+        note(confirmado?'El equipo verá el estado de la verificación.':'Podés pedir atención sin verificarte. Para acceder a datos privados habrá que verificar tu cuenta.');
+      a=btn('Saludo','Cancelar')+main('Espera','Confirmar pase');
+    }
+    if(vista==='Espera'){
+      const unido=es('Ya en atención','Cambio de asesor');
+      h=dialogo('Grupo Delta',deCliente(['Quiero seguir mi solicitud.','Quiero consultar un producto.','Tengo otra consulta.'][motivo])+
+        ia('Recibimos tu consulta. La pasé al equipo de '+nombreEquipo()+'. '+(es('Fuera de horario')?'Te responderán en horario de atención, de lunes a viernes de 9 a 17.':'Te van a responder en este chat.'))+
+        (unido?mensaje('Lucía · Asesora','¡Hola! Soy Lucía. Ya tengo el motivo de tu consulta. '+(es('Cambio de asesor')?'Te paso con mi compañero Bruno.':'Seguimos por acá.')):'')+
+        (es('Cambio de asesor')?mensaje('Bruno · Asesor','Hola, soy Bruno. Ya leí la conversación. Sigamos desde donde quedamos.'):''));
+      h+=box('Tu atención','Users',grid([['Equipo',nombreEquipo()],['Responsable',unido?es('Cambio de asesor')?'Bruno':'Lucía':'En espera']]));
+      a=es('Cambio de asesor')?main('Saludo','Reiniciar ejemplo'):main(unido?'segundo':'unir',unido?'Simular otro asesor':'Simular atención');
+    }
+    return [h,a];
+  }
+  let filtro=es('Sin coincidencias')?1:0, enviado='',manual=es('Solo manual'),devuelta=false,cedida=false;
+  const redactar=()=>'<label class="ia-field">Mensaje para Camila<textarea data-name="texto" rows="3" maxlength="500">'+esc(texto)+'</textarea></label>';
+  function operador(){
+    let h='',a='';
+    if(vista==='Cola'){
+      const sin=es('Sin pendientes')||devuelta||cedida;
+      h=es('Sin permiso')?note('No tenés acceso a esta bandeja.','alert'):es('Cargando')?note('Buscando conversaciones…'):es('Error de carga')?note('No se pudo abrir la bandeja.','alert'):
+        box('Necesita una persona','Users',pad(opciones('ver',['Todos','Ventas','Gestiones'],filtro)+(sin?note('No hay chats pendientes.'):filtro===1?note('Ninguna conversación en Ventas.')+link('ver0','Limpiar filtro'):
+        pick('Resumen','MessageSquare','Camila Ríos','Gestiones · Hace 2 min · Solicitó una persona'))))+
+        (!sin&&filtro!==1?box('Actividad','History',pad(step('Bot','Sofía','Atención automática pausada','En espera','')+step('Clock3','11:09','Ingreso a la cola de Gestiones','Sin tomar',''))):'');
+      if(es('Error de carga','Cargando'))a=main('Cola','Volver a cargar');
+    }
+    if(vista==='Resumen'){
+      const ocupada=es('Otra persona lo tomó');
+      h=(ocupada?note('Bruno tomó el chat. Actualizá la bandeja antes de continuar.','alert'):'')+par(entrada(),
+        box('Resumen del pase','History',ficha()+pad(interno(es('Sin resumen')?note('Resumen no disponible. Revisá el historial.'):
+          '<p>'+ (confirmado?'Camila consultó por una solicitud y pidió hablar con el equipo.':'Camila quiere consultar una solicitud. Falló la verificación y pidió hablar con una persona.')+'</p>')+note('La respuesta automática está pausada.'))));
+      a=btn('Cola','Bandeja')+(ocupada?'':main('tomar','Tomar conversación'));
+    }
+    if(vista==='Atender'){
+      const cerrado=es('Ventana cerrada');
+      h=(es('Turno pendiente')?note('Tomaste el chat. La respuesta automática pendiente quedó detenida.'):cerrado?note('La ventana de respuesta cerró. Solo se puede iniciar el contacto con una plantilla permitida.','alert'):'')+
+        par(dialogo('Camila Ríos',consulta+pase+(es('Audio transcripto')?deCliente('Audio · 0:16 · «Quiero consultar un cambio pendiente».'):'')+(enviado?mensaje('Lucía · Vos',esc(enviado),true):'')),
+        box('Tu atención','Users',grid([['Responsable','Lucía · Vos'],['Identidad',confirmado?'Verificada':'Sin verificar'],['Respuesta automática','Pausada']])+pad(
+        (cerrado?'':redactar()+fila(main('enviar','Enviar mensaje')+(manual?'':btn('Ayuda','Ayuda de IA'))))+
+        link('alternar',manual?'Mostrar ayuda privada':'Trabajar sin IA'))));
+      a=btn('Volver','Devolver a IA')+main('Pasar','Pasar chat');
+    }
+    if(vista==='Ayuda'){
+      const revisar=es('Revisar borrador'),cambio=es('Nuevo mensaje'),sin=es('Sin fuente');
+      if(es('Permiso retirado'))return [note('Ya no podés atender esta conversación. Se ocultaron los mensajes y la sugerencia.','alert'),''];
+      h=par(dialogo('Camila Ríos',consulta+pase+(cambio?deCliente('Ya pude entrar, gracias.') :'')),
+        box('Ayuda de IA','Sparkles',pad(interno(cambio?note('Hay un mensaje nuevo. Descartamos la sugerencia anterior.','alert'):sin?note('Falta una fuente confirmada. Podés escribir la respuesta manualmente.'):
+        revisar?redactar():'<p>'+esc(borrador)+'</p>')+
+        (sin||cambio?'':grid([['Fuente','Guía de acceso al portal'],['Entrega','Solo si la enviás']])))));
+      a=btn('Atender','Descartar')+(sin?'':cambio?main('Ayuda','Actualizar'):revisar?main('enviar','Enviar mensaje'):main('adoptar','Usar borrador'));
+    }
+    if(vista==='Pasar'){
+      const fin=es('Transferencia realizada'),bloqueo=asesor&&es('Ya no disponible');
+      if(fin)return [box('Pase registrado','CircleCheck',grid([['Chat','Camila Ríos'],['Destino',asesor?'Bruno · Gestiones':equipos[equipo]],['Responsable',asesor?'Bruno':'Sin tomar'],['Atención','Manual']])+pad(note('Se conserva el historial. Tus borradores privados no se enviaron.'))),main('Cola','Volver a la bandeja')];
+      h=box('Destino del chat','Users',pad(opciones('paso',['Equipo','Persona'],+asesor)+
+        (asesor?step('Users','Bruno','Gestiones · Clientes',bloqueo?'Sin acceso':'Elegido',bloqueo?'':'good'):equipos.map((x,i)=>pick('equipo'+i,'Users',x,'Bandeja de Clientes',equipo===i)).join(''))+
+        (bloqueo?note('El destino perdió acceso. El chat sigue a tu cargo. Elegí otro destino.','alert'):note(asesor?'Bruno quedará a cargo.':'El chat quedará sin tomar en '+equipos[equipo]+'.'))));
+      a=btn('Atender','Cancelar')+(bloqueo?'':main('transferir','Confirmar pase'));
+    }
+    if(vista==='Volver'){
+      const fin=es('Devuelta al asistente'),bloqueo=es('Sin autorización','Gestión pendiente');
+      h=box('Sofía · Gestiones','Bot',grid([['Chat','Camila Ríos'],['Equipo','Gestiones'],['Atención',fin?'Automática':'Manual']])+pad(
+        bloqueo?note(es('Sin autorización')?'Necesitás permiso para administrar WhatsApp.':'Resolvé la gestión pendiente antes de devolver el chat.','alert'):
+        note(fin?'Sofía atenderá el próximo mensaje.':'Vas a dejar de atender este chat. Sofía responderá a partir del próximo mensaje.')));
+      a=fin?main('Cola','Volver a la bandeja'):btn('Atender','Cancelar')+(bloqueo?'':main('devolver','Confirmar devolución'));
+    }
+    return [h,a];
+  }
+  let canalWA=!es('Sin WhatsApp'),origen='',otro=false;
+  function configurar(){
+    let h='',a='';
+    if(vista==='Perfil'){
+      const lectura=es('Solo lectura');
+      h=par(box('Perfil','Bot',pad(input('nombre','Nombre del asistente',nombre,lectura?'readonly':'maxlength="32"')+(lectura?note('Podés revisar el perfil. Para modificarlo necesitás administrar WhatsApp.'):opciones('tono',['Cercano','Formal'],tono))+
+        grid([['Equipo','Gestiones'],['Conocimiento','Guías confirmadas de Grupo Delta'],['Modelo','Configuración de la organización']]))),
+        box('Canales de atención','MessageSquare',pad(step('House','Inicio','Permisos de la sesión','Activo')+
+        (lectura?step('Users','WhatsApp','Bandeja de Clientes','Activo'):pick('wa','MessageSquare','WhatsApp','Bandeja de Clientes',canalWA))+
+        note('Cada canal conserva sus permisos y su historial. El perfil no concede acceso a datos.'))));
+      a=lectura?'':main('Proceso','Configurar gestión');
+    }
+    if(vista==='Proceso'){
+      const conflicto=es('Conflicto de versión');
+      h=box('Gestión del cliente','Layers',pad(opciones('gestion',gestiones,proceso)+
+        step('MessageSquare','1 · Entender el pedido',gestiones[proceso],'Conversar')+
+        step('ShieldCheck','2 · Verificar la cuenta','Portal de la organización','Obligatorio')+
+        pick('autorizar','LockKeyhole','3 · '+lector(),'Lectura preautorizada de la cuenta verificada',autorizado)+
+        select('derivar','4 · Si no se puede resolver, pasar a',equipos,equipo)))+
+        (conflicto?note('Otra persona modificó la configuración. El borrador se conserva sin publicar.','alert'):!autorizado?note('Elegí una lectura autorizada antes de probar.','alert'):editado?note('Cambios sin guardar. La versión publicada sigue activa.'):note('Los saludos y las preguntas generales quedan fuera de este proceso.'));
+      a=btn('Perfil','Volver')+(conflicto?main('recargar','Revisar versión'):autorizado?main('Ensayo','Probar gestión'):'');
+    }
+    if(vista==='Ensayo'){
+      const falta=es('Permiso vencido','Sin presupuesto'),deriva=opcion===2||falta;
+      h=box('Simular una conversación','Bot',pad(opciones('ensayo',['Saludo','Dato privado','Derivación'],opcion)+
+        (falta?note(estado+'. La ayuda automática se detiene.','alert'):'')+
+        mensaje('Cliente',opcion===0?'Hola, ¿cómo estás?':opcion===1?gestiones[proceso]:'Quiero hablar con alguien',true)+
+        mensaje(deriva?'Atención':esc(nombre),deriva?'Te comunico con '+equipos[equipo]+'.':opcion===1?'Primero verificá tu cuenta en el portal.':tono?'Hola, ¿en qué puedo ayudarle?':'¡Hola! Muy bien, gracias. ¿En qué te ayudo?')))+
+        box('Detalle de la prueba','ShieldCheck',grid([['Canales',canalWA?'Inicio y WhatsApp':'Inicio'],['Acción',deriva?'Pase a '+equipos[equipo]:opcion?'Pedir verificación':'Conversar sin herramientas'],['Lecturas privadas','Ninguna'],['Costo','Simulación local']]))+
+        (publicado?note('Configuración guardada en el ejemplo.'):confirmar?note('Vas a guardar la gestión de '+esc(nombre)+' en los canales indicados. Los permisos se mantienen.'):note('Esta prueba usa datos ficticios y no envía mensajes.'));
+      a=btn('Proceso','Editar')+(falta?'':confirmar?main('guardar','Confirmar'):publicado?'':btn('previo','Guardar ejemplo'))+main('Web','Ver en Inicio');
+    }
+    if(vista==='Web'){
+      const personal=canal===1,interno=canal===2,bloqueado=es('Sin vínculo','Privacidad estricta');
+      const pregunta=personal?'¿Cómo va mi solicitud?':es('Cambio con confirmación')?'Invitá a una persona a Ventas.':'¿Cuántas solicitudes abiertas hay en Norte?';
+      const aclarar=es('Origen ambiguo','Filtro dudoso');
+      h=box('Elegir sesión de ejemplo','Users',pad(opciones('sesion',['Empresa','Persona','Internos'],canal)+
+        note(personal?'Cuenta personal · Inicio':interno?'WhatsApp interno · '+(es('Sin vínculo')?'Sin vincular':'Delta Norte'):'Inicio · Grupo Delta · Delta Norte')))+
+        dialogo(personal?'Camila · Persona':'Bruno · Empresa',mensaje('Vos',pregunta,true)+ia(
+        bloqueado?es('Sin vínculo')?'Vinculá tu cuenta en el portal para continuar.':'Esta consulta solo está disponible en el portal.':
+        es('Origen ambiguo')?'Tengo dos fuentes habilitadas. ¿Cuál querés consultar?':
+        es('Filtro dudoso')?'¿Con abiertas te referís a las pendientes de revisión o a todas las que siguen en curso?':
+        es('Cambio con confirmación')?'Preparé una invitación para revisar en la web. Todavía no se envió.':
+        personal?'Tu solicitud de cambio sigue en revisión.':otro?'De las 12 solicitudes abiertas, 4 ingresaron hoy.':origen==='Pendientes'?'Hay 5 solicitudes pendientes de revisión en Norte.':origen==='Mesa externa'?'Hay 8 solicitudes abiertas en la mesa externa de Norte.':'Hay 12 solicitudes abiertas en Norte.'))+
+        (aclarar?fila(es('Origen ambiguo')?btn('propia','Sistema propio')+btn('externa','Mesa externa'):btn('propia','Pendientes de revisión')):bloqueado?'':es('Cambio con confirmación')?note('Solo una persona con permiso puede confirmar en la pantalla de invitación.'):
+        box('Origen y alcance','ShieldCheck',grid([['Fuente',personal?'Mis solicitudes':origen==='Mesa externa'?origen:'Sistema propio'],['Alcance',personal?'Solo mi cuenta':'Delta Norte · '+(origen==='Pendientes'?'Pendientes de revisión':'Abiertas')],['Actualizado','Hoy · 11:08']])));
+      a=btn('Ensayo','Volver al ensayo')+(!bloqueado&&!personal&&!aclarar&&!otro&&!origen&&!es('Cambio con confirmación')?main('mas','¿Y de hoy?'):'');
+    }
+    return [h,a];
+  }
+  function dibujar(foco=''){
+    const [h,a]=cliente?recorridoCliente():admin?configurar():operador();
+    const volver=es('Permiso retirado','Transferencia realizada','Devuelta al asistente')?'':retroceso[vista],titulo=titulos[vista];
+    const area=cliente?'WhatsApp · Grupo Delta':admin?'Prueba de atención':'WhatsApp · Clientes';
+    const contexto=cliente?'Vista del cliente':admin?'Administración':'Atención';
+    const barra=cliente?'':'<aside class="side"><div class="logo w-mk"><strong>Portal</strong></div><div class="tenant">Grupo Delta<small>Organización</small></div><div class="navitem">'+icon('House')+'Inicio</div><div class="navitem navOn">'+icon('MessageSquare')+'WhatsApp</div><div class="navitem">'+icon('Users')+(admin?'Asistentes':'Clientes')+'</div><div class="fill"></div><div class="identity"><b>LF</b><div>Lucía Fernández<small>'+contexto+'</small></div></div></aside>';
+    const cabecera='<div class="at-cab">'+(volver?btn(volver,icon('ChevronLeft',18),'icon','aria-label="Volver"'):'')+'<div class="at-avatar">'+icon(cliente?'MessageSquare':admin?'Bot':'Users',21)+'</div><div class="fill"><small>'+area+'</small><h1>'+titulo+'</h1></div>'+pill(cliente?'Ejemplo':admin?'Prueba':'Clientes','')+'</div>';
+    root.innerHTML='<div class="app at-app'+(cliente?' at-cliente':'')+'">'+barra+'<main>'+cabecera+'<div class="ia-content"><div class="ia-stack at-cuerpo">'+(aviso?note(aviso,'alert'):'')+h+'</div></div>'+(a?'<div class="ia-actions">'+a+'</div>':'')+'</main></div>';
+    const destino=root.querySelector('[data-to="'+foco+'"]')||root.querySelector('[role="alert"],h1');
+    if(destino){if(!destino.matches('button'))destino.tabIndex=-1;destino.focus({preventScroll:!foco})}
+  }
+  function ir(v,s=''){vista=v;estado=s;aviso='';confirmar=false;dibujar()}
+  function accionar(k){
+    const i=Number(k.slice(-1));
+    aviso='';
+    if(k in titulos){
+      if(k==='Atender'&&vista==='Resumen'&&es('Otra persona lo tomó'))return;
+      if(k==='Proceso'&&!nombre.trim()){aviso='Ingresá un nombre para continuar.';return dibujar()}
+      if(k==='Saludo'){confirmado=false;motivo=0;ultima=frase=''}
+      if(k==='Ensayo')opcion=0;
+      if(k==='Web'){canal=0;origen='';otro=false}
+      if(k==='Atender'&&vista==='Ayuda')texto='';
+      if(k==='Ayuda'&&texto.trim()){aviso='Conservamos tu mensaje. Para usar una sugerencia dejá el editor vacío.';return dibujar()}
+      if(k==='Pasar'){equipo=2;asesor=false}
+      return ir(k);
+    }
+    if(k==='decir'){
+      if(!frase.trim()){aviso='Escribí un mensaje de ejemplo.';return dibujar()}
+      ultima=frase.trim();frase='';return ir('Saludo');
+    }
+    if(k==='horario'){ultima='';return ir('Saludo','Horario confirmado')}
+    if(k==='portal'||k==='fallar'||k==='cancelar')return ir('Identidad',k==='portal'?'Verificación pendiente':k==='fallar'?'Verificación fallida':'Verificación cancelada');
+    if(k==='validar'){confirmado=true;return ir('Consulta')}
+    if(k==='otra')return ir('Consulta','Segunda pregunta');
+    if(k.startsWith('razon'))motivo=i;
+    if(k==='unir'||k==='segundo')return ir('Espera',k==='unir'?'Ya en atención':'Cambio de asesor');
+    if(k.startsWith('ver'))filtro=i;
+    if(k==='tomar')return ir('Atender','Turno pendiente');
+    if(k==='adoptar'){texto=borrador;return ir('Ayuda','Revisar borrador')}
+    if(k==='enviar'){
+      if(!texto.trim()){aviso='Escribí un mensaje antes de enviar.';return dibujar()}
+      enviado=texto.trim();texto='';return ir('Atender');
+    }
+    if(k==='alternar')manual=!manual;
+    if(k.startsWith('paso'))asesor=!!i;
+    if(k.startsWith('equipo'))equipo=i;
+    if(k==='transferir'){cedida=true;texto='';return ir('Pasar','Transferencia realizada')}
+    if(k==='devolver'){devuelta=true;texto='';return ir('Volver','Devuelta al asistente')}
+    if(k==='wa'||k.startsWith('tono')||k==='autorizar'||k.startsWith('gestion')||k==='recargar'){
+      if(k==='wa')canalWA=!canalWA;
+      if(k==='autorizar')autorizado=!autorizado;
+      if(k.startsWith('tono'))tono=i;
+      if(k.startsWith('gestion')){proceso=i;autorizado=false}
+      estado='';editado=true;publicado=false;
+    }
+    if(k.startsWith('ensayo')){opcion=i;confirmar=false}
+    if(k==='previo')confirmar=true;
+    if(k==='guardar'){publicado=true;editado=false;confirmar=false}
+    if(k.startsWith('sesion')){canal=i;otro=false;origen='';estado=''}
+    if(k==='mas')otro=true;
+    if(k==='propia'||k==='externa'){origen=es('Filtro dudoso')?'Pendientes':k==='propia'?'Sistema propio':'Mesa externa';return ir('Web')}
+    dibujar(k);
+  }
+  root.addEventListener('click',e=>{const k=e.target.closest('[data-to]')?.dataset.to;if(k)accionar(k)});
+  root.addEventListener('keydown',e=>{if(e.target.dataset.name==='ejemplo'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();accionar('decir')}});
+  root.addEventListener('input',e=>{
+    const key=e.target.dataset.name;
+    if(key==='texto')texto=e.target.value;
+    if(key==='ejemplo')frase=e.target.value;
+    if(key==='nombre'){nombre=e.target.value;editado=true;publicado=false}
+    if(key==='derivar'){equipo=Number(e.target.value);editado=true;publicado=false}
+  });
+  dibujar();
+}
+
 abrirLecturas();

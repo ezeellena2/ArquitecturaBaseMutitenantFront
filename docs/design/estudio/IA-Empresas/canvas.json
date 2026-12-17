@@ -49,6 +49,18 @@
     {
       "id": "datosplat",
       "name": "Conectores y permisos · Plataforma"
+    },
+    {
+      "id": "atencion",
+      "name": "Atención · Cliente"
+    },
+    {
+      "id": "operador",
+      "name": "Atención · Equipo"
+    },
+    {
+      "id": "agente",
+      "name": "Atención · Configurar y probar"
     }
   ],
   "boards": {
@@ -1887,6 +1899,276 @@
       "is_interactive": true,
       "x": 1500,
       "y": 4320
+    },
+    "IA-AtSaludo.dc.html": {
+      "page": "atencion",
+      "w": 1440,
+      "h": 900,
+      "title": "01 · Conversar · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "M-IA-AtSaludo.dc.html": {
+      "page": "atencion",
+      "w": 390,
+      "h": 844,
+      "title": "01 · Conversar · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 0
+    },
+    "IA-AtIdentidad.dc.html": {
+      "page": "atencion",
+      "w": 1440,
+      "h": 900,
+      "title": "02 · Verificar identidad · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 1080
+    },
+    "M-IA-AtIdentidad.dc.html": {
+      "page": "atencion",
+      "w": 390,
+      "h": 844,
+      "title": "02 · Verificar identidad · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 1080
+    },
+    "IA-AtConsulta.dc.html": {
+      "page": "atencion",
+      "w": 1440,
+      "h": 900,
+      "title": "03 · Mi solicitud · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 2160
+    },
+    "M-IA-AtConsulta.dc.html": {
+      "page": "atencion",
+      "w": 390,
+      "h": 844,
+      "title": "03 · Mi solicitud · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 2160
+    },
+    "IA-AtMotivo.dc.html": {
+      "page": "atencion",
+      "w": 1440,
+      "h": 900,
+      "title": "04 · Hablar con alguien · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 3240
+    },
+    "M-IA-AtMotivo.dc.html": {
+      "page": "atencion",
+      "w": 390,
+      "h": 844,
+      "title": "04 · Hablar con alguien · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 3240
+    },
+    "IA-AtEspera.dc.html": {
+      "page": "atencion",
+      "w": 1440,
+      "h": 900,
+      "title": "05 · En espera · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 4320
+    },
+    "M-IA-AtEspera.dc.html": {
+      "page": "atencion",
+      "w": 390,
+      "h": 844,
+      "title": "05 · En espera · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 4320
+    },
+    "IA-AtCola.dc.html": {
+      "page": "operador",
+      "w": 1440,
+      "h": 900,
+      "title": "01 · Clientes · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "M-IA-AtCola.dc.html": {
+      "page": "operador",
+      "w": 390,
+      "h": 844,
+      "title": "01 · Clientes · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 0
+    },
+    "IA-AtResumen.dc.html": {
+      "page": "operador",
+      "w": 1440,
+      "h": 900,
+      "title": "02 · Recibir conversación · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 1080
+    },
+    "M-IA-AtResumen.dc.html": {
+      "page": "operador",
+      "w": 390,
+      "h": 844,
+      "title": "02 · Recibir conversación · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 1080
+    },
+    "IA-AtAtender.dc.html": {
+      "page": "operador",
+      "w": 1440,
+      "h": 900,
+      "title": "03 · Atención manual · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 2160
+    },
+    "M-IA-AtAtender.dc.html": {
+      "page": "operador",
+      "w": 390,
+      "h": 844,
+      "title": "03 · Atención manual · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 2160
+    },
+    "IA-AtAyuda.dc.html": {
+      "page": "operador",
+      "w": 1440,
+      "h": 900,
+      "title": "04 · Ayuda privada · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 3240
+    },
+    "M-IA-AtAyuda.dc.html": {
+      "page": "operador",
+      "w": 390,
+      "h": 844,
+      "title": "04 · Ayuda privada · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 3240
+    },
+    "IA-AtPasar.dc.html": {
+      "page": "operador",
+      "w": 1440,
+      "h": 900,
+      "title": "05 · Pasar conversación · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 4320
+    },
+    "M-IA-AtPasar.dc.html": {
+      "page": "operador",
+      "w": 390,
+      "h": 844,
+      "title": "05 · Pasar conversación · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 4320
+    },
+    "IA-AtVolver.dc.html": {
+      "page": "operador",
+      "w": 1440,
+      "h": 900,
+      "title": "06 · Devolver al asistente · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 5400
+    },
+    "M-IA-AtVolver.dc.html": {
+      "page": "operador",
+      "w": 390,
+      "h": 844,
+      "title": "06 · Devolver al asistente · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 5400
+    },
+    "IA-AtPerfil.dc.html": {
+      "page": "agente",
+      "w": 1440,
+      "h": 900,
+      "title": "01 · Asistente de atención · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "M-IA-AtPerfil.dc.html": {
+      "page": "agente",
+      "w": 390,
+      "h": 844,
+      "title": "01 · Asistente de atención · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 0
+    },
+    "IA-AtProceso.dc.html": {
+      "page": "agente",
+      "w": 1440,
+      "h": 900,
+      "title": "02 · Proceso de atención · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 1080
+    },
+    "M-IA-AtProceso.dc.html": {
+      "page": "agente",
+      "w": 390,
+      "h": 844,
+      "title": "02 · Proceso de atención · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 1080
+    },
+    "IA-AtEnsayo.dc.html": {
+      "page": "agente",
+      "w": 1440,
+      "h": 900,
+      "title": "03 · Probar la atención · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 2160
+    },
+    "M-IA-AtEnsayo.dc.html": {
+      "page": "agente",
+      "w": 390,
+      "h": 844,
+      "title": "03 · Probar la atención · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 2160
+    },
+    "IA-AtWeb.dc.html": {
+      "page": "agente",
+      "w": 1440,
+      "h": 900,
+      "title": "04 · Asistente en Inicio · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 3240
+    },
+    "M-IA-AtWeb.dc.html": {
+      "page": "agente",
+      "w": 390,
+      "h": 844,
+      "title": "04 · Asistente en Inicio · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 3240
     }
   },
   "order": [
@@ -2093,7 +2375,37 @@
     "IA-PlatPublicacionesMCP.dc.html",
     "M-IA-PlatPublicacionesMCP.dc.html",
     "IA-PlatPersonalizarMCP.dc.html",
-    "M-IA-PlatPersonalizarMCP.dc.html"
+    "M-IA-PlatPersonalizarMCP.dc.html",
+    "IA-AtSaludo.dc.html",
+    "M-IA-AtSaludo.dc.html",
+    "IA-AtIdentidad.dc.html",
+    "M-IA-AtIdentidad.dc.html",
+    "IA-AtConsulta.dc.html",
+    "M-IA-AtConsulta.dc.html",
+    "IA-AtMotivo.dc.html",
+    "M-IA-AtMotivo.dc.html",
+    "IA-AtEspera.dc.html",
+    "M-IA-AtEspera.dc.html",
+    "IA-AtCola.dc.html",
+    "M-IA-AtCola.dc.html",
+    "IA-AtResumen.dc.html",
+    "M-IA-AtResumen.dc.html",
+    "IA-AtAtender.dc.html",
+    "M-IA-AtAtender.dc.html",
+    "IA-AtAyuda.dc.html",
+    "M-IA-AtAyuda.dc.html",
+    "IA-AtPasar.dc.html",
+    "M-IA-AtPasar.dc.html",
+    "IA-AtVolver.dc.html",
+    "M-IA-AtVolver.dc.html",
+    "IA-AtPerfil.dc.html",
+    "M-IA-AtPerfil.dc.html",
+    "IA-AtProceso.dc.html",
+    "M-IA-AtProceso.dc.html",
+    "IA-AtEnsayo.dc.html",
+    "M-IA-AtEnsayo.dc.html",
+    "IA-AtWeb.dc.html",
+    "M-IA-AtWeb.dc.html"
   ],
   "notes": {
     "IA-OrgCentroMCP": {
@@ -2911,6 +3223,126 @@
       "w": 1890,
       "h": 112,
       "text": "Propuesta · Martín Sosa · Operador de Plataforma · Personalizar MCP · Base MCP-Integracion-Alta y su par móvil. Elegí operador y herramientas. Verificá campos permitidos y denegados. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-AtSaludo": {
+      "page": "atencion",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Camila · Cliente · Conversar · Base V3A-Mensaje y su par móvil. Saludá y elegí una consulta libre, una gestión o atención humana. V1E, V2G y V3A. Ver alcance en IA-Empresas."
+    },
+    "IA-AtIdentidad": {
+      "page": "atencion",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Camila · Cliente · Verificar identidad · Base V2G-Consentimiento y su par móvil. Revisá para qué se pide verificar la cuenta. Probá continuar o corregir sin compartir datos en el chat. V1E, V2G y V3A. Ver alcance en IA-Empresas."
+    },
+    "IA-AtConsulta": {
+      "page": "atencion",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Camila · Cliente · Mi solicitud · Base V2G-Respuesta y su par móvil. Revisá una respuesta de tu cuenta y una repregunta sobre el mismo trámite. V1E, V2G y V3A. Ver alcance en IA-Empresas."
+    },
+    "IA-AtMotivo": {
+      "page": "atencion",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Camila · Cliente · Hablar con alguien · Base V3A-Opcion y su par móvil. Confirmá un motivo o cambiá el equipo. La atención humana está disponible aun sin validar la identidad. V1E, V2G y V3A. Ver alcance en IA-Empresas."
+    },
+    "IA-AtEspera": {
+      "page": "atencion",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Camila · Cliente · En espera · Base V3A-Mensaje y su par móvil. El pedido ya está registrado. Revisá el cambio de responsable en la misma conversación. V1E, V2G y V3A. Ver alcance en IA-Empresas."
+    },
+    "IA-AtCola": {
+      "page": "operador",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía · Atención · Clientes · Base V3A-Clientes y su par móvil. Filtrá chats pendientes y abrí el que necesita una persona. V1E, V2G y V3A. Ver alcance en IA-Empresas."
+    },
+    "IA-AtResumen": {
+      "page": "operador",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía · Atención · Recibir conversación · Base V3A-Chat y su par móvil. Revisá el motivo, los mensajes y la verificación antes de tomar. El resumen es interno. V1E, V2G y V3A. Ver alcance en IA-Empresas."
+    },
+    "IA-AtAtender": {
+      "page": "operador",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía · Atención · Atención manual · Base V3A-Chat y su par móvil. La persona conserva el control. Podés escribir, pedir ayuda o pasar el chat. V1E, V2G y V3A. Ver alcance en IA-Empresas."
+    },
+    "IA-AtAyuda": {
+      "page": "operador",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía · Atención · Ayuda privada · Base V3A-Respuesta y su par móvil. Compará la sugerencia con su fuente. Revisá el borrador y simulá un envío humano. V1E, V2G y V3A. Ver alcance en IA-Empresas."
+    },
+    "IA-AtPasar": {
+      "page": "operador",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía · Atención · Pasar conversación · Base V3A-Pasar y su par móvil. Elegí equipo o integrante y revisá quién queda a cargo. V1E, V2G y V3A. Ver alcance en IA-Empresas."
+    },
+    "IA-AtVolver": {
+      "page": "operador",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía · Atención · Devolver al asistente · Base V3A-Retomar y su par móvil. Comprobá las condiciones antes de que vuelva la atención automática. V1E, V2G y V3A. Ver alcance en IA-Empresas."
+    },
+    "IA-AtPerfil": {
+      "page": "agente",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía · Administradora · Asistente de atención · Base V3A-Asistente y su par móvil. Definí el perfil y el equipo. Compará qué puede hacer cada canal con sus propios permisos. V1E, V2G y V3A. Ver alcance en IA-Empresas."
+    },
+    "IA-AtProceso": {
+      "page": "agente",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía · Administradora · Proceso de atención · Base V3A-Asistente y su par móvil. Configurá una gestión, sus lecturas, verificación y destino alternativo. V1E, V2G y V3A. Ver alcance en IA-Empresas."
+    },
+    "IA-AtEnsayo": {
+      "page": "agente",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía · Administradora · Probar la atención · Base V2G-Consulta y su par móvil. Compará saludo, pregunta, derivación y acceso retirado. Ensayo local sin envíos ni consumo. V1E, V2G y V3A. Ver alcance en IA-Empresas."
+    },
+    "IA-AtWeb": {
+      "page": "agente",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía · Administradora · Asistente en Inicio · Base V2G-Inicio y su par móvil. Probá la misma intención desde una sesión de persona y desde una empresa. No se comparten historiales. V1E, V2G y V3A. Ver alcance en IA-Empresas."
     }
   }
 }

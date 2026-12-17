@@ -1,0 +1,248 @@
+{
+  "id": "ia-agente-telefono",
+  "titulo": "IA · Atención · Configurar y probar · Celular",
+  "orden": 829,
+  "resumen": "Propuesta · Grupo Delta. Datos ficticios y operaciones simuladas.",
+  "pasos": [
+    {
+      "tablero": "M-IA-AtPerfil",
+      "tweaks": {
+        "estado": "Asistente de atención"
+      },
+      "actor": "Lucía · Administradora",
+      "titulo": "Asistente de atención",
+      "texto": "Definí el perfil y el equipo. Compará qué puede hacer cada canal con sus propios permisos.",
+      "resultado": "Definí el perfil y el equipo. Compará qué puede hacer cada canal con sus propios permisos.",
+      "avanzar": "Siguiente · Proceso de atención",
+      "ruta": "Organización / WhatsApp / Asistentes"
+    },
+    {
+      "tablero": "M-IA-AtProceso",
+      "tweaks": {
+        "estado": "Proceso de atención"
+      },
+      "actor": "Lucía · Administradora",
+      "titulo": "Proceso de atención",
+      "texto": "Configurá una gestión, sus lecturas, verificación y destino alternativo.",
+      "resultado": "Configurá una gestión, sus lecturas, verificación y destino alternativo.",
+      "avanzar": "Siguiente · Probar la atención",
+      "ruta": "Organización / WhatsApp / Asistentes"
+    },
+    {
+      "tablero": "M-IA-AtEnsayo",
+      "tweaks": {
+        "estado": "Probar la atención"
+      },
+      "actor": "Lucía · Administradora",
+      "titulo": "Probar la atención",
+      "texto": "Compará saludo, pregunta, derivación y acceso retirado. Ensayo local sin envíos ni consumo.",
+      "resultado": "Compará saludo, pregunta, derivación y acceso retirado. Ensayo local sin envíos ni consumo.",
+      "avanzar": "Siguiente · Asistente en Inicio",
+      "ruta": "Organización / WhatsApp / Asistentes"
+    },
+    {
+      "tablero": "M-IA-AtWeb",
+      "tweaks": {
+        "estado": "Asistente en Inicio"
+      },
+      "actor": "Lucía · Administradora",
+      "titulo": "Asistente en Inicio",
+      "texto": "Probá la misma intención desde una sesión de persona y desde una empresa. No se comparten historiales.",
+      "resultado": "Probá la misma intención desde una sesión de persona y desde una empresa. No se comparten historiales.",
+      "avanzar": "A continuación, casos independientes.",
+      "ruta": "Organización / WhatsApp / Asistentes"
+    },
+    {
+      "tablero": "M-IA-AtPerfil",
+      "tweaks": {
+        "estado": "Sin WhatsApp"
+      },
+      "actor": "Lucía · Administradora",
+      "titulo": "Asistente de atención · Sin WhatsApp",
+      "texto": "Caso independiente · Sin WhatsApp. Definí el perfil y el equipo. Compará qué puede hacer cada canal con sus propios permisos.",
+      "resultado": "Sin WhatsApp",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Asistentes"
+    },
+    {
+      "tablero": "M-IA-AtPerfil",
+      "tweaks": {
+        "estado": "Solo lectura"
+      },
+      "actor": "Lucía · Administradora",
+      "titulo": "Asistente de atención · Solo lectura",
+      "texto": "Caso independiente · Solo lectura. Definí el perfil y el equipo. Compará qué puede hacer cada canal con sus propios permisos.",
+      "resultado": "Solo lectura",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Asistentes"
+    },
+    {
+      "tablero": "M-IA-AtProceso",
+      "tweaks": {
+        "estado": "Acceso sin configurar"
+      },
+      "actor": "Lucía · Administradora",
+      "titulo": "Proceso de atención · Acceso sin configurar",
+      "texto": "Caso independiente · Acceso sin configurar. Configurá una gestión, sus lecturas, verificación y destino alternativo.",
+      "resultado": "Acceso sin configurar",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Asistentes"
+    },
+    {
+      "tablero": "M-IA-AtProceso",
+      "tweaks": {
+        "estado": "Cambio sin guardar"
+      },
+      "actor": "Lucía · Administradora",
+      "titulo": "Proceso de atención · Cambio sin guardar",
+      "texto": "Caso independiente · Cambio sin guardar. Configurá una gestión, sus lecturas, verificación y destino alternativo.",
+      "resultado": "Cambio sin guardar",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Asistentes"
+    },
+    {
+      "tablero": "M-IA-AtProceso",
+      "tweaks": {
+        "estado": "Conflicto de versión"
+      },
+      "actor": "Lucía · Administradora",
+      "titulo": "Proceso de atención · Conflicto de versión",
+      "texto": "Caso independiente · Conflicto de versión. Configurá una gestión, sus lecturas, verificación y destino alternativo.",
+      "resultado": "Conflicto de versión",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Asistentes"
+    },
+    {
+      "tablero": "M-IA-AtEnsayo",
+      "tweaks": {
+        "estado": "Dato privado"
+      },
+      "actor": "Lucía · Administradora",
+      "titulo": "Probar la atención · Dato privado",
+      "texto": "Caso independiente · Dato privado. Compará saludo, pregunta, derivación y acceso retirado. Ensayo local sin envíos ni consumo.",
+      "resultado": "Dato privado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Asistentes"
+    },
+    {
+      "tablero": "M-IA-AtEnsayo",
+      "tweaks": {
+        "estado": "Derivación"
+      },
+      "actor": "Lucía · Administradora",
+      "titulo": "Probar la atención · Derivación",
+      "texto": "Caso independiente · Derivación. Compará saludo, pregunta, derivación y acceso retirado. Ensayo local sin envíos ni consumo.",
+      "resultado": "Derivación",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Asistentes"
+    },
+    {
+      "tablero": "M-IA-AtEnsayo",
+      "tweaks": {
+        "estado": "Permiso vencido"
+      },
+      "actor": "Lucía · Administradora",
+      "titulo": "Probar la atención · Permiso vencido",
+      "texto": "Caso independiente · Permiso vencido. Compará saludo, pregunta, derivación y acceso retirado. Ensayo local sin envíos ni consumo.",
+      "resultado": "Permiso vencido",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Asistentes"
+    },
+    {
+      "tablero": "M-IA-AtEnsayo",
+      "tweaks": {
+        "estado": "Sin presupuesto"
+      },
+      "actor": "Lucía · Administradora",
+      "titulo": "Probar la atención · Sin presupuesto",
+      "texto": "Caso independiente · Sin presupuesto. Compará saludo, pregunta, derivación y acceso retirado. Ensayo local sin envíos ni consumo.",
+      "resultado": "Sin presupuesto",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Asistentes"
+    },
+    {
+      "tablero": "M-IA-AtWeb",
+      "tweaks": {
+        "estado": "Persona"
+      },
+      "actor": "Lucía · Administradora",
+      "titulo": "Asistente en Inicio · Persona",
+      "texto": "Caso independiente · Persona. Probá la misma intención desde una sesión de persona y desde una empresa. No se comparten historiales.",
+      "resultado": "Persona",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Asistentes"
+    },
+    {
+      "tablero": "M-IA-AtWeb",
+      "tweaks": {
+        "estado": "Internos por WhatsApp"
+      },
+      "actor": "Lucía · Administradora",
+      "titulo": "Asistente en Inicio · Internos por WhatsApp",
+      "texto": "Caso independiente · Internos por WhatsApp. Probá la misma intención desde una sesión de persona y desde una empresa. No se comparten historiales.",
+      "resultado": "Internos por WhatsApp",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Asistentes"
+    },
+    {
+      "tablero": "M-IA-AtWeb",
+      "tweaks": {
+        "estado": "Sin vínculo"
+      },
+      "actor": "Lucía · Administradora",
+      "titulo": "Asistente en Inicio · Sin vínculo",
+      "texto": "Caso independiente · Sin vínculo. Probá la misma intención desde una sesión de persona y desde una empresa. No se comparten historiales.",
+      "resultado": "Sin vínculo",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Asistentes"
+    },
+    {
+      "tablero": "M-IA-AtWeb",
+      "tweaks": {
+        "estado": "Privacidad estricta"
+      },
+      "actor": "Lucía · Administradora",
+      "titulo": "Asistente en Inicio · Privacidad estricta",
+      "texto": "Caso independiente · Privacidad estricta. Probá la misma intención desde una sesión de persona y desde una empresa. No se comparten historiales.",
+      "resultado": "Privacidad estricta",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Asistentes"
+    },
+    {
+      "tablero": "M-IA-AtWeb",
+      "tweaks": {
+        "estado": "Origen ambiguo"
+      },
+      "actor": "Lucía · Administradora",
+      "titulo": "Asistente en Inicio · Origen ambiguo",
+      "texto": "Caso independiente · Origen ambiguo. Probá la misma intención desde una sesión de persona y desde una empresa. No se comparten historiales.",
+      "resultado": "Origen ambiguo",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Asistentes"
+    },
+    {
+      "tablero": "M-IA-AtWeb",
+      "tweaks": {
+        "estado": "Filtro dudoso"
+      },
+      "actor": "Lucía · Administradora",
+      "titulo": "Asistente en Inicio · Filtro dudoso",
+      "texto": "Caso independiente · Filtro dudoso. Probá la misma intención desde una sesión de persona y desde una empresa. No se comparten historiales.",
+      "resultado": "Filtro dudoso",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Asistentes"
+    },
+    {
+      "tablero": "M-IA-AtWeb",
+      "tweaks": {
+        "estado": "Cambio con confirmación"
+      },
+      "actor": "Lucía · Administradora",
+      "titulo": "Asistente en Inicio · Cambio con confirmación",
+      "texto": "Caso independiente · Cambio con confirmación. Probá la misma intención desde una sesión de persona y desde una empresa. No se comparten historiales.",
+      "resultado": "Cambio con confirmación",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / WhatsApp / Asistentes"
+    }
+  ]
+}
