@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2G · Política de clave propia</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Política de clave propia","Consulta de la política","Habilitar clave propia","Revocar clave propia","Falta motivo","Política actualizada","La política cambió"],"default":"Política de clave propia","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Política de clave propia": "policy",
+      "Consulta de la política": "policyRead",
+      "Habilitar clave propia": "enable",
+      "Revocar clave propia": "revoke",
+      "Falta motivo": "reason",
+      "Política actualizada": "policyChanged",
+      "La política cambió": "policyConflict"
+    }
+    return {inicio: casos[this.props.estado] ?? "policy"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

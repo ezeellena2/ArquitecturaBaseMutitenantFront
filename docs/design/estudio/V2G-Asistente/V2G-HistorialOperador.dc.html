@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2G · Historial del operador</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Historial del operador","Acciones de la conversación","Cambiar el título","Exportar el diálogo","Borrar el diálogo","Historial no disponible"],"default":"Historial del operador","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Historial del operador": "historyPlat",
+      "Acciones de la conversación": "plMenu",
+      "Cambiar el título": "plRename",
+      "Exportar el diálogo": "plExport",
+      "Borrar el diálogo": "plDelete",
+      "Historial no disponible": "plGone"
+    }
+    return {inicio: casos[this.props.estado] ?? "historyPlat"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

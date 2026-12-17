@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2G · Reporte de Organización</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Reporte de Organización","Cargando reporte","Error al cargar","Sin permiso sobre los datos","Módulo de datos deshabilitado","Persona dada de baja","Exportación en Excel","Exportación en CSV"],"default":"Reporte de Organización","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Reporte de Organización": "report",
+      "Cargando reporte": "reportLoad",
+      "Error al cargar": "reportError",
+      "Sin permiso sobre los datos": "reportDeny",
+      "Módulo de datos deshabilitado": "reportOff",
+      "Persona dada de baja": "reportDeleted",
+      "Exportación en Excel": "xlsx",
+      "Exportación en CSV": "csv"
+    }
+    return {inicio: casos[this.props.estado] ?? "report"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

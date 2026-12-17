@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2G · Configuración global</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Configuración global","Sin clave de Plataforma","Reemplazo de clave","Clave no aceptada","No se puede leer la clave","Cuenta sin cupo","Modelo no aceptado","Sin conexión","Proveedor no reconocido","Sin permiso global"],"default":"Configuración global","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Configuración global": "global",
+      "Sin clave de Plataforma": "globalEmpty",
+      "Reemplazo de clave": "globalReplace",
+      "Clave no aceptada": "globalReject",
+      "No se puede leer la clave": "globalFail",
+      "Cuenta sin cupo": "globalQuota",
+      "Modelo no aceptado": "globalModel",
+      "Sin conexión": "globalNetwork",
+      "Proveedor no reconocido": "globalUnknown",
+      "Sin permiso global": "globalDeny"
+    }
+    return {inicio: casos[this.props.estado] ?? "global"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

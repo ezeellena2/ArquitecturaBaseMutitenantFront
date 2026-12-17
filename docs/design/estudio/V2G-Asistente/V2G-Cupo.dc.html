@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2G · Cupo diario y espera</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Cupo diario y espera","Quedan diez consultas","Dos consultas antes","Próxima en la fila","Espera cancelada","Tope del mes"],"default":"Cupo diario y espera","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Cupo diario y espera": "daily",
+      "Quedan diez consultas": "remaining",
+      "Dos consultas antes": "queue",
+      "Próxima en la fila": "first",
+      "Espera cancelada": "cancelQueue",
+      "Tope del mes": "monthly"
+    }
+    return {inicio: casos[this.props.estado] ?? "daily"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

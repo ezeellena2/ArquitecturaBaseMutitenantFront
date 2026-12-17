@@ -1,0 +1,1062 @@
+{
+  "v": 3,
+  "title": "V2G · Asistente y Campana",
+  "launch": {
+    "view": "canvas",
+    "page": "org"
+  },
+  "pages": [
+    {
+      "id": "org",
+      "name": "Organización y sus avisos"
+    },
+    {
+      "id": "plat",
+      "name": "Plataforma y sus avisos"
+    }
+  ],
+  "boards": {
+    "V2G-Inicio.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "01 · Inicio con Asistente · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 0
+    },
+    "V2G-Consentimiento.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "02 · Primera consulta · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 1080
+    },
+    "V2G-Rapidas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "03 · Consultas rápidas · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 2160
+    },
+    "V2G-Respuesta.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "04 · Conversación y respuesta · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 3240
+    },
+    "V2G-Historial.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "05 · Historial de conversaciones · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 4320
+    },
+    "V2G-Nombre.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "06 · Acciones y nombre · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 5400
+    },
+    "V2G-Exportar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "07 · Guardar y exportar · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 6480
+    },
+    "V2G-Borrar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "08 · Borrar conversación · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 7560
+    },
+    "V2G-Adjuntos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "09 · Adjuntar archivos · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 8640
+    },
+    "V2G-Audio.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "10 · Audio y transcripción · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 9720
+    },
+    "V2G-Reporte.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "11 · Reporte de Organización · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 10800
+    },
+    "V2G-Propuesta.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "12 · Propuesta para revisar · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 11880
+    },
+    "V2G-Configuracion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "13 · Configuración de Organización · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 12960
+    },
+    "V2G-Clave.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "14 · Elección de clave · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 14040
+    },
+    "V2G-Propia.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "15 · Clave propia y proveedor · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 15120
+    },
+    "V2G-Modelo.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "16 · Modelo y esfuerzo · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 16200
+    },
+    "V2G-Dia.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "17 · Uso por día · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 17280
+    },
+    "V2G-Persona.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "18 · Uso por persona · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 18360
+    },
+    "V2G-Presupuesto.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "19 · Tope mensual · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 19440
+    },
+    "V2G-Cupo.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "20 · Cupo diario y espera · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 20520
+    },
+    "V2G-Operador.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "21 · Inicio del operador · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 0
+    },
+    "V2G-Lecturas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "22 · Lecturas de Plataforma · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 1080
+    },
+    "V2G-HistorialOperador.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "23 · Historial del operador · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 2160
+    },
+    "V2G-CupoOperador.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "24 · Límites del operador · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 3240
+    },
+    "V2G-Global.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "25 · Configuración global · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 4320
+    },
+    "V2G-Permitidos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "26 · Modelos permitidos · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 5400
+    },
+    "V2G-Limites.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "27 · Presupuestos y concurrencia · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 6480
+    },
+    "V2G-Retencion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "28 · WhatsApp y retención · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 7560
+    },
+    "V2G-Catalogo.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "29 · Catálogo de modelos · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 8640
+    },
+    "V2G-Editor.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "30 · Agregar o editar modelo · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 9720
+    },
+    "V2G-Capacidades.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "31 · Capacidades y esfuerzos · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 10800
+    },
+    "V2G-Tokens.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "32 · Tokens, caché y contexto largo · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 11880
+    },
+    "V2G-Consumo.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "33 · Consumo de Plataforma · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 12960
+    },
+    "V2G-Costos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "34 · Lectura de costos por clave · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 14040
+    },
+    "V2G-Consulta.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "35 · Uso sin configuración · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 15120
+    },
+    "V2G-Politica.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "36 · Política de clave propia · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 16200
+    },
+    "V2G-Campana.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "37 · Campana de Organización · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 21600
+    },
+    "V2G-Abrir.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "38 · Abrir un aviso · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 22680
+    },
+    "V2G-CampanaPlataforma.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "39 · Campana de Plataforma · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 17280
+    },
+    "V2G-Version.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "40 · Versión nueva y recuperación · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 18360
+    },
+    "M-V2G-Inicio.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "01 · Inicio con Asistente · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V2G-Consentimiento.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "02 · Primera consulta · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V2G-Rapidas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "03 · Consultas rápidas · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V2G-Respuesta.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "04 · Conversación y respuesta · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 3240
+    },
+    "M-V2G-Historial.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "05 · Historial de conversaciones · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 4320
+    },
+    "M-V2G-Nombre.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "06 · Acciones y nombre · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 5400
+    },
+    "M-V2G-Exportar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "07 · Guardar y exportar · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 6480
+    },
+    "M-V2G-Borrar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "08 · Borrar conversación · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 7560
+    },
+    "M-V2G-Adjuntos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "09 · Adjuntar archivos · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 8640
+    },
+    "M-V2G-Audio.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "10 · Audio y transcripción · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 9720
+    },
+    "M-V2G-Reporte.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "11 · Reporte de Organización · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 10800
+    },
+    "M-V2G-Propuesta.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "12 · Propuesta para revisar · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 11880
+    },
+    "M-V2G-Configuracion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "13 · Configuración de Organización · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 12960
+    },
+    "M-V2G-Clave.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "14 · Elección de clave · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 14040
+    },
+    "M-V2G-Propia.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "15 · Clave propia y proveedor · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 15120
+    },
+    "M-V2G-Modelo.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "16 · Modelo y esfuerzo · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 16200
+    },
+    "M-V2G-Dia.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "17 · Uso por día · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 17280
+    },
+    "M-V2G-Persona.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "18 · Uso por persona · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 18360
+    },
+    "M-V2G-Presupuesto.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "19 · Tope mensual · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 19440
+    },
+    "M-V2G-Cupo.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "20 · Cupo diario y espera · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 20520
+    },
+    "M-V2G-Operador.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "21 · Inicio del operador · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V2G-Lecturas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "22 · Lecturas de Plataforma · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V2G-HistorialOperador.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "23 · Historial del operador · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V2G-CupoOperador.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "24 · Límites del operador · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 3240
+    },
+    "M-V2G-Global.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "25 · Configuración global · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 4320
+    },
+    "M-V2G-Permitidos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "26 · Modelos permitidos · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 5400
+    },
+    "M-V2G-Limites.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "27 · Presupuestos y concurrencia · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 6480
+    },
+    "M-V2G-Retencion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "28 · WhatsApp y retención · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 7560
+    },
+    "M-V2G-Catalogo.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "29 · Catálogo de modelos · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 8640
+    },
+    "M-V2G-Editor.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "30 · Agregar o editar modelo · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 9720
+    },
+    "M-V2G-Capacidades.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "31 · Capacidades y esfuerzos · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 10800
+    },
+    "M-V2G-Tokens.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "32 · Tokens, caché y contexto largo · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 11880
+    },
+    "M-V2G-Consumo.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "33 · Consumo de Plataforma · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 12960
+    },
+    "M-V2G-Costos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "34 · Lectura de costos por clave · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 14040
+    },
+    "M-V2G-Consulta.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "35 · Uso sin configuración · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 15120
+    },
+    "M-V2G-Politica.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "36 · Política de clave propia · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 16200
+    },
+    "M-V2G-Campana.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "37 · Campana de Organización · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 21600
+    },
+    "M-V2G-Abrir.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "38 · Abrir un aviso · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 22680
+    },
+    "M-V2G-CampanaPlataforma.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "39 · Campana de Plataforma · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 17280
+    },
+    "M-V2G-Version.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "40 · Versión nueva y recuperación · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 18360
+    }
+  },
+  "notes": {
+    "V2G-Inicio": {
+      "page": "org",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Inicio con Asistente · Fuente Asistente-Org. En escritorio el Asistente convive con los pendientes de Grupo Delta. En el teléfono se abre en su propio espacio. · Organización · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Consentimiento": {
+      "page": "org",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Primera consulta · Fuente Asistente-Org. Antes de enviar, la persona conoce el tratamiento por un proveedor de IA y puede revisar la privacidad. · Organización · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Rapidas": {
+      "page": "org",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Consultas rápidas · Fuente Asistente-Org. Una lectura fija aplica los permisos de la organización. No requiere modelo ni consume cupo del proveedor. · Organización · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Respuesta": {
+      "page": "org",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Conversación y respuesta · Fuente Asistente-Org. Seguí la respuesta en curso, el resultado parcial y el enlace autorizado a la pantalla de origen. · Organización · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Historial": {
+      "page": "org",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Historial de conversaciones · Fuente Asistente-Org. Las conversaciones duran según la política de retención. Las guardadas se conservan. Revisá el historial plegado y desplegado. · Organización · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Nombre": {
+      "page": "org",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Acciones y nombre · Fuente Asistente-Org. Renombrar modifica el título de esta conversación. Comprobá validación, conflicto y cancelación. · Organización · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Exportar": {
+      "page": "org",
+      "x": 0,
+      "y": 7400,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Guardar y exportar · Fuente Asistente-Org. Elegí Markdown o PDF. Se exporta el diálogo autorizado, sin herramientas, secretos ni archivos adjuntos. · Organización · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Borrar": {
+      "page": "org",
+      "x": 0,
+      "y": 8480,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Borrar conversación · Fuente Asistente-Org. Antes de confirmar, verificá qué conversación, adjuntos y audios se borrarán. Se cancela también el turno activo. · Organización · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Adjuntos": {
+      "page": "org",
+      "x": 0,
+      "y": 9560,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Adjuntar archivos · Fuente Asistente-Org. Revisá tipo, tamaño, cupo y lectura de contexto antes de usar el documento. La muestra no sube archivos. · Organización · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Audio": {
+      "page": "org",
+      "x": 0,
+      "y": 10640,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Audio y transcripción · Fuente Asistente-Org-25. Solo Organización y cuando esté habilitado. Revisá la transcripción antes de usarla. Sin acceso al micrófono real. · Organización · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Reporte": {
+      "page": "org",
+      "x": 0,
+      "y": 11720,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Reporte de Organización · Fuente Asistente-Org-Reporte. Compará la vista previa autorizada y el total de filas. La descarga exige permiso vigente sobre los datos. · Organización · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Propuesta": {
+      "page": "org",
+      "x": 0,
+      "y": 12800,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Propuesta para revisar · Fuente Asistente-Org-Acciones. Referencia futura de V3. Hoy la lista de acciones calificadas está vacía. La revisión humana ocurre en la pantalla de origen. · Organización · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Configuracion": {
+      "page": "org",
+      "x": 0,
+      "y": 13880,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Configuración de Organización · Fuente Asistente-Config-Org. Con la clave de Plataforma la organización puede elegir modelos permitidos y leer los topes vigentes. · Organización · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Clave": {
+      "page": "org",
+      "x": 0,
+      "y": 14960,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Elección de clave · Fuente Asistente-Config-Org. Usar una clave propia requiere política habilitada y un Dueño activo con correo verificado. · Organización · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Propia": {
+      "page": "org",
+      "x": 0,
+      "y": 16040,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Clave propia y proveedor · Fuente Asistente-Config-Org. Una clave guardada solo muestra el sufijo. La sustitución es simulada. Los topes se administran según quién paga. · Organización · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Modelo": {
+      "page": "org",
+      "x": 0,
+      "y": 17120,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Modelo y esfuerzo · Fuente Asistente-Config-Org. Verificá compatibilidad, esfuerzo y tarifa de ejemplo. Guardar un cambio exige una versión vigente. · Organización · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Dia": {
+      "page": "org",
+      "x": 0,
+      "y": 18200,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Uso por día · Fuente Asistente-Uso-Org. Resumen mensual de consultas completadas, personas y costo por día. Compará con el límite del período. · Organización · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Persona": {
+      "page": "org",
+      "x": 0,
+      "y": 19280,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Uso por persona · Fuente Asistente-Uso-Org. Revisá consultas de hoy, del mes y costo por persona dentro de la organización, sin abrir conversaciones privadas. · Organización · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Presupuesto": {
+      "page": "org",
+      "x": 0,
+      "y": 20360,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Tope mensual · Fuente Asistente-Uso-Org. Diferenciá el 80 % del 100 % y quién recibe el aviso según la clave que financia el uso. · Organización · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Cupo": {
+      "page": "org",
+      "x": 0,
+      "y": 21440,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Cupo diario y espera · Fuente Asistente-Org. Cada persona tiene su cupo en la organización. Una consulta en espera puede detenerse sin enviar otra. · Organización · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Operador": {
+      "page": "plat",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Inicio del operador · Fuente Asistente-Plat. El Asistente se limita al contexto de Plataforma. Altas y recuperaciones se muestran solo con sus permisos. · Plataforma · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Lecturas": {
+      "page": "plat",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Lecturas de Plataforma · Fuente Asistente-Plat. Consultas rápidas de altas, recuperaciones, seguridad y uso. La disponibilidad depende de cada autorización. · Plataforma · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-HistorialOperador": {
+      "page": "plat",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Historial del operador · Fuente Asistente-Plat. Abrí conversaciones propias del operador. La lectura del uso global no da acceso a conversaciones ajenas. · Plataforma · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-CupoOperador": {
+      "page": "plat",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Límites del operador · Fuente Asistente-Plat. La reposición del cupo diario usa la zona del perfil. Las consultas rápidas siguen disponibles si corresponde. · Plataforma · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Global": {
+      "page": "plat",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Configuración global · Fuente Plat-Asistente-Config. Revisá la clave enmascarada, el modelo predeterminado, el esfuerzo y los topes de Plataforma. · Plataforma · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Permitidos": {
+      "page": "plat",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Modelos permitidos · Fuente Plat-Asistente-Config. Elegí qué modelos pueden usar las organizaciones. Un modelo guardado puede no ser elegible para el chat. · Plataforma · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Limites": {
+      "page": "plat",
+      "x": 0,
+      "y": 7400,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Presupuestos y concurrencia · Fuente Plat-Asistente-Config. Separá el tope mensual de cada organización del compartido por Personas. Compará los dos límites simultáneos. · Plataforma · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Retencion": {
+      "page": "plat",
+      "x": 0,
+      "y": 8480,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · WhatsApp y retención · Fuente Plat-Asistente-Config. Los máximos de WhatsApp no sobrescriben la configuración guardada por la organización. Revisá la retención del Inicio. · Plataforma · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Catalogo": {
+      "page": "plat",
+      "x": 0,
+      "y": 9560,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Catálogo de modelos · Fuente Plat-Asistente-Config. Buscá por nombre o identificador y compará precios de entrada y salida por millón de tokens. · Plataforma · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Editor": {
+      "page": "plat",
+      "x": 0,
+      "y": 10640,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Agregar o editar modelo · Fuente Plat-Asistente-Config. Identificá el modelo, definí su vigencia y revisá los importes antes de continuar. · Plataforma · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Capacidades": {
+      "page": "plat",
+      "x": 0,
+      "y": 11720,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Capacidades y esfuerzos · Fuente Plat-Asistente-Config. Las capacidades necesarias para usar un modelo en el chat deben coincidir con su configuración técnica. · Plataforma · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Tokens": {
+      "page": "plat",
+      "x": 0,
+      "y": 12800,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Tokens, caché y contexto largo · Fuente Plat-Asistente-Config. Compará contexto, salida, caché y umbral opcional. La edición no recalcula operaciones pasadas. · Plataforma · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Consumo": {
+      "page": "plat",
+      "x": 0,
+      "y": 13880,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Consumo de Plataforma · Fuente Plat-Asistente-Uso. Compará organizaciones, clave que paga, consultas, costo y tope. Personas y Operadores se muestran agregados. · Plataforma · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Costos": {
+      "page": "plat",
+      "x": 0,
+      "y": 14960,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Lectura de costos por clave · Fuente Plat-Asistente-Uso. El costo de la clave de Plataforma se distingue del uso con clave propia. No hay nombres globales ni contenido privado. · Plataforma · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Consulta": {
+      "page": "plat",
+      "x": 0,
+      "y": 16040,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Uso sin configuración · Fuente Plat-Asistente-Uso. Un operador con permiso de uso agregado puede revisar el mes sin tener chat, clave o permisos de configuración. · Plataforma · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Politica": {
+      "page": "plat",
+      "x": 0,
+      "y": 17120,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Política de clave propia · Fuente Plat-Asistente-Config. Se gestiona en la ficha de una organización. Leer la política y cambiarla requieren permisos diferentes. · Plataforma · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Campana": {
+      "page": "org",
+      "x": 0,
+      "y": 22520,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Campana de Organización · Fuente Campana. En escritorio se abre un panel. En celular se abre Avisos. Contá solo lo que esta persona puede ver. · Organización · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Abrir": {
+      "page": "org",
+      "x": 0,
+      "y": 23600,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Abrir un aviso · Fuente Campana-25. Al tocar la fila se registra la lectura y se navega al destino autorizado. Volvé para revisar el contador. · Organización · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-CampanaPlataforma": {
+      "page": "plat",
+      "x": 0,
+      "y": 18200,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Campana de Plataforma · Fuente Campana-Plat. Los avisos de alta y recuperación dependen del permiso del operador. No se mezclan con los de Organización. · Plataforma · V1E y V2E. Guía en V2G-Asistente."
+    },
+    "V2G-Version": {
+      "page": "plat",
+      "x": 0,
+      "y": 19280,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Versión nueva y recuperación · Fuente Campana-Plat. Una actualización aparece primero y recarga al abrirse. Compará la lista vacía, los errores y el reintento. · Plataforma · V1E y V2E. Guía en V2G-Asistente."
+    }
+  }
+}

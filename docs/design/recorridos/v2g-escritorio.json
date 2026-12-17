@@ -1,0 +1,2756 @@
+{
+  "id": "v2g-escritorio",
+  "titulo": "V2G · Asistente y Campana · Escritorio",
+  "orden": 740,
+  "resumen": "Cuarenta vistas aprobadas y 189 situaciones de Organización y Plataforma. Datos ficticios y acciones simuladas.",
+  "pasos": [
+    {
+      "tablero": "V2G-Inicio",
+      "tweaks": {
+        "estado": "Inicio con Asistente"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Inicio con Asistente",
+      "texto": "En escritorio el Asistente convive con los pendientes de Grupo Delta. En el teléfono se abre en su propio espacio.",
+      "resultado": "En escritorio el Asistente convive con los pendientes de Grupo Delta. En el teléfono se abre en su propio espacio.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Consentimiento",
+      "tweaks": {
+        "estado": "Primera consulta"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Primera consulta",
+      "texto": "Antes de enviar, la persona conoce el tratamiento por un proveedor de IA y puede revisar la privacidad.",
+      "resultado": "Antes de enviar, la persona conoce el tratamiento por un proveedor de IA y puede revisar la privacidad.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Rapidas",
+      "tweaks": {
+        "estado": "Consultas rápidas"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Consultas rápidas",
+      "texto": "Una lectura fija aplica los permisos de la organización. No requiere modelo ni consume cupo del proveedor.",
+      "resultado": "Una lectura fija aplica los permisos de la organización. No requiere modelo ni consume cupo del proveedor.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Respuesta",
+      "tweaks": {
+        "estado": "Conversación y respuesta"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Conversación y respuesta",
+      "texto": "Seguí la respuesta en curso, el resultado parcial y el enlace autorizado a la pantalla de origen.",
+      "resultado": "Seguí la respuesta en curso, el resultado parcial y el enlace autorizado a la pantalla de origen.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Historial",
+      "tweaks": {
+        "estado": "Historial de conversaciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Historial de conversaciones",
+      "texto": "Las conversaciones duran según la política de retención. Las guardadas se conservan. Revisá el historial plegado y desplegado.",
+      "resultado": "Las conversaciones duran según la política de retención. Las guardadas se conservan. Revisá el historial plegado y desplegado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Nombre",
+      "tweaks": {
+        "estado": "Acciones y nombre"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Acciones y nombre",
+      "texto": "Renombrar modifica el título de esta conversación. Comprobá validación, conflicto y cancelación.",
+      "resultado": "Renombrar modifica el título de esta conversación. Comprobá validación, conflicto y cancelación.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Exportar",
+      "tweaks": {
+        "estado": "Guardar y exportar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Guardar y exportar",
+      "texto": "Elegí Markdown o PDF. Se exporta el diálogo autorizado, sin herramientas, secretos ni archivos adjuntos.",
+      "resultado": "Elegí Markdown o PDF. Se exporta el diálogo autorizado, sin herramientas, secretos ni archivos adjuntos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Borrar",
+      "tweaks": {
+        "estado": "Borrar conversación"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Borrar conversación",
+      "texto": "Antes de confirmar, verificá qué conversación, adjuntos y audios se borrarán. Se cancela también el turno activo.",
+      "resultado": "Antes de confirmar, verificá qué conversación, adjuntos y audios se borrarán. Se cancela también el turno activo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Adjuntos",
+      "tweaks": {
+        "estado": "Adjuntar archivos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Adjuntar archivos",
+      "texto": "Revisá tipo, tamaño, cupo y lectura de contexto antes de usar el documento. La muestra no sube archivos.",
+      "resultado": "Revisá tipo, tamaño, cupo y lectura de contexto antes de usar el documento. La muestra no sube archivos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Audio",
+      "tweaks": {
+        "estado": "Audio y transcripción"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Audio y transcripción",
+      "texto": "Solo Organización y cuando esté habilitado. Revisá la transcripción antes de usarla. Sin acceso al micrófono real.",
+      "resultado": "Solo Organización y cuando esté habilitado. Revisá la transcripción antes de usarla. Sin acceso al micrófono real.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Reporte",
+      "tweaks": {
+        "estado": "Reporte de Organización"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Reporte de Organización",
+      "texto": "Compará la vista previa autorizada y el total de filas. La descarga exige permiso vigente sobre los datos.",
+      "resultado": "Compará la vista previa autorizada y el total de filas. La descarga exige permiso vigente sobre los datos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Propuesta",
+      "tweaks": {
+        "estado": "Propuesta para revisar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Propuesta para revisar",
+      "texto": "Referencia futura de V3. Hoy la lista de acciones calificadas está vacía. La revisión humana ocurre en la pantalla de origen.",
+      "resultado": "Referencia futura de V3. Hoy la lista de acciones calificadas está vacía. La revisión humana ocurre en la pantalla de origen.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Configuracion",
+      "tweaks": {
+        "estado": "Configuración de Organización"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Configuración de Organización",
+      "texto": "Con la clave de Plataforma la organización puede elegir modelos permitidos y leer los topes vigentes.",
+      "resultado": "Con la clave de Plataforma la organización puede elegir modelos permitidos y leer los topes vigentes.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Clave",
+      "tweaks": {
+        "estado": "Elección de clave"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Elección de clave",
+      "texto": "Usar una clave propia requiere política habilitada y un Dueño activo con correo verificado.",
+      "resultado": "Usar una clave propia requiere política habilitada y un Dueño activo con correo verificado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Propia",
+      "tweaks": {
+        "estado": "Clave propia y proveedor"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Clave propia y proveedor",
+      "texto": "Una clave guardada solo muestra el sufijo. La sustitución es simulada. Los topes se administran según quién paga.",
+      "resultado": "Una clave guardada solo muestra el sufijo. La sustitución es simulada. Los topes se administran según quién paga.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Modelo",
+      "tweaks": {
+        "estado": "Modelo y esfuerzo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Modelo y esfuerzo",
+      "texto": "Verificá compatibilidad, esfuerzo y tarifa de ejemplo. Guardar un cambio exige una versión vigente.",
+      "resultado": "Verificá compatibilidad, esfuerzo y tarifa de ejemplo. Guardar un cambio exige una versión vigente.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Dia",
+      "tweaks": {
+        "estado": "Uso por día"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Uso por día",
+      "texto": "Resumen mensual de consultas completadas, personas y costo por día. Compará con el límite del período.",
+      "resultado": "Resumen mensual de consultas completadas, personas y costo por día. Compará con el límite del período.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Uso"
+    },
+    {
+      "tablero": "V2G-Persona",
+      "tweaks": {
+        "estado": "Uso por persona"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Uso por persona",
+      "texto": "Revisá consultas de hoy, del mes y costo por persona dentro de la organización, sin abrir conversaciones privadas.",
+      "resultado": "Revisá consultas de hoy, del mes y costo por persona dentro de la organización, sin abrir conversaciones privadas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Uso"
+    },
+    {
+      "tablero": "V2G-Presupuesto",
+      "tweaks": {
+        "estado": "Tope mensual"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Tope mensual",
+      "texto": "Diferenciá el 80 % del 100 % y quién recibe el aviso según la clave que financia el uso.",
+      "resultado": "Diferenciá el 80 % del 100 % y quién recibe el aviso según la clave que financia el uso.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Uso"
+    },
+    {
+      "tablero": "V2G-Cupo",
+      "tweaks": {
+        "estado": "Cupo diario y espera"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cupo diario y espera",
+      "texto": "Cada persona tiene su cupo en la organización. Una consulta en espera puede detenerse sin enviar otra.",
+      "resultado": "Cada persona tiene su cupo en la organización. Una consulta en espera puede detenerse sin enviar otra.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Operador",
+      "tweaks": {
+        "estado": "Inicio del operador"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Inicio del operador",
+      "texto": "El Asistente se limita al contexto de Plataforma. Altas y recuperaciones se muestran solo con sus permisos.",
+      "resultado": "El Asistente se limita al contexto de Plataforma. Altas y recuperaciones se muestran solo con sus permisos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "V2G-Lecturas",
+      "tweaks": {
+        "estado": "Lecturas de Plataforma"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Lecturas de Plataforma",
+      "texto": "Consultas rápidas de altas, recuperaciones, seguridad y uso. La disponibilidad depende de cada autorización.",
+      "resultado": "Consultas rápidas de altas, recuperaciones, seguridad y uso. La disponibilidad depende de cada autorización.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "V2G-HistorialOperador",
+      "tweaks": {
+        "estado": "Historial del operador"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Historial del operador",
+      "texto": "Abrí conversaciones propias del operador. La lectura del uso global no da acceso a conversaciones ajenas.",
+      "resultado": "Abrí conversaciones propias del operador. La lectura del uso global no da acceso a conversaciones ajenas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "V2G-CupoOperador",
+      "tweaks": {
+        "estado": "Límites del operador"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Límites del operador",
+      "texto": "La reposición del cupo diario usa la zona del perfil. Las consultas rápidas siguen disponibles si corresponde.",
+      "resultado": "La reposición del cupo diario usa la zona del perfil. Las consultas rápidas siguen disponibles si corresponde.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "V2G-Global",
+      "tweaks": {
+        "estado": "Configuración global"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Configuración global",
+      "texto": "Revisá la clave enmascarada, el modelo predeterminado, el esfuerzo y los topes de Plataforma.",
+      "resultado": "Revisá la clave enmascarada, el modelo predeterminado, el esfuerzo y los topes de Plataforma.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Permitidos",
+      "tweaks": {
+        "estado": "Modelos permitidos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Modelos permitidos",
+      "texto": "Elegí qué modelos pueden usar las organizaciones. Un modelo guardado puede no ser elegible para el chat.",
+      "resultado": "Elegí qué modelos pueden usar las organizaciones. Un modelo guardado puede no ser elegible para el chat.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Limites",
+      "tweaks": {
+        "estado": "Presupuestos y concurrencia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Presupuestos y concurrencia",
+      "texto": "Separá el tope mensual de cada organización del compartido por Personas. Compará los dos límites simultáneos.",
+      "resultado": "Separá el tope mensual de cada organización del compartido por Personas. Compará los dos límites simultáneos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Retencion",
+      "tweaks": {
+        "estado": "WhatsApp y retención"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "WhatsApp y retención",
+      "texto": "Los máximos de WhatsApp no sobrescriben la configuración guardada por la organización. Revisá la retención del Inicio.",
+      "resultado": "Los máximos de WhatsApp no sobrescriben la configuración guardada por la organización. Revisá la retención del Inicio.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Catalogo",
+      "tweaks": {
+        "estado": "Catálogo de modelos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Catálogo de modelos",
+      "texto": "Buscá por nombre o identificador y compará precios de entrada y salida por millón de tokens.",
+      "resultado": "Buscá por nombre o identificador y compará precios de entrada y salida por millón de tokens.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Editor",
+      "tweaks": {
+        "estado": "Agregar o editar modelo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Agregar o editar modelo",
+      "texto": "Identificá el modelo, definí su vigencia y revisá los importes antes de continuar.",
+      "resultado": "Identificá el modelo, definí su vigencia y revisá los importes antes de continuar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Capacidades",
+      "tweaks": {
+        "estado": "Capacidades y esfuerzos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Capacidades y esfuerzos",
+      "texto": "Las capacidades necesarias para usar un modelo en el chat deben coincidir con su configuración técnica.",
+      "resultado": "Las capacidades necesarias para usar un modelo en el chat deben coincidir con su configuración técnica.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Tokens",
+      "tweaks": {
+        "estado": "Tokens, caché y contexto largo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Tokens, caché y contexto largo",
+      "texto": "Compará contexto, salida, caché y umbral opcional. La edición no recalcula operaciones pasadas.",
+      "resultado": "Compará contexto, salida, caché y umbral opcional. La edición no recalcula operaciones pasadas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Consumo",
+      "tweaks": {
+        "estado": "Consumo de Plataforma"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Consumo de Plataforma",
+      "texto": "Compará organizaciones, clave que paga, consultas, costo y tope. Personas y Operadores se muestran agregados.",
+      "resultado": "Compará organizaciones, clave que paga, consultas, costo y tope. Personas y Operadores se muestran agregados.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Uso"
+    },
+    {
+      "tablero": "V2G-Costos",
+      "tweaks": {
+        "estado": "Lectura de costos por clave"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Lectura de costos por clave",
+      "texto": "El costo de la clave de Plataforma se distingue del uso con clave propia. No hay nombres globales ni contenido privado.",
+      "resultado": "El costo de la clave de Plataforma se distingue del uso con clave propia. No hay nombres globales ni contenido privado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Uso"
+    },
+    {
+      "tablero": "V2G-Consulta",
+      "tweaks": {
+        "estado": "Uso sin configuración"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Uso sin configuración",
+      "texto": "Un operador con permiso de uso agregado puede revisar el mes sin tener chat, clave o permisos de configuración.",
+      "resultado": "Un operador con permiso de uso agregado puede revisar el mes sin tener chat, clave o permisos de configuración.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Uso"
+    },
+    {
+      "tablero": "V2G-Politica",
+      "tweaks": {
+        "estado": "Política de clave propia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Política de clave propia",
+      "texto": "Se gestiona en la ficha de una organización. Leer la política y cambiarla requieren permisos diferentes.",
+      "resultado": "Se gestiona en la ficha de una organización. Leer la política y cambiarla requieren permisos diferentes.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones / Política"
+    },
+    {
+      "tablero": "V2G-Campana",
+      "tweaks": {
+        "estado": "Campana de Organización"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Campana de Organización",
+      "texto": "En escritorio se abre un panel. En celular se abre Avisos. Contá solo lo que esta persona puede ver.",
+      "resultado": "En escritorio se abre un panel. En celular se abre Avisos. Contá solo lo que esta persona puede ver.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "V2G-Abrir",
+      "tweaks": {
+        "estado": "Abrir un aviso"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Abrir un aviso",
+      "texto": "Al tocar la fila se registra la lectura y se navega al destino autorizado. Volvé para revisar el contador.",
+      "resultado": "Al tocar la fila se registra la lectura y se navega al destino autorizado. Volvé para revisar el contador.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "V2G-CampanaPlataforma",
+      "tweaks": {
+        "estado": "Campana de Plataforma"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Campana de Plataforma",
+      "texto": "Los avisos de alta y recuperación dependen del permiso del operador. No se mezclan con los de Organización.",
+      "resultado": "Los avisos de alta y recuperación dependen del permiso del operador. No se mezclan con los de Organización.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Avisos"
+    },
+    {
+      "tablero": "V2G-Version",
+      "tweaks": {
+        "estado": "Versión nueva y recuperación"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Versión nueva y recuperación",
+      "texto": "Una actualización aparece primero y recarga al abrirse. Compará la lista vacía, los errores y el reintento.",
+      "resultado": "Una actualización aparece primero y recarga al abrirse. Compará la lista vacía, los errores y el reintento.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Avisos"
+    },
+    {
+      "tablero": "V2G-Inicio",
+      "tweaks": {
+        "estado": "Cargando con pendientes"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cargando con pendientes",
+      "texto": "Cargando con pendientes · En escritorio el Asistente convive con los pendientes de Grupo Delta. En el teléfono se abre en su propio espacio.",
+      "resultado": "Cargando con pendientes · En escritorio el Asistente convive con los pendientes de Grupo Delta. En el teléfono se abre en su propio espacio.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Inicio",
+      "tweaks": {
+        "estado": "Error con Inicio disponible"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Error con Inicio disponible",
+      "texto": "Error con Inicio disponible · En escritorio el Asistente convive con los pendientes de Grupo Delta. En el teléfono se abre en su propio espacio.",
+      "resultado": "Error con Inicio disponible · En escritorio el Asistente convive con los pendientes de Grupo Delta. En el teléfono se abre en su propio espacio.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Inicio",
+      "tweaks": {
+        "estado": "Módulo apagado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulo apagado",
+      "texto": "Módulo apagado · En escritorio el Asistente convive con los pendientes de Grupo Delta. En el teléfono se abre en su propio espacio.",
+      "resultado": "Módulo apagado · En escritorio el Asistente convive con los pendientes de Grupo Delta. En el teléfono se abre en su propio espacio.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Inicio",
+      "tweaks": {
+        "estado": "Sin permiso de chat"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin permiso de chat",
+      "texto": "Sin permiso de chat · En escritorio el Asistente convive con los pendientes de Grupo Delta. En el teléfono se abre en su propio espacio.",
+      "resultado": "Sin permiso de chat · En escritorio el Asistente convive con los pendientes de Grupo Delta. En el teléfono se abre en su propio espacio.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Inicio",
+      "tweaks": {
+        "estado": "Ningún pendiente"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Ningún pendiente",
+      "texto": "Ningún pendiente · En escritorio el Asistente convive con los pendientes de Grupo Delta. En el teléfono se abre en su propio espacio.",
+      "resultado": "Ningún pendiente · En escritorio el Asistente convive con los pendientes de Grupo Delta. En el teléfono se abre en su propio espacio.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Inicio",
+      "tweaks": {
+        "estado": "Más de diez pendientes"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Más de diez pendientes",
+      "texto": "Más de diez pendientes · En escritorio el Asistente convive con los pendientes de Grupo Delta. En el teléfono se abre en su propio espacio.",
+      "resultado": "Más de diez pendientes · En escritorio el Asistente convive con los pendientes de Grupo Delta. En el teléfono se abre en su propio espacio.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Consentimiento",
+      "tweaks": {
+        "estado": "Privacidad del proveedor"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Privacidad del proveedor",
+      "texto": "Privacidad del proveedor · Antes de enviar, la persona conoce el tratamiento por un proveedor de IA y puede revisar la privacidad.",
+      "resultado": "Privacidad del proveedor · Antes de enviar, la persona conoce el tratamiento por un proveedor de IA y puede revisar la privacidad.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Consentimiento",
+      "tweaks": {
+        "estado": "Falló la aceptación"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Falló la aceptación",
+      "texto": "Falló la aceptación · Antes de enviar, la persona conoce el tratamiento por un proveedor de IA y puede revisar la privacidad.",
+      "resultado": "Falló la aceptación · Antes de enviar, la persona conoce el tratamiento por un proveedor de IA y puede revisar la privacidad.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Consentimiento",
+      "tweaks": {
+        "estado": "Aviso actualizado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Aviso actualizado",
+      "texto": "Aviso actualizado · Antes de enviar, la persona conoce el tratamiento por un proveedor de IA y puede revisar la privacidad.",
+      "resultado": "Aviso actualizado · Antes de enviar, la persona conoce el tratamiento por un proveedor de IA y puede revisar la privacidad.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Rapidas",
+      "tweaks": {
+        "estado": "Invitaciones vencidas"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Invitaciones vencidas",
+      "texto": "Invitaciones vencidas · Una lectura fija aplica los permisos de la organización. No requiere modelo ni consume cupo del proveedor.",
+      "resultado": "Invitaciones vencidas · Una lectura fija aplica los permisos de la organización. No requiere modelo ni consume cupo del proveedor.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Rapidas",
+      "tweaks": {
+        "estado": "Dueños activos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Dueños activos",
+      "texto": "Dueños activos · Una lectura fija aplica los permisos de la organización. No requiere modelo ni consume cupo del proveedor.",
+      "resultado": "Dueños activos · Una lectura fija aplica los permisos de la organización. No requiere modelo ni consume cupo del proveedor.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Rapidas",
+      "tweaks": {
+        "estado": "Últimos cambios"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Últimos cambios",
+      "texto": "Últimos cambios · Una lectura fija aplica los permisos de la organización. No requiere modelo ni consume cupo del proveedor.",
+      "resultado": "Últimos cambios · Una lectura fija aplica los permisos de la organización. No requiere modelo ni consume cupo del proveedor.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Rapidas",
+      "tweaks": {
+        "estado": "Sin configurar con permiso"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin configurar con permiso",
+      "texto": "Sin configurar con permiso · Una lectura fija aplica los permisos de la organización. No requiere modelo ni consume cupo del proveedor.",
+      "resultado": "Sin configurar con permiso · Una lectura fija aplica los permisos de la organización. No requiere modelo ni consume cupo del proveedor.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Rapidas",
+      "tweaks": {
+        "estado": "Sin configurar sin permiso"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin configurar sin permiso",
+      "texto": "Sin configurar sin permiso · Una lectura fija aplica los permisos de la organización. No requiere modelo ni consume cupo del proveedor.",
+      "resultado": "Sin configurar sin permiso · Una lectura fija aplica los permisos de la organización. No requiere modelo ni consume cupo del proveedor.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Respuesta",
+      "tweaks": {
+        "estado": "Consultando"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Consultando",
+      "texto": "Consultando · Seguí la respuesta en curso, el resultado parcial y el enlace autorizado a la pantalla de origen.",
+      "resultado": "Consultando · Seguí la respuesta en curso, el resultado parcial y el enlace autorizado a la pantalla de origen.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Respuesta",
+      "tweaks": {
+        "estado": "Escribiendo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Escribiendo",
+      "texto": "Escribiendo · Seguí la respuesta en curso, el resultado parcial y el enlace autorizado a la pantalla de origen.",
+      "resultado": "Escribiendo · Seguí la respuesta en curso, el resultado parcial y el enlace autorizado a la pantalla de origen.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Respuesta",
+      "tweaks": {
+        "estado": "Consulta detenida"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Consulta detenida",
+      "texto": "Consulta detenida · Seguí la respuesta en curso, el resultado parcial y el enlace autorizado a la pantalla de origen.",
+      "resultado": "Consulta detenida · Seguí la respuesta en curso, el resultado parcial y el enlace autorizado a la pantalla de origen.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Respuesta",
+      "tweaks": {
+        "estado": "Resultado parcial"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Resultado parcial",
+      "texto": "Resultado parcial · Seguí la respuesta en curso, el resultado parcial y el enlace autorizado a la pantalla de origen.",
+      "resultado": "Resultado parcial · Seguí la respuesta en curso, el resultado parcial y el enlace autorizado a la pantalla de origen.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Respuesta",
+      "tweaks": {
+        "estado": "Falló la respuesta"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Falló la respuesta",
+      "texto": "Falló la respuesta · Seguí la respuesta en curso, el resultado parcial y el enlace autorizado a la pantalla de origen.",
+      "resultado": "Falló la respuesta · Seguí la respuesta en curso, el resultado parcial y el enlace autorizado a la pantalla de origen.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Respuesta",
+      "tweaks": {
+        "estado": "Se cortó la conexión"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Se cortó la conexión",
+      "texto": "Se cortó la conexión · Seguí la respuesta en curso, el resultado parcial y el enlace autorizado a la pantalla de origen.",
+      "resultado": "Se cortó la conexión · Seguí la respuesta en curso, el resultado parcial y el enlace autorizado a la pantalla de origen.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Respuesta",
+      "tweaks": {
+        "estado": "Otro turno activo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Otro turno activo",
+      "texto": "Otro turno activo · Seguí la respuesta en curso, el resultado parcial y el enlace autorizado a la pantalla de origen.",
+      "resultado": "Otro turno activo · Seguí la respuesta en curso, el resultado parcial y el enlace autorizado a la pantalla de origen.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Respuesta",
+      "tweaks": {
+        "estado": "Consultas demasiado seguidas"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Consultas demasiado seguidas",
+      "texto": "Consultas demasiado seguidas · Seguí la respuesta en curso, el resultado parcial y el enlace autorizado a la pantalla de origen.",
+      "resultado": "Consultas demasiado seguidas · Seguí la respuesta en curso, el resultado parcial y el enlace autorizado a la pantalla de origen.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Historial",
+      "tweaks": {
+        "estado": "Historial plegado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Historial plegado",
+      "texto": "Historial plegado · Las conversaciones duran según la política de retención. Las guardadas se conservan. Revisá el historial plegado y desplegado.",
+      "resultado": "Historial plegado · Las conversaciones duran según la política de retención. Las guardadas se conservan. Revisá el historial plegado y desplegado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Historial",
+      "tweaks": {
+        "estado": "Historial vacío"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Historial vacío",
+      "texto": "Historial vacío · Las conversaciones duran según la política de retención. Las guardadas se conservan. Revisá el historial plegado y desplegado.",
+      "resultado": "Historial vacío · Las conversaciones duran según la política de retención. Las guardadas se conservan. Revisá el historial plegado y desplegado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Historial",
+      "tweaks": {
+        "estado": "Más conversaciones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Más conversaciones",
+      "texto": "Más conversaciones · Las conversaciones duran según la política de retención. Las guardadas se conservan. Revisá el historial plegado y desplegado.",
+      "resultado": "Más conversaciones · Las conversaciones duran según la política de retención. Las guardadas se conservan. Revisá el historial plegado y desplegado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Historial",
+      "tweaks": {
+        "estado": "Menú del historial"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Menú del historial",
+      "texto": "Menú del historial · Las conversaciones duran según la política de retención. Las guardadas se conservan. Revisá el historial plegado y desplegado.",
+      "resultado": "Menú del historial · Las conversaciones duran según la política de retención. Las guardadas se conservan. Revisá el historial plegado y desplegado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Historial",
+      "tweaks": {
+        "estado": "Conversación no disponible"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Conversación no disponible",
+      "texto": "Conversación no disponible · Las conversaciones duran según la política de retención. Las guardadas se conservan. Revisá el historial plegado y desplegado.",
+      "resultado": "Conversación no disponible · Las conversaciones duran según la política de retención. Las guardadas se conservan. Revisá el historial plegado y desplegado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Historial",
+      "tweaks": {
+        "estado": "Cuenta borrada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cuenta borrada",
+      "texto": "Cuenta borrada · Las conversaciones duran según la política de retención. Las guardadas se conservan. Revisá el historial plegado y desplegado.",
+      "resultado": "Cuenta borrada · Las conversaciones duran según la política de retención. Las guardadas se conservan. Revisá el historial plegado y desplegado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Nombre",
+      "tweaks": {
+        "estado": "Nombre obligatorio"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Nombre obligatorio",
+      "texto": "Nombre obligatorio · Renombrar modifica el título de esta conversación. Comprobá validación, conflicto y cancelación.",
+      "resultado": "Nombre obligatorio · Renombrar modifica el título de esta conversación. Comprobá validación, conflicto y cancelación.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Nombre",
+      "tweaks": {
+        "estado": "Título modificado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Título modificado",
+      "texto": "Título modificado · Renombrar modifica el título de esta conversación. Comprobá validación, conflicto y cancelación.",
+      "resultado": "Título modificado · Renombrar modifica el título de esta conversación. Comprobá validación, conflicto y cancelación.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Nombre",
+      "tweaks": {
+        "estado": "Nuevo título guardado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Nuevo título guardado",
+      "texto": "Nuevo título guardado · Renombrar modifica el título de esta conversación. Comprobá validación, conflicto y cancelación.",
+      "resultado": "Nuevo título guardado · Renombrar modifica el título de esta conversación. Comprobá validación, conflicto y cancelación.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Exportar",
+      "tweaks": {
+        "estado": "Conversación guardada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Conversación guardada",
+      "texto": "Conversación guardada · Elegí Markdown o PDF. Se exporta el diálogo autorizado, sin herramientas, secretos ni archivos adjuntos.",
+      "resultado": "Conversación guardada · Elegí Markdown o PDF. Se exporta el diálogo autorizado, sin herramientas, secretos ni archivos adjuntos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Exportar",
+      "tweaks": {
+        "estado": "Dejar de guardar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Dejar de guardar",
+      "texto": "Dejar de guardar · Elegí Markdown o PDF. Se exporta el diálogo autorizado, sin herramientas, secretos ni archivos adjuntos.",
+      "resultado": "Dejar de guardar · Elegí Markdown o PDF. Se exporta el diálogo autorizado, sin herramientas, secretos ni archivos adjuntos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Exportar",
+      "tweaks": {
+        "estado": "Exportar en Markdown"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Exportar en Markdown",
+      "texto": "Exportar en Markdown · Elegí Markdown o PDF. Se exporta el diálogo autorizado, sin herramientas, secretos ni archivos adjuntos.",
+      "resultado": "Exportar en Markdown · Elegí Markdown o PDF. Se exporta el diálogo autorizado, sin herramientas, secretos ni archivos adjuntos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Exportar",
+      "tweaks": {
+        "estado": "Exportar en PDF"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Exportar en PDF",
+      "texto": "Exportar en PDF · Elegí Markdown o PDF. Se exporta el diálogo autorizado, sin herramientas, secretos ni archivos adjuntos.",
+      "resultado": "Exportar en PDF · Elegí Markdown o PDF. Se exporta el diálogo autorizado, sin herramientas, secretos ni archivos adjuntos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Borrar",
+      "tweaks": {
+        "estado": "Borrando la conversación"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Borrando la conversación",
+      "texto": "Borrando la conversación · Antes de confirmar, verificá qué conversación, adjuntos y audios se borrarán. Se cancela también el turno activo.",
+      "resultado": "Borrando la conversación · Antes de confirmar, verificá qué conversación, adjuntos y audios se borrarán. Se cancela también el turno activo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Borrar",
+      "tweaks": {
+        "estado": "Conversación borrada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Conversación borrada",
+      "texto": "Conversación borrada · Antes de confirmar, verificá qué conversación, adjuntos y audios se borrarán. Se cancela también el turno activo.",
+      "resultado": "Conversación borrada · Antes de confirmar, verificá qué conversación, adjuntos y audios se borrarán. Se cancela también el turno activo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Borrar",
+      "tweaks": {
+        "estado": "No se pudo borrar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "No se pudo borrar",
+      "texto": "No se pudo borrar · Antes de confirmar, verificá qué conversación, adjuntos y audios se borrarán. Se cancela también el turno activo.",
+      "resultado": "No se pudo borrar · Antes de confirmar, verificá qué conversación, adjuntos y audios se borrarán. Se cancela también el turno activo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Adjuntos",
+      "tweaks": {
+        "estado": "Archivo demasiado grande"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Archivo demasiado grande",
+      "texto": "Archivo demasiado grande · Revisá tipo, tamaño, cupo y lectura de contexto antes de usar el documento. La muestra no sube archivos.",
+      "resultado": "Archivo demasiado grande · Revisá tipo, tamaño, cupo y lectura de contexto antes de usar el documento. La muestra no sube archivos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Adjuntos",
+      "tweaks": {
+        "estado": "Formato incompatible"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Formato incompatible",
+      "texto": "Formato incompatible · Revisá tipo, tamaño, cupo y lectura de contexto antes de usar el documento. La muestra no sube archivos.",
+      "resultado": "Formato incompatible · Revisá tipo, tamaño, cupo y lectura de contexto antes de usar el documento. La muestra no sube archivos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Adjuntos",
+      "tweaks": {
+        "estado": "Subiendo un archivo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Subiendo un archivo",
+      "texto": "Subiendo un archivo · Revisá tipo, tamaño, cupo y lectura de contexto antes de usar el documento. La muestra no sube archivos.",
+      "resultado": "Subiendo un archivo · Revisá tipo, tamaño, cupo y lectura de contexto antes de usar el documento. La muestra no sube archivos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Adjuntos",
+      "tweaks": {
+        "estado": "Una subida a la vez"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Una subida a la vez",
+      "texto": "Una subida a la vez · Revisá tipo, tamaño, cupo y lectura de contexto antes de usar el documento. La muestra no sube archivos.",
+      "resultado": "Una subida a la vez · Revisá tipo, tamaño, cupo y lectura de contexto antes de usar el documento. La muestra no sube archivos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Adjuntos",
+      "tweaks": {
+        "estado": "Demasiados adjuntos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Demasiados adjuntos",
+      "texto": "Demasiados adjuntos · Revisá tipo, tamaño, cupo y lectura de contexto antes de usar el documento. La muestra no sube archivos.",
+      "resultado": "Demasiados adjuntos · Revisá tipo, tamaño, cupo y lectura de contexto antes de usar el documento. La muestra no sube archivos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Adjuntos",
+      "tweaks": {
+        "estado": "Demasiados pendientes"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Demasiados pendientes",
+      "texto": "Demasiados pendientes · Revisá tipo, tamaño, cupo y lectura de contexto antes de usar el documento. La muestra no sube archivos.",
+      "resultado": "Demasiados pendientes · Revisá tipo, tamaño, cupo y lectura de contexto antes de usar el documento. La muestra no sube archivos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Adjuntos",
+      "tweaks": {
+        "estado": "Subida sin cupo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Subida sin cupo",
+      "texto": "Subida sin cupo · Revisá tipo, tamaño, cupo y lectura de contexto antes de usar el documento. La muestra no sube archivos.",
+      "resultado": "Subida sin cupo · Revisá tipo, tamaño, cupo y lectura de contexto antes de usar el documento. La muestra no sube archivos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Adjuntos",
+      "tweaks": {
+        "estado": "PDF cifrado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "PDF cifrado",
+      "texto": "PDF cifrado · Revisá tipo, tamaño, cupo y lectura de contexto antes de usar el documento. La muestra no sube archivos.",
+      "resultado": "PDF cifrado · Revisá tipo, tamaño, cupo y lectura de contexto antes de usar el documento. La muestra no sube archivos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Adjuntos",
+      "tweaks": {
+        "estado": "Planilla para armar un catálogo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Planilla para armar un catálogo",
+      "texto": "Planilla para armar un catálogo · Revisá tipo, tamaño, cupo y lectura de contexto antes de usar el documento. La muestra no sube archivos.",
+      "resultado": "Planilla para armar un catálogo · Revisá tipo, tamaño, cupo y lectura de contexto antes de usar el documento. La muestra no sube archivos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Audio",
+      "tweaks": {
+        "estado": "Grabando"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Grabando",
+      "texto": "Grabando · Solo Organización y cuando esté habilitado. Revisá la transcripción antes de usarla. Sin acceso al micrófono real.",
+      "resultado": "Grabando · Solo Organización y cuando esté habilitado. Revisá la transcripción antes de usarla. Sin acceso al micrófono real.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Audio",
+      "tweaks": {
+        "estado": "Transcribiendo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Transcribiendo",
+      "texto": "Transcribiendo · Solo Organización y cuando esté habilitado. Revisá la transcripción antes de usarla. Sin acceso al micrófono real.",
+      "resultado": "Transcribiendo · Solo Organización y cuando esté habilitado. Revisá la transcripción antes de usarla. Sin acceso al micrófono real.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Audio",
+      "tweaks": {
+        "estado": "Sin acceso al micrófono"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin acceso al micrófono",
+      "texto": "Sin acceso al micrófono · Solo Organización y cuando esté habilitado. Revisá la transcripción antes de usarla. Sin acceso al micrófono real.",
+      "resultado": "Sin acceso al micrófono · Solo Organización y cuando esté habilitado. Revisá la transcripción antes de usarla. Sin acceso al micrófono real.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Audio",
+      "tweaks": {
+        "estado": "Audio no reconocido"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Audio no reconocido",
+      "texto": "Audio no reconocido · Solo Organización y cuando esté habilitado. Revisá la transcripción antes de usarla. Sin acceso al micrófono real.",
+      "resultado": "Audio no reconocido · Solo Organización y cuando esté habilitado. Revisá la transcripción antes de usarla. Sin acceso al micrófono real.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Audio",
+      "tweaks": {
+        "estado": "Grabación no disponible"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Grabación no disponible",
+      "texto": "Grabación no disponible · Solo Organización y cuando esté habilitado. Revisá la transcripción antes de usarla. Sin acceso al micrófono real.",
+      "resultado": "Grabación no disponible · Solo Organización y cuando esté habilitado. Revisá la transcripción antes de usarla. Sin acceso al micrófono real.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Reporte",
+      "tweaks": {
+        "estado": "Cargando reporte"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cargando reporte",
+      "texto": "Cargando reporte · Compará la vista previa autorizada y el total de filas. La descarga exige permiso vigente sobre los datos.",
+      "resultado": "Cargando reporte · Compará la vista previa autorizada y el total de filas. La descarga exige permiso vigente sobre los datos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Reporte",
+      "tweaks": {
+        "estado": "Error al cargar"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Error al cargar",
+      "texto": "Error al cargar · Compará la vista previa autorizada y el total de filas. La descarga exige permiso vigente sobre los datos.",
+      "resultado": "Error al cargar · Compará la vista previa autorizada y el total de filas. La descarga exige permiso vigente sobre los datos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Reporte",
+      "tweaks": {
+        "estado": "Sin permiso sobre los datos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin permiso sobre los datos",
+      "texto": "Sin permiso sobre los datos · Compará la vista previa autorizada y el total de filas. La descarga exige permiso vigente sobre los datos.",
+      "resultado": "Sin permiso sobre los datos · Compará la vista previa autorizada y el total de filas. La descarga exige permiso vigente sobre los datos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Reporte",
+      "tweaks": {
+        "estado": "Módulo de datos deshabilitado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulo de datos deshabilitado",
+      "texto": "Módulo de datos deshabilitado · Compará la vista previa autorizada y el total de filas. La descarga exige permiso vigente sobre los datos.",
+      "resultado": "Módulo de datos deshabilitado · Compará la vista previa autorizada y el total de filas. La descarga exige permiso vigente sobre los datos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Reporte",
+      "tweaks": {
+        "estado": "Persona dada de baja"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Persona dada de baja",
+      "texto": "Persona dada de baja · Compará la vista previa autorizada y el total de filas. La descarga exige permiso vigente sobre los datos.",
+      "resultado": "Persona dada de baja · Compará la vista previa autorizada y el total de filas. La descarga exige permiso vigente sobre los datos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Reporte",
+      "tweaks": {
+        "estado": "Exportación en Excel"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Exportación en Excel",
+      "texto": "Exportación en Excel · Compará la vista previa autorizada y el total de filas. La descarga exige permiso vigente sobre los datos.",
+      "resultado": "Exportación en Excel · Compará la vista previa autorizada y el total de filas. La descarga exige permiso vigente sobre los datos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Reporte",
+      "tweaks": {
+        "estado": "Exportación en CSV"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Exportación en CSV",
+      "texto": "Exportación en CSV · Compará la vista previa autorizada y el total de filas. La descarga exige permiso vigente sobre los datos.",
+      "resultado": "Exportación en CSV · Compará la vista previa autorizada y el total de filas. La descarga exige permiso vigente sobre los datos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Propuesta",
+      "tweaks": {
+        "estado": "Sin acciones calificadas"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin acciones calificadas",
+      "texto": "Sin acciones calificadas · Referencia futura de V3. Hoy la lista de acciones calificadas está vacía. La revisión humana ocurre en la pantalla de origen.",
+      "resultado": "Sin acciones calificadas · Referencia futura de V3. Hoy la lista de acciones calificadas está vacía. La revisión humana ocurre en la pantalla de origen.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Propuesta",
+      "tweaks": {
+        "estado": "Revisar en Usuarios"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Revisar en Usuarios",
+      "texto": "Revisar en Usuarios · Referencia futura de V3. Hoy la lista de acciones calificadas está vacía. La revisión humana ocurre en la pantalla de origen.",
+      "resultado": "Revisar en Usuarios · Referencia futura de V3. Hoy la lista de acciones calificadas está vacía. La revisión humana ocurre en la pantalla de origen.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Propuesta",
+      "tweaks": {
+        "estado": "Permiso retirado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Permiso retirado",
+      "texto": "Permiso retirado · Referencia futura de V3. Hoy la lista de acciones calificadas está vacía. La revisión humana ocurre en la pantalla de origen.",
+      "resultado": "Permiso retirado · Referencia futura de V3. Hoy la lista de acciones calificadas está vacía. La revisión humana ocurre en la pantalla de origen.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Propuesta",
+      "tweaks": {
+        "estado": "Propuesta reemplazada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Propuesta reemplazada",
+      "texto": "Propuesta reemplazada · Referencia futura de V3. Hoy la lista de acciones calificadas está vacía. La revisión humana ocurre en la pantalla de origen.",
+      "resultado": "Propuesta reemplazada · Referencia futura de V3. Hoy la lista de acciones calificadas está vacía. La revisión humana ocurre en la pantalla de origen.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Configuracion",
+      "tweaks": {
+        "estado": "Clave compartida y topes fijos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Clave compartida y topes fijos",
+      "texto": "Clave compartida y topes fijos · Con la clave de Plataforma la organización puede elegir modelos permitidos y leer los topes vigentes.",
+      "resultado": "Clave compartida y topes fijos · Con la clave de Plataforma la organización puede elegir modelos permitidos y leer los topes vigentes.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Configuracion",
+      "tweaks": {
+        "estado": "Cargando configuración"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cargando configuración",
+      "texto": "Cargando configuración · Con la clave de Plataforma la organización puede elegir modelos permitidos y leer los topes vigentes.",
+      "resultado": "Cargando configuración · Con la clave de Plataforma la organización puede elegir modelos permitidos y leer los topes vigentes.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Configuracion",
+      "tweaks": {
+        "estado": "Error al leer la configuración"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Error al leer la configuración",
+      "texto": "Error al leer la configuración · Con la clave de Plataforma la organización puede elegir modelos permitidos y leer los topes vigentes.",
+      "resultado": "Error al leer la configuración · Con la clave de Plataforma la organización puede elegir modelos permitidos y leer los topes vigentes.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Configuracion",
+      "tweaks": {
+        "estado": "Sin permiso de configuración"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin permiso de configuración",
+      "texto": "Sin permiso de configuración · Con la clave de Plataforma la organización puede elegir modelos permitidos y leer los topes vigentes.",
+      "resultado": "Sin permiso de configuración · Con la clave de Plataforma la organización puede elegir modelos permitidos y leer los topes vigentes.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Clave",
+      "tweaks": {
+        "estado": "Clave propia no habilitada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Clave propia no habilitada",
+      "texto": "Clave propia no habilitada · Usar una clave propia requiere política habilitada y un Dueño activo con correo verificado.",
+      "resultado": "Clave propia no habilitada · Usar una clave propia requiere política habilitada y un Dueño activo con correo verificado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Clave",
+      "tweaks": {
+        "estado": "Falta correo de un Dueño"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Falta correo de un Dueño",
+      "texto": "Falta correo de un Dueño · Usar una clave propia requiere política habilitada y un Dueño activo con correo verificado.",
+      "resultado": "Falta correo de un Dueño · Usar una clave propia requiere política habilitada y un Dueño activo con correo verificado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Clave",
+      "tweaks": {
+        "estado": "Volver a la clave compartida"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Volver a la clave compartida",
+      "texto": "Volver a la clave compartida · Usar una clave propia requiere política habilitada y un Dueño activo con correo verificado.",
+      "resultado": "Volver a la clave compartida · Usar una clave propia requiere política habilitada y un Dueño activo con correo verificado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Propia",
+      "tweaks": {
+        "estado": "Reemplazar la clave"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Reemplazar la clave",
+      "texto": "Reemplazar la clave · Una clave guardada solo muestra el sufijo. La sustitución es simulada. Los topes se administran según quién paga.",
+      "resultado": "Reemplazar la clave · Una clave guardada solo muestra el sufijo. La sustitución es simulada. Los topes se administran según quién paga.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Propia",
+      "tweaks": {
+        "estado": "Clave rechazada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Clave rechazada",
+      "texto": "Clave rechazada · Una clave guardada solo muestra el sufijo. La sustitución es simulada. Los topes se administran según quién paga.",
+      "resultado": "Clave rechazada · Una clave guardada solo muestra el sufijo. La sustitución es simulada. Los topes se administran según quién paga.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Propia",
+      "tweaks": {
+        "estado": "Cupo del proveedor"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cupo del proveedor",
+      "texto": "Cupo del proveedor · Una clave guardada solo muestra el sufijo. La sustitución es simulada. Los topes se administran según quién paga.",
+      "resultado": "Cupo del proveedor · Una clave guardada solo muestra el sufijo. La sustitución es simulada. Los topes se administran según quién paga.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Propia",
+      "tweaks": {
+        "estado": "Modelo rechazado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Modelo rechazado",
+      "texto": "Modelo rechazado · Una clave guardada solo muestra el sufijo. La sustitución es simulada. Los topes se administran según quién paga.",
+      "resultado": "Modelo rechazado · Una clave guardada solo muestra el sufijo. La sustitución es simulada. Los topes se administran según quién paga.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Propia",
+      "tweaks": {
+        "estado": "Sin conexión al proveedor"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin conexión al proveedor",
+      "texto": "Sin conexión al proveedor · Una clave guardada solo muestra el sufijo. La sustitución es simulada. Los topes se administran según quién paga.",
+      "resultado": "Sin conexión al proveedor · Una clave guardada solo muestra el sufijo. La sustitución es simulada. Los topes se administran según quién paga.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Propia",
+      "tweaks": {
+        "estado": "Clave ilegible"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Clave ilegible",
+      "texto": "Clave ilegible · Una clave guardada solo muestra el sufijo. La sustitución es simulada. Los topes se administran según quién paga.",
+      "resultado": "Clave ilegible · Una clave guardada solo muestra el sufijo. La sustitución es simulada. Los topes se administran según quién paga.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Propia",
+      "tweaks": {
+        "estado": "Proveedor desconocido"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Proveedor desconocido",
+      "texto": "Proveedor desconocido · Una clave guardada solo muestra el sufijo. La sustitución es simulada. Los topes se administran según quién paga.",
+      "resultado": "Proveedor desconocido · Una clave guardada solo muestra el sufijo. La sustitución es simulada. Los topes se administran según quién paga.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Modelo",
+      "tweaks": {
+        "estado": "Elegir modelo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Elegir modelo",
+      "texto": "Elegir modelo · Verificá compatibilidad, esfuerzo y tarifa de ejemplo. Guardar un cambio exige una versión vigente.",
+      "resultado": "Elegir modelo · Verificá compatibilidad, esfuerzo y tarifa de ejemplo. Guardar un cambio exige una versión vigente.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Modelo",
+      "tweaks": {
+        "estado": "Elegir esfuerzo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Elegir esfuerzo",
+      "texto": "Elegir esfuerzo · Verificá compatibilidad, esfuerzo y tarifa de ejemplo. Guardar un cambio exige una versión vigente.",
+      "resultado": "Elegir esfuerzo · Verificá compatibilidad, esfuerzo y tarifa de ejemplo. Guardar un cambio exige una versión vigente.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Modelo",
+      "tweaks": {
+        "estado": "Límite inválido"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Límite inválido",
+      "texto": "Límite inválido · Verificá compatibilidad, esfuerzo y tarifa de ejemplo. Guardar un cambio exige una versión vigente.",
+      "resultado": "Límite inválido · Verificá compatibilidad, esfuerzo y tarifa de ejemplo. Guardar un cambio exige una versión vigente.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Modelo",
+      "tweaks": {
+        "estado": "Versión desactualizada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Versión desactualizada",
+      "texto": "Versión desactualizada · Verificá compatibilidad, esfuerzo y tarifa de ejemplo. Guardar un cambio exige una versión vigente.",
+      "resultado": "Versión desactualizada · Verificá compatibilidad, esfuerzo y tarifa de ejemplo. Guardar un cambio exige una versión vigente.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Modelo",
+      "tweaks": {
+        "estado": "Configuración guardada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Configuración guardada",
+      "texto": "Configuración guardada · Verificá compatibilidad, esfuerzo y tarifa de ejemplo. Guardar un cambio exige una versión vigente.",
+      "resultado": "Configuración guardada · Verificá compatibilidad, esfuerzo y tarifa de ejemplo. Guardar un cambio exige una versión vigente.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Dia",
+      "tweaks": {
+        "estado": "Mes anterior"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Mes anterior",
+      "texto": "Mes anterior · Resumen mensual de consultas completadas, personas y costo por día. Compará con el límite del período.",
+      "resultado": "Mes anterior · Resumen mensual de consultas completadas, personas y costo por día. Compará con el límite del período.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Uso"
+    },
+    {
+      "tablero": "V2G-Dia",
+      "tweaks": {
+        "estado": "Sin uso este mes"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin uso este mes",
+      "texto": "Sin uso este mes · Resumen mensual de consultas completadas, personas y costo por día. Compará con el límite del período.",
+      "resultado": "Sin uso este mes · Resumen mensual de consultas completadas, personas y costo por día. Compará con el límite del período.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Uso"
+    },
+    {
+      "tablero": "V2G-Dia",
+      "tweaks": {
+        "estado": "Falló el resumen"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Falló el resumen",
+      "texto": "Falló el resumen · Resumen mensual de consultas completadas, personas y costo por día. Compará con el límite del período.",
+      "resultado": "Falló el resumen · Resumen mensual de consultas completadas, personas y costo por día. Compará con el límite del período.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Uso"
+    },
+    {
+      "tablero": "V2G-Dia",
+      "tweaks": {
+        "estado": "Sin lectura de uso"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin lectura de uso",
+      "texto": "Sin lectura de uso · Resumen mensual de consultas completadas, personas y costo por día. Compará con el límite del período.",
+      "resultado": "Sin lectura de uso · Resumen mensual de consultas completadas, personas y costo por día. Compará con el límite del período.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Uso"
+    },
+    {
+      "tablero": "V2G-Persona",
+      "tweaks": {
+        "estado": "Nombre largo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Nombre largo",
+      "texto": "Nombre largo · Revisá consultas de hoy, del mes y costo por persona dentro de la organización, sin abrir conversaciones privadas.",
+      "resultado": "Nombre largo · Revisá consultas de hoy, del mes y costo por persona dentro de la organización, sin abrir conversaciones privadas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Uso"
+    },
+    {
+      "tablero": "V2G-Persona",
+      "tweaks": {
+        "estado": "Cupo individual agotado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cupo individual agotado",
+      "texto": "Cupo individual agotado · Revisá consultas de hoy, del mes y costo por persona dentro de la organización, sin abrir conversaciones privadas.",
+      "resultado": "Cupo individual agotado · Revisá consultas de hoy, del mes y costo por persona dentro de la organización, sin abrir conversaciones privadas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Uso"
+    },
+    {
+      "tablero": "V2G-Persona",
+      "tweaks": {
+        "estado": "Mes sin usuarios"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Mes sin usuarios",
+      "texto": "Mes sin usuarios · Revisá consultas de hoy, del mes y costo por persona dentro de la organización, sin abrir conversaciones privadas.",
+      "resultado": "Mes sin usuarios · Revisá consultas de hoy, del mes y costo por persona dentro de la organización, sin abrir conversaciones privadas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Uso"
+    },
+    {
+      "tablero": "V2G-Presupuesto",
+      "tweaks": {
+        "estado": "Clave propia al 80 %"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Clave propia al 80 %",
+      "texto": "Clave propia al 80 % · Diferenciá el 80 % del 100 % y quién recibe el aviso según la clave que financia el uso.",
+      "resultado": "Clave propia al 80 % · Diferenciá el 80 % del 100 % y quién recibe el aviso según la clave que financia el uso.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Uso"
+    },
+    {
+      "tablero": "V2G-Presupuesto",
+      "tweaks": {
+        "estado": "Clave propia al 100 %"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Clave propia al 100 %",
+      "texto": "Clave propia al 100 % · Diferenciá el 80 % del 100 % y quién recibe el aviso según la clave que financia el uso.",
+      "resultado": "Clave propia al 100 % · Diferenciá el 80 % del 100 % y quién recibe el aviso según la clave que financia el uso.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Uso"
+    },
+    {
+      "tablero": "V2G-Presupuesto",
+      "tweaks": {
+        "estado": "Clave compartida al 100 %"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Clave compartida al 100 %",
+      "texto": "Clave compartida al 100 % · Diferenciá el 80 % del 100 % y quién recibe el aviso según la clave que financia el uso.",
+      "resultado": "Clave compartida al 100 % · Diferenciá el 80 % del 100 % y quién recibe el aviso según la clave que financia el uso.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente / Uso"
+    },
+    {
+      "tablero": "V2G-Cupo",
+      "tweaks": {
+        "estado": "Quedan diez consultas"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Quedan diez consultas",
+      "texto": "Quedan diez consultas · Cada persona tiene su cupo en la organización. Una consulta en espera puede detenerse sin enviar otra.",
+      "resultado": "Quedan diez consultas · Cada persona tiene su cupo en la organización. Una consulta en espera puede detenerse sin enviar otra.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Cupo",
+      "tweaks": {
+        "estado": "Dos consultas antes"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Dos consultas antes",
+      "texto": "Dos consultas antes · Cada persona tiene su cupo en la organización. Una consulta en espera puede detenerse sin enviar otra.",
+      "resultado": "Dos consultas antes · Cada persona tiene su cupo en la organización. Una consulta en espera puede detenerse sin enviar otra.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Cupo",
+      "tweaks": {
+        "estado": "Próxima en la fila"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Próxima en la fila",
+      "texto": "Próxima en la fila · Cada persona tiene su cupo en la organización. Una consulta en espera puede detenerse sin enviar otra.",
+      "resultado": "Próxima en la fila · Cada persona tiene su cupo en la organización. Una consulta en espera puede detenerse sin enviar otra.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Cupo",
+      "tweaks": {
+        "estado": "Espera cancelada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Espera cancelada",
+      "texto": "Espera cancelada · Cada persona tiene su cupo en la organización. Una consulta en espera puede detenerse sin enviar otra.",
+      "resultado": "Espera cancelada · Cada persona tiene su cupo en la organización. Una consulta en espera puede detenerse sin enviar otra.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Cupo",
+      "tweaks": {
+        "estado": "Tope del mes"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Tope del mes",
+      "texto": "Tope del mes · Cada persona tiene su cupo en la organización. Una consulta en espera puede detenerse sin enviar otra.",
+      "resultado": "Tope del mes · Cada persona tiene su cupo en la organización. Una consulta en espera puede detenerse sin enviar otra.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Asistente"
+    },
+    {
+      "tablero": "V2G-Operador",
+      "tweaks": {
+        "estado": "Primera consulta del operador"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Primera consulta del operador",
+      "texto": "Primera consulta del operador · El Asistente se limita al contexto de Plataforma. Altas y recuperaciones se muestran solo con sus permisos.",
+      "resultado": "Primera consulta del operador · El Asistente se limita al contexto de Plataforma. Altas y recuperaciones se muestran solo con sus permisos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "V2G-Operador",
+      "tweaks": {
+        "estado": "Sin pendientes"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin pendientes",
+      "texto": "Sin pendientes · El Asistente se limita al contexto de Plataforma. Altas y recuperaciones se muestran solo con sus permisos.",
+      "resultado": "Sin pendientes · El Asistente se limita al contexto de Plataforma. Altas y recuperaciones se muestran solo con sus permisos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "V2G-Operador",
+      "tweaks": {
+        "estado": "Consultando el estado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Consultando el estado",
+      "texto": "Consultando el estado · El Asistente se limita al contexto de Plataforma. Altas y recuperaciones se muestran solo con sus permisos.",
+      "resultado": "Consultando el estado · El Asistente se limita al contexto de Plataforma. Altas y recuperaciones se muestran solo con sus permisos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "V2G-Operador",
+      "tweaks": {
+        "estado": "Falló el chat"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Falló el chat",
+      "texto": "Falló el chat · El Asistente se limita al contexto de Plataforma. Altas y recuperaciones se muestran solo con sus permisos.",
+      "resultado": "Falló el chat · El Asistente se limita al contexto de Plataforma. Altas y recuperaciones se muestran solo con sus permisos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "V2G-Operador",
+      "tweaks": {
+        "estado": "Sin permiso de Plataforma"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin permiso de Plataforma",
+      "texto": "Sin permiso de Plataforma · El Asistente se limita al contexto de Plataforma. Altas y recuperaciones se muestran solo con sus permisos.",
+      "resultado": "Sin permiso de Plataforma · El Asistente se limita al contexto de Plataforma. Altas y recuperaciones se muestran solo con sus permisos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "V2G-Lecturas",
+      "tweaks": {
+        "estado": "Recuperaciones pendientes"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Recuperaciones pendientes",
+      "texto": "Recuperaciones pendientes · Consultas rápidas de altas, recuperaciones, seguridad y uso. La disponibilidad depende de cada autorización.",
+      "resultado": "Recuperaciones pendientes · Consultas rápidas de altas, recuperaciones, seguridad y uso. La disponibilidad depende de cada autorización.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "V2G-Lecturas",
+      "tweaks": {
+        "estado": "Seguridad de hoy"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Seguridad de hoy",
+      "texto": "Seguridad de hoy · Consultas rápidas de altas, recuperaciones, seguridad y uso. La disponibilidad depende de cada autorización.",
+      "resultado": "Seguridad de hoy · Consultas rápidas de altas, recuperaciones, seguridad y uso. La disponibilidad depende de cada autorización.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "V2G-Lecturas",
+      "tweaks": {
+        "estado": "Consulta de uso"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Consulta de uso",
+      "texto": "Consulta de uso · Consultas rápidas de altas, recuperaciones, seguridad y uso. La disponibilidad depende de cada autorización.",
+      "resultado": "Consulta de uso · Consultas rápidas de altas, recuperaciones, seguridad y uso. La disponibilidad depende de cada autorización.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "V2G-Lecturas",
+      "tweaks": {
+        "estado": "Solo lectura de altas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Solo lectura de altas",
+      "texto": "Solo lectura de altas · Consultas rápidas de altas, recuperaciones, seguridad y uso. La disponibilidad depende de cada autorización.",
+      "resultado": "Solo lectura de altas · Consultas rápidas de altas, recuperaciones, seguridad y uso. La disponibilidad depende de cada autorización.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "V2G-Lecturas",
+      "tweaks": {
+        "estado": "Sin configurar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin configurar",
+      "texto": "Sin configurar · Consultas rápidas de altas, recuperaciones, seguridad y uso. La disponibilidad depende de cada autorización.",
+      "resultado": "Sin configurar · Consultas rápidas de altas, recuperaciones, seguridad y uso. La disponibilidad depende de cada autorización.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "V2G-HistorialOperador",
+      "tweaks": {
+        "estado": "Acciones de la conversación"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Acciones de la conversación",
+      "texto": "Acciones de la conversación · Abrí conversaciones propias del operador. La lectura del uso global no da acceso a conversaciones ajenas.",
+      "resultado": "Acciones de la conversación · Abrí conversaciones propias del operador. La lectura del uso global no da acceso a conversaciones ajenas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "V2G-HistorialOperador",
+      "tweaks": {
+        "estado": "Cambiar el título"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cambiar el título",
+      "texto": "Cambiar el título · Abrí conversaciones propias del operador. La lectura del uso global no da acceso a conversaciones ajenas.",
+      "resultado": "Cambiar el título · Abrí conversaciones propias del operador. La lectura del uso global no da acceso a conversaciones ajenas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "V2G-HistorialOperador",
+      "tweaks": {
+        "estado": "Exportar el diálogo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Exportar el diálogo",
+      "texto": "Exportar el diálogo · Abrí conversaciones propias del operador. La lectura del uso global no da acceso a conversaciones ajenas.",
+      "resultado": "Exportar el diálogo · Abrí conversaciones propias del operador. La lectura del uso global no da acceso a conversaciones ajenas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "V2G-HistorialOperador",
+      "tweaks": {
+        "estado": "Borrar el diálogo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Borrar el diálogo",
+      "texto": "Borrar el diálogo · Abrí conversaciones propias del operador. La lectura del uso global no da acceso a conversaciones ajenas.",
+      "resultado": "Borrar el diálogo · Abrí conversaciones propias del operador. La lectura del uso global no da acceso a conversaciones ajenas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "V2G-HistorialOperador",
+      "tweaks": {
+        "estado": "Historial no disponible"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Historial no disponible",
+      "texto": "Historial no disponible · Abrí conversaciones propias del operador. La lectura del uso global no da acceso a conversaciones ajenas.",
+      "resultado": "Historial no disponible · Abrí conversaciones propias del operador. La lectura del uso global no da acceso a conversaciones ajenas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "V2G-CupoOperador",
+      "tweaks": {
+        "estado": "Quedan diez consultas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Quedan diez consultas",
+      "texto": "Quedan diez consultas · La reposición del cupo diario usa la zona del perfil. Las consultas rápidas siguen disponibles si corresponde.",
+      "resultado": "Quedan diez consultas · La reposición del cupo diario usa la zona del perfil. Las consultas rápidas siguen disponibles si corresponde.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "V2G-CupoOperador",
+      "tweaks": {
+        "estado": "Imágenes y PDF"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Imágenes y PDF",
+      "texto": "Imágenes y PDF · La reposición del cupo diario usa la zona del perfil. Las consultas rápidas siguen disponibles si corresponde.",
+      "resultado": "Imágenes y PDF · La reposición del cupo diario usa la zona del perfil. Las consultas rápidas siguen disponibles si corresponde.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "V2G-CupoOperador",
+      "tweaks": {
+        "estado": "Adjunto fuera de límite"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Adjunto fuera de límite",
+      "texto": "Adjunto fuera de límite · La reposición del cupo diario usa la zona del perfil. Las consultas rápidas siguen disponibles si corresponde.",
+      "resultado": "Adjunto fuera de límite · La reposición del cupo diario usa la zona del perfil. Las consultas rápidas siguen disponibles si corresponde.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "V2G-CupoOperador",
+      "tweaks": {
+        "estado": "Consultando"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Consultando",
+      "texto": "Consultando · La reposición del cupo diario usa la zona del perfil. Las consultas rápidas siguen disponibles si corresponde.",
+      "resultado": "Consultando · La reposición del cupo diario usa la zona del perfil. Las consultas rápidas siguen disponibles si corresponde.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "V2G-CupoOperador",
+      "tweaks": {
+        "estado": "Respuesta interrumpida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Respuesta interrumpida",
+      "texto": "Respuesta interrumpida · La reposición del cupo diario usa la zona del perfil. Las consultas rápidas siguen disponibles si corresponde.",
+      "resultado": "Respuesta interrumpida · La reposición del cupo diario usa la zona del perfil. Las consultas rápidas siguen disponibles si corresponde.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "V2G-CupoOperador",
+      "tweaks": {
+        "estado": "Respuesta detenida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Respuesta detenida",
+      "texto": "Respuesta detenida · La reposición del cupo diario usa la zona del perfil. Las consultas rápidas siguen disponibles si corresponde.",
+      "resultado": "Respuesta detenida · La reposición del cupo diario usa la zona del perfil. Las consultas rápidas siguen disponibles si corresponde.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente"
+    },
+    {
+      "tablero": "V2G-Global",
+      "tweaks": {
+        "estado": "Sin clave de Plataforma"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin clave de Plataforma",
+      "texto": "Sin clave de Plataforma · Revisá la clave enmascarada, el modelo predeterminado, el esfuerzo y los topes de Plataforma.",
+      "resultado": "Sin clave de Plataforma · Revisá la clave enmascarada, el modelo predeterminado, el esfuerzo y los topes de Plataforma.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Global",
+      "tweaks": {
+        "estado": "Reemplazo de clave"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Reemplazo de clave",
+      "texto": "Reemplazo de clave · Revisá la clave enmascarada, el modelo predeterminado, el esfuerzo y los topes de Plataforma.",
+      "resultado": "Reemplazo de clave · Revisá la clave enmascarada, el modelo predeterminado, el esfuerzo y los topes de Plataforma.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Global",
+      "tweaks": {
+        "estado": "Clave no aceptada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Clave no aceptada",
+      "texto": "Clave no aceptada · Revisá la clave enmascarada, el modelo predeterminado, el esfuerzo y los topes de Plataforma.",
+      "resultado": "Clave no aceptada · Revisá la clave enmascarada, el modelo predeterminado, el esfuerzo y los topes de Plataforma.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Global",
+      "tweaks": {
+        "estado": "No se puede leer la clave"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "No se puede leer la clave",
+      "texto": "No se puede leer la clave · Revisá la clave enmascarada, el modelo predeterminado, el esfuerzo y los topes de Plataforma.",
+      "resultado": "No se puede leer la clave · Revisá la clave enmascarada, el modelo predeterminado, el esfuerzo y los topes de Plataforma.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Global",
+      "tweaks": {
+        "estado": "Cuenta sin cupo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cuenta sin cupo",
+      "texto": "Cuenta sin cupo · Revisá la clave enmascarada, el modelo predeterminado, el esfuerzo y los topes de Plataforma.",
+      "resultado": "Cuenta sin cupo · Revisá la clave enmascarada, el modelo predeterminado, el esfuerzo y los topes de Plataforma.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Global",
+      "tweaks": {
+        "estado": "Modelo no aceptado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Modelo no aceptado",
+      "texto": "Modelo no aceptado · Revisá la clave enmascarada, el modelo predeterminado, el esfuerzo y los topes de Plataforma.",
+      "resultado": "Modelo no aceptado · Revisá la clave enmascarada, el modelo predeterminado, el esfuerzo y los topes de Plataforma.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Global",
+      "tweaks": {
+        "estado": "Sin conexión"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin conexión",
+      "texto": "Sin conexión · Revisá la clave enmascarada, el modelo predeterminado, el esfuerzo y los topes de Plataforma.",
+      "resultado": "Sin conexión · Revisá la clave enmascarada, el modelo predeterminado, el esfuerzo y los topes de Plataforma.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Global",
+      "tweaks": {
+        "estado": "Proveedor no reconocido"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Proveedor no reconocido",
+      "texto": "Proveedor no reconocido · Revisá la clave enmascarada, el modelo predeterminado, el esfuerzo y los topes de Plataforma.",
+      "resultado": "Proveedor no reconocido · Revisá la clave enmascarada, el modelo predeterminado, el esfuerzo y los topes de Plataforma.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Global",
+      "tweaks": {
+        "estado": "Sin permiso global"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin permiso global",
+      "texto": "Sin permiso global · Revisá la clave enmascarada, el modelo predeterminado, el esfuerzo y los topes de Plataforma.",
+      "resultado": "Sin permiso global · Revisá la clave enmascarada, el modelo predeterminado, el esfuerzo y los topes de Plataforma.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Permitidos",
+      "tweaks": {
+        "estado": "Sin modelos elegibles"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin modelos elegibles",
+      "texto": "Sin modelos elegibles · Elegí qué modelos pueden usar las organizaciones. Un modelo guardado puede no ser elegible para el chat.",
+      "resultado": "Sin modelos elegibles · Elegí qué modelos pueden usar las organizaciones. Un modelo guardado puede no ser elegible para el chat.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Permitidos",
+      "tweaks": {
+        "estado": "Modelo no disponible"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Modelo no disponible",
+      "texto": "Modelo no disponible · Elegí qué modelos pueden usar las organizaciones. Un modelo guardado puede no ser elegible para el chat.",
+      "resultado": "Modelo no disponible · Elegí qué modelos pueden usar las organizaciones. Un modelo guardado puede no ser elegible para el chat.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Permitidos",
+      "tweaks": {
+        "estado": "Esfuerzo predeterminado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Esfuerzo predeterminado",
+      "texto": "Esfuerzo predeterminado · Elegí qué modelos pueden usar las organizaciones. Un modelo guardado puede no ser elegible para el chat.",
+      "resultado": "Esfuerzo predeterminado · Elegí qué modelos pueden usar las organizaciones. Un modelo guardado puede no ser elegible para el chat.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Permitidos",
+      "tweaks": {
+        "estado": "Cambios guardados"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cambios guardados",
+      "texto": "Cambios guardados · Elegí qué modelos pueden usar las organizaciones. Un modelo guardado puede no ser elegible para el chat.",
+      "resultado": "Cambios guardados · Elegí qué modelos pueden usar las organizaciones. Un modelo guardado puede no ser elegible para el chat.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Limites",
+      "tweaks": {
+        "estado": "Otra persona guardó"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Otra persona guardó",
+      "texto": "Otra persona guardó · Separá el tope mensual de cada organización del compartido por Personas. Compará los dos límites simultáneos.",
+      "resultado": "Otra persona guardó · Separá el tope mensual de cada organización del compartido por Personas. Compará los dos límites simultáneos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Limites",
+      "tweaks": {
+        "estado": "Importe inválido"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Importe inválido",
+      "texto": "Importe inválido · Separá el tope mensual de cada organización del compartido por Personas. Compará los dos límites simultáneos.",
+      "resultado": "Importe inválido · Separá el tope mensual de cada organización del compartido por Personas. Compará los dos límites simultáneos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Limites",
+      "tweaks": {
+        "estado": "Cupo simultáneo inválido"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cupo simultáneo inválido",
+      "texto": "Cupo simultáneo inválido · Separá el tope mensual de cada organización del compartido por Personas. Compará los dos límites simultáneos.",
+      "resultado": "Cupo simultáneo inválido · Separá el tope mensual de cada organización del compartido por Personas. Compará los dos límites simultáneos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Limites",
+      "tweaks": {
+        "estado": "Uso personal desactivado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Uso personal desactivado",
+      "texto": "Uso personal desactivado · Separá el tope mensual de cada organización del compartido por Personas. Compará los dos límites simultáneos.",
+      "resultado": "Uso personal desactivado · Separá el tope mensual de cada organización del compartido por Personas. Compará los dos límites simultáneos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Retencion",
+      "tweaks": {
+        "estado": "Máximo fuera de rango"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Máximo fuera de rango",
+      "texto": "Máximo fuera de rango · Los máximos de WhatsApp no sobrescriben la configuración guardada por la organización. Revisá la retención del Inicio.",
+      "resultado": "Máximo fuera de rango · Los máximos de WhatsApp no sobrescriben la configuración guardada por la organización. Revisá la retención del Inicio.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Retencion",
+      "tweaks": {
+        "estado": "Máximo reducido"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Máximo reducido",
+      "texto": "Máximo reducido · Los máximos de WhatsApp no sobrescriben la configuración guardada por la organización. Revisá la retención del Inicio.",
+      "resultado": "Máximo reducido · Los máximos de WhatsApp no sobrescriben la configuración guardada por la organización. Revisá la retención del Inicio.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Retencion",
+      "tweaks": {
+        "estado": "Retención inválida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Retención inválida",
+      "texto": "Retención inválida · Los máximos de WhatsApp no sobrescriben la configuración guardada por la organización. Revisá la retención del Inicio.",
+      "resultado": "Retención inválida · Los máximos de WhatsApp no sobrescriben la configuración guardada por la organización. Revisá la retención del Inicio.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Catalogo",
+      "tweaks": {
+        "estado": "Catálogo vacío"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Catálogo vacío",
+      "texto": "Catálogo vacío · Buscá por nombre o identificador y compará precios de entrada y salida por millón de tokens.",
+      "resultado": "Catálogo vacío · Buscá por nombre o identificador y compará precios de entrada y salida por millón de tokens.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Catalogo",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin coincidencias",
+      "texto": "Sin coincidencias · Buscá por nombre o identificador y compará precios de entrada y salida por millón de tokens.",
+      "resultado": "Sin coincidencias · Buscá por nombre o identificador y compará precios de entrada y salida por millón de tokens.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Catalogo",
+      "tweaks": {
+        "estado": "Modelos de baja"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Modelos de baja",
+      "texto": "Modelos de baja · Buscá por nombre o identificador y compará precios de entrada y salida por millón de tokens.",
+      "resultado": "Modelos de baja · Buscá por nombre o identificador y compará precios de entrada y salida por millón de tokens.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Catalogo",
+      "tweaks": {
+        "estado": "Error al consultar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Error al consultar",
+      "texto": "Error al consultar · Buscá por nombre o identificador y compará precios de entrada y salida por millón de tokens.",
+      "resultado": "Error al consultar · Buscá por nombre o identificador y compará precios de entrada y salida por millón de tokens.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Editor",
+      "tweaks": {
+        "estado": "Editar un modelo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Editar un modelo",
+      "texto": "Editar un modelo · Identificá el modelo, definí su vigencia y revisá los importes antes de continuar.",
+      "resultado": "Editar un modelo · Identificá el modelo, definí su vigencia y revisá los importes antes de continuar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Editor",
+      "tweaks": {
+        "estado": "Modelo de baja"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Modelo de baja",
+      "texto": "Modelo de baja · Identificá el modelo, definí su vigencia y revisá los importes antes de continuar.",
+      "resultado": "Modelo de baja · Identificá el modelo, definí su vigencia y revisá los importes antes de continuar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Editor",
+      "tweaks": {
+        "estado": "Falta identificador"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Falta identificador",
+      "texto": "Falta identificador · Identificá el modelo, definí su vigencia y revisá los importes antes de continuar.",
+      "resultado": "Falta identificador · Identificá el modelo, definí su vigencia y revisá los importes antes de continuar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Editor",
+      "tweaks": {
+        "estado": "Tarifa inválida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Tarifa inválida",
+      "texto": "Tarifa inválida · Identificá el modelo, definí su vigencia y revisá los importes antes de continuar.",
+      "resultado": "Tarifa inválida · Identificá el modelo, definí su vigencia y revisá los importes antes de continuar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Capacidades",
+      "tweaks": {
+        "estado": "Sin esfuerzos permitidos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin esfuerzos permitidos",
+      "texto": "Sin esfuerzos permitidos · Las capacidades necesarias para usar un modelo en el chat deben coincidir con su configuración técnica.",
+      "resultado": "Sin esfuerzos permitidos · Las capacidades necesarias para usar un modelo en el chat deben coincidir con su configuración técnica.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Capacidades",
+      "tweaks": {
+        "estado": "Sin herramientas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin herramientas",
+      "texto": "Sin herramientas · Las capacidades necesarias para usar un modelo en el chat deben coincidir con su configuración técnica.",
+      "resultado": "Sin herramientas · Las capacidades necesarias para usar un modelo en el chat deben coincidir con su configuración técnica.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Capacidades",
+      "tweaks": {
+        "estado": "Sin soporte PDF"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin soporte PDF",
+      "texto": "Sin soporte PDF · Las capacidades necesarias para usar un modelo en el chat deben coincidir con su configuración técnica.",
+      "resultado": "Sin soporte PDF · Las capacidades necesarias para usar un modelo en el chat deben coincidir con su configuración técnica.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Tokens",
+      "tweaks": {
+        "estado": "Salida superior al contexto"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Salida superior al contexto",
+      "texto": "Salida superior al contexto · Compará contexto, salida, caché y umbral opcional. La edición no recalcula operaciones pasadas.",
+      "resultado": "Salida superior al contexto · Compará contexto, salida, caché y umbral opcional. La edición no recalcula operaciones pasadas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Tokens",
+      "tweaks": {
+        "estado": "Umbral inválido"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Umbral inválido",
+      "texto": "Umbral inválido · Compará contexto, salida, caché y umbral opcional. La edición no recalcula operaciones pasadas.",
+      "resultado": "Umbral inválido · Compará contexto, salida, caché y umbral opcional. La edición no recalcula operaciones pasadas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Tokens",
+      "tweaks": {
+        "estado": "Precio de caché inválido"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Precio de caché inválido",
+      "texto": "Precio de caché inválido · Compará contexto, salida, caché y umbral opcional. La edición no recalcula operaciones pasadas.",
+      "resultado": "Precio de caché inválido · Compará contexto, salida, caché y umbral opcional. La edición no recalcula operaciones pasadas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Tokens",
+      "tweaks": {
+        "estado": "Sin contexto largo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin contexto largo",
+      "texto": "Sin contexto largo · Compará contexto, salida, caché y umbral opcional. La edición no recalcula operaciones pasadas.",
+      "resultado": "Sin contexto largo · Compará contexto, salida, caché y umbral opcional. La edición no recalcula operaciones pasadas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Tokens",
+      "tweaks": {
+        "estado": "Cambio simultáneo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cambio simultáneo",
+      "texto": "Cambio simultáneo · Compará contexto, salida, caché y umbral opcional. La edición no recalcula operaciones pasadas.",
+      "resultado": "Cambio simultáneo · Compará contexto, salida, caché y umbral opcional. La edición no recalcula operaciones pasadas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Tokens",
+      "tweaks": {
+        "estado": "Modelo guardado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Modelo guardado",
+      "texto": "Modelo guardado · Compará contexto, salida, caché y umbral opcional. La edición no recalcula operaciones pasadas.",
+      "resultado": "Modelo guardado · Compará contexto, salida, caché y umbral opcional. La edición no recalcula operaciones pasadas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Configuración"
+    },
+    {
+      "tablero": "V2G-Consumo",
+      "tweaks": {
+        "estado": "Mes previo de Plataforma"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Mes previo de Plataforma",
+      "texto": "Mes previo de Plataforma · Compará organizaciones, clave que paga, consultas, costo y tope. Personas y Operadores se muestran agregados.",
+      "resultado": "Mes previo de Plataforma · Compará organizaciones, clave que paga, consultas, costo y tope. Personas y Operadores se muestran agregados.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Uso"
+    },
+    {
+      "tablero": "V2G-Consumo",
+      "tweaks": {
+        "estado": "Sin uso registrado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin uso registrado",
+      "texto": "Sin uso registrado · Compará organizaciones, clave que paga, consultas, costo y tope. Personas y Operadores se muestran agregados.",
+      "resultado": "Sin uso registrado · Compará organizaciones, clave que paga, consultas, costo y tope. Personas y Operadores se muestran agregados.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Uso"
+    },
+    {
+      "tablero": "V2G-Consumo",
+      "tweaks": {
+        "estado": "Error al consultar uso"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Error al consultar uso",
+      "texto": "Error al consultar uso · Compará organizaciones, clave que paga, consultas, costo y tope. Personas y Operadores se muestran agregados.",
+      "resultado": "Error al consultar uso · Compará organizaciones, clave que paga, consultas, costo y tope. Personas y Operadores se muestran agregados.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Uso"
+    },
+    {
+      "tablero": "V2G-Costos",
+      "tweaks": {
+        "estado": "Clave de la organización"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Clave de la organización",
+      "texto": "Clave de la organización · El costo de la clave de Plataforma se distingue del uso con clave propia. No hay nombres globales ni contenido privado.",
+      "resultado": "Clave de la organización · El costo de la clave de Plataforma se distingue del uso con clave propia. No hay nombres globales ni contenido privado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Uso"
+    },
+    {
+      "tablero": "V2G-Costos",
+      "tweaks": {
+        "estado": "Acceso personal agregado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Acceso personal agregado",
+      "texto": "Acceso personal agregado · El costo de la clave de Plataforma se distingue del uso con clave propia. No hay nombres globales ni contenido privado.",
+      "resultado": "Acceso personal agregado · El costo de la clave de Plataforma se distingue del uso con clave propia. No hay nombres globales ni contenido privado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Uso"
+    },
+    {
+      "tablero": "V2G-Costos",
+      "tweaks": {
+        "estado": "Operadores agregados"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Operadores agregados",
+      "texto": "Operadores agregados · El costo de la clave de Plataforma se distingue del uso con clave propia. No hay nombres globales ni contenido privado.",
+      "resultado": "Operadores agregados · El costo de la clave de Plataforma se distingue del uso con clave propia. No hay nombres globales ni contenido privado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Uso"
+    },
+    {
+      "tablero": "V2G-Consulta",
+      "tweaks": {
+        "estado": "Configuración sin lectura de gasto"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Configuración sin lectura de gasto",
+      "texto": "Configuración sin lectura de gasto · Un operador con permiso de uso agregado puede revisar el mes sin tener chat, clave o permisos de configuración.",
+      "resultado": "Configuración sin lectura de gasto · Un operador con permiso de uso agregado puede revisar el mes sin tener chat, clave o permisos de configuración.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Uso"
+    },
+    {
+      "tablero": "V2G-Consulta",
+      "tweaks": {
+        "estado": "Sin permiso para el uso"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin permiso para el uso",
+      "texto": "Sin permiso para el uso · Un operador con permiso de uso agregado puede revisar el mes sin tener chat, clave o permisos de configuración.",
+      "resultado": "Sin permiso para el uso · Un operador con permiso de uso agregado puede revisar el mes sin tener chat, clave o permisos de configuración.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Uso"
+    },
+    {
+      "tablero": "V2G-Consulta",
+      "tweaks": {
+        "estado": "Consulta sin actividad"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Consulta sin actividad",
+      "texto": "Consulta sin actividad · Un operador con permiso de uso agregado puede revisar el mes sin tener chat, clave o permisos de configuración.",
+      "resultado": "Consulta sin actividad · Un operador con permiso de uso agregado puede revisar el mes sin tener chat, clave o permisos de configuración.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Asistente / Uso"
+    },
+    {
+      "tablero": "V2G-Politica",
+      "tweaks": {
+        "estado": "Consulta de la política"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Consulta de la política",
+      "texto": "Consulta de la política · Se gestiona en la ficha de una organización. Leer la política y cambiarla requieren permisos diferentes.",
+      "resultado": "Consulta de la política · Se gestiona en la ficha de una organización. Leer la política y cambiarla requieren permisos diferentes.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones / Política"
+    },
+    {
+      "tablero": "V2G-Politica",
+      "tweaks": {
+        "estado": "Habilitar clave propia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Habilitar clave propia",
+      "texto": "Habilitar clave propia · Se gestiona en la ficha de una organización. Leer la política y cambiarla requieren permisos diferentes.",
+      "resultado": "Habilitar clave propia · Se gestiona en la ficha de una organización. Leer la política y cambiarla requieren permisos diferentes.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones / Política"
+    },
+    {
+      "tablero": "V2G-Politica",
+      "tweaks": {
+        "estado": "Revocar clave propia"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Revocar clave propia",
+      "texto": "Revocar clave propia · Se gestiona en la ficha de una organización. Leer la política y cambiarla requieren permisos diferentes.",
+      "resultado": "Revocar clave propia · Se gestiona en la ficha de una organización. Leer la política y cambiarla requieren permisos diferentes.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones / Política"
+    },
+    {
+      "tablero": "V2G-Politica",
+      "tweaks": {
+        "estado": "Falta motivo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Falta motivo",
+      "texto": "Falta motivo · Se gestiona en la ficha de una organización. Leer la política y cambiarla requieren permisos diferentes.",
+      "resultado": "Falta motivo · Se gestiona en la ficha de una organización. Leer la política y cambiarla requieren permisos diferentes.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones / Política"
+    },
+    {
+      "tablero": "V2G-Politica",
+      "tweaks": {
+        "estado": "Política actualizada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Política actualizada",
+      "texto": "Política actualizada · Se gestiona en la ficha de una organización. Leer la política y cambiarla requieren permisos diferentes.",
+      "resultado": "Política actualizada · Se gestiona en la ficha de una organización. Leer la política y cambiarla requieren permisos diferentes.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones / Política"
+    },
+    {
+      "tablero": "V2G-Politica",
+      "tweaks": {
+        "estado": "La política cambió"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "La política cambió",
+      "texto": "La política cambió · Se gestiona en la ficha de una organización. Leer la política y cambiarla requieren permisos diferentes.",
+      "resultado": "La política cambió · Se gestiona en la ficha de una organización. Leer la política y cambiarla requieren permisos diferentes.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Organizaciones / Política"
+    },
+    {
+      "tablero": "V2G-Campana",
+      "tweaks": {
+        "estado": "Sin avisos de Organización"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin avisos de Organización",
+      "texto": "Sin avisos de Organización · En escritorio se abre un panel. En celular se abre Avisos. Contá solo lo que esta persona puede ver.",
+      "resultado": "Sin avisos de Organización · En escritorio se abre un panel. En celular se abre Avisos. Contá solo lo que esta persona puede ver.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "V2G-Campana",
+      "tweaks": {
+        "estado": "Todos leídos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Todos leídos",
+      "texto": "Todos leídos · En escritorio se abre un panel. En celular se abre Avisos. Contá solo lo que esta persona puede ver.",
+      "resultado": "Todos leídos · En escritorio se abre un panel. En celular se abre Avisos. Contá solo lo que esta persona puede ver.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "V2G-Campana",
+      "tweaks": {
+        "estado": "Cargando avisos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cargando avisos",
+      "texto": "Cargando avisos · En escritorio se abre un panel. En celular se abre Avisos. Contá solo lo que esta persona puede ver.",
+      "resultado": "Cargando avisos · En escritorio se abre un panel. En celular se abre Avisos. Contá solo lo que esta persona puede ver.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "V2G-Campana",
+      "tweaks": {
+        "estado": "Texto largo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Texto largo",
+      "texto": "Texto largo · En escritorio se abre un panel. En celular se abre Avisos. Contá solo lo que esta persona puede ver.",
+      "resultado": "Texto largo · En escritorio se abre un panel. En celular se abre Avisos. Contá solo lo que esta persona puede ver.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "V2G-Campana",
+      "tweaks": {
+        "estado": "Nueva versión en Organización"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Nueva versión en Organización",
+      "texto": "Nueva versión en Organización · En escritorio se abre un panel. En celular se abre Avisos. Contá solo lo que esta persona puede ver.",
+      "resultado": "Nueva versión en Organización · En escritorio se abre un panel. En celular se abre Avisos. Contá solo lo que esta persona puede ver.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "V2G-Abrir",
+      "tweaks": {
+        "estado": "Revisión de documentos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Revisión de documentos",
+      "texto": "Revisión de documentos · Al tocar la fila se registra la lectura y se navega al destino autorizado. Volvé para revisar el contador.",
+      "resultado": "Revisión de documentos · Al tocar la fila se registra la lectura y se navega al destino autorizado. Volvé para revisar el contador.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "V2G-Abrir",
+      "tweaks": {
+        "estado": "Aprobaciones del formulario"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Aprobaciones del formulario",
+      "texto": "Aprobaciones del formulario · Al tocar la fila se registra la lectura y se navega al destino autorizado. Volvé para revisar el contador.",
+      "resultado": "Aprobaciones del formulario · Al tocar la fila se registra la lectura y se navega al destino autorizado. Volvé para revisar el contador.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "V2G-Abrir",
+      "tweaks": {
+        "estado": "Aviso sin enlace válido"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Aviso sin enlace válido",
+      "texto": "Aviso sin enlace válido · Al tocar la fila se registra la lectura y se navega al destino autorizado. Volvé para revisar el contador.",
+      "resultado": "Aviso sin enlace válido · Al tocar la fila se registra la lectura y se navega al destino autorizado. Volvé para revisar el contador.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "V2G-Abrir",
+      "tweaks": {
+        "estado": "Acceso al destino retirado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Acceso al destino retirado",
+      "texto": "Acceso al destino retirado · Al tocar la fila se registra la lectura y se navega al destino autorizado. Volvé para revisar el contador.",
+      "resultado": "Acceso al destino retirado · Al tocar la fila se registra la lectura y se navega al destino autorizado. Volvé para revisar el contador.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "V2G-Abrir",
+      "tweaks": {
+        "estado": "Fuente retirada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Fuente retirada",
+      "texto": "Fuente retirada · Al tocar la fila se registra la lectura y se navega al destino autorizado. Volvé para revisar el contador.",
+      "resultado": "Fuente retirada · Al tocar la fila se registra la lectura y se navega al destino autorizado. Volvé para revisar el contador.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "V2G-CampanaPlataforma",
+      "tweaks": {
+        "estado": "Solo altas autorizadas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Solo altas autorizadas",
+      "texto": "Solo altas autorizadas · Los avisos de alta y recuperación dependen del permiso del operador. No se mezclan con los de Organización.",
+      "resultado": "Solo altas autorizadas · Los avisos de alta y recuperación dependen del permiso del operador. No se mezclan con los de Organización.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Avisos"
+    },
+    {
+      "tablero": "V2G-CampanaPlataforma",
+      "tweaks": {
+        "estado": "Solo recuperaciones autorizadas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Solo recuperaciones autorizadas",
+      "texto": "Solo recuperaciones autorizadas · Los avisos de alta y recuperación dependen del permiso del operador. No se mezclan con los de Organización.",
+      "resultado": "Solo recuperaciones autorizadas · Los avisos de alta y recuperación dependen del permiso del operador. No se mezclan con los de Organización.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Avisos"
+    },
+    {
+      "tablero": "V2G-CampanaPlataforma",
+      "tweaks": {
+        "estado": "Alta leída"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Alta leída",
+      "texto": "Alta leída · Los avisos de alta y recuperación dependen del permiso del operador. No se mezclan con los de Organización.",
+      "resultado": "Alta leída · Los avisos de alta y recuperación dependen del permiso del operador. No se mezclan con los de Organización.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Avisos"
+    },
+    {
+      "tablero": "V2G-CampanaPlataforma",
+      "tweaks": {
+        "estado": "Sin avisos de Plataforma"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin avisos de Plataforma",
+      "texto": "Sin avisos de Plataforma · Los avisos de alta y recuperación dependen del permiso del operador. No se mezclan con los de Organización.",
+      "resultado": "Sin avisos de Plataforma · Los avisos de alta y recuperación dependen del permiso del operador. No se mezclan con los de Organización.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Avisos"
+    },
+    {
+      "tablero": "V2G-CampanaPlataforma",
+      "tweaks": {
+        "estado": "Leídos por el operador"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Leídos por el operador",
+      "texto": "Leídos por el operador · Los avisos de alta y recuperación dependen del permiso del operador. No se mezclan con los de Organización.",
+      "resultado": "Leídos por el operador · Los avisos de alta y recuperación dependen del permiso del operador. No se mezclan con los de Organización.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Avisos"
+    },
+    {
+      "tablero": "V2G-Version",
+      "tweaks": {
+        "estado": "Falló la lectura"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Falló la lectura",
+      "texto": "Falló la lectura · Una actualización aparece primero y recarga al abrirse. Compará la lista vacía, los errores y el reintento.",
+      "resultado": "Falló la lectura · Una actualización aparece primero y recarga al abrirse. Compará la lista vacía, los errores y el reintento.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Avisos"
+    },
+    {
+      "tablero": "V2G-Version",
+      "tweaks": {
+        "estado": "Reintentando"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Reintentando",
+      "texto": "Reintentando · Una actualización aparece primero y recarga al abrirse. Compará la lista vacía, los errores y el reintento.",
+      "resultado": "Reintentando · Una actualización aparece primero y recarga al abrirse. Compará la lista vacía, los errores y el reintento.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Avisos"
+    },
+    {
+      "tablero": "V2G-Version",
+      "tweaks": {
+        "estado": "Volvió a fallar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Volvió a fallar",
+      "texto": "Volvió a fallar · Una actualización aparece primero y recarga al abrirse. Compará la lista vacía, los errores y el reintento.",
+      "resultado": "Volvió a fallar · Una actualización aparece primero y recarga al abrirse. Compará la lista vacía, los errores y el reintento.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Avisos"
+    },
+    {
+      "tablero": "V2G-Version",
+      "tweaks": {
+        "estado": "Versión aplicada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Versión aplicada",
+      "texto": "Versión aplicada · Una actualización aparece primero y recarga al abrirse. Compará la lista vacía, los errores y el reintento.",
+      "resultado": "Versión aplicada · Una actualización aparece primero y recarga al abrirse. Compará la lista vacía, los errores y el reintento.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Avisos"
+    }
+  ]
+}
