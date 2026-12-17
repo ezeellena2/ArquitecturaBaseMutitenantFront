@@ -1,0 +1,320 @@
+{
+  "id": "ia-flujoorg-telefono",
+  "titulo": "IA · Conectar y conversar · Organización · Celular",
+  "orden": 817,
+  "resumen": "Propuesta · Grupo Delta. Datos ficticios y operaciones simuladas.",
+  "pasos": [
+    {
+      "tablero": "M-IA-OrgClienteMCP",
+      "tweaks": {
+        "estado": "Conectar un cliente"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Conectar un cliente",
+      "texto": "Elegí Codex, Claude u otro cliente compatible. Revisá la URL del sistema y su autorización.",
+      "resultado": "Elegí Codex, Claude u otro cliente compatible. Revisá la URL del sistema y su autorización.",
+      "avanzar": "Siguiente · Origen de la conexión",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgViaMCP",
+      "tweaks": {
+        "estado": "Origen de la conexión"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Origen de la conexión",
+      "texto": "Compará el servidor remoto por HTTPS con el conector local instalado en un equipo autorizado.",
+      "resultado": "Compará el servidor remoto por HTTPS con el conector local instalado en un equipo autorizado.",
+      "avanzar": "Siguiente · Conector local",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgPuenteMCP",
+      "tweaks": {
+        "estado": "Conector local"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Conector local",
+      "texto": "Verificá el equipo y la huella del conector. El programa se ejecuta en el equipo autorizado.",
+      "resultado": "Verificá el equipo y la huella del conector. El programa se ejecuta en el equipo autorizado.",
+      "avanzar": "Siguiente · OpenRouter",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgInferenciaMCP",
+      "tweaks": {
+        "estado": "OpenRouter"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "OpenRouter",
+      "texto": "Revisá el titular, probá una clave ficticia de inferencia y comprobá qué ocurre al revocarla.",
+      "resultado": "Revisá el titular, probá una clave ficticia de inferencia y comprobá qué ocurre al revocarla.",
+      "avanzar": "Siguiente · Modelo del asistente",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgSeleccionMCP",
+      "tweaks": {
+        "estado": "Modelo del asistente"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Modelo del asistente",
+      "texto": "Confirmá el asistente, modelo, destino y tope. Probá con datos ficticios antes de guardar.",
+      "resultado": "Confirmá el asistente, modelo, destino y tope. Probá con datos ficticios antes de guardar.",
+      "avanzar": "Siguiente · Un solo asistente",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgConversarMCP",
+      "tweaks": {
+        "estado": "Un solo asistente"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Un solo asistente",
+      "texto": "Compará tareas internas, consultas externas y aclaración de origen. El catálogo cambia sin cambiar el asistente.",
+      "resultado": "Compará tareas internas, consultas externas y aclaración de origen. El catálogo cambia sin cambiar el asistente.",
+      "avanzar": "Siguiente · Cómo se respondió",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgDetalleUsoMCP",
+      "tweaks": {
+        "estado": "Cómo se respondió"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Cómo se respondió",
+      "texto": "Revisá canal, cuenta, herramienta y origen. Las acciones internas conservan la confirmación de la persona.",
+      "resultado": "Revisá canal, cuenta, herramienta y origen. Las acciones internas conservan la confirmación de la persona.",
+      "avanzar": "A continuación, casos independientes.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgClienteMCP",
+      "tweaks": {
+        "estado": "Claude"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Conectar un cliente · Claude",
+      "texto": "Caso independiente · Claude. Elegí Codex, Claude u otro cliente compatible. Revisá la URL del sistema y su autorización.",
+      "resultado": "Claude",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgClienteMCP",
+      "tweaks": {
+        "estado": "Sin acceso externo"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Conectar un cliente · Sin acceso externo",
+      "texto": "Caso independiente · Sin acceso externo. Elegí Codex, Claude u otro cliente compatible. Revisá la URL del sistema y su autorización.",
+      "resultado": "Sin acceso externo",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgViaMCP",
+      "tweaks": {
+        "estado": "MCP local"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Origen de la conexión · MCP local",
+      "texto": "Caso independiente · MCP local. Compará el servidor remoto por HTTPS con el conector local instalado en un equipo autorizado.",
+      "resultado": "MCP local",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgPuenteMCP",
+      "tweaks": {
+        "estado": "Equipo desconectado"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Conector local · Equipo desconectado",
+      "texto": "Caso independiente · Equipo desconectado. Verificá el equipo y la huella del conector. El programa se ejecuta en el equipo autorizado.",
+      "resultado": "Equipo desconectado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgPuenteMCP",
+      "tweaks": {
+        "estado": "Huella distinta"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Conector local · Huella distinta",
+      "texto": "Caso independiente · Huella distinta. Verificá el equipo y la huella del conector. El programa se ejecuta en el equipo autorizado.",
+      "resultado": "Huella distinta",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgPuenteMCP",
+      "tweaks": {
+        "estado": "Sin conector"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Conector local · Sin conector",
+      "texto": "Caso independiente · Sin conector. Verificá el equipo y la huella del conector. El programa se ejecuta en el equipo autorizado.",
+      "resultado": "Sin conector",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgInferenciaMCP",
+      "tweaks": {
+        "estado": "Clave inválida"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "OpenRouter · Clave inválida",
+      "texto": "Caso independiente · Clave inválida. Revisá el titular, probá una clave ficticia de inferencia y comprobá qué ocurre al revocarla.",
+      "resultado": "Clave inválida",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgInferenciaMCP",
+      "tweaks": {
+        "estado": "Clave revocada"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "OpenRouter · Clave revocada",
+      "texto": "Caso independiente · Clave revocada. Revisá el titular, probá una clave ficticia de inferencia y comprobá qué ocurre al revocarla.",
+      "resultado": "Clave revocada",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgInferenciaMCP",
+      "tweaks": {
+        "estado": "Solo consumo"
+      },
+      "actor": "Clara Molina · Solo consumo",
+      "titulo": "OpenRouter · Solo consumo",
+      "texto": "Caso independiente · Solo consumo. Revisá el titular, probá una clave ficticia de inferencia y comprobá qué ocurre al revocarla.",
+      "resultado": "Solo consumo",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgInferenciaMCP",
+      "tweaks": {
+        "estado": "Prepago de Plataforma"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "OpenRouter · Prepago de Plataforma",
+      "texto": "Caso independiente · Prepago de Plataforma. Revisá el titular, probá una clave ficticia de inferencia y comprobá qué ocurre al revocarla.",
+      "resultado": "Prepago de Plataforma",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgSeleccionMCP",
+      "tweaks": {
+        "estado": "Tope alcanzado"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Modelo del asistente · Tope alcanzado",
+      "texto": "Caso independiente · Tope alcanzado. Confirmá el asistente, modelo, destino y tope. Probá con datos ficticios antes de guardar.",
+      "resultado": "Tope alcanzado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgSeleccionMCP",
+      "tweaks": {
+        "estado": "Modelo incompatible"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Modelo del asistente · Modelo incompatible",
+      "texto": "Caso independiente · Modelo incompatible. Confirmá el asistente, modelo, destino y tope. Probá con datos ficticios antes de guardar.",
+      "resultado": "Modelo incompatible",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgConversarMCP",
+      "tweaks": {
+        "estado": "WhatsApp interno"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Un solo asistente · WhatsApp interno",
+      "texto": "Caso independiente · WhatsApp interno. Compará tareas internas, consultas externas y aclaración de origen. El catálogo cambia sin cambiar el asistente.",
+      "resultado": "WhatsApp interno",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgConversarMCP",
+      "tweaks": {
+        "estado": "Origen ambiguo"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Un solo asistente · Origen ambiguo",
+      "texto": "Caso independiente · Origen ambiguo. Compará tareas internas, consultas externas y aclaración de origen. El catálogo cambia sin cambiar el asistente.",
+      "resultado": "Origen ambiguo",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgConversarMCP",
+      "tweaks": {
+        "estado": "Permiso revocado"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Un solo asistente · Permiso revocado",
+      "texto": "Caso independiente · Permiso revocado. Compará tareas internas, consultas externas y aclaración de origen. El catálogo cambia sin cambiar el asistente.",
+      "resultado": "Permiso revocado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgConversarMCP",
+      "tweaks": {
+        "estado": "Sin herramientas"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Un solo asistente · Sin herramientas",
+      "texto": "Caso independiente · Sin herramientas. Compará tareas internas, consultas externas y aclaración de origen. El catálogo cambia sin cambiar el asistente.",
+      "resultado": "Sin herramientas",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgConversarMCP",
+      "tweaks": {
+        "estado": "WhatsApp sin vincular"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Un solo asistente · WhatsApp sin vincular",
+      "texto": "Caso independiente · WhatsApp sin vincular. Compará tareas internas, consultas externas y aclaración de origen. El catálogo cambia sin cambiar el asistente.",
+      "resultado": "WhatsApp sin vincular",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgDetalleUsoMCP",
+      "tweaks": {
+        "estado": "Sin acceso"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Cómo se respondió · Sin acceso",
+      "texto": "Caso independiente · Sin acceso. Revisá canal, cuenta, herramienta y origen. Las acciones internas conservan la confirmación de la persona.",
+      "resultado": "Sin acceso",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    },
+    {
+      "tablero": "M-IA-OrgDetalleUsoMCP",
+      "tweaks": {
+        "estado": "Conector sin conexión"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Cómo se respondió · Conector sin conexión",
+      "texto": "Caso independiente · Conector sin conexión. Revisá canal, cuenta, herramienta y origen. Las acciones internas conservan la confirmación de la persona.",
+      "resultado": "Conector sin conexión",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Organización / MCP e integraciones"
+    }
+  ]
+}

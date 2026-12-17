@@ -847,8 +847,12 @@ function muestraMCP(inicio, caso, ui) {
 // Propuesta de navegación. Todos los datos y efectos son de muestra, sin red ni credenciales.
 function centroIntegraciones(inicio, caso, ui) {
   const {root,btn,main,link,pill,box,note,pad,grid,pick,input,select,step,esc,render,plataforma}=ui;
-  const secciones={"Centro":"MCP e integraciones","Sistema":"MCP del sistema","Autorizar":"Autorizar cliente","Externos":"Conexiones externas","Destino":"Agregar conexión","Metodo":"Autenticación","Identidad":"Vincular acceso","Catalogo":"Aprobar herramientas","Asistentes":"Asignar asistentes","Simular":"Probar y habilitar","Estado":"Administrar conexión"};
+  const secciones={"Centro":"MCP e integraciones","Sistema":"MCP del sistema","Autorizar":"Autorizar cliente","Externos":"Conexiones externas","Destino":"Agregar conexión","Metodo":"Autenticación","Identidad":"Vincular acceso","Catalogo":"Aprobar herramientas","Asistentes":"Asignar asistentes","Simular":"Probar y habilitar","Estado":"Administrar conexión","Cliente":"Conectar un cliente","Via":"Origen de la conexión","Puente":"Conector local","Inferencia":"OpenRouter","Seleccion":"Modelo del asistente","Conversar":"Un solo asistente","DetalleUso":"Cómo se respondió"};
   const paginas=Object.keys(secciones);
+  const clientes=['Codex','Claude','Otro cliente'],sistemas=['Servicio remoto','Registros locales'];
+  let cliente=caso==='Claude'?1:0,local=caso==='MCP local'||inicio.endsWith('PuenteMCP'),confio=false;
+  let prepago=!plataforma&&caso==='Prepago de Plataforma',vinculada=false,modeloIA=0,asistenteIA=0,ensayo=false,guardado=false;
+  let porWhatsApp=caso.startsWith('WhatsApp'),fuente=caso==='Origen ambiguo'?-1:0,interna=false;
   const origen=inicio.replace(/^(Org|Plat)/,'').replace(/MCP$/,'');
   const ambito=plataforma?'Plataforma':'Grupo Delta';
   const titular=plataforma?'Martín Sosa':'Lucía Fernández';
@@ -860,7 +864,7 @@ function centroIntegraciones(inicio, caso, ui) {
   const herramientas=['Buscar registros','Ver detalle'];
   const urlSistema=plataforma?'https://portal.example.org/platform/mcp':'https://portal.example.org/mcp';
   let seccion=paginas.includes(origen)?origen:'Centro', estado=caso, aviso='', constructor=null;
-  let nivel=0, nombre='Servicio de consulta', url='https://servicio.example.org/mcp';
+  let nivel=0, nombre=local?'Registros locales':'Servicio de consulta', url='https://servicio.example.org/mcp';
   let metodo=Math.max(0,metodos.indexOf(caso)),registro=0,cabecera=0,propietario=0,credencial=false,cuenta=false;
   let elegidas=paginas.indexOf(seccion)>=8?[0]:[],destinos=caso==='Sin asignación'?[]:[0];
   let externo=caso==='Conexión pausada'||caso==='En pausa'?'En pausa':'Activa';
@@ -874,9 +878,9 @@ function centroIntegraciones(inicio, caso, ui) {
   const agente=()=>destinos.map(i=>asistentes[i]).join(' · ');
   const lista=()=>elegidas.map(i=>herramientas[i]).join(' · ');
   const individual=()=>metodo===0||([2,3].includes(metodo)&&propietario===0);
-  const quien=()=>individual()?'Cada persona':metodo===5?'Sin credencial remota':'Identidad técnica';
+  const quien=()=>local?'Técnica local':individual()?'Cada persona':metodo===5?'Sin credencial remota':'Identidad técnica';
   const botones=(items,seleccion,accion)=>'<div class="ia-row">'+items.map((s,i)=>btn(accion+i,s,i===seleccion?'btn primary':'btn','aria-pressed="'+(seleccion===i)+'"')).join('')+'</div>';
-  const acceso=()=>grid([['Responsable',ambito],['Alcance',donde()],['Identidad',quien()],['Método',metodos[metodo]]]);
+  const acceso=()=>grid([['Responsable',ambito],['Alcance',donde()],['Identidad',quien()],['Método',local?'Conector local · stdio':metodos[metodo]]]);
   const ir=(destino,s='')=>{seccion=destino;estado=s;aviso='';render('move')};
   function abrirConstructor(pantalla,estado){
     constructor=muestraMCP(pantalla,estado,ui);
@@ -886,11 +890,82 @@ function centroIntegraciones(inicio, caso, ui) {
     if(constructor)return constructor.pantalla();
     let contenido='',acciones='',sub=ambito+(plataforma?' · Acceso propio':' · Organización');
     if(indice()>=5)sub=esc(nombre)+' · '+donde();
-    const pasos=['Destino','Metodo','Identidad','Catalogo','Asistentes','Simular'];
-    const etiquetas=['Destino','Método','Identidad','Herramientas','Asistentes','Prueba'];
+    const pasos=local?['Puente','Catalogo','Asistentes','Simular']:['Destino','Metodo','Identidad','Catalogo','Asistentes','Simular'];
+    const etiquetas=local?['Equipo','Herramientas','Asistentes','Prueba']:['Destino','Método','Identidad','Herramientas','Asistentes','Prueba'];
     const ubicacion=pasos.indexOf(seccion);
     const banda=ubicacion<0?'':'<nav class="ia-tab" aria-label="Conectar un servidor">'+pasos.map((s,i)=>btn('cxPaso'+i,etiquetas[i],'',i===ubicacion?'aria-current="step"':i>ubicacion?'disabled':'')).join('')+'</nav>';
     switch(seccion){
+      case 'Cliente':
+        sub=ambito;
+        contenido=box('Usar el sistema desde afuera','Layers',pad(botones(clientes,cliente,'nxCliente')+
+          input('nxUrl','Dirección MCP de ejemplo',urlSistema)+btn('nxSeleccionar','Seleccionar dirección')+
+          note('En '+clientes[cliente]+', agregá un servidor MCP remoto, pegá esta dirección y autorizá el acceso con tu cuenta.')))+
+          box('Lo que vas a autorizar','ShieldCheck',grid([['Cuenta',titular],['Ámbito',ambito],['Cliente',clientes[cliente]],['Acceso','Solo tus permisos vigentes']]))+
+          (es('Sin acceso externo')?note('Este cliente no está habilitado para tu cuenta.','alert'):note('La URL sola no da acceso. El cliente usa su propio modelo. Nunca recibe tu clave de OpenRouter.'));
+        acciones=es('Sin acceso externo')?btn('cxSistema','Volver al sistema'):main('nxConsentir','Revisar autorización');break;
+      case 'Via':
+        sub=ambito;
+        contenido=box('¿Dónde funciona el servidor?','Layers',pad(
+          pick('nxRemoto','ArrowRight','MCP remoto','El proveedor te dio una URL HTTPS.',!local)+
+          pick('nxLocal','Boxes','MCP local','Se ejecuta en un equipo autorizado de tu red.',local)))+
+          box(local?'Equipo de confianza':'Servicio remoto',local?'Fingerprint':'ShieldCheck',pad(
+          local?'El conector instalado en el equipo se comunica con el programa local. Los comandos y las claves quedan en ese equipo.':'Verificá la dirección y el método que anuncia el proveedor. Después elegí las herramientas disponibles.'))+
+          note('En ambos casos podés limitar el uso a determinados asistentes y canales.');
+        acciones=main('nxSeguir',local?'Elegir conector':'Configurar dirección');break;
+      case 'Puente':{
+        const error=['Equipo desconectado','Huella distinta','Sin conector'].includes(estado);
+        sub=ambito;
+        contenido=box('Conexión en tu red','Boxes',pad(input('cxNombre','Nombre de la conexión',nombre,'maxlength="75"')+
+          (plataforma?grid([['Alcance',ambito]]):select('cxAmbito','Para quién',alcance,nivel))+
+          (es('Sin conector')?note('Instalá el conector autorizado en el equipo que ejecuta el MCP. No pegues comandos en el portal.','alert'):
+          grid([['Equipo',plataforma?'Operaciones · 02':'Equipo interno · 01'],['Servicio','Registros · stdio'],['Huella',es('Huella distinta')?'Cambió · revisar':'A3 · 42 · E8 · 71'],['Cuenta','Técnica local']]))))+
+          (error?note(es('Huella distinta')?'El equipo no coincide con el aprobado. Verificá su identidad antes de vincularlo otra vez.':es('Equipo desconectado')?'El conector está sin conexión. No se usará otro equipo.':'Vinculá el equipo desde la instalación guiada.','alert'):
+          pick('nxConfio','Fingerprint','Verifiqué el equipo y el servicio','El conector solo ofrece las lecturas que apruebes en el próximo paso.',confio))+
+          note('El vínculo se inicia desde el equipo hacia el servicio seguro. No se abre un puerto de tu red.');
+        acciones=error?btn('nxRestablecer','Simular vínculo verificado'):main('nxProbar','Probar conector');break;}
+      case 'Inferencia':{
+        sub=ambito+' · Configuración de IA';
+        const lectura=es('Solo consumo'),error=es('Clave inválida')||es('Clave revocada');
+        contenido=box('Cómo se paga el modelo','Coins',pad((plataforma?note('Clave propia de Plataforma para sus asistentes. La gestión del prepago de clientes queda separada.'):lectura?'':botones(['Clave propia','Prepago de Plataforma'],+prepago,'nxPago'))+
+          grid([['Titular',prepago?'Plataforma':ambito],['Uso',ambito],['Proveedor','OpenRouter'],['Estado',error?estado:lectura?'Solo consulta':prepago?'Sin recarga automática':vinculada?'Clave de prueba lista':'Falta vincular']])) )+
+          (lectura?note('Tu permiso te permite consultar el gasto sin administrar modelos ni claves.'):
+          prepago?note('Se usa una clave exclusiva de esta organización. La consulta se detiene si falta saldo.'):
+          box('Clave de API','KeyRound',pad(input('nxSecreto','Clave de inferencia · Solo ejemplo',vinculada?'•••• •••• · 72':'Sin clave')+
+          btn('nxClave',vinculada?'Simular rotación':'Usar clave de prueba')+(vinculada?link('nxRevocar','Simular revocación'):'')+
+          note('No ingreses una clave real. La clave de inferencia se usa para el modelo y nunca se entrega al MCP.'))))+
+          (error?note('No se puede usar esta clave. Reemplazala para continuar. Se mantiene el titular elegido.','alert'):'');
+        acciones=lectura?btn('cxCentro','Volver'):main('nxVerificar','Verificar y elegir modelo');break;}
+      case 'Seleccion':{
+        sub=ambito+' · OpenRouter';
+        const error=es('Modelo incompatible')||es('Tope alcanzado');
+        contenido=box('Modelo para este asistente','Bot',pad(select('nxAsistente','Asistente',asistentes,asistenteIA)+
+          select('nxModelo','Modelo habilitado',['Claude · Anthropic','GPT · OpenAI'],modeloIA)+
+          grid([['Procesamiento',modeloIA?'OpenAI vía OpenRouter':'Anthropic vía OpenRouter'],['Paga',prepago?'Plataforma':ambito],['Tope de ejemplo','USD 30 por mes'],['Herramientas',es('Modelo incompatible')?'No admitidas':'Admitidas']])) )+
+          (error?note(es('Tope alcanzado')?'Se alcanzó el tope. La prueba no se envió.':'El modelo no admite herramientas. Elegí un modelo compatible.','alert'):
+          guardado?note('Configuración de ejemplo guardada. Se aplicaría a los próximos turnos.'):ensayo?note('Prueba ficticia correcta. Se conserva el destino elegido.'):note('Probá con datos ficticios. Si falla, no se cambia de proveedor ni de cuenta.'))+
+          note('Cambiar el modelo no modifica los permisos ni las conexiones MCP.');
+        acciones=guardado?main('nxChat','Ver conversación'):error?btn('nxIA','Revisar configuración'):ensayo?main('nxGuardar','Guardar cambios'):main('nxEnsayo','Probar modelo');break;}
+      case 'Conversar':{
+        sub=donde()+' · '+asistentes[asistenteIA];
+        const bloqueado=['Permiso revocado','Sin herramientas','WhatsApp sin vincular'].includes(estado);
+        const interno=plataforma?'¿Cuánto consumimos este mes?':'Invitá a Sol al equipo.';
+        const respuesta=plataforma?'El gasto estimado es de USD 12 este mes.':'Preparé la invitación. Revisá los datos y confirmala en el portal.';
+        const burbuja=s=>'<div class="ia-bubble">'+s+'</div>';
+        contenido=box('Asistente','Sparkles',pad(botones(['Inicio','WhatsApp interno'],+porWhatsApp,'nxChatCanal')+
+          (bloqueado?note(es('WhatsApp sin vincular')?'Vinculá tu cuenta desde el portal para continuar.':es('Sin herramientas')?'No tengo una herramienta habilitada para ese pedido.':'Se retiró el permiso. No se entregaron resultados.','alert'):
+          burbuja(interno)+respuesta+link('nxInterna',plataforma?'Ver origen interno':'Revisar invitación')+
+          burbuja('¿Y qué registros cambiaron ayer?')+
+          (fuente<0?'Puedo consultarlo en dos sistemas. ¿Cuál querés usar?':es('Sin coincidencias')?'No encontré registros.':'Encontré '+(fuente?'dos':'tres')+' registros modificados ayer en '+sistemas[fuente]+'.')+
+          botones(sistemas,fuente,'nxFuente')+(fuente<0?'':link('nxDetalle','Ver origen y permisos')))))+
+          note('Conversación ficticia. Cada pregunta se autoriza por separado.');
+        acciones=btn('cxCentro','Volver al centro');break;}
+      case 'DetalleUso':
+        sub=donde()+' · '+(porWhatsApp?'WhatsApp interno':'Inicio');
+        contenido=es('Sin acceso')||es('Conector sin conexión')?note(es('Sin acceso')?'Ya no tenés permiso para ver el detalle.':'El equipo quedó sin conexión. No se intentó otra fuente.','alert'):
+          box(interna?'Sistema propio':sistemas[fuente],'ShieldCheck',grid([['Origen',interna?'Servicios del sistema':fuente?'Conector local':'MCP remoto'],['Acceso',donde()],['Canal',porWhatsApp?'WhatsApp interno':'Inicio'],['Cuenta',interna||!fuente?titular:'Técnica local'],['Operación',interna?permisos[plataforma?0:1]:'Buscar registros'],['Alcance',interna&&!plataforma?'Borrador sin enviar':'Solo lectura']]))+
+          (interna&&!plataforma?note('Sol · Invitación pendiente. Confirmala con tus permisos desde la pantalla de usuarios.'):note('Se comprobó el permiso al consultar y al entregar la respuesta.'));
+        acciones=btn('nxChat','Volver al chat');break;
+
       case 'Centro':
         if(es('Sin permiso'))return [note('Tu cuenta no tiene permiso para administrar integraciones.','alert'),'',sub];
         contenido=box('MCP e integraciones','Layers',pad(
@@ -898,6 +973,7 @@ function centroIntegraciones(inicio, caso, ui) {
           pick('cxExternos','ArrowRight','Conexiones externas','Traé herramientas de otros servicios a tus asistentes.')+
           pick('cxConstructor','Boxes','Mis servidores MCP','Creá y publicá herramientas desde una base de datos.')))+
           note(plataforma?'Estás configurando las herramientas del equipo de Plataforma. La asistencia a una organización se realiza desde su ficha.':'Administrás los accesos de Grupo Delta. Podés limitar una conexión a una empresa.');
+        contenido+=box('Asistente e IA','Bot',pad(link('nxIA','Configurar OpenRouter')+link('nxChat','Probar una conversación')));
         acciones=main('cxNuevo','Conectar otro MCP');break;
       case 'Sistema':
         contenido=box('Acceso desde otros clientes','Layers',pad(input('cxDireccion','Dirección de ejemplo',urlSistema)+
@@ -906,9 +982,9 @@ function centroIntegraciones(inicio, caso, ui) {
           box('Herramientas disponibles','ShieldCheck',step('Search',permisos[0],'Permiso vigente','Lectura','')+
           (soloLectura||tecnica?'':step(plataforma?'Settings2':'Users',permisos[1],plataforma?'Sin datos de organizaciones':'Requiere confirmación',plataforma?'Lectura':'Acción','')))+
           note('La URL identifica el servicio. Cada cliente necesita su propia autorización.');
-        acciones=main('cxAutorizar',tecnica?'Revisar credencial':'Revisar autorización');break;
+        acciones=tecnica?main('cxAutorizar','Revisar credencial'):main('nxClienteAbrir','Conectar cliente');break;
       case 'Autorizar':
-        contenido=box(tecnica?'Integración de ejemplo':'Permisos solicitados','KeyRound',grid([['Cliente',tecnica?'Proceso interno':'Cliente de escritorio'],['Identidad',tecnica?'Credencial de integración':titular],['Acceso',ambito],['Estado',es('Cliente revocado')?'Revocado':autorizado?'Autorizado':'Por confirmar']]))+
+        contenido=box(tecnica?'Integración de ejemplo':'Permisos solicitados','KeyRound',grid([['Cliente',tecnica?'Proceso interno':clientes[cliente]],['Identidad',tecnica?'Credencial de integración':titular],['Acceso',ambito],['Estado',es('Cliente revocado')?'Revocado':autorizado?'Autorizado':'Por confirmar']]))+
           (autorizado||es('Cliente revocado')?note(es('Cliente revocado')?'Se retiró el acceso de este cliente. Los demás conservan sus permisos.':'El cliente tiene acceso solo a las herramientas confirmadas.'):pad(
           step('ShieldCheck',permisos[0],'Lectura solicitada','Incluida','')+
           (soloLectura||tecnica?'':pick('cxExtra','Plus',permisos[1],plataforma?'Solo consulta':'Confirmar antes de enviar cada invitación',adicional))+
@@ -916,7 +992,7 @@ function centroIntegraciones(inicio, caso, ui) {
         acciones=es('Cliente revocado')?btn('cxCentro','Volver al inicio'):autorizado?btn('cxRetirar','Revocar acceso'):btn('cxSistema','Cancelar')+main('cxPermitir','Autorizar ejemplo');break;
       case 'Externos':
         contenido=box('Servidores conectados','Layers',pad(es('Sin conexiones')||externo==='Eliminada'?note('Agregá una conexión para ofrecer herramientas a un asistente.'):
-          pick('cxEstado','Bot',esc(nombre),externo+' · '+donde()+' · '+metodos[metodo])))+
+          pick('cxEstado','Bot',esc(nombre),externo+' · '+donde()+' · '+(local?'Conector local':metodos[metodo]))))+
           note('Agregar un servidor no habilita sus herramientas. Primero verificá la identidad, elegí las lecturas y asigná los asistentes.');
         acciones=main('cxNuevo','Agregar conexión');break;
       case 'Destino':
@@ -984,18 +1060,54 @@ function centroIntegraciones(inicio, caso, ui) {
     if(constructor)return constructor.accion(k);
     aviso='';
     const i=Number(k.slice(-1));
+    if(k==='nxClienteAbrir')return ir('Cliente');
+    if(/^nxCliente\d$/.test(k)){cliente=i;autorizado=adicional=false}
+    if(k==='nxSeleccionar'){root.querySelector('[data-name=nxUrl]').select();return}
+    if(k==='nxConsentir')return ir('Autorizar');
+    if(k==='nxLocal'||k==='nxRemoto'){local=k==='nxLocal';confio=false;limpiar()}
+    if(k==='nxSeguir'){nombre=local?'Registros locales':'Servicio de consulta';return ir(local?'Puente':'Destino')}
+    if(k==='nxRestablecer'){confio=false;return ir('Puente')}
+    if(k==='nxConfio')confio=!confio;
+    if(k==='nxProbar'){
+      if(!nombre.trim())aviso='Ingresá un nombre para la conexión.';
+      else if(!confio)aviso='Verificá la identidad del equipo antes de continuar.';
+      else{limpiar();cuenta=true;return ir('Catalogo')}
+    }
+    if(k==='nxIA'){ensayo=guardado=false;return ir('Inferencia')}
+    if(k.startsWith('nxPago')){prepago=!!i;vinculada=ensayo=guardado=false;estado=''}
+    if(k==='nxClave'){vinculada=true;estado='';ensayo=guardado=false}
+    if(k==='nxRevocar'){vinculada=false;return ir('Inferencia','Clave revocada')}
+    if(k==='nxVerificar'){
+      if(!vinculada&&!prepago)aviso='Vinculá una clave de prueba para seguir.';
+      else{ensayo=guardado=false;return ir('Seleccion')}
+    }
+    if(k==='nxEnsayo')ensayo=true;
+    if(k==='nxGuardar'&&ensayo)guardado=true;
+    if(k==='nxChat')return ir('Conversar');
+    if(k.startsWith('nxChatCanal')){porWhatsApp=!!i;fuente=-1;estado=''}
+    if(k.startsWith('nxFuente'))fuente=i;
+    if(k==='nxDetalle'||k==='nxInterna'){interna=k==='nxInterna';return ir('DetalleUso')}
     if(k==='cxVolver'){
+      if(seccion==='Catalogo'&&local){confio=false;return ir('Puente')}
+      if(seccion==='Autorizar'&&!tecnica)return ir('Cliente');
+      if(['Cliente','Via','Puente','Inferencia','Seleccion','Conversar','DetalleUso','Destino'].includes(seccion))
+        return ir(({Cliente:'Sistema',Via:'Externos',Puente:'Via',Destino:'Via',Inferencia:'Centro',Seleccion:'Inferencia',Conversar:'Centro',DetalleUso:'Conversar'})[seccion]);
       if(es('Quitar'))return ir('Estado');
       return ir(({Sistema:'Centro',Autorizar:'Sistema',Externos:'Centro',Destino:'Externos',Estado:'Externos'})[seccion]||paginas[indice()-1]);
     }
-    if(k.startsWith('cxPaso')){if(i<indice()-4)return ir(paginas[i+4]);return}
+    if(k.startsWith('cxPaso')){
+      const paso=local?['Puente','Catalogo','Asistentes','Simular'][i]:paginas[i+4];
+      if(paso==='Puente')confio=false;
+      if(paginas.indexOf(paso)<indice())return ir(paso);
+      return
+    }
     if(k==='cxConstructor'){abrirConstructor('ServidoresMCP','');return render('move')}
     if(k==='cxSistema'||k==='cxExternos'||k==='cxEstado'||k==='cxAutorizar')return ir(k.slice(2));
     if(k.startsWith('cxTipo')){tecnica=!!i;autorizado=adicional=false}
     if(k==='cxExtra')adicional=!adicional;
     if(k==='cxPermitir'){autorizado=true;estado=''}
     if(k==='cxRetirar'){autorizado=adicional=false;return ir('Autorizar','Cliente revocado')}
-    if(k==='cxNuevo'){limpiar();nivel=metodo=registro=cabecera=propietario=0;nombre='Servicio de consulta';url='https://servicio.example.org/mcp';return ir('Destino')}
+    if(k==='cxNuevo'){limpiar();local=confio=false;nivel=metodo=registro=cabecera=propietario=0;nombre='Servicio de consulta';url='https://servicio.example.org/mcp';return ir('Via')}
     if(k==='cxReintentar')return ir('Destino');
     if(k==='cxDetectar'){
       if(!nombre.trim())aviso='Ingresá un nombre.';
@@ -1003,7 +1115,7 @@ function centroIntegraciones(inicio, caso, ui) {
       else{limpiar();return ir('Metodo')}
     }
     if(k.startsWith('cxMetodo')){metodo=i;propietario=0;limpiar()}
-    if(k==='cxIdentidad'||k==='cxRenovar'){limpiar();return ir('Identidad')}
+    if(k==='cxIdentidad'||k==='cxRenovar'){limpiar();confio=false;return ir(local?'Puente':'Identidad')}
     if(k==='cxCredencial')credencial=!credencial;
     if(k==='cxProbar'){
       if(metodo>0&&metodo<5&&!credencial)aviso='Vinculá primero la credencial de prueba.';
@@ -1040,7 +1152,8 @@ function centroIntegraciones(inicio, caso, ui) {
     if(k==='cxRegistro')registro=+v;
     if(k==='cxHeader')cabecera=+v;
     if(k==='cxPropietario')propietario=+v;
-    if(k==='cxAmbito')nivel=+v;
+    if(k==='cxAmbito'){nivel=+v;confio=false}
+    if(k==='nxAsistente'||k==='nxModelo'){if(k==='nxModelo')modeloIA=+v;else asistenteIA=+v;ensayo=guardado=false;render()}
     if(['cxRegistro','cxHeader','cxAmbito','cxPropietario'].includes(k)){limpiar();render()}
   }
   return {pantalla,accion,editar,filtrar(){constructor?.filtrar()},get aviso(){return constructor?constructor.aviso:aviso},

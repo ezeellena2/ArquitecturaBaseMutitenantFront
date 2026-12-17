@@ -33,6 +33,14 @@
     {
       "id": "admin",
       "name": "Administrar IA y gasto"
+    },
+    {
+      "id": "flujoorg",
+      "name": "Conectar y conversar · Organización"
+    },
+    {
+      "id": "flujoplat",
+      "name": "Conectar y conversar · Plataforma"
     }
   ],
   "boards": {
@@ -1439,6 +1447,258 @@
       "is_interactive": true,
       "x": 1500,
       "y": 9720
+    },
+    "IA-OrgClienteMCP.dc.html": {
+      "page": "flujoorg",
+      "w": 1440,
+      "h": 900,
+      "title": "01 · Conectar un cliente · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "M-IA-OrgClienteMCP.dc.html": {
+      "page": "flujoorg",
+      "w": 390,
+      "h": 844,
+      "title": "01 · Conectar un cliente · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 0
+    },
+    "IA-OrgViaMCP.dc.html": {
+      "page": "flujoorg",
+      "w": 1440,
+      "h": 900,
+      "title": "02 · Origen de la conexión · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 1080
+    },
+    "M-IA-OrgViaMCP.dc.html": {
+      "page": "flujoorg",
+      "w": 390,
+      "h": 844,
+      "title": "02 · Origen de la conexión · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 1080
+    },
+    "IA-OrgPuenteMCP.dc.html": {
+      "page": "flujoorg",
+      "w": 1440,
+      "h": 900,
+      "title": "03 · Conector local · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 2160
+    },
+    "M-IA-OrgPuenteMCP.dc.html": {
+      "page": "flujoorg",
+      "w": 390,
+      "h": 844,
+      "title": "03 · Conector local · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 2160
+    },
+    "IA-OrgInferenciaMCP.dc.html": {
+      "page": "flujoorg",
+      "w": 1440,
+      "h": 900,
+      "title": "04 · OpenRouter · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 3240
+    },
+    "M-IA-OrgInferenciaMCP.dc.html": {
+      "page": "flujoorg",
+      "w": 390,
+      "h": 844,
+      "title": "04 · OpenRouter · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 3240
+    },
+    "IA-OrgSeleccionMCP.dc.html": {
+      "page": "flujoorg",
+      "w": 1440,
+      "h": 900,
+      "title": "05 · Modelo del asistente · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 4320
+    },
+    "M-IA-OrgSeleccionMCP.dc.html": {
+      "page": "flujoorg",
+      "w": 390,
+      "h": 844,
+      "title": "05 · Modelo del asistente · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 4320
+    },
+    "IA-OrgConversarMCP.dc.html": {
+      "page": "flujoorg",
+      "w": 1440,
+      "h": 900,
+      "title": "06 · Un solo asistente · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 5400
+    },
+    "M-IA-OrgConversarMCP.dc.html": {
+      "page": "flujoorg",
+      "w": 390,
+      "h": 844,
+      "title": "06 · Un solo asistente · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 5400
+    },
+    "IA-OrgDetalleUsoMCP.dc.html": {
+      "page": "flujoorg",
+      "w": 1440,
+      "h": 900,
+      "title": "07 · Cómo se respondió · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 6480
+    },
+    "M-IA-OrgDetalleUsoMCP.dc.html": {
+      "page": "flujoorg",
+      "w": 390,
+      "h": 844,
+      "title": "07 · Cómo se respondió · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 6480
+    },
+    "IA-PlatClienteMCP.dc.html": {
+      "page": "flujoplat",
+      "w": 1440,
+      "h": 900,
+      "title": "01 · Conectar un cliente · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 0
+    },
+    "M-IA-PlatClienteMCP.dc.html": {
+      "page": "flujoplat",
+      "w": 390,
+      "h": 844,
+      "title": "01 · Conectar un cliente · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 0
+    },
+    "IA-PlatViaMCP.dc.html": {
+      "page": "flujoplat",
+      "w": 1440,
+      "h": 900,
+      "title": "02 · Origen de la conexión · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 1080
+    },
+    "M-IA-PlatViaMCP.dc.html": {
+      "page": "flujoplat",
+      "w": 390,
+      "h": 844,
+      "title": "02 · Origen de la conexión · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 1080
+    },
+    "IA-PlatPuenteMCP.dc.html": {
+      "page": "flujoplat",
+      "w": 1440,
+      "h": 900,
+      "title": "03 · Conector local · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 2160
+    },
+    "M-IA-PlatPuenteMCP.dc.html": {
+      "page": "flujoplat",
+      "w": 390,
+      "h": 844,
+      "title": "03 · Conector local · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 2160
+    },
+    "IA-PlatInferenciaMCP.dc.html": {
+      "page": "flujoplat",
+      "w": 1440,
+      "h": 900,
+      "title": "04 · OpenRouter · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 3240
+    },
+    "M-IA-PlatInferenciaMCP.dc.html": {
+      "page": "flujoplat",
+      "w": 390,
+      "h": 844,
+      "title": "04 · OpenRouter · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 3240
+    },
+    "IA-PlatSeleccionMCP.dc.html": {
+      "page": "flujoplat",
+      "w": 1440,
+      "h": 900,
+      "title": "05 · Modelo del asistente · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 4320
+    },
+    "M-IA-PlatSeleccionMCP.dc.html": {
+      "page": "flujoplat",
+      "w": 390,
+      "h": 844,
+      "title": "05 · Modelo del asistente · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 4320
+    },
+    "IA-PlatConversarMCP.dc.html": {
+      "page": "flujoplat",
+      "w": 1440,
+      "h": 900,
+      "title": "06 · Un solo asistente · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 5400
+    },
+    "M-IA-PlatConversarMCP.dc.html": {
+      "page": "flujoplat",
+      "w": 390,
+      "h": 844,
+      "title": "06 · Un solo asistente · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 5400
+    },
+    "IA-PlatDetalleUsoMCP.dc.html": {
+      "page": "flujoplat",
+      "w": 1440,
+      "h": 900,
+      "title": "07 · Cómo se respondió · Escritorio",
+      "is_interactive": true,
+      "x": 0,
+      "y": 6480
+    },
+    "M-IA-PlatDetalleUsoMCP.dc.html": {
+      "page": "flujoplat",
+      "w": 390,
+      "h": 844,
+      "title": "07 · Cómo se respondió · Celular",
+      "is_interactive": true,
+      "x": 1500,
+      "y": 6480
     }
   },
   "order": [
@@ -1597,7 +1857,35 @@
     "IA-Costos.dc.html",
     "M-IA-Costos.dc.html",
     "IA-Plataforma.dc.html",
-    "M-IA-Plataforma.dc.html"
+    "M-IA-Plataforma.dc.html",
+    "IA-OrgClienteMCP.dc.html",
+    "M-IA-OrgClienteMCP.dc.html",
+    "IA-OrgViaMCP.dc.html",
+    "M-IA-OrgViaMCP.dc.html",
+    "IA-OrgPuenteMCP.dc.html",
+    "M-IA-OrgPuenteMCP.dc.html",
+    "IA-OrgInferenciaMCP.dc.html",
+    "M-IA-OrgInferenciaMCP.dc.html",
+    "IA-OrgSeleccionMCP.dc.html",
+    "M-IA-OrgSeleccionMCP.dc.html",
+    "IA-OrgConversarMCP.dc.html",
+    "M-IA-OrgConversarMCP.dc.html",
+    "IA-OrgDetalleUsoMCP.dc.html",
+    "M-IA-OrgDetalleUsoMCP.dc.html",
+    "IA-PlatClienteMCP.dc.html",
+    "M-IA-PlatClienteMCP.dc.html",
+    "IA-PlatViaMCP.dc.html",
+    "M-IA-PlatViaMCP.dc.html",
+    "IA-PlatPuenteMCP.dc.html",
+    "M-IA-PlatPuenteMCP.dc.html",
+    "IA-PlatInferenciaMCP.dc.html",
+    "M-IA-PlatInferenciaMCP.dc.html",
+    "IA-PlatSeleccionMCP.dc.html",
+    "M-IA-PlatSeleccionMCP.dc.html",
+    "IA-PlatConversarMCP.dc.html",
+    "M-IA-PlatConversarMCP.dc.html",
+    "IA-PlatDetalleUsoMCP.dc.html",
+    "M-IA-PlatDetalleUsoMCP.dc.html"
   ],
   "notes": {
     "IA-OrgCentroMCP": {
@@ -2223,6 +2511,118 @@
       "w": 1890,
       "h": 112,
       "text": "Propuesta · Martín Sosa · Operador de Plataforma · Saldo de Plataforma · Base V2G-Presupuesto y su par móvil. Acceso independiente de operador. Revisá saldo compartido, alertas y topes por organización sin abrir conversaciones. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-OrgClienteMCP": {
+      "page": "flujoorg",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Conectar un cliente · Base MCP-Integraciones-Org y su par móvil. Elegí Codex, Claude u otro cliente compatible. Revisá la URL del sistema y su autorización. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-OrgViaMCP": {
+      "page": "flujoorg",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Origen de la conexión · Base MCP-Cliente-Alta y su par móvil. Compará el servidor remoto por HTTPS con el conector local instalado en un equipo autorizado. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-OrgPuenteMCP": {
+      "page": "flujoorg",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Conector local · Base BX-Conexion y su par móvil. Verificá el equipo y la huella del conector. El programa se ejecuta en el equipo autorizado. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-OrgInferenciaMCP": {
+      "page": "flujoorg",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · OpenRouter · Base T22R-Proveedor y su par móvil. Revisá el titular, probá una clave ficticia de inferencia y comprobá qué ocurre al revocarla. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-OrgSeleccionMCP": {
+      "page": "flujoorg",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Modelo del asistente · Base T22R-Modelos y su par móvil. Confirmá el asistente, modelo, destino y tope. Probá con datos ficticios antes de guardar. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-OrgConversarMCP": {
+      "page": "flujoorg",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Un solo asistente · Base V2G-Respuesta y su par móvil. Compará tareas internas, consultas externas y aclaración de origen. El catálogo cambia sin cambiar el asistente. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-OrgDetalleUsoMCP": {
+      "page": "flujoorg",
+      "x": 0,
+      "y": 7400,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Lucía Fernández · Administradora · Cómo se respondió · Base V2G-Respuesta y su par móvil. Revisá canal, cuenta, herramienta y origen. Las acciones internas conservan la confirmación de la persona. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatClienteMCP": {
+      "page": "flujoplat",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Conectar un cliente · Base MCP-Integraciones-Org y su par móvil. Elegí Codex, Claude u otro cliente compatible. Revisá la URL del sistema y su autorización. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatViaMCP": {
+      "page": "flujoplat",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Origen de la conexión · Base MCP-Cliente-Alta y su par móvil. Compará el servidor remoto por HTTPS con el conector local instalado en un equipo autorizado. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatPuenteMCP": {
+      "page": "flujoplat",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Conector local · Base BX-Conexion y su par móvil. Verificá el equipo y la huella del conector. El programa se ejecuta en el equipo autorizado. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatInferenciaMCP": {
+      "page": "flujoplat",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · OpenRouter · Base T22R-Proveedor y su par móvil. Revisá el titular, probá una clave ficticia de inferencia y comprobá qué ocurre al revocarla. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatSeleccionMCP": {
+      "page": "flujoplat",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Modelo del asistente · Base T22R-Modelos y su par móvil. Confirmá el asistente, modelo, destino y tope. Probá con datos ficticios antes de guardar. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatConversarMCP": {
+      "page": "flujoplat",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Un solo asistente · Base V2G-Respuesta y su par móvil. Compará tareas internas, consultas externas y aclaración de origen. El catálogo cambia sin cambiar el asistente. V1E y marco V2G. Ver alcance en IA-Empresas."
+    },
+    "IA-PlatDetalleUsoMCP": {
+      "page": "flujoplat",
+      "x": 0,
+      "y": 7400,
+      "w": 1890,
+      "h": 112,
+      "text": "Propuesta · Martín Sosa · Operador de Plataforma · Cómo se respondió · Base V2G-Respuesta y su par móvil. Revisá canal, cuenta, herramienta y origen. Las acciones internas conservan la confirmación de la persona. V1E y marco V2G. Ver alcance en IA-Empresas."
     }
   }
 }

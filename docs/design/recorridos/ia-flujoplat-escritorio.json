@@ -1,0 +1,308 @@
+{
+  "id": "ia-flujoplat-escritorio",
+  "titulo": "IA · Conectar y conversar · Plataforma · Escritorio",
+  "orden": 818,
+  "resumen": "Propuesta · Plataforma. Sesión exclusiva de ejemplo.",
+  "pasos": [
+    {
+      "tablero": "IA-PlatClienteMCP",
+      "tweaks": {
+        "estado": "Conectar un cliente"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Conectar un cliente",
+      "texto": "Elegí Codex, Claude u otro cliente compatible. Revisá la URL del sistema y su autorización.",
+      "resultado": "Elegí Codex, Claude u otro cliente compatible. Revisá la URL del sistema y su autorización.",
+      "avanzar": "Siguiente · Origen de la conexión",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatViaMCP",
+      "tweaks": {
+        "estado": "Origen de la conexión"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Origen de la conexión",
+      "texto": "Compará el servidor remoto por HTTPS con el conector local instalado en un equipo autorizado.",
+      "resultado": "Compará el servidor remoto por HTTPS con el conector local instalado en un equipo autorizado.",
+      "avanzar": "Siguiente · Conector local",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatPuenteMCP",
+      "tweaks": {
+        "estado": "Conector local"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Conector local",
+      "texto": "Verificá el equipo y la huella del conector. El programa se ejecuta en el equipo autorizado.",
+      "resultado": "Verificá el equipo y la huella del conector. El programa se ejecuta en el equipo autorizado.",
+      "avanzar": "Siguiente · OpenRouter",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatInferenciaMCP",
+      "tweaks": {
+        "estado": "OpenRouter"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "OpenRouter",
+      "texto": "Revisá el titular, probá una clave ficticia de inferencia y comprobá qué ocurre al revocarla.",
+      "resultado": "Revisá el titular, probá una clave ficticia de inferencia y comprobá qué ocurre al revocarla.",
+      "avanzar": "Siguiente · Modelo del asistente",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatSeleccionMCP",
+      "tweaks": {
+        "estado": "Modelo del asistente"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Modelo del asistente",
+      "texto": "Confirmá el asistente, modelo, destino y tope. Probá con datos ficticios antes de guardar.",
+      "resultado": "Confirmá el asistente, modelo, destino y tope. Probá con datos ficticios antes de guardar.",
+      "avanzar": "Siguiente · Un solo asistente",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatConversarMCP",
+      "tweaks": {
+        "estado": "Un solo asistente"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Un solo asistente",
+      "texto": "Compará tareas internas, consultas externas y aclaración de origen. El catálogo cambia sin cambiar el asistente.",
+      "resultado": "Compará tareas internas, consultas externas y aclaración de origen. El catálogo cambia sin cambiar el asistente.",
+      "avanzar": "Siguiente · Cómo se respondió",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatDetalleUsoMCP",
+      "tweaks": {
+        "estado": "Cómo se respondió"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Cómo se respondió",
+      "texto": "Revisá canal, cuenta, herramienta y origen. Las acciones internas conservan la confirmación de la persona.",
+      "resultado": "Revisá canal, cuenta, herramienta y origen. Las acciones internas conservan la confirmación de la persona.",
+      "avanzar": "A continuación, casos independientes.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatClienteMCP",
+      "tweaks": {
+        "estado": "Claude"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Conectar un cliente · Claude",
+      "texto": "Caso independiente · Claude. Elegí Codex, Claude u otro cliente compatible. Revisá la URL del sistema y su autorización.",
+      "resultado": "Claude",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatClienteMCP",
+      "tweaks": {
+        "estado": "Sin acceso externo"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Conectar un cliente · Sin acceso externo",
+      "texto": "Caso independiente · Sin acceso externo. Elegí Codex, Claude u otro cliente compatible. Revisá la URL del sistema y su autorización.",
+      "resultado": "Sin acceso externo",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatViaMCP",
+      "tweaks": {
+        "estado": "MCP local"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Origen de la conexión · MCP local",
+      "texto": "Caso independiente · MCP local. Compará el servidor remoto por HTTPS con el conector local instalado en un equipo autorizado.",
+      "resultado": "MCP local",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatPuenteMCP",
+      "tweaks": {
+        "estado": "Equipo desconectado"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Conector local · Equipo desconectado",
+      "texto": "Caso independiente · Equipo desconectado. Verificá el equipo y la huella del conector. El programa se ejecuta en el equipo autorizado.",
+      "resultado": "Equipo desconectado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatPuenteMCP",
+      "tweaks": {
+        "estado": "Huella distinta"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Conector local · Huella distinta",
+      "texto": "Caso independiente · Huella distinta. Verificá el equipo y la huella del conector. El programa se ejecuta en el equipo autorizado.",
+      "resultado": "Huella distinta",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatPuenteMCP",
+      "tweaks": {
+        "estado": "Sin conector"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Conector local · Sin conector",
+      "texto": "Caso independiente · Sin conector. Verificá el equipo y la huella del conector. El programa se ejecuta en el equipo autorizado.",
+      "resultado": "Sin conector",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatInferenciaMCP",
+      "tweaks": {
+        "estado": "Clave inválida"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "OpenRouter · Clave inválida",
+      "texto": "Caso independiente · Clave inválida. Revisá el titular, probá una clave ficticia de inferencia y comprobá qué ocurre al revocarla.",
+      "resultado": "Clave inválida",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatInferenciaMCP",
+      "tweaks": {
+        "estado": "Clave revocada"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "OpenRouter · Clave revocada",
+      "texto": "Caso independiente · Clave revocada. Revisá el titular, probá una clave ficticia de inferencia y comprobá qué ocurre al revocarla.",
+      "resultado": "Clave revocada",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatInferenciaMCP",
+      "tweaks": {
+        "estado": "Solo consumo"
+      },
+      "actor": "Clara Molina · Solo consumo",
+      "titulo": "OpenRouter · Solo consumo",
+      "texto": "Caso independiente · Solo consumo. Revisá el titular, probá una clave ficticia de inferencia y comprobá qué ocurre al revocarla.",
+      "resultado": "Solo consumo",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatSeleccionMCP",
+      "tweaks": {
+        "estado": "Tope alcanzado"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Modelo del asistente · Tope alcanzado",
+      "texto": "Caso independiente · Tope alcanzado. Confirmá el asistente, modelo, destino y tope. Probá con datos ficticios antes de guardar.",
+      "resultado": "Tope alcanzado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatSeleccionMCP",
+      "tweaks": {
+        "estado": "Modelo incompatible"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Modelo del asistente · Modelo incompatible",
+      "texto": "Caso independiente · Modelo incompatible. Confirmá el asistente, modelo, destino y tope. Probá con datos ficticios antes de guardar.",
+      "resultado": "Modelo incompatible",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatConversarMCP",
+      "tweaks": {
+        "estado": "WhatsApp interno"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Un solo asistente · WhatsApp interno",
+      "texto": "Caso independiente · WhatsApp interno. Compará tareas internas, consultas externas y aclaración de origen. El catálogo cambia sin cambiar el asistente.",
+      "resultado": "WhatsApp interno",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatConversarMCP",
+      "tweaks": {
+        "estado": "Origen ambiguo"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Un solo asistente · Origen ambiguo",
+      "texto": "Caso independiente · Origen ambiguo. Compará tareas internas, consultas externas y aclaración de origen. El catálogo cambia sin cambiar el asistente.",
+      "resultado": "Origen ambiguo",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatConversarMCP",
+      "tweaks": {
+        "estado": "Permiso revocado"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Un solo asistente · Permiso revocado",
+      "texto": "Caso independiente · Permiso revocado. Compará tareas internas, consultas externas y aclaración de origen. El catálogo cambia sin cambiar el asistente.",
+      "resultado": "Permiso revocado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatConversarMCP",
+      "tweaks": {
+        "estado": "Sin herramientas"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Un solo asistente · Sin herramientas",
+      "texto": "Caso independiente · Sin herramientas. Compará tareas internas, consultas externas y aclaración de origen. El catálogo cambia sin cambiar el asistente.",
+      "resultado": "Sin herramientas",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatConversarMCP",
+      "tweaks": {
+        "estado": "WhatsApp sin vincular"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Un solo asistente · WhatsApp sin vincular",
+      "texto": "Caso independiente · WhatsApp sin vincular. Compará tareas internas, consultas externas y aclaración de origen. El catálogo cambia sin cambiar el asistente.",
+      "resultado": "WhatsApp sin vincular",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatDetalleUsoMCP",
+      "tweaks": {
+        "estado": "Sin acceso"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Cómo se respondió · Sin acceso",
+      "texto": "Caso independiente · Sin acceso. Revisá canal, cuenta, herramienta y origen. Las acciones internas conservan la confirmación de la persona.",
+      "resultado": "Sin acceso",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    },
+    {
+      "tablero": "IA-PlatDetalleUsoMCP",
+      "tweaks": {
+        "estado": "Conector sin conexión"
+      },
+      "actor": "Martín Sosa · Operador de Plataforma",
+      "titulo": "Cómo se respondió · Conector sin conexión",
+      "texto": "Caso independiente · Conector sin conexión. Revisá canal, cuenta, herramienta y origen. Las acciones internas conservan la confirmación de la persona.",
+      "resultado": "Conector sin conexión",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Plataforma / MCP e integraciones"
+    }
+  ]
+}
