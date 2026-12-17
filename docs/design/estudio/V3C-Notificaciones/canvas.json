@@ -1,0 +1,572 @@
+{
+  "v": 3,
+  "title": "V3C · Notificaciones N4 a N6",
+  "launch": {
+    "view": "canvas",
+    "page": "n4"
+  },
+  "pages": [
+    {
+      "id": "n4",
+      "name": "N4 · Políticas y revisión"
+    },
+    {
+      "id": "n5",
+      "name": "N5 · Comunicados"
+    },
+    {
+      "id": "n6",
+      "name": "N6 · Campañas y preferencias"
+    }
+  ],
+  "boards": {
+    "V3C-Politicas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "15 · Políticas de aprobación · Escritorio",
+      "is_interactive": true,
+      "page": "n4",
+      "x": 0,
+      "y": 0
+    },
+    "V3C-Controles.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "16 · Controles de la organización · Escritorio",
+      "is_interactive": true,
+      "page": "n4",
+      "x": 0,
+      "y": 1080
+    },
+    "V3C-Plantillas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "17 · Plantillas · Escritorio",
+      "is_interactive": true,
+      "page": "n4",
+      "x": 0,
+      "y": 2160
+    },
+    "V3C-Plantilla.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "18 · Recordatorio de turno · Escritorio",
+      "is_interactive": true,
+      "page": "n4",
+      "x": 0,
+      "y": 3240
+    },
+    "V3C-Servicio.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "19 · Plantillas de servicio · Escritorio",
+      "is_interactive": true,
+      "page": "n4",
+      "x": 0,
+      "y": 4320
+    },
+    "V3C-Aprobaciones.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "20 · Aprobaciones · Escritorio",
+      "is_interactive": true,
+      "page": "n4",
+      "x": 0,
+      "y": 5400
+    },
+    "V3C-Operadores.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "21 · Aprobaciones de Plataforma · Escritorio",
+      "is_interactive": true,
+      "page": "n4",
+      "x": 0,
+      "y": 6480
+    },
+    "V3C-Ensayo.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "22 · Ensayo de campaña · Escritorio",
+      "is_interactive": true,
+      "page": "n4",
+      "x": 0,
+      "y": 7560
+    },
+    "V3C-Comunicados.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "23 · Comunicados · Escritorio",
+      "is_interactive": true,
+      "page": "n5",
+      "x": 0,
+      "y": 0
+    },
+    "V3C-Editor.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "24 · Editor de comunicado · Escritorio",
+      "is_interactive": true,
+      "page": "n5",
+      "x": 0,
+      "y": 1080
+    },
+    "V3C-Cobertura.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "25 · Cobertura del comunicado · Escritorio",
+      "is_interactive": true,
+      "page": "n5",
+      "x": 0,
+      "y": 2160
+    },
+    "V3C-Responsables.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "26 · Responsables de servicio · Escritorio",
+      "is_interactive": true,
+      "page": "n5",
+      "x": 0,
+      "y": 3240
+    },
+    "V3C-Acuse.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "27 · Lectura y acuse · Escritorio",
+      "is_interactive": true,
+      "page": "n5",
+      "x": 0,
+      "y": 4320
+    },
+    "V3C-Publicos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "28 · Públicos · Escritorio",
+      "is_interactive": true,
+      "page": "n6",
+      "x": 0,
+      "y": 0
+    },
+    "V3C-Campana.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "29 · Turnos de diciembre · Escritorio",
+      "is_interactive": true,
+      "page": "n6",
+      "x": 0,
+      "y": 1080
+    },
+    "V3C-Revision.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "30 · Revisión de campaña · Escritorio",
+      "is_interactive": true,
+      "page": "n6",
+      "x": 0,
+      "y": 2160
+    },
+    "V3C-Consentimientos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "31 · Preferencias de contacto · Escritorio",
+      "is_interactive": true,
+      "page": "n6",
+      "x": 0,
+      "y": 3240
+    },
+    "V3C-Importacion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "32 · Importar contactos · Escritorio",
+      "is_interactive": true,
+      "page": "n6",
+      "x": 0,
+      "y": 4320
+    },
+    "V3C-Suscripciones.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "33 · Mis suscripciones · Escritorio",
+      "is_interactive": true,
+      "page": "n6",
+      "x": 0,
+      "y": 5400
+    },
+    "V3C-Baja.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "34 · Dejar de recibir correos · Escritorio",
+      "is_interactive": true,
+      "page": "n6",
+      "x": 0,
+      "y": 6480
+    },
+    "V3C-Remitente.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "35 · Remitente comercial · Escritorio",
+      "is_interactive": true,
+      "page": "n6",
+      "x": 0,
+      "y": 7560
+    },
+    "M-V3C-Politicas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "15 · Políticas de aprobación · Celular",
+      "is_interactive": true,
+      "page": "n4",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V3C-Controles.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "16 · Controles de la organización · Celular",
+      "is_interactive": true,
+      "page": "n4",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V3C-Plantillas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "17 · Plantillas · Celular",
+      "is_interactive": true,
+      "page": "n4",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V3C-Plantilla.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "18 · Recordatorio de turno · Celular",
+      "is_interactive": true,
+      "page": "n4",
+      "x": 1500,
+      "y": 3240
+    },
+    "M-V3C-Servicio.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "19 · Plantillas de servicio · Celular",
+      "is_interactive": true,
+      "page": "n4",
+      "x": 1500,
+      "y": 4320
+    },
+    "M-V3C-Aprobaciones.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "20 · Aprobaciones · Celular",
+      "is_interactive": true,
+      "page": "n4",
+      "x": 1500,
+      "y": 5400
+    },
+    "M-V3C-Operadores.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "21 · Aprobaciones de Plataforma · Celular",
+      "is_interactive": true,
+      "page": "n4",
+      "x": 1500,
+      "y": 6480
+    },
+    "M-V3C-Ensayo.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "22 · Ensayo de campaña · Celular",
+      "is_interactive": true,
+      "page": "n4",
+      "x": 1500,
+      "y": 7560
+    },
+    "M-V3C-Comunicados.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "23 · Comunicados · Celular",
+      "is_interactive": true,
+      "page": "n5",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V3C-Editor.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "24 · Editor de comunicado · Celular",
+      "is_interactive": true,
+      "page": "n5",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V3C-Cobertura.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "25 · Cobertura del comunicado · Celular",
+      "is_interactive": true,
+      "page": "n5",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V3C-Responsables.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "26 · Responsables de servicio · Celular",
+      "is_interactive": true,
+      "page": "n5",
+      "x": 1500,
+      "y": 3240
+    },
+    "M-V3C-Acuse.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "27 · Lectura y acuse · Celular",
+      "is_interactive": true,
+      "page": "n5",
+      "x": 1500,
+      "y": 4320
+    },
+    "M-V3C-Publicos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "28 · Públicos · Celular",
+      "is_interactive": true,
+      "page": "n6",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V3C-Campana.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "29 · Turnos de diciembre · Celular",
+      "is_interactive": true,
+      "page": "n6",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V3C-Revision.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "30 · Revisión de campaña · Celular",
+      "is_interactive": true,
+      "page": "n6",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V3C-Consentimientos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "31 · Preferencias de contacto · Celular",
+      "is_interactive": true,
+      "page": "n6",
+      "x": 1500,
+      "y": 3240
+    },
+    "M-V3C-Importacion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "32 · Importar contactos · Celular",
+      "is_interactive": true,
+      "page": "n6",
+      "x": 1500,
+      "y": 4320
+    },
+    "M-V3C-Suscripciones.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "33 · Mis suscripciones · Celular",
+      "is_interactive": true,
+      "page": "n6",
+      "x": 1500,
+      "y": 5400
+    },
+    "M-V3C-Baja.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "34 · Dejar de recibir correos · Celular",
+      "is_interactive": true,
+      "page": "n6",
+      "x": 1500,
+      "y": 6480
+    },
+    "M-V3C-Remitente.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "35 · Remitente comercial · Celular",
+      "is_interactive": true,
+      "page": "n6",
+      "x": 1500,
+      "y": 7560
+    }
+  },
+  "notes": {
+    "V3C-Politicas": {
+      "page": "n4",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Políticas de aprobación · Fuente Plat-NT-Politicas / M-Plat-NT-Politicas. El valor efectivo precede a la edición. Un tramo superpuesto o sin cobertura bloquea publicar. · Alicia Pérez · Plataforma · V1E, V2G y NT. Guía en V3C-Notificaciones."
+    },
+    "V3C-Controles": {
+      "page": "n4",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Controles de la organización · Fuente NT-Politicas / M-NT-Politicas. El límite solicitado no puede superar el de Plataforma. La reducción mantiene en pausa las reglas afectadas. · Noelia Ruiz · Grupo Delta · V1E, V2G y NT. Guía en V3C-Notificaciones."
+    },
+    "V3C-Plantillas": {
+      "page": "n4",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Plantillas · Fuente NT-Plantillas / M-NT-Plantillas. Las revisiones en uso permiten consultar dependencias. Solo lectura conserva consulta sin ofrecer cambios. · Noelia Ruiz · Grupo Delta · V1E, V2G y NT. Guía en V3C-Notificaciones."
+    },
+    "V3C-Plantilla": {
+      "page": "n4",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Recordatorio de turno · Fuente NT-Plantilla / M-NT-Plantilla. La vista previa usa el borrador editado. Una variable retirada o variante requerida ausente frena la publicación. · Noelia Ruiz · Grupo Delta · V1E, V2G y NT. Guía en V3C-Notificaciones."
+    },
+    "V3C-Servicio": {
+      "page": "n4",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Plantillas de servicio · Fuente Plat-NT-Plantillas / M-Plat-NT-Plantillas. Las variables de las dos variantes deben coincidir antes de solicitar revisión de servicio. · Alicia Pérez · Plataforma · V1E, V2G y NT. Guía en V3C-Notificaciones."
+    },
+    "V3C-Aprobaciones": {
+      "page": "n4",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Aprobaciones · Fuente NT-Aprobaciones / M-NT-Aprobaciones. Se ve quién preparó el alcance y qué cambió. El autor queda excluido de la aprobación independiente. · Daniel Soto · Grupo Delta · V1E, V2G y NT. Guía en V3C-Notificaciones."
+    },
+    "V3C-Operadores": {
+      "page": "n4",
+      "x": 0,
+      "y": 7400,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Aprobaciones de Plataforma · Fuente Plat-NT-Aprobaciones / M-Plat-NT-Aprobaciones. El operador sin prueba no puede decidir y la revocación retira la cola antes de confirmar. · Alicia Pérez · Plataforma · V1E, V2G y NT. Guía en V3C-Notificaciones."
+    },
+    "V3C-Ensayo": {
+      "page": "n4",
+      "x": 0,
+      "y": 8480,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Ensayo de campaña · Fuente NT-Ensayo / M-NT-Ensayo. El ensayo compara el resultado anterior. Si falta simulador no se muestra un resultado exitoso. · Noelia Ruiz · Grupo Delta · V1E, V2G y NT. Guía en V3C-Notificaciones."
+    },
+    "V3C-Comunicados": {
+      "page": "n5",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Comunicados · Fuente Plat-NT-Comunicados / M-Plat-NT-Comunicados. El operador de consulta conserva la cobertura sin acciones de alta, edición ni resolución. · Alicia Pérez · Plataforma · V1E, V2G y NT. Guía en V3C-Notificaciones."
+    },
+    "V3C-Editor": {
+      "page": "n5",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Editor de comunicado · Fuente Plat-NT-Editor / M-Plat-NT-Editor. El corte que cambia exige preparación nueva. Sin destino autorizado no se incorpora a otros miembros. · Alicia Pérez · Plataforma · V1E, V2G y NT. Guía en V3C-Notificaciones."
+    },
+    "V3C-Cobertura": {
+      "page": "n5",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Cobertura del comunicado · Fuente Plat-NT-Resultado / M-Plat-NT-Resultado. El detalle institucional conserva el motivo agregado y la cobertura pendiente sin datos personales. · Alicia Pérez · Plataforma · V1E, V2G y NT. Guía en V3C-Notificaciones."
+    },
+    "V3C-Responsables": {
+      "page": "n5",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Responsables de servicio · Fuente NT-Responsables / M-NT-Responsables. Reemplazar la dirección invalida el canal anterior. El desafío exige verificación antes de guardar. · Noelia Ruiz · Grupo Delta · V1E, V2G y NT. Guía en V3C-Notificaciones."
+    },
+    "V3C-Acuse": {
+      "page": "n5",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Lectura y acuse · Fuente NT-Comunicado-Lectura / M-NT-Comunicado-Lectura. El acuse confirmado reemplaza el pedido pendiente y conserva el historial de actualizaciones. · Lucía Fernández · Grupo Delta · V1E, V2G y NT. Guía en V3C-Notificaciones."
+    },
+    "V3C-Publicos": {
+      "page": "n6",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Públicos · Fuente NT-Publicos / M-NT-Publicos. El segmento requiere estimación nueva si cambia la fuente. No se puede continuar al editor con el corte inválido. · Noelia Ruiz · Grupo Delta · V1E, V2G y NT. Guía en V3C-Notificaciones."
+    },
+    "V3C-Campana": {
+      "page": "n6",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Turnos de diciembre · Fuente NT-Campana / M-NT-Campana. La prueba tiene un destino de control explícito. Presupuesto, remitente y corte bloquean la revisión cuando corresponde. · Noelia Ruiz · Grupo Delta · V1E, V2G y NT. Guía en V3C-Notificaciones."
+    },
+    "V3C-Revision": {
+      "page": "n6",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Revisión de campaña · Fuente NT-Campana-Revision / M-NT-Campana-Revision. La revisión ampliada exige aprobación nueva. Pausa, reanudación y detención corresponden al estado vigente. · Noelia Ruiz · Grupo Delta · V1E, V2G y NT. Guía en V3C-Notificaciones."
+    },
+    "V3C-Consentimientos": {
+      "page": "n6",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Preferencias de contacto · Fuente NT-Consentimientos / M-NT-Consentimientos. El último retiro prevalece. El detalle usa datos enmascarados y no ofrece conceder consentimiento. · Noelia Ruiz · Grupo Delta · V1E, V2G y NT. Guía en V3C-Notificaciones."
+    },
+    "V3C-Importacion": {
+      "page": "n6",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Importar contactos · Fuente NT-Importacion / M-NT-Importacion. La interrupción permite reanudar desde la fila confirmada. El lote confirmado no vuelve a ofrecer el alta. · Noelia Ruiz · Grupo Delta · V1E, V2G y NT. Guía en V3C-Notificaciones."
+    },
+    "V3C-Suscripciones": {
+      "page": "n6",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Mis suscripciones · Fuente NT-Suscripciones-Organizaciones / M-NT-Suscripciones-Organizaciones. Al cambiar de organización se eliminan datos, autorizaciones y acciones de la organización anterior. · Inés García · Personal · V1E, V2G y NT. Guía en V3C-Notificaciones."
+    },
+    "V3C-Baja": {
+      "page": "n6",
+      "x": 0,
+      "y": 7400,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Dejar de recibir correos · Fuente NT-Baja / M-NT-Baja. La visita no produce una baja. La confirmación es neutra y no muestra direcciones ni cambia la sesión. · Contacto externo · Grupo Delta · V1E, V2G y NT. Guía en V3C-Notificaciones."
+    },
+    "V3C-Remitente": {
+      "page": "n6",
+      "x": 0,
+      "y": 8480,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 17/12/2026 · Remitente comercial · Fuente NT-Dominio / M-NT-Dominio. El remitente sin dominio autorizado no permite probar ni publicar con la identidad de acceso. · Noelia Ruiz · Grupo Delta · V1E, V2G y NT. Guía en V3C-Notificaciones."
+    }
+  }
+}

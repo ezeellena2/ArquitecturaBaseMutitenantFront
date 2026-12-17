@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3C · Turnos de diciembre</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Turnos de diciembre","Remitente pendiente","Corte en preparación","Tope superado","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Módulo inactivo","Contenido y remitente","Programación y frecuencia","Campaña guardada","Prueba real controlada","Prueba solicitada","Control sin verificar","Revisar cambios","Ensayo de campaña"],"default":"Turnos de diciembre","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Turnos de diciembre": "campaign",
+      "Remitente pendiente": "sender14",
+      "Corte en preparación": "preparing14",
+      "Tope superado": "limit14",
+      "Cargando": "load14",
+      "Sin datos": "empty14",
+      "Sin coincidencias": "none14",
+      "Error recuperable": "error14",
+      "Cobertura parcial": "partial14",
+      "Sin conexión": "offline14",
+      "Hay cambios": "conflict14",
+      "Límite de solicitudes": "rate14",
+      "Mantenimiento": "maintenance14",
+      "Sin permiso": "denied14",
+      "Organización no disponible": "unavailable14",
+      "No disponible": "missing14",
+      "Texto largo": "long14",
+      "Módulo inactivo": "module14",
+      "Contenido y remitente": "cContent",
+      "Programación y frecuencia": "cTime",
+      "Campaña guardada": "cDraft",
+      "Prueba real controlada": "cTest",
+      "Prueba solicitada": "cTestSent",
+      "Control sin verificar": "cNoTest",
+      "Revisar cambios": "cReview",
+      "Ensayo de campaña": "cTrial"
+    }
+    return {inicio: casos[this.props.estado] ?? "campaign"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

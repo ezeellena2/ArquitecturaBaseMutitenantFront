@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3C · Recordatorio de turno</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Recordatorio de turno","Campo retirado","Vista previa","Variante en inglés","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Módulo inactivo","Sin variante","Campo agregado","Alternativa explícita","Borrador guardado","Revisar publicación","Pendiente de aprobación"],"default":"Recordatorio de turno","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Recordatorio de turno": "template",
+      "Campo retirado": "retired3",
+      "Vista previa": "preview3",
+      "Variante en inglés": "english3",
+      "Cargando": "load3",
+      "Sin datos": "empty3",
+      "Sin coincidencias": "none3",
+      "Error recuperable": "error3",
+      "Cobertura parcial": "partial3",
+      "Sin conexión": "offline3",
+      "Hay cambios": "conflict3",
+      "Límite de solicitudes": "rate3",
+      "Mantenimiento": "maintenance3",
+      "Sin permiso": "denied3",
+      "Organización no disponible": "unavailable3",
+      "No disponible": "missing3",
+      "Texto largo": "long3",
+      "Módulo inactivo": "module3",
+      "Sin variante": "variant3",
+      "Campo agregado": "insert",
+      "Alternativa explícita": "fallback",
+      "Borrador guardado": "draftSaved",
+      "Revisar publicación": "sendTpl",
+      "Pendiente de aprobación": "tplPending"
+    }
+    return {inicio: casos[this.props.estado] ?? "template"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

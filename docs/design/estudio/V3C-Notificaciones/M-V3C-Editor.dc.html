@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3C · Editor de comunicado</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Editor de comunicado","Sin destino válido","Corte actualizado","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Inglés","Nuevo borrador","Revisar alcance","En aprobación","Borrador guardado","Cambio de severidad","Plazo inválido"],"default":"Editor de comunicado","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Editor de comunicado": "bulletin",
+      "Sin destino válido": "noTarget9",
+      "Corte actualizado": "cut9",
+      "Cargando": "load9",
+      "Sin datos": "empty9",
+      "Sin coincidencias": "none9",
+      "Error recuperable": "error9",
+      "Cobertura parcial": "partial9",
+      "Sin conexión": "offline9",
+      "Hay cambios": "conflict9",
+      "Límite de solicitudes": "rate9",
+      "Mantenimiento": "maintenance9",
+      "Sin permiso": "denied9",
+      "Organización no disponible": "unavailable9",
+      "No disponible": "missing9",
+      "Texto largo": "long9",
+      "Inglés": "bEn",
+      "Nuevo borrador": "bNew",
+      "Revisar alcance": "bReady",
+      "En aprobación": "bPending",
+      "Borrador guardado": "bDraft",
+      "Cambio de severidad": "bChanged",
+      "Plazo inválido": "bInvalid"
+    }
+    return {inicio: casos[this.props.estado] ?? "bulletin"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

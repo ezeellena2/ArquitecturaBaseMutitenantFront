@@ -91,3 +91,5 @@ Adaptá ambos archivos, las notas y el manifiesto antes de presentarlos. Las rut
 - `node scripts/estudio-diseno/inventario.mjs NT-Bandeja M-NT-Bandeja` comprueba el montaje de las fuentes pedidas. Sin argumentos recorre la biblioteca. Es un control de contenido, separado de la revisión visual.
 
 **V3B · Aprobada el 17/12/2026.** [Notificaciones N1 a N3](../../docs/design/estudio/V3B-Notificaciones/README.md) tiene 14 parejas y 306 situaciones en las cuatro marcas. Abrí V3B-Bandeja o M-V3B-Bandeja. Los dos recorridos tienen 320 pasos cada uno. Revisá el paso 118 para el efecto de la pausa en 06. El panel NT conserva los antecedentes de las 61 pantallas.
+
+**V3C · Aprobada el 17/12/2026.** [Notificaciones N4 a N6](../../docs/design/estudio/V3C-Notificaciones/README.md) tiene 21 parejas y 454 situaciones en las cuatro marcas. Abrí V3C-Politicas o M-V3C-Politicas. Los dos recorridos tienen 475 pasos cada uno. El panel NT conserva los antecedentes de las 61 pantallas.

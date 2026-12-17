@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3C · Mis suscripciones</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Mis suscripciones","Autorización retirada","Bosque","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Revisar retiro","Autorizar WhatsApp","Canal autorizado","Destino sin verificar","Preferencias guardadas","Cambio solo en Bosque","Otro tema"],"default":"Mis suscripciones","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Mis suscripciones": "subscriptions",
+      "Autorización retirada": "removed18",
+      "Bosque": "forest18",
+      "Cargando": "load18",
+      "Sin datos": "empty18",
+      "Sin coincidencias": "none18",
+      "Error recuperable": "error18",
+      "Cobertura parcial": "partial18",
+      "Sin conexión": "offline18",
+      "Hay cambios": "conflict18",
+      "Límite de solicitudes": "rate18",
+      "Mantenimiento": "maintenance18",
+      "Sin permiso": "denied18",
+      "Organización no disponible": "unavailable18",
+      "No disponible": "missing18",
+      "Texto largo": "long18",
+      "Revisar retiro": "withdraw",
+      "Autorizar WhatsApp": "allow",
+      "Canal autorizado": "allowed",
+      "Destino sin verificar": "unverified",
+      "Preferencias guardadas": "savedSub",
+      "Cambio solo en Bosque": "forestDone",
+      "Otro tema": "otherTopic"
+    }
+    return {inicio: casos[this.props.estado] ?? "subscriptions"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3C · Remitente comercial</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Remitente comercial","Dominio suspendido","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Módulo inactivo","Dominio pendiente","Revisar destino de prueba","Prueba solicitada","Proveedor no disponible","Costo y límites","Configuración guardada","Proveedor admitido"],"default":"Remitente comercial","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Remitente comercial": "domain",
+      "Dominio suspendido": "suspended20",
+      "Cargando": "load20",
+      "Sin datos": "empty20",
+      "Sin coincidencias": "none20",
+      "Error recuperable": "error20",
+      "Cobertura parcial": "partial20",
+      "Sin conexión": "offline20",
+      "Hay cambios": "conflict20",
+      "Límite de solicitudes": "rate20",
+      "Mantenimiento": "maintenance20",
+      "Sin permiso": "denied20",
+      "Organización no disponible": "unavailable20",
+      "No disponible": "missing20",
+      "Texto largo": "long20",
+      "Módulo inactivo": "module20",
+      "Dominio pendiente": "pending20",
+      "Revisar destino de prueba": "dTest",
+      "Prueba solicitada": "dQueued",
+      "Proveedor no disponible": "providerDown",
+      "Costo y límites": "dCost",
+      "Configuración guardada": "dSaved",
+      "Proveedor admitido": "dType"
+    }
+    return {inicio: casos[this.props.estado] ?? "domain"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

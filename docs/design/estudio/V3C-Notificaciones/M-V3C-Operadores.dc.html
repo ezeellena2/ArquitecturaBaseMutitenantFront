@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3C · Aprobaciones de Plataforma</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Aprobaciones de Plataforma","Identidad sin verificar","Autor de la revisión","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Permiso retirado","Confirmación de operador","Comunicado aprobado","Solicitar cambios","Devuelto a edición","Comprobar identidad","Incidente de correo"],"default":"Aprobaciones de Plataforma","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Aprobaciones de Plataforma": "platApprovals",
+      "Identidad sin verificar": "identity6",
+      "Autor de la revisión": "own6",
+      "Cargando": "load6",
+      "Sin datos": "empty6",
+      "Sin coincidencias": "none6",
+      "Error recuperable": "error6",
+      "Cobertura parcial": "partial6",
+      "Sin conexión": "offline6",
+      "Hay cambios": "conflict6",
+      "Límite de solicitudes": "rate6",
+      "Mantenimiento": "maintenance6",
+      "Sin permiso": "denied6",
+      "Organización no disponible": "unavailable6",
+      "No disponible": "missing6",
+      "Texto largo": "long6",
+      "Permiso retirado": "excluded6",
+      "Confirmación de operador": "confirmPlat",
+      "Comunicado aprobado": "donePlat",
+      "Solicitar cambios": "returnPlat",
+      "Devuelto a edición": "returnedPlat",
+      "Comprobar identidad": "proofPlat",
+      "Incidente de correo": "incidentApproval"
+    }
+    return {inicio: casos[this.props.estado] ?? "platApprovals"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

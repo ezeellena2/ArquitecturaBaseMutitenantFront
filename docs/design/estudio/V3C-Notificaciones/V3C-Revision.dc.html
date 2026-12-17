@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3C · Revisión de campaña</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Revisión de campaña","Público ampliado","Aprobada","En curso","Pausada","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Módulo inactivo","Presentar a otra persona","Esperando aprobación","Programar campaña","Campaña programada","Pausar campaña","Reanudar el mismo corte","Detener definitivamente","Campaña detenida","Baja antes de enviar","Nueva revisión de audiencia"],"default":"Revisión de campaña","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Revisión de campaña": "review",
+      "Público ampliado": "expanded15",
+      "Aprobada": "approved15",
+      "En curso": "running15",
+      "Pausada": "paused15",
+      "Cargando": "load15",
+      "Sin datos": "empty15",
+      "Sin coincidencias": "none15",
+      "Error recuperable": "error15",
+      "Cobertura parcial": "partial15",
+      "Sin conexión": "offline15",
+      "Hay cambios": "conflict15",
+      "Límite de solicitudes": "rate15",
+      "Mantenimiento": "maintenance15",
+      "Sin permiso": "denied15",
+      "Organización no disponible": "unavailable15",
+      "No disponible": "missing15",
+      "Texto largo": "long15",
+      "Módulo inactivo": "module15",
+      "Presentar a otra persona": "request",
+      "Esperando aprobación": "submitted",
+      "Programar campaña": "schedule",
+      "Campaña programada": "scheduled",
+      "Pausar campaña": "pause",
+      "Reanudar el mismo corte": "resume",
+      "Detener definitivamente": "stop",
+      "Campaña detenida": "stopped",
+      "Baja antes de enviar": "reducedScope",
+      "Nueva revisión de audiencia": "newReview"
+    }
+    return {inicio: casos[this.props.estado] ?? "review"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3C · Importar contactos</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Importar contactos","Interrupción","Lote confirmado","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Módulo inactivo","Mapeo de campos","Validación del archivo","Motivo de exclusión","Revisar lote","Procesando lote","Reanudado sin duplicados","Sin evidencia","Lote ya aplicado"],"default":"Importar contactos","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Importar contactos": "imports",
+      "Interrupción": "interrupted17",
+      "Lote confirmado": "confirmed17",
+      "Cargando": "load17",
+      "Sin datos": "empty17",
+      "Sin coincidencias": "none17",
+      "Error recuperable": "error17",
+      "Cobertura parcial": "partial17",
+      "Sin conexión": "offline17",
+      "Hay cambios": "conflict17",
+      "Límite de solicitudes": "rate17",
+      "Mantenimiento": "maintenance17",
+      "Sin permiso": "denied17",
+      "Organización no disponible": "unavailable17",
+      "No disponible": "missing17",
+      "Texto largo": "long17",
+      "Módulo inactivo": "module17",
+      "Mapeo de campos": "mapFields",
+      "Validación del archivo": "importCheck",
+      "Motivo de exclusión": "row",
+      "Revisar lote": "confirmBatch",
+      "Procesando lote": "progress",
+      "Reanudado sin duplicados": "resumed",
+      "Sin evidencia": "missingProof",
+      "Lote ya aplicado": "dupBatch"
+    }
+    return {inicio: casos[this.props.estado] ?? "imports"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

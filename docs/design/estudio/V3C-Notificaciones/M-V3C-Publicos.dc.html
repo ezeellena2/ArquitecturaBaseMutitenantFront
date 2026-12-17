@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3C · Públicos</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Públicos","Cambió la fuente","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Módulo inactivo","Condición adicional","Estimación recalculada","Exclusiones","Preparando por páginas","Corte preparado","Segmento guardado","Sin candidatos"],"default":"Públicos","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Públicos": "audience",
+      "Cambió la fuente": "source13",
+      "Cargando": "load13",
+      "Sin datos": "empty13",
+      "Sin coincidencias": "none13",
+      "Error recuperable": "error13",
+      "Cobertura parcial": "partial13",
+      "Sin conexión": "offline13",
+      "Hay cambios": "conflict13",
+      "Límite de solicitudes": "rate13",
+      "Mantenimiento": "maintenance13",
+      "Sin permiso": "denied13",
+      "Organización no disponible": "unavailable13",
+      "No disponible": "missing13",
+      "Texto largo": "long13",
+      "Módulo inactivo": "module13",
+      "Condición adicional": "conditions",
+      "Estimación recalculada": "estimate",
+      "Exclusiones": "exclude",
+      "Preparando por páginas": "cutProgress",
+      "Corte preparado": "cutReady",
+      "Segmento guardado": "segment",
+      "Sin candidatos": "noVolume"
+    }
+    return {inicio: casos[this.props.estado] ?? "audience"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

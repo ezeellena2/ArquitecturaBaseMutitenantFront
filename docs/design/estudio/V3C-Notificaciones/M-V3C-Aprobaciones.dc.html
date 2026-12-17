@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3C · Aprobaciones</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Aprobaciones","Mismo autor","Confirmación propia","Prueba vencida","Revisión vencida","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Módulo inactivo","Revisar aprobación","Aprobación registrada","Devolver con motivo","Revisión devuelta","Revisión independiente solicitada","Presupuesto modificado","Decisión de otra persona"],"default":"Aprobaciones","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Aprobaciones": "approvals",
+      "Mismo autor": "author5",
+      "Confirmación propia": "self5",
+      "Prueba vencida": "expiredProof5",
+      "Revisión vencida": "invalidReview5",
+      "Cargando": "load5",
+      "Sin datos": "empty5",
+      "Sin coincidencias": "none5",
+      "Error recuperable": "error5",
+      "Cobertura parcial": "partial5",
+      "Sin conexión": "offline5",
+      "Hay cambios": "conflict5",
+      "Límite de solicitudes": "rate5",
+      "Mantenimiento": "maintenance5",
+      "Sin permiso": "denied5",
+      "Organización no disponible": "unavailable5",
+      "No disponible": "missing5",
+      "Texto largo": "long5",
+      "Módulo inactivo": "module5",
+      "Revisar aprobación": "confirmOrg",
+      "Aprobación registrada": "approvedOrg",
+      "Devolver con motivo": "returnOrg",
+      "Revisión devuelta": "returnedOrg",
+      "Revisión independiente solicitada": "escalate",
+      "Presupuesto modificado": "costChange",
+      "Decisión de otra persona": "twoSessions"
+    }
+    return {inicio: casos[this.props.estado] ?? "approvals"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

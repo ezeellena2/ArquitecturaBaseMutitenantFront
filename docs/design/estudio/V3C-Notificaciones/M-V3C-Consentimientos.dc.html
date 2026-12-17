@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3C · Preferencias de contacto</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Preferencias de contacto","Baja vigente","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Módulo inactivo","Filtrar preferencias","Evidencia de autorización","Bloquear contacto","Supresión activa","Evidencia insuficiente","Historial de retiros","Solo consulta"],"default":"Preferencias de contacto","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Preferencias de contacto": "consent",
+      "Baja vigente": "withdrawn16",
+      "Cargando": "load16",
+      "Sin datos": "empty16",
+      "Sin coincidencias": "none16",
+      "Error recuperable": "error16",
+      "Cobertura parcial": "partial16",
+      "Sin conexión": "offline16",
+      "Hay cambios": "conflict16",
+      "Límite de solicitudes": "rate16",
+      "Mantenimiento": "maintenance16",
+      "Sin permiso": "denied16",
+      "Organización no disponible": "unavailable16",
+      "No disponible": "missing16",
+      "Texto largo": "long16",
+      "Módulo inactivo": "module16",
+      "Filtrar preferencias": "conFilter",
+      "Evidencia de autorización": "evidence",
+      "Bloquear contacto": "denyContact",
+      "Supresión activa": "blocked",
+      "Evidencia insuficiente": "absent",
+      "Historial de retiros": "history",
+      "Solo consulta": "conRead"
+    }
+    return {inicio: casos[this.props.estado] ?? "consent"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

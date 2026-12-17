@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3C · Plantillas</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Plantillas","En uso","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Módulo inactivo","Solo lectura","Filtrar plantillas","Nueva plantilla","Duplicar como borrador","Comparar versiones","Retirar versión","Plantilla retirada","Borrador duplicado"],"default":"Plantillas","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Plantillas": "templates",
+      "En uso": "inUse2",
+      "Cargando": "load2",
+      "Sin datos": "empty2",
+      "Sin coincidencias": "none2",
+      "Error recuperable": "error2",
+      "Cobertura parcial": "partial2",
+      "Sin conexión": "offline2",
+      "Hay cambios": "conflict2",
+      "Límite de solicitudes": "rate2",
+      "Mantenimiento": "maintenance2",
+      "Sin permiso": "denied2",
+      "Organización no disponible": "unavailable2",
+      "No disponible": "missing2",
+      "Texto largo": "long2",
+      "Módulo inactivo": "module2",
+      "Solo lectura": "read2",
+      "Filtrar plantillas": "tFilter",
+      "Nueva plantilla": "newTpl",
+      "Duplicar como borrador": "copyTpl",
+      "Comparar versiones": "compareTpl",
+      "Retirar versión": "retireTpl",
+      "Plantilla retirada": "archive",
+      "Borrador duplicado": "draftCopy"
+    }
+    return {inicio: casos[this.props.estado] ?? "templates"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3C · Comunicados</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Comunicados","En preparación","Solo lectura","Cargando","Sin datos","Sin coincidencias","Error recuperable","Cobertura parcial","Sin conexión","Hay cambios","Límite de solicitudes","Mantenimiento","Sin permiso","Organización no disponible","No disponible","Texto largo","Filtrar comunicados","Actualizar incidente","Actualización publicada","Cerrar incidente","Incidente resuelto","Ver comunicado","Ver cobertura sin edición"],"default":"Comunicados","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Comunicados": "bulletins",
+      "En preparación": "preparing8",
+      "Solo lectura": "read8",
+      "Cargando": "load8",
+      "Sin datos": "empty8",
+      "Sin coincidencias": "none8",
+      "Error recuperable": "error8",
+      "Cobertura parcial": "partial8",
+      "Sin conexión": "offline8",
+      "Hay cambios": "conflict8",
+      "Límite de solicitudes": "rate8",
+      "Mantenimiento": "maintenance8",
+      "Sin permiso": "denied8",
+      "Organización no disponible": "unavailable8",
+      "No disponible": "missing8",
+      "Texto largo": "long8",
+      "Filtrar comunicados": "bFilter",
+      "Actualizar incidente": "openIncident",
+      "Actualización publicada": "updateDone",
+      "Cerrar incidente": "resolve",
+      "Incidente resuelto": "resolved",
+      "Ver comunicado": "bulletinDetail",
+      "Ver cobertura sin edición": "bRead"
+    }
+    return {inicio: casos[this.props.estado] ?? "bulletins"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>
