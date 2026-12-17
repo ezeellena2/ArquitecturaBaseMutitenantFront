@@ -1,0 +1,646 @@
+{
+  "v": 3,
+  "title": "V2E · Inicio, navegación y tareas",
+  "launch": {
+    "view": "canvas",
+    "page": "org"
+  },
+  "pages": [
+    {
+      "id": "org",
+      "name": "Inicio y navegación"
+    },
+    {
+      "id": "plat",
+      "name": "Avisos y tareas"
+    }
+  ],
+  "boards": {
+    "V2E-Inicio.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "01 · Inicio de Organización · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 0
+    },
+    "V2E-Pendientes.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "02 · Para resolver · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 1080
+    },
+    "V2E-Modulos.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "03 · Pendientes de módulos · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 2160
+    },
+    "V2E-Empresas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "04 · Tus empresas · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 3240
+    },
+    "V2E-Empresa.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "05 · Administrar una empresa · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 4320
+    },
+    "V2E-Menu.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "06 · Administración y Más · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 5400
+    },
+    "V2E-Acceso.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "07 · Cambiar de acceso · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 6480
+    },
+    "V2E-Asistente.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "08 · Inicio con Asistente · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 7560
+    },
+    "V2E-Plataforma.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "09 · Inicio de Plataforma · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 8640
+    },
+    "V2E-Organizaciones.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "10 · Organizaciones pendientes · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 9720
+    },
+    "V2E-Recuperaciones.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "11 · Recuperaciones pendientes · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 10800
+    },
+    "V2E-Administracion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "12 · Administración de Plataforma · Escritorio",
+      "is_interactive": true,
+      "page": "org",
+      "x": 0,
+      "y": 11880
+    },
+    "V2E-Denegado.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "13 · Acceso restringido · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 0
+    },
+    "V2E-NoEncontrada.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "14 · Página no encontrada · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 1080
+    },
+    "V2E-Conflicto.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "15 · Cambio simultáneo · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 2160
+    },
+    "V2E-Conexion.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "16 · Interrupciones y avisos · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 3240
+    },
+    "V2E-Tareas.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "17 · Tareas configurables · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 4320
+    },
+    "V2E-Horario.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "18 · Programación automática · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 5400
+    },
+    "V2E-Manual.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "19 · Ejecución manual · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 6480
+    },
+    "V2E-Desactivada.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "20 · Tarea desactivada · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 7560
+    },
+    "V2E-Ejecutar.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "21 · Confirmar ejecución · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 8640
+    },
+    "V2E-Aceptada.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "22 · Solicitud aceptada · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 9720
+    },
+    "V2E-Historial.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "23 · Historial de ejecuciones · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 10800
+    },
+    "V2E-Incierta.dc.html": {
+      "w": 1440,
+      "h": 900,
+      "title": "24 · Resultado incierto · Escritorio",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 0,
+      "y": 11880
+    },
+    "M-V2E-Inicio.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "01 · Inicio de Organización · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V2E-Pendientes.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "02 · Para resolver · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V2E-Modulos.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "03 · Pendientes de módulos · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V2E-Empresas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "04 · Tus empresas · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 3240
+    },
+    "M-V2E-Empresa.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "05 · Administrar una empresa · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 4320
+    },
+    "M-V2E-Menu.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "06 · Administración y Más · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 5400
+    },
+    "M-V2E-Acceso.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "07 · Cambiar de acceso · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 6480
+    },
+    "M-V2E-Asistente.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "08 · Inicio con Asistente · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 7560
+    },
+    "M-V2E-Plataforma.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "09 · Inicio de Plataforma · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 8640
+    },
+    "M-V2E-Organizaciones.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "10 · Organizaciones pendientes · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 9720
+    },
+    "M-V2E-Recuperaciones.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "11 · Recuperaciones pendientes · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 10800
+    },
+    "M-V2E-Administracion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "12 · Administración de Plataforma · Celular",
+      "is_interactive": true,
+      "page": "org",
+      "x": 1500,
+      "y": 11880
+    },
+    "M-V2E-Denegado.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "13 · Acceso restringido · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 0
+    },
+    "M-V2E-NoEncontrada.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "14 · Página no encontrada · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 1080
+    },
+    "M-V2E-Conflicto.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "15 · Cambio simultáneo · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 2160
+    },
+    "M-V2E-Conexion.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "16 · Interrupciones y avisos · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 3240
+    },
+    "M-V2E-Tareas.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "17 · Tareas configurables · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 4320
+    },
+    "M-V2E-Horario.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "18 · Programación automática · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 5400
+    },
+    "M-V2E-Manual.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "19 · Ejecución manual · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 6480
+    },
+    "M-V2E-Desactivada.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "20 · Tarea desactivada · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 7560
+    },
+    "M-V2E-Ejecutar.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "21 · Confirmar ejecución · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 8640
+    },
+    "M-V2E-Aceptada.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "22 · Solicitud aceptada · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 9720
+    },
+    "M-V2E-Historial.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "23 · Historial de ejecuciones · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 10800
+    },
+    "M-V2E-Incierta.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "24 · Resultado incierto · Celular",
+      "is_interactive": true,
+      "page": "plat",
+      "x": 1500,
+      "y": 11880
+    }
+  },
+  "notes": {
+    "V2E-Inicio": {
+      "page": "org",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Inicio de Organización · Fuente Inicio-Org. Contrastá los totales de escritorio con los pendientes en los atajos del celular. La página despublicada va primero."
+    },
+    "V2E-Pendientes": {
+      "page": "org",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Para resolver · Fuente Inicio-Org. Doce invitaciones vencidas. Se anticipan diez y el enlace conserva el filtro de vencidas en Usuarios."
+    },
+    "V2E-Modulos": {
+      "page": "org",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Pendientes de módulos · Fuente Inicio-Org. Revisá avisos de WhatsApp y aprobaciones de Formularios. Cada destino exige módulo y permiso vigentes."
+    },
+    "V2E-Empresas": {
+      "page": "org",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Tus empresas · Fuente Inicio-Miembro. Sin permiso asignado de Organización, cada empresa muestra su alcance. En Sur no se permite contar miembros."
+    },
+    "V2E-Empresa": {
+      "page": "org",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Administrar una empresa · Fuente Inicio-Miembro. La invitación vencida se resuelve en Norte. La otra empresa conserva el acceso limitado."
+    },
+    "V2E-Menu": {
+      "page": "org",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Administración y Más · Fuente Inicio-Org. Compará el menú lateral con Más en el celular. Los destinos llevan a los circuitos ya aprobados."
+    },
+    "V2E-Acceso": {
+      "page": "org",
+      "x": 0,
+      "y": 7400,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Cambiar de acceso · Fuente Inicio-Miembro. Elegí un contexto. No se combinan los datos de Organización con los personales."
+    },
+    "V2E-Asistente": {
+      "page": "org",
+      "x": 0,
+      "y": 8480,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Inicio con Asistente · Fuente Asistente-Org. El escritorio combina Inicio y Asistente cuando está habilitado. En celular se mantiene el inicio clásico con acceso separado."
+    },
+    "V2E-Plataforma": {
+      "page": "org",
+      "x": 0,
+      "y": 9560,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Inicio de Plataforma · Fuente Asistente-Plat. Dos fuentes de trabajo independientes para un operador exclusivo. En celular también se accede a ellas desde Inicio. Se aprobó el acceso a pendientes desde Inicio en celular."
+    },
+    "V2E-Organizaciones": {
+      "page": "org",
+      "x": 0,
+      "y": 10640,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Organizaciones pendientes · Fuente Organizaciones. Diferenciá el enlace a una ficha del listado filtrado por estado de aprobación."
+    },
+    "V2E-Recuperaciones": {
+      "page": "org",
+      "x": 0,
+      "y": 11720,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Recuperaciones pendientes · Fuente Recuperaciones. Abrí los pedidos en V2E. No hay aprobación directa desde Inicio ni datos de los métodos de acceso."
+    },
+    "V2E-Administracion": {
+      "page": "org",
+      "x": 0,
+      "y": 12800,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Administración de Plataforma · Fuente M-Mas-Plat. Recorré Gestión y Administración. El operador tiene permisos individuales y no cambia a un perfil personal."
+    },
+    "V2E-Denegado": {
+      "page": "plat",
+      "x": 0,
+      "y": 920,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Acceso restringido · Fuente Error-Org. Acceso denegado sin revelar datos del destino. La salida vuelve a una sección disponible."
+    },
+    "V2E-NoEncontrada": {
+      "page": "plat",
+      "x": 0,
+      "y": 2000,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Página no encontrada · Fuente Error-Org. Un recurso ajeno y uno inexistente tienen la misma respuesta visual. Sin pista del propietario."
+    },
+    "V2E-Conflicto": {
+      "page": "plat",
+      "x": 0,
+      "y": 3080,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Cambio simultáneo · Fuente Avisos. Conservá el borrador y revisá la versión actual antes de volver a editar. Sin sobreescritura automática."
+    },
+    "V2E-Conexion": {
+      "page": "plat",
+      "x": 0,
+      "y": 4160,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Interrupciones y avisos · Fuente Avisos. Comprobá la salida al perder conexión. Diferenciá problemas de lectura y escrituras sin respuesta."
+    },
+    "V2E-Tareas": {
+      "page": "plat",
+      "x": 0,
+      "y": 5240,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Tareas configurables · Fuente T22R-Tareas. En Configuración de Plataforma se muestran solo las tareas registradas. El panel técnico sigue siendo de consulta."
+    },
+    "V2E-Horario": {
+      "page": "plat",
+      "x": 0,
+      "y": 6320,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Programación automática · Fuente T22R-Horario. Revisá frecuencia, zona, última y próxima ejecución. Guardar la política no ejecuta la tarea."
+    },
+    "V2E-Manual": {
+      "page": "plat",
+      "x": 0,
+      "y": 7400,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Ejecución manual · Fuente T22R-Horario. El modo manual no tiene próximo turno. Ejecutar ahora tiene su propio permiso y confirmación."
+    },
+    "V2E-Desactivada": {
+      "page": "plat",
+      "x": 0,
+      "y": 8480,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Tarea desactivada · Fuente T22R-Horario. Sin próximos turnos ni disparos manuales. Solo es posible en tareas que admiten este modo."
+    },
+    "V2E-Ejecutar": {
+      "page": "plat",
+      "x": 0,
+      "y": 9560,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Confirmar ejecución · Fuente T22R-Horario. Revisá tarea, solicitante y motivo antes de aceptar. La programación se conserva."
+    },
+    "V2E-Aceptada": {
+      "page": "plat",
+      "x": 0,
+      "y": 10640,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Solicitud aceptada · Fuente T22R-Horario. La ejecución 481 ya tiene identificador. Aceptada no equivale a completada."
+    },
+    "V2E-Historial": {
+      "page": "plat",
+      "x": 0,
+      "y": 11720,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Historial de ejecuciones · Fuente T22R-Horario. Seguí la ejecución 481 por origen, estado y hora. Compará detalle, paginación y primera ejecución."
+    },
+    "V2E-Incierta": {
+      "page": "plat",
+      "x": 0,
+      "y": 12800,
+      "w": 1890,
+      "h": 105,
+      "text": "Aprobado el 16/12/2026 · Resultado incierto · Fuente T22R-Horario. Consultá el estado de la misma ejecución antes de cualquier nueva acción. Sin repetir el efecto."
+    }
+  }
+}

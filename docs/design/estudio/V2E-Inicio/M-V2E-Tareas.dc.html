@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2E · Tareas configurables</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Tareas configurables","Solo consulta","Sin tareas configurables","Sin resultados","Datos largos","Cargando tareas","Error recuperable","Sin permiso","Límite de solicitudes"],"default":"Tareas configurables","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Tareas configurables": "jobs",
+      "Solo consulta": "jRead",
+      "Sin tareas configurables": "jEmpty",
+      "Sin resultados": "jNone",
+      "Datos largos": "jLong",
+      "Cargando tareas": "jLoad",
+      "Error recuperable": "jErr",
+      "Sin permiso": "jDeny",
+      "Límite de solicitudes": "jQuota"
+    }
+    return {inicio: casos[this.props.estado] ?? "jobs"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

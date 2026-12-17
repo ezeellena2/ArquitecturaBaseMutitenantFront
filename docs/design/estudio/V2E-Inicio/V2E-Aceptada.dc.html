@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2E · Solicitud aceptada</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Solicitud aceptada","En curso","Turno coincidente","Ejecución completada","Ejecución fallida"],"default":"Solicitud aceptada","section":"Situación"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Solicitud aceptada": "accepted",
+      "En curso": "running",
+      "Turno coincidente": "same",
+      "Ejecución completada": "done",
+      "Ejecución fallida": "failed"
+    }
+    return {inicio: casos[this.props.estado] ?? "accepted"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>

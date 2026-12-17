@@ -1,0 +1,1544 @@
+{
+  "id": "v2e-telefono",
+  "titulo": "V2E · Inicio, navegación y tareas · Celular",
+  "orden": 729,
+  "resumen": "Veinticuatro vistas aprobadas y 104 situaciones de Organización y Plataforma. Datos ficticios y acciones simuladas.",
+  "pasos": [
+    {
+      "tablero": "M-V2E-Inicio",
+      "tweaks": {
+        "estado": "Inicio de Organización"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Inicio de Organización",
+      "texto": "Contrastá los totales de escritorio con los pendientes en los atajos del celular. La página despublicada va primero.",
+      "resultado": "Contrastá los totales de escritorio con los pendientes en los atajos del celular. La página despublicada va primero.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Pendientes",
+      "tweaks": {
+        "estado": "Para resolver"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Para resolver",
+      "texto": "Doce invitaciones vencidas. Se anticipan diez y el enlace conserva el filtro de vencidas en Usuarios.",
+      "resultado": "Doce invitaciones vencidas. Se anticipan diez y el enlace conserva el filtro de vencidas en Usuarios.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Modulos",
+      "tweaks": {
+        "estado": "Pendientes de módulos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Pendientes de módulos",
+      "texto": "Revisá avisos de WhatsApp y aprobaciones de Formularios. Cada destino exige módulo y permiso vigentes.",
+      "resultado": "Revisá avisos de WhatsApp y aprobaciones de Formularios. Cada destino exige módulo y permiso vigentes.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Empresas",
+      "tweaks": {
+        "estado": "Tus empresas"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Tus empresas",
+      "texto": "Sin permiso asignado de Organización, cada empresa muestra su alcance. En Sur no se permite contar miembros.",
+      "resultado": "Sin permiso asignado de Organización, cada empresa muestra su alcance. En Sur no se permite contar miembros.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Empresa",
+      "tweaks": {
+        "estado": "Administrar una empresa"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Administrar una empresa",
+      "texto": "La invitación vencida se resuelve en Norte. La otra empresa conserva el acceso limitado.",
+      "resultado": "La invitación vencida se resuelve en Norte. La otra empresa conserva el acceso limitado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Menu",
+      "tweaks": {
+        "estado": "Administración y Más"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Administración y Más",
+      "texto": "Compará el menú lateral con Más en el celular. Los destinos llevan a los circuitos ya aprobados.",
+      "resultado": "Compará el menú lateral con Más en el celular. Los destinos llevan a los circuitos ya aprobados.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Acceso",
+      "tweaks": {
+        "estado": "Cambiar de acceso"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cambiar de acceso",
+      "texto": "Elegí un contexto. No se combinan los datos de Organización con los personales.",
+      "resultado": "Elegí un contexto. No se combinan los datos de Organización con los personales.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Asistente",
+      "tweaks": {
+        "estado": "Inicio con Asistente"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Inicio con Asistente",
+      "texto": "El escritorio combina Inicio y Asistente cuando está habilitado. En celular se mantiene el inicio clásico con acceso separado.",
+      "resultado": "El escritorio combina Inicio y Asistente cuando está habilitado. En celular se mantiene el inicio clásico con acceso separado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Plataforma",
+      "tweaks": {
+        "estado": "Inicio de Plataforma"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Inicio de Plataforma",
+      "texto": "Dos fuentes de trabajo independientes para un operador exclusivo. En celular también se accede a ellas desde Inicio.",
+      "resultado": "Dos fuentes de trabajo independientes para un operador exclusivo. En celular también se accede a ellas desde Inicio.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Organizaciones",
+      "tweaks": {
+        "estado": "Organizaciones pendientes"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Organizaciones pendientes",
+      "texto": "Diferenciá el enlace a una ficha del listado filtrado por estado de aprobación.",
+      "resultado": "Diferenciá el enlace a una ficha del listado filtrado por estado de aprobación.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Recuperaciones",
+      "tweaks": {
+        "estado": "Recuperaciones pendientes"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Recuperaciones pendientes",
+      "texto": "Abrí los pedidos en V2E. No hay aprobación directa desde Inicio ni datos de los métodos de acceso.",
+      "resultado": "Abrí los pedidos en V2E. No hay aprobación directa desde Inicio ni datos de los métodos de acceso.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Administracion",
+      "tweaks": {
+        "estado": "Administración de Plataforma"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Administración de Plataforma",
+      "texto": "Recorré Gestión y Administración. El operador tiene permisos individuales y no cambia a un perfil personal.",
+      "resultado": "Recorré Gestión y Administración. El operador tiene permisos individuales y no cambia a un perfil personal.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Denegado",
+      "tweaks": {
+        "estado": "Acceso restringido"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Acceso restringido",
+      "texto": "Acceso denegado sin revelar datos del destino. La salida vuelve a una sección disponible.",
+      "resultado": "Acceso denegado sin revelar datos del destino. La salida vuelve a una sección disponible.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "M-V2E-NoEncontrada",
+      "tweaks": {
+        "estado": "Página no encontrada"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Página no encontrada",
+      "texto": "Un recurso ajeno y uno inexistente tienen la misma respuesta visual. Sin pista del propietario.",
+      "resultado": "Un recurso ajeno y uno inexistente tienen la misma respuesta visual. Sin pista del propietario.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "M-V2E-Conflicto",
+      "tweaks": {
+        "estado": "Cambio simultáneo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cambio simultáneo",
+      "texto": "Conservá el borrador y revisá la versión actual antes de volver a editar. Sin sobreescritura automática.",
+      "resultado": "Conservá el borrador y revisá la versión actual antes de volver a editar. Sin sobreescritura automática.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "M-V2E-Conexion",
+      "tweaks": {
+        "estado": "Interrupciones y avisos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Interrupciones y avisos",
+      "texto": "Comprobá la salida al perder conexión. Diferenciá problemas de lectura y escrituras sin respuesta.",
+      "resultado": "Comprobá la salida al perder conexión. Diferenciá problemas de lectura y escrituras sin respuesta.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "M-V2E-Tareas",
+      "tweaks": {
+        "estado": "Tareas configurables"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Tareas configurables",
+      "texto": "En Configuración de Plataforma se muestran solo las tareas registradas. El panel técnico sigue siendo de consulta.",
+      "resultado": "En Configuración de Plataforma se muestran solo las tareas registradas. El panel técnico sigue siendo de consulta.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Horario",
+      "tweaks": {
+        "estado": "Programación automática"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Programación automática",
+      "texto": "Revisá frecuencia, zona, última y próxima ejecución. Guardar la política no ejecuta la tarea.",
+      "resultado": "Revisá frecuencia, zona, última y próxima ejecución. Guardar la política no ejecuta la tarea.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Manual",
+      "tweaks": {
+        "estado": "Ejecución manual"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ejecución manual",
+      "texto": "El modo manual no tiene próximo turno. Ejecutar ahora tiene su propio permiso y confirmación.",
+      "resultado": "El modo manual no tiene próximo turno. Ejecutar ahora tiene su propio permiso y confirmación.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Desactivada",
+      "tweaks": {
+        "estado": "Tarea desactivada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Tarea desactivada",
+      "texto": "Sin próximos turnos ni disparos manuales. Solo es posible en tareas que admiten este modo.",
+      "resultado": "Sin próximos turnos ni disparos manuales. Solo es posible en tareas que admiten este modo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Ejecutar",
+      "tweaks": {
+        "estado": "Confirmar ejecución"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Confirmar ejecución",
+      "texto": "Revisá tarea, solicitante y motivo antes de aceptar. La programación se conserva.",
+      "resultado": "Revisá tarea, solicitante y motivo antes de aceptar. La programación se conserva.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Aceptada",
+      "tweaks": {
+        "estado": "Solicitud aceptada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Solicitud aceptada",
+      "texto": "La ejecución 481 ya tiene identificador. Aceptada no equivale a completada.",
+      "resultado": "La ejecución 481 ya tiene identificador. Aceptada no equivale a completada.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Historial",
+      "tweaks": {
+        "estado": "Historial de ejecuciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Historial de ejecuciones",
+      "texto": "Seguí la ejecución 481 por origen, estado y hora. Compará detalle, paginación y primera ejecución.",
+      "resultado": "Seguí la ejecución 481 por origen, estado y hora. Compará detalle, paginación y primera ejecución.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Incierta",
+      "tweaks": {
+        "estado": "Resultado incierto"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Resultado incierto",
+      "texto": "Consultá el estado de la misma ejecución antes de cualquier nueva acción. Sin repetir el efecto.",
+      "resultado": "Consultá el estado de la misma ejecución antes de cualquier nueva acción. Sin repetir el efecto.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Inicio",
+      "tweaks": {
+        "estado": "Al día"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Al día",
+      "texto": "Sin tareas pendientes. Las áreas permitidas se siguen mostrando.",
+      "resultado": "Sin tareas pendientes. Las áreas permitidas se siguen mostrando.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Inicio",
+      "tweaks": {
+        "estado": "Cargando el inicio"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cargando el inicio",
+      "texto": "La carga no anticipa cifras, fichas ni enlaces hasta resolver el acceso.",
+      "resultado": "La carga no anticipa cifras, fichas ni enlaces hasta resolver el acceso.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Inicio",
+      "tweaks": {
+        "estado": "Falló la lectura"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Falló la lectura",
+      "texto": "El reintento vuelve a leer Inicio. No se descarta ningún pendiente.",
+      "resultado": "El reintento vuelve a leer Inicio. No se descarta ningún pendiente.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Inicio",
+      "tweaks": {
+        "estado": "Solo consulta de usuarios"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Solo consulta de usuarios",
+      "texto": "La única tarjeta disponible es Usuarios. No hay acciones para invitar o administrar.",
+      "resultado": "La única tarjeta disponible es Usuarios. No hay acciones para invitar o administrar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Inicio",
+      "tweaks": {
+        "estado": "Sin módulos opcionales"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin módulos opcionales",
+      "texto": "El núcleo funciona sin los accesos a módulos opcionales.",
+      "resultado": "El núcleo funciona sin los accesos a módulos opcionales.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Pendientes",
+      "tweaks": {
+        "estado": "Solo vencidas"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Solo vencidas",
+      "texto": "Abrir Usuarios con el filtro de invitaciones vencidas.",
+      "resultado": "Abrir Usuarios con el filtro de invitaciones vencidas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Pendientes",
+      "tweaks": {
+        "estado": "Dos grupos con fechas"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Dos grupos con fechas",
+      "texto": "La baja del día 10 va antes de la invitación del día 12.",
+      "resultado": "La baja del día 10 va antes de la invitación del día 12.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Pendientes",
+      "tweaks": {
+        "estado": "Sin fecha al final"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin fecha al final",
+      "texto": "La verificación sin fecha queda detrás de los pendientes fechados.",
+      "resultado": "La verificación sin fecha queda detrás de los pendientes fechados.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Pendientes",
+      "tweaks": {
+        "estado": "Se revocó el permiso"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Se revocó el permiso",
+      "texto": "Al releer permisos ya no debe aparecer el grupo retirado ni su contador.",
+      "resultado": "Al releer permisos ya no debe aparecer el grupo retirado ni su contador.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Pendientes",
+      "tweaks": {
+        "estado": "Página en borrador"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Página en borrador",
+      "texto": "El borrador admite continuar la edición. No tiene la urgencia de una despublicación.",
+      "resultado": "El borrador admite continuar la edición. No tiene la urgencia de una despublicación.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Modulos",
+      "tweaks": {
+        "estado": "Solo WhatsApp"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Solo WhatsApp",
+      "texto": "Solo aparecen los aportes autorizados de WhatsApp.",
+      "resultado": "Solo aparecen los aportes autorizados de WhatsApp.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Modulos",
+      "tweaks": {
+        "estado": "Solo Formularios"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Solo Formularios",
+      "texto": "Las aprobaciones se resuelven en Formularios dentro de la empresa correspondiente.",
+      "resultado": "Las aprobaciones se resuelven en Formularios dentro de la empresa correspondiente.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Modulos",
+      "tweaks": {
+        "estado": "Falta el medio de pago"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Falta el medio de pago",
+      "texto": "El aviso lleva a Números. Nunca se ingresan datos de pago en Inicio.",
+      "resultado": "El aviso lleva a Números. Nunca se ingresan datos de pago en Inicio.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Modulos",
+      "tweaks": {
+        "estado": "Difusión pendiente"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Difusión pendiente",
+      "texto": "El vínculo lleva al circuito de Difusiones, sin enviar mensajes.",
+      "resultado": "El vínculo lleva al circuito de Difusiones, sin enviar mensajes.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Empresas",
+      "tweaks": {
+        "estado": "Sin empresas disponibles"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin empresas disponibles",
+      "texto": "Sin empresas visibles, no revelar otros nombres ni totales.",
+      "resultado": "Sin empresas visibles, no revelar otros nombres ni totales.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Empresas",
+      "tweaks": {
+        "estado": "Permiso proyectado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Permiso proyectado",
+      "texto": "El permiso proyectado no convierte a un miembro en administrador de Organización.",
+      "resultado": "El permiso proyectado no convierte a un miembro en administrador de Organización.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Empresas",
+      "tweaks": {
+        "estado": "Nombre largo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Nombre largo",
+      "texto": "Verificá el salto de línea del nombre de Norte en 320 px.",
+      "resultado": "Verificá el salto de línea del nombre de Norte en 320 px.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Empresas",
+      "tweaks": {
+        "estado": "Sin permiso de miembros"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin permiso de miembros",
+      "texto": "Mostrar los roles sin dar a entender que hay cero miembros.",
+      "resultado": "Mostrar los roles sin dar a entender que hay cero miembros.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Empresa",
+      "tweaks": {
+        "estado": "Norte y su equipo"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Norte y su equipo",
+      "texto": "Solo el equipo de Norte tiene gestión autorizada.",
+      "resultado": "Solo el equipo de Norte tiene gestión autorizada.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Empresa",
+      "tweaks": {
+        "estado": "Invitación en Norte"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Invitación en Norte",
+      "texto": "La invitación identifica empresa y persona. Continuar en Miembros de Norte.",
+      "resultado": "La invitación identifica empresa y persona. Continuar en Miembros de Norte.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Empresa",
+      "tweaks": {
+        "estado": "Acceso retirado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Acceso retirado",
+      "texto": "Ocultar el contenido al perder el acceso y volver a consultar.",
+      "resultado": "Ocultar el contenido al perder el acceso y volver a consultar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Empresa",
+      "tweaks": {
+        "estado": "Otra empresa"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Otra empresa",
+      "texto": "El acceso de ventas en Sur no permite gestionar su equipo.",
+      "resultado": "El acceso de ventas en Sur no permite gestionar su equipo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Menu",
+      "tweaks": {
+        "estado": "Menú reducido"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Menú reducido",
+      "texto": "El menú se limita a consultas de usuarios y la cuenta propia.",
+      "resultado": "El menú se limita a consultas de usuarios y la cuenta propia.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Menu",
+      "tweaks": {
+        "estado": "Cuenta de Organización"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cuenta de Organización",
+      "texto": "Confirmá identidad y acceso activo antes de cambiar de perfil.",
+      "resultado": "Confirmá identidad y acceso activo antes de cambiar de perfil.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Menu",
+      "tweaks": {
+        "estado": "Cerrar sesión"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cerrar sesión",
+      "texto": "La confirmación es ilustrativa. No se cierra tu sesión real.",
+      "resultado": "La confirmación es ilustrativa. No se cierra tu sesión real.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Menu",
+      "tweaks": {
+        "estado": "Menú sin módulos"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Menú sin módulos",
+      "texto": "Comprobá que no aparezcan grupos vacíos ni atajos a módulos deshabilitados.",
+      "resultado": "Comprobá que no aparezcan grupos vacíos ni atajos a módulos deshabilitados.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Acceso",
+      "tweaks": {
+        "estado": "Acceso personal"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Acceso personal",
+      "texto": "Eliminar el contexto de empresa y conservar la posibilidad de volver.",
+      "resultado": "Eliminar el contexto de empresa y conservar la posibilidad de volver.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Acceso",
+      "tweaks": {
+        "estado": "Otra organización"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Otra organización",
+      "texto": "Al cambiar la organización deben desaparecer los pendientes del contexto anterior.",
+      "resultado": "Al cambiar la organización deben desaparecer los pendientes del contexto anterior.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Acceso",
+      "tweaks": {
+        "estado": "Cambio cancelado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Cambio cancelado",
+      "texto": "La salida mantiene el contexto actual.",
+      "resultado": "La salida mantiene el contexto actual.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Acceso",
+      "tweaks": {
+        "estado": "Organización no disponible"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Organización no disponible",
+      "texto": "No reutilizar los datos previos cuando el perfil elegido ya no está disponible.",
+      "resultado": "No reutilizar los datos previos cuando el perfil elegido ya no está disponible.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Asistente",
+      "tweaks": {
+        "estado": "Sin Asistente"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Sin Asistente",
+      "texto": "Sin el módulo sigue disponible Inicio. No aparece una conversación vacía.",
+      "resultado": "Sin el módulo sigue disponible Inicio. No aparece una conversación vacía.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Asistente",
+      "tweaks": {
+        "estado": "Abrir el Asistente"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Abrir el Asistente",
+      "texto": "Respuesta de ejemplo sobre pendientes propios, sin ejecutar acciones ni usar un proveedor.",
+      "resultado": "Respuesta de ejemplo sobre pendientes propios, sin ejecutar acciones ni usar un proveedor.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Asistente",
+      "tweaks": {
+        "estado": "Asistente no disponible"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Asistente no disponible",
+      "texto": "El fallo del complemento no debe bloquear el resto del inicio.",
+      "resultado": "El fallo del complemento no debe bloquear el resto del inicio.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Plataforma",
+      "tweaks": {
+        "estado": "Sin pendientes"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin pendientes",
+      "texto": "Las dos fuentes se consultaron correctamente y no devolvieron pendientes.",
+      "resultado": "Las dos fuentes se consultaron correctamente y no devolvieron pendientes.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Plataforma",
+      "tweaks": {
+        "estado": "Sin permisos para las fuentes"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin permisos para las fuentes",
+      "texto": "Sin acceso a las dos fuentes no debe deducirse que no hay trabajo.",
+      "resultado": "Sin acceso a las dos fuentes no debe deducirse que no hay trabajo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Plataforma",
+      "tweaks": {
+        "estado": "Referencia móvil vigente"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Referencia móvil vigente",
+      "texto": "En teléfono revisá el encabezado del fallback actual. El escritorio ilustra el caso sin módulo.",
+      "resultado": "En teléfono revisá el encabezado del fallback actual. El escritorio ilustra el caso sin módulo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Plataforma",
+      "tweaks": {
+        "estado": "Cargando Plataforma"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cargando Plataforma",
+      "texto": "No anticipar cifras ni mostrar una lista vacía durante la consulta.",
+      "resultado": "No anticipar cifras ni mostrar una lista vacía durante la consulta.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Organizaciones",
+      "tweaks": {
+        "estado": "Solo organizaciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Solo organizaciones",
+      "texto": "Excluir recuperaciones, sus enlaces y su conteo.",
+      "resultado": "Excluir recuperaciones, sus enlaces y su conteo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Organizaciones",
+      "tweaks": {
+        "estado": "Ficha de organización"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ficha de organización",
+      "texto": "El operador abre la ficha de Plataforma. No ingresa como miembro.",
+      "resultado": "El operador abre la ficha de Plataforma. No ingresa como miembro.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Organizaciones",
+      "tweaks": {
+        "estado": "Listado filtrado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Listado filtrado",
+      "texto": "La lista mantiene el filtro de altas por aprobar.",
+      "resultado": "La lista mantiene el filtro de altas por aprobar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Organizaciones",
+      "tweaks": {
+        "estado": "Falló Organizaciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Falló Organizaciones",
+      "texto": "El error de organizaciones permite consultar la otra fuente.",
+      "resultado": "El error de organizaciones permite consultar la otra fuente.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Recuperaciones",
+      "tweaks": {
+        "estado": "Solo recuperaciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Solo recuperaciones",
+      "texto": "No mostrar nombres ni cantidades de organizaciones.",
+      "resultado": "No mostrar nombres ni cantidades de organizaciones.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Recuperaciones",
+      "tweaks": {
+        "estado": "Pendientes de revisión"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Pendientes de revisión",
+      "texto": "Continuar en el listado de V2E con estado pendiente.",
+      "resultado": "Continuar en el listado de V2E con estado pendiente.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Recuperaciones",
+      "tweaks": {
+        "estado": "Falló Recuperaciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Falló Recuperaciones",
+      "texto": "Las organizaciones disponibles siguen visibles durante el error.",
+      "resultado": "Las organizaciones disponibles siguen visibles durante el error.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Administracion",
+      "tweaks": {
+        "estado": "Operador limitado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Operador limitado",
+      "texto": "Solo consulta de Cuentas. Sin selector de acceso personal ni administración de tareas.",
+      "resultado": "Solo consulta de Cuentas. Sin selector de acceso personal ni administración de tareas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Administracion",
+      "tweaks": {
+        "estado": "Panel técnico"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Panel técnico",
+      "texto": "La salud del servicio es de consulta. Configurar se hace en otra superficie.",
+      "resultado": "La salud del servicio es de consulta. Configurar se hace en otra superficie.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Administracion",
+      "tweaks": {
+        "estado": "Cuenta de operador"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cuenta de operador",
+      "texto": "La cuenta corresponde exclusivamente a Plataforma.",
+      "resultado": "La cuenta corresponde exclusivamente a Plataforma.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Administracion",
+      "tweaks": {
+        "estado": "Salir de Plataforma"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Salir de Plataforma",
+      "texto": "No hay cambio a una organización al salir.",
+      "resultado": "No hay cambio a una organización al salir.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Inicio"
+    },
+    {
+      "tablero": "M-V2E-Denegado",
+      "tweaks": {
+        "estado": "Acceso denegado en un panel"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Acceso denegado en un panel",
+      "texto": "Mantener el contexto del padre y retirar el contenido restringido.",
+      "resultado": "Mantener el contexto del padre y retirar el contenido restringido.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "M-V2E-Denegado",
+      "tweaks": {
+        "estado": "Perdió edición"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Perdió edición",
+      "texto": "Dejar los datos legibles sin guardado.",
+      "resultado": "Dejar los datos legibles sin guardado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "M-V2E-Denegado",
+      "tweaks": {
+        "estado": "Perdió lectura"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Perdió lectura",
+      "texto": "Retirar datos, formulario y acciones del recurso.",
+      "resultado": "Retirar datos, formulario y acciones del recurso.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "M-V2E-Denegado",
+      "tweaks": {
+        "estado": "Módulo no disponible"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Módulo no disponible",
+      "texto": "Revisar el regreso a las demás áreas sin reactivar el módulo.",
+      "resultado": "Revisar el regreso a las demás áreas sin reactivar el módulo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "M-V2E-NoEncontrada",
+      "tweaks": {
+        "estado": "Volver al listado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Volver al listado",
+      "texto": "El regreso a Empresas no abre una ficha desconocida.",
+      "resultado": "El regreso a Empresas no abre una ficha desconocida.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "M-V2E-NoEncontrada",
+      "tweaks": {
+        "estado": "Enlace vencido"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Enlace vencido",
+      "texto": "El enlace no da pistas sobre la existencia de cuentas ni expone secretos.",
+      "resultado": "El enlace no da pistas sobre la existencia de cuentas ni expone secretos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "M-V2E-NoEncontrada",
+      "tweaks": {
+        "estado": "Error del servicio"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Error del servicio",
+      "texto": "Distinguir indisponibilidad del servicio de una denegación.",
+      "resultado": "Distinguir indisponibilidad del servicio de una denegación.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "M-V2E-Conflicto",
+      "tweaks": {
+        "estado": "Revisar versiones"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Revisar versiones",
+      "texto": "Separar el borrador de la versión vigente.",
+      "resultado": "Separar el borrador de la versión vigente.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "M-V2E-Conflicto",
+      "tweaks": {
+        "estado": "Conservar edición"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Conservar edición",
+      "texto": "No aplicar cambios al cerrar la comparación.",
+      "resultado": "No aplicar cambios al cerrar la comparación.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "M-V2E-Conflicto",
+      "tweaks": {
+        "estado": "Descartar cambios"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Descartar cambios",
+      "texto": "Solo descartar la edición después de una confirmación explícita.",
+      "resultado": "Solo descartar la edición después de una confirmación explícita.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "M-V2E-Conflicto",
+      "tweaks": {
+        "estado": "Guardado confirmado"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Guardado confirmado",
+      "texto": "Mostrar éxito únicamente tras confirmación positiva.",
+      "resultado": "Mostrar éxito únicamente tras confirmación positiva.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "M-V2E-Conexion",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Límite de solicitudes",
+      "texto": "Respetar el tiempo de espera antes de reintentar.",
+      "resultado": "Respetar el tiempo de espera antes de reintentar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "M-V2E-Conexion",
+      "tweaks": {
+        "estado": "Reconexión"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Reconexión",
+      "texto": "Revisar los datos antes de guardar. No repetir automáticamente la escritura.",
+      "resultado": "Revisar los datos antes de guardar. No repetir automáticamente la escritura.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "M-V2E-Conexion",
+      "tweaks": {
+        "estado": "Guardado sin respuesta"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Guardado sin respuesta",
+      "texto": "Consultar el estado antes de decidir si corresponde reintentar.",
+      "resultado": "Consultar el estado antes de decidir si corresponde reintentar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "M-V2E-Conexion",
+      "tweaks": {
+        "estado": "Campo inválido"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Campo inválido",
+      "texto": "Señalar el problema junto al campo y conservar los otros datos.",
+      "resultado": "Señalar el problema junto al campo y conservar los otros datos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "M-V2E-Conexion",
+      "tweaks": {
+        "estado": "Guardando"
+      },
+      "actor": "Lucía Fernández · Grupo Delta",
+      "titulo": "Guardando",
+      "texto": "No habilitar un segundo envío mientras se procesa el primero.",
+      "resultado": "No habilitar un segundo envío mientras se procesa el primero.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Organización / Avisos"
+    },
+    {
+      "tablero": "M-V2E-Tareas",
+      "tweaks": {
+        "estado": "Solo consulta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Solo consulta",
+      "texto": "Consultar la política sin controles de edición o disparo.",
+      "resultado": "Consultar la política sin controles de edición o disparo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Tareas",
+      "tweaks": {
+        "estado": "Sin tareas configurables"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin tareas configurables",
+      "texto": "Distinguir registro sin tareas configurables de búsqueda sin coincidencias.",
+      "resultado": "Distinguir registro sin tareas configurables de búsqueda sin coincidencias.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Tareas",
+      "tweaks": {
+        "estado": "Sin resultados"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin resultados",
+      "texto": "Limpiar la búsqueda recupera la lista.",
+      "resultado": "Limpiar la búsqueda recupera la lista.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Tareas",
+      "tweaks": {
+        "estado": "Datos largos"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Datos largos",
+      "texto": "Verificá el título largo y la legibilidad del estado en celular.",
+      "resultado": "Verificá el título largo y la legibilidad del estado en celular.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Tareas",
+      "tweaks": {
+        "estado": "Cargando tareas"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Cargando tareas",
+      "texto": "No anticipar una política vacía mientras se leen los datos.",
+      "resultado": "No anticipar una política vacía mientras se leen los datos.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Tareas",
+      "tweaks": {
+        "estado": "Error recuperable"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Error recuperable",
+      "texto": "El error de consulta no cambia la política.",
+      "resultado": "El error de consulta no cambia la política.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Tareas",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin permiso",
+      "texto": "No mostrar nombres de tareas sin permiso.",
+      "resultado": "No mostrar nombres de tareas sin permiso.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Tareas",
+      "tweaks": {
+        "estado": "Límite de solicitudes"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Límite de solicitudes",
+      "texto": "No ofrecer un reintento inmediato durante la espera.",
+      "resultado": "No ofrecer un reintento inmediato durante la espera.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Horario",
+      "tweaks": {
+        "estado": "Frecuencia no permitida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Frecuencia no permitida",
+      "texto": "No se guarda una frecuencia que la tarea no admite.",
+      "resultado": "No se guarda una frecuencia que la tarea no admite.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Horario",
+      "tweaks": {
+        "estado": "Hora repetida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Hora repetida",
+      "texto": "La hora repetida de Madrid produce un solo turno.",
+      "resultado": "La hora repetida de Madrid produce un solo turno.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Horario",
+      "tweaks": {
+        "estado": "Hora inexistente"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Hora inexistente",
+      "texto": "Si las 02:30 no existen, tomar el primer instante válido posterior.",
+      "resultado": "Si las 02:30 no existen, tomar el primer instante válido posterior.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Horario",
+      "tweaks": {
+        "estado": "Horario diario"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Horario diario",
+      "texto": "La hora se interpreta en la zona seleccionada.",
+      "resultado": "La hora se interpreta en la zona seleccionada.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Horario",
+      "tweaks": {
+        "estado": "Permiso de administración"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Permiso de administración",
+      "texto": "Se puede programar sin permiso de ejecución.",
+      "resultado": "Se puede programar sin permiso de ejecución.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Horario",
+      "tweaks": {
+        "estado": "Solo lectura"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Solo lectura",
+      "texto": "Se muestra la política sin editar ni solicitar ejecuciones.",
+      "resultado": "Se muestra la política sin editar ni solicitar ejecuciones.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Horario",
+      "tweaks": {
+        "estado": "Conflicto de versiones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Conflicto de versiones",
+      "texto": "Un conflicto mantiene el borrador y obliga a revisar la versión vigente.",
+      "resultado": "Un conflicto mantiene el borrador y obliga a revisar la versión vigente.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Horario",
+      "tweaks": {
+        "estado": "Revisar política"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Revisar política",
+      "texto": "La programación propuesta y la efectiva se muestran separadas.",
+      "resultado": "La programación propuesta y la efectiva se muestran separadas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Horario",
+      "tweaks": {
+        "estado": "Política guardada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Política guardada",
+      "texto": "El cambio actualiza el próximo vencimiento y no crea una ejecución.",
+      "resultado": "El cambio actualiza el próximo vencimiento y no crea una ejecución.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Manual",
+      "tweaks": {
+        "estado": "Permiso de ejecución"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Permiso de ejecución",
+      "texto": "Se puede solicitar una ejecución sin modificar la programación.",
+      "resultado": "Se puede solicitar una ejecución sin modificar la programación.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Manual",
+      "tweaks": {
+        "estado": "Motivo obligatorio"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Motivo obligatorio",
+      "texto": "No se guarda el cambio de modo sin explicar la causa.",
+      "resultado": "No se guarda el cambio de modo sin explicar la causa.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Manual",
+      "tweaks": {
+        "estado": "Manual guardado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Manual guardado",
+      "texto": "Ya no hay turno automático.",
+      "resultado": "Ya no hay turno automático.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Manual",
+      "tweaks": {
+        "estado": "Guardando política"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Guardando política",
+      "texto": "Bloquear una segunda confirmación durante el guardado.",
+      "resultado": "Bloquear una segunda confirmación durante el guardado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Desactivada",
+      "tweaks": {
+        "estado": "Desactivación guardada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Desactivación guardada",
+      "texto": "Sin próximos turnos ni intervención manual. Lo ya aceptado continúa.",
+      "resultado": "Sin próximos turnos ni intervención manual. Lo ya aceptado continúa.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Desactivada",
+      "tweaks": {
+        "estado": "Tarea obligatoria"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Tarea obligatoria",
+      "texto": "Las obligaciones del sistema no se pueden desactivar.",
+      "resultado": "Las obligaciones del sistema no se pueden desactivar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Desactivada",
+      "tweaks": {
+        "estado": "Volver a automático"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Volver a automático",
+      "texto": "Volver a programar requiere revisar la frecuencia permitida.",
+      "resultado": "Volver a programar requiere revisar la frecuencia permitida.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Ejecutar",
+      "tweaks": {
+        "estado": "Sin motivo"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin motivo",
+      "texto": "No enviar la solicitud sin motivo.",
+      "resultado": "No enviar la solicitud sin motivo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Ejecutar",
+      "tweaks": {
+        "estado": "Enviando solicitud"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Enviando solicitud",
+      "texto": "Evitar el doble envío incluso con pulsaciones consecutivas.",
+      "resultado": "Evitar el doble envío incluso con pulsaciones consecutivas.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Ejecutar",
+      "tweaks": {
+        "estado": "Sin ejecutar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin ejecutar",
+      "texto": "Cancelar no genera identificador de ejecución.",
+      "resultado": "Cancelar no genera identificador de ejecución.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Ejecutar",
+      "tweaks": {
+        "estado": "Política desactualizada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Política desactualizada",
+      "texto": "Releer la política antes de autorizar otro disparo.",
+      "resultado": "Releer la política antes de autorizar otro disparo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Aceptada",
+      "tweaks": {
+        "estado": "En curso"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "En curso",
+      "texto": "Conservar el mismo identificador hasta conocer el resultado.",
+      "resultado": "Conservar el mismo identificador hasta conocer el resultado.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Aceptada",
+      "tweaks": {
+        "estado": "Turno coincidente"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Turno coincidente",
+      "texto": "Si el turno automático ya tomó el trabajo, reutilizar su ejecución.",
+      "resultado": "Si el turno automático ya tomó el trabajo, reutilizar su ejecución.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Aceptada",
+      "tweaks": {
+        "estado": "Ejecución completada"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ejecución completada",
+      "texto": "La consulta confirma el fin del trabajo.",
+      "resultado": "La consulta confirma el fin del trabajo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Aceptada",
+      "tweaks": {
+        "estado": "Ejecución fallida"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Ejecución fallida",
+      "texto": "No confundir un fallo confirmado con un resultado desconocido.",
+      "resultado": "No confundir un fallo confirmado con un resultado desconocido.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Historial",
+      "tweaks": {
+        "estado": "Sin ejecuciones"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Sin ejecuciones",
+      "texto": "El historial vacío no representa una falla de lectura.",
+      "resultado": "El historial vacío no representa una falla de lectura.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Historial",
+      "tweaks": {
+        "estado": "Página anterior"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Página anterior",
+      "texto": "Mantener orden por fecha e identificador al cambiar de página.",
+      "resultado": "Mantener orden por fecha e identificador al cambiar de página.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Historial",
+      "tweaks": {
+        "estado": "Detalle del turno"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Detalle del turno",
+      "texto": "Revisar origen, hora, estado y motivo seguro de la ejecución 481.",
+      "resultado": "Revisar origen, hora, estado y motivo seguro de la ejecución 481.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Historial",
+      "tweaks": {
+        "estado": "Historial no disponible"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Historial no disponible",
+      "texto": "Reintentar solo la lectura del historial.",
+      "resultado": "Reintentar solo la lectura del historial.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Incierta",
+      "tweaks": {
+        "estado": "Consultando estado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Consultando estado",
+      "texto": "Se consulta la referencia original sin solicitar un trabajo nuevo.",
+      "resultado": "Se consulta la referencia original sin solicitar un trabajo nuevo.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Incierta",
+      "tweaks": {
+        "estado": "Solicitud sin respuesta"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Solicitud sin respuesta",
+      "texto": "Si la aceptación no llegó, recuperar la solicitud antes de volver a actuar.",
+      "resultado": "Si la aceptación no llegó, recuperar la solicitud antes de volver a actuar.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Incierta",
+      "tweaks": {
+        "estado": "Resultado recuperado"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Resultado recuperado",
+      "texto": "El resultado recuperado coincide con la ejecución 481 del historial.",
+      "resultado": "El resultado recuperado coincide con la ejecución 481 del historial.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    },
+    {
+      "tablero": "M-V2E-Incierta",
+      "tweaks": {
+        "estado": "Error al consultar"
+      },
+      "actor": "Martín Sosa · Plataforma",
+      "titulo": "Error al consultar",
+      "texto": "Un error de consulta no habilita una repetición.",
+      "resultado": "Un error de consulta no habilita una repetición.",
+      "avanzar": "Revisá el estado y continuá al siguiente caso independiente.",
+      "ruta": "Plataforma / Configuración / Tareas"
+    }
+  ]
+}

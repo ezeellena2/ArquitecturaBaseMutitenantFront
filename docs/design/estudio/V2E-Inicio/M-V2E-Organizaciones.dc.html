@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2E · Organizaciones pendientes</title>
+<script src="../../lienzo/support.js"></script>
+<link rel="stylesheet" href="../../lienzo/ds/ab/components/bundle.css">
+<script src="../../lienzo/ds/ab/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./escenas.css">
+</helmet>
+<div class="viewport" data-initial="{{inicio}}"></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["Organizaciones pendientes","Solo organizaciones","Ficha de organización","Listado filtrado","Falló Organizaciones"],"default":"Organizaciones pendientes","section":"Situación"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const casos = {
+      "Organizaciones pendientes": "tenants",
+      "Solo organizaciones": "onlyT",
+      "Ficha de organización": "detail",
+      "Listado filtrado": "filter",
+      "Falló Organizaciones": "terr"
+    }
+    return {inicio: casos[this.props.estado] ?? "tenants"}
+  }
+}
+</script>
+<script src="./escenas.js"></script>
+</body>
+</html>
