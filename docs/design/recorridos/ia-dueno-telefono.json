@@ -1,0 +1,248 @@
+{
+  "id": "ia-dueno-telefono",
+  "titulo": "IA · Conectar el sistema · Celular",
+  "orden": 811,
+  "resumen": "Propuesta · Grupo Delta. Datos ficticios y operaciones simuladas.",
+  "pasos": [
+    {
+      "tablero": "M-IA-Conexion",
+      "tweaks": {
+        "estado": "Conectar el sistema"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Conectar el sistema",
+      "texto": "Elegí empresa y modo de túnel. El alcance se conserva en toda la prueba.",
+      "resultado": "Elegí empresa y modo de túnel. El alcance se conserva en toda la prueba.",
+      "avanzar": "Siguiente · Instalar el conector",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Tunel",
+      "tweaks": {
+        "estado": "Instalar el conector"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Instalar el conector",
+      "texto": "Simulá el enlace del servidor. No hay códigos ni credenciales reales.",
+      "resultado": "Simulá el enlace del servidor. No hay códigos ni credenciales reales.",
+      "avanzar": "Siguiente · Verificar y probar",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Prueba",
+      "tweaks": {
+        "estado": "Verificar y probar"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Verificar y probar",
+      "texto": "Revisá la identidad antes de probar el acceso de solo lectura.",
+      "resultado": "Revisá la identidad antes de probar el acceso de solo lectura.",
+      "avanzar": "Siguiente · Descubrir tablas y vistas",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Origen",
+      "tweaks": {
+        "estado": "Descubrir tablas y vistas"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Descubrir tablas y vistas",
+      "texto": "Buscá inventario y elegí la vista por depósito. Descubrir un objeto no lo habilita.",
+      "resultado": "Buscá inventario y elegí la vista por depósito. Descubrir un objeto no lo habilita.",
+      "avanzar": "Siguiente · Autorizar campos",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Campos",
+      "tweaks": {
+        "estado": "Autorizar campos"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Autorizar campos",
+      "texto": "Revisá los campos visibles y dejá afuera el costo unitario.",
+      "resultado": "Revisá los campos visibles y dejá afuera el costo unitario.",
+      "avanzar": "Siguiente · Filtros y significado",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Reglas",
+      "tweaks": {
+        "estado": "Filtros y significado"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Filtros y significado",
+      "texto": "Conservá el mínimo de una unidad y revisá qué significa stock.",
+      "resultado": "Conservá el mínimo de una unidad y revisá qué significa stock.",
+      "avanzar": "Siguiente · Revisar la lectura",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Revision",
+      "tweaks": {
+        "estado": "Revisar la lectura"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Revisar la lectura",
+      "texto": "Confirmá el alcance, los campos y el filtro antes de aprobar.",
+      "resultado": "Confirmá el alcance, los campos y el filtro antes de aprobar.",
+      "avanzar": "Siguiente · Lectura aprobada",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Aprobada",
+      "tweaks": {
+        "estado": "Lectura aprobada"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Lectura aprobada",
+      "texto": "Solo quien también puede leer puede probar en el Asistente.",
+      "resultado": "Solo quien también puede leer puede probar en el Asistente.",
+      "avanzar": "A continuación, casos independientes.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Conexion",
+      "tweaks": {
+        "estado": "Túnel propio"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Conectar el sistema · Túnel propio",
+      "texto": "Caso independiente · Túnel propio. Elegí empresa y modo de túnel. El alcance se conserva en toda la prueba.",
+      "resultado": "Túnel propio",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Conexion",
+      "tweaks": {
+        "estado": "Plataforma no habilitada"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Conectar el sistema · Plataforma no habilitada",
+      "texto": "Caso independiente · Plataforma no habilitada. Elegí empresa y modo de túnel. El alcance se conserva en toda la prueba.",
+      "resultado": "Plataforma no habilitada",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Tunel",
+      "tweaks": {
+        "estado": "Sin señal"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Instalar el conector · Sin señal",
+      "texto": "Caso independiente · Sin señal. Simulá el enlace del servidor. No hay códigos ni credenciales reales.",
+      "resultado": "Sin señal",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Prueba",
+      "tweaks": {
+        "estado": "Certificado distinto"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Verificar y probar · Certificado distinto",
+      "texto": "Caso independiente · Certificado distinto. Revisá la identidad antes de probar el acceso de solo lectura.",
+      "resultado": "Certificado distinto",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Prueba",
+      "tweaks": {
+        "estado": "Permisos sin verificar"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Verificar y probar · Permisos sin verificar",
+      "texto": "Caso independiente · Permisos sin verificar. Revisá la identidad antes de probar el acceso de solo lectura.",
+      "resultado": "Permisos sin verificar",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Prueba",
+      "tweaks": {
+        "estado": "Verificada"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Verificar y probar · Verificada",
+      "texto": "Caso independiente · Verificada. Revisá la identidad antes de probar el acceso de solo lectura.",
+      "resultado": "Verificada",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Origen",
+      "tweaks": {
+        "estado": "Sin objetos"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Descubrir tablas y vistas · Sin objetos",
+      "texto": "Caso independiente · Sin objetos. Buscá inventario y elegí la vista por depósito. Descubrir un objeto no lo habilita.",
+      "resultado": "Sin objetos",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Campos",
+      "tweaks": {
+        "estado": "Sin selección"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Autorizar campos · Sin selección",
+      "texto": "Caso independiente · Sin selección. Revisá los campos visibles y dejá afuera el costo unitario.",
+      "resultado": "Sin selección",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Reglas",
+      "tweaks": {
+        "estado": "Filtro inválido"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Filtros y significado · Filtro inválido",
+      "texto": "Caso independiente · Filtro inválido. Conservá el mínimo de una unidad y revisá qué significa stock.",
+      "resultado": "Filtro inválido",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Revision",
+      "tweaks": {
+        "estado": "Cambió el esquema"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Revisar la lectura · Cambió el esquema",
+      "texto": "Caso independiente · Cambió el esquema. Confirmá el alcance, los campos y el filtro antes de aprobar.",
+      "resultado": "Cambió el esquema",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Revision",
+      "tweaks": {
+        "estado": "Conflicto"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Revisar la lectura · Conflicto",
+      "texto": "Caso independiente · Conflicto. Confirmá el alcance, los campos y el filtro antes de aprobar.",
+      "resultado": "Conflicto",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    },
+    {
+      "tablero": "M-IA-Aprobada",
+      "tweaks": {
+        "estado": "Solo administración"
+      },
+      "actor": "Lucía Fernández · Dueña",
+      "titulo": "Lectura aprobada · Solo administración",
+      "texto": "Caso independiente · Solo administración. Solo quien también puede leer puede probar en el Asistente.",
+      "resultado": "Solo administración",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Bases externas"
+    }
+  ]
+}

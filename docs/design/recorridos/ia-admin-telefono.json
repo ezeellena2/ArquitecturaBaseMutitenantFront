@@ -1,0 +1,248 @@
+{
+  "id": "ia-admin-telefono",
+  "titulo": "IA · Administrar IA y gasto · Celular",
+  "orden": 815,
+  "resumen": "Propuesta · Grupo Delta. Datos ficticios y operaciones simuladas.",
+  "pasos": [
+    {
+      "tablero": "M-IA-Proveedor",
+      "tweaks": {
+        "estado": "Proveedor y financiación"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Proveedor y financiación",
+      "texto": "Revisá quién paga el texto y la voz. La clave propia se muestra solo con datos de ejemplo.",
+      "resultado": "Revisá quién paga el texto y la voz. La clave propia se muestra solo con datos de ejemplo.",
+      "avanzar": "Siguiente · Comparar modelos",
+      "ruta": "Administración / Asistente"
+    },
+    {
+      "tablero": "M-IA-Modelos",
+      "tweaks": {
+        "estado": "Comparar modelos"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Comparar modelos",
+      "texto": "Compará opciones habilitadas para la misma tarea y el mismo volumen. La proyección es ficticia.",
+      "resultado": "Compará opciones habilitadas para la misma tarea y el mismo volumen. La proyección es ficticia.",
+      "avanzar": "Siguiente · Destino de los datos",
+      "ruta": "Administración / Asistente"
+    },
+    {
+      "tablero": "M-IA-Privacidad",
+      "tweaks": {
+        "estado": "Destino de los datos"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Destino de los datos",
+      "texto": "Revisá el destino de la pregunta, el catálogo y las filas antes de probar.",
+      "resultado": "Revisá el destino de la pregunta, el catálogo y las filas antes de probar.",
+      "avanzar": "Siguiente · Permisos por empresa",
+      "ruta": "Administración / Asistente"
+    },
+    {
+      "tablero": "M-IA-Accesos",
+      "tweaks": {
+        "estado": "Permisos por empresa"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Permisos por empresa",
+      "texto": "Compará el acceso efectivo de administración y lectura en Delta Norte.",
+      "resultado": "Compará el acceso efectivo de administración y lectura en Delta Norte.",
+      "avanzar": "Siguiente · Probar y confirmar",
+      "ruta": "Administración / Asistente"
+    },
+    {
+      "tablero": "M-IA-Ensayo",
+      "tweaks": {
+        "estado": "Probar y confirmar"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Probar y confirmar",
+      "texto": "Comprobá preguntas de referencia antes de confirmar el cambio de modelo.",
+      "resultado": "Comprobá preguntas de referencia antes de confirmar el cambio de modelo.",
+      "avanzar": "Siguiente · Uso del Asistente",
+      "ruta": "Administración / Asistente"
+    },
+    {
+      "tablero": "M-IA-Uso",
+      "tweaks": {
+        "estado": "Uso del Asistente"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Uso del Asistente",
+      "texto": "Compará consumo local, promedio y tope mensual. Abrí el detalle del proveedor.",
+      "resultado": "Compará consumo local, promedio y tope mensual. Abrí el detalle del proveedor.",
+      "avanzar": "Siguiente · Revisar el gasto",
+      "ruta": "Administración / Asistente"
+    },
+    {
+      "tablero": "M-IA-Costos",
+      "tweaks": {
+        "estado": "Revisar el gasto"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Revisar el gasto",
+      "texto": "Actualizá el importe informado sin duplicar el estimado. Compará la misma clave y período.",
+      "resultado": "Actualizá el importe informado sin duplicar el estimado. Compará la misma clave y período.",
+      "avanzar": "A continuación, casos independientes.",
+      "ruta": "Administración / Asistente"
+    },
+    {
+      "tablero": "M-IA-Proveedor",
+      "tweaks": {
+        "estado": "Clave propia"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Proveedor y financiación · Clave propia",
+      "texto": "Caso independiente · Clave propia. Revisá quién paga el texto y la voz. La clave propia se muestra solo con datos de ejemplo.",
+      "resultado": "Clave propia",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Asistente"
+    },
+    {
+      "tablero": "M-IA-Proveedor",
+      "tweaks": {
+        "estado": "Política deshabilitada"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Proveedor y financiación · Política deshabilitada",
+      "texto": "Caso independiente · Política deshabilitada. Revisá quién paga el texto y la voz. La clave propia se muestra solo con datos de ejemplo.",
+      "resultado": "Política deshabilitada",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Asistente"
+    },
+    {
+      "tablero": "M-IA-Modelos",
+      "tweaks": {
+        "estado": "Sin herramientas"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Comparar modelos · Sin herramientas",
+      "texto": "Caso independiente · Sin herramientas. Compará opciones habilitadas para la misma tarea y el mismo volumen. La proyección es ficticia.",
+      "resultado": "Sin herramientas",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Asistente"
+    },
+    {
+      "tablero": "M-IA-Privacidad",
+      "tweaks": {
+        "estado": "Destino sin autorizar"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Destino de los datos · Destino sin autorizar",
+      "texto": "Caso independiente · Destino sin autorizar. Revisá el destino de la pregunta, el catálogo y las filas antes de probar.",
+      "resultado": "Destino sin autorizar",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Asistente"
+    },
+    {
+      "tablero": "M-IA-Accesos",
+      "tweaks": {
+        "estado": "Lectura suspendida"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Permisos por empresa · Lectura suspendida",
+      "texto": "Caso independiente · Lectura suspendida. Compará el acceso efectivo de administración y lectura en Delta Norte.",
+      "resultado": "Lectura suspendida",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Asistente"
+    },
+    {
+      "tablero": "M-IA-Ensayo",
+      "tweaks": {
+        "estado": "Prueba aprobada"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Probar y confirmar · Prueba aprobada",
+      "texto": "Caso independiente · Prueba aprobada. Comprobá preguntas de referencia antes de confirmar el cambio de modelo.",
+      "resultado": "Prueba aprobada",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Asistente"
+    },
+    {
+      "tablero": "M-IA-Ensayo",
+      "tweaks": {
+        "estado": "Resultado incierto"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Probar y confirmar · Resultado incierto",
+      "texto": "Caso independiente · Resultado incierto. Comprobá preguntas de referencia antes de confirmar el cambio de modelo.",
+      "resultado": "Resultado incierto",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Asistente"
+    },
+    {
+      "tablero": "M-IA-Ensayo",
+      "tweaks": {
+        "estado": "Conflicto"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Probar y confirmar · Conflicto",
+      "texto": "Caso independiente · Conflicto. Comprobá preguntas de referencia antes de confirmar el cambio de modelo.",
+      "resultado": "Conflicto",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Asistente"
+    },
+    {
+      "tablero": "M-IA-Uso",
+      "tweaks": {
+        "estado": "Tope alcanzado"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Uso del Asistente · Tope alcanzado",
+      "texto": "Caso independiente · Tope alcanzado. Compará consumo local, promedio y tope mensual. Abrí el detalle del proveedor.",
+      "resultado": "Tope alcanzado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Asistente"
+    },
+    {
+      "tablero": "M-IA-Uso",
+      "tweaks": {
+        "estado": "Sin actividad"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Uso del Asistente · Sin actividad",
+      "texto": "Caso independiente · Sin actividad. Compará consumo local, promedio y tope mensual. Abrí el detalle del proveedor.",
+      "resultado": "Sin actividad",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Asistente"
+    },
+    {
+      "tablero": "M-IA-Uso",
+      "tweaks": {
+        "estado": "Cambio de clave"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Uso del Asistente · Cambio de clave",
+      "texto": "Caso independiente · Cambio de clave. Compará consumo local, promedio y tope mensual. Abrí el detalle del proveedor.",
+      "resultado": "Cambio de clave",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Asistente"
+    },
+    {
+      "tablero": "M-IA-Costos",
+      "tweaks": {
+        "estado": "Importe informado"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Revisar el gasto · Importe informado",
+      "texto": "Caso independiente · Importe informado. Actualizá el importe informado sin duplicar el estimado. Compará la misma clave y período.",
+      "resultado": "Importe informado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Asistente"
+    },
+    {
+      "tablero": "M-IA-Costos",
+      "tweaks": {
+        "estado": "Proveedor sin conexión"
+      },
+      "actor": "Lucía Fernández · Administradora",
+      "titulo": "Revisar el gasto · Proveedor sin conexión",
+      "texto": "Caso independiente · Proveedor sin conexión. Actualizá el importe informado sin duplicar el estimado. Compará la misma clave y período.",
+      "resultado": "Proveedor sin conexión",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Administración / Asistente"
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "id": "ia-empleado-escritorio",
+  "titulo": "IA · Consultar el inventario · Escritorio",
+  "orden": 812,
+  "resumen": "Propuesta · Grupo Delta. Datos ficticios y operaciones simuladas.",
+  "pasos": [
+    {
+      "tablero": "IA-Pregunta",
+      "tweaks": {
+        "estado": "Primera pregunta"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Primera pregunta",
+      "texto": "Elegí una pregunta sobre el inventario de Delta Norte. Revisá qué sale de la empresa.",
+      "resultado": "Elegí una pregunta sobre el inventario de Delta Norte. Revisá qué sale de la empresa.",
+      "avanzar": "Siguiente · Aclarar qué es poco stock",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "IA-Aclarar",
+      "tweaks": {
+        "estado": "Aclarar qué es poco stock"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Aclarar qué es poco stock",
+      "texto": "Definí un rango para esta pregunta. No cambia la regla para las demás personas.",
+      "resultado": "Definí un rango para esta pregunta. No cambia la regla para las demás personas.",
+      "avanzar": "Siguiente · Artículos con poco stock",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "IA-Resultado",
+      "tweaks": {
+        "estado": "Artículos con poco stock"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Artículos con poco stock",
+      "texto": "Revisá la respuesta y abrí el origen. Probá otro orden en la tabla.",
+      "resultado": "Revisá la respuesta y abrí el origen. Probá otro orden en la tabla.",
+      "avanzar": "Siguiente · Origen y filtros",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "IA-Detalle",
+      "tweaks": {
+        "estado": "Origen y filtros"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Origen y filtros",
+      "texto": "Distinguí la condición fija del filtro de esta pregunta y la hora del resultado.",
+      "resultado": "Distinguí la condición fija del filtro de esta pregunta y la hora del resultado.",
+      "avanzar": "Siguiente · Pregunta fuera del alcance",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "IA-Limite",
+      "tweaks": {
+        "estado": "Pregunta fuera del alcance"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Pregunta fuera del alcance",
+      "texto": "Probá preguntar por agotados. El filtro de origen impide responder y no se devuelve un cero falso.",
+      "resultado": "Probá preguntar por agotados. El filtro de origen impide responder y no se devuelve un cero falso.",
+      "avanzar": "Siguiente · Cambiar de empresa",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "IA-Cambio",
+      "tweaks": {
+        "estado": "Cambiar de empresa"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Cambiar de empresa",
+      "texto": "Al cambiar de empresa iniciá una conversación limpia sin arrastrar resultados.",
+      "resultado": "Al cambiar de empresa iniciá una conversación limpia sin arrastrar resultados.",
+      "avanzar": "A continuación, casos independientes.",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "IA-Pregunta",
+      "tweaks": {
+        "estado": "Aviso de privacidad"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Primera pregunta · Aviso de privacidad",
+      "texto": "Caso independiente · Aviso de privacidad. Elegí una pregunta sobre el inventario de Delta Norte. Revisá qué sale de la empresa.",
+      "resultado": "Aviso de privacidad",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "IA-Pregunta",
+      "tweaks": {
+        "estado": "Sin permiso"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Primera pregunta · Sin permiso",
+      "texto": "Caso independiente · Sin permiso. Elegí una pregunta sobre el inventario de Delta Norte. Revisá qué sale de la empresa.",
+      "resultado": "Sin permiso",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "IA-Resultado",
+      "tweaks": {
+        "estado": "Sin coincidencias"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Artículos con poco stock · Sin coincidencias",
+      "texto": "Caso independiente · Sin coincidencias. Revisá la respuesta y abrí el origen. Probá otro orden en la tabla.",
+      "resultado": "Sin coincidencias",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "IA-Resultado",
+      "tweaks": {
+        "estado": "Resultado parcial"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Artículos con poco stock · Resultado parcial",
+      "texto": "Caso independiente · Resultado parcial. Revisá la respuesta y abrí el origen. Probá otro orden en la tabla.",
+      "resultado": "Resultado parcial",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "IA-Resultado",
+      "tweaks": {
+        "estado": "Permiso revocado"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Artículos con poco stock · Permiso revocado",
+      "texto": "Caso independiente · Permiso revocado. Revisá la respuesta y abrí el origen. Probá otro orden en la tabla.",
+      "resultado": "Permiso revocado",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "IA-Detalle",
+      "tweaks": {
+        "estado": "Consulta anterior"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Origen y filtros · Consulta anterior",
+      "texto": "Caso independiente · Consulta anterior. Distinguí la condición fija del filtro de esta pregunta y la hora del resultado.",
+      "resultado": "Consulta anterior",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Inicio / Asistente"
+    },
+    {
+      "tablero": "IA-Cambio",
+      "tweaks": {
+        "estado": "Nueva conversación"
+      },
+      "actor": "Bruno Silva · Empleado",
+      "titulo": "Cambiar de empresa · Nueva conversación",
+      "texto": "Caso independiente · Nueva conversación. Al cambiar de empresa iniciá una conversación limpia sin arrastrar resultados.",
+      "resultado": "Nueva conversación",
+      "avanzar": "Revisá el estado alternativo.",
+      "ruta": "Inicio / Asistente"
+    }
+  ]
+}
